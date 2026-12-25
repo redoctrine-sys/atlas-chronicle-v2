@@ -4,6 +4,19 @@ Root-level changes only (README, structure). Skill changes
 live in each skill's own `CHANGELOG.md`. Every entry records the
 date, who changed it, what changed, and why.
 
+## 2026-12-25 — external-name exception to the naming rule
+
+- Who: Kowalski, on Skipper's ruling (2026-12-25 18:06 WIB).
+- What: Root README naming section gains the external-name
+  exception: files from an external source/repository with
+  prescribed naming under their licence/credit (Alegreya fonts,
+  Cliopatria, Natural Earth, …) keep their original names, are
+  marked `"external-name": true` in their asset MANIFEST.json,
+  and must not be renamed to fit the rule. Note for the running
+  asset-rename lane: `NOTE-external-name-exception.md`.
+- Why: Skipper ruled naming may skip the rule when the source
+  prescribes its own naming for credit.
+
 ## 2026-12-25 — ownership map + cross-folder checker
 
 - Who: Kowalski, on Skipper's explicit approval (2026-12-25

@@ -148,6 +148,15 @@ YYYYMMDD-<episode-or-project>-<skill>-<result-type>-v<major.minor.patch>.<ext>
 Example: `20261225-baghdad-script-forge-script-v4.0.0.md` in
 `skill/01-script/script-forge/result/`.
 
+**External-name exception** (Skipper, 2026-12-25 18:06 WIB): a
+file that comes from an external source or repository whose
+licence or credit terms prescribe its own naming keeps its
+original name — the naming rule above does not apply to it.
+Examples: the Alegreya fonts, Cliopatria, Natural Earth. Such
+files are marked `"external-name": true` in their asset
+`MANIFEST.json`, with the source and licence recorded there;
+renaming them to fit the rule is prohibited.
+
 Unreleased episode material — MP4, VO audio and episode assets —
 never enters this repository, including any `result/` folder.
 `result/` holds only trackable work products (scripts, plans,

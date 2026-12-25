@@ -1,0 +1,14 @@
+{
+ "_status": "Manifest asal-usul aset (gate cek_aset_basi.py, vonis Skipper 2026-12-23 13:56). Aset tanpa entri di sini = basi, ditolak gate.",
+ "aset": {
+  "media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp": {
+   "sha256": "3edcb769ca07343d8fa5d0cf949762f34312717b1d982dec2d994ee2bdfff94e",
+   "waktu_render": "2026-12-24T14:56:20+07:00",
+   "level": "panel",
+   "config_hash": null,
+   "versi_aturan": "0c82f8e37f28bc7b",
+   "terverifikasi": null,
+   "waktu_vonis": null
+  }
+ }
+}

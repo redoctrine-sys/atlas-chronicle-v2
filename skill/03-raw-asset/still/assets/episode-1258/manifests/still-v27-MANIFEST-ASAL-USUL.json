@@ -1,0 +1,1334 @@
+{
+ "aset": {
+  "P02.webp": {
+   "sha256": "a4d7f5a60d4ad414ea616ff7b85384e739cc8c4e96e88c746c54921376b7371c",
+   "waktu_render": "2026-12-24T22:47:12+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "P02",
+    "B4-15"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup00.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "P03a.webp": {
+   "sha256": "4a8bbfa6f118f1882967c922bd845e68b44dab76780bfd8989eaaaf36140d2e6",
+   "waktu_render": "2026-12-24T22:47:12+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "P03a",
+    "B4-17"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup00.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "P07b.webp": {
+   "sha256": "1aef2a9c356a85873e52388626e90092c28ff145254eb0b78e9d6845e38307d1",
+   "waktu_render": "2026-12-24T22:47:12+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "P07b"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup00.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "P09b.webp": {
+   "sha256": "f753729896bba035f0451af4133499ff39c74437dde8a9c0a2b4abf0ca260396",
+   "waktu_render": "2026-12-24T22:45:35+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "P09b"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup00.md",
+    "log-usage-regen01.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "P09b2.webp": {
+   "sha256": "ea5d7838d93ea6eee0e829a7407d54030314ac53f6c8411118bc55a00d793852",
+   "waktu_render": "2026-12-24T22:43:49+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "P09b2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup01.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B1-02.webp": {
+   "sha256": "95a36d1ee1022c8350af01f25b7a8b47d4b5de96a48d36e4280a65bbc7d9925d",
+   "waktu_render": "2026-12-24T22:43:44+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B1-02"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup01.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B1-03.webp": {
+   "sha256": "d9c09767c6ba7ba19464b80722687a95a204337d67237f86add40f152798e0d4",
+   "waktu_render": "2026-12-24T22:43:43+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B1-03"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup01.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B1-05.webp": {
+   "sha256": "f7a4918f8130d5f9f27b6ee2fb29a42b9d4e1a2124201cd26e0262d03eb965ba",
+   "waktu_render": "2026-12-24T22:43:44+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B1-05"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup01.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B1-10.webp": {
+   "sha256": "ae0b11d57a512e0d705b347a7ff1981618c83b4ea30e3a8b0abe08ad719c6128",
+   "waktu_render": "2026-12-24T22:46:32+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B1-10"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup02.md",
+    "log-usage-regen01.md",
+    "log-usage-regen04.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B1-13.webp": {
+   "sha256": "5dde4c761282e70fd6950681023467e386b8ea7411372f94eb6280704018b2d7",
+   "waktu_render": "2026-12-24T22:43:53+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B1-13"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup02.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B2-02.webp": {
+   "sha256": "8f139832629fb57d7fe3289d3efc1343936ae403c38bb33665513e93d95b7193",
+   "waktu_render": "2026-12-24T22:43:52+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B2-02"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup02.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B2-06.webp": {
+   "sha256": "8f0f709c0ad0b5dedeec1f77dbf56be5258a7bbbc15b705b88b8af693b135145",
+   "waktu_render": "2026-12-24T22:43:51+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B2-06"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup02.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B2-10.webp": {
+   "sha256": "5549042c485aa945f4ac790d040190afe31a06f86e52a525354de556c206c558",
+   "waktu_render": "2026-12-24T22:43:48+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B2-10"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup03.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B2-12.webp": {
+   "sha256": "6cd51f59b94a003506038e5dbdd4f35a091240aadd589892adbd344320789428",
+   "waktu_render": "2026-12-24T22:45:36+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B2-12"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup03.md",
+    "log-usage-regen01.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B2-15.webp": {
+   "sha256": "99c84fd2aa26d59ad2d431c5a60e54ed8f9cb28a76d3c7c29945ac2bd85a458d",
+   "waktu_render": "2026-12-24T22:43:46+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B2-15"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup03.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B3-02.webp": {
+   "sha256": "a8f3916e95425261cfa75a39ec4e110b830cc3df343475c5d125ba36f5b775be",
+   "waktu_render": "2026-12-24T22:43:49+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B3-02"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup03.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B3-04.webp": {
+   "sha256": "d2ec33ea2f2338ef305059b79f903c0ca0bb63cf5e1c5063b17f1b2ed9f56755",
+   "waktu_render": "2026-12-24T22:43:40+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B3-04"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup04.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B3-07.webp": {
+   "sha256": "63cf56a0147a97e11e230f7c3eb6f83d187c01ab39d926e788f50af508d89fe5",
+   "waktu_render": "2026-12-24T22:43:40+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B3-07"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup04.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B3-10.webp": {
+   "sha256": "9598a9494245cad2244feb3853ab1baf896cdb77e537aea6f759152946f64a39",
+   "waktu_render": "2026-12-24T22:43:43+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B3-10"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup04.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B3-12.webp": {
+   "sha256": "db29811b1a241cde0b1f312582d1bb826b83d4b94b8a4677fa4f86da58286140",
+   "waktu_render": "2026-12-24T22:43:39+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B3-12"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup04.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B3-14.webp": {
+   "sha256": "aab8c24109f190082eecd90cc7b2beec4ab540d2a8521605a0949d69f4635a37",
+   "waktu_render": "2026-12-24T22:43:40+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B3-14"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup05.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B4-01.webp": {
+   "sha256": "f00e04f9fd4707ff93933b5dfd8a63cff8767cc6792e4700cfb4702a3ceed8ed",
+   "waktu_render": "2026-12-24T22:43:42+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B4-01"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup05.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B4-03.webp": {
+   "sha256": "087e62793784ba1c2024ce9d50f0954d00f47df36b3c45dd68b4d8dcfd2ca737",
+   "waktu_render": "2026-12-24T22:43:40+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B4-03"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup05.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B4-10.webp": {
+   "sha256": "436a14f8ba079ece4a29333c14118916b99014b39e736c0540d3454096eb4b3e",
+   "waktu_render": "2026-12-24T22:45:35+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B4-10"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup05.md",
+    "log-usage-regen01.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B4-13.webp": {
+   "sha256": "69913a0376c4343b177eb830c3d028c2be2f92213157ee267e51defda854c45e",
+   "waktu_render": "2026-12-24T22:43:45+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B4-13"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup06.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B4-14.webp": {
+   "sha256": "fa6d37ceeeea1324310623e430046e1f1b4998b04ed6d653362d560e00b0dee8",
+   "waktu_render": "2026-12-24T22:43:42+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B4-14"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup06.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper. Log QC LULUS, tetapi mata Opus+Lane1 melihat kain gelap terbaca tubuh; unit B4-14 assembly memakai crop bersih B4-14-bersih.jpg."
+  },
+  "B5-02.webp": {
+   "sha256": "cffd8a7f85f79184d8f8b8907a668a2e3afc60f4c34112e367e7b3ebdee8d1de",
+   "waktu_render": "2026-12-24T22:43:41+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B5-02"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup06.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B5-04.webp": {
+   "sha256": "4ad534f7dd93a14dd3e60544afd879b1f1e23f2b8e0da2b49db47cc86c75b766",
+   "waktu_render": "2026-12-24T22:43:43+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B5-04"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup06.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B5-07.webp": {
+   "sha256": "75f772d416366c4f6fc7e734f7ee352f37fefe6c70916f9c567b7fbc22568d9e",
+   "waktu_render": "2026-12-24T22:43:39+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B5-07"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B5-09.webp": {
+   "sha256": "db51c0e29a59545892e2266f8243e275bd784a5eeb71d4b72e4619e64fb9cb31",
+   "waktu_render": "2026-12-24T22:43:40+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B5-09"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B5-10.webp": {
+   "sha256": "018834a7eb8112797344effae405dda8b64fef0d27f3dd82f144fa99f9c010c3",
+   "waktu_render": "2026-12-24T22:43:38+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B5-10"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B6-01.webp": {
+   "sha256": "55285c20cab3261d66bfee6fb125bc5b4aa40bb0c6aaed5d948febe644a3db1b",
+   "waktu_render": "2026-12-24T22:43:41+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B6-01"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B6-11.webp": {
+   "sha256": "0858196074c71e9ee4bc3b19a3f8f498fbb6f1cffa1adedc5c5207bb2d9cb0ff",
+   "waktu_render": "2026-12-24T22:45:35+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B6-11"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup08.md",
+    "log-usage-regen02.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B8-04.webp": {
+   "sha256": "342de6a1e6263754bb5738460c6da5ea854ad00b68c4ca0d10638003e992e3b5",
+   "waktu_render": "2026-12-24T22:43:47+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B8-04"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup08.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B8-10.webp": {
+   "sha256": "2c09e21ac42d97402486ff14f358777ab41b48ed594f800e946b49036d427a07",
+   "waktu_render": "2026-12-24T22:43:46+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B8-10"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup08.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B10-03.webp": {
+   "sha256": "de1142fc6915cc40f8d796c219c2820159d0d92f525ff7a01bf0f8f125604bd5",
+   "waktu_render": "2026-12-24T22:43:49+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B10-03"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup08.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B10-13.webp": {
+   "sha256": "78d102c4f76f1163a4b9c26849c50e1fbf16aa4b27400285b1728afbbc2b8f15",
+   "waktu_render": "2026-12-24T22:43:49+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B10-13"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup09.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B10-17.webp": {
+   "sha256": "0121e66219f544ac9159fd1db10384b44689ace7763b7a656274473a81faeedd",
+   "waktu_render": "2026-12-24T22:43:49+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B10-17"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup09.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B11-02.webp": {
+   "sha256": "bcda200e42253929a35d1408b94e1dacc470117173d48a765303e42483dff73b",
+   "waktu_render": "2026-12-24T22:43:46+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B11-02"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup09.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B11-12.webp": {
+   "sha256": "cdb41ee59c4cd540a8a51b3cf7882bd156a3f65392fe6e4628df05511f108bf8",
+   "waktu_render": "2026-12-24T22:43:48+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B11-12"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup09.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B12-06.webp": {
+   "sha256": "ab92963d25e69874a3a0a7eb7540c57513af327cefe2e8d106ddfc730f9429fc",
+   "waktu_render": "2026-12-24T22:43:47+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B12-06.1"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup10.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper. Log QC LULUS, tetapi mata Opus+Lane1 melihat gaun putih/kerudung tembus pandang; unit B12-06 assembly memakai data sheet B12-06a, still ini tidak tampil."
+  },
+  "still-B12-09.webp": {
+   "sha256": "12bcdead2260bbd95a462f24a28bada3b331cbbdf5179008c1975853e5350520",
+   "waktu_render": "2026-12-24T22:43:47+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B12-09.1",
+    "B12-09.2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup10.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B12-11.webp": {
+   "sha256": "e9946517788c8e372b38bf1bc582a7e5d1f68e31275f38dc893e255a8afdadd9",
+   "waktu_render": "2026-12-24T22:43:44+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B12-11.1",
+    "B12-11.2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup10.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B12-12.webp": {
+   "sha256": "8994d4ce8046161751b321f03f587161c4c76048e0f5c462db24416b920d26ae",
+   "waktu_render": "2026-12-24T22:43:45+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B12-12.1",
+    "B12-12.2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup10.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B12-17.webp": {
+   "sha256": "d58aa30831d31a8505e17341c6f908cbef36cb94478d09cb9ff28fb048499756",
+   "waktu_render": "2026-12-24T22:43:45+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B12-17.1",
+    "B12-17.2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B13-03.webp": {
+   "sha256": "a6e9e7604445be4a7891784ecc0780276e9ffb6bf4859e184191825de861f701",
+   "waktu_render": "2026-12-24T22:43:46+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B13-03.1"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B13-05.webp": {
+   "sha256": "0253245d0f8ab7da1babf7124a5ced8f1e08e7776710716f4d125ce5144a5e43",
+   "waktu_render": "2026-12-24T22:43:44+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B13-05.1"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B13-09.webp": {
+   "sha256": "f90e758e192632f5e25fc88e8f997611c241e17edeeb6f152e0df03ed864d088",
+   "waktu_render": "2026-12-24T22:43:47+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B13-09.1"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B14-07.webp": {
+   "sha256": "b057bd4d66bd01561e979c02eb70145dd0fcbd4b5dac6e9f65e3fcdd7a26e456",
+   "waktu_render": "2026-12-24T22:43:46+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B14-07.1",
+    "B14-07.2",
+    "B14-07.3"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup12.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B14-08.webp": {
+   "sha256": "afeeb1fe819e1d0a3715bec989b5d07a72f2e561ddaec4247e030af70f03ce38",
+   "waktu_render": "2026-12-24T22:43:47+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B14-08.1",
+    "B14-08.2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup12.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B15-08.webp": {
+   "sha256": "f8ae73a0e3abffa1b1a9b9c0b2ddd027d5721634ea7f13151e391bdbbd7ec705",
+   "waktu_render": "2026-12-24T22:45:33+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B15-08.1",
+    "B15-08.2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS (regenerasi)",
+   "sumber_log": [
+    "log-usage-regen02.md"
+   ],
+   "catatan_asal_usul": "File yang dipakai = hasil regenerasi log-usage-regen02.md (QC review_kontinuitas LULUS, minaret persegi Ayyubid); status PERBAIKI lama dari log-usage-grup12.md adalah file still-*.webp yang sudah diganti, bukan file ini. Dibetulkan lane perbaikan-2 2026-12-25; bukan vonis Skipper."
+  },
+  "B16-03.webp": {
+   "sha256": "fdf4c45142dccbcc57b170eec3896d46226eb4f97938b898b6211f7c7a5330b2",
+   "waktu_render": "2026-12-24T22:45:33+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B16-03.1",
+    "B16-03.2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS (regenerasi)",
+   "sumber_log": [
+    "log-usage-regen02.md"
+   ],
+   "catatan_asal_usul": "File yang dipakai = hasil regenerasi log-usage-regen02.md (QC review_kontinuitas LULUS, minaret persegi Ayyubid); status PERBAIKI lama dari log-usage-grup12.md adalah file still-*.webp yang sudah diganti, bukan file ini. Dibetulkan lane perbaikan-2 2026-12-25; bukan vonis Skipper."
+  },
+  "B16-10d.webp": {
+   "sha256": "76dc1c5b5cb408baf8b082a29c13c24a42ccedbfe41b6b81fbe68e4304149d06",
+   "waktu_render": "2026-12-24T22:43:46+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B16-10d.1"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B16-14.webp": {
+   "sha256": "92a66dfdb04b2de01d1cd09e77a6db6a6e27b739eee25959b5f19b5f2909e79a",
+   "waktu_render": "2026-12-24T22:43:42+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B16-14.1",
+    "B16-14.2"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B17-06.webp": {
+   "sha256": "39d62ec8842bed889ac155fa8cd8b8cb1f364557aa548aa2f2cd7939cf014426",
+   "waktu_render": "2026-12-24T22:43:44+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B17-06"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B17-14a.webp": {
+   "sha256": "102017dff86b44e1f3bf5936d0223c94b9c321f5e328dfe5a54cff2cc483b7bb",
+   "waktu_render": "2026-12-24T22:43:44+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B17-14a"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "TANPA VONIS TERBACA DI LOG",
+   "sumber_log": [],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B17-16-john-iv-natal-1261.webp": {
+   "sha256": "a07c1166123cd3d4959bd86e9d4ccc68ff34c58bf6093af679cc4cd33d2f506d",
+   "waktu_render": "2026-12-24T22:43:53+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B17-16"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup14.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B18-08-marinid-bertengkar.webp": {
+   "sha256": "d201822de482fa53e0482123ec3e95a0b9ae87b63e58deee87d2b281e1a1abab",
+   "waktu_render": "2026-12-24T22:43:52+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B18-08"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup14.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B18-12-sale-masjid-agung.webp": {
+   "sha256": "db65ec9b3cf0913225e62f53ab2c0717d87c7cfe50468e4501053d444a8fd0ad",
+   "waktu_render": "2026-12-24T22:43:52+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B18-12"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup14.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B19-09-alghu-bagi-barang.webp": {
+   "sha256": "3667978699652a06b3fa8229a11045de276f6a7817ba73a0bf956febf8a0710a",
+   "waktu_render": "2026-12-24T22:43:53+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B19-09"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup14.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B19-13.webp": {
+   "sha256": "859eb55300eba7a3f105991b03a7a034aca1e04f5aa449efe0d1169a24d1dca7",
+   "waktu_render": "2026-12-24T22:43:52+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B19-13"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup15.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B19-16.webp": {
+   "sha256": "c8e00ef68fd28de193121710d829bfe10fe26acaf55ca6f94bc3426aa6f83e13",
+   "waktu_render": "2026-12-24T22:43:51+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B19-16"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup15.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B21-10a.webp": {
+   "sha256": "06805b89b5ff81b577293630768f58eb2ae8fa30137833f6b776c5fff7a0d2c3",
+   "waktu_render": "2026-12-24T22:43:52+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B21-10a"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup15.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B21-10b.webp": {
+   "sha256": "7a11722807015953ca45882bd48d1ad3a37ff147ca05ee4f1a0b89eefcd25a38",
+   "waktu_render": "2026-12-24T22:45:32+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B21-10b"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup15.md",
+    "log-usage-regen02.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B22-03b.webp": {
+   "sha256": "4d323dadbe5649c1422f5235c00fc1f5dfeb1b6e0ad5ffdd2e03de508fd551d9",
+   "waktu_render": "2026-12-24T22:43:57+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B22-03b"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup16.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B22-04.webp": {
+   "sha256": "0e91dbe9b7df473e480955cf80517da3e0a5bde18661a0b4ef0ce79f788abd5b",
+   "waktu_render": "2026-12-24T22:43:57+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B22-04"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup16.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B23-09.webp": {
+   "sha256": "30e39507574dc3fb30cb08995339e319c8de949928007b24260b08ddf3e51426",
+   "waktu_render": "2026-12-24T22:45:28+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B23-09"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup16.md",
+    "log-usage-regen03.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B23-11.webp": {
+   "sha256": "3bc96d80ad7f4330a1ad3b5688bdf005027dc9702c15ed71378ae9ff0414a1e0",
+   "waktu_render": "2026-12-24T22:45:30+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B23-11"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup16.md",
+    "log-usage-regen03.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B23-12-rumah-pernikahan-terbakar.webp": {
+   "sha256": "cdb57bf9b231a8176b49254c85d212e9572812dbfad5cb144b584101aaabb698",
+   "waktu_render": "2026-12-24T22:43:50+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B23-12"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup17.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B23-13-gissur-tong-whey.webp": {
+   "sha256": "c69e7ded58fbfe2afd685c3d4f434a2f3df469a7ba654f40b505e9d1fbe89127",
+   "waktu_render": "2026-12-24T22:43:51+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B23-13"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup17.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B24-02.webp": {
+   "sha256": "081d6cee854faef1105c8e043e2a7024c559ecfd5c4a288bb249bb3c50492cc3",
+   "waktu_render": "2026-12-24T22:45:29+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B24-02"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup17.md",
+    "log-usage-regen03.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "B24-03-dua-saudara-menangis.webp": {
+   "sha256": "76baaac4bf277df9479f92b38aaf51e6eead7e459cdd9e7b8684497fa344032a",
+   "waktu_render": "2026-12-24T22:43:50+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B24-03"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup17.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B24-14b.webp": {
+   "sha256": "1d161da17090624055f20c5236cb5dea8d985a8fd9b13aae95625dddd28844c3",
+   "waktu_render": "2026-12-24T22:43:45+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B24-14b"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup18.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  },
+  "still-B25-07.webp": {
+   "sha256": "45018c3f5f9c93f6ae58fe03db6913bf300d26e3c8cbeb44e060a5c7072015d3",
+   "waktu_render": "2026-12-24T22:44:50+07:00",
+   "level": "still",
+   "config_hash": null,
+   "versi_aturan": "2b48e02cd734c994",
+   "terverifikasi": null,
+   "waktu_vonis": null,
+   "kode": [
+    "B25-07"
+   ],
+   "model": "media.image_gen",
+   "status_qc_log": "LULUS",
+   "sumber_log": [
+    "log-usage-grup18.md"
+   ],
+   "catatan_asal_usul": "Dicatat Lane1 2026-12-25 dari manifest-hasil.json + log usage 2026-12-24; asal-usul saja, bukan klaim QC lulus/vonis Skipper."
+  }
+ }
+}

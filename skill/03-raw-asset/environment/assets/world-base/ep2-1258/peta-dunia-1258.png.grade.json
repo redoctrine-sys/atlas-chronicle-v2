@@ -1,0 +1,21 @@
+{
+ "grade_model": "grading-base-dosis1-land-region-tactical-land-micro-20261223",
+ "level": "world",
+ "resep_hash": "37dc5b4030bbe59c",
+ "param": {
+  "gain": [
+   1.14,
+   1.08,
+   1.1
+  ],
+  "sat": 1.0,
+  "kontras": 1.0,
+  "knee": 0.94
+ },
+ "target_perkamen": [
+  234,
+  210,
+  166
+ ],
+ "inset_sumber": null
+}

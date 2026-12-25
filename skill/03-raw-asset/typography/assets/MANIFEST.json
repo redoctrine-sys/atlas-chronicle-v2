@@ -1,0 +1,82 @@
+[
+  {
+    "name": "divider-acanthus-sepia.png",
+    "size": 242390,
+    "sha256": "63cfd08133063b3555add604b141f7efc8b672248b13c6eaaae37ffbcf3a6623",
+    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+    "status": "T-18 locked in v1 as part of top act title; UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/assets/divider-acanthus-sepia.png"
+  },
+  {
+    "name": "fonts/mapstyle/Alegreya-Italic-VF.ttf",
+    "size": 425852,
+    "sha256": "fa915eec76227935dc5fb678953c94b71287c360928013cfdb441dfe52f5a391",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-02 locked use in v1 map labels; UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-Italic-VF.ttf"
+  },
+  {
+    "name": "fonts/mapstyle/Alegreya-VF.ttf",
+    "size": 425288,
+    "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-01 locked furniture family ep2+ in v1; UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-VF.ttf"
+  },
+  {
+    "name": "fonts/mapstyle/AlegreyaSC-Bold.ttf",
+    "size": 378796,
+    "sha256": "3ef96cbf3be7b84d9dff9b1aa1e2ac40eec0cf323ccd0638395cdef9c5a91528",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-03 locked in v1; UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/AlegreyaSC-Bold.ttf"
+  },
+  {
+    "name": "fonts/mapstyle/LICENSE-Alegreya.txt",
+    "size": 136,
+    "sha256": "ea7c34d3e143211cd201e7df298bdf8d437d61c3faf19b4c413bdff4f3b248e2",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "OFL notice beside T-01..T-03 in v1 (short notice, not full OFL text); UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/LICENSE-Alegreya.txt"
+  },
+  {
+    "name": "fonts/peta/Alegreya.ttf",
+    "size": 425288,
+    "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-04 episode-1/peta set in v1, also ep2+ subtitle plaque font file; byte-identical to Alegreya-VF.ttf in v1; UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/Alegreya.ttf"
+  },
+  {
+    "name": "fonts/peta/AlegreyaSans-Bold.ttf",
+    "size": 266856,
+    "sha256": "a3055a1893759bdbd7504bb22abc583769e7974c49353176eac0b03792c9fb8e",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-07 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Bold.ttf"
+  },
+  {
+    "name": "fonts/peta/AlegreyaSans-Medium.ttf",
+    "size": 264612,
+    "sha256": "4b89fe7804fd1485ec2757795a53ffdb66e1206dd56f844c2d72b3c944815b43",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-06 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Medium.ttf"
+  },
+  {
+    "name": "fonts/peta/AlegreyaSans-Regular.ttf",
+    "size": 263804,
+    "sha256": "8fab634196007afca839f1e5a6fb300976daff55d8528b590ef032f01b14ea10",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-05 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Regular.ttf"
+  },
+  {
+    "name": "fonts/peta/LICENSE-Alegreya.txt",
+    "size": 334,
+    "sha256": "535ec58fecab69d5c6919afc7337c0f4d06fae868034b615f3207cb6a803fbc1",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "OFL notice beside T-04..T-07 in v1 (short notice with licence URL, not full OFL text); UNSELECTED — awaiting Skipper selection",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/LICENSE-Alegreya.txt"
+  }
+]

@@ -27,11 +27,24 @@
   #56586f 23.6%, steel blue #677e9c 15.7%, mean luminance
   140.58/255, bright share 5.5%, dark share 2.0%.
 
+- Transition measure (frame-diff 5 fps): mean diff 7.41, median
+  4.32; gradual runs 29 median 1.4 s; black samples 81 in the
+  character-lineup section; one scdet hard cut at 143.76 s.
+- Shot sequence from contact sheet (2 tiles only): battle
+  painting pan, then labelled character lineup on black; battle
+  map proper starts after the sample window.
+- VO beat: captions not retrieved for this sample; relation
+  unmeasured here, do not rest a verdict on it.
+
 ## Findings (trial proposals, not rules)
 
 - [TEST pending Skipper] Map-based grammar is continuous camera over one map: 143.76 s before the first hard cut. Atlas zoom play on one world base follows this, with VO-unit cuts added. Evidence: 0:00-2:23 first shot
 - [TEST pending Skipper] Muted grey/slate terrain palette, bright share 5.5%; Atlas parchment field plus wash is brighter and warmer by design. Evidence: region 640x360 px frame at 1:30
 - [TEST pending Skipper] Loudness -18.25 LUFS under Atlas locked -16; narration presence is ours to keep. Evidence: 0:00-3:00 loudnorm measure
+
+- [TEST pending Skipper] Sambungan pan lukisan ke lineup tokoh berlatar hitam, satu hard cut 143.76 s dalam 180 s. Evidence: 2:23
+- [TEST pending Skipper] Pola urutan pembuka: lukisan pertempuran, lineup tokoh berlabel, baru peta; Atlas prolog membalik urutan ini, peta dulu. Evidence: 0:00-2:23
+- [TEST pending Skipper] Hubungan shot-VO sampel ini belum terukur, caption gagal diambil. Evidence: 0:00-3:00 sample window
 
 ## Do not copy
 

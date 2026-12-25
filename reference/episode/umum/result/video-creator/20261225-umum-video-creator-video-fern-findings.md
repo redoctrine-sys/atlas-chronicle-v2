@@ -30,12 +30,26 @@
 - Transcript (measure_text.py): 3770 words, 309 sentences, mean
   14.26 words/sentence, median 13, question share 5.83%.
 
+- Transition measure (frame-diff 5 fps, grey 160x90): mean diff
+  15.21, median 4.69; 192 samples above hard-change 22; 30 gradual
+  runs median 1.1 s (camera moves/dissolves inside 3D scene);
+  black frames 46 samples incl. opening 0.0-1.6 s fade-in.
+- Shot sequence from contact sheet: 3D reconstruction, document
+  highlight, location exterior, archive/news, diagram, crowd —
+  type rotates almost every shot.
+- VO beat: 82 caption onsets in 180 s, median distance to a cut
+  0.5 s, 41/82 within 0.5 s of a cut.
+
 ## Findings (trial proposals, not rules)
 
 - [TEST pending Skipper] Cold open runs on short stepped shots before the first long hold: 16 shots in the first 56.56 s, then one 16.32 s shot. Evidence: 0:03-0:56 cuts, long shot 0:56-1:12
 - [TEST pending Skipper] Editorial pace is roughly one cut per 1.6-2.5 s median, far faster than Atlas prologue median 9.37 s; borrow the cold-open promise, not the cut rate. Evidence: 1:45-1:54 stepped sequence
 - [TEST pending Skipper] Palette is desaturated grey with zero bright pixels in the sampled frame; Atlas classic taste keeps parchment brightness instead. Evidence: region 854x364 px frame at 0:10
 - [TEST pending Skipper] Narration sentences run long (median 13 words) against Atlas 1-2 sentence VO lines; clinical case-file tone is structure, not sentence length, to borrow. Evidence: line 1 of transcript measure, 309 sentences
+
+- [TEST pending Skipper] Sambungan dominan hard cut/stepped 3D move, bukan dissolve panjang: gradual runs median 1.1 s di tengah 192 sampel hard-change. Evidence: 0:03-0:07
+- [TEST pending Skipper] Pola urutan shot rotasi tipe tiap shot (3D, dokumen, eksterior, arsip, diagram); Atlas rotasi peta/still/data-sheet mengikuti prinsip sama lebih lambat. Evidence: 0:00-3:00 contact sheet 12 tile
+- [TEST pending Skipper] Shot mengikuti beat VO rapat: 41/82 onset VO dalam 0.5 s dari cut. Evidence: 0:01-0:18 onset 1.52, 4.15, 6.55 s
 
 ## Do not copy
 

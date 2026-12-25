@@ -26,12 +26,24 @@
   #70785c 17.7%, brick #7b4b42 17.2%, red #be4e45 13.6%, mean
   luminance 110.39/255, bright share 1.2%, dark share 5.1%.
 
+- Transition measure (frame-diff 5 fps): mean diff 4.69, median
+  1.76; hard-change only opening 0.2-0.8 s fade-in; 17 gradual
+  runs median 3.8 s (camera travel/zoom over one map).
+- Shot sequence: one coloured territory map, portrait cards and
+  labels appear over it; no cutaway type in sample.
+- VO beat: 72 caption onsets in 180 s over zero cuts; camera
+  travel, not editing, marks the beat.
+
 ## Findings (trial proposals, not rules)
 
 - [TEST pending Skipper] Opening 180 s is one continuous map move with zero hard cuts; camera travel over one map replaces editing. Evidence: 0:00-3:00 single shot, max scdet score 1.54
 - [TEST pending Skipper] Portrait cards with labels sit over the coloured territory map inside the same shot; Atlas pop-up stills over world map follow this, in classic plaque form. Evidence: region 640x360 px frame at 1:30
 - [TEST pending Skipper] Territory palette is muted slate/olive/brick with bright share only 1.2%; Atlas parchment bright field is the differentiator. Evidence: region 640x360 px frame at 1:30
 - [TEST pending Skipper] Loudness -15.90 LUFS close to Atlas locked -16; map narration level transfers directly. Evidence: 0:00-3:00 loudnorm measure
+
+- [TEST pending Skipper] Sambungan gerak kamera 2.4-5.6 s per travel, median gradual run 3.8 s, tanpa hard cut sesudah fade-in. Evidence: 0:42-0:50
+- [TEST pending Skipper] Pola shot satu peta + kartu potret di atasnya; pop-up Atlas mengikuti pola ini. Evidence: region 640x360 px frame at 1:30
+- [TEST pending Skipper] 72 onset VO tanpa satu pun cut: beat ditandai gerak kamera/label, bukan sambungan. Evidence: 0:00-3:00
 
 ## Do not copy
 

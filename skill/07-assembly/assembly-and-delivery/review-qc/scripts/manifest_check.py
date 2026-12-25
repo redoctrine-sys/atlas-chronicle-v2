@@ -1,0 +1,1110 @@
+#!/usr/bin/env python3
+"""Pre-assembly validator: refuse to start on a bad assembly manifest.
+
+Step 2 of the procedure (SKILL.md; step 1 builds the manifest).
+Checks, per creator/assembly-rules.md (Inputs and refusal, Rel five
+inputs, FINAL/ANIMATIC gate):
+
+- schema, FINAL format 1920x1080@30, locked format file with complete
+  subtitle style, font dir present with font files, output kind;
+- locked script (--script) parsed by the ONE official parser
+  (02-voice-over vo_manifest parse_naskah): script_sha256, per-line
+  text, line order by listing and by onset, directed pauses
+  (gap to next onset >= script jeda and >= pause_after_s; a mapped
+  pause of 0 s against a directed jeda FAILs), tagged words
+  (kata_aksen) carrying kata_ts, and the block list equalling the
+  script headings (## PROLOG / ### Blok n segments, heading text and
+  line membership) so blocks cannot be merged to skip a Rel;
+- kata_ts per the 02 contract: entries {kata,i,mulai_s,selesai_s,
+  ts_sumber}; ts_sumber is per word, never a line field. FINAL
+  rejects estimated, empty/unknown ts_sumber, and missing kata_ts on
+  a tagged line;
+- VO binding (--vo-manifest or manifest vo_manifest, required for
+  FINAL): per line berkas basename, sha256 of the WAV, teks_kanon,
+  durasi_dtk and jeda_sesudah_rancang against the 02 manifest unit;
+- Rel five inputs per block transition (first block exempt),
+  peta_jenis recorded (data-sheet/still opening = WARN [TEST
+  pending Skipper], never a silent decision), timed fase inside the
+  block's time span, silence fase 3.0 s / quote fase 7.0 s, silence
+  fase never overlapping VO, quote fase text equalling a script
+  [QUOTE ...] entry (a fake quote fase FAILs), burn_in:false only
+  on a line whose interval overlaps that quote fase;
+- images present (JN rail line exempt), fallback_tier present and 0,
+  potong_kata or written reason on multi-image lines, no duplicate
+  image content (sha256) across line contexts, Rel still unique
+  per block;
+- audio: unknown audio keys FAIL; room_tone always required; a bed
+  (audio.bed, or audio.beds[] per act) required unless a written
+  Gate 0 decision (audio.gate0_decision) says no bed; every used
+  non-VO audio file (beds, room_tone, SFX cue files) and every SFX
+  cue asset_id (sfx_cues.json id -> cues.json asset_id -> credits
+  entry id, the 05 output contract) must have a credits entry;
+- credits gate judged by 05's own ledger_check.py in both shapes:
+  the real ledger (credits-manifest/1 aset[]) directly, and the 05
+  asset catalog (assets[] kind BGM/SFX) by converting the USED
+  entries to ledger shape and running the same judge — no second,
+  looser licence judge lives here. Catalog status must be exactly
+  "verified-provenance" to become ledger "jelas" (e.g.
+  "verified-provenance; ear verdict pending" and "verified-nothing"
+  FAIL FINAL); attribution_required is never trusted, the licence
+  itself decides via ledger_check; attribution placement is checked
+  in code with --description + --credit-card (or audio.description /
+  audio.credit_card), required for FINAL.
+
+[LOCKED] rules FAIL; [TEST pending] items WARN and never hold the
+gate. NOT MEASURED is never PASS.
+Relative paths resolve against the manifest's directory.
+audio.assets_dir names the folder ledger file= paths resolve under
+(default: the credits manifest's directory).
+Exit 0 pass, 1 validation failure (refuse, return to owner stage),
+2 cannot run, 3 incomplete (NOT MEASURED items; gate not passed).
+"""
+import argparse, hashlib, importlib.util, json, math, pathlib, re
+import subprocess, sys, tempfile, wave
+HERE = pathlib.Path(__file__).resolve()
+SKILL_ROOT = HERE.parents[4]  # skill/
+sys.path.insert(0, str(HERE.parents[2] / "creator" / "scripts"))
+from cue_rules import norm_text
+
+STYLE_KEYS = ("font", "font_size", "text_color", "plaque_color",
+              "outline_px", "margin_lr_px", "margin_v_px", "alignment")
+REL_FILES = ("background", "rel", "still", "map")
+FASE_JENIS = {"gerak", "jn", "silence", "quote", "zoom", "dip"}
+FASE_DUR = {"silence": 3.0, "quote": 7.0}
+TS_SUMBER = {"asr", "listened", "estimated"}
+AUDIO_KEYS = {"vo_ref_lufs", "bed", "beds", "sfx_cues", "cues",
+              "room_tone", "assets_dir", "credits_manifest",
+              "gate0_decision", "description", "credit_card"}
+TOL = 0.05
+
+
+def load_parse_naskah():
+    """The one official script parser, owned by 02-voice-over."""
+    path = (SKILL_ROOT / "02-voice-over" / "vo-production" / "creator"
+            / "scripts" / "vo_manifest.py")
+    spec = importlib.util.spec_from_file_location("vo_manifest_02", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.parse_naskah
+
+
+def parse_locked_rows(script_path, napas_dtk=2.5):
+    """Full 02 parser rows, in script order. Raises SystemExit."""
+    return load_parse_naskah()(str(script_path), napas_dtk)
+
+
+def parse_locked_script(script_path, napas_dtk=2.5):
+    """-> {id_baris: teks_kanon} (kept for assembly_qc)."""
+    return {r["id_baris"]: r["teks_kanon"]
+            for r in parse_locked_rows(script_path, napas_dtk)}
+
+
+def script_segments(script_path, rows):
+    """Block segments from script headings: ## PROLOG / ## EPILOG /
+    ### Blok n start a segment; body stops at ## Lampiran. VO text,
+    order and jeda still come from parse_naskah — this only reads
+    headings and line codes to assign each parsed row to a segment,
+    and cross-checks the code sequence against the parser rows.
+    Returns (segments, error); segments None when the script carries
+    no Blok headings (block/Rel mapping then NOT MEASURED)."""
+    seg_head = re.compile(r"^##\s+(PROLOG|EPILOG)\b\s*(.*)$", re.I)
+    blok_head = re.compile(r"^###\s+(Blok\s+\d+\b.*)$")
+    code = re.compile(r"^[-*]\s+\*\*([A-Z]{1,4}\d+[a-z]*"
+                      r"(?:[-·]\d+[a-z]*)?)\*\*")
+    segments, seen_codes, current = [], [], None
+    for raw in pathlib.Path(script_path).read_text(
+            encoding="utf-8").splitlines():
+        s = raw.strip()
+        if re.match(r"^##\s+Lampiran", s):
+            break
+        m = blok_head.match(s)
+        if m:
+            current = {"heading": re.sub(r"\s+", " ", m.group(1)).strip(),
+                       "line_ids": []}
+            segments.append(current)
+            continue
+        m = seg_head.match(s)
+        if m:
+            current = {"heading": m.group(1).upper(), "line_ids": []}
+            segments.append(current)
+            continue
+        m = code.match(s)
+        if m:
+            seen_codes.append(m.group(1))
+            if current is None:
+                current = {"heading": None, "line_ids": []}
+                segments.append(current)
+            current["line_ids"].append(m.group(1))
+    if not any(s["heading"] and s["heading"].lower().startswith("blok")
+               for s in segments):
+        return None, None
+    want = [r["id_baris"] for r in rows]
+    if seen_codes != want:
+        return None, (f"script heading scan codes {seen_codes} != "
+                      f"02 parser rows {want}; block mapping cannot "
+                      "be trusted")
+    return [s for s in segments if s["line_ids"]], None
+
+
+def script_quotes(rows):
+    """Verbatim quote texts from [QUOTE ...] markers in the script."""
+    out = []
+    for r in rows:
+        for m in re.finditer(r"\[QUOTE[^\]]*?[\"“]([^\"”]+)[\"”]\]",
+                             r.get("penanda_jeda") or ""):
+            out.append(m.group(1).strip())
+    return out
+
+
+def finite(x):
+    return isinstance(x, (int, float)) and math.isfinite(x)
+
+
+def sha256_file(p):
+    return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+
+
+def audio_used(man, base):
+    """Used non-VO audio from the manifest audio object.
+
+    Returns dict(used_files=[(label, relpath)], used_ids=[asset_id],
+    problems=[msg] always-FAIL, final_problems=[msg] FAIL only for
+    FINAL, warns=[msg]). Shared with assembly_qc so the package gate
+    and the technical QC judge the same used set."""
+    audio = man.get("audio", {}) or {}
+    used_files, used_ids = [], []
+    problems, final_problems, warns = [], [], []
+
+    def resolve(rel):
+        p = pathlib.Path(rel)
+        return p if p.is_absolute() else base / p
+
+    for k in sorted(set(audio) - AUDIO_KEYS):
+        problems.append(f"audio.{k} is not a known audio key "
+                        f"{sorted(AUDIO_KEYS)}; unknown keys are "
+                        "never silently ignored")
+    gate0 = audio.get("gate0_decision")
+    gate0_ok = isinstance(gate0, str) and len(gate0.strip()) >= 10
+    if gate0 is not None and not gate0_ok:
+        problems.append("audio.gate0_decision must be a written "
+                        "decision (text), not an empty marker")
+    act_ids = [a.get("id") for a in man.get("acts", [])]
+    bed, beds = audio.get("bed"), audio.get("beds")
+    if bed and beds:
+        problems.append("audio.bed and audio.beds[] both present; "
+                        "one bed schema only")
+    if beds is not None:
+        if not isinstance(beds, list) or not beds:
+            problems.append("audio.beds must be a non-empty list of "
+                            "{act, file} (music is placed per act)")
+        else:
+            covered = []
+            for i, b in enumerate(beds):
+                if not isinstance(b, dict) or not b.get("file"):
+                    problems.append(f"audio.beds[{i}] lacks file: {b!r}")
+                    continue
+                covered.append(b.get("act"))
+                used_files.append((f"beds[{i}]", b["file"]))
+            missing = [a for a in act_ids if a not in covered]
+            if missing:
+                problems.append(f"audio.beds[] has no bed for act(s) "
+                                f"{missing} (music placed per act)")
+            extra = [c for c in covered if c not in act_ids]
+            if extra:
+                problems.append(f"audio.beds[] names unknown act(s) "
+                                f"{extra}")
+    elif bed:
+        used_files.append(("bed", bed))
+    elif not gate0_ok:
+        problems.append("no audio bed (audio.bed / audio.beds[]) and "
+                        "no written Gate 0 decision; bed is required "
+                        "or its absence is decided in writing")
+    if audio.get("room_tone"):
+        used_files.append(("room_tone", audio["room_tone"]))
+    else:
+        problems.append("audio.room_tone missing (room tone runs "
+                        "across the whole cut; digital silence is "
+                        "forbidden)")
+    for label, rel in used_files:
+        if not resolve(rel).exists():
+            problems.append(f"audio {label} not found: {rel}")
+
+    # SFX: sfx_cues.json placements -> cues.json asset_id -> credits id
+    cues_by_id = {}
+    if audio.get("cues"):
+        if not resolve(audio["cues"]).exists():
+            problems.append(f"audio.cues not found: {audio['cues']}")
+        else:
+            try:
+                cues = json.loads(resolve(audio["cues"]).read_text())
+                for c in cues if isinstance(cues, list) else []:
+                    if isinstance(c, dict) and c.get("id"):
+                        cues_by_id[c["id"]] = c
+                if not cues_by_id:
+                    problems.append("audio.cues holds no cue objects "
+                                    "with id (05 cues.json shape)")
+            except Exception as e:
+                problems.append(f"audio.cues unreadable: {e}")
+    if audio.get("sfx_cues"):
+        if not resolve(audio["sfx_cues"]).exists():
+            problems.append(f"audio.sfx_cues not found: "
+                            f"{audio['sfx_cues']}")
+        else:
+            try:
+                data = json.loads(resolve(audio["sfx_cues"]).read_text())
+                placements = data.get("cues") if isinstance(data, dict) \
+                    else data
+                if not isinstance(placements, list):
+                    raise ValueError("no cues list")
+            except Exception as e:
+                problems.append(f"audio.sfx_cues unreadable: {e}")
+                placements = []
+            seen_cue = set()
+            for c in placements:
+                if not isinstance(c, dict) or not c.get("id"):
+                    final_problems.append(
+                        f"sfx_cues entry without id: {c!r} (cue ids "
+                        "are kept unchanged from cues.json)")
+                    continue
+                cid = c["id"]
+                if cid in seen_cue:
+                    problems.append(f"sfx_cues cue {cid} duplicated")
+                seen_cue.add(cid)
+                cue = cues_by_id.get(cid)
+                if audio.get("cues") and cue is None:
+                    final_problems.append(
+                        f"sfx cue {cid} is not in cues.json; its "
+                        "asset link cannot be verified")
+                asset_id = c.get("asset_id") or \
+                    (cue or {}).get("asset_id")
+                if c.get("asset_id") and (cue or {}).get("asset_id") \
+                        and c["asset_id"] != cue["asset_id"]:
+                    problems.append(
+                        f"sfx cue {cid}: asset_id {c['asset_id']!r} != "
+                        f"cues.json asset_id {cue['asset_id']!r}")
+                cue_file = c.get("file") or c.get("path")
+                if cue_file:
+                    used_files.append((f"sfx cue {cid}", cue_file))
+                    if not resolve(cue_file).exists():
+                        problems.append(f"sfx cue {cid} file not "
+                                        f"found: {cue_file}")
+                if asset_id:
+                    used_ids.append(asset_id)
+                elif not cue_file:
+                    final_problems.append(
+                        f"sfx cue {cid} has no asset_id link "
+                        "(sfx_cues -> cues.json asset_id -> credits "
+                        "entry) and no file; every SFX asset needs "
+                        "a verified ledger entry [LOCKED 2026-12-12]")
+                if cue is not None and cue.get("empty_reason") \
+                        and not asset_id:
+                    final_problems.append(
+                        f"sfx cue {cid} asset not chosen yet "
+                        f"({cue['empty_reason']!r}); a placeholder "
+                        "never ships FINAL")
+    elif not gate0_ok:
+        warns.append("no sfx_cues and no Gate 0 decision recorded; "
+                     "sfx_cues scope is [TEST pending Skipper] and "
+                     "does not hold this gate, but the absence is "
+                     "recorded, never silent")
+    return {"used_files": used_files, "used_ids": used_ids,
+            "problems": problems, "final_problems": final_problems,
+            "warns": warns}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--script", help="locked script file")
+    ap.add_argument("--vo-manifest",
+                    help="02 vo-manifest.json (required for FINAL)")
+    ap.add_argument("--description",
+                    help="description text file (attribution placement)")
+    ap.add_argument("--credit-card",
+                    help="closing credit card text file (placement)")
+    ap.add_argument("--final", action="store_true",
+                    help="enforce FINAL credits completeness")
+    a = ap.parse_args()
+    mpath = pathlib.Path(a.manifest)
+    try:
+        man = json.loads(mpath.read_text())
+    except Exception as e:
+        print(f"cannot run: manifest unreadable: {e}")
+        return 2
+    base = mpath.resolve().parent
+    fails, not_measured = [], []
+
+    def fail(msg):
+        fails.append(msg)
+        print("FAIL", msg)
+
+    def nm(msg):
+        if msg not in not_measured:
+            not_measured.append(msg)
+            print("NOT MEASURED", msg)
+
+    def resolve(rel):
+        p = pathlib.Path(rel)
+        return p if p.is_absolute() else base / p
+
+    def exists(rel):
+        return resolve(rel).exists()
+
+    if man.get("schema") != "assembly-manifest/1":
+        fail(f"schema {man.get('schema')!r} != assembly-manifest/1")
+    out = man.get("output", {})
+    kind = out.get("kind")
+    if kind not in ("FINAL", "ANIMATIC"):
+        fail(f"output.kind {kind!r} must be FINAL or ANIMATIC")
+    for k in ("width", "height", "fps"):
+        if not finite(out.get(k)) or not out.get(k):
+            fail(f"output.{k} missing or non-finite")
+    want_final = a.final or kind == "FINAL"
+    if want_final and (out.get("width"), out.get("height")) != (1920, 1080):
+        fail(f"FINAL output {out.get('width')}x{out.get('height')} != "
+             "1920x1080 (ep2+ final native 1080p; 960x540/1280x720 "
+             "are test/ep1, never FINAL)")
+    if want_final and out.get("fps") not in (30, 30.0):
+        fail(f"FINAL fps {out.get('fps')!r} != 30")
+    if not man.get("format_file"):
+        fail("format_file missing (locked format owns plaque geometry)")
+    elif not exists(man["format_file"]):
+        fail(f"format_file not found: {man['format_file']}")
+    else:
+        try:
+            fmt = json.loads(resolve(man["format_file"]).read_text())
+            style = fmt.get("subtitles", {})
+            missing = [k for k in STYLE_KEYS if k not in style]
+            if missing:
+                fail(f"format subtitles style missing {missing}")
+        except Exception as e:
+            fail(f"format_file unreadable: {e}")
+    if not man.get("font_dir"):
+        fail("font_dir missing (missing font = stop, no system fallback)")
+    elif not exists(man["font_dir"]):
+        fail(f"font_dir not found: {man['font_dir']}")
+    elif not any(p.suffix.lower() in (".ttf", ".otf")
+                 for p in resolve(man["font_dir"]).rglob("*")
+                 if p.is_file()):
+        fail(f"font_dir {man['font_dir']} holds no .ttf/.otf font file")
+    if (man.get("subtitles") or {}).get("burn_in") is not True:
+        fail("subtitles.burn_in must be true (burn-in mandatory)")
+
+    # locked script via the official 02 parser: rows, order, jeda,
+    # kata_aksen, quotes, block segments
+    rows, segments, quotes = [], None, []
+    if a.script:
+        sp = pathlib.Path(a.script)
+        if not sp.exists():
+            print(f"cannot run: {a.script} missing")
+            return 2
+        sha = sha256_file(sp)
+        if not man.get("script_sha256"):
+            fail("manifest has no script_sha256")
+        elif man["script_sha256"] != sha:
+            fail("script_sha256 mismatch vs locked script")
+        try:
+            rows = parse_locked_rows(sp)
+        except SystemExit as e:
+            fail(f"locked script unparseable by 02 parse_naskah: {e}")
+        if rows:
+            quotes = script_quotes(rows)
+            segments, seg_err = script_segments(sp, rows)
+            if seg_err:
+                fail(seg_err)
+            elif segments is None:
+                nm("block/Rel mapping (script carries no ### Blok "
+                   "headings; merged blocks cannot be detected)")
+        elif not fails:
+            fail("no VO lines parsed from locked script")
+    else:
+        nm("script sha/text/order/jeda/block mapping "
+           "(--script not given)")
+    row_by_id = {r["id_baris"]: r for r in rows}
+
+    # VO manifest binding (02 contract), required for FINAL
+    vo_units = {}
+    vo_rel = a.vo_manifest or man.get("vo_manifest")
+    if vo_rel:
+        vp = pathlib.Path(vo_rel)
+        if not vp.is_absolute() and not vp.exists():
+            vp = resolve(vo_rel)
+        if not vp.exists():
+            fail(f"vo manifest not found: {vo_rel}")
+        else:
+            try:
+                vo = json.loads(vp.read_text())
+                if vo.get("hanya_id") and want_final:
+                    fail("vo manifest is partial (--hanya-id pace "
+                         "test); never a FINAL timing ruler")
+                for u in vo.get("unit", []):
+                    if isinstance(u, dict) and u.get("id_baris"):
+                        vo_units[u["id_baris"]] = u
+                if not vo_units:
+                    fail("vo manifest holds no unit[] entries "
+                         "(02 manifest-contract shape)")
+            except Exception as e:
+                fail(f"vo manifest unreadable: {e}")
+    elif want_final:
+        nm("VO manifest binding (--vo-manifest not given; per-line "
+           "berkas/sha256/teks_kanon/durasi_dtk unverified)")
+
+    # flatten blocks with act context and span ends
+    flat = []
+    for act in man.get("acts", []):
+        if not act.get("blocks"):
+            fail(f"act {act.get('id','?')} has no blocks")
+        for block in act.get("blocks", []):
+            flat.append((act.get("id"), block))
+    if not flat:
+        fail("manifest has no blocks")
+    block_ids = [b.get("id") for _, b in flat]
+    if len(set(block_ids)) != len(block_ids):
+        fail(f"duplicate block ids: {block_ids}")
+
+    def line_interval(line):
+        onset, dur = line.get("onset_s"), line.get("duration_s")
+        if finite(onset) and finite(dur):
+            return float(onset), float(onset) + float(dur)
+        return None
+
+    seen_ids, seen_image_hash, seen_still_hash = set(), {}, {}
+    all_lines, all_fase = [], []  # dicts with block id + interval
+    prev_block_end = None
+    for bi, (act_id, block) in enumerate(flat):
+        bid = block.get("id", "?")
+        lines = block.get("lines", [])
+        if not lines:
+            fail(f"{bid}: block has no lines")
+        onset_b = block.get("onset_s")
+        if not finite(onset_b):
+            fail(f"{bid}: onset_s missing or non-finite")
+            onset_b = 0.0
+        intervals = [line_interval(l) for l in lines]
+        line_ends = [iv[1] for iv in intervals if iv]
+        next_onset = flat[bi + 1][1].get("onset_s") \
+            if bi + 1 < len(flat) else None
+        span_end = float(next_onset) if finite(next_onset) else \
+            (max(line_ends) if line_ends else float(onset_b))
+        if prev_block_end is not None and float(onset_b) < \
+                prev_block_end - TOL:
+            fail(f"{bid}: block onset {onset_b} overlaps previous "
+                 f"block's last line end {prev_block_end}")
+        if line_ends:
+            prev_block_end = max(line_ends)
+        rel = block.get("rel_in")
+        if rel is None and bi > 0:
+            fail(f"{bid}: rel_in missing (Rel at every block "
+                 "transition; merging blocks to skip it FAILs the "
+                 "script-heading check)")
+        quote_fase = []
+        if rel is not None:
+            for k in REL_FILES:
+                if not rel.get(k):
+                    fail(f"{bid}: Rel input {k} missing "
+                         "(five inputs: Background, Rel, Script, "
+                         "Still, Map)")
+                elif not exists(rel[k]):
+                    fail(f"{bid}: Rel {k} file not found: {rel[k]}")
+            if rel.get("still") and exists(rel["still"]):
+                h = sha256_file(resolve(rel["still"]))
+                if h in seen_still_hash:
+                    fail(f"{bid}: Rel still content duplicates "
+                         f"{seen_still_hash[h]} (each still is "
+                         "unique to its block)")
+                seen_still_hash[h] = bid
+            if not rel.get("script") and not rel.get("description"):
+                fail(f"{bid}: Rel Script input missing "
+                     "(script/description from locked script)")
+            pj = rel.get("peta_jenis")
+            if not pj:
+                fail(f"{bid}: rel_in.peta_jenis missing")
+            elif str(pj).lower() in ("data-sheet", "data sheet",
+                                     "datasheet", "still"):
+                print(f"WARN {bid}: block opens on {pj} instead of a "
+                      "map [TEST pending Skipper — recorded, does "
+                      "not hold the gate, never silently decided]")
+            fase = rel.get("fase")
+            if not isinstance(fase, list) or not fase:
+                fail(f"{bid}: rel_in.fase must be a non-empty timed list")
+            else:
+                last = None
+                for f in fase:
+                    if not isinstance(f, dict) or not all(
+                            k in f for k in
+                            ("nama", "mulai_s", "selesai_s", "jenis")):
+                        fail(f"{bid}: fase entry lacks "
+                             f"nama/mulai_s/selesai_s/jenis: {f!r}")
+                        continue
+                    if not finite(f["mulai_s"]) or \
+                            not finite(f["selesai_s"]):
+                        fail(f"{bid}: fase {f['nama']} non-finite time")
+                        continue
+                    fs, fe = float(f["mulai_s"]), float(f["selesai_s"])
+                    dur_f = fe - fs
+                    if dur_f <= 0:
+                        fail(f"{bid}: fase {f['nama']} selesai <= mulai")
+                    if last is not None and fs < last - TOL:
+                        fail(f"{bid}: fase {f['nama']} out of order / "
+                             "overlaps previous fase")
+                    last = fe
+                    if fs < float(onset_b) - TOL or fe > span_end + TOL:
+                        fail(f"{bid}: fase {f['nama']} {fs}-{fe}s lies "
+                             f"outside the block span "
+                             f"{onset_b}-{span_end}s (a fase at an "
+                             "invented time exempts nothing)")
+                    if f["jenis"] not in FASE_JENIS:
+                        fail(f"{bid}: fase {f['nama']} jenis "
+                             f"{f['jenis']!r} not in {sorted(FASE_JENIS)}")
+                    elif f["jenis"] in FASE_DUR and \
+                            abs(dur_f - FASE_DUR[f["jenis"]]) > TOL:
+                        fail(f"{bid}: {f['jenis']} fase {f['nama']} "
+                             f"{dur_f:.2f}s != {FASE_DUR[f['jenis']]}s "
+                             "(silence 3 s act boundary/heaviest, "
+                             "quote held 7.0 s)")
+                    if f["jenis"] == "quote":
+                        quote_fase.append((fs, fe))
+                        if not f.get("quote"):
+                            fail(f"{bid}: quote fase without quote text")
+                        elif rows and norm_text(f["quote"]) not in \
+                                [norm_text(q) for q in quotes]:
+                            fail(f"{bid}: quote fase text "
+                                 f"{f['quote']!r} != any script "
+                                 "[QUOTE ...] entry (verified quote "
+                                 "only; a fake quote fase hides no "
+                                 "subtitle)")
+                    all_fase.append({"block": bid, "jenis": f["jenis"],
+                                     "start": fs, "end": fe,
+                                     "quote": f.get("quote")})
+            jn_id = rel.get("jn_line_id")
+            if jn_id and jn_id not in {l.get("id") for l in lines}:
+                fail(f"{bid}: jn_line_id {jn_id} is not a line in "
+                     "this block (JN lines are ordinary lines entries)")
+        else:
+            jn_id = None
+        for line, iv in zip(lines, intervals):
+            lid = line.get("id", "?")
+            if lid in seen_ids:
+                fail(f"{lid}: duplicate line id")
+            seen_ids.add(lid)
+            if "ts_sumber" in line:
+                fail(f"{lid}: line-level ts_sumber is not the 02 "
+                     "contract; ts_sumber lives per word in "
+                     "kata_ts[].ts_sumber")
+            if "burn_in" in line and not isinstance(line["burn_in"], bool):
+                fail(f"{lid}: burn_in must be true/false")
+            if not (line.get("text") or "").strip():
+                fail(f"{lid}: empty text")
+            elif rows:
+                if lid not in row_by_id:
+                    fail(f"{lid}: not in locked script")
+                elif norm_text(line["text"]) != \
+                        norm_text(row_by_id[lid]["teks_kanon"]):
+                    fail(f"{lid}: text != locked script")
+            if not line.get("vo_file"):
+                fail(f"{lid}: vo_file missing")
+            elif not exists(line["vo_file"]):
+                fail(f"{lid}: vo_file not found: {line['vo_file']}")
+            if iv is None:
+                fail(f"{lid}: onset_s/duration_s missing or "
+                     "non-finite (NaN never passes a comparison)")
+                continue
+            onset, end = iv
+            dur = end - onset
+            if onset < 0 or dur <= 0:
+                fail(f"{lid}: onset {onset} / duration {dur} invalid")
+            if onset < float(onset_b) - TOL or end > span_end + TOL:
+                fail(f"{lid}: line {onset}-{end}s lies outside block "
+                     f"{bid} span {onset_b}-{span_end}s")
+            pause = line.get("pause_after_s")
+            if not finite(pause) or pause < 0:
+                fail(f"{lid}: pause_after_s missing/non-finite "
+                     "(jeda_sesudah_rancang mapping is required)")
+                pause = 0.0
+            if line.get("vo_file") and exists(line["vo_file"]):
+                try:
+                    with wave.open(str(resolve(line["vo_file"])),
+                                   "rb") as w:
+                        real = w.getnframes() / w.getframerate()
+                    if abs(real - dur) > TOL:
+                        fail(f"{lid}: duration_s {dur} != real WAV "
+                             f"duration {real:.3f}s (estimates are "
+                             "replaced before frames are built)")
+                except Exception as e:
+                    fail(f"{lid}: vo_file not a readable WAV: {e}")
+            # VO manifest binding
+            unit = vo_units.get(lid)
+            if vo_units and unit is None:
+                fail(f"{lid}: no unit in VO manifest")
+            if unit is not None:
+                for k in ("berkas", "sha256", "teks_kanon",
+                          "durasi_dtk"):
+                    if not unit.get(k) and unit.get(k) != 0:
+                        fail(f"{lid}: VO manifest unit missing {k}")
+                if unit.get("berkas") and line.get("vo_file") and \
+                        pathlib.PurePosixPath(line["vo_file"]).name \
+                        != pathlib.PurePosixPath(unit["berkas"]).name:
+                    fail(f"{lid}: vo_file {line['vo_file']} != VO "
+                         f"manifest berkas {unit['berkas']} (a stale "
+                         "or swapped WAV never passes on duration "
+                         "alone)")
+                if unit.get("sha256") and line.get("vo_file") \
+                        and exists(line["vo_file"]) and \
+                        sha256_file(resolve(line["vo_file"])) != \
+                        str(unit["sha256"]).lower():
+                    fail(f"{lid}: vo_file sha256 != VO manifest "
+                         "sha256 (retake/stale WAV)")
+                if unit.get("teks_kanon") and \
+                        norm_text(line.get("text", "")) != \
+                        norm_text(unit["teks_kanon"]):
+                    fail(f"{lid}: text != VO manifest teks_kanon")
+                if finite(unit.get("durasi_dtk")) and \
+                        abs(float(unit["durasi_dtk"]) - dur) > TOL:
+                    fail(f"{lid}: duration_s {dur} != VO manifest "
+                         f"durasi_dtk {unit['durasi_dtk']}")
+                if finite(unit.get("jeda_sesudah_rancang")) and \
+                        abs(float(unit["jeda_sesudah_rancang"])
+                            - float(pause)) > TOL:
+                    fail(f"{lid}: pause_after_s {pause} != VO "
+                         "manifest jeda_sesudah_rancang "
+                         f"{unit['jeda_sesudah_rancang']}")
+            check_kata_ts(lid, line, unit, row_by_id.get(lid),
+                          want_final, fail)
+            if line.get("burn_in") is False and not any(
+                    onset < fe and fs < end for fs, fe in quote_fase):
+                fail(f"{lid}: burn_in:false but the line interval "
+                     f"{onset}-{end}s does not overlap a quote fase "
+                     "in its block (burned-in subtitles mandatory; "
+                     "only the quote card hides, and only while it "
+                     "is on screen)")
+            images = line.get("images", [])
+            if not images and lid != jn_id:
+                fail(f"{lid}: images empty (every VO line carries "
+                     "its visual; only the JN rail line may be "
+                     "imageless)")
+            if len(images) > 1 and not line.get("potong_kata") \
+                    and not any(im.get("potong_kata") for im in images) \
+                    and not line.get("potong_alasan") \
+                    and not line.get("reason"):
+                fail(f"{lid}: >1 image without potong_kata or "
+                     "written reason")
+            for im in images:
+                if "fallback_tier" not in im:
+                    fail(f"{lid}: image fallback_tier missing "
+                         f"({im.get('file','?')}); absence is never "
+                         "tier 0 by default")
+                elif im["fallback_tier"] != 0:
+                    fail(f"{lid}: fallback_tier "
+                         f"{im['fallback_tier']} != 0 "
+                         f"({im.get('file','?')})")
+                for k in ("file", "kind", "display", "owner"):
+                    if not im.get(k):
+                        fail(f"{lid}: image missing {k}: {im!r}")
+                f = im.get("file")
+                if f:
+                    if not exists(f):
+                        fail(f"{lid}: image file not found: {f}")
+                    else:
+                        h = sha256_file(resolve(f))
+                        if h in seen_image_hash and \
+                                seen_image_hash[h] != lid:
+                            fail(f"duplicate image content {f} in "
+                                 f"{seen_image_hash[h]} and {lid} "
+                                 "(sha256 match across contexts; "
+                                 "renaming does not make it unique)")
+                        seen_image_hash[h] = lid
+            all_lines.append({"id": lid, "block": bid, "onset": onset,
+                              "end": end, "pause": float(pause),
+                              "burn_in": line.get("burn_in")})
+
+    # order, directed pauses, fase/VO overlap
+    listed = [l["id"] for l in all_lines]
+    if rows:
+        script_ids = [r["id_baris"] for r in rows]
+        for lid in sorted(set(script_ids) - seen_ids):
+            fail(f"{lid}: in locked script, missing from manifest")
+        if set(listed) == set(script_ids) and listed != script_ids:
+            fail(f"manifest line order {listed} != locked script "
+                 f"order {script_ids}")
+        by_onset = [l["id"] for l in
+                    sorted(all_lines, key=lambda l: l["onset"])]
+        if set(by_onset) == set(script_ids) and by_onset != script_ids:
+            fail(f"line onset order {by_onset} != locked script "
+                 f"order {script_ids} (lines swapped on the "
+                 "timeline)")
+        if segments is not None:
+            man_segments = [{"heading": re.sub(
+                                r"\s+", " ",
+                                str(b.get("heading", ""))).strip(),
+                             "line_ids": [l.get("id") for l in
+                                          b.get("lines", [])]}
+                            for _, b in flat]
+            if man_segments != segments:
+                fail(f"manifest blocks {man_segments} != script "
+                     f"headings {segments} (block list == script "
+                     "headings; merging blocks to skip a Rel "
+                     "transition FAILs)")
+        for q in quotes:
+            if norm_text(q) not in [norm_text(f["quote"] or "")
+                                    for f in all_fase
+                                    if f["jenis"] == "quote"]:
+                fail(f"script [QUOTE] {q!r} has no quote fase in "
+                     "the manifest")
+    prev = None
+    for l in all_lines:
+        if prev is not None:
+            gap = l["onset"] - prev["end"]
+            if gap < -TOL:
+                fail(f"{l['id']}: onset {l['onset']} overlaps "
+                     f"previous line {prev['id']} end {prev['end']}")
+            row = row_by_id.get(prev["id"], {})
+            jeda = row.get("jeda")
+            if jeda is not None and abs(prev["pause"] - jeda) > TOL:
+                fail(f"{prev['id']}: pause_after_s {prev['pause']} "
+                     f"!= script directed jeda {jeda} "
+                     f"({row.get('penanda_jeda') or 'jeda= note'})")
+            need = max(prev["pause"], jeda or 0.0)
+            if gap < need - TOL:
+                fail(f"{prev['id']} -> {l['id']}: directed pause "
+                     f"mapped to {gap:.2f}s < designed {need:.2f}s "
+                     f"({row.get('penanda_jeda') or 'pause_after_s'}; "
+                     "a mapped directed pause of 0 s is a FAIL)")
+            if row.get("jeda_jenis") == "silence" and jeda:
+                cover = [min(f["end"], l["onset"]) -
+                         max(f["start"], prev["end"])
+                         for f in all_fase if f["jenis"] == "silence"]
+                if not cover or max(cover) < jeda - 0.5:
+                    fail(f"{prev['id']}: script directed silence "
+                         f"{jeda}s has no silence fase covering the "
+                         "gap (silence is designed in fase, never "
+                         "implied)")
+        prev = l
+    for f in all_fase:
+        for l in all_lines:
+            overlap = l["onset"] < f["end"] and f["start"] < l["end"]
+            if not overlap:
+                continue
+            if f["jenis"] == "silence":
+                fail(f"{f['block']}: silence fase "
+                     f"{f['start']}-{f['end']}s overlaps VO line "
+                     f"{l['id']} {l['onset']}-{l['end']}s")
+            if f["jenis"] == "quote" and l["burn_in"] is not False:
+                fail(f"{f['block']}: quote fase "
+                     f"{f['start']}-{f['end']}s overlaps VO line "
+                     f"{l['id']} whose subtitle is burned in (only "
+                     "the hidden quote-card line may sit under a "
+                     "quote fase)")
+    if vo_units:
+        for lid in sorted(set(vo_units) - seen_ids):
+            fail(f"{lid}: in VO manifest, missing from assembly "
+                 "manifest")
+    if not seen_ids:
+        fail("manifest has no lines")
+
+    audio = man.get("audio", {}) or {}
+    used = audio_used(man, base)
+    for msg in used["problems"]:
+        fail(msg)
+    for msg in used["final_problems"]:
+        if want_final:
+            fail(msg)
+        else:
+            print("WARN", msg, "(ANIMATIC; FINAL would FAIL)")
+    for msg in used["warns"]:
+        print("WARN", msg)
+    placement = placement_paths(a, audio, base, resolve, fail)
+    check_credits(audio, base, resolve, want_final, fail, nm,
+                  used["used_files"], used["used_ids"], placement)
+    if fails:
+        print(f"RESULT FAIL ({len(fails)} item(s)) — refuse to start, "
+              "return to owning stage")
+        return 1
+    if not_measured:
+        print("RESULT INCOMPLETE — NOT MEASURED:",
+              "; ".join(not_measured), "; gate not passed")
+        return 3
+    print("RESULT PASS manifest_check")
+    return 0
+
+
+def check_kata_ts(lid, line, unit, row, want_final, fail):
+    """kata_ts per 02 contract; ts_sumber is per word."""
+    own, vo = line.get("kata_ts"), (unit or {}).get("kata_ts")
+    if own and vo and own != vo:
+        fail(f"{lid}: kata_ts != VO manifest kata_ts")
+    kata = own or vo
+    tagged = bool(row and row.get("kata_aksen"))
+    if not kata:
+        if tagged and want_final:
+            fail(f"{lid}: tagged words {row['kata_aksen']} but "
+                 "kata_ts missing in FINAL (real-source word "
+                 "timestamps required for tagged words)")
+        elif tagged:
+            print(f"WARN {lid}: tagged words without kata_ts "
+                  "(animatic only)")
+        return
+    if not isinstance(kata, list):
+        fail(f"{lid}: kata_ts is not a list")
+        return
+    for i, k in enumerate(kata):
+        if not isinstance(k, dict):
+            fail(f"{lid}: kata_ts[{i}] is not an object")
+            continue
+        for key in ("kata", "i", "mulai_s", "selesai_s"):
+            if key not in k:
+                fail(f"{lid}: kata_ts[{i}] missing {key} "
+                     "(02 contract {kata,i,mulai_s,selesai_s,"
+                     "ts_sumber})")
+        if not finite(k.get("mulai_s")) or \
+                not finite(k.get("selesai_s")):
+            fail(f"{lid}: kata_ts[{i}] non-finite times")
+        ts = k.get("ts_sumber")
+        if ts is None or ts == "":
+            if want_final:
+                fail(f"{lid}: kata_ts[{i}] ts_sumber empty in "
+                     "FINAL (provenance unproven)")
+            else:
+                print(f"WARN {lid}: kata_ts[{i}] ts_sumber empty "
+                      "(animatic only)")
+        elif ts not in TS_SUMBER:
+            fail(f"{lid}: kata_ts[{i}] ts_sumber {ts!r} not in 02 "
+                 f"vocabulary {sorted(TS_SUMBER)}")
+        elif ts == "estimated" and want_final:
+            fail(f"{lid}: kata_ts[{i}] ts_sumber estimated in "
+                 "FINAL (estimated is animatic only; listened/asr "
+                 "required)")
+
+
+def placement_paths(args, audio, base, resolve, fail):
+    """(description, credit_card) resolved paths or (None, None)."""
+    desc = getattr(args, "description", None) or audio.get("description")
+    card = getattr(args, "credit_card", None) or \
+        audio.get("credit_card")
+    if bool(desc) != bool(card):
+        fail("attribution placement needs BOTH description and "
+             "credit card (attribution lives in two places; one "
+             "alone proves nothing)")
+        return None, None
+    if not desc:
+        return None, None
+    out = []
+    for label, rel in (("description", desc), ("credit_card", card)):
+        p = pathlib.Path(rel)
+        if not p.is_absolute() and not p.exists():
+            p = resolve(rel)
+        if not p.exists():
+            fail(f"{label} file not found: {rel}")
+            return None, None
+        out.append(p)
+    return tuple(out)
+
+
+def run_ledger_check(ledger_path, assets_dir, placement):
+    """05's own judge. Returns (returncode, output lines)."""
+    ledger = (SKILL_ROOT / "06-audio" / "bgm-sfx-creator"
+              / "review-qc" / "scripts" / "ledger_check.py")
+    cmd = [sys.executable, "-I", str(ledger), "--manifest",
+           str(ledger_path), "--assets-dir", str(assets_dir)]
+    if placement and placement[0]:
+        cmd += ["--description", str(placement[0]),
+                "--credit-card", str(placement[1])]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).splitlines()
+
+
+def normalise_catalog_licence(lic):
+    """Narrow translation of the real 05 catalog's licence spellings
+    to the canonical forms ledger_check accepts. Anything else is
+    passed through unchanged for the judge to FAIL — this is a
+    spelling map for two known catalog strings, not a second judge:
+    'Creative Commons: By Attribution 4.0' -> 'CC-BY-4.0', and the
+    catalog's '(tanpa atribusi)' tail on the Mixkit licence is
+    dropped. GPL / All rights reserved / NC forms pass through and
+    FAIL in ledger_check."""
+    lic = str(lic or "").strip()
+    m = re.fullmatch(r"Creative Commons: By Attribution (\d\.\d)", lic)
+    if m:
+        return f"CC-BY-{m.group(1)}"
+    if lic == "Mixkit Sound Effects Free License (tanpa atribusi)":
+        return "Mixkit Sound Effects Free License"
+    return lic
+
+
+def check_credits(audio, base, resolve, want_final, fail, nm,
+                  used_files, used_ids, placement):
+    """Credits gate: 05 ledger_check.py judges both shapes."""
+    def gate(msg):
+        if want_final:
+            fail(msg)
+        else:
+            print("WARN", msg, "(ANIMATIC; FINAL would FAIL)")
+
+    credits_rel = audio.get("credits_manifest")
+    if not credits_rel:
+        gate("credits_manifest missing")
+        return
+    if not resolve(credits_rel).exists():
+        fail(f"credits_manifest not found: {credits_rel}")
+        return
+    cpath = resolve(credits_rel)
+    try:
+        credits = json.loads(cpath.read_text())
+    except Exception as e:
+        fail(f"credits manifest unreadable: {e}")
+        return
+    assets_dir = resolve(audio["assets_dir"]) \
+        if audio.get("assets_dir") else cpath.parent
+    if want_final and not (placement and placement[0]):
+        nm("attribution placement in description + credit card "
+           "(--description/--credit-card not given; two-place "
+           "attribution unchecked in code)")
+
+    if isinstance(credits.get("aset"), list):
+        code, lines = run_ledger_check(cpath, assets_dir, placement)
+        for ln in lines:
+            print("ledger_check:", ln)
+        if code != 0:
+            gate("credits ledger fails 05 ledger_check.py "
+                 "(see ledger_check lines above)")
+        listed, by_id = {}, {}
+        for e in credits["aset"]:
+            if not isinstance(e, dict):
+                continue
+            if e.get("id"):
+                by_id[e["id"]] = e
+            note = str(e.get("catatan", ""))
+            m = re.search(r"\bfile\s*[:=]\s*(\S+)", note)
+            rel = e.get("file") or (m.group(1).strip(";,") if m else "")
+            if rel:
+                listed[pathlib.PurePosixPath(rel).as_posix()] = e
+        for label, u in used_files:
+            up = resolve(u)
+            try:
+                rel = up.resolve().relative_to(
+                    assets_dir.resolve()).as_posix()
+            except ValueError:
+                rel = None
+            if rel is None or rel not in listed:
+                gate(f"audio {label} file {u} has no ledger aset[] "
+                     f"entry (file= under assets_dir {assets_dir})")
+        for aid in used_ids:
+            e = by_id.get(aid)
+            if e is None:
+                gate(f"SFX asset_id {aid!r} has no ledger aset[] "
+                     "entry id")
+            elif str(e.get("jenis", "")).lower() not in \
+                    ("musik", "music", "bed", "sfx", "ambience"):
+                gate(f"SFX asset_id {aid!r} ledger jenis "
+                     f"{e.get('jenis')!r} is not an audio kind")
+        return
+
+    if isinstance(credits.get("assets"), list):
+        # 06 asset catalog: convert USED entries to ledger shape and
+        # let ledger_check judge licence/source/status/attribution.
+        entries = [e for e in credits["assets"] if isinstance(e, dict)]
+        if len(entries) != len(credits["assets"]):
+            gate("catalog holds non-object entries")
+        by_id, by_local = {}, {}
+        for e in entries:
+            if e.get("id"):
+                if e["id"] in by_id:
+                    gate(f"catalog duplicate id {e['id']!r}")
+                by_id[e["id"]] = e
+            if e.get("local_file"):
+                key = resolve(e["local_file"]).resolve() \
+                    if resolve(e["local_file"]).exists() else \
+                    pathlib.PurePosixPath(e["local_file"]).as_posix()
+                if key in by_local:
+                    gate(f"catalog duplicate local_file "
+                         f"{e['local_file']!r}")
+                by_local[key] = e
+        selected = {}
+        for label, u in used_files:
+            up = resolve(u)
+            key = up.resolve() if up.exists() else \
+                pathlib.PurePosixPath(u).as_posix()
+            e = by_local.get(key)
+            if e is None:
+                gate(f"audio {label} file {u} has no asset-catalog "
+                     "entry (local_file must match the used file)")
+            else:
+                selected[id(e)] = e
+        for aid in used_ids:
+            e = by_id.get(aid)
+            if e is None:
+                gate(f"SFX asset_id {aid!r} has no asset-catalog "
+                     "entry id")
+            else:
+                selected[id(e)] = e
+        if want_final and not selected:
+            fail("asset catalog selects no used assets (FINAL)")
+        aset = []
+        for e in selected.values():
+            name = e.get("name") or e.get("id", "?")
+            kind_map = {"BGM": "musik", "SFX": "sfx"}
+            if e.get("kind") not in kind_map or "licence" in e:
+                gate(f"catalog: {name} is not a 06 asset-catalog "
+                     "entry (kind BGM/SFX + license required; "
+                     "invented assets[] shapes never pass FINAL)")
+                continue
+            local = e.get("local_file")
+            if not local:
+                gate(f"catalog: {name} missing local_file")
+                continue
+            lp = resolve(local)
+            try:
+                rel = lp.resolve().relative_to(
+                    assets_dir.resolve()).as_posix()
+            except ValueError:
+                gate(f"catalog: {name} local_file {local} is "
+                     f"outside assets_dir {assets_dir}; sha256/"
+                     "orphans unverifiable, never FINAL")
+                continue
+            attribution = e.get("attribution") or ""
+            m = re.search(r"https://creativecommons\.org/licenses/"
+                          r"[^\s]+", attribution)
+            # attribution_required is deliberately NOT read: the
+            # licence decides, in ledger_check. A CC BY entry with
+            # attribution_required:false still needs exact text in
+            # both places.
+            aset.append({
+                "id": e.get("id"), "jenis": kind_map[e["kind"]],
+                "nama": name, "sumber": e.get("source") or "",
+                "lisensi": normalise_catalog_licence(e.get("license")),
+                "lisensi_url": m.group(0) if m else
+                               (e.get("url") or e.get("file_url") or ""),
+                "atribusi": attribution,
+                "status": "jelas" if e.get("status") ==
+                          "verified-provenance" else
+                          (e.get("status") or ""),
+                "catatan": f"file={rel} sha256={e.get('sha256') or ''}",
+            })
+        print(f"catalog: {len(selected)} used entr(ies) converted "
+              f"to ledger shape for 05 ledger_check.py "
+              f"({len(entries) - len(selected)} unused library "
+              "entries not judged)")
+        if aset:
+            with tempfile.NamedTemporaryFile(
+                    "w", suffix=".json", delete=False) as tf:
+                json.dump({"aset": aset}, tf)
+                tmp = tf.name
+            try:
+                code, lines = run_ledger_check(tmp, assets_dir,
+                                               placement)
+            finally:
+                pathlib.Path(tmp).unlink(missing_ok=True)
+            for ln in lines:
+                print("ledger_check:", ln)
+            if code != 0:
+                gate("used catalog assets fail 05 ledger_check.py "
+                     "(allowlist source, accepted licence form, "
+                     "exact status, attribution; see lines above)")
+        return
+
+    gate("credits manifest is neither the 06 ledger (aset[]) nor "
+         "the 06 asset catalog (assets[] kind BGM/SFX); unknown "
+         "schema never passes FINAL")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -110,7 +110,7 @@ def main():
         cek("V9 ringkasan manual/deferred lengkap",
             all(s in out for s in ("[MANUAL] 6.", "[MANUAL] 10.", "[MANUAL] 11.",
                                    "[MANUAL] 12.", "[MANUAL] 14.",
-                                   "[DEFERRED] 15.", "DEFERRED to 07-qc, not part of G-VO")))
+                                   "[DEFERRED] 15.", "DEFERRED to 08-qc, not part of G-VO")))
         cek("V6 jumlah unit beraksen tercetak", "kata_aksen [TEST]: 2 unit beraksen" in out, out)
 
         # --napas-dtk override (V2)

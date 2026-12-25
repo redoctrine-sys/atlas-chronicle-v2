@@ -14,11 +14,11 @@ episode MP4/VO/assets and credentials never enter this repository.
 skill/
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
-  03-shot-plan/       story-and-shots
-  04-video-creator/   map-timeline, map-creator, map-code-animation,
-                      atlas-chronicle-engine, rigging-*,
-                      footage-finder (filled)
-  05-audio/           bgm-sfx-creator (filled)
-  06-assembly/        assembly-and-delivery (filled)
-  07-qc/              continuity-review, video-qa (filled)
+  03-raw-asset/       footage-finder (filled)
+  04-shot-plan/       story-and-shots
+  05-video-creator/   map-timeline, map-creator, map-code-animation,
+                      atlas-chronicle-engine, rigging-*
+  06-audio/           bgm-sfx-creator (filled)
+  07-assembly/        assembly-and-delivery (filled)
+  08-qc/              continuity-review, video-qa (filled)
 ```

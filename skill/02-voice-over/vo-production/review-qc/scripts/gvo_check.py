@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gvo_check.py — automatic items of gate G-VO over vo-manifest.json plus the VO folder. Manual items (pronunciation ASR, Skipper listening test) are never marked passed by this script; [TEST] items 11-14 do not hold G-VO pending Skipper's verdict, item 15 is DEFERRED to 07-qc. CLI flags are v1 tokens, unchanged; new flags are additive."""
+"""gvo_check.py — automatic items of gate G-VO over vo-manifest.json plus the VO folder. Manual items (pronunciation ASR, Skipper listening test) are never marked passed by this script; [TEST] items 11-14 do not hold G-VO pending Skipper's verdict, item 15 is DEFERRED to 08-qc. CLI flags are v1 tokens, unchanged; new flags are additive."""
 import argparse, hashlib, json, math, os, re, statistics, struct, sys, wave
 
 GAGAL = []
@@ -351,14 +351,14 @@ def main():
     print("  [MANUAL] 11. dengar audio-saja per babak [TEST] — tidak menahan G-VO, menunggu vonis Skipper")
     print("  [MANUAL] 12. laporan denyut per babak [TEST] — laporan di atas; pembacaan manual, tidak menahan G-VO")
     print("  [MANUAL] 14. kejelasan speaker kecil [TEST] — tidak menahan G-VO, menunggu vonis Skipper")
-    print("  [DEFERRED] 15. cross-check label layar = teks terucap — DEFERRED to 07-qc, not part of G-VO")
+    print("  [DEFERRED] 15. cross-check label layar = teks terucap — DEFERRED to 08-qc, not part of G-VO")
     print()
     if GAGAL:
         print(f"G-VO: FAIL on {len(GAGAL)} automatic items.")
         return 1
     print("G-VO: all AUTOMATIC items pass/recorded. Full G-VO still waits on the MANUAL items above "
           "(6, 7, 10; Skipper ear decides). [TEST] items 11-14 do not hold G-VO pending Skipper's verdict; "
-          "item 15 is DEFERRED to 07-qc.")
+          "item 15 is DEFERRED to 08-qc.")
     return 0
 
 

@@ -17,10 +17,12 @@ Two lanes (Skipper, 2026-12-25):
   `review-qc/review-checklist.md` (gate G-VIDEO-QA),
   `review-qc/references/` (recurring defects, open-source synthesis,
   beegnyc [TEST] review clusters), and
-  `review-qc/scripts/video_qc.py` (technical QC evidence subordinate
-  to the 06-assembly report + sha256 [TEST pending Skipper
-  ownership]: fps/codec/duration/subtitle/A-V difference, detector
-  intervals incl. short black, loudness, cream/white edge margin).
+  `review-qc/scripts/video_qc.py` (technical QC evidence checked
+  against the 06-assembly report + sha256 [TEST pending Skipper
+  ownership; a missing/INCOMPLETE report is WARN, never a hold]:
+  fps/codec/duration/subtitle/A-V difference, detector intervals
+  incl. short black, loudness, cream/white edge margin per
+  edge/pair, streamed/bounded memory).
 
 This file holds only procedure and gates; rules and numbers are not
 copied here — they live in `creator/video-qa-rules.md`. Visual rules
@@ -33,7 +35,9 @@ points at the violated item and gives the verdict.
 
 - In: rendered episode/block file **plus its `assembly_qc.py`
   report** from `06-assembly` (technical QC owner [TEST pending
-  Skipper]; the report must name this file by sha256), shot plan /
+  Skipper]; when present the report must name this file by
+  sha256, when absent it is WARN pending Skipper, not a hold),
+  shot plan /
   shot briefs (`03-shot-plan`), continuity verdict list + claim
   sentences (`07-qc/continuity-review`), VO manifest (`02-voice-over`),
   credits/licence ledger (`05-audio`), detector whitelist derived
@@ -64,10 +68,13 @@ points at the violated item and gives the verdict.
    final.mp4 --expect 1920x1080 --expect-fps 30 --expect-codec h264
    --expect-duration-s <shot plan> --subtitle subs.srt
    --assembly-report assembly-qc-report.txt --whitelist
-   whitelist.json`. Exit 1 = FAIL (06 report FAIL/sha mismatch,
-   full black, digital silence); exit 2 = cannot run (incl. missing
-   tool); exit 3 = NOT MEASURED (no 06 report/whitelist/subtitle or
-   undeclared expectation), never a pass. [TEST] findings WARN.
+   whitelist.json`. Exit 1 = FAIL (present 06 report FAIL/sha
+   mismatch, cumulative full black >= 95%, digital silence
+   >= 0.5 s at/below -80 dB, invalid subtitle sidecar); exit 2 =
+   cannot run (incl. missing tool); exit 3 = NOT MEASURED (no
+   whitelist/subtitle or undeclared expectation), never a pass.
+   [TEST] findings WARN, incl. a missing/INCOMPLETE 06 report
+   reported pending Skipper.
 4. Review/QC verdicts per shot ship / fix (one variable) / cut per
    `review-qc/review-checklist.md` (G-VIDEO-QA), including join
    continuity and the four publish blockers. In an episode v1 QC pass

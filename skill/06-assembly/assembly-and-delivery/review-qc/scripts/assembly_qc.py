@@ -368,7 +368,7 @@ def main():
                     item("freezedetect", not bad,
                          f"starts at {[s for s, _ in bad]} "
                          "(quote fase exempt)" if bad else "none")
-                hits = detect_ranges(p, "silencedetect=n=-80dB:d=1.0",
+                hits = detect_ranges(p, "silencedetect=n=-80dB:d=0.5",
                                      "silence", audio=True)
                 if hits is None:
                     nm("digital-silence", "ffmpeg failed")

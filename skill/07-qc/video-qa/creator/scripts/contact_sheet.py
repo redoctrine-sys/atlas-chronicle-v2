@@ -16,6 +16,10 @@ timestamp) drawn with the explicit --font file; there is no silent
 system-font fallback, so --font is required. The JSON sidecar lists
 every frame with exact timestamp, label, role and sheet file.
 A sampled sheet never proves a duration defect absent.
+Declared times are validated against the probed duration: an
+out-of-range time (e.g. a join at 9999 s in a 6 s file) is refused
+(exit 2), never silently clamped to the last frame and passed off
+as boundary evidence.
 
 Exit 0 sheets built, 2 cannot run (missing file/tool/font, invalid
 arguments, no frames). External ffmpeg/ffprobe only.
@@ -55,6 +59,11 @@ def plan_frames(a, dur):
     if a.mode == "episode":
         if a.times:
             times = [float(t) for t in a.times.split(",") if t.strip()]
+            for t in times:
+                if not 0 <= t <= dur:
+                    raise ValueError(
+                        f"--times {t}s outside file duration "
+                        f"0-{dur:.2f}s (refused, never clamped)")
         else:
             if a.every <= 0:
                 raise ValueError("--every must be > 0")
@@ -78,12 +87,29 @@ def plan_frames(a, dur):
             start, end = float(it["start_s"]), float(it["end_s"])
             if end <= start:
                 raise ValueError(f"{gid}: end_s must exceed start_s")
-            cand = [(start, "first"), (end - 2.0, "tail-2s"),
-                    (end - 0.05, "last")]
+            if start < 0 or end > dur + 0.001:
+                raise ValueError(
+                    f"{gid}: shot {start}-{end}s outside file "
+                    f"duration 0-{dur:.2f}s (refused, never clamped)")
+            cand = [(start, "first")]
+            if end - 2.0 >= start:  # tail frame inside this shot only
+                cand.append((end - 2.0, "tail-2s"))
+            cand.append((end - 0.05, "last"))
         else:
             at = float(it["at_s"])
+            if not 0 < at < dur:
+                raise ValueError(
+                    f"{gid}: join at {at}s outside file duration "
+                    f"0-{dur:.2f}s (refused, never clamped)")
             cand = [(at - 1.0, "before-1s"), (at - 0.04, "last-A"),
                     (at, "first-B"), (at + 1.0, "after-1s")]
+            for t, role in cand:
+                if not 0 <= t <= dur:
+                    raise ValueError(
+                        f"{gid}: {role} frame at {t:.2f}s outside "
+                        f"file duration 0-{dur:.2f}s (join too close "
+                        "to a file edge for +-1 s evidence; refused, "
+                        "never clamped)")
         seen = set()
         for t, role in cand:
             t = round(clamp(t, dur), 3)

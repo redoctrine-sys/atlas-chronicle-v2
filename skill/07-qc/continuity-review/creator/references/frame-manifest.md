@@ -59,12 +59,13 @@ assembly manifests without translation.
   visual-reference codes the verdict is judged against. Empty is
   WARN [TEST]; `unverified: true` declares [BELUM VERIFIED], which
   stays visible in the pack, also WARN.
-- `units[].important_names` — **required field**: important names
-  spoken in this unit, possibly `[]`. Absent field = FAIL (pack
-  format); declared empty = WARN reported (confirm no important
-  name is spoken). A listed name with no matching label is WARN
-  (deferred item 15 [TEST pending Skipper: holds G-CONT or
-  report-only undecided]).
+- `units[].important_names` — important names spoken in this
+  unit, possibly `[]`. Absent field = WARN reported (item 15
+  cannot be checked for that unit); declared empty = WARN
+  reported (confirm no important name is spoken). A listed name
+  with no matching label is WARN (deferred item 15 [TEST pending
+  Skipper: holds G-CONT or report-only undecided — none of these
+  holds the gate until he decides]).
 - `units[].labels[]` — on-screen labels with `kind`
   (`city|polity|fire|title|name|other`). Label wording is matched
   against the unit's `teks_kanon` as a word-boundary phrase (a
@@ -85,7 +86,12 @@ assembly manifests without translation.
   for every second-and-later image; must occur in `teks_kanon` as
   a word-boundary phrase). `placeholder: true` or `waiting: true`
   on any image = FAIL (a waiting unit is refused, never invented).
-  A duplicate real hash in a different unit is FAIL unless the
+  Dimensions are parsed (PNG/JPEG/WebP VP8/VP8L/VP8X/GIF) and
+  integrity checked structurally; header-only, truncated or
+  below-minimum files (fullscreen 960x540, panel 480x270,
+  inset/pop-up 240x135; operational floors) are FAIL, and
+  unreadable dimensions are FAIL + NOT MEASURED. A duplicate real
+  hash in a different unit is FAIL unless the
   later image declares `echo_of: "<unit id>"` naming an **earlier
   unit that really contains that exact hash** (declared prolog
   echo); any other `echo_of` value = FAIL.
@@ -105,12 +111,20 @@ assembly manifests without translation.
   `panels_detail[]` — one entry per panel, `{unit_id, label}`,
   where `unit_id` must exist in the manifest, the displayed
   `label` must name that unit (equal, or unit id plus separator),
-  and every unit must appear on at least one panel. Label-vs-
-  content beyond the displayed code is a reviewer verdict-list
-  finding — `labels_match` is not a creator-manifest field and is
-  ignored with a WARN if present. Rel transition sheets use the
-  same entry with 2 panels per transition [TEST format].
-- State fingerprint: each unit may carry `fingerprint` (hash of
-  beat data / assets / config / code / frame number). A passed
-  beat is not re-judged unless its fingerprint changes; the audit
-  reports a missing fingerprint as WARN [TEST].
+  and every unit must appear on at least one panel. Sheet
+  dimensions/integrity are checked like images (minimum 240x135;
+  unreadable dimensions FAIL + NOT MEASURED, panel width never
+  silently skipped). `panels_detail` matching does not prove the
+  sheet image shows those panels/labels: the audit WARNs on
+  every sheet that the in-image check is MANUAL and mandatory
+  (checklist B), so a plain/blank sheet never passes silently.
+  Label-vs-content beyond the displayed code is a reviewer
+  verdict-list finding — `labels_match` is not a creator-manifest
+  field and is ignored with a WARN if present. Rel transition
+  sheets use the same entry with 2 panels per transition [TEST
+  format].
+- `units[].fingerprint` — state fingerprint (hash of beat data /
+  assets / config / code / frame number), required per unit. A
+  passed beat is not re-judged unless its fingerprint changes;
+  a missing fingerprint FAILs (integration gate), because without
+  it the exemption cannot be proven.

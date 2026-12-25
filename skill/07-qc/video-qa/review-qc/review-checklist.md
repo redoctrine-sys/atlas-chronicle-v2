@@ -18,21 +18,25 @@ failure at an early gate never reaches the full watch.
 
 - [ ] 06-assembly `assembly_qc.py` report attached, RESULT PASS,
       sha256 == this file [TEST pending Skipper: technical-QC
-      ownership; interim 06 governs, 07 verifies + measures]. No
-      report or RESULT INCOMPLETE = NOT MEASURED, blocking.
+      ownership]. No report or RESULT INCOMPLETE = WARN reported
+      pending Skipper, never a gate hold ([TEST] does not hold);
+      a present report that FAILs or names another sha256 FAILs.
 - [ ] `scripts/video_qc.py --file ... --expect <episode lock>
       --expect-fps ... --expect-codec ... --expect-duration-s ...
       --subtitle ... --assembly-report ... --whitelist ...` exit 0
       (exit 3 NOT MEASURED listed and blocking, never PASS;
       expectation mismatches WARN here, FAIL in the 06 report).
 - [ ] Resolution/fps/codec/duration printed vs episode lock;
-      subtitle stream or sidecar present; audio/video duration
-      difference printed; sha256 + bytes recorded; unreleased mp4
-      not in a public repo.
+      subtitle stream (non-empty) or sidecar with well-formed cues
+      inside the file (a declared sidecar is validated even beside
+      a stream); audio/video duration difference printed; sha256 +
+      bytes recorded; unreleased mp4 not in a public repo.
 - [ ] Detector intervals all printed incl. short black; whitelist
-      never whitewashes full-file black or digital silence
-      [LOCKED]; cream/white edge margin measured by `video_qc.py`
-      (numbers: continuity-review rules [TEST], WARN).
+      never whitewashes full-file black (cumulative >= 95%) or
+      digital silence (>= 0.5 s at/below -80 dB, aligned threshold
+      in creator rules) [LOCKED]; cream/white edge margin measured
+      per edge/pair by `video_qc.py` (numbers: continuity-review
+      rules [TEST], WARN).
 
 ## Gate 2 — contact sheet per shot
 

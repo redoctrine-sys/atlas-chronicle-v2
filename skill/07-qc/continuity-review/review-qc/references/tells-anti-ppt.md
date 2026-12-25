@@ -39,16 +39,16 @@ script-checked when its input is absent.
 |---|---|---|
 | `titik-hitam` | FAIL [LOCKED 2026-12-24] | troop dots near-black (channel under 40); readable Abbasid blue + anti-near-black gate |
 | `garnisun-diam-digambar` | FAIL [LOCKED 2026-12-24] | garrison still **and** no contact, drawn anyway (both conditions) |
-| `label-tempelan` | WARN, FAIL if it claims an undrawn event | label pasted over a scene that does not show it |
-| `wash-lingkaran` | FAIL | circular flood wash; the approved flood is an irregular wash |
+| `label-tempelan` | WARN [TEST, pending Skipper] | label pasted over a scene that does not show it; escalation when it claims an undrawn event is undecided, report-only for now |
+| `wash-lingkaran` | WARN [TEST, pending Skipper] | circular flood wash; the working flood form is an irregular wash, lock undecided |
 | `inset-di-atas-still` | WARN [TEST, pending Skipper] | inset over a clean still (same status as the rule: WARN for Skipper's eye) |
 | `panel-kosong` | FAIL (sheet) | empty/placeholder panel on a sheet claimed complete (74-panel sheet, 4 empty slots) |
 | `sheet-basi-label/-aset/-hash` | FAIL (sheet) | stale sheet: label, asset or hash behind the manifest |
-| `region-tanpa-wash` | FAIL (sheet) | region base without readable territory wash |
+| `region-tanpa-wash` | WARN [TEST, pending Skipper: region/tactical undecided] | region base without readable territory wash |
 | `margin-krem-putih` | WARN [TEST] | cream/white box margin on the assembled frame (continuity owns the numbers, video-qa `video_qc.py` executes) |
 | `popup-di-atas-still` | WARN [TEST, pending Skipper] | pop-up over a fullscreen still (13 removed in one draft) |
-| `popup-menutup-legend` | FIX | pop-up covering legend/label/contact (6 units in one lane) |
-| `vignette-berulang` | WARN over 3 slots, FAIL (sheet) over 7 | repeated vignette (14/13/7 in one lane) |
+| `popup-menutup-legend` | WARN [TEST, pending Skipper] | pop-up covering legend/label/contact (6 units in one lane); fix position/size from the clean base, recorded as a reviewer finding |
+| `vignette-berulang` | WARN [TEST, pending Skipper] (over 3 slots; over 7 reported louder, still WARN) | repeated vignette (14/13/7 in one lane) |
 | `duplikat-isi` | FAIL | duplicate image content across units (one unit reusing another block's sheet) |
 
 Effect-dispatcher tells (pasted label, linear easing, two large

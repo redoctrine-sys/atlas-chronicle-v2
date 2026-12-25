@@ -6,8 +6,10 @@ the same defect is recognised, not re-argued.
 
 1. **Sheet claimed complete with empty slots.** 74 panels at 320 px,
    4 empty; a block sheet with a stale placeholder and a region
-   without wash. Birth of the combined sheet gate [LOCKED 2026-12-24]:
-   per-asset QC is not enough.
+   without wash (region wash now [TEST pending Skipper:
+   region/tactical undecided], WARN/report). Birth of the combined
+   sheet gate [LOCKED 2026-12-24]: per-asset QC is not enough; the
+   matching mechanics are [TEST, integration gate].
 2. **Stale sheet.** Caption "not yet available" while the asset
    exists; label swapped between panels; map panel labelled still.
    Label-vs-content is FAIL, checked against the current manifest.
@@ -34,8 +36,10 @@ the same defect is recognised, not re-argued.
    prolog echo is legitimate.
 10. **Pop-ups over stills / covering legend.** 13 pop-ups over
     fullscreen stills removed; 6 pop-ups covering labels/legend, one
-    covering its own micro legend. Pop-up only on map shots, collision
-    FIX from the clean base.
+    covering its own micro legend. Pop-up only on map shots;
+    collision (`popup-menutup-legend`) is WARN [TEST pending
+    Skipper], fixed by position/size from the clean base and
+    recorded as a reviewer finding.
 11. **Cream/white margin on assembled frames.** Source panels looked
     fine; the assembled frame carried a box margin. Checked on the
     assembled frame: continuity owns the numbers (one home,

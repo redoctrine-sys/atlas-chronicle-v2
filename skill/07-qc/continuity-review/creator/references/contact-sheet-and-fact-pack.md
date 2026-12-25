@@ -24,11 +24,16 @@ passed.
   estimated second (before ASR), map role, zoom state, asset status
   (LOCKED / TEST / CANDIDATE / WITHDRAWN), claim sentence reference.
   Two panels where state changes (before/after). Inset shown at real
-  size plus a phone-size version.
+  size plus a phone-size version. The panels/labels inside the
+  sheet image are checked MANUALly against `panels_detail`
+  (mandatory, checklist B): the audit only matches the manifest
+  to itself and WARNs the manual check on every sheet, so a
+  plain/blank sheet never passes silently.
 - [TEST 2026-12-25, pending Skipper] Rel transition sheet: 2 panels
   per transition (rail phase + still-fullscreen phase), no empty
-  slot; the region-wash sheet item does not apply to Rel transition
-  panels.
+  slot; the region-wash sheet item ([TEST pending Skipper:
+  region/tactical undecided], WARN/report) does not apply to Rel
+  transition panels.
 - [TEST 2026-12-25, pending Skipper] Effect specimen sheet: one row per candidate, panels at fractions
   0 / 0.5 / 1 side by side, labelled kind + purpose class + trigger
   word, pinned note, blank verdict column for Skipper. Key seconds

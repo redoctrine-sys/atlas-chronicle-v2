@@ -17,7 +17,9 @@ episode font folder — no silent system-font fallback; without
 - `--mode join --joins joins.json` (`[{id, at_s}]`): for every
   join, frames at at-1 s, last frame of A, first frame of B and
   at+1 s, one sheet per join, so the five join continuities
-  [TEST] are checked from frames, not memory.
+  [TEST] are checked from frames, not memory. Declared times
+  (join/shot/episode `--times`) outside the probed duration are
+  refused (exit 2), never silently clamped to the last frame.
 - `--mode episode`: 1 frame / 6 s across the whole episode (or
   explicit `--times`), 960x540 cells, two columns
   [LOCKED 2026-12-18], **paginated** (`--rows-per-sheet`) into
@@ -69,7 +71,9 @@ NOT MEASURED.
 
 The pack carries the `assembly_qc.py` report for the exact file
 (sha256 + RESULT lines). `video_qc.py --assembly-report` verifies
-the sha256 matches this file and RESULT is PASS; RESULT FAIL holds
-07 FAIL, RESULT INCOMPLETE or a missing report is NOT MEASURED.
-07's own measurements are evidence (WARN on mismatch), never a
-second technical verdict that can contradict 06.
+the sha256 matches this file and RESULT is PASS; RESULT FAIL or a
+sha256 mismatch holds 07 FAIL. RESULT INCOMPLETE or a missing
+report is WARN reported pending Skipper — the ownership model is
+[TEST] and never holds G-VIDEO-QA. 07's own measurements are
+evidence (WARN on mismatch), never a second technical verdict
+that can contradict a present 06 report.

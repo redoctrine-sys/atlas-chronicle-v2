@@ -18,8 +18,8 @@ rubric. Adopting any dependency needs its own decision.
    one narrow claim-testable question. Shipped here as
    `../scripts/video_qc.py` (probe, black/freeze/silence against a
    written whitelist, loudness and edge-margin measurement,
-   subordinate to the 06-assembly report + sha256 [TEST pending
-   Skipper ownership]). Licence:
+   checked against the 06-assembly report + sha256 [TEST pending
+   Skipper ownership; missing report WARN, never a hold]). Licence:
    main code LGPL-2.1-or-later, optional components can make a build
    GPL-2.0-or-later — the build used is what counts; external
    subprocess use is recorded in the licence log, the binary is never

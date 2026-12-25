@@ -20,7 +20,10 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
       text == locked script via the official 02 parser **both ways**
       (no script line missing from the manifest),
       `script_sha256` matches.
-- [ ] Every image file opened, real sha256 == declared; fallback
+- [ ] Every image file opened, real sha256 == declared, dimensions
+      parsed and integrity checked (header-only/truncated/tiny
+      refused; unreadable dimensions FAIL + NOT MEASURED, never
+      skipped); state fingerprint present per unit; fallback
       tier 0 everywhere; no placeholder/waiting image; duplicate
       real-hash content across units 0 (declared prolog echo naming
       an earlier unit with that exact hash only); cross-package
@@ -35,18 +38,26 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 
 ## B. Sheet gate
 
-- [ ] Each sheet file opened+hashed, declared complete (incomplete
-      cannot pass); no empty/placeholder panel; panels/filled ==
-      `panels_detail` count; every panel matched to a manifest unit
-      with its displayed label naming that unit; every unit on a
-      sheet.
-- [ ] Label-vs-content per panel against the current manifest
-      (reviewer finding recorded here; no `labels_match` boolean in
-      the creator manifest).
+- [ ] Each sheet file opened+hashed, dimensions/integrity checked,
+      declared complete (incomplete cannot pass); no
+      empty/placeholder panel; panels/filled == `panels_detail`
+      count; every panel matched to a manifest unit with its
+      displayed label naming that unit; every unit on a sheet.
+      (Mechanics [TEST, integration gate, pending Skipper]; the
+      combined sheet gate itself is [LOCKED 2026-12-24].)
+- [ ] MANUAL, mandatory: the panels and labels inside the sheet
+      image itself checked against `panels_detail` — the script
+      cannot prove them and WARNs this on every sheet; a
+      plain/blank sheet is not evidence. Label-vs-content per
+      panel against the current manifest (reviewer finding
+      recorded here; no `labels_match` boolean in the creator
+      manifest).
 - [ ] Maximum 4 columns; measured panel width reported, under
       480 px WARN [TEST threshold], or phone-readable version;
       full-size still check also done.
-- [ ] Region base carries a readable territory wash.
+- [ ] [TEST pending Skipper: region/tactical undecided] Region
+      base carries a readable territory wash. WARN/report only,
+      does not hold the gate.
 - [ ] Rel transition sheet: 2 panels per transition, no empty slot.
 - [ ] Sheet gate result recorded per sheet (file, panels, width,
       failed items); failed sheet not shown as pass evidence.
@@ -82,7 +93,10 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 ## E. Mechanical tells
 
 - [ ] Audit findings addressed `panel:beat`, evidence + thesis
-      question; [TEST] tells WARN for the eye, [LOCKED] tells and
+      question; [TEST] tells WARN for the eye (incl.
+      `wash-lingkaran`, `popup-menutup-legend`,
+      `vignette-berulang`, `label-tempelan`, `region-tanpa-wash`
+      — no [LOCKED] tag, so no FAIL), [LOCKED] tells and
       integration-gate items FAIL (`references/tells-anti-ppt.md`).
 - [ ] A defect the eye caught that the audit passed has birthed a new
       tell/check entry plus an upstream lock.
@@ -92,10 +106,11 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 - [ ] On-screen label list per unit in the frame manifest; label
       wording matches `teks_kanon` by word-boundary phrase
       (declared exception = WARN). WARN [TEST].
-- [ ] `important_names` declared per unit (absent field FAILs the
-      pack format; declared empty reported WARN); important name
-      spoken but not on screen reported WARN [TEST pending Skipper:
-      holds G-CONT or report-only undecided].
+- [ ] `important_names` declared per unit (absent field and
+      declared empty both reported WARN); important name spoken
+      but not on screen reported WARN [TEST pending Skipper:
+      holds G-CONT or report-only undecided — nothing here holds
+      the gate until he decides].
       Cross-pointer: muted pass on the assembled file is video-qa;
       vo-production item 15 is DEFERRED to 07-qc, not part of G-VO.
       Subtitles mandatory [LOCKED], never optional.

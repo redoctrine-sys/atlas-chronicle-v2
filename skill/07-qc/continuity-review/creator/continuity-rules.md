@@ -84,18 +84,32 @@ the gate can judge from proof, not from claims. Formats:
   final frame numbers from the production engine, not from a separate
   layout script, each with a state fingerprint (hash of beat data /
   assets / config / code / frame number); a passed beat is not
-  re-judged unless its fingerprint changes.
+  re-judged unless its fingerprint changes, and a missing
+  fingerprint refuses (without it the exemption cannot be proven).
+  Every image/sheet file is opened: dimensions parsed (PNG, JPEG
+  any SOF, WebP VP8/VP8L/VP8X, GIF), structural integrity checked
+  (PNG chunks/CRC/IDAT decode; JPEG segments/SOS/EOI; WebP
+  RIFF/chunk sizes plus a real image chunk), and operational
+  minimum dimensions per display kind enforced (fullscreen
+  960x540, panel 480x270, inset/pop-up 240x135, sheet 240x135 —
+  operational floors, not Skipper numbers). A header-only,
+  truncated or thumbnail-size file refuses; unreadable dimensions
+  are FAIL plus NOT MEASURED, never a silently skipped size
+  check. JPEG/WebP pixel data is not decoded by the audit (no
+  stdlib decoder); their integrity check is structural only.
 - [LOCKED 2026-12-24] Contact sheet before render, and the sheet
   shown to Skipper passes the sheet gate below before it may be
-  called QC-passed. Per block (about 12 beats/page [PROPOSAL]),
-  maximum 4 columns, panel width measured from the sheet image
-  (480 px on a 1920 px sheet is an operational [TEST] threshold,
-  WARN only, not a Skipper number), labels
-  outside the image (beat code, VO trigger word, estimated second
-  before ASR, map role, zoom state, asset status), two panels where
-  state changes, inset at real size plus a phone-size version.
-  A sheet is declared complete or incomplete explicitly; a
-  placeholder only ever appears on an incomplete sheet, and an
+  called QC-passed.
+- [TEST 2026-12-25, integration gate mechanics, pending Skipper]
+  Sheet format mechanics (not part of the lock above): per block
+  (about 12 beats/page [PROPOSAL]), maximum 4 columns, panel width
+  measured from the sheet image (480 px on a 1920 px sheet is an
+  operational [TEST] threshold, WARN only, not a Skipper number),
+  labels outside the image (beat code, VO trigger word, estimated
+  second before ASR, map role, zoom state, asset status), two
+  panels where state changes, inset at real size plus a phone-size
+  version. A sheet is declared complete or incomplete explicitly;
+  a placeholder only ever appears on an incomplete sheet, and an
   incomplete sheet cannot pass G-CONT.
 - [TEST 2026-12-25, pending Skipper] Rel transition sheet and
   effect specimen formats: Rel sheet 2 panels per transition (rail
@@ -177,18 +191,22 @@ Skipper's eye, never silently upgraded or hidden).
   labelled, differently coloured block; a contact shot shows contact;
   troops leave a castle only when the script says exit/surrender/
   sortie; the legend lists only who appears. Readable Abbasid blue
-  with an anti-near-black gate; a flood is an irregular wash, never
-  a circle. The drawing rules live in `04-video-creator`; the verdict
-  and the tells catalogue (`../review-qc/references/tells-anti-ppt.md`)
-  live here.
+  with an anti-near-black gate. The drawing rules live in
+  `04-video-creator`; the verdict and the tells catalogue
+  (`../review-qc/references/tells-anti-ppt.md`) live here.
+- [TEST 2026-12-25, pending Skipper] A flood is an irregular wash,
+  never a circle (`wash-lingkaran` tell). WARN/report until
+  Skipper locks the flood form; the troops/blue lock above is
+  unchanged.
 - [TEST 2026-12-25, pending Skipper] Pop-up only on a map shot,
   never over a clean still; pop-ups are re-mapped to the active
   script sentence, dropped/doubled pop-ups recorded; a pop-up does
   not cover label, legend, contact label, pin/arrow/troops/shield/
-  contact — collision is FIX position/size from the clean base
-  before integration, recorded as a reviewer finding in the verdict
-  list (never a creator-manifest field). Findings are WARN until
-  Skipper locks the rule.
+  contact — collision (`popup-menutup-legend` tell) is fixed by
+  position/size from the clean base before integration, recorded
+  as a reviewer finding in the verdict list (never a
+  creator-manifest field). Findings are WARN until Skipper locks
+  the rule.
 - [TEST 2026-12-25, pending Skipper] Vox-style-classic grammar as
   judged here: zoom lands on the place word, clean still, one slow
   camera move, the same map never two beats running (WARN at sheet
@@ -206,23 +224,34 @@ Skipper's eye, never silently upgraded or hidden).
 
 - [LOCKED 2026-12-24] Combined contact-sheet gate: per-asset QC is
   not enough; one item failing fails the sheet even if every still
-  passes at full size. The sheet file is opened and hashed, panel
-  width is measured from the sheet image, and every panel is
-  matched to a manifest unit (`panels_detail`: unit_id + displayed
-  label) with every unit appearing on a sheet — self-confessed
-  booleans are not evidence. Empty/placeholder panel on a sheet
-  claimed complete, a sheet declared incomplete, panel count
-  differing from the manifest, an unknown/swapped panel label, or
-  a unit on no panel = FAIL; label-vs-content beyond the displayed
-  code (stale caption, map panel labelled still or the reverse) is
-  a reviewer verdict-list finding, FAIL when recorded; still panel
-  under 480 px measured = WARN (operational [TEST], never holds
-  the gate);
-  region base (including a data-sheet region inset) without a
-  readable territory wash distinct from plain parchment/terrain =
-  FAIL. Gate result recorded per sheet (file name, panel count, panel
-  width, failed items); a failed sheet is never shown as pass
-  evidence.
+  passes at full size. Gate result recorded per sheet (file name,
+  panel count, panel width, failed items); a failed sheet is
+  never shown as pass evidence. The mechanics below are not part
+  of this lock.
+- [TEST 2026-12-25, integration gate mechanics, pending Skipper]
+  The sheet file is opened and hashed, dimensions and integrity
+  checked (above), panel width measured from the sheet image, and
+  every panel matched to a manifest unit (`panels_detail`:
+  unit_id + displayed label) with every unit appearing on a sheet
+  — self-confessed booleans are not evidence. Empty/placeholder
+  panel on a sheet claimed complete, a sheet declared incomplete,
+  panel count differing from the manifest, an unknown/swapped
+  panel label, or a unit on no panel = FAIL; label-vs-content
+  beyond the displayed code (stale caption, map panel labelled
+  still or the reverse) is a reviewer verdict-list finding, FAIL
+  when recorded; still panel under 480 px measured = WARN
+  (operational [TEST], never holds the gate).
+  `panels_detail` matching proves the manifest agrees with
+  itself, not that the sheet image shows those panels/labels:
+  the in-image panel/label check is MANUAL and mandatory
+  (checklist B), and the audit WARNs it on every sheet so a
+  plain/blank sheet never passes silently.
+- [TEST 2026-12-25, pending Skipper: region/tactical retirement
+  lock-or-trial undecided] Region base (including a data-sheet
+  region inset) without a readable territory wash distinct from
+  plain parchment/terrain (`region-tanpa-wash` tell) is reported
+  WARN. It does not hold the gate and no per-level verdict is
+  given while the region/tactical question is open.
 - [TEST 2026-12-25, integration gate, pending Skipper] Draft
   integration items, proven by real draft defects: fallback tier 0
   everywhere before render (fallback > 0 refuses render); duplicate
@@ -280,8 +309,10 @@ Skipper's eye, never silently upgraded or hidden).
   the creator puts the on-screen label list per unit (fire label,
   polity/city label, panel/card title, important names) into the
   frame manifest (the `important_names` field is declared per
-  unit, possibly empty; an absent field FAILs the pack format and a
-  declared-empty list is reported WARN, never silently passed), and
+  unit, possibly empty; an absent field and a declared-empty list
+  are both reported WARN, never silently passed — whether an
+  absent field or a missing important name holds G-CONT or is
+  report-only is [TEST pending Skipper], undecided), and
   review-qc matches each label's wording against the unit's
   `teks_kanon` by word-boundary phrase (a substring inside another
   word is not a match); an important name spoken in the VO but not

@@ -56,11 +56,16 @@ the verdict, it never restates the rule with new numbers.
 3. Mechanical audit first:
    `review-qc/scripts/manifest_audit.py --manifest frame-manifest.json
    --script <locked script>` — it opens every image/sheet file,
-   verifies real sha256, matches panels to units, and compares
-   script lines both ways. Exit 1 = FAIL items listed; exit 2 =
-   cannot run; exit 3 = NOT MEASURED (e.g. no `--script`), never a
-   pass. [TEST] findings WARN and do not hold the gate, except
-   integration-gate items. Render hold [LOCKED 2026-12-25, owned
+   verifies real sha256, parses dimensions and checks image/sheet
+   integrity (header-only/truncated/tiny refused; unreadable
+   dimensions FAIL + NOT MEASURED), matches panels to units, and
+   compares script lines both ways. Exit 1 = FAIL items listed;
+   exit 2 = cannot run; exit 3 = NOT MEASURED (e.g. no
+   `--script`), never a pass. [TEST] findings WARN and do not
+   hold the gate (incl. absent `important_names` [TEST pending
+   Skipper]), except integration-gate items. The audit WARNs on
+   every sheet that the in-image panel/label check is MANUAL and
+   mandatory — `panels_detail` alone never proves a sheet. Render hold [LOCKED 2026-12-25, owned
    by `06-assembly`]: no full-episode render without a new Skipper
    order, however green this gate is.
 4. Review/QC judges content at full size per still plus the sheet

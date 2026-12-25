@@ -50,9 +50,13 @@ episode-2+ rules never re-judge the published episode 1.
   duration, subtitle presence, audio/video duration difference,
   black intervals including short ones, loudness, cream/white edge
   margin). Expectation mismatches and [TEST] detector findings are
-  WARN here and never override the 06 report; without the report
-  the technical layer is NOT MEASURED, never PASS. The two layers
-  must never contradict: 06 FAIL holds, 07 evidence explains.
+  WARN here. Because this ownership model is itself [TEST], it
+  never holds G-VIDEO-QA: a missing or INCOMPLETE 06 report is
+  WARN, reported pending Skipper's verdict, and 07 evidence stands
+  on its own. A report that is present but FAILs, or names another
+  file by sha256, still FAILs here — that is an evidence
+  contradiction, not the ownership question. The two layers must
+  never contradict: 06 FAIL holds, 07 evidence explains.
 - [LOCKED 2026-12-25] Render hold (owned by `06-assembly`, pointed
   to here): no full-episode render without a new Skipper order;
   evidence-pack and fixture work may proceed, and a green
@@ -229,7 +233,16 @@ episode-2+ rules never re-judge the published episode 1.
   whitelist can never whitewash a full-file black picture or
   digital silence** (room tone fills silence, digital silence is
   forbidden [LOCKED 2026-12-23]; no black frames at joins,
-  06-assembly). Those FAIL whatever the whitelist says.
+  06-assembly). Those FAIL whatever the whitelist says. Full-file
+  black is cumulative: black intervals totalling >= 95% of the
+  duration, single or split, FAIL here; shorter black is WARN
+  here [TEST] and FAIL-governed by the 06 report (06 `blackdetect`
+  FAILs any black >= 1 frame), so the layers never contradict.
+  The aligned digital-silence FAIL threshold is **0.5 s at/below
+  -80 dB**: source `video_qc.py` 2026-12-25 (commit `a5b576b`),
+  newer and tighter than 06 `assembly_qc.py`'s 1.0 s (commit
+  `9605f3e`, same day), so 0.5 s wins; the 06 executor was flipped to 0.5 s
+  2026-12-25 (Sonnet S5), pointer bullet in 06 assembly rules.
 - [TEST 2026-12-25, pending Skipper] Trial thresholds, to calibrate
   on one real episode before any status rise, WARN only in this
   layer (the 06 report governs FAIL): black interval over 0.5 s
@@ -245,9 +258,23 @@ episode-2+ rules never re-judge the published episode 1.
   silence), which FAILs here too [LOCKED]. The cream/white
   edge-margin measurement is executed by `video_qc.py` on the
   assembled file; its numbers' one home is continuity-review
-  rules, pointed to, never restated. `signalstats`-style figures
-  are reported as per-block distributions against the episode
-  median, never as an absolute broadcast gate.
+  rules, pointed to, never restated. The executor applies those
+  thresholds **per edge and per edge pair** (top, bottom, left,
+  right, top+bottom, left+right) as well as combined, worst over
+  sampled frames: a left+right-only margin WARNs even when the
+  4-edge combined fraction stays under threshold. `video_qc.py`
+  memory is bounded by streaming (file hash and margin frames one
+  at a time, never the whole file or every sampled frame held);
+  measured 2026-12-25: peak RSS 194 MB (interpreter + ffmpeg
+  child) over 48 sampled 1080p margin frames, fixture bound
+  250 MB, so a 20-minute episode costs O(one frame), not ~1.3 GB
+  of held frames. A declared subtitle sidecar is validated cue by
+  cue (well-formed timestamps, end after start, inside the file,
+  non-empty text) even when a subtitle stream exists; a bare
+  `-->` proves nothing, and an empty (zero-duration) subtitle
+  stream FAILs. `signalstats`-style figures are reported as
+  per-block distributions against the episode median, never as an
+  absolute broadcast gate.
 - [TEST 2026-12-25, pending Skipper] One lever per fix pass; after a
   fix, re-run only the affected layer and record it in the decision
   log. The agent that rendered never verdicts L4 alone: L4 goes to

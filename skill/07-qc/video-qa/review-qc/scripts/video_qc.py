@@ -1,26 +1,33 @@
 #!/usr/bin/env python3
 """Technical QC evidence for a rendered Atlas file. Findings, no score.
 
-Ownership [TEST 2026-12-25, pending Skipper]: the assembled file's
-technical QC is owned by 06-assembly (`assembly_qc.py`); this
-script is subordinate to that report. It verifies the report
+Ownership [TEST 2026-12-25, pending Skipper]: the interim model
+puts the assembled file's technical QC with 06-assembly
+(`assembly_qc.py`); this script verifies the report
 (--assembly-report) names this exact file by sha256 and its RESULT,
 and it measures and prints its own evidence — resolution, fps,
 codec, format/stream durations, audio/video duration difference,
 subtitle stream/sidecar, black/freeze/silence intervals (short
 black intervals included, never silently dropped), loudness, and
-the cream/white edge-margin measurement (executor here; the
-numbers' one home is continuity-review creator/continuity-rules.md).
-Expectation mismatches and [TEST] detector thresholds are WARN
-here and never override the 06 report; without the report the
-technical layer is NOT MEASURED (exit 3), never PASS.
+the cream/white edge-margin measurement per edge and per edge pair
+(executor here; the numbers' one home is continuity-review
+creator/continuity-rules.md). Expectation mismatches and [TEST]
+detector thresholds are WARN here. Because the ownership model is
+itself [TEST], a missing or INCOMPLETE 06 report is WARN reported
+pending Skipper's verdict — it never holds this gate; a report that
+is present but FAILs, or names another file by sha256, still FAILs
+here (evidence contradiction, not ownership).
 
 Whitelist limits [LOCKED]: a whitelist can never whitewash a
-full-file black picture or digital silence (room tone fills
-silence, digital silence is forbidden [LOCKED 2026-12-23];
+full-file black picture (black intervals totalling >= 95% of the
+duration, single or cumulative) or digital silence (room tone
+fills silence, digital silence is forbidden [LOCKED 2026-12-23];
 no black frames at joins, 06-assembly). Those FAIL whatever the
 whitelist says. Other whitelisted findings drop to INFO; without
 a whitelist detectors only WARN and the gate is NOT MEASURED.
+Memory is bounded: the file hash and the edge-margin frames are
+streamed (one collage frame held at a time), never the whole file
+or every sampled frame.
 
 Exit 0 all measured gate items pass, 1 a gate item fails,
 2 cannot run (missing file/tool, invalid arguments/whitelist),
@@ -31,6 +38,13 @@ import argparse, hashlib, json, math, pathlib, re, subprocess, sys
 from collections import Counter
 
 TARGET_I, TOL_I, MAX_TP = -16.0, 0.5, -1.0  # owned by 06-assembly
+# Aligned digital-silence FAIL threshold: 0.5 s at/below -80 dB.
+# Source: this script, 2026-12-25 (a5b576b) — newer and tighter
+# than 06-assembly assembly_qc.py's 1.0 s (9605f3e, same day), so
+# 0.5 s wins and is recorded in creator/video-qa-rules.md; the 06
+# executor flip is owed by the 06 owner (pointer in 06 rules).
+DIGITAL_SILENCE_S, DIGITAL_SILENCE_DB = 0.5, -80
+FULL_BLACK_FRACTION = 0.95  # cumulative black >= this = full-file
 # (warn_s,) trial thresholds [TEST 2026-12-25]: WARN only, never FAIL
 WARN_S = {"black": 0.5, "freeze": 3.0, "silence": 3.0}
 FILTERS = {"black": ("blackdetect=d=0.03:pix_th=0.10", False),
@@ -92,10 +106,13 @@ def detect(path, kind, duration):
 
 
 def digital_silence(path, duration):
-    """Intervals at/below -80 dB: digital silence, not designed
-    silence over room tone. Whitelist can never exempt these."""
+    """Intervals at/below -80 dB for >= DIGITAL_SILENCE_S (aligned
+    0.5 s, see constant): digital silence, not designed silence
+    over room tone. Whitelist can never exempt these."""
     code, _, err = run(["ffmpeg", "-nostdin", "-i", str(path), "-vn",
-                        "-af", "silencedetect=noise=-80dB:d=0.5",
+                        "-af", f"silencedetect=noise="
+                               f"{DIGITAL_SILENCE_DB}dB:"
+                               f"d={DIGITAL_SILENCE_S}",
                         "-f", "null", "-"])
     if code != 0:
         return None
@@ -122,11 +139,37 @@ def uncovered(start, end, ranges):
     return [(s, e) for s, e in parts if e - s > 1e-6]
 
 
+def _strip_fractions(data):
+    """(cream+white, white) fractions of an rgb24 byte string."""
+    counts = Counter(bytes(data[i:i + 3])
+                     for i in range(0, len(data) - 2, 3))
+    total = sum(counts.values())
+    if not total:
+        return 0.0, 0.0
+    cream = white = 0
+    for px, n in counts.items():
+        r, g, b = px
+        if r >= WHITE_MIN and g >= WHITE_MIN and b >= WHITE_MIN:
+            white += n
+        elif (abs(r - CREAM_RGB[0]) <= CREAM_TOL
+              and abs(g - CREAM_RGB[1]) <= CREAM_TOL
+              and abs(b - CREAM_RGB[2]) <= CREAM_TOL):
+            cream += n
+    return (cream + white) / total, white / total
+
+
 def edge_margin(path, width, height, every_s):
-    """Worst cream/white edge-strip fractions over sampled frames.
+    """Worst cream/white edge fractions over sampled frames, per
+    edge (top/bottom/left/right), per edge pair (top+bottom,
+    left+right) and combined. A left+right-only margin must WARN
+    even when the 4-edge combined fraction stays under threshold,
+    so no single combined number decides.
 
     Executor for the continuity-review margin rule (numbers there).
-    Returns (worst_cream_white, worst_white, frames) or None."""
+    Frames are streamed from ffmpeg one collage frame at a time:
+    memory held is O(one frame), independent of episode length or
+    sample count. Returns (worst, frames) where worst maps
+    edge/pair/combined name -> (cream_white, white), or None."""
     if width < 2 * EDGE_PX or height < 2 * EDGE_PX or every_s <= 0:
         return None
     e = EDGE_PX
@@ -135,45 +178,116 @@ def edge_margin(path, width, height, every_s):
             f"[c]crop={e}:ih:0:0[left];[d]crop={e}:ih:iw-{e}:0[right];"
             f"[top][bot]vstack=inputs=2[tb];[left][right]hstack=inputs=2[lr];"
             f"[tb]pad=iw:{height}:0:0[tbp];[tbp][lr]hstack=inputs=2")
-    code, raw, _ = run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(path),
-                        "-vf", filt, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-                       binary=True)
-    if code != 0 or not raw:
-        return None
     collage_w = width + 2 * e
     frame_bytes = collage_w * height * 3
-    frames = len(raw) // frame_bytes
-    if frames == 0:
+    row = collage_w * 3
+    names = ("top", "bottom", "left", "right",
+             "top+bottom", "left+right", "combined")
+    worst = {n: (0.0, 0.0) for n in names}
+    frames = 0
+    try:
+        proc = subprocess.Popen(
+            ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path),
+             "-vf", filt, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    except FileNotFoundError as ex:
+        raise ToolMissing(ex.filename or "ffmpeg")
+    try:
+        while True:
+            buf = bytearray()
+            while len(buf) < frame_bytes:
+                chunk = proc.stdout.read(
+                    min(1 << 20, frame_bytes - len(buf)))
+                if not chunk:
+                    break
+                buf += chunk
+            if len(buf) < frame_bytes:
+                break
+            frames += 1
+            strips = {
+                "top": b"".join(buf[y * row:y * row + width * 3]
+                                 for y in range(e)),
+                "bottom": b"".join(buf[y * row:y * row + width * 3]
+                                    for y in range(e, 2 * e)),
+                "left": b"".join(
+                    buf[y * row + width * 3:
+                        y * row + (width + e) * 3]
+                    for y in range(height)),
+                "right": b"".join(
+                    buf[y * row + (width + e) * 3:(y + 1) * row]
+                    for y in range(height)),
+            }
+            frac = {n: _strip_fractions(d) for n, d in strips.items()}
+            # pair strips have equal pixel counts, so the pair
+            # fraction is the mean; combined is pixel-weighted
+            frac["top+bottom"] = tuple(
+                (frac["top"][i] + frac["bottom"][i]) / 2
+                for i in (0, 1))
+            frac["left+right"] = tuple(
+                (frac["left"][i] + frac["right"][i]) / 2
+                for i in (0, 1))
+            tb_px, lr_px = 2 * e * width, 2 * e * height
+            frac["combined"] = tuple(
+                (frac["top+bottom"][i] * tb_px
+                 + frac["left+right"][i] * lr_px) / (tb_px + lr_px)
+                for i in (0, 1))
+            for n in names:
+                worst[n] = (max(worst[n][0], frac[n][0]),
+                            max(worst[n][1], frac[n][1]))
+    finally:
+        if proc.stdout:
+            proc.stdout.close()
+        proc.wait()
+    if proc.returncode != 0 or frames == 0:
         return None
-    worst_cw = worst_w = 0.0
-    for f in range(frames):
-        data = raw[f * frame_bytes:(f + 1) * frame_bytes]
-        # valid pixels: top/bottom strips (rows < 2e, x < width) plus
-        # left/right strips (x >= width, all rows); pad is excluded
-        valid = bytearray()
-        row = collage_w * 3
-        for y in range(height):
-            seg = data[y * row:(y + 1) * row]
-            if y < 2 * e:
-                valid += seg[:width * 3]
-            valid += seg[width * 3:]
-        counts = Counter(bytes(valid[i:i + 3])
-                         for i in range(0, len(valid) - 2, 3))
-        total = sum(counts.values())
-        if not total:
-            continue
-        cream = white = 0
-        for px, n in counts.items():
-            r, g, b = px
-            if r >= WHITE_MIN and g >= WHITE_MIN and b >= WHITE_MIN:
-                white += n
-            elif (abs(r - CREAM_RGB[0]) <= CREAM_TOL
-                  and abs(g - CREAM_RGB[1]) <= CREAM_TOL
-                  and abs(b - CREAM_RGB[2]) <= CREAM_TOL):
-                cream += n
-        worst_cw = max(worst_cw, (cream + white) / total)
-        worst_w = max(worst_w, white / total)
-    return worst_cw, worst_w, frames
+    return worst, frames
+
+
+_CUE_TS = re.compile(
+    r"(?:(\d+):)?(\d{1,2}):(\d{2})[,.](\d{1,3})\s*-->\s*"
+    r"(?:(\d+):)?(\d{1,2}):(\d{2})[,.](\d{1,3})")
+
+
+def _cue_seconds(h, m, s, ms):
+    return (int(h or 0) * 3600 + int(m) * 60 + int(s)
+            + int(ms.ljust(3, "0")) / 1000.0)
+
+
+def subtitle_sidecar(path, duration):
+    """(ok, message): a sidecar passes only with >= 1 well-formed
+    cue (end > start, inside the file, non-empty text) — a bare
+    '-->' anywhere in the file proves nothing."""
+    spath = pathlib.Path(path)
+    if not spath.exists() or spath.stat().st_size == 0:
+        return False, f"subtitle sidecar {path} missing/empty"
+    text = spath.read_text(errors="replace")
+    cues = list(_CUE_TS.finditer(text))
+    if not cues:
+        return False, (f"subtitle sidecar {path} has no well-formed "
+                       "cue timestamps")
+    for i, m in enumerate(cues):
+        start = _cue_seconds(*m.group(1, 2, 3, 4))
+        end = _cue_seconds(*m.group(5, 6, 7, 8))
+        body = text[m.end():cues[i + 1].start()
+                    if i + 1 < len(cues) else len(text)]
+        body = re.sub(r"<[^>]+>", "", body).strip()
+        # drop a trailing cue index number of the next cue
+        body = re.sub(r"\n\s*\d+\s*$", "", body).strip()
+        if end <= start:
+            return False, (f"subtitle sidecar {path} cue {i + 1} "
+                           f"ends at/before its start ({start:.2f}-"
+                           f"{end:.2f}s)")
+        if duration > 0 and (start >= duration
+                             or end > duration + 1.0):
+            return False, (f"subtitle sidecar {path} cue {i + 1} "
+                           f"{start:.2f}-{end:.2f}s lies outside the "
+                           f"{duration:.2f}s file")
+        if not body:
+            return False, (f"subtitle sidecar {path} cue {i + 1} "
+                           "has no text")
+    return True, (f"subtitle sidecar {path} present with "
+                  f"{len(cues)} well-formed cue(s) (burn-in presence "
+                  "is frame evidence, checklist-owned)")
 
 
 def main():
@@ -228,16 +342,21 @@ def run_qc(a, src, exp_w, exp_h):
         warns.append(msg)
         print("WARN", msg)
 
-    data = src.read_bytes()
-    file_sha = hashlib.sha256(data).hexdigest()
-    print(f"INFO sha256 {file_sha} bytes {len(data)}")
+    hasher, nbytes = hashlib.sha256(), 0
+    with src.open("rb") as fh:  # streamed: never hold the whole file
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            hasher.update(chunk)
+            nbytes += len(chunk)
+    file_sha = hasher.hexdigest()
+    print(f"INFO sha256 {file_sha} bytes {nbytes}")
 
-    # 06-assembly report subordination [TEST pending Skipper ownership]
+    # 06-assembly report model [TEST pending Skipper ownership]:
+    # absence/INCOMPLETE is WARN reported pending Skipper, never a
+    # gate hold; a present FAIL or sha mismatch still FAILs below.
     if not a.assembly_report:
-        not_measured.append("06-assembly technical QC report absent: "
-                            "07 technical layer NOT MEASURED")
-        print("NOT MEASURED assembly report (06 owns technical QC "
-              "[TEST pending Skipper]; 07 evidence below does not pass it)")
+        warn("no 06-assembly technical QC report: ownership model "
+             "[TEST pending Skipper], reported, does not hold "
+             "G-VIDEO-QA; 07 evidence below stands on its own")
     else:
         rpath = pathlib.Path(a.assembly_report)
         if not rpath.exists():
@@ -256,8 +375,9 @@ def run_qc(a, src, exp_w, exp_h):
             fail("06-assembly technical QC RESULT FAIL — 07 cannot pass "
                  "what 06 failed")
         elif rresult.group(1) == "INCOMPLETE":
-            not_measured.append("06-assembly RESULT INCOMPLETE")
-            print("NOT MEASURED 06-assembly report RESULT INCOMPLETE")
+            warn("06-assembly report RESULT INCOMPLETE: ownership "
+                 "model [TEST pending Skipper], reported, does not "
+                 "hold G-VIDEO-QA")
         else:
             print("INFO 06-assembly report RESULT PASS, sha256 matches "
                   "this file")
@@ -328,17 +448,26 @@ def run_qc(a, src, exp_w, exp_h):
                      "1 frame + AAC priming allowance "
                      "[TEST pending Skipper: 06 report governs]")
     if subs:
+        sub_durs = []
+        for s in subs:
+            try:
+                sub_durs.append(float(s["duration"]))
+            except (KeyError, TypeError, ValueError):
+                sub_durs.append(None)
         print(f"INFO subtitle stream(s): "
-              f"{[s.get('codec_name') for s in subs]}")
-    elif a.subtitle:
-        spath = pathlib.Path(a.subtitle)
-        if not spath.exists() or spath.stat().st_size == 0 \
-                or "-->" not in spath.read_text(errors="replace"):
-            fail(f"subtitle sidecar {a.subtitle} missing/empty/no cues")
+              f"{[(s.get('codec_name'), d) for s, d in zip(subs, sub_durs)]}")
+        if all(d is not None and d <= 0 for d in sub_durs):
+            fail("subtitle stream(s) present but zero duration "
+                 "(empty stream proves no subtitles)")
+    if a.subtitle:
+        # a declared sidecar is validated even when a stream exists:
+        # a garbage sidecar never rides on a good stream
+        ok, msg = subtitle_sidecar(a.subtitle, duration)
+        if ok:
+            print("INFO", msg)
         else:
-            print(f"INFO subtitle sidecar {a.subtitle} present with cues "
-                  "(burn-in presence is frame evidence, checklist-owned)")
-    else:
+            fail(msg)
+    if not subs and not a.subtitle:
         not_measured.append("subtitle stream/sidecar absent")
         print("NOT MEASURED subtitles (no subtitle stream, no "
               "--subtitle sidecar; burn-in not measured by this script)")
@@ -372,14 +501,23 @@ def run_qc(a, src, exp_w, exp_h):
         ranges = [(float(r["start_s"]), float(r["end_s"]))
                   for r in (whitelist or [])
                   if r["kind"] in (kind, "all")]
+        # full-file black is cumulative: intervals totalling >= 95%
+        # of the duration FAIL whatever the whitelist says [LOCKED
+        # whitelist limit]; shorter black is WARN here [TEST] and
+        # FAIL-governed by the 06 report (06 blackdetect FAILs any
+        # black >= 1 frame), so the two layers never contradict
+        full_black = kind == "black" and duration > 0 and \
+            sum(e - s for s, e in found) >= FULL_BLACK_FRACTION * duration
+        if full_black:
+            fail(f"black intervals total "
+                 f"{sum(e - s for s, e in found):.2f}s of "
+                 f"{duration:.2f}s (>= {FULL_BLACK_FRACTION:.0%}) — "
+                 "a whitelist can never whitewash a full black "
+                 "picture [LOCKED]")
         for s, e in found:
             length = e - s
             print(f"INFO {kind} interval {s:.2f}-{e:.2f}s ({length:.2f}s)")
-            if kind == "black" and duration > 0 \
-                    and length >= 0.95 * duration:
-                fail(f"black {s:.2f}-{e:.2f}s covers the whole file — "
-                     "a whitelist can never whitewash a full black "
-                     "picture [LOCKED]")
+            if full_black:
                 continue
             for us, ue in uncovered(s, e, ranges):
                 ulen = ue - us
@@ -396,9 +534,12 @@ def run_qc(a, src, exp_w, exp_h):
             print("NOT MEASURED digital-silence detect")
         else:
             for s, e in ds:
-                fail(f"digital silence {s:.2f}-{e:.2f}s — room tone fills "
-                     "silence, digital silence is forbidden [LOCKED "
-                     "2026-12-23]; a whitelist can never exempt it")
+                fail(f"digital silence {s:.2f}-{e:.2f}s (>= "
+                     f"{DIGITAL_SILENCE_S}s at/below "
+                     f"{DIGITAL_SILENCE_DB} dB, aligned threshold) — "
+                     "room tone fills silence, digital silence is "
+                     "forbidden [LOCKED 2026-12-23]; a whitelist can "
+                     "never exempt it")
         loud = loudness(src)
         if loud is None:
             not_measured.append("loudness unmeasurable")
@@ -420,14 +561,23 @@ def run_qc(a, src, exp_w, exp_h):
             not_measured.append("edge-margin measurement failed")
             print("NOT MEASURED cream/white edge margin")
         else:
-            cw, wht, nframes = margin
+            worst, nframes = margin
             print(f"INFO cream/white edge margin worst over {nframes} "
-                  f"sampled frame(s): cream+white {cw:.3f}, white "
-                  f"{wht:.3f} (numbers: continuity-review rules [TEST])")
-            if cw > CREAM_WHITE_MAX or wht > WHITE_MAX:
-                warn(f"cream/white box margin: cream+white {cw:.3f} / "
-                     f"white {wht:.3f} over the continuity-review "
-                     "thresholds [TEST, WARN only]")
+                  "sampled frame(s), cream+white/white per edge: "
+                  + ", ".join(f"{n} {worst[n][0]:.3f}/{worst[n][1]:.3f}"
+                              for n in worst)
+                  + " (numbers: continuity-review rules [TEST])")
+            over = [n for n in worst
+                    if worst[n][0] > CREAM_WHITE_MAX
+                    or worst[n][1] > WHITE_MAX]
+            if over:
+                warn("cream/white box margin over the continuity-"
+                     "review thresholds on "
+                     + ", ".join(f"{n} (cream+white {worst[n][0]:.3f}"
+                                 f" / white {worst[n][1]:.3f})"
+                                 for n in over)
+                     + " [TEST, WARN only; per edge/pair, never "
+                       "hidden by the 4-edge combined fraction]")
     else:
         not_measured.append("edge margin not sampled")
         print("NOT MEASURED cream/white edge margin "
@@ -438,8 +588,8 @@ def run_qc(a, src, exp_w, exp_h):
         return 1
     if not_measured:
         return 3
-    print("PASS technical QC evidence (06 report PASS for this sha256; "
-          "eye/ear verdict still owed)")
+    print("PASS technical QC evidence (WARNs above stand, incl. any "
+          "[TEST pending Skipper] item; eye/ear verdict still owed)")
     return 0
 
 

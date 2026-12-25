@@ -64,3 +64,24 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   shown before its words are spoken is pre-training for data: the
   sheet's shape is introduced before its mechanism does work.
   Diagnosis only; never delays a locked card.
+
+## §4 Density and negative space [TEST]
+
+- [TEST 2026-12-25, Opus+Gemini four-style review, Skipper order
+  21:28 WIB; priority 1 of 4] Secondary content is pruned first:
+  a data sheet carries the claim the VO beat makes plus the minimum
+  geographic/contextual anchor needed to place it, and negative
+  space rises around that claim. Locked furniture T3/P3/A3/C3c
+  (§1) is unchanged — density falls inside the furniture, the
+  furniture itself is not redesigned by this test.
+- [TEST 2026-12-25] Pruning order: duplicate labels, secondary
+  rows, decorative vignette area, then secondary claims. Never
+  pruned: the hedge on an A3 number, the source of a competing
+  claim, the minimum place anchor, or a name the VO speaks.
+- [TEST 2026-12-25] Evidence limit recorded with the rule: the
+  measured edge density (Atlas 0.092 vs Vox 0.011) does not yet
+  separate map content from texture/furniture, so this test claims
+  readability relief, not a measured edge target. No numeric
+  density gate until that separation is measured; a sheet pruned
+  to a bare map with furniture dominating is a failed variant,
+  judged by Skipper's eye, not by a score.

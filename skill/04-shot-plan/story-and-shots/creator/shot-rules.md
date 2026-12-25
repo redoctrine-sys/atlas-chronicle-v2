@@ -379,3 +379,27 @@ no stage restates another's rule.
   played as a timed animatic (still frames + VO timing from the
   manifest) to judge rhythm; the animatic judges pacing only and
   locks nothing — sheets are still judged one by one by Skipper.
+
+## Scene cuts and internal visual beats [TEST]
+
+- [TEST 2026-12-25, Opus+Gemini four-style review, Skipper order
+  21:28 WIB; priority 2 of 4] Scene cuts stay slow; pace is made
+  inside the shot by an ordered sequence of internal visual beats,
+  one visual action per VO trigger word. What is new here is the
+  beat-order discipline only — the VO trigger word itself is
+  already owned by vo-trigger-timing and is not restated.
+- [TEST 2026-12-25] Simultaneous-action exception: where the
+  story event is simultaneous (contact, clash, a gate opening as
+  troops exit), the actions stay simultaneous so contact remains
+  whole; sequencing must never split one event into false order.
+- [TEST 2026-12-25] Empty-map duration and shot duration are
+  separate metrics and are reported separately: a long shot with
+  internal beats is not an empty map, and a short empty map is
+  not excused by a fast cut rate. Neither metric is a score or
+  a target; both are reported for Skipper's eye verdict.
+- [TEST 2026-12-25] Risk recorded: micro-keyframing every word
+  turns the shot into a slide. Internal beats follow spoken
+  claims, not every word; a beat with no claim change does not
+  move. Fern/Vox cut rates (19-39 and 21-29 cuts/min measured)
+  are rejected for Atlas texture; Atlas measured 4.98 cuts/min,
+  median shot 9.37 s, on the locked prologue sample only.

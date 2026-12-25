@@ -59,6 +59,26 @@ is adopted by this skill.
   any block use. Boiling linework remains [NOT IN ENGINE] until
   connected.
 
+
+## Ink trail [TEST]
+
+- [TEST 2026-12-25, Opus+Gemini four-style review, Skipper order
+  21:28 WIB; priority 4 of 4, last] Ink trail is a look only:
+  the acting-party law it decorates is already locked in
+  constraint-rules and is not restated here. A moving party may
+  leave a temporary ink trail in its own party colour showing
+  where it has just travelled.
+- [TEST 2026-12-25] The trail is temporary and fades behind the
+  party; it never accumulates into a permanent route, border, or
+  territory claim. Its stroke, opacity, and fade must read
+  distinctly from map borders, territory wash edges, and the
+  contact symbol, so trail, boundary, and contact are never
+  confused at phone size.
+- [TEST 2026-12-25] Risk recorded: overlapping trails tangle
+  into brown mud over the contact point. Where trails would
+  cross or cover contact, the trail is dropped for that beat —
+  contact visibility (locked) wins over the trail (test).
+
 ## Forbidden
 
 - Shader/preset looks imported wholesale (grain/posterize Vox

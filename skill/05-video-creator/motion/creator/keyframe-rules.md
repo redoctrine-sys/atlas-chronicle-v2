@@ -126,6 +126,25 @@ not Skipper's numbers, except where marked [LOCKED].
   fixed. Hedge-first A3 rule is unchanged: an unverified number is
   never countered as exact fact.
 
+
+## Stepped annotation [TEST]
+
+- [TEST 2026-12-25, Opus+Gemini four-style review, Skipper order
+  21:28 WIB; priority 3 of 4] Stepped annotation is limited to
+  the appearance and progression of simple shapes only: a line
+  grows, a circle closes, a highlight steps on. The underlying
+  map, camera zoom, and troop movement stay continuous; stepped
+  timing never applies to them.
+- [TEST 2026-12-25] The Vox gradual-run median (1.2 s measured)
+  is evidence, not a rhythm to lock to: step timing follows the
+  VO trigger word and the label reading floor, never a copied
+  donor cadence. No numeric step gate.
+- [TEST 2026-12-25] Risk recorded: on Atlas texture (edge
+  density 0.092, about 8x Vox flat graphic) a stepped shape can
+  read as a dropped frame or render bug. A stepped variant that
+  reads as a defect at phone size fails the test by Skipper's
+  eye, however correct its timing table is.
+
 ## Forbidden
 
 - Naming an effect in a shot plan by adjective ("schematic

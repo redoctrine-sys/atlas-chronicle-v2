@@ -1,5 +1,18 @@
 # Changelog — motion
 
+## [1.4.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  21:28 WIB, applying the Opus + Gemini four-style review
+  (map-based / Fern / Vox / Atlas classic, measured deconstructions
+  in `reference/episode/umum/`).
+- What: [TEST] stepped annotation limited to appearance/progression of simple shapes (line, circle, highlight); map, zoom, and troops stay continuous; Vox 1.2 s cadence is evidence, not a locked rhythm.
+- Why: Skipper ordered both reviewers' suggestions applied, in
+  Gemini's priority order (data-sheets, shot-plan, motion stepped,
+  ink trail last), all as [TEST] with Gemini's modifications; no
+  locked rule changed, no score, no new gate. Minor bump: new test
+  rules added.
+
 ## [1.3.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), applying the 2026-12-25

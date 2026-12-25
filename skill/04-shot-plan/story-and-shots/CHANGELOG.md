@@ -5,6 +5,19 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.2.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  21:28 WIB, applying the Opus + Gemini four-style review
+  (map-based / Fern / Vox / Atlas classic, measured deconstructions
+  in `reference/episode/umum/`).
+- What: [TEST] scene cuts slow, internal visual beats ordered one action per VO trigger word, simultaneous-action exception for contact, empty-map duration reported separately from shot duration, Fern/Vox cut rates rejected for Atlas texture.
+- Why: Skipper ordered both reviewers' suggestions applied, in
+  Gemini's priority order (data-sheets, shot-plan, motion stepped,
+  ink trail last), all as [TEST] with Gemini's modifications; no
+  locked rule changed, no score, no new gate. Minor bump: new test
+  rules added.
+
 ## [1.1.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane pendalaman shot-plan), on Skipper's

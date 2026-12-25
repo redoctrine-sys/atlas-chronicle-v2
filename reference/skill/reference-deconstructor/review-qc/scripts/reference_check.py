@@ -110,8 +110,8 @@ def main():
         meas=section(t,"Measurements")
         if meas and "NOT MEASURED" in meas:
             fails.append(f"{p}: measurements NOT MEASURED, re-measure before verdict")
-        elif meas and "single-source" in meas and not re.search(r"\d",meas):
-            fails.append(f"{p}: single-source Measurements without any number: NOT MEASURED")
+        elif meas and not re.search(r"\d",meas):
+            fails.append(f"{p}: Measurements without any number: NOT MEASURED")
         elif meas and "Discrepancy:" not in meas and "single-source" not in meas:
             fails.append(f"{p}: Measurements lacks two-tool Discrepancy line or single-source mark")
         finds=bullets(section(t,"Findings"))

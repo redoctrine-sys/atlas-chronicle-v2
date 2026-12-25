@@ -18,7 +18,7 @@ def main():
     ocr = {"status":"NOT MEASURED","reason":"tesseract not installed"}
     if shutil.which("tesseract"):
         r = subprocess.run(["tesseract",a.image,"stdout"],capture_output=True,text=True)
-        ocr = {"status":"MEASURED","text":r.stdout.strip()[:2000]}
+        ocr = {"status":"MEASURED","text":r.stdout.strip()[:2000]} if r.returncode==0 else {"status":"NOT MEASURED","reason":"tesseract failed"}
     print(json.dumps({"mode":"image","file":a.image,"format":im.format,
       "width":im.width,"height":im.height,"aspect":round(im.width/im.height,3),
       "palette":palette,"mean_luminance_0_255":mean_lum,

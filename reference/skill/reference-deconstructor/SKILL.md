@@ -59,3 +59,6 @@ Skipper.
 python3 review-qc/scripts/reference_check.py ../../episode
 python3 tests/run_fixtures.py
 ```
+
+
+Measure first with `creator/scripts/measure_video.py`, `measure_image.py`, or `measure_text.py` per mode; findings cite that JSON output as evidence.

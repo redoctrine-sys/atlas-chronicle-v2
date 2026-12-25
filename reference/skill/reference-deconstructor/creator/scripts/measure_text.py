@@ -6,6 +6,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("text")
     a = ap.parse_args()
     t = open(a.text, encoding="utf-8", errors="replace").read()
+    if not t.strip(): print(json.dumps({"mode":"text","status":"NOT MEASURED","reason":"empty"})); return 2
     paras = [p for p in re.split(r"\n\s*\n", t) if p.strip()]
     sents = [s for s in re.split(r"(?<=[.!?])\s+", t.replace("\n"," ")) if s.strip()]
     words = re.findall(r"[A-Za-zÀ-ÿ']+", t.lower())

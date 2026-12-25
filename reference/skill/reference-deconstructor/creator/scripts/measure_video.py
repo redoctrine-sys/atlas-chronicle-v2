@@ -16,7 +16,9 @@ def main():
     if probe.returncode: print(json.dumps({"error":"ffprobe failed"})); return 2
     info = json.loads(probe.stdout); dur = float(info["format"]["duration"])
     vs = next((s for s in info["streams"] if s["codec_type"]=="video"), {})
-    sc = run(["ffmpeg","-i",a.video,"-filter:v",f"scdet=t={a.threshold}","-f","null","-"])
+    if not vs: print(json.dumps({"mode":"video","status":"NOT MEASURED","reason":"no video stream"})); return 2
+    sc = run(["ffmpeg","-xerror","-i",a.video,"-filter:v",f"scdet=t={a.threshold}","-f","null","-"])
+    if sc.returncode: print(json.dumps({"mode":"video","status":"NOT MEASURED","reason":"scdet failed"})); return 2
     cuts = sorted({round(float(m),3) for m in re.findall(r"lavfi\.scd\.time: ([\d.]+)", sc.stderr)})
     bounds = [0.0]+[c for c in cuts if 0 < c < dur]+[round(dur,3)]
     shots = [round(bounds[i+1]-bounds[i],3) for i in range(len(bounds)-1)]

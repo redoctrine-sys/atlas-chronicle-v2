@@ -15,3 +15,14 @@ Engagement checked 2026-12-25 on project/search pages.
 Rejected: HyperFrames composition/overlay system as a home,
 caption drop/rail/embed for Atlas subtitles, CSS-card aesthetics
 over locked parchment furniture.
+## Deepening 2026-12-25 [TEST]
+
+| Source | Licence | Adopted concept | Lane |
+|---|---|---|---|
+| mapbox/polylabel | ISC per port; repo origin recorded "other" in index — read LICENSE before importing any code | Pole of inaccessibility as candidate polity-label anchor + pole distance as readability margin; locked hierarchy/zero-overlap/pin rules still win | creator + review-qc |
+| beegnyc case 05 | trial proposal, not an Atlas rule | Label reading-time report, subtitle-plaque keep-out in the label rect set, small-screen + freeze-hierarchy report | creator + review-qc |
+
+Rejected in this deepening: discrete labelled zoom steps / locator
+inset per step (beegnyc 32 chain) — continuous Vox zoom is locked,
+region/tactical categories stay deleted; free pole placement that
+overrides locked label hierarchy or moves locked furniture.

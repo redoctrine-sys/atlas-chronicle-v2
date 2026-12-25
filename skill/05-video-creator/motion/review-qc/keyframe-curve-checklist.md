@@ -17,3 +17,5 @@ which FAIL. Script: `scripts/effect_check.py`; fixtures:
 | 7 | Anti-slide | MANUAL | map differs from previous beat or carries effect/move/reason |
 | 8 | Not-in-engine honesty | MANUAL | contact-pop/rout-in-beat/punch-in/parallax/cadence/boiling marked [NOT IN ENGINE] until connected + verdicted |
 | 9 | Sequential proof | MANUAL | 0/0.5/1 frames from real base/locked assets, diffed vs locked reference |
+| 10 | Mid-frame truth | MANUAL | frozen fraction-0.5 frame reads as true data (beegnyc 25); an interpolated state that never existed is labelled schematic or dissolved, never presented as a snapshot [TEST] |
+| 11 | Counter mechanics | MANUAL | tabular digits, reserved width, no overshoot on serious numbers [TEST, beegnyc 35] |

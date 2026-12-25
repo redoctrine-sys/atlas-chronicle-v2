@@ -13,3 +13,17 @@ Engagement checked 2026-12-25 on project/search pages.
 Rejected: ASR-authored captions, karaoke word-highlight subtitle
 style (plaque style is typography's locked form), cursor-click
 beat grammar, sound-reactive zoom as law.
+## Deepening 2026-12-25 [TEST]
+
+| Source | Licence | Adopted concept | Lane |
+|---|---|---|---|
+| ctc-forced-aligner | code BSD-2; default MMS weights CC-BY-NC 4.0 | Forced-alignment concept + digit/name normalisation on a copy; NC weights rejected for monetised production | creator + review-qc |
+| Montreal Forced Aligner | code MIT; models CC BY 4.0 / CC0 per source | Commercial-safe aligner path beside the WhisperX English wav2vec2 path; model + weight licence declared, else timing stays estimated | creator + review-qc |
+| FFmpeg `freezedetect` | LGPL-2.1+ / GPL by build | Silence-freeze evidence report; not in the checker yet | review-qc |
+
+Sync quality is reported as a delta distribution (median +
+worst-decile + estimated-binding count), never a score. Rejected in
+this deepening: MMS CC-BY-NC weights for production alignment;
+karaoke word-highlight or VO-repeating caption overlays against the
+locked subtitle plaque (beegnyc 24 coherence applies to overlay/
+data-sheet text, never to mandatory subtitles).

@@ -79,6 +79,18 @@ is data; an undeclared state or transition does not render.
   checked, not remembered (motion-doctrine concept, downgraded
   from gate to test record).
 
+- [TEST 2026-12-25] The declared state sequence exports as a plain
+  timeline record (OpenTimelineIO concept, Apache-2.0: order, length,
+  joins with purpose) beside the shot data, so assembly and QC read
+  the same joins the plan declared. Export is an audit surface, not
+  a second source of truth: shot data wins on conflict, and the
+  conflict is reported.
+- [TEST 2026-12-25, beegnyc 04/05 trial] A cut point is justified by
+  naming which factor changed — movement, rhythm, story, emotion
+  (beegnyc 04) — or which viewer question the beat answers/opens
+  (beegnyc 05). A join naming neither returns to clean cut or Rel;
+  this extends, and does not replace, the declared-purpose rule.
+
 ## Forbidden
 
 - Block change without Rel; hard-cut picture + fading text card

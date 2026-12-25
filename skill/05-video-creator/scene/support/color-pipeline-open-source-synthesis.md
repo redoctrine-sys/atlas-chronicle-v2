@@ -14,3 +14,12 @@ Engagement checked 2026-12-25 on project/search pages.
 Rejected: LUT/preset packs, look profiles from other channels,
 emotion-to-colour tables, FABDEM-class NC data anywhere in the
 base chain (map-creator pointer).
+## Deepening 2026-12-25 [TEST]
+
+| Source | Licence | Adopted concept | Lane |
+|---|---|---|---|
+| Okabe–Ito / Paul Tol / ColorBrewer / cividis | no formal licence (credit) / BSD-3 / Apache-style + attribution / CC0 | Red-green colour-vision simulation as a report on neighbouring-polity separation only; direct labels stay the backup identity channel | creator + review-qc |
+
+Rejected in this deepening: any CVD palette replacing locked polity
+colours or the wash-vs-parchment eye check; Rough.js-style hachure
+costume over wash/border (effects/vfx home, leader-line test only).

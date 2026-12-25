@@ -15,3 +15,5 @@ defects and FAIL. Script: `scripts/layout_check.py` (commands in
 | 6 | Shield honesty | MANUAL | emblem only when verified entity+date; plain shield otherwise; no default cross/generic crescent |
 | 7 | Panel keep-out | MANUAL | panel/still covers no event point/hard subject; data-sheet fullscreen-vs-panel by information amount [TEST] |
 | 8 | Safe-area / signalling | script + MANUAL | rects inside declared safe area [TEST warn]; marker only on the next target [TEST, beegnyc] |
+| 9 | Small-screen + freeze hierarchy | MANUAL | contact sheet downscaled to phone width: title, year, named label, legend still readable; frozen mid-beat frame hierarchy reads subject first [TEST, beegnyc case 05]. Report only |
+| 10 | Label margin | MANUAL | polity label anchor margin (pole distance) recorded where wash geometry exists; hand-moved anchors carry a reason [TEST] |

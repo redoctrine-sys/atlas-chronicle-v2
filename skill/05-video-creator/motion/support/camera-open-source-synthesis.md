@@ -15,3 +15,15 @@ Engagement checked 2026-12-25 on project/search pages.
 Rejected: Mapbox GL JS (non-OSS licence since 2020), oversized
 cursor, lens/shot-size dictionary as map grammar, never-stopping
 continuous camera as default.
+## Deepening 2026-12-25 [TEST]
+
+| Source | Licence | Adopted concept | Lane |
+|---|---|---|---|
+| D3 `interpolateZoom` (Van Wijk & Nuij) | ISC (D3) | Centre + viewport width interpolated as one curved path; curvature `rho` (default √2) and start/end viewports declared, path duration scaled to the VO sentence | creator + review-qc |
+| beegnyc case 05 | trial proposal, not an Atlas rule | Labels enter after camera settle; camera speed reported (peak zoom/pan rate) with no threshold until a sounded clip is verdicted | creator + review-qc |
+
+Rejected in this deepening: speed ramp, whip pan and match cut as
+map grammar; pitch-bearing/orbit/3D-globe camera (deck.gl/Cesium
+class) against the locked flat map; punch-in/oversized
+cursor/zoom-blur as defaults (stay test-only/rejected as before);
+discrete zoom steps against locked continuous Vox zoom.

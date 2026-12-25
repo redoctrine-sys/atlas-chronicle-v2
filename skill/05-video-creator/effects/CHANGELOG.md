@@ -1,5 +1,18 @@
 # Changelog — effects
 
+## [1.2.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), applying the 2026-12-25
+  video-creator deepening research report on Skipper's order.
+- What: Deepening [TEST 2026-12-25] from the video-creator research report: timeline-record export + cut justification (state), seeded-wobble leader-line candidate [NOT IN ENGINE] (vfx); state rows 11–12 as post-render audit surface (script concept, not in checker); synthesis adopted/rejected recorded per discipline.
+- Why: close the gaps the research found (unnamed zoom path, label
+  anchor method, rendered-join audit, aligner weight licence,
+  explanatory-motion grammar, small-screen readability) as [TEST]
+  report-only rules. Locked rules unchanged and winning every
+  conflict; no score, no new gate or threshold; beegnyc stays a
+  trial proposal, not an Atlas rule. Minor bump: new test rules and
+  checklist rows added, no locked meaning changed.
+
 ## [1.1.1] - 2026-12-25
 
 - Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.

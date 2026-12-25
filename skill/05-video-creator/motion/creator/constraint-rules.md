@@ -88,6 +88,11 @@ to Skipper. Superseded/rejected items live in
   fraction, so QC can freeze start/middle/end. A shot that only
   exists in playback is reported by G-CONSTRAINT [TEST], does not hold the gate.
 
+- [TEST 2026-12-25] Licence is recorded in three parts before any
+  donor adoption: code licence, model-weight licence, data licence.
+  A permissive code licence does not clear non-commercial weights
+  or data. Unrecorded licence = concept only, in our own words.
+
 ## Forbidden
 
 - Drawing idle non-contact garrisons, merging named vassals,

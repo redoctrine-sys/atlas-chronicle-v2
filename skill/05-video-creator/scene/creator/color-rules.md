@@ -83,6 +83,14 @@ to Skipper. Superseded/rejected items live in
   verdict wash separation. Tool adoption is synthesis-file
   material, not a rule.
 
+- [TEST 2026-12-25] Neighbouring-polity separation is also reported
+  under red-green colour-vision simulation (Okabe-Ito/Tol/ColorBrewer
+  thinking, report only). Simulation never recolours a locked polity
+  colour and never overrides the wash-vs-parchment eye check; a pair
+  that collapses under simulation is flagged for Skipper with the
+  frame, and direct labels remain the backup channel (colour is
+  never the only carrier of identity).
+
 ## Forbidden
 
 - HARD H3 wash, flat saturated nation fill, solid sea fill,

@@ -71,6 +71,25 @@ plaque geometry or assembly numbers.
   state-machine/06-audio; sync verifies picture does not change
   inside the silence except the declared rail/quote state.
 
+- [TEST 2026-12-25] Forced-alignment upgrades record the alignment
+  model and its weight licence beside the timing. Default MMS
+  weights behind ctc-forced-aligner / torchaudio MMS_FA are
+  CC-BY-NC 4.0 and are not used for monetised production; a
+  permissively licensed per-language aligner (WhisperX English
+  wav2vec2 path, Montreal Forced Aligner models CC BY/CC0 per
+  source) is declared instead, or timing stays estimated:true.
+  ASR still audits timing only and never authors subtitle text
+  (locked above).
+- [TEST 2026-12-25] Numbers and proper names in the VO line are
+  normalised on a copy for alignment (digits spelled out) because
+  CTC aligners drop digits/symbols; the locked subtitle text is
+  never the normalised copy. A trigger word that is a number is
+  timed from the normalised copy and marked as such.
+- [TEST 2026-12-25] Sync quality is reported as a distribution, not
+  a score: per-episode median and worst-decile visual-minus-word
+  delta, plus the count of bindings timed by estimate. No pass
+  number is claimed; the 0-300 ms target above stays [TEST].
+
 ## Forbidden
 
 - Visual change with no trigger word; trigger word not present

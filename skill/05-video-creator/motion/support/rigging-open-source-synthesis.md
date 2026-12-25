@@ -14,3 +14,12 @@ Engagement checked 2026-12-25 on project/search pages.
 Rejected: articulated character IK for troop blocks, physics
 simulation as movement truth (routes are sourced data), baked
 sprite-sheet battles that cannot be re-timed to VO words.
+## Deepening 2026-12-25 [TEST]
+
+No new donor adopted; beegnyc 32 route-at-sentence-speed (already in
+the table above) is now stated as a [TEST] rule in
+`../creator/rigging-rules.md`, bounded by acting-troops law
+(constraint home): it never draws an idle non-contact garrison or a
+complete legend of absent parties to fill a frame. Rejected again:
+Spine/Rive-editor/IK character rigs for upright locked troop blocks,
+and physics simulation as movement truth.

@@ -14,3 +14,14 @@ Engagement checked 2026-12-25 on project/search pages.
 Rejected: Shadertoy-style shader imports (per-shader licences,
 look-first), path-traced 3D, particle packs as defaults,
 bloom/glow over parchment.
+## Deepening 2026-12-25 [TEST]
+
+| Source | Licence | Adopted concept | Lane |
+|---|---|---|---|
+| Rough.js | MIT | Seeded, per-element fixed hand-drawn wobble as a leader-line-only test candidate; boiling stays [NOT IN ENGINE] until connected and verdicted | creator |
+
+Rejected in this deepening: Rough.js as map costume (grain/hachure
+over wash, torn border, shields or labels — locked assets untouched,
+Vox/sketch costume before evidence); shader/preset packs,
+bloom/glow and default weather particles (already rejected above, no
+new evidence).

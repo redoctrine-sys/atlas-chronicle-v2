@@ -14,3 +14,17 @@ Engagement checked 2026-12-25 on project/search pages.
 Rejected: Z3/OR-Tools class solvers as production dependency
 (declaration checking is enough), HyperFrames contract as law,
 seam verifier as a second gate beside G-CONSTRAINT.
+## Deepening 2026-12-25 [TEST]
+
+| Source | Licence | Adopted concept | Lane |
+|---|---|---|---|
+| Motion Canvas | MIT | Scene as generator program = deterministic seek(t) evidence for the existing seek contract; editor not adopted | review-qc |
+
+Licence recording is now three-part [TEST] (code / model weights /
+data) in `../creator/constraint-rules.md`; a permissive code licence
+never clears non-commercial weights or data. Rejected in this
+deepening: motion/retention/VMAF quality scores as gates (no locked
+rubric — SSIM/PSNR only as technical regression against a locked
+reference, retention forensics only as post-publish diagnosis), and
+an automated taste model (beegnyc 37) as judge — taste verdicts stay
+Skipper's eye/ear.

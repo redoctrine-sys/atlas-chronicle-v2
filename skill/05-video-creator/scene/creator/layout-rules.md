@@ -104,6 +104,20 @@ stated.
   point or hard subjects (event pin, contact point, arrows,
   shields/troops); placement is dynamic per shot.
 
+- [TEST 2026-12-25] A polity label anchor starts from the polygon's
+  pole of inaccessibility (polylabel concept: the interior point
+  farthest from the outline, not the centroid) when wash geometry
+  exists; the pole distance is recorded in shot data as the label's
+  readability margin. The pole is a candidate, not a lock: hierarchy,
+  zero overlap, never on another polity's wash, and never covering its
+  own pin (locked above) still win, and a hand-moved anchor records
+  why. No wash geometry, no pole claim.
+- [TEST 2026-12-25, beegnyc case 05 trial] Label hold is reported
+  against reading time (words/3 + 1 s) per label; a label that leaves
+  before its reading time is reported, not failed, until a sounded
+  clip is verdicted. Subtitle plaque keep-out is part of the label
+  rect set: no label/furniture rect intersects the plaque rect.
+
 ## Forbidden
 
 - Baked labels in a base map; manual label erasure/patching

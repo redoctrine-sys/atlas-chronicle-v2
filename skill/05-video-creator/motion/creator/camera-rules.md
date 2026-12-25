@@ -82,6 +82,25 @@ to Skipper. Superseded/rejected items live in
   shot plans mark it [NOT IN ENGINE] until connected and
   verdicted.
 
+- [TEST 2026-12-25] Continuous zoom interpolates centre + viewport
+  width as one curved path (Van Wijk & Nuij zoom interpolation,
+  d3.interpolateZoom concept, ISC), not centre-pan and zoom as two
+  separate tweens. Curvature (rho) and start/end viewports are
+  declared in shot data; the path-derived duration is scaled to the
+  VO sentence and still lands on the place word (sync measures).
+  One slow move per transition is unchanged: the curved path is that
+  one move, never a second move stacked on it.
+- [TEST 2026-12-25] Camera speed is reported, not gated: peak zoom
+  rate (octaves/second) and peak pan rate (viewport widths/second)
+  per move, printed beside the beat. No threshold is claimed until
+  Skipper verdicts a sounded clip; "slow / not dizzying" stays his
+  eye, these numbers only make two candidate clips comparable.
+- [TEST 2026-12-25] Pins/labels enter after the camera settles:
+  label entry is bound to camera velocity near zero at the end of
+  the declared path, not to a fixed delay. A label entering while
+  the map still moves under it is reported (reading while zooming,
+  beegnyc case 05 anti-pattern).
+
 ## Forbidden
 
 - Orbit/tilt 3D camera on the classic flat map.

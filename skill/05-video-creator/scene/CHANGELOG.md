@@ -1,5 +1,18 @@
 # Changelog — scene
 
+## [1.2.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), applying the 2026-12-25
+  video-creator deepening research report on Skipper's order.
+- What: Deepening [TEST 2026-12-25] from the video-creator research report: polylabel label-anchor candidate + reading-time/plaque keep-out (layout), relief azimuth declaration (lighting), CVD simulation report (colour); layout rows 9–10 and colour row 9; synthesis adopted/rejected recorded per discipline.
+- Why: close the gaps the research found (unnamed zoom path, label
+  anchor method, rendered-join audit, aligner weight licence,
+  explanatory-motion grammar, small-screen readability) as [TEST]
+  report-only rules. Locked rules unchanged and winning every
+  conflict; no score, no new gate or threshold; beegnyc stays a
+  trial proposal, not an Atlas rule. Minor bump: new test rules and
+  checklist rows added, no locked meaning changed.
+
 ## [1.1.1] - 2026-12-25
 
 - Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.

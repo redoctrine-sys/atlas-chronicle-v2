@@ -51,6 +51,14 @@ is adopted by this skill.
 - [LOCKED, date unknown] Effects are non-graphic: no blood, no
   gore, battle consequence over contact spectacle (constraint).
 
+- [TEST 2026-12-25] Hand-drawn wobble, if ever tested, is seeded and
+  fixed per element (Rough.js concept, MIT): same seed every frame,
+  so the line boils in place instead of flickering. It never touches
+  locked assets (torn border, wash edge, shields, labels); first
+  candidate surface is a leader line only, Skipper verdict before
+  any block use. Boiling linework remains [NOT IN ENGINE] until
+  connected.
+
 ## Forbidden
 
 - Shader/preset looks imported wholesale (grain/posterize Vox

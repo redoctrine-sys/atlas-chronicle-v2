@@ -21,3 +21,18 @@ Rejected: animated-borders-d3js / anymotion / iart-ai code
 (licence unverified from repo), Moving Polygons (not open
 source, morph idea only), UI pattern libraries as Atlas effects.
 No download/install from this catalogue without Skipper's order.
+## Deepening 2026-12-25 [TEST]
+
+| Source | Licence | Adopted concept | Lane |
+|---|---|---|---|
+| Manim Community | MIT | Create/Transform/Indicate/Fade as the explanatory-motion naming grammar for existing Atlas effects; not an engine, Indicate never a continuous pulse | creator |
+| Motion (ex-Framer Motion) | MIT | Spring/stagger vocabulary as an open alternative beside anime.js | creator |
+| flubber | MIT (secondary source; read LICENSE before code use) | Shape morph only with a shared dimension, else cut | creator |
+| beegnyc 35 | trial proposal, not an Atlas rule | Counter mechanics: tabular digits, reserved final width, no overshoot on serious numbers; A3 hedge-first unchanged | creator + review-qc |
+
+Rejected in this deepening: Remotion or GSAP claimed as open source
+or adopted as engine (own licences; frame-pure/seek concept only);
+morph between shapes with no shared dimension (claims a data change
+that never happened — cut/dissolve instead); Glaxnimate/Friction/
+Synfig (GPL-3.0) and OpenToonz (BSD-3) as pipeline — GUI hand-drawn
+timelines are not bound to beat data + VO words.

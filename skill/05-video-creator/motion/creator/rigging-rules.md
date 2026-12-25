@@ -77,6 +77,15 @@ v4, furniture) do not change because a rig moves them.
   zoom; garrison tight to the inner wall, never floating in the
   town centre; town centre stays clean.
 
+- [TEST 2026-12-25] Route/column speed follows the sentence: a route
+  finishes drawing on its destination word (beegnyc 32), a stop
+  dot + label lands when the place is spoken, and the finished
+  route fades only when a comparison needs the frame. Speed is
+  derived from word timing, never a fixed px/second token.
+  Acting-troops law is unchanged and owned by constraint: this
+  speed rule never draws an idle non-contact garrison to fill a
+  route.
+
 ## Forbidden
 
 - All blocks moving in unison, or one side moving as one slab.

@@ -16,3 +16,6 @@ which FAIL as NOT MEASURED / false claim. Feel is Skipper's eye.
 | 7 | Smooth zoom | MANUAL | eased full-rate zoom, no stepping [LOCKED] |
 | 8 | Return framing | MANUAL | same region returns on same base/framing; region change zooms out first [TEST, beegnyc] |
 | 9 | Not-in-engine honesty | MANUAL | push-through / punch-in / parallax marked [NOT IN ENGINE] or verdicted test, never claimed as rendered |
+| 10 | Zoom path declared | MANUAL | start/end viewport + curvature in shot data; centre and width interpolate as one path [TEST] |
+| 11 | Speed report | MANUAL | peak zoom/pan rate printed per move; no threshold claimed [TEST] |
+| 12 | Label after settle | MANUAL | labels enter at camera settle, not mid-zoom [TEST] |

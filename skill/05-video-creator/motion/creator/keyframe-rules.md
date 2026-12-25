@@ -109,6 +109,20 @@ not Skipper's numbers, except where marked [LOCKED].
   first idea struck before building. Outside references lend
   rhythm/energy/motion language only, never palette/font/layout.
 
+- [TEST 2026-12-25] Effect names map to one explanatory-motion
+  grammar (Manim vocabulary as concept, MIT): Create = route-draw /
+  leader-grow / border-chase; Transform = split / merge /
+  border-morph (shared dimension required, else cut — flubber
+  concept, MIT); Indicate = highlight / one lit point (a single
+  emphasis that settles, never a continuous pulse); Fade = dim /
+  trail-fade. A beat naming two grammar verbs at once is the
+  existing two-large-effects WARN, restated in this vocabulary.
+- [TEST 2026-12-25] Counter digits are tabular with final width
+  reserved before counting (beegnyc 35 trial): no width jitter, no
+  overshoot past the spoken value on serious numbers, separator
+  fixed. Hedge-first A3 rule is unchanged: an unverified number is
+  never countered as exact fact.
+
 ## Forbidden
 
 - Naming an effect in a shot plan by adjective ("schematic

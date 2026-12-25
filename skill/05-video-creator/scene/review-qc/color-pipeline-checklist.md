@@ -14,3 +14,4 @@ separation is an eye judgement; no invented threshold.
 | 6 | Palette sourced | MANUAL | every polity colour declared with source; peak values per rules; hatch disputed only |
 | 7 | Regrade route | MANUAL | grade at base layer before wash/labels/furniture; no patch/harmonise after furniture [LOCKED] |
 | 8 | Grade order | MANUAL | screen colour management, matching, held highlights, muted environment, one pop hue [TEST, beegnyc] |
+| 9 | CVD simulation report | MANUAL | neighbouring washes checked under red-green simulation; collapses flagged with frame, locked colours unchanged [TEST] |

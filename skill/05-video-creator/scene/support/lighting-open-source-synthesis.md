@@ -13,3 +13,11 @@ Rejected: three-point studio setups and 3D room-lighting
 blueprints as Atlas rules (flat parchment map), HyperFrames 3D
 materials as a home, any LUT/preset pack (colour home is
 color-pipeline, presets rejected there).
+## Deepening 2026-12-25 [TEST]
+
+No new donor adopted. Relief/hillshade fade-in on deep zoom declares
+its light azimuth in shot data and agrees with the episode base
+relief direction; a mid-zoom apparent light-direction change is
+reported, not graded over (rule home: `../creator/lighting-rules.md`).
+Rejected: 3D pitch/orbit relief presentation (deck.gl/Cesium class)
+against the locked flat map and war/micro frames.

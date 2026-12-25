@@ -62,6 +62,12 @@ a generative terrain/still brief. Everything else is a pointer.
   fixed in the asset/brief, never rescued by grade alone
   (grade order lives in `../../scene`).
 
+- [TEST 2026-12-25] Relief/hillshade fade-in on deep zoom declares
+  its light azimuth in shot data; azimuth agrees with the base relief
+  direction of the same episode. A fade that changes apparent light
+  direction mid-zoom is reported as a lighting defect, not graded
+  over.
+
 ## Forbidden
 
 - 3D-lit scenes, cast shadows from code objects, or a second

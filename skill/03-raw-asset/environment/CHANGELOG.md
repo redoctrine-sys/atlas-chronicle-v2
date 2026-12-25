@@ -5,6 +5,29 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [3.0.0] - 2026-12-25
+
+- Who: Kowalski, on Skipper's order 2026-12-25 23:14 WIB, confirmed
+  ("Hapus lainnya"), after identifying the generative war/micro maps
+  23:13 WIB ("Nah ini. Keduanya adalah war dan micro"); Skipper also
+  said "trees" 23:14 WIB, recorded verbatim in the acuan manifest
+  war/micro traits.
+- What: deleted 51 other map files from `assets/`: all 43 old
+  territory masks under `masks/` (incl. prolog masks and index/metadata
+  json), 4 old war/micro locked references (blok4 micro garnisun,
+  war350 grading fix, war-hyb base map, war-hybrid still), 2 candidate
+  terrain images (calon terrain-war/micro), and 2 candidate contact
+  sheets showing them. MANIFEST 90 -> 39 entries. Acuan manifest
+  war/micro entries now point to the kept generative files; deleted
+  references recorded in `ditarik`.
+- Kept: locked world-base-regional (Skipper 2026-12-25 22:41 WIB),
+  generative war 350 km + micro 20 km terrain, geographic source data
+  (`data/` Cliopatria/Natural Earth), palette/overlay/border-line
+  candidates, palette-overrides, code-dem.
+- Why: only the locked world map and the generative war/micro maps
+  remain as maps; other maps invite wrong-map use and overlap.
+  Major bump: material removed incompatibly.
+
 ## [2.0.0] - 2026-12-25
 
 - Who: Kowalski, on Skipper's order 2026-12-25 22:53 WIB, confirmed

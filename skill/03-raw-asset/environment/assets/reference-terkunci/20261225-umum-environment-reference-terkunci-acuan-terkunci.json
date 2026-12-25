@@ -1,5 +1,5 @@
 {
- "_status": "SATU manifest acuan terkunci per level (preventif vonis Skipper 2026-12-23 19:25 'Preventif', sesudah sheet lima level dan frame pucat salah ditunjuk sebagai terkunci). Sheet/frame/config TIDAK lagi jadi acuan sendiri-sendiri: acuan hanya entri di sini (file+sha256+ciri). Gate tools/cek_aset_basi.py menolak frame peta yang ukuran/median tan/outline-nya tidak cocok ciri levelnya dan menolak file ditarik. Mengganti acuan = vonis Skipper baru + update manifest ini + ATURAN-AKTIF + skill + checklist + registry pada saat yang sama. Level region/tactical dihapus 2026-12-25 23:05 WIB atas perintah Skipper (map lama world/regional/tactical dihapus; regional = world map sama beda zoom; war/micro tetap).",
+ "_status": "SATU manifest acuan terkunci per level (preventif vonis Skipper 2026-12-23 19:25 'Preventif', sesudah sheet lima level dan frame pucat salah ditunjuk sebagai terkunci). Sheet/frame/config TIDAK lagi jadi acuan sendiri-sendiri: acuan hanya entri di sini (file+sha256+ciri). Gate tools/cek_aset_basi.py menolak frame peta yang ukuran/median tan/outline-nya tidak cocok ciri levelnya dan menolak file ditarik. Mengganti acuan = vonis Skipper baru + update manifest ini + ATURAN-AKTIF + skill + checklist + registry pada saat yang sama. Level region/tactical dihapus 2026-12-25 23:05 WIB atas perintah Skipper (map lama world/regional/tactical dihapus; regional = world map sama beda zoom; war/micro tetap). Map lain selain world terkunci + war 350 generatif + micro 20 generatif dihapus 2026-12-25 23:14 WIB atas perintah Skipper (referensi war/micro lama, mask wilayah lama, calon terrain/contact sheet).",
  "ukuran_frame": [
   1920,
   1080
@@ -31,37 +31,39 @@
    "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f"
   },
   "war": {
-   "file": "20261223-umum-environment-reference-terkunci-war350-grading-fix.png",
-   "vonis": "acuan warna war/micro Skipper 2026-12-22 23:19; banner war dilarang 2026-12-23 09:26 (frame acuan warna, bukan bukti banner)",
+   "file": "20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp",
+   "vonis": "acuan warna war/micro Skipper 2026-12-22 23:19; banner war dilarang 2026-12-23 09:26 (frame acuan warna, bukan bukti banner) | Skipper 2026-12-25 23:13-23:14 WIB: file generatif ini adalah war/micro yang dipertahankan, map lain dihapus",
    "ciri": [
     "terrain generatif Cannae sepia, moving object code",
     "tanpa banner",
-    "inset TACTICAL asli"
+    "inset TACTICAL asli",
+    "trees: Skipper menyebut \"trees\" 2026-12-25 23:14 WIB saat mengonfirmasi war/micro generatif ini dipertahankan (dicatat apa adanya)"
    ],
    "target_median_tan": [
     242,
     215,
     167
    ],
-   "path": "~/workspace/your_files/war350-grading-fix-20261223.png",
-   "sha256": "4c578f8bcb7e3e9a5652ce85bad83f9d5a0af3e1442fe88a203f6f5e43e69edc"
+   "path": "skill/03-raw-asset/environment/assets/war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp",
+   "sha256": "77f38c28352c17961e40897d05fa080479e3116ef2ee484427ede353eb19d274"
   },
   "micro": {
-   "file": "20261223-umum-environment-reference-terkunci-blok4-micro-20km-garnisun-dinding.png",
-   "vonis": "Skipper 2026-12-23 10:33 micro 20km, 11:35 garnisun dinding 'Oke kunci'",
+   "file": "20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp",
+   "vonis": "Skipper 2026-12-23 10:33 micro 20km, 11:35 garnisun dinding 'Oke kunci' | Skipper 2026-12-25 23:13-23:14 WIB: file generatif ini adalah war/micro yang dipertahankan, map lain dihapus",
    "lingkup": "ACUAN DENAH + GRADING SAJA. Garnisun diam di gambar ini tidak ditiru: garnisun diam dan tidak melakukan kontak tidak digambar (Skipper 2026-12-24 07:39).",
    "ciri": [
     "denah datar tampak atas 20 km",
     "tengah kota bersih; blok garnisun di gambar ini memakai biru lama yang DIGANTIKAN (45,105,185) sejak 2026-12-24 07:07, bukan ciri warna",
-    "tanpa banner, inset WAR"
+    "tanpa banner, inset WAR",
+    "trees: Skipper menyebut \"trees\" 2026-12-25 23:14 WIB saat mengonfirmasi war/micro generatif ini dipertahankan (dicatat apa adanya)"
    ],
    "target_median_tan": [
     245,
     218,
     170
    ],
-   "path": "~/workspace/your_files/blok4-micro-20km-garnisun-dinding-20261223.png",
-   "sha256": "e0cb443037c26ff6553443fc02cf373475e94bf3e1878f17bc481b5d8a95a1e0"
+   "path": "skill/03-raw-asset/environment/assets/war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp",
+   "sha256": "1e1d0a27cc04b9d620e53d9935f79d9df7081b5d2f0faf5ac39531a14d8390ca"
   }
  },
  "ditarik": [
@@ -104,6 +106,16 @@
    "file": "20261223-umum-environment-reference-terkunci-world-olive-fill-kuat.png",
    "sha256": "331eceb88ae12a66c7332b7fda1d436d4b9a26a0e565dd7fdf9f05c34b0855e9",
    "alasan": "DIGANTIKAN sebagai acuan world oleh base regional A bertekstur, vonis Skipper 2026-12-25 22:41 WIB; jangan ditunjuk/dipakai sebagai acuan world lagi, simpan sebagai riwayat"
+  },
+  {
+   "file": "20261223-umum-environment-reference-terkunci-war350-grading-fix.png",
+   "sha256": "4c578f8bcb7e3e9a5652ce85bad83f9d5a0af3e1442fe88a203f6f5e43e69edc",
+   "alasan": "DIHAPUS 2026-12-25 23:14 WIB atas perintah Skipper: map lain selain war/micro generatif dihapus; acuan level ini kini file generatif yang dipertahankan"
+  },
+  {
+   "file": "20261223-umum-environment-reference-terkunci-blok4-micro-20km-garnisun-dinding.png",
+   "sha256": "e0cb443037c26ff6553443fc02cf373475e94bf3e1878f17bc481b5d8a95a1e0",
+   "alasan": "DIHAPUS 2026-12-25 23:14 WIB atas perintah Skipper: map lain selain war/micro generatif dihapus; acuan level ini kini file generatif yang dipertahankan"
   }
  ]
 }

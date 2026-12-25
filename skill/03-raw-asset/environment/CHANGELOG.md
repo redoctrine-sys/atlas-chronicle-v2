@@ -5,6 +5,27 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [2.0.0] - 2026-12-25
+
+- Who: Kowalski, on Skipper's order 2026-12-25 22:53 WIB, confirmed
+  23:05 WIB ("Hapus map world map, regional dan tactical lama").
+- What: deleted 21 old world/regional/tactical map files from
+  `assets/`: all 11 files under `world-base/` (1204 plain v4 +
+  ep2-1258 olive-era bases, grade/provenance json), the superseded
+  `world-olive-fill-kuat` locked reference, DEM builders
+  `build_region16.py` + `build_tactical16.py`, and 7 superseded
+  candidate base/zoom images (`calon-20261225` base-world/zoom-area/
+  zoom-local, `calon-revisi-gemini` base-polos/base-world/zoom-area/
+  zoom-local). MANIFEST 111 -> 90 entries. Acuan manifest levels
+  region/tactical removed; world/war/micro remain.
+- Kept: locked world base regional A in `calon-world-base-regional/`
+  (Skipper 2026-12-25 22:41 WIB; regional = same world map, zoom
+  only), war/micro terrain + references + `build_war16.py`, masks,
+  data, palette/overlay/border-line candidates awaiting verdict.
+- Why: old world/regional/tactical maps superseded by the locked
+  single world map with continuous zoom; keeping them invites
+  wrong-base reverts. Major bump: material removed incompatibly.
+
 ## [1.4.0] - 2026-12-25
 
 - Who: Kowalski, on Skipper's verdict 2026-12-25 22:41 WIB

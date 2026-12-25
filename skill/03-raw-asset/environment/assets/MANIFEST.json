@@ -1,21 +1,5 @@
 [
  {
-  "name": "code-dem/build_region16.py",
-  "size": 9234,
-  "sha256": "15949fd3ac1c93eeac29c329e4a4c48d561169ed6d932d7499ab1e5213a9ff1b",
-  "licence": "Own code; DEM data Terrarium constituent licences (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); exact attribution mandatory",
-  "status": "E3 Terrarium DEM pipeline locked 2026-12-15; tiles fetched per project, no cache copied",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/build_region16.py"
- },
- {
-  "name": "code-dem/build_tactical16.py",
-  "size": 8536,
-  "sha256": "36d39da0db8d48bcebc41c06d37d768b76e43e1d80cef4020dbcea09de4da551",
-  "licence": "Own code; DEM data Terrarium constituent licences (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); exact attribution mandatory",
-  "status": "E3 Terrarium DEM pipeline locked 2026-12-15; tiles fetched per project, no cache copied",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/build_tactical16.py"
- },
- {
   "name": "code-dem/build_war16.py",
   "size": 24382,
   "sha256": "8ee9f26be4add6ddc53699f1a07ba41506f604587ea51c5e5b1fb55f0c9c5344",
@@ -609,8 +593,8 @@
  },
  {
   "name": "reference-terkunci/20261225-umum-environment-reference-terkunci-acuan-terkunci.json",
-  "size": 8654,
-  "sha256": "71609d1918be52210cc67eca7e0e6ae78c781361f864b0d43c17e39c8a68e2d9",
+  "size": 6654,
+  "sha256": "78396f1c0cec5f499ff9dffca57b430dbd541f66a4916d00c66eec40fa76034d",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
   "status": "E12 single locked manifest (Skipper 2026-12-23; acuan world diperbarui vonis 2026-12-25 22:41 WIB)",
   "source": "~/workspace/engine-lanjut-20261218/tools/acuan-terkunci.json",
@@ -653,15 +637,6 @@
   "old_name": "reference-terkunci/war_hybrid_still.png"
  },
  {
-  "name": "reference-terkunci/20261223-umum-environment-reference-terkunci-world-olive-fill-kuat.png",
-  "size": 3509139,
-  "sha256": "331eceb88ae12a66c7332b7fda1d436d4b9a26a0e565dd7fdf9f05c34b0855e9",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E12 world colour/grading reference DIGANTIKAN 2026-12-25 22:41 WIB oleh base regional A terkunci; riwayat, bukan acuan world",
-  "source": "~/workspace/your_files/world-olive-fill-kuat-20261223.png",
-  "old_name": "reference-terkunci/world-olive-fill-kuat-20261223.png"
- },
- {
   "name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp",
   "size": 518102,
   "sha256": "1e1d0a27cc04b9d620e53d9935f79d9df7081b5d2f0faf5ac39531a14d8390ca",
@@ -678,129 +653,6 @@
   "status": "E11 war 350km generative terrain base Baghdad example",
   "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-war-350-baghdad.webp",
   "old_name": "war-micro-terrain/base-war-350-baghdad.webp"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-manifest-asal-usul.json",
-  "size": 1184,
-  "sha256": "3f0798c9db6f9ca388198951d8319ef9bc1390f3b1fd6eae3cea6a6272ddd245",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/MANIFEST-ASAL-USUL.json",
-  "old_name": "world-base/ep2-1258/MANIFEST-ASAL-USUL.json"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-peta-dunia-1258.png",
-  "size": 3503729,
-  "sha256": "228c7a541906f06249f53d79a9763313e4fdddeeaf851f30da405df584737d6a",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/peta-dunia-1258.png",
-  "old_name": "world-base/ep2-1258/peta-dunia-1258.png"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-peta-dunia-1258.png.grade.json",
-  "size": 310,
-  "sha256": "511c3243e6d0496dc2b8c7fbdf29d016d6ec6cfad491a125dedde2996bcf91e8",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/peta-dunia-1258.png.grade.json",
-  "old_name": "world-base/ep2-1258/peta-dunia-1258.png.grade.json"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos-3840.png",
-  "size": 12217611,
-  "sha256": "8312f1046554a9588a1b44558dbeb458d2218a24e9d479046df5d9c752ffee64",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-3840.png",
-  "old_name": "world-base/ep2-1258/world-1258-polos-3840.png"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos-dasar-3840.png",
-  "size": 11926940,
-  "sha256": "41df3d922f08c69bbab7d690e34a0f13a9a8d2aaf3f89441159da5eb8b4015b9",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-dasar-3840.png",
-  "old_name": "world-base/ep2-1258/world-1258-polos-dasar-3840.png"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos-dasar.png",
-  "size": 3240808,
-  "sha256": "b70d713d72c38b1e4e6dd51112157eec9849999ff7be3aa2c440e68430500328",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-dasar.png",
-  "old_name": "world-base/ep2-1258/world-1258-polos-dasar.png"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos.png",
-  "size": 3482026,
-  "sha256": "d04b34a43bab1ce63604b83255de2f7d3840616f365ceec7388962832ea09ce3",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos.png",
-  "old_name": "world-base/ep2-1258/world-1258-polos.png"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos.png.grade.json",
-  "size": 305,
-  "sha256": "8e8a88e9c8d87701b8d1d5f10e89f5248690891a85a51a479f69e063e0b42e95",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos.png.grade.json",
-  "old_name": "world-base/ep2-1258/world-1258-polos.png.grade.json"
- },
- {
-  "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-base-sebelum-furniture-sementara.png",
-  "size": 3270615,
-  "sha256": "6bc9b8bd6584ccb6019c83771496c872a9585caccde962abe00315e5146b323c",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-base-sebelum-furniture-sementara.png",
-  "old_name": "world-base/ep2-1258/world-base-sebelum-furniture-sementara.png"
- },
- {
-  "name": "world-base/20261225-1204-environment-world-base-peta-dunia-1204-plain-v4-borderless.png",
-  "size": 11145297,
-  "sha256": "3ddcb83775cbde46e971be8a3571c8d9fa12620b67aaa94cf59a7546bea81e97",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1 locked v1 (style lock L12 2026-12-08, ep1 do-not-change)",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/peta-dunia-1204-plain-v4-borderless.png",
-  "old_name": "world-base/peta-dunia-1204-plain-v4-borderless.png"
- },
- {
-  "name": "world-base/20261225-1204-environment-world-base-peta-dunia-1204-plain-v4.png",
-  "size": 11595451,
-  "sha256": "6d8f0ca0f3aa7c67861708a47e71e8d13691c41be5d416612adac382df9df1ff",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E1 locked v1 (style lock L12 2026-12-08, ep1 do-not-change)",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/peta-dunia-1204-plain-v4.png",
-  "old_name": "world-base/peta-dunia-1204-plain-v4.png"
- },
- {
-  "name": "calon-20261225/20261225-baghdad-environment-calon-base-world-2560.png",
-  "size": 1486187,
-  "sha256": "f1c04e640579c1146afc6f90f824334c51bb28caaecad2375f0adf6e099b9faa",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: World base calon 2560"
- },
- {
-  "name": "calon-20261225/20261225-baghdad-environment-calon-zoom-area.png",
-  "size": 417799,
-  "sha256": "91bde5f368a96711cbb28f39dd4ed99335f908ebe00af79357077cd5c3b2e147",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: Zoom band area"
- },
- {
-  "name": "calon-20261225/20261225-baghdad-environment-calon-zoom-local.png",
-  "size": 392390,
-  "sha256": "03fb35444f4f67d86955821754fc2fe7cd7087a75d73a0796f72919595890570",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: Zoom band local"
  },
  {
   "name": "calon-20261225/20261225-baghdad-environment-calon-terrain-war.png",
@@ -859,22 +711,6 @@
   "source": "generated calon 2026-12-25 contact sheet"
  },
  {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-base-polos-3840.png",
-  "size": 9522853,
-  "sha256": "69269c40ae2e782e8f808b1999c9cf55a93e53511cc89e51f480d3803c019a17",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-base-polos-3840.png"
- },
- {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-base-world-3840.png",
-  "size": 9681866,
-  "sha256": "c74d146bfaa12b7dacf589d4ec253a2e2cb5dee72ce857940486894a29124cd3",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-base-world-3840.png"
- },
- {
   "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-border-line-styles.png",
   "size": 17922,
   "sha256": "87abea48570cb477ef11b58345f45baad6b9ed65b48f189527e1f01d64e2d72c",
@@ -923,27 +759,11 @@
   "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-wash-palette-factions.png"
  },
  {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-zoom-area.png",
-  "size": 2805084,
-  "sha256": "5afff6b5509447b07830227ba5b6195c92fa8fe390ccf57cd0b43ef780537af9",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-zoom-area.png"
- },
- {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-zoom-local.png",
-  "size": 2162734,
-  "sha256": "e47abd7b451be96a3633eb331a20fe721d07a4570b29c4bf92fb6aa7b71e9258",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-zoom-local.png"
- },
- {
   "name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png",
   "size": 13087434,
   "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules \u00a72)",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)"
  },
  {
@@ -951,7 +771,7 @@
   "size": 12989314,
   "sha256": "d6a402f739e770ff589f85c0e3bf4a7dadf2dd7f6c493bb6e2163040dda40ce6",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules \u00a72)",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)"
  },
  {
@@ -959,7 +779,7 @@
   "size": 4094,
   "sha256": "c8d8335f314246fbe239e3a44433ee0bc0fbc21c56e3ec3d078171185a20baab",
   "licence": "Own code",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules \u00a72)",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
   "source": "own work 2026-12-25"
  }
 ]

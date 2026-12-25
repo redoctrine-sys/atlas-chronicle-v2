@@ -5,7 +5,7 @@ description: "Mengubah naskah terkunci menjadi shot plan per beat: visual, gerak
 
 # story-and-shots
 
-Aturan aktif per bahasan di `docs/aturan/` (indeks `docs/ATURAN-AKTIF.md`). Skill ini hanya
+Aturan aktif per bahasan di `docs/aturan/`. Skill ini hanya
 prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
 
 ## Prosedur

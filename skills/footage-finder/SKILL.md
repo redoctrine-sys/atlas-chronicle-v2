@@ -5,7 +5,7 @@ description: "Mencari aset visual asli per shot dan membuktikan lisensinya sebel
 
 # footage-finder
 
-Aturan aktif per bahasan di `docs/aturan/` (indeks `docs/ATURAN-AKTIF.md`). Skill ini hanya
+Aturan aktif per bahasan di `docs/aturan/`. Skill ini hanya
 prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
 
 ## Prosedur

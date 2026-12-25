@@ -15,7 +15,7 @@ Repo lama `atlas-chronicle` (HEAD ter-push 6268ab1, 196 MB, 17 skill,
    Di repo lama kedua aturan masih tertulis aktif bersamaan.
 2. **Rel Fullscreen diulang di 6 skill** (story-and-shots 6 sebutan,
    map-timeline 4, review_kontinuitas 3, script-forge, animasi-code-peta,
-   atlas-chronicle-engine) tanpa satu rumah kanonik; ATURAN-AKTIF lama
+   atlas-chronicle-engine) tanpa satu rumah kanonik; berkas aturan lama
    bersembunyi di skills/map-timeline/, bukan docs/.
 3. **Checklist tersebar:** docs/CHECKLIST-SERAH-TERIMA,
    CHECKLIST-DOKUMEN-PAKET, CHECKLIST-UPLOAD, plus checklist di dalam
@@ -31,7 +31,7 @@ Repo lama `atlas-chronicle` (HEAD ter-push 6268ab1, 196 MB, 17 skill,
    PANEL-DATA-SHEET-TERKUNCI, BRIEF-LANE-ANIMASI, antrean-kulik-animasi,
    arsip/ — riwayat bercampur aturan aktif.
 
-Perlakuan v2: satu `docs/ATURAN-AKTIF.md`, satu
-`docs/CHECKLIST-PRODUKSI.md`, 8 skill inti dengan penunjuk ke ATURAN-AKTIF,
+Perlakuan v2: aturan per bahasan di `docs/aturan/`, satu
+`docs/CHECKLIST-PRODUKSI.md`, 8 skill inti dengan penunjuk ke berkas bahasan,
 engine jalur sekarang + warisan dinyatakan apa adanya. Riwayat dan arsip
 tetap di repo lama, tidak disalin.

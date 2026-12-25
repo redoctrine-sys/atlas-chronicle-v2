@@ -9,12 +9,12 @@ celah itu:
 
 1. Setiap aset produksi dicatat asal-usulnya di MANIFEST-ASAL-USUL.json
    pada folder aset (path, sha256, waktu render, config hash, versi
-   aturan = sha256 ATURAN-AKTIF saat render, level).
+   aturan = sha256 berkas bahasan docs/aturan/ saat render, level).
 2. Aset tanpa catatan, sha berubah tanpa catat ulang, atau dirender
    sebelum kunci relevan terakhir (tools/kunci-aturan.json) = BASI dan
    DITOLAK (exit 1), termasuk placeholder. Bukan peringatan.
 3. `checklist` mencetak checklist diff pra-tampil dari tabel aturan
-   aktif ATURAN-AKTIF.md, sehingga kunci baru otomatis masuk checklist;
+   aktif docs/aturan/04-pasukan-aset.md, sehingga kunci baru otomatis masuk checklist;
    satu baris tidak terperiksa = tidak boleh diklaim siap.
 
 Pemakaian:
@@ -40,7 +40,7 @@ Perketat review Opus 2026-12-23 sore (butir 12, perintah Skipper
   dipakai (file basi yang disalin `cp` mendapat mtime baru).
 - Keluaran pratinjau/mockup (nama memuat pratinjau/mockup atau PNG
   bermetadata atlas_status PRATINJAU) ditolak sebagai input final.
-- Level still: belum ada kunci aset still bertanggal di ATURAN-AKTIF;
+- Level still: belum ada kunci aset still bertanggal di docs/aturan/;
   still hanya terkena kunci '*' sampai Skipper mengunci gaya still
   (tambahkan di kunci-aturan.json saat itu, jangan dikarang).
 
@@ -64,7 +64,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "tools" / "kunci-aturan.json"
 ACUAN = ROOT / "tools" / "acuan-terkunci.json"
-ATURAN_AKTIF = ROOT / "docs" / "ATURAN-AKTIF.md"  # indeks; isi per bahasan di docs/aturan/
+ATURAN_AKTIF = ROOT / "docs" / "aturan" / "04-pasukan-aset.md"
 MANIFEST_NAME = "MANIFEST-ASAL-USUL.json"
 WIB = datetime.timezone(datetime.timedelta(hours=7), "WIB")
 EXT = {".png", ".jpg", ".jpeg", ".webp", ".mp4"}
@@ -372,7 +372,7 @@ def cmd_pindai(args):
 
 
 def cmd_checklist(args):
-    """Checklist diff pra-tampil dari tabel aturan aktif ATURAN-AKTIF."""
+    """Checklist diff pra-tampil dari berkas bahasan docs/aturan/04-pasukan-aset.md."""
     baris = ATURAN_AKTIF.read_text(encoding="utf-8").splitlines()
     topik, dalam_tabel = [], False
     for line in baris:

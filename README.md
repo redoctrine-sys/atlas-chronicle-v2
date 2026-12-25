@@ -14,8 +14,10 @@ see `reference/README.md`. Every skill folder
 carries `SKILL.md` (the rules — one rule, one home), `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
 work results. Start from the stage README, then the skill README,
-then `SKILL.md`. Unreleased episode MP4/VO/assets and credentials
-never enter this repository.
+then `SKILL.md`. Tools to install per stage/skill (version,
+licence, required vs optional, VM status) live in root `TOOLS.md`;
+root-level changes are logged in root `CHANGELOG.md`. Unreleased
+episode MP4/VO/assets and credentials never enter this repository.
 
 ```text
 reference/             BEFORE the skill stages

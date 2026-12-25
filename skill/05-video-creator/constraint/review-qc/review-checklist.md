@@ -11,7 +11,7 @@ fixtures: `python3 -I tests/run_fixtures.py`.
 | 2 | Vassal blocks | script + MANUAL | VO-named vassal drawn, labelled with origin, different colour [LOCKED] |
 | 3 | Visible contact | script + MANUAL | contact shot shows contact in frame, not only in data [LOCKED] |
 | 4 | Castle exit | script | exit only with script exit/surrender/sortie [LOCKED] |
-| 5 | Legend truth | script | legend = appearing parties + declared drawn symbols (Flood), where a legend is carried [LOCKED] |
+| 5 | Legend truth | script | legend = appearing parties + declared drawn symbols from the closed `legend_symbols` enum (Flood, Fire, arrows, ...; party names rejected), where a legend is carried [LOCKED] |
 | 6 | Encircled siege | script + MANUAL | ring closed in declaration and frame [LOCKED 2026-12-21] |
 | 7 | Schematic honesty | script + MANUAL | route/pin sourced or marked schematic; uncertainty dashed/hatched [LOCKED] |
 | 8 | Manifest anti-revert | MANUAL | frames diffed vs one locked-asset manifest; withdrawn assets absent; no patched locked background [LOCKED 2026-12-23] |

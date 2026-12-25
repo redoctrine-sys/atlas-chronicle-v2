@@ -11,7 +11,7 @@ is 07-assembly's gate, pointed to not repeated.
 | 1 | Trigger exists | script | every binding's trigger word present in its VO line; no dead anchors |
 | 2 | Delta measured | script | visual-minus-word delta reported per binding; outside 0–0.3 s warns [TEST] |
 | 3 | Estimate honesty | script + MANUAL | proportional timing declared estimated wherever used [LOCKED] |
-| 4 | Subtitle cues | script | cues anchored to real lines, spans valid, zero overlap; cue text, when declared, equals its VO line text |
+| 4 | Subtitle cues | script | every VO line has a cue inside its onset..end range (quote-card lines excepted), every cue inside its line's range, zero overlap; cue text, when declared, equals its VO line text [LOCKED] |
 | 5 | Quote hiding | MANUAL | subtitle hidden only during quote card; sidecar complete (assembly gate) |
 | 6 | Contiguity audit | MANUAL | sampled lines: visual change within one word after key word [TEST, beegnyc] |
 | 7 | Silence picture | MANUAL | no picture change inside designed silence except declared rail/quote state |

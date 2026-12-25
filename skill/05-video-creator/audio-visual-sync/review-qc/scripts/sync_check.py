@@ -15,6 +15,14 @@ declared per binding and WARNs. Bindings and cues must be
 non-empty. FAIL: dead anchor, trigger absent, cue overlap, cue
 text differing from its VO line. WARN [TEST]: delta outside
 0..0.3s, estimated timing. Exit 0/1/2.
+
+Subtitle coverage [LOCKED]: every VO line carries at least one cue
+inside its own onset_s..end_s range, and every cue lies inside its
+line's range. The only exception is a quote-card line
+(quote_card: true, or burn_in: false as in 07-assembly), whose
+burned-in subtitle hides while the card shows; a cue declared for
+such a line is still range-checked. A line without a measured
+onset/end is NOT MEASURED and FAILs.
 """
 import argparse
 import json
@@ -80,7 +88,19 @@ def main() -> int:
         if b.get("estimated") is True or line.get("estimated") is True:
             warns.append(f"{bid}: word timing estimated, not measured")
 
+    # line time ranges must be measured before coverage can pass
+    for ln in lines.values():
+        if not num(ln.get("onset_s")) or not num(ln.get("end_s")) \
+                or ln["end_s"] <= ln["onset_s"]:
+            fails.append(f"{ln['id']}: VO line onset/end missing or "
+                         "invalid: NOT MEASURED")
+        for flag in ("quote_card", "burn_in"):
+            if flag in ln and not isinstance(ln[flag], bool):
+                fails.append(f"{ln['id']}: {flag} not boolean: "
+                             "NOT MEASURED")
+
     spans = []
+    cued = set()
     for c in cues:
         if not isinstance(c, dict):
             fails.append("unreadable cue: NOT MEASURED")
@@ -98,6 +118,22 @@ def main() -> int:
             fails.append(f"{cid}: bad cue span")
             continue
         spans.append((c["start_s"], c["end_s"], cid))
+        if line is not None and num(line.get("onset_s")) \
+                and num(line.get("end_s")):
+            if c["start_s"] < line["onset_s"] - 0.001 \
+                    or c["end_s"] > line["end_s"] + 0.001:
+                fails.append(f"{cid}: subtitle cue outside its VO "
+                             f"line time range ({line['id']} "
+                             f"{line['onset_s']}..{line['end_s']}s)")
+            else:
+                cued.add(line["id"])
+    for ln in lines.values():
+        if ln["id"] in cued:
+            continue
+        if ln.get("quote_card") is True or ln.get("burn_in") is False:
+            continue  # quote card hides the burned-in subtitle
+        fails.append(f"{ln['id']}: VO line without subtitle cue in "
+                     "its time range")
     spans.sort(key=lambda s: (s[0], s[1]))
     for (s1, e1, i1), (s2, _e2, i2) in zip(spans, spans[1:]):
         if s2 < e1:

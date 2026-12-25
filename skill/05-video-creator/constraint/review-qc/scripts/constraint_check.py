@@ -13,6 +13,14 @@ Input JSON: {"shots": [{"id": str, "has_legend": bool,
 Every flag above is required and must be a real boolean; a missing
 or mistyped flag FAILs as NOT MEASURED, never defaults to false.
 Exit 0 pass, 1 FAIL, 2 cannot run.
+
+legend_symbols is a closed enum of drawn map symbols (normalised
+case/space-insensitively): flood, fire, attack, flank, retreat,
+rout, route, sea-route, contact, siege, castle, port, capital,
+pin, ship, banner, shield. Anything else FAILs, and a party name
+in legend_symbols FAILs even if it matches an enum word: symbols
+declare drawn marks, never parties, so an absent party cannot be
+smuggled into the legend as a "symbol" (e.g. "Franks").
 """
 import argparse
 import json
@@ -22,6 +30,14 @@ SHOT_FLAGS = ["has_legend", "siege", "encircled", "contact_shot",
               "contact_visible", "route", "schematic"]
 PARTY_FLAGS = ["drawn", "acting", "contact", "garrison", "vassal",
                "vo_named", "labelled", "exits_castle", "script_exit"]
+LEGEND_SYMBOLS = {"flood", "fire", "attack", "flank", "retreat",
+                  "rout", "route", "sea-route", "contact", "siege",
+                  "castle", "port", "capital", "pin", "ship",
+                  "banner", "shield"}
+
+
+def norm_symbol(v):
+    return " ".join(str(v).strip().lower().split())
 
 
 def flags_ok(obj, names, where, fails):
@@ -75,16 +91,40 @@ def check_shot(shot):
     if not isinstance(symbols, list):
         fails.append(f"{sid}: legend_symbols not a list: NOT MEASURED")
         symbols = []
+    party_names = {norm_symbol(p["name"]) for p in parties
+                   if isinstance(p, dict) and p.get("name")}
+    declared_symbols = set()
+    for sym in symbols:
+        if not isinstance(sym, str) or not norm_symbol(sym):
+            fails.append(f"{sid}: legend symbol not a name: {sym!r} "
+                         "NOT MEASURED")
+            continue
+        n = norm_symbol(sym)
+        if n in party_names:
+            fails.append(f"{sid}: party name in legend_symbols: {sym} "
+                         "(symbols are drawn marks, never parties)")
+        elif n not in LEGEND_SYMBOLS:
+            fails.append(f"{sid}: legend symbol outside closed enum: "
+                         f"{sym}")
+        elif n in declared_symbols:
+            fails.append(f"{sid}: duplicate legend symbol: {sym}")
+        declared_symbols.add(n)
     if shot["has_legend"]:
         if not isinstance(legend, list):
             fails.append(f"{sid}: has_legend but legend list missing")
             legend = []
+        legend_norm = {norm_symbol(e) for e in legend
+                       if isinstance(e, str)}
         for entry in legend:
-            if entry not in drawn and entry not in symbols:
+            if entry not in drawn and norm_symbol(entry) not in declared_symbols:
                 fails.append(f"{sid}: legend lists absent party: {entry}")
         for name in drawn:
             if name not in legend:
                 fails.append(f"{sid}: appearing party missing from legend: {name}")
+        for n in sorted(declared_symbols):
+            if n not in legend_norm:
+                fails.append(f"{sid}: declared legend symbol missing "
+                             f"from legend: {n}")
     elif legend:
         fails.append(f"{sid}: legend entries present but has_legend false")
     if shot["siege"] and not shot["encircled"]:

@@ -44,6 +44,27 @@ CASES = [
         {"id": "C2", "line_id": "L1", "start_s": 12.0, "end_s": 14.0})), 1),
     ("cue-dead", variant(
         lambda d: d["subtitle_cues"][0].update(line_id="L9")), 1),
+    # 05-A probes: one thing broken -> FAIL; quote card is the only exception
+    ("line-without-cue", variant(
+        lambda d: d["vo_lines"].append(
+            {"id": "L2", "text": "The caliph waited",
+             "onset_s": 13.0, "end_s": 16.0})), 1),
+    ("cue-far-outside-line", variant(
+        lambda d: d["subtitle_cues"][0].update(start_s=100.0, end_s=103.0)), 1),
+    ("cue-ends-after-line", variant(
+        lambda d: d["subtitle_cues"][0].update(end_s=14.0)), 1),
+    ("cue-starts-before-line", variant(
+        lambda d: d["subtitle_cues"][0].update(start_s=9.0)), 1),
+    ("quote-card-line-no-cue-ok", variant(
+        lambda d: d["vo_lines"].append(
+            {"id": "L2", "text": "A verified quote",
+             "onset_s": 13.0, "end_s": 20.0, "quote_card": True})), 0),
+    ("burn-in-false-line-no-cue-ok", variant(
+        lambda d: d["vo_lines"].append(
+            {"id": "L2", "text": "A verified quote",
+             "onset_s": 13.0, "end_s": 20.0, "burn_in": False})), 0),
+    ("line-without-end", variant(
+        lambda d: d["vo_lines"][0].pop("end_s")), 1),
 ]
 
 

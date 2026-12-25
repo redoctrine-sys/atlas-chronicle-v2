@@ -68,6 +68,23 @@ CASES = [
         lambda s: s["parties"][2].update(contact=True)), 1),
     ("vassal-not-acting", variant(
         lambda s: s["parties"][1].update(acting=False)), 1),
+    # 05-B probes: legend_symbols is a closed enum, never party names
+    ("franks-as-symbol", variant(lambda s: s.update(
+        legend=["Mongols", "Georgian vassals", "Franks"],
+        legend_symbols=["Franks"])), 1),
+    ("unknown-symbol", variant(lambda s: s.update(
+        legend=["Mongols", "Georgian vassals", "Dragon"],
+        legend_symbols=["Dragon"])), 1),
+    ("party-as-symbol", variant(lambda s: s.update(
+        legend_symbols=["Mongols"])), 1),
+    ("symbol-not-in-legend", variant(lambda s: s.update(
+        legend_symbols=["Flood"])), 1),
+    ("flood-symbol-case-ok", variant(lambda s: s.update(
+        legend=["Mongols", "Georgian vassals", "Flood"],
+        legend_symbols=[" flood "])), 0),
+    ("fire-legend-ok", variant(lambda s: s.update(
+        legend=["Mongols", "Georgian vassals", "Fire"],
+        legend_symbols=["Fire"])), 0),
 ]
 
 

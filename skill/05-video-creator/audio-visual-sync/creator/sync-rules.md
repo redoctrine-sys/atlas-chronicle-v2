@@ -48,9 +48,11 @@ plaque geometry or assembly numbers.
   complete. Style: typography. Burn-in proof: 07-assembly.
 - Cue grouping/length/gap numbers are owned by 07-assembly's
   locked subtitle rules and pointed to, not restated or
-  replaced here. Sync only requires: every cue anchored to a
-  real VO line, spans valid, zero overlap; a dead anchor or
-  overlap FAILs as data defect.
+  replaced here. Sync requires: every VO line carries a cue
+  inside its own time range (quote-card lines excepted, above),
+  every cue anchored to a real VO line and inside that line's
+  range, spans valid, zero overlap; a missing cue, a cue outside
+  its line's range, a dead anchor, or an overlap FAILs.
 - [TEST 2026-12-23] Accent-word hold: the visual state carrying
   an accent word holds 0.8–1.2 s around it (cut/scene trial);
   reported by G-SYNC sampling, not a lock. Accent words are

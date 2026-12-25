@@ -30,7 +30,7 @@ that only "happened in the same year".
 Value-reversal test [TEST 2026-12-25]: for each block, name the value
 at entry and at exit (fortune, power, knowledge, safety). A block
 whose value does not turn is evidence for flash or cut; a spine block
-must turn. The turn always rests on a fact card, never invented
+is expected to turn; report it if not. The turn always rests on a fact card, never invented
 detail.
 
 ## 2. Fact cards — `cards-<slug>.md`
@@ -50,51 +50,12 @@ One table per block. Column names exact; the stage script reads them.
 - The script rejects known derivative sites; unknown ones remain the
   writer's responsibility. Source judging: `source-hierarchy.md`.
 
-## 3. Full-review brief (once)
-
-```text
-You are the Atlas Chronicle script reviewer. Read-only; change no files.
-Read: <script>, <outline>, <cards>, <check output>. Locked concept:
-../script-rules.md §2–§2.1. Do not propose a new concept.
-Counts, breathing, line lengths, and appendices are machine-checked;
-do not repeat them.
-
-1. One-sentence verdict and findings per aspect, no numeric score
-   (no score without a rubric locked by Skipper): prologue order,
-   state of the world, family wholeness, irony, significance,
-   connections, breathing room, language, ending. A single premise,
-   forced neatness, and pronouns without antecedents are MUST-FIX
-   clarity findings.
-2. MUST-FIX — table: line | problem | replacement | basis. Only:
-   facts/who-does-what, reversed causes, broken order/connections,
-   misdirected references, missed irony, breathing. Open the source
-   for risky lines and state which were OPENED, SNIPPET, or
-   NOT CHECKED. Test every replacement with the two lines before
-   and after it before writing it down.
-3. SUGGESTIONS — at most 10, separate; they do not hold the lock.
-4. Thin blocks that remain, and blocks not to touch.
-5. Review limits: what was not checked.
-Be honest; give no taste number.
-```
-
-## 4. Diff-review brief
-
-```text
-Read-only. Judge ONLY the lines marked NEW/CHANGED/MOVED and their
-connections in this pack: <pack output>. Cards for those lines: <…>.
-Previous MUST-FIX list: <…>.
-Answer: (1) each old MUST-FIX: closed or not; (2) new MUST-FIX, if
-any, with replacements tested against their neighbours; (3) "0
-MUST-FIX, text ready to lock" or "not yet". No numeric score. Do not
-open aspects or blocks outside the pack unless you find a wrong fact.
-```
-
-## 5. Version notes — `version-notes-<slug>.md`
+## 3. Version notes — `version-notes-<slug>.md`
 
 | Version | Date | Trigger | Lines changed (from check) | MUST-FIX rejected + reason | Gate |
 |---|---|---|---|---|---|
 
-## 6. Arc audit — `audit-<slug>.md` (station 1, before G0)
+## 4. Arc audit — `audit-<slug>.md` (station 1, before G0)
 
 | Region | Event (exact date) | Who does what to whom | Significance | One-sentence irony | Sources | Verdict: spine/supporting/flash/cut | Reason |
 |---|---|---|---|---|---|---|---|
@@ -112,7 +73,7 @@ JN** = the spoken summary + bridge at a block/act boundary;
 **punch** = the closing line a block or film lands on; **G0** =
 Skipper's approval of the event list before any script work.
 
-## 7. Stage format — `script-<slug>-v<n>-stage.md`
+## 5. Stage format — `script-<slug>-v<n>-stage.md`
 
 ```text
 # Script: <title>

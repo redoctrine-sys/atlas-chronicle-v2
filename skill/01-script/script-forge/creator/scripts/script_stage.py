@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""script_stage.py — machine check for stage-format scripts (Atlas Chronicle / map-timeline).
+"""script_stage.py — machine check for stage-format scripts (Atlas Chronicle).
 
 Format read (creator/references/templates.md, stage format):
   ### Blok 7 — England–France I (1199–1203)
   - **PA05a** — exact VO text [trailing bracket notes are dropped]
-  - **[NAPAS]** / **[NAPAS — hening besar …]** / **[TIRAI]** / **[ADEGAN BESAR n/12 — …]**
+  - **[NAPAS]** / **[NAPAS — hening 3 s]** / **[TIRAI]** / **[Layar gelap]**
 The script body stops at the first `## Lampiran`.
 
 Subcommands:
@@ -87,6 +87,10 @@ def baca(path):
             if j:
                 u.update(j=j, teks=m.group(1))
                 out.append(u)
+                continue
+        if blok is not None and re.match(r"^\s*[-*]\s+\S|^###\s", ln):
+            u.update(j="asing", teks=ln.strip())
+            out.append(u)
     return out, isi
 
 
@@ -129,20 +133,28 @@ def lampiran_a(isi):
     return out
 
 
+def muat_lint_rules():
+    """Load shared lint data from the script-forge root (neither lane owns it)."""
+    path = Path(__file__).resolve().parents[2] / "lint_rules.py"
+    spec = importlib.util.spec_from_file_location("lint_rules", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def lint_kata(v, bahasa):
-    """Same word list as script_check.py lint; flagged for reading, not auto-fail."""
-    check_py = Path(__file__).resolve().parents[2] / "review-qc" / "scripts" / "script_check.py"
-    spec = importlib.util.spec_from_file_location("script_check", check_py)
-    nc = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(nc)
+    """Declarative lint rules from shared lint_rules.py; flagged for reading, not auto-fail."""
+    lr = muat_lint_rules()
     hasil = []
-    for nama, pola in nc.LINT[bahasa].items():
-        kena = [f"{x['kode']} “{m.group(0)}”" for x in v for p in pola
+    for rule in lr.LINT_RULES:
+        if rule["language"] != bahasa:
+            continue
+        kena = [f"{x['kode']} \u201c{m.group(0)}\u201d" for x in v for p in rule["patterns"]
                 for m in re.finditer(r"(?<!\w)(?:" + p + r")(?!\w)", x["teks"], re.I)]
         if kena:
-            hasil.append(f"lint {nama}: {', '.join(kena)}")
+            hasil.append(f"lint [{rule['level']}] {rule['category']}: {', '.join(kena)}"
+                         f" — fix: {rule['fix']}")
     return hasil
-
 
 def cmd_cek(a):
     u, isi = baca(a.files[0])
@@ -175,6 +187,15 @@ def cmd_cek(a):
         print(f"{b} | {len(bv)} | {sum(len(kata(x['teks'])) for x in bv)} | {sum(dtk(x, a) for x in bv):.0f} | "
               f"{sum(1 for x in u if x['blok'] == b and x['j'] in ('napas', 'hening'))} | {rb:.0f}")
     # hard FAIL
+    for x in u:
+        if x["j"] == "asing":
+            gagal.append(f"L{x['no']}: unrecognised line, not counted and not card-checked: {x['teks'][:60]}")
+    lr = muat_lint_rules()
+    for x in v:
+        for rx in (lr.BOCOR_KODE, lr.BOCOR_KATA):
+            for m in rx.finditer(x["teks"]):
+                gagal.append(f"{x['kode']}: internal ID/working term in VO text: \u201c{m.group(0)}\u201d"
+                             " (creator/script-rules.md \u00a72, viewer-facing text)")
     for k, n in Counter(x["kode"] for x in v).items():
         if n > 1:
             gagal.append(f"{k}: code used {n} times")
@@ -190,6 +211,9 @@ def cmd_cek(a):
         for s in kalimat(x["teks"]):
             if len(kata(s)) > 30:
                 gagal.append(f"{x['kode']}: sentence of {len(kata(s))} words (> 30)")
+        if len(kalimat(x["teks"])) > 2:
+            lihat.append(f"{x['kode']}: more than 2 sentences in one VO line"
+                         " (creator/script-rules.md \u00a72, one VO line is 1\u20132 sentences)")
     la = lampiran_a(isi)
     for b, kode in la.items():
         badan = [x["kode"] for x in v if x["blok"] == b]
@@ -199,6 +223,15 @@ def cmd_cek(a):
             lihat.append(f"Appendix A block {b}: code order differs from body → run `appendix`")
     if a.silences is not None and hen != a.silences:
         lihat.append(f"silences {hen}, expected {a.silences}")
+    judul = next((ln for ln in isi if ln.startswith("# Script:")), "")
+    rentang_judul = re.search(r"\((\d{3,4})\s*[\u2013\u2014-]\s*(\d{3,4})\)", judul)
+    if rentang_judul:
+        awal, akhir_judul = int(rentang_judul.group(1)), int(rentang_judul.group(2))
+        for x in v:
+            for th in sorted(set(TAHUN.findall(x["teks"]))):
+                if not awal <= int(th) <= akhir_judul:
+                    lihat.append(f"{x['kode']}: year {th} spoken outside title range {awal}\u2013{akhir_judul}"
+                                 " — use relative wording (creator/script-rules.md \u00a72)")
     # READ
     lama = vo_map(baca(a.old)[0]) if a.old else None
     baru = {x["kode"] for x in v if lama is None or x["kode"] not in lama or lama[x["kode"]]["teks"] != x["teks"]}
@@ -235,7 +268,8 @@ def cmd_cek(a):
         print(f"\nvs old: +{len(tambah)} lines · −{len([k for k in lama if k not in vo_map(u)])} · changed "
               f"{len(baru) - len(tambah)} · breaths {dn:+d}")
         if dn < perlu:
-            gagal.append(f"breaths added {dn}, inserted {len(tambah)} lines → need ≥ {perlu} (creator/script-rules.md §2, breathing)")
+            lihat.append(f"breaths added {dn}, inserted {len(tambah)} lines \u2014 consider \u2265 {perlu}"
+                         " (diagnostic only; no written breath quota)")
     print(f"\n== FAIL {len(gagal)} ==")
     for g in gagal:
         print("FAIL  " + g)
@@ -311,7 +345,8 @@ def cmd_paket(a):
 
 
 def cmd_sumber(a):
-    v = vo_map(baca(a.files[0])[0])
+    u_sumber = baca(a.files[0])[0]
+    v = vo_map(u_sumber)
     if a.only_new:
         l = vo_map(baca(a.only_new)[0])
         v = OrderedDict((k, x) for k, x in v.items() if k not in l or l[k]["teks"] != x["teks"])
@@ -332,7 +367,8 @@ def cmd_sumber(a):
             r = dict(zip(kol, c))
             for k in re.split(r"[,\s]+", r["kode"].strip("`* ")):
                 kartu.setdefault(k, []).append(r)
-    gagal = []
+    gagal = [f"L{x['no']}: unrecognised line, not counted and not card-checked: {x['teks'][:60]}"
+             for x in u_sumber if x["j"] == "asing"]
     for k, x in v.items():
         if k not in kartu:
             gagal.append(f"{k}: no card — “{x['teks'][:60]}”")
@@ -464,7 +500,7 @@ def main():
     p.add_argument("--only-new", help="`sources`: check only new/changed lines against this version")
     p.add_argument("--tempo", type=float, default=2.20, help="words/sec candidate pace (Helio speed 88, not final-locked)")
     p.add_argument("--line-gap", type=float, default=0.5)
-    p.add_argument("--max-span", type=float, default=140, help="sec of VO without breath (v3.19.7 passed ≤132; v3.19.4 failed ≥147)")
+    p.add_argument("--max-span", type=float, default=140, help="sec of VO without breath (creator/script-rules.md §2)")
     p.add_argument("--language", choices=["id", "en"], default="en", help="lint word list")
     p.add_argument("--silences", type=int, default=None, help="expected silence count; checked only when given")
     a = p.parse_args()

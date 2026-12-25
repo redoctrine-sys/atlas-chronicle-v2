@@ -2,8 +2,9 @@
 
 [TEST 2026-12-25] Review package adopted for trial from the enrichment
 review; it becomes a rule only after Skipper's verdict on a real
-episode. Findings are MUST-FIX or SUGGESTION, never a numeric score
-(no score without a locked rubric). The reviewer does not change the
+episode. Findings are MUST-FIX or SUGGESTION (score rule:
+`../creator/script-rules.md` §2; MUST-FIX is defined once in
+`references/review-briefs.md`). The reviewer does not change the
 script; the creator patches.
 
 Run at station 6 (one full review), after the machine gate passes.
@@ -18,8 +19,9 @@ summaries are locked and are not flagged as recap.
 ## 2. Beat-function test
 
 Every beat must do a job: plant, turn, pay off, bridge, or breathe.
-A beat with no function is a MUST-FIX candidate for cutting. A beat
-doing two jobs badly is split or simplified.
+A beat with no function is a SUGGESTION to cut; prologue, block
+order and ending are Skipper's decision. A beat doing two jobs badly
+is split or simplified.
 
 ## 3. Falsification pass on MUST-FIX
 
@@ -29,3 +31,8 @@ strongest reading under which the line is already correct. A finding
 that does not survive its counter-diagnosis is downgraded to
 SUGGESTION with the reason recorded.
 
+## 4. Trial diagnostics
+
+Run H-8, H-6 and the value-reversal test as defined in their homes
+(`../creator/script-rules.md` §2; `../creator/references/templates.md`
+§1). Findings are SUGGESTION only.

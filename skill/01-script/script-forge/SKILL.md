@@ -14,9 +14,13 @@ Two lanes (Skipper, 2026-12-25):
   `creator/references/templates.md`, `creator/references/superseded.md`,
   and `creator/scripts/script_stage.py`.
 - **Review/QC** — checking the script: `review-qc/review-checklist.md`
-  [TEST], `review-qc/references/recurring-defects.md`, and
+  [TEST], `review-qc/references/review-briefs.md`,
+  `review-qc/references/recurring-defects.md`, and
   `review-qc/scripts/script_check.py`. The reviewer does not change
   the script; the creator patches.
+- **Shared** — `lint_rules.py` at this folder's root: declarative
+  lint rules and internal-ID leak patterns used by both lanes;
+  neither lane imports from the other.
 
 This file holds only procedure and gates; rules are not copied here.
 
@@ -28,29 +32,37 @@ This file holds only procedure and gates; rules are not copied here.
    reasons, in an audit document. The audit's event list goes to
    Skipper for the G0 verdict, and the title year range is set from
    the audit's edge events
-   (`skill/01-script/script-forge/creator/script-rules.md` §2). No outline
+   (`skill/01-script/script-forge/creator/script-rules.md` §2;
+   template `creator/references/templates.md` §4). No outline
    before G0 passes.
 2. **Outline**: acts/blocks, families, one irony sentence per family
-   (`skill/01-script/script-forge/creator/script-rules.md` §2). The outline is
+   (`skill/01-script/script-forge/creator/script-rules.md` §2;
+   template `creator/references/templates.md` §1). The outline is
    approved by Skipper before prose.
 3. **Fact cards**: primary and backup cards separated; every claim
    sourced, unverified claims marked. Cards follow
-   `skill/01-script/script-forge/creator/script-rules.md` §2.
+   `skill/01-script/script-forge/creator/script-rules.md` §2
+   (template `creator/references/templates.md` §2).
 4. **One full draft** in stage format: `## PROLOG`, `## BABAK …`,
    `### Blok n — …`, lines `- **CODE** [TAHUN: …] — VO text`, `[NAPAS]`
    markers, and breathing-pause summaries as their own VO lines.
    The prologue and flashes follow
-   `skill/01-script/script-forge/creator/script-rules.md` §2.1.
+   `skill/01-script/script-forge/creator/script-rules.md` §2.1
+   (stage format `creator/references/templates.md` §5).
 5. **Machine check**: `creator/scripts/script_stage.py check` FAIL 0 and
    `script_stage.py sources` FAIL 0; every READ item answered in
    writing. A script with FAIL > 0 is not sent to a reviewer.
-6. **One full review** (review-qc lane): run
+6. **One full review** (review-qc lane): brief from
+   `review-qc/references/review-briefs.md` §1; run
    `review-qc/review-checklist.md` [TEST] and
    `review-qc/references/recurring-defects.md`; MUST-FIX and
-   SUGGESTION findings separated, no numeric score; the reviewer
-   opens the sources of risky lines and does not change the script.
-   A review brief that needs fact verification states so explicitly.
-7. **Patch every MUST-FIX** in one new version; the old version is not
+   SUGGESTION findings separated (score rule:
+   `creator/script-rules.md` §2); the reviewer opens the sources of
+   risky lines and does not change the script. A review brief that
+   needs fact verification states so explicitly.
+7. **Patch every MUST-FIX** in one new version (version notes:
+   `creator/references/templates.md` §3; diff brief:
+   `review-qc/references/review-briefs.md` §2); the old version is not
    overwritten. Later rounds use only the diff pack
    (`script_stage.py diff-pack`) until 0 MUST-FIX. At most three
    versions. Reviewer replacements are drafts: check their card and
@@ -64,11 +76,17 @@ This file holds only procedure and gates; rules are not copied here.
    from locked text. Handoff: this station runs only when the
    story-and-shots v2 skill exists; the script stage itself ends at
    station 8. Subtitles are rebuilt from the measured VO.
+   `shot_plan.json` shape read by `sync`: `{"baris": [{"kode",
+   "teks", "subtitle": {"tampil", "cue": [{"teks", "baris",
+   "mulai_dtk", "durasi_dtk"}]}, "mt": {"panel_aktif"}}],
+   "panel_registry": [{"panel_id"}]}` (Indonesian keys are the
+   existing data format).
 
 ## Commands
 
 Working file: `script-<slug>-v<n>-stage.md`, kept with the episode's
-working files (never in this repository).
+working files (never in this repository). Run from the repository
+root.
 
 ```text
 S=skill/01-script/script-forge/creator/scripts/script_stage.py
@@ -78,6 +96,7 @@ python3 -I $S names script.md
 python3 -I $S appendix script.md
 python3 -I $S diff-pack new.md old.md
 python3 -I $S sync script.md shot_plan.json
+python3 -I skill/01-script/script-forge/review-qc/scripts/script_check.py lint script.md
 ```
 
 ## Gates
@@ -86,7 +105,7 @@ python3 -I $S sync script.md shot_plan.json
   (`creator/script-rules.md` §2). [UNVERIFIED] is an extra mark on a
   carded line, never a
   substitute for a card.
-- Every changed line is read together with two neighbours on each side.
+- Changed-line neighbour check: `creator/script-rules.md` §2.
 - Scan the new script's violence lines; record their IDs for
   documentary tone and non-graphic stills
   (`skill/01-script/script-forge/creator/script-rules.md` §2; the QC topic is

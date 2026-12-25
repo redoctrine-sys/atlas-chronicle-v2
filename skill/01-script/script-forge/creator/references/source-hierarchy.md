@@ -12,8 +12,9 @@ sources before a claim earns a fact card.
 | 2 Reputable journalism | Own reporting with a byline, clear editorial line | major newspapers, magazines, public broadcasters | Basis for facts; confirms tier 1 |
 | 3 Secondary/tertiary | Summaries, encyclopedias, aggregators, blogs, other people's videos | wiki, "10 facts" lists, YouTube reviews | Leads and maps; **never enough alone** for an important fact |
 
-Important facts (dates, numbers, causes, accusations, quotes) rest on
-at least one tier 1–2 source. Another channel's YouTube video is not
+How many sources, and of what tier, an important fact needs is a
+rule in `../script-rules.md` §2 (facts). Another channel's YouTube
+video is not
 a fact source, only a lead. Anonymous social-media claims are not
 used. A search tool's summary is a lead, not evidence; important
 facts are checked in the more direct source when one exists.
@@ -27,8 +28,6 @@ publisher family or page (a Wikipedia page and its mirrors = one).
 Memoir + official report = two. Three articles all quoting one
 interview = one. When in doubt, count one and mark it.
 
-How many independent sources a fact needs is a rule, and lives in
-`../script-rules.md` §2 (facts).
 
 ## Conflicts between sources (numbers **and events**)
 

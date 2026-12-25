@@ -40,3 +40,5 @@ The opening promise is paid in the last line; no line comes after it.
 people to buy his son a crown in Sicily, while his people were
 starving." / "In Prussia, a conquered people rose in revolt, because
 the knights who ruled them had lost a battle at Durbe."
+(The England flash runs 28 words, over the 25-word aim: a READ to
+justify when it happens, not a model length.)

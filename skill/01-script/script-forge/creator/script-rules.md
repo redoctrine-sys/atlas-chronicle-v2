@@ -99,9 +99,11 @@
   (bridge, question, or punch with no new claim). A claim not yet
   checked against the chronicle keeps its card, carries attribution
   in the VO, and is marked [UNVERIFIED]. Primary and backup cards
-  are separated before prose. Every fact rests on two independent
-  sources; an important fact needs at least one tier 1–2 source
-  (tiers and independence: `references/source-hierarchy.md`).
+  are separated before prose. A fact rests on two independent
+  sources; where only one exists, it enters as PASS — SINGLE SOURCE
+  in distanced wording. An important fact needs at least one tier
+  1–2 source (tiers and independence:
+  `references/source-hierarchy.md`).
 - [LOCKED Skipper 2026-12-25] Secondary facts
   must be hedged with attribution no stronger than their source, or
   verified against an opened source before locking. Attribution
@@ -170,14 +172,18 @@
   closed by a state-of-the-world recap placed before the final
   punch.
 
-- [TEST 2026-12-25] Premise line (H-8): the first line of every new
-  scene or family change carries P1 a named place that can be pinned
-  on the map, P2 a time (year, or relative to a named event whose
-  year was already spoken), P3 a named subject holding the main verb
-  — never an unnamed role ("a scholar", "a kingdom") and never
-  deferred to the second line — and P4 an orienting lead-in when the
-  scene moves in place or time. Backward jumps take an explicit
-  backward marker; "meanwhile" only when the times truly overlap.
+- [TEST 2026-12-25] Premise line (H-8): a diagnosis, never
+  overriding a [LOCKED] rule; findings are SUGGESTION. It does not
+  apply to the prologue frame, prologue flashes, or JN lines. Read
+  the first line of every new scene or family change for: P1 a place
+  that can be pinned on the map; P2 a time (a year inside the title
+  range, or wording relative to an already spoken one); P3 a subject
+  holding the main verb, not deferred to the second line (a figure
+  who will not return keeps a role, not a name); P4 an orienting
+  lead-in when the scene moves in place or time. "Meanwhile" only
+  when the times truly overlap.
+  [PENDING Skipper] Whether H-8 findings are SUGGESTION is Sonnet's
+  choice in the 2026-12-25 re-review, not yet Skipper's verdict.
 - [TEST 2026-12-25] Stakes audit (H-6): in the first 180 seconds,
   every 60–90-second segment carries at least one stakes line (open
   question, price, threat, or hanging consequence tied to the

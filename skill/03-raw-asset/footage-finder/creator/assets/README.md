@@ -14,3 +14,10 @@ in this repo.
   gate-passing asset (`../references/provenance-registry.md`).
 - Every used asset still gets its own credit-manifest entry with
   sha256; this catalog never substitutes for that entry.
+
+## Results
+
+This folder is a catalogue, not a result store. Work results of
+this skill go in `../../result/` under the naming rule in the repository
+root `README.md`; unreleased episode material never enters this
+repository.

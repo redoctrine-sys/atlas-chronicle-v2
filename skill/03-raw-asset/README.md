@@ -1,0 +1,42 @@
+# 03-raw-asset — Raw assets
+
+## What this stage is
+
+Selects and proves the raw material an episode is built from: stills, footage, map bases/environment, typography, icons/tokens, textures/frames, data sheets and thumbnail. Selection and proof live here; how assets move and compose on screen belongs to stage 05.
+
+## Contents
+
+| Skill | What it does |
+|---|---|
+| [`data-sheets/`](data-sheets/README.md) | Select and prove Atlas data sheets: locked T3/P3/A3/C3c cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in textures-frames. |
+| [`environment/`](environment/README.md) | Select and prove Atlas map bases and geographic data (world base, continuous zoom, DEM terrain, Cliopatria borders, Natural Earth, polity masks, war/micro terrain, locked references, palette/overrides) with licence attribution. It does not draw symbols, type, textures, or stills. |
+| [`footage-finder/`](footage-finder/README.md) | Find and prove visual assets (archive photos, stock clips, document images, original artwork) per shot for an Atlas episode: ranked candidate set, licence verification per file on its own page, quality floor, gap ladder, credit-manifest entries. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video. |
+| [`icons-tokens/`](icons-tokens/README.md) | Select and prove Atlas map symbols: shield tokens, ship v4, castle marks, arrows, pins, troop blocks, banners, contact mark and terrain glyphs, with verified-charge and acting-troops rules. Bases live in environment, labels in typography. |
+| [`still/`](still/README.md) | Select, brief, generate and prove episode stills (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder). |
+| [`textures-frames/`](textures-frames/README.md) | Select and prove Atlas surfaces and frames: parchment, Rel Fullscreen background, torn book-plate border, thumbnail floral border frame, watercolour/sea/flood wash, acanthus divider, plaques and torn-paper plates. Type on plaques lives in typography; thumbnail composition in thumbnail. |
+| [`thumbnail/`](thumbnail/README.md) | Select and prove Atlas episode thumbnails: locked floral border reference regenerated per episode over a full-bleed map/still bottom layer, map requirement example, 320x180 legibility proof and Skipper eye verdict before upload. Border frame canonical home is here (H-01); textures-frames only points here. |
+| [`typography/`](typography/README.md) | Select and prove Atlas type: Alegreya family (SIL OFL 1.1), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live in textures-frames; this folder owns fonts and text rules. |
+
+Each skill folder carries `SKILL.md` (the rules), `VERSION`,
+`CHANGELOG.md`, its own `README.md`, and a `result/` folder for
+work results. One rule, one home: this stage README points to the
+skills, it does not restate their rules.
+
+## How to use
+
+Work the skills in the order `SKILL.md` files and the episode's
+shot plan require; each skill's README explains its folder, and
+`SKILL.md` defines its lanes, inputs, outputs and gates. Results
+go in the producing skill's `result/` folder.
+
+## Results and naming
+
+```text
+YYYYMMDD-<episode-or-project>-<skill>-<result-type>-v<major.minor.patch>.<ext>
+```
+
+Example: `20261225-baghdad-data-sheets-data-sheet-selection-v1.0.1.md` (in `data-sheets/result/`).
+
+Unreleased episode material (MP4, VO audio, episode assets) never
+enters this repository. Canonical naming and versioning rules:
+repository root `README.md` (`../../README.md`).

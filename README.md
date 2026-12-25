@@ -4,9 +4,10 @@ The v2 repository is being built in stages since 2026-12-25 because the
 old repository had too much overlap. The old repository is not deleted
 and not modified.
 
-The folder structure follows the stages of making a video: eight
-stage folders (`skill/01-script/` … `skill/08-qc/`), each with its
-own `README.md`, holding 19 skills in total. Every skill folder
+The folder structure follows the stages of making a video: stage folders (`skill/00-reference/`, then `skill/01-script/` …
+`skill/08-qc/`), each with its own `README.md`, holding 20 skills
+in total. Outside references are shelved in root `reference/`
+(episode × target skill); see `reference/README.md`. Every skill folder
 carries `SKILL.md` (the rules — one rule, one home), `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
 work results. Start from the stage README, then the skill README,
@@ -14,7 +15,9 @@ then `SKILL.md`. Unreleased episode MP4/VO/assets and credentials
 never enter this repository.
 
 ```text
+reference/             reference shelves: episode x target skill
 skill/
+  00-reference/        reference-deconstructor
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,
@@ -36,6 +39,11 @@ This section is the canonical home of the workflow order; stage
 READMEs only state their own position in it.
 
 ```text
+PARALLEL with research, before the stage it feeds
+  00-reference + reference/ shelves (findings are trial
+  proposals until Skipper's verdict; blocks only its target
+  stage's start)
+
 SEQUENTIAL (each waits for the previous)
   01-script -> 02-voice-over -> 03-raw-asset -> 04-shot-plan
 

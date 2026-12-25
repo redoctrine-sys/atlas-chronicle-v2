@@ -30,21 +30,48 @@ This file holds only procedure and gates; rules are not copied here.
 ## Procedure
 
 1. Confirm the script is locked and the event list was approved (G0);
-   VO never runs before that.
+   VO never runs before that. Director notes (`jeda=`, `aksen=`, …)
+   are filled in before the lock (`creator/vo-rules.md`).
 2. Apply the series pronunciation lexicon to the TTS text only; the
    canonical script and subtitles keep canonical spelling.
 3. Pace test: generate 20 spread units (at least 2 per act, including
-   the opening block), measure with `vo_manifest.py`, adjust `speed`
+   the opening block), measure the subset with `vo_manifest.py
+   --hanya-id <ids>` and `gvo_check.py --uji-pace`, adjust `speed`
    until aggregate pace is inside the band, then lock `speed`.
 4. Generate the full batch: one voice, one `speed`, new folder per
    script version; old VO is never overwritten. The batch gets an
    identity (`--batch-id`); single-line retakes keep batch settings
    and are logged, never a silent re-record (`creator/vo-rules.md`).
 5. Rewrite the manifest from the real WAV files; a pre-record manifest
-   is never the timing ruler.
+   is never the timing ruler. Rewriting carries `kata_ts`/`retake_log`
+   forward for unchanged units; a changed WAV needs a declared
+   `--retake <ID>:<reason>` or the rewrite fails.
 6. Run gate G-VO (`review-qc/review-checklist.md`): automatic items by
    `gvo_check.py`, pronunciation by the ASR gate
    (`review-qc/references/asr-gate.md`, diff by `asr_diff.py`),
    listening test by Skipper.
 7. Hand the manifest downstream; word timestamps for tagged words are
    completed before final render (`creator/vo-rules.md`).
+
+## Commands
+
+`--bahasa` and `--speed` are required and explicit (no defaults);
+`--napas-dtk` defaults to 2.5 s [TEST, awaiting Skipper's verdict].
+
+```text
+V=skill/02-voice-over/vo-production
+# pace test on a subset (partial manifest, recorded not gated)
+python3 -I $V/creator/scripts/vo_manifest.py --naskah script.md --vo-dir vo/ \
+  --hanya-id P01,B1-01,B1-02a,JN1 --bahasa en --speed <candidate> \
+  --keluar vo-manifest-pace.json
+python3 -I $V/review-qc/scripts/gvo_check.py --manifest vo-manifest-pace.json \
+  --vo-dir vo/ --uji-pace
+# full batch manifest + gate
+python3 -I $V/creator/scripts/vo_manifest.py --naskah script.md --vo-dir vo/ \
+  --tts-texts tts.txt --bahasa en --speed <locked> --target-pace <target> \
+  --napas-dtk <approved> --batch-id <id> --keluar vo-manifest.json
+python3 -I $V/review-qc/scripts/gvo_check.py --manifest vo-manifest.json \
+  --vo-dir vo/ --leksikon lexicon-<series>.tsv
+python3 -I $V/review-qc/scripts/asr_diff.py --manifest vo-manifest.json \
+  --transcripts transcripts.json --leksikon lexicon-<series>.tsv
+```

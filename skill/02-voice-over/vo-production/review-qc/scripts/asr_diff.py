@@ -28,6 +28,10 @@ def main():
 
     m = json.load(open(a.manifest, encoding="utf-8"))
     units = m.get("unit") or []
+    if not units:
+        print("[FAIL] manifest tanpa unit[] (0 unit dibandingkan) — gerbang ASR tidak hijau atas nol unit; "
+              "manifest skema lama baris[] ditulis ulang dengan vo_manifest.py")
+        return 1
     tr = json.load(open(a.transcripts, encoding="utf-8"))
     lexicon = []
     if a.leksikon:

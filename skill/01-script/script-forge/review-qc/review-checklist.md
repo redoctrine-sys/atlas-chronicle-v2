@@ -16,6 +16,10 @@ question is open, and what they are waiting for. Flag stretches where
 nothing new is learned and no question is open. Breathing-pause (JN)
 summaries are locked and are not flagged as recap.
 
+[TEST 2026-12-25] Question chain per block: state the question each
+block answers and the one it opens; a block answering and opening
+nothing is flagged (flash/JN/prologue/epilogue exempt).
+
 ## 2. Beat-function test
 
 Every beat must do a job: plant, turn, pay off, bridge, breathe, or
@@ -26,6 +30,10 @@ tragedy (script-rules §2, LOCKED 2026-12-24). A beat with no
 function is a SUGGESTION to cut; prologue, block
 order and ending are Skipper's decision. A beat doing two jobs badly
 is split or simplified.
+
+[TEST 2026-12-25] What-breaks per block: remove the block in your
+head; if nothing downstream breaks, suggest cutting or merging it.
+(flash, JN, prologue, epilogue and locked lines exempt; an informing flash is never flagged here)
 
 ## 3. Falsification pass on MUST-FIX
 
@@ -43,26 +51,22 @@ Run H-8, H-6 and the value-reversal test as defined in their homes
 act and why, as a SUGGESTION with no number attached [TEST 2026-12-25].
 Skip the prologue frame and the final punch.
 
+[TEST 2026-12-25] Leak taxonomy: name weak stretches empty /
+repeated / confusing / flat / tiring, so the patch targets the named
+leak.
+
 ## 5. beegnyc diagnostics [TEST 2026-12-25, trial proposal]
 
-SUGGESTION only, no score, no numeric gate. Locked prologue, JN,
-flash and epilogue lines are exempt where noted.
+SUGGESTION only, no score, no numeric gate.
+No item in this section may suggest cutting or rewording locked prologue, JN, flash or epilogue lines.
 
-- Question chain per block: state the question each block answers
-  and the one it opens; a block answering and opening nothing is
-  flagged (flash/JN/prologue/epilogue exempt).
-- Listen to the draft without pictures before locking: read or play
-  the full draft audio-only; stretches that only make sense with
-  the image are flagged.
+- Read the draft aloud without pictures before locking (the
+  station-8 read-aloud; no TTS before lock): stretches that only
+  make sense with the image are flagged.
 - Haiku cut test: try cutting a weak stretch hard; if nothing is
   lost, suggest the cut. No percentage or word-count gate.
-- Pointed-evidence column: beside each claim, name the evidence
-  the viewer is shown; claims with no pointed evidence are flagged.
-- Leak taxonomy: name weak stretches empty / repeated / confusing /
-  flat / tiring, so the patch targets the named leak.
-- What-breaks per block: remove the block in your head; if nothing
-  downstream breaks, suggest cutting or merging it (locked lines
-  exempt).
+- Pointed evidence: using the existing cards, flag a claim whose line names no concrete person, act, object or witness. No separate table; never a request for an on-screen quote.
 - Fresh-reader log, no score: a reader who has not seen the script
-  writes who-where-what per act from one read; mismatches with the
+  — not the station-6 reviewer; receives the script only — writes
+  who-where-what per act from one read; mismatches with the
   intended state are findings, never a grade.

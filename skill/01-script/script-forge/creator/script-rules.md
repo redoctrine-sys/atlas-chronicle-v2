@@ -11,6 +11,7 @@
   `references/superseded.md`, one line each: old rule → replaced by
   → date. Every rule below carries its date; `date unknown` means
   the lock date is not yet traced.
+- [TEST 2026-12-25, pending Skipper] Newer wins only between [LOCKED] rules; [TEST] and [PROPOSAL] never override [LOCKED].
 - [LOCKED Skipper 2026-12-24] Series concept: the subject is the
   state of the world in one slice of the timeline; most of that
   state is chaos, but chaos is not the single premise. The title
@@ -59,6 +60,11 @@
 - [TEST 2026-12-25] Tense base is simple past; *had* for background
   already past, *would* for what came later. The prologue frame and
   present-day states are exempt.
+- [TEST 2026-12-25, beegnyc trial proposal] Pre-training: an
+  institution or component is introduced by name and shape before
+  its mechanism does work in the story. Diagnosis only
+  (SUGGESTION); prologue flashes exempt; done inside the scene,
+  never as an explanation block.
 
 ### Structure
 
@@ -197,10 +203,6 @@
   prologue promise); procedural lines (dates, ceremonies, offices,
   attendance lists) never run more than two in a row. This is a
   diagnosis brake, never a FAIL over the locked prologue.
-- [TEST 2026-12-25, beegnyc trial proposal] Pre-training: an
-  institution or component is introduced by name and shape before
-  its mechanism does work in the story.
-
 ### §2.1 Prologue and Skipper's language pattern (2026-12-25)
 
 - [LOCKED Skipper 2026-12-25] Prologue order: episode year range →

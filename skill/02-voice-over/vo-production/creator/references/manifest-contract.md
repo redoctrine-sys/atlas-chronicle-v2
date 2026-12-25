@@ -7,8 +7,14 @@ stdlib only; durations and tail silence measured from WAV.
 Header `batch`: `batch_id`, `tanggal`, `suara{penyedia,id,versi}`,
 `speed`, `bahasa`, `retake_log[]` (`{id_baris, alasan, tanggal,
 batch_id}` per single-line retake). [TEST 2026-12-25]
+Header also records `napas_dtk{nilai,asal}` (plain `[NAPAS]` duration
+and where it came from; the 2.5 s default is [TEST, awaiting Skipper's
+verdict]) and `hanya_id` (line-id list for a partial pace-test
+manifest, else `null`).
 
-Per unit: `id_unit`, `id_baris` (script-forge line ID), `teks_kanon`,
+Per unit: `id_unit`, `id_baris` (script-forge line ID, JN and suffixed
+codes included), `babak` (act label from the `## BABAK`/`## PROLOG`
+heading, `null` before any heading), `teks_kanon`,
 `teks_tts` (after lexicon), `suara{penyedia,id,versi}`,
 `param{speed,pitch,gaya}` (CLI speed scale), `batch_id`, `take`
 (incremented on retaken lines), `berkas`,
@@ -16,12 +22,36 @@ Per unit: `id_unit`, `id_baris` (script-forge line ID), `teks_kanon`,
 above −50 dBFS), `rms_dbfs`/`peak_dbfs` (loudness-lane proxy, not
 integrated LUFS), `kata_kanon`, `kata_tts`, `pace`,
 `laju_naskah`, `jeda_sesudah_rancang` vs `jeda_sesudah_terukur`,
+`penanda_jeda` (script gap marker that produced the designed gap,
+e.g. `[NAPAS — hening 3 s]`; `null` when the gap came from a `jeda=`
+note or there is none — a marker with designed gap 0 FAILs G-VO),
 `kata_aksen[]` (beat-accent words from director note `aksen=...`),
-`jeda_jenis`/`jeda_fungsi` (directed-gap kind/function from director
-notes; `null` when unrecorded) [TEST 2026-12-25, beegnyc trial
+`jeda_jenis` (`breath | silence | curtain | quote`) / `jeda_fungsi`
+(`rest | punch | transition | act_boundary`) from director notes,
+normalised from case/Indonesian synonyms, other values reported at
+G-VO; `null` when unrecorded [TEST 2026-12-25, beegnyc trial
 proposal],
 `kata_ts` (per word `{kata, i, mulai_s, selesai_s, ts_sumber}` relative
-to unit start; `null` until made; a changed WAV voids its `kata_ts`).
+to unit start; `null` until made; a changed WAV voids its `kata_ts`;
+rewriting the manifest carries `kata_ts` and `retake_log` forward for
+units whose sha256 is unchanged, and a changed WAV without a declared
+`--retake` fails the rewrite).
+
+Director-note syntax (filled in before the script locks):
+
+```text
+- **B1-01** [TAHUN: 1251; jeda=2.0; jeda_jenis=breath; jeda_fungsi=rest; aksen=Baghdad] — <VO text>
+- **[NAPAS]**                  plain breath -> --napas-dtk (default 2.5 [TEST])
+- **[NAPAS — hening 3 s]**     -> 3.0 s silence after the unit above
+```
+
+Bracket groups between code and dash (a second group reads the same),
+semicolon-separated tokens, comma only inside `aksen=` or before the
+next key. A trailing bracket with `key=` tokens parses as a note;
+trailing ALL-CAPS flags (`[CHECK-PRONUNCIATION]`) are stripped, never
+spoken. Unknown/duplicate keys and unreadable VO lines fail the write.
+The old production schema (`baris[]`, empty sha256, no batch identity)
+FAILs G-VO; it is never silently trusted.
 
 Header aggregate: total words on both bases, total speech duration,
 `pace_agregat`, `laju_naskah_agregat`, total designed gaps, minimum

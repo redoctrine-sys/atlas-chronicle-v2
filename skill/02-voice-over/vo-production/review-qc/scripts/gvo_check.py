@@ -1,8 +1,33 @@
 #!/usr/bin/env python3
-"""gvo_check.py — automatic items of gate G-VO over vo-manifest.json plus the VO folder. Manual items (pronunciation ASR, Skipper listening test) are never marked passed by this script. CLI flags are v1 tokens, unchanged."""
-import argparse, hashlib, json, math, os, statistics, struct, sys, wave
+"""gvo_check.py — automatic items of gate G-VO over vo-manifest.json plus the VO folder. Manual items (pronunciation ASR, Skipper listening test) are never marked passed by this script; [TEST] items 11-14 do not hold G-VO pending Skipper's verdict, item 15 is DEFERRED to 07-qc. CLI flags are v1 tokens, unchanged; new flags are additive."""
+import argparse, hashlib, json, math, os, re, statistics, struct, sys, wave
 
 GAGAL = []
+
+# Directed-gap vocabulary [TEST 2026-12-25]; same normalisation as
+# vo_manifest.py so older manifests with 'napas'/'Breathing' read true.
+JENIS_SAH = {"breath", "silence", "curtain", "quote"}
+FUNGSI_SAH = {"rest", "punch", "transition", "act_boundary"}
+SINONIM_JENIS = {
+    "napas": "breath", "nafas": "breath", "breathing": "breath",
+    "hening": "silence", "diam": "silence", "senyap": "silence",
+    "tirai": "curtain", "layar_gelap": "curtain", "blackout": "curtain",
+    "kutipan": "quote", "quotation": "quote",
+}
+SINONIM_FUNGSI = {
+    "istirahat": "rest",
+    "pukulan": "punch",
+    "transisi": "transition", "peralihan": "transition",
+    "batas_babak": "act_boundary", "babak": "act_boundary",
+}
+WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
+
+
+def normalisasi_kosakata(nilai, sinonim):
+    if nilai is None:
+        return None
+    v = re.sub(r"[\s\-]+", "_", str(nilai).strip().lower())
+    return sinonim.get(v, v)
 
 
 def baris(status, teks):
@@ -17,14 +42,18 @@ def main():
     ap.add_argument("--vo-dir", required=True)
     ap.add_argument("--jendela-film", help="target film duration window, seconds: 'min,max' (from script target ± tolerance)")
     ap.add_argument("--leksikon", help="lexicon-<series>.tsv file (canonical<TAB>tts_text<TAB>note)")
-    ap.add_argument("--uji-dengar", help="3 line ids already listening-tested, e.g. S01,S24,S44")
-    ap.add_argument("--pendengar", help="who listened (e.g. user)")
+    ap.add_argument("--uji-dengar", help="listening-tested line ids, at least 3 incl. first and last, e.g. P01,B1-01,JN1")
+    ap.add_argument("--pendengar", help="who listened: user or skipper (nobody else passes item 7)")
+    ap.add_argument("--uji-pace", action="store_true",
+                    help="pace-test run: item 3 without a target pace is recorded, not failed (never a full G-VO pass)")
     a = ap.parse_args()
 
     m = json.load(open(a.manifest, encoding="utf-8"))
-    # Adapter skema produksi (audit Duet 2026-12-15): manifest produksi memakai
-    # baris[] {id,file,teks,durasi_dtk,onset_dtk}; skill memakai unit[].
-    if "unit" not in m and isinstance(m.get("baris"), list):
+    # Old production schema baris[] {id,file,teks,...}: FAIL, never a
+    # silent pass. Units are still adapted below so the rest of the
+    # report stays readable, but the gate exits 1.
+    skema_lama = "unit" not in m and isinstance(m.get("baris"), list)
+    if skema_lama:
         m = dict(m)
         m["unit"] = [{"id_baris": b.get("id"), "berkas": b.get("file"),
                       "teks_kanon": b.get("teks", ""), "durasi_dtk": b.get("durasi_dtk"),
@@ -32,19 +61,34 @@ def main():
                       "jeda_sesudah_terukur": b.get("jeda_sesudah_terukur"),
                       "jeda_sesudah_rancang": b.get("jeda_sesudah_rancang"),
                       "laju_naskah": b.get("laju_naskah")} for b in m["baris"]]
-    units = m["unit"]
+    units = m.get("unit") or []
     ag = m.get("agregat", {})
-    ids = [u["id_baris"] for u in units]
     print(f"G-VO over {a.manifest}: {len(units)} unit")
+    if skema_lama:
+        baris("GAGAL", "manifest skema lama baris[] — tulis ulang dengan vo_manifest.py (unit[] + sha256 + batch)")
+    if not units:
+        baris("GAGAL", "manifest tanpa unit — gerbang tidak bisa hijau atas nol unit")
+        print()
+        print(f"G-VO: FAIL on {len(GAGAL)} automatic items.")
+        return 1
+    ids = [u["id_baris"] for u in units]
+    ganda = sorted({i for i in ids if ids.count(i) > 1})
+    if ganda:
+        baris("GAGAL", "id_baris ganda di manifest: " + ", ".join(ganda))
+    if m.get("hanya_id"):
+        print(f"  [WARNING] manifest parsial --hanya-id ({len(units)} unit, uji pace) — bukan gerbang episode penuh")
 
-    # 1. Kelengkapan + sha256
+    # 1. Kelengkapan + sha256 (sha kosong = GAGAL, bukan cocok)
     cocok = 0
     for u in units:
-        p = os.path.join(a.vo_dir, u["berkas"])
-        if not os.path.exists(p):
-            baris("GAGAL", f"kelengkapan: berkas hilang {u['berkas']}")
+        p = os.path.join(a.vo_dir, u["berkas"]) if u.get("berkas") else None
+        if not p or not os.path.exists(p):
+            baris("GAGAL", f"kelengkapan: berkas hilang {u.get('berkas')}")
             continue
-        if u.get("sha256") and hashlib.sha256(open(p, "rb").read()).hexdigest() != u["sha256"]:
+        if not u.get("sha256"):
+            baris("GAGAL", f"sha256 kosong di manifest: {u['berkas']} — tulis ulang dengan vo_manifest.py")
+            continue
+        if hashlib.sha256(open(p, "rb").read()).hexdigest() != u["sha256"]:
             baris("GAGAL", f"sha256 tidak cocok: {u['berkas']}")
             continue
         cocok += 1
@@ -54,8 +98,8 @@ def main():
     # 2. Keseragaman format WAV
     fmt = set()
     for u in units:
-        p = os.path.join(a.vo_dir, u["berkas"])
-        if os.path.exists(p):
+        p = os.path.join(a.vo_dir, u["berkas"]) if u.get("berkas") else None
+        if p and os.path.exists(p):
             w = wave.open(p, "rb")
             fmt.add((w.getframerate(), w.getnchannels(), w.getsampwidth()))
             w.close()
@@ -64,53 +108,75 @@ def main():
         baris("LOLOS", f"format seragam: {r} Hz, {k} kanal, {l * 8}-bit pada semua berkas")
     elif fmt:
         baris("GAGAL", f"format tidak seragam: {sorted(fmt)}")
+    else:
+        baris("GAGAL", "format WAV tidak terbaca pada unit mana pun")
 
     # 3. Pace terhadap target (agregat laju_naskah; per-unit hanya peringatan)
     # Basis DIUBAH Skipper 2026-12-11 08:27 (produksi-vo §9 butir 3 + §12):
     # yang diuji laju_naskah_agregat (kata_kanon ÷ durasi), BUKAN pace_agregat
     # (teks_tts) — tahun yang dieja mengembang kata_tts ~6%.
+    # Tanpa target pace butir ini GAGAL, kecuali run uji pace eksplisit
+    # (--uji-pace); hijau tanpa target adalah hijau palsu.
     laju_ag = ag.get("laju_naskah_agregat")
     pace_ag = ag.get("pace_agregat")
     target = (m.get("target_pace") or {}).get("nilai")
     pita = (m.get("target_pace") or {}).get("pita", 0.05)
-    if laju_ag is not None:
-        if target is None:
-            baris("TERCATAT", f"laju_naskah agregat {laju_ag} kata/dtk (basis teks_kanon) — belum ada target; "
-                              f"pace agregat {pace_ag} kata/dtk (basis teks_tts) hanya informatif")
-        else:
-            dev = abs(laju_ag - target) / target
-            status = "LOLOS" if dev <= pita else "GAGAL"
-            baris(status, f"laju_naskah agregat {laju_ag} vs target {target} kata/dtk (deviasi {dev * 100:.1f}%, pita ±{pita * 100:.0f}%) "
-                          f"[pace agregat {pace_ag} basis teks_tts hanya informatif]")
-        for u in units:
-            if u.get("laju_naskah") and laju_ag and abs(u["laju_naskah"] - laju_ag) / laju_ag > 0.15:
-                print(f"  [WARNING] laju_naskah unit {u['id_baris']} {u['laju_naskah']} deviates >15% from aggregate (natural variation possible; check mixed batch)")
-    elif pace_ag is not None:
+    if laju_ag is None:
         baris("GAGAL", "laju_naskah_agregat tidak ada di manifest — manifest lama; tulis ulang dengan vo_manifest.py")
+    elif target is None:
+        if a.uji_pace:
+            baris("TERCATAT", f"laju_naskah agregat {laju_ag} kata/dtk (basis teks_kanon) — run uji pace (--uji-pace), "
+                              f"belum ada target; ini bukan lolos G-VO penuh")
+        else:
+            baris("GAGAL", f"laju_naskah agregat {laju_ag} kata/dtk tanpa target pace — tetapkan --target-pace "
+                           f"di vo_manifest.py, atau jalankan sebagai uji pace dengan --uji-pace")
+    else:
+        dev = abs(laju_ag - target) / target
+        status = "LOLOS" if dev <= pita else "GAGAL"
+        baris(status, f"laju_naskah agregat {laju_ag} vs target {target} kata/dtk (deviasi {dev * 100:.1f}%, pita ±{pita * 100:.0f}%) "
+                      f"[pace agregat {pace_ag} basis teks_tts hanya informatif]")
+    if laju_ag:
+        for u in units:
+            if u.get("laju_naskah") and abs(u["laju_naskah"] - laju_ag) / laju_ag > 0.15:
+                print(f"  [WARNING] laju_naskah unit {u['id_baris']} {u['laju_naskah']} deviates >15% from aggregate (natural variation possible; check mixed batch)")
 
     # 4. Gerbang durasi total
     tot_bicara = ag.get("total_durasi_dtk")
     tot_jeda = ag.get("total_jeda_rancang_dtk", 0.0)
     minimum = ag.get("estimasi_durasi_film_minimum_dtk")
-    if minimum is not None:
-        if a.jendela_film:
-            lo, hi = (float(x) for x in a.jendela_film.split(","))
-            anggaran = (round(lo - minimum, 1), round(hi - minimum, 1))
-            if anggaran[1] < 0:
-                baris("GAGAL", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk sudah melewati jendela film {lo}-{hi} dtk "
-                               f"sebelum waktu non-bicara apa pun — target durasi tidak tercapai pada pace terukur (laporkan; teks tidak diubah)")
-            else:
-                baris("LOLOS", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk; jendela film {lo}-{hi} dtk "
-                               f"menyisakan anggaran non-bicara {anggaran[0]} s/d {anggaran[1]} dtk")
+    if minimum is None:
+        baris("GAGAL", "estimasi durasi film minimum tidak ada di manifest — manifest lama; tulis ulang dengan vo_manifest.py")
+    elif a.jendela_film:
+        lo, hi = (float(x) for x in a.jendela_film.split(","))
+        anggaran = (round(lo - minimum, 1), round(hi - minimum, 1))
+        if anggaran[1] < 0:
+            baris("GAGAL", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk sudah melewati jendela film {lo}-{hi} dtk "
+                           f"sebelum waktu non-bicara apa pun — target durasi tidak tercapai pada pace terukur (laporkan; teks tidak diubah)")
         else:
-            baris("TERCATAT", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk (durasi film minimum); "
-                              f"wpm_film batas atas {ag.get('estimasi_wpm_film_batas_atas')} — tanpa --jendela-film gerbang durasi tidak dinilai")
+            baris("LOLOS", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk; jendela film {lo}-{hi} dtk "
+                           f"menyisakan anggaran non-bicara {anggaran[0]} s/d {anggaran[1]} dtk")
+    else:
+        baris("TERCATAT", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk (durasi film minimum); "
+                          f"wpm_film batas atas {ag.get('estimasi_wpm_film_batas_atas')} — tanpa --jendela-film gerbang durasi tidak dinilai")
 
-    # 5. Jeda tertulis tercatat dua sisi
+    # 5. Jeda tertulis tercatat dua sisi. Penanda jeda ([NAPAS] dsb) yang
+    # menghasilkan jeda rancang 0 adalah GAGAL (vo-rules), bukan hening.
     berpausa = [u for u in units if (u.get("jeda_sesudah_rancang") or 0) > 0]
+    penanda_nol = [u["id_baris"] for u in units
+                   if u.get("penanda_jeda") and not (u.get("jeda_sesudah_rancang") or 0) > 0]
+    jenis_tanpa_jeda = [u["id_baris"] for u in units
+                        if (u.get("jeda_jenis") or u.get("jeda_fungsi"))
+                        and not (u.get("jeda_sesudah_rancang") or 0) > 0]
+    if penanda_nol:
+        baris("GAGAL", "penanda jeda menghasilkan jeda rancang 0 dtk pada: " + ", ".join(penanda_nol) +
+              " — perbaiki penanda/--napas-dtk, tulis ulang manifest")
+    if jenis_tanpa_jeda:
+        baris("GAGAL", "jeda_jenis/jeda_fungsi tercatat tetapi jeda rancang 0 dtk pada: " +
+              ", ".join(jenis_tanpa_jeda))
     if all(u.get("jeda_sesudah_terukur") is not None for u in units):
-        baris("LOLOS", f"jeda: {len(berpausa)} unit ber-jeda tertulis ({', '.join(u['id_baris'] + '=' + str(u['jeda_sesudah_rancang']) for u in berpausa)}); "
-                       f"jeda_sesudah_terukur terisi pada semua unit (pengukuran rakitan menyusul di tahap rakitan)")
+        if not penanda_nol and not jenis_tanpa_jeda:
+            baris("LOLOS", f"jeda: {len(berpausa)} unit ber-jeda tertulis ({', '.join(u['id_baris'] + '=' + str(u['jeda_sesudah_rancang']) for u in berpausa)}); "
+                           f"jeda_sesudah_terukur terisi pada semua unit (pengukuran rakitan menyusul di tahap rakitan)")
     else:
         baris("GAGAL", "jeda: ada unit tanpa jeda_sesudah_terukur")
 
@@ -121,32 +187,44 @@ def main():
             parts = line.rstrip("\n").split("\t")
             if len(parts) >= 2 and parts[0].strip():
                 entri.append(parts[0].strip())
-        kena = [u["id_baris"] for u in units if any(e.lower() in u["teks_kanon"].lower() for e in entri)]
+        kena = [u["id_baris"] for u in units if any(e.lower() in (u.get("teks_kanon") or "").lower() for e in entri)]
         baris("MANUAL", f"leksikon: {len(entri)} entri; unit memuat entri: {', '.join(kena) if kena else 'tidak ada'} — "
                         f"verifikasi lafal = ASR tingkat kata pada unit itu + konfirmasi; catat hasilnya di log produksi (target 0 salah lafal)")
     else:
         baris("MANUAL", "leksikon: tidak ada berkas leksikon diteruskan — bila seri ini punya leksikon, jalankan ulang dengan --leksikon; verifikasi lafal tidak dinilai di sini")
 
-    # 7. Uji dengar user — butir manusia
-    if a.uji_dengar and a.pendengar:
+    # 7. Uji dengar user — butir manusia. Pendengar hanya user/skipper;
+    # sampel >=3 (awal, tengah/klimaks, akhir, plus what-if bila ada).
+    status_dengar = "MENUNGGU"
+    if a.pendengar and a.pendengar.strip().lower() not in ("user", "skipper"):
+        baris("GAGAL", f"pendengar tidak sah: {a.pendengar!r} — uji dengar hanya oleh user/skipper, agent tidak mendengar")
+        status_dengar = "GAGAL"
+    elif a.uji_dengar and a.pendengar:
         sampel = [s.strip() for s in a.uji_dengar.split(",") if s.strip()]
-        if len(sampel) == 3 and sampel[0] == ids[0] and sampel[-1] == ids[-1]:
-            baris("LOLOS", f"uji dengar oleh {a.pendengar}: {', '.join(sampel)} (awal, tengah/klimaks, akhir)")
+        tak_dikenal = [s for s in sampel if s not in ids]
+        if len(sampel) >= 3 and len(set(sampel)) == len(sampel) \
+                and sampel[0] == ids[0] and sampel[-1] == ids[-1] and not tak_dikenal:
+            baris("LOLOS", f"uji dengar oleh {a.pendengar}: {', '.join(sampel)} (awal, tengah/klimaks, akhir"
+                           + (", plus what-if" if len(sampel) > 3 else "") + ")")
+            status_dengar = "LOLOS"
         else:
-            baris("GAGAL", f"uji dengar tidak sah: harus 3 unit termasuk unit pertama ({ids[0]}) dan terakhir ({ids[-1]}); diterima: {sampel}")
+            baris("GAGAL", f"uji dengar tidak sah: harus >=3 unit unik termasuk unit pertama ({ids[0]}) dan terakhir ({ids[-1]}); diterima: {sampel}")
+            status_dengar = "GAGAL"
     else:
         berpausa_sorted = sorted(berpausa, key=lambda u: (-u["jeda_sesudah_rancang"], ids.index(u["id_baris"])))
         klimaks = next((u["id_baris"] for u in berpausa_sorted if u["id_baris"] != ids[-1]), ids[len(ids) // 2])
-        baris("MENUNGGU", f"uji dengar user pada 3 unit BELUM tercatat — saran sampel: {ids[0]} (awal), {klimaks} (klimaks/jeda terbesar), {ids[-1]} (akhir). "
+        baris("MENUNGGU", f"uji dengar user pada >=3 unit BELUM tercatat — saran sampel: {ids[0]} (awal), {klimaks} (klimaks/jeda terbesar), {ids[-1]} (akhir). "
                           f"Setelah user mendengar, jalankan ulang dengan --uji-dengar {ids[0]},{klimaks},{ids[-1]} --pendengar user")
 
     # 8. Identitas batch + log retake (rekomendasi pengayaan 2026-12-25, TEST)
     batch = m.get("batch") or {}
     unit_batches = {u.get("batch_id") for u in units if u.get("batch_id")}
     if not batch.get("batch_id"):
-        baris("TERCATAT", "batch: manifest tanpa identitas batch (manifest lama) — tulis ulang dengan vo_manifest.py --batch-id")
+        baris("GAGAL", "batch: manifest tanpa identitas batch (manifest lama) — tulis ulang dengan vo_manifest.py --batch-id")
     elif len(unit_batches) > 1:
         baris("GAGAL", f"batch campuran: unit dari batch {sorted(unit_batches)} dalam satu manifest")
+    elif unit_batches and unit_batches != {batch["batch_id"]}:
+        baris("GAGAL", f"batch campuran/mislabeled: unit batch {sorted(unit_batches)} != header batch {batch['batch_id']}")
     else:
         retakes = batch.get("retake_log") or []
         baris("LOLOS", f"batch {batch['batch_id']} ({batch.get('tanggal')}, speed {batch.get('speed')}); "
@@ -159,7 +237,7 @@ def main():
     rms_units = []
     for u in units:
         rms = u.get("rms_dbfs")
-        if rms is None:
+        if rms is None and u.get("berkas"):
             p = os.path.join(a.vo_dir, u["berkas"])
             if os.path.exists(p):
                 w = wave.open(p, "rb")
@@ -183,23 +261,55 @@ def main():
     spans = [(u["offset_dtk"] - u["onset_dtk"], u["durasi_dtk"]) for u in units
              if u.get("onset_dtk") is not None and u.get("offset_dtk") is not None and u.get("durasi_dtk")]
     if tails:
-        panjang = [units[i]["id_baris"] for i, t in enumerate(
-            [u.get("jeda_sesudah_terukur") for u in units]) if t is not None and t >= 1.5]
+        panjang = [u["id_baris"] for u in units
+                   if u.get("jeda_sesudah_terukur") is not None and u["jeda_sesudah_terukur"] >= 1.5]
         rasio = (f"; rasio bicara {100 * sum(s for s, _ in spans) / sum(d for _, d in spans):.0f}%"
                  if spans else "")
         baris("TERCATAT", f"statistik jeda ekor terukur: n={len(tails)} median {statistics.median(tails):.3f} dtk "
                           f"maks {max(tails):.3f} dtk; ekor ≥1,5 dtk: {', '.join(panjang) if panjang else 'tidak ada'}{rasio}")
 
-    # 13. Audit hening sejenis berurutan [TEST 2026-12-25, beegnyc trial
-    # proposal]: >=3 jeda terarah berurutan satu jeda_jenis = WARNING;
-    # jeda terarah tanpa jenis/fungsi tercatat = WARNING, bukan FAIL.
+    # 12. Laporan denyut per babak [TEST 2026-12-25, beegnyc trial
+    # proposal]: laju agregat babak (kata_kanon ÷ durasi), jumlah jeda
+    # terarah, median jeda terarah dan median laju unit. Laporan, bukan
+    # gerbang; [TEST] 11-14 tidak menahan G-VO menunggu vonis Skipper.
+    babak_urutan = []
+    for u in units:
+        b = u.get("babak")
+        if b not in babak_urutan:
+            babak_urutan.append(b)
+    if all(b is None for b in babak_urutan):
+        baris("TERCATAT", "laporan per babak [TEST]: field babak tidak ada di manifest — "
+                          "tulis ulang dengan vo_manifest.py agar babak dari judul ## BABAK tercatat")
+    else:
+        for b in babak_urutan:
+            grup = [u for u in units if u.get("babak") == b]
+            kata = sum(u.get("kata_kanon") or 0 for u in grup)
+            dur = sum(u.get("durasi_dtk") or 0 for u in grup)
+            laju_babak = round(kata / dur, 3) if kata and dur else None
+            jeda_grup = [u["jeda_sesudah_rancang"] for u in grup
+                         if (u.get("jeda_sesudah_rancang") or 0) > 0]
+            laju_unit = [u["laju_naskah"] for u in grup if u.get("laju_naskah")]
+            baris("TERCATAT",
+                  f"babak {b or '(tanpa babak)'} [TEST]: {len(grup)} unit · laju agregat {laju_babak} kata/dtk "
+                  f"(basis teks_kanon) · median laju unit "
+                  f"{round(statistics.median(laju_unit), 3) if laju_unit else None} · "
+                  f"jeda terarah {len(jeda_grup)} (total {round(sum(jeda_grup), 2)} dtk, "
+                  f"median {round(statistics.median(jeda_grup), 2) if jeda_grup else None} dtk)")
+
+    # 13. Audit hening sejenis berurutan + kosakata jeda + kata_aksen
+    # [TEST 2026-12-25, beegnyc trial proposal]: >=3 jeda terarah
+    # berurutan satu jeda_jenis = WARNING. Unit tanpa jeda tidak memutus
+    # rangkaian (jeda nyata dipisah beberapa baris); jeda terarah tanpa
+    # jenis tercatat memutusnya. Nilai di luar kosakata dilaporkan.
     run_jenis, run_ids = None, []
     def tutup_run():
         if run_jenis and len(run_ids) >= 3:
             print(f"  [WARNING] hening sejenis berurutan: {len(run_ids)} jeda '{run_jenis}' "
                   f"pada {', '.join(run_ids)} (audit ritme, bukan gerbang)")
     for u in units:
-        jenis = u.get("jeda_jenis") if (u.get("jeda_sesudah_rancang") or 0) > 0 else None
+        if not (u.get("jeda_sesudah_rancang") or 0) > 0:
+            continue  # tanpa jeda: rangkaian tidak putus, tidak bertambah
+        jenis = normalisasi_kosakata(u.get("jeda_jenis"), SINONIM_JENIS)
         if jenis and jenis == run_jenis:
             run_ids.append(u["id_baris"])
         else:
@@ -213,12 +323,42 @@ def main():
         baris("TERCATAT", "jeda terarah jenis/fungsi [TEST]: "
               + (f"belum tercatat pada {', '.join(tak_tercatat)}" if tak_tercatat
                  else "tercatat pada semua unit ber-jeda"))
+    for label, kunci, sinonim, sah in (
+            ("jeda_jenis", "jeda_jenis", SINONIM_JENIS, JENIS_SAH),
+            ("jeda_fungsi", "jeda_fungsi", SINONIM_FUNGSI, FUNGSI_SAH)):
+        asing = [(u["id_baris"], u[kunci]) for u in units
+                 if u.get(kunci) is not None
+                 and normalisasi_kosakata(u[kunci], sinonim) not in sah]
+        if asing:
+            print(f"  [WARNING] {label} di luar kosakata ({'|'.join(sorted(sah))}): "
+                  + ", ".join(f"{i}={v!r}" for i, v in asing))
+    beraksen = [u for u in units if u.get("kata_aksen")]
+    baris("TERCATAT", f"kata_aksen [TEST]: {len(beraksen)} unit beraksen dari {len(units)} unit")
+    for u in beraksen:
+        kanon = (u.get("teks_kanon") or "").lower()
+        token_kanon = {t.lower() for t in WORD.findall(u.get("teks_kanon") or "")}
+        for kata in u["kata_aksen"]:
+            if kata.lower() not in token_kanon and kata.lower() not in kanon:
+                print(f"  [WARNING] kata_aksen {u['id_baris']}: {kata!r} tidak ada di teks_kanon")
 
+    # Ringkasan butir manual/deferred: tiap butir dicetak, tidak ada yang
+    # disembunyikan di balik "items above".
+    print()
+    print("Ringkasan butir manual/deferred:")
+    print("  [MANUAL] 6. leksikon/lafal (ASR + konfirmasi) — lihat baris MANUAL di atas")
+    print(f"  [{status_dengar}] 7. uji dengar Skipper (>=3 unit, pendengar user/skipper)")
+    print("  [MANUAL] 10. gerbang ASR [TEST]: asr_diff.py + telinga Skipper membersihkan daftar dengar ulang")
+    print("  [MANUAL] 11. dengar audio-saja per babak [TEST] — tidak menahan G-VO, menunggu vonis Skipper")
+    print("  [MANUAL] 12. laporan denyut per babak [TEST] — laporan di atas; pembacaan manual, tidak menahan G-VO")
+    print("  [MANUAL] 14. kejelasan speaker kecil [TEST] — tidak menahan G-VO, menunggu vonis Skipper")
+    print("  [DEFERRED] 15. cross-check label layar = teks terucap — DEFERRED to 07-qc, not part of G-VO")
     print()
     if GAGAL:
         print(f"G-VO: FAIL on {len(GAGAL)} automatic items.")
         return 1
-    print("G-VO: all AUTOMATIC items pass/recorded. Full G-VO still waits on the MANUAL/PENDING items above (Skipper ear decides).")
+    print("G-VO: all AUTOMATIC items pass/recorded. Full G-VO still waits on the MANUAL items above "
+          "(6, 7, 10; Skipper ear decides). [TEST] items 11-14 do not hold G-VO pending Skipper's verdict; "
+          "item 15 is DEFERRED to 07-qc.")
     return 0
 
 

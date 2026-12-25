@@ -3,6 +3,8 @@
 Single canonical home for voice-over rules. On conflict the newer rule
 wins [LOCKED Skipper 2026-12-25]; superseded items live in
 `references/superseded.md`, one line each.
+[TEST 2026-12-25, pending Skipper] Newer wins only between [LOCKED]
+rules; [TEST] and [PROPOSAL] never override [LOCKED].
 
 ## Voice
 
@@ -41,27 +43,38 @@ wins [LOCKED Skipper 2026-12-25]; superseded items live in
   opening block. A new locked speed is recorded per episode with its
   full re-measured aggregate; the fastest block is rechecked and
   outliers are reported, never silently retuned.
-- [LOCKED, date unknown] `speed` uses the CLI scale 1–200, default
-  100. Batch speed passes through the TTS command override; per-unit
-  speed only via direct per-unit CLI calls, recorded per unit.
+- [LOCKED, date unknown] `speed` uses the CLI scale 1–200. Batch speed
+  passes through the TTS command override; per-unit speed only via
+  direct per-unit CLI calls, recorded per unit. The manifest writer has
+  no `--speed`/`--bahasa` default: both are passed explicitly, so an
+  English episode can never silently inherit Indonesian speed-100
+  metadata.
 
 ## Gaps and breathing
 
 - [TEST 2026-12-25] Directed gaps, not uniform padding: script
   breathing/silence markers map to measured timeline gaps; a marker
-  producing 0 s is a recorded FAIL finding, not silence. Uniform large
+  producing 0 s is a FAIL at G-VO, not silence. Uniform large
   padding is no substitute for directed gaps on fast units.
-- [TEST 2026-12-25, beegnyc trial proposal] Accent words are marked
-  in the manifest per unit (`kata_aksen`): the word(s) carrying the
-  beat accent, recorded from the director note (`aksen=...`), so
-  assembly and subtitle timing can point at them. Marking never
-  changes canonical text.
+- [TEST 2026-12-25] Marker mapping (marker attaches to the unit it
+  follows; the marker text is stored per unit as `penanda_jeda`):
+  `[NAPAS — hening <n> s]` → `<n>` s silence; `[QUOTE <n> s — ...]` →
+  `<n>` s quote hold; plain `[NAPAS]` → the `--napas-dtk` argument,
+  default **2.5 s [TEST, awaiting Skipper's verdict — not locked]**.
+  `[Layar gelap]` is the end marker and carries no gap. A marker whose
+  duration conflicts with an explicit `jeda=` note fails the manifest
+  write; write one or the other.
 - [TEST 2026-12-25, beegnyc trial proposal] Every directed gap
   records its kind and function in the manifest (`jeda_jenis`,
   `jeda_fungsi`, from director notes `jeda_jenis=...`,
-  `jeda_fungsi=...`): e.g. breathing, punch, transition. An
-  unrecorded directed gap is a recorded finding at G-VO, not a
-  silent default.
+  `jeda_fungsi=...`). Vocabulary is fixed — kind:
+  `breath | silence | curtain | quote`; function:
+  `rest | punch | transition | act_boundary`. Case and Indonesian
+  synonyms normalise (`napas`/`Breathing` → `breath`, `hening` →
+  `silence`, `transisi` → `transition`, `batas babak` →
+  `act_boundary`); any other value is reported at G-VO, never silently
+  treated as a different kind. An unrecorded directed gap is a
+  recorded finding at G-VO, not a silent default.
 - [LOCKED Skipper 2026-12-23] 3 s of silence only at act boundaries
   and the heaviest punches. No extra JN pad: the Rel transition already
   gives about 4.2 s after a JN summary (see superseded).
@@ -79,6 +92,11 @@ wins [LOCKED Skipper 2026-12-25]; superseded items live in
   batch) with the unit `take` incremented, and heard in sequence
   with its neighbours before assembly. A retake that cannot match
   the batch settings is a mixed batch and is reported, not hidden.
+  The manifest writer enforces this against the previous manifest at
+  the same path: a WAV whose sha256 changed without a declared
+  `--retake <ID>:<reason>` fails the rewrite, as does rewriting with a
+  different speed/language/voice. A deliberate new batch writes its
+  manifest in the new folder, never over the old one.
 
 ## Pronunciation
 
@@ -112,6 +130,36 @@ wins [LOCKED Skipper 2026-12-25]; superseded items live in
 - [LOCKED, date unknown] Director notes map to TTS controls: gap notes
   become designed gaps measured at assembly; per-line tempo is per-unit
   speed; unmapped notes are reported at G-VO, never invented.
+- [TEST 2026-12-25] Director-note syntax, filled in before the script
+  is locked so the lock covers them. One or more bracket groups sit
+  between the line code and the dash; tokens are semicolon-separated,
+  a comma separates `aksen=` words or precedes the next key:
+
+  ```text
+  - **B1-01** [TAHUN: 1251; jeda=2.0; jeda_jenis=breath; jeda_fungsi=rest; aksen=Baghdad] — <VO text>
+  ```
+
+  Keys: `jeda=<seconds>`, `jeda_jenis=`, `jeda_fungsi=`,
+  `aksen=<word>[,<word>...]`, plus the `TAHUN:` year marker. A second
+  bracket group is read the same way; a trailing bracket carrying
+  `key=` tokens is parsed as a note, while trailing ALL-CAPS editorial
+  flags (e.g. `[CHECK-PRONUNCIATION]`) are stripped and never enter
+  canonical or TTS text. Unknown keys, duplicate keys, and free-text
+  notes fail the manifest write — a director note is never silently
+  dropped, and an unreadable VO line (JN codes and suffixed codes like
+  `B1-02a`/`PA05a` included) fails hard instead of vanishing.
+- [TEST 2026-12-25, beegnyc trial proposal] Accent words are marked
+  in the manifest per unit (`kata_aksen`): the word(s) carrying the
+  beat accent, recorded from the director note (`aksen=...`), so
+  assembly and subtitle timing can point at them. Marking never
+  changes canonical text; G-VO warns when an accent word is not in
+  `teks_kanon` and reports how many units carry accents.
+- [TEST 2026-12-25] Rewriting the manifest carries `kata_ts` and the
+  header `retake_log` forward from the previous manifest for units
+  whose sha256 is unchanged; a changed WAV voids its `kata_ts` and
+  must be a declared retake (above). Each unit also records `babak`
+  from the `## BABAK`/`## PROLOG` heading it sits under, for the
+  per-act pulse report at G-VO.
 
 ## Technical hygiene
 

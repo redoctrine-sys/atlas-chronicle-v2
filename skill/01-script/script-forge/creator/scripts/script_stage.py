@@ -388,6 +388,8 @@ def cmd_sumber(a):
                 kartu.setdefault(k, []).append(r)
     gagal = [f"L{x['no']}: unrecognised line, not counted and not card-checked: {x['teks'][:60]}"
              for x in u_sumber if x["j"] == "asing"]
+    if not vo(u_sumber):
+        gagal.append("no VO lines read from the script — wrong format? (0 lines checked)")
     for k, x in v.items():
         if k not in kartu:
             gagal.append(f"{k}: no card — “{x['teks'][:60]}”")
@@ -480,7 +482,9 @@ def cmd_sinkron(a):
             gagal.append(f"{k}: shot plan text ≠ script")
         s = r.get("subtitle") or mt.get("subtitle") or {}
         cue = s.get("cue") or []
-        if s.get("tampil", True):
+        if s.get("tampil") is False:
+            gagal.append(f"{k}: subtitle hidden — subtitles are mandatory")
+        elif s.get("tampil", True):
             if not cue:
                 gagal.append(f"{k}: no subtitle cue")
             elif rapat(" ".join(c.get("teks", "") for c in cue)) != rapat(r["teks"]):

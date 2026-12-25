@@ -214,8 +214,11 @@ def lint(path, bahasa):
         found = lint_pairs(stage, bahasa, stage=True)
         print(f"# findings: {found} (flagged for human decision, not auto-fail; "
               "internal-ID leak = creator/script-rules.md §2 violation)")
-        return
+        return 0
     rows, clean = parse(path)
+    if not rows:
+        print("FAIL  no lines read — wrong format? (0 lines linted)")
+        return 1
     pairs = [(r["id"], t) for r, t in texts(rows, clean)]
     found = lint_pairs(pairs, bahasa)
     if clean:
@@ -231,6 +234,7 @@ def lint(path, bahasa):
         found += 1
     print(f"# findings: {found} (flagged for human decision, not auto-fail; "
           "internal-ID leak = creator/script-rules.md §2 violation)")
+    return 0
 
 
 def main():
@@ -247,8 +251,7 @@ def main():
     if not a.command or not a.files:
         p.print_help()
         return 2
-    lint(a.files[0], a.language)
-    return 0
+    return lint(a.files[0], a.language)
 
 
 if __name__ == "__main__":

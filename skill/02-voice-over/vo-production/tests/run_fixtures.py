@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Fixture proof for vo-production (Opus review V1-V13, 2026-12-25).
+
+Official-template fixture (P, B, JN, suffixed codes, [NAPAS], 3 s
+silence) must yield every unit with the right gaps; broken fixtures
+for V2 and every V10 false-green path must exit 1. WAVs are generated
+in a temp dir (sine, duration = words / 2.2); nothing is committed.
+Run: python3 -I tests/run_fixtures.py
+"""
+import json, math, os, struct, subprocess, sys, tempfile, wave
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+VO = os.path.dirname(HERE)
+MANIFEST_PY = os.path.join(VO, "creator/scripts/vo_manifest.py")
+GVO_PY = os.path.join(VO, "review-qc/scripts/gvo_check.py")
+ASR_PY = os.path.join(VO, "review-qc/scripts/asr_diff.py")
+FIXTURE = os.path.join(HERE, "fixture-script-official.md")
+
+GAGAL = []
+
+
+def cek(nama, kondisi, detail=""):
+    print(f"[{'PASS' if kondisi else 'FAIL'}] {nama}" + (f" — {detail}" if detail and not kondisi else ""))
+    if not kondisi:
+        GAGAL.append(nama)
+
+
+def jalan(*args):
+    r = subprocess.run([sys.executable, "-I", *args], capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def buat_wav(path, kata, amplitudo=0.5):
+    rate = 22050
+    n = int(rate * kata / 2.2)
+    frames = b"".join(struct.pack("<h", int(32767 * amplitudo * math.sin(2 * math.pi * 440 * i / rate)))
+                      for i in range(n))
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+        w.writeframes(frames)
+
+
+def tulis_manifest(vo_dir, keluar, naskah=FIXTURE, ekstra=()):
+    return jalan(MANIFEST_PY, "--naskah", naskah, "--vo-dir", vo_dir,
+                 "--bahasa", "en", "--speed", "92", "--batch-id", "fixture-batch",
+                 "--keluar", keluar, *ekstra)
+
+
+def gvo(manifest, vo_dir, ekstra=()):
+    return jalan(GVO_PY, "--manifest", manifest, "--vo-dir", vo_dir, *ekstra)
+
+
+def muat(path):
+    return json.load(open(path, encoding="utf-8"))
+
+
+def simpan(obj, path):
+    json.dump(obj, open(path, "w", encoding="utf-8"), ensure_ascii=False)
+
+
+def main():
+    for py in (MANIFEST_PY, GVO_PY, ASR_PY):
+        rc, out = jalan("-m", "py_compile", py)
+        cek(f"py_compile {os.path.basename(py)}", rc == 0, out)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        vo_dir = os.path.join(tmp, "vo"); os.makedirs(vo_dir)
+        # Word counts of the fixture lines (canonical text, flags stripped).
+        kata = {"P01": 13, "P02": 9, "B1-01": 16, "B1-02a": 14,
+                "JN1": 15, "PA05a": 14, "B2-01": 11}
+        for uid, n in kata.items():
+            buat_wav(os.path.join(vo_dir, uid + ".wav"), n)
+
+        # --- Official fixture: every unit, right gaps (V1, V2, V5, V8)
+        mpath = os.path.join(tmp, "vo-manifest.json")
+        rc, out = tulis_manifest(vo_dir, mpath, ekstra=("--target-pace", "2.2"))
+        cek("fixture resmi: manifest tertulis", rc == 0, out)
+        m = muat(mpath)
+        units = {u["id_baris"]: u for u in m["unit"]}
+        cek("V1 unit P/B/JN/sufiks lengkap, lampiran tidak terbaca",
+            [u["id_baris"] for u in m["unit"]] ==
+            ["P01", "P02", "B1-01", "B1-02a", "JN1", "PA05a", "B2-01"],
+            str([u["id_baris"] for u in m["unit"]]))
+        cek("V1 [CHECK-PRONUNCIATION] tidak masuk teks_kanon/teks_tts",
+            "CHECK" not in units["P02"]["teks_kanon"] and "CHECK" not in units["P02"]["teks_tts"])
+        jeda = {i: u["jeda_sesudah_rancang"] for i, u in units.items()}
+        cek("V2 jeda: [NAPAS]=2.5 default, hening 3 s=3.0, jeda= terbaca",
+            jeda == {"P01": 0.0, "P02": 2.5, "B1-01": 2.0, "B1-02a": 1.5,
+                     "JN1": 3.0, "PA05a": 0.0, "B2-01": 1.0}, str(jeda))
+        cek("V2 penanda_jeda tersimpan",
+            units["P02"]["penanda_jeda"] == "[NAPAS]"
+            and units["JN1"]["penanda_jeda"] == "[NAPAS — hening 3 s]")
+        cek("V5 kurung kedua + koma + sinonim Indonesia ternormalisasi",
+            units["B1-02a"]["jeda_jenis"] == "breath"
+            and units["B1-02a"]["jeda_fungsi"] == "transition")
+        cek("V5 catatan di ujung baris terbaca, tidak masuk teks",
+            units["B2-01"]["jeda_jenis"] == "silence"
+            and units["B2-01"]["jeda_fungsi"] == "punch"
+            and "jeda=" not in units["B2-01"]["teks_kanon"])
+        cek("V8 field babak dari ## BABAK/## PROLOG",
+            [u["babak"] for u in m["unit"]] ==
+            ["PROLOG", "PROLOG", "BABAK I", "BABAK I", "BABAK I", "BABAK II", "BABAK II"])
+
+        # --- Gate over the official fixture (V6 count, V8, V9, V12)
+        rc, out = gvo(mpath, vo_dir, ("--uji-dengar", "P01,JN1,PA05a,B2-01",
+                                      "--pendengar", "skipper"))
+        cek("G-VO fixture resmi exit 0 (sampel dengar 4 unit, V12)", rc == 0, out)
+        cek("V8 laporan per babak tercetak",
+            all(s in out for s in ("babak PROLOG", "babak BABAK I", "babak BABAK II", "median")))
+        cek("V9 ringkasan manual/deferred lengkap",
+            all(s in out for s in ("[MANUAL] 6.", "[MANUAL] 10.", "[MANUAL] 11.",
+                                   "[MANUAL] 12.", "[MANUAL] 14.",
+                                   "[DEFERRED] 15.", "DEFERRED to 07-qc, not part of G-VO")))
+        cek("V6 jumlah unit beraksen tercetak", "kata_aksen [TEST]: 2 unit beraksen" in out, out)
+
+        # --napas-dtk override (V2)
+        m2 = os.path.join(tmp, "m-napas.json")
+        rc, out = tulis_manifest(vo_dir, m2, ekstra=("--napas-dtk", "1.25"))
+        cek("V2 --napas-dtk 1.25 menggantikan default",
+            rc == 0 and {u["id_baris"]: u for u in muat(m2)["unit"]}["P02"]["jeda_sesudah_rancang"] == 1.25, out)
+
+        # --- V2 broken fixture: marker producing 0 s must FAIL the gate
+        rusak = os.path.join(tmp, "script-hening-nol.md")
+        open(rusak, "w", encoding="utf-8").write(
+            "## BABAK I — uji\n"
+            "- **B1-01** [TAHUN: 1251] — A line that ends in a broken silence marker here.\n"
+            "- **[NAPAS — hening 0 s]**\n"
+            "- **B1-02** [TAHUN: 1252] — And the next line carries on regardless of it all.\n")
+        buat_wav(os.path.join(vo_dir, "B1-02.wav"), 11)
+        m3 = os.path.join(tmp, "m-hening-nol.json")
+        rc, out = tulis_manifest(vo_dir, m3, naskah=rusak, ekstra=("--target-pace", "2.2"))
+        cek("V2 fixture rusak: manifest mencatat penanda jeda 0", rc == 0, out)
+        rc, out = gvo(m3, vo_dir)
+        cek("V2 fixture rusak: G-VO exit 1 (penanda jeda 0)", rc == 1 and "penanda jeda" in out, out)
+
+        # --- V1/V5 hard failures in the writer
+        for nama, isi in (
+            ("baris VO tak terbaca", "- **B1-01** [TAHUN: 1251] no dash separator here\n"),
+            ("penanda tak dikenal", "- **B1-01** — A spoken line with enough words in it.\n- **[HENING]**\n"),
+            ("kunci catatan tak dikenal", "- **B1-01** [tempo=cepat] — A spoken line with enough words.\n"),
+            ("catatan teks bebas", "- **B1-01** [pelan-pelan] — A spoken line with enough words.\n"),
+        ):
+            p = os.path.join(tmp, "rusak.md")
+            open(p, "w", encoding="utf-8").write("## BABAK I — uji\n" + isi)
+            rc, out = tulis_manifest(vo_dir, os.path.join(tmp, "m-rusak.json"), naskah=p)
+            cek(f"V1/V5 gagal keras: {nama}", rc != 0, out)
+
+        # --- V10 false-green paths, each exit 1
+        m4 = os.path.join(tmp, "m-tanpa-target.json")
+        tulis_manifest(vo_dir, m4)  # no --target-pace
+        rc, out = gvo(m4, vo_dir)
+        cek("V10 tanpa target pace: G-VO exit 1", rc == 1 and "tanpa target pace" in out, out)
+        rc, out = gvo(m4, vo_dir, ("--uji-pace",))
+        cek("V10 --uji-pace: tercatat, exit 0", rc == 0 and "uji pace" in out, out)
+
+        rc, out = gvo(mpath, vo_dir, ("--uji-dengar", "P01,JN1,B2-01", "--pendengar", "agent"))
+        cek("V10 --pendengar agent: exit 1", rc == 1 and "pendengar tidak sah" in out, out)
+        rc, out = gvo(mpath, vo_dir, ("--uji-dengar", "P01,B2-01", "--pendengar", "user"))
+        cek("V12 sampel dengar <3: exit 1", rc == 1, out)
+
+        lama = os.path.join(tmp, "m-lama.json")
+        simpan({"baris": [{"id": "P01", "file": "P01.wav", "teks": "x",
+                           "durasi_dtk": 1.0, "onset_dtk": 0.0}]}, lama)
+        rc, out = gvo(lama, vo_dir)
+        cek("V10 manifest lama baris[]: exit 1", rc == 1 and "baris[]" in out, out)
+
+        kosong = muat(mpath)
+        kosong["unit"][0]["sha256"] = ""
+        m5 = os.path.join(tmp, "m-sha-kosong.json"); simpan(kosong, m5)
+        rc, out = gvo(m5, vo_dir)
+        cek("V10 sha256 kosong: exit 1", rc == 1 and "sha256 kosong" in out, out)
+
+        nol = os.path.join(tmp, "m-nol.json"); simpan({"unit": []}, nol)
+        tr = os.path.join(tmp, "tr.json"); simpan({}, tr)
+        rc, out = jalan(ASR_PY, "--manifest", nol, "--transcripts", tr)
+        cek("V10 asr_diff 0 unit: exit 1", rc == 1, out)
+        tr_ok = {u["id_baris"]: {"text": u["teks_kanon"]} for u in m["unit"]}
+        simpan(tr_ok, tr)
+        rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr)
+        cek("asr_diff fixture resmi: exit 0", rc == 0, out)
+
+        # --- V10 mixed batch + V11 carry-over
+        m = muat(mpath)
+        for u in m["unit"]:
+            if u["id_baris"] in ("B1-01", "PA05a"):
+                u["kata_ts"] = [{"kata": "x", "i": 0, "mulai_s": 0.0,
+                                 "selesai_s": 0.4, "ts_sumber": "asr"}]
+        simpan(m, mpath)
+        buat_wav(os.path.join(vo_dir, "PA05a.wav"), kata["PA05a"], amplitudo=0.25)
+        rc, out = tulis_manifest(vo_dir, mpath, ekstra=("--target-pace", "2.2"))
+        cek("V10 WAV berubah tanpa --retake: rewrite exit 1",
+            rc != 0 and "tanpa --retake" in out, out)
+        rc, out = tulis_manifest(vo_dir, mpath, ekstra=(
+            "--target-pace", "2.2", "--retake", "PA05a:lafal nama"))
+        cek("V10/V11 rewrite dengan --retake: exit 0", rc == 0, out)
+        m = muat(mpath)
+        units = {u["id_baris"]: u for u in m["unit"]}
+        cek("V11 kata_ts unit sha sama dibawa, unit retake batal",
+            units["B1-01"]["kata_ts"] is not None and units["PA05a"]["kata_ts"] is None
+            and units["PA05a"]["take"] == 2)
+        rc, out = tulis_manifest(vo_dir, mpath, ekstra=("--target-pace", "2.2"))
+        m = muat(mpath)
+        cek("V11 retake_log + kata_ts bertahan di rewrite berikutnya",
+            rc == 0 and len(m["batch"]["retake_log"]) == 1
+            and {u["id_baris"]: u for u in m["unit"]}["B1-01"]["kata_ts"] is not None, out)
+
+        # --- V3 run across non-gap units, V4 unknown vocab, V6 accent
+        m = muat(mpath)
+        pola = [  # (jeda, jenis, fungsi, aksen) per unit in fixture order
+            (1.0, "Breathing", "rest", []),
+            (0.0, None, None, []),
+            (1.0, "napas", "rest", ["TidakAda"]),
+            (0.0, None, None, []),
+            (1.0, "breath", "aneh", []),
+            (0.0, None, None, []),
+            (0.0, None, None, []),
+        ]
+        for u, (j, jenis, fungsi, aksen) in zip(m["unit"], pola):
+            u["jeda_sesudah_rancang"] = j
+            u["jeda_jenis"], u["jeda_fungsi"], u["kata_aksen"] = jenis, fungsi, aksen
+            if j == 0:
+                u["penanda_jeda"] = None
+        m6 = os.path.join(tmp, "m-audit.json"); simpan(m, m6)
+        rc, out = gvo(m6, vo_dir)
+        cek("V3 rangkaian hening tidak putus oleh unit tanpa jeda",
+            "hening sejenis berurutan: 3 jeda 'breath'" in out, out)
+        cek("V4 nilai kosakata asing dilaporkan",
+            "jeda_fungsi di luar kosakata" in out and "aneh" in out, out)
+        cek("V6 kata_aksen tak ada di teks_kanon: WARNING",
+            "kata_aksen B1-01" in out and "TidakAda" in out, out)
+
+        # --- V13 required flags + pace-test subset
+        rc, out = jalan(MANIFEST_PY, "--naskah", FIXTURE, "--vo-dir", vo_dir,
+                        "--speed", "92", "--keluar", os.path.join(tmp, "x.json"))
+        cek("V13 --bahasa wajib", rc != 0, out)
+        rc, out = jalan(MANIFEST_PY, "--naskah", FIXTURE, "--vo-dir", vo_dir,
+                        "--bahasa", "en", "--keluar", os.path.join(tmp, "x.json"))
+        cek("V13 --speed wajib", rc != 0, out)
+        m7 = os.path.join(tmp, "m-parsial.json")
+        rc, out = tulis_manifest(vo_dir, m7, ekstra=("--hanya-id", "P01,JN1"))
+        mp = muat(m7) if rc == 0 else {}
+        cek("V13 --hanya-id subset uji pace",
+            rc == 0 and [u["id_baris"] for u in mp["unit"]] == ["P01", "JN1"]
+            and mp["hanya_id"] == ["P01", "JN1"], out)
+        rc, out = gvo(m7, vo_dir, ("--uji-pace",))
+        cek("V13 manifest parsial ditandai di G-VO",
+            rc == 0 and "manifest parsial" in out, out)
+
+    print()
+    if GAGAL:
+        print(f"FIXTURES: FAIL {len(GAGAL)}: {', '.join(GAGAL)}")
+        return 1
+    print("FIXTURES: all PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

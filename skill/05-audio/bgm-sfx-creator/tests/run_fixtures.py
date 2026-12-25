@@ -85,9 +85,11 @@ def main():
         # whole-span average hid this. READ only, exit stays 0.
         onsets = td / "onsets.json"
         onsets.write_text(json.dumps(
-            [{"id": f"C{i}", "seconds": s} for i, s in
-             enumerate([0, 8, 16, 24, 32, 40, 48, 900])]))
-        cue_case("density-sliding-window", good_cues(), 0,
+            [{"id": f"C{i:02d}", "seconds": s} for i, s in
+             enumerate([0, 8, 16, 24, 32, 40, 48, 900], 1)]))
+        many = [dict(good_cues()[0], id=f"C{i:02d}", anchor=f"PA{i:02d}a")
+                for i in range(1, 9)]
+        cue_case("density-sliding-window", many, 0,
                  "densest 60s window holds 7", ["--onsets", str(onsets)])
         # Impact counted by family only; "no impact" in a description is not one.
         c = good_cues(); c[0]["family"] = "impact"
@@ -201,10 +203,10 @@ def main():
                  ["--onsets", str(real)])
         real.write_text(json.dumps({"fps": 30, "cues": [{"id": "C01"}]}))
         cue_case("density-unreadable", good_cues(), 1,
-                 "no timed cue could be read", ["--onsets", str(real)])
+                 "NOT MEASURED, not PASS", ["--onsets", str(real)])
         # asset_id is checked against the credit manifest when given.
         man = td / "credits.json"; man.write_text(json.dumps(
-            {"aset": [{"id": "sfx-thunder"}]}))
+            {"aset": [{"id": "sfx-thunder", "jenis": "sfx"}]}))
         cue_case("asset-id-ok", good_cues(), 0, "PASS",
                  ["--manifest", str(man)])
         c = good_cues(); c[0]["asset_id"] = "tidak-ada"
@@ -212,6 +214,155 @@ def main():
                  ["--manifest", str(man)])
         cue_case("asset-id-unchecked-read", good_cues(), 0,
                  "asset_id values not checked")
+
+        # --- Sonnet2 P1 probes, one defect each (2026-12-25) ---
+        def mutated(name, want_code, want_text, **fields):
+            m = good_manifest(); m["aset"][0].update(fields)
+            ledger_case(name, m, want_code, want_text)
+
+        # P1-1: real domains pass (mixkit.co, uppbeat.io, subdomains);
+        # look-alike domains FAIL. Bare name + licence page on the real
+        # domain is the catalog shape and passes.
+        mutated("mixkit-co-domain", 0, "PASS",
+                sumber="https://mixkit.co/free-sound-effects/download/386/",
+                lisensi="Mixkit Sound Effects Free License (tanpa atribusi)",
+                lisensi_url="https://mixkit.co/license/", atribusi="")
+        mutated("mixkit-subdomain", 0, "PASS",
+                sumber="https://assets.mixkit.co/active_storage/sfx/386/x.mp3",
+                lisensi="Mixkit Sound Effects Free License (tanpa atribusi)",
+                lisensi_url="https://mixkit.co/license/", atribusi="")
+        mutated("mixkit-com-lookalike", 1, "not in the verified allowlist",
+                sumber="https://mixkit.com/free-sound-effects/",
+                lisensi="Mixkit Sound Effects Free License (tanpa atribusi)",
+                lisensi_url="https://mixkit.co/license/", atribusi="")
+        mutated("uppbeat-io-domain", 0, "PASS",
+                sumber="https://uppbeat.io/track/x",
+                lisensi="Uppbeat free plan",
+                lisensi_url="https://uppbeat.io/licence",
+                atribusi="Music from Uppbeat (free for Creators!)")
+        mutated("uppbeat-com-lookalike", 1, "not in the verified allowlist",
+                sumber="https://uppbeat.com/track/x",
+                lisensi="Uppbeat free plan",
+                lisensi_url="https://uppbeat.io/licence",
+                atribusi="Music from Uppbeat (free for Creators!)")
+        # P1-2: the catalog's own licence text passes the ledger.
+        mutated("catalog-licence-text", 0, "normalised to CC-BY-4.0",
+                lisensi="Creative Commons: By Attribution 4.0")
+        # P1-4: no wildcard tail -- GPL/NC/NoDerivs/editorial after an
+        # accepted licence name FAILs.
+        for name, lic, src, url, attr in (
+                ("pixabay-gpl-tail", "Pixabay Content License GPL-3.0",
+                 "https://pixabay.com/music/x",
+                 "https://pixabay.com/service/license-summary/", ""),
+                ("uppbeat-nc-tail", "Uppbeat NC",
+                 "https://uppbeat.io/track/x", "https://uppbeat.io/licence",
+                 "Music from Uppbeat (free for Creators!)"),
+                ("bensound-noderivs-tail", "Bensound NoDerivs",
+                 "https://www.bensound.com/track/x",
+                 "https://www.bensound.com/licensing",
+                 "Music: Bensound track credit line"),
+                ("zapsplat-editorial-tail", "Zapsplat editorial use only",
+                 "https://www.zapsplat.com/sound/x",
+                 "https://www.zapsplat.com/license-type/standard-license/",
+                 "Sound effect from Zapsplat credit line"),
+                ("mixkit-gpl-tail",
+                 "Mixkit Sound Effects Free License GPL-3.0",
+                 "https://mixkit.co/free-sound-effects/download/386/",
+                 "https://mixkit.co/license/", "")):
+            mutated(name, 1, "never enter a monetised episode",
+                    sumber=src, lisensi=lic, lisensi_url=url, atribusi=attr)
+        # P1-5: lisensi_url must match the licence claimed.
+        mutated("cc0-with-by-url", 1, "does not match licence CC0-1.0",
+                sumber="freesound", lisensi="CC0-1.0",
+                lisensi_url="https://creativecommons.org/licenses/by/4.0/",
+                atribusi="")
+        mutated("cc0-with-zero-url", 0, "PASS",
+                sumber="freesound", lisensi="CC0-1.0",
+                lisensi_url="https://creativecommons.org/publicdomain/zero/1.0/",
+                atribusi="")
+        mutated("cc-by-version-mismatch-url", 1, "does not match licence CC-BY-4.0",
+                lisensi_url="https://creativecommons.org/licenses/by/3.0/")
+        mutated("licence-url-placeholder", 1, "is not a licence page URL",
+                lisensi_url="x")
+        mutated("pixabay-foreign-licence-url", 1, "is not the pixabay licence domain",
+                sumber="https://pixabay.com/music/x",
+                lisensi="Pixabay Content License, no attribution required",
+                lisensi_url="https://example.com/license", atribusi="")
+        mutated("cc-zero-no-version", 1, "has no version",
+                sumber="https://freesound.org/s/1",
+                lisensi="Creative Commons Zero",
+                lisensi_url="https://creativecommons.org/publicdomain/zero/1.0/",
+                atribusi="")
+        # P2 ledger hygiene: duplicate id, escaping file, stub attribution.
+        m = good_manifest(); m["aset"].append(dict(m["aset"][0]))
+        ledger_case("duplicate-entry-id", m, 1, "duplicate manifest entry id")
+        mutated("file-escapes-assets-dir", 1, "escapes --assets-dir",
+                catatan=f"file=../crusade.mp3 sha256={SHA}")
+        mutated("attribution-stub", 1, "is not an exact credit line",
+                atribusi="x")
+        # Catalog copy: real asset-catalog texts (source, license,
+        # lisensi_url, attribution) verbatim into a ledger must PASS.
+        catalog = json.loads((ROOT / "creator/assets/asset-catalog.json")
+                             .read_text(encoding="utf-8"))["assets"]
+        bgm = next(a for a in catalog if a["kind"] == "BGM")
+        sfx = next(a for a in catalog if a["kind"] == "SFX")
+        (assets / "sfx").mkdir(exist_ok=True)
+        (assets / "sfx" / "slap.wav").write_bytes(b"fixture-audio")
+        m = {"skema": "credits-manifest/1", "aset": [
+            {"id": bgm["id"], "jenis": "musik", "nama": bgm["name"],
+             "sumber": bgm["source"], "lisensi": bgm["license"],
+             "lisensi_url": bgm["lisensi_url"],
+             "atribusi": bgm["attribution"], "status": "jelas",
+             "catatan": f"file=bed/crusade.mp3 sha256={SHA}"},
+            {"id": sfx["id"], "jenis": "sfx", "nama": sfx["name"],
+             "sumber": sfx["source"], "lisensi": sfx["license"],
+             "lisensi_url": sfx["lisensi_url"],
+             "atribusi": sfx["attribution"], "status": "jelas",
+             "catatan": f"file=sfx/slap.wav sha256={SHA}"}]}
+        ledger_case("catalog-copy-passes-ledger", m, 0, "PASS")
+        # P1-3: pack catalog honesty -- licence-checked sources outside
+        # the verified table are marked pending, never "verified".
+        pack = json.loads((ROOT / "creator/assets/pack-catalog.json")
+                          .read_text(encoding="utf-8"))
+        pending_ok = True
+        for folder in pack["sfx_packs"][0]["folders"]:
+            if "wyzowl" in folder["licence"] or "sfxfree" in folder["licence"]:
+                pending_ok &= "pending Skipper" in folder["status"] and \
+                    not folder["status"].startswith("verified")
+        for entry in pack["bgm_packs"]:
+            if entry["name"] in ("Free Music Archive", "OpenGameArt music"):
+                pending_ok &= "pending Skipper" in entry["status"] and \
+                    not entry["status"].startswith("verified")
+        results.append(bool(pending_ok))
+        print(f"{'ok  ' if pending_ok else 'BAD '} catalog/pack-pending-honest: "
+              "wyzowl/sfxfree/FMA/OpenGameArt marked [TEST pending Skipper]")
+        # P1-6: density over a partially read onsets file FAILs; unknown
+        # or renamed onset ids FAIL; a subset of cues is fine.
+        real.write_text(json.dumps({"fps": 30, "cues": [
+            {"id": "C01", "frame": 300, "kind": "SFX"},
+            {"id": "C02", "kind": "HENING"}]}))
+        cue_case("density-partially-read", good_cues(), 1,
+                 "NOT MEASURED, not PASS", ["--onsets", str(real)])
+        real.write_text(json.dumps({"fps": 30, "cues": [
+            {"id": "k01", "frame": 300, "kind": "SFX"}]}))
+        cue_case("density-unknown-onset-id", good_cues(), 1,
+                 "is not in the cue list", ["--onsets", str(real)])
+        real.write_text(json.dumps({"fps": 30, "cues": [
+            {"id": "C01", "frame": 300, "kind": "HENING"}]}))
+        cue_case("density-kind-conflict", good_cues(), 1,
+                 "contradicts the cue list kind", ["--onsets", str(real)])
+        real.write_text(json.dumps([{"id": "C01", "seconds": float("nan")}]))
+        cue_case("density-nan-onset", good_cues(), 1,
+                 "no readable time", ["--onsets", str(real)])
+        real.write_text(json.dumps({"fps": 30, "cues": [
+            {"id": "C01", "frame": 300, "kind": "SFX"}]}))
+        cue_case("density-subset-ok", good_cues(), 0, "1 timed SFX",
+                 ["--onsets", str(real)])
+        # asset_id must name an audio entry, not a still.
+        man.write_text(json.dumps({"aset": [
+            {"id": "sfx-thunder", "jenis": "still"}]}))
+        cue_case("asset-id-non-audio", good_cues(), 1,
+                 "non-audio manifest entry", ["--manifest", str(man)])
         # --assets-dir is required.
         p = td / "manifest-good.json"; p.write_text(json.dumps(good_manifest()))
         check("ledger/assets-dir-required", "review-qc/scripts/ledger_check.py",

@@ -37,8 +37,11 @@ Anchors are script line IDs + offset; seconds are computed by
 assembly from measured VO onsets into `sfx_cues.json`, never written
 in the cue list. Handover to assembly is decision document +
 `cues.json` + manifest entries; assembly keeps each cue `id`
-unchanged in `sfx_cues.json` (scope: all cues or key moments
-[pending Skipper]).
+unchanged in `sfx_cues.json`. Scope (all cues vs key moments only)
+is [TEST pending Skipper] — 06 assembly rules currently state key
+moments; this contract does not settle it. Either way every
+`sfx_cues.json` row must carry a cue id from `cues.json` and a
+readable time, or `cue_check.py` FAILs it as NOT MEASURED.
 
 ## 2. `cues.json` (checked by `../scripts/cue_check.py`)
 
@@ -87,6 +90,6 @@ story-and-shots; until 03 is migrated, the v1 skill of that name,
 read-only): `id`, `jenis` (`musik`/`sfx`/…), `nama`, `sumber`,
 `lisensi`, `lisensi_url`, `atribusi` (exact text), `dipakai_di`,
 `status: jelas`, and in `catatan` until the schema decision lands
-[pending Skipper]: `file=<relative/path under assets-dir>` and
+[TEST pending Skipper]: `file=<relative/path under assets-dir>` and
 `sha256=<64hex>`. The decision document references entries by `id`;
 if they disagree, the manifest is fixed first, then the document.

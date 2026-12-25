@@ -14,8 +14,23 @@ search starting points. Rules live in audio-rules; this file is data.
 
 Attribution sources: Incompetech (CC BY 4.0), Uppbeat free, Bensound
 free, Zapsplat free, Freesound CC0/CC-BY. This table is the verified
-allowlist the ledger check enforces; attribution, UNVERIFIED and
-download/API rules live in `../audio-rules.md`, not repeated here.
+allowlist the ledger check enforces, matched by real domain
+(pixabay.com, mixkit.co, incompetech.com, uppbeat.io, bensound.com,
+zapsplat.com, freesound.org; subdomains count) or bare name;
+attribution, UNVERIFIED and download/API rules live in
+`../audio-rules.md`, not repeated here.
+
+## Licence-checked, NOT verified [TEST pending Skipper]
+
+Checked 2026-12-25, deliberately not in the table above: wyzowl/
+sfx-kit (CC0 text upstream), sfxfree (CC0 icons), Free Music Archive
+(per-track CC), OpenGameArt (per-track CC0/CC BY/CC BY-SA/GPL/
+OGA-BY), YouTube Audio Library (standard/CC BY per track), Openverse
+(index only). Licence-checked is not source-verified: the ledger
+FAILs every one of these as UNVERIFIED until Skipper adds a source
+to the verified table. Proposed acceptance if he does (not a rule):
+FMA/OpenGameArt CC0 and CC BY only, NC/ND/SA/GPL rejected. Never
+relabel a pending source as an allowlisted one to pass the ledger.
 
 ## Search keywords (starting points, not a closed list)
 

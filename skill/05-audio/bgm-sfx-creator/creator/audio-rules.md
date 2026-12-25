@@ -65,9 +65,11 @@ bed-to-VO relations, cue density, licence completeness.
   its designed duration, anchored to one line ID; one cue = one
   silence. The bed floor inside it is about -60 dB, not digital zero;
   place ambience and room tone continue through it — the -60 dB floor
-  applies to the music bed only. A HENING cue records a silence the
-  script / Rel `fase` already designs; it never creates, moves or
-  resizes a VO pause.
+  applies to the music bed only.
+- [TEST 2026-12-25, review clarification, pending Skipper] A HENING cue
+  records a silence the script / Rel `fase` already designs; it never
+  creates, moves or resizes a VO pause. (Not part of the 2026-12-03
+  lock above; status awaits Skipper.)
 - [TEST, date unknown] SFX density for long-form documentary replaces
   per-clip caps: at most 6 SFX/minute and at most 1 per 5 s, whoosh
   only for long movement, labels/legends get no SFX. Per-clip caps
@@ -201,17 +203,17 @@ bed-to-VO relations, cue density, licence completeness.
   else (`belum-jelas`, missing) FAILs. One entry per asset: audio
   bundled into a single `aset lain` entry FAILs. Until Skipper rules
   on adding jenis `sfx` plus `file`/`sha256` fields to the schema
-  [pending Skipper], `sha256=<64hex>` and `file=<relative/path>` are
+  [TEST pending Skipper], `sha256=<64hex>` and `file=<relative/path>` are
   recorded in `catatan` and read from there by the ledger check; an
   asset without source, licence, sha256 or file FAILS, and production
   does not proceed to assembly with it. Sources outside the verified
   allowlist (Pixabay, Mixkit, Incompetech, Uppbeat, Bensound,
-  Zapsplat, Freesound) FAIL as UNVERIFIED. Assembly's asset gate
-  makes a render FINAL only when every BGM/SFX asset has a verified
-  ledger entry matching the file and is not a placeholder in any
-  form; otherwise the render is ANIMATIC. [TEST 2026-12-25, pending
-  Skipper] FINAL additionally requires G-AUDIO-B = PASS (USABLE)
-  recorded in the decision document.
+  Zapsplat, Freesound) FAIL as UNVERIFIED. The FINAL/ANIMATIC gate
+  itself is assembly's rule and lives in `06-assembly`, not copied
+  here; this skill supplies the ledger verdict (this bullet) and the
+  G-AUDIO-B record. [TEST pending Skipper] Whether FINAL additionally
+  requires G-AUDIO-B = PASS (USABLE) recorded in the decision
+  document is Skipper's decision, not settled here.
 - [TEST 2026-12-25, open-source synthesis: REUSE/SPDX concept]
   Licence identifiers are canonical where one exists (`CC-BY-4.0`,
   `CC0-1.0`); the ledger check normalises `CC BY 4.0` to `CC-BY-4.0`
@@ -222,16 +224,34 @@ bed-to-VO relations, cue density, licence completeness.
   placement (closing card + description, the one attribution rule
   above) is checked at G-AUDIO-B via `--description` AND
   `--credit-card` together — one alone FAILs; before that it is
-  READ, not claimed checked. Licence forms are fail-closed per
-  source: a licence written out long ("Creative Commons
-  Attribution-NonCommercial 4.0", "BY-NC 4.0", bare "Attribution
-  4.0") FAILs exactly like its abbreviation, an NC/ND/SA
-  `lisensi_url` FAILs, and the allowlist matches the source host or
-  bare name, never a substring. The manifest schema
-  home stays story-and-shots; this is validation, not a second
-  schema. Aggregator search (e.g. Openverse) stays UNVERIFIED until
-  Skipper adds it to the verified source table; NC/ND/SA licences
-  never enter a monetised episode.
+  READ, not claimed checked. `ledger_check.py` in this skill is the
+  single licence judge; assembly delegates to it and never runs a
+  looser catalog check of its own. Licence forms are fail-closed per
+  source and matched in full, with no wildcard tail: a licence
+  written out long ("Creative Commons Attribution-NonCommercial
+  4.0", "BY-NC 4.0", bare "Attribution 4.0") FAILs exactly like its
+  abbreviation, and so does an accepted name with a forbidden tail
+  ("Pixabay Content License GPL-3.0", "Uppbeat NC", "Bensound
+  NoDerivs", "Zapsplat editorial use only"). The catalog's own
+  licence texts are accepted verbatim ("Creative Commons: By
+  Attribution 4.0" normalises to `CC-BY-4.0`; "Mixkit Sound Effects
+  Free License (tanpa atribusi)"). The allowlist matches the
+  source's real domain or a subdomain of it (mixkit.co, uppbeat.io,
+  pixabay.com, incompetech.com, bensound.com, zapsplat.com,
+  freesound.org) or the bare name, never a substring and never a
+  look-alike domain (mixkit.com, uppbeat.com). `lisensi_url` must
+  match the licence claimed: CC BY/CC0 point at the matching
+  creativecommons.org page at the same version, other accepted
+  licences at a page on the source's own domain; a CC0 claim with a
+  `/licenses/by/` URL, an NC/ND/SA `lisensi_url`, or a non-URL
+  placeholder FAILs. The manifest schema home stays
+  story-and-shots; this is validation, not a second schema.
+  Licence-checked is not verified: wyzowl/sfx-kit, sfxfree, Free
+  Music Archive, OpenGameArt, YouTube Audio Library and aggregator
+  search (e.g. Openverse) stay UNVERIFIED [TEST pending Skipper]
+  until Skipper adds a source to the verified table, however clean
+  a per-track licence reads; NC/ND/SA/GPL licences never enter a
+  monetised episode.
 - [LOCKED, date unknown] G-HUMAN: Skipper hears the bed under its
   segment material and each SFX in its cue context, under real
   narration for episode pop-ups — a pop-up covering narration is a

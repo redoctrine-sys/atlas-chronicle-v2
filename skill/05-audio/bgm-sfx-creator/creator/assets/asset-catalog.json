@@ -8,6 +8,7 @@
       "kind": "BGM",
       "source": "Incompetech",
       "license": "Creative Commons: By Attribution 4.0",
+      "lisensi_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution_required": true,
       "attribution": "Crusade\nKevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crusade.mp3",
@@ -26,6 +27,7 @@
       "kind": "BGM",
       "source": "Incompetech",
       "license": "Creative Commons: By Attribution 4.0",
+      "lisensi_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution_required": true,
       "attribution": "The Pyre\nKevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Pyre.mp3",
@@ -44,6 +46,7 @@
       "kind": "BGM",
       "source": "Incompetech",
       "license": "Creative Commons: By Attribution 4.0",
+      "lisensi_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution_required": true,
       "attribution": "Long Note Two\nKevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Note%20Two.mp3",
@@ -62,6 +65,7 @@
       "kind": "BGM",
       "source": "Incompetech",
       "license": "Creative Commons: By Attribution 4.0",
+      "lisensi_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution_required": true,
       "attribution": "Constance\nKevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Constance.mp3",
@@ -80,6 +84,7 @@
       "kind": "BGM",
       "source": "Incompetech",
       "license": "Creative Commons: By Attribution 4.0",
+      "lisensi_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution_required": true,
       "attribution": "Death of Kings\nKevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Death%20of%20Kings.mp3",
@@ -98,6 +103,7 @@
       "kind": "BGM",
       "source": "Incompetech",
       "license": "Creative Commons: By Attribution 4.0",
+      "lisensi_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution_required": true,
       "attribution": "Achilles\nKevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Achilles.mp3",
@@ -116,6 +122,7 @@
       "kind": "BGM",
       "source": "Incompetech",
       "license": "Creative Commons: By Attribution 4.0",
+      "lisensi_url": "https://creativecommons.org/licenses/by/4.0/",
       "attribution_required": true,
       "attribution": "Meditation Impromptu 02\nKevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/",
       "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2002.mp3",
@@ -134,8 +141,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/386/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/386/386-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_slap-panel.wav",
@@ -144,7 +152,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "panel-ganti",
@@ -152,8 +160,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/1530/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/1530/1530-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_panel-ganti.wav",
@@ -162,7 +171,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "whoosh-tirai-masuk",
@@ -170,8 +179,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/1492/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/1492/1492-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_whoosh-tirai-masuk.wav",
@@ -180,7 +190,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "whoosh-tirai-keluar",
@@ -188,8 +198,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/166/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/166/166-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_whoosh-tirai-keluar.wav",
@@ -198,7 +209,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "zoom-peta",
@@ -206,8 +217,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/2625/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/2625/2625-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_zoom-peta.wav",
@@ -216,7 +228,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "wash-sapu",
@@ -224,8 +236,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/2632/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/2632/2632-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_wash-sapu.wav",
@@ -234,7 +247,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "marker-titik",
@@ -242,8 +255,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/2356/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/2356/2356-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_marker-titik.wav",
@@ -252,7 +266,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "rewind-1198",
@@ -260,8 +274,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/1092/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/1092/1092-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_rewind-1198.wav",
@@ -270,7 +285,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "pin-konstantinopel",
@@ -278,8 +293,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/3109/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/3109/3109-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_pin-konstantinopel.wav",
@@ -288,7 +304,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "whatif-shimmer",
@@ -296,8 +312,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/871/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/871/871-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_whatif-shimmer.wav",
@@ -306,7 +323,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "penutup-impact",
@@ -314,8 +331,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/1143/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/1143/1143-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_penutup-impact.wav",
@@ -324,7 +342,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "ketik-tag",
@@ -332,8 +350,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/1125/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/1125/1125-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_ketik-tag.wav",
@@ -342,7 +361,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "spidol",
@@ -350,8 +369,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/2998/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/2998/2998-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_spidol.wav",
@@ -360,7 +380,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "rel-tick",
@@ -368,8 +388,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/1109/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/1109/1109-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_rel-tick.wav",
@@ -378,7 +399,7 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     },
     {
       "id": "peel-keluar",
@@ -386,8 +407,9 @@
       "kind": "SFX",
       "source": "Mixkit SFX",
       "license": "Mixkit Sound Effects Free License (tanpa atribusi)",
+      "lisensi_url": "https://mixkit.co/license/",
       "attribution_required": false,
-      "attribution": "tidak wajib (Pixabay/Mixkit); catat URL halaman aset saat unduh",
+      "attribution": "",
       "url": "https://mixkit.co/free-sound-effects/download/2384/",
       "file_url": "https://assets.mixkit.co/active_storage/sfx/2384/2384-preview.mp3",
       "local_file": "audio/masuk/1204_sfx_peel-keluar.wav",
@@ -396,7 +418,8 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
     }
-  ]
+  ],
+  "note": "Catalogue only, not a ledger: status here is provenance/ear state, never ledger status 'jelas'. Copying an entry into an episode credits manifest must pass review-qc/scripts/ledger_check.py (the single licence judge); 'url' is the file/download URL, 'lisensi_url' is the licence page the ledger matches against 'license'."
 }

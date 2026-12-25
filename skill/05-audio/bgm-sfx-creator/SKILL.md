@@ -52,23 +52,28 @@ This file holds only procedure and gates; rules are not copied here.
    competing vocals, Content ID marker checked before a track is
    called chosen.
 6. Licence audit: every asset gets a credit-manifest entry
-   (`credits-manifest/1` fields; sha256/file in `catatan` until the
-   schema decision lands — pending Skipper). Run `ledger_check.py`
-   with `--assets-dir` (required).
+   (`credits-manifest/1` fields; jenis `sfx` and sha256/file fields
+   are [TEST pending Skipper], so sha256/file ride in `catatan`).
+   Run `ledger_check.py` — the single licence judge — with
+   `--assets-dir` (required).
 7. Gate G-AUDIO-A (pre-assembly, `review-qc/review-checklist.md`):
    need decision, cue list, licence ledger, Content ID. Pass =
    CANDIDATE, may be placed in an ANIMATIC premix only.
 8. Hand decision document + `cues.json` + manifest entries to
    assembly for a premix and separate VO/bed/SFX stems. Assembly
-   writes `sfx_cues.json` (scope per assembly rules — all cues or key
-   moments [pending Skipper]) from measured VO onsets, keeping each
-   cue `id` unchanged so density and asset links stay traceable.
+   writes `sfx_cues.json` from measured VO onsets, keeping each cue
+   `id` unchanged so density and asset links stay traceable. Scope
+   (all cues vs key moments only) is [TEST pending Skipper]: 06
+   assembly rules currently state key moments, this skill does not
+   settle the conflict; a subset of cue ids in `sfx_cues.json` is
+   readable either way, an unknown/renamed id FAILs `cue_check.py`.
 9. Gate G-AUDIO-B (post-premix): VO protection per line ID, designed
    silence, ambience, attribution placement, Skipper listening test.
-   Pass = USABLE. [TEST 2026-12-25, pending Skipper] Assembly marks
-   a render FINAL only with G-AUDIO-B = PASS (USABLE) recorded in the
-   decision document; otherwise the output is ANIMATIC. The
-   assembly-side enforcement line is assembly's to add.
+   Pass = USABLE. [TEST pending Skipper] Whether assembly may mark a
+   render FINAL only with G-AUDIO-B = PASS (USABLE) recorded in the
+   decision document (otherwise ANIMATIC) is Skipper's decision; 06
+   carries the checklist line, this skill does not claim code
+   enforcement of it.
 
 ## Commands
 

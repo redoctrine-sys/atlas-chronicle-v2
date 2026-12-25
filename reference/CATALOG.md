@@ -21,3 +21,4 @@ Rules: `skill/reference-deconstructor/`.
 | [Atlas classic still](episode/umum/raw/raw-asset/20261225-umum-raw-asset-image-atlas-klasik-reference.md) | umum | raw-asset | image | [TEST pending Skipper] |
 | [Four styles compared](episode/umum/raw/shot-plan/20261225-umum-shot-plan-video-empat-gaya-reference.md) | umum | shot-plan | video | [TEST pending Skipper] |
 | [Gemini Fern/Vox visual](episode/umum/raw/video-creator/20261225-umum-video-creator-text-gemini-fern-vox-visual-reference.md) | umum | video-creator | text | [TEST pending Skipper] |
+| [Gemini review integrasi](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-gemini-review-integrasi-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |

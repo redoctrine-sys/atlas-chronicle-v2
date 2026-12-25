@@ -1,0 +1,26 @@
+{
+ "naskah_sha256": "x",
+ "rel_checklist": {
+  "background": "fail",
+  "rel": "fail",
+  "script": "fail",
+  "still": "fail",
+  "map": "pending"
+ },
+ "beats": [
+  {
+   "kode": "A",
+   "baris": [
+    "X-999"
+   ],
+   "vo": "In Baghdad, the caliph waited.",
+   "peran": "peta",
+   "celah_aset": "-",
+   "teks_layar": "SP-3 status: TODO",
+   "zoom": {
+    "jenis": "kontinu",
+    "kata_pemicu": "Damascus"
+   }
+  }
+ ]
+}

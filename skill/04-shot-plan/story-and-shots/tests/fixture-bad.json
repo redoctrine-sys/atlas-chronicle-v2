@@ -1,0 +1,120 @@
+{
+ "blok": "B1",
+ "naskah_sha256": "abc123",
+ "vo_manifest": "vo-manifest.json",
+ "aset_manifest": "aset.json",
+ "baris_wajib": [
+  "JN1",
+  "B1-01",
+  "B1-02",
+  "B1-03",
+  "B1-99"
+ ],
+ "rel_checklist": {
+  "background": "pass",
+  "rel": "pass",
+  "script": "pass",
+  "still": "pass",
+  "map": "fail",
+  "pending_skipper": true
+ },
+ "beats": [
+  {
+   "kode": "B1-R",
+   "baris": [
+    "JN1"
+   ],
+   "vo": "Summary line.",
+   "peran": "rel",
+   "aset_ref": "rel/B1",
+   "peta_jenis": "data",
+   "teks_layar": [],
+   "efek": [],
+   "fallback": 0,
+   "durasi_detik": 4
+  },
+  {
+   "kode": "B1-01",
+   "baris": [
+    "B1-01"
+   ],
+   "vo": "In Baghdad, the caliph waited.",
+   "peran": "peta",
+   "aset_ref": "env/world-vox",
+   "durasi_detik": 5,
+   "frame_km": 800,
+   "kanvas": {
+    "id": "world",
+    "frame_km": 800
+   },
+   "zoom": {
+    "jenis": "region",
+    "dari": 1,
+    "ke": 3,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Baghdad"
+   },
+   "efek": [
+    {
+     "jenis": "zoom",
+     "kata_pemicu": "Damascus",
+     "durasi_detik": 1.2
+    }
+   ],
+   "teks_layar": [
+    "Baghdad, 1258"
+   ],
+   "fallback": 2,
+   "pusat": "Baghdad",
+   "alasan_zoom": "place word landing"
+  },
+  {
+   "kode": "B1-02",
+   "baris": [
+    "B1-02"
+   ],
+   "vo": "Kitbuqa crossed the river.",
+   "peran": "peta",
+   "aset_ref": "env/war",
+   "durasi_detik": 6,
+   "frame_km": 350,
+   "zoom": {
+    "jenis": "war",
+    "dari": 1,
+    "ke": 1,
+    "gerak": "tahan",
+    "kata_pemicu": "Kitbuqa"
+   },
+   "pasukan": [
+    {
+     "pihak": "Garrison"
+    }
+   ],
+   "efek": [],
+   "teks_layar": [],
+   "fallback": 0,
+   "pusat": "Euphrates",
+   "alasan_zoom": "war category"
+  },
+  {
+   "kode": "B1-03",
+   "baris": [
+    "B1-03"
+   ],
+   "vo": "The library burned for days.",
+   "peran": "still",
+   "aset_ref": "still/library",
+   "still": {
+    "file": "library.png",
+    "status": "locked"
+   },
+   "efek": [],
+   "teks_layar": [
+    "SP-3 status: unverified"
+   ],
+   "fallback": 0,
+   "durasi_detik": 4
+  }
+ ],
+ "jn_hening": []
+}

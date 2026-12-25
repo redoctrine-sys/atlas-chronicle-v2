@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Gate G-SHOT automatic items: validate one block shot-manifest JSON.
+
+Contract: creator/references/manifest-contract.md.
+Exit 0 PASS (manual items may still be open), 1 FAIL, 2 HELD
+(recorded asset gap or Rel item-5 conflict pending Skipper).
+Without --script/--vo-manifest/--asset-manifest those cross-checks
+are reported NOT MEASURED, never passed silently.
+"""
+import argparse, hashlib, json, math, re, sys
+
+PERAN = {"peta", "still", "data", "rel"}
+ZOOM_OK = {"kontinu", "war", "micro"}
+GERAK = {"zoom-in", "zoom-out", "pan", "tahan"}
+CODE_RE = re.compile(r"(SP-\d+|BELUM ADA|vonis_|status\s*:|TODO|UNVERIFIED|\b[A-Z]\d+-\d+[a-z]?\b)")
+
+def word_in(phrase, text):
+    return bool(phrase) and re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text or "") is not None
+
+def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
+    fails, warns, held = [], [], []
+    beats = m.get("beats") or []
+    if not m.get("naskah_sha256"):
+        fails.append("header: naskah_sha256 missing")
+    elif script_bytes is not None:
+        if hashlib.sha256(script_bytes).hexdigest() != m["naskah_sha256"]:
+            fails.append("header: naskah_sha256 != sha256(--script)")
+    else:
+        (held if stage=="render" else warns).append("NOT MEASURED: script sha256 (no --script)")
+    if vo_units is None:
+        (held if stage=="render" else warns).append("NOT MEASURED: vo text vs vo-manifest (no --vo-manifest)")
+    if assets is None:
+        (held if stage=="render" else warns).append("NOT MEASURED: aset_ref resolution (no --asset-manifest)")
+    if not beats:
+        fails.append("0 beats examined"); return fails, warns, held
+    wajib = m.get("baris_wajib") or []
+    if not wajib:
+        fails.append("baris_wajib missing/empty: coverage check cannot be disabled")
+    if beats[0].get("peran") != "rel":
+        fails.append("first beat must be the opening rel beat")
+    seen, covered, prev_frame, img_hash = set(), [], None, {}
+    for b in beats:
+        k = b.get("kode", "?")
+        if k in seen: fails.append(f"{k}: duplicate kode")
+        seen.add(k)
+        for f in ("kode", "vo", "peran"):
+            if not b.get(f): fails.append(f"{k}: mandatory field {f} missing/empty")
+        if not isinstance(b.get("baris"), list) or (not b["baris"] and b.get("peran") != "rel"):
+            fails.append(f"{k}: baris[] missing/empty (only rel beats may be empty)")
+        if b.get("peran") not in PERAN:
+            fails.append(f"{k}: peran {b.get('peran')!r} invalid")
+        covered += b.get("baris") or []
+        if vo_units is not None:
+            for code in b.get("baris") or []:
+                if code not in vo_units:
+                    fails.append(f"{k}: baris {code} not in vo-manifest")
+            joined = " ".join(vo_units[c] for c in b.get("baris") or [] if c in vo_units)
+            if (b.get("baris") and not joined) or (joined and b.get("vo") != joined):
+                fails.append(f"{k}: vo != vo-manifest teks_kanon for its baris")
+        if not b.get("aset_ref"):
+            celah = b.get("celah_aset")
+            if isinstance(celah, dict) and all(celah.get(x) for x in ("aset", "alasan", "keputusan_fallback")):
+                held.append(f"{k}: recorded asset gap {celah['aset']} — DRAFT, not sheet/render ready")
+            else:
+                fails.append(f"{k}: no aset_ref and celah_aset not {{aset,alasan,keputusan_fallback}}")
+        elif assets is not None:
+            refs = b["aset_ref"] if isinstance(b["aset_ref"], list) else [b["aset_ref"]]
+            for ref in refs:
+                if ref not in assets:
+                    fails.append(f"{k}: aset_ref {ref!r} not in asset manifest")
+        fb = b.get("fallback")
+        if not isinstance(fb, int) or isinstance(fb, bool) or fb != 0:
+            fails.append(f"{k}: fallback must be integer 0, got {fb!r}")
+        dur = b.get("durasi_detik")
+        if isinstance(dur, bool) or not isinstance(dur, (int, float)) or not math.isfinite(dur) or dur <= 0:
+            fails.append(f"{k}: durasi_detik wajib > 0")
+            dur = 0
+        imgs = b.get("gambar") or []
+        if len(imgs) > 1 and not b.get("potong_kata"):
+            fails.append(f"{k}: multi-image unit without potong_kata (written reason does not substitute)")
+        if b.get("potong_kata") and not word_in(b["potong_kata"], b.get("vo")):
+            fails.append(f"{k}: potong_kata not a word in vo")
+        for im in imgs:
+            h = im.get("sha256") if isinstance(im, dict) else None
+            if h and h in img_hash and not b.get("echo_of"):
+                fails.append(f"{k}: duplicate image sha256 also in {img_hash[h]} without echo_of")
+            if h: img_hash[h] = k
+        aksi = 0
+        for e in b.get("efek") or []:
+            if not word_in(e.get("kata_pemicu", ""), b.get("vo")):
+                fails.append(f"{k}: kata_pemicu {e.get('kata_pemicu')!r} not a word/phrase in vo")
+            else:
+                aksi += 1
+            if "[BELUM ADA DI ENGINE]" in str(e.get("jenis", "")):
+                (fails if stage == "render" else warns).append(
+                    f"{k}: uninstalled effect" + (" cannot enter render" if stage == "render" else " (sheet stage)"))
+        tl = b.get("teks_layar")
+        if tl is None: tl = []
+        if not isinstance(tl, list) or not all(isinstance(x, str) for x in tl):
+            fails.append(f"{k}: teks_layar must be list of strings")
+        else:
+            for t in tl:
+                if CODE_RE.search(t):
+                    fails.append(f"{k}: production code/status in teks_layar: {t!r}")
+        if b.get("peran") == "peta":
+            z = b.get("zoom") or {}
+            if z.get("jenis") in ("region", "tactical"):
+                fails.append(f"{k}: zoom.jenis {z['jenis']} superseded; use kontinu/war/micro")
+            elif z.get("jenis") not in ZOOM_OK:
+                fails.append(f"{k}: map beat without valid zoom.jenis")
+            for f in ("dari", "ke", "gerak", "kata_pemicu"):
+                if z.get(f) in (None, ""): fails.append(f"{k}: zoom.{f} missing")
+            if z.get("gerak") and z["gerak"] not in GERAK:
+                fails.append(f"{k}: zoom.gerak {z['gerak']!r} invalid")
+            if z.get("kata_pemicu") and not word_in(z["kata_pemicu"], b.get("vo")):
+                fails.append(f"{k}: zoom.kata_pemicu not a word/phrase in vo")
+            if not b.get("alasan_zoom"): fails.append(f"{k}: alasan_zoom missing")
+            if z.get("jenis") == "war" and b.get("frame_km") not in (350, 350.0):
+                fails.append(f"{k}: war frame_km must be 350")
+            if z.get("jenis") == "micro" and b.get("frame_km") not in (20, 20.0):
+                fails.append(f"{k}: micro frame_km must be 20")
+            kan = b.get("kanvas") or {}
+            if kan and (b.get("frame_km") is None or kan.get("frame_km") is None
+                        or b["frame_km"] != kan["frame_km"]):
+                fails.append(f"{k}: frame_km != kanvas.frame_km (both required)")
+            aksi += sum(1 for p in b.get("pasukan") or [] if p.get("gerak") is True or p.get("kontak") is True)
+            if dur > 6 and aksi < 2 and not b.get("alasan_peta_lama"):
+                warns.append(f"{k}: map >6s with <2 triggered actions, no alasan_peta_lama [TEST figure]")
+            elif dur > 3 and aksi == 0:
+                warns.append(f"{k}: map >3s without action [TEST figure]")
+            frame = (b.get("pusat"), z.get("dari"), z.get("ke"))
+            if not b.get("pusat"):
+                warns.append(f"{k}: map beat without pusat; same-frame check degraded")
+            elif frame == prev_frame:
+                warns.append(f"{k}: same map frame two beats running")
+            prev_frame = frame
+            pop = b.get("popup")
+            if pop:
+                if not isinstance(pop, dict) or not pop.get("aset_ref") or not word_in(pop.get("kata_pemicu", ""), b.get("vo")):
+                    fails.append(f"{k}: popup must be {{aset_ref, kata_pemicu in vo}} on a map beat")
+        else:
+            prev_frame = None
+            if b.get("popup"):
+                fails.append(f"{k}: popup only on map beats [TEST propagation]")
+        if b.get("peran") == "still":
+            st = b.get("still") or {}
+            if st.get("status") not in (("locked",) if stage == "render" else ("locked", "candidate")):
+                fails.append(f"{k}: still.status {st.get('status')!r} not locked/candidate from asset manifest")
+            if b.get("fullscreen") and st.get("asal_popup") and not b.get("vonis_fullscreen"):
+                fails.append(f"{k}: pop-up-origin asset fullscreen without vonis_fullscreen")
+        if b.get("level") in ("region", "tactical"):
+            fails.append(f"{k}: legacy level field {b['level']} superseded")
+        if b.get("peran") != "peta" and (b.get("zoom") or {}).get("jenis") in ("region", "tactical"):
+            fails.append(f"{k}: superseded zoom category on non-map beat")
+        for e in b.get("efek") or []:
+            data = e.get("data")
+            for v in (data.values() if isinstance(data, dict) else [data]):
+                if isinstance(v, str) and CODE_RE.search(v):
+                    fails.append(f"{k}: production code/status in efek.data: {v!r}")
+        for p in b.get("pasukan") or []:
+            if p.get("gerak") is not True and p.get("kontak") is not True:
+                fails.append(f"{k}: troop party {p.get('pihak')!r} idle+no contact: do not draw/legend")
+        if b.get("peran") == "rel":
+            if b.get("peta_jenis") not in PERAN - {"rel"}:
+                fails.append(f"{k}: rel beat without honest peta_jenis (peta|still|data)")
+            if (b.get("hening_detik") or 0) > 0 and k not in (m.get("jn_hening") or []):
+                fails.append(f"{k}: hening_detik but kode not in jn_hening")
+    orphans = [c for c in wajib if c not in covered]
+    if orphans: fails.append(f"orphan VO lines not covered: {orphans}")
+    foreign = [c for c in covered if wajib and c not in wajib]
+    if foreign: fails.append(f"covered lines not in baris_wajib: {foreign}")
+    dup = sorted({c for c in covered if covered.count(c) > 1})
+    if dup: warns.append(f"VO lines covered by >1 beat (declare merge/echo): {dup}")
+    rel = m.get("rel_checklist") or {}
+    for item in ("background", "rel", "script", "still"):
+        if rel.get(item) != "pass":
+            fails.append(f"rel_checklist.{item} must be pass, got {rel.get(item)!r}")
+    for i, b in enumerate(beats):
+        if b.get("peran") == "rel" and i + 1 < len(beats) and b.get("peta_jenis") != beats[i+1].get("peran"):
+            fails.append(f"{b.get('kode')}: peta_jenis {b.get('peta_jenis')!r} != next beat peran {beats[i+1].get('peran')!r}")
+    dest_nonmap = any(b.get("peran") == "rel" and b.get("peta_jenis") in ("still", "data") for b in beats)
+    acting = {p.get("pihak") for b in beats for p in b.get("pasukan") or []
+              if p.get("gerak") is True or p.get("kontak") is True}
+    for party in m.get("legend") or []:
+        if party not in acting:
+            fails.append(f"legend party {party!r} never acts/makes contact")
+    if rel.get("map") == "pass" and dest_nonmap:
+        fails.append("rel_checklist.map=pass but a rel destination is still/data (item-5 conflict hidden)")
+    elif rel.get("map") in ("fail", "pending") and rel.get("pending_skipper") is True and dest_nonmap:
+        held.append("rel_checklist item 5 PENDING Skipper verdict — HELD, not decided here")
+    elif rel.get("map") != "pass":
+        fails.append(f"rel_checklist.map {rel.get('map')!r} without pending_skipper record")
+    return fails, warns, held
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--stage", choices=("sheet", "render"), default="render")
+    ap.add_argument("--script"); ap.add_argument("--vo-manifest"); ap.add_argument("--asset-manifest")
+    a = ap.parse_args()
+    m = json.load(open(a.manifest, encoding="utf-8"))
+    script_bytes = open(a.script, "rb").read() if a.script else None
+    vo_units = assets = None
+    if a.vo_manifest:
+        vm = json.load(open(a.vo_manifest, encoding="utf-8"))
+        units = vm.get("units") or vm.get("baris") or []
+        vo_units = {u.get("kode") or u.get("id"): u.get("teks_kanon") or u.get("teks") or "" for u in units}
+    if a.asset_manifest:
+        am = json.load(open(a.asset_manifest, encoding="utf-8"))
+        items = am.get("assets") or am.get("aset") or []
+        assets = {(i.get("id") or i.get("ref")): i.get("status") for i in items} if isinstance(items, list) else am
+    fails, warns, held = check(m, a.stage, script_bytes, vo_units, assets)
+    beats = m.get("beats") or []
+    print(f"examined: beats={len(beats)} assets={sum(1 for b in beats if b.get('aset_ref'))} "
+          f"transitions={sum(1 for b in beats if b.get('peran')=='rel')}")
+    for w in warns: print(f"WARN {w}")
+    for h in held: print(f"HELD {h}")
+    for f in fails: print(f"FAIL {f}")
+    if fails:
+        print("G-SHOT automatic: FAIL"); return 1
+    if held:
+        print("G-SHOT automatic: HELD (pending verdict / asset gap; manual items open)"); return 2
+    print("G-SHOT automatic: PASS (manual items still open)"); return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -25,3 +25,4 @@ Rules: `skill/reference-deconstructor/`.
 | [Gemini empat gaya](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-gemini-empat-gaya-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |
 | [Visual tools empat gaya](episode/umum/raw/video-creator/20261225-umum-video-creator-video-visual-tools-empat-gaya-reference.md) | umum | video-creator | video | [TEST pending Skipper] |
 | [Laporan panjang empat gaya](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-laporan-panjang-empat-gaya-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |
+| [Opus+Gemini map classic](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-opus-gemini-map-classic-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |

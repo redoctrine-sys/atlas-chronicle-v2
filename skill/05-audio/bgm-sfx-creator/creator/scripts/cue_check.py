@@ -50,6 +50,9 @@ def main():
             print("READ [TEST density]: above 6/minute cap")
     else:
         print(f"READ: {len(cues)} cues, no seconds supplied; density reported, not judged")
+    impacts = [c for c in cues if isinstance(c, dict) and "impact" in str(c.get("description","")).lower()]
+    if impacts:
+        print(f"READ [TEST beegnyc]: {len(impacts)} impact cue(s); if every beat is an impact, none is")
     for f in fails:
         print("FAIL:", f)
     print(f"{'FAIL' if fails else 'PASS'}: {len(fails)} fail(s), {len(cues)} cue(s)")

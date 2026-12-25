@@ -19,6 +19,8 @@ even when every automatic item passes.
 | 9 | Ambience plausible | MANUAL | room tone under the whole cut, no digital silence, no audible modern elements for period/place |
 | 10 | Skipper listening test (G-HUMAN) | HUMAN | bed heard under its segment, SFX heard in cue context under real narration; result recorded as heard |
 | 11 | Mute / SFX-only / VO+BGM passes [TEST, beegnyc trial proposal] | MANUAL | three passes heard before lock; findings recorded, no dB figure from tutorials becomes a gate. Does not hold G-AUDIO pending Skipper's verdict |
+| 12 | Per-window VO-bed distribution [TEST] | MANUAL (assembly stems) | min/p10/median reported, minimum at least 6 LU; one canonical meter, cross-check tolerance written |
+| 13 | Spotting + no-music test [TEST, beegnyc] | MANUAL | spotting sheet per act before search; one segment heard without music before lock |
 
 The agent does not listen: numbers (density, ledger, measured LU
 relations from assembly stems) are agent evidence; taste is Skipper's

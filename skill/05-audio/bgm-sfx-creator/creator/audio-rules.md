@@ -82,6 +82,14 @@ bed-to-VO relations, cue density, licence completeness.
   small (a few families reused) and one musical key/pad foundation
   per act; family buses are an assembly layout, and no dB figure
   from the tutorials becomes a rule here.
+- [TEST 2026-12-25, beegnyc remainder] Spotting before searching:
+  per act, write the spotting sheet (moment leader VO/bed/SFX,
+  layer order bed -> ambience/foley -> creative SFX last) before
+  any library search; creative SFX never patches a weak beat or a
+  missing ambience. One segment is tested without music before
+  lock; the bed must not patch structure. Impact count per minute
+  is reported as a diagnostic: if every beat is an impact, none
+  is.
 
 ## Library route
 
@@ -152,6 +160,16 @@ bed-to-VO relations, cue density, licence completeness.
   under VO. The mechanism is free, including sidechain ducking —
   the measured result is what is mandatory (episode 2 test measured
   20.6 LU under VO with sidechain ducking, 2026-12-25).
+- [TEST 2026-12-25, open-source synthesis: pyloudnorm concept, MIT]
+  Gate evidence is a per-VO-window distribution (minimum, p10,
+  median of VO-minus-bed), never one integrated average that can
+  hide a failing window. One canonical meter only (ffmpeg ebur128
+  unless assembly declares another); a second meter may cross-check
+  with a written tolerance, never silently replace the number.
+  Speech windows come from measured VO onsets; a VAD (e.g. Silero,
+  MIT) is only a fallback when onsets are missing, its seconds stay
+  in the measurement layer and are reported per line ID, model
+  version pinned in the gate report.
 - [TEST, date unknown] SFX at a VO word at least 12 LU under VO;
   any 3 s window containing VO keeps VO at least 15 LU above other
   sound. Warnings until they pass a listening test, not hard gates.
@@ -177,6 +195,16 @@ bed-to-VO relations, cue density, licence completeness.
   with it. Assembly's asset gate makes a render FINAL only when every
   BGM/SFX asset has a verified ledger entry matching the file and is
   not a placeholder in any form; otherwise the render is ANIMATIC.
+- [TEST 2026-12-25, open-source synthesis: REUSE/SPDX concept]
+  Licence identifiers are canonical where one exists (`CC-BY-4.0`,
+  `CC0-1.0`), not free text; the ledger check fails orphans both
+  ways — an asset file with no entry, an entry with no file, and
+  attribution text with no recorded placement (closing card +
+  description). The manifest schema home stays story-and-shots;
+  this is validation, not a second schema. Aggregator search
+  (e.g. Openverse) stays UNVERIFIED until Skipper adds it to the
+  verified source table; NC/SA licences never enter a monetised
+  episode.
 - [LOCKED, date unknown] Required attribution appears in the caption
   when it fits and always in the episode credit manifest; credit only
   inside the video is not enough for a licence that demands

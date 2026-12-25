@@ -4,6 +4,25 @@ Root-level changes only (README, structure). Skill changes
 live in each skill's own `CHANGELOG.md`. Every entry records the
 date, who changed it, what changed, and why.
 
+## 2026-12-25 — ownership map + cross-folder checker
+
+- Who: Kowalski, on Skipper's explicit approval (2026-12-25
+  18:04 WIB, "Lanjut terapkan di repo v2").
+- What: Ownership map added to root README (one kind of material,
+  one home; similar-boundary rulings raw-asset/video-creator,
+  shot-plan/sync, reference/skill, typography/sync/assembly,
+  audio/assembly). `scripts/check_ownership.py` enforces it:
+  duplicate rule lines across two skills' `creator/*-rules.md`
+  FAIL, wrong-room files FAIL (unknown stage/skill/top-level,
+  binary assets outside raw-asset `assets/`, rules outside
+  `creator/`, reference cards/findings off their shelves,
+  incomplete skill folders). Break-one-thing fixtures in
+  `scripts/tests/run_fixtures.py` (8/8 pass). Checker on the
+  current repo: PASS.
+- Why: Skipper asked how wrong-foldering is prevented now that
+  the repo is structured; map + machine check + naming the home
+  before material enters.
+
 ## 2026-12-25 — skill/00-tools/ simplified to a list
 
 - Who: Kowalski, on Skipper's order (2026-12-25 17:59 WIB).

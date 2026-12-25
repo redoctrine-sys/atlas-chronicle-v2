@@ -44,6 +44,48 @@ skill/
   08-qc/              continuity-review, video-qa (filled)
 ```
 
+## Ownership map: one kind of material, one home
+
+This section is the canonical home of the ownership rule.
+New material is named its home before it enters; a rule that
+belongs to another skill is pointed to, never copied.
+`python3 scripts/check_ownership.py` enforces this map
+(duplicate rule text in two homes FAILs, wrong-room files FAIL;
+fixtures in `scripts/tests/run_fixtures.py`).
+
+| Material | Home |
+|---|---|
+| Reference source cards / findings | `reference/episode/<episode>/raw/` / `result/`, grouped by target skill |
+| Reference deconstruction rules | `reference/skill/reference-deconstructor/` |
+| Tool install list | `skill/00-tools/TOOLS.md` (list only) |
+| Script rules, templates, lint | `skill/01-script/script-forge/` |
+| VO rules, manifest contract, pace | `skill/02-voice-over/vo-production/` |
+| Asset files + asset rules (still, footage, environment, typography, icons/tokens, textures/frames, data sheets, thumbnail) | `skill/03-raw-asset/<skill>/` (`assets/` for files) |
+| Shot choice, beat grammar, zoom levels, Rel plan | `skill/04-shot-plan/story-and-shots/` |
+| Frame building: layout/lighting/colour, camera/motion/rigging, effects/state, VO sync | `skill/05-video-creator/scene|motion|effects|sync/` |
+| BGM/SFX choice, licence ledger | `skill/06-audio/bgm-sfx-creator/` |
+| Joining shots, whole subtitles, loudness master, encode, upload | `skill/07-assembly/assembly-and-delivery/` |
+| Continuity + final video QC gates | `skill/08-qc/continuity-review|video-qa/` |
+| Work results | producing skill's `result/` (naming below) |
+| Root structure/workflow/versioning rules | this README |
+
+Similar-boundary rulings (the places wrong-foldering happens):
+
+- **Raw-asset vs video-creator**: raw-asset owns what an asset
+  *is* (file, style, licence); video-creator owns what it *does*
+  in a frame (placement, motion, effect). A ship drawing is
+  raw-asset; its sailing path is motion.
+- **Shot-plan vs sync**: shot-plan decides *which* visual and
+  zoom per beat; sync owns *when* it lands on the VO word.
+- **Reference vs skill**: reference holds source material and
+  trial findings; a finding becomes a rule only after Skipper's
+  verdict, and then lives in the target skill, pointed back to.
+- **Typography vs sync vs assembly**: subtitle style/font =
+  typography; timing to VO = sync; whole-subtitle gate and
+  burn-in = assembly.
+- **Audio vs assembly**: BGM/SFX choice and licence = audio;
+  ducking, loudness master and encode = assembly.
+
 ## Workflow: what is sequential, what is parallel, what is last
 
 This section is the canonical home of the workflow order; stage

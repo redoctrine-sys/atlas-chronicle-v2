@@ -9,8 +9,9 @@ Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — deciding the sound: `creator/audio-rules.md` (the
   single canonical home for BGM/SFX rules), `creator/references/`
-  (library sources, episode music map, superseded), and
-  `creator/scripts/cue_check.py`.
+  (output contract, library sources, episode music map, superseded),
+  and `creator/scripts/cue_check.py`. Skill-level `references/` holds
+  cross-lane synthesis notes.
 - **Review/QC** — proving the sound: `review-qc/review-checklist.md`
   (gate G-AUDIO), `review-qc/references/recurring-defects.md`, and
   `review-qc/scripts/ledger_check.py`.
@@ -21,10 +22,13 @@ This file holds only procedure and gates; rules are not copied here.
 
 - In: locked script / beat list, production case, target duration,
   VO manifest when it exists (`02-voice-over/vo-production`).
-- Out: `bgm-sfx-<slug>.md` decision document (need decision, cue list,
-  bed map per act, gate results) plus one credit-manifest entry per
-  asset. Assembly places cues from measured VO onsets; cue anchors are
-  script line IDs, never seconds.
+- Out: `bgm-sfx-<slug>.md` decision document plus one credit-manifest
+  entry per asset, in the exact shapes of
+  `creator/references/output-contract.md`. Assembly places cues from
+  measured VO onsets; cue anchors are script line IDs, never seconds.
+- Until 03 (story-and-shots) and 06 (assembly) are migrated, the
+  manifest schema and master loudness live in the v1 repo skills of
+  the same name (read-only).
 - Not here: VO production, voice casting, final mixing/mastering and
   the master loudness number (owned by `06-assembly`), tier-1
   synthetic beds and in-app music (source doctrine, not this skill).
@@ -34,28 +38,39 @@ This file holds only procedure and gates; rules are not copied here.
 1. Gate 0 — need decision per lane (bed / SFX / silence) with the
    case reason recorded (`creator/audio-rules.md`). Silence is a
    valid result; stop there when the case forbids added sound.
-2. Cue list from beats: one cue = one sound, anchored to a script
+2. Optional [TEST]: spotting sheet per act before searching (moment
+   leader VO/bed/SFX, layer order), per `creator/audio-rules.md`.
+3. Cue list from beats: one cue = one sound, anchored to a script
    line ID + offset, trigger pointable in the beat. Designed silence
-   is a cue of its own. Run `cue_check.py` on the cue list.
-3. Library first: every cue and bed need is searched in the verified
+   is a cue of its own. Run `cue_check.py` on the cue list, with
+   `--vo-manifest` when it exists so dead anchors FAIL.
+4. Library first: every cue and bed need is searched in the verified
    library table (`creator/references/library-sources.md`) before any
    generate/synthesise idea; those routes are locked off.
-4. Bed choice per act: one track per act, mood follows the beat, no
+5. Bed choice per act: one track per act, mood follows the beat, no
    competing vocals, Content ID marker checked before a track is
    called chosen.
-5. Licence audit: every asset gets a credit-manifest entry with
-   source, URL, licence, sha256 and exact attribution text when the
-   licence requires it. Run `ledger_check.py`.
-6. Gate G-AUDIO (`review-qc/review-checklist.md`): licence audit
-   clean, VO-protection numbers measured, Skipper listening test
-   recorded. No asset is "usable" before this gate.
-7. Hand the decision document + manifest entries to assembly, which
-   computes cue seconds from measured VO onsets.
+6. Licence audit: every asset gets a credit-manifest entry
+   (`credits-manifest/1` fields; sha256/file in `catatan` until the
+   schema decision lands — pending Skipper). Run `ledger_check.py`
+   with `--assets-dir` (required).
+7. Gate G-AUDIO-A (pre-assembly, `review-qc/review-checklist.md`):
+   need decision, cue list, licence ledger, Content ID. Pass =
+   CANDIDATE, may be placed in an ANIMATIC premix only.
+8. Hand decision document + manifest entries to assembly for a premix
+   and separate VO/bed/SFX stems; assembly computes cue seconds from
+   measured VO onsets into `sfx_cues.json`.
+9. Gate G-AUDIO-B (post-premix): VO protection per line ID, designed
+   silence, ambience, attribution placement, Skipper listening test.
+   Pass = USABLE; only then may assembly mark the render FINAL.
 
 ## Commands
 
 ```text
 A=skill/05-audio/bgm-sfx-creator
-python3 -I $A/creator/scripts/cue_check.py --cues cues.json
+python3 -I $A/creator/scripts/cue_check.py --cues cues.json --vo-manifest vo-manifest.json
+python3 -I $A/creator/scripts/cue_check.py --cues cues.json --onsets sfx_cues.json
 python3 -I $A/review-qc/scripts/ledger_check.py --manifest credits-manifest.json --assets-dir audio/
+python3 -I $A/review-qc/scripts/ledger_check.py --manifest credits-manifest.json --assets-dir audio/ --description description.txt --credit-card credit-card.txt
+python3 -I $A/tests/run_fixtures.py
 ```

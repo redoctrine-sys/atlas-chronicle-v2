@@ -1,15 +1,16 @@
 # BGM/SFX rules — Atlas Chronicle
 
 Single canonical home for background-music and sound-effect rules.
-On conflict the newer rule wins [LOCKED Skipper 2026-12-25];
-superseded items live in `references/superseded.md`, one line each.
-[TEST 2026-12-25, pending Skipper] Newer wins only between [LOCKED]
-rules; [TEST] and [PROPOSAL] never override [LOCKED].
+[LOCKED Skipper 2026-12-25] Newer wins only between [LOCKED] rules.
+[TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
+counts as older than any dated one; two undated rules in conflict go
+to Skipper. Superseded items live in `references/superseded.md`, one
+line each.
 
 This skill chooses and proves sound. It does not mix, master, or
 assemble; assembly owns placement, the final mix, and the master
-loudness number (-16 LUFS ±0.5, TP <= -1.0 dBTP — pointed to, never
-restated as this skill's own target). This skill measures and points:
+loudness number (pointed to in `06-assembly`, never restated here).
+This skill measures and points:
 bed-to-VO relations, cue density, licence completeness.
 
 ## Principles
@@ -62,7 +63,9 @@ bed-to-VO relations, cue density, licence completeness.
   cannot be pointed to in the beat is deleted before searching.
 - [LOCKED 2026-12-03] A `HENING` cue drops bed + SFX and stops VO for
   its designed duration, anchored to one line ID; one cue = one
-  silence. The bed floor inside it is about -60 dB, not digital zero.
+  silence. The bed floor inside it is about -60 dB, not digital zero;
+  place ambience and room tone continue through it — the -60 dB floor
+  applies to the music bed only.
 - [TEST, date unknown] SFX density for long-form documentary replaces
   per-clip caps: at most 6 SFX/minute and at most 1 per 5 s, whoosh
   only for long movement, labels/legends get no SFX. Per-clip caps
@@ -73,11 +76,13 @@ bed-to-VO relations, cue density, licence completeness.
   for a real event, click = small marker; SFX in the bed's key where
   pitched, panning follows screen geography, ambience does not break
   across scale changes, bed dips when a real sound leads, silence
-  before contact/quote, VO stays primary. An impact transient within
-  ±0.15 s of a punch word is allowed only when that SFX is the
-  declared marker of that very word (cue declared with line ID +
-  trigger word); otherwise it is shifted. Numbers from the source
+  before contact/quote, VO stays primary. Numbers from the source
   tutorials are not gates here.
+- [TEST, pending Skipper] An impact transient within ±0.15 s of a
+  punch word is allowed only when that SFX is the declared marker of
+  that very word (cue declared with line ID + trigger word);
+  otherwise it is shifted. (Origin: visual rule 1204 §15.1, not the
+  beegnyc proposal; LOCKED vs [TEST] status awaits Skipper.)
 - [TEST 2026-12-25, beegnyc trial proposal] Keep the SFX palette
   small (a few families reused) and one musical key/pad foundation
   per act; family buses are an assembly layout, and no dB figure
@@ -136,10 +141,12 @@ bed-to-VO relations, cue density, licence completeness.
   marker per episode (episode 1: the Innocent bell), set in the shot
   plan, still under the licence gate and the hierarchy.
 - [LOCKED Skipper 2026-12-21] BGM and SFX carry dramatic effect that
-  follows the story, at specific turning points — a naming, a throne
-  changing hands, a city falling, a decision that bends the arc —
-  planned in the shot plan as cues anchored to the turning-point
-  line. Outside those points sound returns to ordinary story level
+  follows the story, at specific turning points (Skipper's example:
+  Temujin becoming Genghis Khan), planned in the shot plan as cues
+  anchored to the turning-point line. Kowalski's elaboration of
+  turning-point kinds — a naming, a throne changing hands, a city
+  falling, a decision that bends the arc — is not itself Skipper's
+  wording. Outside those points sound returns to ordinary story level
   so the turning point feels different. Dramatic effect never
   justifies a copyrighted track or an unverified source, and never
   covers the narration. How far the bed swells is [TEST], awaiting
@@ -147,7 +154,8 @@ bed-to-VO relations, cue density, licence completeness.
 - [LOCKED Skipper 2026-12-23] Episode 2 reuses episode 1 BGM/SFX.
   Episode 1 audio specifics (five 4 s silences, Innocent bell, slap
   on the first panel of each block, 1.2 s move gap, 2.5 s [NAPAS])
-  are episode 1 only. Episode 2+: 3 s breathing silence only at act
+  are episode 1 only. The slap pattern for episode 2+ is not yet
+  written [pending Skipper]. Episode 2+: 3 s breathing silence only at act
   boundaries and the heaviest punches, after the spoken JN summary
   over the rail movement; ordinary block transitions have no
   silence, and the bed/ambience runs under the JN summary.
@@ -160,23 +168,20 @@ bed-to-VO relations, cue density, licence completeness.
   under VO. The mechanism is free, including sidechain ducking —
   the measured result is what is mandatory (episode 2 test measured
   20.6 LU under VO with sidechain ducking, 2026-12-25).
-- [TEST 2026-12-25, open-source synthesis: pyloudnorm concept, MIT]
-  Gate evidence is a per-VO-window distribution (minimum, p10,
-  median of VO-minus-bed), never one integrated average that can
-  hide a failing window. One canonical meter only (ffmpeg ebur128
-  unless assembly declares another); a second meter may cross-check
-  with a written tolerance, never silently replace the number.
-  Speech windows come from measured VO onsets; a VAD (e.g. Silero,
-  MIT) is only a fallback when onsets are missing, its seconds stay
-  in the measurement layer and are reported per line ID, model
-  version pinned in the gate report.
+- [TEST 2026-12-25, pending Skipper/assembly] One VO window = VO
+  onset to VO end per line ID; the VO stem and the post-ducking bed
+  stem are measured with the same meter over that window; report
+  line ID, LU VO, LU bed, and the difference. How very short lines
+  are measured is assembly's to fix. Measurement method (distribution,
+  canonical meter, VAD fallback) lives in
+  `../review-qc/references/measurement.md`; only the thresholds above
+  are rules of this file.
 - [TEST, date unknown] SFX at a VO word at least 12 LU under VO;
   any 3 s window containing VO keeps VO at least 15 LU above other
   sound. Warnings until they pass a listening test, not hard gates.
-- [TEST, date unknown] SFX cue safe gain -18 to -14 dB is an assembly
-  manifest warning range; per-cue variation (gain, small pitch
-  shift) keeps repeated slap/tick assets from sounding identical.
-  Identical cues closer than 3 frames are merged in assembly.
+- SFX cue gain ranges, per-cue variation, and merging identical cues
+  closer than 3 frames are assembly parameters — see `06-assembly`,
+  not restated here.
 - [LOCKED, date unknown] Ambience per place plus room tone runs under
   the whole cut; digital silence is forbidden. Ambience must be
   plausible for period and place: no audible modern elements
@@ -187,28 +192,36 @@ bed-to-VO relations, cue density, licence completeness.
 ## Licence audit and listening gate
 
 - [LOCKED, date unknown] Every asset, music or SFX, is one entry in
-  the episode credit manifest (single schema home: story-and-shots):
-  id, kind, name, source, licence, exact required attribution text,
-  where used, clarity status, plus licence-page URL, sha256, format,
-  duration and read date in the entry note. An asset without source,
-  licence or sha256 FAILS; production does not proceed to assembly
-  with it. Assembly's asset gate makes a render FINAL only when every
-  BGM/SFX asset has a verified ledger entry matching the file and is
-  not a placeholder in any form; otherwise the render is ANIMATIC.
+  the episode credit manifest (single schema home: story-and-shots,
+  `credits-manifest/1`): `id`, `jenis`, `nama`, `sumber`, `lisensi`,
+  `lisensi_url`, exact required attribution text in `atribusi`,
+  `dipakai_di`, and `status` — only `status: jelas` passes; anything
+  else (`belum-jelas`, missing) FAILs. One entry per asset: audio
+  bundled into a single `aset lain` entry FAILs. Until Skipper rules
+  on adding jenis `sfx` plus `file`/`sha256` fields to the schema
+  [pending Skipper], `sha256=<64hex>` and `file=<relative/path>` are
+  recorded in `catatan` and read from there by the ledger check; an
+  asset without source, licence, sha256 or file FAILS, and production
+  does not proceed to assembly with it. Sources outside the verified
+  allowlist (Pixabay, Mixkit, Incompetech, Uppbeat, Bensound,
+  Zapsplat, Freesound) FAIL as UNVERIFIED. Assembly's asset gate
+  makes a render FINAL only when every BGM/SFX asset has a verified
+  ledger entry matching the file and is not a placeholder in any
+  form; otherwise the render is ANIMATIC.
 - [TEST 2026-12-25, open-source synthesis: REUSE/SPDX concept]
   Licence identifiers are canonical where one exists (`CC-BY-4.0`,
-  `CC0-1.0`), not free text; the ledger check fails orphans both
-  ways — an asset file with no entry, an entry with no file, and
-  attribution text with no recorded placement (closing card +
-  description). The manifest schema home stays story-and-shots;
-  this is validation, not a second schema. Aggregator search
-  (e.g. Openverse) stays UNVERIFIED until Skipper adds it to the
-  verified source table; NC/SA licences never enter a monetised
-  episode.
-- [LOCKED, date unknown] Required attribution appears in the caption
-  when it fits and always in the episode credit manifest; credit only
-  inside the video is not enough for a licence that demands
-  description credit.
+  `CC0-1.0`); the ledger check normalises `CC BY 4.0` to `CC-BY-4.0`
+  with a READ line, FAILs CC BY with no version, and FAILs `NC`,
+  `ND` and `SA` components explicitly, however spelled. It fails
+  orphans both ways — an asset file with no entry and an entry with
+  no file — recursively under `--assets-dir` (required). Attribution
+  placement (closing card + description, the one attribution rule
+  above) is checked at G-AUDIO-B via `--description`/`--credit-card`;
+  before that it is READ, not claimed checked. The manifest schema
+  home stays story-and-shots; this is validation, not a second
+  schema. Aggregator search (e.g. Openverse) stays UNVERIFIED until
+  Skipper adds it to the verified source table; NC/ND/SA licences
+  never enter a monetised episode.
 - [LOCKED, date unknown] G-HUMAN: Skipper hears the bed under its
   segment material and each SFX in its cue context, under real
   narration for episode pop-ups — a pop-up covering narration is a
@@ -232,3 +245,12 @@ bed-to-VO relations, cue density, licence completeness.
 - Copying donor wording without a licence; unlicensed donors inspire
   concepts in our own words only, mechanics are imported only from
   MIT sources and marked in place.
+
+## Glossary
+
+- Tier 1: synthetic/in-app beds (source doctrine, not this skill).
+  Tier 2: verified library sources in `references/library-sources.md`.
+- K1/K4: clipper production cases (trailer/dialogue) in the case
+  mapping; equivalents in other productions follow the same rule.
+- L25: map-timeline lock 25 (episode 1 music direction per act,
+  slap/motif decisions); episode 1 scope unless a rule says otherwise.

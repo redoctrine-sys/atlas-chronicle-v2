@@ -12,14 +12,10 @@ search starting points. Rules live in audio-rules; this file is data.
 | SFX | Pixabay SFX | Pixabay Content License | Same rules as Pixabay music. |
 | SFX | Mixkit SFX | Sound Effects Free License (separate from its music licence) | Never transfer SFX permission to music or the reverse. |
 
-Attribution sources, only when the credit fits and is fulfilled
-exactly (closing credit card + video description): Incompetech
-(CC BY 4.0), Uppbeat free, Bensound free, Zapsplat free, Freesound
-CC0/CC-BY. Per-track sources need a per-track licence check on the
-download day. Anything outside this table is UNVERIFIED.
-
-The Pixabay API has no audio/music endpoint (verified 2026-12-04);
-candidate discovery may use official pages, download stays manual.
+Attribution sources: Incompetech (CC BY 4.0), Uppbeat free, Bensound
+free, Zapsplat free, Freesound CC0/CC-BY. This table is the verified
+allowlist the ledger check enforces; attribution, UNVERIFIED and
+download/API rules live in `../audio-rules.md`, not repeated here.
 
 ## Search keywords (starting points, not a closed list)
 

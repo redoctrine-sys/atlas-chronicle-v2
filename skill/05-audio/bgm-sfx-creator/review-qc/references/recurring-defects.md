@@ -18,10 +18,13 @@ Failure patterns already paid for; check these first at G-AUDIO.
   heard under real narration, never as raw sounds.
 - **SFX confetti.** A sound on every panel/card until density drowns
   the story. One cue = one sound, density cap, slap only on the
-  first panel of a block.
-- **Designed silence filled by accident.** Bed or ambience runs
-  through a `HENING` cue, or ordinary transitions grow silences the
-  script never designed. Silence is anchored and counted.
+  first panel of a block (episode 1 only; ep2+ pattern pending
+  Skipper).
+- **Designed silence filled by accident.** Music bed, SFX or VO runs
+  through a `HENING` cue. Place ambience and room tone continue; the
+  -60 dB floor applies to the music bed only. Ordinary transitions
+  growing silences the script never designed is the same defect.
+  Silence is anchored and counted.
 - **Modern ambience in a period scene.** Traffic, engines or caught
   modern speech inside a medieval soundscape. Plausibility is a
   selection gate, with the rejection reason recorded.

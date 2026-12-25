@@ -1,0 +1,86 @@
+# Output contract — bgm-sfx-creator
+
+The exact shapes this skill hands to assembly. Rules live in
+`../audio-rules.md`; this file is only format.
+
+## 1. Decision document `bgm-sfx-<slug>.md`
+
+```text
+# BGM/SFX: <production title>
+Case: <K1-K7 / documentary / stickman>  ·  Target duration: <s/min>
+Script/beat source: <file name>
+
+## Gate 0 decision
+Bed: needed / not — <case reason>
+SFX: needed / not — <case reason>
+Silence: <designed HENING cues, or none>
+
+## Cue list
+| # | Anchor | Beat trigger | Kind | Sound description | Asset |
+|---|---|---|---|---|---|
+| C01 | PA05a | first lightning flash in frame | SFX | one distant thunder roll, no rain | sfx-thunder |
+| C02 | JN1 | act-boundary summary ends | HENING | bed + SFX drop, VO stops 3 s | — |
+
+## Bed map per act (in / rise / fall / out, anchored to line IDs)
+| Act | Track | in | rise | fall | out | Source | Licence | Content ID |
+|---|---|---|---|---|---|---|---|---|
+| I | <track> | B1-01 | B2-03 | B3-10 | B4-01 | Incompetech | CC-BY-4.0 | unmarked |
+
+## Gate results
+G-AUDIO-A: PASS (CANDIDATE) / FAIL — <open items>
+G-AUDIO-B: PASS (USABLE) / FAIL / not yet run — <open items>
+Listening test (G-HUMAN): <date, result, Skipper's notes>
+Status: CANDIDATE / USABLE / BLOCKED
+```
+
+Anchors are script line IDs + offset; seconds are computed by
+assembly from measured VO onsets into `sfx_cues.json`, never written
+in the cue list.
+
+## 2. `cues.json` (checked by `../scripts/cue_check.py`)
+
+JSON list, one object per cue:
+
+```json
+[
+  {"id": "C01", "anchor": "PA05a", "trigger": "first lightning flash",
+   "kind": "SFX", "description": "one distant thunder roll, no rain",
+   "asset_id": "sfx-thunder", "marker_word": "lightning",
+   "family": "impact"},
+  {"id": "C02", "anchor": "JN1", "trigger": "act-boundary summary ends",
+   "kind": "HENING", "description": "bed and SFX drop, VO stops",
+   "duration_s": 3},
+  {"id": "C03", "anchor": "B2-03+0.4", "trigger": "map zoom starts",
+   "kind": "SFX", "description": "soft whoosh, long movement",
+   "empty_reason": "not yet searched"}
+]
+```
+
+- `id`: unique cue id (C01…), stable across revisions.
+- `anchor`: line ID (`PA05a`, `B1-01`, `JN1`) + optional offset
+  (`+0.4`). A `seconds` field FAILs.
+- `kind`: `SFX` | `BED` | `HENING`. `HENING` requires `duration_s > 0`.
+- `asset_id`: the credit-manifest entry id chosen for this cue, or
+  `empty_reason` saying why none is chosen yet (SFX/BED cues only;
+  exactly the link assembly and the ledger audit follow).
+- `marker_word`: optional; the VO word this SFX marks (see the
+  ±0.15 s rule, status pending Skipper).
+- `family`: optional SFX family (`impact`, `whoosh`, …); impact
+  density is counted from this field, never from description text.
+
+## 3. Bed map
+
+Per act, one track, four anchored points: `in` (first block of the
+act), `rise`, `fall`, `out` — each a line ID, in the decision
+document table above. Assembly turns them into seconds and fades.
+
+## 4. Credit-manifest entries
+
+One `credits-manifest/1` entry per asset (schema home:
+story-and-shots; until 03 is migrated, the v1 skill of that name,
+read-only): `id`, `jenis` (`musik`/`sfx`/…), `nama`, `sumber`,
+`lisensi`, `lisensi_url`, `atribusi` (exact text), `dipakai_di`,
+`status: jelas`, and in `catatan` until the schema decision lands
+[pending Skipper]: `file=<relative/path under assets-dir>` and
+`sha256=<64hex>`. The decision document references entries by `id`;
+if they disagree, the manifest is fixed first, then the document.

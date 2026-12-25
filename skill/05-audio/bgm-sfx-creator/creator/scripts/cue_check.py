@@ -1,62 +1,152 @@
 #!/usr/bin/env python3
 """Check a BGM/SFX cue list (JSON list) against creator/audio-rules.md.
 
-Each cue: {"anchor": "S07+0.4", "trigger": "...", "kind": "SFX|BED|HENING",
-"description": "...", optional "seconds": float, "duration_s": float}.
-Anchors are script line IDs, never seconds. Exit 1 on any FAIL.
+Schema: creator/references/output-contract.md. Each cue: {"id", "anchor"
+(script line ID + offset, e.g. "PA05a", "B1-01+0.4"), "trigger", "kind"
+SFX|BED|HENING, "description", "asset_id" or "empty_reason", optional
+"family" (e.g. "impact"), "marker_word", HENING "duration_s"}.
+Seconds in a cue FAIL: seconds belong in sfx_cues.json, computed by
+assembly from measured VO onsets. Density is READ-only [TEST], computed
+from a separate --onsets file (list of {"id"/"cue_id", "seconds"} or a
+{id: seconds} map) with a sliding 60 s window. With --vo-manifest, anchor
+line IDs are checked against its id_baris values; without it that check
+is reported as not done. Exit 1 on any FAIL.
 """
 import argparse, json, re, sys
-ANCHOR = re.compile(r"^(P\d+[a-z]?|B\d+-\d+[a-z]?|JN\d+|S\d+)([+-]\d+(?:\.\d+)?)?$")
+
+ANCHOR = re.compile(r"^([A-Z]{1,4}\d+[a-z]*(?:[-·]\d+[a-z]*)?)([+-]\d+\.\d+|\+\d+)?$")
 KINDS = {"SFX", "BED", "HENING"}
+
+
+def collect_ids(node, out):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == "id_baris" and isinstance(v, str):
+                out.add(v)
+            else:
+                collect_ids(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            if isinstance(v, str):
+                out.add(v)
+            else:
+                collect_ids(v, out)
+
+
+def load_onsets(path):
+    data = json.loads(open(path, encoding="utf-8").read())
+    rows = []
+    if isinstance(data, dict):
+        items = data.get("onsets", data.get("cues", data))
+        if isinstance(items, dict):
+            for cid, v in items.items():
+                sec = v.get("seconds", v.get("onset_s")) if isinstance(v, dict) else v
+                fam = v.get("family", "") if isinstance(v, dict) else ""
+                if isinstance(sec, (int, float)):
+                    rows.append((str(cid), float(sec), str(fam)))
+            return rows
+        data = items
+    for r in data if isinstance(data, list) else []:
+        if not isinstance(r, dict):
+            continue
+        sec = next((r[k] for k in ("seconds", "onset_s", "onset", "time_s")
+                    if isinstance(r.get(k), (int, float))), None)
+        if sec is not None:
+            rows.append((str(r.get("cue_id", r.get("id", ""))), float(sec),
+                         str(r.get("family", ""))))
+    return rows
+
+
+def densest(times, window=60.0):
+    times = sorted(times)
+    best, j = 0, 0
+    for i, t in enumerate(times):
+        while times[j] <= t - window:
+            j += 1
+        best = max(best, i - j + 1)
+    return best
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cues", required=True)
+    ap.add_argument("--onsets", help="assembly onset JSON; density READ from here")
+    ap.add_argument("--vo-manifest", help="VO manifest JSON with id_baris values")
     a = ap.parse_args()
     cues = json.loads(open(a.cues, encoding="utf-8").read())
     if not isinstance(cues, list) or not cues:
         print("FAIL: cue list is empty or not a list"); return 1
-    fails, seen, sfx_seconds = [], set(), []
+    line_ids = None
+    if a.vo_manifest:
+        line_ids = set()
+        collect_ids(json.loads(open(a.vo_manifest, encoding="utf-8").read()), line_ids)
+    fails, reads, seen, seen_ids = [], [], set(), set()
     for i, c in enumerate(cues):
         tag = f"cue[{i}]"
         if not isinstance(c, dict):
             fails.append(f"{tag}: not an object"); continue
+        cid = str(c.get("id", "")).strip()
+        if cid:
+            tag = cid
+            if cid in seen_ids:
+                fails.append(f"{tag}: duplicate cue id")
+            seen_ids.add(cid)
+        else:
+            fails.append(f"{tag}: missing cue id (output-contract.md)")
+        if "seconds" in c:
+            fails.append(f"{tag}: seconds belong in sfx_cues.json, not the cue list")
         anchor, kind = str(c.get("anchor", "")), str(c.get("kind", "")).upper()
-        if not ANCHOR.match(anchor):
+        m = ANCHOR.match(anchor)
+        if not m:
             fails.append(f"{tag}: anchor {anchor!r} is not a script line ID + offset")
+        elif line_ids is not None and m.group(1) not in line_ids:
+            fails.append(f"{tag}: anchor line ID {m.group(1)!r} not in VO manifest "
+                         "(dead/obsolete anchor)")
         if kind not in KINDS:
             fails.append(f"{tag}: kind {kind!r} not in {sorted(KINDS)}")
         if not str(c.get("trigger", "")).strip():
             fails.append(f"{tag}: no beat trigger recorded")
         if not str(c.get("description", "")).strip():
             fails.append(f"{tag}: no one-sentence sound description")
+        if kind in ("SFX", "BED") and not (str(c.get("asset_id", "")).strip()
+                                           or str(c.get("empty_reason", "")).strip()):
+            fails.append(f"{tag}: neither asset_id nor empty_reason recorded")
         key = (anchor, kind)
         if key in seen:
             fails.append(f"{tag}: duplicate anchor+kind {key}")
         seen.add(key)
-        if kind == "HENING" and not (isinstance(c.get("duration_s"), (int, float)) and c["duration_s"] > 0):
+        if kind == "HENING" and not (isinstance(c.get("duration_s"), (int, float))
+                                     and c["duration_s"] > 0):
             fails.append(f"{tag}: HENING cue without a positive duration_s")
-        if kind == "SFX" and isinstance(c.get("seconds"), (int, float)):
-            sfx_seconds.append(float(c["seconds"]))
-    if sfx_seconds:
-        sfx_seconds.sort()
-        for x, y in zip(sfx_seconds, sfx_seconds[1:]):
-            if y - x < 5:
-                print(f"READ [TEST density]: SFX at {x:.1f}s and {y:.1f}s are <5s apart")
-        span_min = max(sfx_seconds[-1] - sfx_seconds[0], 1) / 60
-        rate = len(sfx_seconds) / span_min
-        print(f"READ [TEST density]: {len(sfx_seconds)} timed SFX, {rate:.1f}/min over span")
-        if rate > 6:
-            print("READ [TEST density]: above 6/minute cap")
+    if line_ids is None:
+        reads.append("anchors not checked against script (pass --vo-manifest)")
+    if a.onsets:
+        rows = load_onsets(a.onsets)
+        fam_by_id = {str(c.get("id")): str(c.get("family", "")).lower()
+                     for c in cues if isinstance(c, dict)}
+        sfx = [(cid, s) for cid, s, fam in rows
+               if fam_by_id.get(cid, fam.lower()) != "hening"]
+        times = sorted(s for _, s in sfx)
+        close = [(x, y) for x, y in zip(times, times[1:]) if y - x < 5]
+        for x, y in close:
+            reads.append(f"[TEST density] onsets at {x:.1f}s and {y:.1f}s are <5s apart")
+        reads.append(f"[TEST density] {len(times)} timed SFX, densest 60s window "
+                     f"holds {densest(times)} (cap 6/minute, READ only, never PASS/FAIL)")
+        impacts = [s for cid, s, fam in rows
+                   if fam_by_id.get(cid, fam.lower()) == "impact"]
+        if impacts:
+            reads.append(f"[TEST beegnyc] {len(impacts)} impact cue(s) (family=impact), "
+                         f"densest 60s window holds {densest(impacts)} impact(s)/minute; "
+                         "if every beat is an impact, none is")
     else:
-        print(f"READ: {len(cues)} cues, no seconds supplied; density reported, not judged")
-    impacts = [c for c in cues if isinstance(c, dict) and "impact" in str(c.get("description","")).lower()]
-    if impacts:
-        print(f"READ [TEST beegnyc]: {len(impacts)} impact cue(s); if every beat is an impact, none is")
+        reads.append(f"{len(cues)} cues, no --onsets supplied; density not computed")
+    for r in reads:
+        print("READ:", r)
     for f in fails:
         print("FAIL:", f)
     print(f"{'FAIL' if fails else 'PASS'}: {len(fails)} fail(s), {len(cues)} cue(s)")
     return 1 if fails else 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

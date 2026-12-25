@@ -5,10 +5,9 @@ proposal awaiting Skipper's ear, not locked. Assets reuse episode 1
 [LOCKED Skipper 2026-12-23], all Incompetech / Kevin MacLeod
 **CC BY 4.0** — exact attribution on the closing credit card and in
 the description is mandatory before publication. Music changes at
-the first block of the act; loop crossfade 5 s, between acts 3 s;
-bed normalised to -26 LUFS before ducking, then VO sidechain
-ducking (threshold 0.03, ratio 6, attack 40 ms, release 500 ms),
-measured 20.6 LU under VO against the 18-22 LU working target.
+the first block of the act. Ducking parameters and bed normalisation
+are assembly's record, not kept here; the measured result was
+20.6 LU under VO against the 18-22 LU working target (2026-12-25).
 
 | Act | Track | Starts |
 |---|---|---|

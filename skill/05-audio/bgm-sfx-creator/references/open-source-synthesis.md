@@ -12,11 +12,11 @@ Engagement checked 2026-12-25 on the project pages.
 | beegnyc remainder | — | trial proposal | spotting sheet, layer order, moment leader, no-music segment test, impact diagnostic | creator |
 
 Rejected: Openverse as a source (UNVERIFIED until Skipper adds it
-to the verified table; NC/SA never enter), essentia (AGPL +
+to the verified table; NC/ND/SA never enter), essentia (AGPL +
 non-commercial model weights), pedalboard (GPL, mixing is
 assembly), ffmpeg-normalize as a tool (mastering is assembly;
 only its before/after summary idea), auto-editor silence cutting
 (designed silence is a cue), audio-ducking defaults 12-18 dB /
--14 LUFS (conflict with locked 18-22 LU and assembly -16 LUFS),
+-14 LUFS (conflict with locked 18-22 LU and assembly loudness),
 generated SFX/BGM packs (generate route locked off), QCTools
 whole (preservation scope, GPL).

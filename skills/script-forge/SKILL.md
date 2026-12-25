@@ -1,24 +1,45 @@
 ---
 name: script-forge
-description: "Menulis dan merevisi naskah episode Atlas dari lembar fakta sampai baris VO bernomor siap kunci."
+description: "Menulis dan merevisi naskah episode Atlas dari kartu fakta sampai baris VO bernomor siap kunci."
 ---
 
 # script-forge
 
-Aturan aktif: `docs/ATURAN-AKTIF.md` (satu rumah kanonik). Skill ini hanya
-prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
+Aturan aktif: `docs/ATURAN-AKTIF.md` §1–§2.1 (satu rumah kanonik).
+Skill ini hanya prosedur dan gerbang; aturan tidak disalin ulang di sini.
+Contoh bunyi: `references/contoh-emas.md` (tiru geraknya, bukan kalimatnya).
 
-## Prosedur
+## Prosedur — delapan stasiun
 
-1. Baca ATURAN-AKTIF §1–§2.1 sebelum menulis; aturan tidak disalin ke sini.
-2. Susun lembar fakta: tiap klaim bersumber, yang belum terverifikasi ditandai.
-3. Tulis kerangka babak/blok; tiap blok satu arc atau kilasan dengan ironi terang.
-4. Tulis baris VO bernomor dengan penanda tahun layar; baca tiap baris bersama dua tetangganya.
-5. Jalankan scripts/naskah_stage.py; perbaiki semua GAGAL, catat BACA yang tersisa.
-6. Serahkan naskah bernomor utuh untuk vonis Skipper; kunci hanya atas vonisnya.
+1. **Kerangka**: babak/blok, family, ironi satu kalimat per family
+   (ATURAN-AKTIF §2). Kerangka disetujui Skipper sebelum prosa.
+2. **Kartu fakta**: utama dan cadangan dipisah; tiap klaim bersumber,
+   yang belum terverifikasi ditandai. Kartu mengikuti ATURAN-AKTIF §2.
+3. **Satu draf penuh** format stage: `## PROLOG`, `## BABAK …`,
+   `### Blok n — …`, baris `- **KODE** [TAHUN: …] — teks VO`, penanda
+   `[NAPAS]` dan ringkasan jeda napas sebagai baris VO tersendiri.
+   Prolog dan kilasan mengikuti ATURAN-AKTIF §2.1.
+4. **Cek mesin**: `scripts/naskah_stage.py cek` GAGAL 0 dan
+   `naskah_stage.py sumber` GAGAL 0; tiap BACA dijawab tertulis.
+   Naskah GAGAL >0 tidak dikirim ke reviewer.
+5. **Satu review penuh**: temuan WAJIB dan SARAN terpisah, tanpa skor
+   angka; reviewer membuka sumber baris berisiko, tidak mengubah naskah.
+   Brief review yang butuh verifikasi fakta menyatakannya eksplisit.
+6. **Tambal semua WAJIB** dalam satu versi baru; versi lama tidak
+   ditimpa. Putaran berikutnya hanya paket diff
+   (`naskah_stage.py paket`) sampai 0 WAJIB. Paling banyak tiga versi.
+7. **Baca keras**, lalu **kunci oleh Skipper**. Vonisnya kunci terakhir
+   dan mengalahkan metrik. Maks 2 ronde revisi per gerbang.
+8. **Sinkron satu kali** dari teks terkunci: shot plan dan subtitle,
+   `naskah_stage.py sinkron` GAGAL 0 sebelum rakit. VO direkam hanya
+   dari teks terkunci.
 
 ## Gerbang
 
-- Gerbang mesin GAGAL 0.
-- Tidak ada baris tanpa sumber atau tanda belum-verified.
-- Prolog dan kilasan mengikuti ATURAN-AKTIF §2.1.
+- Gerbang mesin GAGAL 0; tidak ada baris tanpa kartu atau tanda
+  [BELUM VERIFIED].
+- Tiap baris berubah dibaca bersama dua tetangga di tiap sisi.
+- Pindai baris kekerasan naskah baru; daftar ID-nya dicatat untuk
+  nada dokumenter dan still non-grafis (ATURAN-AKTIF §2, §7).
+- Naskah bernomor utuh ditunjukkan untuk vonis; kunci hanya atas
+  vonis Skipper.

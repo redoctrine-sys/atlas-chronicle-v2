@@ -229,7 +229,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if (b.get("hening_detik") or 0) > 0 and k not in (m.get("jn_hening") or []):
                 fails.append(f"{k}: hening_detik but kode not in jn_hening")
     # --- [TEST 2026-12-25] G-SHOT 15-18: WARN only, never hold gate ---
-    nm_label = nm_tahan = nm_lag = nm_zoom_timing = 0
+    nm_label = nm_tahan = nm_lag = nm_zoom_timing = nm_konten = nm_baru = 0
     for idx, b in enumerate(beats):
         k = b.get("kode", "?")
         # 15 join reasons + eye-flow anchor (rel joins are locked, exempt)
@@ -273,6 +273,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if isinstance(tahan, (int, float)) and isinstance(lantai, (int, float)) and tahan < lantai:
                 warns.append(f"{k}: label hold {tahan}s below reading floor {lantai}s "
                              "[TEST item 16: warns, does not hold gate]")
+            if "baru" not in lb:
+                nm_baru += 1
             if lb.get("baru") is True and b.get("peran") == "peta" \
                     and (b.get("zoom") or {}).get("gerak") in ("zoom-in", "zoom-out", "pan"):
                 z_end = (b.get("zoom") or {}).get("selesai_detik")
@@ -290,6 +292,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if isinstance(e, dict):
                 lags.append((f"efek {e.get('jenis')!r} lag_detik", e.get("lag_detik")))
                 kl = e.get("konten_lag_detik")
+                if not isinstance(kl, (int, float)):
+                    nm_konten += 1
                 if isinstance(kl, (int, float)) and kl > 1:
                     warns.append(f"{k}: efek {e.get('jenis')!r} content {kl}s after entering (>1s) "
                                  "[TEST item 17: warns, does not hold gate]")
@@ -300,7 +304,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 warns.append(f"{k}: {name}={lag}s outside [-0.5, +0.6]s of trigger word "
                              "[TEST item 17: warns, does not hold gate]")
     infos.append(f"items 16-17 coverage [TEST]: label_baca missing on {nm_label}/{len(beats)} beats, "
-                 f"tahan_detik missing {nm_tahan}, lag_detik missing {nm_lag}, "
+                 f"tahan_detik missing {nm_tahan} (of labelled beats), lag_detik missing {nm_lag} (beat+effect entries), konten_lag_detik missing {nm_konten}, label baru flag missing {nm_baru}, "
                  f"zoom/label timing NOT MEASURED on {nm_zoom_timing} beat(s) "
                  "(need zoom.selesai_detik + label_baca.mulai_detik); "
                  f"pertanyaan_peta {'present' if any(b.get('pertanyaan_peta') for b in beats) else 'NOT MEASURED (absent)'}, "
@@ -326,8 +330,11 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if label: seen_label.add(label)
             seen_actor |= actors
             if new_info:
-                # residual of this beat after the new info is unknown;
-                # count the whole beat as an upper bound, never 0
+                # info may land at the very end of this beat, so the
+                # gap ending here can reach run+dur (upper bound);
+                # residual after it is at most dur, never 0
+                if run + dur > best:
+                    best, best_codes = run + dur, run_codes + [b.get("kode", "?")]
                 run, run_codes = dur, [b.get("kode", "?")]
             else:
                 run += dur; run_codes.append(b.get("kode", "?"))

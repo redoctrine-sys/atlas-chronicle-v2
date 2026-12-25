@@ -180,6 +180,14 @@ def main():
         expect("04-E spoken label at recorded floor: no item-16 WARN, PASS",
                rc == 0 and "item 16" not in out, out)
         m = copy.deepcopy(good)
+        m["beats"][1]["label_baca"] = {"teks": "Baghdad", "rumus": "beegnyc",
+                                       "lantai_detik": 1.33, "tahan_detik": 2.0,
+                                       "baru": True, "mulai_detik": 0.5}
+        m["beats"][1].setdefault("zoom", {})["selesai_detik"] = 2.0
+        rc, out = probe(manifest=m)
+        expect("04-E zoom/label overlap measured WARN 16, PASS",
+               rc == 0 and "zoom move overlaps" in out, out)
+        m = copy.deepcopy(good)
         for b in m["beats"][1:]:
             b["peran"] = "peta"; b["durasi_detik"] = 25; b["efek"] = []
             b.pop("pasukan", None)

@@ -81,7 +81,9 @@ Optional [TEST 2026-12-25] fields (G-SHOT 15–18 WARN only):
 free-text WARNs), `jangkar_mata{dari,ke}` screen regions,
 `pertanyaan_peta` on the first beat of a consecutive map segment,
 `label_baca{teks, rumus: beegnyc|agent-video-editor, lantai_detik,
-tahan_detik?, baru?}` (`teks` = place name as spoken; `baru: true`
+tahan_detik?, baru?, mulai_detik?}` and `zoom.selesai_detik?`
+(both seconds from beat start; overlap is measured only when both
+are recorded, otherwise NOT MEASURED) (`teks` = place name as spoken; `baru: true`
 marks a newly appearing label whose reading hold must not overlap a
 zoom move), beat/effect `lag_detik` (signed seconds vs trigger word:
 negative = enters early) and effect `konten_lag_detik` (seconds from

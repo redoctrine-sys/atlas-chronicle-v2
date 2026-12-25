@@ -13,7 +13,8 @@ CLEAN = {
     "vo_lines": [{"id": "L1", "text": "Baghdad fell in 1258",
                   "onset_s": 10.0, "end_s": 13.0}],
     "bindings": [{"id": "B1", "line_id": "L1", "trigger_word": "Baghdad",
-                  "visual_onset_s": 10.1, "word_onset_s": 10.0}],
+                  "visual_onset_s": 10.1, "word_onset_s": 10.0,
+                  "visual_onset_source": "rendered"}],
     "subtitle_cues": [{"id": "C1", "line_id": "L1",
                        "start_s": 10.0, "end_s": 13.0}],
 }

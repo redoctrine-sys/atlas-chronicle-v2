@@ -79,7 +79,10 @@ def main() -> int:
                          "(line onset is not a substitute)")
             continue
         delta = b["visual_onset_s"] - b["word_onset_s"]
-        if b.get("visual_onset_source") == "planned":
+        if b.get("visual_onset_source") not in ("planned", "rendered"):
+            fails.append(f"{bid}: visual_onset_source must be planned|rendered, "
+                         f"got {b.get('visual_onset_source')!r}: NOT MEASURED")
+        elif b.get("visual_onset_source") == "planned":
             warns.append(f"{bid}: visual onset is planned (= word onset), "
                          "delta NOT MEASURED until a rendered onset exists")
         elif delta < 0 or delta > 0.3:

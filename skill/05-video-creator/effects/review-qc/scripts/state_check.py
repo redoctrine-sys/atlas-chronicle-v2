@@ -10,7 +10,7 @@ intervening rel state, quote away from an act boundary, quote
 unverified or hold other than 7s, silence other than exactly 3s
 or away from boundary/heaviest, mistyped flags, empty sequence.
 WARN [TEST]: rel -> data-sheet (block-opening verdict pending).
-Exit 0 pass, 1 FAIL, 2 cannot run.
+Exit 0 pass, 1 FAIL, 2 HELD/cannot run (quote at heaviest punch only = pending Skipper).
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ def main() -> int:
         print(f"ERROR cannot read states: {exc}")
         return 2
 
-    fails, warns = [], []
+    fails, warns, held = [], [], []
     prev_block = None          # block of last non-rel state
     rel_since = False          # rel seen since that state
     prev_kind = None
@@ -70,9 +70,11 @@ def main() -> int:
         boundary = st.get("act_boundary") is True
         heaviest = st.get("heaviest") is True
         if kind == "quote":
-            if not boundary:
-                fails.append(f"{sid}: quote away from act boundary "
-                             "(heaviest punch is not enough)")
+            if not boundary and heaviest:
+                held.append(f"{sid}: quote at heaviest punch only — "
+                            "placement PENDING Skipper verdict, HELD not decided")
+            elif not boundary:
+                fails.append(f"{sid}: quote away from act boundary")
             if st.get("quote_verified") is not True:
                 fails.append(f"{sid}: unverified quote on screen")
             hold = st.get("quote_hold_s")
@@ -92,11 +94,13 @@ def main() -> int:
 
     for msg in warns:
         print(f"WARN {msg}")
+    for msg in held:
+        print(f"HELD {msg}")
     for msg in fails:
         print(f"FAIL {msg}")
-    print(f"{'FAIL' if fails else 'PASS'} states={len(states)} "
-          f"violations={len(fails)} warns={len(warns)}")
-    return 1 if fails else 0
+    print(f"{'FAIL' if fails else 'HELD' if held else 'PASS'} states={len(states)} "
+          f"violations={len(fails)} held={len(held)} warns={len(warns)}")
+    return 1 if fails else 2 if held else 0
 
 
 if __name__ == "__main__":

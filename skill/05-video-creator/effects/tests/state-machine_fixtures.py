@@ -32,7 +32,7 @@ CASES = [
         {"id": "a", "kind": "rel", "block": "B1", "silence_s": 3.0}]}, 1),
     ("quote-heaviest-only", {"states": [
         {"id": "q", "kind": "quote", "block": "B1", "heaviest": True,
-         "quote_verified": True, "quote_hold_s": 7.0}]}, 1),
+         "quote_verified": True, "quote_hold_s": 7.0}]}, 2),
     ("quote-hold-wrong", {"states": [
         {"id": "q", "kind": "quote", "block": "B1",
          "act_boundary": True, "quote_hold_s": 7.0, "quote_verified": True,

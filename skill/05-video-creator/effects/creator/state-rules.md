@@ -91,7 +91,8 @@ is data; an undeclared state or transition does not render.
 - [TEST 2026-12-25, beegnyc 04/05 trial] A cut point is justified by
   naming which factor changed — movement, rhythm, story, emotion
   (beegnyc 04) — or which viewer question the beat answers/opens
-  (beegnyc 05). A join naming neither is reported and returns to
+  (beegnyc 05; reading aid only, canonical reason stays 04
+  `transisi_masuk.alasan`). A join naming neither is reported and returns to
   a clean cut (Rel only at a block change, locked);
   this extends, and does not replace, the declared-purpose rule.
 

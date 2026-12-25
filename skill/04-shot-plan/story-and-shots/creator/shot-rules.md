@@ -54,7 +54,7 @@ nothing below decides a pending verdict.
   [TEST] records how it is entered (`transisi_masuk{jenis, hubungan,
   alasan}`); stacked transitions are disliked [Skipper verdict
   2026-12-21] — one transition device per join unless written reason.
-- [TEST 2026-12-25, agent-video-editor MIT + beegnyc 02/04/06 trial]
+- [TEST 2026-12-25, agent-video-editor (MIT reported, unverified) + beegnyc 02/04/06 trial]
   Every join answers one closed-vocabulary reason in
   `transisi_masuk.alasan`: `info-baru` (the picture changes what the
   viewer knows), `ikut-gerak` (cut on movement, motion hides the cut),
@@ -175,6 +175,9 @@ nothing below decides a pending verdict.
   a comparison needs the frame); the shot plan records the
   destination trigger word and does not restate the rule.
 
+Source/licence table for trial figures in this file:
+`support/open-source-synthesis.md` (study only where no licence).
+
 ## VO trigger and timing
 
 - [LOCKED, date unknown] The plan is built after G-VO. Duration and
@@ -197,15 +200,17 @@ nothing below decides a pending verdict.
 - [LOCKED, date unknown] VO–subtitle–visual sync is measured on the
   assembled file (stage 08); subtitle plaque design is typography's,
   subtitles themselves are mandatory.
-- [TEST 2026-12-25, agent-video-editor house rule, MIT] A graphic is
+- [TEST 2026-12-25, agent-video-editor house rule, MIT reported unverified] A graphic is
   never empty: a panel/effect enters at most 0.5 s before its trigger
   word, carries content within 1 s of entering, and each element
   enters within 0.6 s of the word that names it. `lag_detik` outside
   these figures WARNs with the measured lag printed (G-SHOT item 17);
-  it does not hold the gate. Canonical lag definition lives in
-  05 sync-rules (trigger-word binding); these figures are the
-  G-SHOT report thresholds only and must not diverge from sync —
-  on conflict sync wins and the divergence is reported.
+  it does not hold the gate. Two distinct quantities, never
+  conflated: G-SHOT item 17 measures panel/effect entry vs its
+  trigger word (early entry allowed, content deadline after
+  entry); 05 sync-rules owns visual onset vs word onset
+  (0-300 ms after, never before). A beat can pass one and warn
+  on the other; both are reported.
   (Temporal contiguity, Mayer lab median
   d≈1.31, is the study-side reason; the figures themselves are house
   practice.)
@@ -355,7 +360,9 @@ no stage restates another's rule.
 - [TEST 2026-12-25] Optional beat fields, recorded when present and
   reported missing on old data, never retro-faked: `pertanyaan_peta`
   (first beat of a map segment), `jangkar_mata{dari,ke}`,
-  `label_baca{teks, rumus, lantai_detik}`. Header may carry
+  `label_baca{teks, rumus, lantai_detik, tahan_detik?, baru?,
+  mulai_detik?}`, `zoom.selesai_detik?` (seconds from beat start).
+  Header may carry
   `grammar_sambungan`. Pacing distribution figures are generated from
   the manifest by the checker, never typed by hand.
 

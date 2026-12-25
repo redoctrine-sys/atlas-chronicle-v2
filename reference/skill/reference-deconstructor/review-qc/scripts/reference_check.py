@@ -92,7 +92,9 @@ def main():
             if r not in t: fails.append(f"{p}: missing {r}")
         mode=field(t,"Mode")
         if mode and mode not in MODES: fails.append(f"{p}: invalid mode {mode}")
-        if mode in MODES and mode not in os.path.basename(p).split("-"):
+        if mode in MODES and not re.search(
+                r"-(script|voice-over|raw-asset|shot-plan|video-creator|audio|assembly|qc)-"
+                + mode + r"-", os.path.basename(p)):
             fails.append(f"{p}: filename missing mode token {mode}")
         if not field(t,"Licence"):
             fails.append(f"{p}: Licence field empty: NOT MEASURED")

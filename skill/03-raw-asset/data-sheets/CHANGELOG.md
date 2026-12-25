@@ -1,5 +1,16 @@
 # Changelog — data-sheets
 
+## [3.0.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:35 WIB ("rename menjadi jenisnya. Ga ada folder calon xxx").
+- What: 13 file(s) renamed out of `calon-20261225/`
+  into type folder(s) `result/a3/`, `result/c3c/`, `result/contact-sheet/`, `result/p3/`, `result/t3/`;
+  `calon` also removed from file names (status stays in
+  MANIFEST.json, `old_name` keeps the previous path).
+- Why: folders are named by asset type, never `calon-xxx`.
+  Major bump: asset paths changed (incompatible).
+
 ## [2.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

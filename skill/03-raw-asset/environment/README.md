@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Select and prove Atlas map bases and geographic data (world base, continuous zoom, DEM terrain, Cliopatria borders, Natural Earth, polity masks, war/micro terrain, locked references, palette/overrides) with licence attribution. It does not draw symbols, type, textures, or stills.
+Maps only (Skipper 2026-12-25 23:15 WIB): the locked world map, the generative war map, and the generative micro map. No data, code, or palette assets live here.
 
 The rules themselves live in `SKILL.md` (one rule, one home); this
 README only explains the folder and points to them.
@@ -22,6 +22,8 @@ README only explains the folder and points to them.
 - `result/` — work results produced with this skill (see Results below)
 - `review-qc/` — review/QC lane: how the work is checked
 - `tests/` — tests for the skill's scripts/gates
+- `assets/` — maps only: `world-map/` (locked), `war-map/`, `micro-map/`,
+  plus `MANIFEST.json` and the locked-reference manifest
 
 ## How to use
 

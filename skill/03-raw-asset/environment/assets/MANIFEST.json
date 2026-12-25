@@ -1,330 +1,38 @@
 [
  {
-  "name": "code-dem/build_war16.py",
-  "size": 24382,
-  "sha256": "8ee9f26be4add6ddc53699f1a07ba41506f604587ea51c5e5b1fb55f0c9c5344",
-  "licence": "Own code; DEM data Terrarium constituent licences (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); exact attribution mandatory",
-  "status": "E3 Terrarium DEM pipeline locked 2026-12-15; tiles fetched per project, no cache copied",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/build_war16.py"
- },
- {
-  "name": "code-dem/ep2-1258/api_world.py",
-  "size": 7027,
-  "sha256": "3379b36a2e3822416b6a10d5f97149895dc3b864010a6927f080b4e7cb0f23b3",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/api_world.py"
- },
- {
-  "name": "code-dem/ep2-1258/base_zoom_1258.py",
-  "size": 6261,
-  "sha256": "ac05c59cdc5a403eafdb90e308d5143cd6496313dc38fab0be4e9bbd533925cf",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/base_zoom_1258.py"
- },
- {
-  "name": "code-dem/ep2-1258/inset_anchor.py",
-  "size": 2155,
-  "sha256": "35c73f4411940a433e9b53cfe7a21545da990d413cfa28365ad43db8d6f5e49d",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/inset_anchor.py"
- },
- {
-  "name": "code-dem/ep2-1258/kamera_world.py",
-  "size": 7321,
-  "sha256": "3f0cfca9442d07aa71e23226caf63807ceeaccd6b7ed0dbe7743983ff3e303e6",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/kamera_world.py"
- },
- {
-  "name": "code-dem/ep2-1258/render_peta_dunia_1258.py",
-  "size": 23245,
-  "sha256": "69a7eb4191d3cf9ed800384cc026b386752af00b4fd81086938a6a040d7ed4f7",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/render_peta_dunia_1258.py"
- },
- {
-  "name": "code-dem/landscape.py",
-  "size": 26945,
-  "sha256": "68a4452a7f4a44da5a656b84f2f488639e9df50e53333fc027dcd717bd7e82a9",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E11 war/micro generative landscape code, locked model",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/landscape.py"
- },
- {
-  "name": "code-dem/landscape_sketch.py",
-  "size": 15323,
-  "sha256": "8a1ea9a406bb5407de013408dfc66e3c0fe93c852f4543c63818026e62425c26",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E11 war/micro generative landscape code, locked model",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/landscape_sketch.py"
- },
- {
-  "name": "code-dem/render_peta_dunia_1204_v4.py",
-  "size": 49371,
-  "sha256": "2fcf6d8034900b8e6b22669729355e8e2fec2e9b230addc9a50a3f375285152b",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E2 world render v4 reference implementation locked",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/render_peta_dunia_1204_v4.py"
- },
- {
-  "name": "code-dem/terrain_layer.py",
-  "size": 10290,
-  "sha256": "78bc1bc01accc9c7df3c83bfdb43fc6371c42f71e5e8c1cbe44cbef1da941ea0",
-  "licence": "Own code; DEM data Terrarium constituent licences (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); exact attribution mandatory",
-  "status": "E3 Terrarium DEM pipeline locked 2026-12-15; tiles fetched per project, no cache copied",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/terrain_layer.py"
- },
- {
-  "name": "code-dem/terrarium.py",
-  "size": 2699,
-  "sha256": "0de0ee63448c56ae3c6c6aed5411ca3f928a4a11b40ed7a6349dea0cdf110ee7",
-  "licence": "Own code; DEM data Terrarium constituent licences (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); exact attribution mandatory",
-  "status": "E3 Terrarium DEM pipeline locked 2026-12-15; tiles fetched per project, no cache copied",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/terrarium.py"
- },
- {
-  "name": "data/20261225-umum-environment-data-readme-cliopatria.md",
-  "size": 626,
-  "sha256": "4060b8aa09f65d38c0168897544bdfcdcce62cddc12fc8b5f1b83caee8b8c946",
-  "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
-  "status": "E4 dataset readme",
-  "source": "~/workspace/engine-lanjut-20261218/peta/README.md",
-  "old_name": "data/README-cliopatria.md"
- },
- {
-  "name": "data/cliopatria.geojson.zip",
-  "size": 47151553,
-  "sha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
-  "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
-  "status": "E4 locked main border source; snapshot filtered per episode, rebuilt per year range",
-  "source": "~/workspace/engine-lanjut-20261218/peta/cliopatria.geojson.zip",
-  "external-name": true
- },
- {
-  "name": "data/ne_10m_land.zip",
-  "size": 3269070,
-  "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
-  "licence": "Natural Earth public domain",
-  "status": "E5 coastline 10m in production use v1",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/regional/ne_10m_land.zip",
-  "external-name": true
- },
- {
-  "name": "data/ne_10m_rivers_lake_centerlines.geojson",
-  "size": 816964,
-  "sha256": "e64ebb197b4d69c1afe8e8dad40c522a7c457dae97a99d962b6c98701a98704b",
-  "licence": "Natural Earth public domain",
-  "status": "E5 rivers/lake centerlines; Chaikin-smoothed at render",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/ne_10m_rivers_lake_centerlines.geojson",
-  "external-name": true
- },
- {
-  "name": "data/ne_110m_land.geojson",
-  "size": 138160,
-  "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
-  "licence": "Natural Earth public domain",
-  "status": "E5 coastline in production use v1",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/ne_110m_land.geojson",
-  "external-name": true
- },
- {
-  "name": "palette-overrides/20261225-umum-environment-palette-overrides-kota-kecil-region.json",
-  "size": 6849,
-  "sha256": "db55356636e1b6cd9492bae01921ac75a3da1057c1870598c391cdd87ecbad1b",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E13 small-city data, episode data",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/kota-kecil-region.json",
-  "old_name": "palette-overrides/kota-kecil-region.json"
- },
- {
-  "name": "palette-overrides/override-geom/20261225-umum-environment-palette-overrides-latin-1206.json",
-  "size": 4142,
-  "sha256": "c8786d2c6da134463e577630095de0befcd11a13d1f5c0e967e2df7b6f2b58f8",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E13 hand geometry correction, episode data",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/latin-1206.json",
-  "old_name": "palette-overrides/override-geom/latin-1206.json"
- },
- {
-  "name": "palette-overrides/override-geom/20261225-umum-environment-palette-overrides-mosul-1250.json",
-  "size": 1775,
-  "sha256": "9e4e188a700e3e725eb92cc88435ee7319dd369c55ba7cdf7803ef3b91e436a9",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E13 hand geometry correction, episode data",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/mosul-1250.json",
-  "old_name": "palette-overrides/override-geom/mosul-1250.json"
- },
- {
-  "name": "palette-overrides/override-geom/20261225-umum-environment-palette-overrides-nicaea-1206.json",
-  "size": 2629,
-  "sha256": "f5a0e5546461851659efd717f8cde79fda4e66c6cf69ec43347f353807ab8a77",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E13 hand geometry correction, episode data",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/nicaea-1206.json",
-  "old_name": "palette-overrides/override-geom/nicaea-1206.json"
- },
- {
-  "name": "palette-overrides/override-geom/20261225-1204-environment-palette-overrides-normandy-1204.json",
-  "size": 195,
-  "sha256": "0948bdf1ea0a19696c6991ffd4b8ed9ce21935152fb9745e3f78007ffaef0348",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E13 hand geometry correction, episode data",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/normandy-1204.json",
-  "old_name": "palette-overrides/override-geom/normandy-1204.json"
- },
- {
-  "name": "palette-overrides/20261225-umum-environment-palette-overrides-palet-polity.json",
-  "size": 1717,
-  "sha256": "7ad476eb8c3feae77e04ef8e2e8084db1ba674eb26e05631ceda56ab9fe2838a",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E13 event colours locked v1",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/data-shot/palet-polity.json",
-  "old_name": "palette-overrides/palet-polity.json"
- },
- {
-  "name": "palette-overrides/20261225-umum-environment-palette-overrides-polity-override.json",
-  "size": 47503,
-  "sha256": "7d8866140c6780733c54c4be69a51bad9a9dfd48bbb9199f200992c2226607b8",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E13 geometry correction override, episode data",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/polity-override.json",
-  "old_name": "palette-overrides/polity-override.json"
- },
- {
-  "name": "palette-overrides/20261225-umum-environment-palette-overrides-straits.json",
-  "size": 1117,
-  "sha256": "a6e4171ee5fc4320f642a8a59e6ed9557b5e0ae67877d863c12669eb31b7c860",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E13 straits data",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/straits.json",
-  "old_name": "palette-overrides/straits.json"
- },
- {
-  "name": "reference-terkunci/20261225-umum-environment-reference-terkunci-acuan-terkunci.json",
-  "size": 8190,
-  "sha256": "5bb4460c22547cbd7f5b29fddabadac801ad5b78ae4051207dd675752f853cca",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E12 single locked manifest (Skipper 2026-12-23; acuan world diperbarui vonis 2026-12-25 22:41 WIB)",
-  "source": "~/workspace/engine-lanjut-20261218/tools/acuan-terkunci.json",
-  "old_name": "reference-terkunci/acuan-terkunci.json"
- },
- {
-  "name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp",
+  "name": "micro-map/20261225-baghdad-environment-micro-map-base-20-denah-baghdad.webp",
   "size": 518102,
   "sha256": "1e1d0a27cc04b9d620e53d9935f79d9df7081b5d2f0faf5ac39531a14d8390ca",
   "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
   "status": "E11 micro 20km flat-plan terrain base Baghdad example (20km locked; 10km variants superseded, not copied)",
   "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-micro-20-denah-baghdad.webp",
-  "old_name": "war-micro-terrain/base-micro-20-denah-baghdad.webp"
+  "old_name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp"
  },
  {
-  "name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp",
+  "name": "war-map/20261225-baghdad-environment-war-map-base-350-baghdad.webp",
   "size": 893076,
   "sha256": "77f38c28352c17961e40897d05fa080479e3116ef2ee484427ede353eb19d274",
   "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
   "status": "E11 war 350km generative terrain base Baghdad example",
   "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-war-350-baghdad.webp",
-  "old_name": "war-micro-terrain/base-war-350-baghdad.webp"
+  "old_name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp"
  },
  {
-  "name": "calon-20261225/20261225-baghdad-environment-calon-overlay-m1-focus-dim.png",
-  "size": 7407,
-  "sha256": "28be4680892d493cd56c91621dc65b8d66e7efd3bb665404e0a5b7aec46c93e9",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: M1 focus-dim overlay"
- },
- {
-  "name": "calon-20261225/20261225-baghdad-environment-calon-overlay-m2-highlight-ring.png",
-  "size": 7954,
-  "sha256": "38b0f797a2babb5f7dc54965609bdda27f5ad9b8c1b74f9f39996164e893c274",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: M2 highlight ring"
- },
- {
-  "name": "calon-20261225/20261225-baghdad-environment-calon-border-line-styles.png",
-  "size": 371917,
-  "sha256": "35ffade8d2ed21ae4584dd39de7a33f0576d18a97b92d7a905cd61a33f01c191",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: Border-line styles"
- },
- {
-  "name": "calon-20261225/20261225-baghdad-environment-calon-wash-palette-factions.png",
-  "size": 420003,
-  "sha256": "6a596439d75e84f46b285ea386fb0785d760e58b491f5d72b1d68a24af120120",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: Wash palette factions"
- },
- {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-border-line-styles.png",
-  "size": 17922,
-  "sha256": "87abea48570cb477ef11b58345f45baad6b9ed65b48f189527e1f01d64e2d72c",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-border-line-styles.png"
- },
- {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-overlay-m1-focus-dim.png",
-  "size": 86674,
-  "sha256": "69628de3956cfc7a18c98a6471e733ce53bc79497a86c709a6583e23f27587b1",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-overlay-m1-focus-dim.png"
- },
- {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-overlay-m2-highlight-ring.png",
-  "size": 16286,
-  "sha256": "18a891cc7816c9ed8fe3bbf2aa3b34a34127d2ba1dbdf50d9da259529071687b",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-overlay-m2-highlight-ring.png"
- },
- {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-overlay-proof.png",
-  "size": 214623,
-  "sha256": "5caae6a16452b0819d31a3d7acebad8371065b255b38b1cff4806c856a95f6e3",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-overlay-proof.png"
- },
- {
-  "name": "calon-revisi-gemini/20261225-baghdad-environment-calon2-wash-palette-factions.png",
-  "size": 34599,
-  "sha256": "159ef71cf8b3b0a3c0f52c1907a3ca36af297499f167f034bc117a91d2226f69",
-  "licence": "own render from Cliopatria (CC BY 4.0, Seshat), Natural Earth (public domain), Terrarium DEM (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); attribution mandatory",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] revisi saran Gemini 2026-12-25 22:15 WIB; base/zoom satu sumber geografis asli, terrain war/micro ditunda; do not lock before verdict",
-  "source": "generated calon2 2026-12-25: 20261225-baghdad-environment-calon2-wash-palette-factions.png"
- },
- {
-  "name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png",
+  "name": "world-map/20261225-baghdad-environment-world-map-base-3840.png",
   "size": 13087434,
   "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
   "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
-  "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)"
+  "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
+  "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png"
  },
  {
-  "name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-dasar-3840.png",
+  "name": "world-map/20261225-baghdad-environment-world-map-base-dasar-3840.png",
   "size": 12989314,
   "sha256": "d6a402f739e770ff589f85c0e3bf4a7dadf2dd7f6c493bb6e2163040dda40ce6",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
   "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
-  "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)"
- },
- {
-  "name": "calon-world-base-regional/render_calon_world_base_regional.py",
-  "size": 4094,
-  "sha256": "c8d8335f314246fbe239e3a44433ee0bc0fbc21c56e3ec3d078171185a20baab",
-  "licence": "Own code",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
-  "source": "own work 2026-12-25"
+  "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
+  "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-dasar-3840.png"
  }
 ]

@@ -47,8 +47,8 @@ REL_REF = ("rel-background/20261225-baghdad-textures-frames-"
            "rel-background-background-baghdad.png")
 WORLD_REF = ("world-base/20261225-1204-environment-world-base-"
              "peta-dunia-1204-plain-v4.png")
-WAR_REF = ("reference-terkunci/20261223-umum-environment-"
-           "reference-terkunci-war350-grading-fix.png")
+WAR_REF = ("war-map/20261225-baghdad-environment-"
+           "war-map-base-350-baghdad.webp")
 MANIFESTS = sorted(SKILL.glob("03-raw-asset/*/assets/MANIFEST.json"))
 
 

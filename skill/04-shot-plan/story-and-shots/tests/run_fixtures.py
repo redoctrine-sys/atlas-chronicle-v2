@@ -136,7 +136,7 @@ def main():
                 / "assets" / "MANIFEST.json")
         if real.is_file():
             m = copy.deepcopy(good)
-            m["beats"][1]["aset_ref"] = "code-dem/terrarium.py"
+            m["beats"][1]["aset_ref"] = "world-map/20261225-baghdad-environment-world-map-base-3840.png"
             (td / "m.json").write_text(json.dumps(m), encoding="utf-8")
             (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8")
             r = subprocess.run([sys.executable, "-I", str(CHECK),

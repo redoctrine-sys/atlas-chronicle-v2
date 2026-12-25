@@ -5,6 +5,24 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.0.0] - 2026-12-25
+
+- Who: Kowalski, on Skipper's order 2026-12-25 23:15 WIB ("Ini
+  rapikan. Jelek banget. Ga jelas"), with his clarification the same
+  minute: environment contains maps only.
+- What: `assets/` restructured to maps only — `world-map/` (locked
+  base 3840 + dasar, renamed from `calon-world-base-regional/`),
+  `war-map/` (generative 350 km), `micro-map/` (generative 20 km),
+  plus `MANIFEST.json` (39 -> 4 entries) and the locked-reference
+  manifest at assets root. Removed from environment: geographic
+  source data, DEM/render code, palette/overlay/border-line
+  candidates and overrides, and the superseded first candidate set.
+  File names follow the repository naming rule; paths updated in
+  environment-rules, the acuan manifest, and test fixtures.
+- Why: one clear home per map; data/code/palette clutter made the
+  folder unreadable. Major bump: paths and contents changed
+  incompatibly.
+
 ## [3.0.0] - 2026-12-25
 
 - Who: Kowalski, on Skipper's order 2026-12-25 23:14 WIB, confirmed

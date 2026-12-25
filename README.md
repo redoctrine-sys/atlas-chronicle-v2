@@ -6,8 +6,10 @@ and not modified.
 
 The folder structure follows the stages of making a video: stage folders (`skill/01-script/` … `skill/08-qc/`), each with
 its own `README.md`, holding 19 skills in total. Before those
-stages sits root `reference/`: the reference-deconstructor skill
-plus the reference shelves (episode × target skill) in one door;
+stages sits root `reference/`: `reference/skill/` holds the
+reference-deconstructor skill, `reference/episode/` the shelves
+(episode, then `raw/` cards and `result/` findings, each grouped
+by target skill), in one door;
 see `reference/README.md`. Every skill folder
 carries `SKILL.md` (the rules — one rule, one home), `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
@@ -16,9 +18,10 @@ then `SKILL.md`. Unreleased episode MP4/VO/assets and credentials
 never enter this repository.
 
 ```text
-reference/             BEFORE the skill stages: reference-
-                      deconstructor skill + shelves (episode x
-                      target skill)
+reference/             BEFORE the skill stages
+  skill/               reference-deconstructor skill
+  episode/             shelves: <episode>/raw + <episode>/result,
+                      each grouped by target skill
 skill/
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)

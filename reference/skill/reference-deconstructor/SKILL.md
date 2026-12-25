@@ -1,0 +1,46 @@
+---
+name: reference-deconstructor
+description: "Break an outside reference (video, image, article, repository) into findings grouped by episode and target skill, shelved under reference/episode/ (raw cards, result findings) with licence and trial status. It never copies source material raw and never turns a finding into a rule; only Skipper's verdict does that, in the target skill's home."
+---
+
+# reference-deconstructor
+
+Two lanes (Skipper, 2026-12-25):
+
+- **Creator** — deconstructing: `creator/reference-rules.md` (the
+  single canonical home for these rules; every rule dated and
+  statused), `creator/references/superseded.md`.
+- **Review/QC** — proving it: `review-qc/review-checklist.md`
+  (gate G-REFERENCE), `review-qc/references/recurring-defects.md`,
+  and `review-qc/scripts/reference_check.py` with
+  `tests/run_fixtures.py`.
+
+Status words: findings are `[TEST pending Skipper]` trial
+proposals until Skipper's eye/ear verdict; a verdict is recorded
+on the entry and the adopted rule is written in the target
+skill's home, never here. No score without a rubric locked by
+Skipper.
+
+## Procedure
+
+1. Name the episode and target skill(s) before opening the source;
+   one entry, one home (`reference/episode/<episode>/raw/<target-skill>/`
+   card, findings in `.../result/<target-skill>/`),
+   cross-pointers in `reference/CATALOG.md` only.
+2. Record source and licence first; unknown licence = study only.
+3. Deconstruct into findings per target skill: technique,
+   structure, numbers with their origin. No verbatim copying.
+4. Mark every finding `[TEST pending Skipper]`; list conflicts
+   with locked rules instead of resolving them silently.
+5. Gate G-REFERENCE: entry complete, licence recorded, status
+   honest, catalog updated, machine check passes.
+6. On Skipper's verdict: record it on the entry; adopted findings
+   move as rules into the target skill (its changelog), rejected
+   ones stay marked rejected here.
+
+## Commands
+
+```text
+python3 review-qc/scripts/reference_check.py ../../episode
+python3 tests/run_fixtures.py
+```

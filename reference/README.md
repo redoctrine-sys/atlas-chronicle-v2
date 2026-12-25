@@ -1,21 +1,23 @@
 # reference — reference library
 
-One door for everything reference: the skill that breaks a
-reference down (`reference-deconstructor/`, its rules are the
-canonical home) and the shelves it fills, grouped first by
-episode, then by the skill they feed. This folder sits before
-the `skill/` stages in the workflow (see root `README.md`);
-this README only explains the shelves.
+One door for everything reference, before the `skill/` production
+stages (see root `README.md`): the skill that breaks a reference
+down, and the episode shelves it fills. This README only explains
+the shelves; rules live in the skill.
 
 ```text
 reference/
-  reference-deconstructor/  the deconstructor skill (rules home)
-  CATALOG.md            index of every entry (one entry, one home)
-  episode-01-1204/      references gathered for episode 01
-  episode-02-baghdad/   references gathered for episode 02
-  umum/                 cross-episode references
-    script/ voice-over/ raw-asset/ shot-plan/
-    video-creator/ audio/ assembly/ qc/
+  skill/
+    reference-deconstructor/  the deconstructor skill (rules home)
+  episode/
+    episode-01-1204/      references gathered for episode 01
+    episode-02-baghdad/   references gathered for episode 02
+    umum/                 cross-episode references
+      raw/                source reference cards, by target skill
+        script/ voice-over/ raw-asset/ shot-plan/
+        video-creator/ audio/ assembly/ qc/
+      result/             deconstruction findings, same grouping
+  CATALOG.md              index of every entry (one entry, one home)
 ```
 
 ## Workflow position
@@ -27,12 +29,15 @@ it, and no finding enters a skill as a rule before Skipper's
 verdict (findings are `[TEST pending Skipper]` trial proposals).
 Full order: root `README.md`.
 
-## Naming
+## Naming: raw vs result
 
 ```text
-YYYYMMDD-<episode>-<target-skill>-<source-slug>-reference.md
-YYYYMMDD-<episode>-<target-skill>-<source-slug>-findings.md
+raw/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<source-slug>-reference.md
+result/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<source-slug>-findings.md
 ```
 
-Catalogue entries only — no large files, no copied source material.
-Licence is recorded on every entry; see the deconstructor rules.
+Raw holds the source card (source, licence, status); result holds
+the deconstruction findings for that card, same date/episode/skill/
+slug, suffix `-findings`. Catalogue cards and findings only — no
+large files, no copied source material. Licence is recorded on
+every raw card; see the deconstructor rules.

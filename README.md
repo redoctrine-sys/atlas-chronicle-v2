@@ -26,8 +26,9 @@ reference/             BEFORE the skill stages
   episode/             shelves: <episode>/raw + <episode>/result,
                       each grouped by target skill
 skill/
-  00-tools/           TOOLS.md install list per stage/skill
-                      (setup, before the production stages)
+  00-tools/           README + TOOLS.md only: which tools are used
+                      at which stage/skill (setup, before the
+                      production stages; not a skill, no result/)
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,

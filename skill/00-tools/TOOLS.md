@@ -5,7 +5,7 @@ from each skill's open-source synthesis file and the scripts that
 actually ship in this repository. One rule, one home: skill files
 keep the *why* (synthesis, rules); this file is the only *what to
 install* list. If a skill adopts or drops a tool, update this file
-and this folder's `CHANGELOG.md` in the same commit.
+and log it in the repository root `CHANGELOG.md` in the same commit.
 
 How to read the tables:
 

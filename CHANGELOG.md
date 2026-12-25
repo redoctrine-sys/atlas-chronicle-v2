@@ -4,6 +4,18 @@ Root-level changes only (README, structure). Skill changes
 live in each skill's own `CHANGELOG.md`. Every entry records the
 date, who changed it, what changed, and why.
 
+## 2026-12-25 — skill/00-tools/ simplified to a list
+
+- Who: Kowalski, on Skipper's order (2026-12-25 17:59 WIB).
+- What: Removed `result/`, `VERSION`, and `CHANGELOG.md` from
+  `skill/00-tools/`; the folder now holds only a short `README.md`
+  and `TOOLS.md`, the list of tools used and the stage/skill each
+  is used at. Root README pointer updated. List content unchanged.
+- Why: Skipper: the tools folder needs no result/version/changelog
+  machinery — it is only a list of which tools are used where.
+  Tool-list changes are logged here in the root changelog again,
+  superseding the note in the entry below.
+
 ## 2026-12-25 — TOOLS.md moved to skill/00-tools/
 
 - Who: Kowalski, on Skipper's order (2026-12-25 17:38 WIB).

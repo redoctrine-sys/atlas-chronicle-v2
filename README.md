@@ -18,10 +18,6 @@ Foldering meniru v1. Folder kosong diberi `.gitkeep` dan menunggu
 giliran migrasi bertahap; baru `skill/script-forge/` yang terisi.
 
 ```text
-arsip/          arsip riwayat
-docs/           dokumen dan keputusan
-engines/        engine produksi
-peta/           data dan aset peta
 skill/          skill produksi, satu folder per skill
   assembly-and-delivery/
   atlas-chronicle-engine/
@@ -39,5 +35,4 @@ skill/          skill produksi, satu folder per skill
   script-forge/   <- sudah terisi dan divonis oke
   story-and-shots/
   video-qa/
-tools/          alat bantu dan gate
 ```

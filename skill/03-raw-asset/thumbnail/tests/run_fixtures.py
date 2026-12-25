@@ -7,13 +7,40 @@ GOOD={'id': 'TH-001', 'layer': 'border-top', 'status': 'LOCKED', 'licence_status
 SECOND={"id":"TH-002","layer":"map-bottom","status":"LOCKED","licence_status":"own-generated","width":1280,"height":720,"path":"thumb/map.jpg","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
 ITEMS=[GOOD]+([SECOND] if SECOND else [])
 fails=[]
-def run(obj,extra_args=()):
+import hashlib
+def _exec(obj,args):
     with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
         if isinstance(obj,str): f.write(obj)
         else: json.dump(obj,f)
         path=f.name
-    r=subprocess.run([sys.executable,"-I",CHECK,path,*extra_args],capture_output=True,text=True)
+    r=subprocess.run([sys.executable,"-I",CHECK,path,*args],capture_output=True,text=True)
     os.unlink(path); return r.returncode, r.stdout+r.stderr
+def run(obj,extra_args=()):
+    # Both measurement inputs are required (03-A): materialise real asset
+    # files (placeholder sha "a"*64 becomes the real hash) and a slots file
+    # covering the items, unless the caller supplies that input itself.
+    extra=list(extra_args); obj=copy.deepcopy(obj)
+    items=obj.get("items") if isinstance(obj,dict) else None
+    items=items if isinstance(items,list) else []
+    td=None
+    if "--assets-dir" not in extra:
+        td=tempfile.mkdtemp()
+        for it in items:
+            if isinstance(it,dict) and isinstance(it.get("path"),str) and it["path"]:
+                data=b"fixture-asset:"+it["path"].encode()
+                fp=os.path.join(td,it["path"]); os.makedirs(os.path.dirname(fp),exist_ok=True)
+                open(fp,"wb").write(data)
+                if it.get("sha256")=="a"*64: it["sha256"]=hashlib.sha256(data).hexdigest()
+        extra+=["--assets-dir",td]
+    if not any(a.endswith(".json") for a in extra):
+        slot_ids=[]
+        for it in items:
+            if isinstance(it,dict):
+                sid=it.get("slot_id") or it.get("id")
+                if sid and sid not in slot_ids: slot_ids.append(sid)
+        with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
+            json.dump({"slot_ids":slot_ids or ["NOPE-404"]},f); extra=[f.name]+extra
+    return _exec(obj,extra)
 def cek(name,cond,detail=""):
     print(f"[{'PASS' if cond else 'FAIL'}] {name}"+(f" -- {detail}" if detail and not cond else ""))
     if not cond: fails.append(name)
@@ -33,7 +60,8 @@ badcase("empty manifest fails, never skips",{"items":[]},"no items")
 badcase("unrecognised shape fails",{},"no items")
 badcase("broken JSON fails", "{not json","unreadable")
 badcase("empty file fails","","unreadable")
-r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json"],capture_output=True,text=True)
+_mf_slots=tempfile.NamedTemporaryFile("w",suffix=".json",delete=False); json.dump({"slot_ids":["X"]},_mf_slots); _mf_slots.close()
+r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True)
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
 bad=copy.deepcopy(GOOD); bad["width"]=1024
 rc,out=run({"items":[bad,SECOND]}); cek("wrong size fails",rc==1 and "1280x720" in out,out)
@@ -56,4 +84,19 @@ with tempfile.TemporaryDirectory() as td:
     item["sha256"]="b"*64
     rc,out=run({"items":[item]+ITEMS[1:]},("--assets-dir",td))
     cek("assets-dir hash mismatch fails",rc==1 and "mismatch" in out,out)
+
+# 03-A probes: one measurement input removed -> NOT MEASURED exit 2, never PASS;
+# a fictional asset file with both inputs supplied -> FAIL.
+with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
+    json.dump({"slot_ids":[GOOD.get("slot_id") or GOOD["id"]]},f); _slots=f.name
+with tempfile.TemporaryDirectory() as _td:
+    rc,out=_exec({"items":ITEMS},(_slots,))
+    cek("no --assets-dir is NOT MEASURED exit 2",rc==2 and "NOT MEASURED" in out,out)
+    rc,out=_exec({"items":ITEMS},("--assets-dir",_td))
+    cek("no slots is NOT MEASURED exit 2",rc==2 and "NOT MEASURED" in out,out)
+    rc,out=_exec({"items":ITEMS},())
+    cek("neither input is NOT MEASURED exit 2",rc==2 and "NOT MEASURED" in out,out)
+    rc,out=_exec({"items":ITEMS},(_slots,"--assets-dir",_td))
+    cek("fictional asset file fails with both inputs",rc==1 and "missing under --assets-dir" in out,out)
+os.unlink(_slots)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

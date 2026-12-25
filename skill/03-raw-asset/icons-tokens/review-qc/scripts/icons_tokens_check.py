@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Gate check for icons-tokens: manifest completeness, no taste verdicts.
-Usage: icons_tokens_check.py manifest.json [slots.json]
+Usage: icons_tokens_check.py manifest.json slots.json --assets-dir DIR
+Both slots.json and --assets-dir are required measurement inputs:
+without either, the asset files / slot coverage are NOT MEASURED
+(exit 2), never PASS. Unmeasured is not PASS.
 slots.json: {"slot_ids":[...]} every slot must be covered.
 Exit 1 on any FAIL; missing/empty/unrecognised input FAILs, never skips.
 Licence is an allowlist: anything unlisted (BELUM, unclear, NC-SA...)
@@ -20,8 +23,13 @@ def main(argv):
         if i+1>=len(args): print("FAIL --assets-dir needs a directory"); return 1
         ASSETS_DIR=args[i+1]; args=args[:i]+args[i+2:]
     argv=[argv[0]]+args
-    if len(argv) not in (2,3):
-        print("FAIL usage: manifest.json [slots.json] [--assets-dir DIR] required"); return 1
+    if len(argv)>3:
+        print("FAIL usage: manifest.json slots.json --assets-dir DIR"); return 1
+    if len(argv)!=3 or not ASSETS_DIR:
+        missing=[]
+        if len(argv)!=3: missing.append("slots.json (slot coverage)")
+        if not ASSETS_DIR: missing.append("--assets-dir (asset files + sha256)")
+        print("NOT MEASURED: required input missing: "+", ".join(missing)); return 2
     try:
         data=load(argv[1])
     except Exception as e:
@@ -49,12 +57,11 @@ def main(argv):
             fails.append(f"{ident} path not a non-empty string")
         if str(it.get("licence_status","")).lower() in ("cc-by-4.0","eu-dem-copernicus") and not it.get("attribution"):
             fails.append(f"{ident} attribution required for licence")
-        if ASSETS_DIR:
-            fp=os.path.join(ASSETS_DIR,str(it.get("path","")))
-            if not os.path.isfile(fp):
-                fails.append(f"{ident} asset file missing under --assets-dir")
-            elif hashlib.sha256(open(fp,"rb").read()).hexdigest()!=it.get("sha256"):
-                fails.append(f"{ident} sha256 mismatch with file")
+        fp=os.path.join(ASSETS_DIR,str(it.get("path","")))
+        if not os.path.isfile(fp):
+            fails.append(f"{ident} asset file missing under --assets-dir")
+        elif hashlib.sha256(open(fp,"rb").read()).hexdigest()!=it.get("sha256"):
+            fails.append(f"{ident} sha256 mismatch with file")
         if any(k in str(it.get("token","")).lower() for k in ("pine","castle-3d","venice","saladin","crescent-generic")):
             fails.append(f"{ident} token superseded/retired")
         if it.get("token")=="banner" and it.get("status")=="LOCKED":
@@ -62,17 +69,16 @@ def main(argv):
         if it.get("charge") and it.get("charge_verified") is not True:
             fails.append(f"{ident} unverified charge drawn")
 
-    if len(argv)==3:
-        try:
-            slots=load(argv[2]).get("slot_ids")
-        except Exception as e:
-            print(f"FAIL unreadable slots: {e}"); return 1
-        if not isinstance(slots,list) or not slots:
-            fails.append("slots file has no slot_ids")
-        else:
-            covered={it.get("slot_id") or it.get("id") for it in items if isinstance(it,dict)}
-            for s in slots:
-                if s not in covered: fails.append(f"slot {s} not covered")
+    try:
+        slots=load(argv[2]).get("slot_ids")
+    except Exception as e:
+        print(f"FAIL unreadable slots: {e}"); return 1
+    if not isinstance(slots,list) or not slots:
+        fails.append("slots file has no slot_ids")
+    else:
+        covered={it.get("slot_id") or it.get("id") for it in items if isinstance(it,dict)}
+        for s in slots:
+            if s not in covered: fails.append(f"slot {s} not covered")
     for f in fails: print("FAIL",f)
     print(f"{'FAIL' if fails else 'PASS'} {len(items)} items, {len(fails)} failures")
     return 1 if fails else 0

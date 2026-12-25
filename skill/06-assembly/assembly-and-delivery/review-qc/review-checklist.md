@@ -104,7 +104,9 @@ never hold this technical gate.
       and locked thumbnail present and verified from the image.
 - [ ] Description: hook, world-state summary, chapters, full
       attribution, schematic-map note, AI disclosure, CK3/EU4
-      inspiration note.
+      inspiration note; channel About carries the same CK3/EU4
+      note; violence trigger words absent from the description's
+      first 500 characters (list owned by 01-script script-rules).
 
 ## HUMAN (before any upload)
 

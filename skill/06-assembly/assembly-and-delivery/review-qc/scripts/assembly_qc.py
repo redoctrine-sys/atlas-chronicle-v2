@@ -16,17 +16,21 @@ manifest-vs-locked-script NOT MEASURED. Burn-in presence is NOT
 measured by this script; the checklist owns frame evidence.
 
 Anything unmeasurable or not requested (--detect/--srt/--segments
-omitted) is NOT MEASURED, never PASS.
+omitted, or --srt without --file = SRT ONLY) is NOT MEASURED,
+never PASS. Script text is parsed by the one official parser
+(02-voice-over parse_naskah, via manifest_check).
 Exit 0 all items measured and passing, 1 a measured item fails,
 2 cannot run (missing file/tool/bad arguments),
 3 nothing failed but items NOT MEASURED — gate not passed.
 External ffmpeg/ffprobe only.
 """
-import argparse, hashlib, json, pathlib, re, subprocess, sys
+import argparse, hashlib, importlib.util, json, pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]
                        / "creator" / "scripts"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from cue_rules import (MAX_CHARS, MAX_LINES, MAX_CPS, MIN_DUR, MAX_DUR,
                        GAP_FRAMES, MIN_WORDS_LINE, norm_text)
+from manifest_check import parse_locked_script
 
 TARGET_I, TOL_I, MAX_TP = -16.0, 0.5, -1.0
 
@@ -64,9 +68,9 @@ def detect_ranges(path, filt, label, audio=False):
     if code != 0:
         return None
     starts = [float(x) for x in
-              re.findall(rf"{label}_start:\s*([\d.]+)", err)]
+              re.findall(rf"{label}_start:\s*(-?[\d.]+)", err)]
     ends = [float(x) for x in
-            re.findall(rf"{label}_end:\s*([\d.]+)", err)]
+            re.findall(rf"{label}_end:\s*(-?[\d.]+)", err)]
     return [(s, ends[i] if i < len(ends) else None)
             for i, s in enumerate(starts)]
 
@@ -165,6 +169,11 @@ def check_srt(srt_path, man, fps):
             problems.append(
                 f"{line.get('id','?')}: last cue end {last:.3f}s past "
                 f"onset+duration {end_want:.3f}s (+1 frame)")
+        if last < end_want - frame - 0.001:
+            problems.append(
+                f"{line.get('id','?')}: last cue end {last:.3f}s "
+                f"truncated before onset+duration {end_want:.3f}s "
+                "(-1 frame); subtitle must cover the whole line")
     if idx < len(cues):
         problems.append(f"{len(cues)-idx} SRT cue(s) beyond manifest lines")
     return problems
@@ -181,15 +190,13 @@ def check_script(script_path, man):
     elif want_sha != sha:
         problems.append(f"script_sha256 mismatch: manifest {want_sha[:12]}… "
                         f"!= locked script {sha[:12]}…")
-    script_lines = {}
-    pat = re.compile(r"^\s*-\s+\*\*([A-Za-z0-9][A-Za-z0-9-]*)\*\*"
-                     r"(?:\s*\[[^\]]*\])?\s*[—-]\s*(.+?)\s*$")
-    for raw in data.decode("utf-8", "replace").splitlines():
-        m = pat.match(raw)
-        if m:
-            script_lines[m.group(1)] = m.group(2)
+    try:
+        script_lines = parse_locked_script(script_path)
+    except SystemExit as e:
+        problems.append(f"locked script unparseable by 02 parse_naskah: {e}")
+        return problems
     if not script_lines:
-        problems.append("no '- **ID** — text' lines parsed from locked script")
+        problems.append("no VO lines parsed from locked script")
         return problems
     man_ids = set()
     for line in manifest_lines(man):
@@ -219,6 +226,10 @@ def main():
     ap.add_argument("--aac-priming-s", type=float, default=0.0,
                     help="recorded AAC priming allowance for A/V diff")
     a = ap.parse_args()
+    if not 0.0 <= a.aac_priming_s <= 0.1:
+        print("cannot run: --aac-priming-s must be within 0..0.1 s "
+              "(recorded AAC priming, never a blanket tolerance)")
+        return 2
     if not a.file and not a.srt:
         print("nothing to check: pass --file and/or --srt")
         return 2
@@ -293,7 +304,17 @@ def main():
                     print(f"cannot run: segments unreadable: {e}")
                     return 2
                 bad = []
-                for seg in segs:
+                if not isinstance(segs, list) or not segs:
+                    bad.append("segments list empty (no segment measured)")
+                elif man:
+                    want_ids = [b.get("id") for act in man.get("acts", [])
+                                for b in act.get("blocks", [])]
+                    got_ids = [seg.get("id") for seg in segs
+                               if isinstance(seg, dict)]
+                    if got_ids != want_ids:
+                        bad.append(f"segment ids {got_ids} != manifest "
+                                   f"block ids {want_ids}")
+                for seg in segs if isinstance(segs, list) else []:
                     si = probe(seg["path"])
                     if si is None:
                         bad.append(f"{seg.get('id','?')}: unprobeable")
@@ -323,9 +344,12 @@ def main():
                 quote = fase_ranges(man, {"quote"}) if man else []
                 designed = fase_ranges(man, {"silence", "quote"}) if man else []
 
+                file_dur = float(info.get("format", {}).get(
+                    "duration", 0) or 0)
+
                 def exempt(rng, ranges):
                     s, e = rng
-                    e = e if e is not None else s
+                    e = e if e is not None else file_dur
                     return any(s >= lo - 0.5 and e <= hi + 0.5
                                for lo, hi in ranges)
 
@@ -364,6 +388,9 @@ def main():
                 nm("black/freeze/silence-detect", "--detect not given")
             if not a.srt:
                 nm("subtitles", "--srt not given")
+        if not a.file:
+            nm("media-file", "no --file: SRT ONLY check, loudness/"
+               "streams/detection NOT MEASURED, gate not passed")
         if a.srt:
             if not pathlib.Path(a.srt).exists():
                 print(f"cannot run: {a.srt} missing")

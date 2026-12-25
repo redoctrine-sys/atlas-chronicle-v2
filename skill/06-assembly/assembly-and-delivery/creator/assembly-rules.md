@@ -102,8 +102,11 @@ clip); it never makes the check optional.
   for that transition, and the 20-unit spread pace check runs before
   assembly. Pace/speed choices themselves belong to 02-voice-over.
 - [LOCKED, date unknown] `kata_ts` word timestamps from a real
-  source (`asr` or `dengar`) are required for tagged words before a
-  final; `perkiraan` (estimated) is WARN, animatic only.
+  source are required for tagged words before a final. The
+  `ts_sumber` vocabulary is owned by 02-voice-over
+  (`asr` / `listened` / `estimated`, vo-rules); assembly points
+  there, never restates its own tokens, and `estimated` is WARN,
+  animatic only — `manifest_check.py --final` rejects it.
 
 ## Rel Fullscreen transitions, JN, quote, silence
 
@@ -265,10 +268,14 @@ clip); it never makes the check optional.
   a labelling choice. Exit-code convention for mix tooling: 0 FINAL,
   3 ANIMATIC with meters passing, 1 FAIL, 2 cannot run;
   `--wajib-final` turns 3 into 1; missing VO refuses (exit 2).
-  Not shipped in v2 yet: the mix tool carrying this convention and
-  the credits gate (`--final`); until they ship, FINAL evidence is
-  `manifest_check.py --final` plus the checklist ledger items, and
-  without that evidence the output cannot be called FINAL.
+
+  Status note (not part of the lock above, 2026-12-25): the mix
+  tool carrying this convention and a standalone credits gate
+  (`--final` binary) are not shipped in v2 yet; until they ship,
+  FINAL evidence is `manifest_check.py --final` — which judges the
+  real 05 ledger (`aset[]`) through 05's `ledger_check.py`, or the
+  05 asset catalog fail-closed — plus the checklist ledger items,
+  and without that evidence the output cannot be called FINAL.
 - [LOCKED, date unknown] One credits manifest (`credits-manifest/1`)
   covers all assets and is required before a final render; an asset
   without a source or marked unclear holds the final render and
@@ -296,9 +303,12 @@ clip); it never makes the check optional.
 - [LOCKED, date unknown] AI disclosure: small, subtle AI badge on
   generative stills (size by Skipper's eye), "AI generated" label on
   generative panels, Altered/synthetic label ticked at upload, and
-  written AI disclosure in the description. Description also notes
-  the schematic-map caveat and the CK3/EU4 (Paradox Interactive)
-  inspiration.
+  written AI disclosure in the description. Description **and
+  channel About** also note the schematic-map caveat and the
+  CK3/EU4 (Paradox Interactive) inspiration. Violence trigger
+  words in the description's first 500 characters are governed by
+  01-script script-rules (pointer only; the word list lives
+  there, never restated here).
 
 ## Chapters
 

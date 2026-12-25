@@ -44,16 +44,18 @@ copied here — they live in `creator/assembly-rules.md`.
 0. Check the render hold first (see rules): without a new Skipper
    order, stop at manifest/contact-sheet/fixture work — no
    full-episode render, however green the other approvals are.
-1. Pre-assembly gate: `review-qc/scripts/manifest_check.py
-   --manifest assembly-manifest.json --script <locked script>`
-   (manifest completeness, fallback 0, text == locked script,
-   Rel five inputs, credits for FINAL). Exit 1 = refuse to start,
-   return to the owning stage; exit 3 = incomplete, gate not
-   passed.
-2. Build the declarative assembly manifest
+1. Build the declarative assembly manifest
    (`creator/references/manifest-and-ffmpeg.md`) from the combined
    per-unit manifest + VO manifest; it is the single render input.
    Log every external command verbatim.
+2. Pre-assembly gate on the manifest just built:
+   `review-qc/scripts/manifest_check.py
+   --manifest assembly-manifest.json --script <locked script>`
+   (manifest completeness, fallback 0, text == locked script via
+   the official 02 parser, Rel five inputs, credits ledger for
+   FINAL judged by 05's ledger_check.py). Exit 1 = refuse to
+   start, return to the owning stage; exit 3 = incomplete, gate
+   not passed.
 3. Assemble per block: VO lines placed from the manifest (JN lines
    are ordinary lines, spoken over rail movement), Rel Fullscreen
    at every block transition with its timed `fase`, stills/panels/
@@ -77,10 +79,11 @@ copied here — they live in `creator/assembly-rules.md`.
    release is a separate Skipper order.
 
 Not shipped in v2 yet: the mix tool (FINAL/ANIMATIC exit-code
-convention in the rules) and the credits gate (`--final`). Until
-they ship, FINAL rests on `manifest_check.py --final` plus the
-checklist ledger items; without that evidence the output cannot be
-called FINAL.
+convention in the rules) and a standalone credits gate (`--final`
+binary). Until they ship, FINAL rests on `manifest_check.py
+--final` (which runs 05's ledger_check.py on the real ledger)
+plus the checklist ledger items; without that evidence the output
+cannot be called FINAL. [Status note, not a Skipper lock.]
 
 ## Commands
 

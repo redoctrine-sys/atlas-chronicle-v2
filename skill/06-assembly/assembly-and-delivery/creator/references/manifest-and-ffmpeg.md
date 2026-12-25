@@ -88,6 +88,7 @@ onsets (assembly-rules, VO placement).
   ],
   "audio": {"vo_ref_lufs": -23.0, "bed": "audio/bed-act1.wav",
             "sfx_cues": "sfx_cues.json", "room_tone": "audio/room.wav",
+            "assets_dir": "audio",
             "credits_manifest": "credits-manifest.json"},
   "subtitles": {"ass": "subs.ass", "srt": "subs.srt", "burn_in": true}
 }
@@ -103,6 +104,13 @@ onsets (assembly-rules, VO placement).
   fields and never recomputed.
 - `"burn_in": false` on a line (quote card) hides only the burned
   subtitle; the SRT stays complete.
+
+Credits: `credits_manifest` is the real 05 ledger
+(`credits-manifest/1`, `aset[]` with `file=`/`sha256=` in
+`catatan`, resolved under `audio.assets_dir`) judged by 05's
+`ledger_check.py`, or the 05 asset catalog (`assets[]`, kind
+BGM/SFX) judged fail-closed; every used bed/room-tone file needs
+an entry. Invented credit shapes never pass FINAL.
 
 Validation before any render (refuse, do not patch) is
 `review-qc/scripts/manifest_check.py --manifest

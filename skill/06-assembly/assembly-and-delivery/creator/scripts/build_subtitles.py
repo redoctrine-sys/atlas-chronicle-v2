@@ -209,7 +209,15 @@ def main():
     prev_end = None
     for act in man.get("acts", []):
         for block in act.get("blocks", []):
+            quote_block = any(
+                isinstance(f, dict) and f.get("jenis") == "quote"
+                for f in (block.get("rel_in") or {}).get("fase", []))
             for line in block.get("lines", []):
+                if line.get("burn_in") is False and not quote_block:
+                    problems.append(
+                        f"{line.get('id','?')}: burn_in:false outside a "
+                        "quote fase block (burned-in subtitles "
+                        "mandatory; only the quote card hides)")
                 lid = line.get("id", "?")
                 start, dur = float(line["onset_s"]), float(line["duration_s"])
                 if dur <= 0:
@@ -297,6 +305,9 @@ def main():
     ass += [f"Dialogue: 0,{ts_ass(s)},{ts_ass(e)},Plaque,,0,0,0,,"
             + "\\N".join(ls) for s, e, ls, burn, _id in cues if burn]
     pathlib.Path(a.ass).write_text("\n".join(ass) + "\n")
+    if not any(c[3] for c in cues):
+        problems.append("ASS has no Dialogue cues (every line "
+                        "burn_in:false); burn-in cannot be empty")
     hidden = sum(1 for c in cues if not c[3])
     print(f"{len(cues)} cues -> {a.ass} ({len(cues)-hidden} burned, "
           f"{hidden} SRT-only), {a.srt}; style from {fmt_path}")

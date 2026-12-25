@@ -38,7 +38,9 @@ assembly manifest and writes ASS + SRT from the same cue list so
 the two can never drift; cue constants are shared with review-qc
 via `creator/scripts/cue_rules.py`. Implemented in the builder
 (not just claimed): clause-boundary splitting, punctuation
-preference, no verb–object / preposition–object break, no line
+preference, no preposition/article-ending cue (verb–object
+breaks are a manual check — the builder only knows its
+preposition/article/conjunction list), no line
 under 2 words, em dash kept or replaced by a comma, multi-word
 names never split, minimum/maximum cue duration, characters/second
 (including zero-duration lines), 2-frame gap inside and between

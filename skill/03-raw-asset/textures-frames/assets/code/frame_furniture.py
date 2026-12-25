@@ -76,7 +76,7 @@ WORLD_LEGEND = None  # world tanpa legend; level lain legend B tetap
 # sizenya sesuaikan"): keluarga Alegreya (subtitle Regular 24px),
 # ukuran/weight disesuaikan konteks furniture, bukan 24 semua.
 FURNITURE_FONT_FAMILY = "Alegreya"
-FURNITURE_FONT_FILE = "20261225-umum-typography-fonts-alegreya-vf.ttf"
+FURNITURE_FONT_FILE = "Alegreya-VF.ttf"
 LEGEND_TITLE_FONT_PX = 19   # Alegreya Bold
 LEGEND_LABEL_FONT_PX = 18   # Alegreya Medium
 INSET_TAB_FONT_PX = 15      # Alegreya Bold
@@ -443,7 +443,7 @@ def draw_judul_atas_teks(img, teks, skala=1.0):
     import os
     from PIL import ImageDraw, ImageFont
     font_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                             "fonts", "20261225-umum-typography-fonts-alegreyasc-bold.ttf")
+                             "fonts", "AlegreyaSC-Bold.ttf")
     d = ImageDraw.Draw(img)
     pusat_x = img.size[0] / 2
     maks_lebar = 2 * (JUDUL_ATAS_REGION_KANAN_MAKS * skala - pusat_x) \

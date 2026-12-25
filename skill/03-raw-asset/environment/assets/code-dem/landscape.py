@@ -50,7 +50,7 @@ def _rivers(data_dir):
     global _RIV
     if _RIV is None:
         from shapely.geometry import shape
-        p = os.path.join(data_dir, '20261225-umum-environment-data-ne-10m-rivers-lake-centerlines.geojson')
+        p = os.path.join(data_dir, 'ne_10m_rivers_lake_centerlines.geojson')
         d = json.load(open(p, encoding='utf8'))
         _RIV = [shape(f['geometry']) for f in d['features']]
     return _RIV

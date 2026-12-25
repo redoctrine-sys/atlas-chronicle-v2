@@ -26,7 +26,7 @@ INSET_XY = (614, 152)       # antara judul dan vignette, setinggi vignette
 
 def font(ukuran, sc=False):
     f = ImageFont.truetype(os.path.join(
-        FONTS, '20261225-umum-typography-fonts-alegreyasc-bold.ttf' if sc else '20261225-umum-typography-fonts-alegreya-vf.ttf'), ukuran)
+        FONTS, 'AlegreyaSC-Bold.ttf' if sc else 'Alegreya-VF.ttf'), ukuran)
     if not sc:
         f.set_variation_by_axes([470])
     return f

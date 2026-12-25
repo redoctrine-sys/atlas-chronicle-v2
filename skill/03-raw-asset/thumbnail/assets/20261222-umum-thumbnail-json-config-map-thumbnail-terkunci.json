@@ -48,7 +48,7 @@
     "shield_di_map": "TIDAK ADA — shield negara dihilangkan dari map (shield power hanya di border bawah)",
     "seeds": "views.SEEDS_REG + titik kota peristiwa (contoh (28.0,40.75))",
     "sungai": {
-      "sumber": "Natural Earth 20261225-umum-environment-data-ne-10m-rivers-lake-centerlines.geojson",
+      "sumber": "Natural Earth ne_10m_rivers_lake_centerlines.geojson",
       "warna_rgba": [
         105,
         120,

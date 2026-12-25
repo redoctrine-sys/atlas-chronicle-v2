@@ -100,7 +100,7 @@ def _font(size, weight="Regular", sc=False):
     from PIL import ImageFont
     if sc:
         path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
-                             "fonts", "20261225-umum-typography-fonts-alegreyasc-bold.ttf")
+                             "fonts", "AlegreyaSC-Bold.ttf")
         return ImageFont.truetype(path, size)
     try:
         from mapstyle.frame_furniture import furniture_font

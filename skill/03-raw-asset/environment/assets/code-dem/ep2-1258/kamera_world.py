@@ -93,7 +93,7 @@ def titik(frame, xy, keadaan, r):
 
 
 def plakat(frame, xy, nama, r, bawah=False, ukuran=56, tepi=40):
-    f = ImageFont.truetype(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreyasc-bold.ttf"), ukuran)
+    f = ImageFont.truetype(os.path.join(FONTS, "AlegreyaSC-Bold.ttf"), ukuran)
     d = ImageDraw.Draw(frame)
     bb = d.textbbox((0, 0), nama, font=f)
     w, h = bb[2] - bb[0], bb[3] - bb[1]
@@ -107,7 +107,7 @@ def plakat(frame, xy, nama, r, bawah=False, ukuran=56, tepi=40):
 
 def keterangan(frame, xy, label):
     """Keterangan wash: bukan api, bukan panah. Alegreya miring."""
-    f = ImageFont.truetype(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreya-italic-vf.ttf"), 58)
+    f = ImageFont.truetype(os.path.join(FONTS, "Alegreya-Italic-VF.ttf"), 58)
     f.set_variation_by_axes([600])
     ImageDraw.Draw(frame).text(xy, label, font=f, fill=INK, anchor="mm",
                                stroke_width=5, stroke_fill=KREM)

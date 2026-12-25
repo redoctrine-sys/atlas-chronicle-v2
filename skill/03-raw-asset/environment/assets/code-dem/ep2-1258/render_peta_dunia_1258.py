@@ -282,7 +282,7 @@ def patch_renderer(src):
 def main(polos=False):
     for name, src_path in [
             ("cliopatria.geojson", f"{PETA_PROD}/cliopatria.geojson"),
-            ("20261225-umum-environment-data-ne-110m-land.geojson", f"{PETA_REPO}/ne_110m_land.geojson"),
+            ("ne_110m_land.geojson", f"{PETA_REPO}/ne_110m_land.geojson"),
             ("SR_50M", f"{PETA_PROD}/SR_50M"),
             ("fonts", f"{PETA_REPO}/fonts")]:
         dst = os.path.join(TMP, name)

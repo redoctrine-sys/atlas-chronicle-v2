@@ -23,7 +23,7 @@ DATA_BAWAAN = os.path.normpath(os.path.join(
 
 def _f(ukuran):
     return ImageFont.truetype(os.path.join(_DI_SINI, "fonts",
-                                           "20261225-umum-typography-fonts-alegreya-vf.ttf"), ukuran)
+                                           "Alegreya-VF.ttf"), ukuran)
 
 
 def muat(berkas=None):

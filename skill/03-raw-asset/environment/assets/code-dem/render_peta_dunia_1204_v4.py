@@ -104,15 +104,15 @@ def _load(path, px, wght=None):
 def font(px, kind="serif-bold"):
     px = int(round(px))
     if kind == "serif-bold":
-        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreya.ttf"), px, 700) or _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreya.ttf"), px)
+        f = _load(os.path.join(FONTS, "Alegreya.ttf"), px, 700) or _load(os.path.join(FONTS, "Alegreya.ttf"), px)
     elif kind in ("serif-italic", "serif"):
-        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreya.ttf"), px)
+        f = _load(os.path.join(FONTS, "Alegreya.ttf"), px)
     elif kind == "sans-bold":
-        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreyasans-bold.ttf"), px)
+        f = _load(os.path.join(FONTS, "AlegreyaSans-Bold.ttf"), px)
     elif kind == "sans-medium":
-        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreyasans-medium.ttf"), px)
+        f = _load(os.path.join(FONTS, "AlegreyaSans-Medium.ttf"), px)
     else:
-        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreyasans-regular.ttf"), px)
+        f = _load(os.path.join(FONTS, "AlegreyaSans-Regular.ttf"), px)
     if f is not None:
         return f
     files = {"serif-bold": "DejaVuSerif-Bold.ttf", "serif": "DejaVuSerif.ttf",
@@ -359,7 +359,7 @@ log(f"polity bersih {YEAR}: {len(polities)} (target 134)")
 if len(polities) != 134:
     log("PERINGATAN: jumlah polity != 134 — cek filter/snapshot")
 
-with open(os.path.join(BASE, "20261225-umum-environment-data-ne-110m-land.geojson")) as f:
+with open(os.path.join(BASE, "ne_110m_land.geojson")) as f:
     land_ll = []
     for ft in json.load(f)["features"]:
         land_ll.extend(ll_parts(ft["geometry"]))

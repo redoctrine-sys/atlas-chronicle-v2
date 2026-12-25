@@ -113,40 +113,40 @@
     "old_name": "data/README-cliopatria.md"
   },
   {
-    "name": "data/20261225-umum-environment-data-cliopatria-geojson.zip",
+    "name": "data/cliopatria.geojson.zip",
     "size": 47151553,
     "sha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E4 locked main border source; snapshot filtered per episode, rebuilt per year range",
     "source": "~/workspace/engine-lanjut-20261218/peta/cliopatria.geojson.zip",
-    "old_name": "data/cliopatria.geojson.zip"
+    "external-name": true
   },
   {
-    "name": "data/20261225-umum-environment-data-ne-10m-land.zip",
+    "name": "data/ne_10m_land.zip",
     "size": 3269070,
     "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
     "licence": "Natural Earth public domain",
     "status": "E5 coastline 10m in production use v1",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/regional/ne_10m_land.zip",
-    "old_name": "data/ne_10m_land.zip"
+    "external-name": true
   },
   {
-    "name": "data/20261225-umum-environment-data-ne-10m-rivers-lake-centerlines.geojson",
+    "name": "data/ne_10m_rivers_lake_centerlines.geojson",
     "size": 816964,
     "sha256": "e64ebb197b4d69c1afe8e8dad40c522a7c457dae97a99d962b6c98701a98704b",
     "licence": "Natural Earth public domain",
     "status": "E5 rivers/lake centerlines; Chaikin-smoothed at render",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/ne_10m_rivers_lake_centerlines.geojson",
-    "old_name": "data/ne_10m_rivers_lake_centerlines.geojson"
+    "external-name": true
   },
   {
-    "name": "data/20261225-umum-environment-data-ne-110m-land.geojson",
+    "name": "data/ne_110m_land.geojson",
     "size": 138160,
     "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
     "licence": "Natural Earth public domain",
     "status": "E5 coastline in production use v1",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/ne_110m_land.geojson",
-    "old_name": "data/ne_110m_land.geojson"
+    "external-name": true
   },
   {
     "name": "masks/20261225-umum-environment-masks-garis-v4-indeks.json",

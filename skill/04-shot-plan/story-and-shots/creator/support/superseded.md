@@ -37,7 +37,9 @@ without a new Skipper verdict.
 - 12 fps Vox stutter as a rule (iart-ai) — no taste verdict; Atlas
   classic grammar ≠ raw Vox. Separate test sheet only if ordered.
 - Satellite/Google Earth Studio/photoreal terrain — conflicts with
-  locked parchment Vox map; war/micro generative terrain lives in 05.
+  flat parchment map (Vox-classic style itself still [TEST], only
+  continuous zoom is locked 2026-12-25); war/micro generative
+  terrain lives in 05.
 - Fixed shot slots (4/6/8 s, 2–8 s/panel) — Atlas beats are measured
   VO lines (G-VO); fixed slots invent duration.
 - ASL/cuts-per-minute targets, 3 s hook, 30–60 s micro-hook — creator

@@ -92,8 +92,10 @@ def main():
             if r not in t: fails.append(f"{p}: missing {r}")
         mode=field(t,"Mode")
         if mode and mode not in MODES: fails.append(f"{p}: invalid mode {mode}")
-        if mode in MODES and f"-{mode}-" not in os.path.basename(p):
+        if mode in MODES and mode not in os.path.basename(p).split("-"):
             fails.append(f"{p}: filename missing mode token {mode}")
+        if not field(t,"Licence"):
+            fails.append(f"{p}: Licence field empty: NOT MEASURED")
         status,verdict=field(t,"Status"),field(t,"Verdict")
         if "[LOCKED" in status and not VERDICT_OK.search(verdict):
             fails.append(f"{p}: Status claims [LOCKED] but Verdict "
@@ -106,6 +108,8 @@ def main():
         meas=section(t,"Measurements")
         if meas and "NOT MEASURED" in meas:
             fails.append(f"{p}: measurements NOT MEASURED, re-measure before verdict")
+        elif meas and "single-source" in meas and not re.search(r"\d",meas):
+            fails.append(f"{p}: single-source Measurements without any number: NOT MEASURED")
         elif meas and "Discrepancy:" not in meas and "single-source" not in meas:
             fails.append(f"{p}: Measurements lacks two-tool Discrepancy line or single-source mark")
         finds=bullets(section(t,"Findings"))

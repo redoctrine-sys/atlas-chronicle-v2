@@ -170,9 +170,9 @@ def main():
         m["beats"][1]["lag_detik"] = 2.0
         m["beats"][1]["efek"][0]["konten_lag_detik"] = 3.0
         rc, out = probe(manifest=m)
-        expect("04-E unspoken label/floor/hold/zoom-overlap WARN 16, lag WARN 17, PASS",
+        expect("04-E unspoken label/floor/hold WARN 16, zoom timing NOT MEASURED, lag WARN 17, PASS",
                rc == 0 and "not spoken this/next beat" in out and "reading floor" in out
-               and "zoom move overlaps" in out and "item 17" in out, out)
+               and "zoom/label timing NOT MEASURED" in out and "item 17" in out, out)
         m = copy.deepcopy(good)
         m["beats"][1]["label_baca"] = {"teks": "Baghdad", "rumus": "agent-video-editor",
                                        "lantai_detik": 1.5, "tahan_detik": 2.0}

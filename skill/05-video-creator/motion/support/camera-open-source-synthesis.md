@@ -9,8 +9,8 @@ Engagement checked 2026-12-25 on project/search pages.
 | deck.gl | ~14.9k | MIT | View-state transition thinking (interpolate centre/zoom, not pixels) | creator |
 | anime.js | ~76k | MIT | Open tween alternative if a JS engine is adopted; stagger/spring vocabulary | creator |
 | GSAP | ~32.7k | proprietary no-charge, NOT open source | Concepts only (velocity-matched exit); code/licence not adopted | — |
-| beegnyc 32 (map grammar) | — | trial proposal | Same base+camera on return, zoom out before region change, one move per sentence, route drawn at sentence speed (route home: keyframe-curve) | creator + review-qc |
-| beegnyc 24 (signaling) | — | trial proposal | Marker only on the next target; temporal contiguity — visual change fires on its word (measurement: audio-visual-sync) | review-qc |
+| beegnyc 32 (map grammar) | no licence file in source repo — study only | trial proposal | Same base+camera on return, zoom out before region change, one move per sentence, route drawn at sentence speed (route home: keyframe-curve) | creator + review-qc |
+| beegnyc 24 (signaling) | no licence file in source repo — study only | trial proposal | Marker only on the next target; temporal contiguity — visual change fires on its word (measurement: audio-visual-sync) | review-qc |
 
 Rejected: Mapbox GL JS (non-OSS licence since 2020), oversized
 cursor, lens/shot-size dictionary as map grammar, never-stopping

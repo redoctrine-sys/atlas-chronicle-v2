@@ -115,7 +115,9 @@ nothing below decides a pending verdict.
   equality rule above still decides each beat.
 - [TEST 2026-12-25, beegnyc 32 trial + Mayer signaling/spatial
   contiguity, lab medians] A place label appears only if its name is
-  spoken in this beat or the next; labels never spoken stay hidden.
+  spoken in this beat or the next; additional place labels never
+  spoken stay hidden. This never hides the locked label hierarchy
+  (region/city/river/sea) owned by 05 scene layout-rules.
   The label sits next to its object (leader line if needed), not in a
   far legend the eye must search. Signaling marks the next target
   only: everything highlighted = nothing highlighted. This decides
@@ -150,7 +152,8 @@ nothing below decides a pending verdict.
   with continuous zoom and awaits Skipper's verdict on the zoom
   proof; do not present either furniture set as locked for zoom
   beats.
-- [TEST 2026-12-25, beegnyc 32 trial + iart-ai map-animation MIT]
+- [TEST 2026-12-25, beegnyc 32 trial + iart-ai map-animation
+  (MIT reported, unverified from repo — idea only)]
   Continuous-zoom orientation chain: recognisable shape first, then
   highlight (target bright, context dimmed — never recoloured to a new
   meaning), then the zoom move, then a label hold. Moving to a
@@ -166,10 +169,11 @@ nothing below decides a pending verdict.
   The plan records which formula each label beat was checked against
   (`label_baca{teks, rumus, lantai_detik}`); the two figures are never
   averaged into one.
-- [TEST 2026-12-25, beegnyc 32 trial] A route draws at the speed of its
-  sentence: the stop dot + label land on the spoken place word, the
-  route never arrives before the VO names the destination, and a
-  finished route fades when a second route must be compared.
+- [TEST 2026-12-25, beegnyc 32 trial] Route timing is owned by
+  05 motion rigging-rules (speed follows the sentence, stop dot +
+  label on the spoken place word, finished route fades only when
+  a comparison needs the frame); the shot plan records the
+  destination trigger word and does not restate the rule.
 
 ## VO trigger and timing
 
@@ -198,7 +202,11 @@ nothing below decides a pending verdict.
   word, carries content within 1 s of entering, and each element
   enters within 0.6 s of the word that names it. `lag_detik` outside
   these figures WARNs with the measured lag printed (G-SHOT item 17);
-  it does not hold the gate. (Temporal contiguity, Mayer lab median
+  it does not hold the gate. Canonical lag definition lives in
+  05 sync-rules (trigger-word binding); these figures are the
+  G-SHOT report thresholds only and must not diverge from sync —
+  on conflict sync wins and the divergence is reported.
+  (Temporal contiguity, Mayer lab median
   d≈1.31, is the study-side reason; the figures themselves are house
   practice.)
 - [TEST 2026-12-25, Mayer pre-training/segmenting, lab context] Name
@@ -206,6 +214,9 @@ nothing below decides a pending verdict.
   (pop-up, label, or still) in the beat that introduces it, before a
   later beat asks the viewer to follow it acting. One new mechanism
   per beat; a beat introducing two records why they cannot split.
+  Shown means pop-up/label/still only — never as an idle troop
+  block or legend entry; acting-troops law (05 constraint) wins.
+  Script-side naming home: 01-script script-rules.
 
 ## Pacing distribution [TEST]
 
@@ -356,8 +367,8 @@ no stage restates another's rule.
   visible where claimed. Style proof before sheets, one visual change
   per beat card, at most two revision rounds per gate [general craft,
   adopted as procedure].
-- [TEST 2026-12-25, visual-notes/OpenShotDesigner idea, MIT/GPL —
-  idea only, no code copied] Before contact sheets, a block may be
+- [TEST 2026-12-25, visual-notes (MIT) / OpenShotDesigner
+  (GPL-3.0) idea only, no code copied] Before contact sheets, a block may be
   played as a timed animatic (still frames + VO timing from the
   manifest) to judge rhythm; the animatic judges pacing only and
   locks nothing — sheets are still judged one by one by Skipper.

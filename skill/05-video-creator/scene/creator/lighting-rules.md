@@ -21,7 +21,7 @@ a generative terrain/still brief. Everything else is a pointer.
   direction and one paper palette across all zoom levels; only
   relief strength changes with scale (v1 map-creator relief
   ladder). The base itself is a raw-asset/environment candidate
-  (`references/map-creator-pointer.md`); this rule governs
+  (`support/map-creator-pointer.md`); this rule governs
   shot use,
   not base production, and is not claimed locked in v2 until that
   selection lands.

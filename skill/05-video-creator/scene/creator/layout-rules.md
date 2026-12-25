@@ -112,8 +112,10 @@ stated.
   zero overlap, never on another polity's wash, and never covering its
   own pin (locked above) still win, and a hand-moved anchor records
   why. No wash geometry, no pole claim.
-- [TEST 2026-12-25, beegnyc case 05 trial] Label hold is reported
-  against reading time (words/3 + 1 s) per label; a label that leaves
+- [TEST 2026-12-25, beegnyc case 05 trial] Label reading floor is
+  owned by 04 shot-rules (both candidate formulas recorded per
+  label, never averaged); layout only checks the plaque keep-out
+  below. A label that leaves
   before its reading time is reported, not failed, until a sounded
   clip is verdicted. Subtitle plaque keep-out is part of the label
   rect set: no label/furniture rect intersects the plaque rect.

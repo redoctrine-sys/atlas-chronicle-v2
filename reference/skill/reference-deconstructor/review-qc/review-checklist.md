@@ -25,6 +25,8 @@
 Synthesis [TEST 2026-12-25] of beegnyc (trial proposal, not
 Atlas rule) and open-source practice; findings checked here are
 not rules without Skipper's verdict, and no score is assigned.
+Items in this section are reported (WARN) and do not hold
+G-REFERENCE until Skipper's verdict.
 
 - [ ] Narrow question, sample manifest (range studied, date,
       version/commit), and counting rules present before
@@ -32,7 +34,8 @@ not rules without Skipper's verdict, and no score is assigned.
 - [ ] Output format of the mode present: video shot table +
       distribution + sequential profile; image palette roles +
       small-size legibility; text counts + argument map +
-      disclosure order. A summary without the mode's table FAILs.
+      disclosure order. A summary without the mode's table is
+      reported (WARN) [TEST: does not hold G-REFERENCE].
 - [ ] Every finding: Evidence pointer, confidence mark
       ([measured]/[inferred]/[unknown]), fixed-vs-flexible,
       imitate-vs-ignore; do-not list present; dead/failed

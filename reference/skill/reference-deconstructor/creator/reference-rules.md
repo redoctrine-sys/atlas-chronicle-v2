@@ -183,7 +183,9 @@ any tool). Trial proposal, not locked rule: findings under this
 section are not rules without Skipper's verdict, and no score is
 assigned anywhere in it (section 5). It answers the missing piece
 in section 7: what a finished deconstruction looks like, so a
-summary cannot pass as one. Numbers proposed by beegnyc or
+summary cannot pass as one — not yet machine-enforced:
+reference_check.py does not verify the mode table or confidence
+marks, so a checker PASS alone never proves section 9. Numbers proposed by beegnyc or
 open-source sources are local trial values, not Atlas gates,
 until Skipper judges worked entries.
 

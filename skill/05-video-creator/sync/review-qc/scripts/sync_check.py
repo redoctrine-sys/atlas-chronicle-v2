@@ -79,7 +79,10 @@ def main() -> int:
                          "(line onset is not a substitute)")
             continue
         delta = b["visual_onset_s"] - b["word_onset_s"]
-        if delta < 0 or delta > 0.3:
+        if b.get("visual_onset_source") == "planned":
+            warns.append(f"{bid}: visual onset is planned (= word onset), "
+                         "delta NOT MEASURED until a rendered onset exists")
+        elif delta < 0 or delta > 0.3:
             warns.append(f"{bid}: visual delta {delta:+.3f}s vs trigger "
                          "word [TEST 0..0.3s]")
         for obj in (b, line):

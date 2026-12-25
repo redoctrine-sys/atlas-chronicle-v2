@@ -229,6 +229,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if (b.get("hening_detik") or 0) > 0 and k not in (m.get("jn_hening") or []):
                 fails.append(f"{k}: hening_detik but kode not in jn_hening")
     # --- [TEST 2026-12-25] G-SHOT 15-18: WARN only, never hold gate ---
+    nm_label = nm_tahan = nm_lag = nm_zoom_timing = 0
     for idx, b in enumerate(beats):
         k = b.get("kode", "?")
         # 15 join reasons + eye-flow anchor (rel joins are locked, exempt)
@@ -245,6 +246,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                              "[TEST item 15: warns, does not hold gate]")
         # 16 labels: spoken this/next beat, reading floor, no zoom while reading
         lb = b.get("label_baca") if isinstance(b.get("label_baca"), dict) else None
+        if not lb:
+            nm_label += 1
         if lb:
             teks = str(lb.get("teks", ""))
             nxt = beats[idx + 1].get("vo") if idx + 1 < len(beats) else ""
@@ -265,13 +268,22 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                              f"{floors[rumus]:.2f}s for {words} words "
                              "[TEST item 16: warns, does not hold gate]")
             tahan = lb.get("tahan_detik")
+            if not isinstance(tahan, (int, float)):
+                nm_tahan += 1
             if isinstance(tahan, (int, float)) and isinstance(lantai, (int, float)) and tahan < lantai:
                 warns.append(f"{k}: label hold {tahan}s below reading floor {lantai}s "
                              "[TEST item 16: warns, does not hold gate]")
             if lb.get("baru") is True and b.get("peran") == "peta" \
                     and (b.get("zoom") or {}).get("gerak") in ("zoom-in", "zoom-out", "pan"):
-                warns.append(f"{k}: zoom move overlaps new label reading hold "
-                             "[TEST item 16: warns, does not hold gate]")
+                z_end = (b.get("zoom") or {}).get("selesai_detik")
+                l_start = lb.get("mulai_detik")
+                if isinstance(z_end, (int, float)) and isinstance(l_start, (int, float)):
+                    if l_start < z_end:
+                        warns.append(f"{k}: zoom move overlaps new label reading hold "
+                                     f"(label starts {l_start}s < zoom ends {z_end}s) "
+                                     "[TEST item 16: warns, does not hold gate]")
+                else:
+                    nm_zoom_timing += 1
         # 17 graphic lag: >0.5s early, content >1s late, element >0.6s after word
         lags = [("lag_detik", b.get("lag_detik"))]
         for e in b.get("efek") or []:
@@ -282,9 +294,17 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                     warns.append(f"{k}: efek {e.get('jenis')!r} content {kl}s after entering (>1s) "
                                  "[TEST item 17: warns, does not hold gate]")
         for name, lag in lags:
+            if not isinstance(lag, (int, float)) or isinstance(lag, bool):
+                nm_lag += 1
             if isinstance(lag, (int, float)) and not isinstance(lag, bool) and (lag < -0.5 or lag > 0.6):
                 warns.append(f"{k}: {name}={lag}s outside [-0.5, +0.6]s of trigger word "
                              "[TEST item 17: warns, does not hold gate]")
+    infos.append(f"items 16-17 coverage [TEST]: label_baca missing on {nm_label}/{len(beats)} beats, "
+                 f"tahan_detik missing {nm_tahan}, lag_detik missing {nm_lag}, "
+                 f"zoom/label timing NOT MEASURED on {nm_zoom_timing} beat(s) "
+                 "(need zoom.selesai_detik + label_baca.mulai_detik); "
+                 f"pertanyaan_peta {'present' if any(b.get('pertanyaan_peta') for b in beats) else 'NOT MEASURED (absent)'}, "
+                 f"grammar_sambungan {'present' if m.get('grammar_sambungan') else 'NOT MEASURED (absent)'}")
     # 18 pacing distribution: reported, never a score/target
     durs = [b["durasi_detik"] for b in beats
             if isinstance(b.get("durasi_detik"), (int, float))
@@ -306,12 +326,14 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if label: seen_label.add(label)
             seen_actor |= actors
             if new_info:
-                run, run_codes = 0.0, []
+                # residual of this beat after the new info is unknown;
+                # count the whole beat as an upper bound, never 0
+                run, run_codes = dur, [b.get("kode", "?")]
             else:
                 run += dur; run_codes.append(b.get("kode", "?"))
-                if run > best: best, best_codes = run, list(run_codes)
+            if run > best: best, best_codes = run, list(run_codes)
         infos.append(f"pacing [TEST item 18]: beats={len(durs)} median={statistics.median(durs):.2f}s "
-                     f"longest_hold={max(durs):.2f}s longest_no_new_info_run={best:.2f}s {best_codes} "
+                     f"longest_hold={max(durs):.2f}s longest_no_new_info_run_upper_bound={best:.2f}s {best_codes} "
                      "(film ASL ~4-5s [Cutting 2011, study, narrative film] labelled reference only; "
                      "no score, no target)")
         if best > 45:

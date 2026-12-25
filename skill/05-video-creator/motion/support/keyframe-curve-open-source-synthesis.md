@@ -13,8 +13,8 @@ against the v1 skill's own source notes.
 | bang-motion / Fluke-Motion (v1 integration) | — | MIT per v1 notes | Style brief three candidates + anti-slide; bezier/duration tokens one system | creator + review-qc |
 | genjutsu (v1 integration) | — | MIT per README, metadata NOASSERTION | Variants side by side + tells catalogue; check LICENSE before any code use | review-qc |
 | awesome-ui-motion-skills | — | CC0 index | Kulik index only; each entry's licence checked separately | creator |
-| beegnyc 25 (motion-data congruence) | — | trial proposal | Mid-frame frozen reads as true data; rescale separated from value change; no morph without shared dimension | review-qc |
-| beegnyc 35 (moving numbers) | — | trial proposal | Counter paid off in-block, unverified number never countered as exact (A3 hedge stays) | creator |
+| beegnyc 25 (motion-data congruence) | no licence file in source repo — study only | trial proposal | Mid-frame frozen reads as true data; rescale separated from value change; no morph without shared dimension | review-qc |
+| beegnyc 35 (moving numbers) | no licence file in source repo — study only | trial proposal | Counter paid off in-block, unverified number never countered as exact (A3 hedge stays) | creator |
 | beegnyc 06 (purposeful transitions) | — | trial proposal, premise only | Purpose first, effect later; deletion test — remove the effect, if nothing breaks it was decoration | review-qc |
 
 Rejected: animated-borders-d3js / anymotion / iart-ai code

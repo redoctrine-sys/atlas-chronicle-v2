@@ -50,9 +50,11 @@ not Skipper's numbers, except where marked [LOCKED].
   schematic. Border chase runs one circuit then stops; repeating
   pulse WARNs [TEST].
 - [TEST 2026-12-24] Routes: `route-draw`, `arrow-grow`,
-  `trail-fade`. Route draws progressively, arrowhead grows at the
-  destination word, never whole at once; travelled route fades,
-  active route stays saturated, nothing vanishes abruptly.
+  `trail-fade`. Route timing/fade behaviour is owned by rigging-rules
+  (route speed follows the sentence; finished route fades only
+  when a comparison needs the frame) — this file owns only the
+  curve/token side, and the 1.6 s wash/route token below never
+  overrides word timing.
 - [TEST 2026-12-24] Marks: `pin-drop` (small overshoot, then
   still; continuous pulse WARNs [TEST]), `label-stagger` (labels in VO
   mention order, zero overlap remains layout's gate),
@@ -115,8 +117,9 @@ not Skipper's numbers, except where marked [LOCKED].
   border-morph (shared dimension required, else cut — flubber
   concept, MIT); Indicate = highlight / one lit point (a single
   emphasis that settles, never a continuous pulse); Fade = dim /
-  trail-fade. A beat naming two grammar verbs at once is the
-  existing two-large-effects WARN, restated in this vocabulary.
+  trail-fade. Grammar verbs are vocabulary only: route-draw +
+  highlight (one lit point) is not two large effects and does not
+  WARN on that ground.
 - [TEST 2026-12-25] Counter digits are tabular with final width
   reserved before counting (beegnyc 35 trial): no width jitter, no
   overshoot past the spoken value on serious numbers, separator

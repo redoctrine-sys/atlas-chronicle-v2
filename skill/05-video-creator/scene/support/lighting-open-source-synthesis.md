@@ -7,7 +7,7 @@ Engagement checked 2026-12-25 on project/search pages.
 |---|---:|---|---|---|
 | three.js | ~122k | MIT | Named light types/direction as vocabulary only; standing limit kept — never for locked labels/levels/thumbnail/fortress | creator |
 | PixiJS filters | ~1.2k (filters repo) | MIT | Glow/adjustment filter thinking belongs to vfx-shaders, pointed there, not a lighting rule | review-qc |
-| beegnyc 11 (colour grading) | — | trial proposal | Light/contrast judged before grade; highlights held so text/subject lead. Slider numbers not imported | creator + review-qc |
+| beegnyc 11 (colour grading) | no licence file in source repo — study only | trial proposal | Light/contrast judged before grade; highlights held so text/subject lead. Slider numbers not imported | creator + review-qc |
 
 Rejected: three-point studio setups and 3D room-lighting
 blueprints as Atlas rules (flat parchment map), HyperFrames 3D

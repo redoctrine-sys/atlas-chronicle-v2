@@ -17,5 +17,5 @@ is 07-assembly's gate, pointed to not repeated.
 | 7 | Silence picture | MANUAL | no picture change inside designed silence except declared rail/quote state |
 | 8 | Accent hold | MANUAL | accent-word visual holds 0.8–1.2 s [TEST] |
 | 9 | Aligner licence + model | MANUAL | alignment model named with weight licence; NC weights absent; digit-trigger words marked normalised-copy timing [TEST] |
-| 10 | Delta distribution | MANUAL (script concept [TEST], not in checker) | median + worst-decile delta and estimated-binding count reported; no score, no new gate [TEST] |
+| 10 | Delta distribution | MANUAL (script concept [TEST], not in checker) | median + worst-decile delta and estimated-binding count reported from rendered onsets only (planned onsets = NOT MEASURED); no score, no new gate [TEST] |
 | 11 | Silence freeze check | MANUAL (script concept [TEST], not in checker) | inside designed silence, picture change only in declared rail/quote state (freezedetect report as evidence) [TEST] |

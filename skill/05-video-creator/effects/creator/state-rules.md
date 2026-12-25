@@ -65,8 +65,11 @@ is data; an undeclared state or transition does not render.
 - [TEST 2026-12-25] Transition purpose is declared per join
   (continuity, place/time move, cause-effect, reveal, emotion,
   punctuation, hide-cut — beegnyc trial taxonomy). A join whose
-  purpose cannot be written is decoration and returns to a clean
-  cut or Rel.
+  purpose cannot be written is decoration and is reported; the
+  join returns to a clean cut (Rel only at a block change,
+  locked). Canonical join reason is 04 `transisi_masuk.alasan`
+  {info-baru, ikut-gerak, orientasi, napas}; this taxonomy is a
+  reading aid, not a second vocabulary to declare.
 
 ## Phase sequences inside a state
 
@@ -88,7 +91,8 @@ is data; an undeclared state or transition does not render.
 - [TEST 2026-12-25, beegnyc 04/05 trial] A cut point is justified by
   naming which factor changed — movement, rhythm, story, emotion
   (beegnyc 04) — or which viewer question the beat answers/opens
-  (beegnyc 05). A join naming neither returns to clean cut or Rel;
+  (beegnyc 05). A join naming neither is reported and returns to
+  a clean cut (Rel only at a block change, locked);
   this extends, and does not replace, the declared-purpose rule.
 
 ## Forbidden

@@ -173,6 +173,7 @@ def main():
             bindings.append({
                 "id": label, "line_id": code, "trigger_word": trigger,
                 "visual_onset_s": round(word_onset, 3),
+                "visual_onset_source": "planned",
                 "word_onset_s": round(word_onset, 3),
                 "estimated": estimated})
             return

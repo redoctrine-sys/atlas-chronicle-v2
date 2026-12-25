@@ -8,9 +8,12 @@ to Skipper. Superseded items live in `references/superseded.md`, one
 line each.
 
 This skill finds and proves visual assets. It does not plan shots,
-generate stills, or assemble. The panel-image route, still style,
-and credit-manifest schema are owned by story-and-shots (v1 until
-migrated) and pointed to, never restated.
+generate stills, or assemble. The panel-image route and still style
+belong to story-and-shots, which is not migrated yet (empty v2
+folder; the v1 skill does not contain them), so there is no readable
+home to point at: panel style verdicts are NOT MEASURED here, never
+cited from v1. The `credits-manifest/1` shape is the one the
+05-audio and 06-assembly judges in this repo read.
 
 ## Position
 
@@ -50,11 +53,17 @@ migrated) and pointed to, never restated.
 - [LOCKED, date unknown] Input is a frozen shot list from a locked
   script or shot plan. A still-moving list is returned to its owner;
   searching over visual intent that will change is wasted work.
-- [LOCKED, date unknown] Per shot, one search-spec line: subject ·
-  era/year range · distinguishing variant (livery, uniform,
-  geography, model) · medium · one-phrase narration context. Intent
-  that cannot be written this way is too vague to search; say so,
-  do not guess.
+- [LOCKED, date unknown] Per shot, one search-spec line:
+  asset_type · subject · era/year range · distinguishing variant
+  (livery, uniform, geography, model) · medium · one-phrase
+  narration context; `searched_types` records the asset types
+  actually searched. Intent that cannot be written this way is too
+  vague to search; say so, do not guess.
+- [LOCKED 2026-12-25] The frozen shot list (`--shot-list`) and the
+  project licence allowlist (`--allowlist`) are required inputs to
+  the machine checks; missing, empty, or unrecognised-shape inputs
+  FAIL, never skip. A deleted shot or an unlisted licence must not
+  hide behind an omitted flag.
 - [LOCKED, date unknown] The project licence allowlist and format
   spec are recorded at the head of the output document. Adding a
   licence or domain to the allowlist is the project owner's written
@@ -102,8 +111,8 @@ migrated) and pointed to, never restated.
 - [LOCKED 2026-12-03] A location beat defaults to a map when a map
   can carry the claim. Atlas exception: panel images follow the
   story-and-shots panel route (one style per episode; a modern
-  photo that breaks the style is rejected `GAYA`), pointed to, not
-  copied here.
+  photo that breaks the style is rejected `GAYA`); that route is
+  not migrated yet, so the style verdict is NOT MEASURED here.
 - [LOCKED, date unknown] Reconstruction is a named fill route, not
   a visual class: parallax-2.5D over a licensed flat base (base
   needs at least 1.15x display area for push-in headroom), or a
@@ -123,7 +132,7 @@ migrated) and pointed to, never restated.
 
 | Asset type | First sources | Selection rules |
 |---|---|---|
-| Person photo | Commons category + national deposits, LOC, Smithsonian | Real-person photo only when licence AND context are right: correct person, correct era, no misleading crop. Episode stills of named figures stay behind/far/silhouette (story-and-shots owns the still rule); a frontal real photo does not override it |
+| Person photo | Commons category + national deposits, LOC, Smithsonian | Real-person photo only when licence AND context are right: correct person, correct era, no misleading crop. Episode stills of named figures stay behind/far/silhouette; a frontal real photo does not override it. [TEST pending Skipper] Whether a contemporary photo/portrait showing a named figure's face may appear as evidence is undecided; this skill does not clear it |
 | Place / architecture photo | Commons, LOC, Rijksmuseum, Pexels/Pixabay for present-day | Era check on signage, vehicles, vegetation; modern photo in a period panel is `GAYA`/`ERA` unless labelled present-day |
 | Historical map | Commons, LOC, Rijksmuseum, Internet Archive scans | Original map is a data artifact: used as-is, date labelled on screen when anachronistic, never redrawn and claimed original; borders are the mapmaker's claim, narration must not over-claim them |
 | Manuscript / document | Commons, Internet Archive, LOC, museum OA | Evidence rules: original file, legible at display size, transcription claims checked against the page; generated document never poses as evidence |
@@ -131,7 +140,7 @@ migrated) and pointed to, never restated.
 | Satellite / terrain | NASA, Commons, DVIDS | Date of imagery recorded; terrain that decides an event must be true terrain, representative terrain labelled schematic |
 | Painting | Commons, museum OA | Original only for the event it actually depicts; other-subject painting is not "atmosphere", it is unlabelled anachronism; flat scan, not museum-wall photo |
 | Illustration | Commons, Pixabay, own graphics | Period illustration labelled with its real date; style-transferring a photo makes a labelled AI still, not an illustration pass |
-| Generative (fallback) | own generation under story-and-shots still rules | Only after original routes for the type are exhausted or unfit, brief written, `AI generated` label from handover, named figures behind/far/silhouette, non-graphic |
+| Generative (fallback) | own generation under the still rules (not migrated yet; NOT MEASURED here) | Only after original routes for the type are exhausted or unfit, with `original_search_evidence` + `generative_brief` written in the candidate set, `AI generated` label from handover, named figures behind/far/silhouette, non-graphic |
 
 - [LOCKED Skipper 2026-12-25] A candidate set that only searched
   paintings for a shot whose type is person/place/map/document/
@@ -184,7 +193,22 @@ migrated) and pointed to, never restated.
 - [TEST pending Skipper] CC BY-SA acceptance for Atlas visual
   assets: share-alike consequences for a monetised episode are not
   yet decided. Until Skipper decides, SA entries are WARN pending,
-  never silently cleared and never silently banned.
+  never silently cleared and never silently banned. Same for
+  "no known restrictions" (LOC): WARN pending, evidence on
+  loc.gov/the source domain still required.
+- [LOCKED 2026-12-25] Evidence matches the licence class, for PD
+  and NASA exactly as for CC: PD needs the public-domain mark page
+  or a rights page on the source domain; PD-US-Gov and NASA-Media
+  need source and licence page on a matching government/Commons/
+  NASA domain; stock needs source and licence page on the stock
+  domain; CC0 needs its 1.0 version. A random `lisensi_url` proves
+  nothing. "Own work" (a common Commons wording) exempts no
+  evidence: `sumber_kelas` declares `ai` (AI-generated label, tool,
+  date, prompt reference required) or `sendiri` (creator
+  attribution, recorded date, own/allowlisted source); an external
+  source such as YouTube under an own-work claim is rejected.
+  Unknown `jenis` FAILs, and a visual file under a non-visual
+  `jenis` FAILs instead of hiding from the judge.
 - [LOCKED, date unknown] Subject cross-check at full size: image
   content against page description, distinguishing variant against
   the fact sheet, same-name place/person traps, and fake-archive
@@ -199,11 +223,15 @@ migrated) and pointed to, never restated.
   is marked `di_bawah_lantai` with the upscale risk written, and
   may be selected only by a visible decision: no above-floor
   equivalent anywhere on the source map, reason recorded.
-- [LOCKED, date unknown — 2026-12-08 in v1, 2026-12-21 merge; exact lock date pending Skipper] Atlas panel floor: file width at least
-  1280 px and the used crop area at least the panel slot size in
-  native pixels; below that is `RES` with a visible decision.
-  (Owned with the panel route in story-and-shots; stated here as
-  the floor this skill enforces when sourcing panel originals.)
+- [LOCKED, date unknown — 2026-12-08 in v1, 2026-12-21 merge;
+  TEST pending Skipper exact lock date] Atlas panel floor: file
+  width at least 1280 px and the used crop area at least the panel
+  slot size in native pixels; a panel shot without a declared slot
+  FAILs, and format input may raise floors, never lower them
+  (frame floor 1920x1080 likewise). Below floor is `RES` with a
+  visible decision. (Stated here as the floor this skill enforces
+  when sourcing panel originals; the panel route itself is not
+  migrated yet.)
 - [LOCKED, date unknown] Rejection taxonomy, one code per rejected
   candidate: `LIS` licence outside allowlist · `RES` below floor
   without visible decision · `ERA` material era/variant error ·
@@ -216,6 +244,12 @@ migrated) and pointed to, never restated.
   crop/detail AND a different narration claim, written in the
   ledger. Atlas panel images are stricter: one image per event, no
   reuse across two events, crop difference is not enough.
+  [TEST pending Skipper] This budget conflicts with 06 assembly,
+  whose manifest check FAILs duplicate image content across VO
+  lines with no exception: whether reuse is at most 2 shots
+  (footage) or never across lines (06) is undecided, so any reuse
+  WARNs and the footage exception does not guarantee assembly
+  passes.
 - [LOCKED, date unknown] The rejection table is evidence the winner
   beat real alternatives and stops the same dead candidate being
   re-searched next production.
@@ -230,7 +264,7 @@ migrated) and pointed to, never restated.
   never posing as archive · 6 propose shot change/removal to the
   script owner (this skill proposes with evidence; it does not
   decide). Atlas panel gaps follow the story-and-shots panel route
-  order instead.
+  order instead (not migrated yet; NOT MEASURED here).
 - [LOCKED, date unknown] No yt-dlp or similar downloader for
   production footage from any platform. No press-archive, creator
   clip, film/TV material without an explicit written licence.
@@ -248,8 +282,20 @@ migrated) and pointed to, never restated.
   always the giant original; recorded resolution is the rendition
   actually downloaded.
 - [LOCKED, date unknown] Licence sidecar per file
-  (`<name>.lisensi.json`: source, licence, origin URL, licence
-  page, attribution) so provenance survives folder moves. Package
+  (`<file>.lisensi.json`: source, licence, origin URL, licence
+  page, attribution) so provenance survives folder moves. A missing
+  or empty sidecar FAILs the gate, and its licence/origin/licence
+  page must match the manifest entry.
+- [LOCKED 2026-12-25] A backup is packaged honestly as its own
+  manifest entry: `peran: "cadangan"`, `dipakai_di: []`, same
+  licence proof and sidecar as selected; a panel backup shares the
+  selected entry's `event_id` (at most one backup per event, and
+  only beside a selected image). A used asset is selected, not
+  backup; an unused asset without the cadangan declaration FAILs.
+- [TEST pending Skipper] Whether the legacy 1204 manifest must pass
+  this gate or is exempted is undecided; this skill grants no
+  exemption, and free-text licences / missing sha256 in old entries
+  FAIL until Skipper decides. Package
   index one line per file: shot, name, subject, medium,
   duration/orientation, licence, used-in; clips also carry content
   tags from the contact sheet and the best-moment range when far

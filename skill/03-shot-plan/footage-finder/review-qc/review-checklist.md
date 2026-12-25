@@ -8,18 +8,27 @@ never PASS.
 
 ## Machine checks (run, do not eyeball)
 
-1. `candidate_check.py` PASS on the candidate set: 3 candidates or
-   supply note, one selected, backup or WARN, medium recorded,
-   page URL + licence string on selected/backup, floor respected
-   or visible below-floor decision.
-2. `footage_ledger_check.py --assets-dir <dir>` PASS on the
-   manifest entries: fail-closed licence strings, CC BY attribution
-   present, verification record complete, sha256 matches the file
-   on disk, display budget, one panel image per event, AI label,
-   no `belum-jelas`.
+1. `candidate_check.py candidates.json --shot-list shot-list.json`
+   PASS (shot list required; empty/unknown shape FAILs): every
+   frozen shot present, asset_type in the search spec and in
+   `searched_types` (painting-only for a non-painting type is an
+   incomplete search), generative only with original-route
+   evidence + brief + AI label, 3 candidates or supply note, one
+   selected, backup held to the same licence/floor bar, panel slot
+   declared, floors not input-lowered, clip duration recorded.
+2. `footage_ledger_check.py manifest.json --assets-dir <dir>
+   --allowlist allowlist.json` PASS (allowlist required): unknown
+   `jenis` FAILs, licence evidence matches the licence class
+   (PD/NASA/own-work included), CC BY attribution present, read
+   date recorded and not future, sidecar per file present and
+   matching, sha256 matches disk, display budget, one selected
+   panel image per event (backup declared `peran: cadangan`),
+   AI label, no `belum-jelas`.
 3. Package consistency: every selected/backup file in the decision
    document exists in the package with the same name and sha256;
-   no rejected candidate file inside the package; sidecar per file.
+   no rejected candidate file inside the package. One combined
+   manifest in one folder must pass this CLI and the 05-audio
+   ledger CLI; audio files are not footage orphans and vice versa.
 
 ## Human checks (signed)
 
@@ -36,15 +45,20 @@ never PASS.
    are addressed to the script owner, not decided here.
 9. Reference/production separation: no study file in the package,
    no production asset in the study folder.
-10. Atlas panel originals: style verdict (`GAYA`) and anachronism
-    label recorded; panel route order was not skipped. The style
-    rules themselves live in story-and-shots.
+10. Atlas panel originals: anachronism label recorded. The panel
+    route/style rules are not migrated yet (empty story-and-shots
+    v2 folder; v1 does not contain them), so the style verdict is
+    NOT MEASURED, never PASS by citation.
 
 ## [TEST] diagnostics (report only)
 
 11. Motion-direction / entry-exit tags present on selected clips.
 12. Registry line per source, status in one place.
-13. CC BY-SA entries listed as pending Skipper, count stated.
+13. [TEST pending Skipper] items listed with counts, never decided
+    here: CC BY-SA monetisation, "no known restrictions", jenis
+    `clip`, image reuse (footage budget vs 06 duplicate ban),
+    panel-floor lock date, frontal contemporary portrait/photo of
+    a named figure as evidence, legacy 1204 manifest exemption.
 
 Near-duplicate dhash and relevance columns are NOT MEASURED by
 machine; they are human checks 5-6, reported as such, never PASS

@@ -1,8 +1,9 @@
 # Visual source catalog
 
-`source-catalog.json` is the verified visual-source catalog, the
+`source-catalog.json` is the checked source-route catalog, the
 footage counterpart of the audio pack catalog: routes and licence
-models checked 2026-12-25, no asset files in this repo.
+models checked 2026-12-25, not verified assets, no asset files
+in this repo.
 
 - Accepted licence strings are the only ones the ledger judge
   clears without a warning. `warn_pending_skipper` items (CC BY-SA,

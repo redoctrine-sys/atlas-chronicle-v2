@@ -7,7 +7,7 @@ Header: project, allowlist reference, format spec, shot-list source
 
 ```text
 ## Per-shot decision
-| Shot | Search spec | klaim_narasi | bukti_terlihat | Medium | Candidates | Selected | Backup | File | Licence |
+| Shot | Asset type | Search spec | klaim_narasi | bukti_terlihat | Medium | Candidates | Selected | Backup | File | Licence |
 ## Rejections
 | Candidate | Source | Code | Reason |
 ## Gap report
@@ -27,9 +27,11 @@ file exists and has been seen.
 
 ```json
 {
-  "format": {"frame_width": 1920, "panel_min_width": 1280},
+  "format": {"frame_width": 1920, "frame_height": 1080, "panel_min_width": 1280},
   "shots": [{
     "id": "S06", "medium": "still", "panel": false, "asset_type": "person-photo",
+    "search_spec": "person-photo · subject · 1258 · variant · still · claim",
+    "searched_types": ["person-photo", "painting"],
     "supply_note": "",
     "candidates": [{
       "id": "c1", "source": "wikimedia-commons",
@@ -41,28 +43,47 @@ file exists and has been seen.
 }
 ```
 
-`status` is `selected`, `backup`, or `rejected` with a `code`.
+Panel shots add `"slot_width"`/`"slot_height"` (required); clip
+shots add `"duration_s"` and each selected/backup candidate its own
+`duration_s`. Generative shots add `original_search_evidence`,
+`generative_brief`, and `ai_label: "AI generated"` on the selected
+candidate. Format values may raise the fixed floors (frame
+1920x1080, panel width 1280), never lower them.
+
+`status` is `selected`, `backup`, or `rejected` with a `code`;
+backup is held to the same licence-string and floor bar as selected.
 Fewer than 3 candidates requires a non-empty `supply_note`. A gap shot
-carries `"gap": true, "ladder_rung": n, "gap_reason": "..."` instead
-of candidates. `--shot-list` with the frozen shot IDs makes a missing
-shot FAIL instead of hiding. `asset_type` is one of person-photo,
-place-architecture, historical-map, manuscript-document,
-museum-artefact, satellite-terrain, painting, illustration, generative.
+carries `"gap": true, "ladder_rung": 1-6, "gap_reason": "..."` instead
+of candidates. `--shot-list` is required: a JSON list of frozen shot
+IDs or `{"shots": [{"id": ...}]}`; empty or any other shape FAILs
+instead of skipping, and a missing frozen shot FAILs. `asset_type`
+is one of person-photo, place-architecture, historical-map,
+manuscript-document, museum-artefact, satellite-terrain, painting,
+illustration, generative, named in `search_spec` and present in
+`searched_types` (generative: an original type searched first).
 
 ## Credit-manifest entry (one per asset)
 
-Real shared schema `credits-manifest/1` (home: story-and-shots;
-same shape 05 audio and 06 assembly read — no second schema):
-top-level `{"aset": [...]}`, per entry `id`, `jenis`
-(`still`/`clip`; `clip` is [TEST pending Skipper] in the shared
-schema), `nama`, `sumber` (file-page URL), `lisensi`,
-`lisensi_url`, `atribusi` (exact text), `dipakai_di` (shot IDs),
-`status: jelas`, `tanggal_baca_lisensi` (ISO date), and in
-`catatan` until the schema decision lands [TEST pending Skipper]:
-`file=<relative/path under assets-dir>` and `sha256=<64hex>`.
-Panel entries add `panel: true` and `event_id`. AI entries add
-`sumber_kelas: "ai"` and `ai: {ai_generated, tool, tanggal,
-prompt_ref, label_layar: "AI generated"}`.
+Shared schema `credits-manifest/1` (the shape the 05-audio and
+06-assembly judges in this repo read — no second schema; the
+story-and-shots home is not migrated yet and v1 must not be cited
+for it): top-level `{"aset": [...]}`, per entry `id`, `jenis`
+(`still`/`clip`; `clip` is [TEST pending Skipper]; unknown `jenis`
+FAILs), `nama`, `sumber` (file-page URL, or own-work marker),
+`lisensi`, `lisensi_url` (evidence matching the licence class),
+`atribusi` (exact text), `dipakai_di` (list of shot IDs),
+`status: jelas`, `tanggal_baca_lisensi` (ISO date, not future),
+and in `catatan` until the schema decision lands [TEST pending
+Skipper]: `file=<relative/path under assets-dir>` and
+`sha256=<64hex>`. Panel entries add `panel: true` and `event_id`;
+a backup adds `peran: "cadangan"` with `dipakai_di: []` (panel
+backup shares the selected `event_id`). Own-work entries declare
+`sumber_kelas: "sendiri"` (creator `atribusi`) or `"ai"` with
+`ai: {ai_generated, tool, tanggal, prompt_ref, label_layar:
+"AI generated"}`. Each file carries a `<file>.lisensi.json`
+sidecar `{source, licence, origin_url, licence_page, attribution}`
+matching the entry. `--allowlist` is required: a non-empty JSON
+list of licence strings (the project allowlist).
 
 Attribution appears in two places, closing credit card and video
 description, exact text from the manifest (assembly enforces;

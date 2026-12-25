@@ -1,8 +1,8 @@
 # Contoh emas — bunyi naskah yang dituju
 
 Baris contoh dari episode 1 terkunci. Tiru **geraknya**, bukan
-kalimatnya. Aturan yang melahirkan contoh ini: `docs/aturan/02-naskah.md`
-`docs/aturan/02-naskah.md` §2–§2.1; berkas ini hanya contoh, bukan rumah aturan.
+kalimatnya. Aturan yang melahirkan contoh ini: `skill/script-forge/aturan-naskah.md`
+`skill/script-forge/aturan-naskah.md` §2–§2.1; berkas ini hanya contoh, bukan rumah aturan.
 
 ## Jembatan blok: tutup yang lama, buka yang baru
 

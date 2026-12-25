@@ -5,8 +5,8 @@ tumpang tindih. Repo lama tidak dihapus dan tidak diubah.
 
 Yang sudah masuk dan divonis oke baru satu tahap:
 
-- `skills/script-forge/` — skill naskah, dimigrasi dari v1.
-- `docs/aturan/02-naskah.md` — aturan naskah, satu rumah kanonik.
+- `skill/script-forge/` — skill naskah, dimigrasi dari v1.
+- `skill/script-forge/aturan-naskah.md` — aturan naskah, satu rumah kanonik.
 
 Skill lain, engine, dan bahasan aturan lain belum masuk; mereka menyusul
 satu per satu sesudah divonis. Mp4/VO/aset episode belum rilis dan

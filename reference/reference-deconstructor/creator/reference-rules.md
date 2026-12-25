@@ -5,7 +5,7 @@ rules are `[TEST pending Skipper]` until his verdict.
 
 ## 1. Shelves [LOCKED Skipper 2026-12-25]
 
-- References live in root `reference/`, outside `skill/`, grouped
+- References live in root `reference/` beside this skill, grouped
   by episode (`episode-01-1204/`, `episode-02-baghdad/`, `umum/`
   for cross-episode), then by target skill (`script/`,
   `voice-over/`, `raw-asset/`, `shot-plan/`, `video-creator/`,

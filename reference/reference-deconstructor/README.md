@@ -1,12 +1,12 @@
 # reference-deconstructor
 
-Stage: `skill/00-reference/` · Version: see `VERSION` (history in
-`CHANGELOG.md`).
+Home: `reference/reference-deconstructor/` (before the `skill/`
+stages) · Version: see `VERSION` (history in `CHANGELOG.md`).
 
 ## What this folder is
 
 Breaks outside references down into findings grouped by episode
-and target skill, shelved in the root `reference/` folder.
+and target skill, shelved beside this skill in `reference/`.
 
 The rules themselves live in `SKILL.md` and
 `creator/reference-rules.md` (one rule, one home); this README
@@ -36,5 +36,5 @@ YYYYMMDD-<episode-or-project>-reference-deconstructor-<result-type>-v<major.mino
 
 Example: `20261225-baghdad-reference-deconstructor-findings-v0.1.0.md`
 
-Reference findings themselves live in `../../../reference/`.
+Reference findings themselves live on the shelves in `../`.
 Canonical naming and versioning rules: root `README.md`.

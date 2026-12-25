@@ -1,6 +1,6 @@
 ---
 name: reference-deconstructor
-description: "Break an outside reference (video, image, article, repository) into findings grouped by episode and target skill, shelved in the root reference/ folder with licence and trial status. It never copies source material raw and never turns a finding into a rule; only Skipper's verdict does that, in the target skill's home."
+description: "Break an outside reference (video, image, article, repository) into findings grouped by episode and target skill, shelved beside it in reference/ with licence and trial status. It never copies source material raw and never turns a finding into a rule; only Skipper's verdict does that, in the target skill's home."
 ---
 
 # reference-deconstructor
@@ -40,6 +40,6 @@ Skipper.
 ## Commands
 
 ```text
-python3 review-qc/scripts/reference_check.py ../../../../reference
+python3 review-qc/scripts/reference_check.py ..
 python3 tests/run_fixtures.py
 ```

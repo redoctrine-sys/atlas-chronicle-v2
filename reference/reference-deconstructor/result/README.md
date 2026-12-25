@@ -2,7 +2,7 @@
 
 Work results produced with the `reference-deconstructor` skill
 live here. Reference entries and findings themselves live on the
-shelves in `../../../../reference/`.
+shelves in `../../`.
 
 Naming (canonical rule: repository root `README.md`):
 

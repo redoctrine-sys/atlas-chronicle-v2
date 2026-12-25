@@ -2,7 +2,7 @@
 
 One entry, one home. Findings are `[TEST pending Skipper]` trial
 proposals, never active rules, until Skipper verdicts them.
-Rules: `../skill/00-reference/reference-deconstructor/`.
+Rules: `reference-deconstructor/`.
 
 | Entry | Episode | Target skill | Status |
 |---|---|---|---|

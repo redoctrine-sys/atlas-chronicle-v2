@@ -1,12 +1,15 @@
 # reference — reference library
 
-References live here, outside `skill/`, grouped first by episode,
-then by the skill they feed. The skill that breaks a reference down
-is `skill/00-reference/reference-deconstructor/`; its rules are the
-canonical home, this README only explains the shelves.
+One door for everything reference: the skill that breaks a
+reference down (`reference-deconstructor/`, its rules are the
+canonical home) and the shelves it fills, grouped first by
+episode, then by the skill they feed. This folder sits before
+the `skill/` stages in the workflow (see root `README.md`);
+this README only explains the shelves.
 
 ```text
 reference/
+  reference-deconstructor/  the deconstructor skill (rules home)
   CATALOG.md            index of every entry (one entry, one home)
   episode-01-1204/      references gathered for episode 01
   episode-02-baghdad/   references gathered for episode 02

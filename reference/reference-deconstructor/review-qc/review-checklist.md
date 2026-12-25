@@ -11,4 +11,4 @@
 - [ ] Numbers carry their origin; no score without a locked
       rubric.
 - [ ] Machine check passes:
-      `python3 review-qc/scripts/reference_check.py ../../../../reference`
+      `python3 review-qc/scripts/reference_check.py ..`

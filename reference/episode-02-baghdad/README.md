@@ -8,4 +8,4 @@ References for this episode, grouped by target skill:
 Each entry is a catalogue card plus findings, named per
 `../README.md`. Findings are `[TEST pending Skipper]` until his
 verdict; nothing here is an active rule. Index: `../CATALOG.md`.
-Rules: `../../skill/00-reference/reference-deconstructor/`.
+Rules: `../reference-deconstructor/`.

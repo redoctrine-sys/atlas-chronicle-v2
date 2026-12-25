@@ -51,6 +51,17 @@ wins [LOCKED Skipper 2026-12-25]; superseded items live in
   breathing/silence markers map to measured timeline gaps; a marker
   producing 0 s is a recorded FAIL finding, not silence. Uniform large
   padding is no substitute for directed gaps on fast units.
+- [TEST 2026-12-25, beegnyc trial proposal] Accent words are marked
+  in the manifest per unit (`kata_aksen`): the word(s) carrying the
+  beat accent, recorded from the director note (`aksen=...`), so
+  assembly and subtitle timing can point at them. Marking never
+  changes canonical text.
+- [TEST 2026-12-25, beegnyc trial proposal] Every directed gap
+  records its kind and function in the manifest (`jeda_jenis`,
+  `jeda_fungsi`, from director notes `jeda_jenis=...`,
+  `jeda_fungsi=...`): e.g. breathing, punch, transition. An
+  unrecorded directed gap is a recorded finding at G-VO, not a
+  silent default.
 - [LOCKED Skipper 2026-12-23] 3 s of silence only at act boundaries
   and the heaviest punches. No extra JN pad: the Rel transition already
   gives about 4.2 s after a JN summary (see superseded).

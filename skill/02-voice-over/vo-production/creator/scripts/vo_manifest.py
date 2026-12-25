@@ -5,6 +5,27 @@ import argparse, datetime, hashlib, json, math, os, re, struct, sys, wave
 WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
 ID_BARIS = re.compile(r"^([SDNV]\d{2,3}[a-z]?|P\d{2}|B\d+-\d{2})$")  # + kode produksi (audit Duet 2026-12-15)   # kontrak ID script-forge §10 (rev. 2026-12-10: + N/V)
 JEDA = re.compile(r"jeda\s*=\s*(\d+(?:[.,]\d+)?)")
+AKSEN = re.compile(r"aksen\s*=\s*([^;|\]]+)")
+JEDA_JENIS = re.compile(r"jeda_jenis\s*=\s*([^;|\]]+)")
+JEDA_FUNGSI = re.compile(r"jeda_fungsi\s*=\s*([^;|\]]+)")
+
+
+def parse_catatan(catatan):
+    """Director note -> (jeda|None, kata_aksen[], jeda_jenis|None, jeda_fungsi|None).
+
+    Tokens: jeda=<s>, aksen=word1,word2, jeda_jenis=<kind>,
+    jeda_fungsi=<function> [TEST 2026-12-25, beegnyc trial proposal].
+    """
+    catatan = catatan or ""
+    m = JEDA.search(catatan)
+    jeda = float(m.group(1).replace(",", ".")) if m else None
+    ma = AKSEN.search(catatan)
+    aksen = [w.strip() for w in ma.group(1).split(",") if w.strip()] if ma else []
+    mj = JEDA_JENIS.search(catatan)
+    mf = JEDA_FUNGSI.search(catatan)
+    return (jeda, aksen,
+            mj.group(1).strip() if mj else None,
+            mf.group(1).strip() if mf else None)
 AMBANG_DBFS = -50.0
 LARI_MIN_DTK = 0.3
 
@@ -19,9 +40,9 @@ def parse_naskah(path):
     cols = None
     rows = []
     for line in lines:
-        mb = re.match(r"^[-*]\s+\*\*(P\d{2}|B\d+-\d{2})\*\*\s*(?:\[[^\]]*\]\s*)?[—-]\s*(.+)$", line.strip())
+        mb = re.match(r"^[-*]\s+\*\*(P\d{2}|B\d+-\d{2})\*\*\s*(?:\[([^\]]*)\]\s*)?[—-]\s*(.+)$", line.strip())
         if mb:
-            rows.append((mb.group(1), mb.group(2).strip(), None))
+            rows.append((mb.group(1), mb.group(3).strip(), parse_catatan(mb.group(2))))
             continue
         if not line.strip().startswith("|"):
             continue
@@ -37,9 +58,7 @@ def parse_naskah(path):
         teks = g("Narasi / Dialog").strip().replace("\\|", "|")
         if len(teks) > 1 and teks[0] in '"“' and teks[-1] in '"”':
             teks = teks[1:-1]
-        m = JEDA.search(g("Catatan sutradara"))
-        jeda = float(m.group(1).replace(",", ".")) if m else None
-        rows.append((cells[0], teks, jeda))
+        rows.append((cells[0], teks, parse_catatan(g("Catatan sutradara"))))
     if not rows:
         sys.exit("tidak ada baris S<nn>/D<nn>/P<nn>/B<n>-<nn> terbaca dari tabel naskah (kolom 'Narasi / Dialog' tidak ditemukan?)")
     return rows
@@ -127,7 +146,7 @@ def main():
     tot_kanon = tot_tts = 0
     tot_dur = 0.0
     tot_jeda = 0.0
-    for i, (id_baris, teks_kanon, jeda) in enumerate(rows):
+    for i, (id_baris, teks_kanon, (jeda, kata_aksen, jeda_jenis, jeda_fungsi)) in enumerate(rows):
         nama = id_baris + ".wav"
         path = os.path.join(a.vo_dir, nama)
         if not os.path.exists(path):
@@ -157,6 +176,8 @@ def main():
             "pace": round(kt / durasi, 3) if durasi else None,
             "laju_naskah": round(kk / durasi, 3) if durasi else None,
             "jeda_sesudah_rancang": jr, "jeda_sesudah_terukur": hening,
+            "kata_aksen": kata_aksen, "jeda_jenis": jeda_jenis,
+            "jeda_fungsi": jeda_fungsi,
             "kata_ts": None,
         })
     if hilang:

@@ -16,6 +16,10 @@ Per unit: `id_unit`, `id_baris` (script-forge line ID), `teks_kanon`,
 above −50 dBFS), `rms_dbfs`/`peak_dbfs` (loudness-lane proxy, not
 integrated LUFS), `kata_kanon`, `kata_tts`, `pace`,
 `laju_naskah`, `jeda_sesudah_rancang` vs `jeda_sesudah_terukur`,
+`kata_aksen[]` (beat-accent words from director note `aksen=...`),
+`jeda_jenis`/`jeda_fungsi` (directed-gap kind/function from director
+notes; `null` when unrecorded) [TEST 2026-12-25, beegnyc trial
+proposal],
 `kata_ts` (per word `{kata, i, mulai_s, selesai_s, ts_sumber}` relative
 to unit start; `null` until made; a changed WAV voids its `kata_ts`).
 

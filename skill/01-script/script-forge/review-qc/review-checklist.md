@@ -42,3 +42,27 @@ Run H-8, H-6 and the value-reversal test as defined in their homes
 §1). Findings are SUGGESTION only. Name the single weakest line per
 act and why, as a SUGGESTION with no number attached [TEST 2026-12-25].
 Skip the prologue frame and the final punch.
+
+## 5. beegnyc diagnostics [TEST 2026-12-25, trial proposal]
+
+SUGGESTION only, no score, no numeric gate. Locked prologue, JN,
+flash and epilogue lines are exempt where noted.
+
+- Question chain per block: state the question each block answers
+  and the one it opens; a block answering and opening nothing is
+  flagged (flash/JN/prologue/epilogue exempt).
+- Listen to the draft without pictures before locking: read or play
+  the full draft audio-only; stretches that only make sense with
+  the image are flagged.
+- Haiku cut test: try cutting a weak stretch hard; if nothing is
+  lost, suggest the cut. No percentage or word-count gate.
+- Pointed-evidence column: beside each claim, name the evidence
+  the viewer is shown; claims with no pointed evidence are flagged.
+- Leak taxonomy: name weak stretches empty / repeated / confusing /
+  flat / tiring, so the patch targets the named leak.
+- What-breaks per block: remove the block in your head; if nothing
+  downstream breaks, suggest cutting or merging it (locked lines
+  exempt).
+- Fresh-reader log, no score: a reader who has not seen the script
+  writes who-where-what per act from one read; mismatches with the
+  intended state are findings, never a grade.

@@ -197,6 +197,9 @@
   prologue promise); procedural lines (dates, ceremonies, offices,
   attendance lists) never run more than two in a row. This is a
   diagnosis brake, never a FAIL over the locked prologue.
+- [TEST 2026-12-25, beegnyc trial proposal] Pre-training: an
+  institution or component is introduced by name and shape before
+  its mechanism does work in the story.
 
 ### §2.1 Prologue and Skipper's language pattern (2026-12-25)
 

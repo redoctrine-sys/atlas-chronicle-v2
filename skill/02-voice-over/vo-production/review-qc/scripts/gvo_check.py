@@ -190,6 +190,30 @@ def main():
         baris("TERCATAT", f"statistik jeda ekor terukur: n={len(tails)} median {statistics.median(tails):.3f} dtk "
                           f"maks {max(tails):.3f} dtk; ekor ≥1,5 dtk: {', '.join(panjang) if panjang else 'tidak ada'}{rasio}")
 
+    # 13. Audit hening sejenis berurutan [TEST 2026-12-25, beegnyc trial
+    # proposal]: >=3 jeda terarah berurutan satu jeda_jenis = WARNING;
+    # jeda terarah tanpa jenis/fungsi tercatat = WARNING, bukan FAIL.
+    run_jenis, run_ids = None, []
+    def tutup_run():
+        if run_jenis and len(run_ids) >= 3:
+            print(f"  [WARNING] hening sejenis berurutan: {len(run_ids)} jeda '{run_jenis}' "
+                  f"pada {', '.join(run_ids)} (audit ritme, bukan gerbang)")
+    for u in units:
+        jenis = u.get("jeda_jenis") if (u.get("jeda_sesudah_rancang") or 0) > 0 else None
+        if jenis and jenis == run_jenis:
+            run_ids.append(u["id_baris"])
+        else:
+            tutup_run()
+            run_jenis, run_ids = jenis, [u["id_baris"]] if jenis else []
+    tutup_run()
+    tak_tercatat = [u["id_baris"] for u in units
+                    if (u.get("jeda_sesudah_rancang") or 0) > 0
+                    and not (u.get("jeda_jenis") and u.get("jeda_fungsi"))]
+    if berpausa:
+        baris("TERCATAT", "jeda terarah jenis/fungsi [TEST]: "
+              + (f"belum tercatat pada {', '.join(tak_tercatat)}" if tak_tercatat
+                 else "tercatat pada semua unit ber-jeda"))
+
     print()
     if GAGAL:
         print(f"G-VO: FAIL on {len(GAGAL)} automatic items.")

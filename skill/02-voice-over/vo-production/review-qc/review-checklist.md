@@ -18,6 +18,11 @@ every automatic item passes; the script says so in its summary.
 | 8 | Batch identity + retake log [TEST] | script | header batch recorded, one batch across units (mixed batch FAILs), retakes logged with reason |
 | 9 | Normalisation lane + gap stats [TEST] | script | per-unit RMS within ±0.5 dB of batch median (outside = warning); gap/onset statistics reported, tails ≥1.5 s listed |
 | 10 | ASR gate [TEST] | script + MANUAL | WhisperX/VAD transcript diff vs locked script (`references/asr-gate.md`, `scripts/asr_diff.py`): re-listen list cleared by Skipper's ear; heard pace/gaps audit the speed 88 + 0.50 s candidate |
+| 11 | Audio-only pass per act [TEST, beegnyc trial proposal] | MANUAL | each act heard without picture; stretches that only make sense with the image are findings |
+| 12 | Pulse report per act [TEST, beegnyc trial proposal] | script + MANUAL | per-act pace/gap pulse reported from manifest statistics; a report, never a gate |
+| 13 | Same-kind silence audit [TEST, beegnyc trial proposal] | script | three or more consecutive directed gaps of one `jeda_jenis` are reported as a warning; unrecorded kind/function on a directed gap is listed |
+| 14 | Small-speaker clarity [TEST, beegnyc trial proposal] | MANUAL | sampled units heard on a small speaker; unclear words are findings (no dB gate; mixing stays in assembly) |
+| 15 | Mute / label = spoken cross-check [TEST, beegnyc trial proposal] | MANUAL | muted pass: on-screen label text matches `teks_kanon` wording; subtitles stay mandatory [LOCKED], never optional |
 
 The agent does not listen: numbers (pace, duration, ASR) are agent
 evidence; how the voice sounds is Skipper's ear (or a labelled

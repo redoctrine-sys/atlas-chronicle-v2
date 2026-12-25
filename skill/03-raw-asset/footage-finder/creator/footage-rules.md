@@ -4,7 +4,7 @@ Single canonical home for footage-finding rules.
 [LOCKED Skipper 2026-12-25] Newer wins only between [LOCKED] rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
-to Skipper. Superseded items live in `references/superseded.md`, one
+to Skipper. Superseded items live in `support/superseded.md`, one
 line each.
 
 This skill finds and proves visual assets. It does not plan shots,

@@ -12,8 +12,8 @@ wording; only the folder changed.
 
 ## Creator rules
 - `creator/sync-rules.md`
-Superseded and classification records: `creator/references/`.
-Cross-lane synthesis [TEST]: `references/`.
+Superseded and classification records: `creator/support/`.
+Cross-lane synthesis [TEST]: `support/`.
 
 ## Review/QC
 - `review-qc/audio-visual-sync-checklist.md`

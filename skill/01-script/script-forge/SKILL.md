@@ -9,13 +9,13 @@ Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — making the script: `creator/script-rules.md` (the
   single canonical home for script rules; other topics follow in
-  stages), `creator/references/golden-examples.md` (imitate the move,
-  not the sentence), `creator/references/source-hierarchy.md`,
-  `creator/references/templates.md`, `creator/references/superseded.md`,
+  stages), `creator/support/golden-examples.md` (imitate the move,
+  not the sentence), `creator/support/source-hierarchy.md`,
+  `creator/support/templates.md`, `creator/support/superseded.md`,
   and `creator/scripts/script_stage.py`.
 - **Review/QC** — checking the script: `review-qc/review-checklist.md`
-  [TEST], `review-qc/references/review-briefs.md`,
-  `review-qc/references/recurring-defects.md`, and
+  [TEST], `review-qc/support/review-briefs.md`,
+  `review-qc/support/recurring-defects.md`, and
   `review-qc/scripts/script_check.py`.
 - **Shared** — `lint_rules.py` at this folder's root: declarative
   lint rules and internal-ID leak patterns used by both lanes;
@@ -32,22 +32,22 @@ This file holds only procedure and gates; rules are not copied here.
    Skipper for the G0 verdict, and the title year range is set from
    the audit's edge events
    (`skill/01-script/script-forge/creator/script-rules.md` §2;
-   template `creator/references/templates.md` §4). No outline
+   template `creator/support/templates.md` §4). No outline
    before G0 passes.
 2. **Outline**: acts/blocks, families, one irony sentence per family
    (`skill/01-script/script-forge/creator/script-rules.md` §2;
-   template `creator/references/templates.md` §1). The outline is
+   template `creator/support/templates.md` §1). The outline is
    approved by Skipper before prose.
 3. **Fact cards**: primary and backup cards separated; every claim
    sourced, unverified claims marked. Cards follow
    `skill/01-script/script-forge/creator/script-rules.md` §2
-   (template `creator/references/templates.md` §2).
+   (template `creator/support/templates.md` §2).
 4. **One full draft** in stage format: `## PROLOG`, `## BABAK …`,
    `### Blok n — …`, lines `- **CODE** [TAHUN: …] — VO text`, `[NAPAS]`
    markers, and breathing-pause summaries as their own VO lines.
    The prologue and flashes follow
    `skill/01-script/script-forge/creator/script-rules.md` §2.1
-   (stage format `creator/references/templates.md` §5).
+   (stage format `creator/support/templates.md` §5).
 5. **Machine check**: `creator/scripts/script_stage.py check` FAIL 0 and
    `script_stage.py sources` FAIL 0; run
    `review-qc/scripts/script_check.py lint` for stage directions, long
@@ -56,16 +56,16 @@ This file holds only procedure and gates; rules are not copied here.
    A script with FAIL > 0 is not sent to a reviewer.
 6. **One full review** (review-qc lane): the review is a separate
    pass by a reviewer who did not write the draft; brief from
-   `review-qc/references/review-briefs.md` §1; run
+   `review-qc/support/review-briefs.md` §1; run
    `review-qc/review-checklist.md` [TEST] and
-   `review-qc/references/recurring-defects.md`; MUST-FIX and
+   `review-qc/support/recurring-defects.md`; MUST-FIX and
    SUGGESTION findings separated (score rule:
    `creator/script-rules.md` §2); the reviewer opens the sources of
    risky lines and does not change the script. A review brief that
    needs fact verification states so explicitly.
 7. **Patch every MUST-FIX** in one new version (version notes:
-   `creator/references/templates.md` §3; diff brief:
-   `review-qc/references/review-briefs.md` §2); the old version is not
+   `creator/support/templates.md` §3; diff brief:
+   `review-qc/support/review-briefs.md` §2); the old version is not
    overwritten. Later rounds use only the diff pack
    (`script_stage.py diff-pack`) until 0 MUST-FIX. At most three
    versions. Reviewer replacements are drafts: check their card and

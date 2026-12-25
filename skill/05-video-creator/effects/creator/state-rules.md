@@ -5,7 +5,7 @@ Single canonical home for shot/beat state and transition rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`references/superseded.md`, one line each.
+`support/superseded.md`, one line each.
 
 States: `map`, `still`, `data-sheet`, `rel`, `quote`. A sequence
 is data; an undeclared state or transition does not render.

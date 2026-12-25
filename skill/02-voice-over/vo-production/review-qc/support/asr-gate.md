@@ -28,7 +28,7 @@ stays with Skipper's ear, and there is no score.
 2. **Word timestamps** — aligned words feed subtitle cues and
    trigger-word timing (zoom landings). They enter the manifest as
    `kata_ts` with `ts_sumber: asr` only after the calibration bar in
-   `creator/references/manifest-contract.md` is met; a confident
+   `creator/support/manifest-contract.md` is met; a confident
    timestamp on a wrong transcript is a defect, so diff first,
    timestamps second.
 3. **Pace/gap audit** — heard pace from the word span and inter-word

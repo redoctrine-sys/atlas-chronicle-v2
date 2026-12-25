@@ -7,7 +7,7 @@ are never gates; no scores without a rubric. Source strength labels
 (Kuat/Pendukung/Hati-hati/Bukan dasar) are beegnyc's own
 status-sumber; for Atlas every cluster stays [TEST] until Skipper
 judges a sounded clip. Clusters 1–20 span both lanes; this file
-holds the creator side, `../../review-qc/references/beegnyc-test-review.md`
+holds the creator side, `../../review-qc/support/beegnyc-test-review.md`
 the review side.
 
 1. **Beats, not cuts** (parent principle 1; 05 Kuat). What moves is

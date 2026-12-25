@@ -8,14 +8,14 @@ description: "Assemble an Atlas episode from locked inputs: per-line VO placed p
 Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — assembling: `creator/assembly-rules.md` (the single
-  canonical home for assembly rules), `creator/references/`
+  canonical home for assembly rules), `creator/support/`
   (declarative manifest + FFmpeg commands, subtitles, open-source
   synthesis, beegnyc [TEST] creator clusters, superseded), and
   `creator/scripts/` (`build_subtitles.py`, `chapters.py`,
   `cue_rules.py` shared cue constants).
 - **Review/QC** — proving the assembly:
   `review-qc/review-checklist.md` (gate G-ASSEMBLY),
-  `review-qc/references/` (recurring defects, beegnyc [TEST] review
+  `review-qc/support/` (recurring defects, beegnyc [TEST] review
   clusters), and `review-qc/scripts/` (`manifest_check.py`
   pre-assembly validator, `assembly_qc.py` technical QC).
 
@@ -49,7 +49,7 @@ copied here — they live in `creator/assembly-rules.md`.
    order, stop at manifest/contact-sheet/fixture work — no
    full-episode render, however green the other approvals are.
 1. Build the declarative assembly manifest
-   (`creator/references/manifest-and-ffmpeg.md`) from the combined
+   (`creator/support/manifest-and-ffmpeg.md`) from the combined
    per-unit manifest + VO manifest; it is the single render input.
    Log every external command verbatim.
 2. Pre-assembly gate on the manifest just built:

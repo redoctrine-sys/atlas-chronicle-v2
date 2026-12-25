@@ -4,6 +4,19 @@ Root-level changes only (README, structure). Skill changes
 live in each skill's own `CHANGELOG.md`. Every entry records the
 date, who changed it, what changed, and why.
 
+## 2026-12-25 — skill references/ folders renamed to support/
+
+- Who: Kowalski, on Skipper's approval (2026-12-25 18:14 WIB,
+  "Boleh rename").
+- What: All 47 `references/` folders inside `skill/` renamed to
+  `support/` (111 files); every path pointer updated (83 text
+  files). Root `reference/` untouched. Ownership checker now
+  FAILs a `references/` folder inside `skill/`, with a
+  break-one-thing fixture.
+- Why: `references/` inside every skill was confused with root
+  `reference/` (episode reference shelves); supporting documents
+  are support, not references.
+
 ## 2026-12-25 — external-name exception to the naming rule
 
 - Who: Kowalski, on Skipper's ruling (2026-12-25 18:06 WIB).

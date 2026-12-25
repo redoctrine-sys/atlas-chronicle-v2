@@ -9,13 +9,13 @@ Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — preparing QA evidence, not making shots:
   `creator/video-qa-rules.md` (the single canonical home for video-qa
-  rules), `creator/references/` (evidence-pack format, beegnyc
+  rules), `creator/support/` (evidence-pack format, beegnyc
   [TEST] creator clusters, superseded), and
   `creator/scripts/contact_sheet.py` (labelled episode/shot/join
   contact sheets via the external ffmpeg binary).
 - **Review/QC** — verdicting the rendered file:
   `review-qc/review-checklist.md` (gate G-VIDEO-QA),
-  `review-qc/references/` (recurring defects, open-source synthesis,
+  `review-qc/support/` (recurring defects, open-source synthesis,
   beegnyc [TEST] review clusters), and
   `review-qc/scripts/video_qc.py` (technical QC evidence checked
   against the 07-assembly report + sha256/bytes [TEST pending
@@ -60,7 +60,7 @@ points at the violated item and gives the verdict.
 1. Check the render hold first [LOCKED 2026-12-25, owned by
    `07-assembly`]: no full-episode render without a new Skipper
    order. Then creator builds the evidence pack
-   (`creator/references/evidence-pack.md`): shot-mode contact
+   (`creator/support/evidence-pack.md`): shot-mode contact
    sheets (first vs last frame, tail 2 s), join-mode boundary
    sheets around every join, episode sheet, beat frames, the claim
    list from continuity-review, and the detector whitelist written

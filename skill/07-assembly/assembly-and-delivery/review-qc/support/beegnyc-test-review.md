@@ -1,7 +1,7 @@
 # Beegnyc editing taste — review clusters [TEST 2026-12-25]
 
 Review side of the 20 [TEST] clusters; creator side (1–14) is in
-`../../creator/references/beegnyc-test-creator.md`. These passes
+`../../creator/support/beegnyc-test-creator.md`. These passes
 never hold the technical G-ASSEMBLY gate; findings are recorded and
 Skipper's eye/ear decides. No scores, tutorial numbers never gates.
 
@@ -39,4 +39,4 @@ Skipper's eye/ear decides. No scores, tutorial numbers never gates.
 Rejected beegnyc material (scores, hook/rehook formats, routine
 speed-ramp/whip/blur, grading-as-assembly, caption labels replacing
 burn-in, citing weak sources as their creator's teaching, old-repo
-rules) is recorded in `../../creator/references/superseded.md`.
+rules) is recorded in `../../creator/support/superseded.md`.

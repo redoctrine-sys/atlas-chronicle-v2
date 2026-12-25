@@ -8,12 +8,12 @@ description: "Choose and prove background music (bed) and sound effects for an A
 Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — deciding the sound: `creator/audio-rules.md` (the
-  single canonical home for BGM/SFX rules), `creator/references/`
+  single canonical home for BGM/SFX rules), `creator/support/`
   (output contract, library sources, episode music map, superseded),
-  and `creator/scripts/cue_check.py`. Skill-level `references/` holds
+  and `creator/scripts/cue_check.py`. Skill-level `support/` holds
   cross-lane synthesis notes.
 - **Review/QC** — proving the sound: `review-qc/review-checklist.md`
-  (gate G-AUDIO), `review-qc/references/recurring-defects.md`, and
+  (gate G-AUDIO), `review-qc/support/recurring-defects.md`, and
   `review-qc/scripts/ledger_check.py`.
 
 This file holds only procedure and gates; rules are not copied here.
@@ -24,7 +24,7 @@ This file holds only procedure and gates; rules are not copied here.
   VO manifest when it exists (`02-voice-over/vo-production`).
 - Out: `bgm-sfx-<slug>.md` decision document plus one credit-manifest
   entry per asset, in the exact shapes of
-  `creator/references/output-contract.md`. Assembly places cues from
+  `creator/support/output-contract.md`. Assembly places cues from
   measured VO onsets; cue anchors are script line IDs, never seconds.
 - Until 04 (story-and-shots) is migrated, the manifest schema lives
   in the v1 repo skill of that name (read-only). Master loudness
@@ -46,7 +46,7 @@ This file holds only procedure and gates; rules are not copied here.
    is a cue of its own. Run `cue_check.py` on the cue list, with
    `--vo-manifest` when it exists so dead anchors FAIL.
 4. Library first: every cue and bed need is searched in the verified
-   library table (`creator/references/library-sources.md`) before any
+   library table (`creator/support/library-sources.md`) before any
    generate/synthesise idea; those routes are locked off.
 5. Bed choice per act: one track per act, mood follows the beat, no
    competing vocals, Content ID marker checked before a track is

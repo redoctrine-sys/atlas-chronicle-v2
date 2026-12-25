@@ -2,7 +2,7 @@
 """Mechanical audit of a continuity QC pack (frame manifest).
 
 Rules: ../../creator/continuity-rules.md; schema:
-../../creator/references/frame-manifest.md.
+../../creator/support/frame-manifest.md.
 
 Evidence, not self-confession: every image and sheet file named in
 the manifest is opened (relative to the manifest), recognised as an

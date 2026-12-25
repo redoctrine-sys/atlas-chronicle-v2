@@ -1,7 +1,7 @@
 {
   "schema": "atlas-audio-pack-catalog/1",
   "checked": "2026-12-25",
-  "note": "Pack catalog only. Audio files stay outside this repo (episode/pack assets are not pushed). Per-asset ledger entry still required before use in an episode. 'Licence checked' is not 'verified source': only the allowlist in creator/references/library-sources.md may enter an episode ledger. Sources marked [TEST pending Skipper] were licence-checked on 2026-12-25 but are NOT in that table, so ledger_check.py FAILs them as UNVERIFIED until Skipper adds them; do not relabel their source to pass.",
+  "note": "Pack catalog only. Audio files stay outside this repo (episode/pack assets are not pushed). Per-asset ledger entry still required before use in an episode. 'Licence checked' is not 'verified source': only the allowlist in creator/support/library-sources.md may enter an episode ledger. Sources marked [TEST pending Skipper] were licence-checked on 2026-12-25 but are NOT in that table, so ledger_check.py FAILs them as UNVERIFIED until Skipper adds them; do not relabel their source to pass.",
   "sfx_packs": [
     {
       "name": "Motion Asset Pack v1.0 (Szaaonly)",

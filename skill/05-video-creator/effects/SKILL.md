@@ -13,8 +13,8 @@ wording; only the folder changed.
 ## Creator rules
 - `creator/state-rules.md`
 - `creator/vfx-rules.md`
-Superseded and classification records: `creator/references/`.
-Cross-lane synthesis [TEST]: `references/`.
+Superseded and classification records: `creator/support/`.
+Cross-lane synthesis [TEST]: `support/`.
 
 ## Review/QC
 - `review-qc/state-machine-checklist.md`

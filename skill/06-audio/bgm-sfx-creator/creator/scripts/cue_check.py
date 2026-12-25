@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a BGM/SFX cue list (JSON list) against creator/audio-rules.md.
 
-Schema: creator/references/output-contract.md. Each cue: {"id", "anchor"
+Schema: creator/support/output-contract.md. Each cue: {"id", "anchor"
 (script line ID + offset, e.g. "PA05a", "B1-01+0.4"), "trigger", "kind"
 SFX|BED|HENING, "description", "asset_id" or "empty_reason", optional
 "family" (e.g. "impact"), "marker_word", HENING "duration_s"}.

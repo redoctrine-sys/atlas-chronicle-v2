@@ -12,10 +12,10 @@ MUST-FIX or SUGGESTION (score rule: `../../creator/script-rules.md`
 You are the Atlas Chronicle script reviewer. Read-only; change no files.
 Read: <script>, <outline>, <cards>, <check output>,
 skill/01-script/script-forge/creator/script-rules.md §2–§2.1,
-skill/01-script/script-forge/creator/references/templates.md §1,
-skill/01-script/script-forge/creator/references/source-hierarchy.md,
+skill/01-script/script-forge/creator/support/templates.md §1,
+skill/01-script/script-forge/creator/support/source-hierarchy.md,
 skill/01-script/script-forge/review-qc/review-checklist.md,
-skill/01-script/script-forge/review-qc/references/recurring-defects.md.
+skill/01-script/script-forge/review-qc/support/recurring-defects.md.
 Do not propose a new concept.
 Counts, breath-span length, line lengths, and appendices are
 machine-checked; do not repeat them. Judge breathing only as

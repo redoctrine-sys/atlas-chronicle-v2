@@ -4,7 +4,7 @@
 review; it becomes a rule only after Skipper's verdict on a real
 episode. Findings are MUST-FIX or SUGGESTION (score rule:
 `../creator/script-rules.md` §2; MUST-FIX is defined once in
-`references/review-briefs.md`). The reviewer does not change the
+`support/review-briefs.md`). The reviewer does not change the
 script; the creator patches.
 
 Run at station 6 (one full review), after the machine gate passes.
@@ -46,7 +46,7 @@ SUGGESTION with the reason recorded.
 ## 4. Trial diagnostics
 
 Run H-8, H-6 and the value-reversal test as defined in their homes
-(`../creator/script-rules.md` §2; `../creator/references/templates.md`
+(`../creator/script-rules.md` §2; `../creator/support/templates.md`
 §1). Findings are SUGGESTION only. Name the single weakest line per
 act and why, as a SUGGESTION with no number attached [TEST 2026-12-25].
 Skip the prologue frame and the final punch.

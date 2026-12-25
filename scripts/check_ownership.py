@@ -20,6 +20,8 @@ FAILs when:
      - a skill folder missing SKILL.md/VERSION/CHANGELOG.md/
        README.md/result/ (00-tools excepted: list only)
      - TOOLS.md anywhere except skill/00-tools/
+     - a references/ folder inside skill/ (supporting documents
+       live in support/; references/ is only root reference/)
 
 Usage: python3 scripts/check_ownership.py [repo-root]
 Exit 0 = PASS, 1 = FAIL (findings printed), 2 = NOT MEASURED.
@@ -129,6 +131,11 @@ def main(root: Path) -> int:
                     f"and {home} ({rel}): {norm[:90]}...")
             else:
                 seen.setdefault(norm, (home, rel.as_posix()))
+
+    for path in sorted(skill_root.rglob("references")):
+        if path.is_dir():
+            fails.append(f"wrong room: references/ inside skill, "
+                         f"use support/: {path.relative_to(root)}")
 
     for path in sorted(root.rglob("*")):
         if not path.is_file() or ".git" in path.parts:

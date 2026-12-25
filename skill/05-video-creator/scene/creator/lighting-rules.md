@@ -5,7 +5,7 @@ Single canonical home for shot-lighting rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`references/superseded.md`, one line each.
+`support/superseded.md`, one line each.
 
 Atlas is a flat parchment map plus stills, not a lit 3D scene.
 Lighting here means three things only: relief shading direction on
@@ -67,6 +67,6 @@ a generative terrain/still brief. Everything else is a pointer.
   light direction inside one shot without a story reason recorded
   in the shot data.
 - Three-point / studio lighting setups as map rules (live-action
-  donor material; rejected, see `references/superseded.md`).
+  donor material; rejected, see `support/superseded.md`).
 - Using three.js scene lighting for locked labels, zoom levels,
   thumbnail, or fortress (standing v1 limit, kept).

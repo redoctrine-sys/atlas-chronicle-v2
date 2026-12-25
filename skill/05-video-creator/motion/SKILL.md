@@ -15,8 +15,8 @@ wording; only the folder changed.
 - `creator/constraint-rules.md`
 - `creator/keyframe-rules.md`
 - `creator/rigging-rules.md`
-Superseded and classification records: `creator/references/`.
-Cross-lane synthesis [TEST]: `references/`.
+Superseded and classification records: `creator/support/`.
+Cross-lane synthesis [TEST]: `support/`.
 
 ## Review/QC
 - `review-qc/camera-checklist.md`

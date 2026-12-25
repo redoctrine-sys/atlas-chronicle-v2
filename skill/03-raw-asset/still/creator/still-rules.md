@@ -147,7 +147,7 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   one third of a data sheet (ST-43) is [TEST pending Skipper]; its
   home is data-sheets, pointed at not copied.
 - Legacy panel minimum-interval gate (ST-41): superseded, see
-  `references/superseded.md`.
+  `support/superseded.md`.
 
 ## §4 Generation specification (ST-44–ST-48)
 

@@ -8,10 +8,10 @@ description: "Plan an Atlas episode shot by shot from the locked script, the G-V
 Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — making the plan: `creator/shot-rules.md` (the single
-  canonical home for shot-plan rules), `creator/references/`
+  canonical home for shot-plan rules), `creator/support/`
   (manifest contract, selection ledger, superseded).
 - **Review/QC** — checking the plan: `review-qc/review-checklist.md`
-  (gate G-SHOT), `review-qc/references/` (recurring defects), and
+  (gate G-SHOT), `review-qc/support/` (recurring defects), and
   `review-qc/scripts/shotplan_check.py`.
 
 This file holds only procedure and gates; rules are not copied here.

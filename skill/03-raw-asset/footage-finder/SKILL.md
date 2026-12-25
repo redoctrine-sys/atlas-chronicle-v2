@@ -8,17 +8,17 @@ description: "Find and prove visual assets (archive photos, stock clips, documen
 Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — finding the asset: `creator/footage-rules.md` (the
-  single canonical home for footage rules), `creator/references/`
+  single canonical home for footage rules), `creator/support/`
   (source map, provenance registry, output contract, superseded),
   `creator/assets/` (checked source-route catalog; routes checked
   2026-12-25, not verified assets), and
   `creator/scripts/candidate_check.py`.
 - **Review/QC** — proving the asset: `review-qc/review-checklist.md`
-  (gate G-FOOTAGE), `review-qc/references/recurring-defects.md`, and
+  (gate G-FOOTAGE), `review-qc/support/recurring-defects.md`, and
   `review-qc/scripts/footage_ledger_check.py`.
 
 This file holds only procedure and gates; rules are not copied here.
-Skill-level `references/` holds cross-lane synthesis notes.
+Skill-level `support/` holds cross-lane synthesis notes.
 
 ## Inputs and outputs
 
@@ -31,7 +31,7 @@ Skill-level `references/` holds cross-lane synthesis notes.
   rejection table, gap report, gate status), the asset package
   (selected + backup files, systematic names, sha256), and one
   credit-manifest entry per asset in the exact shape of
-  `creator/references/output-contract.md`.
+  `creator/support/output-contract.md`.
 - 04 story-and-shots is not migrated yet (its v2 folder is empty),
   so the panel-image route (original / generate / card) and the
   still style rules have no readable home to point at; the v1 skill
@@ -56,7 +56,7 @@ Skill-level `references/` holds cross-lane synthesis notes.
    allows, one SELECTED + one BACKUP; thin supply is recorded as a
    fact, never as a reason to lower the floor silently. Run
    `candidate_check.py` on the candidate set.
-3. Search by the source map (`creator/references/source-map.md`):
+3. Search by the source map (`creator/support/source-map.md`):
    synonyms, era terms, local-language variants, category walking
    on Commons, 4-dimension stock queries in small reviewed sets.
    Every query that produced a candidate is recorded.

@@ -69,7 +69,7 @@ Skipper's selection, not this catalog's.
   `render_peta_dunia_1204_v4.py` (same folder)
 - Type: Python/PIL renderer that produces E1 and the event masks;
   v4 is the reference implementation (944 lines per
-  `skills/map-creator/references/data-peta.md` §3).
+  `skills/map-creator/support/data-peta.md` §3).
 - Status: v4 **locked** as the style reference; v1–v3 **history**
   (do not overwrite, per data-peta §3).
 - Licence: own code; inputs under E4/E5 licences.
@@ -268,7 +268,7 @@ Skipper's selection, not this catalog's.
 ### E14. Manual border patches M1/M2 (described, overlays absent) — [UNSELECTED — awaiting Skipper selection]
 
 - Source (exact): described in
-  `skills/map-creator/references/data-peta.md` §4; overlay rasters
+  `skills/map-creator/support/data-peta.md` §4; overlay rasters
   `overlay-m1-v4.png` / `overlay-m2-v4.png` named there are **not
   present** in the v1 tree checked.
 - Type: M1 = Byzantine partition 1204 patch from Wikimedia

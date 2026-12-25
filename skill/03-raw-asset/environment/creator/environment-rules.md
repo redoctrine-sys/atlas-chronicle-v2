@@ -12,7 +12,7 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   as frame categories, replaced by continuous zoom level out of the
   world map. This beats the five locked levels of 2026-12-22/23
   (world / region 2000 / tactical 1000 / war 350 / micro 20 km);
-  the old table is superseded, see `references/superseded.md`.
+  the old table is superseded, see `support/superseded.md`.
 - [TEST pending Skipper] Zoom-band furniture/label/token re-derivation
   under continuous zoom (audit 2026-12-25: locked assets/furniture
   for only 1 of 152 map units); zoom numbers per beat (1x world,

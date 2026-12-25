@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gate G-SHOT automatic items: validate one block shot-manifest JSON.
 
-Contract: creator/references/manifest-contract.md.
+Contract: creator/support/manifest-contract.md.
 Exit 0 PASS (manual items may still be open), 1 FAIL, 2 HELD
 (recorded asset gap or Rel item-5 conflict pending Skipper).
 Without --script/--vo-manifest/--asset-manifest those cross-checks

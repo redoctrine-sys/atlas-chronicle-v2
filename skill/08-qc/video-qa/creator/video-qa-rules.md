@@ -2,7 +2,7 @@
 
 Single canonical home for video-qa rules. On conflict the newer rule
 wins [LOCKED Skipper 2026-12-25]; superseded items live in
-`references/superseded.md`, one line each. [TEST] and [PROPOSAL] never
+`support/superseded.md`, one line each. [TEST] and [PROPOSAL] never
 override [LOCKED]. [TEST]/[PROPOSAL] items are WARN and never hold
 a gate, except items explicitly marked **integration gate**, which
 refuse exactly as written pending Skipper's verdict. No score
@@ -16,8 +16,8 @@ Research basis (2026-12-25): `riset-qc-videoqa-20261225.md`,
 (v1 `video-qa` v1.1.9 read in full; the custom-skills copy was
 identical, one source). Open-source synthesis is [TEST] throughout
 and lives on the review side
-(`../review-qc/references/open-source-synthesis.md`); beegnyc
-creator clusters are [TEST] (`references/beegnyc-test-creator.md`);
+(`../review-qc/support/open-source-synthesis.md`); beegnyc
+creator clusters are [TEST] (`support/beegnyc-test-creator.md`);
 nothing was installed.
 
 Visual rules are pointed to, never copied: map furniture, wash, zoom
@@ -137,7 +137,7 @@ episode-2+ rules never re-judge the published episode 1.
   file (no silent system-font fallback). Six-second sampling hides
   defect duration: a duration claim is measured from the video or
   consecutive frames, never from the sheet. Evidence format:
-  `references/evidence-pack.md`.
+  `support/evidence-pack.md`.
 - [LOCKED, date unknown] Claim discipline: state what the evidence
   shows ("frames show the same jacket in shots 2–4"); "looks
   consistent" is not a claim; unchecked is "Unverified"; one piece of
@@ -232,7 +232,7 @@ episode-2+ rules never re-judge the published episode 1.
   question), L5 fact and monetisation (names/dates/borders correct
   or hedged, non-graphic stills, AI/synthetic label, licence log).
   Maximum status per layer and tool mapping:
-  `../review-qc/references/open-source-synthesis.md`.
+  `../review-qc/support/open-source-synthesis.md`.
 - [TEST 2026-12-25, pending Skipper] Every automatic detector carries
   a written exception whitelist, derived from the shot plan **before**
   final render (legitimate still/hold ranges, designed silence,
@@ -308,5 +308,5 @@ episode-2+ rules never re-judge the published episode 1.
   impression. The per-episode QC report is saved as its own file
   (findings per layer + whitelist + rule version), not only stated in
   chat. Editing-taste numbers stay [TEST] clusters
-  (`../review-qc/references/beegnyc-test-review.md`); they never hold
+  (`../review-qc/support/beegnyc-test-review.md`); they never hold
   the technical gate.

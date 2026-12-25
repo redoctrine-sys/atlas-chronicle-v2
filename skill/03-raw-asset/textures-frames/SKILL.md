@@ -9,12 +9,12 @@ Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — making/selecting the material: `creator/textures-frames-rules.md`
   (the single canonical home for these rules; every rule dated and
-  statused), `creator/references/superseded.md` (replaced material,
+  statused), `creator/support/superseded.md` (replaced material,
   recorded so it is not revived).
 - **Review/QC** — proving it: `review-qc/review-checklist.md`
-  (gate G-TEXTURES), `review-qc/references/recurring-defects.md`, and
+  (gate G-TEXTURES), `review-qc/support/recurring-defects.md`, and
   `review-qc/scripts/textures_frames_check.py` with `tests/run_fixtures.py`.
-- Skill-level `references/open-source-synthesis.md` holds cross-lane
+- Skill-level `support/open-source-synthesis.md` holds cross-lane
   synthesis notes [TEST]. `CATALOG.md` is the v1 classification this
   selection was made from; it is evidence, not an active rule.
 
@@ -22,7 +22,7 @@ This file holds only procedure and gates; rules are not copied here.
 Status words: [LOCKED Skipper <date>] is Skipper's verdict carried
 from v1; [TEST pending Skipper] is a trial/proposal awaiting his
 eye/ear verdict and never overrides a [LOCKED] rule; superseded
-material lives only in `creator/references/superseded.md`. Newer
+material lives only in `creator/support/superseded.md`. Newer
 [LOCKED] beats older [LOCKED] (2026-12-25). No score without a
 rubric locked by Skipper.
 

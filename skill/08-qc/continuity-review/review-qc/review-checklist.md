@@ -98,7 +98,7 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
       `wash-lingkaran`, `popup-menutup-legend`,
       `vignette-berulang`, `label-tempelan`, `region-tanpa-wash`
       — no [LOCKED] tag, so no FAIL), [LOCKED] tells and
-      integration-gate items FAIL (`references/tells-anti-ppt.md`).
+      integration-gate items FAIL (`support/tells-anti-ppt.md`).
 - [ ] A defect the eye caught that the audit passed has birthed a new
       tell/check entry plus an upstream lock.
 

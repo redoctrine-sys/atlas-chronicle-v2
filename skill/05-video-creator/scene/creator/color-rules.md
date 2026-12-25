@@ -5,7 +5,7 @@ Single canonical home for colour rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`references/superseded.md`, one line each.
+`support/superseded.md`, one line each.
 
 ## Wash and bases
 

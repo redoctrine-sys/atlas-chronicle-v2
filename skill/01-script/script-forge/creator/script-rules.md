@@ -8,7 +8,7 @@
   conflict, the newer one wins. Superseded material is not carried
   forward; it is recorded as replaced, never kept beside its
   replacement. Replaced rules are listed in
-  `references/superseded.md`, one line each: old rule → replaced by
+  `support/superseded.md`, one line each: old rule → replaced by
   → date. Every rule below carries its date; `date unknown` means
   the lock date is not yet traced.
 - [TEST 2026-12-25, pending Skipper] Newer wins only between [LOCKED] rules; [TEST] and [PROPOSAL] never override [LOCKED].
@@ -115,7 +115,7 @@
   sources; where only one exists, it enters as PASS — SINGLE SOURCE
   in distanced wording. An important fact needs at least one tier
   1–2 source (tiers and independence:
-  `references/source-hierarchy.md`).
+  `support/source-hierarchy.md`).
 - [LOCKED Skipper 2026-12-25] Secondary facts
   must be hedged with attribution no stronger than their source, or
   verified against an opened source before locking. Attribution

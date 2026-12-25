@@ -5,7 +5,7 @@ Single canonical home for picture-to-voice binding rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`references/superseded.md`, one line each.
+`support/superseded.md`, one line each.
 
 Subtitle split, one home each: **style** in
 03-raw-asset/typography, **sync** here,

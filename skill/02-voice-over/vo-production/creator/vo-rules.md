@@ -2,7 +2,7 @@
 
 Single canonical home for voice-over rules. On conflict the newer rule
 wins [LOCKED Skipper 2026-12-25]; superseded items live in
-`references/superseded.md`, one line each.
+`support/superseded.md`, one line each.
 [TEST 2026-12-25, pending Skipper] Newer wins only between [LOCKED]
 rules; [TEST] and [PROPOSAL] never override [LOCKED].
 
@@ -108,7 +108,7 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   verified by word-level ASR on units containing lexicon entries;
   failure fixes the entry and re-records the unit.
 - [TEST 2026-12-25] The ASR gate is WhisperX + Silero VAD run outside
-  this repo (`review-qc/references/asr-gate.md`): transcript diff
+  this repo (`review-qc/support/asr-gate.md`): transcript diff
   against the locked script builds the re-listen list, word
   timestamps feed subtitles/trigger words, heard pace and gaps audit
   the [TEST] speed 88 + 0.50 s candidate. ASR is evidence, never the
@@ -118,7 +118,7 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
 
 - [LOCKED, date unknown] `vo-manifest.json` (schema 1.0) is the single
   timing ruler: no downstream stage recomputes timing. Contract in
-  `references/manifest-contract.md`.
+  `support/manifest-contract.md`.
 - [TEST 2026-12-25] The manifest is rewritten from the real WAV files
   before assembly; a pre-record manifest (null durations) is never the
   ruler. Word counts follow the tokenizer basis; basis differences are

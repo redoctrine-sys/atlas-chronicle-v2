@@ -5,7 +5,7 @@ Single canonical home for map-effect look rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`references/superseded.md`, one line each.
+`support/superseded.md`, one line each.
 
 Atlas effects are code-drawn map marks on parchment, not a shader
 showcase. "Shader" here means the look of a declared effect

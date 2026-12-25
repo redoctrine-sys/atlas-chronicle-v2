@@ -14,8 +14,8 @@ wording; only the folder changed.
 - `creator/color-rules.md`
 - `creator/layout-rules.md`
 - `creator/lighting-rules.md`
-Superseded and classification records: `creator/references/`.
-Cross-lane synthesis [TEST]: `references/`.
+Superseded and classification records: `creator/support/`.
+Cross-lane synthesis [TEST]: `support/`.
 
 ## Review/QC
 - `review-qc/color-pipeline-checklist.md`

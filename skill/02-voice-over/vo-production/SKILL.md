@@ -8,11 +8,11 @@ description: "Produce and measure voice-over from a locked Atlas script: run TTS
 Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — making the VO: `creator/vo-rules.md` (the single
-  canonical home for voice-over rules), `creator/references/`
+  canonical home for voice-over rules), `creator/support/`
   (manifest contract, pace history, superseded), and
   `creator/scripts/vo_manifest.py`.
 - **Review/QC** — checking the VO: `review-qc/review-checklist.md`
-  (gate G-VO), `review-qc/references/` (recurring defects, ASR gate),
+  (gate G-VO), `review-qc/support/` (recurring defects, ASR gate),
   and `review-qc/scripts/` (`gvo_check.py`, `asr_diff.py`).
 
 This file holds only procedure and gates; rules are not copied here.
@@ -48,7 +48,7 @@ This file holds only procedure and gates; rules are not copied here.
    `--retake <ID>:<reason>` or the rewrite fails.
 6. Run gate G-VO (`review-qc/review-checklist.md`): automatic items by
    `gvo_check.py`, pronunciation by the ASR gate
-   (`review-qc/references/asr-gate.md`, diff by `asr_diff.py`),
+   (`review-qc/support/asr-gate.md`, diff by `asr_diff.py`),
    listening test by Skipper.
 7. Hand the manifest downstream; word timestamps for tagged words are
    completed before final render (`creator/vo-rules.md`).

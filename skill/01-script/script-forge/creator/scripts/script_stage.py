@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """script_stage.py — machine check for stage-format scripts (Atlas Chronicle).
 
-Format read (creator/references/templates.md, stage format):
+Format read (creator/support/templates.md, stage format):
   ### Blok 7 — England–France I (1199–1203)
   - **PA05a** — exact VO text [trailing bracket notes are dropped]
   - **[NAPAS]** / **[NAPAS — hening 3 s]** / **[TIRAI]** / **[Layar gelap]**
@@ -164,7 +164,7 @@ def cmd_cek(a):
     u, isi = baca(a.files[0])
     v, gagal, lihat = vo(u), [], []
     if not v:
-        print("FAIL  0 VO lines read — not stage format (see creator/references/templates.md)")
+        print("FAIL  0 VO lines read — not stage format (see creator/support/templates.md)")
         return 1
     n_kata = sum(len(kata(x["teks"])) for x in v)
     c = Counter(x["j"] for x in u)

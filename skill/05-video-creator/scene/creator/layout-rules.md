@@ -5,7 +5,7 @@ Single canonical home for frame-layout geometry.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`references/superseded.md`, one line each.
+`support/superseded.md`, one line each.
 
 Geometry lives here; font files, plaque style, and subtitle style
 live in 03-raw-asset/typography (pointed to, never restated). Numbers are at 1920×1080 unless
@@ -109,7 +109,7 @@ stated.
   (patch = FAIL, base home is the map-creator pointer).
 - Floral legend/inset border (cancelled 2026-12-22), legend
   width 304, inset 340×192, city/event rings, subtitle 40 px —
-  superseded numbers, see `references/superseded.md`.
+  superseded numbers, see `support/superseded.md`.
 - Caption drop/rail/embed overlay model (captions-overlay donor)
   for Atlas subtitles; subtitle placement is the locked plaque
   (typography style, assembly gate).

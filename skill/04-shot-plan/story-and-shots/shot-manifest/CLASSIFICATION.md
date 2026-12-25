@@ -13,6 +13,6 @@ Material gathered from Atlas v1, custom skills, and beegnyc, classified by kind.
 | Still status read from result manifest + cek_aset_basi, not typed [SP-8] | v1 story-and-shots SP-8 | ep2+ contract | Fullscreen pop-up needs vonis_fullscreen |
 | Troop block only with motion/contact that beat; no action = not drawn, not in legend [SP-7] | v1 story-and-shots SP-7 | ep2+ contract, Skipper locked 2026-12-24 | Garrison idle+no contact not drawn |
 | Scripts rencana_cek.py lint, validasi_rencana_episode.py, bangun_rencana_segmen.py | v1 story-and-shots scripts/ (1488+208+1476 lines) | tools in v1 | Not copied; classify at selection |
-| Moving-map renderer spec peta_gerak.py + satellite prep | v1 story-and-shots references/peta-gerak.md (306) + scripts | archive/generic; satellite banned for Atlas 1204 | Environment/video-creator overlap |
+| Moving-map renderer spec peta_gerak.py + satellite prep | v1 story-and-shots support/peta-gerak.md (306) + scripts | archive/generic; satellite banned for Atlas 1204 | Environment/video-creator overlap |
 | Credits manifest single licence schema | v1 story-and-shots lines 156-185 | active in v1 | Now shared credits-manifest/1 across stages |
 | Extra beat data columns from four-repo integration | v1 story-and-shots lines 1534-1547 | test integration 2026-12-24 | Fields not yet filled in real beat data |

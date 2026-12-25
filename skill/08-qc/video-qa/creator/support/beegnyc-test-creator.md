@@ -3,7 +3,7 @@
 Beegnyc is a general editing-taste repo, not Atlas rules until it
 passes Skipper's eye. Creator side: preparing the passes and the
 evidence they need. Review side:
-`../../review-qc/references/beegnyc-test-review.md`. These passes
+`../../review-qc/support/beegnyc-test-review.md`. These passes
 never hold the technical G-VIDEO-QA gate; findings are recorded and
 Skipper's eye/ear decides. No scores; tutorial numbers never gates.
 Atlas profile: map/timeline long-form (case 05) as the main case with
@@ -42,4 +42,4 @@ dialogue) is an anti-import fence, not a checklist.
    could sit in another video is telling, replace it.
 Map freeze-frame judging and measurable-rule discipline are review
 work, not creator preparation; they live in
-`../../review-qc/references/beegnyc-test-review.md` (items 11-12).
+`../../review-qc/support/beegnyc-test-review.md` (items 11-12).

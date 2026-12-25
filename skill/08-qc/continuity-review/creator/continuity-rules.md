@@ -2,7 +2,7 @@
 
 Single canonical home for continuity-review rules. On conflict the
 newer rule wins [LOCKED Skipper 2026-12-25]; superseded items live in
-`references/superseded.md`, one line each. [TEST] and [PROPOSAL] never
+`support/superseded.md`, one line each. [TEST] and [PROPOSAL] never
 override [LOCKED]. [TEST]/[PROPOSAL] items are WARN and never hold
 a gate, except items explicitly marked **integration gate**, which
 refuse exactly as written pending Skipper's verdict. No score without a rubric Skipper has locked;
@@ -14,7 +14,7 @@ Research basis (2026-12-25): `riset-qc-continuity-20261225.md`,
 `riset-qc-opensource-beegnyc-20261225.md` in `~/workspace/your_files/`
 (v1 `review_kontinuitas` v1.1.0 read in full; the custom-skills copy
 was byte-identical, one source, not two). Conflicts found there are
-resolved below, newer wins, and recorded in `references/superseded.md`.
+resolved below, newer wins, and recorded in `support/superseded.md`.
 
 Visual rules are pointed to, never copied: map furniture, wash dose,
 zoom grammar, still style, pop-up form and label geometry live in
@@ -71,8 +71,8 @@ plan — the absence is stated, not papered over with a copied rule.
 
 The creator lane makes no stills and no maps. It prepares evidence so
 the gate can judge from proof, not from claims. Formats:
-`references/frame-manifest.md` and
-`references/contact-sheet-and-fact-pack.md`.
+`support/frame-manifest.md` and
+`support/contact-sheet-and-fact-pack.md`.
 
 - [TEST 2026-12-25, integration gate, pending Skipper] The frame
   manifest is the single integration source, one entry per unit:
@@ -201,7 +201,7 @@ Skipper's eye, never silently upgraded or hidden).
   sortie; the legend lists only who appears. Readable Abbasid blue
   with an anti-near-black gate. The drawing rules live in
   `05-video-creator`; the verdict and the tells catalogue
-  (`../review-qc/references/tells-anti-ppt.md`) live here.
+  (`../review-qc/support/tells-anti-ppt.md`) live here.
 - [TEST 2026-12-25, pending Skipper] A flood is an irregular wash,
   never a circle (`wash-lingkaran` tell). WARN/report until
   Skipper locks the flood form; the troops/blue lock above is
@@ -300,7 +300,7 @@ Skipper's eye, never silently upgraded or hidden).
   `../review-qc/scripts/manifest_audit.py` (manifest, sheet, label,
   pop-up, duplicate, fallback, `potong_kata`, text==script); the
   13 anti-PPT codes and the tells catalogue are specified in
-  `../review-qc/references/tells-anti-ppt.md` — codes whose inputs
+  `../review-qc/support/tells-anti-ppt.md` — codes whose inputs
   (beat timing, text levels, zoom factors) are not in the frame
   manifest are MANUAL there, not claimed as script-checked.
 - [TEST 2026-12-24, pending Skipper] A new tell only enters the

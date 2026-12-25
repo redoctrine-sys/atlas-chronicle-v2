@@ -11,7 +11,7 @@ in this repo.
 - Candidate indexes (Openverse, image search) find candidates; they
   never prove a licence. The file page is read on the download day.
 - A source joins the provenance registry only after delivering a
-  gate-passing asset (`../references/provenance-registry.md`).
+  gate-passing asset (`../support/provenance-registry.md`).
 - Every used asset still gets its own credit-manifest entry with
   sha256; this catalog never substitutes for that entry.
 

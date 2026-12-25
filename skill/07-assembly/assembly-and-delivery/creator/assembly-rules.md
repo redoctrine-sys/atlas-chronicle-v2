@@ -2,7 +2,7 @@
 
 Single canonical home for assembly-and-delivery rules. On conflict
 the newer rule wins [LOCKED Skipper 2026-12-25]; superseded items
-live in `references/superseded.md`, one line each. [TEST] and
+live in `support/superseded.md`, one line each. [TEST] and
 [PROPOSAL] never override [LOCKED]. No score without a rubric
 Skipper has locked; gates pass or fail per written item.
 
@@ -11,7 +11,7 @@ report and open-source report in `~/workspace/your_files/`
 (`riset-assembly-v1-tersebar-20261225.md`,
 `riset-assembly-opensource-20261225.md`). Internal v1 conflicts
 K1–K8 from that report are resolved below, newer wins, and recorded
-in `references/superseded.md`.
+in `support/superseded.md`.
 
 ## Hold and honest stage labels
 
@@ -87,7 +87,7 @@ hold, NOT MEASURED is never PASS.
   places each line WAV at its timeline onset (`onset_s` in the
   assembly manifest, from the final onsets file — not `onset_dtk`,
   which is the first voiced frame inside the WAV; field mapping in
-  `references/manifest-and-ffmpeg.md`) plus designed pause,
+  `support/manifest-and-ffmpeg.md`) plus designed pause,
   inserts designed silence, and completes measured pauses; it never
   recomputes line timing. SRT/ASS cues are built from the same final
   onsets (sync gate).
@@ -206,11 +206,11 @@ hold, NOT MEASURED is never PASS.
   0.8 s region->tactical join belongs to legacy level plans only —
   region/tactical as frame levels are retired [2026-12-25] in
   favour of continuous zoom from the world map (see
-  `references/superseded.md`); do not apply it to continuous-zoom
+  `support/superseded.md`); do not apply it to continuous-zoom
   plans.
 - [TEST 2026-12-25] The beegnyc transition ladder may be tried on
   joins nothing else locks; never a pass/fail condition (see
-  `references/beegnyc-test-creator.md`).
+  `support/beegnyc-test-creator.md`).
 
 ## Subtitles
 
@@ -428,9 +428,9 @@ hold, NOT MEASURED is never PASS.
 - [LOCKED 2026-12-25] FFmpeg/ffprobe are external CLI binaries, never
   linked, bundled or committed; filtergraphs are built as data from
   the manifest, inspected before running, and the exact command is
-  logged (see `references/manifest-and-ffmpeg.md`). Nothing is
+  logged (see `support/manifest-and-ffmpeg.md`). Nothing is
   downloaded or installed by this skill; adopting a new dependency
   needs its own decision. Open-source synthesis and rejections:
-  `references/open-source-synthesis.md`. Beegnyc editing taste enters
-  only as [TEST] clusters (`references/beegnyc-test-creator.md`,
+  `support/open-source-synthesis.md`. Beegnyc editing taste enters
+  only as [TEST] clusters (`support/beegnyc-test-creator.md`,
   review counterpart in review-qc); tutorial numbers are never gates.

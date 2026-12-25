@@ -2,12 +2,12 @@
 
 Single canonical home for shot-plan rules. On conflict the newer rule
 wins [LOCKED Skipper 2026-12-25]; superseded items live in
-`references/superseded.md`, one line each.
+`support/superseded.md`, one line each.
 [TEST 2026-12-25, pending Skipper] Newer wins only between [LOCKED]
 rules; [TEST] and [PROPOSAL] never override [LOCKED].
 Selected 2026-12-25 from the 66 classified v1 materials in
 `../*/CLASSIFICATION.md`; the disposition of every material is in
-`references/selection-ledger.md`. Taste verdicts are Skipper's eye;
+`support/selection-ledger.md`. Taste verdicts are Skipper's eye;
 nothing below decides a pending verdict.
 
 ## Order of work: raw asset first
@@ -17,7 +17,7 @@ nothing below decides a pending verdict.
   depends on (still / footage / environment / typography / data
   sheet) by manifest reference. This inverts the v1 documentary
   order (lock a visual source class per shot, then search); that
-  order is superseded, see `references/superseded.md`.
+  order is superseded, see `support/superseded.md`.
 - [TEST 2026-12-25, integration gate] A missing raw asset is a recorded gap
   with a named fallback decision, never a silent substitution.
   Fallback frames in a plan ready for sheet/render = 0; a plan with
@@ -212,7 +212,7 @@ nothing below decides a pending verdict.
 
 - [TEST 2026-12-25, ep2+ contract/active in v1, Skipper lock untraced] The block JSON is the source of truth; the
   Markdown table is generated from it. Mandatory beat fields and the
-  header contract are in `references/manifest-contract.md`. A plan
+  header contract are in `support/manifest-contract.md`. A plan
   with 0 beats examined fails.
 - [TEST 2026-12-25, ep2+ contract/active in v1, Skipper lock untraced] On-screen text is English, for viewers.
   Panel codes, verification status, and production notes live only

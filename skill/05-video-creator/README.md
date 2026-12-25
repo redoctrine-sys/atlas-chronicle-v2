@@ -8,9 +8,9 @@ discipline skills plus four pointer folders. Each former discipline
 keeps its own rule file inside its function skill — one rule, one
 home; only the folders merged. The old pointer folders are
 dissolved: engine executor record in
-`motion/creator/references/engine-executor.md`, map-timeline split
-index and map-creator pointer in `scene/creator/references/`,
-map-code-animation pointer in `effects/creator/references/`.
+`motion/creator/support/engine-executor.md`, map-timeline split
+index and map-creator pointer in `scene/creator/support/`,
+map-code-animation pointer in `effects/creator/support/`.
 
 ## Contents
 

@@ -68,6 +68,8 @@ def main() -> int:
     case("missing VERSION fails", lambda r: (
         r / "skill/01-script/script-forge/VERSION").unlink(), 1)
     case("unknown top-level fails", lambda r: (r / "junk").mkdir(), 1)
+    case("references folder inside skill fails", lambda r: (
+        r / "skill/01-script/script-forge/creator/references").mkdir(), 1)
 
     print(f"{sum(cases)}/{len(cases)} fixtures pass")
     return 0 if all(cases) else 1

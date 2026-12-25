@@ -5,7 +5,7 @@ per written rule in `../creator/assembly-rules.md` (pointed to, never
 restated with new numbers). No score. NOT MEASURED is not PASS.
 Skipper's eye/ear is the last item; the gate never fully passes
 while it is open. Beegnyc [TEST] passes
-(`references/beegnyc-test-review.md`) are recorded separately and
+(`support/beegnyc-test-review.md`) are recorded separately and
 never hold this technical gate.
 
 ## Hold and inputs (pre-assembly)

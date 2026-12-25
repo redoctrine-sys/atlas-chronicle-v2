@@ -4,7 +4,7 @@ Single canonical home for background-music and sound-effect rules.
 [LOCKED Skipper 2026-12-25] Newer wins only between [LOCKED] rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
-to Skipper. Superseded items live in `references/superseded.md`, one
+to Skipper. Superseded items live in `support/superseded.md`, one
 line each.
 
 This skill chooses and proves sound. It does not mix, master, or
@@ -21,7 +21,7 @@ bed-to-VO relations, cue density, licence completeness.
   the old mixing stage are locked off; activating them needs a new
   Skipper decision.
 - [LOCKED, date unknown] The licence gate beats taste. A source
-  outside the verified table (`references/library-sources.md`) is
+  outside the verified table (`support/library-sources.md`) is
   UNVERIFIED and is not used, however well it fits. "Royalty-free"
   is not "claim-free": every asset carries URL + licence + sha256,
   recorded on the download day because licences change.
@@ -178,7 +178,7 @@ bed-to-VO relations, cue density, licence completeness.
   line ID, LU VO, LU bed, and the difference. How very short lines
   are measured is assembly's to fix. Measurement method (distribution,
   canonical meter, VAD fallback) lives in
-  `../review-qc/references/measurement.md`; only the thresholds above
+  `../review-qc/support/measurement.md`; only the thresholds above
   are rules of this file.
 - [TEST, date unknown] SFX at a VO word at least 12 LU under VO;
   any 3 s window containing VO keeps VO at least 15 LU above other
@@ -279,7 +279,7 @@ bed-to-VO relations, cue density, licence completeness.
 ## Glossary
 
 - Tier 1: synthetic/in-app beds (source doctrine, not this skill).
-  Tier 2: verified library sources in `references/library-sources.md`.
+  Tier 2: verified library sources in `support/library-sources.md`.
 - K1/K4: clipper production cases (trailer/dialogue) in the case
   mapping; equivalents in other productions follow the same rule.
 - L25: map-timeline lock 25 (episode 1 music direction per act,

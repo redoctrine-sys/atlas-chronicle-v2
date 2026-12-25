@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """asr_diff.py — transcript-vs-locked-script diff for the ASR gate [TEST
 2026-12-25]. Consumes transcripts produced outside this repo (WhisperX +
-Silero VAD, see ../references/asr-gate.md); downloads/installs nothing.
+Silero VAD, see ../support/asr-gate.md); downloads/installs nothing.
 
 Input JSON: {"<id_baris>": {"text": "...", "words": [{"word": "...",
 "start": 0.0, "end": 0.4}]}} — words optional. Mismatches become a

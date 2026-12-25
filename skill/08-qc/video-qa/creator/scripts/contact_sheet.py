@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build labelled contact sheets + frame sidecar from a rendered file.
 
-Modes (format: ../references/evidence-pack.md):
+Modes (format: ../support/evidence-pack.md):
 - episode: 1 frame / --every s (default 6) or explicit --times,
   960x540 cells, two columns [LOCKED 2026-12-18], paginated
   (--rows-per-sheet) so a long episode never becomes one giant PNG.

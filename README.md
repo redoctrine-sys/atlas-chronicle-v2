@@ -13,7 +13,10 @@ by target skill), in one door;
 see `reference/README.md`. Every skill folder
 carries `SKILL.md` (the rules — one rule, one home), `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
-work results. Start from the stage README, then the skill README,
+work results. Supporting documents inside a skill (open-source
+synthesis, superseded records, contracts) live in `support/`
+folders — renamed from `references/` on 2026-12-25 so they are
+not confused with root `reference/`. Start from the stage README, then the skill README,
 then `SKILL.md`. Tools to install per stage/skill (version,
 licence, required vs optional, VM status) live in
 `skill/00-tools/TOOLS.md`, before the production stages;

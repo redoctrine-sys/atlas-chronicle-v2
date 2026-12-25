@@ -9,11 +9,11 @@ Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — preparing QC material, not making stills/maps:
   `creator/continuity-rules.md` (the single canonical home for
-  continuity-review rules), `creator/references/` (frame-manifest
+  continuity-review rules), `creator/support/` (frame-manifest
   schema, contact sheet + fact pack format, superseded), and no
   generator scripts — the pack is assembled from owner-stage assets.
 - **Review/QC** — judging the pack: `review-qc/review-checklist.md`
-  (gate G-CONT), `review-qc/references/` (tells / anti-PPT catalogue,
+  (gate G-CONT), `review-qc/support/` (tells / anti-PPT catalogue,
   recurring defects), and `review-qc/scripts/manifest_audit.py`
   (mechanical manifest/sheet/label audit).
 
@@ -44,13 +44,13 @@ the verdict, it never restates the rule with new numbers.
 ## Procedure
 
 1. Creator builds the frame manifest
-   (`creator/references/frame-manifest.md`): one entry per unit,
+   (`creator/support/frame-manifest.md`): one entry per unit,
    ordered final images, `potong_kata`, kind/display/owner per image,
    text exactly the locked script, on-screen labels per unit, claim
    sentence, fact references, state fingerprint (hash of beat data /
    assets / config / code / frame number).
 2. Creator builds contact sheets and the fact pack
-   (`creator/references/contact-sheet-and-fact-pack.md`) and declares
+   (`creator/support/contact-sheet-and-fact-pack.md`) and declares
    each sheet complete or incomplete explicitly. A placeholder only
    ever appears on a sheet declared incomplete.
 3. Mechanical audit first:

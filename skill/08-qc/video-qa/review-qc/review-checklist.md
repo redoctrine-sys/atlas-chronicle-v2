@@ -116,7 +116,7 @@ failure at an early gate never reaches the full watch.
 
 - [ ] Mute / audio-only / SFX-only / small-screen / what-breaks /
       pace-curve / hold findings recorded with timestamps
-      (`references/beegnyc-test-review.md`); never hold this gate.
+      (`support/beegnyc-test-review.md`); never hold this gate.
 
 ## HUMAN
 

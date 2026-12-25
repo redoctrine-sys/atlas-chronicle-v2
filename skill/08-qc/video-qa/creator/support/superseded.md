@@ -40,7 +40,7 @@ and `riset-qc-opensource-beegnyc-20261225.md` (2026-12-25).
   blur/block/broadcast absolute gates, cut-detection truth, Whisper
   truth, QCTools/MediaInfo dependencies, ML taste judge, imported
   format numbers, retention gate, single score) -> recorded with
-  reasons in `../../review-qc/references/open-source-synthesis.md`
+  reasons in `../../review-qc/support/open-source-synthesis.md`
   (review-side home, moved 2026-12-25).
 - Beegnyc scores / hook-rehook / mechanical rehook / agent
   self-verdict without blind check -> rejected; [TEST] clusters only.

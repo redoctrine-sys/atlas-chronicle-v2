@@ -34,7 +34,7 @@ against `license`; `url` is only the file/download URL.
 
 Licence-checked but NOT in the verified allowlist [TEST pending
 Skipper] — the ledger FAILs these as UNVERIFIED until Skipper adds
-a source to the table in `../references/library-sources.md`:
+a source to the table in `../support/library-sources.md`:
 YouTube Audio Library (standard no-credit or CC BY per track,
 copyright-safe on YouTube only), wyzowl/sfx-kit, sfxfree, Free
 Music Archive, OpenGameArt.

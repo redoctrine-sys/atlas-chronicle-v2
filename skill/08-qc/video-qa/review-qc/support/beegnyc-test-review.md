@@ -1,7 +1,7 @@
 # Beegnyc editing taste — review clusters [TEST 2026-12-25]
 
 Review side of the [TEST] clusters; creator side (preparation) is in
-`../../creator/references/beegnyc-test-creator.md`. These passes never
+`../../creator/support/beegnyc-test-creator.md`. These passes never
 hold the technical G-VIDEO-QA gate; findings are recorded per layer
 with timestamps and Skipper's eye/ear decides. No scores, tutorial
 numbers never gates, retention is monitoring only.
@@ -58,5 +58,5 @@ numbers never gates, retention is monitoring only.
 Rejected beegnyc material (scores, hook/rehook formats, retention as
 a gate, importing short/ad numbers, agent judging its own draft
 without a blind check) is recorded in
-`../../creator/references/superseded.md` and
+`../../creator/support/superseded.md` and
 `open-source-synthesis.md`.

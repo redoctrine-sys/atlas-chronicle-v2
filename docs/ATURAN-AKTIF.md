@@ -1,103 +1,193 @@
-# ATURAN AKTIF — Atlas Chronicle (satu rumah kanonik)
+# ATURAN AKTIF — Atlas Chronicle
 
-Berlaku sejak 2026-12-25. Aturan Skipper menang atas saran reviewer/skill.
-Aturan yang digantikan dicatat satu baris [DIGANTIKAN], tidak disalin penuh.
+Satu-satunya rumah aturan aktif. Skill, checklist, dan engine hanya
+menunjuk ke sini; bila ada bunyi lain yang bertentangan, berkas ini menang.
+Status tiap aturan: **[TERKUNCI Skipper]** / **[UJI]** / **[USULAN]**.
+Status tidak naik tanpa vonis Skipper.
 
-## Konsep dan naskah
+## §1 Konsep seri
 
-- Premis = keadaan dunia pada potongan linimasa; kota judul = penanda
-  waktu. Arc terkait = tulang + kilasan tak terkait; hidup orang biasa
-  wajib; mekanisme "berita" ditolak; story hanya bila signifikan + ironi
-  terang; durasi mengikuti napas. Standar Skipper: "aku cukup dengan
-  video yang menggairahkan untuk ditonton".
-- **Prolog (2026-12-25):** rentang tahun dulu ("This is the story of the
-  years <awal> to <akhir>."), lalu penanda masa ("One marker of that age
-  is the fall of <kota>."), lalu sebutan kota penanda, lalu tragedi
-  penanda subjek-objek jelas, lalu kilasan area lain.
-- **Kilasan area satu pola bahasa (2026-12-25, utamanya prolog):**
+- [TERKUNCI Skipper] Episode = keadaan dunia pada satu potongan linimasa;
+  kebanyakan isinya kekacauan, tetapi kekacauan bukan premis tunggal.
+  Penonton tahu sechaos apa dunia itu dan menerima informasi, bukan
+  dibuat merasakan menjadi penduduk.
+- [TERKUNCI Skipper] Kota pada judul = penanda waktu, bukan pusat cerita.
+  Seri tidak terikat satu benang; usulan episode wajib menawarkan di luar
+  benang yang sedang berjalan juga.
+- [TERKUNCI Skipper] Arc terkait = tulang, ditambah kilasan tak terkait.
+  Hidup orang biasa wajib. Mekanisme "berita" ditolak. Story hanya bila
+  signifikan dan ironinya terang. Durasi mengikuti napas, bukan target.
+- [TERKUNCI Skipper] Standar: "aku cukup dengan video yang menggairahkan
+  untuk ditonton". Kekuatan arc = diagnosis longgar, bukan gerbang/skor.
+- [TERKUNCI Skipper] Tiga larangan mutlak: wilayah demi wilayah, rancu,
+  karang data.
+
+## §2 Naskah
+
+- [TERKUNCI Skipper] Tanpa ambiguitas: pelaku, armada, dan pasukan
+  dinamai asal + muatan + pemimpinnya. Kata ganti hanya bila calon
+  pemiliknya tunggal dan sudah disebut.
+- [TERKUNCI Skipper] Casus belli wajib pemicu + validasi. "Peace" hanya
+  sesudah perang sebelumnya diceritakan. Alasan pasca-damai tidak boleh
+  menjadi alasan perang pra-damai.
+- [TERKUNCI Skipper] Pola: jembatan arc lama → siapa → taruhan → pemicu
+  manusiawi → keputusan → peristiwa → akibat → ironi. Detail, jangan
+  bertele-tele.
+- [TERKUNCI Skipper] Blok penjelasan tanpa adegan dan tanpa tragedi
+  dipotong atau dijadikan adegan.
+- [TERKUNCI Skipper] Kata terkunci tidak diubah tanpa izin Skipper.
+  Narasi boleh di-twist mengikuti visual; yang belum verified ditandai
+  [BELUM VERIFIED], di-hedge, dan tidak jadi fakta persis VO/label.
+- [TERKUNCI Skipper] Tanpa skor tanpa rubrik yang dikunci Skipper.
+- [TERKUNCI Skipper] Quote layar hanya yang terverifikasi kata-per-kata
+  terhadap edisinya (episode 2: hanya Juwayni).
+
+### §2.1 Prolog dan pola bahasa Skipper (2026-12-25)
+
+- [TERKUNCI Skipper] Urutan prolog: rentang tahun episode → penanda masa
+  → sebutan kota penanda → tragedi penanda dengan subjek-objek jelas →
+  kilasan area lain → jembatan ke blok pertama.
+  Contoh rangka: "This is the story of the years <awal> to <akhir>." /
+  "One marker of that age is the fall of <kota>." / "<Kota> was <sebutan
+  kota bagi zamannya>."
+- [TERKUNCI Skipper] Kilasan area lain satu pola bahasa, utamanya prolog:
   "In <tempat>, <siapa melakukan apa>, padahal/karena <ironinya>."
-  Menyapu barat ke timur; tiap kilasan janji yang dibayar di bloknya.
-- Tanpa ambiguitas: pelaku/armada/pasukan dinamai asal + muatan +
-  pemimpin; casus belli = pemicu + validasi; "peace" hanya sesudah
-  perang sebelumnya diceritakan; kata ganti hanya bila calonnya tunggal.
-- Blok penjelasan tanpa adegan dan tanpa tragedi dipotong/dijadikan adegan.
-- **Tanpa skor tanpa rubrik** yang dikunci Skipper.
-- Kata terkunci tidak diubah tanpa izin Skipper; narasi boleh di-twist
-  mengikuti visual, yang belum verified ditandai [BELUM VERIFIED] dan
-  tidak jadi fakta persis tanpa hedge/vonis.
-- Quote layar hanya yang terverifikasi kata-per-kata (episode 2: Juwayni).
+  Tempat di awal, pelaku dan tindakan eksplisit, klausa padahal/karena/
+  although/because memuat ironi atau sebabnya. Urutan menyapu barat ke
+  timur; tiap kilasan janji yang dibayar di bloknya.
 
-## Visual dan peta
+## §3 Visual: model Vox dan zoom
 
-- **Model Vox untuk world map (2026-12-25), pembedanya permainan zoom:**
-  satu base world map, kamera kontinu, zoom di kata tempat, zoom-out
-  kilasan area, pan menyusuri, tahan diam saat pukulan; satu gerak pelan
-  per transisi, tidak sama dua beat berurutan. Pin/label selalu code,
-  base bersih tanpa label terbakar.
-- **Region/tactical dihapus (2026-12-25)** sebagai kategori frame,
-  diganti zoom level kontinu (usulan keterbacaan: 1x world, 2–3x
-  kawasan, 5–8x lokal hanya bila base ≥3840px).
-  [DIGANTIKAN 2026-12-25: lima level world/region 2000/tactical 1000/
-  war 350/micro 20 sebagai kategori frame; war/micro tetap untuk
-  pertempuran.]
-- Contour/relief: world Vox datar; lapisan relief fade-in saat zoom
-  dalam (tile relief bersih sejajar base, bukan ekstrak frame berlabel).
-- Peta fullscreen sampai tepi frame; peta berkotak margin krem = cacat.
-  Data sheet boleh panel; still bersih, inset hanya data sheet.
-- Peta, still, data sheet sejajar sebagai alat informasi; beat VO memilih.
-  Peta kosong >3 dtk diperingatkan, >6 dtk wajib alasan tertulis/ganti
-  visual ("Aku tidak ingin peta kosong tanpa action terlalu lama").
-- Aset terkunci diajukan untuk dipakai di frame yang cocok (blok pasukan,
-  shield token 50×61 emblem terverifikasi, ship v4, castle micro denah,
-  panah gradasi A, banner, inset/legend) dan frame peta lolos gate
-  acuan terkunci sebelum assembly.
-- Tokoh bernama dari belakang/jauh/siluet; figurant anonim boleh menghadap
-  kamera; still non-grafis tanpa darah; pertempuran tidak fullscreen,
-  hanya akibat sesudah kontak. Pop-up tokoh penting, bukan fullscreen.
-- Subtitle plakat Alegreya; grading render ulang base, bukan patch;
-  background terkunci tidak di-patch.
+- [TERKUNCI Skipper] Model visual prolog laneH2 dipakai (vonis
+  2026-12-25 "Pakai model ini"). Model Vox dipakai untuk world map;
+  pembedanya permainan zoomnya.
+- [TERKUNCI Skipper] Satu base world map, kamera kontinu, bukan cut antar
+  panel level. Zoom berjalan pada kata tempat; still masuk pada kata
+  peristiwa. Satu gerak kamera pelan per transisi; isi bergiliran dan
+  peta tidak sama dua beat berurutan.
+- [TERKUNCI Skipper] Region dan tactical dihapus sebagai kategori frame,
+  diganti zoom level kontinu dari world map.
+- [USULAN] Angka zoom level untuk keterbacaan: 1x world, 2–3x kawasan,
+  5–8x lokal hanya bila base ≥3840px. Base 1920px pecah di zoom 5x.
+- [UJI] Lapisan contour/relief fade-in saat zoom dalam, dari tile relief
+  bersih sejajar base. World Vox sekarang datar tanpa contouring.
+- [TERKUNCI Skipper] Pin dan label selalu code di atas base bersih;
+  label tidak terbakar di base.
+- [TERKUNCI Skipper] Peta fullscreen sampai tepi frame. Peta berkotak
+  margin krem adalah cacat. Data sheet boleh berbentuk panel.
+- [UJI] Still bersih; inset hanya pada data sheet. Api bernama besar dan
+  berlabel, api lain redup. Data sheet fullscreen/panel mengikuti jumlah
+  informasi; vignette generatif kecil boleh, tidak full generatif.
+- [TERKUNCI Skipper] Peta, still, dan data sheet sejajar sebagai alat
+  informasi; beat VO memilih yang tampil. Peta informasi mengikuti
+  kalimat VO.
+- [TERKUNCI Skipper] "Aku tidak ingin peta kosong tanpa action terlalu
+  lama": peta kosong >3 detik diperingatkan, >6 detik wajib alasan
+  tertulis atau ganti visual.
+- [TERKUNCI Skipper] Tokoh bernama dari belakang/jauh/siluet; figurant
+  anonim boleh menghadap kamera. Still non-grafis tanpa darah.
+  Pertempuran tidak fullscreen; yang tampil akibat sesudah kontak.
+- [UJI] Tokoh penting tampil sebagai pop-up, bukan fullscreen.
+- [TERKUNCI Skipper] Subtitle plakat Alegreya. Grading dengan render
+  ulang base, bukan patch. Background terkunci tidak di-patch.
 
-## Pasukan (terkunci 2026-12-24)
+## §4 Pasukan dan aset
 
-- Blok pasukan hanya bila beraksi/bergerak. **Garnisun diam dan tidak
-  melakukan kontak tidak digambar** (dua syarat). Vassal disebut VO =
-  blok berlabel asal beda warna. Shot kontak wajib kontak terlihat.
-  Keluar castle hanya bila naskah menyebut keluar/menyerah/sortie.
-  Legend hanya pihak yang tampil. Biru Abbasid (45,105,185) terbaca;
-  gate anti nyaris hitam. Landscape selalu ada di war map.
+- [TERKUNCI Skipper] Blok pasukan hanya bila pasukan beraksi/bergerak
+  pada shot itu.
+- [TERKUNCI Skipper] Garnisun diam dan tidak melakukan kontak tidak
+  digambar. Dua syarat itu bersamaan; garnisun yang kontak tampil.
+- [TERKUNCI Skipper] Kontingen vassal yang disebut VO mendapat blok
+  sendiri berlabel asal dan beda warna.
+- [TERKUNCI Skipper] Shot kontak wajib kontaknya terlihat. Pasukan
+  keluar castle hanya bila naskah menyebut keluar/menyerah/sortie.
+- [TERKUNCI Skipper] Legend hanya memuat pihak yang bloknya tampil.
+- [TERKUNCI Skipper] Landscape selalu ada di war map. War/micro tetap
+  untuk pertempuran; terrain generatif representatif boleh, terrain yang
+  menentukan peristiwa wajib benar.
+- [TERKUNCI Skipper] Aset terkunci diajukan untuk dipakai di frame yang
+  cocok: blok pasukan, shield token 50×61 dengan emblem hanya bila
+  terverifikasi, ship v4, castle micro denah datar, panah gradasi A,
+  banner, inset, legend. Pemakaian per unit diusulkan dengan alasan dari
+  baris VO, bukan dipasang membabi buta.
+- [TERKUNCI Skipper] Biru Abbasid terbaca (45,105,185); gate menolak
+  blok nyaris hitam. Wash tidak menyerupai parchment.
+- [TERKUNCI Skipper] Satu manifest acuan terkunci; folder/nama berkas
+  "terkunci" bukan bukti kunci. Frame dibuka dan dicocokkan dengan ciri
+  yang dinamai Skipper sebelum ditunjukkan/dirender.
 
-## Rel Fullscreen dan jeda napas
+## §5 Rel Fullscreen dan jeda napas
 
-- Tiap perpindahan blok: rel berwarna per arc, kartu still ber-leader-line,
-  zoom out → geser/zoom rel → still berikutnya fullscreen rel tetap
-  terlihat → peta. Background parchment satu lembar utuh, tidak di-patch.
-  Timeline hanya di transisi.
-- Ringkasan blok/babak (JN) ditulis di naskah dan diucapkan VO di gerak
-  rel; hening 3 dtk hanya batas babak/pukulan terberat; quote
-  terverifikasi ditahan 7,0 dtk.
-- Checklist 5 masukan (Background, Rel, Script, Still, Peta): satu gagal,
-  render final menolak.
+- [TERKUNCI Skipper] Tiap perpindahan blok memakai Rel Fullscreen: rel
+  berwarna per arc, kartu still ber-leader-line, zoom out → geser/zoom
+  menyusuri rel → still berikutnya fullscreen dengan rel tetap terlihat
+  → masuk peta. Timeline hanya tampil di transisi.
+- [TERKUNCI Skipper] Background parchment satu lembar utuh; bila harus
+  berubah, digenerate ulang utuh, tidak di-patch.
+- [TERKUNCI Skipper] Ringkasan blok/babak ditulis di naskah dan
+  diucapkan VO di atas gerak rel. Hening 3 detik hanya di batas babak
+  dan pukulan terberat. Quote terverifikasi ditahan 7,0 detik.
+- [TERKUNCI Skipper] Checklist lima masukan transisi: Background, Rel,
+  Script, Still, Peta. Satu gagal, render final menolak.
 
-## Audio dan render
+## §6 Audio, VO, render
 
-- VO terpisah, subtitle wajib, narator terkunci per seri (Helio).
-  Pace kandidat **speed 88 + jeda 0,50 dtk** (terukur 2,19–2,21
-  kata/dtk) — **belum kunci final**, vonis telinga Skipper.
-- Loudness −16 LUFS ±0,5, TP ≤−1,0 (kunci skill sendiri, bukan aturan
-  YouTube). BGM CC BY wajib atribusi kartu kredit + deskripsi.
-- Final episode 2+ 1920×1080; 960×540 hanya tes/QC. Contact sheet dulu,
-  render full hanya atas perintah Skipper.
-- Audit monetisasi tiap episode: pindai kekerasan naskah, still
-  non-grafis, nada dokumenter, badge AI kecil, label Altered/synthetic,
-  upload Unlisted dulu; deskripsi+About menyebut inspirasi CK3/EU4.
+- [TERKUNCI Skipper] VO dibuat terpisah; subtitle wajib; narator
+  terkunci per seri (episode ini Helio).
+- [UJI] Pace kandidat speed 88 + jeda antarunit 0,50 detik, terukur
+  2,19–2,21 kata/detik. Belum kunci final; vonis telinga Skipper.
+- [TERKUNCI Skipper] Loudness −16 LUFS ±0,5, true peak ≤−1,0. Ini kunci
+  skill sendiri, bukan aturan YouTube.
+- [TERKUNCI Skipper] Musik CC BY wajib atribusi di kartu kredit dan
+  deskripsi. BGM di bawah VO, diukur, bukan dikira.
+- [TERKUNCI Skipper] Final episode 2+ 1920×1080; 960×540 hanya tes/QC.
+  Contact sheet/klip bukti dulu; render full hanya atas perintah Skipper.
+- [UJI] Animasi code digerakkan data/mask/kata VO, bukan tempelan, dan
+  terbukti bergerak di jalur render yang dipakai. Cakupan per episode
+  menunggu vonis Skipper.
 
-## Cara kerja
+## §7 QC dan monetisasi
 
-- Vonis mata/telinga Skipper mengalahkan audit/gate/reviewer; vonis
-  kualitatif diteruskan dalam kata-katanya, tidak diubah jadi angka.
-- Revisi produksi disertai perbaikan skill terkait saat itu juga;
-  keputusan format besar dipropagasi ke skill, tidak menunggu terbit.
-- Paket visual/repo: hasil ditunjukkan, vonis Skipper dulu, commit/push
-  sekali untuk paket yang disetujui. Mp4 belum rilis tidak di-push.
-- QC still saat generate dengan review_kontinuitas. Log usage tiap
-  generate. Satu file satu pemilik.
+- [TERKUNCI Skipper] Vonis mata/telinga Skipper mengalahkan audit, gate,
+  dan reviewer. Vonis kualitatif diteruskan dalam kata-katanya sendiri,
+  tidak diubah jadi angka atau gerbang tambahan.
+- [TERKUNCI Skipper] QC still dilakukan saat generate dengan skill
+  review_kontinuitas, bukan QC karangan. Uji klaim tiap shot; tak
+  terbukti = gagal, bukan catatan.
+- [UJI] Contact sheet gabungan: panel ≥480px pada sheet 1920, maks
+  4 kolom, tanpa slot kosong, label cocok manifest terakhir.
+- [TERKUNCI Skipper] Audit monetisasi tiap episode: pindai baris
+  kekerasan naskah, still non-grafis, nada dokumenter, badge AI
+  kecil/samar, label Altered/synthetic, upload Unlisted dulu.
+  Deskripsi dan About menyebut inspirasi CK3/EU4 Paradox Interactive.
+- [TERKUNCI Skipper] Thumbnail episode baru: border diregenerasi dari
+  reference episode 1, tidak di-scale gepeng.
+
+## §8 Repo dan cara kerja
+
+- [TERKUNCI Skipper] Satu aturan satu rumah kanonik: berkas ini.
+  Skill/checklist/engine hanya menunjuk; aturan tidak disalin ulang.
+- [TERKUNCI Skipper] Revisi produksi disertai perbaikan skill terkait
+  saat itu juga. Keputusan format/konsep/produksi besar dipropagasi ke
+  skill dan berkas ini, tidak menunggu terbit.
+- [TERKUNCI Skipper] Paket visual/repo ditunjukkan dan divonis Skipper
+  dulu; commit/push sekali untuk paket yang disetujui, bukan push per
+  perubahan kecil. Mp4/VO/aset belum rilis tidak masuk repo.
+- [TERKUNCI Skipper] Satu berkas satu pemilik. Log usage tiap generate:
+  attempt, model, kredit, durasi, hasil.
+- [TERKUNCI Skipper] Rekomendasi reviewer tidak diteruskan mentah;
+  Kowalski memberi pendapat sendiri, termasuk beda pendapat dan alasannya.
+  Aturan Skipper menang atas saran reviewer.
+
+## §9 Digantikan (satu baris per butir)
+
+- [DIGANTIKAN 2026-12-25] Lima level frame world/region/tactical/war/
+  micro sebagai kategori wajib → §3 zoom level; war/micro tetap §4.
+- [DIGANTIKAN 2026-12-25] Furniture peta terkunci wajib di semua frame
+  peta → §4 aset diajukan per frame yang cocok.
+- [DIGANTIKAN 2026-12-25] Pace VO speed 92 sebagai bawaan → §6 kandidat
+  speed 88 + jeda 0,50, belum kunci final.
+- [DIGANTIKAN 2026-12-24] Premis tunggal "who pays for it" → §1 keadaan
+  dunia.
+- [DIGANTIKAN 2026-12-24] Prolog ajakan merasakan jadi penduduk → §2.1.
+- [DIGANTIKAN 2026-12-23] Hening di tiap transisi blok → §5.

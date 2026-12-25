@@ -1,40 +1,16 @@
-# Checklist produksi gabungan
+# Checklist produksi
 
-Aturan lengkap: `docs/ATURAN-AKTIF.md`. Checklist ini hanya gerbangnya.
+Hanya gerbang. Isi aturan: `docs/ATURAN-AKTIF.md` pada pasal yang dirujuk.
 
-## Sebelum render final
-
-- [ ] Naskah dikunci Skipper; kata terkunci tidak berubah; [BELUM
-      VERIFIED] ber-hedge, bukan fakta persis.
-- [ ] Rel Fullscreen 5 masukan lolos: Background, Rel, Script, Still,
-      Peta — satu gagal, render final menolak.
-- [ ] Quote layar hanya terverifikasi (ep2: Juwayni, tahan 7,0 dtk).
-- [ ] Contact sheet semua blok lolos gate gabungan: panel ≥480px di
-      sheet 1920, maks 4 kolom, tanpa slot kosong, label cocok manifest
-      terakhir, QC review_kontinuitas saat generate.
-- [ ] Frame peta fullscreen tepi-ke-tepi (berkotak = 0), lolos gate
-      acuan terkunci `engine/cek_aset_basi.py`; zoom level terikat kata
-      VO, pin/label code di atas base bersih.
-- [ ] Pasukan: hanya yang beraksi; garnisun diam-tidak-kontak tidak
-      digambar; vassal berlabel; kontak terlihat; legend hanya yang tampil.
-- [ ] Peta kosong >6 dtk: nol, atau alasan tertulis per unit.
-- [ ] Pop-up tokoh, panel kedua, duplikat, gaya antarblok seragam.
-- [ ] VO pace vonis telinga Skipper; subtitle plakat tidak menutup panel.
-- [ ] BGM/SFX terpasang, atribusi CC BY siap; loudness terukur
-      −16 LUFS ±0,5, TP ≤−1,0; ffprobe resolusi/durasi.
-- [ ] Animasi code terbukti bergerak di jalur render (frame berurutan/
-      klip), digerakkan data/mask/kata VO, bukan tempelan.
-
-## Monetisasi dan upload
-
-- [ ] Pindai baris kekerasan naskah; still non-grafis; nada dokumenter.
-- [ ] Badge AI kecil/samar; label Altered/synthetic.
-- [ ] Upload Unlisted dulu; deskripsi + About menyebut inspirasi
-      CK3/EU4 Paradox Interactive; kredit CC BY di deskripsi.
-- [ ] Thumbnail border diregenerasi dari reference, tidak di-scale gepeng.
-
-## Repo
-
-- [ ] Hasil ditunjukkan dan divonis Skipper sebelum commit/push.
-- [ ] Tidak ada mp4/VO/aset belum rilis, kredensial, review-image.
-- [ ] Skill terkait diperbarui bersamaan dengan revisi produksi.
+- [ ] Naskah dikunci Skipper (§2); prolog/kilasan sesuai §2.1.
+- [ ] Shot plan per beat + contact sheet semua blok lolos (§3, §7).
+- [ ] Frame peta fullscreen, zoom terikat kata, gate aset lolos (§3–§4).
+- [ ] Pasukan dan aset per usulan unit (§4).
+- [ ] Transisi antarblok lima masukan lolos (§5).
+- [ ] VO manifest cocok naskah; pace dan loudness terukur (§6).
+- [ ] BGM/SFX berlisensi dan atribusi siap (§6).
+- [ ] Animasi terbukti bergerak di jalur render (§6).
+- [ ] QC review_kontinuitas saat generate (§7).
+- [ ] Audit monetisasi dan upload (§7).
+- [ ] Paket divonis Skipper sebelum commit/push; tidak ada aset belum
+      rilis atau kredensial di repo (§8).

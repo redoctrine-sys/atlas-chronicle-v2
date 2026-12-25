@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
 """Fixture gate: good manifest is HELD only by pending Rel item 5;
-bad and Opus-review manifests FAIL on each named gap."""
-import pathlib, subprocess, sys
+bad and Opus-review manifests FAIL on each named gap.
+
+Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
+stage-02 vo-manifest unit[].id_baris + teks_kanon
+(fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
+asset manifest items[] (fixture-asset-manifest.json). Each probe
+breaks exactly one thing: it must FAIL, or for [TEST] items WARN
+without holding the gate."""
+import copy, hashlib, json, pathlib, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 CHECK = HERE.parent / "review-qc" / "scripts" / "shotplan_check.py"
 def run(name, *extra):
     r = subprocess.run([sys.executable, "-I", str(CHECK), "--manifest", str(HERE / name), *extra],
                        capture_output=True, text=True)
     return r.returncode, r.stdout
+def load(name):
+    return json.loads((HERE / name).read_text(encoding="utf-8"))
+
 def main():
     rc, out = run("fixture-good.json", "--stage", "sheet")
     assert rc == 0 and "PASS" in out, out
@@ -22,7 +32,77 @@ def main():
     for n in ("rel_checklist.background", "baris_wajib", "celah_aset", "teks_layar must be list",
               "fallback must be integer 0", "durasi_detik", "zoom.kata_pemicu", "first beat must be"):
         assert n in out, (n, out)
-    print("fixtures: 3/3 PASS")
+
+    # --- cross-stage probes: full inputs, render stage, real shapes ---
+    good, vo, assets = load("fixture-good.json"), load("fixture-vo-manifest.json"), load("fixture-asset-manifest.json")
+    script = b"locked script fixture\n"
+    good["naskah_sha256"] = hashlib.sha256(script).hexdigest()
+    probes = 0
+    with tempfile.TemporaryDirectory() as td:
+        td = pathlib.Path(td)
+        (td / "script.md").write_bytes(script)
+        def probe(manifest=None, vo_m=None, asset_m=None, stage="render"):
+            (td / "m.json").write_text(json.dumps(manifest or good), encoding="utf-8")
+            (td / "vo.json").write_text(json.dumps(vo_m or vo), encoding="utf-8")
+            (td / "aset.json").write_text(json.dumps(asset_m or assets), encoding="utf-8")
+            r = subprocess.run([sys.executable, "-I", str(CHECK), "--manifest", str(td / "m.json"),
+                                "--stage", stage, "--script", str(td / "script.md"),
+                                "--vo-manifest", str(td / "vo.json"),
+                                "--asset-manifest", str(td / "aset.json")],
+                               capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+        def expect(name, cond, out):
+            nonlocal probes; probes += 1
+            assert cond, (name, out)
+            print(f"[PASS] {name}")
+
+        # 04-A: real stage-02 shape passes at render with full inputs
+        rc, out = probe(); expect("04-A real vo unit[] + asset items[] render PASS", rc == 0 and "PASS" in out, out)
+        v = copy.deepcopy(vo); v["unit"][1]["teks_kanon"] = "In Damascus, the caliph waited."
+        rc, out = probe(vo_m=v); expect("04-A one teks_kanon changed FAILs", rc == 1 and "teks_kanon" in out, out)
+        v = copy.deepcopy(vo); v["unit"][1]["id_baris"] = "B1-99"
+        rc, out = probe(vo_m=v); expect("04-A one id_baris renamed FAILs", rc == 1 and "not in vo-manifest" in out, out)
+
+        # 04-B: status from asset manifest items[], beat declaration ignored
+        for status, stage, want_rc, needle in (
+                ("withdrawn", "render", 1, "withdrawn"), ("withdrawn", "sheet", 1, "withdrawn"),
+                ("candidate", "render", 1, "render requires locked"),
+                ("TEST", "render", 1, "render requires locked"),
+                ("candidate", "sheet", 0, "not locked yet")):
+            a = copy.deepcopy(assets)
+            for it in a["items"]:
+                if it["id"] == "still/library": it["status"] = status
+            # beat still declares still.status=locked; manifest must win
+            rc, out = probe(asset_m=a, stage=stage)
+            expect(f"04-B still {status} at {stage} -> exit {want_rc}",
+                   rc == want_rc and needle in out, out)
+        a = copy.deepcopy(assets); a["items"] = [i for i in a["items"] if i["id"] != "still/library"]
+        rc, out = probe(asset_m=a); expect("04-B aset_ref absent from items[] FAILs",
+                                           rc == 1 and "not in asset manifest" in out, out)
+
+        # 04-C: [TEST] warns, never holds the gate
+        m = copy.deepcopy(good)
+        m["beats"][3]["gambar"] = [{"sha256": "e" * 64}, {"sha256": "f" * 64}]
+        rc, out = probe(manifest=m); expect("04-C multi-image without potong_kata WARNs, PASS",
+                                            rc == 0 and "WARN" in out and "potong_kata" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][3]["popup"] = {"aset_ref": "still/library", "kata_pemicu": "library"}
+        rc, out = probe(manifest=m); expect("04-C popup on still beat WARNs, PASS",
+                                            rc == 0 and "WARN" in out and "popup only on map" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][3]["fullscreen"] = True; m["beats"][3]["still"]["asal_popup"] = True
+        rc, out = probe(manifest=m); expect("04-C fullscreen without vonis_fullscreen WARNs, PASS",
+                                            rc == 0 and "WARN" in out and "vonis_fullscreen" in out, out)
+        # but a withdrawn popup asset is a locked-rule FAIL, not [TEST]
+        m = copy.deepcopy(good)
+        m["beats"][1]["popup"] = {"aset_ref": "still/library", "kata_pemicu": "Baghdad"}
+        a = copy.deepcopy(assets)
+        for it in a["items"]:
+            if it["id"] == "still/library": it["status"] = "withdrawn"
+        rc, out = probe(manifest=m, asset_m=a)
+        expect("04-B/C withdrawn popup asset still FAILs", rc == 1 and "withdrawn" in out, out)
+
+    print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":
     sys.exit(main())

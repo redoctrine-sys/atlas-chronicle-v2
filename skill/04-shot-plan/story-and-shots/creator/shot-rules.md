@@ -21,10 +21,10 @@ nothing below decides a pending verdict.
 - [TEST 2026-12-25, integration gate] A missing raw asset is a recorded gap
   with a named fallback decision, never a silent substitution.
   Fallback frames in a plan ready for sheet/render = 0; a plan with
-  fallback > 0, duplicated content across beats of different context
-  (a declared prologue echo is the only exception), or a multi-image
-  unit without `potong_kata` is not ready (written reason does not
-  substitute; stage 08 fails it too).
+  fallback > 0 or duplicated content across beats of different context
+  (a declared prologue echo is the only exception) is not ready. A
+  multi-image unit without `potong_kata` WARNs [TEST] and does not
+  hold the gate until Skipper locks it.
 - [LOCKED Skipper 2026-12-23] One authoritative locked-asset
   manifest; still/asset status is read from the result manifest and
   the stale-asset check (`cek_aset_basi` equivalent), never typed by

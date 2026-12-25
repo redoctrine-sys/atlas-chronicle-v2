@@ -1,0 +1,45 @@
+{
+ "items": [
+  {
+   "id": "rel/B1",
+   "licence_status": "own-code",
+   "path": "rel/B1.png",
+   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "slot_id": "B1-REL",
+   "status": "LOCKED"
+  },
+  {
+   "attribution": "Cliopatria CC BY 4.0; Natural Earth public domain",
+   "id": "env/world-vox",
+   "kind": "world-base",
+   "licence_status": "cc-by-4.0",
+   "path": "maps/world.png",
+   "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "source": "E1/E4/E5",
+   "status": "LOCKED"
+  },
+  {
+   "attribution": "own",
+   "id": "env/war",
+   "kind": "war-base",
+   "licence_status": "own-generated",
+   "path": "maps/war.png",
+   "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "source": "E-war",
+   "status": "LOCKED"
+  },
+  {
+   "ai_label": true,
+   "id": "still/library",
+   "licence_status": "generated-ledger",
+   "path": "stills/library.png",
+   "qc_anakronisme": "PASS",
+   "qc_glif": "PASS",
+   "qc_wajah_bernama": "PASS",
+   "route": "generate",
+   "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "slot_id": "B1-03",
+   "status": "LOCKED"
+  }
+ ]
+}

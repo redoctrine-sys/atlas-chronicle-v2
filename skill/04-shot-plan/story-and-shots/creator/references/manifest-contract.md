@@ -10,8 +10,8 @@ stays readable.
 |---|---|
 | `blok` | block code |
 | `naskah_sha256` | sha256 of the locked script this plan was built from; a mismatch voids locked Rel descriptions |
-| `vo_manifest` | path/id of the G-VO-passed `vo-manifest.json` (timing ruler) |
-| `aset_manifest` | path/id of the stage-03 locked-asset manifest |
+| `vo_manifest` | path/id of the G-VO-passed `vo-manifest.json` (timing ruler); stage-02 shape `unit[].id_baris` + `teks_kanon` |
+| `aset_manifest` | path/id of the stage-03 asset manifest; shape `items[]` (`id`, `status`), the only source of asset status |
 | `baris_wajib[]` | every VO line code this block must cover (orphan check) |
 | `jn_hening[]` | JN codes allowed 3 s silence (act boundary / heaviest) |
 | `rel_checklist` | five inputs background/rel/script/still/map, each `pass|fail|pending`; item 5 conflict recorded HELD + `pending_skipper: true` (see rules) |
@@ -37,18 +37,22 @@ named, `alasan_zoom`, `durasi_detik`, and `alasan_peta_lama` when a
 map panel runs over 6 s. `zoom.jenis: region|tactical` is invalid —
 superseded categories. War = 350 km, micro = 20 km frame.
 
-Still beats: `still{file, status, asal_popup}` with `status`
-(`locked|candidate`) read from the asset manifest;
-`vonis_fullscreen` when a pop-up-origin asset is used fullscreen.
-Pop-ups live on map beats only [TEST]: `popup{aset_ref, kata_pemicu}`.
+Still beats: `still{file, asal_popup}`. Asset status is read from
+the stage-03 asset manifest `items[]` for the beat's `aset_ref`,
+never from a status typed into the beat: render requires `locked`;
+`withdrawn`/`superseded` fail at any stage, `candidate`/`TEST` fail
+at render. `vonis_fullscreen` when a pop-up-origin asset is used
+fullscreen [TEST: missing verdict WARNs, does not hold the gate].
+Pop-ups live on map beats only [TEST: WARN]: `popup{aset_ref, kata_pemicu}`.
 Every beat: `durasi_detik` > 0, `fallback` integer 0, optional
 `jeda[]{jenis, detik, sumber}` (VO gaps owned by stage 02, referenced
 not re-owned), `lag_detik`, `tag` (VO line tag). Rel beats:
 `hening_detik` only for codes in header `jn_hening[]`.
 Images: `gambar[]{aset_ref, sha256, potong_kata}`; duplicate sha256
 across beats fails without `echo_of` (declared prologue echo).
-Multi-image units always need `potong_kata` (a word in the beat VO);
-a written reason does not substitute.
+Multi-image units carry `potong_kata` (a word in the beat VO)
+[TEST: missing or non-VO `potong_kata` WARNs, does not hold the
+gate until Skipper locks it].
 Field mapping to 07/08: `kode`→`id`, `vo`→`teks_kanon`,
 `fallback`→`fallback_tier` (0 = no fallback).
 

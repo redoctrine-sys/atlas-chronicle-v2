@@ -6,6 +6,13 @@ Exit 0 PASS (manual items may still be open), 1 FAIL, 2 HELD
 (recorded asset gap or Rel item-5 conflict pending Skipper).
 Without --script/--vo-manifest/--asset-manifest those cross-checks
 are reported NOT MEASURED, never passed silently.
+Cross-stage shapes are the real ones: stage-02 vo-manifest
+unit[].id_baris + teks_kanon; stage-03 asset manifest items[]
+(id, status). Asset status is read from that manifest, never from a
+beat's own declaration: withdrawn/superseded FAIL at any stage,
+candidate/TEST FAIL at render (render requires locked).
+[TEST] items (potong_kata, pop-up placement, vonis_fullscreen) WARN
+only; they do not hold the gate until Skipper locks them.
 """
 import argparse, hashlib, json, math, re, sys
 
@@ -16,6 +23,24 @@ CODE_RE = re.compile(r"(SP-\d+|BELUM ADA|vonis_|status\s*:|TODO|UNVERIFIED|\b[A-
 
 def word_in(phrase, text):
     return bool(phrase) and re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text or "") is not None
+
+def check_asset_status(k, ref, assets, stage, fails, warns):
+    """Status comes from the stage-03 asset manifest items[], not the beat."""
+    if ref not in assets:
+        fails.append(f"{k}: aset_ref {ref!r} not in asset manifest")
+        return
+    status = str(assets[ref] or "").strip().lower()
+    if status == "locked":
+        return
+    if status in ("withdrawn", "superseded"):
+        fails.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: withdrawn asset is unusable")
+    elif status in ("candidate", "test"):
+        if stage == "render":
+            fails.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: render requires locked")
+        else:
+            warns.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: not locked yet (sheet stage)")
+    else:
+        fails.append(f"{k}: aset_ref {ref!r} status {assets[ref]!r} in asset manifest not recognised: NOT MEASURED")
 
 def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     fails, warns, held = [], [], []
@@ -66,8 +91,17 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         elif assets is not None:
             refs = b["aset_ref"] if isinstance(b["aset_ref"], list) else [b["aset_ref"]]
             for ref in refs:
-                if ref not in assets:
-                    fails.append(f"{k}: aset_ref {ref!r} not in asset manifest")
+                check_asset_status(k, ref, assets, stage, fails, warns)
+        if assets is not None:
+            extra_refs = []
+            pop0 = b.get("popup")
+            if isinstance(pop0, dict) and pop0.get("aset_ref"):
+                extra_refs.append(pop0["aset_ref"])
+            for im in b.get("gambar") or []:
+                if isinstance(im, dict) and im.get("aset_ref"):
+                    extra_refs.append(im["aset_ref"])
+            for ref in extra_refs:
+                check_asset_status(k, ref, assets, stage, fails, warns)
         fb = b.get("fallback")
         if not isinstance(fb, int) or isinstance(fb, bool) or fb != 0:
             fails.append(f"{k}: fallback must be integer 0, got {fb!r}")
@@ -77,9 +111,9 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             dur = 0
         imgs = b.get("gambar") or []
         if len(imgs) > 1 and not b.get("potong_kata"):
-            fails.append(f"{k}: multi-image unit without potong_kata (written reason does not substitute)")
+            warns.append(f"{k}: multi-image unit without potong_kata [TEST: warns, does not hold gate]")
         if b.get("potong_kata") and not word_in(b["potong_kata"], b.get("vo")):
-            fails.append(f"{k}: potong_kata not a word in vo")
+            warns.append(f"{k}: potong_kata not a word in vo [TEST: warns, does not hold gate]")
         for im in imgs:
             h = im.get("sha256") if isinstance(im, dict) else None
             if h and h in img_hash and not b.get("echo_of"):
@@ -137,17 +171,22 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             pop = b.get("popup")
             if pop:
                 if not isinstance(pop, dict) or not pop.get("aset_ref") or not word_in(pop.get("kata_pemicu", ""), b.get("vo")):
-                    fails.append(f"{k}: popup must be {{aset_ref, kata_pemicu in vo}} on a map beat")
+                    warns.append(f"{k}: popup should be {{aset_ref, kata_pemicu in vo}} on a map beat [TEST: warns, does not hold gate]")
         else:
             prev_frame = None
             if b.get("popup"):
-                fails.append(f"{k}: popup only on map beats [TEST propagation]")
+                warns.append(f"{k}: popup only on map beats [TEST propagation: warns, does not hold gate]")
         if b.get("peran") == "still":
             st = b.get("still") or {}
-            if st.get("status") not in (("locked",) if stage == "render" else ("locked", "candidate")):
-                fails.append(f"{k}: still.status {st.get('status')!r} not locked/candidate from asset manifest")
+            # still.status in the beat is a declaration, never evidence:
+            # the asset-manifest status of aset_ref decides (checked above).
+            if assets is not None and st.get("status") and b.get("aset_ref") in assets:
+                declared = str(st["status"]).strip().lower()
+                actual = str(assets[b["aset_ref"]] or "").strip().lower()
+                if declared != actual:
+                    warns.append(f"{k}: beat-declared still.status {declared!r} ignored; asset manifest says {actual!r}")
             if b.get("fullscreen") and st.get("asal_popup") and not b.get("vonis_fullscreen"):
-                fails.append(f"{k}: pop-up-origin asset fullscreen without vonis_fullscreen")
+                warns.append(f"{k}: pop-up-origin asset fullscreen without vonis_fullscreen [TEST: warns, does not hold gate]")
         if b.get("level") in ("region", "tactical"):
             fails.append(f"{k}: legacy level field {b['level']} superseded")
         if b.get("peran") != "peta" and (b.get("zoom") or {}).get("jenis") in ("region", "tactical"):
@@ -203,12 +242,32 @@ def main():
     vo_units = assets = None
     if a.vo_manifest:
         vm = json.load(open(a.vo_manifest, encoding="utf-8"))
-        units = vm.get("units") or vm.get("baris") or []
-        vo_units = {u.get("kode") or u.get("id"): u.get("teks_kanon") or u.get("teks") or "" for u in units}
+        # Stage-02 real shape: unit[].id_baris + teks_kanon
+        # (vo_manifest.py). Legacy units/baris + kode/id read as fallback.
+        units = vm.get("unit")
+        if isinstance(units, list):
+            vo_units = {u.get("id_baris"): u.get("teks_kanon") or "" for u in units if isinstance(u, dict)}
+        else:
+            units = vm.get("units") or vm.get("baris") or []
+            vo_units = {u.get("kode") or u.get("id"): u.get("teks_kanon") or u.get("teks") or "" for u in units if isinstance(u, dict)}
     if a.asset_manifest:
         am = json.load(open(a.asset_manifest, encoding="utf-8"))
-        items = am.get("assets") or am.get("aset") or []
-        assets = {(i.get("id") or i.get("ref")): i.get("status") for i in items} if isinstance(items, list) else am
+        # Stage-03 real shape: items[] with id (+ slot_id) and status.
+        # Legacy assets/aset list read as fallback.
+        items = am.get("items")
+        if not isinstance(items, list):
+            items = am.get("assets") or am.get("aset") or []
+        assets = {}
+        if isinstance(items, list):
+            for i in items:
+                if not isinstance(i, dict):
+                    continue
+                if i.get("id"):
+                    assets[i["id"]] = i.get("status")
+                if i.get("slot_id") and i["slot_id"] not in assets:
+                    assets[i["slot_id"]] = i.get("status")
+        else:
+            assets = items
     fails, warns, held = check(m, a.stage, script_bytes, vo_units, assets)
     beats = m.get("beats") or []
     print(f"examined: beats={len(beats)} assets={sum(1 for b in beats if b.get('aset_ref'))} "

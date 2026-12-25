@@ -1,0 +1,204 @@
+{
+ "agregat": {
+  "estimasi_durasi_film_minimum_dtk": 16.0,
+  "estimasi_wpm_film_batas_atas": 63.8,
+  "format_wav": [
+   [
+    24000,
+    1,
+    2
+   ]
+  ],
+  "laju_naskah_agregat": 1.062,
+  "n_unit": 4,
+  "pace_agregat": 1.062,
+  "total_durasi_dtk": 16.0,
+  "total_jeda_rancang_dtk": 0.0,
+  "total_kata_kanon": 17,
+  "total_kata_tts": 17
+ },
+ "bahasa": "en",
+ "batch": {
+  "bahasa": "en",
+  "batch_id": "batch-fixture-s1.0",
+  "retake_log": [],
+  "speed": 1.0,
+  "suara": {
+   "id": "helio",
+   "penyedia": "fixture",
+   "versi": "-"
+  },
+  "tanggal": "2026-12-25"
+ },
+ "catatan": [
+  "fixture in the exact shape vo_manifest.py writes: unit[].id_baris + teks_kanon"
+ ],
+ "folder_vo": "vo",
+ "hanya_id": [],
+ "napas_dtk": {
+  "asal": "argumen --napas-dtk",
+  "nilai": 2.5
+ },
+ "suara": {
+  "id": "helio",
+  "penyedia": "fixture",
+  "versi": "-"
+ },
+ "target_pace": {
+  "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+  "nilai": null,
+  "pita": null,
+  "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+ },
+ "unit": [
+  {
+   "babak": "Babak 1",
+   "batch_id": "batch-fixture-s1.0",
+   "berkas": "JN1.wav",
+   "durasi_dtk": 4.0,
+   "id_baris": "JN1",
+   "id_unit": "u001",
+   "jeda_fungsi": null,
+   "jeda_jenis": null,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "kata_aksen": [],
+   "kata_kanon": 2,
+   "kata_ts": null,
+   "kata_tts": 2,
+   "laju_naskah": 0.5,
+   "offset_dtk": 4.0,
+   "onset_dtk": 0.0,
+   "pace": 0.5,
+   "param": {
+    "gaya": null,
+    "pitch": null,
+    "speed": 1.0
+   },
+   "peak_dbfs": -3.0,
+   "penanda_jeda": null,
+   "rms_dbfs": -20.0,
+   "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+   "suara": {
+    "id": "helio",
+    "penyedia": "fixture",
+    "versi": "-"
+   },
+   "take": 1,
+   "teks_kanon": "Summary line.",
+   "teks_tts": "Summary line."
+  },
+  {
+   "babak": "Babak 1",
+   "batch_id": "batch-fixture-s1.0",
+   "berkas": "B1-01.wav",
+   "durasi_dtk": 5.0,
+   "id_baris": "B1-01",
+   "id_unit": "u002",
+   "jeda_fungsi": null,
+   "jeda_jenis": null,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "kata_aksen": [],
+   "kata_kanon": 5,
+   "kata_ts": null,
+   "kata_tts": 5,
+   "laju_naskah": 1.0,
+   "offset_dtk": 9.0,
+   "onset_dtk": 4.0,
+   "pace": 1.0,
+   "param": {
+    "gaya": null,
+    "pitch": null,
+    "speed": 1.0
+   },
+   "peak_dbfs": -3.0,
+   "penanda_jeda": null,
+   "rms_dbfs": -20.0,
+   "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+   "suara": {
+    "id": "helio",
+    "penyedia": "fixture",
+    "versi": "-"
+   },
+   "take": 1,
+   "teks_kanon": "In Baghdad, the caliph waited.",
+   "teks_tts": "In Baghdad, the caliph waited."
+  },
+  {
+   "babak": "Babak 1",
+   "batch_id": "batch-fixture-s1.0",
+   "berkas": "B1-02.wav",
+   "durasi_dtk": 6.0,
+   "id_baris": "B1-02",
+   "id_unit": "u003",
+   "jeda_fungsi": null,
+   "jeda_jenis": null,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "kata_aksen": [],
+   "kata_kanon": 4,
+   "kata_ts": null,
+   "kata_tts": 4,
+   "laju_naskah": 0.667,
+   "offset_dtk": 15.0,
+   "onset_dtk": 9.0,
+   "pace": 0.667,
+   "param": {
+    "gaya": null,
+    "pitch": null,
+    "speed": 1.0
+   },
+   "peak_dbfs": -3.0,
+   "penanda_jeda": null,
+   "rms_dbfs": -20.0,
+   "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+   "suara": {
+    "id": "helio",
+    "penyedia": "fixture",
+    "versi": "-"
+   },
+   "take": 1,
+   "teks_kanon": "Kitbuqa crossed the river.",
+   "teks_tts": "Kitbuqa crossed the river."
+  },
+  {
+   "babak": "Babak 1",
+   "batch_id": "batch-fixture-s1.0",
+   "berkas": "B1-03.wav",
+   "durasi_dtk": 4.0,
+   "id_baris": "B1-03",
+   "id_unit": "u004",
+   "jeda_fungsi": null,
+   "jeda_jenis": null,
+   "jeda_sesudah_rancang": 0.0,
+   "jeda_sesudah_terukur": 0.0,
+   "kata_aksen": [],
+   "kata_kanon": 5,
+   "kata_ts": null,
+   "kata_tts": 5,
+   "laju_naskah": 1.25,
+   "offset_dtk": 19.0,
+   "onset_dtk": 15.0,
+   "pace": 1.25,
+   "param": {
+    "gaya": null,
+    "pitch": null,
+    "speed": 1.0
+   },
+   "peak_dbfs": -3.0,
+   "penanda_jeda": null,
+   "rms_dbfs": -20.0,
+   "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+   "suara": {
+    "id": "helio",
+    "penyedia": "fixture",
+    "versi": "-"
+   },
+   "take": 1,
+   "teks_kanon": "The library burned for days.",
+   "teks_tts": "The library burned for days."
+  }
+ ],
+ "versi_manifest": "1.0"
+}

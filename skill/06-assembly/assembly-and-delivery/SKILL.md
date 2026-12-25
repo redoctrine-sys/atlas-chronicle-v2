@@ -30,10 +30,12 @@ copied here — they live in `creator/assembly-rules.md`.
   (`05-audio`), gate-passed stills/panels/maps (`04-video-creator`),
   Rel Fullscreen inputs. Assembly consumes these; it never re-times
   VO, re-decides music, or patches visuals with overlays.
-- Out: master file (FINAL or ANIMATIC, labelled as such), burned-in
-  subtitles plus SRT/VTT sidecars, closing credit card, chapters,
-  description draft, review sheet and render log — the morning
-  package at status SIAP TINJAU (ready for Skipper review), then
+- Out: master file (FINAL or ANIMATIC, labelled as such) plus its
+  `assembly_qc.py` report, handed to `07-qc/video-qa` (G-VIDEO-QA)
+  before any SIAP TINJAU claim; burned-in subtitles plus SRT/VTT
+  sidecars, closing credit card, chapters, description draft,
+  review sheet and render log — the morning package at status
+  SIAP TINJAU (ready for Skipper review) only after 07, then
   Unlisted upload only on Skipper's order.
 - Not here: script, VO recording, shot planning, map/still creation,
   music/SFX choice, title/thumbnail rules (03), visual QC verdicts
@@ -72,8 +74,13 @@ copied here — they live in `creator/assembly-rules.md`.
    (`creator/scripts/chapters.py --file <final>`), jump-verified.
 7. Gate G-ASSEMBLY (`review-qc/review-checklist.md`) including
    `assembly_qc.py` with `--detect --srt --manifest --script
-   --segments`; NOT MEASURED (exit 3) is not a pass.
-8. Delivery package at SIAP TINJAU for Skipper's eye/ear verdict.
+   --segments`; NOT MEASURED (exit 3) is not a pass. FINAL also
+   requires the G-AUDIO-B pointer (05-owned, see rules); otherwise
+   ANIMATIC.
+8. Hand the assembled file + `assembly_qc.py` report (sha256 +
+   RESULT) to `07-qc/video-qa` for G-VIDEO-QA; only after 07 does
+   the delivery package reach SIAP TINJAU for Skipper's eye/ear
+   verdict.
    Only after explicit approval, and only on Skipper's order:
    upload Unlisted first with the AI label and badge; public
    release is a separate Skipper order.

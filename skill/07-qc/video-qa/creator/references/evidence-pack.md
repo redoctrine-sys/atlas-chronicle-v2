@@ -2,27 +2,32 @@
 
 Creator-side evidence for G-VIDEO-QA (rules: `../video-qa-rules.md`).
 Built by `../scripts/contact_sheet.py` (external ffmpeg only; no
-install, no Pillow dependency) plus the claim list and whitelist,
-which are documents, not generated images.
+install, no Pillow dependency) plus the claim list, whitelist and
+the 06-assembly technical QC report, which are documents, not
+generated images. Every panel carries a burned label band (id,
+role, timestamp) drawn with an explicit `--font` file from the
+episode font folder — no silent system-font fallback; without
+`--font` the tool refuses (exit 2).
 
-## Contact sheet per shot
+## Contact sheets (three modes)
 
-- First frame vs last frame of every shot, plus the tail: frames at
-  shot start, shot end minus 2 s, and shot end, so tail decay is
-  visible on the sheet.
-- Episode sheet: 1 frame / 6 s across the whole episode, 960x540
-  cells, two columns [LOCKED 2026-12-18], delivered as a labelled
-  file stating the verdict asked for. A sampled sheet never proves a
-  duration defect absent.
-- Every extracted frame is listed in a JSON sidecar with its exact
-  timestamp from the tool; conclusions cite the frame that proves
+- `--mode shot --shots shots.json` (`[{id, start_s, end_s}]`):
+  first frame, tail (end minus 2 s) and last frame of every shot,
+  one sheet per shot, so tail decay is visible on the sheet.
+- `--mode join --joins joins.json` (`[{id, at_s}]`): for every
+  join, frames at at-1 s, last frame of A, first frame of B and
+  at+1 s, one sheet per join, so the five join continuities
+  [TEST] are checked from frames, not memory.
+- `--mode episode`: 1 frame / 6 s across the whole episode (or
+  explicit `--times`), 960x540 cells, two columns
+  [LOCKED 2026-12-18], **paginated** (`--rows-per-sheet`) into
+  labelled files stating the verdict asked for — never one giant
+  PNG for a long episode. A sampled sheet never proves a duration
+  defect absent.
+- Every extracted frame is listed in the `frames.json` sidecar
+  (schema `contact-sheet/2`) with exact timestamp, label, role,
+  group and sheet file; conclusions cite the frame that proves
   them. Failed frames are included, never curated out.
-
-## Boundary frames
-
-- For every join: last frame of A and first frame of B side by side,
-  plus frames at ±1 s around the join, so the five join continuities
-  are checked from frames, not memory.
 - Beat frames at each timed beat (rail shift, panel fully open, panel
   shrink/fade end, middle of the event-naming narration line) where
   rendered sync is judged; measured offsets are reported as measured.
@@ -49,7 +54,22 @@ Written before final render, derived from the shot plan:
     "reason": "verified quote hold, Rel transition"}]}
 ```
 
-`kind` is `black|freeze|silence|all`. A detector finding fully inside
-a matching range drops to INFO; partially covered findings keep the
-uncovered part. Without a whitelist file the technical script reports
-detector findings as WARN only and the gate is NOT MEASURED.
+`kind` is `black|freeze|silence|all`; every range needs a written
+`reason` and must lie inside the file duration. A detector finding
+fully inside a matching range drops to INFO; partially covered
+findings keep the uncovered part; every interval is printed with
+its length, short black intervals included. **Whitelist limits
+[LOCKED]: no range, `all` included, can whitewash a full-file
+black picture or digital silence** — those FAIL whatever the
+whitelist says. Without a whitelist file the technical script
+reports detector findings as WARN only and the gate is
+NOT MEASURED.
+
+## 06-assembly technical QC report [TEST pending Skipper ownership]
+
+The pack carries the `assembly_qc.py` report for the exact file
+(sha256 + RESULT lines). `video_qc.py --assembly-report` verifies
+the sha256 matches this file and RESULT is PASS; RESULT FAIL holds
+07 FAIL, RESULT INCOMPLETE or a missing report is NOT MEASURED.
+07's own measurements are evidence (WARN on mismatch), never a
+second technical verdict that can contradict 06.

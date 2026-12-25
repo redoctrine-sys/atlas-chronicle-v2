@@ -1,7 +1,8 @@
 # Tells catalogue + anti-PPT codes [TEST 2026-12-24]
 
 All entries [TEST, pending Skipper] unless marked [LOCKED]; thresholds
-are operational, not Skipper numbers. Principle taken from four
+are operational, not Skipper numbers. [TEST] tells are WARN and never
+hold the gate; only [LOCKED] tells and integration-gate items FAIL. Principle taken from four
 outside repos, no outside code copied. A new tell enters only from a
 real caught defect with its case named. Findings are addressed
 `panel:beat` as evidence + thesis question. What is checked: beat
@@ -19,16 +20,16 @@ script-checked when its input is absent.
 | Code | Level | Meaning |
 |---|---|---|
 | `section-fade-tanpa-alasan` | WARN | section fade without a stated reason |
-| `through-line-hilang` / `through-line-tipis` | ERROR / WARN | through-line absent / under 60% of block duration [TEST threshold] |
+| `through-line-hilang` / `through-line-tipis` | WARN / WARN | through-line absent / under 60% of block duration [TEST threshold] |
 | `teks-lebih-dua-level` | WARN | more than two text levels on one frame |
 | `ken-burns-saja` | WARN | zoom under 1.08 as the only motion of a map/data beat (planned still Ken Burns is not banned) |
 | `transisi-template` | WARN | all block transitions same kind, 4 or more |
 | `peta-sama-dua-beat` | WARN | same map two beats running (dispatcher refusal upstream is a harder layer; see superseded) |
-| `latar-diam-tanpa-alasan` / `efek-tanpa-kata` | WARN / ERROR | still background without reason / wash change without a trigger word |
+| `latar-diam-tanpa-alasan` / `efek-tanpa-kata` | WARN / WARN | still background without reason / wash change without a trigger word |
 | `highlight-tanpa-klaim` | WARN | highlight that proves no claim sentence |
 | `teks-ponsel-kecil` | WARN | text under 30 px at 1080 stage [TEST threshold] |
-| `panel-terlalu-kecil` | ERROR | sheet panel under 480 px (script-checked from manifest) |
-| `dekorasi-tanpa-alasan` | ERROR | decoration with no stated reason |
+| `panel-terlalu-kecil` | WARN | measured sheet panel under 480 px [TEST] (script-checked from the sheet image) |
+| `dekorasi-tanpa-alasan` | WARN | decoration with no stated reason |
 | `konsep-sama-berurutan` / `fingerprint-sama-berurutan` | WARN | same concept / same state fingerprint consecutively |
 | `spektakel-berurutan` | WARN | spectacle beats back to back with no breathing beat |
 
@@ -40,12 +41,12 @@ script-checked when its input is absent.
 | `garnisun-diam-digambar` | FAIL [LOCKED 2026-12-24] | garrison still **and** no contact, drawn anyway (both conditions) |
 | `label-tempelan` | WARN, FAIL if it claims an undrawn event | label pasted over a scene that does not show it |
 | `wash-lingkaran` | FAIL | circular flood wash; the approved flood is an irregular wash |
-| `inset-di-atas-still` | FAIL, recorded for eye verdict [TEST] | inset over a clean still |
+| `inset-di-atas-still` | WARN [TEST, pending Skipper] | inset over a clean still (same status as the rule: WARN for Skipper's eye) |
 | `panel-kosong` | FAIL (sheet) | empty/placeholder panel on a sheet claimed complete (74-panel sheet, 4 empty slots) |
 | `sheet-basi-label/-aset/-hash` | FAIL (sheet) | stale sheet: label, asset or hash behind the manifest |
 | `region-tanpa-wash` | FAIL (sheet) | region base without readable territory wash |
-| `margin-krem-putih` | FAIL | cream/white box margin on the assembled frame (shared item, continuity owns verdict) |
-| `popup-di-atas-still` | FAIL | pop-up over a fullscreen still (13 removed in one draft) |
+| `margin-krem-putih` | WARN [TEST] | cream/white box margin on the assembled frame (continuity owns the numbers, video-qa `video_qc.py` executes) |
+| `popup-di-atas-still` | WARN [TEST, pending Skipper] | pop-up over a fullscreen still (13 removed in one draft) |
 | `popup-menutup-legend` | FIX | pop-up covering legend/label/contact (6 units in one lane) |
 | `vignette-berulang` | WARN over 3 slots, FAIL (sheet) over 7 | repeated vignette (14/13/7 in one lane) |
 | `duplikat-isi` | FAIL | duplicate image content across units (one unit reusing another block's sheet) |

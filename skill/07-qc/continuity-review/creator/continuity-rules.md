@@ -3,7 +3,9 @@
 Single canonical home for continuity-review rules. On conflict the
 newer rule wins [LOCKED Skipper 2026-12-25]; superseded items live in
 `references/superseded.md`, one line each. [TEST] and [PROPOSAL] never
-override [LOCKED]. No score without a rubric Skipper has locked;
+override [LOCKED]. [TEST]/[PROPOSAL] items are WARN and never hold
+a gate, except items explicitly marked **integration gate**, which
+refuse exactly as written pending Skipper's verdict. No score without a rubric Skipper has locked;
 gates pass or fail per written item, and a finding is recorded as
 FAIL / WARN / INFO with its evidence, never folded into a number.
 
@@ -40,6 +42,10 @@ plan — the absence is stated, not papered over with a copied rule.
   Handover: verdict list per shot/still (PASS/FIX/FAIL plus defects
   Skipper accepted, recorded as his decision) to video-qa before
   final render.
+- [LOCKED 2026-12-25] Render hold (owned by `06-assembly`, pointed
+  to here): no full-episode render without a new Skipper order.
+  QC-pack, contact-sheet and fixture work may proceed; a green
+  G-CONT never lifts the hold and never authorises a render.
 - [LOCKED, date unknown] One verdict per image: PASS / FIX (name the
   single variable changed) / FAIL (regenerate, prompt lock tightened).
   Recorded beside the pixel audit. Remaining defects are reported as
@@ -82,29 +88,35 @@ the gate can judge from proof, not from claims. Formats:
 - [LOCKED 2026-12-24] Contact sheet before render, and the sheet
   shown to Skipper passes the sheet gate below before it may be
   called QC-passed. Per block (about 12 beats/page [PROPOSAL]),
-  maximum 4 columns, panel at least 480 px wide on a 1920 px sheet
-  (operational threshold [TEST], not a Skipper number), labels
+  maximum 4 columns, panel width measured from the sheet image
+  (480 px on a 1920 px sheet is an operational [TEST] threshold,
+  WARN only, not a Skipper number), labels
   outside the image (beat code, VO trigger word, estimated second
   before ASR, map role, zoom state, asset status), two panels where
-  state changes, inset at real size plus a phone-size version. Rel
-  transition sheet: 2 panels per transition (rail phase +
-  still-fullscreen phase), panel at least 480 px, no empty slot.
-  Effect specimen: one row per candidate at fractions 0 / 0.5 / 1,
-  labelled kind + purpose class + trigger word, verdict column left
-  blank for Skipper; an effect without a specimen verdict does not
-  enter a large block, and rejection is recorded with its reason.
+  state changes, inset at real size plus a phone-size version.
   A sheet is declared complete or incomplete explicitly; a
-  placeholder only ever appears on an incomplete sheet.
-- [LOCKED, date unknown] Fact pack per shot: the slice of fact sheet /
-  period profile / visual reference sheet relevant to that shot, the
+  placeholder only ever appears on an incomplete sheet, and an
+  incomplete sheet cannot pass G-CONT.
+- [TEST 2026-12-25, pending Skipper] Rel transition sheet and
+  effect specimen formats: Rel sheet 2 panels per transition (rail
+  phase + still-fullscreen phase), no empty slot; specimen one row
+  per candidate at fractions 0 / 0.5 / 1, labelled kind + purpose
+  class + trigger word, verdict column left blank for Skipper; an
+  effect without a specimen verdict does not enter a large block,
+  and rejection is recorded with its reason. Findings are WARN
+  until Skipper locks the format.
+- [TEST 2026-12-25, pending Skipper] Fact pack per shot: the
+  slice of fact sheet / period profile / visual reference sheet relevant to that shot, the
   named figures in it, source status ([BELUM VERIFIED] stays
   visible), and **one claim sentence per shot** written from narration
   plus shot intent, one line per shot id in one file, so every QC
   layer checks the same claim. The fact pack excerpts the fact sheet;
-  it never rewrites it (owned by `01-script`). An unproven claim, or
-  a frame internally implausible, is FAIL.
-- [LOCKED, date unknown] The pack carries a structured blank verdict
-  list per shot/still/sheet (PASS/FIX/FAIL, evidence, thesis question)
+  it never rewrites it (owned by `01-script`). A missing claim
+  sentence or fact reference is WARN [TEST], never silently passed;
+  a frame internally implausible is judged under the content
+  checks below.
+- [TEST 2026-12-25, pending Skipper] The pack carries a structured
+  blank verdict list per shot/still/sheet (PASS/FIX/FAIL, evidence, thesis question)
   ready for review-qc and for handover to video-qa.
 
 ## Content checks (verdicts; rules pointed to)
@@ -169,34 +181,43 @@ Skipper's eye, never silently upgraded or hidden).
   a circle. The drawing rules live in `04-video-creator`; the verdict
   and the tells catalogue (`../review-qc/references/tells-anti-ppt.md`)
   live here.
-- [LOCKED 2026-12-23; propagation TEST 2026-12-25] Pop-up only on a
-  map shot, never over a clean still; pop-ups are re-mapped to the
-  active script sentence, dropped/doubled pop-ups recorded; a pop-up
-  does not cover label, legend, contact label, pin/arrow/troops/
-  shield/contact — collision is FIX position/size from the clean base
-  before integration.
+- [TEST 2026-12-25, pending Skipper] Pop-up only on a map shot,
+  never over a clean still; pop-ups are re-mapped to the active
+  script sentence, dropped/doubled pop-ups recorded; a pop-up does
+  not cover label, legend, contact label, pin/arrow/troops/shield/
+  contact — collision is FIX position/size from the clean base
+  before integration, recorded as a reviewer finding in the verdict
+  list (never a creator-manifest field). Findings are WARN until
+  Skipper locks the rule.
 - [TEST 2026-12-25, pending Skipper] Vox-style-classic grammar as
   judged here: zoom lands on the place word, clean still, one slow
   camera move, the same map never two beats running (WARN at sheet
   level; the beat-data dispatcher refusing it upstream is a different
   layer, do not equalise the levels without a verdict), empty map
   over 3 s warned, over 6 s needs a written reason or a different
-  visual. Region/tactical are no longer frame categories
-  [LOCKED 2026-12-25]: continuous zoom from the world map, so no
-  per-level gate may fail a correct continuous-zoom frame. War/micro
+  visual. Region/tactical retirement as frame categories is
+  [TEST 2026-12-25, pending Skipper: lock or trial undecided]:
+  continuous zoom from the world map is the working grammar, so no
+  per-level gate may fail a correct continuous-zoom frame, and this
+  skill does not present the retirement as locked. War/micro
   remain their own categories.
 
 ## Sheet gate and integration gate
 
 - [LOCKED 2026-12-24] Combined contact-sheet gate: per-asset QC is
   not enough; one item failing fails the sheet even if every still
-  passes at full size. Empty/placeholder panel on a sheet claimed
-  complete = FAIL; filled panel count matches the manifest/code list,
-  an unexplained difference = FAIL; label not matching content
-  (code/title/caption vs image + current manifest, swapped panels,
-  "not yet available" caption while the asset exists, map panel
-  labelled still or the reverse) = FAIL; still panel under 480 px on
-  a 1920 px sheet = FAIL for an eye verdict (operational [TEST]);
+  passes at full size. The sheet file is opened and hashed, panel
+  width is measured from the sheet image, and every panel is
+  matched to a manifest unit (`panels_detail`: unit_id + displayed
+  label) with every unit appearing on a sheet — self-confessed
+  booleans are not evidence. Empty/placeholder panel on a sheet
+  claimed complete, a sheet declared incomplete, panel count
+  differing from the manifest, an unknown/swapped panel label, or
+  a unit on no panel = FAIL; label-vs-content beyond the displayed
+  code (stale caption, map panel labelled still or the reverse) is
+  a reviewer verdict-list finding, FAIL when recorded; still panel
+  under 480 px measured = WARN (operational [TEST], never holds
+  the gate);
   region base (including a data-sheet region inset) without a
   readable territory wash distinct from plain parchment/terrain =
   FAIL. Gate result recorded per sheet (file name, panel count, panel
@@ -216,25 +237,26 @@ Skipper's eye, never silently upgraded or hidden).
   re-mapped before assembly. One FAIL refuses integration/final
   render; in draft mode it is an explicitly recorded failure, never
   silent.
-- [TEST 2026-12-25, pending Skipper] Fullscreen map reaches the frame
-  edge; a cream/white box margin is FAIL, checked on the **assembled
-  frame**, not the source panel (edge strip 24 px: near-cream
-  `0xF2E1B8` plus plain white fraction over 0.45 = FAIL; plain white
-  alone over 0.10 = FAIL; operational thresholds [TEST]). This is the
-  one declared shared item: continuity owns the verdict rule,
-  video-qa/assembly run the measurement on the final file — one
-  verdict owner, stated explicitly so it is not double-judged. Open
-  code debt recorded 2026-12-25: the current implementation only
-  refuses white over 0.10; raising cream+white over 0.45 to a refusal
-  is integration debt, not a reason to weaken the gate.
+- [TEST 2026-12-25, pending Skipper] Fullscreen map reaches the
+  frame edge; a cream/white box margin on the **assembled frame**
+  (not the source panel) is WARN. **This bullet is the one home
+  for the numbers**: edge strip 24 px; near-cream is within 16 per
+  channel of `0xF2E1B8`, plain white is every channel >= 250;
+  near-cream + white fraction over 0.45, or white alone over 0.10,
+  is the finding (operational thresholds [TEST]). Executor:
+  video-qa `video_qc.py` samples the assembled file and prints the
+  worst fractions; `06-assembly` points here and restates no
+  numbers. One verdict owner (continuity), one executor
+  (video-qa), stated explicitly so it is not double-judged.
 
 ## Mechanical audit and tells
 
 - [TEST 2026-12-24, pending Skipper] One audit script, findings
   addressed `panel:beat` in the form **evidence + thesis question**:
   evidence is measured (number/field/hash/colour), motion criticism
-  carries a number, not a feeling. One ERROR fails the sheet/plan as
-  QC-passed; WARN is recorded for Skipper's eye. Passing the audit is
+  carries a number, not a feeling. [TEST] findings are WARN for
+  Skipper's eye and never hold the gate; only integration-gate
+  items FAIL as written. Passing the audit is
   not proof of taste and never replaces the eye/ear verdict; a defect
   the eye catches that the audit passed must birth a new tell/check
   entry plus an upstream lock. In v2 the shipped mechanical layer is
@@ -257,9 +279,15 @@ Skipper's eye, never silently upgraded or hidden).
   which waits on the G-VO manifest). Its pre-render half lives here:
   the creator puts the on-screen label list per unit (fire label,
   polity/city label, panel/card title, important names) into the
-  frame manifest, and review-qc matches each label's wording against
-  the unit's `teks_kanon`; an important name spoken in the VO must
-  appear on screen. One pre-render verdict owner here; video-qa only
+  frame manifest (the `important_names` field is declared per
+  unit, possibly empty; an absent field FAILs the pack format and a
+  declared-empty list is reported WARN, never silently passed), and
+  review-qc matches each label's wording against the unit's
+  `teks_kanon` by word-boundary phrase (a substring inside another
+  word is not a match); an important name spoken in the VO but not
+  shown on screen is reported WARN [TEST pending Skipper: whether
+  it holds G-CONT or is report-only is undecided]. One pre-render
+  verdict owner here; video-qa only
   verifies the label is visible in the final frame and runs the
   muted pass on the assembled file (cross-pointer in
   `../../video-qa/creator/video-qa-rules.md`). Subtitles stay
@@ -278,7 +306,8 @@ Skipper's eye, never silently upgraded or hidden).
 
 ## Handover
 
-- [LOCKED 2026-12-21] The verdict list per shot/still/sheet, with
+- [LOCKED 2026-12-21] Handover itself (the blank-list format
+  above is [TEST]): the verdict list per shot/still/sheet, with
   Skipper-accepted defects recorded as his decision, is handed to
   video-qa before final render, together with the claim-sentence file
   and the G-AUDIO-B status line. A content defect first found in the

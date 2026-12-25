@@ -40,8 +40,23 @@ numbers never gates, retention is monitoring only.
     permissions checked separately from taste; a taste pass never
     certifies data accuracy.
 
+11. **Map freeze-frame set** — 5 frozen frames; a newcomer must be
+   able to say who / where / what changed. One map, one question;
+   label shown = label spoken; one VO sentence = one camera movement;
+   zooming while the viewer reads is an anti-pattern. Entity colours
+   locked, never swapped between segments; uncertain data marked
+   schematic/hedged, never animated as fact. Fact checking itself is
+   a separate pass from taste.
+12. **Measurable-rule discipline** — adjectives become measurable
+    rules plus written exceptions; one variable per pass; the agent
+    that rendered does not verdict its own draft without a blind
+    check; the taste-model version is frozen for the episode. A pass
+    is done when its output can be pointed at in the timeline and its
+    specific test is recorded — "feels better" without test evidence
+    is a fail of the pass, not of the video.
+
 Rejected beegnyc material (scores, hook/rehook formats, retention as
 a gate, importing short/ad numbers, agent judging its own draft
 without a blind check) is recorded in
 `../../creator/references/superseded.md` and
-`../../creator/references/open-source-synthesis.md`.
+`open-source-synthesis.md`.

@@ -38,7 +38,8 @@ the same defect is recognised, not re-argued.
     FIX from the clean base.
 11. **Cream/white margin on assembled frames.** Source panels looked
     fine; the assembled frame carried a box margin. Checked on the
-    assembled frame, continuity owns the verdict, video-qa measures.
+    assembled frame: continuity owns the numbers (one home,
+    [TEST] WARN), video-qa `video_qc.py` executes the measurement.
 12. **Black troop dots, no contact, missing vassals.** Caught by
     Skipper's eye after gates passed. Troops only when acting,
     contact shot shows contact, named vassal gets its own block

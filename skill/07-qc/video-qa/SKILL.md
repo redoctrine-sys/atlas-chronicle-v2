@@ -9,16 +9,18 @@ Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — preparing QA evidence, not making shots:
   `creator/video-qa-rules.md` (the single canonical home for video-qa
-  rules), `creator/references/` (evidence-pack format, open-source
-  synthesis, beegnyc [TEST] creator clusters, superseded), and
-  `creator/scripts/contact_sheet.py` (frame extraction + tiled sheet
-  via the external ffmpeg binary).
+  rules), `creator/references/` (evidence-pack format, beegnyc
+  [TEST] creator clusters, superseded), and
+  `creator/scripts/contact_sheet.py` (labelled episode/shot/join
+  contact sheets via the external ffmpeg binary).
 - **Review/QC** — verdicting the rendered file:
   `review-qc/review-checklist.md` (gate G-VIDEO-QA),
-  `review-qc/references/` (recurring defects, beegnyc [TEST] review
-  clusters), and `review-qc/scripts/video_qc.py` (technical QC:
-  ffprobe, black/freeze/silence detection against a written
-  whitelist, loudness re-measurement).
+  `review-qc/references/` (recurring defects, open-source synthesis,
+  beegnyc [TEST] review clusters), and
+  `review-qc/scripts/video_qc.py` (technical QC evidence subordinate
+  to the 06-assembly report + sha256 [TEST pending Skipper
+  ownership]: fps/codec/duration/subtitle/A-V difference, detector
+  intervals incl. short black, loudness, cream/white edge margin).
 
 This file holds only procedure and gates; rules and numbers are not
 copied here — they live in `creator/video-qa-rules.md`. Visual rules
@@ -29,7 +31,9 @@ points at the violated item and gives the verdict.
 
 ## Inputs and outputs
 
-- In: rendered episode/block file from `06-assembly`, shot plan /
+- In: rendered episode/block file **plus its `assembly_qc.py`
+  report** from `06-assembly` (technical QC owner [TEST pending
+  Skipper]; the report must name this file by sha256), shot plan /
   shot briefs (`03-shot-plan`), continuity verdict list + claim
   sentences (`07-qc/continuity-review`), VO manifest (`02-voice-over`),
   credits/licence ledger (`05-audio`), detector whitelist derived
@@ -44,19 +48,26 @@ points at the violated item and gives the verdict.
 
 ## Procedure
 
-1. Creator builds the evidence pack
-   (`creator/references/evidence-pack.md`): contact sheet per shot
-   (first vs last frame, tail 2 s), boundary frames around every
-   join, beat frames, the claim list from continuity-review, and the
-   detector whitelist written **before** final render.
+1. Check the render hold first [LOCKED 2026-12-25, owned by
+   `06-assembly`]: no full-episode render without a new Skipper
+   order. Then creator builds the evidence pack
+   (`creator/references/evidence-pack.md`): shot-mode contact
+   sheets (first vs last frame, tail 2 s), join-mode boundary
+   sheets around every join, episode sheet, beat frames, the claim
+   list from continuity-review, and the detector whitelist written
+   **before** final render.
 2. Cheap gates first, in order: (1) ffprobe container/resolution/
    duration; (2) contact sheet first-vs-last; (3) boundary frames
    around joins; (4) full watch with sound, only for what passed
    1–3. A failure at gate 1 never reaches gate 4.
-3. Technical QC: `review-qc/scripts/video_qc.py --file final.mp4
-   --expect 1920x1080 --whitelist whitelist.json`. Exit 1 = FAIL
-   items; exit 3 = NOT MEASURED (e.g. no whitelist: detectors may
-   only WARN), never a pass.
+3. Technical QC evidence: `review-qc/scripts/video_qc.py --file
+   final.mp4 --expect 1920x1080 --expect-fps 30 --expect-codec h264
+   --expect-duration-s <shot plan> --subtitle subs.srt
+   --assembly-report assembly-qc-report.txt --whitelist
+   whitelist.json`. Exit 1 = FAIL (06 report FAIL/sha mismatch,
+   full black, digital silence); exit 2 = cannot run (incl. missing
+   tool); exit 3 = NOT MEASURED (no 06 report/whitelist/subtitle or
+   undeclared expectation), never a pass. [TEST] findings WARN.
 4. Review/QC verdicts per shot ship / fix (one variable) / cut per
    `review-qc/review-checklist.md` (G-VIDEO-QA), including join
    continuity and the four publish blockers. In an episode v1 QC pass
@@ -74,7 +85,9 @@ points at the violated item and gives the verdict.
 
 ```text
 Q=skill/07-qc/video-qa
-python3 -I $Q/creator/scripts/contact_sheet.py --file final.mp4 --out sheets/ --times 0,6,12,18
-python3 -I $Q/review-qc/scripts/video_qc.py --file final.mp4 --expect 1920x1080 --whitelist whitelist.json
+python3 -I $Q/creator/scripts/contact_sheet.py --file final.mp4 --out sheets/ --mode episode --font <episode-font.ttf>
+python3 -I $Q/creator/scripts/contact_sheet.py --file final.mp4 --out sheets/ --mode shot --shots shots.json --font <episode-font.ttf>
+python3 -I $Q/creator/scripts/contact_sheet.py --file final.mp4 --out sheets/ --mode join --joins joins.json --font <episode-font.ttf>
+python3 -I $Q/review-qc/scripts/video_qc.py --file final.mp4 --expect 1920x1080 --expect-fps 30 --expect-codec h264 --expect-duration-s <shot-plan> --subtitle subs.srt --assembly-report assembly-qc-report.txt --whitelist whitelist.json
 python3 -I $Q/tests/run_fixtures.py
 ```

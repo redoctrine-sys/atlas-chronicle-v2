@@ -3,10 +3,12 @@
 Gate name G-CONT [TEST 2026-12-25, pending Skipper]; items are
 pass/fail per written rule in `../creator/continuity-rules.md`
 (pointed to, never restated with new numbers). No score. NOT MEASURED
-is not PASS. [TEST] items are reported and do not hold the gate
-pending Skipper's verdict, except items marked integration gate in
-the rules, which refuse exactly as written. Skipper's eye is the last
-item; the gate never fully passes while it is open.
+is not PASS. [TEST] items are WARN and do not hold the gate pending
+Skipper's verdict, except items marked integration gate in the
+rules, which refuse exactly as written. Render hold [LOCKED
+2026-12-25, owned by 06-assembly]: no full-episode render without a
+new Skipper order; a green G-CONT never lifts it. Skipper's eye is
+the last item; the gate never fully passes while it is open.
 
 Runner: `scripts/manifest_audit.py --manifest frame-manifest.json
 --script <locked script>` for the mechanical items (exit 1 FAIL,
@@ -15,24 +17,35 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 ## A. Pack is valid (mechanical)
 
 - [ ] Manifest schema `frame-manifest/1`, units non-empty, ids unique,
-      text == locked script via the official 02 parser,
+      text == locked script via the official 02 parser **both ways**
+      (no script line missing from the manifest),
       `script_sha256` matches.
-- [ ] Fallback tier 0 everywhere; no placeholder/waiting image;
-      duplicate image content across units 0 (declared prolog echo
-      only); cross-package conflicts 0.
+- [ ] Every image file opened, real sha256 == declared; fallback
+      tier 0 everywhere; no placeholder/waiting image; duplicate
+      real-hash content across units 0 (declared prolog echo naming
+      an earlier unit with that exact hash only); cross-package
+      conflicts 0.
 - [ ] Multi-image units carry `potong_kata` per later image, trigger
-      word present in the unit text.
-- [ ] Every unit carries one claim sentence and fact references
-      ([BELUM VERIFIED] declared, never hidden).
-- [ ] Pop-up only on a map shot; pop-up collision list empty.
+      word present in the unit text (word-boundary match);
+      `single_image_reason` only on one-image units.
+- [ ] [TEST] Every unit carries one claim sentence and fact
+      references ([BELUM VERIFIED] declared, never hidden). WARN.
+- [ ] [TEST] Pop-up only on a map shot; pop-up collision recorded
+      as a reviewer finding here, not a manifest field. WARN.
 
 ## B. Sheet gate
 
-- [ ] Each sheet declared complete/incomplete; complete sheet has no
-      empty/placeholder panel, filled count == manifest count.
-- [ ] Label matches content per panel against the current manifest.
-- [ ] Maximum 4 columns, panel at least 480 px [TEST threshold], or
-      phone-readable version; full-size still check also done.
+- [ ] Each sheet file opened+hashed, declared complete (incomplete
+      cannot pass); no empty/placeholder panel; panels/filled ==
+      `panels_detail` count; every panel matched to a manifest unit
+      with its displayed label naming that unit; every unit on a
+      sheet.
+- [ ] Label-vs-content per panel against the current manifest
+      (reviewer finding recorded here; no `labels_match` boolean in
+      the creator manifest).
+- [ ] Maximum 4 columns; measured panel width reported, under
+      480 px WARN [TEST threshold], or phone-readable version;
+      full-size still check also done.
 - [ ] Region base carries a readable territory wash.
 - [ ] Rel transition sheet: 2 panels per transition, no empty slot.
 - [ ] Sheet gate result recorded per sheet (file, panels, width,
@@ -69,16 +82,20 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 ## E. Mechanical tells
 
 - [ ] Audit findings addressed `panel:beat`, evidence + thesis
-      question; ERROR fails, WARN recorded for the eye
-      (`references/tells-anti-ppt.md`).
+      question; [TEST] tells WARN for the eye, [LOCKED] tells and
+      integration-gate items FAIL (`references/tells-anti-ppt.md`).
 - [ ] A defect the eye caught that the audit passed has birthed a new
       tell/check entry plus an upstream lock.
 
 ## F. Deferred item 15 (pre-render half) [TEST]
 
 - [ ] On-screen label list per unit in the frame manifest; label
-      wording matches `teks_kanon` (declared exception = WARN).
-- [ ] Important name spoken in the VO appears on screen.
+      wording matches `teks_kanon` by word-boundary phrase
+      (declared exception = WARN). WARN [TEST].
+- [ ] `important_names` declared per unit (absent field FAILs the
+      pack format; declared empty reported WARN); important name
+      spoken but not on screen reported WARN [TEST pending Skipper:
+      holds G-CONT or report-only undecided].
       Cross-pointer: muted pass on the assembled file is video-qa;
       vo-production item 15 is DEFERRED to 07-qc, not part of G-VO.
       Subtitles mandatory [LOCKED], never optional.
@@ -93,8 +110,8 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
       (PASS/FAIL/not yet run + open items) [TEST pointer]: FINAL
       requires G-AUDIO-B PASS, otherwise the pack is ANIMATIC;
       continuity does not measure audio or verdict FINAL.
-- [ ] Effect specimens verdicted before an effect enters a large
-      block; rejections recorded with reasons.
+- [ ] [TEST] Effect specimens verdicted before an effect enters a
+      large block; rejections recorded with reasons. WARN.
 
 ## HUMAN
 

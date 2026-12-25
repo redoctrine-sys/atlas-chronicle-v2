@@ -50,7 +50,9 @@ never hold this technical gate.
 - [ ] Concat via uniform `.ts` + demuxer (command in log); segment
       fingerprints matched before joining; joined duration == sum of
       segments == manifest.
-- [ ] Edge-margin check recorded [TEST]; black frames at joins: none
+- [ ] Cream/white edge margin: numbers in continuity-review rules
+      (one home, [TEST] WARN), executed by video-qa `video_qc.py`;
+      assembly restates no numbers. Black frames at joins: none
       unplanned (`assembly_qc.py --detect`).
 
 ## Subtitles
@@ -82,8 +84,11 @@ never hold this technical gate.
 - [ ] Loudness re-measured on the encoded file within target
       (`assembly_qc.py` loudness-I + true-peak PASS); before/after +
       exact commands in log.
-- [ ] FINAL only with complete verified licence ledger and zero
-      placeholders; otherwise ANIMATIC naming + reasons in manifest.
+- [ ] FINAL only with complete verified licence ledger, zero
+      placeholders, and G-AUDIO-B = PASS (USABLE) recorded in the
+      decision document [TEST pointer; gate owned by 05-audio,
+      numbers not copied here]; otherwise ANIMATIC naming +
+      reasons in manifest.
       Credit card generated from the same manifest; CC BY attribution
       on card and in description. Credits gate `--final` is not
       shipped in v2 yet: FINAL evidence is `manifest_check.py
@@ -99,9 +104,12 @@ never hold this technical gate.
       not in a public repo.
 - [ ] Chapters from final-file onsets, first 00:00, jump-verified in
       the final file; titles carry year range.
-- [ ] Morning package complete (final + SRT/VTT + chapters +
-      description draft + review sheet + log) at SIAP TINJAU; title
-      and locked thumbnail present and verified from the image.
+- [ ] Assembled file + `assembly_qc.py` report (sha256 + RESULT)
+      handed to `07-qc/video-qa` (G-VIDEO-QA) — not straight to
+      SIAP TINJAU. Morning package complete after 07 (final +
+      SRT/VTT + chapters + description draft + review sheet + log)
+      at SIAP TINJAU; title and locked thumbnail present and
+      verified from the image.
 - [ ] Description: hook, world-state summary, chapters, full
       attribution, schematic-map note, AI disclosure, CK3/EU4
       inspiration note; channel About carries the same CK3/EU4

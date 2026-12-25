@@ -12,9 +12,12 @@ passed.
   video-qa on the assembled file; the pre-render sheet here is per
   block, key frames at final frame numbers.
 - [TEST 2026-12-24, pending Skipper] Per block, about 12 beats per
-  page [PROPOSAL for the page size], maximum 4 columns, panel at
-  least 480 px wide on a 1920 px sheet (operational threshold), or a
-  phone-readable version. Full-size check per still stays mandatory;
+  page [PROPOSAL for the page size], maximum 4 columns, panel width
+  measured from the sheet image (480 px on a 1920 px sheet is an
+  operational [TEST] threshold, WARN only), or a phone-readable
+  version. Every panel is matched to a manifest unit in
+  `panels_detail` (see `frame-manifest.md`); every unit appears on
+  a sheet. Full-size check per still stays mandatory;
   the sheet never replaces it, and a sampled sheet never proves a
   duration defect absent.
 - Labels outside the image, per panel: beat code, VO trigger word,
@@ -22,17 +25,18 @@ passed.
   (LOCKED / TEST / CANDIDATE / WITHDRAWN), claim sentence reference.
   Two panels where state changes (before/after). Inset shown at real
   size plus a phone-size version.
-- Rel transition sheet: 2 panels per transition (rail phase +
-  still-fullscreen phase), panel at least 480 px, no empty slot; the
-  region-wash sheet item does not apply to Rel transition panels.
-- Effect specimen sheet: one row per candidate, panels at fractions
+- [TEST 2026-12-25, pending Skipper] Rel transition sheet: 2 panels
+  per transition (rail phase + still-fullscreen phase), no empty
+  slot; the region-wash sheet item does not apply to Rel transition
+  panels.
+- [TEST 2026-12-25, pending Skipper] Effect specimen sheet: one row per candidate, panels at fractions
   0 / 0.5 / 1 side by side, labelled kind + purpose class + trigger
   word, pinned note, blank verdict column for Skipper. Key seconds
   come from the beat's trigger word. A specimen is not a video render
   and never replaces a sounded clip.
 - Declared state: complete or incomplete, in the sheet entry of the
   frame manifest (`frame-manifest.md`). Placeholder panels only on a
-  sheet declared incomplete, which may not be called QC-passed.
+  sheet declared incomplete, which cannot pass G-CONT.
 - Flow [TEST 2026-12-24]: sheet -> short sounded clip -> whole block,
   three eye verdicts. Beat table -> asset check -> make what is
   missing + continuity QC -> production-engine key frames at 1080p
@@ -43,7 +47,7 @@ passed.
   passed a sheet verdict. The gate runs fresh before a sheet/block is
   shown, never from cache.
 
-## Fact pack
+## Fact pack [TEST 2026-12-25, pending Skipper]
 
 - One entry per shot: the relevant slice of the fact sheet (atomic
   facts with source codes), period profile and visual reference

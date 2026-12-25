@@ -2,9 +2,13 @@
 
 The QC pack's single integration source (rules:
 `../continuity-rules.md`). Judged mechanically by
-`../../review-qc/scripts/manifest_audit.py`. Field names follow the
-existing v2 vocabulary (`teks_kanon`, `potong_kata`, `fallback_tier`)
-so the pack joins the VO and assembly manifests without translation.
+`../../review-qc/scripts/manifest_audit.py`, which **opens every
+image and sheet file** (paths relative to the manifest), checks
+magic bytes, and verifies the real sha256 against the declared
+one — declared hashes and booleans are never taken on trust.
+Field names follow the existing v2 vocabulary (`teks_kanon`,
+`potong_kata`, `fallback_tier`) so the pack joins the VO and
+assembly manifests without translation.
 
 ```json
 {
@@ -21,16 +25,17 @@ so the pack joins the VO and assembly manifests without translation.
       "important_names": ["Baghdad"],
       "labels": [{"text": "Baghdad", "kind": "city"}],
       "images": [
-        {"file": "img/b01-01.png", "sha256": "<64 hex>",
+        {"file": "img/b01-01.png", "sha256": "<real sha256 of that file>",
          "kind": "map", "display": "fullscreen", "owner": "04",
          "fallback_tier": 0, "potong_kata": null}
       ]
     }
   ],
   "sheets": [
-    {"file": "sheets/block-01.png", "complete": true, "columns": 4,
-     "panel_width_px": 480, "panels": 12, "filled": 12,
-     "labels_match": true}
+    {"file": "sheets/block-01.png", "sha256": "<real sha256>",
+     "complete": true, "columns": 4, "panel_width_px": 480,
+     "panels": 1, "filled": 1,
+     "panels_detail": [{"unit_id": "B01-01", "label": "B01-01"}]}
   ]
 }
 ```
@@ -39,48 +44,73 @@ so the pack joins the VO and assembly manifests without translation.
 
 - `schema` — exactly `frame-manifest/1`.
 - `script_sha256` — sha256 of the locked script the pack was built
-  against; with `--script` the audit recomputes it and compares every
-  unit's `teks_kanon` against the official 02 parser
-  (`parse_naskah`, via 06-assembly's `parse_locked_script`). Without
-  `--script` that comparison is NOT MEASURED (exit 3), never PASS.
-- `units[].id` — script line id, unique. JN lines carry their spoken
-  text without the pause-marker prefix.
+  against; with `--script` the audit recomputes it and compares
+  units against the official 02 parser (`parse_naskah`, via
+  06-assembly's `parse_locked_script`) **both ways**: a locked
+  script line missing from the manifest FAILs exactly like a
+  manifest unit missing from the script. Without `--script` that
+  comparison is NOT MEASURED (exit 3), never PASS.
+- `units[].id` — script line id, unique. JN lines carry their
+  spoken text without the pause-marker prefix.
 - `units[].claim` — one claim sentence per shot (narration + shot
-  intent). Empty claim = FAIL: an unproven claim cannot be judged.
-- `units[].fact_refs` — fact-sheet / period-profile / visual-reference
-  codes the verdict is judged against. Empty is FAIL unless
-  `unverified: true` is declared, which is a WARN that stays visible
-  in the pack ([BELUM VERIFIED] is never hidden).
-- `units[].important_names` — important names spoken in this unit;
-  each must appear in `labels` (deferred item 15, pre-render half).
-- `units[].labels[]` — on-screen labels with `kind`
-  (`city|polity|fire|title|name|other`). Label wording must match the
-  unit's `teks_kanon` (normalised substring). A label that cannot
-  match verbatim (a year, a schematic note) declares
-  `label_exception: "<reason>"` and is reported WARN, never silently
+  intent) [TEST fact pack]. Empty claim = WARN, never silently
   passed.
-- `units[].images[]` — ordered final images, per image: `file`,
-  `sha256` (content identity; duplicates are judged by hash, not
-  path), `kind` (`map|still|data-sheet|popup|rel|other`), `display`
+- `units[].fact_refs` — fact-sheet / period-profile /
+  visual-reference codes the verdict is judged against. Empty is
+  WARN [TEST]; `unverified: true` declares [BELUM VERIFIED], which
+  stays visible in the pack, also WARN.
+- `units[].important_names` — **required field**: important names
+  spoken in this unit, possibly `[]`. Absent field = FAIL (pack
+  format); declared empty = WARN reported (confirm no important
+  name is spoken). A listed name with no matching label is WARN
+  (deferred item 15 [TEST pending Skipper: holds G-CONT or
+  report-only undecided]).
+- `units[].labels[]` — on-screen labels with `kind`
+  (`city|polity|fire|title|name|other`). Label wording is matched
+  against the unit's `teks_kanon` as a word-boundary phrase (a
+  substring inside another word, "Ur" in "court", is not a match);
+  mismatch = WARN [TEST item 15]. A label that cannot match
+  verbatim (a year, a schematic note) declares
+  `label_exception: "<reason>"` and is reported WARN.
+- `units[].single_image_reason` — read by the audit: on a
+  one-image unit it is recorded INFO; on a multi-image unit it is
+  FAIL and never excuses a missing `potong_kata`.
+- `units[].images[]` — ordered final images, per image: `file`
+  (opened by the audit; missing/unreadable/not an image = FAIL),
+  `sha256` (must equal the real file hash; duplicates are judged
+  by real hash, not path), `kind`
+  (`map|still|data-sheet|popup|rel|other`), `display`
   (`fullscreen|panel|inset|popup`), `owner` (stage that owns the
   asset), `fallback_tier` (must be 0), `potong_kata` (trigger word
-  for every second-and-later image; must occur in `teks_kanon`).
-  A multi-image unit may instead declare `single_image_reason` only
-  when it truly shows one image. `placeholder: true` or
-  `waiting: true` on any image = FAIL (a waiting unit is refused,
-  never invented). A duplicate `sha256` in a different unit is FAIL
-  unless the later image declares `echo_of: "<unit id>"` (declared
-  prolog echo).
-- Pop-up images additionally carry `popup_on` (`map` only; `still`
-  is FAIL) and `collides_with` (must be empty; a non-empty list is
-  FIX position/size before integration, recorded FAIL until fixed).
-- `sheets[]` — every contact sheet in the pack: `complete` declared
-  explicitly, `columns` (maximum 4), `panel_width_px` (minimum 480),
-  `panels` vs `filled` (equal on a complete sheet), `labels_match`
-  (label-vs-content checked by the reviewer; `false` or absent on a
-  complete sheet = FAIL). Rel transition sheets use the same entry
-  with 2 panels per transition.
-- State fingerprint: each unit may carry `fingerprint` (hash of beat
-  data / assets / config / code / frame number). A passed beat is
-  not re-judged unless its fingerprint changes; the audit only
+  for every second-and-later image; must occur in `teks_kanon` as
+  a word-boundary phrase). `placeholder: true` or `waiting: true`
+  on any image = FAIL (a waiting unit is refused, never invented).
+  A duplicate real hash in a different unit is FAIL unless the
+  later image declares `echo_of: "<unit id>"` naming an **earlier
+  unit that really contains that exact hash** (declared prolog
+  echo); any other `echo_of` value = FAIL.
+- Pop-up images additionally carry `popup_on` (`map` expected;
+  anything else = WARN [TEST pending Skipper]). Collision with
+  label/legend/contact is a **reviewer finding** recorded in the
+  verdict list — `collides_with` is not a creator-manifest field
+  and is ignored with a WARN if present.
+- `sheets[]` — every contact sheet in the pack: `file` (opened and
+  hashed; declared `sha256`, when present, must match), `complete`
+  declared explicitly (`complete: false` = FAIL: an incomplete
+  sheet cannot pass G-CONT), `columns` (maximum 4),
+  `panel_width_px` (measured by the audit as sheet image width /
+  columns; a declared value differing from the measured one =
+  FAIL; measured under 480 px = WARN [TEST]), `panels` and
+  `filled` (both must equal the `panels_detail` count), and
+  `panels_detail[]` — one entry per panel, `{unit_id, label}`,
+  where `unit_id` must exist in the manifest, the displayed
+  `label` must name that unit (equal, or unit id plus separator),
+  and every unit must appear on at least one panel. Label-vs-
+  content beyond the displayed code is a reviewer verdict-list
+  finding — `labels_match` is not a creator-manifest field and is
+  ignored with a WARN if present. Rel transition sheets use the
+  same entry with 2 panels per transition [TEST format].
+- State fingerprint: each unit may carry `fingerprint` (hash of
+  beat data / assets / config / code / frame number). A passed
+  beat is not re-judged unless its fingerprint changes; the audit
   reports a missing fingerprint as WARN [TEST].

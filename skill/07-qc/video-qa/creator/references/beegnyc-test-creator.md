@@ -37,20 +37,9 @@ dialogue) is an anti-import fence, not a checklist.
 7. **Hold list** — registered reveals/labels with their hold
    durations; the trial figure (label of N words held at least
    N/3 + 1 s) is an editor opinion [TEST], recorded, never a gate.
-8. **Map freeze-frame set** — 5 frozen frames; a newcomer must be
-   able to say who / where / what changed. One map, one question;
-   label shown = label spoken; one VO sentence = one camera movement;
-   zooming while the viewer reads is an anti-pattern. Entity colours
-   locked, never swapped between segments; uncertain data marked
-   schematic/hedged, never animated as fact. Fact checking itself is
-   a separate pass from taste.
-9. **Evidence-first table** — three columns: said / proven / drawn.
+8. **Evidence-first preparation table** — three columns: said / proven / drawn.
    An empty proven column means cut or find evidence; a picture that
    could sit in another video is telling, replace it.
-10. **Measurable-rule discipline** — adjectives become measurable
-    rules plus written exceptions; one variable per pass; the agent
-    that rendered does not verdict its own draft without a blind
-    check; the taste-model version is frozen for the episode. A pass
-    is done when its output can be pointed at in the timeline and its
-    specific test is recorded — "feels better" without test evidence
-    is a fail of the pass, not of the video.
+Map freeze-frame judging and measurable-rule discipline are review
+work, not creator preparation; they live in
+`../../review-qc/references/beegnyc-test-review.md` (items 11-12).

@@ -55,8 +55,14 @@ the verdict, it never restates the rule with new numbers.
    ever appears on a sheet declared incomplete.
 3. Mechanical audit first:
    `review-qc/scripts/manifest_audit.py --manifest frame-manifest.json
-   --script <locked script>`. Exit 1 = FAIL items listed; exit 3 =
-   NOT MEASURED (e.g. no `--script`), never a pass.
+   --script <locked script>` — it opens every image/sheet file,
+   verifies real sha256, matches panels to units, and compares
+   script lines both ways. Exit 1 = FAIL items listed; exit 2 =
+   cannot run; exit 3 = NOT MEASURED (e.g. no `--script`), never a
+   pass. [TEST] findings WARN and do not hold the gate, except
+   integration-gate items. Render hold [LOCKED 2026-12-25, owned
+   by `06-assembly`]: no full-episode render without a new Skipper
+   order, however green this gate is.
 4. Review/QC judges content at full size per still plus the sheet
    gate, per `review-qc/review-checklist.md` (G-CONT). One verdict per
    image: PASS / FIX (single named variable) / FAIL. A recorded

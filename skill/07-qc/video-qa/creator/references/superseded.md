@@ -9,13 +9,15 @@ and `riset-qc-opensource-beegnyc-20261225.md` (2026-12-25).
   [2026-12-23]; timeline only in transitions.
 - Inset anchor over a still -> clean still, inset only on data sheets
   [TEST 2026-12-24]; pop-up only on map shots, never over a clean
-  still. Trial-rule findings are WARN for the eye, not automatic
-  FAIL; period/face/glyph FAIL stays full (continuity-review).
+  still [TEST pending Skipper]. Trial-rule findings are WARN for
+  the eye, not automatic FAIL; period/face/glyph FAIL stays full
+  (continuity-review).
 - Five rigid frame levels as QC categories (per-level inset/legend/
-  title gates) -> continuous zoom from the world map, region/tactical
-  retired as frame categories [2026-12-25]; war/micro remain their
-  own categories. A correct continuous-zoom frame is never failed by
-  a per-level gate.
+  title gates) -> continuous zoom from the world map is the working
+  grammar; region/tactical retirement [TEST 2026-12-25, pending
+  Skipper: lock or trial undecided]; war/micro remain their own
+  categories. A correct continuous-zoom frame is never failed by a
+  per-level gate.
 - HARD H3 wash -> wash dose +1 [2026-12-23]; micro 10 km -> 20 km;
   subtitle 40 px -> plaque 24 px; legend 304/100 -> 272x112; floral
   border -> subtitle plaque. Drawing numbers owned by owner stages,
@@ -38,6 +40,17 @@ and `riset-qc-opensource-beegnyc-20261225.md` (2026-12-25).
   blur/block/broadcast absolute gates, cut-detection truth, Whisper
   truth, QCTools/MediaInfo dependencies, ML taste judge, imported
   format numbers, retention gate, single score) -> recorded with
-  reasons in open-source-synthesis.md.
+  reasons in `../../review-qc/references/open-source-synthesis.md`
+  (review-side home, moved 2026-12-25).
 - Beegnyc scores / hook-rehook / mechanical rehook / agent
   self-verdict without blind check -> rejected; [TEST] clusters only.
+- Ship/fix/cut core and five join continuities written [LOCKED] ->
+  [TEST pending Skipper] 2026-12-25; note-is-not-a-pass + G4/G5 one
+  home in continuity-review, pointed to here.
+- "2 black frames" as a join bridge -> removed 2026-12-25; no black
+  frames at joins [LOCKED, 06-assembly].
+- Whitelist whitewashing anything (full black file passed) ->
+  whitelist limits [LOCKED]: full-file black and digital silence
+  FAIL whatever the whitelist says; [TEST] detector thresholds WARN
+  only; technical QC subordinate to the 06 report + sha256
+  [TEST pending Skipper ownership].

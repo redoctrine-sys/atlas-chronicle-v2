@@ -3,29 +3,44 @@
 Gate name G-VIDEO-QA [TEST 2026-12-25, pending Skipper]; items are
 pass/fail per written rule in `../creator/video-qa-rules.md` (pointed
 to, never restated with new numbers). No score. NOT MEASURED is not
-PASS. [TEST] items are reported and do not hold the technical gate
-pending Skipper's verdict. Skipper's eye/ear is the last item; the
-gate never fully passes while it is open. Verdict vocabulary shared
-with continuity-review: ship = PASS, fix = FIX one variable,
-cut = FAIL-and-remove, WARN only for [TEST] items.
+PASS. [TEST] items are WARN and do not hold the gate pending
+Skipper's verdict, except explicit integration-gate items. Render
+hold [LOCKED 2026-12-25, owned by 06-assembly]: no full-episode
+render without a new Skipper order. Skipper's eye/ear is the last
+item; the gate never fully passes while it is open. Verdict
+vocabulary shared with continuity-review: ship = PASS, fix = FIX
+one variable, cut = FAIL-and-remove, WARN only for [TEST] items.
 
 Cheap gates first: probe, sheet, boundary frames, full watch. A
 failure at an early gate never reaches the full watch.
 
 ## Gate 1 — container (mechanical)
 
+- [ ] 06-assembly `assembly_qc.py` report attached, RESULT PASS,
+      sha256 == this file [TEST pending Skipper: technical-QC
+      ownership; interim 06 governs, 07 verifies + measures]. No
+      report or RESULT INCOMPLETE = NOT MEASURED, blocking.
 - [ ] `scripts/video_qc.py --file ... --expect <episode lock>
-      --whitelist whitelist.json` exit 0 (exit 3 NOT MEASURED listed
-      and blocking, never reported as PASS).
-- [ ] Resolution/fps/codec/duration match the episode lock; subtitle
-      stream or sidecar present; sha256 + bytes recorded; unreleased
-      mp4 not in a public repo.
+      --expect-fps ... --expect-codec ... --expect-duration-s ...
+      --subtitle ... --assembly-report ... --whitelist ...` exit 0
+      (exit 3 NOT MEASURED listed and blocking, never PASS;
+      expectation mismatches WARN here, FAIL in the 06 report).
+- [ ] Resolution/fps/codec/duration printed vs episode lock;
+      subtitle stream or sidecar present; audio/video duration
+      difference printed; sha256 + bytes recorded; unreleased mp4
+      not in a public repo.
+- [ ] Detector intervals all printed incl. short black; whitelist
+      never whitewashes full-file black or digital silence
+      [LOCKED]; cream/white edge margin measured by `video_qc.py`
+      (numbers: continuity-review rules [TEST], WARN).
 
 ## Gate 2 — contact sheet per shot
 
-- [ ] First vs last frame per shot; tail 2 s holds; no morph/warp/
-      sliding, no gibberish text or watermark.
-- [ ] Episode sheet 1 frame / 6 s delivered as a labelled file;
+- [ ] Shot-mode sheets: first vs last frame per shot, tail 2 s
+      holds, panels labelled; no morph/warp/sliding, no gibberish
+      text or watermark.
+- [ ] Episode sheet 1 frame / 6 s delivered as labelled paginated
+      files (never one giant PNG);
       duration claims measured from video/consecutive frames.
 - [ ] Continuity verdict list + claim file attached; credit/AI label
       visible at final size in rendered frames (correctness judged in
@@ -33,9 +48,9 @@ failure at an early gate never reaches the full watch.
 
 ## Gate 3 — joins
 
-- [ ] Boundary frames ±1 s checked: identity, geography, light,
-      screen direction, sound — five continuities from frames, not
-      memory.
+- [ ] Join-mode boundary frames ±1 s checked: identity, geography,
+      light, screen direction, sound — five continuities [TEST]
+      from frames, not memory. No black frames at joins [LOCKED].
 - [ ] Map joins: facing = movement, heading to narration destination,
       marker stays after panel fade, marker colour = legend, legend
       honest.
@@ -46,14 +61,16 @@ failure at an early gate never reaches the full watch.
 
 - [ ] Whole file watched with sound, uninterrupted, for pacing;
       slowed clip for motion claims; ear for audio claims.
-- [ ] Per-shot verdict logged: ship / fix (one variable, defect named
-      from the taxonomy) / cut. Two mapped fixes failed = replan.
-      In G4, fix/cut are revision notes until Skipper's G5 review.
+- [ ] Per-shot verdict logged [TEST ship/fix/cut]: ship / fix (one
+      variable, defect named from the taxonomy) / cut. Two mapped
+      fixes failed = replan. G4/G5 discipline: continuity-review
+      rules (one home).
 - [ ] Claim sentence proven by rendered frame + rendered VO per shot;
       unchecked recorded Unverified.
 - [ ] Rendered sync offsets reported measured, never rounded.
-- [ ] Loudness/true peak re-measured on the encoded file inside the
-      06-assembly master lock; burned subtitles present on all
+- [ ] Loudness/true peak measured and printed vs the 06-assembly
+      master lock (FAIL governed by the 06 report; digital silence
+      FAIL here [LOCKED]); burned subtitles present on all
       surfaces, plaque not covering the AI badge.
 
 ## Publish blockers (one present = not public)

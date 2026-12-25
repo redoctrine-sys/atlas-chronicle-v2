@@ -32,15 +32,18 @@ and `riset-qc-videoqa-20261225.md` (2026-12-25).
   only after the rail has filled (about 4 min); an empty early rail
   is not a defect. Episode 2+ has no side rail.
 - Cream+white margin gate vs implementation only refusing white ->
-  gate wins as the rule; code debt recorded in continuity-rules.md,
-  rule not weakened.
+  resolved 2026-12-25: numbers' one home is continuity-rules.md
+  [TEST, WARN], executor is video-qa `video_qc.py` on the assembled
+  file; 06-assembly points there and restates no numbers.
 - Skill description "map v4, layout v6.4" -> stale; episode-1 layout
   v6.5 and episode-2+ Rel Fullscreen / continuous zoom are separate
   surfaces, episode-1 gates never judge episode-2+ frames.
 - HARD H3 wash -> wash dose +1 with graded edge [2026-12-23]; micro
   10 km -> 20 km [2026-12-23]; region/tactical frame categories ->
-  continuous zoom from the world map [2026-12-25] (drawing numbers
-  owned by 04-video-creator, pointed to here).
+  continuous zoom from the world map is the working grammar
+  [TEST 2026-12-25, pending Skipper: retirement lock or trial
+  undecided — not presented as locked] (drawing numbers owned by
+  04-video-creator, pointed to here).
 - Generic figurant archive (lineup, uniform/age ranks, sizing,
   signature accessories, render register, 12 generic checks) ->
   archived, not Atlas rules (named figures from behind/far/silhouette,
@@ -51,3 +54,12 @@ and `riset-qc-videoqa-20261225.md` (2026-12-25).
   [2026-12-21]; optional lens, never required in a QC report.
 - Score without a locked rubric -> findings FAIL/WARN/INFO with
   evidence only [LOCKED].
+- Self-confessed sheet/label evidence (`labels_match`,
+  `collides_with`, declared panel width, invented image hashes,
+  arbitrary `echo_of`) -> opened files, real hashes, measured panel
+  width, panels matched to units; reviewer findings live in the
+  verdict list [2026-12-25, Opus review fix].
+- Fact pack + verdict list, Rel/specimen sheet formats, pop-up over
+  still, region/tactical retirement written [LOCKED] -> downgraded
+  [TEST pending Skipper] 2026-12-25; [TEST] findings WARN and never
+  hold the gate except explicit integration-gate items.

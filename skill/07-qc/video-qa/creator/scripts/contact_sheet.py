@@ -1,20 +1,37 @@
 #!/usr/bin/env python3
-"""Build a contact sheet + frame sidecar from a rendered file.
+"""Build labelled contact sheets + frame sidecar from a rendered file.
 
-External ffmpeg/ffprobe only (no install, no Pillow). Frames are
-extracted at explicit --times (seconds) or every --every seconds
-(default 6, the episode frame-QC sampling), clamped to duration-0.05,
-written as individual PNGs plus one tiled sheet, and listed with
-exact timestamps in frames.json beside the sheet. A sampled sheet
-never proves a duration defect absent (see ../video-qa-rules.md).
+Modes (format: ../references/evidence-pack.md):
+- episode: 1 frame / --every s (default 6) or explicit --times,
+  960x540 cells, two columns [LOCKED 2026-12-18], paginated
+  (--rows-per-sheet) so a long episode never becomes one giant PNG.
+- shot: --shots shots.json [{id, start_s, end_s}] — first frame,
+  tail (end-2 s) and last frame per shot, one sheet per shot
+  (paginated if needed).
+- join: --joins joins.json [{id, at_s}] — frames at at-1 s, last
+  frame of A, first frame of B, at+1 s per join, one sheet per join.
 
-Exit 0 sheet built, 2 cannot run (missing file/tool, no frames).
+Every panel carries a burned label band above the image (id, role,
+timestamp) drawn with the explicit --font file; there is no silent
+system-font fallback, so --font is required. The JSON sidecar lists
+every frame with exact timestamp, label, role and sheet file.
+A sampled sheet never proves a duration defect absent.
+
+Exit 0 sheets built, 2 cannot run (missing file/tool/font, invalid
+arguments, no frames). External ffmpeg/ffprobe only.
 """
-import argparse, json, math, pathlib, subprocess, sys
+import argparse, json, math, pathlib, re, subprocess, sys
+
+
+class ToolMissing(Exception):
+    pass
 
 
 def run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+    except FileNotFoundError as e:
+        raise ToolMissing(e.filename or cmd[0])
     return r.returncode, r.stdout, r.stderr
 
 
@@ -29,73 +46,175 @@ def duration(path):
         return None
 
 
+def clamp(t, dur):
+    return min(max(t, 0.0), max(dur - 0.05, 0.0))
+
+
+def plan_frames(a, dur):
+    """[(group_id, time_s, role)] or raises ValueError."""
+    if a.mode == "episode":
+        if a.times:
+            times = [float(t) for t in a.times.split(",") if t.strip()]
+        else:
+            if a.every <= 0:
+                raise ValueError("--every must be > 0")
+            times = [round(i * a.every, 3)
+                     for i in range(int(dur // a.every) + 1)]
+        return [("episode", clamp(t, dur), "sample")
+                for t in sorted({clamp(t, dur) for t in times})]
+    path = a.shots if a.mode == "shot" else a.joins
+    if not path:
+        raise ValueError(f"--mode {a.mode} requires "
+                         f"--{'shots' if a.mode == 'shot' else 'joins'}")
+    items = json.loads(pathlib.Path(path).read_text())
+    if not isinstance(items, list) or not items:
+        raise ValueError(f"{path}: non-empty JSON list required")
+    frames = []
+    for it in items:
+        gid = str(it.get("id") or "")
+        if not gid:
+            raise ValueError(f"{path}: every entry needs an id")
+        if a.mode == "shot":
+            start, end = float(it["start_s"]), float(it["end_s"])
+            if end <= start:
+                raise ValueError(f"{gid}: end_s must exceed start_s")
+            cand = [(start, "first"), (end - 2.0, "tail-2s"),
+                    (end - 0.05, "last")]
+        else:
+            at = float(it["at_s"])
+            cand = [(at - 1.0, "before-1s"), (at - 0.04, "last-A"),
+                    (at, "first-B"), (at + 1.0, "after-1s")]
+        seen = set()
+        for t, role in cand:
+            t = round(clamp(t, dur), 3)
+            if t in seen and a.mode == "shot":
+                continue
+            seen.add(t)
+            frames.append((gid, t, role))
+    return frames
+
+
+def drawtext_escape(text):
+    return (text.replace("\\", "\\\\").replace("'", "\\'")
+            .replace(":", "\\:").replace("%", "\\%"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", required=True)
     ap.add_argument("--out", required=True, help="output directory")
-    ap.add_argument("--times", help="comma-separated seconds, e.g. 0,6,12")
+    ap.add_argument("--mode", choices=("episode", "shot", "join"),
+                    default="episode")
+    ap.add_argument("--times", help="episode mode: comma-separated seconds")
     ap.add_argument("--every", type=float, default=6.0,
-                    help="sampling interval when --times absent")
+                    help="episode sampling interval when --times absent")
+    ap.add_argument("--shots", help="shot mode: JSON [{id,start_s,end_s}]")
+    ap.add_argument("--joins", help="join mode: JSON [{id,at_s}]")
+    ap.add_argument("--font", required=True,
+                    help="explicit font file for panel labels "
+                         "(episode font folder; no system fallback)")
     ap.add_argument("--cols", type=int, default=2)
+    ap.add_argument("--rows-per-sheet", type=int, default=6)
     ap.add_argument("--cell", default="960x540")
+    ap.add_argument("--label-band", type=int, default=40)
     a = ap.parse_args()
     src = pathlib.Path(a.file)
     if not src.exists():
         print(f"cannot run: file not found: {src}")
         return 2
-    dur = duration(src)
-    if dur is None or dur <= 0:
-        print("cannot run: ffprobe duration unreadable")
+    if not pathlib.Path(a.font).exists():
+        print(f"cannot run: font not found: {a.font}")
         return 2
-    if a.times:
-        try:
-            times = [float(t) for t in a.times.split(",") if t.strip()]
-        except ValueError:
-            print("cannot run: --times must be comma-separated seconds")
+    m = re.fullmatch(r"(\d+)x(\d+)", a.cell or "")
+    if not m or a.cols < 1 or a.rows_per_sheet < 1 or a.label_band < 16:
+        print("cannot run: --cell must be WxH, --cols/--rows-per-sheet "
+              ">= 1, --label-band >= 16")
+        return 2
+    cell_w, cell_h = int(m.group(1)), int(m.group(2))
+    try:
+        dur = duration(src)
+        if dur is None or dur <= 0:
+            print("cannot run: ffprobe duration unreadable")
             return 2
-    else:
-        if a.every <= 0:
-            print("cannot run: --every must be > 0")
-            return 2
-        times = [round(i * a.every, 3) for i in range(int(dur // a.every) + 1)]
-    times = sorted({min(max(t, 0.0), max(dur - 0.05, 0.0)) for t in times})
-    if not times:
+        planned = plan_frames(a, dur)
+    except ToolMissing as e:
+        print(f"cannot run: tool missing: {e}")
+        return 2
+    except Exception as e:
+        print(f"cannot run: {e}")
+        return 2
+    if not planned:
         print("cannot run: no frame times")
         return 2
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     frames = []
-    for i, t in enumerate(times):
-        p = out / f"frame-{i:04d}-{t:.2f}s.png"
-        code, _, err = run(["ffmpeg", "-nostdin", "-v", "error", "-ss",
-                            f"{t:.3f}", "-i", str(src), "-frames:v", "1",
-                            "-vf", f"scale={a.cell.replace('x', ':')}",
-                            str(p)])
-        if code != 0 or not p.exists():
-            print(f"cannot run: frame extract failed at {t}s: {err.strip()}")
-            return 2
-        frames.append({"index": i, "time_s": t, "file": p.name})
-    rows = math.ceil(len(frames) / a.cols)
-    sheet = out / "contact-sheet.png"
-    inputs = []
-    for f in frames:
-        inputs += ["-i", str(out / f["file"])]
-    filt = (f"xstack=inputs={len(frames)}:layout="
-            + "|".join(f"{(i % a.cols) * int(a.cell.split('x')[0])}_"
-                       f"{(i // a.cols) * int(a.cell.split('x')[1])}"
-                       for i in range(len(frames))))
-    code, _, err = run(["ffmpeg", "-nostdin", "-v", "error", *inputs,
-                        "-filter_complex", filt, "-frames:v", "1",
-                        str(sheet)])
-    if code != 0 or not sheet.exists():
-        print(f"cannot run: sheet tile failed: {err.strip()}")
+    try:
+        for i, (gid, t, role) in enumerate(planned):
+            label = f"{gid} {role} {t:.2f}s"
+            p = out / f"frame-{i:04d}-{t:.2f}s.png"
+            vf = (f"scale={cell_w}:{cell_h},"
+                  f"pad={cell_w}:{cell_h + a.label_band}:0:{a.label_band}"
+                  f":color=black,"
+                  f"drawtext=fontfile='{a.font}':"
+                  f"text='{drawtext_escape(label)}':x=8:y=8:"
+                  f"fontsize={min(24, a.label_band - 12)}:fontcolor=white")
+            code, _, err = run(["ffmpeg", "-nostdin", "-v", "error", "-ss",
+                                f"{t:.3f}", "-i", str(src), "-frames:v", "1",
+                                "-vf", vf, str(p)])
+            if code != 0 or not p.exists():
+                print(f"cannot run: frame extract failed at {t}s: "
+                      f"{err.strip()}")
+                return 2
+            frames.append({"index": i, "group": gid, "role": role,
+                           "time_s": t, "label": label, "file": p.name})
+        # paginate: episode flows across sheets; shot/join keep each
+        # group on its own sheet(s), never one giant PNG
+        groups = []
+        for f in frames:
+            if a.mode == "episode":
+                key = "episode"
+            else:
+                key = f["group"]
+            if groups and groups[-1][0] == key:
+                groups[-1][1].append(f)
+            else:
+                groups.append((key, [f]))
+        per_sheet = a.cols * a.rows_per_sheet
+        sheets = []
+        for key, gframes in groups:
+            for start in range(0, len(gframes), per_sheet):
+                chunk = gframes[start:start + per_sheet]
+                safe = re.sub(r"[^A-Za-z0-9_.-]+", "-", key)
+                sheet = out / f"sheet-{safe}-{len(sheets) + 1:03d}.png"
+                inputs = []
+                for f in chunk:
+                    inputs += ["-i", str(out / f["file"])]
+                panel_h = cell_h + a.label_band
+                filt = (f"xstack=inputs={len(chunk)}:layout="
+                        + "|".join(f"{(j % a.cols) * cell_w}_"
+                                   f"{(j // a.cols) * panel_h}"
+                                   for j in range(len(chunk))))
+                code, _, err = run(["ffmpeg", "-nostdin", "-v", "error",
+                                    *inputs, "-filter_complex", filt,
+                                    "-frames:v", "1", str(sheet)])
+                if code != 0 or not sheet.exists():
+                    print(f"cannot run: sheet tile failed: {err.strip()}")
+                    return 2
+                for f in chunk:
+                    f["sheet"] = sheet.name
+                sheets.append(sheet.name)
+    except ToolMissing as e:
+        print(f"cannot run: tool missing: {e}")
         return 2
-    sidecar = {"schema": "contact-sheet/1", "source": str(src),
-               "duration_s": dur, "cols": a.cols, "rows": rows,
-               "cell": a.cell, "sheet": sheet.name, "frames": frames}
+    sidecar = {"schema": "contact-sheet/2", "mode": a.mode,
+               "source": str(src), "duration_s": dur, "cols": a.cols,
+               "rows_per_sheet": a.rows_per_sheet, "cell": a.cell,
+               "label_band_px": a.label_band, "sheets": sheets,
+               "frames": frames}
     (out / "frames.json").write_text(json.dumps(sidecar, indent=2))
-    print(f"PASS contact sheet {sheet} ({len(frames)} frames, "
-          f"{a.cols}x{rows}, sidecar frames.json)")
+    print(f"PASS contact sheets {sheets} ({len(frames)} labelled frames, "
+          f"mode {a.mode}, sidecar frames.json)")
     return 0
 
 

@@ -1,5 +1,8 @@
 # Open-source synthesis — video QA [TEST 2026-12-25]
 
+Review-side home (detector/tool synthesis judges the rendered
+file; moved from creator 2026-12-25, Opus review wrong-room fix).
+
 From `riset-qc-opensource-beegnyc-20261225.md` (read-only research;
 nothing downloaded or installed). Stars are a 2026-12-25 snapshot
 signal of adoption, not proof of quality or fit; no score without a
@@ -13,8 +16,10 @@ rubric. Adopting any dependency needs its own decision.
    `ebur128`/`loudnorm` measure-only, `astats`, `cropdetect`. One
    existing dependency, timestamped findings, each detector answering
    one narrow claim-testable question. Shipped here as
-   `../../review-qc/scripts/video_qc.py` (probe, black/freeze/silence
-   against a written whitelist, loudness re-measurement). Licence:
+   `../scripts/video_qc.py` (probe, black/freeze/silence against a
+   written whitelist, loudness and edge-margin measurement,
+   subordinate to the 06-assembly report + sha256 [TEST pending
+   Skipper ownership]). Licence:
    main code LGPL-2.1-or-later, optional components can make a build
    GPL-2.0-or-later — the build used is what counts; external
    subprocess use is recorded in the licence log, the binary is never

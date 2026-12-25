@@ -3,7 +3,10 @@
 Single canonical home for video-qa rules. On conflict the newer rule
 wins [LOCKED Skipper 2026-12-25]; superseded items live in
 `references/superseded.md`, one line each. [TEST] and [PROPOSAL] never
-override [LOCKED]. No score without a rubric Skipper has locked;
+override [LOCKED]. [TEST]/[PROPOSAL] items are WARN and never hold
+a gate, except items explicitly marked **integration gate**, which
+refuse exactly as written pending Skipper's verdict. No score
+without a rubric Skipper has locked;
 findings are FAIL / WARN / INFO per layer, each timestamped and
 pointable in the timeline, never folded into a quality number.
 
@@ -11,9 +14,11 @@ Research basis (2026-12-25): `riset-qc-videoqa-20261225.md`,
 `riset-qc-continuity-20261225.md` and
 `riset-qc-opensource-beegnyc-20261225.md` in `~/workspace/your_files/`
 (v1 `video-qa` v1.1.9 read in full; the custom-skills copy was
-identical, one source). Open-source and beegnyc synthesis is [TEST]
-throughout (`references/open-source-synthesis.md`,
-`references/beegnyc-test-creator.md`); nothing was installed.
+identical, one source). Open-source synthesis is [TEST] throughout
+and lives on the review side
+(`../review-qc/references/open-source-synthesis.md`); beegnyc
+creator clusters are [TEST] (`references/beegnyc-test-creator.md`);
+nothing was installed.
 
 Visual rules are pointed to, never copied: map furniture, wash, zoom
 grammar, furniture geometry, subtitle plaque form and still style
@@ -37,6 +42,21 @@ episode-2+ rules never re-judge the published episode 1.
   visible at final size in the rendered frame. A content defect first
   found here returns to continuity-review as a continuity finding,
   fixed in data/assets + skill, not re-judged as a new check here.
+- [TEST 2026-12-25, pending Skipper: technical-QC ownership
+  undecided] Interim working model: the assembled file's technical
+  QC is owned by `06-assembly` (`assembly_qc.py` report); video-qa
+  verifies that report names this exact file by sha256 and its
+  RESULT, and measures/prints its own evidence (fps, codec,
+  duration, subtitle presence, audio/video duration difference,
+  black intervals including short ones, loudness, cream/white edge
+  margin). Expectation mismatches and [TEST] detector findings are
+  WARN here and never override the 06 report; without the report
+  the technical layer is NOT MEASURED, never PASS. The two layers
+  must never contradict: 06 FAIL holds, 07 evidence explains.
+- [LOCKED 2026-12-25] Render hold (owned by `06-assembly`, pointed
+  to here): no full-episode render without a new Skipper order;
+  evidence-pack and fixture work may proceed, and a green
+  G-VIDEO-QA never lifts the hold.
 - [LOCKED, date unknown] The brief is the spec: a clip is judged
   against its shot brief / shot plan, not against "a good clip". A
   plan line that conflicts with the owner stage's active rules is a
@@ -45,14 +65,16 @@ episode-2+ rules never re-judge the published episode 1.
 
 ## Ship / fix / cut
 
-- [LOCKED, date unknown] Written verdict per clip/shot: **ship** /
+- [TEST 2026-12-25, pending Skipper] Written verdict per clip/shot:
+  **ship** /
   **fix** (one variable) / **cut**. There is no fourth option and no
   "probably fine in the edit". Log: clip id, verdict, defect, what
   changed — the log is the project's failure-mode list. Vocabulary is
   shared with continuity-review: ship = PASS, fix = FIX one variable,
   cut = FAIL-and-remove; WARN is reserved for [TEST]/trial items and
   is never mixed into FAIL.
-- [LOCKED, date unknown] Ship requires: the per-shot checklist
+- [TEST 2026-12-25, pending Skipper] Ship requires: the per-shot
+  checklist
   passes (story job readable in the first 2 s, subject/wardrobe/
   signature marks match the registry, framing and camera per brief,
   light matches neighbours, no gibberish text or watermark, action
@@ -61,7 +83,8 @@ episode-2+ rules never re-judge the published episode 1.
   frame, and both joins pass. Any recorded defect cancels ship.
 - [LOCKED, date unknown] The tail is checked hardest: the last 2 s of
   every clip (AI clips decay at the tail).
-- [LOCKED, date unknown] Fix changes one slot/variable, named from
+- [TEST 2026-12-25, pending Skipper] Fix changes one
+  slot/variable, named from
   the defect taxonomy (`identity_drift`, `part_loss`,
   `lineup_invention`, `count_drift`, `wardrobe_change`, `face_morph`,
   `text_gibberish`, `physics_break`, `screen_flip`, `light_break`,
@@ -69,19 +92,17 @@ episode-2+ rules never re-judge the published episode 1.
   from the top gate. Two "do not re-prompt" classes: gibberish text
   and physics break are model limits — route around them (remove the
   text / composite in post; simplify to one object, one action).
-- [LOCKED, date unknown] Two mapped fixes failing means replan the
+- [TEST 2026-12-25, pending Skipper] Two mapped fixes failing
+  means replan the
   shot (simplify / shorten / image-to-video / cut), never a third
   prompt tweak. Cut is also the verdict when a join cannot be held:
   one of the two shots goes.
-- [LOCKED, date unknown] A note is not a pass: a recorded defect is
-  FAIL until fixed, or accepted explicitly by Skipper and recorded as
-  a Skipper decision, not a QC pass.
-- [LOCKED, date unknown] In an episode v1 QC pass (G4), fix/cut are
-  written to the revision notes only; no regenerate/re-render until
-  Skipper reviews v1 (G5). The fix-regenerate loop runs directly only
-  in pre-assembly asset review. Assembly refuses to join a
-  gate-failed segment and returns it for re-render; it never patches
-  with an overlay, and neither does video-qa.
+- Note-is-not-a-pass and the episode v1 G4/G5 discipline have one
+  home in continuity-review (`../../continuity-review/creator/
+  continuity-rules.md`); pointed to here, not restated. Assembly
+  refuses to join a gate-failed segment and returns it for
+  re-render; it never patches with an overlay, and neither does
+  video-qa.
 
 ## Evidence discipline
 
@@ -91,10 +112,14 @@ episode-2+ rules never re-judge the published episode 1.
   sound, only for what passed 1–3.
 - [LOCKED 2026-12-18] Contact sheet before render; episode frame QC
   is 1 frame / 6 s across the whole episode, 960x540 cells, two
-  columns, delivered to Skipper as a labelled file stating the
-  verdict asked for. Six-second sampling hides defect duration: a
-  duration claim is measured from the video or consecutive frames,
-  never from the sheet. Evidence format:
+  columns, delivered to Skipper as labelled files stating the
+  verdict asked for. `creator/scripts/contact_sheet.py` builds
+  three modes — episode (paginated, never one giant PNG), shot
+  (first/tail/last per shot), join (boundary frames per join) —
+  every panel with a burned label band from an explicit `--font`
+  file (no silent system-font fallback). Six-second sampling hides
+  defect duration: a duration claim is measured from the video or
+  consecutive frames, never from the sheet. Evidence format:
   `references/evidence-pack.md`.
 - [LOCKED, date unknown] Claim discipline: state what the evidence
   shows ("frames show the same jacket in shots 2–4"); "looks
@@ -111,7 +136,8 @@ episode-2+ rules never re-judge the published episode 1.
 
 ## Join continuity
 
-- [LOCKED, date unknown] Five continuities at every join, checked
+- [TEST 2026-12-25, pending Skipper] Five continuities at every
+  join, checked
   from boundary frames (last of A beside first of B, ±1 s), never
   from memory: (1) identity — face/wardrobe/product; (2) geography —
   exit right, enter left, a time/place jump carries an establishing
@@ -120,8 +146,9 @@ episode-2+ rules never re-judge the published episode 1.
   neutral buffer; (5) sound — room tone continuous, a hard audio cut
   over a soft visual (or the reverse) reads as damage. Fixes:
   regenerate the weak side with a Preserve slot naming exactly what
-  must match; bridge with cutaway/insert/2 black frames; or cut one
-  shot.
+  must match; bridge with a cutaway/insert; or cut one shot. Black
+  frames are never a bridge: no black frames at joins
+  [LOCKED, 06-assembly pre-upload QA].
 - [LOCKED, date unknown] Map joins additionally: facing direction
   equals movement direction through the clip; blocks/arrows/ships head
   to the narration's destination; the marker stays on location after
@@ -141,7 +168,9 @@ episode-2+ rules never re-judge the published episode 1.
 - [LOCKED, date unknown] Four publish blockers — one present means
   not public: (1) a wrong fact, or VO contradicting on-screen
   text/visual; (2) visible/audible damage; (3) an important name
-  spoken but not shown on screen; (4) copyright violation or missing
+  spoken but not shown on screen (publish blocker here; whether it
+  holds the pre-render G-CONT is [TEST pending Skipper] in
+  continuity-review); (4) copyright violation or missing
   AI label. Everything else is a recorded warning. Monetisation audit
   per episode (violence lines scanned, non-graphic stills,
   documentary tone, small/subtle AI badge, Altered/synthetic label,
@@ -186,27 +215,39 @@ episode-2+ rules never re-judge the published episode 1.
   question), L5 fact and monetisation (names/dates/borders correct
   or hedged, non-graphic stills, AI/synthetic label, licence log).
   Maximum status per layer and tool mapping:
-  `references/open-source-synthesis.md`.
+  `../review-qc/references/open-source-synthesis.md`.
 - [TEST 2026-12-25, pending Skipper] Every automatic detector carries
   a written exception whitelist, derived from the shot plan **before**
   final render (legitimate still/hold ranges, designed silence,
-  legitimate fades, Rel Fullscreen). The detector reports everything;
-  whitelisted findings drop to INFO, the rest are WARN/FAIL. Without
-  a whitelist a detector may only WARN, never FAIL — Atlas grammar
-  deliberately contains stills, holds, designed silence and flat
-  parchment that a naive detector reads as damage.
+  legitimate fades, Rel Fullscreen). The detector reports
+  everything, short black intervals included — nothing is silently
+  dropped; whitelisted findings drop to INFO, the rest are WARN.
+  Without a whitelist a detector may only WARN and the technical
+  layer is NOT MEASURED — Atlas grammar deliberately contains
+  stills, holds, designed silence and flat parchment that a naive
+  detector reads as damage. **Whitelist limits [LOCKED]: a
+  whitelist can never whitewash a full-file black picture or
+  digital silence** (room tone fills silence, digital silence is
+  forbidden [LOCKED 2026-12-23]; no black frames at joins,
+  06-assembly). Those FAIL whatever the whitelist says.
 - [TEST 2026-12-25, pending Skipper] Trial thresholds, to calibrate
-  on one real episode before any status rise: black interval over
-  0.5 s outside a registered fade = WARN, over 2 s = FAIL; freeze
-  over 3 s outside the whitelist = WARN, over 6 s without a written
-  reason = FAIL; silence over 3 s outside registered designed
-  silence = WARN (noise floor calibrated to the episode's bed, not a
-  universal number). Loudness and true peak are not trial numbers:
-  they are re-measured against the master lock owned by
-  `06-assembly` (-16 LUFS ±0.5, TP <= -1.0, an Atlas skill lock, not
-  a YouTube rule) and FAIL outside it. `signalstats`-style figures
-  are reported as per-block distributions against the episode median,
-  never as an absolute broadcast gate.
+  on one real episode before any status rise, WARN only in this
+  layer (the 06 report governs FAIL): black interval over 0.5 s
+  outside a registered fade, freeze over 3 s outside the
+  whitelist, silence over 3 s outside registered designed silence
+  (noise floor calibrated to the episode's bed, not a universal
+  number). Every detected interval is printed with its length,
+  including short black intervals under the WARN threshold.
+  Loudness and true peak are measured and printed against the
+  master lock owned by `06-assembly` (-16 LUFS ±0.5, TP <= -1.0, an
+  Atlas skill lock, not a YouTube rule); outside it is WARN here
+  and FAIL in the governing 06 report, except -inf LUFS (digital
+  silence), which FAILs here too [LOCKED]. The cream/white
+  edge-margin measurement is executed by `video_qc.py` on the
+  assembled file; its numbers' one home is continuity-review
+  rules, pointed to, never restated. `signalstats`-style figures
+  are reported as per-block distributions against the episode
+  median, never as an absolute broadcast gate.
 - [TEST 2026-12-25, pending Skipper] One lever per fix pass; after a
   fix, re-run only the affected layer and record it in the decision
   log. The agent that rendered never verdicts L4 alone: L4 goes to

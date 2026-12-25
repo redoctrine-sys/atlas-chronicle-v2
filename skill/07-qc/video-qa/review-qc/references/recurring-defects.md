@@ -12,8 +12,8 @@ Real caught classes; each already birthed its rule in
    refuses the segment, no overlay patch.
 3. **Cream/white box margin.** Fullscreen map not reaching the frame
    edge in the assembled file while source panels looked clean.
-   Continuity owns the verdict rule; the measurement runs here on the
-   final file.
+   Continuity owns the numbers (one home, [TEST] WARN); `video_qc.py`
+   executes the measurement here on the final file.
 4. **Fallback frames shipped in a draft.** 32 fallback frames across
    five blocks. Fallback tier 0 is judged pre-render in
    continuity-review; a fallback look found here returns there.
@@ -33,10 +33,13 @@ Real caught classes; each already birthed its rule in
 9. **False FINAL.** Placeholder/unledgered asset or missing
    G-AUDIO-B PASS labelled FINAL. FINAL is a gate result, not a
    naming choice; otherwise ANIMATIC.
-10. **Detector naivety.** Freeze/silence/black findings on legitimate
-    stills, designed silence and Rel holds training the team to
-    ignore QC. Whitelist written before final render; without one,
-    detectors only WARN.
+10. **Detector naivety / whitelist whitewash.** Freeze/silence/black
+    findings on legitimate stills, designed silence and Rel holds
+    training the team to ignore QC — and the opposite failure, a
+    whitelist passing a full black file. Whitelist written before
+    final render; without one, detectors only WARN; full-file black
+    and digital silence FAIL whatever the whitelist says [LOCKED].
+    Short black intervals are printed, never silently dropped.
 11. **Sheet hiding duration.** A 6 s sampled sheet looking clean
     while a defect lasts between samples. Duration claims measured
     from the video or consecutive frames.

@@ -167,10 +167,12 @@ clip); it never makes the check optional.
   codec/size/fps/pix_fmt fingerprint before joining (resolves K7;
   the old 0.5 s duration tolerance is superseded).
 - [TEST 2026-12-25] Edge-margin check: fullscreen maps reach the
-  frame edge; in a 24 px edge strip, cream+white fraction > 0.45 or
-  white fraction > 0.10 = FAIL at every level. Integration-gate
-  numbers from the v2.9 draft defects stay [TEST] until Skipper's
-  verdict on a sounded clip.
+  frame edge; a cream/white box margin on the assembled frame is
+  WARN. The numbers' one home is continuity-review
+  (`07-qc/continuity-review/creator/continuity-rules.md`), pointed
+  to here and never restated; the executor is video-qa
+  `video_qc.py` on the assembled file. Assembly does not re-judge
+  it with a second copy of the numbers.
 - [LOCKED, date unknown] Locked joins win over taste: clean
   war->micro cuts as locked in the visual stages; stacked
   transitions are disliked (ghost crossfade). The same-anchor
@@ -269,6 +271,15 @@ clip); it never makes the check optional.
   3 ANIMATIC with meters passing, 1 FAIL, 2 cannot run;
   `--wajib-final` turns 3 into 1; missing VO refuses (exit 2).
 
+- [TEST 2026-12-25, pending Skipper] FINAL additionally requires
+  G-AUDIO-B = PASS (USABLE) recorded in the decision document
+  (gate owned by `05-audio/bgm-sfx-creator`, pointed to here;
+  assembly copies no VO-protection numbers). Without that record
+  the output is ANIMATIC however clean the assembly QC is. The
+  binding pointer for the assembled file is checked again in
+  `07-qc/video-qa`; continuity-review records the status in the QC
+  pack.
+
   Status note (not part of the lock above, 2026-12-25): the mix
   tool carrying this convention and a standalone credits gate
   (`--final` binary) are not shipped in v2 yet; until they ship,
@@ -323,11 +334,14 @@ clip); it never makes the check optional.
 ## Delivery package and upload
 
 - [LOCKED, date unknown] Skipper is the final reviewer; his
-  eye/ear verdict overrides any gate result. One morning
-  package: final file + SRT/VTT + chapters + description draft +
-  review sheet + log, stopping at SIAP TINJAU. No "finished" claim
-  and no upload until Skipper has watched the whole thing with sound
-  and approved explicitly. Title/thumbnail are checked as locked
+  eye/ear verdict overrides any gate result. Assembly hands the
+  assembled file **plus its `assembly_qc.py` report** (sha256 +
+  RESULT) to `07-qc/video-qa` (G-VIDEO-QA) — assembly does not go
+  straight to SIAP TINJAU. One morning package after 07: final
+  file + SRT/VTT + chapters + description draft + review sheet +
+  log, stopping at SIAP TINJAU. No "finished" claim and no upload
+  until Skipper has watched the whole thing with sound and
+  approved explicitly. Title/thumbnail are checked as locked
   (present, verified from the image, not the filename); their rules
   live in 03-shot-plan, assembly does not create them.
 - [LOCKED, date unknown] Pre-upload QA on the exact file: duration

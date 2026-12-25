@@ -72,3 +72,10 @@ Music Archive, OpenGameArt.
   NC/ND/SA/GPL/FMA-Limited rejected.
 - Every pack asset still needs a per-episode ledger entry before use;
   pack-level licence never replaces the ledger gate.
+
+## Results
+
+This folder is a catalogue, not a result store. Work results of
+this skill go in `../../result/` under the naming rule in the repository
+root `README.md`; unreleased episode material never enters this
+repository.

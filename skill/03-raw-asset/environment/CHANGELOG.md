@@ -5,6 +5,24 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.4.0] - 2026-12-25
+
+- Who: Kowalski, on Skipper's verdict 2026-12-25 22:41 WIB
+  ("Oke. Sekarang kunci world map pakai itu").
+- What: world base regional A (1.3.0 candidate) is now [LOCKED]:
+  framed 3840 sha256 `d8bb5878…cbe7b1f`, borderless dasar sha256
+  `d6a402f7…a40ce6`, render script locked with it. Acuan manifest
+  world entry replaced (file + sha256 + traits, median measured
+  236,210,164); old olive world reference moved to `ditarik`
+  (superseded, history only). Rule recorded in
+  `creator/environment-rules.md` §2: episode-2+ world base =
+  regional A parchment textured DEM, and **regional view uses the
+  same world map, different zoom only** — no separate regional
+  base. Flat-Vox-surface / B parchment olive world look superseded
+  as the ep2+ world surface (newer wins).
+- Why: Skipper locked the textured regional base as the world map.
+  Minor bump: new locked rule/material, no incompatible removal.
+
 ## [1.3.0] - 2026-12-25
 
 - Who: Sonnet (Claude), on Skipper's order 2026-12-25 22:29 WIB.

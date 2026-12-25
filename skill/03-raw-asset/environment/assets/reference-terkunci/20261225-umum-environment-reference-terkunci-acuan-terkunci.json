@@ -11,23 +11,24 @@
  ],
  "level": {
   "world": {
-   "file": "20261223-umum-environment-reference-terkunci-world-olive-fill-kuat.png",
-   "vonis": "Skipper 2026-12-23 07:04 sea D + 07:17 touchup D dosis 1,25 + 19:50 label tidak diperbaiki, outline pantai sepia sudah benar, feel olive fill diperkuat (touchup_fill_olive=0,35 hanya gain land, render ulang layer base bukan patch)",
-   "lingkup": "ACUAN WARNA/GRADING SAJA. Negara, label, dan judul di gambar ini (isi peta 1204, subtitle Blok 4) bukan acuan isi.",
+   "file": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png",
+   "vonis": "Skipper 2026-12-25 22:41 WIB 'Oke. Sekarang kunci world map pakai itu': base world diganti base regional A parchment tan/sepia bertekstur (relief DEM + grain kertas); regional memakai world map yang sama, beda zoom saja (aturan terkunci, environment-rules §2)",
+   "lingkup": "ACUAN BASE WORLD EPISODE 2+ (berbingkai 3840x2160; versi dasar tanpa bingkai sha256 d6a402f739e770ff589f85c0e3bf4a7dadf2dd7f6c493bb6e2163040dda40ce6). Isi politik/label episode 1258 di gambar bukan acuan isi episode lain. Acuan world lama olive (2026-12-23) digantikan, lihat ditarik.",
    "ciri": [
-    "outline pantai sepia (84,64,42) alpha 219 lebar UW+1 terpisah dari fill, TIDAK diubah 19:50",
-    "fill darat olive diperkuat gain total 0,904/0,936/0,904 (dosis fill 1,60), land interior terukur 212,198,143",
-    "sea D tonality land micro tidak kebiruan, menyatu sampai tepi frame, tanpa border oval, sea median 243,215,168",
-    "tanpa legend/inset; label tidak diperbaiki (Skipper 19:50)"
+    "base regional A parchment tan/sepia bertekstur: relief DEM terbaca halus + grain kertas di darat dan laut; kontur geografi sama dengan world lama, beda tekstur base",
+    "regional = world map yang sama, hanya beda zoom; tidak ada base regional terpisah",
+    "median frame terukur 236,210,164 (downscale 480x270); laut krem pucat, darat parchment tan, land/sea terbaca",
+    "geografi, garis, label, border plat buku, wash politik dipertahankan dari render world 1258 lama; kredit Cliopatria CC BY 4.0 hampir tertutup bingkai di versi berbingkai (terbaca di versi dasar), atribusi wajib",
+    "sepia_outline_frac_min dipertahankan dari acuan lama sebagai ambang gate, belum diukur ulang di base baru"
    ],
    "target_median_tan": [
-    242,
-    215,
-    167
+    236,
+    210,
+    164
    ],
    "sepia_outline_frac_min": 0.003,
-   "path": "~/workspace/your_files/world-olive-fill-kuat-20261223.png",
-   "sha256": "331eceb88ae12a66c7332b7fda1d436d4b9a26a0e565dd7fdf9f05c34b0855e9"
+   "path": "skill/03-raw-asset/environment/assets/calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png",
+   "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f"
   },
   "region": {
    "file": "20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png",
@@ -133,6 +134,11 @@
    "file": "tactical-target-war-20261223.png",
    "sha256": "bd33164cb1bb8d0eaa121faca384ab4e65ed7be39608cda134ffccb7444e7f35",
    "alasan": "DIGANTIKAN sebagai acuan tactical 2026-12-23 20:55 oleh 20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png (wash kuat terkunci Skipper 'Oke kunci'; wash jangan menyerupai parchment)"
+  },
+  {
+   "file": "20261223-umum-environment-reference-terkunci-world-olive-fill-kuat.png",
+   "sha256": "331eceb88ae12a66c7332b7fda1d436d4b9a26a0e565dd7fdf9f05c34b0855e9",
+   "alasan": "DIGANTIKAN sebagai acuan world oleh base regional A bertekstur, vonis Skipper 2026-12-25 22:41 WIB; jangan ditunjuk/dipakai sebagai acuan world lagi, simpan sebagai riwayat"
   }
  ]
 }

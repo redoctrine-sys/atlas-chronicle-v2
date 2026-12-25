@@ -609,10 +609,10 @@
  },
  {
   "name": "reference-terkunci/20261225-umum-environment-reference-terkunci-acuan-terkunci.json",
-  "size": 7693,
-  "sha256": "a5e0f169d35b87de919b2485bfdf93e795e9cade68e9ee205e995a0a6dbb6614",
+  "size": 8654,
+  "sha256": "71609d1918be52210cc67eca7e0e6ae78c781361f864b0d43c17e39c8a68e2d9",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "E12 single locked manifest (Skipper 2026-12-23)",
+  "status": "E12 single locked manifest (Skipper 2026-12-23; acuan world diperbarui vonis 2026-12-25 22:41 WIB)",
   "source": "~/workspace/engine-lanjut-20261218/tools/acuan-terkunci.json",
   "old_name": "reference-terkunci/acuan-terkunci.json"
  },
@@ -657,7 +657,7 @@
   "size": 3509139,
   "sha256": "331eceb88ae12a66c7332b7fda1d436d4b9a26a0e565dd7fdf9f05c34b0855e9",
   "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "E12 locked world colour/grading reference (acuan-terkunci.json world)",
+  "status": "E12 world colour/grading reference DIGANTIKAN 2026-12-25 22:41 WIB oleh base regional A terkunci; riwayat, bukan acuan world",
   "source": "~/workspace/your_files/world-olive-fill-kuat-20261223.png",
   "old_name": "reference-terkunci/world-olive-fill-kuat-20261223.png"
  },
@@ -943,7 +943,7 @@
   "size": 13087434,
   "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[UNSELECTED calon \u2014 awaiting Skipper selection] world base regional A, Skipper 2026-12-25 22:29 WIB; not locked",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules \u00a72)",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)"
  },
  {
@@ -951,7 +951,7 @@
   "size": 12989314,
   "sha256": "d6a402f739e770ff589f85c0e3bf4a7dadf2dd7f6c493bb6e2163040dda40ce6",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[UNSELECTED calon \u2014 awaiting Skipper selection] world base regional A, Skipper 2026-12-25 22:29 WIB; not locked",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules \u00a72)",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)"
  },
  {
@@ -959,7 +959,7 @@
   "size": 4094,
   "sha256": "c8d8335f314246fbe239e3a44433ee0bc0fbc21c56e3ec3d078171185a20baab",
   "licence": "Own code",
-  "status": "[UNSELECTED calon \u2014 awaiting Skipper selection] world base regional A, Skipper 2026-12-25 22:29 WIB; not locked",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules \u00a72)",
   "source": "own work 2026-12-25"
  }
 ]

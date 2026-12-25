@@ -31,20 +31,27 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 
 ## §2 Bases and data (E1–E5, E9, E11)
 
+- [LOCKED Skipper 2026-12-25 22:41] World base episode 2+ =
+  regional A parchment tan/sepia bertekstur (relief DEM + grain
+  kertas), 3840×2160, framed
+  `assets/calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png`
+  sha256 `d8bb5878…cbe7b1f`, borderless dasar sha256
+  `d6a402f7…a40ce6`; sole locked reference entry in the acuan
+  manifest (§4). Geography/contour is the old world's; only the
+  base texture changed. **Regional view uses the same world map,
+  different zoom only** — no separate regional base is made or
+  locked. This supersedes the flat Vox base surface question and
+  the pre-Vox B parchment olive / sea D world look as the ep2+
+  world surface (newer wins); motion feel and zoom-band furniture
+  stay [TEST pending Skipper] (§1).
 - [TEST pending Skipper] (Vox zoom decision: home `04-shot-plan`
-  shot-rules [LOCKED 2026-12-25], pointed to here.) The current
-  flat Vox base facts (1920×1080, no contour/relief, no rivers;
-  local 5–8x needs base ≥3840 px wide) and motion feel; relief fade-in on deep zoom
-  is [TEST pending Skipper] and production relief must be a clean
-  DEM hillshade layer aligned to the base, never extracted tactical
-  frames (ghost labels). B parchment olive (below) is the pre-Vox
-  ep2+ world look; which surface the Vox base carries is
-  [TEST pending Skipper], not silently both.
+  shot-rules [LOCKED 2026-12-25], pointed to here.) Zoom motion
+  feel; relief fade-in on deep zoom is [TEST pending Skipper] and
+  production relief must be a clean DEM hillshade layer aligned
+  to the base, never extracted tactical frames (ghost labels).
 - [LOCKED Skipper 2026-12-08] Episode-1 world base v4 (E1):
   3840×2160 Robinson, watercolour wash, paper sea, baked ocean
-  labels, one compass; "do not change" for ep1. Episode-2+ world is
-  B parchment olive / sea D (textures home for surface; reference
-  frame outside v1 tree — securing it is a gap, E12).
+  labels, one compass; "do not change" for ep1.
 - [LOCKED Skipper, date unknown] World render scripts (E2): v4 is
   reference implementation; v1–v3 history, do not overwrite.
 - [LOCKED Skipper 2026-12-15] Terrarium DEM only (E3) for terrain

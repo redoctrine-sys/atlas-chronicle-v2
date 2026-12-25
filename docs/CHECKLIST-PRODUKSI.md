@@ -1,6 +1,9 @@
 # Checklist produksi
 
-Hanya gerbang. Isi aturan: `docs/ATURAN-AKTIF.md` pada pasal yang dirujuk.
+Hanya gerbang. Isi aturan: berkas bahasan di `docs/aturan/` pada pasal yang dirujuk
+(§1 `01-konsep`, §2 `02-naskah`, §3 `03-visual-zoom`,
+§4 `04-pasukan-aset`, §5 `05-transisi-rel`, §6 `06-audio-vo-render`,
+§7 `07-qc-monetisasi`, §8 `08-repo-cara-kerja`).
 
 - [ ] Naskah dikunci Skipper (§2); prolog/kilasan sesuai §2.1.
 - [ ] Shot plan per beat + contact sheet semua blok lolos (§3, §7).

@@ -5,12 +5,12 @@ description: "Memilih BGM/SFX, memasang cue per beat, dan membuktikan mix di baw
 
 # pencipta-bgm-sfx
 
-Aturan aktif: `docs/ATURAN-AKTIF.md` (satu rumah kanonik). Skill ini hanya
+Aturan aktif per bahasan di `docs/aturan/` (indeks `docs/ATURAN-AKTIF.md`). Skill ini hanya
 prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
 
 ## Prosedur
 
-1. Baca ATURAN-AKTIF §6 sebelum memilih trek.
+1. Baca `docs/aturan/06-audio-vo-render.md` §6 sebelum memilih trek.
 2. Susun cue dari beat naskah: masuk, naik, reda, hening.
 3. Pilih trek dari pustaka dulu; catat lisensi dan atribusi per aset.
 4. Mix bed di bawah VO dengan ducking; ukur loudness dan true peak hasil akhir.
@@ -19,4 +19,4 @@ prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
 ## Gerbang
 
 - Lisensi dan atribusi tercatat per aset.
-- Loudness terukur memenuhi ATURAN-AKTIF §6.
+- Loudness terukur memenuhi `docs/aturan/06-audio-vo-render.md` §6.

@@ -5,20 +5,20 @@ description: "Menulis dan merevisi naskah episode Atlas dari kartu fakta sampai 
 
 # script-forge
 
-Aturan aktif: `docs/ATURAN-AKTIF.md` §1–§2.1 (satu rumah kanonik).
+Aturan aktif: `docs/aturan/01-konsep.md` + `docs/aturan/02-naskah.md`.1 (satu rumah kanonik).
 Skill ini hanya prosedur dan gerbang; aturan tidak disalin ulang di sini.
 Contoh bunyi: `references/contoh-emas.md` (tiru geraknya, bukan kalimatnya).
 
 ## Prosedur — delapan stasiun
 
 1. **Kerangka**: babak/blok, family, ironi satu kalimat per family
-   (ATURAN-AKTIF §2). Kerangka disetujui Skipper sebelum prosa.
+   (`docs/aturan/02-naskah.md` §2). Kerangka disetujui Skipper sebelum prosa.
 2. **Kartu fakta**: utama dan cadangan dipisah; tiap klaim bersumber,
-   yang belum terverifikasi ditandai. Kartu mengikuti ATURAN-AKTIF §2.
+   yang belum terverifikasi ditandai. Kartu mengikuti `docs/aturan/02-naskah.md` §2.
 3. **Satu draf penuh** format stage: `## PROLOG`, `## BABAK …`,
    `### Blok n — …`, baris `- **KODE** [TAHUN: …] — teks VO`, penanda
    `[NAPAS]` dan ringkasan jeda napas sebagai baris VO tersendiri.
-   Prolog dan kilasan mengikuti ATURAN-AKTIF §2.1.
+   Prolog dan kilasan mengikuti `docs/aturan/02-naskah.md` §2.1.
 4. **Cek mesin**: `scripts/naskah_stage.py cek` GAGAL 0 dan
    `naskah_stage.py sumber` GAGAL 0; tiap BACA dijawab tertulis.
    Naskah GAGAL >0 tidak dikirim ke reviewer.
@@ -40,6 +40,6 @@ Contoh bunyi: `references/contoh-emas.md` (tiru geraknya, bukan kalimatnya).
   [BELUM VERIFIED].
 - Tiap baris berubah dibaca bersama dua tetangga di tiap sisi.
 - Pindai baris kekerasan naskah baru; daftar ID-nya dicatat untuk
-  nada dokumenter dan still non-grafis (ATURAN-AKTIF §2, §7).
+  nada dokumenter dan still non-grafis (`docs/aturan/02-naskah.md` §2, `docs/aturan/07-qc-monetisasi.md` §7).
 - Naskah bernomor utuh ditunjukkan untuk vonis; kunci hanya atas
   vonis Skipper.

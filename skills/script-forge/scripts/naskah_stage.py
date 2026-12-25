@@ -458,7 +458,7 @@ def main():
     p.add_argument("berkas", nargs="+")
     p.add_argument("--lama", help="versi pembanding untuk `cek`")
     p.add_argument("--hanya-baru", help="`sumber`: periksa hanya baris baru/berubah terhadap versi ini")
-    p.add_argument("--tempo", type=float, default=2.20, help="kata/dtk kandidat pace (Helio speed 88, ATURAN-AKTIF §6, belum kunci final)")
+    p.add_argument("--tempo", type=float, default=2.20, help="kata/dtk kandidat pace (Helio speed 88, docs/aturan/06-audio-vo-render.md §6, belum kunci final)")
     p.add_argument("--jeda-baris", type=float, default=0.5)
     p.add_argument("--rentang-maks", type=float, default=140, help="dtk VO tanpa napas (v3.19.7 lolos ≤132; v3.19.4 gagal ≥147)")
     p.add_argument("--bahasa", choices=["id", "en"], default="en", help="daftar kata lint")

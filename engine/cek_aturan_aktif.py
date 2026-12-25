@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gate anti-aturan-bertentangan Atlas Chronicle (vonis Skipper 2026-12-23 11:23).
 
-Satu sumber aturan aktif: docs/ATURAN-AKTIF.md + config
+Sumber aturan aktif per bahasan: docs/aturan/*.md (indeks docs/ATURAN-AKTIF.md) + config
 episode + gate. Pemeriksa ini menolak permukaan aktif (docs, skills,
 config ep2, shot plan) yang masih menyatakan keputusan lama seolah
 berlaku. Baris riwayat yang ditandai DIGANTIKAN/menggantikan/bukan/

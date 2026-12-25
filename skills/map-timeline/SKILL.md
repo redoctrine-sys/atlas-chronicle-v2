@@ -5,12 +5,12 @@ description: "Memproduksi frame dan gerak peta episode Atlas dari data wilayah d
 
 # map-timeline
 
-Aturan aktif: `docs/ATURAN-AKTIF.md` (satu rumah kanonik). Skill ini hanya
+Aturan aktif per bahasan di `docs/aturan/` (indeks `docs/ATURAN-AKTIF.md`). Skill ini hanya
 prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
 
 ## Prosedur
 
-1. Baca ATURAN-AKTIF §3–§5 sebelum membuat frame.
+1. Baca `docs/aturan/03-visual-zoom.md` + `docs/aturan/04-pasukan-aset.md` + `docs/aturan/05-transisi-rel.md` sebelum membuat frame.
 2. Siapkan base world bersih dan lapisan data wilayah per snapshot tahun.
 3. Render frame per beat mengikuti shot plan; pin/label digambar code.
 4. Gerakkan kamera kontinu antar beat; catat zoom level per beat.

@@ -5,12 +5,12 @@ description: "Mengubah naskah terkunci menjadi shot plan per beat: visual, gerak
 
 # story-and-shots
 
-Aturan aktif: `docs/ATURAN-AKTIF.md` (satu rumah kanonik). Skill ini hanya
+Aturan aktif per bahasan di `docs/aturan/` (indeks `docs/ATURAN-AKTIF.md`). Skill ini hanya
 prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
 
 ## Prosedur
 
-1. Baca ATURAN-AKTIF §3 dan §5 sebelum merencanakan.
+1. Baca `docs/aturan/03-visual-zoom.md` §3 dan `docs/aturan/05-transisi-rel.md` §5 sebelum merencanakan.
 2. Pecah tiap baris VO menjadi beat informasi; satu beat satu alat visual utama.
 3. Tulis per beat: kode baris, kata pemicu, visual, gerak kamera, durasi dari manifest VO.
 4. Tandai transisi antarblok dan kebutuhan aset per beat.
@@ -20,5 +20,5 @@ prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
 ## Gerbang
 
 - Tiap beat terikat kode baris dan kata pemicu.
-- Tidak ada beat peta kosong melanggar ATURAN-AKTIF §3.
-- Sheet lolos ATURAN-AKTIF §7.
+- Tidak ada beat peta kosong melanggar `docs/aturan/03-visual-zoom.md` §3.
+- Sheet lolos `docs/aturan/07-qc-monetisasi.md` §7.

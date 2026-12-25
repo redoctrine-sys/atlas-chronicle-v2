@@ -64,7 +64,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "tools" / "kunci-aturan.json"
 ACUAN = ROOT / "tools" / "acuan-terkunci.json"
-ATURAN_AKTIF = ROOT / "skills" / "map-timeline" / "ATURAN-AKTIF.md"
+ATURAN_AKTIF = ROOT / "docs" / "ATURAN-AKTIF.md"  # indeks; isi per bahasan di docs/aturan/
 MANIFEST_NAME = "MANIFEST-ASAL-USUL.json"
 WIB = datetime.timezone(datetime.timedelta(hours=7), "WIB")
 EXT = {".png", ".jpg", ".jpeg", ".webp", ".mp4"}

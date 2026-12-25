@@ -5,12 +5,12 @@ description: "Membangun dan membuktikan efek animasi peta yang digerakkan data, 
 
 # animasi-code-peta
 
-Aturan aktif: `docs/ATURAN-AKTIF.md` (satu rumah kanonik). Skill ini hanya
+Aturan aktif per bahasan di `docs/aturan/` (indeks `docs/ATURAN-AKTIF.md`). Skill ini hanya
 prosedur dan gerbang bidangnya; aturan tidak disalin ulang di sini.
 
 ## Prosedur
 
-1. Baca ATURAN-AKTIF §3, §4, dan §6 sebelum menambah efek.
+1. Baca `docs/aturan/03-visual-zoom.md` §3, `docs/aturan/04-pasukan-aset.md` §4, dan `docs/aturan/06-audio-vo-render.md` §6 sebelum menambah efek.
 2. Nyatakan efek sebagai data beat: jenis, kata pemicu, durasi, data penggerak.
 3. Implementasikan di engine/mapstyle; efek tanpa data penggerak ditolak skema.
 4. Buktikan gerak dengan frame berurutan atau klip pendek di jalur render yang dipakai.

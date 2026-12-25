@@ -3,7 +3,8 @@
 Rumah kanonik Atlas Chronicle sejak 2026-12-25, dibuat karena repo lama
 banyak tumpang tindih. Repo lama tidak dihapus dan tidak diubah.
 
-- `docs/ATURAN-AKTIF.md` — satu-satunya rumah aturan aktif.
+- `docs/ATURAN-AKTIF.md` — indeks aturan aktif per bahasan di
+  `docs/aturan/` (satu aturan satu rumah).
 - `docs/CHECKLIST-PRODUKSI.md` — gerbang produksi, menunjuk pasal aturan.
 - `docs/AUDIT-TUMPANG-TINDIH.md` — alasan v2 dibuat (riwayat, bukan aturan).
 - `skills/` — 8 skill inti: prosedur dan gerbang saja.

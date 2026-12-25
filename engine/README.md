@@ -1,7 +1,7 @@
 # Engine
 
 Kode yang terbukti dipakai; tidak ditulis ulang pada v2. Aturan aktif:
-`docs/ATURAN-AKTIF.md` §3–§6. Berkas ini hanya peta kode.
+`docs/aturan/03-visual-zoom.md` + `docs/aturan/04-pasukan-aset.md` + `docs/aturan/05-transisi-rel.md` + `docs/aturan/06-audio-vo-render.md`. Berkas ini hanya peta kode.
 
 - Jalur world map sekarang: `kamera_world.py`, `frame_beat.py`,
   `efek_assembly.py`.

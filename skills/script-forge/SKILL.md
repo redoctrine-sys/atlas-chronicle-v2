@@ -5,7 +5,8 @@ description: "Menulis dan merevisi naskah episode Atlas dari kartu fakta sampai 
 
 # script-forge
 
-Aturan aktif: `docs/aturan/01-konsep.md` + `docs/aturan/02-naskah.md`.1 (satu rumah kanonik).
+Aturan aktif: `docs/aturan/02-naskah.md` (satu rumah kanonik; bahasan
+konsep dan bahasan lain belum masuk repo v2, menyusul bertahap).
 Skill ini hanya prosedur dan gerbang; aturan tidak disalin ulang di sini.
 Contoh bunyi: `references/contoh-emas.md` (tiru geraknya, bukan kalimatnya).
 
@@ -40,6 +41,7 @@ Contoh bunyi: `references/contoh-emas.md` (tiru geraknya, bukan kalimatnya).
   [BELUM VERIFIED].
 - Tiap baris berubah dibaca bersama dua tetangga di tiap sisi.
 - Pindai baris kekerasan naskah baru; daftar ID-nya dicatat untuk
-  nada dokumenter dan still non-grafis (`docs/aturan/02-naskah.md` §2, `docs/aturan/07-qc-monetisasi.md` §7).
+  nada dokumenter dan still non-grafis (`docs/aturan/02-naskah.md` §2;
+  bahasan QC belum masuk repo v2).
 - Naskah bernomor utuh ditunjukkan untuk vonis; kunci hanya atas
   vonis Skipper.

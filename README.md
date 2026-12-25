@@ -1,16 +1,13 @@
 # Atlas Chronicle v2
 
-Rumah kanonik Atlas Chronicle sejak 2026-12-25, dibuat karena repo lama
-banyak tumpang tindih. Repo lama tidak dihapus dan tidak diubah.
+Repo v2 dibangun bertahap sejak 2026-12-25 karena repo lama banyak
+tumpang tindih. Repo lama tidak dihapus dan tidak diubah.
 
-- `docs/aturan/` — aturan aktif per bahasan (satu aturan satu rumah).
-- `docs/CHECKLIST-PRODUKSI.md` — gerbang produksi, menunjuk pasal aturan.
-- `docs/AUDIT-TUMPANG-TINDIH.md` — alasan v2 dibuat (riwayat, bukan aturan).
-- `skills/` — 8 skill inti: prosedur dan gerbang saja.
-- `engine/` — kode terbukti; lihat `engine/README.md`.
+Yang sudah masuk dan divonis oke baru satu tahap:
 
-Status: episode 1 terbit 2026-12-21 (https://youtu.be/WeT3wTQCRa0),
-tidak diproduksi ulang. Episode 2 kandidat naskah v2.9, belum kunci
-final; render full menunggu vonis Skipper.
+- `skills/script-forge/` — skill naskah, dimigrasi dari v1.
+- `docs/aturan/02-naskah.md` — aturan naskah, satu rumah kanonik.
 
-Mp4/VO/aset episode belum rilis dan kredensial tidak pernah masuk repo ini.
+Skill lain, engine, dan bahasan aturan lain belum masuk; mereka menyusul
+satu per satu sesudah divonis. Mp4/VO/aset episode belum rilis dan
+kredensial tidak pernah masuk repo ini.

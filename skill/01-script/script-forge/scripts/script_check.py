@@ -1,42 +1,42 @@
 #!/usr/bin/env python3
-"""naskah_cek.py — lint, ukur, dan uji kontras untuk naskah script-forge v2.
+"""script_check.py — lint, measure, and contrast test for script-forge v2 scripts.
 
-Subperintah:
-  lint     <naskah.md> [--bahasa id|en]            tandai kata untuk keputusan manusia (batas kata, bukan auto-gagal)
-  ukur     <naskah.md> [--bahasa id|en] [--tempo N] [--mode DOKUMENTER|DRAMATIS]
-  kontras  <A.md> <B.md> [--bahasa id|en]          uji kontras mode (SKILL §7.3, references/mode-tutur.md §4)
-  --tampilkan-daftar  (global) cetak daftar kata lint
-Kategori `bocor-internal` (perbaikan C1/A2, 2026-12-03): lint juga memindai teks yang tampil ke penonton
-(`## Label dan deskripsi` + teks kartu/label/judul di kolom Niat visual) terhadap ID internal dan istilah kerja.
-Pengecualian sah (nama diri yang kebetulan cocok pola): tulis `bocor-ok` di baris yang sama beserta alasannya.
+Subcommands:
+  lint     <script.md> [--language id|en]          flag words for human decision (word boundaries, not auto-fail)
+  measure  <script.md> [--language id|en] [--tempo N] [--mode DOCUMENTARY|DRAMATIC]
+  contrast <A.md> <B.md> [--language id|en]        mode contrast test (SKILL §7.3)
+  --show-list  (global) print the lint word list
+The `bocor-internal` category (fix C1/A2, 2026-12-03): lint also scans viewer-facing text
+(`## Label dan deskripsi` + card/label/title text in the visual-intent column) for internal IDs and working terms.
+Valid exception (a proper name that happens to match): write `bocor-ok` on the same line with the reason.
 
-Hanya stdlib. Membaca tabel baris (kolom `ID | Bab | Narasi / Dialog | Catatan sutradara | ...`)
-dan bagian `## Naskah bersih untuk TTS` (baris `S01 | teks`). Header dan tabel lain tidak dilint.
-Jalankan dengan `python3 -I scripts/naskah_cek.py ...`.
+Stdlib only. Reads the line table (columns `ID | Bab | Narasi / Dialog | Catatan sutradara | ...`)
+and the `## Naskah bersih untuk TTS` section (lines `S01 | text`). Headers and other tables are not linted.
+Run with `python3 -I scripts/script_check.py ...`.
 """
 import argparse
 import re
 import sys
 
 WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
-ID_RE = re.compile(r"^[SDNV]\d{2,3}[a-z]?$")   # kontrak ID §10 butir 3 (rev. 2026-12-10: + N/V, sufiks sisipan)
+ID_RE = re.compile(r"^[SDNV]\d{2,3}[a-z]?$")   # ID contract §10 item 3 (rev. 2026-12-10: + N/V, insert suffix)
 LOOK = re.compile(r"\(\?[<!=][^)]*\)")
 
 LINT = {
     "id": {
-        "sambung baku/AI": [r"merupakan", r"dengan demikian", r"hal ini menunjukkan", r"selain itu",
+        "formal/AI connectives": [r"merupakan", r"dengan demikian", r"hal ini menunjukkan", r"selain itu",
                             r"tak hanya itu", r"sejatinya", r"perlu diketahui bahwa"],
-        "penilaian sebagai kesimpulan": [r"mahal", r"berharga", r"menyakitkan", r"luar biasa",
+        "judgement as conclusion": [r"mahal", r"berharga", r"menyakitkan", r"luar biasa",
                                          r"menginspirasi", r"tak ternilai", r"mengharukan", r"(?<!rumah )sakit(?! hati)"],
-        "totalitas/negasi (cocokkan lembar fakta)": [r"selalu", r"tidak pernah", r"semua", r"satu-satunya",
+        "totality/negation (match the fact sheet)": [r"selalu", r"tidak pernah", r"semua", r"satu-satunya",
                                                     r"pertama kali", r"seluruh"],
     },
     "en": {
-        "sambung baku/AI": [r"moreover", r"furthermore", r"it is worth noting", r"in conclusion", r"delve",
+        "formal/AI connectives": [r"moreover", r"furthermore", r"it is worth noting", r"in conclusion", r"delve",
                             r"tapestry", r"testament to"],
-        "penilaian sebagai kesimpulan": [r"heartbreaking", r"incredible", r"unbelievable", r"inspiring",
+        "judgement as conclusion": [r"heartbreaking", r"incredible", r"unbelievable", r"inspiring",
                                          r"priceless", r"tragic"],
-        "totalitas/negasi (cocokkan lembar fakta)": [r"always", r"never", r"everyone", r"nobody",
+        "totality/negation (match the fact sheet)": [r"always", r"never", r"everyone", r"nobody",
                                                     r"the only", r"first ever"],
     },
 }
@@ -64,14 +64,14 @@ TANGGAL = r"\b(1[89]\d\d|20\d\d)\b|\b\d{1,2} (?:Januari|Februari|Maret|April|Mei
           r"\b(?:January|December) (?:third|twenty-fourth)\b"
 
 
-# bocor-internal (perbaikan C1/A2, 2026-12-03): ID internal & istilah kerja tidak boleh tampil ke penonton.
+# bocor-internal (fix C1/A2, 2026-12-03): internal IDs & working terms must not reach the viewer.
 BOCOR_KODE = re.compile(r"\b(?:S|D|N|V|F|KF|SH|C)-?\d{1,3}[a-z]?\b|\bK[1-9]\b|\[T\]|\bTODO\b")
-BOCOR_KATA = re.compile(r"\b(?:konflik terbuka|tabel konflik|perlakuan konflik|celah terbuka|celah riset|lembar fakta|rakitan|rekon)\b", re.I)  # frasa kerja, bukan kata umum "konflik"/"celah" (koreksi review Opus C1)
+BOCOR_KATA = re.compile(r"\b(?:konflik terbuka|tabel konflik|perlakuan konflik|celah terbuka|celah riset|lembar fakta|rakitan|rekon)\b", re.I)  # working phrases, not the common words "konflik"/"celah" (Opus review correction C1)
 VISUAL_PENANDA = re.compile(r"(?:kartu|label|teks layar|judul|keterangan|caption|lower-third)\b[^:\"“]*[:\"“]?(.*)$", re.I)
 
 
 def bocor_internal(path):
-    """Pindai bagian yang tampil ke penonton; kembalikan list (no_baris, sumber, pola, cuplikan)."""
+    """Scan viewer-facing sections; return a list of (line_no, source, pattern, snippet)."""
     lines = read(path)
     hits, in_label, cols = [], False, None
     for no, ln in enumerate(lines, 1):
@@ -115,7 +115,7 @@ def split_row(line):
 
 
 def parse(path):
-    """Kembalikan (rows, clean). rows: list dict(id, bab, teks, cat, tags). clean: dict id->teks."""
+    """Return (rows, clean). rows: list of dict(id, bab, teks, cat, tags). clean: dict id->text."""
     lines = read(path)
     rows, clean = [], {}
     cols = None
@@ -169,7 +169,7 @@ def sentences(t):
 
 
 def texts(rows, clean):
-    """Teks dasar pengukuran: naskah bersih bila ada dan lengkap, jika tidak kolom narasi."""
+    """Measurement base text: clean script when present and complete, else the narration column."""
     if clean and all(r["id"] in clean for r in rows):
         return [(r, clean[r["id"]]) for r in rows]
     return [(r, r["teks"]) for r in rows]
@@ -200,7 +200,7 @@ def metrics(path, bahasa, tempo):
     first3 = narr[:3]
     cold = (len(first3) == 3 and all(tag(r, "jenis") == "ADEGAN" and tag(r, "kala") == "PRESEN" for r, _ in first3)
             and any(tag(r, "putar") == "YA" for r, _ in narr[3:]))
-    # jarak_loop_maks (perbaikan C2/A1-A3, 2026-12-03): jarak terpanjang antar baris ber-kait (CLIFF/PERTANYAAN)
+    # max loop gap (fix C2/A1-A3, 2026-12-03): longest distance between hooked lines (CLIFF/PERTANYAAN)
     gap_max, cur = 0, 0
     for r, t in narr:
         cur += len(words(t))
@@ -219,18 +219,18 @@ def metrics(path, bahasa, tempo):
     dur_bicara = allw / tempo if tempo else 0
     pct = lambda a: 100.0 * a / n if n else 0.0
     return {
-        "baris": n, "kata": allw, "kalimat": len(sents),
-        "kata/kalimat": (sum(sl) / len(sl)) if sl else 0.0,
-        "fragmen<=4 (%)": 100.0 * frag / len(sl) if sl else 0.0,
-        "baris>25 kata": long_lines,
-        "durasi bicara (dtk)": dur_bicara, "jeda tertulis (dtk)": jeda, "napas antar bab (dtk)": 1.5 * max(len(babs) - 1, 0), "durasi total (mnt)": (dur_bicara + jeda + 1.5 * max(len(babs) - 1, 0)) / 60,
-        "K1 kala-kini (%)": pct(n_pres), "K2 adegan (%)": pct(n_adeg), "K3 cold open": cold,
-        "K4 atribusi/100 kata": 100.0 * attr / allw if allw else 0.0,
-        "jarak_loop_maks (kata)": gap_max, "jarak_loop_maks (dtk)": gap_max / tempo if tempo else 0.0,
-        "K5 cliffhanger": n_cliff, "K6 penjelas (%)": pct(n_jel), "K7 baris dialog D": n_dlg,
-        "info: sensorik/100 kata (leksikon [T], bebas-tag)": 100.0 * sens / allw if allw else 0.0,
-        "info: tahun/tanggal/100 kata (bebas-tag)": 100.0 * tgl / allw if allw else 0.0,
-        "rekon lapis 1-2 tak bersumber (%)": pct(n_rekon12), "rekon lapis 3 batin-sendiri (%)": pct(n_rekon3), "bab": len(babs),
+        "lines": n, "words": allw, "sentences": len(sents),
+        "words/sentence": (sum(sl) / len(sl)) if sl else 0.0,
+        "fragments<=4 (%)": 100.0 * frag / len(sl) if sl else 0.0,
+        "lines>25 words": long_lines,
+        "speech duration (sec)": dur_bicara, "written pauses (sec)": jeda, "inter-act breaths (sec)": 1.5 * max(len(babs) - 1, 0), "total duration (min)": (dur_bicara + jeda + 1.5 * max(len(babs) - 1, 0)) / 60,
+        "K1 present-tense (%)": pct(n_pres), "K2 scene (%)": pct(n_adeg), "K3 cold open": cold,
+        "K4 attribution/100 words": 100.0 * attr / allw if allw else 0.0,
+        "max loop gap (words)": gap_max, "max loop gap (sec)": gap_max / tempo if tempo else 0.0,
+        "K5 cliffhanger": n_cliff, "K6 explainer (%)": pct(n_jel), "K7 dialogue D lines": n_dlg,
+        "info: sensory/100 words (lexicon [T], tag-free)": 100.0 * sens / allw if allw else 0.0,
+        "info: year/date/100 words (tag-free)": 100.0 * tgl / allw if allw else 0.0,
+        "reconstruction layer 1-2 unsourced (%)": pct(n_rekon12), "reconstruction layer 3 inner-self (%)": pct(n_rekon3), "acts": len(babs),
         "_pairs": pairs, "_rows": rows, "_clean": clean,
     }
 
@@ -240,7 +240,7 @@ def lint(path, bahasa):
     pairs = texts(rows, clean)
     found = 0
     if not rows and any(re.match(r"^###\s+Blok\s+\d+", ln) for ln in read(path)):
-        print("# 0 baris tabel: ini naskah format stage — pakai `naskah_stage.py cek` (SKILL §10.2), bukan skrip ini")
+        print("# 0 table lines: this is a stage-format script — use `script_stage.py check` (SKILL §10.2), not this script")
         return
     for r, t in pairs:
         for kat, pats in LINT[bahasa].items():
@@ -250,47 +250,47 @@ def lint(path, bahasa):
                     print(f"{r['id']}\t[{kat}]\t{shown}\t{t[:80]}")
                     found += 1
         if re.search(r"\([^)]*\)", t) or re.search(r"\[[^\]]*\]", t) or re.search(r"\*[^*]+\*", t):
-            print(f"{r['id']}\t[arahan panggung di teks baris]\t-\t{t[:80]}")
+            print(f"{r['id']}\t[stage direction in line text]\t-\t{t[:80]}")
             found += 1
         for q in re.findall(r"[\"“]([^\"”]+)[\"”]", t):
             if len(words(q)) >= 15:
-                print(f"{r['id']}\t[kutipan >=15 kata]\t-\t{q[:80]}")
+                print(f"{r['id']}\t[quote >=15 words]\t-\t{q[:80]}")
                 found += 1
         if len(sentences(t)) > 2:
-            print(f"{r['id']}\t[baris >2 kalimat]\t{len(sentences(t))}\t{t[:80]}")
+            print(f"{r['id']}\t[line >2 sentences]\t{len(sentences(t))}\t{t[:80]}")
             found += 1
         if len(words(t)) > 25:
-            print(f"{r['id']}\t[baris >25 kata]\t{len(words(t))}\t{t[:80]}")
+            print(f"{r['id']}\t[line >25 words]\t{len(words(t))}\t{t[:80]}")
             found += 1
     n_im = sum(len(re.findall(IMAJIN[bahasa], t, re.I)) for _, t in pairs)
     if n_im > 1:
-        print(f"-\t[bayangkan/imagine lebih dari 1x]\t{n_im}\t-")
+        print(f"-\t[imagine more than 1x]\t{n_im}\t-")
         found += 1
     if clean:
         for r in rows:
             if r["id"] in clean and clean[r["id"]] != r["teks"]:
-                print(f"{r['id']}\t[naskah bersih tidak identik dengan kolom narasi]\t-\t-")
+                print(f"{r['id']}\t[clean script not identical to narration column]\t-\t-")
                 found += 1
     else:
-        print("-\t[bagian '## Naskah bersih untuk TTS' tidak ditemukan]\t-\t-")
+        print("-\t[section '## Naskah bersih untuk TTS' not found]\t-\t-")
         found += 1
     for no, src, pola, cup in bocor_internal(path):
-        print(f"baris {no}\t[bocor-internal: {src}]\t{pola}\t{cup}")
+        print(f"line {no}\t[bocor-internal: {src}]\t{pola}\t{cup}")
         found += 1
-    print(f"# temuan: {found} (ditandai untuk keputusan manusia, bukan auto-gagal; bocor-internal = pelanggaran SKILL §11 butir 14)")
+    print(f"# findings: {found} (flagged for human decision, not auto-fail; bocor-internal = SKILL §11 item 14 violation)")
 
 
 def pita(m, mode):
-    if mode == "DOKUMENTER":
-        return {"K1 kala-kini (%)": m["K1 kala-kini (%)"] <= 10, "K2 adegan (%)": m["K2 adegan (%)"] <= 25,
-                "K3 cold open": not m["K3 cold open"], "K4 atribusi/100 kata": m["K4 atribusi/100 kata"] >= 4.0,
-                "K5 cliffhanger": m["K5 cliffhanger"] <= 1, "K6 penjelas (%)": m["K6 penjelas (%)"] >= 12,
-                "K7 baris dialog D": m["K7 baris dialog D"] == 0}
-    return {"K1 kala-kini (%)": m["K1 kala-kini (%)"] >= 45, "K2 adegan (%)": m["K2 adegan (%)"] >= 55,
-            "K3 cold open": m["K3 cold open"], "K4 atribusi/100 kata": m["K4 atribusi/100 kata"] <= 2.5,
-            "K5 cliffhanger": m["K5 cliffhanger"] >= 3 and m["K5 cliffhanger"] >= m["bab"] - 1,
-            "K6 penjelas (%)": m["K6 penjelas (%)"] <= 4, "K7 baris dialog D": m["K7 baris dialog D"] >= 2,
-            "rekon lapis 1-2 (<=15%)": m["rekon lapis 1-2 tak bersumber (%)"] <= 15}
+    if mode == "DOCUMENTARY":
+        return {"K1 present-tense (%)": m["K1 present-tense (%)"] <= 10, "K2 scene (%)": m["K2 scene (%)"] <= 25,
+                "K3 cold open": not m["K3 cold open"], "K4 attribution/100 words": m["K4 attribution/100 words"] >= 4.0,
+                "K5 cliffhanger": m["K5 cliffhanger"] <= 1, "K6 explainer (%)": m["K6 explainer (%)"] >= 12,
+                "K7 dialogue D lines": m["K7 dialogue D lines"] == 0}
+    return {"K1 present-tense (%)": m["K1 present-tense (%)"] >= 45, "K2 scene (%)": m["K2 scene (%)"] >= 55,
+            "K3 cold open": m["K3 cold open"], "K4 attribution/100 words": m["K4 attribution/100 words"] <= 2.5,
+            "K5 cliffhanger": m["K5 cliffhanger"] >= 3 and m["K5 cliffhanger"] >= m["acts"] - 1,
+            "K6 explainer (%)": m["K6 explainer (%)"] <= 4, "K7 dialogue D lines": m["K7 dialogue D lines"] >= 2,
+            "reconstruction layer 1-2 (<=15%)": m["reconstruction layer 1-2 unsourced (%)"] <= 15}
 
 
 def ngrams(m, n=5):
@@ -306,77 +306,77 @@ def ngrams(m, n=5):
 
 def fmt(v):
     if isinstance(v, bool):
-        return "ya" if v else "tidak"
+        return "yes" if v else "no"
     if isinstance(v, float):
         return f"{v:.2f}"
     return str(v)
 
 
 def cmd_ukur(a):
-    m = metrics(a.berkas[0], a.bahasa, a.tempo)
+    m = metrics(a.files[0], a.language, a.tempo)
     for k, v in m.items():
         if not k.startswith("_"):
             print(f"{k}: {fmt(v)}")
     if a.mode:
-        print(f"-- pita {a.mode} --")
+        print(f"-- band {a.mode} --")
         for k, ok in pita(m, a.mode).items():
-            print(f"{k}: {'dalam pita' if ok else 'DI LUAR PITA'}")
+            print(f"{k}: {'in band' if ok else 'OUT OF BAND'}")
 
 
 def cmd_kontras(a):
-    A = metrics(a.berkas[0], a.bahasa, a.tempo)
-    B = metrics(a.berkas[1], a.bahasa, a.tempo)
-    pa, pb = pita(A, "DOKUMENTER"), pita(B, "DRAMATIS")
+    A = metrics(a.files[0], a.language, a.tempo)
+    B = metrics(a.files[1], a.language, a.tempo)
+    pa, pb = pita(A, "DOCUMENTARY"), pita(B, "DRAMATIC")
     ga, gb = ngrams(A), ngrams(B)
     ov = max(len(ga & gb) / len(ga) if ga else 0, len(ga & gb) / len(gb) if gb else 0) * 100
-    thr = {"K1 kala-kini (%)": 35, "K2 adegan (%)": 30, "K4 atribusi/100 kata": 1.5, "K5 cliffhanger": 3,
-           "K6 penjelas (%)": 8, "K7 baris dialog D": 2}
-    print("| Metrik | A (DOKUMENTER) | B (DRAMATIS) | selisih | ambang | pita A | pita B | lolos |")
+    thr = {"K1 present-tense (%)": 35, "K2 scene (%)": 30, "K4 attribution/100 words": 1.5, "K5 cliffhanger": 3,
+           "K6 explainer (%)": 8, "K7 dialogue D lines": 2}
+    print("| Metric | A (DOCUMENTARY) | B (DRAMATIC) | difference | threshold | band A | band B | pass |")
     print("|---|---|---|---|---|---|---|---|")
     lolos = 0
-    for k in ["K1 kala-kini (%)", "K2 adegan (%)", "K3 cold open", "K4 atribusi/100 kata", "K5 cliffhanger",
-              "K6 penjelas (%)", "K7 baris dialog D"]:
+    for k in ["K1 present-tense (%)", "K2 scene (%)", "K3 cold open", "K4 attribution/100 words", "K5 cliffhanger",
+              "K6 explainer (%)", "K7 dialogue D lines"]:
         if k == "K3 cold open":
             ok = A[k] != B[k]
-            sel, amb = "berbeda" if ok else "sama", "berbeda"
+            sel, amb = "different" if ok else "same", "different"
         else:
             d = abs(B[k] - A[k])
             sel, amb = f"{d:.2f}", f">= {thr[k]}"
             ok = d >= thr[k]
         ok = ok and pa[k] and pb[k]
         lolos += ok
-        print(f"| {k} | {fmt(A[k])} | {fmt(B[k])} | {sel} | {amb} | {'ya' if pa[k] else 'tidak'} | {'ya' if pb[k] else 'tidak'} | {'YA' if ok else 'tidak'} |")
-    for k in ["info: sensorik/100 kata (leksikon [T], bebas-tag)", "info: tahun/tanggal/100 kata (bebas-tag)", "kata/kalimat", "fragmen<=4 (%)"]:
-        print(f"| {k} | {fmt(A[k])} | {fmt(B[k])} | {abs(B[k]-A[k]):.2f} | informasi | - | - | - |")
-    print(f"| K8 tumpang-tindih 5-gram (maks dua arah, %) | - | - | {ov:.1f} | <= 20 | - | - | {'YA' if ov <= 20 else 'tidak'} |")
+        print(f"| {k} | {fmt(A[k])} | {fmt(B[k])} | {sel} | {amb} | {'ya' if pa[k] else 'tidak'} | {'ya' if pb[k] else 'tidak'} | {'YES' if ok else 'no'} |")
+    for k in ["info: sensory/100 words (lexicon [T], tag-free)", "info: year/date/100 words (tag-free)", "words/sentence", "fragments<=4 (%)"]:
+        print(f"| {k} | {fmt(A[k])} | {fmt(B[k])} | {abs(B[k]-A[k]):.2f} | information | - | - | - |")
+    print(f"| K8 5-gram overlap (max both ways, %) | - | - | {ov:.1f} | <= 20 | - | - | {'YES' if ov <= 20 else 'no'} |")
     verdict = lolos >= 5 and ov <= 20
-    print(f"\nK1-K7 lolos: {lolos}/7 · K8: {ov:.1f}% · KONTRAS: {'LOLOS' if verdict else 'GAGAL'}")
-    print(f"Kata A={A['kata']} B={B['kata']} · durasi A={A['durasi total (mnt)']:.1f} mnt B={B['durasi total (mnt)']:.1f} mnt")
+    print(f"\nK1-K7 pass: {lolos}/7 · K8: {ov:.1f}% · CONTRAST: {'PASS' if verdict else 'FAIL'}")
+    print(f"Words A={A['words']} B={B['words']} · duration A={A['total duration (min)']:.1f} min B={B['total duration (min)']:.1f} min")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("perintah", choices=["lint", "ukur", "kontras"], nargs="?")
-    p.add_argument("berkas", nargs="*")
-    p.add_argument("--bahasa", choices=["id", "en"], default="id")
-    p.add_argument("--tempo", type=float, default=2.3, help="kata/dtk (ID 2.3; EN 2.5 [T])")
-    p.add_argument("--mode", choices=["DOKUMENTER", "DRAMATIS"])
-    p.add_argument("--tampilkan-daftar", action="store_true")
+    p.add_argument("command", choices=["lint", "measure", "contrast"], nargs="?")
+    p.add_argument("files", nargs="*")
+    p.add_argument("--language", choices=["id", "en"], default="id")
+    p.add_argument("--tempo", type=float, default=2.3, help="words/sec (ID 2.3; EN 2.5 [T])")
+    p.add_argument("--mode", choices=["DOCUMENTARY", "DRAMATIC"])
+    p.add_argument("--show-list", action="store_true")
     a = p.parse_args()
-    if a.tampilkan_daftar:
+    if a.show_list:
         for b, d in LINT.items():
             print(b, d)
         return 0
-    if not a.perintah or not a.berkas:
+    if not a.command or not a.files:
         p.print_help()
         return 2
-    if a.perintah == "lint":
-        lint(a.berkas[0], a.bahasa)
-    elif a.perintah == "ukur":
+    if a.command == "lint":
+        lint(a.files[0], a.language)
+    elif a.command == "measure":
         cmd_ukur(a)
     else:
-        if len(a.berkas) != 2:
-            print("kontras butuh dua berkas")
+        if len(a.files) != 2:
+            print("contrast needs two files")
             return 2
         cmd_kontras(a)
     return 0

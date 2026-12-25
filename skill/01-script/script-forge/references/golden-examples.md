@@ -1,0 +1,35 @@
+# Golden examples — the target script sound
+
+Example lines from the locked episode 1. Imitate the **move**, not the
+sentence. The rules behind these examples:
+`skill/01-script/script-forge/script-rules.md` §2–§2.1; this file is
+only examples, not a home for rules.
+
+## Block bridge: close the old, open the new
+
+One shared word or condition, opposite fates:
+"Another debt was older. Blood." / "Tamar held her throne herself.
+Far to the east, two brothers shared one." / "The Song bought peace
+back. Innocent chose a new war."
+
+## Irony through ordering, not explained
+
+A one-sentence punch after a scene: "…her army stormed the sultan's
+camp and sent him fleeing. He had proposed to a king." An object, not
+a conclusion: "Walk into Aibak's mosque in Delhi, and the columns are
+temple columns."
+
+## A figure planted, then paid off
+
+"Remember Uthman." → a later block: "Uthman, who had once talked a
+sultan out alive." A figure who will not be paid off is not named.
+
+## Ordinary-people scene
+
+"Zara's people hung crosses from their walls, so the crusaders could
+see whom they were attacking. The crusaders took the city anyway, and
+spent the winter in its houses." One place, one action, stop.
+
+## Hard ending
+
+The opening promise is paid in the last line; no line comes after it.

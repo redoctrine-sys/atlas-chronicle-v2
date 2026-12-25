@@ -15,7 +15,8 @@ carries `SKILL.md` (the rules — one rule, one home), `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
 work results. Start from the stage README, then the skill README,
 then `SKILL.md`. Tools to install per stage/skill (version,
-licence, required vs optional, VM status) live in root `TOOLS.md`;
+licence, required vs optional, VM status) live in
+`skill/00-tools/TOOLS.md`, before the production stages;
 root-level changes are logged in root `CHANGELOG.md`. Unreleased
 episode MP4/VO/assets and credentials never enter this repository.
 
@@ -25,6 +26,8 @@ reference/             BEFORE the skill stages
   episode/             shelves: <episode>/raw + <episode>/result,
                       each grouped by target skill
 skill/
+  00-tools/           TOOLS.md install list per stage/skill
+                      (setup, before the production stages)
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,

@@ -4,6 +4,22 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.7.0] - 2026-12-25
+
+- Who: Kowalski (agent lane), on Skipper's order 2026-12-25
+  20:48 WIB "Pasang" (install the visual deepening tools).
+- What: OpenCV 5.1.0.95 headless, colorgram.py 1.2.0,
+  ImageHash 5.0.3 installed in ~/workspace/tools/atlas-visual-venv;
+  tesseract 5.3.4 system package. measure_image gains colorgram
+  palette+HSL, OpenCV edge density/Laplacian texture, phash/
+  dhash/ahash, OCR word count. measure_video gains optical-flow
+  camera-motion proxy (12 pairs 0.5 s apart, direction coherence)
+  and phash pair similarity. Each degrades to NOT MEASURED when
+  its tool is absent. Four-style visual measure shelved under
+  reference/episode/umum/result/video-creator/.
+- Why: visual style breakdown rested on Pillow histogram only;
+  Skipper asked which tools deepen it and ordered them installed.
+
 ## [0.6.1] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's order 2026-12-25

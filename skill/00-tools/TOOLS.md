@@ -43,11 +43,11 @@ itself is stdlib Python; the measuring tools are per mode.
 | FFmpeg + ffprobe | video | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Optional [TEST] — probe, keyframes, `scdet` comparator | Installed |
 | faster-whisper | video | pin at adoption | MIT | `pip install faster-whisper` | Optional [TEST] — transcript with word timing | Not installed |
 | librosa | video | pin at adoption | ISC | `pip install librosa` | Optional [TEST] — tempo/beat/energy curve | Not installed |
-| OpenCV | video/image | pin at adoption | Apache-2.0 | `pip install opencv-python` | Optional [TEST] — motion scoring, optical flow | Not installed |
-| colorgram.py | image | pin at adoption | MIT | `pip install colorgram.py` | Optional [TEST] — palette + shares; pair with Color Thief | Not installed |
+| OpenCV | video/image | 5.1.0.95 (`opencv-python-headless`, cv2 5.1.0) | Apache-2.0 | `pip install opencv-python-headless` in `~/workspace/tools/atlas-visual-venv` | Installed [TEST] 2026-12-25 — optical flow camera motion, Canny edge density, Laplacian texture in measure scripts | Installed (venv) |
+| colorgram.py | image | 1.2.0 | MIT | `pip install colorgram.py` in visual venv | Installed [TEST] 2026-12-25 — precise palette + shares + HSL in measure_image | Installed (venv) |
 | ExifTool | image | pin at adoption | Artistic/GPL (external) | system package (`libimage-exiftool-perl`) | Optional [TEST] — EXIF/IPTC/XMP provenance | Not installed |
-| Tesseract | image | pin at adoption | Apache-2.0 | system package (`tesseract-ocr`) | Optional [TEST] — OCR of text in image | Not installed |
-| ImageHash | image | pin at adoption | BSD-2-Clause | `pip install ImageHash` | Optional [TEST] — perceptual hash, duplicates | Not installed |
+| Tesseract | image | 5.3.4 | Apache-2.0 | system package (`tesseract-ocr`) | Installed [TEST] 2026-12-25 — OCR label/subtitle text + word count in measure_image | Installed |
+| ImageHash | image | 5.0.3 | BSD-2-Clause | `pip install ImageHash` in visual venv | Installed [TEST] 2026-12-25 — phash/dhash/ahash, frame-pair similarity in measure scripts | Installed (venv) |
 | Pillow | image | 10.2.0 | MIT-CMU | `pip install Pillow` | Optional [TEST] — histogram/luminance proof | Installed |
 | scikit-image | image | pin at adoption | BSD-3-Clause | `pip install scikit-image` | Optional [TEST] — edge/saliency measurement | Not installed |
 | trafilatura | text | pin at adoption | Apache-2.0 | `pip install trafilatura` | Optional [TEST] — main-text extraction; pair with Readability | Not installed |
@@ -81,7 +81,7 @@ Checker scripts are stdlib Python; the asset production code under
 | environment, icons-tokens, textures-frames, thumbnail | NumPy | 1.26.4 | BSD-3-Clause | `pip install numpy` | Required — DEM/mask/wash array work in asset code | Installed |
 | environment, textures-frames | SciPy | 1.11.4 | BSD-3-Clause | `pip install scipy` | Required — imported by DEM/parchment asset code | Installed |
 | environment, icons-tokens, textures-frames | Shapely | pin at adoption | BSD-3-Clause | `pip install shapely` | Required for the v1 asset code that imports it (geometry); not needed by the v2 checkers | **Not installed** |
-| environment | OpenCV (`cv2`) | pin at adoption | Apache-2.0 | `pip install opencv-python` | Required for the DEM asset code that imports it; not needed by the v2 checkers | **Not installed** |
+| environment | OpenCV (`cv2`) | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Required for the DEM asset code that imports it; run that code with the visual venv python | Installed (venv) |
 | environment | FFmpeg | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Required — war-frame sequence encode in asset code | Installed |
 | typography | fontTools | 4.46.0 | MIT | `pip install fonttools` | Optional [TEST] — verify bundled font name/weight/licence metadata in gate | Installed |
 | typography | Alegreya fonts | bundled in `typography/assets/` | SIL OFL 1.1 | none — licence file travels with the fonts | Required asset, not a tool | In repo (LFS) |
@@ -159,7 +159,7 @@ licence file is verified.
 | continuity-review | — | — | — | — | Stdlib Python only (`manifest_audit.py`) | — |
 | video-qa | FFmpeg + ffprobe | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Required — `blackdetect`/`freezedetect`/`silencedetect`/`scdet`/`ebur128` in `video_qc.py`, contact sheets | Installed |
 | video-qa | PySceneDetect | pin at adoption | BSD-3-Clause | `pip install scenedetect` | Optional [TEST] — cut-detection comparator vs `scdet`, never cut truth | Not installed |
-| video-qa | OpenCV | pin at adoption | Apache-2.0 | `pip install opencv-python` | Optional [TEST] — frame diff, colour histogram, label sharpness | Not installed |
+| video-qa | OpenCV | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Optional [TEST] — frame diff, colour histogram, label sharpness; available now | Installed (venv) |
 | video-qa | Whisper | pin at adoption | MIT (code + weights) | see 02 (faster-whisper/WhisperX) | Optional [TEST] — back-transcription ear; re-listen list, never auto-FAIL | Not installed |
 
 Rejected (recorded in the video-qa synthesis): QCTools and
@@ -168,8 +168,12 @@ single QC score without a locked rubric.
 
 ## Summary: what is missing on the VM today
 
-Required but not installed (both only for v1 raw-asset production
-code, not for any v2 checker): **Shapely**, **OpenCV**.
+Required but not installed (only for v1 raw-asset production
+code, not for any v2 checker): **Shapely**. OpenCV installed
+2026-12-25 in `~/workspace/tools/atlas-visual-venv` with
+colorgram.py + ImageHash; tesseract-ocr 5.3.4 system package.
+Measure scripts run with that venv's python for the visual
+measurements and degrade to NOT MEASURED under plain python3.
 
 Everything else missing is Optional [TEST] and installs only when
 its trial runs — the heavy ones (WhisperX/Silero pull torch) are

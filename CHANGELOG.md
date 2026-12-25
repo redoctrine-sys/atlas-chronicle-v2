@@ -4,6 +4,14 @@ Root-level changes only (README, structure). Skill changes
 live in each skill's own `CHANGELOG.md`. Every entry records the
 date, who changed it, what changed, and why.
 
+## 2026-12-25 — visual deepening tools installed
+
+- Who: Kowalski (agent lane), Skipper order 2026-12-25 20:48 WIB.
+- What: skill/00-tools/TOOLS.md rows updated — OpenCV, colorgram,
+  ImageHash installed in visual venv, tesseract system package;
+  reference-deconstructor measure scripts wired to them (0.7.0).
+- Why: deepen visual style breakdown beyond histogram.
+
 ## 2026-12-25 — episode assets enter; ownership per rule item
 
 - Who: Kowalski (lane C), Opus full-repo review fix steps 6+7.

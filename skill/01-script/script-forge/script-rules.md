@@ -1,5 +1,19 @@
 ## §2 Script
 
+- [LOCKED Skipper 2026-12-25] Conflict resolution: when two rules
+  conflict, the newer one wins. Superseded material is not carried
+  forward; it is recorded as replaced, never kept beside its
+  replacement.
+- [LOCKED Skipper] Series concept: the subject is the state of the
+  world in one slice of the timeline; most of that state is chaos,
+  but chaos is not the single premise. The title city/event is a time
+  marker, not the centre. A related arc is the spine, with unrelated
+  flashes beside it. Viewers receive information about how chaotic
+  the world was; they are not made to feel like its inhabitants. A
+  "news spreading" mechanism is rejected as the connector.
+- [LOCKED Skipper] G0: no script or VO is executed before Skipper
+  approves the event list. Duration follows breathing and detail,
+  never a minute target; story is not added to fill duration.
 - [LOCKED Skipper] No ambiguity: actors, fleets, and armies are named
   with origin + cargo + leader. A pronoun only when its possible owner
   is unique and already named.
@@ -72,6 +86,18 @@
   Changed the World" and the like) and pass the move test: swap in a
   comparable event and the title no longer holds. The title is paid
   by the content.
+- [LOCKED Skipper] Title pattern: "The World When <marker event>
+  Fell (<year range>)". The range runs from a precisely dated
+  turning point that plants the cause or crack to the resolution of
+  the spine arc — never a symmetric ±N years around the title event;
+  its edges are tested against the edge events of the arc audit.
+  Locked examples: "The World When Constantinople First Fell
+  (1198–1215)", "The World When Baghdad Fell (1251–1264)".
+- [LOCKED Skipper] Breathing-pause (JN) summaries are written in the
+  script and spoken in the VO. A verified quote appears only at an
+  act boundary, held 7 seconds; 3 seconds of silence only at act
+  boundaries and the heaviest punches, never at ordinary block
+  transitions.
 - [LOCKED Skipper] Viewer-facing text is free of internal IDs and
   working terms. On-screen cards/labels match the image shown with
   them, checked by eye clause by clause, not by text audit alone.

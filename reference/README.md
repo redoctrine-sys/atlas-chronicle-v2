@@ -32,8 +32,8 @@ Full order: root `README.md`.
 ## Naming: raw vs result
 
 ```text
-raw/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<source-slug>-reference.md
-result/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<source-slug>-findings.md
+raw/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<mode>-<source-slug>-reference.md
+result/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<mode>-<source-slug>-findings.md
 ```
 
 Raw holds the source card (source, licence, status); result holds
@@ -41,3 +41,12 @@ the deconstruction findings for that card, same date/episode/skill/
 slug, suffix `-findings`. Catalogue cards and findings only — no
 large files, no copied source material. Licence is recorded on
 every raw card; see the deconstructor rules.
+
+## Three modes
+
+Every reference is deconstructed in one mode — `video` (a timed
+sequence), `image` (one whole frame), or `text` (writing:
+article, script, repository, document: structure, argument,
+language style). The mode sits in the filename, on the raw card,
+and in `CATALOG.md`. Mode rules and tools: the deconstructor
+rules §7, all `[TEST]`.

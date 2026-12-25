@@ -4,6 +4,25 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.3.0] - 2026-12-25
+
+- Who: Kowalski (agent lane), on Skipper's correction 2026-12-25
+  17:32 WIB.
+- What: Three official modes — `video`, `image`, `text` — in rules
+  §7 [TEST], synthesised from open-source practice checked
+  2026-12-25 (video: PySceneDetect BSD-3, ffmpeg external,
+  faster-whisper MIT, Reverse-any-video pattern MIT; image:
+  colorgram MIT, ExifTool external, Tesseract Apache-2.0,
+  ImageHash BSD-2; text: trafilatura Apache-2.0, Mozilla
+  Readability Apache-2.0, pandoc GPL-2.0-or-later external only).
+  Mode token added to raw/result naming, raw cards, and CATALOG
+  (six existing entries renamed and moded); checker requires a
+  valid mode and matching filename token; fixtures extended.
+- Why: Skipper corrected the two-mode proposal — references are
+  video, image, and writing; text references (article, script,
+  repository, document) are deconstructed for structure, argument
+  and language style, not summarised.
+
 ## [0.2.0] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's order 2026-12-25 17:30 WIB.

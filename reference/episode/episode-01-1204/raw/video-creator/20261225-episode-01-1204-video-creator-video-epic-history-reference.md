@@ -1,9 +1,10 @@
-# HistoryMarche — map symbols
+# Epic History — map motion and transitions
 
-- Source: HistoryMarche (YouTube channel), Siege of Vienna opening studied 2026-12-15
+- Source: Epic History TV (YouTube channel), opening minutes studied 2026-12-15
 - Licence: Copyrighted video; study only, nothing copied
 - Episode: episode-01-1204
-- Target skill: video-creator (scene/motion)
+- Mode: video
+- Target skill: video-creator (motion/scene)
 - Status: [TEST pending Skipper]
 - Verdict: none yet — [TEST pending Skipper]
 - Recorded: 2026-12-25 (catalogued from existing project references;
@@ -11,8 +12,8 @@
 
 ## Findings (trial proposals, not rules)
 
-- Map symbol and troop-block grammar reference.
-- Legend lists only parties actually shown.
+- Transition and map-motion reference for the 1204 pilot.
+- Camera move tied to the narration beat, one move per transition.
 
 ## Do not copy
 

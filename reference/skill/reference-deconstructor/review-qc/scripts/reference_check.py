@@ -5,7 +5,8 @@ Usage: reference_check.py <reference-dir>
 Exit 0 pass, 1 fail, 2 not measured (no entries found).
 """
 import os, sys
-REQ=["Source:","Licence:","Episode:","Target skill:","Status:","Verdict:","## Findings","## Do not copy"]
+REQ=["Source:","Licence:","Episode:","Mode:","Target skill:","Status:","Verdict:","## Findings","## Do not copy"]
+MODES=("video","image","text")
 def main():
     if len(sys.argv)!=2 or not os.path.isdir(sys.argv[1]):
         print("NOT MEASURED: reference dir missing"); return 2
@@ -21,6 +22,10 @@ def main():
         t=open(p,encoding="utf-8").read()
         for r in REQ:
             if r not in t: fails.append(f"{p}: missing {r}")
+        m=[l.split("Mode:",1)[1].strip() for l in t.splitlines() if l.startswith("- Mode:")]
+        if m and m[0] not in MODES: fails.append(f"{p}: invalid mode {m[0]}")
+        if m and m[0] in MODES and f"-{m[0]}-" not in os.path.basename(p):
+            fails.append(f"{p}: filename missing mode token {m[0]}")
         if "[TEST pending Skipper]" not in t and "Verdict:" in t:
             v=[l for l in t.splitlines() if l.startswith("- Verdict:")]
             if not v or "Skipper" not in v[0]:

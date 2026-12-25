@@ -1,9 +1,10 @@
-# Epic History — map motion and transitions
+# Ollie Bye — moving map timeline
 
-- Source: Epic History TV (YouTube channel), opening minutes studied 2026-12-15
+- Source: Ollie Bye, 'History of the World: Every Year' (YouTube channel)
 - Licence: Copyrighted video; study only, nothing copied
 - Episode: episode-01-1204
-- Target skill: video-creator (motion/scene)
+- Mode: video
+- Target skill: video-creator (motion)
 - Status: [TEST pending Skipper]
 - Verdict: none yet — [TEST pending Skipper]
 - Recorded: 2026-12-25 (catalogued from existing project references;
@@ -11,8 +12,8 @@
 
 ## Findings (trial proposals, not rules)
 
-- Transition and map-motion reference for the 1204 pilot.
-- Camera move tied to the narration beat, one move per transition.
+- Year-by-year map sweep as opening grammar.
+- Territory colour change carries the story beat.
 
 ## Do not copy
 

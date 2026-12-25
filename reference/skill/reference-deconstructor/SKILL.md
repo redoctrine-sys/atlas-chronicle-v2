@@ -1,6 +1,6 @@
 ---
 name: reference-deconstructor
-description: "Break an outside reference (video, image, article, repository) into findings grouped by episode and target skill, shelved under reference/episode/ (raw cards, result findings) with licence and trial status. It never copies source material raw and never turns a finding into a rule; only Skipper's verdict does that, in the target skill's home."
+description: "Break an outside reference in one of three modes — video, image, or text (article, script, repository, document) — into findings grouped by episode and target skill, shelved under reference/episode/ (raw cards, result findings) with licence and trial status. It never copies source material raw and never turns a finding into a rule; only Skipper's verdict does that, in the target skill's home."
 ---
 
 # reference-deconstructor
@@ -23,13 +23,17 @@ Skipper.
 
 ## Procedure
 
-1. Name the episode and target skill(s) before opening the source;
+1. Name the episode, mode (`video`, `image`, or `text`) and target
+   skill(s) before opening the source;
    one entry, one home (`reference/episode/<episode>/raw/<target-skill>/`
    card, findings in `.../result/<target-skill>/`),
    cross-pointers in `reference/CATALOG.md` only.
 2. Record source and licence first; unknown licence = study only.
-3. Deconstruct into findings per target skill: technique,
-   structure, numbers with their origin. No verbatim copying.
+3. Deconstruct in the entry's mode (rules §7): video as a timed
+   sequence, image as one whole frame, text as structure,
+   argument and language style. Findings per target skill:
+   technique, structure, numbers with their origin. No verbatim
+   copying.
 4. Mark every finding `[TEST pending Skipper]`; list conflicts
    with locked rules instead of resolving them silently.
 5. Gate G-REFERENCE: entry complete, licence recorded, status

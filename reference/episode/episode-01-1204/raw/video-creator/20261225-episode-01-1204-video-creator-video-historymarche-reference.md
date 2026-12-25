@@ -1,9 +1,10 @@
-# Ollie Bye — moving map timeline
+# HistoryMarche — map symbols
 
-- Source: Ollie Bye, 'History of the World: Every Year' (YouTube channel)
+- Source: HistoryMarche (YouTube channel), Siege of Vienna opening studied 2026-12-15
 - Licence: Copyrighted video; study only, nothing copied
 - Episode: episode-01-1204
-- Target skill: video-creator (motion)
+- Mode: video
+- Target skill: video-creator (scene/motion)
 - Status: [TEST pending Skipper]
 - Verdict: none yet — [TEST pending Skipper]
 - Recorded: 2026-12-25 (catalogued from existing project references;
@@ -11,8 +12,8 @@
 
 ## Findings (trial proposals, not rules)
 
-- Year-by-year map sweep as opening grammar.
-- Territory colour change carries the story beat.
+- Map symbol and troop-block grammar reference.
+- Legend lists only parties actually shown.
 
 ## Do not copy
 

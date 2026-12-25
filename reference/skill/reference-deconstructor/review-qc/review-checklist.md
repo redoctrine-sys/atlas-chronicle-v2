@@ -2,6 +2,7 @@
 
 - [ ] Entry on the right shelf: episode × target skill, one home,
       catalog row present in `reference/CATALOG.md`.
+- [ ] Mode named (`video`/`image`/`text`) on card, filename, catalog.
 - [ ] Source and licence recorded; unknown licence marked
       study-only.
 - [ ] No copied source material: no verbatim text, frames,

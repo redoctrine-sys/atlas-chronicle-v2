@@ -20,20 +20,21 @@ rules are `[TEST pending Skipper]` until his verdict.
 ## 2. Naming [LOCKED Skipper 2026-12-25]
 
 ```text
-episode/<episode>/raw/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<source-slug>-reference.md
-episode/<episode>/result/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<source-slug>-findings.md
+episode/<episode>/raw/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<mode>-<source-slug>-reference.md
+episode/<episode>/result/<target-skill>/YYYYMMDD-<episode>-<target-skill>-<mode>-<source-slug>-findings.md
 ```
 
-Raw card and its findings share date, episode, target skill and
-source slug; only the folder (`raw/` vs `result/`) and suffix
-(`-reference` vs `-findings`) differ.
+Raw card and its findings share date, episode, target skill, mode
+(`video`, `image`, or `text`) and source slug; only the folder
+(`raw/` vs `result/`) and suffix (`-reference` vs `-findings`)
+differ.
 
 Catalogue cards and findings only. No large files, no episode
 assets, no unreleased material on the shelves.
 
 ## 3. Entry contract [TEST pending Skipper]
 
-Every entry records: Source, Licence, Episode, Target skill,
+Every entry records: Source, Licence, Episode, Mode, Target skill,
 Status, Verdict, recorded date, findings, and a do-not-copy note.
 An entry missing any field fails G-REFERENCE; an empty shelf set
 is NOT MEASURED, never PASS.
@@ -67,3 +68,70 @@ is NOT MEASURED, never PASS.
 Reference work enters before the stage it feeds and runs parallel
 with research and earlier stages. It blocks only its target
 stage's start, never the whole line.
+
+## 7. Three modes [TEST 2026-12-25, Skipper correction 17:32 WIB]
+
+One skill, three modes. The mode is named on the raw card
+(`Mode: video|image|text`), in the filename, and in the catalog.
+Tools below are a synthesis of open-source practice checked
+2026-12-25; all of it is trial proposal, not locked rule, and no
+tool code is vendored into this repository.
+
+### Mode video — a sequence in time
+
+Deconstruct: shot list and pacing curve (shot durations, cut
+rhythm), transitions, camera movement, VO-to-picture sync,
+hook/act structure, music/SFX/silence, moving typography.
+Measured first, read second: cut detection gives the timeline,
+keyframes are then deconstructed with mode image.
+
+- PySceneDetect (BSD-3-Clause) — shot/cut detection, scene list.
+- ffmpeg/ffprobe (LGPL/GPL by build; external tool only) — probe,
+  scdet cut detection as cross-check, keyframes, contact sheets.
+- faster-whisper / Whisper (MIT) — transcript with word timing.
+- librosa (ISC) — tempo, beat, audio energy curve.
+- OpenCV (Apache-2.0) — motion scoring, optical flow.
+- Reverse-any-video (MIT) — pattern only: probe, cuts, keyframes,
+  style-spec structure. Deconstruct style, never copy content.
+
+### Mode image — one frame, whole
+
+Deconstruct: composition (grid, hierarchy, negative space),
+palette with proportions, light/contrast, static typography,
+metadata/provenance, near-duplicates. No time dimension.
+
+- colorgram.py / Color Thief (MIT) — dominant palette + shares.
+- ExifTool (Artistic/GPL; external tool only) — EXIF/IPTC/XMP
+  metadata and provenance.
+- Tesseract (Apache-2.0) — OCR of text inside the image.
+- ImageHash (BSD-2-Clause) — perceptual hash, duplicate check.
+- OpenCV / scikit-image (Apache-2.0 / BSD-3-Clause), Pillow
+  (MIT-CMU) — edges, saliency, histogram, luminance.
+
+### Mode text — writing: article, script, repository, document
+
+Deconstruct: structure (sections, order, openings/closings),
+argument (claim, evidence, counterpoint), language style
+(sentence length, register, recurring patterns), and for a
+repository also folder/rule organisation. Findings paraphrase
+technique in our own words; short quoted fragments only where
+the licence allows and the point needs the exact wording.
+
+- trafilatura (Apache-2.0) — main-text and metadata extraction
+  from web articles.
+- Mozilla Readability (Apache-2.0) — article isolation in JS.
+- pandoc (GPL-2.0-or-later; external tool only, never vendored)
+  — document format conversion to a readable text form.
+- Structure/argument/style reading is done by the deconstructor;
+  extraction tools give clean text, they do not give findings.
+
+### Bridges between modes
+
+- Video keyframes are deconstructed with mode image.
+- A video transcript or an image's OCR text may feed mode text
+  for structure/style, catalogued as its own entry only when it
+  feeds a different target skill; otherwise it stays a finding
+  on the parent entry (one entry, one home).
+- Numbers from tools carry their origin; a vision/reading pass
+  gives meaning. Numbers without reading are dry, reading
+  without numbers invents.

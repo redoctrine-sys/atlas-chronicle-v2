@@ -3,6 +3,7 @@
 - Source: redoctrine-sys/beegnyc-editing-taste (public repo; synthesis of 22 tutorials)
 - Licence: No licence file in source repo; treated as trial proposal only
 - Episode: umum
+- Mode: text
 - Target skill: video-creator (also script/voice-over/audio/assembly/qc findings, catalogued here once)
 - Status: [TEST pending Skipper]
 - Verdict: none yet — [TEST pending Skipper]

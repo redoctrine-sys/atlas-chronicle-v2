@@ -3,6 +3,7 @@
 - Source: Vox explainer videos (map/data-sheet technique), studied 2026-12-24
 - Licence: Copyrighted video; technique studied, raw Vox style rejected by Skipper
 - Episode: episode-02-baghdad
+- Mode: video
 - Target skill: shot-plan / video-creator
 - Status: [TEST pending Skipper]
 - Verdict: model direction approved by Skipper 2026-12-25 (prologue model + Vox world map); individual findings still [TEST pending Skipper]

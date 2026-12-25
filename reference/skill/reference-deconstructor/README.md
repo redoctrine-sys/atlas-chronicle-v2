@@ -41,3 +41,12 @@ Example: `20261225-baghdad-reference-deconstructor-findings-v0.1.0.md`
 Reference findings themselves live on the episode shelves in
 `../../episode/<episode>/result/`.
 Canonical naming and versioning rules: root `README.md`.
+
+## Three modes
+
+Every reference is deconstructed in one mode — `video` (a timed
+sequence), `image` (one whole frame), or `text` (writing:
+article, script, repository, document: structure, argument,
+language style). The mode sits in the filename, on the raw card,
+and in `CATALOG.md`. Mode rules and tools: the deconstructor
+rules §7, all `[TEST]`.

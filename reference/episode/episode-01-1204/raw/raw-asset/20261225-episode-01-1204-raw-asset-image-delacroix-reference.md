@@ -3,6 +3,7 @@
 - Source: Eugène Delacroix paintings (e.g. The Entry of the Crusaders into Constantinople, 1840), via museum/Wikimedia copies
 - Licence: Paintings public domain; each photograph/scan licence verified per file by footage-finder before use
 - Episode: episode-01-1204
+- Mode: image
 - Target skill: raw-asset (still)
 - Status: [TEST pending Skipper]
 - Verdict: none yet — [TEST pending Skipper]

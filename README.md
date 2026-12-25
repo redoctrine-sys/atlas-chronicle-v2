@@ -5,8 +5,8 @@ old repository had too much overlap. The old repository is not deleted
 and not modified.
 
 The folder structure follows the stages of making a video. So far
-script-forge, vo-production, bgm-sfx-creator, assembly-and-delivery,
-continuity-review and video-qa are filled; the other skill folders are
+script-forge, vo-production, footage-finder, bgm-sfx-creator,
+assembly-and-delivery, continuity-review and video-qa are filled; the other skill folders are
 still empty and will follow one by one after approval. Unreleased
 episode MP4/VO/assets and credentials never enter this repository.
 
@@ -14,7 +14,7 @@ episode MP4/VO/assets and credentials never enter this repository.
 skill/
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
-  03-shot-plan/       story-and-shots, footage-finder
+  03-shot-plan/       story-and-shots, footage-finder (filled)
   04-video-creator/   map-timeline, map-creator, map-code-animation,
                       atlas-chronicle-engine, rigging-*
   05-audio/           bgm-sfx-creator (filled)

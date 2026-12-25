@@ -52,19 +52,11 @@ Skill-level `references/` holds cross-lane synthesis notes.
    synonyms, era terms, local-language variants, category walking
    on Commons, 4-dimension stock queries in small reviewed sets.
    Every query that produced a candidate is recorded.
-4. Licence verification on the file's own page, on the download
-   day, for selected AND backup. Search-result labels are pointers,
-   not proof. No licence statement that can be pointed at = reject.
-5. Subject cross-check at full size: variant, geography, signage,
-   date, uploader provenance; suspected AI fake-archive is coded
-   `AIP`, not argued with.
-6. Quality floor and rejection taxonomy (`creator/footage-rules.md`):
-   every rejected candidate carries one code in the rejection table.
-7. Gap ladder, in order, with the rung and reason written in the gap
-   report. A gap is a visible decision, never a silent substitution.
-8. Package: systematic names, sha256 at packaging, licence sidecar
+4. Licence verification, subject cross-check, quality floor,
+   rejection codes, gap ladder: per `creator/footage-rules.md`.
+5. Package: systematic names, sha256 at packaging, licence sidecar
    per file, package index. Files are not re-encoded or trimmed here.
-9. Gate G-FOOTAGE (`review-qc/review-checklist.md`): every shot is
+6. Gate G-FOOTAGE (`review-qc/review-checklist.md`): every shot is
    FILLED or GAP-DECIDED, relevance columns signed by a human, and
    `footage_ledger_check.py` passes on the manifest entries with
    `--assets-dir`. Production does not open on BELUM.

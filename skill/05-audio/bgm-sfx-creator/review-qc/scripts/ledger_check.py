@@ -47,7 +47,7 @@ import argparse, hashlib, json, pathlib, re, sys
 from urllib.parse import urlparse
 
 AUDIO = {"music", "musik", "bed", "sfx", "ambience"}
-OTHER = {"data peta", "dem/elevasi", "font", "still", "aset lain"}
+OTHER = {"data peta", "dem/elevasi", "font", "still", "clip", "aset lain"}
 # Verified allowlist with each source's real domain (Sonnet2 P1-1,
 # 2026-12-25: mixkit.co and uppbeat.io were rejected by a .com/.org-only
 # pattern, which pushed users to delete the source URL).

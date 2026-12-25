@@ -29,7 +29,7 @@ file exists and has been seen.
 {
   "format": {"frame_width": 1920, "panel_min_width": 1280},
   "shots": [{
-    "id": "S06", "medium": "still", "panel": false,
+    "id": "S06", "medium": "still", "panel": false, "asset_type": "person-photo",
     "supply_note": "",
     "candidates": [{
       "id": "c1", "source": "wikimedia-commons",
@@ -42,27 +42,27 @@ file exists and has been seen.
 ```
 
 `status` is `selected`, `backup`, or `rejected` with a `code`.
-Fewer than 3 candidates requires a non-empty `supply_note`.
+Fewer than 3 candidates requires a non-empty `supply_note`. A gap shot
+carries `"gap": true, "ladder_rung": n, "gap_reason": "..."` instead
+of candidates. `--shot-list` with the frozen shot IDs makes a missing
+shot FAIL instead of hiding. `asset_type` is one of person-photo,
+place-architecture, historical-map, manuscript-document,
+museum-artefact, satellite-terrain, painting, illustration, generative.
 
 ## Credit-manifest entry (one per asset)
 
-Schema `credits-manifest/1`, owned by story-and-shots; this skill
-fills entries, it does not redefine the schema. Fields carried per
-visual asset, legacy Indonesian keys retained as format tokens:
-
-| Key | Content |
-|---|---|
-| `id`, `jenis` (`still`/`clip`) | asset id + file kind |
-| `berkas` | systematic file name, relative to the episode asset folder |
-| `sumber_kelas` | `publik_arsip` / `cc` / `stock_gratis` / `buatan_sendiri` / `ai` |
-| `sumber_url`, `halaman_lisensi_url`, `tanggal_baca_lisensi` | from file-page verification |
-| `lisensi` | exact allowlist string, e.g. `CC-BY-4.0`, `PD-US-Gov`, `buatan-sendiri` |
-| `pembuat`, `atribusi_teks` | exact attribution text from the file page |
-| `sha256` | at packaging |
-| `tampil_di` | shot IDs where the asset appears (display budget) |
-| `event_id` | Atlas panel only: the one event this image serves |
-| `ai.*` | generated only: `ai_generated`, `tool`, `tanggal`, `prompt_ref`; Atlas stills carry `ai.label_layar: "AI generated"` from handover |
-| `status` | `jelas` only after verification; `belum-jelas` holds final render |
+Real shared schema `credits-manifest/1` (home: story-and-shots;
+same shape 05 audio and 06 assembly read — no second schema):
+top-level `{"aset": [...]}`, per entry `id`, `jenis`
+(`still`/`clip`; `clip` is [TEST pending Skipper] in the shared
+schema), `nama`, `sumber` (file-page URL), `lisensi`,
+`lisensi_url`, `atribusi` (exact text), `dipakai_di` (shot IDs),
+`status: jelas`, `tanggal_baca_lisensi` (ISO date), and in
+`catatan` until the schema decision lands [TEST pending Skipper]:
+`file=<relative/path under assets-dir>` and `sha256=<64hex>`.
+Panel entries add `panel: true` and `event_id`. AI entries add
+`sumber_kelas: "ai"` and `ai: {ai_generated, tool, tanggal,
+prompt_ref, label_layar: "AI generated"}`.
 
 Attribution appears in two places, closing credit card and video
 description, exact text from the manifest (assembly enforces;

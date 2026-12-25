@@ -113,6 +113,31 @@ migrated) and pointed to, never restated.
   Reconstruction never poses as original recording; the honesty
   label is mandatory.
 
+
+## Asset types — not only painting
+
+- [LOCKED Skipper 2026-12-25] Footage is not only painting. Every
+  shot's search spec names one asset type, and the type decides the
+  sources searched first and the selection rules below. Generated
+  imagery is the fallback for every type, never the first search.
+
+| Asset type | First sources | Selection rules |
+|---|---|---|
+| Person photo | Commons category + national deposits, LOC, Smithsonian | Real-person photo only when licence AND context are right: correct person, correct era, no misleading crop. Episode stills of named figures stay behind/far/silhouette (story-and-shots owns the still rule); a frontal real photo does not override it |
+| Place / architecture photo | Commons, LOC, Rijksmuseum, Pexels/Pixabay for present-day | Era check on signage, vehicles, vegetation; modern photo in a period panel is `GAYA`/`ERA` unless labelled present-day |
+| Historical map | Commons, LOC, Rijksmuseum, Internet Archive scans | Original map is a data artifact: used as-is, date labelled on screen when anachronistic, never redrawn and claimed original; borders are the mapmaker's claim, narration must not over-claim them |
+| Manuscript / document | Commons, Internet Archive, LOC, museum OA | Evidence rules: original file, legible at display size, transcription claims checked against the page; generated document never poses as evidence |
+| Museum artefact | Met OA, Smithsonian OA, Rijksmuseum, Commons | CC0-where-marked verified per object; studio background is fine for object beats, wrong for place/event beats |
+| Satellite / terrain | NASA, Commons, DVIDS | Date of imagery recorded; terrain that decides an event must be true terrain, representative terrain labelled schematic |
+| Painting | Commons, museum OA | Original only for the event it actually depicts; other-subject painting is not "atmosphere", it is unlabelled anachronism; flat scan, not museum-wall photo |
+| Illustration | Commons, Pixabay, own graphics | Period illustration labelled with its real date; style-transferring a photo makes a labelled AI still, not an illustration pass |
+| Generative (fallback) | own generation under story-and-shots still rules | Only after original routes for the type are exhausted or unfit, brief written, `AI generated` label from handover, named figures behind/far/silhouette, non-graphic |
+
+- [LOCKED Skipper 2026-12-25] A candidate set that only searched
+  paintings for a shot whose type is person/place/map/document/
+  artefact/terrain is an incomplete search, recorded as such in the
+  gap report, not a supply fact.
+
 ## Search craft
 
 - [LOCKED, date unknown] Queries: official + popular + era names,
@@ -174,7 +199,7 @@ migrated) and pointed to, never restated.
   is marked `di_bawah_lantai` with the upscale risk written, and
   may be selected only by a visible decision: no above-floor
   equivalent anywhere on the source map, reason recorded.
-- [LOCKED 2026-12-21] Atlas panel floor: file width at least
+- [LOCKED, date unknown — 2026-12-08 in v1, 2026-12-21 merge; exact lock date pending Skipper] Atlas panel floor: file width at least
   1280 px and the used crop area at least the panel slot size in
   native pixels; below that is `RES` with a visible decision.
   (Owned with the panel route in story-and-shots; stated here as

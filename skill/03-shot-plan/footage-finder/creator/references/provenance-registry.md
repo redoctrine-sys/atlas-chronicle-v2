@@ -10,6 +10,10 @@ download day: the registry proves a route, not a frozen licence.
 
 ## Positive proof
 
+Historical entries below were proven under the K9 project allowlist
+(including CC BY-SA); that is not the Atlas allowlist. Atlas SA
+acceptance is pending Skipper.
+
 ### Wikimedia Commons (API) — PROVEN 2026-12-01
 
 - Production: Juliane documentary v2. Delivered 30 archive photos

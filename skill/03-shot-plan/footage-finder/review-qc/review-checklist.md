@@ -46,6 +46,10 @@ never PASS.
 12. Registry line per source, status in one place.
 13. CC BY-SA entries listed as pending Skipper, count stated.
 
+Near-duplicate dhash and relevance columns are NOT MEASURED by
+machine; they are human checks 5-6, reported as such, never PASS
+by script.
+
 ## Verdict
 
 `G-FOOTAGE: PASS / PASS WITH GAPS (n) / NOT YET`. Production does

@@ -20,6 +20,11 @@ Status is judged per finding, never per file:
   -reference) FAILs, and a raw card without findings WARNs
   (catalogued, not yet deconstructed — never silently passed).
   A non-README .md under raw/ that is not *-reference.md FAILs.
+- Detailed report (rules section 12, LOCKED Skipper 2026-12-25):
+  a findings file declaring "Detailed report: yes", or recorded
+  after 2026-12-25, must carry Question and sample, Comparison,
+  Recommendation and Limitations sections beside Measurements,
+  Findings and Do not copy. A summary alone FAILs.
 """
 import os, re, sys
 REQ=["Source:","Licence:","Episode:","Mode:","Target skill:","Status:","Verdict:","## Measurements","## Findings","## Do not copy"]
@@ -114,6 +119,17 @@ def main():
             fails.append(f"{p}: Measurements without any number: NOT MEASURED")
         elif meas and "Discrepancy:" not in meas and "single-source" not in meas:
             fails.append(f"{p}: Measurements lacks two-tool Discrepancy line or single-source mark")
+        # detailed report, rules section 12 (LOCKED Skipper 2026-12-25)
+        if shelf(p)=="result" and p.endswith("-findings.md"):
+            rec=re.search(r"Recorded:\s*(\d{4}-\d{2}-\d{2})",t)
+            detailed=("Detailed report: yes" in t
+                      or (rec and rec.group(1)>"2026-12-25"))
+            if detailed:
+                for head in ("Question and sample","Comparison",
+                             "Recommendation","Limitations"):
+                    if not re.search(rf"^## {re.escape(head)}\b",t,re.M):
+                        fails.append(f"{p}: detailed report missing "
+                                     f"## {head} (rules section 12)")
         finds=bullets(section(t,"Findings"))
         if not finds:
             fails.append(f"{p}: no finding bullets")

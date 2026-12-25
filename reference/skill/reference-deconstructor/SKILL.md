@@ -47,6 +47,15 @@ Skipper.
    origin. No verbatim copying.
 4. Mark every finding `[TEST pending Skipper]`; list conflicts
    with locked rules instead of resolving them silently.
+   The report delivered for verdict is detailed, never a summary
+   alone (rules §12, LOCKED Skipper 2026-12-25 21:27 WIB):
+   question and sample, complete measurements in tables,
+   interpretation per finding with evidence and confidence mark,
+   comparison across sources and consultants, recommendation in
+   priority order with the smallest test, limitations, do-not
+   list. Declare `Detailed report: yes` in the header; the
+   checker FAILs a detailed report missing a section, and every
+   findings file recorded after 2026-12-25 must be detailed.
 5. Gate G-REFERENCE: entry complete, licence recorded, status
    honest, catalog updated, machine check passes.
 6. On Skipper's verdict: record it on the entry; adopted findings

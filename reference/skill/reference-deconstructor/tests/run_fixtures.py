@@ -74,4 +74,18 @@ rc,out=run({"episode/umum/raw/video-creator/20261225-umum-video-creator-text-x-r
 cek("video-creator segment does not satisfy video mode",rc==1 and "mode token" in out,out)
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- Licence: study only","- Licence:")})
 cek("empty licence fails",rc==1 and "Licence field empty" in out,out)
+# detailed report, rules section 12 (LOCKED Skipper 2026-12-25)
+DET=GOOD.replace("- Verdict: none yet\n","- Verdict: none yet\n- Detailed report: yes\n- Recorded: 2026-12-25\n")
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD,
+            "episode/umum/result/qc/20261225-umum-qc-text-x-findings.md":DET})
+cek("detailed report missing sections fails",rc==1 and "detailed report missing" in out,out)
+DET_OK=DET.replace("## Measurements","## Question and sample\n- q\n## Measurements").replace(
+    "## Do not copy","## Comparison\n- c\n## Recommendation\n- r\n## Limitations\n- l\n## Do not copy")
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD,
+            "episode/umum/result/qc/20261225-umum-qc-text-x-findings.md":DET_OK})
+cek("detailed report with all sections passes",rc==0,out)
+rc,out=run({"episode/umum/raw/qc/20261226-umum-qc-text-x-reference.md":GOOD,
+            "episode/umum/result/qc/20261226-umum-qc-text-x-findings.md":GOOD.replace(
+                "- Verdict: none yet\n","- Verdict: none yet\n- Recorded: 2026-12-26\n")})
+cek("findings recorded after 2026-12-25 must be detailed",rc==1 and "detailed report missing" in out,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

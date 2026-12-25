@@ -4,6 +4,32 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.8.0] - 2026-12-25
+
+- Who: Kowalski (agent lane), on Skipper's order 2026-12-25
+  21:27 WIB: make it a rule that reports must be detailed, and
+  produce the long four-style report.
+- What: rules section 12 Detailed report [LOCKED Skipper
+  2026-12-25 21:27 WIB] — question and sample, complete
+  measurements in tables, interpretation per finding with
+  evidence and confidence mark, comparison across sources and
+  consultants, recommendation in priority order with smallest
+  test, limitations, do-not list; summary alone fails.
+  Checker enforces the sections for findings declaring
+  `Detailed report: yes` or recorded after 2026-12-25;
+  fixtures 25/25. SKILL procedure and review checklist point
+  at section 12. First detailed report shelved:
+  laporan panjang empat gaya (map-based, Fern, Vox, Atlas
+  klasik) under reference/episode/umum raw+result shot-plan,
+  synthesising measured data, Gemini consultations, Opus
+  review and Gemini review of Opus; catalog rows added for it
+  and for the two earlier entries missing from CATALOG.md.
+- Why: result cards were short summaries Skipper could not
+  verdict from; he ordered detailed reports as a rule. Minor
+  bump: new locked report contract plus first worked report,
+  findings stay [TEST pending Skipper], four integration items
+  deliberately not integrated yet.
+
 ## [0.7.0] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's order 2026-12-25

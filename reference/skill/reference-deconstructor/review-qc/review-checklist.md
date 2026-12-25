@@ -16,6 +16,13 @@
       possible, Discrepancy flagged not averaged, or marked
       single-source; every finding ends with an Evidence pointer
       (timestamp / pixel region / line). No evidence = FAIL.
+- [ ] Detailed report (rules section 12, LOCKED Skipper
+      2026-12-25 21:27 WIB): question and sample, complete
+      measurements in tables, interpretation per finding with
+      evidence and confidence mark, comparison, recommendation
+      in priority order with smallest test, limitations, do-not
+      list. A summary alone FAILs; findings recorded after
+      2026-12-25 must be detailed.
 - [ ] Machine check passes:
       `python3 review-qc/scripts/reference_check.py ../../episode`
 

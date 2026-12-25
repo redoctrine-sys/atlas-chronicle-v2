@@ -378,3 +378,55 @@ licence file) enters as trial proposal only [TEST pending
 Skipper], never as rule: question chain, leak-point taxonomy,
 audio-only pass. Findings must cite script output as evidence;
 a finding without measurement evidence FAILs the checker.
+
+## 12. Detailed report [LOCKED Skipper 2026-12-25 21:27 WIB]
+
+Skipper's order, verbatim in substance: a report must be
+detailed — "Kalau buat laporan itu harus detail". A short card
+may catalogue an entry, but the report delivered for Skipper's
+verdict is never a summary alone. Every deconstruction report
+(synthesis, comparison, or single-reference report presented for
+verdict) carries all of the following, in this order:
+
+1. **Question and sample** (`## Question and sample`): the narrow
+   question, every source with its exact studied range, date
+   accessed, counting rules declared before measuring, and what
+   was not read or not measured.
+2. **Complete measurements** (`## Measurements`): the full numbers
+   per source in tables, not only the numbers the conclusion
+   uses — method and tool named per measurement, two-tool
+   `Discrepancy:` flagged or `single-source` marked (section 8),
+   ranges reported as ranges, never silently averaged.
+3. **Interpretation per finding** (`## Findings`): every finding
+   states what happens, where, how often, under what condition;
+   ends with its `Evidence:` pointer; carries a confidence mark
+   ([measured] / [inferred] / [unknown], section 9.2); says
+   fixed-vs-flexible and imitate-vs-ignore. Adjectives without a
+   pointer are not findings.
+4. **Comparison** (`## Comparison`): when more than one source or
+   style is involved, a side-by-side comparison on the same
+   measured dimensions, including where consultants or reviewers
+   (Gemini, Opus, beegnyc) agree and disagree — and whether a
+   consultant saw the same numbers, in which case it is not
+   independent evidence.
+5. **Recommendation** (`## Recommendation`): what to adopt, adapt,
+   defer, and reject, in priority order, with the smallest test
+   that would prove or kill each item and its visible pass/fail
+   signs. No score without a rubric locked by Skipper (section 5).
+6. **Limitations** (`## Limitations`): sample size and range,
+   single-reference status, tool artefacts, unmeasured
+   dimensions, and every claim the data does not prove. A report
+   that hides its limits fails this section even if its numbers
+   are right.
+7. **Do-not list** (`## Do not copy`): what this reference must
+   not teach us, beside the licence note.
+
+Enforcement: a findings file that declares `Detailed report: yes`
+in its header, or whose recorded date is after 2026-12-25, must
+carry the sections above or `reference_check.py` FAILs it.
+Entries recorded on or before 2026-12-25 keep the gate they were
+written under; expanding them into detailed reports is done by
+adding a detailed report entry, not by silently rewriting history.
+Findings in a detailed report stay `[TEST pending Skipper]`
+until his verdict, exactly as in section 5 — detail does not
+promote a finding into a rule.

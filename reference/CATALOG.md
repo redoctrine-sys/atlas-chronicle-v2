@@ -22,3 +22,6 @@ Rules: `skill/reference-deconstructor/`.
 | [Four styles compared](episode/umum/raw/shot-plan/20261225-umum-shot-plan-video-empat-gaya-reference.md) | umum | shot-plan | video | [TEST pending Skipper] |
 | [Gemini Fern/Vox visual](episode/umum/raw/video-creator/20261225-umum-video-creator-text-gemini-fern-vox-visual-reference.md) | umum | video-creator | text | [TEST pending Skipper] |
 | [Gemini review integrasi](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-gemini-review-integrasi-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |
+| [Gemini empat gaya](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-gemini-empat-gaya-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |
+| [Visual tools empat gaya](episode/umum/raw/video-creator/20261225-umum-video-creator-video-visual-tools-empat-gaya-reference.md) | umum | video-creator | video | [TEST pending Skipper] |
+| [Laporan panjang empat gaya](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-laporan-panjang-empat-gaya-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |

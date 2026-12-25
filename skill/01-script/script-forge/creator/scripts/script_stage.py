@@ -5,6 +5,7 @@ Format read (creator/references/templates.md, stage format):
   ### Blok 7 — England–France I (1199–1203)
   - **PA05a** — exact VO text [trailing bracket notes are dropped]
   - **[NAPAS]** / **[NAPAS — hening 3 s]** / **[TIRAI]** / **[Layar gelap]**
+  - **[QUOTE 7 s — author, edition, page: "verbatim"]** (act boundary only)
 The script body stops at the first `## Lampiran`.
 
 Subcommands:
@@ -57,14 +58,14 @@ def kalimat(t):
 
 
 def baca(path):
-    """Return the ordered element list: {j: vo|napas|hening|tirai|besar|layar, kode, teks, blok, nama, no}."""
+    """Return the ordered element list: {j: vo|napas|hening|tirai|besar|layar|kutipan|asing, kode, teks, blok, nama, no}."""
     out, blok, nama = [], None, ""
     with open(path, encoding="utf-8") as f:
         isi = f.read().splitlines()
     for no, ln in enumerate(isi, 1):
         if re.match(r"^##\s+Lampiran", ln):
             break
-        m = re.match(r"^##\s+PROLOG\b(.*)", ln, re.I)
+        m = re.match(r"^##\s+PROLOG(?:UE)?\b(.*)", ln, re.I)
         if m:
             blok, nama = "Prolog", m.group(1).strip(" —")
             continue
@@ -83,12 +84,15 @@ def baca(path):
             t = m.group(1).upper()
             j = ("hening" if "HENING" in t else "napas") if t.startswith("NAPAS") else \
                 "tirai" if t.startswith("TIRAI") else "besar" if t.startswith("ADEGAN BESAR") else \
-                "layar" if t.startswith("LAYAR") else None
+                "layar" if t.startswith("LAYAR") else "kutipan" if t.startswith("QUOTE") else None
             if j:
                 u.update(j=j, teks=m.group(1))
                 out.append(u)
                 continue
-        if blok is not None and re.match(r"^\s*[-*]\s+\S|^###\s", ln):
+        longgar = re.match(r"^\s*(?:\d+[.)]\s*)?(?:[-*]\s+)?(?:\*\*)?[A-Z]{1,4}\d+[a-z]*(?:[-·]\d+[a-z]*)?(?:\*\*)?\s*\[TAHUN", ln)
+        tanda = re.match(r"^\s*\*\*\[", ln)
+        judul = re.match(r"^(?:#{1,2}|#{4,})\s*Blok\b", ln, re.I)
+        if longgar or tanda or judul or (blok is not None and re.match(r"^\s*(?:[-*]|\d+[.)])\s+\S|^###\s", ln)):
             u.update(j="asing", teks=ln.strip())
             out.append(u)
     return out, isi
@@ -112,7 +116,7 @@ def rentang(u, a):
     for x in u:
         if x["j"] == "vo":
             cur.append(x)
-        elif x["j"] in ("napas", "hening", "tirai", "layar") and cur:
+        elif x["j"] in ("napas", "hening", "tirai", "layar", "kutipan") and cur:
             hasil.append(cur)
             cur = []
     if cur:
@@ -166,7 +170,7 @@ def cmd_cek(a):
     c = Counter(x["j"] for x in u)
     hen = c["hening"]
     nap = c["napas"] + hen
-    jeda = c["napas"] * 2.5 + hen * 3 + c["tirai"] * 4
+    jeda = c["napas"] * 2.5 + hen * 3 + c["tirai"] * 4 + c["kutipan"] * 7
     blk = []
     for x in u:
         if x["blok"] not in blk:
@@ -192,7 +196,7 @@ def cmd_cek(a):
     fam = {}
     for x in v:
         nama = re.sub(r"\s*\([^)]*\)\s*$", "", x["nama"] or x["blok"] or "?")
-        nama = re.sub(r"\s+(?:I{1,3}|IV|V)$", "", nama).strip() or "?"
+        nama = re.sub(r"\s*·\s*(?:I{1,3}|IV)$", "", nama).strip() or "?"
         f = fam.setdefault(nama, [0, 0])
         f[0] += 1
         f[1] += len(kata(x["teks"]))
@@ -242,6 +246,8 @@ def cmd_cek(a):
         awal, akhir_judul = int(rentang_judul.group(1)), int(rentang_judul.group(2))
         for x in v:
             for th in sorted(set(TAHUN.findall(x["teks"]))):
+                if awal >= 1000 and int(th) < 1000:
+                    continue
                 if not awal <= int(th) <= akhir_judul:
                     lihat.append(f"{x['kode']}: year {th} spoken outside title range {awal}\u2013{akhir_judul}"
                                  " — use relative wording (creator/script-rules.md \u00a72)")
@@ -315,7 +321,7 @@ def cmd_paket(a):
             if k not in tetap:
                 tanda[k] = (tanda.get(k, "") + "+MOVED").lstrip("+")
     hilang = [k for k in kl if k not in b]
-    urut = [x for x in U if x["j"] in ("vo", "napas", "hening", "tirai", "besar", "layar")]
+    urut = [x for x in U if x["j"] in ("vo", "napas", "hening", "tirai", "besar", "layar", "kutipan")]
     idx = {x["kode"]: i for i, x in enumerate(b.values())}
     sentuh = {idx[k] for k in tanda}
     for k in hilang:                       # neighbours of dropped lines are read too
@@ -386,7 +392,10 @@ def cmd_sumber(a):
         if k not in kartu:
             gagal.append(f"{k}: no card — “{x['teks'][:60]}”")
             continue
-        for r in kartu[k]:
+        rows = [r for r in kartu[k] if r.get("status", "").upper() != "BACKUP"]
+        if not rows:
+            gagal.append(f"{k}: only BACKUP cards")
+        for r in rows:
             st = r.get("status", "").upper()
             if st.startswith(("NONFAKTA", "NON-FACT")):
                 continue

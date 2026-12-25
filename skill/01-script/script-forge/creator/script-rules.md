@@ -73,8 +73,8 @@
   does not spoil outcomes; its promises are paid in the blocks.
   Hard ending: no line after the final punch. Block order, locked
   prologue, and ending are not opened without Skipper's decision.
-- [TEST 2026-12-25] Bridge shape does not repeat in two consecutive
-  blocks. Prologue flashes are exempt; their uniform pattern is
+- [TEST 2026-12-25] The contrast bridge is not built with the same
+  sentence construction in two consecutive blocks. Prologue flashes are exempt; their uniform pattern is
   locked.
 - [LOCKED Skipper 2026-12-15] The last block is an epilogue per arc:
   each arc gets its final fate, brief and ironic, in a sensible

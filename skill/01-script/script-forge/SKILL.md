@@ -16,8 +16,7 @@ Two lanes (Skipper, 2026-12-25):
 - **Review/QC** — checking the script: `review-qc/review-checklist.md`
   [TEST], `review-qc/references/review-briefs.md`,
   `review-qc/references/recurring-defects.md`, and
-  `review-qc/scripts/script_check.py`. The reviewer does not change
-  the script; the creator patches.
+  `review-qc/scripts/script_check.py`.
 - **Shared** — `lint_rules.py` at this folder's root: declarative
   lint rules and internal-ID leak patterns used by both lanes;
   neither lane imports from the other.
@@ -50,9 +49,13 @@ This file holds only procedure and gates; rules are not copied here.
    `skill/01-script/script-forge/creator/script-rules.md` §2.1
    (stage format `creator/references/templates.md` §5).
 5. **Machine check**: `creator/scripts/script_stage.py check` FAIL 0 and
-   `script_stage.py sources` FAIL 0; every READ item answered in
-   writing. A script with FAIL > 0 is not sent to a reviewer.
-6. **One full review** (review-qc lane): brief from
+   `script_stage.py sources` FAIL 0; run
+   `review-qc/scripts/script_check.py lint` for stage directions, long
+   quotes, and repeated "imagine"; every READ item answered in
+   writing. Answers go in the version-notes file, under the table.
+   A script with FAIL > 0 is not sent to a reviewer.
+6. **One full review** (review-qc lane): the review is a separate
+   pass by a reviewer who did not write the draft; brief from
    `review-qc/references/review-briefs.md` §1; run
    `review-qc/review-checklist.md` [TEST] and
    `review-qc/references/recurring-defects.md`; MUST-FIX and
@@ -69,7 +72,8 @@ This file holds only procedure and gates; rules are not copied here.
    neighbours first. If MUST-FIX items remain at the third version,
    stop patching, return to the leaking station (outline or cards),
    and report to Skipper. A gate never passes because rounds ran out.
-8. **Read aloud**, then **lock by Skipper**. His verdict is the final
+8. **Read aloud**, then **lock by Skipper**. On Skipper's verdict,
+   set `STATUS: LOCKED BY SKIPPER <date>`. His verdict is the final
    lock and overrides metrics. At most 2 revision rounds per gate.
 9. **Sync once** from the locked text: shot plan and subtitles,
    `script_stage.py sync` FAIL 0 before assembly. VO is recorded only
@@ -106,7 +110,8 @@ python3 -I skill/01-script/script-forge/review-qc/scripts/script_check.py lint s
   carded line, never a
   substitute for a card.
 - Changed-line neighbour check: `creator/script-rules.md` §2.
-- Scan the new script's violence lines; record their IDs for
+- Scan the new script's violence lines; record the IDs in the
+  version-notes file, for
   documentary tone and non-graphic stills
   (`skill/01-script/script-forge/creator/script-rules.md` §2; the QC topic is
   not in the v2 repository yet).

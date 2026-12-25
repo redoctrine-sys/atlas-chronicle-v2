@@ -28,7 +28,8 @@ family (act spine 4, declared) · backward jumps marked · 0 blocks
 that only "happened in the same year".
 
 Value-reversal test [TEST 2026-12-25]: for each block (does not apply
-to the epilogue block, whose locked job is each arc's final fate),
+to flashes, whose job is to inform, or to the epilogue block, whose
+locked job is each arc's final fate),
 name the value
 at entry and at exit (fortune, power, knowledge, safety). A block
 whose value does not turn is evidence for flash or cut; a spine block
@@ -84,10 +85,12 @@ STATUS: DRAFT | READY TO LOCK | LOCKED BY SKIPPER <date>
 - **P01** [TAHUN: 1251–1264] — <VO text>
 - **[NAPAS]**
 ## BABAK I — <years> · <act title>
-### Blok 1 — <family> (<years>)
+### Blok 1 — <family> · <visit I–IV, if more than one> (<years>)
 - **B1-01** [TAHUN: 1251] — <VO text>
 - **JN1** [TAHUN: 1253] — <summary of the finished block + bridge>
 - **[NAPAS — hening 3 s]**      (act boundary or heaviest punch only)
+- **[QUOTE 7 s — <author, edition, page>: "<verbatim>"]**
+  (act boundary only; verified quote only)
 - **[Layar gelap]**             (after the final punch; no VO after it)
 ## Lampiran A                   (printed by `script_stage.py appendix`)
 ```

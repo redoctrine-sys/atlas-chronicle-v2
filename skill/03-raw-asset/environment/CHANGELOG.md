@@ -5,6 +5,21 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.2.0] - 2026-12-25
+
+- Who: Kowalski, on Skipper's order 2026-12-25 22:15 WIB (Gemini review fixes).
+- What: 10 revised candidate(s) [UNSELECTED calon] in
+  `assets/calon-revisi-gemini/`: one 3840 world base + polos base rendered
+  from real geography (Cliopatria 1258 polities, Natural Earth land/rivers,
+  Terrarium DEM relief), zoom-area/local cropped from that same base,
+  semi-transparent wash palette (Song/Delhi darkened, close pairs widened),
+  border-line styles tested on wash with thicker dotted, transparent
+  M1 focus-dim (outside feathered) + M2 ring with ink outline + proof on
+  red/gold wash, contact sheet. War/micro terrain deferred until base verdict.
+- Why: Gemini verdict on calon sheet: reject blob base/zoom/terrain, fix
+  palette/border/overlays; nothing locked before Skipper verdict.
+  Minor bump: new candidate material.
+
 ## [1.1.0] - 2026-12-25
 
 - Who: Kowalski, on Skipper's order 2026-12-25 21:41 WIB.

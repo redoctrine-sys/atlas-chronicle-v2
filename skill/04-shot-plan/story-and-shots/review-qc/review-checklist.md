@@ -9,9 +9,10 @@ transitions examined). G-SHOT never passes in full while manual
 items are open, even when every automatic item passes. Run before
 contact sheets and again before render, together with the stale-asset
 check over all assets and the Rel checklist over all transitions.
-[TEST] items do not hold G-SHOT: potong_kata, pop-up placement, and
-vonis_fullscreen WARN only until Skipper locks them. What holds the
-gate is locked rules and data integrity (coverage, fallback = 0,
+[TEST] items do not hold G-SHOT: potong_kata, pop-up placement,
+vonis_fullscreen, and items 15–21 WARN/manual only until Skipper
+locks them. What holds the gate
+is locked rules and data integrity (coverage, fallback = 0,
 asset status from the stage-03 manifest, trigger words in VO).
 No numeric score: no rubric is locked.
 
@@ -31,6 +32,13 @@ No numeric score: no rubric is locked.
 | 12 | Motion thesis / effects [TEST] | MANUAL | per-block thesis, effect purpose classes (decoration needs written reason), same concept two blocks running warned, act motion budget; beegnyc items trial only. Does not hold G-SHOT pending Skipper's verdict |
 | 13 | Hybrid ratios / cut-scene [TEST] | MANUAL | still/keymap ratios and Blok-4 cut rules reported as test targets, not fail gates |
 | 14 | Script-version sync | MANUAL | on script change: Rel block list, descriptions, plant/payoff, JN list, trigger words, panels remapped; sha256 mismatch voids locked descriptions |
+| 15 | Join reasons [TEST] | script | every non-Rel `transisi_masuk.alasan` in {info-baru, ikut-gerak, orientasi, napas}; missing/free-text WARNs with beat codes; eye-anchor jump across frame without orientasi WARNs |
+| 16 | Labels [TEST] | script + MANUAL | label name spoken this/next beat or hidden; label hold vs recorded reading-floor formula (`label_baca.rumus`: beegnyc `words/3+1` or agent-video-editor `max(1.5; words×0.33+0.5)`, never averaged) reported; zoom overlapping a new label's hold WARNs |
+| 17 | Graphic lag [TEST] | script | panel/effect entry vs trigger word: >0.5 s early, content >1 s late, element >0.6 s after its word WARN with measured lag |
+| 18 | Pacing distribution [TEST] | script | per block INFO: median beat, longest hold, beat count, longest no-new-information run (>45 s flagged with codes), 3 same-role near-equal (±10%) beats WARN; film ASL ≈4–5 s [Cutting 2011, study] printed as labelled reference; no score, no target |
+| 19 | Mute / freeze / small-screen [TEST] | MANUAL | sheet read muted (cause→effect legible from frames alone), one frozen frame per map segment (hierarchy + label legible), labels checked at small size; findings listed per frame, verdict remains Skipper's |
+| 20 | Data-motion congruence [TEST] | MANUAL | frozen mid-transition frame reads as true data or is labelled schematic/moving; rescale separated from value change; no mark reused for another party silently |
+| 21 | Transition grammar [TEST] | MANUAL | non-Rel joins follow the episode `grammar_sambungan` table; deletion test sampled on joins flagged decorative; Rel joins exempt (locked) |
 
 The agent does not judge taste: numbers and coverage are agent
 evidence; whether a sheet works is Skipper's eye.

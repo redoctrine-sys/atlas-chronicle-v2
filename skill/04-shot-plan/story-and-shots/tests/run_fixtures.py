@@ -2,6 +2,8 @@
 """Fixture gate: good manifest is HELD only by pending Rel item 5;
 bad and Opus-review manifests FAIL on each named gap.
 
+Probes 04-E cover [TEST 2026-12-25] G-SHOT 15-18: every new item
+WARNs (or prints INFO pacing) without holding the gate.
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -149,6 +151,45 @@ def main():
             expect("04-D real environment MANIFEST.json locked ref resolves",
                    r.returncode == 0 and "PASS" in r.stdout,
                    r.stdout + r.stderr)
+        # 04-E: [TEST] G-SHOT 15-18 WARN/INFO, never hold the gate
+        m = copy.deepcopy(good)
+        for b in m["beats"][1:]:
+            b["transisi_masuk"] = {"jenis": "cut", "hubungan": "lanjut", "alasan": "orientasi"}
+        rc, out = probe(manifest=m)
+        expect("04-E valid join reasons: no item-15 WARN, pacing INFO printed, PASS",
+               rc == 0 and "item 15" not in out and "INFO pacing [TEST item 18]" in out
+               and "no score, no target" in out, out)
+        m["beats"][1]["transisi_masuk"]["alasan"] = "biar keren"
+        m["beats"][1]["jangkar_mata"] = {"dari": "kiri-tengah", "ke": "kanan-tengah"}
+        rc, out = probe(manifest=m)
+        expect("04-E free-text alasan + anchor jump WARN item 15, PASS",
+               rc == 0 and "item 15" in out and "jangkar_mata jumps" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["label_baca"] = {"teks": "Samarkand", "rumus": "beegnyc",
+                                       "lantai_detik": 9.9, "tahan_detik": 1.0, "baru": True}
+        m["beats"][1]["lag_detik"] = 2.0
+        m["beats"][1]["efek"][0]["konten_lag_detik"] = 3.0
+        rc, out = probe(manifest=m)
+        expect("04-E unspoken label/floor/hold/zoom-overlap WARN 16, lag WARN 17, PASS",
+               rc == 0 and "not spoken this/next beat" in out and "reading floor" in out
+               and "zoom move overlaps" in out and "item 17" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["label_baca"] = {"teks": "Baghdad", "rumus": "agent-video-editor",
+                                       "lantai_detik": 1.5, "tahan_detik": 2.0}
+        rc, out = probe(manifest=m)
+        expect("04-E spoken label at recorded floor: no item-16 WARN, PASS",
+               rc == 0 and "item 16" not in out, out)
+        m = copy.deepcopy(good)
+        for b in m["beats"][1:]:
+            b["peran"] = "peta"; b["durasi_detik"] = 25; b["efek"] = []
+            b.pop("pasukan", None)
+            b.setdefault("zoom", {"jenis": "kontinu", "dari": 3, "ke": 3,
+                                  "gerak": "tahan", "kata_pemicu": "library"})
+            b.setdefault("pusat", "Baghdad"); b.setdefault("alasan_zoom", "hold")
+        rc, out = probe(manifest=m)
+        expect("04-E pacing monotony + >45s no-new-info WARN item 18, PASS",
+               rc == 0 and "monotony candidate" in out
+               and "without new information" in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

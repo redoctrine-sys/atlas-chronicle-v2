@@ -5,6 +5,27 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.1.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane pendalaman shot-plan), on Skipper's
+  order 2026-12-25, from research report
+  `riset-pendalaman-shot-plan-20261225.md` §4–§6.
+- What: [TEST 2026-12-25] creator synthesis beegnyc trial + open
+  source (agent-video-editor/iart-ai MIT, Mayer lab medians, ideas
+  only from GPL sources): closed join-reason vocabulary + eye anchor,
+  one map question, spoken-only place labels, continuous-zoom
+  orientation chain + label reading floors (both formulas recorded,
+  never averaged) + route-at-sentence-speed, graphic-never-empty lag,
+  name-before-mechanism, pacing distribution reported (no score, no
+  target), non-Rel transition grammar + deletion test, optional
+  manifest fields + timed animatic, data-motion congruence. G-SHOT
+  items 15–21 added WARN/manual only (15–18 in checker, 19–21 manual);
+  §6 rejections recorded in `creator/support/superseded.md`.
+- Why: deepen shot-plan auditability (join reasons, labels, pacing
+  evidence) without touching any [LOCKED] rule, deciding any pending
+  taste/furniture verdict, or adding a score. Minor bump: new [TEST]
+  rules + gate items, no locked meaning changed.
+
 ## [1.0.2] - 2026-12-25
 
 - Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.

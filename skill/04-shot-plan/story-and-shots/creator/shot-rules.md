@@ -54,6 +54,21 @@ nothing below decides a pending verdict.
   [TEST] records how it is entered (`transisi_masuk{jenis, hubungan,
   alasan}`); stacked transitions are disliked [Skipper verdict
   2026-12-21] — one transition device per join unless written reason.
+- [TEST 2026-12-25, agent-video-editor MIT + beegnyc 02/04/06 trial]
+  Every join answers one closed-vocabulary reason in
+  `transisi_masuk.alasan`: `info-baru` (the picture changes what the
+  viewer knows), `ikut-gerak` (cut on movement, motion hides the cut),
+  `orientasi` (new place/time/actor must be located), or `napas`
+  (deliberate hold/silence at a boundary the script already marks).
+  A join with none of the four is noise: merge the beats or record why
+  it stays. Never cut mid-word; the trigger word is never split.
+  G-SHOT item 15 WARNs on missing/free-text reasons; it does not hold
+  the gate.
+- [TEST 2026-12-25, beegnyc 02 trial] Eye-flow anchor: a beat may record
+  `jangkar_mata{dari, ke}` (screen region where attention ends / begins,
+  e.g. `kiri-tengah` → `kanan-tengah`). A join whose anchor jumps across
+  the frame without `orientasi` as its reason WARNs at review; the
+  anchor is recorded, never auto-fixed by moving locked furniture.
 - [TEST 2026-12-25] Block breathing architecture (heaviest block not
   at minute 50+, block-opening hook) is an Opus suggestion recorded
   2026-12-21, not a Skipper rule; breathing attaches to the act.
@@ -92,6 +107,24 @@ nothing below decides a pending verdict.
   question chain per block. beegnyc taste is a trial proposal, not
   an Atlas rule, until Skipper's eye verdict; parts already live in
   script-forge review-qc — do not duplicate them here.
+- [TEST 2026-12-25, beegnyc case 05 / skill 32 trial] One map segment,
+  one question: a run of consecutive map beats records
+  `pertanyaan_peta` (one sentence the map answers) on its first beat.
+  A second question starts a new segment or a still/data beat — it is
+  not stacked on the same frame. Diagnostic only; the map/still/data
+  equality rule above still decides each beat.
+- [TEST 2026-12-25, beegnyc 32 trial + Mayer signaling/spatial
+  contiguity, lab medians] A place label appears only if its name is
+  spoken in this beat or the next; labels never spoken stay hidden.
+  The label sits next to its object (leader line if needed), not in a
+  far legend the eye must search. Signaling marks the next target
+  only: everything highlighted = nothing highlighted. This decides
+  place labels only, not the pending old-system furniture verdict.
+- [TEST 2026-12-25, beegnyc case 05 trial] Map↔ground toggle states its
+  function in `catatan` (bird's-eye concept vs ground consequence),
+  not merely its duration. A route line gets a human at at least one
+  end within the same block where the script supplies one; where it
+  does not, the absence is recorded, not invented.
 
 ## Zoom: continuous Vox, war/micro remain
 
@@ -117,6 +150,26 @@ nothing below decides a pending verdict.
   with continuous zoom and awaits Skipper's verdict on the zoom
   proof; do not present either furniture set as locked for zoom
   beats.
+- [TEST 2026-12-25, beegnyc 32 trial + iart-ai map-animation MIT]
+  Continuous-zoom orientation chain: recognisable shape first, then
+  highlight (target bright, context dimmed — never recoloured to a new
+  meaning), then the zoom move, then a label hold. Moving to a
+  different area zooms out before zooming in; close-up to close-up of
+  another area without re-orientation WARNs. The consequence beat
+  returns wide. This is a move order, not a level system: region and
+  tactical stay deleted.
+- [TEST 2026-12-25, beegnyc case 05 trial] Do not zoom while the viewer
+  must read: a zoom move and a new label's reading hold do not overlap.
+  Label reading floor is reported, not gated, by both candidate
+  formulas until Skipper judges a sheet: beegnyc trial `words/3 + 1 s`
+  and agent-video-editor house floor `max(1.5 s; words × 0.33 s + 0.5 s)`.
+  The plan records which formula each label beat was checked against
+  (`label_baca{teks, rumus, lantai_detik}`); the two figures are never
+  averaged into one.
+- [TEST 2026-12-25, beegnyc 32 trial] A route draws at the speed of its
+  sentence: the stop dot + label land on the spoken place word, the
+  route never arrives before the VO names the destination, and a
+  finished route fades when a second route must be compared.
 
 ## VO trigger and timing
 
@@ -140,6 +193,36 @@ nothing below decides a pending verdict.
 - [LOCKED, date unknown] VO–subtitle–visual sync is measured on the
   assembled file (stage 08); subtitle plaque design is typography's,
   subtitles themselves are mandatory.
+- [TEST 2026-12-25, agent-video-editor house rule, MIT] A graphic is
+  never empty: a panel/effect enters at most 0.5 s before its trigger
+  word, carries content within 1 s of entering, and each element
+  enters within 0.6 s of the word that names it. `lag_detik` outside
+  these figures WARNs with the measured lag printed (G-SHOT item 17);
+  it does not hold the gate. (Temporal contiguity, Mayer lab median
+  d≈1.31, is the study-side reason; the figures themselves are house
+  practice.)
+- [TEST 2026-12-25, Mayer pre-training/segmenting, lab context] Name
+  before mechanism: a new actor/place/mechanism is named and shown
+  (pop-up, label, or still) in the beat that introduces it, before a
+  later beat asks the viewer to follow it acting. One new mechanism
+  per beat; a beat introducing two records why they cannot split.
+
+## Pacing distribution [TEST]
+
+- [TEST 2026-12-25] Pacing is reported per block as a distribution,
+  never a score and never a target: median beat duration, longest
+  hold, count of beats, and the longest run without new information
+  (no role change, no triggered action, no new label/actor). Film
+  average shot length ≈4–5 s [Cutting 2011, study, narrative film] is
+  printed as a labelled reference only; Atlas beats are VO lines, so
+  the comparison is diagnostic, not a norm. This complements, and
+  does not change, the empty-map 3 s / 6 s figures above.
+- [TEST 2026-12-25, beegnyc 02/18 trial] Varied, not metronomic: three
+  consecutive beats of near-equal duration (±10%) with the same role
+  WARN as a monotony candidate; a long hold after the heaviest beat
+  is breathing, not a defect, when the script marks it. A run over
+  45 s without new information [beegnyc 18 trial figure] is flagged
+  for Skipper's eye with its beat codes — flagged, not cut by rule.
 
 ## Rel transitions
 
@@ -186,6 +269,20 @@ no stage restates another's rule.
 - [LOCKED Skipper 2026-12-11] A stale fact card is emptied in
   montage/rotation beats.
 
+## Non-Rel joins [TEST]
+
+- [TEST 2026-12-25, beegnyc 06/09 trial] Non-Rel joins use one device
+  per join kind per episode, written as a small table in the block
+  header (`grammar_sambungan`: join kind → device → duration).
+  Deletion test: a transition that can be deleted with nothing
+  breaking is decoration and is removed or justified in `catatan`.
+  Rel Fullscreen block transitions are exempt — they are [LOCKED]
+  and are not re-decided by this table.
+- [TEST 2026-12-25] Audio lead/lag (J/L) may soften a non-Rel join only
+  where it does not move a `kata_pemicu`, a JN silence, or a Rel
+  boundary; the offset is recorded in `jeda[]`, owned as visual time
+  here, never by re-timing VO (stage 02).
+
 ## Troops and contact
 
 - [LOCKED Skipper 2026-12-24] Acting-troops law (idle garrison,
@@ -215,6 +312,19 @@ no stage restates another's rule.
   states follow the data sheet as collected in stage 03; the plan
   records which pruning state each beat shows.
 
+## Data-motion congruence [TEST]
+
+- [TEST 2026-12-25, beegnyc 25 trial] Every animated change claims a
+  change that exists in the data. A frozen mid-transition frame must
+  still read as true data; interpolated values that never existed are
+  labelled as moving or dissolved, not morphed. Rescaling an
+  axis/frame is a separate stage from changing values. A mark
+  (colour, block, icon) is never reused for a different party without
+  a visible identity change. Without a shared dimension,
+  cut/dissolve — do not morph. `schematic: true` remains the locked
+  exit for approximation; the acting-troops law stays pointed to
+  stage 05, not restated here.
+
 ## Manifest
 
 - [TEST 2026-12-25, ep2+ contract/active in v1, Skipper lock untraced] The block JSON is the source of truth; the
@@ -231,6 +341,12 @@ no stage restates another's rule.
   cut word, kind, decision owner); fullscreen/panel branch per image.
   All blocks use the same beat-JSON shape — a block in a different
   shape is unfinished, not a variant.
+- [TEST 2026-12-25] Optional beat fields, recorded when present and
+  reported missing on old data, never retro-faked: `pertanyaan_peta`
+  (first beat of a map segment), `jangkar_mata{dari,ke}`,
+  `label_baca{teks, rumus, lantai_detik}`. Header may carry
+  `grammar_sambungan`. Pacing distribution figures are generated from
+  the manifest by the checker, never typed by hand.
 
 ## Contact sheets
 
@@ -240,3 +356,8 @@ no stage restates another's rule.
   visible where claimed. Style proof before sheets, one visual change
   per beat card, at most two revision rounds per gate [general craft,
   adopted as procedure].
+- [TEST 2026-12-25, visual-notes/OpenShotDesigner idea, MIT/GPL —
+  idea only, no code copied] Before contact sheets, a block may be
+  played as a timed animatic (still frames + VO timing from the
+  manifest) to judge rhythm; the animatic judges pacing only and
+  locks nothing — sheets are still judged one by one by Skipper.

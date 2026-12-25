@@ -52,8 +52,10 @@ the rules file wins.
    frame kind honestly (`peta_jenis`). Rel checklist item 5 is
    PENDING Skipper's verdict (see rules) — record it, do not decide it.
 5. Run gate G-SHOT (`review-qc/review-checklist.md`):
-   `shotplan_check.py` for automatic items, contact sheets judged
-   one by one by Skipper for taste. Unjudged sheet = not locked.
+   `shotplan_check.py` for automatic items (incl. [TEST] items
+   15–18 WARN/INFO, which never hold the gate; 19–21 manual),
+   contact sheets judged one by one by Skipper for taste.
+   Unjudged sheet = not locked.
 6. Hand the manifest downstream only with fallback = 0 and every
    asset reference resolved against the locked-asset manifest.
 

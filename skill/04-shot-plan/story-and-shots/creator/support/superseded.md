@@ -28,3 +28,37 @@ active rules. Do not revive without a new Skipper verdict.
   examples (St. Helens plan, moving-map spec) are examples, not rules.
 - Arc strength as gate/score/tier — rejected; loose diagnosis only,
   owned by stage 01. No score without a Skipper-locked rubric.
+
+## Rejected 2026-12-25 (shot-plan deepening research §6)
+
+Provenance only; none of these is an active rule and none revives
+without a new Skipper verdict.
+
+- 12 fps Vox stutter as a rule (iart-ai) — no taste verdict; Atlas
+  classic grammar ≠ raw Vox. Separate test sheet only if ordered.
+- Satellite/Google Earth Studio/photoreal terrain — conflicts with
+  locked parchment Vox map; war/micro generative terrain lives in 05.
+- Fixed shot slots (4/6/8 s, 2–8 s/panel) — Atlas beats are measured
+  VO lines (G-VO); fixed slots invent duration.
+- ASL/cuts-per-minute targets, 3 s hook, 30–60 s micro-hook — creator
+  figures without public data; a disguised score. Distribution is
+  reported instead (G-SHOT item 18 [TEST]).
+- Taste QC score (beegnyc 37) — no locked rubric; contrast pairs and
+  one lever per pass may be used, the score may not.
+- Removing subtitles/VO-repeating text (Mayer redundancy) — subtitles
+  are mandatory [LOCKED]; not proposed.
+- Mandatory locator inset / levelled zoom chain — revives deleted
+  level categories + pending furniture; orientation chain kept [TEST],
+  inset not.
+- Match cut / speed ramp as defaults — rarely anchored on maps;
+  ramp conflicts with one slow camera move [TEST prologue].
+- Generate storyboard/still first, search assets after — inverts
+  raw-asset-first [LOCKED 2026-12-25].
+- Live-action shot size/lens/180° rules — Atlas does not shoot;
+  equivalents (continuous zoom, eye anchor) translated [TEST].
+- frameandfocal precise pacing figures — study claim unverifiable
+  from its source; importing it would invent certainty.
+- Copying GPL/AGPL code or all-rights-reserved text — ideas were
+  re-synthesised in our own words only.
+- Hook→CTA pacing guide — launch/brand structure, not the Atlas
+  state-of-the-world long-form premise.

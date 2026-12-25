@@ -17,11 +17,16 @@ stage (selection pending Skipper) and FAIL at render,
 unclassified FAILs NOT MEASURED.
 [TEST] items (potong_kata, pop-up placement, vonis_fullscreen,
 effect kata_pemicu, teks_layar/efek.data production codes,
-frame_km vs kanvas.frame_km, alasan_zoom) WARN only; they do not
-hold the gate until Skipper locks them. [LOCKED] items (zoom
+frame_km vs kanvas.frame_km, alasan_zoom, and G-SHOT 15-18:
+join reasons/eye anchor, spoken labels + reading floor, graphic
+lag, pacing distribution) WARN only; they do not hold the gate
+until Skipper locks them. Pacing is printed as an INFO distribution
+(median/longest/count/longest no-new-information run; film ASL
+~4-5 s [Cutting 2011, study] as labelled reference) — no score,
+no target. Items 19-21 are manual (checklist). [LOCKED] items (zoom
 trigger word, war/micro frame_km, fallback 0, coverage) FAIL.
 """
-import argparse, hashlib, json, math, pathlib, re, sys
+import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset"))
 from asset_manifest import classify_status, entry_refs, load_manifest
@@ -29,6 +34,8 @@ from asset_manifest import classify_status, entry_refs, load_manifest
 PERAN = {"peta", "still", "data", "rel"}
 ZOOM_OK = {"kontinu", "war", "micro"}
 GERAK = {"zoom-in", "zoom-out", "pan", "tahan"}
+ALASAN_SAMBUNGAN = {"info-baru", "ikut-gerak", "orientasi", "napas"}  # [TEST 2026-12-25] item 15
+RUMUS_BACA = {"beegnyc", "agent-video-editor"}  # [TEST 2026-12-25] item 16, never averaged
 CODE_RE = re.compile(r"(SP-\d+|BELUM ADA|vonis_|status\s*:|TODO|UNVERIFIED|\b[A-Z]\d+-\d+[a-z]?\b)")
 
 def word_in(phrase, text):
@@ -60,7 +67,7 @@ def check_asset_status(k, ref, assets, stage, fails, warns, held=None):
         fails.append(f"{k}: aset_ref {ref!r} status {assets[ref]!r} in asset manifest not recognised: NOT MEASURED")
 
 def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
-    fails, warns, held = [], [], []
+    fails, warns, held, infos = [], [], [], []
     beats = m.get("beats") or []
     if not m.get("naskah_sha256"):
         fails.append("header: naskah_sha256 missing")
@@ -74,7 +81,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     if assets is None:
         (held if stage=="render" else warns).append("NOT MEASURED: aset_ref resolution (no --asset-manifest)")
     if not beats:
-        fails.append("0 beats examined"); return fails, warns, held
+        fails.append("0 beats examined"); return fails, warns, held, infos
     wajib = m.get("baris_wajib") or []
     if not wajib:
         fails.append("baris_wajib missing/empty: coverage check cannot be disabled")
@@ -221,6 +228,103 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 fails.append(f"{k}: rel beat without honest peta_jenis (peta|still|data)")
             if (b.get("hening_detik") or 0) > 0 and k not in (m.get("jn_hening") or []):
                 fails.append(f"{k}: hening_detik but kode not in jn_hening")
+    # --- [TEST 2026-12-25] G-SHOT 15-18: WARN only, never hold gate ---
+    for idx, b in enumerate(beats):
+        k = b.get("kode", "?")
+        # 15 join reasons + eye-flow anchor (rel joins are locked, exempt)
+        if b.get("peran") != "rel":
+            tm = b.get("transisi_masuk") if isinstance(b.get("transisi_masuk"), dict) else {}
+            if tm.get("alasan") not in ALASAN_SAMBUNGAN:
+                warns.append(f"{k}: transisi_masuk.alasan {tm.get('alasan')!r} not in "
+                             f"{sorted(ALASAN_SAMBUNGAN)} [TEST item 15: warns, does not hold gate]")
+            jm = b.get("jangkar_mata") if isinstance(b.get("jangkar_mata"), dict) else {}
+            dari, ke = str(jm.get("dari", "")), str(jm.get("ke", ""))
+            if (("kiri" in dari and "kanan" in ke) or ("kanan" in dari and "kiri" in ke)) \
+                    and tm.get("alasan") != "orientasi":
+                warns.append(f"{k}: jangkar_mata jumps {dari}->{ke} without orientasi "
+                             "[TEST item 15: warns, does not hold gate]")
+        # 16 labels: spoken this/next beat, reading floor, no zoom while reading
+        lb = b.get("label_baca") if isinstance(b.get("label_baca"), dict) else None
+        if lb:
+            teks = str(lb.get("teks", ""))
+            nxt = beats[idx + 1].get("vo") if idx + 1 < len(beats) else ""
+            if teks and not (word_in(teks, b.get("vo")) or word_in(teks, nxt)):
+                warns.append(f"{k}: label_baca.teks {teks!r} not spoken this/next beat "
+                             "[TEST item 16: warns, does not hold gate]")
+            words = len(teks.split())
+            floors = {"beegnyc": words / 3 + 1,
+                      "agent-video-editor": max(1.5, words * 0.33 + 0.5)}
+            rumus, lantai = lb.get("rumus"), lb.get("lantai_detik")
+            if rumus not in RUMUS_BACA or not isinstance(lantai, (int, float)):
+                warns.append(f"{k}: label_baca needs rumus in {sorted(RUMUS_BACA)} + lantai_detik "
+                             f"(candidate floors beegnyc={floors['beegnyc']:.2f}s, "
+                             f"agent-video-editor={floors['agent-video-editor']:.2f}s; never averaged) "
+                             "[TEST item 16: warns, does not hold gate]")
+            elif abs(lantai - floors[rumus]) > 0.05:
+                warns.append(f"{k}: label_baca.lantai_detik {lantai} != {rumus} floor "
+                             f"{floors[rumus]:.2f}s for {words} words "
+                             "[TEST item 16: warns, does not hold gate]")
+            tahan = lb.get("tahan_detik")
+            if isinstance(tahan, (int, float)) and isinstance(lantai, (int, float)) and tahan < lantai:
+                warns.append(f"{k}: label hold {tahan}s below reading floor {lantai}s "
+                             "[TEST item 16: warns, does not hold gate]")
+            if lb.get("baru") is True and b.get("peran") == "peta" \
+                    and (b.get("zoom") or {}).get("gerak") in ("zoom-in", "zoom-out", "pan"):
+                warns.append(f"{k}: zoom move overlaps new label reading hold "
+                             "[TEST item 16: warns, does not hold gate]")
+        # 17 graphic lag: >0.5s early, content >1s late, element >0.6s after word
+        lags = [("lag_detik", b.get("lag_detik"))]
+        for e in b.get("efek") or []:
+            if isinstance(e, dict):
+                lags.append((f"efek {e.get('jenis')!r} lag_detik", e.get("lag_detik")))
+                kl = e.get("konten_lag_detik")
+                if isinstance(kl, (int, float)) and kl > 1:
+                    warns.append(f"{k}: efek {e.get('jenis')!r} content {kl}s after entering (>1s) "
+                                 "[TEST item 17: warns, does not hold gate]")
+        for name, lag in lags:
+            if isinstance(lag, (int, float)) and not isinstance(lag, bool) and (lag < -0.5 or lag > 0.6):
+                warns.append(f"{k}: {name}={lag}s outside [-0.5, +0.6]s of trigger word "
+                             "[TEST item 17: warns, does not hold gate]")
+    # 18 pacing distribution: reported, never a score/target
+    durs = [b["durasi_detik"] for b in beats
+            if isinstance(b.get("durasi_detik"), (int, float))
+            and not isinstance(b.get("durasi_detik"), bool) and b["durasi_detik"] > 0]
+    if durs:
+        seen_label, seen_actor, run, run_codes, best, best_codes = set(), set(), 0.0, [], 0.0, []
+        for idx, b in enumerate(beats):
+            dur = b.get("durasi_detik") if isinstance(b.get("durasi_detik"), (int, float)) else 0
+            actors = {p.get("pihak") for p in b.get("pasukan") or [] if isinstance(p, dict)}
+            label = (b.get("label_baca") or {}).get("teks") if isinstance(b.get("label_baca"), dict) else None
+            new_info = (idx == 0 or b.get("peran") != beats[idx - 1].get("peran")
+                        or any(isinstance(e, dict) and word_in(e.get("kata_pemicu", ""), b.get("vo"))
+                               for e in b.get("efek") or [])
+                        or any(isinstance(p, dict) and (p.get("gerak") is True or p.get("kontak") is True)
+                               for p in b.get("pasukan") or [])
+                        or bool(b.get("popup"))
+                        or (label and label not in seen_label)
+                        or bool(actors - seen_actor))
+            if label: seen_label.add(label)
+            seen_actor |= actors
+            if new_info:
+                run, run_codes = 0.0, []
+            else:
+                run += dur; run_codes.append(b.get("kode", "?"))
+                if run > best: best, best_codes = run, list(run_codes)
+        infos.append(f"pacing [TEST item 18]: beats={len(durs)} median={statistics.median(durs):.2f}s "
+                     f"longest_hold={max(durs):.2f}s longest_no_new_info_run={best:.2f}s {best_codes} "
+                     "(film ASL ~4-5s [Cutting 2011, study, narrative film] labelled reference only; "
+                     "no score, no target)")
+        if best > 45:
+            warns.append(f"pacing: {best:.2f}s without new information {best_codes} flagged for "
+                         "Skipper's eye [TEST item 18, beegnyc 18 trial figure: warns, does not hold gate]")
+        for i in range(len(beats) - 2):
+            trio = beats[i:i + 3]
+            td = [b.get("durasi_detik") for b in trio]
+            if (len({b.get("peran") for b in trio}) == 1
+                    and all(isinstance(d, (int, float)) and d > 0 for d in td)
+                    and max(td) <= min(td) * 1.10):
+                warns.append(f"pacing: 3 same-role near-equal beats {[b.get('kode') for b in trio]} "
+                             f"{td}s monotony candidate [TEST item 18: warns, does not hold gate]")
     orphans = [c for c in wajib if c not in covered]
     if orphans: fails.append(f"orphan VO lines not covered: {orphans}")
     foreign = [c for c in covered if wajib and c not in wajib]
@@ -246,7 +350,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         held.append("rel_checklist item 5 PENDING Skipper verdict — HELD, not decided here")
     elif rel.get("map") != "pass":
         fails.append(f"rel_checklist.map {rel.get('map')!r} without pending_skipper record")
-    return fails, warns, held
+    return fails, warns, held, infos
 
 def main():
     ap = argparse.ArgumentParser()
@@ -290,10 +394,11 @@ def main():
                               "status classes across manifests")
                         return 1
                     assets.setdefault(ref, i.get("status"))
-    fails, warns, held = check(m, a.stage, script_bytes, vo_units, assets)
+    fails, warns, held, infos = check(m, a.stage, script_bytes, vo_units, assets)
     beats = m.get("beats") or []
     print(f"examined: beats={len(beats)} assets={sum(1 for b in beats if b.get('aset_ref'))} "
           f"transitions={sum(1 for b in beats if b.get('peran')=='rel')}")
+    for i in infos: print(f"INFO {i}")
     for w in warns: print(f"WARN {w}")
     for h in held: print(f"HELD {h}")
     for f in fails: print(f"FAIL {f}")

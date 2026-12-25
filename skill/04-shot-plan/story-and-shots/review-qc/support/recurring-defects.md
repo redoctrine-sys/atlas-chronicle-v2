@@ -18,3 +18,6 @@ G-SHOT items exist.
   at sheet review.
 - Duplicate content across beats and multi-image units without a cut
   word (B12-06) → item 2.
+- Labels never spoken and zooms during label reading (beegnyc case 05
+  trial diagnosis) → items 16/19 [TEST]; not yet an Atlas defect
+  record until a sheet shows it.

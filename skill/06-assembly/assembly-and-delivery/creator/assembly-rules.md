@@ -27,7 +27,14 @@ in `references/superseded.md`.
 
 ## Inputs and refusal (pre-assembly gate)
 
-- [LOCKED 2026-12-25] The combined per-unit manifest is the only
+[TEST] items in this file that are marked "integration gate" are
+still mandatory gates: assembly refuses / the segment is rejected
+exactly as written. The [TEST] label only records that Skipper has
+not yet locked them as rules (pending his verdict on a sounded
+clip); it never makes the check optional.
+
+- [TEST 2026-12-25, integration gate, pending Skipper] The combined
+  per-unit manifest is the only
   assembly source: ordered images per unit, `potong_kata` (word cut
   point) where an image changes mid-line, kind/display/owner per
   image, and text exactly equal to the locked script. Assembly
@@ -76,11 +83,15 @@ in `references/superseded.md`.
 
 - [LOCKED, date unknown] VO is produced per line and assembled per
   block from the VO manifest, which is the timing ruler: assembly
-  places each line WAV at its manifest onset plus designed pause,
+  places each line WAV at its timeline onset (`onset_s` in the
+  assembly manifest, from the final onsets file — not `onset_dtk`,
+  which is the first voiced frame inside the WAV; field mapping in
+  `references/manifest-and-ffmpeg.md`) plus designed pause,
   inserts designed silence, and completes measured pauses; it never
   recomputes line timing. SRT/ASS cues are built from the same final
   onsets (sync gate).
-- [LOCKED 2026-12-25] Final onsets are used as-is. When a final
+- [TEST 2026-12-25, integration gate, pending Skipper] Final
+  onsets are used as-is. When a final
   `--onsets-json` (or manifest phase list) is supplied, no extra
   shift parameters (`--extra-per-jn`, `--quote-hold`, `--extra-at`
   or equivalents) may be combined with it; silence/quote/zoom/dip
@@ -101,7 +112,8 @@ in `references/superseded.md`.
   still visible -> into the map within 1.4 s. The timeline exists
   only in transitions. Background is one whole parchment sheet
   generated per episode; patching or stacking backgrounds is
-  forbidden. Motion is code-drawn without crossfade (ghosting).
+  forbidden — a defective background means regenerating the whole
+  sheet. Motion is code-drawn without crossfade (ghosting).
 - [LOCKED 2026-12-23] Five-input checklist — Background, Rel,
   Script, original Still, Map — one failure and the final render
   refuses. Small description text comes from the script in full;
@@ -109,7 +121,12 @@ in `references/superseded.md`.
   script headings; on-screen quote matches the script [QUOTE LAYAR]
   entry; watermarked previews are rejected by the gate.
 - [LOCKED 2026-12-23 17:40] The block summary (JN) is spoken over
-  rail movement, not over a still. 3 s silence only at act
+  rail movement, not over a still. JN lines are ordinary manifest
+  `lines` entries (text, VO file, onset, duration) and are
+  subtitled like any line; `rel_in.jn_line_id` only points at the
+  entry. Phase timing (silence/quote/zoom/dip) lives in the timed
+  `rel_in.fase` entries, the single home — no separate
+  `silence_s`/`quote` fields. 3 s silence only at act
   boundaries and the heaviest beats; ordinary transitions have no
   silence. A verified quote is held 7.0 s, separately, only at an
   act boundary / heaviest beat. Act titles appear only at act
@@ -126,18 +143,22 @@ in `references/superseded.md`.
 - [LOCKED 2026-12-18, narrowed 2026-12-21] Conditional fullscreen
   interludes inside a shot (3–4 s; ep2+ some post-contact war action,
   max 3 s) remain conditional; they do not replace Rel block
-  transitions (resolves K5). Rail and subtitle stay visible; AI
-  label stays on generative stills.
+  transitions (resolves K5). Subtitle stays visible; the rail
+  appears only in Rel transitions (ep1: as published). AI label
+  stays on generative stills.
 
 ## Segment integrity and concat
 
-- [LOCKED 2026-12-25] A still/image is held for the full segment
+- [TEST 2026-12-25, integration gate, pending Skipper] A
+  still/image is held for the full segment
   duration (`zoompan=...:d={frames}` or equivalent); without the hold
   the segment collapses to 1 frame — a known defect class.
-- [LOCKED 2026-12-25] Per segment, video–audio stream duration
+- [TEST 2026-12-25, integration gate, pending Skipper] Per
+  segment, video–audio stream duration
   difference <= 1 frame (plus recorded AAC priming tolerance); more
   = segment rejected.
-- [LOCKED 2026-12-25] Montage uses uniform intermediate `.ts`
+- [TEST 2026-12-25, integration gate, pending Skipper] Montage
+  uses uniform intermediate `.ts`
   segments + the concat demuxer, never the ffmpeg concat filter
   (proven to drop/trim the first segment). Segments must share
   codec/size/fps/pix_fmt fingerprint before joining (resolves K7;
@@ -147,11 +168,17 @@ in `references/superseded.md`.
   white fraction > 0.10 = FAIL at every level. Integration-gate
   numbers from the v2.9 draft defects stay [TEST] until Skipper's
   verdict on a sounded clip.
-- [LOCKED, date unknown] Locked joins win over taste: same-anchor
-  zoom 0.8 s region->tactical class joins and clean war->micro cuts
-  as locked in the visual stages; stacked transitions are disliked
-  (ghost crossfade). The beegnyc transition ladder applies only to
-  joins nothing else locks (see `references/beegnyc-test-creator.md`).
+- [LOCKED, date unknown] Locked joins win over taste: clean
+  war->micro cuts as locked in the visual stages; stacked
+  transitions are disliked (ghost crossfade). The same-anchor
+  0.8 s region->tactical join belongs to legacy level plans only —
+  region/tactical as frame levels are retired [2026-12-25] in
+  favour of continuous zoom from the world map (see
+  `references/superseded.md`); do not apply it to continuous-zoom
+  plans.
+- [TEST 2026-12-25] The beegnyc transition ladder may be tried on
+  joins nothing else locks; never a pass/fail condition (see
+  `references/beegnyc-test-creator.md`).
 
 ## Subtitles
 
@@ -178,7 +205,10 @@ in `references/superseded.md`.
   (see open-source synthesis). Canonical spelling in subtitles;
   TTS lexicon forms never leak into cue text.
 - [LOCKED, date unknown] Exceptions: during a quote card (max 2 per
-  episode) the burned-in subtitle hides while the SRT stays complete;
+  episode — ep1 instance; ep2+ Rel quotes are governed by the Rel
+  rules above and counted in the episode head) the burned-in
+  subtitle hides while the SRT stays complete
+  (`"burn_in": false` on the line);
   act curtains without VO carry no cue. The AI badge is never covered
   by the subtitle plaque.
 
@@ -201,13 +231,16 @@ in `references/superseded.md`.
   3 retries. The premaster stem is saved before mastering. Stereo
   BGM is preserved channel-for-channel; mono VO is duplicated, never
   downmixed away.
-- [LOCKED 2026-12-25] Music bed sits 18–22 LU under VO as a measured
-  result; the mechanism is free, including sidechain ducking
-  (resolves K2: the v1 "no ducking" lint is removed, replaced by
-  measuring the result). Music is placed per act (resolves K3: the
-  old 7-unique-tracks / 10-placements lint is superseded).
-- [LOCKED, date unknown] Hard floor: VO-to-bed separation >= 6 LU in
-  every VO window; below 6 LU the render fails. SFX cue gain safe
+- [LOCKED 2026-12-25] VO-to-bed separation numbers (working target
+  and hard floor) are owned by 05-audio
+  (`05-audio/bgm-sfx-creator/creator/audio-rules.md`, VO
+  protection); assembly points there and measures the result in
+  the mix — the numbers are not restated here. The mechanism is
+  free, including sidechain ducking (resolves K2: the v1 "no
+  ducking" lint is removed, replaced by measuring the result).
+  Music is placed per act (resolves K3: the old 7-unique-tracks /
+  10-placements lint is superseded).
+- [LOCKED, date unknown] SFX cue gain safe
   band -18…-14 dB (outside = manifest warning); per-cue variation
   `gain_db` + `pitch_semitones` -2…+2. Identical SFX cues < 3 frames
   apart merge. `sfx_cues.json` is hand-written for key moments only.
@@ -232,12 +265,24 @@ in `references/superseded.md`.
   a labelling choice. Exit-code convention for mix tooling: 0 FINAL,
   3 ANIMATIC with meters passing, 1 FAIL, 2 cannot run;
   `--wajib-final` turns 3 into 1; missing VO refuses (exit 2).
+  Not shipped in v2 yet: the mix tool carrying this convention and
+  the credits gate (`--final`); until they ship, FINAL evidence is
+  `manifest_check.py --final` plus the checklist ledger items, and
+  without that evidence the output cannot be called FINAL.
 - [LOCKED, date unknown] One credits manifest (`credits-manifest/1`)
   covers all assets and is required before a final render; an asset
   without a source or marked unclear holds the final render and
   publication (preview with warning only). Licences are verified at
   the official source, never guessed. A new asset gets its entry the
   moment it appears.
+
+## Monetisation audit
+
+- [LOCKED, date unknown] Before a final render the monetisation
+  audit is recorded in the review sheet: stills non-graphic,
+  documentary tone, violence lines scanned in the script, AI badge
+  present. A missing audit refuses FINAL. The checklist points
+  here; it does not restate the rule.
 
 ## Credits, attribution, AI disclosure
 
@@ -267,7 +312,8 @@ in `references/superseded.md`.
 
 ## Delivery package and upload
 
-- [LOCKED, date unknown] Skipper is the final reviewer. One morning
+- [LOCKED, date unknown] Skipper is the final reviewer; his
+  eye/ear verdict overrides any gate result. One morning
   package: final file + SRT/VTT + chapters + description draft +
   review sheet + log, stopping at SIAP TINJAU. No "finished" claim
   and no upload until Skipper has watched the whole thing with sound

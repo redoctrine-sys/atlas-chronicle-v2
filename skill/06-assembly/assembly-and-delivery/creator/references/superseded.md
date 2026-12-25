@@ -6,7 +6,7 @@ a rule home. Resolves v1 internal conflicts K1–K8 (research report
 
 - K1 stale version/date header over newer content -> every rule dated
   + statused in assembly-rules.md; version bumps when content changes.
-- K2 "no ducking" lint in v1 mix tooling -> bed result 18–22 LU under
+- K2 "no ducking" lint in v1 mix tooling -> bed result per 05-audio numbers, measured
   VO is mandatory, mechanism free incl. sidechain ducking [2026-12-25].
 - K3 lint of 7 unique tracks / 10 placements -> music placed per act
   [2026-12-25].
@@ -50,6 +50,14 @@ a rule home. Resolves v1 internal conflicts K1–K8 (research report
   labels replacing burn-in subtitles -> rejected for Atlas assembly.
 - Old beegnyc repo rules (banner/micro/fade/3.5 s beat, stages as
   gates) -> do not apply to ep2+ where they conflict [2026-12-22].
+- Region/tactical frame levels and the same-anchor 0.8 s
+  region->tactical join as current grammar -> continuous zoom from
+  the world map [2026-12-25]; the join survives only in legacy
+  level plans. War/micro remain their own categories.
+- Rail visible outside transitions (interlude wording) -> rail only
+  in Rel transitions [2026-12-23]; subtitle stays visible.
+- Loudnorm apply pass as the mastering recipe -> one episode gain +
+  limiter, loudnorm/ebur128 measurement only (assembly-rules).
 - Open-source rejections (Remotion core, GPL GUI editors, MoviePy
   final, unmaintained deps, ASR subtitle author, ffmpeg.wasm, Manim)
   -> recorded with reasons in open-source-synthesis.md.

@@ -11,11 +11,13 @@ Two lanes (Skipper, 2026-12-25):
   canonical home for assembly rules), `creator/references/`
   (declarative manifest + FFmpeg commands, subtitles, open-source
   synthesis, beegnyc [TEST] creator clusters, superseded), and
-  `creator/scripts/` (`build_subtitles.py`, `chapters.py`).
+  `creator/scripts/` (`build_subtitles.py`, `chapters.py`,
+  `cue_rules.py` shared cue constants).
 - **Review/QC** — proving the assembly:
   `review-qc/review-checklist.md` (gate G-ASSEMBLY),
   `review-qc/references/` (recurring defects, beegnyc [TEST] review
-  clusters), and `review-qc/scripts/assembly_qc.py`.
+  clusters), and `review-qc/scripts/` (`manifest_check.py`
+  pre-assembly validator, `assembly_qc.py` technical QC).
 
 This file holds only procedure and gates; rules and numbers are not
 copied here — they live in `creator/assembly-rules.md`.
@@ -39,36 +41,54 @@ copied here — they live in `creator/assembly-rules.md`.
 
 ## Procedure
 
-1. Pre-assembly gate: validate every input against
-   `creator/assembly-rules.md` (manifest completeness, fallback 0,
-   text == locked script, Rel five-input checklist). Any failure =
-   refuse to start, return to the owning stage.
+0. Check the render hold first (see rules): without a new Skipper
+   order, stop at manifest/contact-sheet/fixture work — no
+   full-episode render, however green the other approvals are.
+1. Pre-assembly gate: `review-qc/scripts/manifest_check.py
+   --manifest assembly-manifest.json --script <locked script>`
+   (manifest completeness, fallback 0, text == locked script,
+   Rel five inputs, credits for FINAL). Exit 1 = refuse to start,
+   return to the owning stage; exit 3 = incomplete, gate not
+   passed.
 2. Build the declarative assembly manifest
-   (`creator/references/manifest-and-ffmpeg.md`); it is the single
-   input to rendering. Log every external command verbatim.
-3. Assemble per block: VO lines placed from the manifest, Rel
-   Fullscreen at every block transition with its JN/quote/silence
-   phases, stills/panels/data sheets per the combined manifest.
+   (`creator/references/manifest-and-ffmpeg.md`) from the combined
+   per-unit manifest + VO manifest; it is the single render input.
+   Log every external command verbatim.
+3. Assemble per block: VO lines placed from the manifest (JN lines
+   are ordinary lines, spoken over rail movement), Rel Fullscreen
+   at every block transition with its timed `fase`, stills/panels/
+   data sheets per the combined manifest.
 4. Subtitles from locked VO text (`creator/scripts/build_subtitles.py`
-   -> ASS for burn-in + SRT sidecar); timing from final onsets.
-5. Final mix and master loudness per `creator/assembly-rules.md`
-   (two-pass measurement, re-measure the encoded file); apply the
-   FINAL/ANIMATIC asset gate before naming the output.
+   -> ASS for burn-in + SRT sidecar); timing from final onsets,
+   plaque style from the locked format file.
+5. Burn subtitles in, then final mix and master loudness per
+   `creator/assembly-rules.md` (one episode gain + limiter,
+   re-measure the encoded file); mux from the burned file, never
+   from the unburned join. Apply the FINAL/ANIMATIC asset gate
+   before naming the output.
 6. Chapters from block onsets of the final file
-   (`creator/scripts/chapters.py`), verified against the final file.
+   (`creator/scripts/chapters.py --file <final>`), jump-verified.
 7. Gate G-ASSEMBLY (`review-qc/review-checklist.md`) including
-   `assembly_qc.py`; Skipper's eye/ear verdict is the last item.
-8. Delivery package at SIAP TINJAU. Upload Unlisted first, with the
-   AI label and badge, only on Skipper's order; public release is a
-   separate Skipper order. No full-episode render while the render
-   hold stands (see rules).
+   `assembly_qc.py` with `--detect --srt --manifest --script
+   --segments`; NOT MEASURED (exit 3) is not a pass.
+8. Delivery package at SIAP TINJAU for Skipper's eye/ear verdict.
+   Only after explicit approval, and only on Skipper's order:
+   upload Unlisted first with the AI label and badge; public
+   release is a separate Skipper order.
+
+Not shipped in v2 yet: the mix tool (FINAL/ANIMATIC exit-code
+convention in the rules) and the credits gate (`--final`). Until
+they ship, FINAL rests on `manifest_check.py --final` plus the
+checklist ledger items; without that evidence the output cannot be
+called FINAL.
 
 ## Commands
 
 ```text
 A=skill/06-assembly/assembly-and-delivery
+python3 -I $A/review-qc/scripts/manifest_check.py --manifest assembly-manifest.json --script locked-script.md
 python3 -I $A/creator/scripts/build_subtitles.py --manifest assembly-manifest.json --ass subs.ass --srt subs.srt
-python3 -I $A/creator/scripts/chapters.py --manifest assembly-manifest.json
-python3 -I $A/review-qc/scripts/assembly_qc.py --file master.mp4 --expect 1920x1080
+python3 -I $A/creator/scripts/chapters.py --manifest assembly-manifest.json --file final.mp4
+python3 -I $A/review-qc/scripts/assembly_qc.py --file final.mp4 --expect 1920x1080 --detect --srt subs.srt --manifest assembly-manifest.json --script locked-script.md --segments segments.json
 python3 -I $A/tests/run_fixtures.py
 ```

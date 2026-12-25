@@ -2,41 +2,109 @@
 """Build ASS (burn-in) + SRT (sidecar) cues from an assembly manifest.
 
 Text is the locked VO text exactly; never ASR. Cue limits come from
-creator/assembly-rules.md (Subtitles): <=42 chars/line, <=2 lines,
-<=20 chars/s, 1.0-7 s per cue, 2-frame gap, no line under 2 words,
-em dash kept or replaced by a comma, names never split.
+creator/assembly-rules.md (Subtitles) via cue_rules.py (shared with
+review-qc so builder and QC cannot drift): <=42 chars/line, <=2
+lines, <=20 chars/s, 1.0-7 s per cue, 2-frame gap, no line under
+2 words, em dash kept or replaced by a comma, names (incl.
+multi-word) never split, no cue ending on a preposition/article
+(verb-object / preposition-object break). Cue timing: line onset to
+onset+duration; `kata_ts` word timestamps, when present on a line,
+anchor sub-cue starts to real word onsets, else proportional by
+characters. A line with "burn_in": false (quote card) is written to
+the SRT only, never to the ASS.
+
+Plaque style is read from the manifest's locked `format_file`
+(`subtitles` object: font, font_size, text_color, plaque_color as
+#RRGGBB, outline_px, margin_lr_px, margin_v_px, alignment). No
+style number lives in this script; a missing/incomplete format file
+is exit 2, never a silent default. ASS colours are &HAABBGGRR
+(BGR order); BorderStyle 3 draws the plaque box in OutlineColour,
+so OutlineColour is in the Format and set to the plaque colour.
+
 Stdlib only. Exit 0 ok, 1 cue-rule violation, 2 cannot run.
 """
 import argparse, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from cue_rules import (MAX_CHARS, MAX_LINES, MAX_CPS, MIN_DUR, MAX_DUR,
+                       GAP_FRAMES, MIN_WORDS_LINE)
 
-MAX_CHARS, MAX_LINES, MAX_CPS = 42, 2, 20.0
-MIN_DUR, MAX_DUR = 1.0, 7.0
-PREP = {"of", "to", "in", "on", "at", "for", "with", "from", "by", "the", "a", "an"}
+PREP = {"of", "to", "in", "on", "at", "for", "with", "from", "by",
+        "the", "a", "an", "and", "or", "but"}
+STYLE_KEYS = ("font", "font_size", "text_color", "plaque_color",
+              "outline_px", "margin_lr_px", "margin_v_px", "alignment")
 
 
-def wrap(words, names):
-    """Greedy wrap into <=MAX_LINES lines of <=MAX_CHARS, lower line longer."""
-    lines, cur = [], ""
-    for w in words:
-        trial = f"{cur} {w}".strip()
-        if len(trial) <= MAX_CHARS or not cur:
-            cur = trial
+def units_of(text, names):
+    """Split text into units; a (multi-word) name is one unit."""
+    words = text.split()
+    phrases = sorted((n.split() for n in names if n.split()),
+                     key=len, reverse=True)
+    units, i = [], 0
+    strip = lambda w: w.strip(",.;:!?\"()")
+    while i < len(words):
+        hit = None
+        for ph in phrases:
+            if [strip(w) for w in words[i:i + len(ph)]] == ph:
+                hit = ph
+                break
+        if hit:
+            units.append(" ".join(words[i:i + len(hit)]))
+            i += len(hit)
         else:
-            lines.append(cur); cur = w
+            units.append(words[i])
+            i += 1
+    return units
+
+
+def nwords(units):
+    return sum(len(u.split()) for u in units)
+
+
+def ends_bad(unit):
+    return unit.strip(",.;:").lower() in PREP
+
+
+def wrap(units):
+    """Wrap into <=MAX_LINES lines of <=MAX_CHARS: choose the split
+    that keeps both lines >=MIN_WORDS_LINE words, upper not ending
+    on a preposition/article, lower line longer when possible."""
+    whole = " ".join(units)
+    if len(whole) <= MAX_CHARS:
+        return [whole]
+    best = None
+    for i in range(1, len(units)):
+        up, lo = " ".join(units[:i]), " ".join(units[i:])
+        if len(up) > MAX_CHARS or len(lo) > MAX_CHARS:
+            continue
+        if nwords(units[:i]) < MIN_WORDS_LINE \
+                or nwords(units[i:]) < MIN_WORDS_LINE:
+            continue
+        if ends_bad(units[i - 1]):
+            continue
+        # prefer lower longer, then most balanced
+        score = (0 if len(lo) >= len(up) else 1, abs(len(lo) - len(up)))
+        if best is None or score < best[0]:
+            best = (score, [up, lo])
+    if best:
+        return best[1]
+    # no legal 2-line split: greedy (caller reports the violation)
+    lines, cur = [], []
+    for u in units:
+        if len(" ".join(cur + [u])) <= MAX_CHARS or not cur:
+            cur.append(u)
+        else:
+            lines.append(" ".join(cur))
+            cur = [u]
     if cur:
-        lines.append(cur)
-    if len(lines) == 2 and len(lines[0]) > len(lines[1]):
-        # rebalance: move last word of upper line down if legal
-        up = lines[0].split()
-        if len(up) > 2 and len(lines[1]) + 1 + len(up[-1]) <= MAX_CHARS \
-                and up[-1].strip(",.;:") not in names:
-            lines = [" ".join(up[:-1]), up[-1] + " " + lines[1]]
+        lines.append(" ".join(cur))
     return lines
 
 
 def split_cues(text, names):
-    """Split one VO line into cue texts honouring clause boundaries."""
+    """Split one VO line into cue texts honouring clause boundaries,
+    name units and no-preposition-ending breaks."""
     text = text.replace(" — ", ", ").replace("—", ", ").strip()
+    text = re.sub(r"\s+", " ", text)
     parts = re.split(r"(?<=[.;:!?])\s+|(?<=,)\s+", text)
     chunks, cur = [], ""
     for p in parts:
@@ -44,41 +112,75 @@ def split_cues(text, names):
         if len(trial) <= MAX_CHARS * MAX_LINES or not cur:
             cur = trial
         else:
-            chunks.append(cur); cur = p
+            chunks.append(cur)
+            cur = p
     if cur:
         chunks.append(cur)
     cues = []
-    for c in chunks:  # hard-split overlong chunks at word boundaries
-        words = c.split()
-        while len(" ".join(words)) > MAX_CHARS * MAX_LINES:
+    for c in chunks:  # hard-split overlong chunks at unit boundaries
+        units = units_of(c, names)
+        while len(" ".join(units)) > MAX_CHARS * MAX_LINES:
             take, n = [], 0
-            for w in words:
-                if n + len(w) + 1 > MAX_CHARS * MAX_LINES and take:
+            for u in units:
+                if n + len(u) + 1 > MAX_CHARS * MAX_LINES and take:
                     break
-                take.append(w); n += len(w) + 1
-            # avoid ending on a preposition/article or splitting a name
-            while len(take) > 2 and (take[-1].strip(",.;:").lower() in PREP
-                                     or take[-1].strip(",.;:") in names):
+                take.append(u)
+                n += len(u) + 1
+            while len(take) > 1 and ends_bad(take[-1]):
                 take.pop()
-            cues.append(" ".join(take)); words = words[len(take):]
-        if words:
-            cues.append(" ".join(words))
+            cues.append(take)
+            units = units[len(take):]
+        if units:
+            cues.append(units)
     # merge a trailing sub-2-word cue into the previous one
-    if len(cues) > 1 and len(cues[-1].split()) < 2:
-        cues[-2] = cues[-2] + " " + cues[-1]; cues.pop()
+    if len(cues) > 1 and nwords(cues[-1]) < MIN_WORDS_LINE:
+        cues[-2] = cues[-2] + cues[-1]
+        cues.pop()
     return cues
 
 
 def ts_srt(s):
-    ms = int(round(s * 1000)); h, ms = divmod(ms, 3600000)
-    m, ms = divmod(ms, 60000); sec, ms = divmod(ms, 1000)
+    ms = int(round(s * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    sec, ms = divmod(ms, 1000)
     return f"{h:02d}:{m:02d}:{sec:02d},{ms:03d}"
 
 
 def ts_ass(s):
-    cs = int(round(s * 100)); h, cs = divmod(cs, 360000)
-    m, cs = divmod(cs, 6000); sec, cs = divmod(cs, 100)
+    cs = int(round(s * 100))
+    h, cs = divmod(cs, 360000)
+    m, cs = divmod(cs, 6000)
+    sec, cs = divmod(cs, 100)
     return f"{h}:{m:02d}:{sec:02d}.{cs:02d}"
+
+
+def ass_colour(rgb):
+    """#RRGGBB -> &H00BBGGRR (ASS BGR order)."""
+    m = re.fullmatch(r"#?([0-9A-Fa-f]{6})", str(rgb).strip())
+    if not m:
+        raise ValueError(f"bad colour {rgb!r}, want #RRGGBB")
+    r, g, b = m.group(1)[0:2], m.group(1)[2:4], m.group(1)[4:6]
+    return f"&H00{b}{g}{r}".upper()
+
+
+def load_style(man, manifest_path):
+    fmt_rel = man.get("format_file")
+    if not fmt_rel:
+        raise ValueError("manifest has no format_file; plaque style "
+                         "must come from the locked format, no defaults")
+    fmt_path = pathlib.Path(fmt_rel)
+    if not fmt_path.is_absolute():
+        cand = pathlib.Path(manifest_path).resolve().parent / fmt_path
+        fmt_path = cand if cand.exists() else fmt_path
+    fmt = json.loads(fmt_path.read_text())
+    style = fmt.get("subtitles")
+    if not isinstance(style, dict):
+        raise ValueError(f"{fmt_path}: no 'subtitles' style object")
+    missing = [k for k in STYLE_KEYS if k not in style]
+    if missing:
+        raise ValueError(f"{fmt_path}: subtitles style missing {missing}")
+    return style, fmt_path
 
 
 def main():
@@ -86,54 +188,118 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--ass", required=True)
     ap.add_argument("--srt", required=True)
-    ap.add_argument("--font", default="Alegreya")
-    ap.add_argument("--font-size", type=int, default=24)
-    ap.add_argument("--names", default="", help="comma-separated names never to split")
+    ap.add_argument("--names", default="",
+                    help="comma-separated names never to split "
+                         "(multi-word names allowed)")
     a = ap.parse_args()
     try:
         man = json.loads(pathlib.Path(a.manifest).read_text())
+        style, fmt_path = load_style(man, a.manifest)
+        text_col = ass_colour(style["text_color"])
+        plaque_col = ass_colour(style["plaque_color"])
     except Exception as e:
-        print(f"cannot read manifest: {e}"); return 2
-    fps = man.get("output", {}).get("fps", 30)
-    gap = 2.0 / fps
+        print(f"cannot run: {e}")
+        return 2
+    out = man.get("output", {})
+    fps = float(out.get("fps", 30))
+    gap = GAP_FRAMES / fps
     names = {n.strip() for n in a.names.split(",") if n.strip()}
-    cues, problems = [], []
+    names |= set(man.get("subtitle_names", []))
+    cues, problems = [], []  # (start, end, lines, burn_in, line_id)
+    prev_end = None
     for act in man.get("acts", []):
         for block in act.get("blocks", []):
             for line in block.get("lines", []):
-                texts = split_cues(line["text"], names)
+                lid = line.get("id", "?")
                 start, dur = float(line["onset_s"]), float(line["duration_s"])
+                if dur <= 0:
+                    problems.append(f"{lid}: duration_s {dur} <= 0")
+                    continue
+                if prev_end is not None and start < prev_end + gap - 1e-9:
+                    problems.append(
+                        f"{lid}: onset {start:.3f} overlaps/too close to "
+                        f"previous line end {prev_end:.3f} "
+                        f"(need {GAP_FRAMES}-frame gap)")
+                prev_end = start + dur
+                cue_units = split_cues(line["text"], names)
+                texts = [" ".join(u) for u in cue_units]
+                # kata_ts anchors: word index of each cue start
+                anchors = None
+                kata = line.get("kata_ts")
+                if kata:
+                    words = line["text"].replace("—", " ").split()
+                    if len(kata) == len(words) and all(
+                            "mulai_s" in k for k in kata):
+                        anchors, idx = [], 0
+                        for u in cue_units:
+                            anchors.append(start + float(kata[idx]["mulai_s"]))
+                            idx += nwords(u)
+                    else:
+                        problems.append(
+                            f"{lid}: kata_ts unusable "
+                            f"({len(kata)} entries vs {len(words)} words); "
+                            "proportional timing is animatic-grade")
                 total = sum(len(t) for t in texts) or 1
                 t = start
-                for i, txt in enumerate(texts):
+                for i, (units, txt) in enumerate(zip(cue_units, texts)):
+                    if anchors is not None:
+                        t = anchors[i] if i else start
                     d = dur * len(txt) / total
-                    end = start + dur if i == len(texts) - 1 else t + d - gap
-                    lines = wrap(txt.split(), names)
-                    if len(lines) > MAX_LINES or any(len(x) > MAX_CHARS for x in lines):
-                        problems.append(f"{line['id']}: cue over limit: {txt!r}")
-                    if any(len(x.split()) < 2 for x in lines):
-                        problems.append(f"{line['id']}: line under 2 words: {lines}")
-                    if end - t > MAX_DUR:
-                        problems.append(f"{line['id']}: cue {end-t:.2f}s > {MAX_DUR}s")
-                    if (end - t) > 0 and len(txt) / (end - t) > MAX_CPS:
-                        problems.append(f"{line['id']}: {len(txt)/(end-t):.1f} cps > {MAX_CPS}")
-                    cues.append((t, end, lines))
+                    end = start + dur if i == len(texts) - 1 else \
+                        (anchors[i + 1] - gap if anchors is not None
+                         else t + d - gap)
+                    lines = wrap(units)
+                    if len(lines) > MAX_LINES or \
+                            any(len(x) > MAX_CHARS for x in lines):
+                        problems.append(f"{lid}: cue over limit: {txt!r}")
+                    if any(len(x.split()) < MIN_WORDS_LINE for x in lines):
+                        problems.append(
+                            f"{lid}: line under {MIN_WORDS_LINE} words: {lines}")
+                    if ends_bad(units[-1]) and i < len(texts) - 1:
+                        problems.append(
+                            f"{lid}: cue ends on preposition/article: {txt!r}")
+                    cdur = end - t
+                    if cdur < MIN_DUR:
+                        problems.append(
+                            f"{lid}: cue {cdur:.2f}s < {MIN_DUR}s minimum")
+                    if cdur > MAX_DUR:
+                        problems.append(f"{lid}: cue {cdur:.2f}s > {MAX_DUR}s")
+                    if cdur <= 0:
+                        problems.append(f"{lid}: cue duration {cdur:.2f}s <= 0")
+                    elif len(txt) / cdur > MAX_CPS:
+                        problems.append(
+                            f"{lid}: {len(txt)/cdur:.1f} cps > {MAX_CPS}")
+                    cues.append((t, end, lines,
+                                 line.get("burn_in", True) is not False, lid))
                     t = end + gap
-    cues.sort()
+    if not cues:
+        print("cannot run: manifest has no lines/cues")
+        return 2
+    cues.sort(key=lambda c: c[0])
     srt = "\n".join(f"{i}\n{ts_srt(s)} --> {ts_srt(e)}\n" + "\n".join(ls) + "\n"
-                    for i, (s, e, ls) in enumerate(cues, 1))
+                    for i, (s, e, ls, _b, _id) in enumerate(cues, 1))
     pathlib.Path(a.srt).write_text(srt)
-    ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080", "",
+    ass = ["[Script Info]", "ScriptType: v4.00+",
+           f"PlayResX: {int(out.get('width', 1920))}",
+           f"PlayResY: {int(out.get('height', 1080))}", "",
            "[V4+ Styles]",
-           "Format: Name, Fontname, Fontsize, PrimaryColour, BackColour, Bold, "
-           "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV",
-           f"Style: Plaque,{a.font},{a.font_size},&H00262626,&H00E8DCC0,0,3,6,0,2,40,40,51",
+           "Format: Name, Fontname, Fontsize, PrimaryColour, "
+           "OutlineColour, BackColour, Bold, BorderStyle, Outline, "
+           "Shadow, Alignment, MarginL, MarginR, MarginV",
+           f"Style: Plaque,{style['font']},{style['font_size']},"
+           f"{text_col},{plaque_col},{plaque_col},0,3,"
+           f"{style['outline_px']},0,{style['alignment']},"
+           f"{style['margin_lr_px']},{style['margin_lr_px']},"
+           f"{style['margin_v_px']}",
            "", "[Events]",
-           "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+           "Format: Layer, Start, End, Style, Name, MarginL, MarginR, "
+           "MarginV, Effect, Text"]
     ass += [f"Dialogue: 0,{ts_ass(s)},{ts_ass(e)},Plaque,,0,0,0,,"
-            + "\\N".join(ls) for s, e, ls in cues]
+            + "\\N".join(ls) for s, e, ls, burn, _id in cues if burn]
     pathlib.Path(a.ass).write_text("\n".join(ass) + "\n")
-    print(f"{len(cues)} cues -> {a.ass}, {a.srt}")
+    hidden = sum(1 for c in cues if not c[3])
+    print(f"{len(cues)} cues -> {a.ass} ({len(cues)-hidden} burned, "
+          f"{hidden} SRT-only), {a.srt}; style from {fmt_path}")
     for p in problems:
         print("VIOLATION", p)
     return 1 if problems else 0

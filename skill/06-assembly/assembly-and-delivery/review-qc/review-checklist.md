@@ -8,7 +8,13 @@ while it is open. Beegnyc [TEST] passes
 (`references/beegnyc-test-review.md`) are recorded separately and
 never hold this technical gate.
 
-## Inputs (pre-assembly)
+## Hold and inputs (pre-assembly)
+
+- [ ] Render hold checked: full-episode render only on a new
+      Skipper order; otherwise stop at manifest/contact sheet.
+- [ ] `manifest_check.py --manifest ... --script <locked script>`
+      PASS (exit 0; exit 3 NOT MEASURED is not a pass), `--final`
+      added for a FINAL render.
 
 - [ ] Shot plan sha256 matches locked script; plan fields current
       (no stale fullscreen/rail/thumbnail fields; continuous-zoom
@@ -28,8 +34,9 @@ never hold this technical gate.
       episode font folder (evidence: file names in log/manifest);
       no silent font fallback.
 - [ ] Stills/panels/maps passed their stage gates (07 verdicts
-      pointed to; assembly does not re-judge visuals). Monetisation
-      audit done before final: non-graphic stills, AI badge present.
+      pointed to; assembly does not re-judge visuals).
+      Monetisation audit recorded per assembly-rules (missing
+      audit refuses FINAL).
 
 ## Assembly integrity
 
@@ -49,9 +56,16 @@ never hold this technical gate.
 ## Subtitles
 
 - [ ] Burn-in present on all levels/stills; plaque form per locked
-      format (frame evidence); badge not covered.
-- [ ] Cue limits, punctuation, sub-2-word lines, text == locked VO
-      text: `assembly_qc.py --srt ... --manifest ...` PASS.
+      format; badge not covered. Render log shows the mux input was
+      the burned file (not the unburned join), plus one frame of
+      plaque evidence per block.
+- [ ] Cue limits, timing vs manifest onsets, text == manifest ==
+      locked script: `assembly_qc.py --srt ... --manifest ...
+      --script <locked script>` PASS (exit 0, not 3).
+- [ ] [TEST] ASR ear: transcribe the finished file and diff against
+      the manifest (pattern: 02 `asr_diff.py`); findings recorded,
+      never auto-corrections. Not implemented in this skill yet —
+      until it ships this item is NOT MEASURED, not PASS.
 - [ ] Sync: cues on final onsets; quote-card exception hides burn-in
       only, SRT complete; no cue on VO-less curtains.
 - [ ] Sidecar SRT/VTT present beside the master.
@@ -71,12 +85,16 @@ never hold this technical gate.
 - [ ] FINAL only with complete verified licence ledger and zero
       placeholders; otherwise ANIMATIC naming + reasons in manifest.
       Credit card generated from the same manifest; CC BY attribution
-      on card and in description; credits gate `--final` PASS.
+      on card and in description. Credits gate `--final` is not
+      shipped in v2 yet: FINAL evidence is `manifest_check.py
+      --final` + this ledger check.
 
 ## Master file and package
 
-- [ ] `assembly_qc.py --file ... --expect 1920x1080 --detect` PASS on
-      measured items; NOT MEASURED items listed, not hidden.
+- [ ] `assembly_qc.py --file ... --expect 1920x1080 --detect --srt
+      ... --manifest ... --script <locked script> --segments ...`
+      exit 0. Exit 3 (NOT MEASURED items) is listed and blocks the
+      gate; it is never reported as PASS.
 - [ ] Duration vs shot plan; sha256 + bytes recorded; unreleased mp4
       not in a public repo.
 - [ ] Chapters from final-file onsets, first 00:00, jump-verified in
@@ -88,7 +106,12 @@ never hold this technical gate.
       attribution, schematic-map note, AI disclosure, CK3/EU4
       inspiration note.
 
-## Upload (only on Skipper's order)
+## HUMAN (before any upload)
+
+- [ ] Skipper watched the whole file with sound and approved
+      explicitly. Until then: SIAP TINJAU, not finished, no upload.
+
+## Upload (only on Skipper's order, after HUMAN)
 
 - [ ] Uploaded Unlisted first; Altered/synthetic label ticked; AI
       badge present; locked thumbnail + subtitle sidecar attached;
@@ -99,7 +122,3 @@ never hold this technical gate.
 - [ ] Public only on Skipper's explicit order; date/URL/hash
       recorded; package + manifest + QA archived.
 
-## HUMAN
-
-- [ ] Skipper watched the whole file with sound and approved
-      explicitly. Until then: SIAP TINJAU, not finished.

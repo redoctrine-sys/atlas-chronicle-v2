@@ -29,7 +29,9 @@ Rules live in `../../creator/assembly-rules.md`.
    manifest audit counts are 0 before assembly starts.
 8. **Text drift.** Manifest/subtitle text != locked script (incl.
    dropped em dashes, sub-2-word lines, TTS lexicon leaking into
-   cues). Test: `assembly_qc.py --srt --manifest` text equality.
+   cues). Test: `assembly_qc.py --srt --manifest --script` (SRT vs
+   manifest timing/text, manifest vs locked script + sha256) and
+   `manifest_check.py --script` before assembly.
 9. **Loudness claimed from target.** Reporting loudnorm `output_i`
    or the target figure instead of re-measuring the encoded file.
    Test: ebur128 summary of the final file in the log.

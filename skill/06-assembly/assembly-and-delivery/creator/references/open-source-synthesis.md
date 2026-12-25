@@ -21,8 +21,9 @@ adopted into our own code are marked as such.
    (GitHub metadata showed NOASSERTION; secondary sources say MIT).
 2. **Declarative manifest (Editly/MLT pattern) + deterministic
    render (HyperFrames pattern)** [manifest adopted; HyperFrames
-   TEST]. One manifest is the only render input; validation refuses
-   to run on missing assets/Rel/VO. HyperFrames (Apache-2.0, HTML/CSS
+   TEST]. One manifest is the only render input;
+   `review-qc/scripts/manifest_check.py` refuses to run on missing
+   assets/Rel/VO, fallback, or text/sha mismatch. HyperFrames (Apache-2.0, HTML/CSS
    seekable -> MP4) is a [TEST] candidate for Rel Fullscreen / data
    sheets only: pin the exact version (0.x moves fast), prove
    determinism at 1080p over full duration, keep the pure-FFmpeg
@@ -31,13 +32,16 @@ adopted into our own code are marked as such.
 3. **pysubs2 + libass pattern for subtitles; faster-whisper /
    WhisperX as QC ear** [pattern adopted; tools not dependencies].
    Subtitles are written from locked text (ASS plaque + SRT sidecar)
-   so place/person names cannot be misheard; ASR transcribes the
-   finished file in review-qc and diffs it against the manifest —
-   findings, never auto-corrections.
+   so place/person names cannot be misheard. ASR as a review-qc ear
+   (transcribe the finished file, diff against the manifest,
+   findings never auto-corrections) is planned, not implemented:
+   a [TEST] checklist item points at the 02 `asr_diff.py` pattern;
+   until it ships it is NOT MEASURED.
 
 Supporting adoptions: QCTools' filter list (blackdetect,
 freezedetect, silencedetect, signalstats, cropdetect) as the
-review-qc detection menu, not the GPL GUI; MediaInfo as a second
+review-qc detection menu, not the GUI (GPL-3.0, GUI parts BSD-3 per
+research; technique borrowed, no code copied); MediaInfo as a second
 metadata reader when ffprobe is ambiguous; PyAV noted if ffprobe CLI
 ever proves insufficient for frame-level QC.
 

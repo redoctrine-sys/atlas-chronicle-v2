@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """script_stage.py — machine check for stage-format scripts (Atlas Chronicle / map-timeline).
 
-Format read (references/templates.md, stage format):
+Format read (creator/references/templates.md, stage format):
   ### Blok 7 — England–France I (1199–1203)
   - **PA05a** — exact VO text [trailing bracket notes are dropped]
   - **[NAPAS]** / **[NAPAS — hening besar …]** / **[TIRAI]** / **[ADEGAN BESAR n/12 — …]**
@@ -17,7 +17,7 @@ Subcommands:
 
 Output: FAIL = must fix (exit 1); READ = points a human/agent must read, not a verdict.
 The script does not judge facts, irony, or feel; it only keeps the reviewer from spending rounds on
-things that can be counted. Stdlib only. Run: python3 -I scripts/script_stage.py …
+things that can be counted. Stdlib only. Run: python3 -I creator/scripts/script_stage.py …
 """
 import argparse
 import importlib.util
@@ -131,7 +131,8 @@ def lampiran_a(isi):
 
 def lint_kata(v, bahasa):
     """Same word list as script_check.py lint; flagged for reading, not auto-fail."""
-    spec = importlib.util.spec_from_file_location("script_check", Path(__file__).resolve().with_name("script_check.py"))
+    check_py = Path(__file__).resolve().parents[2] / "review-qc" / "scripts" / "script_check.py"
+    spec = importlib.util.spec_from_file_location("script_check", check_py)
     nc = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(nc)
     hasil = []
@@ -147,7 +148,7 @@ def cmd_cek(a):
     u, isi = baca(a.files[0])
     v, gagal, lihat = vo(u), [], []
     if not v:
-        print("FAIL  0 VO lines read — not stage format (see references/templates.md)")
+        print("FAIL  0 VO lines read — not stage format (see creator/references/templates.md)")
         return 1
     n_kata = sum(len(kata(x["teks"])) for x in v)
     c = Counter(x["j"] for x in u)
@@ -234,7 +235,7 @@ def cmd_cek(a):
         print(f"\nvs old: +{len(tambah)} lines · −{len([k for k in lama if k not in vo_map(u)])} · changed "
               f"{len(baru) - len(tambah)} · breaths {dn:+d}")
         if dn < perlu:
-            gagal.append(f"breaths added {dn}, inserted {len(tambah)} lines → need ≥ {perlu} (script-rules.md §2, breathing)")
+            gagal.append(f"breaths added {dn}, inserted {len(tambah)} lines → need ≥ {perlu} (creator/script-rules.md §2, breathing)")
     print(f"\n== FAIL {len(gagal)} ==")
     for g in gagal:
         print("FAIL  " + g)
@@ -361,7 +362,7 @@ def cmd_sumber(a):
     print(f"lines checked {len(v)} · with cards {sum(1 for k in v if k in kartu)} · FAIL {len(gagal)}")
     for g in gagal:
         print("FAIL  " + g)
-    print("# The script only checks card completeness. Claim truth is still checked by opening the source (script-rules.md §2).")
+    print("# The script only checks card completeness. Claim truth is still checked by opening the source (creator/script-rules.md §2).")
     return 1 if gagal else 0
 
 
@@ -383,7 +384,7 @@ def cmd_tokoh(a):
             continue
         kembali = next((xs[i - 1] for i in range(1, len(xs)) if xs[i]["blok"] != xs[i - 1]["blok"]), xs[0])
         print(f"{w} | {', '.join(bl)} | {xs[0]['kode']} → {xs[-1]['kode']} | {kembali['kode']}: {kembali['teks'][-90:]}")
-    print("# Eye check: two people with the same name? a figure returning with a different side/state unnamed? (script-rules.md §2)")
+    print("# Eye check: two people with the same name? a figure returning with a different side/state unnamed? (creator/script-rules.md §2)")
     return 0
 
 

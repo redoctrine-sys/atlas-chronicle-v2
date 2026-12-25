@@ -1,7 +1,7 @@
 # Recurring defects, and their finished form
 
 From v1 `atlas-contoh-emas.md` §7 (2026-12-25). Examples only; the
-rules they illustrate live in `../script-rules.md`. The old prologue
+rules they illustrate live in `../../creator/script-rules.md`. The old prologue
 example is not carried: it conflicts with the locked 2026-12-25
 prologue pattern, and the newer rule wins.
 

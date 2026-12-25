@@ -170,6 +170,21 @@
   closed by a state-of-the-world recap placed before the final
   punch.
 
+- [TEST 2026-12-25] Premise line (H-8): the first line of every new
+  scene or family change carries P1 a named place that can be pinned
+  on the map, P2 a time (year, or relative to a named event whose
+  year was already spoken), P3 a named subject holding the main verb
+  — never an unnamed role ("a scholar", "a kingdom") and never
+  deferred to the second line — and P4 an orienting lead-in when the
+  scene moves in place or time. Backward jumps take an explicit
+  backward marker; "meanwhile" only when the times truly overlap.
+- [TEST 2026-12-25] Stakes audit (H-6): in the first 180 seconds,
+  every 60–90-second segment carries at least one stakes line (open
+  question, price, threat, or hanging consequence tied to the
+  prologue promise); procedural lines (dates, ceremonies, offices,
+  attendance lists) never run more than two in a row. This is a
+  diagnosis brake, never a FAIL over the locked prologue.
+
 ### §2.1 Prologue and Skipper's language pattern (2026-12-25)
 
 - [LOCKED Skipper 2026-12-25] Prologue order: episode year range →

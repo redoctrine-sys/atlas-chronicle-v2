@@ -27,6 +27,12 @@ Check before submitting: every cell filled · at most 3 visits per
 family (act spine 4, declared) · backward jumps marked · 0 blocks
 that only "happened in the same year".
 
+Value-reversal test [TEST 2026-12-25]: for each block, name the value
+at entry and at exit (fortune, power, knowledge, safety). A block
+whose value does not turn is evidence for flash or cut; a spine block
+must turn. The turn always rests on a fact card, never invented
+detail.
+
 ## 2. Fact cards — `cards-<slug>.md`
 
 One table per block. Column names exact; the stage script reads them.
@@ -49,7 +55,7 @@ One table per block. Column names exact; the stage script reads them.
 ```text
 You are the Atlas Chronicle script reviewer. Read-only; change no files.
 Read: <script>, <outline>, <cards>, <check output>. Locked concept:
-script-rules.md §2–§2.1. Do not propose a new concept.
+../script-rules.md §2–§2.1. Do not propose a new concept.
 Counts, breathing, line lengths, and appendices are machine-checked;
 do not repeat them.
 

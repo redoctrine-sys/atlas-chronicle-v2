@@ -2,7 +2,7 @@
 
 Example lines from the locked episode 1. Imitate the **move**, not the
 sentence. The rules behind these examples:
-`skill/01-script/script-forge/script-rules.md` §2–§2.1; this file is
+`skill/01-script/script-forge/creator/script-rules.md` §2–§2.1; this file is
 only examples, not a home for rules.
 
 ## Block bridge: close the old, open the new

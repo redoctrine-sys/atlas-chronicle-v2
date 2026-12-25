@@ -12,7 +12,7 @@ Valid exception (a proper name that happens to match): write `bocor-ok` on the s
 
 Stdlib only. Reads the line table (columns `ID | Bab | Narasi / Dialog | Catatan sutradara | ...`)
 and the `## Naskah bersih untuk TTS` section (lines `S01 | text`). Headers and other tables are not linted.
-Run with `python3 -I scripts/script_check.py ...`.
+Run with `python3 -I review-qc/scripts/script_check.py ...`.
 """
 import argparse
 import re
@@ -22,24 +22,53 @@ WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
 ID_RE = re.compile(r"^[SDNV]\d{2,3}[a-z]?$")   # ID contract §10 item 3 (rev. 2026-12-10: + N/V, insert suffix)
 LOOK = re.compile(r"\(\?[<!=][^)]*\)")
 
-LINT = {
-    "id": {
-        "formal/AI connectives": [r"merupakan", r"dengan demikian", r"hal ini menunjukkan", r"selain itu",
-                            r"tak hanya itu", r"sejatinya", r"perlu diketahui bahwa"],
-        "judgement as conclusion": [r"mahal", r"berharga", r"menyakitkan", r"luar biasa",
-                                         r"menginspirasi", r"tak ternilai", r"mengharukan", r"(?<!rumah )sakit(?! hati)"],
-        "totality/negation (match the fact sheet)": [r"selalu", r"tidak pernah", r"semua", r"satu-satunya",
-                                                    r"pertama kali", r"seluruh"],
-    },
-    "en": {
-        "formal/AI connectives": [r"moreover", r"furthermore", r"it is worth noting", r"in conclusion", r"delve",
-                            r"tapestry", r"testament to"],
-        "judgement as conclusion": [r"heartbreaking", r"incredible", r"unbelievable", r"inspiring",
-                                         r"priceless", r"tragic"],
-        "totality/negation (match the fact sheet)": [r"always", r"never", r"everyone", r"nobody",
-                                                    r"the only", r"first ever"],
-    },
-}
+# Declarative lint rules [TEST 2026-12-25], Vale-style idea (MIT), not a
+# dependency: each rule is data with level, origin, date, and fix. One gate
+# only — findings flag for human decision, never auto-fail, never a score.
+LINT_RULES = [
+    {"language": "id", "category": "formal/AI connectives", "level": "warning",
+     "origin": "v1 script-forge lint", "date": "2026-12-25",
+     "fix": "say it plainly, in scene order",
+     "patterns": [r"merupakan", r"dengan demikian", r"hal ini menunjukkan", r"selain itu",
+                  r"tak hanya itu", r"sejatinya", r"perlu diketahui bahwa"]},
+    {"language": "id", "category": "judgement as conclusion", "level": "warning",
+     "origin": "v1 script-forge lint", "date": "2026-12-25",
+     "fix": "show the fact that earns the judgement, or cut it",
+     "patterns": [r"mahal", r"berharga", r"menyakitkan", r"luar biasa",
+                  r"menginspirasi", r"tak ternilai", r"mengharukan", r"(?<!rumah )sakit(?! hati)"]},
+    {"language": "id", "category": "totality/negation (match the fact sheet)", "level": "suggestion",
+     "origin": "v1 script-forge lint", "date": "2026-12-25",
+     "fix": "check the card: absolute words need absolute evidence",
+     "patterns": [r"selalu", r"tidak pernah", r"semua", r"satu-satunya",
+                  r"pertama kali", r"seluruh"]},
+    {"language": "en", "category": "formal/AI connectives", "level": "warning",
+     "origin": "v1 script-forge lint", "date": "2026-12-25",
+     "fix": "say it plainly, in scene order",
+     "patterns": [r"moreover", r"furthermore", r"it is worth noting", r"in conclusion", r"delve",
+                  r"tapestry", r"testament to"]},
+    {"language": "en", "category": "judgement as conclusion", "level": "warning",
+     "origin": "v1 script-forge lint", "date": "2026-12-25",
+     "fix": "show the fact that earns the judgement, or cut it",
+     "patterns": [r"heartbreaking", r"incredible", r"unbelievable", r"inspiring",
+                  r"priceless", r"tragic"]},
+    {"language": "en", "category": "totality/negation (match the fact sheet)", "level": "suggestion",
+     "origin": "v1 script-forge lint", "date": "2026-12-25",
+     "fix": "check the card: absolute words need absolute evidence",
+     "patterns": [r"always", r"never", r"everyone", r"nobody",
+                  r"the only", r"first ever"]},
+    {"language": "en", "category": "hollow attribution (READ)", "level": "suggestion",
+     "origin": "enrichment review #9, attribution brake", "date": "2026-12-25",
+     "fix": "name who says it, or state the fact with its card",
+     "patterns": [r"it is said", r"some say", r"many believe", r"historians say",
+                  r"sources say", r"reportedly"]},
+    {"language": "id", "category": "hollow attribution (READ)", "level": "suggestion",
+     "origin": "enrichment review #9, attribution brake", "date": "2026-12-25",
+     "fix": "name who says it, or state the fact with its card",
+     "patterns": [r"konon", r"dikatakan bahwa", r"menurut sumber", r"banyak yang percaya"]},
+]
+LINT = {}
+for _rule in LINT_RULES:
+    LINT.setdefault(_rule["language"], {})[_rule["category"]] = _rule["patterns"]
 
 ATRIB = {
     "id": r"(?<!\w)(menurut|tercatat|dicatat|mencatat|catatan|kata (?:penyelidik|ibunya|ayahnya|sumber|dia|ia)|disebut|"
@@ -247,7 +276,8 @@ def lint(path, bahasa):
             for p in pats:
                 if re.search(r"(?<!\w)" + p + r"(?!\w)", t, re.I):
                     shown = LOOK.sub("", p)
-                    print(f"{r['id']}\t[{kat}]\t{shown}\t{t[:80]}")
+                    rule = next(x for x in LINT_RULES if x["language"] == bahasa and x["category"] == kat)
+                    print(f"{r['id']}\t[{rule['level']}: {kat}]\t{shown}\t{t[:80]}\tfix: {rule['fix']}")
                     found += 1
         if re.search(r"\([^)]*\)", t) or re.search(r"\[[^\]]*\]", t) or re.search(r"\*[^*]+\*", t):
             print(f"{r['id']}\t[stage direction in line text]\t-\t{t[:80]}")
@@ -277,7 +307,7 @@ def lint(path, bahasa):
     for no, src, pola, cup in bocor_internal(path):
         print(f"line {no}\t[bocor-internal: {src}]\t{pola}\t{cup}")
         found += 1
-    print(f"# findings: {found} (flagged for human decision, not auto-fail; internal-ID leak = script-rules.md §2 violation)")
+    print(f"# findings: {found} (flagged for human decision, not auto-fail; internal-ID leak = creator/script-rules.md §2 violation)")
 
 
 def pita(m, mode):

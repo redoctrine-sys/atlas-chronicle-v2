@@ -43,16 +43,38 @@ the sentence). Working references: `references/source-hierarchy.md`,
 7. **Patch every MUST-FIX** in one new version; the old version is not
    overwritten. Later rounds use only the diff pack
    (`script_stage.py diff-pack`) until 0 MUST-FIX. At most three
-   versions.
+   versions. Reviewer replacements are drafts: check their card and
+   neighbours first. If MUST-FIX items remain at the third version,
+   stop patching, return to the leaking station (outline or cards),
+   and report to Skipper. A gate never passes because rounds ran out.
 8. **Read aloud**, then **lock by Skipper**. His verdict is the final
    lock and overrides metrics. At most 2 revision rounds per gate.
 9. **Sync once** from the locked text: shot plan and subtitles,
    `script_stage.py sync` FAIL 0 before assembly. VO is recorded only
-   from locked text.
+   from locked text. Handoff: this station runs only when the
+   story-and-shots v2 skill exists; the script stage itself ends at
+   station 8. Subtitles are rebuilt from the measured VO.
+
+## Commands
+
+Working file: `script-<slug>-v<n>-stage.md`, kept with the episode's
+working files (never in this repository).
+
+```text
+S=skill/01-script/script-forge/scripts/script_stage.py
+python3 -I $S check script.md [--old old.md]
+python3 -I $S sources script.md cards.md [--only-new old.md]
+python3 -I $S names script.md
+python3 -I $S appendix script.md
+python3 -I $S diff-pack new.md old.md
+python3 -I $S sync script.md shot_plan.json
+```
 
 ## Gates
 
-- Machine gate FAIL 0; no line without a card or an [UNVERIFIED] mark.
+- Machine gate FAIL 0; every VO line has a card (`script-rules.md`
+  §2). [UNVERIFIED] is an extra mark on a carded line, never a
+  substitute for a card.
 - Every changed line is read together with two neighbours on each side.
 - Scan the new script's violence lines; record their IDs for
   documentary tone and non-graphic stills

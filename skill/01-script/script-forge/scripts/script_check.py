@@ -4,7 +4,7 @@
 Subcommands:
   lint     <script.md> [--language id|en]          flag words for human decision (word boundaries, not auto-fail)
   measure  <script.md> [--language id|en] [--tempo N] [--mode DOCUMENTARY|DRAMATIC]
-  contrast <A.md> <B.md> [--language id|en]        mode contrast test (SKILL §7.3)
+  contrast <A.md> <B.md> [--language id|en]        mode contrast test
   --show-list  (global) print the lint word list
 The `bocor-internal` category (fix C1/A2, 2026-12-03): lint also scans viewer-facing text
 (`## Label dan deskripsi` + card/label/title text in the visual-intent column) for internal IDs and working terms.
@@ -240,7 +240,7 @@ def lint(path, bahasa):
     pairs = texts(rows, clean)
     found = 0
     if not rows and any(re.match(r"^###\s+Blok\s+\d+", ln) for ln in read(path)):
-        print("# 0 table lines: this is a stage-format script — use `script_stage.py check` (SKILL §10.2), not this script")
+        print("# 0 table lines: this is a stage-format script — use `script_stage.py check`, not this script")
         return
     for r, t in pairs:
         for kat, pats in LINT[bahasa].items():
@@ -277,7 +277,7 @@ def lint(path, bahasa):
     for no, src, pola, cup in bocor_internal(path):
         print(f"line {no}\t[bocor-internal: {src}]\t{pola}\t{cup}")
         found += 1
-    print(f"# findings: {found} (flagged for human decision, not auto-fail; bocor-internal = SKILL §11 item 14 violation)")
+    print(f"# findings: {found} (flagged for human decision, not auto-fail; internal-ID leak = script-rules.md §2 violation)")
 
 
 def pita(m, mode):

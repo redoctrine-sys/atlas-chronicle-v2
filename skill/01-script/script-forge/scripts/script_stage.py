@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """script_stage.py — machine check for stage-format scripts (Atlas Chronicle / map-timeline).
 
-Format read (SKILL §10.2):
+Format read (references/templates.md, stage format):
   ### Blok 7 — England–France I (1199–1203)
   - **PA05a** — exact VO text [trailing bracket notes are dropped]
   - **[NAPAS]** / **[NAPAS — hening besar …]** / **[TIRAI]** / **[ADEGAN BESAR n/12 — …]**
@@ -125,7 +125,7 @@ def lampiran_a(isi):
         if di and ln.startswith("|"):
             c = [s.strip() for s in ln.strip().strip("|").split("|")]
             if len(c) >= 3 and c[1].isdigit():
-                out[c[1]] = re.findall(r"(?<![\w.])[A-Z]{1,4}\d+[a-z]*(?:·\d+[a-z]*)?(?![\w.])", re.sub(r"\[[^\]]*\]", "", c[2]))
+                out[c[1]] = re.findall(r"(?<![\w.])[A-Z]{1,4}\d+[a-z]*(?:[-·]\d+[a-z]*)?(?![\w.])", re.sub(r"\[[^\]]*\]", "", c[2]))
     return out
 
 
@@ -147,23 +147,22 @@ def cmd_cek(a):
     u, isi = baca(a.files[0])
     v, gagal, lihat = vo(u), [], []
     if not v:
-        print("FAIL  0 VO lines read — not stage format (SKILL §10.2)")
+        print("FAIL  0 VO lines read — not stage format (see references/templates.md)")
         return 1
     n_kata = sum(len(kata(x["teks"])) for x in v)
     c = Counter(x["j"] for x in u)
     hen = c["hening"]
     nap = c["napas"] + hen
-    jeda = c["napas"] * 2.5 + hen * 4 + c["tirai"] * 4
+    jeda = c["napas"] * 2.5 + hen * 3 + c["tirai"] * 4
     blk = []
     for x in u:
         if x["blok"] not in blk:
             blk.append(x["blok"])
     bicara = n_kata / a.tempo + len(v) * a.line_gap
     total = bicara + jeda
-    print(f"VO lines {len(v)} · words {n_kata} · blocks {len([b for b in blk if b and b.isdigit()])} · breaths {nap} (big silences {hen}) "
-          f"· curtains {c['tirai']} · big scenes {c['besar']}")
-    print(f"script duration ±{total/60:.1f} min · pace ±{n_kata/(total/60):.0f} words/min (tempo {a.tempo}, line gap {a.line_gap} s; "
-          f"map movement not counted) · at 120/110 words/min the film is {n_kata/120:.1f}/{n_kata/110:.1f} min")
+    print(f"VO lines {len(v)} · words {n_kata} · blocks {len([b for b in blk if b and b.isdigit()])} · breaths {nap} (silences {hen})")
+    print(f"rough duration estimate ±{total/60:.1f} min (tempo {a.tempo} words/sec, line gap {a.line_gap} s; "
+          f"not a target — pace belongs to the voice-over stage)")
     # per block
     print("\nblock | lines | words | sec | breaths | longest span without breath")
     rt = rentang(u, a)
@@ -185,6 +184,8 @@ def cmd_cek(a):
         if x["j"] == "layar" and any(y["j"] == "vo" for y in u[i + 1:]):
             gagal.append(f"VO line after the dark screen (L{x['no']}) — hard ending violated")
     for x in v:
+        if not x.get("tahun_layar"):
+            gagal.append(f"{x['kode']}: no [TAHUN: …] marker")
         for s in kalimat(x["teks"]):
             if len(kata(s)) > 30:
                 gagal.append(f"{x['kode']}: sentence of {len(kata(s))} words (> 30)")
@@ -195,8 +196,8 @@ def cmd_cek(a):
             gagal.append(f"Appendix A block {b} stale: missing {sorted(set(badan)-set(kode))} · extra {sorted(set(kode)-set(badan))} → run `appendix`")
         elif kode != badan:
             lihat.append(f"Appendix A block {b}: code order differs from body → run `appendix`")
-    if hen != a.silences:
-        lihat.append(f"big silences {hen}, concept {a.silences}")
+    if a.silences is not None and hen != a.silences:
+        lihat.append(f"silences {hen}, expected {a.silences}")
     # READ
     lama = vo_map(baca(a.old)[0]) if a.old else None
     baru = {x["kode"] for x in v if lama is None or x["kode"] not in lama or lama[x["kode"]]["teks"] != x["teks"]}
@@ -233,7 +234,7 @@ def cmd_cek(a):
         print(f"\nvs old: +{len(tambah)} lines · −{len([k for k in lama if k not in vo_map(u)])} · changed "
               f"{len(baru) - len(tambah)} · breaths {dn:+d}")
         if dn < perlu:
-            gagal.append(f"breaths added {dn}, inserted {len(tambah)} lines → need ≥ {perlu} (§5.4 item 6)")
+            gagal.append(f"breaths added {dn}, inserted {len(tambah)} lines → need ≥ {perlu} (script-rules.md §2, breathing)")
     print(f"\n== FAIL {len(gagal)} ==")
     for g in gagal:
         print("FAIL  " + g)
@@ -320,8 +321,10 @@ def cmd_sumber(a):
                 kol = None
                 continue
             c = [s.strip() for s in ln.strip().strip("|").split("|")]
-            if c[0].lower() == "kode":
-                kol = [s.lower() for s in c]
+            if c[0].lower() in ("kode", "code"):
+                alias = {"code": "kode", "source 1": "sumber 1", "source 2": "sumber 2",
+                         "who → action → object → order": "siapa → tindakan → objek → urutan"}
+                kol = [alias.get(s.lower(), s.lower()) for s in c]
                 continue
             if kol is None or set(c[0]) <= set("-: "):
                 continue
@@ -335,15 +338,15 @@ def cmd_sumber(a):
             continue
         for r in kartu[k]:
             st = r.get("status", "").upper()
-            if st.startswith("NONFAKTA"):
+            if st.startswith(("NONFAKTA", "NON-FACT")):
                 continue
-            if not st.startswith("LOLOS"):
+            if not st.startswith(("LOLOS", "PASS")):
                 gagal.append(f"{k}: status “{r.get('status', '')}” — not allowed into the script yet")
                 continue
             s1, s2 = r.get("sumber 1", ""), r.get("sumber 2", "")
-            satu = "SATU SUMBER" in st
-            for nm, s in (("sumber 1", s1), ("sumber 2", s2)):
-                if nm == "sumber 2" and satu:
+            satu = "SATU SUMBER" in st or "SINGLE SOURCE" in st
+            for nm, s in (("source 1", s1), ("source 2", s2)):
+                if nm == "source 2" and satu:
                     continue
                 if not s or s in "—-":
                     gagal.append(f"{k}: {nm} empty")
@@ -358,7 +361,7 @@ def cmd_sumber(a):
     print(f"lines checked {len(v)} · with cards {sum(1 for k in v if k in kartu)} · FAIL {len(gagal)}")
     for g in gagal:
         print("FAIL  " + g)
-    print("# The script only checks card completeness. Claim truth is still checked by opening the source (F-5).")
+    print("# The script only checks card completeness. Claim truth is still checked by opening the source (script-rules.md §2).")
     return 1 if gagal else 0
 
 
@@ -380,7 +383,7 @@ def cmd_tokoh(a):
             continue
         kembali = next((xs[i - 1] for i in range(1, len(xs)) if xs[i]["blok"] != xs[i - 1]["blok"]), xs[0])
         print(f"{w} | {', '.join(bl)} | {xs[0]['kode']} → {xs[-1]['kode']} | {kembali['kode']}: {kembali['teks'][-90:]}")
-    print("# Eye check: two people with the same name? a figure returning with a different side/state unnamed? (§5.4 item 5)")
+    print("# Eye check: two people with the same name? a figure returning with a different side/state unnamed? (script-rules.md §2)")
     return 0
 
 
@@ -389,8 +392,8 @@ def cmd_lampiran(a):
     v = vo(u)
     nap = sum(1 for x in u if x["j"] in ("napas", "hening"))
     k = sum(len(kata(x["teks"])) for x in v)
-    print(f"**Counts (made by `script_stage.py appendix`): {len(v)} VO lines, {k} words, {nap} [NAPAS] markers; "
-          f"{k/120:.1f}–{k/110:.1f} minutes at 120–110 words/minute.**\n\n| Act | Block | Contents (line codes, display order) |\n|---|---|---|")
+    print(f"**Counts (made by `script_stage.py appendix`): {len(v)} VO lines, {k} words, {nap} [NAPAS] markers.**"
+          f"\n\n| Act | Block | Contents (line codes, display order) |\n|---|---|---|")
     g = OrderedDict()
     for x in v:
         g.setdefault((x["blok"], x["nama"]), []).append(x["kode"])
@@ -462,7 +465,7 @@ def main():
     p.add_argument("--line-gap", type=float, default=0.5)
     p.add_argument("--max-span", type=float, default=140, help="sec of VO without breath (v3.19.7 passed ≤132; v3.19.4 failed ≥147)")
     p.add_argument("--language", choices=["id", "en"], default="en", help="lint word list")
-    p.add_argument("--silences", type=int, default=5)
+    p.add_argument("--silences", type=int, default=None, help="expected silence count; checked only when given")
     a = p.parse_args()
     if a.command in ("diff-pack", "sources", "sync") and len(a.files) != 2:
         p.error(f"{a.command} needs two files")

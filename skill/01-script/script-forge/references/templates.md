@@ -12,6 +12,8 @@ no general-path genre/mode/register header. Copy the part needed.
 # Outline: The World When <marker event> Fell (<year>–<year>)
 Status: DRAFT | APPROVED BY SKIPPER <date>
 Time marker, not the centre: <title event>
+Prologue: age marker <…> · city descriptor <…> · tragedy
+  <subject → object> · flashes west to east → paying block: <…> → <block>
 Prologue promises → blocks that pay them: <promise> → <block> | …
 Deliberately NOT promised (late-act surprises): <…>
 Final line of the film (the punch): <…>
@@ -47,7 +49,7 @@ One table per block. Column names exact; the stage script reads them.
 ```text
 You are the Atlas Chronicle script reviewer. Read-only; change no files.
 Read: <script>, <outline>, <cards>, <check output>. Locked concept:
-script-rules.md §2. Do not propose a new concept.
+script-rules.md §2–§2.1. Do not propose a new concept.
 Counts, breathing, line lengths, and appendices are machine-checked;
 do not repeat them.
 
@@ -85,3 +87,47 @@ open aspects or blocks outside the pack unless you find a wrong fact.
 
 | Version | Date | Trigger | Lines changed (from check) | MUST-FIX rejected + reason | Gate |
 |---|---|---|---|---|---|
+
+## 6. Arc audit — `audit-<slug>.md` (station 1, before G0)
+
+| Region | Event (exact date) | Who does what to whom | Significance | One-sentence irony | Sources | Verdict: spine/supporting/flash/cut | Reason |
+|---|---|---|---|---|---|---|---|
+
+An empty region is declared empty with its reason. The event list
+goes to Skipper for the G0 verdict; the title year range is set from
+the audit's edge events.
+
+Terms: **family** = one actor-group's whole arc (pre–event–post);
+**arc** = a family's thread across blocks; **spine** = the related
+arc that carries the episode; **flash** = an unrelated one-scene
+window; **act** = a year band of blocks; **block** = one visit to
+one family; **visit** = one block of a family; **breathing pause /
+JN** = the spoken summary + bridge at a block/act boundary;
+**punch** = the closing line a block or film lands on; **G0** =
+Skipper's approval of the event list before any script work.
+
+## 7. Stage format — `script-<slug>-v<n>-stage.md`
+
+```text
+# Script: <title>
+STATUS: DRAFT | READY TO LOCK | LOCKED BY SKIPPER <date>
+## PROLOG
+- **P01** [TAHUN: 1251–1264] — <VO text>
+- **[NAPAS]**
+## BABAK I — <years> · <act title>
+### Blok 1 — <family> (<years>)
+- **B1-01** [TAHUN: 1251] — <VO text>
+- **JN1** [TAHUN: 1253] — <summary of the finished block + bridge>
+- **[NAPAS — hening 3 s]**      (act boundary or heaviest punch only)
+- **[Layar gelap]**             (after the final punch; no VO after it)
+## Lampiran A                   (printed by `script_stage.py appendix`)
+```
+
+Keep these Indonesian tokens; the parser reads them. The body stops
+at `## Lampiran`; `### Block n` and `[HENING]` are not recognised.
+One code = one line, never reused. Aim for ≤25 words per line; no
+sentence over 30 (machine FAIL).
+
+Year marker: the year of that line's event; `A–B` for a process,
+`A→B` for two points (older first), `c.` for uncertain, `TODAY` for
+the present. It is never read aloud.

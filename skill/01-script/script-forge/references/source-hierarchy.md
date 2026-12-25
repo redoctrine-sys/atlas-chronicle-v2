@@ -27,8 +27,8 @@ publisher family or page (a Wikipedia page and its mirrors = one).
 Memoir + official report = two. Three articles all quoting one
 interview = one. When in doubt, count one and mark it.
 
-Every fact needs ≥2 independent sources (triangulation), or it is
-marked single-source and enters only in distanced wording.
+How many independent sources a fact needs is a rule, and lives in
+`../script-rules.md` §2 (facts).
 
 ## Conflicts between sources (numbers **and events**)
 

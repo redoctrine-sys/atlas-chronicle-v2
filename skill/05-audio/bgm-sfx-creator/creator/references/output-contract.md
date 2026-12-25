@@ -35,7 +35,10 @@ Status: CANDIDATE / USABLE / BLOCKED
 
 Anchors are script line IDs + offset; seconds are computed by
 assembly from measured VO onsets into `sfx_cues.json`, never written
-in the cue list.
+in the cue list. Handover to assembly is decision document +
+`cues.json` + manifest entries; assembly keeps each cue `id`
+unchanged in `sfx_cues.json` (scope: all cues or key moments
+[pending Skipper]).
 
 ## 2. `cues.json` (checked by `../scripts/cue_check.py`)
 
@@ -63,6 +66,9 @@ JSON list, one object per cue:
 - `asset_id`: the credit-manifest entry id chosen for this cue, or
   `empty_reason` saying why none is chosen yet (SFX/BED cues only;
   exactly the link assembly and the ledger audit follow).
+  `cue_check.py --manifest credits-manifest.json` FAILs an
+  `asset_id` with no `aset[].id` entry; without `--manifest` the
+  link is READ, not checked.
 - `marker_word`: optional; the VO word this SFX marks (see the
   ±0.15 s rule, status pending Skipper).
 - `family`: optional SFX family (`impact`, `whoosh`, …); impact

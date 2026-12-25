@@ -159,6 +159,59 @@ def main():
         desc.write_text("x " + good_manifest()["aset"][0]["atribusi"] + " y")
         ledger_case("placement-ok", good_manifest(), 0, "PASS",
                     ["--description", str(desc), "--credit-card", str(card)])
+        # Sonnet P0: licence written out long must not slip NC / bare
+        # attribution past the gate (fail-closed accepted forms).
+        for name, lic, src, attr in (
+                ("nc-long-form", "Creative Commons Attribution-NonCommercial 4.0",
+                 "https://incompetech.com/music/x", "some credit"),
+                ("nc-bare", "Attribution NonCommercial 4.0",
+                 "https://freesound.org/s/1", ""),
+                ("attribution-bare", "Attribution 4.0",
+                 "https://freesound.org/s/1", ""),
+                ("by-nc-short", "BY-NC 4.0", "https://freesound.org/s/1", "")):
+            m = good_manifest()
+            m["aset"][0].update({"lisensi": lic, "sumber": src, "atribusi": attr})
+            ledger_case(f"licence-{name}", m, 1, "never enter a monetised episode"
+                        if "NonCommercial" in lic or "NC" in lic
+                        else "not an accepted form")
+        m = good_manifest()
+        m["aset"][0]["lisensi_url"] = "https://creativecommons.org/licenses/by-nc/4.0/"
+        ledger_case("licence-url-by-nc", m, 1, "lisensi_url points to an NC/ND/SA")
+        # Correct long form still passes (canonicalisation, not rejection).
+        m = good_manifest()
+        m["aset"][0]["lisensi"] = "Creative Commons Attribution 4.0"
+        ledger_case("licence-by-long-form-ok", m, 0, "PASS")
+        # Allowlist is a host/name match, never a substring.
+        m = good_manifest()
+        m["aset"][0]["sumber"] = "https://random.example/not-pixabay"
+        ledger_case("allowlist-substring", m, 1, "not in the verified allowlist")
+        # Placement: one of description/credit-card alone proves nothing.
+        ledger_case("placement-description-only", good_manifest(), 1,
+                    "placement needs both", ["--description", str(desc)])
+        ledger_case("placement-card-only", good_manifest(), 1,
+                    "placement needs both", ["--credit-card", str(card)])
+        # Density reads the real sfx_cues.json shape (frame + fps, kind
+        # filters HENING); an unreadable onsets file FAILs, never passes
+        # as "0 timed SFX".
+        real = td / "sfx_cues.json"
+        real.write_text(json.dumps({"fps": 30, "cues": [
+            {"id": "C01", "frame": 300, "kind": "SFX"},
+            {"id": "C02", "frame": 330, "kind": "HENING"}]}))
+        cue_case("density-frame-fps", good_cues(), 0, "1 timed SFX",
+                 ["--onsets", str(real)])
+        real.write_text(json.dumps({"fps": 30, "cues": [{"id": "C01"}]}))
+        cue_case("density-unreadable", good_cues(), 1,
+                 "no timed cue could be read", ["--onsets", str(real)])
+        # asset_id is checked against the credit manifest when given.
+        man = td / "credits.json"; man.write_text(json.dumps(
+            {"aset": [{"id": "sfx-thunder"}]}))
+        cue_case("asset-id-ok", good_cues(), 0, "PASS",
+                 ["--manifest", str(man)])
+        c = good_cues(); c[0]["asset_id"] = "tidak-ada"
+        cue_case("asset-id-dangling", c, 1, "not in the credit manifest",
+                 ["--manifest", str(man)])
+        cue_case("asset-id-unchecked-read", good_cues(), 0,
+                 "asset_id values not checked")
         # --assets-dir is required.
         p = td / "manifest-good.json"; p.write_text(json.dumps(good_manifest()))
         check("ledger/assets-dir-required", "review-qc/scripts/ledger_check.py",

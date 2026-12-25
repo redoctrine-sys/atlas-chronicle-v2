@@ -26,9 +26,9 @@ This file holds only procedure and gates; rules are not copied here.
   entry per asset, in the exact shapes of
   `creator/references/output-contract.md`. Assembly places cues from
   measured VO onsets; cue anchors are script line IDs, never seconds.
-- Until 03 (story-and-shots) and 06 (assembly) are migrated, the
-  manifest schema and master loudness live in the v1 repo skills of
-  the same name (read-only).
+- Until 03 (story-and-shots) is migrated, the manifest schema lives
+  in the v1 repo skill of that name (read-only). Master loudness
+  lives in `06-assembly/assembly-and-delivery/creator/assembly-rules.md`.
 - Not here: VO production, voice casting, final mixing/mastering and
   the master loudness number (owned by `06-assembly`), tier-1
   synthetic beds and in-app music (source doctrine, not this skill).
@@ -37,7 +37,8 @@ This file holds only procedure and gates; rules are not copied here.
 
 1. Gate 0 — need decision per lane (bed / SFX / silence) with the
    case reason recorded (`creator/audio-rules.md`). Silence is a
-   valid result; stop there when the case forbids added sound.
+   valid result; stop there when the case forbids added sound — the
+   cue/ledger scripts are not run on an empty list.
 2. Optional [TEST]: spotting sheet per act before searching (moment
    leader VO/bed/SFX, layer order), per `creator/audio-rules.md`.
 3. Cue list from beats: one cue = one sound, anchored to a script
@@ -57,18 +58,23 @@ This file holds only procedure and gates; rules are not copied here.
 7. Gate G-AUDIO-A (pre-assembly, `review-qc/review-checklist.md`):
    need decision, cue list, licence ledger, Content ID. Pass =
    CANDIDATE, may be placed in an ANIMATIC premix only.
-8. Hand decision document + manifest entries to assembly for a premix
-   and separate VO/bed/SFX stems; assembly computes cue seconds from
-   measured VO onsets into `sfx_cues.json`.
+8. Hand decision document + `cues.json` + manifest entries to
+   assembly for a premix and separate VO/bed/SFX stems. Assembly
+   writes `sfx_cues.json` (scope per assembly rules — all cues or key
+   moments [pending Skipper]) from measured VO onsets, keeping each
+   cue `id` unchanged so density and asset links stay traceable.
 9. Gate G-AUDIO-B (post-premix): VO protection per line ID, designed
    silence, ambience, attribution placement, Skipper listening test.
-   Pass = USABLE; only then may assembly mark the render FINAL.
+   Pass = USABLE. [TEST 2026-12-25, pending Skipper] Assembly marks
+   a render FINAL only with G-AUDIO-B = PASS (USABLE) recorded in the
+   decision document; otherwise the output is ANIMATIC. The
+   assembly-side enforcement line is assembly's to add.
 
 ## Commands
 
 ```text
 A=skill/05-audio/bgm-sfx-creator
-python3 -I $A/creator/scripts/cue_check.py --cues cues.json --vo-manifest vo-manifest.json
+python3 -I $A/creator/scripts/cue_check.py --cues cues.json --vo-manifest vo-manifest.json --manifest credits-manifest.json
 python3 -I $A/creator/scripts/cue_check.py --cues cues.json --onsets sfx_cues.json
 python3 -I $A/review-qc/scripts/ledger_check.py --manifest credits-manifest.json --assets-dir audio/
 python3 -I $A/review-qc/scripts/ledger_check.py --manifest credits-manifest.json --assets-dir audio/ --description description.txt --credit-card credit-card.txt

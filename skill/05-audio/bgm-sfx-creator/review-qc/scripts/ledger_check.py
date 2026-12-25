@@ -13,8 +13,8 @@ data peta, dem/elevasi, font, still, aset lain -- but an audio asset
 filed under a non-audio kind FAILs, as does any unknown kind.
 --assets-dir is required: sha256 is verified against the named file and
 orphans are checked both ways, recursively, by relative path.
-Phase B placement: pass --description and/or --credit-card (text files)
-to verify exact attribution placement; without them placement is READ,
+Phase B placement: pass BOTH --description and --credit-card (text files)
+to verify exact attribution placement (one alone FAILs); without them placement is READ,
 not checked. Exit 1 on any FAIL.
 """
 import argparse, hashlib, json, pathlib, re, sys
@@ -24,8 +24,37 @@ OTHER = {"data peta", "dem/elevasi", "font", "still", "aset lain"}
 ALLOWLIST = ("pixabay", "mixkit", "incompetech", "uppbeat", "bensound",
              "zapsplat", "freesound")
 ATTR_SOURCES = ("incompetech", "uppbeat", "bensound", "zapsplat")
-AUDIO_EXT = (".mp3", ".wav", ".ogg", ".flac", ".m4a", ".aac")
+AUDIO_EXT = (".mp3", ".wav", ".ogg", ".flac", ".m4a", ".aac",
+             ".aif", ".aiff", ".opus")
 EMPTY = {"", "none", "-", "null", "n/a"}
+# Fail-closed accepted licence forms per allowlisted source (Sonnet P0,
+# 2026-12-25): a licence written out long must still match one of these
+# exactly, so "Attribution NonCommercial 4.0" / "BY-NC 4.0" never pass.
+_CC_BY = r"(?:CC[ -]BY|Creative Commons[ -]Attribution)[ -][34]\.0(?: International)?"
+ACCEPTED = {
+    "pixabay": r"Pixabay Content License\b.*",
+    "mixkit": r"(?:Mixkit )?(?:Stock Music|Sound Effects) Free License\b.*",
+    "incompetech": _CC_BY,
+    "freesound": r"(?:CC0(?:[ -]1\.0)?|Creative Commons Zero(?: 1\.0)?|" + _CC_BY + r")",
+    "uppbeat": r"Uppbeat\b.*",
+    "bensound": r"Bensound\b.*",
+    "zapsplat": r"Zapsplat\b.*",
+}
+NC_WORDS = re.compile(r"non[ -]?commercial|no[ -]?derivatives|share[ -]?alike|"
+                      r"\b(?:BY|CC)[ -](?:NC|ND|SA)\b|\b(?:NC|ND|SA)[ -]\d", re.I)
+
+
+def source_key(source):
+    """Allowlist key from a source: its host, or the bare name. Substring
+    matches never count (not-pixabay.example is not Pixabay)."""
+    m = re.match(r"https?://(?:www\.)?([^/\s]+)", source.lower())
+    return m.group(1) if m else source.lower().strip()
+
+
+def allowlisted(source):
+    key = source_key(source)
+    return next((s for s in ALLOWLIST
+                 if re.match(rf"{s}(\.(com|org))?(\s|$)", key)), "")
 
 
 def pick(e, *keys):
@@ -78,6 +107,11 @@ def main():
     ap.add_argument("--description", help="phase B: description text file")
     ap.add_argument("--credit-card", help="phase B: closing credit card text file")
     a = ap.parse_args()
+    if bool(a.description) != bool(a.credit_card):
+        print("FAIL: placement needs both --description and --credit-card "
+              "(attribution is fulfilled on the closing card AND in the "
+              "description; one alone proves nothing)")
+        return 1
     data = json.loads(open(a.manifest, encoding="utf-8").read())
     entries = data if isinstance(data, list) else data.get("aset", data.get("entries", []))
     if not isinstance(entries, list):
@@ -127,13 +161,24 @@ def main():
         if status != "jelas":
             fails.append(f"{tag}: status {status or '(missing)'!r} is not 'jelas'; "
                          "licence clarity unproven")
-        hay = f"{source} {url}".lower()
-        if source and not any(s in hay for s in ALLOWLIST):
+        src = allowlisted(source) if source else ""
+        if source and not src:
             fails.append(f"{tag}: source {source!r} is not in the verified "
                          f"allowlist {list(ALLOWLIST)} (UNVERIFIED)")
+        if lic_raw and NC_WORDS.search(lic_raw):
+            fails.append(f"{tag}: licence {lic_raw!r} names an NC/ND/SA "
+                         "component; NC/ND/SA licences never enter a "
+                         "monetised episode, however spelled")
+        if lic_raw and src and not re.fullmatch(ACCEPTED[src], lic_raw, re.I):
+            fails.append(f"{tag}: licence {lic_raw!r} is not an accepted "
+                         f"form for {src} (fail-closed; use the canonical "
+                         "licence name, e.g. CC-BY-4.0)")
+        if re.search(r"/by(-[a-z]+)*-(nc|nd|sa)\b", url, re.I):
+            fails.append(f"{tag}: lisensi_url points to an NC/ND/SA licence")
         canon = normalise_licence(tag, lic_raw, fails, reads) if lic_raw else ""
-        needs_attr = canon.startswith("CC-BY") or \
-            any(s in hay for s in ATTR_SOURCES)
+        needs_attr = canon.startswith("CC-BY") or src in ATTR_SOURCES or \
+            ("attribution" in lic_raw.lower()
+             and "no attribution" not in lic_raw.lower())
         if "no attribution" in lic_raw.lower() and not canon.startswith("CC-BY"):
             needs_attr = False
         attr = pick(e, "atribusi", "attribution")

@@ -65,7 +65,9 @@ bed-to-VO relations, cue density, licence completeness.
   its designed duration, anchored to one line ID; one cue = one
   silence. The bed floor inside it is about -60 dB, not digital zero;
   place ambience and room tone continue through it — the -60 dB floor
-  applies to the music bed only.
+  applies to the music bed only. A HENING cue records a silence the
+  script / Rel `fase` already designs; it never creates, moves or
+  resizes a VO pause.
 - [TEST, date unknown] SFX density for long-form documentary replaces
   per-clip caps: at most 6 SFX/minute and at most 1 per 5 s, whoosh
   only for long movement, labels/legends get no SFX. Per-clip caps
@@ -207,7 +209,9 @@ bed-to-VO relations, cue density, licence completeness.
   Zapsplat, Freesound) FAIL as UNVERIFIED. Assembly's asset gate
   makes a render FINAL only when every BGM/SFX asset has a verified
   ledger entry matching the file and is not a placeholder in any
-  form; otherwise the render is ANIMATIC.
+  form; otherwise the render is ANIMATIC. [TEST 2026-12-25, pending
+  Skipper] FINAL additionally requires G-AUDIO-B = PASS (USABLE)
+  recorded in the decision document.
 - [TEST 2026-12-25, open-source synthesis: REUSE/SPDX concept]
   Licence identifiers are canonical where one exists (`CC-BY-4.0`,
   `CC0-1.0`); the ledger check normalises `CC BY 4.0` to `CC-BY-4.0`
@@ -216,8 +220,14 @@ bed-to-VO relations, cue density, licence completeness.
   orphans both ways — an asset file with no entry and an entry with
   no file — recursively under `--assets-dir` (required). Attribution
   placement (closing card + description, the one attribution rule
-  above) is checked at G-AUDIO-B via `--description`/`--credit-card`;
-  before that it is READ, not claimed checked. The manifest schema
+  above) is checked at G-AUDIO-B via `--description` AND
+  `--credit-card` together — one alone FAILs; before that it is
+  READ, not claimed checked. Licence forms are fail-closed per
+  source: a licence written out long ("Creative Commons
+  Attribution-NonCommercial 4.0", "BY-NC 4.0", bare "Attribution
+  4.0") FAILs exactly like its abbreviation, an NC/ND/SA
+  `lisensi_url` FAILs, and the allowlist matches the source host or
+  bare name, never a substring. The manifest schema
   home stays story-and-shots; this is validation, not a second
   schema. Aggregator search (e.g. Openverse) stays UNVERIFIED until
   Skipper adds it to the verified source table; NC/ND/SA licences

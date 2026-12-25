@@ -5,6 +5,21 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.3.0] - 2026-12-25
+
+- Who: Sonnet (Claude), on Skipper's order 2026-12-25 22:29 WIB.
+- What: world base candidate [UNSELECTED calon] in
+  `assets/calon-world-base-regional/` (framed + borderless 3840, render
+  script). Region A parchment (`recolor_region_a`, tan/sepia) replaces World B
+  olive on terrain only; land gain sepia instead of olive; relief local
+  contrast and paper mottling on land and sea. Re-rendered through the 1258
+  pipeline; geography, lines, labels, border plate and political wash kept
+  (wash interior differs about 1/255 from the old world).
+- Known, unchanged from the old world: the framed version's border plate
+  covers most of the map-data credit; the borderless version shows it.
+- Why: Skipper likes the old world but its base lacks texture. Minor bump:
+  new candidate material.
+
 ## [1.2.0] - 2026-12-25
 
 - Who: Kowalski, on Skipper's order 2026-12-25 22:15 WIB (Gemini review fixes).

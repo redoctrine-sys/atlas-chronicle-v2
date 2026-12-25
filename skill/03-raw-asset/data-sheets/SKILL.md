@@ -1,0 +1,48 @@
+---
+name: data-sheets
+description: "Select and prove Atlas data sheets: locked T3/P3/A3/C3c cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in textures-frames."
+---
+
+# data-sheets
+
+Two lanes (Skipper, 2026-12-25):
+
+- **Creator** — making/selecting the material: `creator/data-sheets-rules.md`
+  (the single canonical home for these rules; every rule dated and
+  statused), `creator/references/superseded.md` (replaced material,
+  recorded so it is not revived).
+- **Review/QC** — proving it: `review-qc/review-checklist.md`
+  (gate G-DATA-SHEETS), `review-qc/references/recurring-defects.md`, and
+  `review-qc/scripts/data_sheets_check.py` with `tests/run_fixtures.py`.
+- Skill-level `references/open-source-synthesis.md` holds cross-lane
+  synthesis notes [TEST]. `CATALOG.md` is the v1 classification this
+  selection was made from; it is evidence, not an active rule.
+
+This file holds only procedure and gates; rules are not copied here.
+Status words: [LOCKED Skipper <date>] is Skipper's verdict carried
+from v1; [TEST pending Skipper] is a trial/proposal awaiting his
+eye/ear verdict and never overrides a [LOCKED] rule; superseded
+material lives only in `creator/references/superseded.md`. Newer
+[LOCKED] beats older [LOCKED] (2026-12-25). No score without a
+rubric locked by Skipper.
+
+## Procedure
+
+1. Choose card type by information shape (figure/event/numbers/date/
+   kinship/claims), never by decoration. Numbers/relations verified
+   or hedged/empty — never invented to fill a column.
+2. Locked cards render as locked; test types/models are marked
+   [TEST pending Skipper] on the sheet package.
+3. Gate G-DATA-SHEETS: machine check + sheet proof at final size.
+
+## Commands
+
+```text
+python3 review-qc/scripts/data_sheets_check.py manifest.json slots.json --assets-dir <dir>
+python3 tests/run_fixtures.py
+```
+
+Gate G-DATA-SHEETS does not pass on missing, empty, or unrecognised-shape
+input, and does not pass on BELUM/undecided items presented as done.
+Taste verdicts are Skipper's; this skill marks them
+[TEST pending Skipper] instead of deciding them.

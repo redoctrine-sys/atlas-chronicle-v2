@@ -1,0 +1,13 @@
+# Superseded — typography
+
+- Alegreya Sans for ep2+ legend/inset (T-05–T-07) → Alegreya
+  furniture sizes → 2026-12-22. Sans remains ep1 material.
+- Subtitle 40 px, subtitle B cream outline, C ink halo → plaque A
+  24 px → 2026-12-22.
+- Floral legend/inset border → subtitle-plaque border → 2026-12-22
+  (thumbnail floral border is a different asset, still locked).
+- Timeline bar/scroll under ep2+ frame → removed → 2026-12-22.
+- Date-chip C3 seal → C3c ribbon → 2026-12-23.
+- Reserved 97 px subtitle band ep2+ (T-16) → plaque T-08.
+- Per-level label counts/scales + inset parent chain (T-09/T-11) →
+  zoom-band re-derivation [TEST] → continuous zoom 2026-12-25.

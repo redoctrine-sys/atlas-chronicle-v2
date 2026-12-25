@@ -1,0 +1,76 @@
+# Icons & tokens rules
+
+Selection made 2026-12-25 from `../CATALOG.md` under Skipper's
+order "Langsung aja semua berurutan" (2026-12-25 16:25 WIB). Catalog
+IDs are cited per rule so every classified item has a disposition.
+One rule, one home: neighbouring folders are pointed at, not copied.
+
+## §1 Shields, ships, castles (I1–I5)
+
+- [LOCKED Skipper, date unknown] Shield token (I1): charge drawn
+  only when verified for entity + date (source in registry);
+  otherwise plain shield in documented dynastic/wash colour. Cross
+  is not a default; generic crescent and Saladin/Zengid eagle
+  prohibited. Light fields need contrasting outline. Example size
+  50×61 px at 1080p retained as starting value; zoom-band sizing
+  [TEST pending Skipper]. Solid leader shield beside war/micro
+  formations, no banner there.
+- [LOCKED Skipper 2026-12-22] Ship v4 (I2): stored PNG set war48/
+  micro86/besar300, wooden-brown hull #7A4F2B, cream sail +35%,
+  eight gold oval oars over hull, faction colour on sail lines/
+  pennant/hull band. Faction colours are production colours, not
+  historical flags; Mongol sea-ship variant anachronistic for 1258,
+  only if story needs it. Sizes re-derived by zoom band [TEST
+  pending Skipper]. Venice symbol (I3) is geometry predecessor,
+  superseded as displayed token.
+- [LOCKED Skipper 2026-12-23] Castle flat-plan denah (I4) at any
+  zoom (form locked; micro 20 km zoom locked 2026-12-23): wall footprint, square towers, gate, roof blocks,
+  streets, flat bridge; garrison tight against inner wall, centre
+  clean. Pictorial 3D castle retired. The ship-v4 README tension
+  (castle "still wrong" 2026-12-22) is older than the denah lock
+  2026-12-23; newer wins, denah stands.
+- [LOCKED Skipper, date unknown] Castle disc logo + place marks
+  (I5): important city = castle disc only, ring removed; anchor-in-
+  disc ports, gold star faction-blue disc capitals, bridge/island-
+  fort where narrated. Zoom-band thresholds [TEST pending Skipper].
+
+## §2 Arrows, pins, troops, banners (I6–I9)
+
+- [LOCKED Skipper, date unknown] Arrows gradient A, five types
+  (I6): attack solid gradient, flank thin curved, retreat dashed+
+  gradient, rout hollow reversed, fire growing dots; route arrows
+  follow real path (sea at sea, land historic corridors). Arrows
+  only for actual travel, never world/prolog (applying that to the
+  zoomed-out continuous frame is [TEST pending Skipper] 2026-12-25),
+  max 2 per side in
+  battle. Route geometry is per-episode data; unverified routes
+  marked schematic, never claimed exact.
+- [LOCKED Skipper, date unknown] Pins (I7): one point per city, pin
+  on land, ship/sea-route marks at sea, name beside pin never
+  covering location. Prolog fire pin accumulation (all fires lit
+  together at end, Baghdad same size) is [TEST pending Skipper]
+  Vox-classic prolog rule 2026-12-24.
+- [LOCKED Skipper 2026-12-24] Troop blocks (I8) acting-troops rule:
+  blocks only when acting/moving; still garrison making no contact
+  is not drawn; vassal contingent named in VO gets own labelled,
+  differently coloured block; contact shot must show contact; troops
+  leave castle only when script says exit/surrender/sortie. Readable
+  faction colour enforced (Mongol red (168,52,42), Abbasid blue
+  (45,105,185), no black/near-black dots). [LOCKED Skipper
+  2026-12-23] micro block scale 0.70, logo 0.85.
+  Anti-stiffness rigging [TEST pending Skipper], default off.
+- Banner (I9): region/tactical-only scope superseded by continuous
+  zoom 2026-12-25. [TEST pending Skipper] banner by zoom band when
+  shot declares acting troops at far/mid zoom; no banner at close
+  zoom (blocks + leader shield) or world/prolog.
+
+## §3 Contact, compass, glyphs (I10–I11)
+
+- [LOCKED Skipper, date unknown] Contact mark (I10): large red
+  circled ✕ at contact point, not covering place name; battle
+  without ✕ fails. Compass + scale bar final form/timing not locked
+  in v1: [TEST pending Skipper] (micro scale 0–2–4 km starting value).
+- Terrain glyphs (I11): pine-tree logo prohibited, forest is terrain
+  texture; no tree/mountain glyphs at far/mid zoom; close-zoom trees/
+  mountains from generative base (environment E11). Glyph code is
+  history/test, retired as production symbols — see superseded.

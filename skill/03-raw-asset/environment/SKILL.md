@@ -1,0 +1,50 @@
+---
+name: environment
+description: "Select and prove Atlas map bases and geographic data (world base, continuous zoom, DEM terrain, Cliopatria borders, Natural Earth, polity masks, war/micro terrain, locked references, palette/overrides) with licence attribution. It does not draw symbols, type, textures, or stills."
+---
+
+# environment
+
+Two lanes (Skipper, 2026-12-25):
+
+- **Creator** — making/selecting the material: `creator/environment-rules.md`
+  (the single canonical home for these rules; every rule dated and
+  statused), `creator/references/superseded.md` (replaced material,
+  recorded so it is not revived).
+- **Review/QC** — proving it: `review-qc/review-checklist.md`
+  (gate G-ENVIRONMENT), `review-qc/references/recurring-defects.md`, and
+  `review-qc/scripts/environment_check.py` with `tests/run_fixtures.py`.
+- Skill-level `references/open-source-synthesis.md` holds cross-lane
+  synthesis notes [TEST]. `CATALOG.md` is the v1 classification this
+  selection was made from; it is evidence, not an active rule.
+
+This file holds only procedure and gates; rules are not copied here.
+Status words: [LOCKED Skipper <date>] is Skipper's verdict carried
+from v1; [TEST pending Skipper] is a trial/proposal awaiting his
+eye/ear verdict and never overrides a [LOCKED] rule; superseded
+material lives only in `creator/references/superseded.md`. Newer
+[LOCKED] beats older [LOCKED] (2026-12-25). No score without a
+rubric locked by Skipper.
+
+## Procedure
+
+1. Declare episode year range; rebuild border snapshot per episode
+   (never inherited). Record data sources + attribution text.
+2. Build/choose bases by `creator/environment-rules.md`: world base
+   + continuous zoom; DEM terrain; masks with source + status.
+3. Diff every new map set against the single locked manifest /
+   reference frames; missing described assets are gaps, not assumed.
+4. Gate G-ENVIRONMENT: attribution present, masks sourced, machine
+   check passes, no region/tactical category presented as current (war/micro stay locked).
+
+## Commands
+
+```text
+python3 review-qc/scripts/environment_check.py manifest.json slots.json --assets-dir <dir>
+python3 tests/run_fixtures.py
+```
+
+Gate G-ENVIRONMENT does not pass on missing, empty, or unrecognised-shape
+input, and does not pass on BELUM/undecided items presented as done.
+Taste verdicts are Skipper's; this skill marks them
+[TEST pending Skipper] instead of deciding them.

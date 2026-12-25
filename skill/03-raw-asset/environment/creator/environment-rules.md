@@ -1,0 +1,120 @@
+# Environment rules
+
+Selection made 2026-12-25 from `../CATALOG.md` under Skipper's
+order "Langsung aja semua berurutan" (2026-12-25 16:25 WIB). Catalog
+IDs are cited per rule so every classified item has a disposition.
+One rule, one home: neighbouring folders are pointed at, not copied.
+
+## §1 Zoom model — newer wins
+
+- [LOCKED Skipper 2026-12-25] Vox model for the world map; the
+  differentiator is its zoom play. Region and tactical are removed
+  as frame categories, replaced by continuous zoom level out of the
+  world map. This beats the five locked levels of 2026-12-22/23
+  (world / region 2000 / tactical 1000 / war 350 / micro 20 km);
+  the old table is superseded, see `references/superseded.md`.
+- [TEST pending Skipper] Zoom-band furniture/label/token re-derivation
+  under continuous zoom (audit 2026-12-25: locked assets/furniture
+  for only 1 of 152 map units); zoom numbers per beat (1x world,
+  2–3x area, 5–8x local) are readability proposals, not Skipper
+  numbers, and motion feel awaits his eye verdict. War/micro and
+  troop blocks are NOT deleted (2026-12-25 wording): war 350 km /
+  micro 20 km and war→micro clean cut stay [LOCKED Skipper
+  2026-12-22/23]. Region→tactical 0.8 s zoom is superseded with its
+  categories. "Far/mid/close zoom" in sibling folders means
+  continuous-zoom bands to be re-derived [TEST], not the deleted
+  region/tactical categories.
+- [TEST pending Skipper] Episode-2 world camera/zoom code (E10,
+  `base_zoom_1258.py` closest v1 code to continuous zoom) as the
+  starting implementation; inset-anchor behaviour stays test
+  (inset-anchor home: data-sheets D-14).
+
+## §2 Bases and data (E1–E5, E9, E11)
+
+- [LOCKED Skipper 2026-12-25] Vox model + continuous zoom + region/
+  tactical removal (decision). [TEST pending Skipper] the current
+  flat Vox base facts (1920×1080, no contour/relief, no rivers;
+  local 5–8x needs base ≥3840 px wide) and motion feel; relief fade-in on deep zoom
+  is [TEST pending Skipper] and production relief must be a clean
+  DEM hillshade layer aligned to the base, never extracted tactical
+  frames (ghost labels). B parchment olive (below) is the pre-Vox
+  ep2+ world look; which surface the Vox base carries is
+  [TEST pending Skipper], not silently both.
+- [LOCKED Skipper 2026-12-08] Episode-1 world base v4 (E1):
+  3840×2160 Robinson, watercolour wash, paper sea, baked ocean
+  labels, one compass; "do not change" for ep1. Episode-2+ world is
+  B parchment olive / sea D (textures home for surface; reference
+  frame outside v1 tree — securing it is a gap, E12).
+- [LOCKED Skipper, date unknown] World render scripts (E2): v4 is
+  reference implementation; v1–v3 history, do not overwrite.
+- [LOCKED Skipper 2026-12-15] Terrarium DEM only (E3) for terrain
+  bases: hillshade + hypsometric tint, label-free, tiles fetched per
+  project, no stored cache assumed. Copernicus GLO-30 not used;
+  FABDEM excluded (CC BY-NC-SA). Exact attribution text mandatory in
+  credits: "Mapzen; Europe terrain data produced using Copernicus
+  data and information funded by the European Union — EU-DEM
+  layers; United States 3DEP and global GMTED2010 and SRTM terrain
+  data courtesy of the U.S. Geological Survey; Global ETOPO1
+  terrain data U.S. National Oceanic and Atmospheric
+  Administration." (SRTM/GMTED2010/3DEP/ETOPO1 public domain;
+  EU-DEM Copernicus free-and-open policy.) Per-level tile-zoom organisation
+  re-derived by zoom band [TEST pending Skipper].
+- [LOCKED Skipper, date unknown] Cliopatria (E4, CC BY 4.0 Seshat)
+  is the main border source; snapshot filtered per episode year,
+  rebuilt per year range, never inherited between episodes
+  (2026-12-21); on-screen/description attribution required; modern
+  coastline caveat mitigated by wash-edge borders.
+- [LOCKED Skipper, date unknown] Natural Earth coastline/rivers
+  (E5, public domain); rivers Chaikin-smoothed, path not moved;
+  river/sea-label precision rules locked (type home for labels).
+  SR_50M relief raster is absent from v1 tree: gap, not assumed.
+- Regional builders/experiments (E9): test/history material; the
+  locked look is defined by reference frames (E12), not experiment
+  files. Not carried as rules; kept as provenance.
+- [LOCKED Skipper, date unknown] War/micro terrain (E11):
+  generative-representative Cannae-sepia landscape anchored to real
+  place/moment, event-deciding terrain kept true, moving objects
+  code-drawn (icons home), landscape always present on war map.
+  Generated per shot; per-shot provenance/ledger applies.
+
+## §3 Masks, patches, palette (E6–E8, E13–E14)
+
+- [LOCKED Skipper, date unknown] Polity wash masks (E6/E7) are
+  factual claims (direct rule/vassal/disputed): source + status
+  before render; subject polity must have mask + colour + label.
+  Successor masks dated after the beat year are not exact-year
+  borders and must be declared as such. Prolog opening stays plain
+  (no wash); prolog masks serve event beats.
+- [LOCKED Skipper, date unknown] Borders drawn only via border-line
+  masks + formula, never baked into base (E8) — but only the index
+  is present in v1; 134 mask rasters are missing and must be
+  regenerated/located before use. Gap recorded, not papered over.
+- [LOCKED Skipper, date unknown] Event colours (E13) locked per
+  polity palette; geometry overrides/small-city/straits data are
+  episode data, rebuilt per episode. Readable faction colour rule
+  (no near-black wash/dots) is icons/textures-adjacent; palette
+  values live here.
+- [LOCKED Skipper, date unknown] Manual border patches only for
+  named cases (E14): M1 Byzantine partition [licence route pending Skipper: GFDL/CC
+  BY-SA fails the footage-finder ledger gate, so M1 use needs his
+  decision] (Wikimedia
+  Byzantium1204-en.svg by Odejea/Akeosnhaoe, GFDL + CC BY-SA
+  3.0/2.5/2.0/1.0, attribution on screen +
+  footer, dashed = approximate, hidden by default), M2 Kerait+
+  Naiman estimate (umber hatch, labelled approximate). Overlay
+  rasters absent in v1: gap. Estimates always dashed/hatched +
+  labelled; schematic never claimed exact.
+
+## §4 References and proof (E12)
+
+- [LOCKED Skipper 2026-12-23] One locked manifest (file + sha256 +
+  traits) is the sole locked reference; every new map set is diffed
+  against it, colour included. Region/tactical reference frames are superseded as categories by
+  continuous zoom; war/micro references stay locked; other frames
+  remain evidence until re-verdicted [TEST pending Skipper]. Episode-2 reference PNGs
+  pointing outside the v1 tree must be secured before selection is
+  treated as complete — recorded gap.
+- Licence summary carried with every base: Cliopatria CC BY 4.0,
+  Natural Earth public domain, Terrarium constituent attributions,
+  M1 GFDL/CC BY-SA. Unclear licence blocks use (footage-finder
+  manifest shape).

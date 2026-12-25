@@ -21,8 +21,9 @@ single render input built from them, not a second source of truth.
 | `teks_kanon` | `lines[].text` | canonical spelling, never `teks_tts` |
 | `berkas` | `lines[].vo_file` | |
 | `durasi_dtk` | `lines[].duration_s` | real WAV duration |
-| `jeda_sesudah_rancang` | `lines[].pause_after_s` | designed pause |
-| `kata_ts` | `lines[].kata_ts` | per-word, relative to line start |
+| `jeda_sesudah_rancang` | `lines[].pause_after_s` | designed pause; required, equals script jeda where written |
+| `kata_ts` | `lines[].kata_ts` | per-word `{kata,i,mulai_s,selesai_s,ts_sumber}`, relative to line start; `ts_sumber` is per word, never a line field |
+| `berkas` + `sha256` | `lines[].vo_file` (bound) | basename + WAV sha256 must match the VO manifest unit; FINAL without `--vo-manifest` is NOT MEASURED |
 | `onset_dtk` | — | first frame above −50 dBFS **inside** the WAV; never a timeline position |
 
 `onset_s` is the line's timeline position from the final onsets
@@ -38,6 +39,7 @@ onsets (assembly-rules, VO placement).
   "schema": "assembly-manifest/1",
   "episode": "baghdad-1251-1264",
   "script_sha256": "<sha256 of locked script>",
+  "vo_manifest": "vo-manifest.json",
   "format_file": "format/v<locked>.json",
   "font_dir": "peta/fonts/",
   "subtitle_names": ["Badr al-Din Lu'lu'"],
@@ -46,7 +48,7 @@ onsets (assembly-rules, VO placement).
   "acts": [
     {"id": "act-1", "title": "<act title>", "chapter_title": "<poetic> (<years>)",
      "blocks": [
-       {"id": "B01", "heading": "<script heading>",
+       {"id": "B01", "heading": "Blok 1 — <family> · <visit> (<years>)",
         "onset_s": 0.0,
         "rel_in": {"background": "rel/bg.png", "rel": "rel/rail.png",
                    "script": "<full script description>",
@@ -65,12 +67,15 @@ onsets (assembly-rules, VO placement).
         "lines": [
           {"id": "JN1", "text": "<locked JN summary text>",
            "vo_file": "vo/JN1.wav", "onset_s": 1.0,
-           "duration_s": 3.0, "pause_after_s": 0.5, "images": []},
+           "duration_s": 3.0, "pause_after_s": 0.5,
+           "images": [{"file": "img/JN1.png", "kind": "map",
+                       "display": "fullscreen", "owner": "04",
+                       "potong_kata": null, "fallback_tier": 0}]},
           {"id": "B01-01", "text": "<locked VO text exactly>",
            "vo_file": "vo/B01-01.wav", "onset_s": 14.40,
            "duration_s": 4.10, "pause_after_s": 0.5,
-           "kata_ts": [{"kata": "<word>", "mulai_s": 0.0,
-                        "selesai_s": 0.3}],
+           "kata_ts": [{"kata": "<word>", "i": 0, "mulai_s": 0.0,
+                        "selesai_s": 0.3, "ts_sumber": "listened"}],
            "burn_in": true,
            "images": [{"file": "img/B01-01a.png", "kind": "map",
                        "display": "fullscreen", "owner": "04",
@@ -86,10 +91,14 @@ onsets (assembly-rules, VO placement).
         "lines": []}
      ]}
   ],
-  "audio": {"vo_ref_lufs": -23.0, "bed": "audio/bed-act1.wav",
-            "sfx_cues": "sfx_cues.json", "room_tone": "audio/room.wav",
+  "audio": {"vo_ref_lufs": -23.0,
+            "beds": [{"act": "act-1", "file": "audio/bed-act1.wav"}],
+            "sfx_cues": "sfx_cues.json", "cues": "cues.json",
+            "room_tone": "audio/room.wav",
             "assets_dir": "audio",
-            "credits_manifest": "credits-manifest.json"},
+            "credits_manifest": "credits-manifest.json",
+            "description": "description.txt",
+            "credit_card": "credit-card.txt"},
   "subtitles": {"ass": "subs.ass", "srt": "subs.srt", "burn_in": true}
 }
 ```
@@ -103,24 +112,44 @@ onsets (assembly-rules, VO placement).
   (`jenis: silence|quote`), never from separate `silence_s`/`quote`
   fields and never recomputed.
 - `"burn_in": false` on a line (quote card) hides only the burned
-  subtitle; the SRT stays complete.
+  subtitle; the SRT stays complete. It is valid only while the line
+  interval overlaps the quote `fase` in its block, and that fase's
+  quote text must equal a script [QUOTE ...] entry.
+- Block `heading` + line membership equal the script headings
+  (`## PROLOG` / `### Blok n` segments); merging blocks to skip a
+  Rel transition FAILs. Every `fase` lies inside its block span
+  (`onset_s` to next block onset / last line end); silence fase
+  never overlaps VO.
+- `audio` keys are a closed set; unknown keys FAIL. `room_tone` is
+  required; `bed` (single) or `beds[]` (one `{act, file}` per act)
+  is required unless `gate0_decision` records a written no-bed
+  decision. `sfx_cues.json` cue ids link through `cues.json`
+  `asset_id` to the credits entry id (05 output contract).
 
 Credits: `credits_manifest` is the real 05 ledger
 (`credits-manifest/1`, `aset[]` with `file=`/`sha256=` in
-`catatan`, resolved under `audio.assets_dir`) judged by 05's
-`ledger_check.py`, or the 05 asset catalog (`assets[]`, kind
-BGM/SFX) judged fail-closed; every used bed/room-tone file needs
-an entry. Invented credit shapes never pass FINAL.
+`catatan`, resolved under `audio.assets_dir`) or the 05 asset
+catalog (`assets[]`, kind BGM/SFX). Both are judged by 05's
+`ledger_check.py` — catalog entries actually used are converted to
+ledger shape and run through the same judge (exact
+`verified-provenance` status only; `attribution_required` never
+trusted). Every used bed/room-tone/SFX asset needs an entry, and
+attribution placement is checked against `description` +
+`credit_card`. Invented credit shapes never pass FINAL.
 
 Validation before any render (refuse, do not patch) is
 `review-qc/scripts/manifest_check.py --manifest
-assembly-manifest.json --script <locked script>` (add `--final`
-for a FINAL render): schema and script sha256, every line text
-equal to the locked script, every `fallback_tier` 0, multi-image
-lines carrying `potong_kata` or a written reason, Rel five inputs
-per transition, VO files present, credits manifest complete for
-FINAL. Exit 1 = refuse and return to the owning stage; exit 3 =
-incomplete (e.g. no `--script`), gate not passed.
+assembly-manifest.json --script <locked script> --vo-manifest
+vo-manifest.json --description description.txt --credit-card
+credit-card.txt` (add `--final` for a FINAL render): schema and
+script sha256, line text/order/directed pauses equal to the locked
+script, blocks equal to script headings, `fallback_tier` present
+and 0, duplicate image content by sha256, multi-image lines
+carrying `potong_kata` or a written reason, Rel five inputs per
+transition, VO binding, credits complete for FINAL. Exit 1 =
+refuse and return to the owning stage; exit 3 = NOT MEASURED
+(e.g. no `--script`, no VO manifest for FINAL, no placement
+files), gate not passed.
 
 ## Command discipline
 

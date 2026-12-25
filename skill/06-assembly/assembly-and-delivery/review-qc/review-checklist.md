@@ -12,24 +12,35 @@ never hold this technical gate.
 
 - [ ] Render hold checked: full-episode render only on a new
       Skipper order; otherwise stop at manifest/contact sheet.
-- [ ] `manifest_check.py --manifest ... --script <locked script>`
-      PASS (exit 0; exit 3 NOT MEASURED is not a pass), `--final`
-      added for a FINAL render.
+- [ ] `manifest_check.py --manifest ... --script <locked script>
+      --vo-manifest ... --description ... --credit-card ...` PASS
+      (exit 0; exit 3 NOT MEASURED is not a pass), `--final` added
+      for a FINAL render. [LOCKED] items FAIL; [TEST pending]
+      items (integration-gate holding, data-sheet/still opening,
+      G-AUDIO-B code-vs-checklist, sfx_cues scope) WARN/record only
+      until Skipper rules — never silently decided.
 
 - [ ] Shot plan sha256 matches locked script; plan fields current
       (no stale fullscreen/rail/thumbnail fields; continuous-zoom
       plans accepted).
-- [ ] Combined per-unit manifest: text == locked script, fallback
-      tier 0 everywhere, no duplicate image in different contexts,
-      multi-image units carry `potong_kata` or written reason, no
-      waiting units, cross-package conflicts 0.
-- [ ] VO manifest: real WAV durations, per-line files present,
-      `kata_ts` real-source for tagged words (estimated = WARN,
-      animatic only), 20-unit pace check recorded [TEST].
+- [ ] Combined per-unit manifest: text/order == locked script,
+      directed pauses mapped at designed length, fallback tier
+      present and 0 everywhere, no duplicate image content
+      (sha256) in different contexts, multi-image units carry
+      `potong_kata` or written reason, no waiting units,
+      cross-package conflicts 0.
+- [ ] VO manifest bound per line (berkas/sha256/teks_kanon/
+      durasi_dtk): real WAV durations, `kata_ts[].ts_sumber`
+      real-source for tagged words (estimated/empty/missing =
+      FAIL FINAL, animatic only), 20-unit pace check recorded
+      [TEST].
 - [ ] Rel five inputs present per transition (Background, Rel,
       Script, original Still, Map); background one whole sheet, no
-      patch; stills unique per block; block list == script headings;
-      quote == [QUOTE LAYAR]; no watermarked preview.
+      patch; stills unique per block; block list == script headings
+      in code (merged blocks FAIL); quote fase text == script
+      [QUOTE] in code; fase inside block span; silence fase never
+      over VO; no watermarked preview. Block opening on data
+      sheet/still: WARN [TEST pending Skipper].
 - [ ] Builder read the locked format file + Alegreya fonts from the
       episode font folder (evidence: file names in log/manifest);
       no silent font fallback.
@@ -60,10 +71,14 @@ never hold this technical gate.
 - [ ] Burn-in present on all levels/stills; plaque form per locked
       format; badge not covered. Render log shows the mux input was
       the burned file (not the unburned join), plus one frame of
-      plaque evidence per block.
+      plaque evidence per block (`--burnin-evidence` dir; without
+      it burn-in is NOT MEASURED in `assembly_qc.py`, never
+      INFO-pass). `burn_in:false` only on a line overlapping a
+      verified quote fase.
 - [ ] Cue limits, timing vs manifest onsets, text == manifest ==
-      locked script: `assembly_qc.py --srt ... --manifest ...
-      --script <locked script>` PASS (exit 0, not 3).
+      locked script, ASS text == burn-in lines: `assembly_qc.py
+      --srt ... --ass ... --manifest ... --script <locked script>`
+      PASS (exit 0, not 3).
 - [ ] [TEST] ASR ear: transcribe the finished file and diff against
       the manifest (pattern: 02 `asr_diff.py`); findings recorded,
       never auto-corrections. Not implemented in this skill yet —
@@ -78,35 +93,51 @@ never hold this technical gate.
       stem saved; stereo preserved.
 - [ ] Bed under VO measured in range; VO-window separation floor met;
       mechanism (incl. ducking) not judged, result measured.
-- [ ] SFX cues: key moments only, merged duplicates, gain band
-      warnings recorded; room tone across the cut; silent-intro
-      tracks offset + fade-in proven by per-second levels.
-- [ ] Loudness re-measured on the encoded file within target
-      (`assembly_qc.py` loudness-I + true-peak PASS); before/after +
-      exact commands in log.
-- [ ] FINAL only with complete verified licence ledger, zero
-      placeholders, and G-AUDIO-B = PASS (USABLE) recorded in the
-      decision document [TEST pointer; gate owned by 05-audio,
-      numbers not copied here]; otherwise ANIMATIC naming +
-      reasons in manifest.
-      Credit card generated from the same manifest; CC BY attribution
-      on card and in description. Credits gate `--final` is not
-      shipped in v2 yet: FINAL evidence is `manifest_check.py
-      --final` + this ledger check.
+- [ ] SFX cues: scope [TEST pending Skipper] (key moments as
+      recorded vs all cues), merged duplicates, gain band warnings
+      recorded; every placed cue linked `sfx_cues -> cues.json
+      asset_id -> credits entry` and licence-checked; bed per act
+      or written Gate 0 decision; room tone across the cut;
+      silent-intro tracks offset + fade-in proven by per-second
+      levels.
+- [ ] Loudness re-measured on the encoded file within the
+      [LOCKED] target owned by assembly-rules (`assembly_qc.py`
+      loudness-I + true-peak PASS — FAIL is FAIL, never WARN);
+      before/after + exact commands in log; report saved
+      (`--report assembly-qc-report.txt`) for the 07 pointer.
+- [ ] FINAL only with complete verified licence ledger for every
+      used BGM/SFX/room-tone asset (ledger and catalog shapes both
+      judged by 05 `ledger_check.py`; exact verified status;
+      `attribution_required` never trusted), zero placeholders,
+      and G-AUDIO-B = PASS (USABLE) recorded in the decision
+      document [TEST pending: code vs checklist; gate owned by
+      05-audio, numbers not copied here]; otherwise ANIMATIC
+      naming + reasons in manifest.
+      Credit card generated from the same manifest; attribution on
+      card AND in description checked in code (`--description` +
+      `--credit-card`; FINAL without both = NOT MEASURED). Credits
+      gate `--final` is not shipped in v2 yet: FINAL evidence is
+      `manifest_check.py --final` + this ledger check.
 
 ## Master file and package
 
-- [ ] `assembly_qc.py --file ... --expect 1920x1080 --detect --srt
-      ... --manifest ... --script <locked script> --segments ...`
-      exit 0. Exit 3 (NOT MEASURED items) is listed and blocks the
-      gate; it is never reported as PASS.
+- [ ] `assembly_qc.py --file ... --detect --srt ... --ass ...
+      --manifest ... --script <locked script> --segments ...
+      --burnin-evidence ... --description ... --credit-card ...
+      --report assembly-qc-report.txt` exit 0 (resolution/fps
+      expectations from the manifest output; a CLI `--expect`
+      disagreeing with the manifest FAILs). Exit 3 (NOT MEASURED
+      items) is listed and blocks the gate; it is never reported
+      as PASS, and "all items measured" is claimed only then.
 - [ ] Duration vs shot plan; sha256 + bytes recorded; unreleased mp4
       not in a public repo.
 - [ ] Chapters from final-file onsets, first 00:00, jump-verified in
       the final file; titles carry year range.
-- [ ] Assembled file + `assembly_qc.py` report (sha256 + RESULT)
-      handed to `07-qc/video-qa` (G-VIDEO-QA) — not straight to
-      SIAP TINJAU. Morning package complete after 07 (final +
+- [ ] Assembled file + saved `assembly-qc-report.txt` (sha256 +
+      RESULT; loudness numbers [LOCKED] here, pointed to by 07,
+      missing/non-PASS report = loudness unproven downstream,
+      never WARN-pass) handed to `07-qc/video-qa` (G-VIDEO-QA) —
+      not straight to SIAP TINJAU. Morning package complete after 07 (final +
       SRT/VTT + chapters + description draft + review sheet + log)
       at SIAP TINJAU; title and locked thumbnail present and
       verified from the image.

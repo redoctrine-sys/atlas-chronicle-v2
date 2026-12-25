@@ -10,9 +10,13 @@ manifest (pysubs2/libass pattern), never from ASR.
 
 - Assembly manifest lines: `id`, `text` (locked VO text exactly,
   canonical spelling), final `onset_s`, `duration_s`, optional
-  `kata_ts` word timestamps, optional `"burn_in": false` (quote
-  card: SRT-only), `subtitle_names` for names never to split
-  (multi-word names protected as one unit).
+  `kata_ts` word timestamps (`{kata,i,mulai_s,selesai_s,ts_sumber}`
+  per the 02 contract), optional `"burn_in": false` (quote card:
+  SRT-only, only while the line interval overlaps the block's quote
+  `fase` — the builder FAILs it anywhere else, and manifest_check
+  requires the quote text to match a script [QUOTE] entry),
+  `subtitle_names` for names never to split (multi-word names
+  protected as one unit).
 - Locked format file (`format_file` in the manifest) carrying the
   plaque style under `subtitles`: `font`, `font_size`, `text_color`
   and `plaque_color` as `#RRGGBB`, `outline_px`, `margin_lr_px`,
@@ -56,11 +60,13 @@ python3 -I creator/scripts/build_subtitles.py \
 
 ## Checks handed to review-qc
 
-`review-qc/scripts/assembly_qc.py --srt subs.srt --manifest
-assembly-manifest.json --script <locked script>` reports cue
-limits, empty/malformed SRT, per-line cue timing against manifest
-`onset_s`/`duration_s`, SRT text against the manifest, and
-manifest text + `script_sha256` against the locked script.
-Without `--script` the last item is NOT MEASURED (exit 3), never
-silently PASS. The checklist item is in
+`review-qc/scripts/assembly_qc.py --srt subs.srt --ass subs.ass
+--manifest assembly-manifest.json --script <locked script>
+--burnin-evidence evidence/` reports cue limits, empty/malformed
+SRT, per-line cue timing against manifest `onset_s`/`duration_s`,
+SRT text against the manifest, manifest text/order +
+`script_sha256` against the locked script, ASS dialogue text
+against the burn-in lines, and frame evidence per block. Without
+`--script`, `--ass`, or `--burnin-evidence` those items are NOT
+MEASURED (exit 3), never silently PASS. The checklist item is in
 `review-qc/review-checklist.md`.

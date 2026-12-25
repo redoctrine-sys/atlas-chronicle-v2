@@ -18,8 +18,13 @@ Rules live in `../../creator/assembly-rules.md`.
 4. **Silent intro.** Music track with a silent intro makes a VO-less
    opening near-silent. Test: per-second levels of the assembled
    opening; offset + 1.2 s fade-in recorded per track.
-5. **False FINAL.** Placeholder or unledgered asset shipped as FINAL.
-   Test: licence ledger complete, sha256 matches, placeholder scan
+5. **False FINAL.** Placeholder or unledgered asset shipped as FINAL
+   — including through the asset-catalog shape, an SFX cue with no
+   `asset_id` link, a bed list under an unknown audio key, or a
+   status that merely starts with "verified".
+   Test: `manifest_check.py --final` with description + credit
+   card; ledger and catalog both judged by 05 `ledger_check.py`,
+   every used asset entered, attribution in both places
    clean — else `_ANIMATIC` name + reasons in manifest.
 6. **Black joins / edge strips.** Black frames at block joins; cream/
    white edge strip where a fullscreen map should reach the edge.
@@ -43,3 +48,15 @@ Rules live in `../../creator/assembly-rules.md`.
 12. **Ghost transitions.** Stacked crossfades leave ghosts; Rel
     motion must be code-drawn without crossfade. Test: frame samples
     mid-transition.
+13. **Hidden subtitles / skipped Rel.** A fake or misplaced quote
+    `fase` hides burned-in subtitles for a whole block, or blocks
+    are merged so a Rel transition disappears. Test:
+    `manifest_check.py --script` — quote text == script [QUOTE],
+    `burn_in:false` only overlapping that fase, blocks == script
+    headings.
+14. **Measured claim without measurement.** QC reports PASS while
+    burn-in, attribution placement, VO binding or block mapping
+    was never checked, or CLI expectations quietly replace the
+    manifest's. Test: NOT MEASURED items listed, exit 3; "all
+    items measured" only with frame evidence + placement files +
+    manifest-governed expectations.

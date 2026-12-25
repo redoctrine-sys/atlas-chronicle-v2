@@ -27,13 +27,14 @@ in `references/superseded.md`.
 
 ## Inputs and refusal (pre-assembly gate)
 
-[TEST] items in this file that are marked "integration gate" are
-still mandatory gates: assembly refuses / the segment is rejected
-exactly as written. The [TEST] label only records that Skipper has
-not yet locked them as rules (pending his verdict on a sounded
-clip); it never makes the check optional.
+[TEST pending Skipper] Whether "integration gate" items hold the
+gate or only WARN is awaiting Skipper's verdict and is not decided
+here. Until he rules: an item that is also [LOCKED] elsewhere FAILs
+under the locked rule; an item that is only [TEST] is recorded as
+WARN and does not hold the gate. [LOCKED] FAIL, [TEST] does not
+hold, NOT MEASURED is never PASS.
 
-- [TEST 2026-12-25, integration gate, pending Skipper] The combined
+- [TEST pending Skipper, integration gate] The combined
   per-unit manifest is the only
   assembly source: ordered images per unit, `potong_kata` (word cut
   point) where an image changes mid-line, kind/display/owner per
@@ -90,7 +91,7 @@ clip); it never makes the check optional.
   inserts designed silence, and completes measured pauses; it never
   recomputes line timing. SRT/ASS cues are built from the same final
   onsets (sync gate).
-- [TEST 2026-12-25, integration gate, pending Skipper] Final
+- [TEST pending Skipper, integration gate] Final
   onsets are used as-is. When a final
   `--onsets-json` (or manifest phase list) is supplied, no extra
   shift parameters (`--extra-per-jn`, `--quote-hold`, `--extra-at`
@@ -101,12 +102,25 @@ clip); it never makes the check optional.
   from measured placement; a mapped pause of 0 s is a recorded FAIL
   for that transition, and the 20-unit spread pace check runs before
   assembly. Pace/speed choices themselves belong to 02-voice-over.
+  Enforced in code against the locked script (the script marker is
+  the instruction): next onset − line end >= script `jeda` and >=
+  `pause_after_s`, `pause_after_s` equals the script jeda where one
+  is written, a directed silence has a covering silence `fase`, and
+  line order by listing and by onset equals script order — all via
+  the official 02 parser rows, never a second parser.
 - [LOCKED, date unknown] `kata_ts` word timestamps from a real
-  source are required for tagged words before a final. The
-  `ts_sumber` vocabulary is owned by 02-voice-over
-  (`asr` / `listened` / `estimated`, vo-rules); assembly points
-  there, never restates its own tokens, and `estimated` is WARN,
-  animatic only — `manifest_check.py --final` rejects it.
+  source are required for tagged words (`kata_aksen`) before a
+  final. Per the 02 manifest contract `ts_sumber` lives per word,
+  `kata_ts[{kata,i,mulai_s,selesai_s,ts_sumber}]`; a line-level
+  `ts_sumber` field is an invented shape and FAILs. The vocabulary
+  is owned by 02-voice-over (`asr` / `listened` / `estimated`);
+  assembly points there. FINAL rejects `estimated`, empty/unknown
+  `ts_sumber`, and missing `kata_ts` on a tagged line; without the
+  locked script, tagged-ness is NOT MEASURED, never PASS. Each line
+  WAV is bound to the 02 VO manifest (`berkas`, `sha256`,
+  `teks_kanon`, `durasi_dtk`, `jeda_sesudah_rancang`); FINAL
+  without `--vo-manifest` is NOT MEASURED, so a stale or swapped
+  WAV of equal duration never passes.
 
 ## Rel Fullscreen transitions, JN, quote, silence
 
@@ -121,8 +135,16 @@ clip); it never makes the check optional.
   Script, original Still, Map — one failure and the final render
   refuses. Small description text comes from the script in full;
   each still is unique to its block; block list in config equals
-  script headings; on-screen quote matches the script [QUOTE LAYAR]
-  entry; watermarked previews are rejected by the gate.
+  script headings; on-screen quote matches the script [QUOTE]
+  entry; watermarked previews are rejected by the gate. Enforced in
+  code: manifest blocks (heading text + line membership) equal the
+  script `## PROLOG` / `### Blok n` segments, so merging blocks to
+  skip a Rel FAILs; a quote `fase` whose text matches no script
+  [QUOTE ...] entry FAILs, and every script quote needs its fase;
+  every `fase` lies inside its block's time span; a silence `fase`
+  never overlaps VO, and a quote `fase` overlaps only the hidden
+  quote-card line. A script without Blok headings leaves block/Rel
+  mapping NOT MEASURED.
 - [LOCKED 2026-12-23 17:40] The block summary (JN) is spoken over
   rail movement, not over a still. JN lines are ordinary manifest
   `lines` entries (text, VO file, onset, duration) and are
@@ -143,11 +165,11 @@ clip); it never makes the check optional.
 - [LOCKED 2026-12-23] Which transitions carry silence/quote is read
   from the episode head / Rel phase manifest; episode-specific JN
   codes are instances, never frozen into this rule.
-- [TEST 2026-12-25] Prolog->first-block and epilog Rel patterns, and
-  the open conflict where a block opens on a data sheet/still instead
-  of a map: record `peta_jenis` as-is and record checklist item 5 as
-  FAIL for that transition until Skipper rules. Do not silently
-  decide it.
+- [TEST pending Skipper] Prolog->first-block and epilog Rel
+  patterns, and the open conflict where a block opens on a data
+  sheet/still instead of a map: record `peta_jenis` as-is and WARN
+  for that transition until Skipper rules — [TEST] does not hold
+  the gate, and the question is not silently decided either way.
 - [LOCKED 2026-12-18, narrowed 2026-12-21] Conditional fullscreen
   interludes inside a shot (3–4 s; ep2+ some post-contact war action,
   max 3 s) remain conditional; they do not replace Rel block
@@ -218,9 +240,12 @@ clip); it never makes the check optional.
   episode — ep1 instance; ep2+ Rel quotes are governed by the Rel
   rules above and counted in the episode head) the burned-in
   subtitle hides while the SRT stays complete
-  (`"burn_in": false` on the line);
-  act curtains without VO carry no cue. The AI badge is never covered
-  by the subtitle plaque.
+  (`"burn_in": false` on the line) — only while that line's interval
+  overlaps the quote `fase` in its block; a quote fase elsewhere on
+  the timeline, or one matching no script [QUOTE] entry, hides
+  nothing and the hidden line FAILs in both `manifest_check.py` and
+  `build_subtitles.py`. Act curtains without VO carry no cue. The
+  AI badge is never covered by the subtitle plaque.
 
 ## Final mix and master loudness (owned here)
 
@@ -253,8 +278,18 @@ clip); it never makes the check optional.
 - [LOCKED, date unknown] SFX cue gain safe
   band -18…-14 dB (outside = manifest warning); per-cue variation
   `gain_db` + `pitch_semitones` -2…+2. Identical SFX cues < 3 frames
-  apart merge. `sfx_cues.json` is hand-written for key moments only.
-  Room tone runs across the whole cut.
+  apart merge. Room tone runs across the whole cut and is required
+  in the manifest; a bed (`audio.bed`, or `audio.beds[]` one entry
+  per act) is required unless a written Gate 0 decision
+  (`audio.gate0_decision`) records no bed. Unknown `audio` keys
+  FAIL — an unrecognised bed list is never silently ignored.
+- [TEST pending Skipper] `sfx_cues.json` scope (hand-written for
+  key moments only, as recorded here, vs all cues) awaits Skipper's
+  verdict and is not decided in this file. Whatever its scope,
+  every placed cue is licence-checked in code: `sfx_cues[].id` ->
+  `cues.json` `asset_id` -> credits entry id (05 output contract),
+  and a cue file or unchosen asset (`empty_reason`) never ships
+  FINAL.
 - [LOCKED, date unknown] A VO-less opening must not be near-silent:
   measure each music track's intro level; a track with a silent intro
   starts after its measured silent intro (per-track offset) with a
@@ -285,13 +320,27 @@ clip); it never makes the check optional.
   `07-qc/video-qa`; continuity-review records the status in the QC
   pack.
 
+  Whether G-AUDIO-B is enforced in code or stays a checklist item
+  is [TEST pending Skipper]; assembly does not decide it and adds
+  no code check for it until he rules.
+
   Status note (not part of the lock above, 2026-12-25): the mix
   tool carrying this convention and a standalone credits gate
   (`--final` binary) are not shipped in v2 yet; until they ship,
-  FINAL evidence is `manifest_check.py --final` — which judges the
-  real 05 ledger (`aset[]`) through 05's `ledger_check.py`, or the
-  05 asset catalog fail-closed — plus the checklist ledger items,
-  and without that evidence the output cannot be called FINAL.
+  FINAL evidence is `manifest_check.py --final` plus the checklist
+  ledger items, and without that evidence the output cannot be
+  called FINAL. The credits gate has ONE licence judge, 05's
+  `ledger_check.py`, for both shapes: the real ledger (`aset[]`)
+  directly, and the 05 asset catalog (`assets[]`) by converting the
+  used entries to ledger shape and running the same judge — no
+  second, looser judge lives in 06. Catalog status must be exactly
+  `verified-provenance` (anything else, e.g. an ear verdict still
+  pending, FAILs FINAL); `attribution_required` is never trusted,
+  the licence decides in the judge. Every used non-VO asset —
+  beds per act, room tone, SFX cue assets — needs its entry, and
+  attribution placement in description AND credit card is checked
+  in code (`--description` + `--credit-card`); FINAL without both
+  files is NOT MEASURED.
 - [LOCKED, date unknown] One credits manifest (`credits-manifest/1`)
   covers all assets and is required before a final render; an asset
   without a source or marked unclear holds the final render and
@@ -341,8 +390,14 @@ clip); it never makes the check optional.
 - [LOCKED, date unknown] Skipper is the final reviewer; his
   eye/ear verdict overrides any gate result. Assembly hands the
   assembled file **plus its `assembly_qc.py` report** (sha256 +
-  RESULT) to `07-qc/video-qa` (G-VIDEO-QA) — assembly does not go
-  straight to SIAP TINJAU. One morning package after 07: final
+  RESULT, saved with `--report assembly-qc-report.txt`) to
+  `07-qc/video-qa` (G-VIDEO-QA) — assembly does not go straight to
+  SIAP TINJAU. The loudness numbers above are [LOCKED] and owned
+  here; 07 points to this rule and to that report and never
+  restates or waives them — a missing or non-PASS 06 report leaves
+  loudness unproven downstream, never WARN-passed. (Enforcement
+  inside 07's own executor is the 07 lane's to land; the numbers
+  and the pointer are recorded here.) One morning package after 07: final
   file + SRT/VTT + chapters + description draft + review sheet +
   log, stopping at SIAP TINJAU. No "finished" claim and no upload
   until Skipper has watched the whole thing with sound and

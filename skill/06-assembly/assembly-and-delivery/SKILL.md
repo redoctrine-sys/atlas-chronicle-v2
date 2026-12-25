@@ -24,12 +24,14 @@ copied here — they live in `creator/assembly-rules.md`.
 
 ## Inputs and outputs
 
-- In: shot plan JSON with script sha256 (`03-shot-plan`), VO manifest
-  with real per-line WAV files (`02-voice-over`), combined per-unit
-  image manifest, BGM/SFX decision document + credits manifest
-  (`05-audio`), gate-passed stills/panels/maps (`04-video-creator`),
-  Rel Fullscreen inputs. Assembly consumes these; it never re-times
-  VO, re-decides music, or patches visuals with overlays.
+- In: shot plan JSON with script sha256 (`03-shot-plan`), locked
+  script, VO manifest with real per-line WAV files
+  (`02-voice-over`), combined per-unit image manifest, BGM/SFX
+  decision document + `cues.json` + credits manifest (`05-audio`),
+  gate-passed stills/panels/maps (`04-video-creator`), Rel
+  Fullscreen inputs, description + credit-card texts for attribution
+  placement. Assembly consumes these; it never re-times VO,
+  re-decides music, or patches visuals with overlays.
 - Out: master file (FINAL or ANIMATIC, labelled as such) plus its
   `assembly_qc.py` report, handed to `07-qc/video-qa` (G-VIDEO-QA)
   before any SIAP TINJAU claim; burned-in subtitles plus SRT/VTT
@@ -52,12 +54,16 @@ copied here — they live in `creator/assembly-rules.md`.
    Log every external command verbatim.
 2. Pre-assembly gate on the manifest just built:
    `review-qc/scripts/manifest_check.py
-   --manifest assembly-manifest.json --script <locked script>`
-   (manifest completeness, fallback 0, text == locked script via
-   the official 02 parser, Rel five inputs, credits ledger for
-   FINAL judged by 05's ledger_check.py). Exit 1 = refuse to
-   start, return to the owning stage; exit 3 = incomplete, gate
-   not passed.
+   --manifest assembly-manifest.json --script <locked script>
+   --vo-manifest vo-manifest.json --description description.txt
+   --credit-card credit-card.txt` (add `--final` for FINAL:
+   completeness, fallback 0, text/order/directed pauses == locked
+   script via the official 02 parser, blocks == script headings,
+   Rel five inputs, kata_ts per word, VO binding, every used
+   BGM/SFX/room-tone asset judged by 05's ledger_check.py in both
+   ledger and catalog shapes, attribution in two places). Exit 1 =
+   refuse to start, return to the owning stage; exit 3 = NOT
+   MEASURED, gate not passed.
 3. Assemble per block: VO lines placed from the manifest (JN lines
    are ordinary lines, spoken over rail movement), Rel Fullscreen
    at every block transition with its timed `fase`, stills/panels/
@@ -73,14 +79,19 @@ copied here — they live in `creator/assembly-rules.md`.
 6. Chapters from block onsets of the final file
    (`creator/scripts/chapters.py --file <final>`), jump-verified.
 7. Gate G-ASSEMBLY (`review-qc/review-checklist.md`) including
-   `assembly_qc.py` with `--detect --srt --manifest --script
-   --segments`; NOT MEASURED (exit 3) is not a pass. FINAL also
-   requires the G-AUDIO-B pointer (05-owned, see rules); otherwise
-   ANIMATIC.
-8. Hand the assembled file + `assembly_qc.py` report (sha256 +
-   RESULT) to `07-qc/video-qa` for G-VIDEO-QA; only after 07 does
-   the delivery package reach SIAP TINJAU for Skipper's eye/ear
-   verdict.
+   `assembly_qc.py` with `--detect --srt --ass --manifest --script
+   --segments --burnin-evidence <frame dir> --description
+   --credit-card --report assembly-qc-report.txt`; expectations
+   come from the manifest output, burn-in without frame evidence
+   and attribution without both texts are NOT MEASURED (exit 3),
+   never a pass. FINAL also requires the G-AUDIO-B pointer
+   (05-owned, [TEST pending] code-vs-checklist, see rules);
+   otherwise ANIMATIC.
+8. Hand the assembled file + saved `assembly-qc-report.txt`
+   (sha256 + RESULT; loudness numbers owned by assembly-rules,
+   pointed to downstream, never waived) to `07-qc/video-qa` for
+   G-VIDEO-QA; only after 07 does the delivery package reach SIAP
+   TINJAU for Skipper's eye/ear verdict.
    Only after explicit approval, and only on Skipper's order:
    upload Unlisted first with the AI label and badge; public
    release is a separate Skipper order.
@@ -88,7 +99,7 @@ copied here — they live in `creator/assembly-rules.md`.
 Not shipped in v2 yet: the mix tool (FINAL/ANIMATIC exit-code
 convention in the rules) and a standalone credits gate (`--final`
 binary). Until they ship, FINAL rests on `manifest_check.py
---final` (which runs 05's ledger_check.py on the real ledger)
+--final` (05's ledger_check.py judging ledger and catalog alike)
 plus the checklist ledger items; without that evidence the output
 cannot be called FINAL. [Status note, not a Skipper lock.]
 
@@ -96,9 +107,9 @@ cannot be called FINAL. [Status note, not a Skipper lock.]
 
 ```text
 A=skill/06-assembly/assembly-and-delivery
-python3 -I $A/review-qc/scripts/manifest_check.py --manifest assembly-manifest.json --script locked-script.md
+python3 -I $A/review-qc/scripts/manifest_check.py --manifest assembly-manifest.json --script locked-script.md --vo-manifest vo-manifest.json --description description.txt --credit-card credit-card.txt --final
 python3 -I $A/creator/scripts/build_subtitles.py --manifest assembly-manifest.json --ass subs.ass --srt subs.srt
 python3 -I $A/creator/scripts/chapters.py --manifest assembly-manifest.json --file final.mp4
-python3 -I $A/review-qc/scripts/assembly_qc.py --file final.mp4 --expect 1920x1080 --detect --srt subs.srt --manifest assembly-manifest.json --script locked-script.md --segments segments.json
+python3 -I $A/review-qc/scripts/assembly_qc.py --file final.mp4 --detect --srt subs.srt --ass subs.ass --manifest assembly-manifest.json --script locked-script.md --segments segments.json --burnin-evidence evidence/ --description description.txt --credit-card credit-card.txt --report assembly-qc-report.txt
 python3 -I $A/tests/run_fixtures.py
 ```

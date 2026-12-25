@@ -6,14 +6,30 @@ ffprobe streams/resolution/fps/pix_fmt/colour tags, whole-file and
 per-segment (--segments) A/V duration difference (<= 1 frame plus
 --aac-priming-s as recorded in the render log), loudness re-measured
 on the encoded file (ebur128 peak; digital silence parses as -inf
-and FAILs), black (1-frame)/freeze/silence detection with Rel `fase`
-quote/silence ranges exempted, sha256+bytes, and SRT checks: cue
-limits, non-empty/well-formed cues, per-line timing against manifest
+and FAILs; the -16 LUFS +/-0.5 / TP <= -1.0 numbers are [LOCKED]
+and owned by 06 assembly-rules — downstream stages point here and
+to this report, they never restate or waive them), black
+(1-frame)/freeze/silence detection with Rel `fase` quote/silence
+ranges exempted, sha256+bytes, and SRT checks: cue limits,
+non-empty/well-formed cues, per-line timing against manifest
 onsets, text against the manifest, and — with --script — manifest
-text against the locked script plus script_sha256. --srt without
---manifest is exit 2; --srt without --script leaves
-manifest-vs-locked-script NOT MEASURED. Burn-in presence is NOT
-measured by this script; the checklist owns frame evidence.
+text/order against the locked script plus script_sha256. --srt
+without --manifest is exit 2; --srt without --script leaves
+manifest-vs-locked-script NOT MEASURED.
+
+Resolution/fps expectations come from the manifest output when
+--manifest is given; --expect/--fps that disagree with the manifest
+FAIL instead of quietly lowering the bar, and a FINAL manifest that
+is not 1920x1080@30 FAILs however well the file matches it.
+Burn-in is measured honestly: --ass proves the burn-in cue text,
+--burnin-evidence <dir with one frame file per block id> proves
+frame evidence exists (plaque content stays the checklist/HUMAN
+item); without evidence burn-in is NOT MEASURED, never INFO-pass.
+Attribution placement is checked in code (--description +
+--credit-card through manifest_check's credits gate, judged by
+05 ledger_check.py); without both files it is NOT MEASURED.
+--report <path> saves this exact output (assembly-qc-report.txt)
+as the evidence handed to 07-qc.
 
 Anything unmeasurable or not requested (--detect/--srt/--segments
 omitted, or --srt without --file = SRT ONLY) is NOT MEASURED,
@@ -24,13 +40,14 @@ Exit 0 all items measured and passing, 1 a measured item fails,
 3 nothing failed but items NOT MEASURED — gate not passed.
 External ffmpeg/ffprobe only.
 """
-import argparse, hashlib, importlib.util, json, pathlib, re, subprocess, sys
+import argparse, contextlib, hashlib, io, json, math, pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]
                        / "creator" / "scripts"))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from cue_rules import (MAX_CHARS, MAX_LINES, MAX_CPS, MIN_DUR, MAX_DUR,
                        GAP_FRAMES, MIN_WORDS_LINE, norm_text)
-from manifest_check import parse_locked_script
+from manifest_check import (parse_locked_rows, audio_used,
+                            check_credits, placement_paths)
 
 TARGET_I, TOL_I, MAX_TP = -16.0, 0.5, -1.0
 
@@ -191,7 +208,8 @@ def check_script(script_path, man):
         problems.append(f"script_sha256 mismatch: manifest {want_sha[:12]}… "
                         f"!= locked script {sha[:12]}…")
     try:
-        script_lines = parse_locked_script(script_path)
+        rows = parse_locked_rows(script_path)
+        script_lines = {r["id_baris"]: r["teks_kanon"] for r in rows}
     except SystemExit as e:
         problems.append(f"locked script unparseable by 02 parse_naskah: {e}")
         return problems
@@ -208,14 +226,45 @@ def check_script(script_path, man):
             problems.append(f"{lid}: manifest text != locked script text")
     for lid in sorted(set(script_lines) - man_ids):
         problems.append(f"{lid}: in locked script, missing from manifest")
+    listed = [l.get("id") for l in manifest_lines(man)]
+    script_ids = [r["id_baris"] for r in rows]
+    if set(listed) == set(script_ids) and listed != script_ids:
+        problems.append(f"manifest line order {listed} != locked "
+                        f"script order {script_ids}")
     return problems
+
+
+def check_ass(ass_path, man):
+    """ASS Dialogue text == manifest burn-in lines, concatenated.
+    Proves the burn-in cue text; burned pixels need frame evidence."""
+    p = pathlib.Path(ass_path)
+    if not p.exists():
+        return [f"ASS file not found: {ass_path}"]
+    dialogues = []
+    for line in p.read_text().splitlines():
+        if line.startswith("Dialogue:"):
+            parts = line.split(",", 9)
+            if len(parts) == 10:
+                dialogues.append(parts[9].replace("\\N", " "))
+    if not dialogues:
+        return ["ASS has no Dialogue cues (burn-in empty)"]
+    want = " ".join(l["text"] for l in manifest_lines(man)
+                    if l.get("burn_in") is not False)
+    got = " ".join(dialogues)
+    if norm_text(got) != norm_text(want):
+        return [f"ASS dialogue text != manifest burn-in lines "
+                f"({norm_text(got)[:60]!r} vs {norm_text(want)[:60]!r})"]
+    return []
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", help="assembled media file")
-    ap.add_argument("--expect", default="1920x1080")
-    ap.add_argument("--fps", type=float, default=30)
+    ap.add_argument("--expect",
+                    help="expected WxH; must agree with manifest "
+                         "output when --manifest is given")
+    ap.add_argument("--fps", type=float,
+                    help="expected fps; must agree with manifest")
     ap.add_argument("--detect", action="store_true",
                     help="black/freeze/silence detection")
     ap.add_argument("--srt")
@@ -225,64 +274,120 @@ def main():
                     help="JSON list [{id, path}] for per-segment A/V diff")
     ap.add_argument("--aac-priming-s", type=float, default=0.0,
                     help="recorded AAC priming allowance for A/V diff")
+    ap.add_argument("--ass", help="ASS burn-in file to text-check")
+    ap.add_argument("--burnin-evidence",
+                    help="dir holding one frame file per block id "
+                         "(<block>.png/.jpg); without it burn-in "
+                         "is NOT MEASURED")
+    ap.add_argument("--description",
+                    help="description text (attribution placement)")
+    ap.add_argument("--credit-card",
+                    help="credit card text (attribution placement)")
+    ap.add_argument("--report",
+                    help="save this output to a report file "
+                         "(assembly-qc-report.txt for 07-qc)")
     a = ap.parse_args()
+    report_lines = []
+
+    def emit(*parts):
+        line = " ".join(str(x) for x in parts)
+        report_lines.append(line)
+        print(line)
+
+    def finish(code):
+        if a.report:
+            pathlib.Path(a.report).write_text(
+                "\n".join(report_lines) + "\n")
+        return code
     if not 0.0 <= a.aac_priming_s <= 0.1:
-        print("cannot run: --aac-priming-s must be within 0..0.1 s "
+        emit("cannot run: --aac-priming-s must be within 0..0.1 s "
               "(recorded AAC priming, never a blanket tolerance)")
-        return 2
+        return finish(2)
     if not a.file and not a.srt:
-        print("nothing to check: pass --file and/or --srt")
-        return 2
+        emit("nothing to check: pass --file and/or --srt")
+        return finish(2)
     if a.srt and not a.manifest:
-        print("cannot run: --srt requires --manifest "
+        emit("cannot run: --srt requires --manifest "
               "(timing/text have nothing to check against)")
-        return 2
+        return finish(2)
     man = None
     if a.manifest:
         try:
             man = json.loads(pathlib.Path(a.manifest).read_text())
         except Exception as e:
-            print(f"cannot run: manifest unreadable: {e}")
-            return 2
+            emit(f"cannot run: manifest unreadable: {e}")
+            return finish(2)
     fails, not_measured = [], []
+    man_out = (man or {}).get("output", {}) or {}
+    man_expect = f"{man_out.get('width')}x{man_out.get('height')}" \
+        if man_out.get("width") and man_out.get("height") else None
+    man_fps = float(man_out["fps"]) if isinstance(
+        man_out.get("fps"), (int, float)) and \
+        math.isfinite(man_out["fps"]) else None
+    eff_expect = man_expect or a.expect
+    eff_fps = man_fps or a.fps or 30.0
 
     def item(name, ok, detail=""):
-        print(f"{'PASS' if ok else 'FAIL'} {name} {detail}".rstrip())
+        emit(f"{'PASS' if ok else 'FAIL'} {name} {detail}".rstrip())
         if not ok:
             fails.append(name)
 
     def nm(name, why):
         not_measured.append(name)
-        print(f"NOT MEASURED {name} ({why})")
+        emit(f"NOT MEASURED {name} ({why})")
 
     try:
         if a.file:
             p = pathlib.Path(a.file)
             if not p.exists():
-                print(f"cannot run: {a.file} missing")
-                return 2
+                emit(f"cannot run: {a.file} missing")
+                return finish(2)
             data = p.read_bytes()
-            print(f"INFO sha256 {hashlib.sha256(data).hexdigest()} "
+            emit(f"INFO sha256 {hashlib.sha256(data).hexdigest()} "
                   f"bytes {len(data)}")
-            print("INFO burn-in presence not measured by this script; "
-                  "checklist frame evidence owns it")
+            emit("INFO loudness numbers owned by 06 "
+                 "assembly-rules [LOCKED]; this report is the "
+                 "evidence handed to 07-qc, which points here")
             info = probe(p)
             if info is None:
-                print("cannot run: ffprobe failed "
+                emit("cannot run: ffprobe failed "
                       "(tool missing or unreadable file)")
-                return 2
+                return finish(2)
             streams = info.get("streams", [])
             v = next((s for s in streams if s["codec_type"] == "video"), None)
             au = next((s for s in streams if s["codec_type"] == "audio"), None)
             item("video-stream", v is not None)
             item("audio-stream", au is not None,
                  "(no audio = FAIL, never silent pass)")
+            if man and a.expect and man_expect and \
+                    a.expect != man_expect:
+                item("expect-vs-manifest", False,
+                     f"--expect {a.expect} != manifest output "
+                     f"{man_expect}; the manifest governs, CLI "
+                     "never lowers the bar")
+            if man and a.fps and man_fps and \
+                    abs(a.fps - man_fps) > 0.01:
+                item("fps-vs-manifest", False,
+                     f"--fps {a.fps} != manifest fps {man_fps}")
+            if man_out.get("kind") == "FINAL":
+                item("final-format",
+                     man_expect == "1920x1080" and man_fps == 30.0,
+                     f"FINAL manifest {man_expect}@{man_fps} "
+                     "(ep2+ final is 1920x1080@30)")
             if v:
                 got = f"{v['width']}x{v['height']}"
-                item("resolution", got == a.expect, f"{got} expect {a.expect}")
+                if eff_expect:
+                    item("resolution", got == eff_expect,
+                         f"{got} expect {eff_expect} "
+                         "(from manifest output)" if man_expect
+                         else f"{got} expect {eff_expect}")
+                else:
+                    nm("resolution",
+                       "no --manifest output and no --expect")
                 num, den = (v.get("r_frame_rate", "0/1").split("/") + ["1"])[:2]
                 fps = float(num) / float(den or 1)
-                item("fps", abs(fps - a.fps) < 0.01, f"{fps:.3f} expect {a.fps}")
+                item("fps", abs(fps - eff_fps) < 0.01,
+                     f"{fps:.3f} expect {eff_fps}")
                 item("pix_fmt", v.get("pix_fmt") == "yuv420p",
                      v.get("pix_fmt", "?"))
                 prim = v.get("color_primaries")
@@ -290,7 +395,7 @@ def main():
                     item("color-primaries", prim == "bt709", prim)
                 else:
                     nm("color-primaries", "untagged stream")
-            tol = 1.0 / a.fps + a.aac_priming_s
+            tol = 1.0 / eff_fps + a.aac_priming_s
             if v and au and "duration" in v and "duration" in au:
                 diff = abs(float(v["duration"]) - float(au["duration"]))
                 item("av-duration-diff", diff <= tol,
@@ -301,8 +406,8 @@ def main():
                 try:
                     segs = json.loads(pathlib.Path(a.segments).read_text())
                 except Exception as e:
-                    print(f"cannot run: segments unreadable: {e}")
-                    return 2
+                    emit(f"cannot run: segments unreadable: {e}")
+                    return finish(2)
                 bad = []
                 if not isinstance(segs, list) or not segs:
                     bad.append("segments list empty (no segment measured)")
@@ -354,7 +459,7 @@ def main():
                                for lo, hi in ranges)
 
                 hits = detect_ranges(
-                    p, f"blackdetect=d={1.0/a.fps:.4f}:pix_th=0.10", "black")
+                    p, f"blackdetect=d={1.0/eff_fps:.4f}:pix_th=0.10", "black")
                 if hits is None:
                     nm("blackdetect", "ffmpeg failed")
                 else:
@@ -393,36 +498,102 @@ def main():
                "streams/detection NOT MEASURED, gate not passed")
         if a.srt:
             if not pathlib.Path(a.srt).exists():
-                print(f"cannot run: {a.srt} missing")
-                return 2
-            fps = float(man.get("output", {}).get("fps", a.fps))
+                emit(f"cannot run: {a.srt} missing")
+                return finish(2)
+            fps = eff_fps
             problems = check_srt(a.srt, man, fps)
             item("srt-cues", not problems, "; ".join(problems[:5]))
             if a.script:
                 if not pathlib.Path(a.script).exists():
-                    print(f"cannot run: {a.script} missing")
-                    return 2
+                    emit(f"cannot run: {a.script} missing")
+                    return finish(2)
                 problems = check_script(a.script, man)
                 item("script-text+sha256", not problems,
                      "; ".join(problems[:5]))
             else:
                 nm("manifest-vs-locked-script",
                    "--script not given; SRT checked against manifest only")
+        # burn-in: ASS text + frame evidence, else NOT MEASURED
+        if a.file:
+            if a.ass and man:
+                problems = check_ass(a.ass, man)
+                item("burn-in-ass-text", not problems,
+                     "; ".join(problems[:5]))
+            elif a.ass:
+                nm("burn-in-ass-text", "--ass without --manifest")
+            else:
+                nm("burn-in-ass-text", "--ass not given")
+            if a.burnin_evidence and man:
+                ev = pathlib.Path(a.burnin_evidence)
+                block_ids = [b.get("id") for act in man.get("acts", [])
+                             for b in act.get("blocks", [])]
+                missing = [bid for bid in block_ids
+                           if not any(f.is_file() and f.stat().st_size
+                                      for f in ev.glob(f"{bid}.*"))]
+                item("burn-in-frame-evidence", not missing,
+                     f"missing frame evidence for block(s) {missing} "
+                     f"in {ev}" if missing else
+                     f"one frame file per block in {ev} (plaque "
+                     "content is the checklist/HUMAN item)")
+            else:
+                nm("burn-in-frame-evidence",
+                   "--burnin-evidence not given; burned pixels "
+                   "unproven, never INFO-pass")
+        # attribution placement in code, judged by 05 ledger_check
+        if man:
+            base = pathlib.Path(a.manifest).resolve().parent
+
+            def resolve(rel):
+                q = pathlib.Path(rel)
+                return q if q.is_absolute() else base / q
+
+            credit_fails, credit_nm = [], []
+            placement = placement_paths(
+                a, man.get("audio", {}) or {}, base, resolve,
+                lambda m: credit_fails.append(m))
+            if placement and placement[0]:
+                used = audio_used(man, base)
+                for msg in used["problems"]:
+                    credit_fails.append(msg)
+                if man_out.get("kind") == "FINAL":
+                    credit_fails += used["final_problems"]
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    check_credits(man.get("audio", {}) or {}, base,
+                                  resolve,
+                                  man_out.get("kind") == "FINAL",
+                                  lambda m: credit_fails.append(m),
+                                  lambda m: credit_nm.append(m),
+                                  used["used_files"],
+                                  used["used_ids"], placement)
+                for ln in buf.getvalue().splitlines():
+                    emit(ln)
+                item("credits+attribution-placement",
+                     not credit_fails,
+                     "; ".join(credit_fails[:5]))
+            else:
+                if credit_fails:
+                    item("credits+attribution-placement", False,
+                         "; ".join(credit_fails[:5]))
+                else:
+                    nm("credits+attribution-placement",
+                       "--description/--credit-card not given; "
+                       "two-place attribution unchecked in code")
     except FileNotFoundError as e:
-        print(f"cannot run: tool missing: {e.filename}")
-        return 2
+        emit(f"cannot run: tool missing: {e.filename}")
+        return finish(2)
     if not_measured:
-        print("NOT MEASURED items:", ", ".join(not_measured),
+        emit("NOT MEASURED items:", ", ".join(not_measured),
               "— gate cannot fully pass on these")
     if fails:
-        print("RESULT FAIL fails:", ", ".join(fails))
-        return 1
+        emit("RESULT FAIL fails:", ", ".join(fails))
+        return finish(1)
     if not_measured:
-        print("RESULT INCOMPLETE (nothing failed, items not measured; "
+        emit("RESULT INCOMPLETE (nothing failed, items not measured; "
               "gate not passed)")
-        return 3
-    print("RESULT PASS (all items measured)")
-    return 0
+        return finish(3)
+    emit("RESULT PASS (all items measured)")
+    return finish(0)
 
 
 if __name__ == "__main__":

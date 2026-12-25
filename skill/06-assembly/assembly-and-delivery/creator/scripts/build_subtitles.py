@@ -11,7 +11,10 @@ multi-word) never split, no cue ending on a preposition/article
 onset+duration; `kata_ts` word timestamps, when present on a line,
 anchor sub-cue starts to real word onsets, else proportional by
 characters. A line with "burn_in": false (quote card) is written to
-the SRT only, never to the ASS.
+the SRT only, never to the ASS — and only when the line interval
+actually overlaps a quote fase in its block; a quote fase elsewhere
+on the timeline hides nothing (manifest_check additionally requires
+the quote text to match a script [QUOTE] entry).
 
 Plaque style is read from the manifest's locked `format_file`
 (`subtitles` object: font, font_size, text_color, plaque_color as
@@ -23,7 +26,7 @@ so OutlineColour is in the Format and set to the plaque colour.
 
 Stdlib only. Exit 0 ok, 1 cue-rule violation, 2 cannot run.
 """
-import argparse, json, pathlib, re, sys
+import argparse, json, math, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from cue_rules import (MAX_CHARS, MAX_LINES, MAX_CPS, MIN_DUR, MAX_DUR,
                        GAP_FRAMES, MIN_WORDS_LINE)
@@ -209,17 +212,37 @@ def main():
     prev_end = None
     for act in man.get("acts", []):
         for block in act.get("blocks", []):
-            quote_block = any(
-                isinstance(f, dict) and f.get("jenis") == "quote"
-                for f in (block.get("rel_in") or {}).get("fase", []))
+            quote_fase = [(float(f["mulai_s"]), float(f["selesai_s"]))
+                          for f in (block.get("rel_in") or {})
+                          .get("fase", [])
+                          if isinstance(f, dict)
+                          and f.get("jenis") == "quote"
+                          and isinstance(f.get("mulai_s"), (int, float))
+                          and isinstance(f.get("selesai_s"), (int, float))
+                          and math.isfinite(f["mulai_s"])
+                          and math.isfinite(f["selesai_s"])]
             for line in block.get("lines", []):
-                if line.get("burn_in") is False and not quote_block:
-                    problems.append(
-                        f"{line.get('id','?')}: burn_in:false outside a "
-                        "quote fase block (burned-in subtitles "
-                        "mandatory; only the quote card hides)")
                 lid = line.get("id", "?")
-                start, dur = float(line["onset_s"]), float(line["duration_s"])
+                try:
+                    start = float(line["onset_s"])
+                    dur = float(line["duration_s"])
+                except (KeyError, TypeError, ValueError):
+                    problems.append(f"{lid}: onset_s/duration_s "
+                                    "missing or non-numeric")
+                    continue
+                if not (math.isfinite(start) and math.isfinite(dur)):
+                    problems.append(f"{lid}: onset_s/duration_s "
+                                    "non-finite (NaN never passes)")
+                    continue
+                if line.get("burn_in") is False and not any(
+                        start < fe and fs < start + dur
+                        for fs, fe in quote_fase):
+                    problems.append(
+                        f"{lid}: burn_in:false but the line interval "
+                        f"{start}-{start + dur}s does not overlap a "
+                        "quote fase in its block (burned-in subtitles "
+                        "mandatory; only the quote card hides, and "
+                        "only while it is on screen)")
                 if dur <= 0:
                     problems.append(f"{lid}: duration_s {dur} <= 0")
                     continue

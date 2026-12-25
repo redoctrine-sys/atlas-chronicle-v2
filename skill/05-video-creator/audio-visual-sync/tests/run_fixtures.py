@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Fixtures for sync_check.py."""
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+SCRIPT = (Path(__file__).resolve().parent.parent
+          / "review-qc/scripts/sync_check.py")
+CLEAN = {
+    "vo_lines": [{"id": "L1", "text": "Baghdad fell in 1258",
+                  "onset_s": 10.0, "end_s": 13.0}],
+    "bindings": [{"id": "B1", "line_id": "L1", "trigger_word": "Baghdad",
+                  "visual_onset_s": 10.1, "word_onset_s": 10.0}],
+    "subtitle_cues": [{"id": "C1", "line_id": "L1",
+                       "start_s": 10.0, "end_s": 13.0}],
+}
+
+
+def variant(mutator):
+    data = copy.deepcopy(CLEAN)
+    mutator(data)
+    return data
+
+
+CASES = [
+    ("clean", CLEAN, 0),
+    ("dead-anchor", variant(
+        lambda d: d["bindings"][0].update(line_id="L9")), 1),
+    ("trigger-absent", variant(
+        lambda d: d["bindings"][0].update(trigger_word="Cairo")), 1),
+    ("late-warn", variant(
+        lambda d: d["bindings"][0].update(visual_onset_s=11.0)), 0),
+    ("estimated-warn", variant(
+        lambda d: d["bindings"][0].update(estimated=True)), 0),
+    ("missing-word-onset", variant(
+        lambda d: d["bindings"][0].pop("word_onset_s")), 1),
+    ("empty-bindings", variant(lambda d: d.update(bindings=[])), 2),
+    ("cue-text-differs", variant(
+        lambda d: d["subtitle_cues"][0].update(text="Bagdad fell")), 1),
+    ("cue-overlap", variant(lambda d: d["subtitle_cues"].append(
+        {"id": "C2", "line_id": "L1", "start_s": 12.0, "end_s": 14.0})), 1),
+    ("cue-dead", variant(
+        lambda d: d["subtitle_cues"][0].update(line_id="L9")), 1),
+]
+
+
+def main() -> int:
+    bad = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, data, want in CASES:
+            p = Path(tmp) / f"{name}.json"
+            p.write_text(json.dumps(data), encoding="utf-8")
+            got = subprocess.run([sys.executable, "-I", str(SCRIPT),
+                                  "--sync", str(p)],
+                                 capture_output=True, text=True).returncode
+            print(f"{name}: exit {got} want {want} "
+                  f"{'ok' if got == want else 'MISMATCH'}")
+            bad += got != want
+    print("ALL PASS" if not bad else f"{bad} MISMATCH")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

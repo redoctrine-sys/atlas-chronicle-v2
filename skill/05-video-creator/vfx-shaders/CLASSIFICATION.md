@@ -1,15 +1,13 @@
-# VFX & Shaders — classification catalog
+# VFX & Shaders — selection record
 
-[UNSELECTED — awaiting Skipper selection]
+Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TEST (trial proposal in that home), POINTER (other stage/folder), REJECTED (recorded in superseded). Nothing here is a second rule home.
 
-Material gathered from Atlas v1 and related custom skills, classified into this discipline. Nothing here is an active v2 rule until Skipper selects it one by one. Status notes record the material's standing in v1 (locked / test / proposal / archive), not a v2 verdict.
-
-| Material | Source in v1 / custom skills | Standing in v1 | Note |
-|---|---|---|---|
-| Map effects: fire, flood wash, territory animation | v1 skills/animasi-code-peta/SKILL.md §2-3, §7 | test | Schematic where unverified |
-| Wash border gradient, dose +1 | v1 map-timeline wash sections (2026-12-21/23) | locked in v1 | Color-pipeline overlap |
-| Procedural backgrounds and assets (SVG techniques) | custom-skills/procedural-backgrounds/SKILL.md (686 lines) | general craft | Environment overlap |
-| Three.js 3D background sets | custom-skills/threejs-scenes/SKILL.md | general craft | Standing limit: not locked labels/levels/thumbnail/fortress |
-| Path-traced 3D, frozen clock | custom-skills/hyperframes/references/path-tracing.md | general craft |  |
-| Seam transitions, white-flash guard | custom-skills/seam-craft/SKILL.md (70 lines) | general craft | State-machine overlap |
-| Ambient particles: snow, dust, parallax | custom-skills/motion-design/patterns/ambient-continuous.md | general craft |  |
+| Material | Verdict | Home / reason |
+|---|---|---|
+| Map effects: fire, flood wash, territory animation | SELECTED + TEST | vfx look; flood shape locked 2026-12-24 |
+| Wash border gradient, dose +1 | SELECTED | color-pipeline values, vfx edge |
+| Procedural backgrounds and assets (SVG techniques) | POINTER | 03-raw-asset/environment candidate |
+| Three.js 3D background sets | REJECTED | standing limit kept |
+| Path-traced 3D, frozen clock | REJECTED | flat parchment map |
+| Seam transitions, white-flash guard | TEST | guard concept only |
+| Ambient particles: snow, dust, parallax | TEST | off by default |

@@ -1,15 +1,13 @@
-# Layout — classification catalog
+# Layout — selection record
 
-[UNSELECTED — awaiting Skipper selection]
+Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TEST (trial proposal in that home), POINTER (other stage/folder), REJECTED (recorded in superseded). Nothing here is a second rule home.
 
-Material gathered from Atlas v1 and related custom skills, classified into this discipline. Nothing here is an active v2 rule until Skipper selects it one by one. Status notes record the material's standing in v1 (locked / test / proposal / archive), not a v2 verdict.
-
-| Material | Source in v1 / custom skills | Standing in v1 | Note |
-|---|---|---|---|
-| Frame furniture: torn border, inset 272x154, legend B 272 | v1 skills/map-timeline/SKILL.md furniture sections (2026-12-22) | locked in v1 | Tension with Vox world-map frames unresolved; selection decides |
-| Data sheet panel types T3/P3/A3/C3c, fullscreen vs panel by information | v1 skills/map-timeline/PANEL-DATA-SHEET.md + docs/PANEL-DATA-SHEET-TERKUNCI.md | locked set, test sizing | Typography overlap: style home proposed raw-asset/typography |
-| Inset keymap in war/tactical/micro | v1 map-timeline inset section (2026-12-21) | Skipper rule in v1 |  |
-| Label hierarchy, banner icons, shield tokens 50x61 | v1 map-timeline label/banner sections | locked in v1 | Emblem only when verified |
-| Composition format, layout audit, overlays/cards | custom-skills/hyperframes/references/format.md, overlays.md | general craft |  |
-| Caption overlay model drop/rail/embed | custom-skills/captions-overlay/SKILL.md (96 lines) | doctrine in source | Subtitle style home proposed typography; placement here |
-| Layer stack architecture | custom-skills/procedural-backgrounds/SKILL.md §1 | general craft |  |
+| Material | Verdict | Home / reason |
+|---|---|---|
+| Frame furniture: torn border, inset 272x154, legend B 272 | SELECTED | layout geometry; zoom-frame use pending Skipper |
+| Data sheet panel types T3/P3/A3/C3c, fullscreen vs panel | SELECTED + TEST | set locked; sizing/fullscreen test |
+| Inset keymap in war/tactical/micro | SELECTED + TEST | geometry locked; parent re-homing pending after category deletion |
+| Label hierarchy, banner icons, shield tokens 50x61 | SELECTED | layout; banner category pending verdict |
+| Composition format, layout audit, overlays/cards | REJECTED | HyperFrames system not a home; rect proof adopted |
+| Caption overlay model drop/rail/embed | REJECTED | locked plaque: typography style, assembly gate |
+| Layer stack architecture | TEST | concept in synthesis only |

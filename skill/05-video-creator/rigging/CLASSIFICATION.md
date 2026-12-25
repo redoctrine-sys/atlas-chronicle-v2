@@ -1,12 +1,10 @@
-# Rigging — classification catalog
+# Rigging — selection record
 
-[UNSELECTED — awaiting Skipper selection]
+Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TEST (trial proposal in that home), POINTER (other stage/folder), REJECTED (recorded in superseded). Nothing here is a second rule home.
 
-Material gathered from Atlas v1 and related custom skills, classified into this discipline. Nothing here is an active v2 rule until Skipper selects it one by one. Status notes record the material's standing in v1 (locked / test / proposal / archive), not a v2 verdict.
-
-| Material | Source in v1 / custom skills | Standing in v1 | Note |
-|---|---|---|---|
-| Five war-model rigs | v1 skills/rigging-*/ (248 lines total) | test v0.1.0 | Sub-catalogs in each rigging folder |
-| Movement of war/micro troops, anti-stiff rig | v1 map-timeline SKILL.md lines 1589-1672 | test | Feel awaiting Skipper verdict |
-| Character animation: IK, poses, gestures | custom-skills/character-animation/SKILL.md (301 lines) | general craft | Stickman origin |
-| Banner troop icons, leader shield solid, gradient arrows | v1 map-timeline icon/movement sections | locked in v1 | Layout overlap |
+| Material | Verdict | Home / reason |
+|---|---|---|
+| Five war-model rigs | TEST | rigging creator/references/rig-profiles.md |
+| Movement of war/micro troops, anti-stiff rig | TEST | rigging rules, default off |
+| Character animation: IK, poses, gestures | REJECTED | stickman origin, not troop rigs |
+| Banner troop icons, leader shield solid, gradient arrows | SELECTED | rigging unit marks + layout banner note |

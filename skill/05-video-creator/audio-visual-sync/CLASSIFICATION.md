@@ -1,15 +1,13 @@
-# Audio & Visual Sync — classification catalog
+# Audio & Visual Sync — selection record
 
-[UNSELECTED — awaiting Skipper selection]
+Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TEST (trial proposal in that home), POINTER (other stage/folder), REJECTED (recorded in superseded). Nothing here is a second rule home.
 
-Material gathered from Atlas v1 and related custom skills, classified into this discipline. Nothing here is an active v2 rule until Skipper selects it one by one. Status notes record the material's standing in v1 (locked / test / proposal / archive), not a v2 verdict.
-
-| Material | Source in v1 / custom skills | Standing in v1 | Note |
-|---|---|---|---|
-| Beat bound to VO word in rigging models | v1 skills/rigging-*/SKILL.md 'Beat ke kata VO' | test v0.1.0 |  |
-| Zoom lands on place word; pin timing defect noted | v1 map-timeline Vox/prologue test rules (2026-12-24/25) | test | Camera overlap |
-| Subtitle plaque Alegreya 24px, timing per cue | v1 map-timeline subtitle section (2026-12-22) | locked in v1 | Style home proposed typography; sync here; gate in assembly |
-| Captions: words, timings, groups, fit and place | custom-skills/hyperframes/references/captions.md | general craft |  |
-| Sound: clock, music, effects, levels | custom-skills/hyperframes/references/sound.md | general craft | Audio stage overlap; sync only here |
-| Punch-in zoom on sound | custom-skills/gsap-motion/SKILL.md | general craft |  |
-| Click ignites next beat (cursor) | custom-skills/oversized-cursor/SKILL.md | house convention in source |  |
+| Material | Verdict | Home / reason |
+|---|---|---|
+| Beat bound to VO word in rigging models | TEST | sync measurement + script |
+| Zoom lands on place word; pin timing defect noted | TEST | camera rule, sync measurement |
+| Subtitle plaque Alegreya 24px, timing per cue | POINTER + SELECTED | style typography, timing here, gate assembly |
+| Captions: words, timings, groups, fit and place | REJECTED as home | cues from locked text; fit typography/layout |
+| Sound: clock, music, effects, levels | POINTER | 06-audio / 07-assembly |
+| Punch-in zoom on sound | TEST | small-test camera vocabulary |
+| Click ignites next beat (cursor) | REJECTED | trigger is VO word |

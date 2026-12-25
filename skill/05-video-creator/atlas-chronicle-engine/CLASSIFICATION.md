@@ -1,16 +1,14 @@
-# Atlas Chronicle Engine (executor) — classification catalog
+# Atlas Chronicle Engine (executor) — selection record
 
-[UNSELECTED — awaiting Skipper selection]
+Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TEST (trial proposal in that home), POINTER (other stage/folder), REJECTED (recorded in superseded). Nothing here is a second rule home.
 
-Material gathered from Atlas v1 and related custom skills, classified into this discipline. Nothing here is an active v2 rule until Skipper selects it one by one. Status notes record the material's standing in v1 (locked / test / proposal / archive), not a v2 verdict.
-
-| Material | Source in v1 / custom skills | Standing in v1 | Note |
-|---|---|---|---|
-| Engine skill: asset tree, frame render, QA gate, regression compare | v1 skills/atlas-chronicle-engine/SKILL.md (388 lines) + references/riwayat.md | executor in v1 | Recorded as executor, not a discipline rule home |
-| Episode 1204 engine: data-shot, engine-block, peta, format | v1 engines/atlas-chronicle-1204/ | executor, episode 1 | 368 tracked engine files across v1 engines |
-| Episode 1258 Baghdad engine: data, data-shot, engine-block, peta | v1 engines/atlas-chronicle-1258/ | executor, episode 2 | Beat path known slow/black-frame history; selection decides reuse |
-| Rel Fullscreen engine + examples | v1 engines/rel-fullscreen-engine/ | executor | State-machine rules classified there |
-| Ship v4 locked asset + PNG | v1 engines/ship-v4-terkunci/ | locked asset in v1 | Raw-asset candidate; recorded here as executor input |
-| Thumbnail engine + locked assets | v1 engines/thumbnail-engine/ | executor | Border regenerated from reference, never scaled flat |
-| Render/QC engine notes, chunked rendering design | custom-skills/render-video/SKILL.md (87 lines) | partly design only | Assembly/QC overlap |
-| Remotion / HyperFrames render routes | custom-skills/remotion-video/, hyperframes-cli/ | general craft | Alternative executors, unselected |
+| Material | Verdict | Home / reason |
+|---|---|---|
+| Engine skill: asset tree, frame render, QA gate, regression | POINTER | EXECUTOR.md contract; code stays v1 |
+| Episode 1204 engine | POINTER | episode 1, not re-rendered |
+| Episode 1258 Baghdad engine | POINTER | reuse per production, beat-path history recorded |
+| Rel Fullscreen engine + examples | POINTER | executes state-machine declarations |
+| Ship v4 locked asset + PNG | POINTER | locked asset, home icons-tokens I2, not moved without verdict |
+| Thumbnail engine + locked assets | POINTER | 03-raw-asset/thumbnail candidate |
+| Render/QC engine notes, chunked rendering design | TEST | executor contract concepts; QC homes 08-qc |
+| Remotion / HyperFrames render routes | REJECTED for now | unselected alternatives, licence check first |

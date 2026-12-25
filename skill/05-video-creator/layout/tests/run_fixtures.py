@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Fixtures for layout_check.py: pass, overlap FAIL, out-of-frame
+FAIL, safe-margin WARN-only, unreadable exit 2."""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parent.parent / "review-qc/scripts/layout_check.py"
+CASES = [
+    ("pass", {"frame": [1920, 1080], "rects": [
+        {"id": "a", "kind": "label", "x": 100, "y": 100, "w": 200, "h": 40},
+        {"id": "inset", "kind": "inset", "x": 1616, "y": 32, "w": 272, "h": 154}]}, 0),
+    ("overlap", {"frame": [1920, 1080], "rects": [
+        {"id": "a", "kind": "label", "x": 100, "y": 100, "w": 200, "h": 40},
+        {"id": "b", "kind": "label", "x": 150, "y": 110, "w": 200, "h": 40}]}, 1),
+    ("out-of-frame", {"frame": [1920, 1080], "rects": [
+        {"id": "a", "kind": "label", "x": 1900, "y": 100, "w": 200, "h": 40}]}, 1),
+    ("safe-warn", {"frame": [1920, 1080], "safe_margin": 64, "rects": [
+        {"id": "a", "kind": "label", "x": 10, "y": 100, "w": 200, "h": 40}]}, 0),
+    ("empty", {"frame": [1920, 1080], "rects": []}, 2),
+    ("bad-kind", {"frame": [1920, 1080], "rects": [
+        {"id": "a", "kind": "Label", "x": 100, "y": 100, "w": 10, "h": 10},
+        {"id": "b", "kind": "Label", "x": 100, "y": 100, "w": 10, "h": 10}]}, 1),
+    ("label-over-inset", {"frame": [1920, 1080], "rects": [
+        {"id": "a", "kind": "label", "x": 1650, "y": 50, "w": 200, "h": 40},
+        {"id": "inset", "kind": "inset", "x": 1616, "y": 32,
+         "w": 272, "h": 154}]}, 1),
+    ("duplicate", {"frame": [1920, 1080], "rects": [
+        {"id": "a", "kind": "label", "x": 100, "y": 100, "w": 10, "h": 10},
+        {"id": "a", "kind": "label", "x": 300, "y": 100, "w": 10, "h": 10}]}, 1),
+]
+
+
+def main() -> int:
+    bad = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, data, want in CASES:
+            p = Path(tmp) / f"{name}.json"
+            p.write_text(json.dumps(data), encoding="utf-8")
+            got = subprocess.run([sys.executable, "-I", str(SCRIPT),
+                                  "--rects", str(p)],
+                                 capture_output=True, text=True).returncode
+            print(f"{name}: exit {got} want {want} "
+                  f"{'ok' if got == want else 'MISMATCH'}")
+            bad += got != want
+        p = Path(tmp) / "broken.json"
+        p.write_text("{not json", encoding="utf-8")
+        got = subprocess.run([sys.executable, "-I", str(SCRIPT),
+                              "--rects", str(p)],
+                             capture_output=True, text=True).returncode
+        print(f"broken: exit {got} want 2 {'ok' if got == 2 else 'MISMATCH'}")
+        bad += got != 2
+    print("ALL PASS" if not bad else f"{bad} MISMATCH")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

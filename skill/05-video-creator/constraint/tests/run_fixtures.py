@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Fixtures for constraint_check.py: clean pass + each locked
+violation FAILs + broken input exit 2."""
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+SCRIPT = (Path(__file__).resolve().parent.parent
+          / "review-qc/scripts/constraint_check.py")
+def party(name, **kw):
+    base = {k: False for k in ("drawn", "acting", "contact", "garrison",
+            "vassal", "vo_named", "labelled", "exits_castle",
+            "script_exit")}
+    base.update(kw, name=name)
+    return base
+
+
+CLEAN = {"shots": [{"id": "S1", "has_legend": True,
+                    "legend": ["Mongols", "Georgian vassals"],
+                    "siege": True, "encircled": True,
+                    "contact_shot": True, "contact_visible": True,
+                    "route": True, "route_source": "fact sheet",
+                    "schematic": False,
+                    "parties": [
+                        party("Mongols", drawn=True, acting=True),
+                        party("Georgian vassals", drawn=True, acting=True,
+                              vassal=True, vo_named=True, labelled=True),
+                        party("Garrison", garrison=True)]}]}
+
+
+def variant(mutator):
+    data = copy.deepcopy(CLEAN)
+    mutator(data["shots"][0])
+    return data
+
+
+CASES = [
+    ("clean", CLEAN, 0),
+    ("idle-garrison", variant(lambda s: s["parties"][2].update(drawn=True)), 1),
+    ("garrison-contact-ok", variant(lambda s: (
+        s["parties"][2].update(drawn=True, contact=True),
+        s["legend"].append("Garrison"))), 0),
+    ("vassal-unlabelled", variant(
+        lambda s: s["parties"][1].update(labelled=False)), 1),
+    ("legend-absent", variant(lambda s: s["legend"].append("Franks")), 1),
+    ("legend-missing", variant(lambda s: s["legend"].pop()), 1),
+    ("open-siege", variant(lambda s: s.update(encircled=False)), 1),
+    ("contact-invisible", variant(
+        lambda s: s.update(contact_visible=False)), 1),
+    ("castle-exit", variant(lambda s: s["parties"][2].update(
+        exits_castle=True)), 1),
+    ("route-unsourced", variant(lambda s: s.update(route_source=None)), 1),
+    ("route-schematic-ok", variant(lambda s: s.update(
+        route_source=None, schematic=True)), 0),
+    ("missing-flag", variant(lambda s: s.pop("siege")), 1),
+    ("string-flag", variant(
+        lambda s: s["parties"][0].update(acting="false")), 1),
+    ("empty-parties", variant(lambda s: s.update(parties=[])), 1),
+    ("legend-without-flag", variant(
+        lambda s: s.update(has_legend=False)), 1),
+    ("flood-legend-ok", variant(lambda s: s.update(
+        legend=["Mongols", "Georgian vassals", "Flood"],
+        legend_symbols=["Flood"])), 0),
+    ("garrison-contact-undrawn", variant(
+        lambda s: s["parties"][2].update(contact=True)), 1),
+    ("vassal-not-acting", variant(
+        lambda s: s["parties"][1].update(acting=False)), 1),
+]
+
+
+def main() -> int:
+    bad = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, data, want in CASES:
+            p = Path(tmp) / f"{name}.json"
+            p.write_text(json.dumps(data), encoding="utf-8")
+            got = subprocess.run([sys.executable, "-I", str(SCRIPT),
+                                  "--shots", str(p)],
+                                 capture_output=True, text=True).returncode
+            print(f"{name}: exit {got} want {want} "
+                  f"{'ok' if got == want else 'MISMATCH'}")
+            bad += got != want
+        p = Path(tmp) / "broken.json"
+        p.write_text("[]", encoding="utf-8")
+        got = subprocess.run([sys.executable, "-I", str(SCRIPT),
+                              "--shots", str(p)],
+                             capture_output=True, text=True).returncode
+        print(f"broken: exit {got} want 2 {'ok' if got == 2 else 'MISMATCH'}")
+        bad += got != 2
+    print("ALL PASS" if not bad else f"{bad} MISMATCH")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -33,3 +33,9 @@ Example: `20261225-baghdad-vo-production-vo-manifest-v0.7.1.json` (in `vo-produc
 Unreleased episode material (MP4, VO audio, episode assets) never
 enters this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
+
+## Workflow position
+
+**Position: sequential, after 01-script.** VO waits for the locked script. Its locked timing later unlocks two parallel consumers: 06-audio and 05-video-creator/sync.
+
+Full order (sequential / parallel / final): root `README.md`.

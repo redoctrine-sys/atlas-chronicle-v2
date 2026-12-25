@@ -33,3 +33,9 @@ Example: `20261225-baghdad-assembly-and-delivery-assembly-manifest-v2.3.1.json` 
 Unreleased episode material (MP4, VO audio, episode assets) never
 enters this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
+
+## Workflow position
+
+**Position: final, sequential.** Assembly starts only after shots (05) and audio (06) are done; QC (08) runs after assembly. Nothing here is parallel with production lanes.
+
+Full order (sequential / parallel / final): root `README.md`.

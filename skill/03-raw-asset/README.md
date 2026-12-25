@@ -40,3 +40,9 @@ Example: `20261225-baghdad-data-sheets-data-sheet-selection-v1.0.1.md` (in `data
 Unreleased episode material (MP4, VO audio, episode assets) never
 enters this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
+
+## Workflow position
+
+**Position: sequential, after 02-voice-over, before 04-shot-plan.** Assets are gathered after VO so the shot plan is built on assets that actually exist. Inside the stage, asset types (still, footage, environment, typography, icons-tokens, textures-frames, data-sheets, thumbnail) can be gathered in parallel.
+
+Full order (sequential / parallel / final): root `README.md`.

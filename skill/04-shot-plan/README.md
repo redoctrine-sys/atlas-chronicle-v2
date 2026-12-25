@@ -33,3 +33,9 @@ Example: `20261225-baghdad-story-and-shots-shot-plan-v1.0.1.md` (in `story-and-s
 Unreleased episode material (MP4, VO audio, episode assets) never
 enters this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
+
+## Workflow position
+
+**Position: sequential, after 03-raw-asset.** The shot plan waits for script, VO timing and real assets. It is the gate that unlocks the parallel shot lanes of 05-video-creator.
+
+Full order (sequential / parallel / final): root `README.md`.

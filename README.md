@@ -6,7 +6,7 @@ and not modified.
 
 The folder structure follows the stages of making a video: eight
 stage folders (`skill/01-script/` … `skill/08-qc/`), each with its
-own `README.md`, holding 25 skills in total. Every skill folder
+own `README.md`, holding 19 skills in total. Every skill folder
 carries `SKILL.md` (the rules — one rule, one home), `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
 work results. Start from the stage README, then the skill README,
@@ -22,15 +22,46 @@ skill/
                       data-sheets, thumbnail (v1 material catalogued,
                       UNSELECTED pending selection)
   04-shot-plan/       story-and-shots
-  05-video-creator/   lighting, camera, layout, rigging, constraint,
-                      keyframe-curve, vfx-shaders, color-pipeline,
-                      state-machine, audio-visual-sync,
-                      atlas-chronicle-engine, map-timeline, map-creator,
-                      map-code-animation
+  05-video-creator/   scene, motion, effects, sync
+                      (four function skills, slimmed 2026-12-25
+                      from ten disciplines + four pointer folders)
   06-audio/           bgm-sfx-creator (filled)
   07-assembly/        assembly-and-delivery (filled)
   08-qc/              continuity-review, video-qa (filled)
 ```
+
+## Workflow: what is sequential, what is parallel, what is last
+
+This section is the canonical home of the workflow order; stage
+READMEs only state their own position in it.
+
+```text
+SEQUENTIAL (each waits for the previous)
+  01-script -> 02-voice-over -> 03-raw-asset -> 04-shot-plan
+
+PARALLEL per shot, after the shot plan exists
+  05-video-creator/scene    (layout + lighting)
+  05-video-creator/motion   (camera, curves, rigging, constraint)
+  05-video-creator/effects  (vfx look, beat/Rel state)
+  06-audio                  (BGM/SFX choice, after VO; parallel
+                             with the shot lanes above)
+
+SEQUENTIAL inside 05, after the parallel lanes
+  05-video-creator/sync     (only after VO timing is locked)
+  scene colour pass         (LAST inside 05: colour judges the
+                             combined frame, so it runs after
+                             layout/lighting/motion/effects)
+
+FINAL, sequential
+  07-assembly  (after shots + audio are done)
+  08-qc        (last; nothing ships before QC)
+```
+
+Rules of thumb: a stage starts only when its input above exists;
+parallel lanes never wait for each other, only for the shot plan
+(and audio only for VO); sync and colour are deliberately late
+because they judge timing and the combined frame; assembly and QC
+close the line in that order.
 
 ## Results: where work goes and how it is named
 

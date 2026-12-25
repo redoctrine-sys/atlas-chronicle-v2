@@ -34,3 +34,9 @@ Example: `20261225-baghdad-continuity-review-qc-report-v1.3.1.md` (in `continuit
 Unreleased episode material (MP4, VO audio, episode assets) never
 enters this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
+
+## Workflow position
+
+**Position: last.** QC runs after assembly (07) and closes the line; nothing ships before QC. Per-shot QC checks may run during production, but the final QC verdict is sequential and last.
+
+Full order (sequential / parallel / final): root `README.md`.

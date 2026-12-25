@@ -33,3 +33,9 @@ Example: `20261225-baghdad-script-forge-script-v4.0.1.md` (in `script-forge/resu
 Unreleased episode material (MP4, VO audio, episode assets) never
 enters this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
+
+## Workflow position
+
+**Position: first, sequential.** Nothing starts before the script; VO (02) waits for the locked script. No parallel lane feeds this stage.
+
+Full order (sequential / parallel / final): root `README.md`.

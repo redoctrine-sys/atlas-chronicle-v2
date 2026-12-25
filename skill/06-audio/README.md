@@ -33,3 +33,9 @@ Example: `20261225-baghdad-bgm-sfx-creator-cue-list-v2.3.1.md` (in `bgm-sfx-crea
 Unreleased episode material (MP4, VO audio, episode assets) never
 enters this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
+
+## Workflow position
+
+**Position: parallel lane.** BGM/SFX choice starts after VO (02) exists and runs in parallel with the 05-video-creator shot lanes; it does not wait for shots, and shots do not wait for it. Assembly (07) waits for both.
+
+Full order (sequential / parallel / final): root `README.md`.

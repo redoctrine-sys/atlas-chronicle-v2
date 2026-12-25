@@ -187,6 +187,6 @@ _RIV = None
 def load_rivers_all():
     global _RIV
     if _RIV is None:
-        d = json.load(open(os.path.join(DATA, 'ne_10m_rivers_lake_centerlines.geojson'), encoding='utf8'))
+        d = json.load(open(os.path.join(DATA, '20261225-umum-environment-data-ne-10m-rivers-lake-centerlines.geojson'), encoding='utf8'))
         _RIV = [(f['properties']['name'], shape(f['geometry'])) for f in d['features']]
     return _RIV

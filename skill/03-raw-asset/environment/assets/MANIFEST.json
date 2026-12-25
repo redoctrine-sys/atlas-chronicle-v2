@@ -25,16 +25,16 @@
   },
   {
     "name": "code-dem/ep2-1258/api_world.py",
-    "size": 7027,
-    "sha256": "3379b36a2e3822416b6a10d5f97149895dc3b864010a6927f080b4e7cb0f23b3",
+    "size": 7058,
+    "sha256": "e4e19ac29a991c2391f13f36bfc01d85e26d93772ec6bd6e9b50420d667df856",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/api_world.py"
   },
   {
     "name": "code-dem/ep2-1258/base_zoom_1258.py",
-    "size": 6101,
-    "sha256": "d0549834907b052a44b1f7d7ef74c1603e88d638a1cdd87a4fc35b2eddcac71b",
+    "size": 6261,
+    "sha256": "ac05c59cdc5a403eafdb90e308d5143cd6496313dc38fab0be4e9bbd533925cf",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/base_zoom_1258.py"
@@ -49,24 +49,24 @@
   },
   {
     "name": "code-dem/ep2-1258/kamera_world.py",
-    "size": 7241,
-    "sha256": "66798c27f60446611921000b6c74131d91da8597219dfce640df0121f7da9216",
+    "size": 7383,
+    "sha256": "6ca806d56750c98365b2c1853a1e1f5331665e3a9b4929aed180d8b92affe1cf",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/kamera_world.py"
   },
   {
     "name": "code-dem/ep2-1258/render_peta_dunia_1258.py",
-    "size": 23117,
-    "sha256": "b33da76f1bc864338ef71d8d0da0d3a2db222a94d53ea15f3eac62429ea3e02a",
+    "size": 23276,
+    "sha256": "e976f7f3e336d5394dc6902a158d8227839eb2549f0f7276c88b9e7de1bc7491",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/render_peta_dunia_1258.py"
   },
   {
     "name": "code-dem/landscape.py",
-    "size": 26945,
-    "sha256": "68a4452a7f4a44da5a656b84f2f488639e9df50e53333fc027dcd717bd7e82a9",
+    "size": 26976,
+    "sha256": "917b3eebf0cfe85caf5f0e78c3bab5b01d5dcf818e8e81feeb444e92db8e81b8",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E11 war/micro generative landscape code, locked model",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/landscape.py"
@@ -81,16 +81,16 @@
   },
   {
     "name": "code-dem/render_peta_dunia_1204_v4.py",
-    "size": 49260,
-    "sha256": "cd0d95b0d8f827248e18ab81a98a6cafd26f61567205cbe7224dbf6578eba98d",
+    "size": 49588,
+    "sha256": "955d692374cff8d474881b0d8cfc9e1870a917325b0c0cb116245f9e844ba382",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E2 world render v4 reference implementation locked",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/render_peta_dunia_1204_v4.py"
   },
   {
     "name": "code-dem/terrain_layer.py",
-    "size": 10290,
-    "sha256": "78bc1bc01accc9c7df3c83bfdb43fc6371c42f71e5e8c1cbe44cbef1da941ea0",
+    "size": 10383,
+    "sha256": "b87893dae7f613b5c82785d1ac70eec75d484010e88db333dec7621207d87923",
     "licence": "Own code; DEM data Terrarium constituent licences (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); exact attribution mandatory",
     "status": "E3 Terrarium DEM pipeline locked 2026-12-15; tiles fetched per project, no cache copied",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/terrain_layer.py"
@@ -104,603 +104,678 @@
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/terrarium.py"
   },
   {
-    "name": "data/README-cliopatria.md",
-    "size": 626,
-    "sha256": "4060b8aa09f65d38c0168897544bdfcdcce62cddc12fc8b5f1b83caee8b8c946",
+    "name": "data/20261225-umum-environment-data-readme-cliopatria.md",
+    "size": 719,
+    "sha256": "7d73148286614d5153d0193aa8838b2f87ac702fed97b1c8ead515ae0c64c2a3",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E4 dataset readme",
-    "source": "~/workspace/engine-lanjut-20261218/peta/README.md"
+    "source": "~/workspace/engine-lanjut-20261218/peta/README.md",
+    "old_name": "data/README-cliopatria.md"
   },
   {
-    "name": "data/cliopatria.geojson.zip",
+    "name": "data/20261225-umum-environment-data-cliopatria-geojson.zip",
     "size": 47151553,
     "sha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E4 locked main border source; snapshot filtered per episode, rebuilt per year range",
-    "source": "~/workspace/engine-lanjut-20261218/peta/cliopatria.geojson.zip"
+    "source": "~/workspace/engine-lanjut-20261218/peta/cliopatria.geojson.zip",
+    "old_name": "data/cliopatria.geojson.zip"
   },
   {
-    "name": "data/ne_10m_land.zip",
+    "name": "data/20261225-umum-environment-data-ne-10m-land.zip",
     "size": 3269070,
     "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
     "licence": "Natural Earth public domain",
     "status": "E5 coastline 10m in production use v1",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/regional/ne_10m_land.zip"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/regional/ne_10m_land.zip",
+    "old_name": "data/ne_10m_land.zip"
   },
   {
-    "name": "data/ne_10m_rivers_lake_centerlines.geojson",
+    "name": "data/20261225-umum-environment-data-ne-10m-rivers-lake-centerlines.geojson",
     "size": 816964,
     "sha256": "e64ebb197b4d69c1afe8e8dad40c522a7c457dae97a99d962b6c98701a98704b",
     "licence": "Natural Earth public domain",
     "status": "E5 rivers/lake centerlines; Chaikin-smoothed at render",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/ne_10m_rivers_lake_centerlines.geojson"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/ne_10m_rivers_lake_centerlines.geojson",
+    "old_name": "data/ne_10m_rivers_lake_centerlines.geojson"
   },
   {
-    "name": "data/ne_110m_land.geojson",
+    "name": "data/20261225-umum-environment-data-ne-110m-land.geojson",
     "size": 138160,
     "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
     "licence": "Natural Earth public domain",
     "status": "E5 coastline in production use v1",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/ne_110m_land.geojson"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/ne_110m_land.geojson",
+    "old_name": "data/ne_110m_land.geojson"
   },
   {
-    "name": "masks/garis-v4-indeks.json",
+    "name": "masks/20261225-umum-environment-masks-garis-v4-indeks.json",
     "size": 36055,
     "sha256": "51ae15a06a9efe387668e4c638c90f132aa82f0a3ec2dd26377c4e2fa584e8fc",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E8 border-line mask index only; 134 mask rasters ABSENT in v1 (gap)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/garis-v4/indeks.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/garis-v4/indeks.json",
+    "old_name": "masks/garis-v4-indeks.json"
   },
   {
-    "name": "masks/mask-angevin-empire-1206-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-angevin-empire-1206-v4.png",
     "size": 11793,
     "sha256": "5d2684a27268c837d26a0a5280d15d53b4893a479d692675ec862d2f8d9a3f37",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-angevin-empire-1206-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-angevin-empire-1206-v4.png",
+    "old_name": "masks/mask-angevin-empire-1206-v4.png"
   },
   {
-    "name": "masks/mask-angevin-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-angevin-v4.png",
     "size": 13526,
     "sha256": "c515f4c3e9c1d670433b335fbe01484ac699e895ecf3f11b0ca7b3fce2889e65",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-angevin-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-angevin-v4.png",
+    "old_name": "masks/mask-angevin-v4.png"
   },
   {
-    "name": "masks/mask-ayyubid-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-ayyubid-v4.png",
     "size": 17271,
     "sha256": "8dc0e3c7989efa68cdaf684b8d17dc5358d3ed28839c097770f875ea38973fda",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-ayyubid-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-ayyubid-v4.png",
+    "old_name": "masks/mask-ayyubid-v4.png"
   },
   {
-    "name": "masks/mask-byzantine-empire-1279-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-byzantine-empire-1279-v4.png",
     "size": 11355,
     "sha256": "b8367bfd84daf72aa5a627a693a8f296cb879b486399a09daa39c73e852e9e8d",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-byzantine-empire-1279-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-byzantine-empire-1279-v4.png",
+    "old_name": "masks/mask-byzantine-empire-1279-v4.png"
   },
   {
-    "name": "masks/mask-byzantine-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-byzantine-v4.png",
     "size": 13637,
     "sha256": "84092464c66e5c535b0733865b1c85233327cef5260c63fc26205b5584738f68",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-byzantine-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-byzantine-v4.png",
+    "old_name": "masks/mask-byzantine-v4.png"
   },
   {
-    "name": "masks/mask-champa-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-champa-v4.png",
     "size": 9969,
     "sha256": "64584161a32d856779ed3a1a18f5fca706d893c66ac62214e3dc58cd4302856a",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-champa-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-champa-v4.png",
+    "old_name": "masks/mask-champa-v4.png"
   },
   {
-    "name": "masks/mask-despotate-of-epirus-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-despotate-of-epirus-v4.png",
     "size": 9314,
     "sha256": "c97295513eb3a396bae2004a5aed2a7a2f7f23ee3c81beb2065e09c989abfded",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-despotate-of-epirus-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-despotate-of-epirus-v4.png",
+    "old_name": "masks/mask-despotate-of-epirus-v4.png"
   },
   {
-    "name": "masks/mask-empire-of-trebizond-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-empire-of-trebizond-v4.png",
     "size": 9594,
     "sha256": "e7cf2441886b71c9862baaa715b4ce1792dfd82f63b8d9b15b369904db1ac613",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-empire-of-trebizond-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-empire-of-trebizond-v4.png",
+    "old_name": "masks/mask-empire-of-trebizond-v4.png"
   },
   {
-    "name": "masks/mask-ghurid-dynasty-1206-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-ghurid-dynasty-1206-v4.png",
     "size": 14287,
     "sha256": "a5bf97e3a80d348a751ca9b0ff223861f8cc2d9e4ba50c4d726c43954f7f95dd",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-ghurid-dynasty-1206-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-ghurid-dynasty-1206-v4.png",
+    "old_name": "masks/mask-ghurid-dynasty-1206-v4.png"
   },
   {
-    "name": "masks/mask-ghurid-dynasty-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-ghurid-dynasty-v4.png",
     "size": 14243,
     "sha256": "b93fe0353a5960503c33e7c3f39c0b3763c4014b254cea167722bdd9d9c3d5c8",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-ghurid-dynasty-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-ghurid-dynasty-v4.png",
+    "old_name": "masks/mask-ghurid-dynasty-v4.png"
   },
   {
-    "name": "masks/mask-great-jin-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-great-jin-v4.png",
     "size": 15222,
     "sha256": "c2ff0152224376a60451b709a49b9f1fc297711fb0fb060276164ca9d1e616a2",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-great-jin-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-great-jin-v4.png",
+    "old_name": "masks/mask-great-jin-v4.png"
   },
   {
-    "name": "masks/mask-khmer-empire-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-khmer-empire-v4.png",
     "size": 12150,
     "sha256": "91c8232f3597c1c84c3332c7c22a56b601b884c7a529b1e23533906f2cb74a88",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-khmer-empire-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-khmer-empire-v4.png",
+    "old_name": "masks/mask-khmer-empire-v4.png"
   },
   {
-    "name": "masks/mask-khwarezmid-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-khwarezmid-v4.png",
     "size": 13738,
     "sha256": "132d446cf85b9ae926d1358ecb93dba7f7415ba425136e9592e357f9d8445cec",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-khwarezmid-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-khwarezmid-v4.png",
+    "old_name": "masks/mask-khwarezmid-v4.png"
   },
   {
-    "name": "masks/mask-kingdom-of-france-1206-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-kingdom-of-france-1206-v4.png",
     "size": 10936,
     "sha256": "d6706f3f04506e288dc6b790e81dcd79e5cd668e66ed616a33b725b5fa965fab",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-kingdom-of-france-1206-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-kingdom-of-france-1206-v4.png",
+    "old_name": "masks/mask-kingdom-of-france-1206-v4.png"
   },
   {
-    "name": "masks/mask-kingdom-of-france-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-kingdom-of-france-v4.png",
     "size": 9941,
     "sha256": "e29a54266a5ccf94d89efb0f2daf3970a1502b67f6488fa15bb368dda1deb2c2",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-kingdom-of-france-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-kingdom-of-france-v4.png",
+    "old_name": "masks/mask-kingdom-of-france-v4.png"
   },
   {
-    "name": "masks/mask-latin-empire-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-latin-empire-v4.png",
     "size": 9785,
     "sha256": "63482cf88f6a86ab1c309827f34bd645def340c90e8999e312f01f1b4e7cf533",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-latin-empire-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-latin-empire-v4.png",
+    "old_name": "masks/mask-latin-empire-v4.png"
   },
   {
-    "name": "masks/mask-mongol-empire-1206-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-mongol-empire-1206-v4.png",
     "size": 13337,
     "sha256": "7777963b47a9ba26039e738e012f840db175535d1f38fb419cdd93c858b9bbf0",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-mongol-empire-1206-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-mongol-empire-1206-v4.png",
+    "old_name": "masks/mask-mongol-empire-1206-v4.png"
   },
   {
-    "name": "masks/mask-mongol-empire-1241-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-mongol-empire-1241-v4.png",
     "size": 35675,
     "sha256": "bac5c361405cb2a0266d94e07ac485c73a403b68aa3f03f76ce185a4bc2421a3",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-mongol-empire-1241-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-mongol-empire-1241-v4.png",
+    "old_name": "masks/mask-mongol-empire-1241-v4.png"
   },
   {
-    "name": "masks/mask-mongol-empire-1258-v4.png",
+    "name": "masks/20261225-baghdad-environment-masks-mask-mongol-empire-1258-v4.png",
     "size": 36654,
     "sha256": "5e624c209bf3566a4fa667e23f39860427d27a28aacd0933c913d896e56c2e29",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-mongol-empire-1258-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-mongol-empire-1258-v4.png",
+    "old_name": "masks/mask-mongol-empire-1258-v4.png"
   },
   {
-    "name": "masks/mask-mongol-empire-1279-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-mongol-empire-1279-v4.png",
     "size": 38033,
     "sha256": "3a4d6de9d2bd29b4a02fd94f33e4d1f557296f5ab7c46a9b0191227b7c68d644",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-mongol-empire-1279-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-mongol-empire-1279-v4.png",
+    "old_name": "masks/mask-mongol-empire-1279-v4.png"
   },
   {
-    "name": "masks/mask-nicaean-empire-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-nicaean-empire-v4.png",
     "size": 9632,
     "sha256": "e081f2d12e19a61bf3ab59c4eec1547571a6bc148132cb79cd27455155133da7",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-nicaean-empire-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-nicaean-empire-v4.png",
+    "old_name": "masks/mask-nicaean-empire-v4.png"
   },
   {
-    "name": "masks/mask-paket-a-metadata.json",
+    "name": "masks/20261225-umum-environment-masks-mask-paket-a-metadata.json",
     "size": 14425,
     "sha256": "32a6787e30f28f66398145a57a7312589cec07b3b6d0c62b68f5d88d15ec8a94",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 mask metadata",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-paket-a-metadata.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-paket-a-metadata.json",
+    "old_name": "masks/mask-paket-a-metadata.json"
   },
   {
-    "name": "masks/mask-second-bulgarian-empire-1206-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-second-bulgarian-empire-1206-v4.png",
     "size": 10631,
     "sha256": "d01397ef1271c1a1ab07b4707becba4e421d0cb61cb51e0f709450f5fd010b8f",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-second-bulgarian-empire-1206-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-second-bulgarian-empire-1206-v4.png",
+    "old_name": "masks/mask-second-bulgarian-empire-1206-v4.png"
   },
   {
-    "name": "masks/mask-second-bulgarian-empire-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-second-bulgarian-empire-v4.png",
     "size": 10106,
     "sha256": "97075deaf2d3a561a638c82bc00ee3fb43b5557caffa8774403ac030eef62b24",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-second-bulgarian-empire-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-second-bulgarian-empire-v4.png",
+    "old_name": "masks/mask-second-bulgarian-empire-v4.png"
   },
   {
-    "name": "masks/mask-sena-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-sena-v4.png",
     "size": 10181,
     "sha256": "25427ba7146aaa5026860d623bb0335e22f8b20b885d05192540f5cdacf53e17",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-sena-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-sena-v4.png",
+    "old_name": "masks/mask-sena-v4.png"
   },
   {
-    "name": "masks/mask-song-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-song-v4.png",
     "size": 14384,
     "sha256": "82ce34b6a1894d40118fd5630e1763fb8694e70bd501a3944791cbc9038104ff",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-song-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-song-v4.png",
+    "old_name": "masks/mask-song-v4.png"
   },
   {
-    "name": "masks/mask-western-xia-v4.png",
+    "name": "masks/20261225-umum-environment-masks-mask-western-xia-v4.png",
     "size": 10589,
     "sha256": "df8bdd03aa84e97b51106763b12159eabad55c808e638879628b8c42e81f6947",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E6 polity wash mask ep1/2 production; factual claim, source+status required; successor-year masks not exact-year",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-western-xia-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-western-xia-v4.png",
+    "old_name": "masks/mask-western-xia-v4.png"
   },
   {
-    "name": "masks/prolog/mask-almohad-1212.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-almohad-1212.png",
     "size": 4665,
     "sha256": "114cee4a48837d784baf648edb7c2e6e0e4c8b30814d4a4f69ad0a74077c74b3",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-almohad-1212.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-almohad-1212.png",
+    "old_name": "masks/prolog/mask-almohad-1212.png"
   },
   {
-    "name": "masks/prolog/mask-angevin.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-angevin.png",
     "size": 4379,
     "sha256": "fb2d941de043866ce1b98922b7e5b49e516e2ec38db5d46f68a598c184b483be",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-angevin.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-angevin.png",
+    "old_name": "masks/prolog/mask-angevin.png"
   },
   {
-    "name": "masks/prolog/mask-antioch-1204.png",
+    "name": "masks/prolog/20261225-1204-environment-masks-mask-antioch-1204.png",
     "size": 3708,
     "sha256": "139bbec932d94f9e927c3ca346de26c05610f5192e295dcff43dcf96df52d470",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-antioch-1204.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-antioch-1204.png",
+    "old_name": "masks/prolog/mask-antioch-1204.png"
   },
   {
-    "name": "masks/prolog/mask-aragon-1212.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-aragon-1212.png",
     "size": 3836,
     "sha256": "bf4ecbec9a7e1f0b54764623c1c9aa6625cc61e35adfc21b171f6da5739bd2ca",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-aragon-1212.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-aragon-1212.png",
+    "old_name": "masks/prolog/mask-aragon-1212.png"
   },
   {
-    "name": "masks/prolog/mask-castile-1212.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-castile-1212.png",
     "size": 3887,
     "sha256": "d8fc14eee5a3ba5418e2967c7e25536eeafad408611716bf169dbc6a69c89673",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-castile-1212.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-castile-1212.png",
+    "old_name": "masks/prolog/mask-castile-1212.png"
   },
   {
-    "name": "masks/prolog/mask-flanders-1204.png",
+    "name": "masks/prolog/20261225-1204-environment-masks-mask-flanders-1204.png",
     "size": 3710,
     "sha256": "9cb6136b9077bf6d13b9240be27aefe80c90eacab08891ac790c71ccae848c10",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-flanders-1204.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-flanders-1204.png",
+    "old_name": "masks/prolog/mask-flanders-1204.png"
   },
   {
-    "name": "masks/prolog/mask-france2.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-france2.png",
     "size": 3879,
     "sha256": "34fe1785c399da07402c271a7f22fc0adfee379d8d6856f22414ddcac0800501",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-france2.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-france2.png",
+    "old_name": "masks/prolog/mask-france2.png"
   },
   {
-    "name": "masks/prolog/mask-georgia.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-georgia.png",
     "size": 3981,
     "sha256": "04a3be278896ea2b507212a4782005f5e51ccfa8d1289ea7743329f10ee57d81",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-georgia.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-georgia.png",
+    "old_name": "masks/prolog/mask-georgia.png"
   },
   {
-    "name": "masks/prolog/mask-jerusalem-1204.png",
+    "name": "masks/prolog/20261225-1204-environment-masks-mask-jerusalem-1204.png",
     "size": 3741,
     "sha256": "d8be4ee4eba42343fb28f3abb7eb12b03207eaa9b71183e18ff4fce5509d1626",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-jerusalem-1204.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-jerusalem-1204.png",
+    "old_name": "masks/prolog/mask-jerusalem-1204.png"
   },
   {
-    "name": "masks/prolog/mask-navarre-1212.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-navarre-1212.png",
     "size": 3720,
     "sha256": "78d7fa93f24ffab13aebcfa3bfdd7e101e763c360ef1dd9f2f25dd167840fb48",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-navarre-1212.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-navarre-1212.png",
+    "old_name": "masks/prolog/mask-navarre-1212.png"
   },
   {
-    "name": "masks/prolog/mask-papal.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-papal.png",
     "size": 3772,
     "sha256": "d3460d66be49a7f0e1fe0ed856eb825744a1e0e3f2c67ad234c57c0cc17afe6b",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-papal.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-papal.png",
+    "old_name": "masks/prolog/mask-papal.png"
   },
   {
-    "name": "masks/prolog/mask-qara-khitai-1204.png",
+    "name": "masks/prolog/20261225-1204-environment-masks-mask-qara-khitai-1204.png",
     "size": 4516,
     "sha256": "fb58fbcd3baf088ab44df643442fb19aae72557eceefb72039502154a187d31e",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-qara-khitai-1204.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-qara-khitai-1204.png",
+    "old_name": "masks/prolog/mask-qara-khitai-1204.png"
   },
   {
-    "name": "masks/prolog/mask-toulouse.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-toulouse.png",
     "size": 3795,
     "sha256": "d410acf0413a9ab0098b623c38e36041a25446182ac7aba7901bcadafa6ca803",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-toulouse.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-toulouse.png",
+    "old_name": "masks/prolog/mask-toulouse.png"
   },
   {
-    "name": "masks/prolog/mask-tripoli-1204.png",
+    "name": "masks/prolog/20261225-1204-environment-masks-mask-tripoli-1204.png",
     "size": 3704,
     "sha256": "baa229982a9d07b2088cdb5341958acbbb9f52450d399320759dfda0b434f18d",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-tripoli-1204.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-tripoli-1204.png",
+    "old_name": "masks/prolog/mask-tripoli-1204.png"
   },
   {
-    "name": "masks/prolog/mask-venice.png",
+    "name": "masks/prolog/20261225-umum-environment-masks-mask-venice.png",
     "size": 3803,
     "sha256": "0d3d11fcf7c16175c1548754e5d583ed54f4b077f8dfd7a215cb0e42bf746981",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E7 prolog wash mask (event beats; prolog opening plain no wash)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-venice.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/mask-prolog-20261214/mask-venice.png",
+    "old_name": "masks/prolog/mask-venice.png"
   },
   {
-    "name": "palette-overrides/kota-kecil-region.json",
+    "name": "palette-overrides/20261225-umum-environment-palette-overrides-kota-kecil-region.json",
     "size": 6849,
     "sha256": "db55356636e1b6cd9492bae01921ac75a3da1057c1870598c391cdd87ecbad1b",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E13 small-city data, episode data",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/kota-kecil-region.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/kota-kecil-region.json",
+    "old_name": "palette-overrides/kota-kecil-region.json"
   },
   {
-    "name": "palette-overrides/override-geom/latin-1206.json",
+    "name": "palette-overrides/override-geom/20261225-umum-environment-palette-overrides-latin-1206.json",
     "size": 4142,
     "sha256": "c8786d2c6da134463e577630095de0befcd11a13d1f5c0e967e2df7b6f2b58f8",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E13 hand geometry correction, episode data",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/latin-1206.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/latin-1206.json",
+    "old_name": "palette-overrides/override-geom/latin-1206.json"
   },
   {
-    "name": "palette-overrides/override-geom/mosul-1250.json",
+    "name": "palette-overrides/override-geom/20261225-umum-environment-palette-overrides-mosul-1250.json",
     "size": 1775,
     "sha256": "9e4e188a700e3e725eb92cc88435ee7319dd369c55ba7cdf7803ef3b91e436a9",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E13 hand geometry correction, episode data",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/mosul-1250.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/mosul-1250.json",
+    "old_name": "palette-overrides/override-geom/mosul-1250.json"
   },
   {
-    "name": "palette-overrides/override-geom/nicaea-1206.json",
+    "name": "palette-overrides/override-geom/20261225-umum-environment-palette-overrides-nicaea-1206.json",
     "size": 2629,
     "sha256": "f5a0e5546461851659efd717f8cde79fda4e66c6cf69ec43347f353807ab8a77",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E13 hand geometry correction, episode data",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/nicaea-1206.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/nicaea-1206.json",
+    "old_name": "palette-overrides/override-geom/nicaea-1206.json"
   },
   {
-    "name": "palette-overrides/override-geom/normandy-1204.json",
+    "name": "palette-overrides/override-geom/20261225-1204-environment-palette-overrides-normandy-1204.json",
     "size": 195,
     "sha256": "0948bdf1ea0a19696c6991ffd4b8ed9ce21935152fb9745e3f78007ffaef0348",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E13 hand geometry correction, episode data",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/normandy-1204.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/override-geom/normandy-1204.json",
+    "old_name": "palette-overrides/override-geom/normandy-1204.json"
   },
   {
-    "name": "palette-overrides/palet-polity.json",
+    "name": "palette-overrides/20261225-umum-environment-palette-overrides-palet-polity.json",
     "size": 1717,
     "sha256": "7ad476eb8c3feae77e04ef8e2e8084db1ba674eb26e05631ceda56ab9fe2838a",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E13 event colours locked v1",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/data-shot/palet-polity.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/data-shot/palet-polity.json",
+    "old_name": "palette-overrides/palet-polity.json"
   },
   {
-    "name": "palette-overrides/polity-override.json",
+    "name": "palette-overrides/20261225-umum-environment-palette-overrides-polity-override.json",
     "size": 47503,
     "sha256": "7d8866140c6780733c54c4be69a51bad9a9dfd48bbb9199f200992c2226607b8",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E13 geometry correction override, episode data",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/polity-override.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/polity-override.json",
+    "old_name": "palette-overrides/polity-override.json"
   },
   {
-    "name": "palette-overrides/straits.json",
+    "name": "palette-overrides/20261225-umum-environment-palette-overrides-straits.json",
     "size": 1117,
     "sha256": "a6e4171ee5fc4320f642a8a59e6ed9557b5e0ae67877d863c12669eb31b7c860",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E13 straits data",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/straits.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/straits.json",
+    "old_name": "palette-overrides/straits.json"
   },
   {
-    "name": "reference-terkunci/acuan-terkunci.json",
-    "size": 7441,
-    "sha256": "d0d186bf9b5bc5e1c38523f17040a718ff9ec2e534fdce1d19f637de71130cdd",
+    "name": "reference-terkunci/20261225-umum-environment-reference-terkunci-acuan-terkunci.json",
+    "size": 7693,
+    "sha256": "a5e0f169d35b87de919b2485bfdf93e795e9cade68e9ee205e995a0a6dbb6614",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E12 single locked manifest (Skipper 2026-12-23)",
-    "source": "~/workspace/engine-lanjut-20261218/tools/acuan-terkunci.json"
+    "source": "~/workspace/engine-lanjut-20261218/tools/acuan-terkunci.json",
+    "old_name": "reference-terkunci/acuan-terkunci.json"
   },
   {
-    "name": "reference-terkunci/blok4-micro-20km-garnisun-dinding-20261223.png",
+    "name": "reference-terkunci/20261223-umum-environment-reference-terkunci-blok4-micro-20km-garnisun-dinding.png",
     "size": 3336245,
     "sha256": "e0cb443037c26ff6553443fc02cf373475e94bf3e1878f17bc481b5d8a95a1e0",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "E11/E12 locked micro 20km plan/grading reference (garnisun in frame not to be imitated, 2026-12-24)",
-    "source": "~/workspace/your_files/blok4-micro-20km-garnisun-dinding-20261223.png"
+    "source": "~/workspace/your_files/blok4-micro-20km-garnisun-dinding-20261223.png",
+    "old_name": "reference-terkunci/blok4-micro-20km-garnisun-dinding-20261223.png"
   },
   {
-    "name": "reference-terkunci/war350-grading-fix-20261223.png",
+    "name": "reference-terkunci/20261223-umum-environment-reference-terkunci-war350-grading-fix.png",
     "size": 3962363,
     "sha256": "4c578f8bcb7e3e9a5652ce85bad83f9d5a0af3e1442fe88a203f6f5e43e69edc",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "E11/E12 locked war 350km terrain/grading reference",
-    "source": "~/workspace/your_files/war350-grading-fix-20261223.png"
+    "source": "~/workspace/your_files/war350-grading-fix-20261223.png",
+    "old_name": "reference-terkunci/war350-grading-fix-20261223.png"
   },
   {
-    "name": "reference-terkunci/war_hyb_base_map.png",
+    "name": "reference-terkunci/20261225-umum-environment-reference-terkunci-war-hyb-base-map.png",
     "size": 2503755,
     "sha256": "5932cebbfa0a6ea9d5dde83af79619ca3c81241b1496ee10f7e944f57bc09cce",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "E11/E12 war v18-hybrid locked base map example",
-    "source": "~/workspace/engine-lanjut-20261218/review-image/map-regen-1204-v18-hybrid/war_hyb_base_map.png"
+    "source": "~/workspace/engine-lanjut-20261218/review-image/map-regen-1204-v18-hybrid/war_hyb_base_map.png",
+    "old_name": "reference-terkunci/war_hyb_base_map.png"
   },
   {
-    "name": "reference-terkunci/war_hybrid_still.png",
+    "name": "reference-terkunci/20261225-umum-environment-reference-terkunci-war-hybrid-still.png",
     "size": 993658,
     "sha256": "00e8f0673711f9d31f3eb90136cfed7394816e31d291721df975523698dc5892",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "E11/E12 war v18-hybrid locked still example",
-    "source": "~/workspace/engine-lanjut-20261218/review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png"
+    "source": "~/workspace/engine-lanjut-20261218/review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png",
+    "old_name": "reference-terkunci/war_hybrid_still.png"
   },
   {
-    "name": "reference-terkunci/world-olive-fill-kuat-20261223.png",
+    "name": "reference-terkunci/20261223-umum-environment-reference-terkunci-world-olive-fill-kuat.png",
     "size": 3509139,
     "sha256": "331eceb88ae12a66c7332b7fda1d436d4b9a26a0e565dd7fdf9f05c34b0855e9",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E12 locked world colour/grading reference (acuan-terkunci.json world)",
-    "source": "~/workspace/your_files/world-olive-fill-kuat-20261223.png"
+    "source": "~/workspace/your_files/world-olive-fill-kuat-20261223.png",
+    "old_name": "reference-terkunci/world-olive-fill-kuat-20261223.png"
   },
   {
-    "name": "war-micro-terrain/base-micro-20-denah-baghdad.webp",
+    "name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp",
     "size": 518102,
     "sha256": "1e1d0a27cc04b9d620e53d9935f79d9df7081b5d2f0faf5ac39531a14d8390ca",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "E11 micro 20km flat-plan terrain base Baghdad example (20km locked; 10km variants superseded, not copied)",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-micro-20-denah-baghdad.webp"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-micro-20-denah-baghdad.webp",
+    "old_name": "war-micro-terrain/base-micro-20-denah-baghdad.webp"
   },
   {
-    "name": "war-micro-terrain/base-war-350-baghdad.webp",
+    "name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp",
     "size": 893076,
     "sha256": "77f38c28352c17961e40897d05fa080479e3116ef2ee484427ede353eb19d274",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "E11 war 350km generative terrain base Baghdad example",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-war-350-baghdad.webp"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-war-350-baghdad.webp",
+    "old_name": "war-micro-terrain/base-war-350-baghdad.webp"
   },
   {
-    "name": "world-base/ep2-1258/MANIFEST-ASAL-USUL.json",
-    "size": 1064,
-    "sha256": "b1d18eed54bb417991d08d87943306d3790a207b8dc8ad21d65e2b6fe5ab095a",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-manifest-asal-usul.json",
+    "size": 1184,
+    "sha256": "3f0798c9db6f9ca388198951d8319ef9bc1390f3b1fd6eae3cea6a6272ddd245",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/MANIFEST-ASAL-USUL.json"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/MANIFEST-ASAL-USUL.json",
+    "old_name": "world-base/ep2-1258/MANIFEST-ASAL-USUL.json"
   },
   {
-    "name": "world-base/ep2-1258/peta-dunia-1258.png",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-peta-dunia-1258.png",
     "size": 3503729,
     "sha256": "228c7a541906f06249f53d79a9763313e4fdddeeaf851f30da405df584737d6a",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/peta-dunia-1258.png"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/peta-dunia-1258.png",
+    "old_name": "world-base/ep2-1258/peta-dunia-1258.png"
   },
   {
-    "name": "world-base/ep2-1258/peta-dunia-1258.png.grade.json",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-peta-dunia-1258.png.grade.json",
     "size": 310,
     "sha256": "511c3243e6d0496dc2b8c7fbdf29d016d6ec6cfad491a125dedde2996bcf91e8",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/peta-dunia-1258.png.grade.json"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/peta-dunia-1258.png.grade.json",
+    "old_name": "world-base/ep2-1258/peta-dunia-1258.png.grade.json"
   },
   {
-    "name": "world-base/ep2-1258/world-1258-polos-3840.png",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos-3840.png",
     "size": 12217611,
     "sha256": "8312f1046554a9588a1b44558dbeb458d2218a24e9d479046df5d9c752ffee64",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-3840.png"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-3840.png",
+    "old_name": "world-base/ep2-1258/world-1258-polos-3840.png"
   },
   {
-    "name": "world-base/ep2-1258/world-1258-polos-dasar-3840.png",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos-dasar-3840.png",
     "size": 11926940,
     "sha256": "41df3d922f08c69bbab7d690e34a0f13a9a8d2aaf3f89441159da5eb8b4015b9",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-dasar-3840.png"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-dasar-3840.png",
+    "old_name": "world-base/ep2-1258/world-1258-polos-dasar-3840.png"
   },
   {
-    "name": "world-base/ep2-1258/world-1258-polos-dasar.png",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos-dasar.png",
     "size": 3240808,
     "sha256": "b70d713d72c38b1e4e6dd51112157eec9849999ff7be3aa2c440e68430500328",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-dasar.png"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos-dasar.png",
+    "old_name": "world-base/ep2-1258/world-1258-polos-dasar.png"
   },
   {
-    "name": "world-base/ep2-1258/world-1258-polos.png",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos.png",
     "size": 3482026,
     "sha256": "d04b34a43bab1ce63604b83255de2f7d3840616f365ceec7388962832ea09ce3",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos.png"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos.png",
+    "old_name": "world-base/ep2-1258/world-1258-polos.png"
   },
   {
-    "name": "world-base/ep2-1258/world-1258-polos.png.grade.json",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-1258-polos.png.grade.json",
     "size": 305,
     "sha256": "8e8a88e9c8d87701b8d1d5f10e89f5248690891a85a51a479f69e063e0b42e95",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos.png.grade.json"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258-polos.png.grade.json",
+    "old_name": "world-base/ep2-1258/world-1258-polos.png.grade.json"
   },
   {
-    "name": "world-base/ep2-1258/world-base-sebelum-furniture-sementara.png",
+    "name": "world-base/ep2-1258/20261225-baghdad-environment-world-base-world-base-sebelum-furniture-sementara.png",
     "size": 3270615,
     "sha256": "6bc9b8bd6584ccb6019c83771496c872a9585caccde962abe00315e5146b323c",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1/E12 ep2 world base produksi 1258 (B parchment olive/sea D era); provenance in MANIFEST-ASAL-USUL.json",
-    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-base-sebelum-furniture-sementara.png"
+    "source": "~/workspace/produksi-1258/assets-ep2-20261223/peta/world-base-sebelum-furniture-sementara.png",
+    "old_name": "world-base/ep2-1258/world-base-sebelum-furniture-sementara.png"
   },
   {
-    "name": "world-base/peta-dunia-1204-plain-v4-borderless.png",
+    "name": "world-base/20261225-1204-environment-world-base-peta-dunia-1204-plain-v4-borderless.png",
     "size": 11145297,
     "sha256": "3ddcb83775cbde46e971be8a3571c8d9fa12620b67aaa94cf59a7546bea81e97",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1 locked v1 (style lock L12 2026-12-08, ep1 do-not-change)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/peta-dunia-1204-plain-v4-borderless.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/peta-dunia-1204-plain-v4-borderless.png",
+    "old_name": "world-base/peta-dunia-1204-plain-v4-borderless.png"
   },
   {
-    "name": "world-base/peta-dunia-1204-plain-v4.png",
+    "name": "world-base/20261225-1204-environment-world-base-peta-dunia-1204-plain-v4.png",
     "size": 11595451,
     "sha256": "6d8f0ca0f3aa7c67861708a47e71e8d13691c41be5d416612adac382df9df1ff",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "E1 locked v1 (style lock L12 2026-12-08, ep1 do-not-change)",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/peta-dunia-1204-plain-v4.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/peta-dunia-1204-plain-v4.png",
+    "old_name": "world-base/peta-dunia-1204-plain-v4.png"
   }
 ]

@@ -5,6 +5,17 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.0.2] - 2026-12-25
+
+- Who: Kowalski (agent lane), on Skipper's order 2026-12-25 18:05 WIB.
+- What: Renamed 75 migrated asset file(s) under `assets/` to
+  `YYYYMMDD-<episode>-<skill>-<type>-<short-name>`; manifest entries
+  record `old_name`, sha256 unchanged, LFS objects not re-uploaded.
+  Python module files, `LICENSE-*` and `MANIFEST.json` keep their
+  standard names (renaming them would break imports/licence/index).
+- Why: Migrated v1 assets still carried v1 names; Skipper ordered
+  all assets renamed to the naming rule.
+
 ## [1.0.1] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's approval 2026-12-25.

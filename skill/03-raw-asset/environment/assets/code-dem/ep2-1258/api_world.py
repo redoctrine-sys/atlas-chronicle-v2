@@ -149,7 +149,7 @@ def gambar_api(base, beat, belum_disebut="mati"):
     if 1 <= len(nyala) <= 2:  # label nama tempat api beat saja
         from PIL import ImageFont
         fp = os.path.join(SCRIPT_DIR, "..", "..", "atlas-chronicle-1204",
-                          "engine-block", "mapstyle", "fonts", "AlegreyaSC-Bold.ttf")
+                          "engine-block", "mapstyle", "fonts", "20261225-umum-typography-fonts-alegreyasc-bold.ttf")
         font = ImageFont.truetype(fp, 34) if os.path.exists(fp) else ImageFont.load_default()
         d = ImageDraw.Draw(out)
         for t in nyala:

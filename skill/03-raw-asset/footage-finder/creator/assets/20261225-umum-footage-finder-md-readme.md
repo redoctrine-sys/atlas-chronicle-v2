@@ -1,6 +1,6 @@
 # Visual source catalog
 
-`source-catalog.json` is the checked source-route catalog, the
+`20261225-umum-footage-finder-json-source-catalog.json` is the checked source-route catalog, the
 footage counterpart of the audio pack catalog: routes and licence
 models checked 2026-12-25, not verified assets, no asset files
 in this repo.

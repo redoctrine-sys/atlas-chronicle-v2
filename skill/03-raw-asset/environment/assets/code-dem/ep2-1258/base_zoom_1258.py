@@ -20,8 +20,8 @@ import re
 import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-NAMA = {"OUT_WORLD_POLOS": "world-1258-polos.png",
-        "OUT_WORLD_POLOS_DASAR": "world-1258-polos-dasar.png",
+NAMA = {"OUT_WORLD_POLOS": "20261225-baghdad-environment-world-base-world-1258-polos.png",
+        "OUT_WORLD_POLOS_DASAR": "20261225-baghdad-environment-world-base-world-1258-polos-dasar.png",
         "OUT_WORLD_POLOS_DARAT": "world-1258-polos-darat.png"}
 KANVAS = "kanvas-3840.png"
 
@@ -135,8 +135,8 @@ def tahap_susun(folder):
         k = np.clip(k, 0, 255)
         polos[..., c] = k
         bingkai[..., c] = np.clip(k * naik(kali) + naik(tetap), 0, 255)
-    for nama, a in (("world-1258-polos-dasar-3840.png", polos),
-                    ("world-1258-polos-3840.png", bingkai)):
+    for nama, a in (("20261225-baghdad-environment-world-base-world-1258-polos-dasar-3840.png", polos),
+                    ("20261225-baghdad-environment-world-base-world-1258-polos-3840.png", bingkai)):
         Image.fromarray(a).save(os.path.join(folder, nama))
         print("tersimpan:", os.path.join(folder, nama), (w, h))
 

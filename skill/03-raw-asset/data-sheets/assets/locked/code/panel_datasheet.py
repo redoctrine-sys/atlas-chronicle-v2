@@ -100,7 +100,7 @@ def _font(size, weight="Regular", sc=False):
     from PIL import ImageFont
     if sc:
         path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
-                             "fonts", "AlegreyaSC-Bold.ttf")
+                             "fonts", "20261225-umum-typography-fonts-alegreyasc-bold.ttf")
         return ImageFont.truetype(path, size)
     try:
         from mapstyle.frame_furniture import furniture_font
@@ -222,7 +222,7 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         d = ImageDraw.Draw(frame)
         tx = 292
         # Geometri card terkunci "Nice. Kunci ini" (acuan
-        # panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png,
+        # 20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png,
         # koreksi Skipper 11:10 card lama): judul bbox atas 237
         # rata kotak portrait, font 40; subjudul font 30; garis
         # 322; baris font 28 mulai 348 langkah 50.

@@ -18,12 +18,12 @@ BINGKAI = (76, 76, W - 76, H - 76)  # garis dalam; semua isi di dalamnya
 _DI_SINI = os.path.dirname(os.path.abspath(__file__))
 DATA_BAWAAN = os.path.normpath(os.path.join(
     _DI_SINI, "..", "..", "..", "atlas-chronicle-1258", "data",
-    "pohon-mongol.json"))
+    "20261225-umum-data-sheets-family-tree-pohon-mongol.json"))
 
 
 def _f(ukuran):
     return ImageFont.truetype(os.path.join(_DI_SINI, "fonts",
-                                           "Alegreya-VF.ttf"), ukuran)
+                                           "20261225-umum-typography-fonts-alegreya-vf.ttf"), ukuran)
 
 
 def muat(berkas=None):

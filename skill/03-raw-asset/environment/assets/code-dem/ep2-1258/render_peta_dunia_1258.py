@@ -19,7 +19,7 @@ Kunci world dipertahankan persis pipeline touchup-D:
 
 Entitas 1258 (rencana Opus bagian C + Tahap 3):
   Mongol Empire SATU poligon tanpa batas ulus; Abbasid Caliphate;
-  Mosul (geometri override mosul-1250.json, BUKAN Zengid);
+  Mosul (geometri override 20261225-umum-environment-palette-overrides-mosul-1250.json, BUKAN Zengid);
   Sultanate of Rum + Armenian Cilicia vassal wash pucat;
   Mamluk Sultanate Mesir dengan MASK KOREKSI: bagian Suriah poligon
   Cliopatria (Aleppo/Damascus, sejarahnya Ayyubid s.d. 1260) dipotong
@@ -84,7 +84,7 @@ OUT = os.environ.get(
 OUT_ASSET = os.environ.get(
     "OUT_WORLD_ASSET",
     f"{HOME}/workspace/produksi-1258/assets-ep2-20261223/peta/"
-    "peta-dunia-1258.png")
+    "20261225-baghdad-environment-world-base-peta-dunia-1258.png")
 BORDER_SCRIPT = os.environ.get(
     "BORDER_PLAT_SCRIPT",
     f"{HOME}/workspace/produksi-1258/loop-micro-war/"
@@ -225,7 +225,7 @@ def patch_renderer(src):
         'polities["Mosul"] = ll_parts(_mosul)\n'
         'del polities["Zengid Dynasty"]\n'
         'print("[override] Zengid Dynasty -> Mosul '
-        '(mosul-1250.json, Lu\'lu\' bukan Zengid)", flush=True)\n')
+        '(20261225-umum-environment-palette-overrides-mosul-1250.json, Lu\'lu\' bukan Zengid)", flush=True)\n')
     src = sub(r'log\(f"polity bersih \{YEAR\}: \{len\(polities\)\} '
               r'\(target 134\)"\)\nif len\(polities\) != 134:\n'
               r'    log\("PERINGATAN: jumlah polity != 134 — '
@@ -282,7 +282,7 @@ def patch_renderer(src):
 def main(polos=False):
     for name, src_path in [
             ("cliopatria.geojson", f"{PETA_PROD}/cliopatria.geojson"),
-            ("ne_110m_land.geojson", f"{PETA_REPO}/ne_110m_land.geojson"),
+            ("20261225-umum-environment-data-ne-110m-land.geojson", f"{PETA_REPO}/ne_110m_land.geojson"),
             ("SR_50M", f"{PETA_PROD}/SR_50M"),
             ("fonts", f"{PETA_REPO}/fonts")]:
         dst = os.path.join(TMP, name)

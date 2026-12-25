@@ -4,11 +4,11 @@ Vonis Skipper: "Okelah. Kunci rel ini. Tapi backgroundnya bukan ini.
 Gausah generate dulu. Fokus ke model penataan still, tulisan,
 proporsi, posisi garis rel di tengah. Dll"
 
-Acuan model: `rel-model-terkunci-20261223.webp` (salinan image yang
+Acuan model: `20261223-umum-textures-frames-rel-background-rel-model-terkunci.webp` (salinan image yang
 divonis). Yang dikunci **model penataan still, tulisan, proporsi, dan
 posisi garis rel di tengah** — **bukan background image acuan ini**.
 Background tetap acuan terkunci terpisah 2026-12-23 14:28
-(`ATURAN-BACKGROUND.md`).
+(`20261225-umum-textures-frames-rel-background-aturan-background.md`).
 
 - Rel berwarna per arc (contoh 7 arc), **berhimpit rapat di tengah
   frame**.

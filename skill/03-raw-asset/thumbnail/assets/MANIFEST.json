@@ -1,112 +1,124 @@
 [
   {
-    "name": "README-aturan-border-thumbnail.md",
-    "size": 2686,
-    "sha256": "994819aaf73ad2913f31fad55f36a8511a958e274e445a8af8564798f1cb6f21",
+    "name": "20261225-umum-thumbnail-md-readme-aturan-border-thumbnail.md",
+    "size": 2790,
+    "sha256": "a328457c6689c298a52c9ae37424a0d6d955bac485db431c38a8228ed97fc214",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-12 aturan border H-01 dan flow dua sumber; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/README-aturan-border-thumbnail.md"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/README-aturan-border-thumbnail.md",
+    "old_name": "README-aturan-border-thumbnail.md"
   },
   {
-    "name": "README-aturan-map-thumbnail.md",
-    "size": 2434,
-    "sha256": "9c660efc9b04cdbc688871c7af6191719bac0d98db5401cf303cceb20b160e9d",
+    "name": "20261225-umum-thumbnail-md-readme-aturan-map-thumbnail.md",
+    "size": 2492,
+    "sha256": "e70279bf48a4bb2bae6f737a8dac3a93435f1ce22ca2ca0c26b77bd4506022b6",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-13 aturan map H-04; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/README-aturan-map-thumbnail.md"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/README-aturan-map-thumbnail.md",
+    "old_name": "README-aturan-map-thumbnail.md"
   },
   {
-    "name": "README-engine-thumbnail.md",
-    "size": 4436,
-    "sha256": "4ab9faca7b181ee93583c70bb892010e6daf9a3ba880dc985d32f90f6b03ef5c",
+    "name": "20261225-umum-thumbnail-md-readme-engine-thumbnail.md",
+    "size": 4510,
+    "sha256": "731f7c6aae4810ae2a9b85951829452c137b4205b7d9e8005f82bb8eb9bf3323",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-14 dokumen flow engine thumbnail; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/README-engine-thumbnail.md"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/README-engine-thumbnail.md",
+    "old_name": "README-engine-thumbnail.md"
   },
   {
-    "name": "border-thumbnail-terkunci-20261222.png",
+    "name": "20261222-umum-thumbnail-png-border-thumbnail-terkunci.png",
     "size": 1328179,
     "sha256": "0349a7fc110bc6b4c9d724d0459e48716abea4673db32b64005379b54d5fb6cf",
     "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
     "status": "locked — H-01 border floral terkunci, aset referensi wajib Skipper 2026-12-22; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/border-thumbnail-terkunci-20261222.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/border-thumbnail-terkunci-20261222.png",
+    "old_name": "border-thumbnail-terkunci-20261222.png"
   },
   {
-    "name": "border-thumbnail-terkunci-preview-checker-20261222.jpg",
+    "name": "20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-checker.jpg",
     "size": 293952,
     "sha256": "2667ca0aca6fd9dc4d2b61492442932e2c09131078265a2f0ce6cfdc21dbe1c6",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-03 preview border di checker, bukti transparansi set terkunci; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/border-thumbnail-terkunci-preview-checker-20261222.jpg"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/border-thumbnail-terkunci-preview-checker-20261222.jpg",
+    "old_name": "border-thumbnail-terkunci-preview-checker-20261222.jpg"
   },
   {
-    "name": "border-thumbnail-terkunci-preview-cream-20261222.jpg",
+    "name": "20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-cream.jpg",
     "size": 289195,
     "sha256": "9a01ab7a0a81f5c3075ac1d554bf644065f1ab45d9ae15572857e2b71bfad395",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-02 preview border di cream, set terkunci; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/border-thumbnail-terkunci-preview-cream-20261222.jpg"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/border-thumbnail-terkunci-preview-cream-20261222.jpg",
+    "old_name": "border-thumbnail-terkunci-preview-cream-20261222.jpg"
   },
   {
-    "name": "config-engine-thumbnail-terkunci-20261222.json",
-    "size": 4380,
-    "sha256": "f16bac56cc4b40c6302512093e7a07746c63aa37d3a40c1a338175d0589a4174",
+    "name": "20261222-umum-thumbnail-json-config-engine-thumbnail-terkunci.json",
+    "size": 4568,
+    "sha256": "104f34565d72a15475585a4e84f6491a7dd31655bf49208ce5f1c0fef41b16c1",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-09 config engine thumbnail dua sumber; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/config-engine-thumbnail-terkunci-20261222.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/config-engine-thumbnail-terkunci-20261222.json",
+    "old_name": "config-engine-thumbnail-terkunci-20261222.json"
   },
   {
-    "name": "config-map-thumbnail-terkunci-20261222.json",
-    "size": 6309,
-    "sha256": "8f470421adc431c934b222af644e2caaa1a12ad5b9c6a67dbf8d25d0e2f3af34",
+    "name": "20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json",
+    "size": 6378,
+    "sha256": "fa7c98147d76e47b83f3f52dc1aaa428a3d0974fcdf327763e606a1a7789f0ee",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-08 config map thumbnail H-04; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/config-map-thumbnail-terkunci-20261222.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/config-map-thumbnail-terkunci-20261222.json",
+    "old_name": "config-map-thumbnail-terkunci-20261222.json"
   },
   {
-    "name": "map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg",
+    "name": "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20.jpg",
     "size": 412319,
     "sha256": "0f1ebc0abea8b0aad01dd27faf8eaeff27294925ac9e2e3b84fb9029b4e0f899",
     "licence": "Project-proprietary render (font OFL 1.1; Natural Earth river data licence not recorded in v1 thumbnail docs — verify before reuse)",
     "status": "locked — H-04 contoh syarat map thumbnail terkunci Skipper 2026-12-22; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg",
+    "old_name": "map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg"
   },
   {
-    "name": "map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320-20261222.jpg",
+    "name": "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320.jpg",
     "size": 29598,
     "sha256": "bfacab87d762441b77e3ddd621775c3ae172f4217f1986242db57f4fe3958856",
     "licence": "Project-proprietary render (font OFL 1.1; Natural Earth river data licence not recorded in v1 thumbnail docs — verify before reuse)",
     "status": "locked — H-05 cek 320x180 H-04, set terkunci; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320-20261222.jpg"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320-20261222.jpg",
+    "old_name": "map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320-20261222.jpg"
   },
   {
     "name": "render_map_thumbnail_terkunci.py",
-    "size": 4505,
-    "sha256": "896b4f11f1d34e42747b6bfaaa3c8613799eb8e62873547ccd44d88679de9627",
+    "size": 4649,
+    "sha256": "ce4d45c6892103c24eb139cf354de1b92ac849d15a41bbbe799b49b26aa6031e",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-10 script reproduksi map thumbnail set terkunci; UNSELECTED — awaiting Skipper selection",
     "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/render_map_thumbnail_terkunci.py"
   },
   {
-    "name": "result-thumbnail-border-map-terkunci-cek320-20261222.jpg",
+    "name": "20261222-umum-thumbnail-jpg-result-thumbnail-border-map-terkunci-cek320.jpg",
     "size": 43791,
     "sha256": "552c6d9d05119e45dbf36fe40bd255a718c3e551f9442cbe8357e9438c173ec2",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-07 cek 320x180 H-06, set terkunci; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/result-thumbnail-border-map-terkunci-cek320-20261222.jpg"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/result-thumbnail-border-map-terkunci-cek320-20261222.jpg",
+    "old_name": "result-thumbnail-border-map-terkunci-cek320-20261222.jpg"
   },
   {
-    "name": "result-thumbnail-border-map-terkunci-final-20261222.jpg",
+    "name": "20261222-umum-thumbnail-jpg-result-thumbnail-border-map-terkunci-final.jpg",
     "size": 556147,
     "sha256": "4cdeddff4151975ec240bf051d2728e7ca0fc871ca8fe981c197bb3978e11d23",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-06 hasil thumbnail episode 1 terkunci Skipper 2026-12-22; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/result-thumbnail-border-map-terkunci-final-20261222.jpg"
+    "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/result-thumbnail-border-map-terkunci-final-20261222.jpg",
+    "old_name": "result-thumbnail-border-map-terkunci-final-20261222.jpg"
   },
   {
     "name": "thumbnail_engine.py",
-    "size": 5666,
-    "sha256": "df8e958f91b69ed39b983719791eeaad1a53db04f9bab7d34d25905cf2300367",
+    "size": 5744,
+    "sha256": "341846bc02630839a647fa10abbd8ad988c0607f6c0c9f1120da0e9bcd8c820a",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "locked — H-11 engine compose thumbnail, flow terkunci Skipper 2026-12-22; UNSELECTED — awaiting Skipper selection",
     "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/thumbnail_engine.py"

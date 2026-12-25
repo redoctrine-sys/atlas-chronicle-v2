@@ -5,12 +5,12 @@ ketika regenerate thumbnail eps baru. Jadikan ini reference dan aset
 wajib."
 
 ## Aset wajib
-- `border-thumbnail-terkunci-20261222.png` — PNG RGBA 1280×720, tengah
+- `20261222-umum-thumbnail-png-border-thumbnail-terkunci.png` — PNG RGBA 1280×720, tengah
   transparan (alpha tengah 0 terverifikasi), sha256
   `0349a7fc110bc6b4c9d724d0459e48716abea4673db32b64005379b54d5fb6cf`.
-- `border-thumbnail-terkunci-preview-cream-20261222.jpg` — preview di
+- `20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-cream.jpg` — preview di
   atas cream, untuk vonis mata.
-- `border-thumbnail-terkunci-preview-checker-20261222.jpg` — bukti
+- `20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-checker.jpg` — bukti
   transparansi tengah.
 - Asal: `thumbnail-border-orang-kecil-transparan-20261222.png` di
   `~/workspace/your_files/` (border floral offset −30, castle atas
@@ -46,4 +46,4 @@ Engine menerima 2 source yang telah dikunci:
 - Compose: `python3 thumbnail_engine.py --bottom <still/map> --out <jpg/png>`
 - Aturan ini juga dicatat di skill `story-and-shots` §Aturan thumbnail.
 
-Map source 2 juga syarat terkunci tersendiri: lihat `README-aturan-map-thumbnail.md` + `config-map-thumbnail-terkunci-20261222.json` di folder ini.
+Map source 2 juga syarat terkunci tersendiri: lihat `20261225-umum-thumbnail-md-readme-aturan-map-thumbnail.md` + `20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json` di folder ini.

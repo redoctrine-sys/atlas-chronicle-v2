@@ -17,8 +17,8 @@
   },
   {
     "name": "code/frame_furniture.py",
-    "size": 25922,
-    "sha256": "8c2908c641c9451d77d36959a9d921c1497a2526e763460b45b245aa8b1c1eec",
+    "size": 26013,
+    "sha256": "0fba6939674573015534e2bbf14f84732097989ce65789ca4983d5f98a78808c",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "T3/T7/T8/T9/T10 torn book-plate border + plaques + plates, locked v1, shared module",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/frame_furniture.py"
@@ -49,8 +49,8 @@
   },
   {
     "name": "code/panel_datasheet.py",
-    "size": 13364,
-    "sha256": "8c97acae283dd6719b2fbb2ce80e682755dff4cb35f2d77a7a3187dbc75131ac",
+    "size": 13419,
+    "sha256": "aef95f84b57a762aa6f74a8b93d80a075380fe1fb1df5d15ed19862e9a87608e",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "T9 data-sheet panel surface, shared module",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/panel_datasheet.py"
@@ -89,8 +89,8 @@
   },
   {
     "name": "code/tactical_v17.py",
-    "size": 16880,
-    "sha256": "8a5b1920f8327abc6c2fadc395d2c74a7451720aa3d6250a6da80bfd6dbd93c1",
+    "size": 16911,
+    "sha256": "e6843fc874a6d2d6fd9b5b714d6ba8b15429c27224009846bbbcef7ff98b273f",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "T5/T10 wash + card/banner furniture, shared module",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/tactical_v17.py"
@@ -104,12 +104,13 @@
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/war_v18.py"
   },
   {
-    "name": "parchment/blank-antique-parchment-paper-hibrida-c.webp",
+    "name": "parchment/20261225-umum-textures-frames-parchment-blank-antique-parchment-paper-hibrida-c.webp",
     "size": 919740,
     "sha256": "229348c4cada0bc93ae80758e0d1daf230fe38a8656c82c18040323866562378",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "T1 blank antique parchment texture, hybrid-C test material (not locked surface)",
-    "source": "~/workspace/produksi-1258/loop-micro-war/aset-hibrida-c/media-generation-blank-antique-parchment-paper-0-dfdf6e5d-1d31-4469-89ac-a43e46aed801.webp"
+    "source": "~/workspace/produksi-1258/loop-micro-war/aset-hibrida-c/media-generation-blank-antique-parchment-paper-0-dfdf6e5d-1d31-4469-89ac-a43e46aed801.webp",
+    "old_name": "parchment/blank-antique-parchment-paper-hibrida-c.webp"
   },
   {
     "name": "parchment/code/region_parchment.py",
@@ -136,75 +137,84 @@
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/world_parchment.py"
   },
   {
-    "name": "rel-background/ATURAN-BACKGROUND.md",
-    "size": 5759,
-    "sha256": "25391ccfb57014d5a599e3d947e2abcfa19a146a7677b2136cefd699e761c17f",
+    "name": "rel-background/20261225-umum-textures-frames-rel-background-aturan-background.md",
+    "size": 5807,
+    "sha256": "50ba94bff84f03999302b13409e9dccfe8d36a4e8dfbf50b2aa8ad19fc9dbf9c",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
-    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/ATURAN-BACKGROUND.md"
+    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/ATURAN-BACKGROUND.md",
+    "old_name": "rel-background/ATURAN-BACKGROUND.md"
   },
   {
-    "name": "rel-background/ATURAN-REL.md",
-    "size": 4465,
-    "sha256": "b63801e6df13f6213444b44377abbbd266c9bb03f7cc44c533d9a9f28a40dbde",
+    "name": "rel-background/20261225-umum-textures-frames-rel-background-aturan-rel.md",
+    "size": 4546,
+    "sha256": "42258f5a59f019029decfc892725a7a277eaa5f7ba8829d4f87eb922d803d5b5",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
-    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/ATURAN-REL.md"
+    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/ATURAN-REL.md",
+    "old_name": "rel-background/ATURAN-REL.md"
   },
   {
-    "name": "rel-background/MANIFEST-ASAL-USUL.json",
-    "size": 1900,
-    "sha256": "26baed0641ba8ef08f45f27914803247e419b74faffc8023ddfaa6a88080b11b",
+    "name": "rel-background/20261225-umum-textures-frames-rel-background-manifest-asal-usul.json",
+    "size": 2032,
+    "sha256": "df106eccb1ee1666d24f558278a8be96d772450e5bf5eee633ed42395e494e84",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
-    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/MANIFEST-ASAL-USUL.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/MANIFEST-ASAL-USUL.json",
+    "old_name": "rel-background/MANIFEST-ASAL-USUL.json"
   },
   {
-    "name": "rel-background/background-baghdad-judul-episode.png",
+    "name": "rel-background/20261225-baghdad-textures-frames-rel-background-background-baghdad-judul-episode.png",
     "size": 4969059,
     "sha256": "3e65023c0347321a227ef2c113e83fbdbc626765e5d2648d65dbed169cbf5843",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
-    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/background-baghdad-judul-episode.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/background-baghdad-judul-episode.png",
+    "old_name": "rel-background/background-baghdad-judul-episode.png"
   },
   {
-    "name": "rel-background/background-baghdad.png",
+    "name": "rel-background/20261225-baghdad-textures-frames-rel-background-background-baghdad.png",
     "size": 4938080,
     "sha256": "042d69a623fa58d7730b636a9258716108a7ea95d314b87603856ed4abc1e512",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
-    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/background-baghdad.png"
+    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/background-baghdad.png",
+    "old_name": "rel-background/background-baghdad.png"
   },
   {
-    "name": "rel-background/mockup-baghdad-30.json",
+    "name": "rel-background/20261225-baghdad-textures-frames-rel-background-mockup-baghdad-30.json",
     "size": 8060,
     "sha256": "52a2869de61d8f60a467ffa8f4e004207de952045980b1893761db3d0bce12c8",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
-    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/mockup-baghdad-30.json"
+    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/mockup-baghdad-30.json",
+    "old_name": "rel-background/mockup-baghdad-30.json"
   },
   {
-    "name": "rel-background/rel-model-terkunci-20261223.webp",
+    "name": "rel-background/20261223-umum-textures-frames-rel-background-rel-model-terkunci.webp",
     "size": 1834616,
     "sha256": "834a5595127109945c9067c3157451fd72288300f22483362610ae78d6c2cbea",
     "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
     "status": "T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
-    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/rel-model-terkunci-20261223.webp"
+    "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/rel-model-terkunci-20261223.webp",
+    "old_name": "rel-background/rel-model-terkunci-20261223.webp"
   },
   {
-    "name": "wash-reference/region-wash-kuat-terkunci-20261223.png",
+    "name": "wash-reference/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png",
     "size": 2817581,
     "sha256": "a6cf18f65f5ef65fe1d9e93d1b7b1979528f06f3c3b528af64fd56f4935f1e2b",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "T5 locked strong wash reference region-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
-    "source": "~/workspace/your_files/region-wash-kuat-terkunci-20261223.png"
+    "source": "~/workspace/your_files/region-wash-kuat-terkunci-20261223.png",
+    "old_name": "wash-reference/region-wash-kuat-terkunci-20261223.png"
   },
   {
-    "name": "wash-reference/tactical-wash-kuat-terkunci-20261223.png",
+    "name": "wash-reference/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png",
     "size": 2731935,
     "sha256": "918fe26b961fd544b6b7ded6e79496113bc3c67a4d3956470a918e75510bea4e",
     "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
     "status": "T5 locked strong wash reference tactical-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
-    "source": "~/workspace/your_files/tactical-wash-kuat-terkunci-20261223.png"
+    "source": "~/workspace/your_files/tactical-wash-kuat-terkunci-20261223.png",
+    "old_name": "wash-reference/tactical-wash-kuat-terkunci-20261223.png"
   }
 ]

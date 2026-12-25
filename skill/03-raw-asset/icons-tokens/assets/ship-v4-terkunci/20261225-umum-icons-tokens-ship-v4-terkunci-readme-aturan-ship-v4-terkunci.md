@@ -33,7 +33,7 @@ penggabungan menunggu perintah Skipper terpisah.
 
 ## Isi folder
 
-- `ship-v4-terkunci-sheet-20261222.png` — sheet yang dikunci Skipper
+- `20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png` — sheet yang dikunci Skipper
   (sha256 `bafdec0a2774556d42cc2d8ff86914cd347c7affe0a3d2911cdc92725a375d12`).
   Catatan: teks "belum dikunci" di dalam sheet adalah teks saat sheet
   dibuat; vonis "Kunci" 07:57 WIB menggantikannya.

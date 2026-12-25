@@ -16,8 +16,8 @@ C3 segel ditolak Skipper).
   keterangan samping. Gate: `mapstyle/panel_datasheet.cek_peletakan_t3`.
 - Gaya plakat parchment (246,236,212), bingkai sepia (122,90,52),
   font Alegreya/AlegreyaSC-Bold — satu keluarga furniture terkunci.
-- Acuan visual: `panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png`,
-  sebelum/sesudah `contact-sheet-panel-t3-b1-pas-sebelum-sesudah-20261223.png`.
+- Acuan visual: `20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png`,
+  sebelum/sesudah `20261223-umum-data-sheets-locked-contact-sheet-panel-t3-b1-pas-sebelum-sesudah.png`.
 - Config: `engines/atlas-chronicle-1258/engine-block/configs/panel-data-sheet.json`;
   engine: `mapstyle/panel_datasheet.py`.
 - Koreksi Skipper 10:59: kepala/sorban portrait tidak boleh
@@ -37,9 +37,9 @@ P3/A3. Gaya terkunci T3/P3/A3/C3c di atas TIDAK berubah; pohon memakai
 furniture yang sama (parchment 246,236,212, bingkai sepia 122,90,52,
 Alegreya, judul merah peristiwa 154,44,36, shield token polos per rumah
 — token UI, bukan coat of arms — border sobekan plat buku, plakat
-subtitle). Contoh alat ep2: `pohon-keluarga-mongol-dasar-20261224.png`,
-`pohon-keluarga-mongol-retak-20261224.png`,
-`pohon-keluarga-mongol-alat-20261224.md` (data + titik pakai + pangkas
+subtitle). Contoh alat ep2: `20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-dasar.png`,
+`20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-retak.png`,
+`20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-alat.md` (data + titik pakai + pangkas
 T3). Gaya dasar alat = gaya varian retak (vonis Skipper 2026-12-24
 08:13 WIB "Yang bawah better ya"): label relasi/rumah berwarna per
 rumah, garis putus-putus berwarna untuk relasi tak langsung/retak,
@@ -95,7 +95,7 @@ Redaksi penuh di `ATURAN-AKTIF.md`; gaya T3/P3/A3/C3c tidak berubah.
 ## Katalog tipe — eksplorasi 2026-12-24 (UJI, belum kunci)
 
 Vonis Skipper 12:07 WIB minta eksplorasi tipe dan model visual.
-Contoh: `contact-sheet-katalog-data-sheet-20261224.png` (+ ponsel).
+Contoh: `20261224-umum-data-sheets-test-contact-sheet-katalog-data-sheet.png` (+ ponsel).
 Model terkunci T3/P3/A3/C3c tidak berubah; pohon keluarga tetap
 disetujui gaya bawah. Tipe uji baru, satu keluarga furniture
 (parchment, Alegreya, merah peristiwa):
@@ -188,7 +188,7 @@ bukan seksi aktif terpisah):
   vignette ala Delacroix sepertiga panel di sisi judul. Contoh panel
   Baghdad (kota), dua klaim P06 (mahkota), garis waktu (Tigris),
   rantai utang (koin); sheet
-  `contact-sheet-data-sheet-vignette-20261224.png`, aset
+  `20261224-umum-data-sheets-test-contact-sheet-data-sheet-vignette.png`, aset
   `produksi-1258/assets-ep2-20261223/data-sheet-vignette/`, QC
   review_kontinuitas LULUS 4/4.
 

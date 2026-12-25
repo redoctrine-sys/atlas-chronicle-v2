@@ -54,8 +54,8 @@ and nothing here is selected for v2 yet. Every entry is
 - Source (exact): `engines/ship-v4-terkunci/` — `png/ship-<faction>-war48.png`,
   `png/ship-<faction>-micro86.png`, `png/ship-<faction>-besar300.png`
   for factions bizantium, genoa, latin, mamluk, mongol, venesia;
-  `ship_v4_terkunci.py`, `ship-v4-terkunci-sheet-20261222.png`,
-  `README-aturan-ship-v4-terkunci.md`
+  `ship_v4_terkunci.py`, `20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png`,
+  `20261225-umum-icons-tokens-ship-v4-terkunci-readme-aturan-ship-v4-terkunci.md`
 - Type: stored transparent PNG ship tokens at three sizes (war 48,
   micro 86, large 300) plus the generator code: wooden-brown hull
   `#7A4F2B`, cream sail raised +35%, eight gold oval oars drawn over

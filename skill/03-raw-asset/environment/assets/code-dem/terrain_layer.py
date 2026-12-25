@@ -26,8 +26,8 @@ def load_features(path):
 
 def _font(fonts_dir, size, italic=False):
     if fonts_dir:
-        for name in (('Alegreya-Italic-VF.ttf' if italic else 'Alegreya-VF.ttf'),
-                     'AlegreyaSC-Bold.ttf'):
+        for name in (('20261225-umum-typography-fonts-alegreya-italic-vf.ttf' if italic else '20261225-umum-typography-fonts-alegreya-vf.ttf'),
+                     '20261225-umum-typography-fonts-alegreyasc-bold.ttf'):
             p = os.path.join(fonts_dir, name)
             if os.path.exists(p):
                 try:

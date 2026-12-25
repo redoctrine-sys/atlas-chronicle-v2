@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Peta dunia 1204 v4 — gaya cat air, 4K, border sembunyi (konsultasi Opus border 2026-12-08).
-  1. peta-dunia-1204-plain-v4.png             : kertas polos, darat wash hijau + relief,
+  1. 20261225-1204-environment-world-base-peta-dunia-1204-plain-v4.png             : kertas polos, darat wash hijau + relief,
                                                 laut = kertas, TANPA garis border/M1/M2.
   2. peta-dunia-1204-event-v4.png             : + 8 wilayah event, wash warna bold + label.
   3. peta-dunia-1204-event-v4-tanpa-label.png : = (2) tanpa label event (untuk mesin video).
@@ -29,7 +29,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageFilter
 
 T0 = time.time()
 BASE = os.path.dirname(os.path.abspath(__file__))
-OUT_PLAIN = os.path.join(BASE, "peta-dunia-1204-plain-v4.png")
+OUT_PLAIN = os.path.join(BASE, "20261225-1204-environment-world-base-peta-dunia-1204-plain-v4.png")
 OUT_REF = os.path.join(BASE, "peta-dunia-1204-referensi-border-v4.png")
 GARIS_DIR = os.path.join(BASE, "garis-v4")
 OUT_M1 = os.path.join(BASE, "overlay-m1-v4.png")
@@ -37,7 +37,7 @@ OUT_M2 = os.path.join(BASE, "overlay-m2-v4.png")
 OUT_EVENT = os.path.join(BASE, "peta-dunia-1204-event-v4.png")
 OUT_EVENT_NL = os.path.join(BASE, "peta-dunia-1204-event-v4-tanpa-label.png")
 OUT_LABEL = os.path.join(BASE, "peta-dunia-1204-label-v4.png")   # B3: lapisan label saja
-OUT_PLAIN_BORDERLESS = os.path.join(BASE, "peta-dunia-1204-plain-v4-borderless.png")
+OUT_PLAIN_BORDERLESS = os.path.join(BASE, "20261225-1204-environment-world-base-peta-dunia-1204-plain-v4-borderless.png")
 OUT_EVENT_BORDERLESS = os.path.join(BASE, "peta-dunia-1204-event-v4-borderless.png")
 YEAR = 1204
 W, H = 3840, 2160
@@ -104,15 +104,15 @@ def _load(path, px, wght=None):
 def font(px, kind="serif-bold"):
     px = int(round(px))
     if kind == "serif-bold":
-        f = _load(os.path.join(FONTS, "Alegreya.ttf"), px, 700) or _load(os.path.join(FONTS, "Alegreya.ttf"), px)
+        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreya.ttf"), px, 700) or _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreya.ttf"), px)
     elif kind in ("serif-italic", "serif"):
-        f = _load(os.path.join(FONTS, "Alegreya.ttf"), px)
+        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreya.ttf"), px)
     elif kind == "sans-bold":
-        f = _load(os.path.join(FONTS, "AlegreyaSans-Bold.ttf"), px)
+        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreyasans-bold.ttf"), px)
     elif kind == "sans-medium":
-        f = _load(os.path.join(FONTS, "AlegreyaSans-Medium.ttf"), px)
+        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreyasans-medium.ttf"), px)
     else:
-        f = _load(os.path.join(FONTS, "AlegreyaSans-Regular.ttf"), px)
+        f = _load(os.path.join(FONTS, "20261225-umum-typography-fonts-alegreyasans-regular.ttf"), px)
     if f is not None:
         return f
     files = {"serif-bold": "DejaVuSerif-Bold.ttf", "serif": "DejaVuSerif.ttf",
@@ -359,7 +359,7 @@ log(f"polity bersih {YEAR}: {len(polities)} (target 134)")
 if len(polities) != 134:
     log("PERINGATAN: jumlah polity != 134 — cek filter/snapshot")
 
-with open(os.path.join(BASE, "ne_110m_land.geojson")) as f:
+with open(os.path.join(BASE, "20261225-umum-environment-data-ne-110m-land.geojson")) as f:
     land_ll = []
     for ft in json.load(f)["features"]:
         land_ll.extend(ll_parts(ft["geometry"]))

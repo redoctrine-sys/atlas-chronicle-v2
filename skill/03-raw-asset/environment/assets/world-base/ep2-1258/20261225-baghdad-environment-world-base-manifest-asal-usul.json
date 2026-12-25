@@ -1,7 +1,7 @@
 {
  "_status": "Manifest asal-usul aset (gate cek_aset_basi.py, vonis Skipper 2026-12-23 13:56). Aset tanpa entri di sini = basi, ditolak gate.",
  "aset": {
-  "world-1258-polos.png": {
+  "20261225-baghdad-environment-world-base-world-1258-polos.png": {
    "sha256": "d04b34a43bab1ce63604b83255de2f7d3840616f365ceec7388962832ea09ce3",
    "waktu_render": "2026-12-24T11:24:36+07:00",
    "level": "world",
@@ -10,7 +10,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "world-1258-polos-3840.png": {
+  "20261225-baghdad-environment-world-base-world-1258-polos-3840.png": {
    "sha256": "8312f1046554a9588a1b44558dbeb458d2218a24e9d479046df5d9c752ffee64",
    "waktu_render": "2026-12-24T16:45:32+07:00",
    "level": "lainnya",
@@ -19,7 +19,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "world-1258-polos-dasar-3840.png": {
+  "20261225-baghdad-environment-world-base-world-1258-polos-dasar-3840.png": {
    "sha256": "41df3d922f08c69bbab7d690e34a0f13a9a8d2aaf3f89441159da5eb8b4015b9",
    "waktu_render": "2026-12-24T16:45:32+07:00",
    "level": "lainnya",

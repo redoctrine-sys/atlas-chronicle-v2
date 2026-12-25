@@ -11,8 +11,8 @@ gaya mengikuti furniture terkunci: parchment 246,236,212, bingkai sepia
 per rumah — token UI, bukan klaim coat of arms — border sobekan plat
 buku, plakat subtitle):
 
-- `pohon-keluarga-mongol-dasar-20261224.png` (1920×1080, keadaan 1257)
-- `pohon-keluarga-mongol-retak-20261224.png` (1920×1080, keadaan 1260–1264)
+- `20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-dasar.png` (1920×1080, keadaan 1257)
+- `20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-retak.png` (1920×1080, keadaan 1260–1264)
 - `contact-sheet-pohon-keluarga-mongol-20261224.png`
 - Skrip render: `pohon-keluarga-mongol-render-20261224.py`
 

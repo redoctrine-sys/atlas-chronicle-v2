@@ -36,11 +36,11 @@ W, H = 1280, 720
 JPEG_QUALITY = 95  # quality final terkunci ep1; reproduksi identik terverifikasi
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASET = os.path.join(HERE, "aset-terkunci")
-BORDER_TERKUNCI = os.path.join(ASET, "border-thumbnail-terkunci-20261222.png")
+BORDER_TERKUNCI = os.path.join(ASET, "20261222-umum-thumbnail-png-border-thumbnail-terkunci.png")
 MAP_CONTOH_TERKUNCI = os.path.join(
-    ASET, "map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg")
-CONFIG_ENGINE = os.path.join(ASET, "config-engine-thumbnail-terkunci-20261222.json")
-CONFIG_MAP = os.path.join(ASET, "config-map-thumbnail-terkunci-20261222.json")
+    ASET, "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20.jpg")
+CONFIG_ENGINE = os.path.join(ASET, "20261222-umum-thumbnail-json-config-engine-thumbnail-terkunci.json")
+CONFIG_MAP = os.path.join(ASET, "20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json")
 
 
 def sha256(path):

@@ -3,9 +3,9 @@
   "status": "TERKUNCI sebagai salah satu syarat thumbnail (Skipper, 2026-12-22 08:20 WIB)",
   "kata_skipper": "Oke. Simpan ini sebagai salah satu syarat untuk thumbnail. Simpan confignya juga dari base region map dari skala, colouring, font, simbol etc",
   "aset_contoh_terkunci": {
-    "map_final": "map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg",
+    "map_final": "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20.jpg",
     "map_final_sha256": "0f1ebc0abea8b0aad01dd27faf8eaeff27294925ac9e2e3b84fb9029b4e0f899",
-    "cek_320": "map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320-20261222.jpg",
+    "cek_320": "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320.jpg",
     "cek_320_sha256": "bfacab87d762441b77e3ddd621775c3ae172f4217f1986242db57f4fe3958856",
     "script_render": "render_map_thumbnail_terkunci.py",
     "episode_contoh": "ep1 Constantinople 1204",
@@ -48,7 +48,7 @@
     "shield_di_map": "TIDAK ADA — shield negara dihilangkan dari map (shield power hanya di border bawah)",
     "seeds": "views.SEEDS_REG + titik kota peristiwa (contoh (28.0,40.75))",
     "sungai": {
-      "sumber": "Natural Earth ne_10m_rivers_lake_centerlines.geojson",
+      "sumber": "Natural Earth 20261225-umum-environment-data-ne-10m-rivers-lake-centerlines.geojson",
       "warna_rgba": [
         105,
         120,

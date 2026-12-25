@@ -93,10 +93,10 @@ and nothing here is selected for v2 yet. Every entry is
 
 - Source (exact): `engines/thumbnail-engine/aset-terkunci/border-thumbnail-terkunci-20261222.png`
   (RGBA 1280×720, transparent centre, sha256 `0349a7fc…`),
-  previews `border-thumbnail-terkunci-preview-cream-20261222.jpg` and
-  `border-thumbnail-terkunci-preview-checker-20261222.jpg`,
-  `README-aturan-border-thumbnail.md`,
-  `config-engine-thumbnail-terkunci-20261222.json`;
+  previews `20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-cream.jpg` and
+  `20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-checker.jpg`,
+  `20261225-umum-thumbnail-md-readme-aturan-border-thumbnail.md`,
+  `20261222-umum-thumbnail-json-config-engine-thumbnail-terkunci.json`;
   engine `engines/thumbnail-engine/thumbnail_engine.py`,
   `engines/thumbnail-engine/README-engine-thumbnail.md`
 - Type: stored floral border + title/shield layer composited over a

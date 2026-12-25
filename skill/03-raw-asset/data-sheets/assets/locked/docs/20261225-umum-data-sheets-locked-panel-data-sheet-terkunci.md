@@ -10,7 +10,7 @@ sejajar keterangan samping, sesudah itu panel dikunci.
 Terkunci: T3 tokoh (portrait B1 krem, judul merah), P3 peristiwa,
 A3 angka hedge-first, C3c chip tanggal. Detail aturan di
 `skills/map-timeline/PANEL-DATA-SHEET.md`; engine
-`mapstyle/panel_datasheet.py`; config `panel-data-sheet.json`.
+`mapstyle/panel_datasheet.py`; config `20261225-umum-data-sheets-locked-panel-data-sheet.json`.
 Belum commit/push saat dokumen ini ditulis (menunggu vonis paket).
 Indeks ATURAN-AKTIF/SKILL/KEPUTUSAN masuk 2026-12-23 sesudah lane klip uji selesai.
 
@@ -23,6 +23,6 @@ yang tidak rata tulisan nama.
 Koreksi Skipper 10:59: "Bukan dipotong kepalanya. Di scale. Atau
 potong bagian bawahnya" — portrait B1 di-scale proporsional,
 kepala/sorban utuh dengan headroom, potong hanya bagian bawah
-figur. Acuan: `panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png`.
+figur. Acuan: `20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png`.
 
 Kunci penuh vonis Skipper 2026-12-23 11:01 "Nice. Kunci ini": panel tersambung renderer produksi `ep2_frame.compose_ep2` dari `shot.panel_data` (B4-01 Al-Musta'sim, portrait aset ep2 `panel/portrait-t3-b1-krem.png`), rect + galat gate dinyatakan `rects[panel_data/panel_data_gate]`, indeks ATURAN-AKTIF/SKILL/KEPUTUSAN masuk. Belum commit/push, menunggu vonis paket.

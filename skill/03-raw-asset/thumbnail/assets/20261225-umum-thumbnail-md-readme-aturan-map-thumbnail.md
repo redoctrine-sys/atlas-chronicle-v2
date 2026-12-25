@@ -5,11 +5,11 @@ satu syarat untuk thumbnail. Simpan confignya juga dari base region
 map dari skala, colouring, font, simbol etc"
 
 ## Aset contoh terkunci
-- `map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg` —
+- `20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20.jpg` —
   1280×720, sha256 `0f1ebc0abea8b0aad01dd27faf8eaeff27294925ac9e2e3b84fb9029b4e0f899`.
-- `map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320-20261222.jpg` —
+- `20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320.jpg` —
   cek 320×180, sha256 `bfacab87d762441b77e3ddd621775c3ae172f4217f1986242db57f4fe3958856`.
-- `config-map-thumbnail-terkunci-20261222.json` — config lengkap.
+- `20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json` — config lengkap.
 - `render_map_thumbnail_terkunci.py` — script render reproduksi.
 
 ## Syarat map thumbnail

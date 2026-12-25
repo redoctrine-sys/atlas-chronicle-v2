@@ -3,7 +3,7 @@
 Perintah Skipper 2026-12-23 14:25 WIB: "Kita buat sebagai contoh.
 Background, contoh image dan aturan membuat backgroundnya."
 
-Contoh acuan TERKUNCI: `background-baghdad-judul-episode.png` di folder ini
+Contoh acuan TERKUNCI: `20261225-baghdad-textures-frames-rel-background-background-baghdad-judul-episode.png` di folder ini
 (= `background-rel-fullscreen-judul-episode-baghdad-20261223.png` yang
 divonis Skipper "Oke. Kunci" 14:28), hasil generate ulang utuh judul
 episode di dalam generate, tanpa tumpuk/patch code. Image acuan awal:

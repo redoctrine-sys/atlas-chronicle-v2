@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render map syarat thumbnail (Skipper, 2026-12-22) — config: config-map-thumbnail-terkunci-20261222.json
+"""Render map syarat thumbnail (Skipper, 2026-12-22) — config: 20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json
 Base region map engine, tanpa wash, tanpa shield, cream, tekstur keras,
 font lain samar tengah, titik kota gold, bulat kota peristiwa merah kecil.
 Untuk episode baru: ganti pusat/zoom, label negara/kota, kota peristiwa;
@@ -30,7 +30,7 @@ def P(lon,lat):
     x,y=v.proj(lon,lat); return float(x),float(y)
 # rivers faint
 ov=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(ov)
-gj=json.load(open(os.path.join(EB,'mapstyle','fonts','ne_10m_rivers_lake_centerlines.geojson')))
+gj=json.load(open(os.path.join(EB,'mapstyle','fonts','20261225-umum-environment-data-ne-10m-rivers-lake-centerlines.geojson')))
 for f in gj['features']:
     g=f['geometry']; lines=g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']]
     for line in lines:
@@ -41,8 +41,8 @@ im=Image.alpha_composite(im.convert('RGBA'),ov)
 d=ImageDraw.Draw(im)
 FD=os.path.join(EB,'mapstyle','fonts')
 def font(sz,bold=False,italic=False,sc=False):
-    if sc: return ImageFont.truetype(os.path.join(FD,'AlegreyaSC-Bold.ttf'),sz)
-    p='Alegreya-Italic-VF.ttf' if italic else 'Alegreya-VF.ttf'
+    if sc: return ImageFont.truetype(os.path.join(FD,'20261225-umum-typography-fonts-alegreyasc-bold.ttf'),sz)
+    p='20261225-umum-typography-fonts-alegreya-italic-vf.ttf' if italic else '20261225-umum-typography-fonts-alegreya-vf.ttf'
     f=ImageFont.truetype(os.path.join(FD,p),sz)
     f.set_variation_by_name(('Bold Italic' if bold else 'Italic') if italic else ('Bold' if bold else 'Regular'))
     return f

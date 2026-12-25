@@ -1,7 +1,7 @@
 {
  "_status": "Manifest asal-usul aset (gate cek_aset_basi.py, vonis Skipper 2026-12-23 13:56). Aset tanpa entri di sini = basi, ditolak gate.",
  "aset": {
-  "blok01.png": {
+  "20261225-baghdad-still-episode-1258-blok01.png": {
    "sha256": "ae8509fec49c2f62d7bcb81143f45bb3a9cd641cbd47e3ef8fa568b4ff993da6",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -10,7 +10,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok02.png": {
+  "20261225-baghdad-still-episode-1258-blok02.png": {
    "sha256": "77d21fa0afdeba1ee348a7640e00204f29b41f7da8189414e5bff12634656490",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -19,7 +19,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok03.png": {
+  "20261225-baghdad-still-episode-1258-blok03.png": {
    "sha256": "935a27ebac0f0e4322e870aff846a9000f6d9ef28a79efeb6cde116a81e4042a",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -28,7 +28,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok04.png": {
+  "20261225-baghdad-still-episode-1258-blok04.png": {
    "sha256": "0f472bc8b4d8b20194bb27f356ada01913068aba33065cd07f1b7ddb9dbcf0d6",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -37,7 +37,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok05.png": {
+  "20261225-baghdad-still-episode-1258-blok05.png": {
    "sha256": "5c1c7e7c60e2f5ccf789dc077489da60ee56a9bacce3531d264d2dee9aab46b8",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -46,7 +46,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok06.png": {
+  "20261225-baghdad-still-episode-1258-blok06.png": {
    "sha256": "f07946846382119e79611bf7ee932d32a290a3bf16d614949345496c89b53f7d",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -55,7 +55,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok07.png": {
+  "20261225-baghdad-still-episode-1258-blok07.png": {
    "sha256": "68b7e7b5b714db43b0e3ffc79a6f4cecc6308fe7698d154d629df6c667ee8425",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -64,7 +64,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok08.png": {
+  "20261225-baghdad-still-episode-1258-blok08.png": {
    "sha256": "cef7869e15d8519feec1934496d3258b340e7df1bf40e1bb49b86d2973681396",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -73,7 +73,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok09.png": {
+  "20261225-baghdad-still-episode-1258-blok09.png": {
    "sha256": "fcf6c5dd980d9eefc71e2645aea61fe6e3739f79a4270f26099f5349310c60bc",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -82,7 +82,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok10.png": {
+  "20261225-baghdad-still-episode-1258-blok10.png": {
    "sha256": "c972848240b983bbf4a8d900ca9ab280e12cc23ace5fde7ce8708b7aa63da243",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -91,7 +91,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok11.png": {
+  "20261225-baghdad-still-episode-1258-blok11.png": {
    "sha256": "1f43582f4568ff175692b1972f529a091f811fb266bb851cc7559c9f61918c3c",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -100,7 +100,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok12.png": {
+  "20261225-baghdad-still-episode-1258-blok12.png": {
    "sha256": "b7050a7dd4910e456767bc0e2763855b03c594a4fefa0f741285db1c91486d26",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -109,7 +109,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok13.png": {
+  "20261225-baghdad-still-episode-1258-blok13.png": {
    "sha256": "83683cf8b3f569254b74fee5bbdb91b21cceec196888f897fcb44ddedd8b1d60",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -118,7 +118,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok14.png": {
+  "20261225-baghdad-still-episode-1258-blok14.png": {
    "sha256": "37d32d9d8b7b48861025426768b0bb1498848734ec93057edb404c71de470ba4",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -127,7 +127,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok15.png": {
+  "20261225-baghdad-still-episode-1258-blok15.png": {
    "sha256": "6e062e5de8e4afb7806b6335f144cd6488f1da499c317a52de9535a7126653a3",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -136,7 +136,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok16.png": {
+  "20261225-baghdad-still-episode-1258-blok16.png": {
    "sha256": "4f2176ebfb76d2abb610a8addcfe3772511f6c6ae874e3f3a0f301c96fa3c102",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -145,7 +145,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok17.png": {
+  "20261225-baghdad-still-episode-1258-blok17.png": {
    "sha256": "2cfe3858df8d5b265133cc31df44598a40d281deedff7c2a80acc88eb19b9a2f",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -154,7 +154,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok18.png": {
+  "20261225-baghdad-still-episode-1258-blok18.png": {
    "sha256": "01622aee827933ea0b9945289a26b007e182fed91b8c9ca3db31a6e17188e2ee",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -163,7 +163,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok19.png": {
+  "20261225-baghdad-still-episode-1258-blok19.png": {
    "sha256": "9d4eae0416867573462c96b56a25e00afdb0eea62b227d595f9e36548557fb02",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -172,7 +172,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok20.png": {
+  "20261225-baghdad-still-episode-1258-blok20.png": {
    "sha256": "23ff233063600d27aed9e08b173e73e2181ea0d5920f9465fa0608052779a178",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -181,7 +181,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok21.png": {
+  "20261225-baghdad-still-episode-1258-blok21.png": {
    "sha256": "4fb96a1441b3bda5375889810f5f4f0fb10042f388b9e14ca3f37901afa2cc71",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -190,7 +190,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok22.png": {
+  "20261225-baghdad-still-episode-1258-blok22.png": {
    "sha256": "f30bf82f5808d45fc4b63f615f8ed12956ff6b40ce121868659e89b51745eb24",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -199,7 +199,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok23.png": {
+  "20261225-baghdad-still-episode-1258-blok23.png": {
    "sha256": "97b1e6a5f6959af47b3536ce407461017d9ecb95a1c17c621f94a5976864b368",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -208,7 +208,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok24.png": {
+  "20261225-baghdad-still-episode-1258-blok24.png": {
    "sha256": "ee00fe33e5099d5e157625f116a37f51294ea539f2e65baea0ab0c9059486085",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",
@@ -217,7 +217,7 @@
    "terverifikasi": null,
    "waktu_vonis": null
   },
-  "blok25.png": {
+  "20261225-baghdad-still-episode-1258-blok25.png": {
    "sha256": "4d105e0b0e296bba730ee6d72f0a65c279ca9e6ff783abdab54b71dd7d822bf4",
    "waktu_render": "2026-12-23T18:32:00+07:00",
    "level": "still",

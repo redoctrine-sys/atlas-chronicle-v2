@@ -56,10 +56,10 @@ python3 thumbnail_engine.py --top <border-baru-1280x720.png> \
 - `aset-terkunci/config-engine-thumbnail-terkunci-20261222.json` —
   config engine: source 1, source 2, compose, hasil contoh, cek wajib.
 - `aset-terkunci/border-thumbnail-terkunci-20261222.png` + preview
-  cream/checker + `README-aturan-border-thumbnail.md`.
+  cream/checker + `20261225-umum-thumbnail-md-readme-aturan-border-thumbnail.md`.
 - `aset-terkunci/map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg`
-  + cek320 + `config-map-thumbnail-terkunci-20261222.json` +
-  `render_map_thumbnail_terkunci.py` + `README-aturan-map-thumbnail.md`.
+  + cek320 + `20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json` +
+  `render_map_thumbnail_terkunci.py` + `20261225-umum-thumbnail-md-readme-aturan-map-thumbnail.md`.
 - **Result contoh ep1 tersimpan di aset terkunci** (Skipper 2026-12-22
   08:28 WIB: "Kalau udah ini juga disimpan sebagai result"):
   `aset-terkunci/result-thumbnail-border-map-terkunci-final-20261222.jpg`

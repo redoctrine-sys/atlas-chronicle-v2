@@ -76,7 +76,7 @@ WORLD_LEGEND = None  # world tanpa legend; level lain legend B tetap
 # sizenya sesuaikan"): keluarga Alegreya (subtitle Regular 24px),
 # ukuran/weight disesuaikan konteks furniture, bukan 24 semua.
 FURNITURE_FONT_FAMILY = "Alegreya"
-FURNITURE_FONT_FILE = "Alegreya-VF.ttf"
+FURNITURE_FONT_FILE = "20261225-umum-typography-fonts-alegreya-vf.ttf"
 LEGEND_TITLE_FONT_PX = 19   # Alegreya Bold
 LEGEND_LABEL_FONT_PX = 18   # Alegreya Medium
 INSET_TAB_FONT_PX = 15      # Alegreya Bold
@@ -406,7 +406,7 @@ def draw_divider_title_panel(img, rect, skala=1.0):
     base.alpha_composite(halo)
     aset = Image.open(os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "assets",
-        "divider-acanthus-sepia.png")).convert("RGBA")
+        "20261225-umum-typography-png-divider-acanthus-sepia.png")).convert("RGBA")
     # Ornamen atas DITINGGIKAN 43->58px/1080p, aspek aset DIJAGA
     # (Skipper 2026-12-23 00:01 "seperti di scale ke bawah"; konsul
     # Opus: resize non-uniform lama membuang rasio aset 1200x137).
@@ -443,7 +443,7 @@ def draw_judul_atas_teks(img, teks, skala=1.0):
     import os
     from PIL import ImageDraw, ImageFont
     font_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                             "fonts", "AlegreyaSC-Bold.ttf")
+                             "fonts", "20261225-umum-typography-fonts-alegreyasc-bold.ttf")
     d = ImageDraw.Draw(img)
     pusat_x = img.size[0] / 2
     maks_lebar = 2 * (JUDUL_ATAS_REGION_KANAN_MAKS * skala - pusat_x) \

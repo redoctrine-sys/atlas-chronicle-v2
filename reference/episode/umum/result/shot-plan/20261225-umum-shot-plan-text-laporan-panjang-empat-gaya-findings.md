@@ -15,7 +15,8 @@ Laporan ini ditulis mengikuti aturan laporan detail (reference-rules
 bukan ringkasan). Semua temuan berstatus [TEST pending Skipper];
 tidak ada satu pun yang menjadi aturan sebelum vonis Skipper, dan
 integrasi empat butir ke skill shot-plan/video-creator/raw-asset
-sengaja belum dilakukan, menunggu vonis itu.
+kemudian dilakukan lane lain 21:28 WIB sebagai [TEST], vonis rasa
+tetap menunggu Skipper.
 
 ## Question and sample
 
@@ -315,8 +316,9 @@ Bacaan perbandingannya:
 
 ## Recommendation
 
-Empat butir integrasi, semua [TEST pending Skipper], belum
-diintegrasikan ke skill mana pun. Opus: layak integrasi uji.
+Empat butir integrasi, semua [TEST pending Skipper], diintegrasikan
+ke skill shot-plan/video-creator/raw-asset 21:28 WIB sesudah
+laporan ini ditulis; statusnya tetap uji, bukan aturan. Opus: layak integrasi uji.
 Gemini: keempatnya integrasi dengan modifikasi, tidak ada yang polos,
 tidak ada yang ditolak. Urutan prioritas Gemini, yang juga pendapat
 Kowalski: butir 4 dulu, lalu 1, 2, 3 terakhir — kanvas dibersihkan
@@ -416,5 +418,5 @@ Fern, permukaan flat, kinetic bounce modern. Teknik dan struktur
 saja yang dipelajari; tidak ada teks verbatim, frame, artwork,
 musik, atau kode sumber eksternal yang masuk output Atlas atau repo
 ini. Temuan laporan ini [TEST pending Skipper]; integrasi empat
-butir ke skill shot-plan/video-creator/raw-asset belum dilakukan
-dan menunggu vonis Skipper.
+butir ke skill shot-plan/video-creator/raw-asset dilakukan
+21:28 WIB sebagai [TEST] dan menunggu vonis Skipper.

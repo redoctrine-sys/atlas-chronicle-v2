@@ -1,0 +1,95 @@
+# G-VIDEO-QA — video QA checklist
+
+Gate name G-VIDEO-QA [TEST 2026-12-25, pending Skipper]; items are
+pass/fail per written rule in `../creator/video-qa-rules.md` (pointed
+to, never restated with new numbers). No score. NOT MEASURED is not
+PASS. [TEST] items are reported and do not hold the technical gate
+pending Skipper's verdict. Skipper's eye/ear is the last item; the
+gate never fully passes while it is open. Verdict vocabulary shared
+with continuity-review: ship = PASS, fix = FIX one variable,
+cut = FAIL-and-remove, WARN only for [TEST] items.
+
+Cheap gates first: probe, sheet, boundary frames, full watch. A
+failure at an early gate never reaches the full watch.
+
+## Gate 1 — container (mechanical)
+
+- [ ] `scripts/video_qc.py --file ... --expect <episode lock>
+      --whitelist whitelist.json` exit 0 (exit 3 NOT MEASURED listed
+      and blocking, never reported as PASS).
+- [ ] Resolution/fps/codec/duration match the episode lock; subtitle
+      stream or sidecar present; sha256 + bytes recorded; unreleased
+      mp4 not in a public repo.
+
+## Gate 2 — contact sheet per shot
+
+- [ ] First vs last frame per shot; tail 2 s holds; no morph/warp/
+      sliding, no gibberish text or watermark.
+- [ ] Episode sheet 1 frame / 6 s delivered as a labelled file;
+      duration claims measured from video/consecutive frames.
+- [ ] Continuity verdict list + claim file attached; credit/AI label
+      visible at final size in rendered frames (correctness judged in
+      continuity-review).
+
+## Gate 3 — joins
+
+- [ ] Boundary frames ±1 s checked: identity, geography, light,
+      screen direction, sound — five continuities from frames, not
+      memory.
+- [ ] Map joins: facing = movement, heading to narration destination,
+      marker stays after panel fade, marker colour = legend, legend
+      honest.
+- [ ] Every block transition is Rel Fullscreen per its five inputs;
+      no black/ghost frames at joins outside the whitelist.
+
+## Gate 4 — full watch with sound
+
+- [ ] Whole file watched with sound, uninterrupted, for pacing;
+      slowed clip for motion claims; ear for audio claims.
+- [ ] Per-shot verdict logged: ship / fix (one variable, defect named
+      from the taxonomy) / cut. Two mapped fixes failed = replan.
+      In G4, fix/cut are revision notes until Skipper's G5 review.
+- [ ] Claim sentence proven by rendered frame + rendered VO per shot;
+      unchecked recorded Unverified.
+- [ ] Rendered sync offsets reported measured, never rounded.
+- [ ] Loudness/true peak re-measured on the encoded file inside the
+      06-assembly master lock; burned subtitles present on all
+      surfaces, plaque not covering the AI badge.
+
+## Publish blockers (one present = not public)
+
+- [ ] No wrong fact; VO does not contradict on-screen text/visual.
+- [ ] No visible/audible damage.
+- [ ] Every important name spoken is shown on screen.
+- [ ] No copyright violation; AI label present; licence ledger
+      complete (owned by 05/06, pointed to here).
+- [ ] Monetisation audit recorded (owned by 06-assembly).
+
+## FINAL labelling [TEST pointer]
+
+- [ ] G-AUDIO-B = PASS (USABLE) recorded in the decision document
+      before the word FINAL is used; otherwise ANIMATIC everywhere.
+      Gate owned by `05-audio/bgm-sfx-creator`, applied by
+      `06-assembly`; video-qa checks the record, copies no numbers.
+
+## Deferred item 15 (assembled-file half) [TEST]
+
+- [ ] Muted pass over the assembled file recorded: who does what and
+      what changes reads silent. Content findings returned to
+      continuity-review (label wording = `teks_kanon` judged there).
+- [ ] Labels visible at final size in rendered frames. Subtitles
+      mandatory [LOCKED], never optional. Cross-pointer:
+      vo-production item 15 DEFERRED to 07-qc, not part of G-VO.
+
+## Beegnyc passes [TEST, recorded separately]
+
+- [ ] Mute / audio-only / SFX-only / small-screen / what-breaks /
+      pace-curve / hold findings recorded with timestamps
+      (`references/beegnyc-test-review.md`); never hold this gate.
+
+## HUMAN
+
+- [ ] Skipper watched the whole file with sound and approved
+      explicitly. Until then: SIAP TINJAU, not finished, no upload.
+      Upload Unlisted first, public only on Skipper's order
+      (06-assembly delivery).

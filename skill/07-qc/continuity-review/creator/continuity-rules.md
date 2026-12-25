@@ -1,0 +1,285 @@
+# Continuity-review rules — Atlas Chronicle
+
+Single canonical home for continuity-review rules. On conflict the
+newer rule wins [LOCKED Skipper 2026-12-25]; superseded items live in
+`references/superseded.md`, one line each. [TEST] and [PROPOSAL] never
+override [LOCKED]. No score without a rubric Skipper has locked;
+gates pass or fail per written item, and a finding is recorded as
+FAIL / WARN / INFO with its evidence, never folded into a number.
+
+Research basis (2026-12-25): `riset-qc-continuity-20261225.md`,
+`riset-qc-videoqa-20261225.md` and
+`riset-qc-opensource-beegnyc-20261225.md` in `~/workspace/your_files/`
+(v1 `review_kontinuitas` v1.1.0 read in full; the custom-skills copy
+was byte-identical, one source, not two). Conflicts found there are
+resolved below, newer wins, and recorded in `references/superseded.md`.
+
+Visual rules are pointed to, never copied: map furniture, wash dose,
+zoom grammar, still style, pop-up form and label geometry live in
+their owner stages (`03-shot-plan`, `04-video-creator`) and the
+episode's locked format file. This skill names the violated item and
+gives the verdict. Where an owner-stage v2 home is not filled yet,
+the pointer is to that stage plus the episode's locked format/shot
+plan — the absence is stated, not papered over with a copied rule.
+
+## Identity and boundary with video-qa
+
+- [LOCKED, date unknown] Continuity review is the plausibility of
+  frame **content** against the story, the fact sheet and sibling
+  shots (script supervisor). It runs on every production image plus
+  sample frames per block **before final render**. Three different
+  measures: pixel audit = colour/mood, consistency = identity against
+  the sheet, continuity = content makes sense.
+- [LOCKED 2026-12-21, Skipper verdict] One check, one owner.
+  Continuity (pre-render): story makes sense, wash/labels per fact
+  and period, period/anachronism check, still style and face/glyph,
+  planned transitions between shots correct. Video-qa (post-assembly):
+  periodic frame QC, loudness/true peak, burned subtitles, joins
+  between blocks (black/ghost frames), credits `--final` gate,
+  on-screen claim vs rendered VO, rendered panel-rail-narration sync.
+  Handover: verdict list per shot/still (PASS/FIX/FAIL plus defects
+  Skipper accepted, recorded as his decision) to video-qa before
+  final render.
+- [LOCKED, date unknown] One verdict per image: PASS / FIX (name the
+  single variable changed) / FAIL (regenerate, prompt lock tightened).
+  Recorded beside the pixel audit. Remaining defects are reported as
+  they are, including generator-invented text left in place.
+- [LOCKED, date unknown] A note is not a pass: a recorded defect is
+  FAIL until fixed or explicitly accepted by Skipper; acceptance is
+  recorded as a **Skipper decision**, not a QC pass. In a v1/episode
+  QC pass (G4), FIX/FAIL only enter the revision notes — no
+  regenerate/re-render until Skipper reviews v1 (G5); regenerate is
+  only legitimate in pre-assembly asset review.
+- [LOCKED, date unknown] Sticky defects: a defect class that recurs
+  however tight the prompt lock (the nose-glyph case) is not
+  re-rolled and not blind pixel-patched — redesign the shot to remove
+  the failure surface. A feathered-ellipse patch is only for a small
+  interior mark with coordinates measured from a zoom crop of the
+  same image, verified at zoom.
+- [LOCKED, date unknown] Lock upstream: a new failure caught by
+  review must birth a lock in the owner stage (shot plan / map /
+  still generation), not merely a new check item here. Readable text
+  inside a still is FAIL (no glyphs).
+
+## Creator: preparing the QC pack
+
+The creator lane makes no stills and no maps. It prepares evidence so
+the gate can judge from proof, not from claims. Formats:
+`references/frame-manifest.md` and
+`references/contact-sheet-and-fact-pack.md`.
+
+- [TEST 2026-12-25, integration gate, pending Skipper] The frame
+  manifest is the single integration source, one entry per unit:
+  ordered final images + `potong_kata` + kind/display/owner **per
+  image** + text exactly the locked script. Fullscreen/panel branch
+  is per image, not per code/tier. Cross-lane/package conflicts must
+  be 0; a waiting unit (visual not yet existing) is refused with a
+  clear message, never invented. Key frames are whole 1080p PNGs at
+  final frame numbers from the production engine, not from a separate
+  layout script, each with a state fingerprint (hash of beat data /
+  assets / config / code / frame number); a passed beat is not
+  re-judged unless its fingerprint changes.
+- [LOCKED 2026-12-24] Contact sheet before render, and the sheet
+  shown to Skipper passes the sheet gate below before it may be
+  called QC-passed. Per block (about 12 beats/page [PROPOSAL]),
+  maximum 4 columns, panel at least 480 px wide on a 1920 px sheet
+  (operational threshold [TEST], not a Skipper number), labels
+  outside the image (beat code, VO trigger word, estimated second
+  before ASR, map role, zoom state, asset status), two panels where
+  state changes, inset at real size plus a phone-size version. Rel
+  transition sheet: 2 panels per transition (rail phase +
+  still-fullscreen phase), panel at least 480 px, no empty slot.
+  Effect specimen: one row per candidate at fractions 0 / 0.5 / 1,
+  labelled kind + purpose class + trigger word, verdict column left
+  blank for Skipper; an effect without a specimen verdict does not
+  enter a large block, and rejection is recorded with its reason.
+  A sheet is declared complete or incomplete explicitly; a
+  placeholder only ever appears on an incomplete sheet.
+- [LOCKED, date unknown] Fact pack per shot: the slice of fact sheet /
+  period profile / visual reference sheet relevant to that shot, the
+  named figures in it, source status ([BELUM VERIFIED] stays
+  visible), and **one claim sentence per shot** written from narration
+  plus shot intent, one line per shot id in one file, so every QC
+  layer checks the same claim. The fact pack excerpts the fact sheet;
+  it never rewrites it (owned by `01-script`). An unproven claim, or
+  a frame internally implausible, is FAIL.
+- [LOCKED, date unknown] The pack carries a structured blank verdict
+  list per shot/still/sheet (PASS/FIX/FAIL, evidence, thesis question)
+  ready for review-qc and for handover to video-qa.
+
+## Content checks (verdicts; rules pointed to)
+
+Each item failing is FAIL, not a note, unless marked [TEST] (WARN for
+Skipper's eye, never silently upgraded or hidden).
+
+- [LOCKED, date unknown] Map plausibility against the fact sheet:
+  wash covers the territory that is correct per the fact sheet;
+  city/faction labels in the correct position; an estimated border
+  is dashed and labelled, a firm border without a source is FAIL;
+  territory state follows the VO date (a future state coloured in is
+  leaking the future = FAIL); the event location is not covered by
+  panel/fact sheet while the panel shows; the marker stays on the
+  location after the panel fades. Panel position is dynamic per shot;
+  a fixed position is not a gate. Episode-1-only geometry (right
+  rail, marker sizes, layout v6.5) never judges an episode-2+ frame.
+- [LOCKED 2026-12-08] Period/anachronism check on **every** still
+  (panel, fullscreen interlude, war map), new or reused: open at full
+  size; compare each period-profile category per side (civil and
+  clerical dress, armour/weapons, cavalry, fleet/ships,
+  buildings/castle/city, heraldry, everyday objects) with the event's
+  period/region per the period profile and visual reference sheet —
+  not a fixed range, not the reviewer's guess. Style anachronism also
+  fails: 19th-century Orientalist dress from a Delacroix anchor is
+  FAIL even when the brushwork is right (style is not content). An
+  anachronistic generated still is FAIL and remade; it cannot be
+  saved by a label — a date label is only for a real painting/portrait.
+  Batches are checked whole, not sampled: labelled contact sheet for
+  the eye verdict plus full-size check per still, verdict recorded
+  per still before handover. The prompt-side lock for this check
+  lives upstream in `03-shot-plan`; the verdict lives here — one home
+  each, pointers both ways, no second copy of the wording.
+- [LOCKED, date unknown] Panel credit line: real painting = painter +
+  year (which is also its anachronism label); generated still =
+  "AI generated"; missing = FAIL. Correctness of the credit is judged
+  here; visibility at final size in the rendered frame is video-qa.
+- [LOCKED, date unknown] Named figure's face visible (including
+  partial/three-quarter profile) = FAIL; any glyph (letter, digit,
+  signature, book/scroll writing) = FAIL.
+- [LOCKED 2026-12-11] A dominant anonymous group with backs to camera
+  without a narration reason = FAIL (except fully hooded/helmeted or
+  far and faceless): from-behind is only for named figures, anonymous
+  figurants may face camera.
+- [TEST 2026-12-24, pending Skipper] Clean still + inset only on data
+  sheets: fullscreen still carries no inset; a place-marking still is
+  preceded by a zoom to its location; inset anchor only on a data
+  sheet, pin + name per beat, readable at phone width, content a
+  territory cut-out not the whole world. Still content matches its
+  event words: who acts in the VO reads as acting in the image; a
+  fire label is the name the VO speaks. Findings are WARN for
+  Skipper's eye; the period/face/glyph checks above stay full FAIL.
+  Inset on a map surface and inset on a still/data sheet are
+  different surfaces; do not flatten the distinction.
+- [LOCKED 2026-12-24] Troops only when acting: a garrison that is
+  still **and** makes no contact (both conditions, exact wording) is
+  not drawn; a vassal contingent named in the VO gets its own
+  labelled, differently coloured block; a contact shot shows contact;
+  troops leave a castle only when the script says exit/surrender/
+  sortie; the legend lists only who appears. Readable Abbasid blue
+  with an anti-near-black gate; a flood is an irregular wash, never
+  a circle. The drawing rules live in `04-video-creator`; the verdict
+  and the tells catalogue (`../review-qc/references/tells-anti-ppt.md`)
+  live here.
+- [LOCKED 2026-12-23; propagation TEST 2026-12-25] Pop-up only on a
+  map shot, never over a clean still; pop-ups are re-mapped to the
+  active script sentence, dropped/doubled pop-ups recorded; a pop-up
+  does not cover label, legend, contact label, pin/arrow/troops/
+  shield/contact — collision is FIX position/size from the clean base
+  before integration.
+- [TEST 2026-12-25, pending Skipper] Vox-style-classic grammar as
+  judged here: zoom lands on the place word, clean still, one slow
+  camera move, the same map never two beats running (WARN at sheet
+  level; the beat-data dispatcher refusing it upstream is a different
+  layer, do not equalise the levels without a verdict), empty map
+  over 3 s warned, over 6 s needs a written reason or a different
+  visual. Region/tactical are no longer frame categories
+  [LOCKED 2026-12-25]: continuous zoom from the world map, so no
+  per-level gate may fail a correct continuous-zoom frame. War/micro
+  remain their own categories.
+
+## Sheet gate and integration gate
+
+- [LOCKED 2026-12-24] Combined contact-sheet gate: per-asset QC is
+  not enough; one item failing fails the sheet even if every still
+  passes at full size. Empty/placeholder panel on a sheet claimed
+  complete = FAIL; filled panel count matches the manifest/code list,
+  an unexplained difference = FAIL; label not matching content
+  (code/title/caption vs image + current manifest, swapped panels,
+  "not yet available" caption while the asset exists, map panel
+  labelled still or the reverse) = FAIL; still panel under 480 px on
+  a 1920 px sheet = FAIL for an eye verdict (operational [TEST]);
+  region base (including a data-sheet region inset) without a
+  readable territory wash distinct from plain parchment/terrain =
+  FAIL. Gate result recorded per sheet (file name, panel count, panel
+  width, failed items); a failed sheet is never shown as pass
+  evidence.
+- [TEST 2026-12-25, integration gate, pending Skipper] Draft
+  integration items, proven by real draft defects: fallback tier 0
+  everywhere before render (fallback > 0 refuses render); duplicate
+  image content across units in different contexts = FAIL, checked by
+  hash/content not path, legitimate only as a prolog echo declared in
+  writing in the manifest; multi-image units carry `potong_kata` for
+  every second-and-later image or a written single-image reason, the
+  trigger word present in the unit text; manifest unit text equals
+  the active script word for word (JN lines without the pause-marker
+  prefix); after a script revision, shifted codes mean panel two,
+  Rel, pace sample, manifest, music onsets and subtitles are all
+  re-mapped before assembly. One FAIL refuses integration/final
+  render; in draft mode it is an explicitly recorded failure, never
+  silent.
+- [TEST 2026-12-25, pending Skipper] Fullscreen map reaches the frame
+  edge; a cream/white box margin is FAIL, checked on the **assembled
+  frame**, not the source panel (edge strip 24 px: near-cream
+  `0xF2E1B8` plus plain white fraction over 0.45 = FAIL; plain white
+  alone over 0.10 = FAIL; operational thresholds [TEST]). This is the
+  one declared shared item: continuity owns the verdict rule,
+  video-qa/assembly run the measurement on the final file — one
+  verdict owner, stated explicitly so it is not double-judged. Open
+  code debt recorded 2026-12-25: the current implementation only
+  refuses white over 0.10; raising cream+white over 0.45 to a refusal
+  is integration debt, not a reason to weaken the gate.
+
+## Mechanical audit and tells
+
+- [TEST 2026-12-24, pending Skipper] One audit script, findings
+  addressed `panel:beat` in the form **evidence + thesis question**:
+  evidence is measured (number/field/hash/colour), motion criticism
+  carries a number, not a feeling. One ERROR fails the sheet/plan as
+  QC-passed; WARN is recorded for Skipper's eye. Passing the audit is
+  not proof of taste and never replaces the eye/ear verdict; a defect
+  the eye catches that the audit passed must birth a new tell/check
+  entry plus an upstream lock. In v2 the shipped mechanical layer is
+  `../review-qc/scripts/manifest_audit.py` (manifest, sheet, label,
+  pop-up, duplicate, fallback, `potong_kata`, text==script); the
+  13 anti-PPT codes and the tells catalogue are specified in
+  `../review-qc/references/tells-anti-ppt.md` — codes whose inputs
+  (beat timing, text levels, zoom factors) are not in the frame
+  manifest are MANUAL there, not claimed as script-checked.
+- [TEST 2026-12-24, pending Skipper] A new tell only enters the
+  catalogue from a real caught defect with its case named; never
+  import an outside repo's list raw. Tells that also live in the
+  effect dispatcher are two deliberate layers (plan/sheet vs effect)
+  with cross-pointers, not a duplication to delete.
+
+## Deferred item 15 and FINAL pointer
+
+- [TEST 2026-12-25, pending Skipper] vo-production checklist item 15
+  is DEFERRED to 07-qc (screen labels only exist after the shot plan,
+  which waits on the G-VO manifest). Its pre-render half lives here:
+  the creator puts the on-screen label list per unit (fire label,
+  polity/city label, panel/card title, important names) into the
+  frame manifest, and review-qc matches each label's wording against
+  the unit's `teks_kanon`; an important name spoken in the VO must
+  appear on screen. One pre-render verdict owner here; video-qa only
+  verifies the label is visible in the final frame and runs the
+  muted pass on the assembled file (cross-pointer in
+  `../../video-qa/creator/video-qa-rules.md`). Subtitles stay
+  mandatory [LOCKED], never optional. Reported, does not hold G-CONT
+  pending Skipper's verdict.
+- [TEST 2026-12-25, pending Skipper] G-AUDIO-B pointer only: a render
+  is FINAL only with G-AUDIO-B = PASS (USABLE) recorded in the
+  decision document (owned by `05-audio/bgm-sfx-creator`, applied by
+  `06-assembly`); otherwise ANIMATIC. The handover list records the
+  G-AUDIO-B status (PASS/FAIL/not yet run + open items) as a FINAL
+  condition; continuity does not measure audio, does not verdict
+  FINAL, and copies no VO-protection numbers. The binding pointer for
+  the assembled file sits in video-qa; this note keeps the status
+  visible in the QC pack. An ANIMATIC label does not change per-shot
+  continuity verdicts.
+
+## Handover
+
+- [LOCKED 2026-12-21] The verdict list per shot/still/sheet, with
+  Skipper-accepted defects recorded as his decision, is handed to
+  video-qa before final render, together with the claim-sentence file
+  and the G-AUDIO-B status line. A content defect first found in the
+  assembled file returns here as a continuity finding.

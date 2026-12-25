@@ -186,6 +186,19 @@ def cmd_cek(a):
         rb = max((d for d, r in rt if any(x["blok"] == b for x in r)), default=0)
         print(f"{b} | {len(bv)} | {sum(len(kata(x['teks'])) for x in bv)} | {sum(dtk(x, a) for x in bv):.0f} | "
               f"{sum(1 for x in u if x['blok'] == b and x['j'] in ('napas', 'hening'))} | {rb:.0f}")
+    # family share diagnostic [TEST 2026-12-25]: info only, no threshold,
+    # no pace dependence. Family is read from the block heading name,
+    # trailing years and visit numerals stripped.
+    fam = {}
+    for x in v:
+        nama = re.sub(r"\s*\([^)]*\)\s*$", "", x["nama"] or x["blok"] or "?")
+        nama = re.sub(r"\s+(?:I{1,3}|IV|V)$", "", nama).strip() or "?"
+        f = fam.setdefault(nama, [0, 0])
+        f[0] += 1
+        f[1] += len(kata(x["teks"]))
+    print("\nfamily | lines | line share | words | word share (diagnostic, no threshold)")
+    for nama, (nl, nw) in sorted(fam.items(), key=lambda kv: -kv[1][1]):
+        print(f"{nama} | {nl} | {nl/len(v):.0%} | {nw} | {nw/n_kata:.0%}")
     # hard FAIL
     for x in u:
         if x["j"] == "asing":

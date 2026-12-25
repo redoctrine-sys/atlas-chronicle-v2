@@ -18,8 +18,10 @@ summaries are locked and are not flagged as recap.
 
 ## 2. Beat-function test
 
-Every beat must do a job: plant, turn, pay off, bridge, or breathe.
-A beat with no function is a SUGGESTION to cut; prologue, block
+Every beat must do a job: plant, turn, pay off, bridge, breathe, or
+inform (state of the world). An unrelated flash that informs is
+doing its locked job and is never suggested for cutting on that
+ground. A beat with no function is a SUGGESTION to cut; prologue, block
 order and ending are Skipper's decision. A beat doing two jobs badly
 is split or simplified.
 
@@ -35,4 +37,5 @@ SUGGESTION with the reason recorded.
 
 Run H-8, H-6 and the value-reversal test as defined in their homes
 (`../creator/script-rules.md` §2; `../creator/references/templates.md`
-§1). Findings are SUGGESTION only.
+§1). Findings are SUGGESTION only. Name the single weakest line per
+act and why, as a SUGGESTION with no number attached [TEST 2026-12-25].

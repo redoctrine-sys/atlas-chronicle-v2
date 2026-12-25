@@ -56,6 +56,9 @@
   whose side or state has changed is reintroduced. Irony comes from
   two adjacent facts, never from the narrator explaining it. A
   figure who will not return is given a role, not a name.
+- [TEST 2026-12-25] Tense base is simple past; *had* for background
+  already past, *would* for what came later. The prologue frame and
+  present-day states are exempt.
 
 ### Structure
 
@@ -70,6 +73,9 @@
   does not spoil outcomes; its promises are paid in the blocks.
   Hard ending: no line after the final punch. Block order, locked
   prologue, and ending are not opened without Skipper's decision.
+- [TEST 2026-12-25] Bridge shape does not repeat in two consecutive
+  blocks. Prologue flashes are exempt; their uniform pattern is
+  locked.
 - [LOCKED Skipper 2026-12-15] The last block is an epilogue per arc:
   each arc gets its final fate, brief and ironic, in a sensible
   sweep of the world; related arcs may be merged; a fate already
@@ -184,7 +190,8 @@
   when the times truly overlap.
   [PENDING Skipper] Whether H-8 findings are SUGGESTION is Sonnet's
   choice in the 2026-12-25 re-review, not yet Skipper's verdict.
-- [TEST 2026-12-25] Stakes audit (H-6): in the first 180 seconds,
+- [TEST 2026-12-25] Stakes audit (H-6): in the first 180 seconds
+  counted from Block 1 (the locked prologue is not counted),
   every 60–90-second segment carries at least one stakes line (open
   question, price, threat, or hanging consequence tied to the
   prologue promise); procedural lines (dates, ceremonies, offices,

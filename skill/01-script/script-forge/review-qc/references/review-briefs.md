@@ -27,9 +27,13 @@ do not repeat them.
    facts/who-does-what, reversed causes, broken order/connections,
    misdirected references, missed irony, breathing. Open the source
    for risky lines and state which were OPENED, SNIPPET, or
-   NOT CHECKED. Test every replacement with the two lines before
+   NOT CHECKED. Match every number, date, name, and label in the
+   line against its card, by line code [TEST 2026-12-25]; do not
+   build a second claim table. Test every replacement with the two lines before
    and after it before writing it down.
 3. SUGGESTIONS — at most 10, separate; they do not hold the lock.
+   Diagnostic findings (H-8, H-6, beat-function, value-reversal)
+   go in their own table and do not count against the 10.
 4. Thin blocks that remain, and blocks not to touch.
 5. Review limits: what was not checked.
 Be honest; give no taste number.
@@ -41,7 +45,8 @@ Be honest; give no taste number.
 Read-only. Judge ONLY the lines marked NEW/CHANGED/MOVED and their
 connections in this pack: <pack output>. Cards for those lines: <…>.
 Previous MUST-FIX list: <…>.
-Answer: (1) each old MUST-FIX: closed or not; (2) new MUST-FIX, if
+Try to falsify each MUST-FIX before reporting it (review-checklist
+§3). Answer: (1) each old MUST-FIX: closed or not; (2) new MUST-FIX, if
 any, with replacements tested against their neighbours; (3) "0
 MUST-FIX, text ready to lock" or "not yet". No numeric score. Do not
 open aspects or blocks outside the pack unless you find a wrong fact.

@@ -40,8 +40,8 @@ how. Procedure:
 2. Decide the treatment, in order: **(a)** one tier-1 source clearly
    decides and the reason is written down → use it, attributed;
    **(b)** a range or qualitative wording ("the ninth or tenth
-   day"); **(c)** attribution per source ("one account says…,
-   another says…"); **(d)** cut it from the script.
+   day"); **(c)** attribution per source, each named ("<source A>
+   says…, <source B> says…"); **(d)** cut it from the script.
 3. An event conflict that decides an accusation: never pick a side;
    (c) or (d).
 4. Never silently add or simplify: averaging two different numbers

@@ -27,7 +27,9 @@ Check before submitting: every cell filled · at most 3 visits per
 family (act spine 4, declared) · backward jumps marked · 0 blocks
 that only "happened in the same year".
 
-Value-reversal test [TEST 2026-12-25]: for each block, name the value
+Value-reversal test [TEST 2026-12-25]: for each block (does not apply
+to the epilogue block, whose locked job is each arc's final fate),
+name the value
 at entry and at exit (fortune, power, knowledge, safety). A block
 whose value does not turn is evidence for flash or cut; a spine block
 is expected to turn; report it if not. The turn always rests on a fact card, never invented

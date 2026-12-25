@@ -14,8 +14,10 @@ episode MP4/VO/assets and credentials never enter this repository.
 skill/
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
-  03-raw-asset/       still, footage-finder (filled),
-                      environment, typography
+  03-raw-asset/       still, footage-finder (filled), environment,
+                      typography, icons-tokens, textures-frames,
+                      data-sheets, thumbnail (v1 material catalogued,
+                      UNSELECTED pending selection)
   04-shot-plan/       story-and-shots
   05-video-creator/   lighting, camera, layout, rigging, constraint,
                       keyframe-curve, vfx-shaders, color-pipeline,

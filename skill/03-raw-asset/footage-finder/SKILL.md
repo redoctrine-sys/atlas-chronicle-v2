@@ -18,7 +18,7 @@ Two lanes (Skipper, 2026-12-25):
   `review-qc/scripts/footage_ledger_check.py`.
 
 This file holds only procedure and gates; rules are not copied here.
-Skill-level `support/` holds cross-lane synthesis notes.
+`creator/support/` holds cross-lane synthesis notes.
 
 ## Inputs and outputs
 
@@ -74,5 +74,5 @@ Skill-level `support/` holds cross-lane synthesis notes.
 ```text
 python3 creator/scripts/candidate_check.py candidates.json --shot-list shot-list.json
 python3 review-qc/scripts/footage_ledger_check.py manifest.json --assets-dir <dir> --allowlist allowlist.json
-python3 tests/run_fixtures.py
+python3 review-qc/tests/run_fixtures.py
 ```

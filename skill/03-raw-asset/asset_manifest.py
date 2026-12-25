@@ -3,13 +3,13 @@
 
 Contract doc: asset-manifest-contract.md (this folder). The manifest
 is a PLAIN JSON LIST of entries -- the shape of the seven real
-``*/assets/MANIFEST.json`` files in this repo. The legacy
+``*/result/MANIFEST.json`` files in this repo. The legacy
 ``{"items": [...]}`` wrapper is not a second shape; readers reject it
 by name instead of crashing or guessing.
 
 Two entry kinds share the one list shape:
 - inventory entry (repo asset library): {name, size, sha256, licence,
-  status[, source, old_name]}. ``name`` is the path under the assets
+  status[, source, old_name]}. ``name`` is the path under the result
   dir and the reference other stages cite (aset_ref).
 - selection entry (episode slot proof): {id[, slot_id], path, sha256,
   status, licence_status, + the owning skill's domain fields}.

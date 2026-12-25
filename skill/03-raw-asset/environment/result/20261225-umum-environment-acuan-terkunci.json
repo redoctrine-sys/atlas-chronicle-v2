@@ -27,7 +27,7 @@
     164
    ],
    "sepia_outline_frac_min": 0.003,
-   "path": "skill/03-raw-asset/environment/assets/world-map/20261225-baghdad-environment-world-map-base-3840.png",
+   "path": "skill/03-raw-asset/environment/result/world-map/20261225-baghdad-environment-world-map-base-3840.png",
    "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f"
   },
   "war": {
@@ -44,7 +44,7 @@
     215,
     167
    ],
-   "path": "skill/03-raw-asset/environment/assets/war-map/20261225-baghdad-environment-war-map-base-350-baghdad.webp",
+   "path": "skill/03-raw-asset/environment/result/war-map/20261225-baghdad-environment-war-map-base-350-baghdad.webp",
    "sha256": "77f38c28352c17961e40897d05fa080479e3116ef2ee484427ede353eb19d274"
   },
   "micro": {
@@ -62,7 +62,7 @@
     218,
     170
    ],
-   "path": "skill/03-raw-asset/environment/assets/micro-map/20261225-baghdad-environment-micro-map-base-20-denah-baghdad.webp",
+   "path": "skill/03-raw-asset/environment/result/micro-map/20261225-baghdad-environment-micro-map-base-20-denah-baghdad.webp",
    "sha256": "1e1d0a27cc04b9d620e53d9935f79d9df7081b5d2f0faf5ac39531a14d8390ca"
   }
  },

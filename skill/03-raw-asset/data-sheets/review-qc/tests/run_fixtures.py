@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fixtures for typography_check.py: good passes; broken exits 1 with FAIL text."""
+"""Fixtures for data_sheets_check.py: good passes; broken exits 1 with FAIL text."""
 import copy, json, os, subprocess, sys, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__))
-CHECK=os.path.join(os.path.dirname(HERE),"review-qc","scripts","typography_check.py")
-GOOD={'id': 'TYPO-001', 'element': 'subtitle', 'font': 'Alegreya', 'status': 'LOCKED', 'licence_status': 'ofl-1.1', 'size_px_1080p': 24, 'path': 'fonts/Alegreya-VF.ttf', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+CHECK=os.path.join(os.path.dirname(os.path.dirname(HERE)),"review-qc","scripts","data_sheets_check.py")
+GOOD={'id': 'DS-001', 'card_type': 'T3', 'status': 'LOCKED', 'licence_status': 'own-code', 'source': 'D-01', 'path': 'sheets/T3.py', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
 SECOND=None
 ITEMS=[GOOD]+([SECOND] if SECOND else [])
 fails=[]
@@ -46,7 +46,7 @@ def cek(name,cond,detail=""):
 def badcase(name,obj,needle):
     rc,out=run(obj); cek(name,rc==1 and needle in out and "Traceback" not in out,out)
 rc,out=run(ITEMS); cek("good manifest passes",rc==0,out)
-bad=copy.deepcopy(GOOD); bad.pop('font')
+bad=copy.deepcopy(GOOD); bad.pop('card_type')
 badcase("missing required field fails",[bad]+ITEMS[1:],"missing")
 badcase("duplicate id fails",ITEMS+[GOOD],"duplicate")
 bad=copy.deepcopy(GOOD); bad["licence_status"]="BELUM"
@@ -63,10 +63,10 @@ badcase("empty file fails","","unreadable")
 _mf_slots=tempfile.NamedTemporaryFile("w",suffix=".json",delete=False); json.dump({"slot_ids":["X"]},_mf_slots); _mf_slots.close()
 r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True)
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
-bad=copy.deepcopy(GOOD); bad["element"]="legend-title"; bad["font"]="Alegreya Sans"; bad["size_px_1080p"]=19
-rc,out=run([bad]); cek("Sans legend fails",rc==1 and "Sans" in out,out)
-bad=copy.deepcopy(GOOD); bad["size_px_1080p"]=40
-rc,out=run([bad]); cek("locked subtitle size enforced",rc==1 and "24px" in out,out)
+bad=copy.deepcopy(GOOD); bad["card_type"]="two-claims"
+rc,out=run([bad]); cek("test type as LOCKED fails",rc==1 and "test type" in out,out)
+bad=copy.deepcopy(GOOD); bad["card_type"]="mystery"
+rc,out=run([bad]); cek("unknown card type fails",rc==1 and "unknown" in out,out)
 # slots coverage + assets-dir hash proof
 with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
     json.dump({"slot_ids":["NOPE-404"]},f); slots=f.name
@@ -102,7 +102,7 @@ with tempfile.TemporaryDirectory() as _td:
 os.unlink(_slots)
 
 # Real repo manifest (plain list) inventory + UNSELECTED slot HELD probe.
-_real=os.path.join(os.path.dirname(HERE),"assets","MANIFEST.json")
+_real=os.path.join(os.path.dirname(os.path.dirname(HERE)),"result","MANIFEST.json")
 if os.path.isfile(_real):
     r=subprocess.run([sys.executable,"-I",CHECK,_real,"--assets-dir",
                       os.path.dirname(_real),"--inventory"],

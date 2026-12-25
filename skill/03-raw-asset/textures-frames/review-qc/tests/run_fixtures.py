@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fixtures for environment_check.py: good passes; broken exits 1 with FAIL text."""
+"""Fixtures for textures_frames_check.py: good passes; broken exits 1 with FAIL text."""
 import copy, json, os, subprocess, sys, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__))
-CHECK=os.path.join(os.path.dirname(HERE),"review-qc","scripts","environment_check.py")
-GOOD={'id': 'ENV-001', 'kind': 'world-base', 'status': 'LOCKED', 'licence_status': 'cc-by-4.0', 'attribution': 'Cliopatria CC BY 4.0; Natural Earth public domain', 'source': 'E1/E4/E5', 'path': 'maps/world.png', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+CHECK=os.path.join(os.path.dirname(os.path.dirname(HERE)),"review-qc","scripts","textures_frames_check.py")
+GOOD={'id': 'TEX-001', 'surface': 'parchment', 'status': 'LOCKED', 'licence_status': 'own-code', 'source': 'T1', 'path': 'textures/parchment.py', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
 SECOND=None
 ITEMS=[GOOD]+([SECOND] if SECOND else [])
 fails=[]
@@ -46,7 +46,7 @@ def cek(name,cond,detail=""):
 def badcase(name,obj,needle):
     rc,out=run(obj); cek(name,rc==1 and needle in out and "Traceback" not in out,out)
 rc,out=run(ITEMS); cek("good manifest passes",rc==0,out)
-bad=copy.deepcopy(GOOD); bad.pop('attribution')
+bad=copy.deepcopy(GOOD); bad.pop('source')
 badcase("missing required field fails",[bad]+ITEMS[1:],"missing")
 badcase("duplicate id fails",ITEMS+[GOOD],"duplicate")
 bad=copy.deepcopy(GOOD); bad["licence_status"]="BELUM"
@@ -63,8 +63,8 @@ badcase("empty file fails","","unreadable")
 _mf_slots=tempfile.NamedTemporaryFile("w",suffix=".json",delete=False); json.dump({"slot_ids":["X"]},_mf_slots); _mf_slots.close()
 r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True)
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
-bad=copy.deepcopy(GOOD); bad["kind"]="Region-2000"
-rc,out=run([bad]); cek("superseded level category fails",rc==1 and "superseded" in out,out)
+bad=copy.deepcopy(GOOD); bad["surface"]="hard-h3-wash"
+rc,out=run([bad]); cek("HARD H3 fails",rc==1 and "superseded" in out,out)
 # slots coverage + assets-dir hash proof
 with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
     json.dump({"slot_ids":["NOPE-404"]},f); slots=f.name
@@ -100,7 +100,7 @@ with tempfile.TemporaryDirectory() as _td:
 os.unlink(_slots)
 
 # Real repo manifest (plain list) inventory + UNSELECTED slot HELD probe.
-_real=os.path.join(os.path.dirname(HERE),"assets","MANIFEST.json")
+_real=os.path.join(os.path.dirname(os.path.dirname(HERE)),"result","MANIFEST.json")
 if os.path.isfile(_real):
     r=subprocess.run([sys.executable,"-I",CHECK,_real,"--assets-dir",
                       os.path.dirname(_real),"--inventory"],

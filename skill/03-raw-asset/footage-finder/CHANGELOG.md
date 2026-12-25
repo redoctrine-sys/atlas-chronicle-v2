@@ -5,6 +5,16 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [2.0.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:32 WIB ("Tata ulang isi folder bekas migrasi ... harusnya
+  masuk ke result nih yang bekas migrasi").
+- What: `support/` -> `creator/support/`, `tests/` -> `review-qc/tests/` (no `assets/` folder existed here). This skill's folders are now only `creator/`, `result/`, `review-qc/`.
+- Why: migrated material belongs in `result/`, not in a separate
+  `assets/` folder; skill structure is creator/result/review-qc
+  only. Major bump: asset paths changed (incompatible).
+
 ## [1.3.0] - 2026-12-25
 
 - Who: Kowalski, on Skipper's order 2026-12-25 21:41 WIB.

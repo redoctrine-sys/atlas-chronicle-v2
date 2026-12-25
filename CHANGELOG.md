@@ -4,6 +4,20 @@ Root-level changes only (README, structure). Skill changes
 live in each skill's own `CHANGELOG.md`. Every entry records the
 date, who changed it, what changed, and why.
 
+## 2026-12-25 — raw-asset migrated files move assets/ -> result/
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:32 WIB.
+- What: 384 migrated asset files across 7 raw-asset skills moved
+  from `assets/` into the owning skill's `result/` (names and
+  subfolders unchanged); raw-asset `support/` -> `creator/support/`,
+  `tests/` -> `review-qc/tests/`, so each raw-asset skill's folders
+  are only `creator/`, `result/`, `review-qc/`. Root README ownership
+  map, `.gitattributes` LFS pattern, ownership checker (binary home
+  + raw structure rule) and fixtures updated to the new paths.
+- Why: migrated material belongs in `result/`; a separate `assets/`
+  folder broke the creator/result/review-qc structure.
+
 ## 2026-12-25 — visual deepening tools installed
 
 - Who: Kowalski (agent lane), Skipper order 2026-12-25 20:48 WIB.

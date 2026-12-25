@@ -43,7 +43,9 @@ verified), compile-checked. No behaviour changed in this split.
   test palette.
 - Episode data/config/assets (shot JSON, block configs, PNG
   bases) did not move as code: assets already live in
-  03-raw-asset `assets/`, episode data stays with the episode.
+  03-raw-asset `result/` (migrated assets; no `assets/` folder
+  since Skipper 2026-12-25 23:32 WIB), episode data stays with
+  the episode.
 
 ## Adjustments recorded, not yet applied
 

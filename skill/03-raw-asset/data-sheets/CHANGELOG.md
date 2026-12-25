@@ -1,5 +1,15 @@
 # Changelog — data-sheets
 
+## [2.0.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:32 WIB ("Tata ulang isi folder bekas migrasi ... harusnya
+  masuk ke result nih yang bekas migrasi").
+- What: 35 migrated asset file(s) moved `assets/` -> `result/` (subfolders and file names unchanged, MANIFEST.json now in `result/`); `support/` -> `creator/support/`, `tests/` -> `review-qc/tests/`. This skill's folders are now only `creator/`, `result/`, `review-qc/`.
+- Why: migrated material belongs in `result/`, not in a separate
+  `assets/` folder; skill structure is creator/result/review-qc
+  only. Major bump: asset paths changed (incompatible).
+
 ## [1.3.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

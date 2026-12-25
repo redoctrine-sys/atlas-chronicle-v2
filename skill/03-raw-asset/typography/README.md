@@ -17,11 +17,9 @@ README only explains the folder and points to them.
 - `README.md` — this file
 - `SKILL.md` — the skill itself: rules, lanes and gates (canonical; this README only points to it)
 - `VERSION` — current version, kept in sync with the top entry of `CHANGELOG.md`
-- `creator/` — creator lane: how the work is produced
-- `support/` — supporting material the skill points to
-- `result/` — work results produced with this skill (see Results below)
-- `review-qc/` — review/QC lane: how the work is checked
-- `tests/` — tests for the skill's scripts/gates
+- `creator/` — creator lane: how the work is produced (incl. `creator/support/`)
+- `result/` — migrated asset files + work results (see Results below)
+- `review-qc/` — review/QC lane: how the work is checked (incl. `review-qc/tests/`)
 
 ## How to use
 

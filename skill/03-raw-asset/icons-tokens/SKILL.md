@@ -13,8 +13,8 @@ Two lanes (Skipper, 2026-12-25):
   recorded so it is not revived).
 - **Review/QC** — proving it: `review-qc/review-checklist.md`
   (gate G-ICONS), `review-qc/support/recurring-defects.md`, and
-  `review-qc/scripts/icons_tokens_check.py` with `tests/run_fixtures.py`.
-- Skill-level `support/open-source-synthesis.md` holds cross-lane
+  `review-qc/scripts/icons_tokens_check.py` with `review-qc/tests/run_fixtures.py`.
+- `creator/support/open-source-synthesis.md` holds cross-lane
   synthesis notes [TEST]. `CATALOG.md` is the v1 classification this
   selection was made from; it is evidence, not an active rule.
 
@@ -38,7 +38,7 @@ rubric locked by Skipper.
 
 ```text
 python3 review-qc/scripts/icons_tokens_check.py manifest.json slots.json --assets-dir <dir>
-python3 tests/run_fixtures.py
+python3 review-qc/tests/run_fixtures.py
 ```
 
 Gate G-ICONS does not pass on missing, empty, or unrecognised-shape

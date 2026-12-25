@@ -73,7 +73,7 @@ Manifest and gate scripts are stdlib Python. The ASR gate is
 ## skill/03-raw-asset
 
 Checker scripts are stdlib Python; the asset production code under
-`*/assets/code*` is what needs the imaging stack.
+`*/result/code*` is what needs the imaging stack.
 
 | Skill | Tool | Version | Licence | Install | Need | VM |
 |---|---|---|---|---|---|---|
@@ -84,7 +84,7 @@ Checker scripts are stdlib Python; the asset production code under
 | environment | OpenCV (`cv2`) | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Required for the DEM asset code that imports it; run that code with the visual venv python | Installed (venv) |
 | environment | FFmpeg | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Required — war-frame sequence encode in asset code | Installed |
 | typography | fontTools | 4.46.0 | MIT | `pip install fonttools` | Optional [TEST] — verify bundled font name/weight/licence metadata in gate | Installed |
-| typography | Alegreya fonts | bundled in `typography/assets/` | SIL OFL 1.1 | none — licence file travels with the fonts | Required asset, not a tool | In repo (LFS) |
+| typography | Alegreya fonts | bundled in `typography/result/` | SIL OFL 1.1 | none — licence file travels with the fonts | Required asset, not a tool | In repo (LFS) |
 | footage-finder | Wikimedia Commons API, Openverse API | — | per-file / per-item CC | none — HTTP APIs, candidate discovery only, never licence proof | Required route, no install | — |
 | environment | MapLibre GL JS | — | BSD-3-Clause | do not install | Concept only — continuous-zoom mental model; Atlas renders offline frames | — |
 | icons-tokens | Lucide | — | ISC | do not install | Concept only — drawing-grid discipline; glyphs do not enter Atlas | — |

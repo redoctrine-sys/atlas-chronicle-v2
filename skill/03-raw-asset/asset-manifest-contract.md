@@ -9,14 +9,14 @@ only, never copied per checker.
 ## The one shape
 
 A plain JSON **list** of entries — the shape of the seven real
-`*/assets/MANIFEST.json` files. The legacy `{"items": [...]}`
+`*/result/MANIFEST.json` files. The legacy `{"items": [...]}`
 wrapper is rejected by name; it is not a second accepted shape.
 
 Two entry kinds share the list:
 
 | Kind | Fields | Cited by |
 |---|---|---|
-| inventory (repo asset library) | `name`, `size`, `sha256`, `licence`, `status` (+ optional `source`, `old_name`) | `name` (path under the assets dir) |
+| inventory (repo asset library) | `name`, `size`, `sha256`, `licence`, `status` (+ optional `source`, `old_name`) | `name` (path under the result dir) |
 | selection (episode slot proof) | `id` (+ optional `slot_id`), `path`, `sha256`, `status`, `licence_status`, + the owning skill's domain fields | `id` / `slot_id` |
 
 An entry is a selection entry iff it carries `id` or

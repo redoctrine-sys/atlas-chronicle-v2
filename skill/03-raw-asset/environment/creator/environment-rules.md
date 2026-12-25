@@ -34,7 +34,7 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 - [LOCKED Skipper 2026-12-25 22:41] World base episode 2+ =
   regional A parchment tan/sepia bertekstur (relief DEM + grain
   kertas), 3840×2160, framed
-  `assets/world-map/20261225-baghdad-environment-world-map-base-3840.png`
+  `result/world-map/20261225-baghdad-environment-world-map-base-3840.png`
   sha256 `d8bb5878…cbe7b1f`, borderless dasar sha256
   `d6a402f7…a40ce6`; sole locked reference entry in the acuan
   manifest (§4). Geography/contour is the old world's; only the

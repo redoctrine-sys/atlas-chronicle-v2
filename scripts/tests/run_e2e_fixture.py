@@ -3,7 +3,7 @@
 
 Real shapes only: 01 stage-format script (templates.md section 5),
 02 vo_manifest.py writing the VO manifest from real WAV files, the
-seven real 03 assets/MANIFEST.json inventories (plain list), a 04
+seven real 03 result/MANIFEST.json inventories (plain list), a 04
 shot plan citing real locked inventory entries by name, the
 04->05 adapter feeding every 05 checker, 06 credits ledger, the
 combined per-unit manifest + assembly extras feeding the 07
@@ -45,11 +45,11 @@ STATUS: LOCKED BY SKIPPER 2026-12-25
 """
 REL_REF = ("rel-background/20261225-baghdad-textures-frames-"
            "rel-background-background-baghdad.png")
-WORLD_REF = ("world-base/20261225-1204-environment-world-base-"
-             "peta-dunia-1204-plain-v4.png")
+WORLD_REF = ("world-map/20261225-baghdad-environment-"
+             "world-map-base-3840.png")
 WAR_REF = ("war-map/20261225-baghdad-environment-"
            "war-map-base-350-baghdad.webp")
-MANIFESTS = sorted(SKILL.glob("03-raw-asset/*/assets/MANIFEST.json"))
+MANIFESTS = sorted(SKILL.glob("03-raw-asset/*/result/MANIFEST.json"))
 
 
 def run(*args):
@@ -95,7 +95,7 @@ def shot_plan(script_sha):
     return {
         "blok": "B1", "naskah_sha256": script_sha,
         "vo_manifest": "vo-manifest.json",
-        "aset_manifest": "03 assets/MANIFEST.json (plain list)",
+        "aset_manifest": "03 result/MANIFEST.json (plain list)",
         "baris_wajib": ["P01", "B1-01", "B1-02"],
         "jn_hening": [],
         "rel_checklist": {"background": "pass", "rel": "pass",
@@ -197,7 +197,7 @@ def main():
             rc == 0 and "PASS" in out, out)
 
         # probe: cite an UNSELECTED real still -> HELD sheet
-        stills = json.loads((SKILL / "03-raw-asset/still/assets"
+        stills = json.loads((SKILL / "03-raw-asset/still/result"
                              "/MANIFEST.json").read_text())
         uns = next(x["name"] for x in stills
                    if "UNSELECTED" in x["status"])

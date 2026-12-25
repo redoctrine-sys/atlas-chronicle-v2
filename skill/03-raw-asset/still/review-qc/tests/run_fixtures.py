@@ -2,7 +2,7 @@
 """Fixtures for still_check.py: good passes; broken exits 1 with FAIL text."""
 import copy, json, os, subprocess, sys, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__))
-CHECK=os.path.join(os.path.dirname(HERE),"review-qc","scripts","still_check.py")
+CHECK=os.path.join(os.path.dirname(os.path.dirname(HERE)),"review-qc","scripts","still_check.py")
 GOOD={'id': 'STILL-001', 'slot_id': 'B04-09', 'route': 'generate', 'status': 'TEST', 'licence_status': 'generated-ledger', 'qc_glif': 'PASS', 'qc_wajah_bernama': 'PASS', 'qc_anakronisme': 'PASS', 'path': 'stills/B04-09.png', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'ai_label': True}
 SECOND=None
 ITEMS=[GOOD]+([SECOND] if SECOND else [])
@@ -102,7 +102,7 @@ with tempfile.TemporaryDirectory() as _td:
 os.unlink(_slots)
 
 # Real repo manifest (plain list) inventory + UNSELECTED slot HELD probe.
-_real=os.path.join(os.path.dirname(HERE),"assets","MANIFEST.json")
+_real=os.path.join(os.path.dirname(os.path.dirname(HERE)),"result","MANIFEST.json")
 if os.path.isfile(_real):
     r=subprocess.run([sys.executable,"-I",CHECK,_real,"--assets-dir",
                       os.path.dirname(_real),"--inventory"],

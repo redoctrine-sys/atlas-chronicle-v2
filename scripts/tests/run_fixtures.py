@@ -27,8 +27,7 @@ def build(root: Path):
         (d / "CHANGELOG.md").write_text("# changelog\n")
         (d / "README.md").write_text("# readme\n")
     (root / "skill/01-script/script-forge/creator/script-rules.md").write_text(RULE + "\n")
-    (root / "skill/03-raw-asset/still/assets").mkdir()
-    (root / "skill/03-raw-asset/still/assets/a.png").write_bytes(b"\x89PNG")
+    (root / "skill/03-raw-asset/still/result/a.png").write_bytes(b"\x89PNG")
     (root / "reference/episode/umum/raw/script").mkdir(parents=True)
     (root / "reference/episode/umum/result/script").mkdir(parents=True)
     (root / "reference/skill").mkdir(parents=True)
@@ -73,6 +72,8 @@ def main() -> int:
                     "never override [LOCKED].\n")), 0)
     case("binary outside raw-asset fails", lambda r: (
         r / "skill/05-video-creator/scene/b.png").write_bytes(b"\x89PNG"), 1)
+    case("assets folder in raw-asset skill fails", lambda r: (
+        r / "skill/03-raw-asset/still/assets").mkdir(), 1)
     case("unknown skill folder fails", lambda r: (
         r / "skill/05-video-creator/bogus").mkdir(), 1)
     case("rules file outside creator fails", lambda r: (

@@ -15,8 +15,10 @@ FAILs when:
      BOILERPLATE below) is template, not rule text.
   2. A file/folder sits in the wrong room:
      - unknown top-level entry, unknown stage, unknown skill folder
-     - binary asset files outside skill/03-raw-asset/*/assets/
-       (catalogue JSON under creator/assets/ of footage/audio excepted)
+     - binary asset files outside skill/03-raw-asset/*/result/
+       (migrated assets live in result/; Skipper 2026-12-25 23:32)
+     - a raw-asset skill folder other than creator/, result/,
+       review-qc/
      - *-rules.md outside a skill's creator/
      - reference raw cards outside reference/episode/*/raw/,
        findings outside reference/episode/*/result/
@@ -102,6 +104,14 @@ def main(root: Path) -> int:
                         fails.append(f"incomplete skill {stage.name}/{child.name}: missing {need}")
                 if not (child / "result").is_dir():
                     fails.append(f"incomplete skill {stage.name}/{child.name}: missing result/")
+                if stage.name == "03-raw-asset":
+                    for subdir in sorted(child.iterdir()):
+                        if subdir.is_dir() and subdir.name not in (
+                                "creator", "result", "review-qc"):
+                            fails.append(
+                                f"wrong room: raw-asset skill folder "
+                                f"{child.name}/{subdir.name} (only creator/, "
+                                f"result/, review-qc/)")
 
     ref_ep = root / "reference" / "episode"
     if ref_ep.is_dir():
@@ -174,9 +184,9 @@ def main(root: Path) -> int:
         rel = path.relative_to(root)
         if path.suffix.lower() in BINARY:
             ok = (len(rel.parts) >= 4 and rel.parts[0] == "skill"
-                  and rel.parts[1] == "03-raw-asset" and rel.parts[3] == "assets")
+                  and rel.parts[1] == "03-raw-asset" and rel.parts[3] == "result")
             if not ok:
-                fails.append(f"wrong room: binary asset outside raw-asset assets/: {rel}")
+                fails.append(f"wrong room: binary asset outside raw-asset result/: {rel}")
 
     if fails:
         print(f"FAIL ({len(fails)}):")

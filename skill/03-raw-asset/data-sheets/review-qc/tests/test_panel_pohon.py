@@ -11,7 +11,7 @@ import tempfile
 from PIL import Image, ImageDraw
 
 SINI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(SINI, "..", "mapstyle"))
+sys.path.insert(0, os.path.join(SINI, "..", "..", "creator", "scripts"))
 import panel_datasheet as pd  # noqa: E402
 import pohon_keluarga as pk  # noqa: E402
 

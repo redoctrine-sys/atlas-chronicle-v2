@@ -65,7 +65,7 @@ fixtures in `scripts/tests/run_fixtures.py`).
 | Tool install list | `skill/00-tools/TOOLS.md` (list only) |
 | Script rules, templates, lint | `skill/01-script/script-forge/` |
 | VO rules, manifest contract, pace | `skill/02-voice-over/vo-production/` |
-| Asset files + asset rules (still, footage, environment, typography, icons/tokens, textures/frames, data sheets, thumbnail) | `skill/03-raw-asset/<skill>/` (`assets/` for files) |
+| Asset files + asset rules (still, footage, environment, typography, icons/tokens, textures/frames, data sheets, thumbnail) | `skill/03-raw-asset/<skill>/` (`result/` for migrated asset files) |
 | Shot choice, beat grammar, zoom levels, Rel plan | `skill/04-shot-plan/story-and-shots/` |
 | Frame building: layout/lighting/colour, camera/motion/rigging, effects/state, VO sync | `skill/05-video-creator/scene|motion|effects|sync/` |
 | BGM/SFX choice, licence ledger | `skill/06-audio/bgm-sfx-creator/` |
@@ -163,13 +163,13 @@ files are marked `"external-name": true` in their asset
 renaming them to fit the rule is prohibited.
 
 Episode assets enter this repository (Skipper 2026-12-25
-17:05): asset files under the owning raw-asset skill's
-`assets/` with a manifest entry, work products under the
-producing skill's `result/`. Unreleased episode MP4 and VO
-audio never enter, including any `result/` folder. `result/`
-holds only trackable work products (scripts, plans, manifests,
-reports, specs and the like). Catalogue folders are not
-result stores; their READMEs point to the owning skill's `result/`.
+17:05). Migrated asset files live in the owning raw-asset
+skill's `result/` with a manifest entry there — there is no
+`assets/` folder; a raw-asset skill's folders are only
+`creator/`, `result/`, and `review-qc/` (Skipper 2026-12-25
+23:32 WIB). Work products of other skills likewise live
+under the producing skill's `result/`. Unreleased episode
+MP4 and VO audio never enter, including any `result/` folder.
 
 ## Versioning and changelogs
 

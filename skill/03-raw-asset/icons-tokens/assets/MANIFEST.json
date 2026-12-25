@@ -1,289 +1,497 @@
 [
-  {
-    "name": "code/mapstyle/ep2_frame.py",
-    "size": 23553,
-    "sha256": "c75e1b0a65b47fe0c9b59e86ca9a44de3d8ad38ee2be9957b1d71492d7a6f34b",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I7 pin / prolog fire pin drawing, shared module; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/ep2_frame.py"
-  },
-  {
-    "name": "code/mapstyle/info.py",
-    "size": 9744,
-    "sha256": "9291a4762ee9d2f57d905e5dd0dd3f2924ffb1725b139bb279a54f2583bb9840",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I7 pin drawing, shared module; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/info.py"
-  },
-  {
-    "name": "code/mapstyle/kit.py",
-    "size": 24500,
-    "sha256": "da630ba22e5557ec82f7c42de24a69d5cb801f3b1ad9649f29cf645967dbd70c",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I1 shield drawing + I7 pin (rules locked in v1; prolog fire test), shared module; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/kit.py"
-  },
-  {
-    "name": "code/mapstyle/label_hierarki.py",
-    "size": 34261,
-    "sha256": "0077e86ee22ecb61ae280406e95f7749578b26fa45be427f4c117b6ea5c8b60b",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I1 shield token registry SHIELD_NEGARA, rules locked in v1; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/label_hierarki.py"
-  },
-  {
-    "name": "code/mapstyle/micro_dot.py",
-    "size": 15548,
-    "sha256": "e8d9f334fc96c51ec9c0cfb6e9f847977fbd3dbda920e459f7169190b5542d3a",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I1 leader shield + I4 castle denah (locked form) + I6 panah gradasi A (locked) + I8 blok pasukan (locked), shared module; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/micro_dot.py"
-  },
-  {
-    "name": "code/mapstyle/movement.py",
-    "size": 46702,
-    "sha256": "6d1ad8c0b2c874dbb3262aa7cf0ecfa5bbe00f19b3c7b6e16a5a7762d5061bf1",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I6 panah/route arrows, shared module; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/movement.py"
-  },
-  {
-    "name": "code/mapstyle/region_v17.py",
-    "size": 39084,
-    "sha256": "0b9fc65d81452ba291107fd1c909886cfbe65aa20f4c1043157bb31556984fed",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I1 shield drawing code (shared module), rules locked in v1; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/region_v17.py"
-  },
-  {
-    "name": "code/mapstyle/sym16.py",
-    "size": 12173,
-    "sha256": "c9b609a92769b9c85aa5ce599cadcc9e9ced341ce33f6cf68cff96361a1e5610",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I6 panah gradasi/route arrows (locked gradient A), shared module; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/sym16.py"
-  },
-  {
-    "name": "code/mapstyle/symbols.py",
-    "size": 8903,
-    "sha256": "27cc2eb33c628d3c2ae65c8b7d867fbcc168d391740072dafdfd09ea95363599",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I8 blok pasukan (locked) + I9 banner (locked region/tactical only), shared module; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/symbols.py"
-  },
-  {
-    "name": "shield/atlas-chronicle-1204/20261225-1204-icons-tokens-shield-shield-kinds.json",
-    "size": 1496,
-    "sha256": "0ee4ab787d3c9a16eea86cd52d7b703c95d8a6c15118b876ce99721a442f7d4c",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I1 shield token data, rules locked in v1; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/shield-kinds.json",
-    "old_name": "shield/atlas-chronicle-1204/shield-kinds.json"
-  },
-  {
-    "name": "shield/atlas-chronicle-1204/20261225-1204-icons-tokens-shield-shield-removed.json",
-    "size": 77901,
-    "sha256": "c2e858adee1c5d1495e1d2b874db3a77aec51ff0efce3cd906a354b78b7d0281",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I1 shield token data, rules locked in v1; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/shield-removed.json",
-    "old_name": "shield/atlas-chronicle-1204/shield-removed.json"
-  },
-  {
-    "name": "shield/atlas-chronicle-1258/20261225-baghdad-icons-tokens-shield-shield-kinds.json",
-    "size": 972,
-    "sha256": "0062614f2b6dad049e0f862a9b440cd9df7afe40d6e371c2e22dd31ab7f52d76",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I1 shield token data, rules locked in v1; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/engine-block/data/shield-kinds.json",
-    "old_name": "shield/atlas-chronicle-1258/shield-kinds.json"
-  },
-  {
-    "name": "ship-v4-terkunci/20261225-umum-icons-tokens-ship-v4-terkunci-readme-aturan-ship-v4-terkunci.md",
-    "size": 2556,
-    "sha256": "f448274bcd6be18ed59150c15f97b404c0f4b77a9cd3e7f6a03803b1ed861c2d",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/README-aturan-ship-v4-terkunci.md",
-    "old_name": "ship-v4-terkunci/README-aturan-ship-v4-terkunci.md"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-besar300.png",
-    "size": 63249,
-    "sha256": "9c126b5f8d0ed9dfcedb5b482580867f745994e5b86486f4ed1e0dca1fd89b4e",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-besar300.png",
-    "old_name": "ship-v4-terkunci/png/ship-bizantium-besar300.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-micro86.png",
-    "size": 12428,
-    "sha256": "7a50df0ab231e4f91cff8fa22cf73b253d30fc2a00353b1eb2d6d25375d1049c",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-micro86.png",
-    "old_name": "ship-v4-terkunci/png/ship-bizantium-micro86.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-war48.png",
-    "size": 5434,
-    "sha256": "6a1800689bc986ec64e80971e5ef9d03f825752c74b7ed547100bc5e5e190ac8",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-war48.png",
-    "old_name": "ship-v4-terkunci/png/ship-bizantium-war48.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-besar300.png",
-    "size": 63316,
-    "sha256": "2de2e4c7122b89739811fee59b32ff815cb667093757769647a4cf5a772d4b91",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-besar300.png",
-    "old_name": "ship-v4-terkunci/png/ship-genoa-besar300.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-micro86.png",
-    "size": 12428,
-    "sha256": "46f1c23f167816d05e4d53b101d490bca0d977a39aa4b79480c515ba861050e6",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-micro86.png",
-    "old_name": "ship-v4-terkunci/png/ship-genoa-micro86.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-war48.png",
-    "size": 5445,
-    "sha256": "480cc8ebe88e9ed16bc9d8b69e3216300302e28e2f8c9ee81587ee9eb0832c16",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-war48.png",
-    "old_name": "ship-v4-terkunci/png/ship-genoa-war48.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-besar300.png",
-    "size": 62856,
-    "sha256": "a2b92657ad2b596b0e1e43ef61aa8b931deaa2b937b9b42ddb8716ecce4725c2",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-besar300.png",
-    "old_name": "ship-v4-terkunci/png/ship-latin-besar300.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-micro86.png",
-    "size": 12369,
-    "sha256": "bf5cd356bd02f503184ebb82552a8ca166dd4bc747aef1b0dfcc90e8a45a1ebb",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-micro86.png",
-    "old_name": "ship-v4-terkunci/png/ship-latin-micro86.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-war48.png",
-    "size": 5422,
-    "sha256": "d8d18a121d294daa188b353c8c2d3981c055ff232f0c2741ea52173b602d47ac",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-war48.png",
-    "old_name": "ship-v4-terkunci/png/ship-latin-war48.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-besar300.png",
-    "size": 63654,
-    "sha256": "05d27dec261de2a13cd6473e2fe998097d1d1ebe19dfb48cfb43789f0249b568",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-besar300.png",
-    "old_name": "ship-v4-terkunci/png/ship-mamluk-besar300.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-micro86.png",
-    "size": 12471,
-    "sha256": "41b5c1964a390a425f4a6ecbce3d801ba4cff2e49ebde38baa5696e8c160dcbf",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-micro86.png",
-    "old_name": "ship-v4-terkunci/png/ship-mamluk-micro86.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-war48.png",
-    "size": 5462,
-    "sha256": "0c8aaf3dda50186de93bcb465a0121a7782a301e1a7916b3d07e939d80d614dd",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-war48.png",
-    "old_name": "ship-v4-terkunci/png/ship-mamluk-war48.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-besar300.png",
-    "size": 63105,
-    "sha256": "1cdbec89e8bd479a045df0d3d2f1c86eb415d5a21eb5329c51847468b1618a34",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-besar300.png",
-    "old_name": "ship-v4-terkunci/png/ship-mongol-besar300.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-micro86.png",
-    "size": 12396,
-    "sha256": "32156f55a16c648764fba1c9e9590f992910de661bc8592a3130edffc4e3fd37",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-micro86.png",
-    "old_name": "ship-v4-terkunci/png/ship-mongol-micro86.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-war48.png",
-    "size": 5430,
-    "sha256": "bddf4a58a5ffca2720b2c62c6e115f6f481d0062730ca119b0e7a9c788b3938f",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-war48.png",
-    "old_name": "ship-v4-terkunci/png/ship-mongol-war48.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-besar300.png",
-    "size": 63582,
-    "sha256": "49e5e8527b7411f1e74496e58786cdf66c00dc0a6aeda2ba7e933abb2a7dd1a9",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-besar300.png",
-    "old_name": "ship-v4-terkunci/png/ship-venesia-besar300.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-micro86.png",
-    "size": 12488,
-    "sha256": "bc9475e691d6fe46be82f8b0a823ae8b600f4030a4d9ba35061926d509a61f5e",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-micro86.png",
-    "old_name": "ship-v4-terkunci/png/ship-venesia-micro86.png"
-  },
-  {
-    "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-war48.png",
-    "size": 5456,
-    "sha256": "a0ba87ddb7f30bc7bd254acaa8adb88a6920c19c58e1bf1f73cb2b11f0b9368e",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-war48.png",
-    "old_name": "ship-v4-terkunci/png/ship-venesia-war48.png"
-  },
-  {
-    "name": "ship-v4-terkunci/20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png",
-    "size": 457157,
-    "sha256": "bafdec0a2774556d42cc2d8ff86914cd347c7affe0a3d2911cdc92725a375d12",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/ship-v4-terkunci-sheet-20261222.png",
-    "old_name": "ship-v4-terkunci/ship-v4-terkunci-sheet-20261222.png"
-  },
-  {
-    "name": "ship-v4-terkunci/ship_v4_terkunci.py",
-    "size": 11442,
-    "sha256": "325196d54d9c7e15aea838475f991daf3306efebf8c44ab429cd7ce5b56c816a",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/ship_v4_terkunci.py"
-  }
+ {
+  "name": "code/mapstyle/ep2_frame.py",
+  "size": 23553,
+  "sha256": "c75e1b0a65b47fe0c9b59e86ca9a44de3d8ad38ee2be9957b1d71492d7a6f34b",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I7 pin / prolog fire pin drawing, shared module; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/ep2_frame.py"
+ },
+ {
+  "name": "code/mapstyle/info.py",
+  "size": 9744,
+  "sha256": "9291a4762ee9d2f57d905e5dd0dd3f2924ffb1725b139bb279a54f2583bb9840",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I7 pin drawing, shared module; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/info.py"
+ },
+ {
+  "name": "code/mapstyle/kit.py",
+  "size": 24500,
+  "sha256": "da630ba22e5557ec82f7c42de24a69d5cb801f3b1ad9649f29cf645967dbd70c",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I1 shield drawing + I7 pin (rules locked in v1; prolog fire test), shared module; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/kit.py"
+ },
+ {
+  "name": "code/mapstyle/label_hierarki.py",
+  "size": 34261,
+  "sha256": "0077e86ee22ecb61ae280406e95f7749578b26fa45be427f4c117b6ea5c8b60b",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I1 shield token registry SHIELD_NEGARA, rules locked in v1; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/label_hierarki.py"
+ },
+ {
+  "name": "code/mapstyle/micro_dot.py",
+  "size": 15548,
+  "sha256": "e8d9f334fc96c51ec9c0cfb6e9f847977fbd3dbda920e459f7169190b5542d3a",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I1 leader shield + I4 castle denah (locked form) + I6 panah gradasi A (locked) + I8 blok pasukan (locked), shared module; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/micro_dot.py"
+ },
+ {
+  "name": "code/mapstyle/movement.py",
+  "size": 46702,
+  "sha256": "6d1ad8c0b2c874dbb3262aa7cf0ecfa5bbe00f19b3c7b6e16a5a7762d5061bf1",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I6 panah/route arrows, shared module; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/movement.py"
+ },
+ {
+  "name": "code/mapstyle/region_v17.py",
+  "size": 39084,
+  "sha256": "0b9fc65d81452ba291107fd1c909886cfbe65aa20f4c1043157bb31556984fed",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I1 shield drawing code (shared module), rules locked in v1; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/region_v17.py"
+ },
+ {
+  "name": "code/mapstyle/sym16.py",
+  "size": 12173,
+  "sha256": "c9b609a92769b9c85aa5ce599cadcc9e9ced341ce33f6cf68cff96361a1e5610",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I6 panah gradasi/route arrows (locked gradient A), shared module; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/sym16.py"
+ },
+ {
+  "name": "code/mapstyle/symbols.py",
+  "size": 8903,
+  "sha256": "27cc2eb33c628d3c2ae65c8b7d867fbcc168d391740072dafdfd09ea95363599",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I8 blok pasukan (locked) + I9 banner (locked region/tactical only), shared module; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/symbols.py"
+ },
+ {
+  "name": "shield/atlas-chronicle-1204/20261225-1204-icons-tokens-shield-shield-kinds.json",
+  "size": 1496,
+  "sha256": "0ee4ab787d3c9a16eea86cd52d7b703c95d8a6c15118b876ce99721a442f7d4c",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I1 shield token data, rules locked in v1; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/shield-kinds.json",
+  "old_name": "shield/atlas-chronicle-1204/shield-kinds.json"
+ },
+ {
+  "name": "shield/atlas-chronicle-1204/20261225-1204-icons-tokens-shield-shield-removed.json",
+  "size": 77901,
+  "sha256": "c2e858adee1c5d1495e1d2b874db3a77aec51ff0efce3cd906a354b78b7d0281",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I1 shield token data, rules locked in v1; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/shield-removed.json",
+  "old_name": "shield/atlas-chronicle-1204/shield-removed.json"
+ },
+ {
+  "name": "shield/atlas-chronicle-1258/20261225-baghdad-icons-tokens-shield-shield-kinds.json",
+  "size": 972,
+  "sha256": "0062614f2b6dad049e0f862a9b440cd9df7afe40d6e371c2e22dd31ab7f52d76",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I1 shield token data, rules locked in v1; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/engine-block/data/shield-kinds.json",
+  "old_name": "shield/atlas-chronicle-1258/shield-kinds.json"
+ },
+ {
+  "name": "ship-v4-terkunci/20261225-umum-icons-tokens-ship-v4-terkunci-readme-aturan-ship-v4-terkunci.md",
+  "size": 2556,
+  "sha256": "f448274bcd6be18ed59150c15f97b404c0f4b77a9cd3e7f6a03803b1ed861c2d",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/README-aturan-ship-v4-terkunci.md",
+  "old_name": "ship-v4-terkunci/README-aturan-ship-v4-terkunci.md"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-besar300.png",
+  "size": 63249,
+  "sha256": "9c126b5f8d0ed9dfcedb5b482580867f745994e5b86486f4ed1e0dca1fd89b4e",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-besar300.png",
+  "old_name": "ship-v4-terkunci/png/ship-bizantium-besar300.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-micro86.png",
+  "size": 12428,
+  "sha256": "7a50df0ab231e4f91cff8fa22cf73b253d30fc2a00353b1eb2d6d25375d1049c",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-micro86.png",
+  "old_name": "ship-v4-terkunci/png/ship-bizantium-micro86.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-war48.png",
+  "size": 5434,
+  "sha256": "6a1800689bc986ec64e80971e5ef9d03f825752c74b7ed547100bc5e5e190ac8",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-war48.png",
+  "old_name": "ship-v4-terkunci/png/ship-bizantium-war48.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-besar300.png",
+  "size": 63316,
+  "sha256": "2de2e4c7122b89739811fee59b32ff815cb667093757769647a4cf5a772d4b91",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-besar300.png",
+  "old_name": "ship-v4-terkunci/png/ship-genoa-besar300.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-micro86.png",
+  "size": 12428,
+  "sha256": "46f1c23f167816d05e4d53b101d490bca0d977a39aa4b79480c515ba861050e6",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-micro86.png",
+  "old_name": "ship-v4-terkunci/png/ship-genoa-micro86.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-war48.png",
+  "size": 5445,
+  "sha256": "480cc8ebe88e9ed16bc9d8b69e3216300302e28e2f8c9ee81587ee9eb0832c16",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-war48.png",
+  "old_name": "ship-v4-terkunci/png/ship-genoa-war48.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-besar300.png",
+  "size": 62856,
+  "sha256": "a2b92657ad2b596b0e1e43ef61aa8b931deaa2b937b9b42ddb8716ecce4725c2",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-besar300.png",
+  "old_name": "ship-v4-terkunci/png/ship-latin-besar300.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-micro86.png",
+  "size": 12369,
+  "sha256": "bf5cd356bd02f503184ebb82552a8ca166dd4bc747aef1b0dfcc90e8a45a1ebb",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-micro86.png",
+  "old_name": "ship-v4-terkunci/png/ship-latin-micro86.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-war48.png",
+  "size": 5422,
+  "sha256": "d8d18a121d294daa188b353c8c2d3981c055ff232f0c2741ea52173b602d47ac",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-war48.png",
+  "old_name": "ship-v4-terkunci/png/ship-latin-war48.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-besar300.png",
+  "size": 63654,
+  "sha256": "05d27dec261de2a13cd6473e2fe998097d1d1ebe19dfb48cfb43789f0249b568",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-besar300.png",
+  "old_name": "ship-v4-terkunci/png/ship-mamluk-besar300.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-micro86.png",
+  "size": 12471,
+  "sha256": "41b5c1964a390a425f4a6ecbce3d801ba4cff2e49ebde38baa5696e8c160dcbf",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-micro86.png",
+  "old_name": "ship-v4-terkunci/png/ship-mamluk-micro86.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-war48.png",
+  "size": 5462,
+  "sha256": "0c8aaf3dda50186de93bcb465a0121a7782a301e1a7916b3d07e939d80d614dd",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-war48.png",
+  "old_name": "ship-v4-terkunci/png/ship-mamluk-war48.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-besar300.png",
+  "size": 63105,
+  "sha256": "1cdbec89e8bd479a045df0d3d2f1c86eb415d5a21eb5329c51847468b1618a34",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-besar300.png",
+  "old_name": "ship-v4-terkunci/png/ship-mongol-besar300.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-micro86.png",
+  "size": 12396,
+  "sha256": "32156f55a16c648764fba1c9e9590f992910de661bc8592a3130edffc4e3fd37",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-micro86.png",
+  "old_name": "ship-v4-terkunci/png/ship-mongol-micro86.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-war48.png",
+  "size": 5430,
+  "sha256": "bddf4a58a5ffca2720b2c62c6e115f6f481d0062730ca119b0e7a9c788b3938f",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-war48.png",
+  "old_name": "ship-v4-terkunci/png/ship-mongol-war48.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-besar300.png",
+  "size": 63582,
+  "sha256": "49e5e8527b7411f1e74496e58786cdf66c00dc0a6aeda2ba7e933abb2a7dd1a9",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-besar300.png",
+  "old_name": "ship-v4-terkunci/png/ship-venesia-besar300.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-micro86.png",
+  "size": 12488,
+  "sha256": "bc9475e691d6fe46be82f8b0a823ae8b600f4030a4d9ba35061926d509a61f5e",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-micro86.png",
+  "old_name": "ship-v4-terkunci/png/ship-venesia-micro86.png"
+ },
+ {
+  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-war48.png",
+  "size": 5456,
+  "sha256": "a0ba87ddb7f30bc7bd254acaa8adb88a6920c19c58e1bf1f73cb2b11f0b9368e",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-war48.png",
+  "old_name": "ship-v4-terkunci/png/ship-venesia-war48.png"
+ },
+ {
+  "name": "ship-v4-terkunci/20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png",
+  "size": 457157,
+  "sha256": "bafdec0a2774556d42cc2d8ff86914cd347c7affe0a3d2911cdc92725a375d12",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/ship-v4-terkunci-sheet-20261222.png",
+  "old_name": "ship-v4-terkunci/ship-v4-terkunci-sheet-20261222.png"
+ },
+ {
+  "name": "ship-v4-terkunci/ship_v4_terkunci.py",
+  "size": 11442,
+  "sha256": "325196d54d9c7e15aea838475f991daf3306efebf8c44ab429cd7ce5b56c816a",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/ship_v4_terkunci.py"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-mongol.png",
+  "size": 2945,
+  "sha256": "a36cb341d846e5ae893a2a92876999a4290432b18690cfccec7b0a323c36302a",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon mongol (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-abbasid.png",
+  "size": 2719,
+  "sha256": "f680f615b7f503c63622295b81f840da137c2f967ec8ca8a45f16b046e97ef46",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon abbasid (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-mamluk.png",
+  "size": 4058,
+  "sha256": "baa0c162978eb37b73a543445eb7f9070cd413109200b38b9839f1db01b16e30",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon mamluk (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-byzantium.png",
+  "size": 3060,
+  "sha256": "d92321a128815f6d8cb35a5cb1de185435a7fc9374b5465a564b06276c131f94",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon byzantium (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-latin.png",
+  "size": 1600,
+  "sha256": "4f173daa83d39de12ddef8bd733fbd1909b5e34a1e1135eab45565408a3fcda2",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon latin (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-song.png",
+  "size": 3658,
+  "sha256": "95be61564ea58d12c8c5f02f509a6d9e06feb56170790ffa9cef68ddf95ba408",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon song (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-dai-viet.png",
+  "size": 2862,
+  "sha256": "d503ccd33a8249e2dab62fb2a4e97c76608842fb06d875e056dca070314dfb58",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon dai-viet (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-goryeo.png",
+  "size": 3306,
+  "sha256": "84480fd365c253ca0fcdef0cdb71f4acb549278cf0b833f060d926af38eff746",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon goryeo (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-delhi.png",
+  "size": 1669,
+  "sha256": "14ab042e440625e325d847b9f160e2d6cefa26e49899fbd462dd1ca07d3f18e5",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon delhi (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-novgorod.png",
+  "size": 2525,
+  "sha256": "0b61b4b2478f82d040b443c49b3105a6643510d3b5990cfecefacd2c2d3f25e7",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon novgorod (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-england.png",
+  "size": 1699,
+  "sha256": "64db410619709177f943f89922dee3ed9f98737a0a160564c413178438f23a80",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon england (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-castile.png",
+  "size": 3409,
+  "sha256": "5ee8152a6100e98401f14e3f56675dd3981f54f4430d1cad833476176fd8a102",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon castile (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-teutonic.png",
+  "size": 1658,
+  "sha256": "089e1ef14204f14de9dc419cfe3c2cb80a026316dc3890d66d442526c2425f2f",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon teutonic (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-georgia.png",
+  "size": 2061,
+  "sha256": "f1b24028e089f1cd7e435f88b0af8704deb559605d84731e281c280945bd2cdd",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon georgia (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-rum.png",
+  "size": 2887,
+  "sha256": "c97d824e1167c61f5d9036f62a3163f0dc2ad15d67c1b87b6fa5868ee1ceb869",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon rum (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-nizari.png",
+  "size": 2727,
+  "sha256": "91baf0a7d09c56dc0990a047eea15e99cbad7c0428f2bad59685d20640e28c16",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon nizari (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-dali.png",
+  "size": 2632,
+  "sha256": "944fe37921a90cd83b77b55f77f0ab0fb21db020f203a6fa4c22e0ebd1ac760b",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon dali (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-iceland.png",
+  "size": 1558,
+  "sha256": "249ba1c396f19eebde42010b634bae739bf0a389fae204dff99d53aa346d98ab",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Shield calon iceland (emblem skematik)"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-troop-advance.png",
+  "size": 95386,
+  "sha256": "92ccba8a52da56e8a6cfb4df97fe3786e6bb18fcbd791e68396027145442f622",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Pasukan maju"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-troop-contact.png",
+  "size": 96217,
+  "sha256": "129bf35f6cf683b544ac9211c1e66195c3507139a723abb2bd6ae2ac3c57c85a",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Kontak"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-troop-rout.png",
+  "size": 96909,
+  "sha256": "4c43790af7eec3bea29bb207b395df2f27baf9d9cf148c2c05fdfc8f0481e8ca",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Rout"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-troop-retreat.png",
+  "size": 95998,
+  "sha256": "7d824a65c35b2f4c8267e37aa4c3e69097e1526022b27f8be248697f5a0c8b07",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Mundur"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-pin-fire.png",
+  "size": 122007,
+  "sha256": "ae6fc39f72677437cc7f40cbc01a23a602bf33e316b0c67e48e3c69a87d99d16",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Pin api"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-castle-denah.png",
+  "size": 119941,
+  "sha256": "2aacdb7ccb28ed71bdb69a9a11b5dffcfbc20d0037d8a75a86f8ceb60ec284b3",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Castle denah"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-ship-calon.png",
+  "size": 111152,
+  "sha256": "dd1c8784840f4b319adca591e754a29924b23229475e6a74abd076987e201b63",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: Kapal calon"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-icons-tokens-calon-contact-sheet.png",
+  "size": 501293,
+  "sha256": "83234019facc0563e9e23a2aba10f65e14ebc4d659bb03003699eb32a1d71a40",
+  "licence": "own work — generated by code (PIL), no external assets",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] contact sheet for per-folder verdict 2026-12-25",
+  "source": "generated calon 2026-12-25 contact sheet"
+ }
 ]

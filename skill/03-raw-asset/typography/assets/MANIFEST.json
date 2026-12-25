@@ -1,90 +1,162 @@
 [
-  {
-    "name": "20261225-umum-typography-png-divider-acanthus-sepia.png",
-    "size": 242390,
-    "sha256": "63cfd08133063b3555add604b141f7efc8b672248b13c6eaaae37ffbcf3a6623",
-    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-    "status": "T-18 locked in v1 as part of top act title; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/assets/divider-acanthus-sepia.png",
-    "old_name": "divider-acanthus-sepia.png"
-  },
-  {
-    "name": "fonts/mapstyle/Alegreya-Italic-VF.ttf",
-    "size": 425852,
-    "sha256": "fa915eec76227935dc5fb678953c94b71287c360928013cfdb441dfe52f5a391",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "T-02 locked use in v1 map labels; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-Italic-VF.ttf",
-    "external-name": true
-  },
-  {
-    "name": "fonts/mapstyle/Alegreya-VF.ttf",
-    "size": 425288,
-    "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "T-01 locked furniture family ep2+ in v1; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-VF.ttf",
-    "external-name": true
-  },
-  {
-    "name": "fonts/mapstyle/AlegreyaSC-Bold.ttf",
-    "size": 378796,
-    "sha256": "3ef96cbf3be7b84d9dff9b1aa1e2ac40eec0cf323ccd0638395cdef9c5a91528",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "T-03 locked in v1; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/AlegreyaSC-Bold.ttf",
-    "external-name": true
-  },
-  {
-    "name": "fonts/mapstyle/LICENSE-Alegreya.txt",
-    "size": 136,
-    "sha256": "ea7c34d3e143211cd201e7df298bdf8d437d61c3faf19b4c413bdff4f3b248e2",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "OFL notice beside T-01..T-03 in v1 (short notice, not full OFL text); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/LICENSE-Alegreya.txt"
-  },
-  {
-    "name": "fonts/peta/Alegreya.ttf",
-    "size": 425288,
-    "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "T-04 episode-1/peta set in v1, also ep2+ subtitle plaque font file; byte-identical to Alegreya-VF.ttf in v1; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/Alegreya.ttf",
-    "external-name": true
-  },
-  {
-    "name": "fonts/peta/AlegreyaSans-Bold.ttf",
-    "size": 266856,
-    "sha256": "a3055a1893759bdbd7504bb22abc583769e7974c49353176eac0b03792c9fb8e",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "T-07 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Bold.ttf",
-    "external-name": true
-  },
-  {
-    "name": "fonts/peta/AlegreyaSans-Medium.ttf",
-    "size": 264612,
-    "sha256": "4b89fe7804fd1485ec2757795a53ffdb66e1206dd56f844c2d72b3c944815b43",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "T-06 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Medium.ttf",
-    "external-name": true
-  },
-  {
-    "name": "fonts/peta/AlegreyaSans-Regular.ttf",
-    "size": 263804,
-    "sha256": "8fab634196007afca839f1e5a6fb300976daff55d8528b590ef032f01b14ea10",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "T-05 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Regular.ttf",
-    "external-name": true
-  },
-  {
-    "name": "fonts/peta/LICENSE-Alegreya.txt",
-    "size": 334,
-    "sha256": "535ec58fecab69d5c6919afc7337c0f4d06fae868034b615f3207cb6a803fbc1",
-    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-    "status": "OFL notice beside T-04..T-07 in v1 (short notice with licence URL, not full OFL text); UNSELECTED — awaiting Skipper selection",
-    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/LICENSE-Alegreya.txt"
-  }
+ {
+  "name": "20261225-umum-typography-png-divider-acanthus-sepia.png",
+  "size": 242390,
+  "sha256": "63cfd08133063b3555add604b141f7efc8b672248b13c6eaaae37ffbcf3a6623",
+  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+  "status": "T-18 locked in v1 as part of top act title; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/assets/divider-acanthus-sepia.png",
+  "old_name": "divider-acanthus-sepia.png"
+ },
+ {
+  "name": "fonts/mapstyle/Alegreya-Italic-VF.ttf",
+  "size": 425852,
+  "sha256": "fa915eec76227935dc5fb678953c94b71287c360928013cfdb441dfe52f5a391",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "T-02 locked use in v1 map labels; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-Italic-VF.ttf",
+  "external-name": true
+ },
+ {
+  "name": "fonts/mapstyle/Alegreya-VF.ttf",
+  "size": 425288,
+  "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "T-01 locked furniture family ep2+ in v1; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-VF.ttf",
+  "external-name": true
+ },
+ {
+  "name": "fonts/mapstyle/AlegreyaSC-Bold.ttf",
+  "size": 378796,
+  "sha256": "3ef96cbf3be7b84d9dff9b1aa1e2ac40eec0cf323ccd0638395cdef9c5a91528",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "T-03 locked in v1; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/AlegreyaSC-Bold.ttf",
+  "external-name": true
+ },
+ {
+  "name": "fonts/mapstyle/LICENSE-Alegreya.txt",
+  "size": 136,
+  "sha256": "ea7c34d3e143211cd201e7df298bdf8d437d61c3faf19b4c413bdff4f3b248e2",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "OFL notice beside T-01..T-03 in v1 (short notice, not full OFL text); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/LICENSE-Alegreya.txt"
+ },
+ {
+  "name": "fonts/peta/Alegreya.ttf",
+  "size": 425288,
+  "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "T-04 episode-1/peta set in v1, also ep2+ subtitle plaque font file; byte-identical to Alegreya-VF.ttf in v1; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/Alegreya.ttf",
+  "external-name": true
+ },
+ {
+  "name": "fonts/peta/AlegreyaSans-Bold.ttf",
+  "size": 266856,
+  "sha256": "a3055a1893759bdbd7504bb22abc583769e7974c49353176eac0b03792c9fb8e",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "T-07 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Bold.ttf",
+  "external-name": true
+ },
+ {
+  "name": "fonts/peta/AlegreyaSans-Medium.ttf",
+  "size": 264612,
+  "sha256": "4b89fe7804fd1485ec2757795a53ffdb66e1206dd56f844c2d72b3c944815b43",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "T-06 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Medium.ttf",
+  "external-name": true
+ },
+ {
+  "name": "fonts/peta/AlegreyaSans-Regular.ttf",
+  "size": 263804,
+  "sha256": "8fab634196007afca839f1e5a6fb300976daff55d8528b590ef032f01b14ea10",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "T-05 episode-1 in v1, superseded for ep2+ legend/inset furniture; UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/AlegreyaSans-Regular.ttf",
+  "external-name": true
+ },
+ {
+  "name": "fonts/peta/LICENSE-Alegreya.txt",
+  "size": 334,
+  "sha256": "535ec58fecab69d5c6919afc7337c0f4d06fae868034b615f3207cb6a803fbc1",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+  "status": "OFL notice beside T-04..T-07 in v1 (short notice with licence URL, not full OFL text); UNSELECTED — awaiting Skipper selection",
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/LICENSE-Alegreya.txt"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-label-plaque.png",
+  "size": 185261,
+  "sha256": "2f9a8b51a7efbf21c91d46c9407dfd77f96bb94f5b9020313c50b64982a5f4a2",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: label-plaque"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-label-plaque-kecil.png",
+  "size": 185122,
+  "sha256": "14bed6c2f86b28bdaecdba6640d920762fc09f4746f47323d008d35701876482",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: label-plaque-kecil"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-date-chip.png",
+  "size": 174357,
+  "sha256": "8a9cc0579914c9390eda657560615c30848c4b6ddac2be4b827f25e2cd424311",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: date-chip"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-subtitle-plaque.png",
+  "size": 175898,
+  "sha256": "65b73885087caf60b5848ca003723385c83b27ae8694711432e4e0eb7c27eb9f",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: subtitle-plaque"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-title-card.png",
+  "size": 171427,
+  "sha256": "98df059cd58e715ab5cbd661321cebfd5aaec21cb56917324d597c4f1670d6e5",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: title-card"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-act-title.png",
+  "size": 167013,
+  "sha256": "50497440d8ec7b3d53dc88e7442d4a4683fdd51559f3f30dc664b27a77f53204",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: act-title"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-divider-calon.png",
+  "size": 189692,
+  "sha256": "fa1b3721077b244d8cbbc52ebba7224ac0cef625c5171fcb75e5fa128aa5baf8",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: divider-calon"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-legend-plaque.png",
+  "size": 171534,
+  "sha256": "3879098a5369c3ac639a0cc00d9edf0e616b920ba64e78342ca3d87c76eae833",
+  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
+  "source": "generated calon 2026-12-25: legend-plaque"
+ },
+ {
+  "name": "calon-20261225/20261225-baghdad-typography-calon-contact-sheet.png",
+  "size": 201658,
+  "sha256": "57d7d69664b77b0d4d68f3cf9bfbbd5c1ddc8a1df6fc439d39ee1bbbb73b3d6c",
+  "licence": "own work — generated by code (PIL), no external assets",
+  "status": "[UNSELECTED calon — awaiting Skipper selection] contact sheet for per-folder verdict 2026-12-25",
+  "source": "generated calon 2026-12-25 contact sheet"
+ }
 ]

@@ -5,6 +5,17 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.1.0] - 2026-12-25
+
+- Who: Kowalski, on Skipper's order 2026-12-25 21:41 WIB.
+- What: 10 generated candidate asset(s) [UNSELECTED calon] in
+  `assets/calon-20261225/` (footage-finder: candidate list only, no
+  external file) from Baghdad script v2.9 + map-classic style,
+  manifest sha256/licence entries, contact sheet in `result/`.
+- Why: Skipper asked for all raw-asset candidates generated before
+  locking; schematic candidates only, nothing locked before his
+  per-folder verdict. Minor bump: new candidate material.
+
 ## [1.0.3] - 2026-12-25
 
 - Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.

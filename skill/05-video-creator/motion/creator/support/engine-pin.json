@@ -1,0 +1,12 @@
+{
+    "commit": "6268ab1383ecc1e0db089d45e752cdeb1da42995",
+    "engine_repo": "~/workspace/engine-lanjut-20261218",
+    "entrypoints": [
+        "engines/atlas-chronicle-1204/engine-block/block_engine.py",
+        "engines/rel-fullscreen-engine/rel_fullscreen_engine.py",
+        "engines/thumbnail-engine/thumbnail_engine.py"
+    ],
+    "note": "v1 engine stays in the v1 repo (not moved/copied into v2); v2 calls it by absolute path under engine_repo only after engine_check.py PASSes against this pin. Bump commit only in a deliberate v2 commit after the v1 commit exists.",
+    "pinned": "2026-12-25",
+    "schema": "atlas-engine-pin/1"
+}

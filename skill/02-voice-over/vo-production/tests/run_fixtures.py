@@ -119,6 +119,37 @@ def main():
         cek("V2 --napas-dtk 1.25 menggantikan default",
             rc == 0 and {u["id_baris"]: u for u in muat(m2)["unit"]}["P02"]["jeda_sesudah_rancang"] == 1.25, out)
 
+        # --- 01 template act boundary: JN, then hening 3 s + quote 7 s
+        # sequential. Total gap 10 s, but kinds stay separate in
+        # penanda_jeda_rinci and jeda_jenis is never "silence" for 10 s.
+        batas = os.path.join(tmp, "script-batas-babak.md")
+        open(batas, "w", encoding="utf-8").write(
+            "## BABAK I — uji\n"
+            "### Blok 1 — Baghdad · visit I (1251–1258)\n"
+            "- **B1-01** [TAHUN: 1251] — Baghdad was the centre of learning and wealth.\n"
+            "- **JN1** [TAHUN: 1258] — The block that began in ceremony ended in silence.\n"
+            "- **[NAPAS — hening 3 s]**\n"
+            "- **[QUOTE 7 s — Fixture Source: \"A verified quote\"]**\n"
+            "## BABAK II — uji\n"
+            "### Blok 2 — Egypt · visit I (1260)\n"
+            "- **B2-01** [TAHUN: 1260] — In Cairo, the riders gathered for the storm.\n")
+        vo_batas = os.path.join(tmp, "vo-batas"); os.makedirs(vo_batas)
+        for uid, kata_b in (("B1-01", 9), ("JN1", 11), ("B2-01", 9)):
+            buat_wav(os.path.join(vo_batas, uid + ".wav"), kata_b)
+        mb = os.path.join(tmp, "m-batas-babak.json")
+        rc, out = tulis_manifest(vo_batas, mb, naskah=batas,
+                                 ekstra=("--target-pace", "2.2"))
+        jn = {u["id_baris"]: u for u in muat(mb)["unit"]}["JN1"] \
+            if rc == 0 else {}
+        cek("batas babak templat 01: jeda total JN1 = 10 dtk",
+            rc == 0 and jn.get("jeda_sesudah_rancang") == 10.0, out)
+        cek("batas babak: penanda_jeda_rinci hening 3 + quote 7 berurutan",
+            [(p["jenis"], p["durasi_dtk"])
+             for p in jn.get("penanda_jeda_rinci", [])]
+            == [("silence", 3.0), ("quote", 7.0)], str(jn))
+        cek("batas babak: jeda_jenis campuran null, bukan silence 10 dtk",
+            jn.get("jeda_jenis") is None, str(jn.get("jeda_jenis")))
+
         # --- V2 broken fixture: marker producing 0 s must FAIL the gate
         rusak = os.path.join(tmp, "script-hening-nol.md")
         open(rusak, "w", encoding="utf-8").write(

@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """Fixtures: good path must PASS, every bad path must be caught.
 
-The good tree uses the REAL cross-stage contracts: 01 stage-format
-script (## BABAK / ### Blok headings, [NAPAS — hening], [QUOTE],
-aksen= tagged words) parsed by 02 parse_naskah, 02 vo-manifest
-unit[] (berkas/sha256/teks_kanon/durasi_dtk/kata_ts per word with
-ts_sumber), 05 credits ledger aset[] and 06 asset catalog assets[]
-(both judged by 05 ledger_check.py), 05 cues.json asset_id link.
+The good tree uses the REAL cross-stage contracts and the 01
+template shape as written: PROLOG + [NAPAS], Blok 1 closing with
+its JN summary line, then the act-boundary markers in template
+order ([NAPAS — hening 3 s] then [QUOTE 7 s — ...]), then Blok 2.
+The JN stays a line of the finished block in the script/manifest
+while Blok 2's rel_in.jn_line_id points back at it and its jn fase
+covers the JN interval (JN spoken over rail movement); the silence
+and quote fase then cover their own sub-gaps in marker order. The
+VO manifest is written by the real 02 vo_manifest.py from the
+script + WAVs (kata_ts injected after, as the ASR step would).
+05 credits ledger aset[] and 06 asset catalog assets[] are both
+judged by 05 ledger_check.py; 05 cues.json asset_id link.
 Probes break exactly one thing from a FINAL manifest that passes:
 fake quote fase hiding subtitles, kata_ts estimated/missing on a
 tagged line, catalog GPL / All rights reserved / CC BY without
@@ -44,16 +50,19 @@ def check(name, cond, detail=""):
 
 SCRIPT = """# Script: Fixture — locked
 STATUS: LOCKED BY SKIPPER 2026-12-25
+## PROLOG
+- **P01** [TAHUN: 1251–1264] — This is the story of the years 1251 to 1264.
+- **[NAPAS]**
 ## BABAK I — 1251–1258 · Opening
 ### Blok 1 — Baghdad · visit I (1251–1258)
-- **JN1** [TAHUN: 1251] — The world in 1251 was already coming apart.
-- **B01-01** — Baghdad was the centre of learning — and of wealth.
-- **B01-02** [aksen=barons] — In the west, Badr al-Din Lu'lu' taxed his own barons, because the crusade had emptied his treasury.
+- **B1-01** [TAHUN: 1251; aksen=barons] — In Baghdad, Badr al-Din Lu'lu' taxed his own barons, because the crusade had emptied his treasury.
+- **JN1** [TAHUN: 1258] — Ceremony ended; the river ran black.
 - **[NAPAS — hening 3 s]**
+- **[QUOTE 7 s — Fixture Source, edition, page: "A verified quote"]**
 ## BABAK II — 1258–1264 · Closing
 ### Blok 2 — Egypt · visit I (1260)
-- **B02-01** — A verified quote is held on screen here.
-- **[QUOTE 7 s — Fixture Source: "A verified quote"]**
+- **B2-01** [TAHUN: 1260] — In Cairo, the riders gathered for the storm.
+- **[Layar gelap]**
 ## Lampiran A
 - **B9-99** — Appendix line that must never be read as VO.
 """
@@ -64,7 +73,7 @@ ATTRIBUTION = ("Fixture Bed\nKevin MacLeod (incompetech.com)\n"
 
 
 def kata_ts_fixture():
-    words = ("In the west, Badr al-Din Lu'lu' taxed his own barons, "
+    words = ("In Baghdad, Badr al-Din Lu'lu' taxed his own barons, "
              "because the crusade had emptied his treasury.").split()
     total = sum(len(w) + 1 for w in words)
     out, acc = [], 0
@@ -83,6 +92,11 @@ def img(name):
 
 
 def manifest(script_sha):
+    # Timeline (01 template shape): P01 0-3, [NAPAS] 2.5 -> Blok 1
+    # transition gerak 3-5.5, B1-01 5.5-11.5, JN1 12-15 spoken over
+    # Blok 2's rail (jn fase 12-15, destination onset 12), then the
+    # act-boundary sub-gaps in marker order: silence 15-18, quote
+    # 18-25, B2-01 25-29. JN1 pause_after_s = 3+7 = 10.
     return {
         "schema": "assembly-manifest/1", "episode": "fixture",
         "script_sha256": script_sha,
@@ -95,60 +109,63 @@ def manifest(script_sha):
             {"id": "act-1", "title": "Act One",
              "chapter_title": "The Fixture Opens (1251)",
              "blocks": [
+                 {"id": "PROLOG", "heading": "PROLOG",
+                  "onset_s": 0.0,
+                  "lines": [
+                      {"id": "P01",
+                       "text": "This is the story of the years 1251 to 1264.",
+                       "vo_file": "vo/P01.wav", "onset_s": 0.0,
+                       "duration_s": 3.0, "pause_after_s": 2.5,
+                       "images": [img("img/a.png")]}]},
                  {"id": "B01",
                   "heading": "Blok 1 — Baghdad · visit I (1251–1258)",
-                  "onset_s": 0.0,
+                  "onset_s": 3.0,
                   "rel_in": {
                       "background": "rel/bg.png", "rel": "rel/rail.png",
                       "script": "Opening description from script",
                       "still": "rel/still.png", "map": "rel/map.png",
-                      "peta_jenis": "world", "jn_line_id": "JN1",
+                      "peta_jenis": "world",
                       "fase": [
-                          {"nama": "zoom-out", "mulai_s": 0.0,
-                           "selesai_s": 1.0, "jenis": "gerak"},
-                          {"nama": "rail-move", "mulai_s": 1.0,
-                           "selesai_s": 3.0, "jenis": "jn"}]},
+                          {"nama": "rail-move", "mulai_s": 3.0,
+                           "selesai_s": 5.5, "jenis": "gerak"}]},
                   "lines": [
-                      {"id": "JN1",
-                       "text": "The world in 1251 was already coming apart.",
-                       "vo_file": "vo/JN1.wav", "onset_s": 1.0,
-                       "duration_s": 3.0, "pause_after_s": 0.5,
-                       "images": [img("img/a.png")]},
-                      {"id": "B01-01",
-                       "text": "Baghdad was the centre of learning — and of wealth.",
-                       "vo_file": "vo/B01-01.wav", "onset_s": 4.5,
-                       "duration_s": 4.0, "pause_after_s": 0.5,
-                       "images": [img("img/b.png")]},
-                      {"id": "B01-02",
-                       "text": "In the west, Badr al-Din Lu'lu' taxed his own barons, because the crusade had emptied his treasury.",
-                       "vo_file": "vo/B01-02.wav", "onset_s": 9.0,
-                       "duration_s": 6.0, "pause_after_s": 3.0,
+                      {"id": "B1-01",
+                       "text": "In Baghdad, Badr al-Din Lu'lu' taxed his own barons, because the crusade had emptied his treasury.",
+                       "vo_file": "vo/B1-01.wav", "onset_s": 5.5,
+                       "duration_s": 6.0, "pause_after_s": 0.0,
                        "kata_ts": kata_ts_fixture(),
-                       "images": [dict(img("img/c.png"), kind="still")]}]}]},
+                       "images": [dict(img("img/b.png"),
+                                       kind="still")]},
+                      {"id": "JN1",
+                       "text": "Ceremony ended; the river ran black.",
+                       "vo_file": "vo/JN1.wav", "onset_s": 12.0,
+                       "duration_s": 3.0, "pause_after_s": 10.0,
+                       "images": []}]}]},
             {"id": "act-2", "title": "Act Two",
              "chapter_title": "The Fixture Closes (1264)",
              "blocks": [
                  {"id": "B02",
                   "heading": "Blok 2 — Egypt · visit I (1260)",
-                  "onset_s": 15.0,
+                  "onset_s": 12.0,
                   "rel_in": {
                       "background": "rel/bg.png", "rel": "rel/rail.png",
                       "script": "Closing description",
                       "still": "rel/still2.png", "map": "rel/map.png",
-                      "peta_jenis": "world",
+                      "peta_jenis": "world", "jn_line_id": "JN1",
                       "fase": [
+                          {"nama": "rail-jn", "mulai_s": 12.0,
+                           "selesai_s": 15.0, "jenis": "jn"},
                           {"nama": "hening", "mulai_s": 15.0,
                            "selesai_s": 18.0, "jenis": "silence"},
-                          {"nama": "quote", "mulai_s": 18.5,
-                           "selesai_s": 25.5, "jenis": "quote",
+                          {"nama": "quote", "mulai_s": 18.0,
+                           "selesai_s": 25.0, "jenis": "quote",
                            "quote": "A verified quote"}]},
                   "lines": [
-                      {"id": "B02-01",
-                       "text": "A verified quote is held on screen here.",
-                       "vo_file": "vo/B02-01.wav", "onset_s": 18.5,
-                       "duration_s": 7.0, "pause_after_s": 7.0,
-                       "burn_in": False,
-                       "images": [dict(img("img/d.png"),
+                      {"id": "B2-01",
+                       "text": "In Cairo, the riders gathered for the storm.",
+                       "vo_file": "vo/B2-01.wav", "onset_s": 25.0,
+                       "duration_s": 4.0, "pause_after_s": 0.0,
+                       "images": [dict(img("img/c.png"),
                                        kind="still")]}]}]}],
         "audio": {"vo_ref_lufs": -23.0, "bed": "audio/bed.wav",
                   "room_tone": "audio/room.wav",
@@ -191,32 +208,32 @@ def write_tree(td):
     for rel in ("fonts/x.ttf", "rel/bg.png", "rel/rail.png",
                 "rel/still.png", "rel/still2.png", "rel/map.png",
                 "img/a.png", "img/b.png", "img/c.png", "img/d.png",
-                "evidence/B01.png", "evidence/B02.png"):
+                "evidence/PROLOG.png", "evidence/B01.png",
+                "evidence/B02.png"):
         p = td / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(b"fixture-" + rel.encode())  # distinct content
-    vo = {"JN1": ("The world in 1251 was already coming apart.", 3.0, 0.5),
-          "B01-01": ("Baghdad was the centre of learning — and of wealth.",
-                     4.0, 0.5),
-          "B01-02": ("In the west, Badr al-Din Lu'lu' taxed his own "
-                     "barons, because the crusade had emptied his "
-                     "treasury.", 6.0, 3.0),
-          "B02-01": ("A verified quote is held on screen here.", 7.0, 7.0)}
-    units = []
-    for lid, (text, dur, jeda) in vo.items():
+    # VO manifest written by the REAL 02 writer from script + WAVs;
+    # kata_ts injected into B1-01 afterwards, as the ASR step would.
+    for lid, dur in (("P01", 3.0), ("B1-01", 6.0), ("JN1", 3.0),
+                     ("B2-01", 4.0)):
         write_wav(td / f"vo/{lid}.wav", dur)
-        units.append({
-            "id_unit": f"u{len(units)+1:03d}", "id_baris": lid,
-            "babak": None, "teks_kanon": text, "teks_tts": text,
-            "berkas": f"{lid}.wav",
-            "sha256": hashlib.sha256(
-                (td / f"vo/{lid}.wav").read_bytes()).hexdigest(),
-            "durasi_dtk": dur, "jeda_sesudah_rancang": jeda,
-            "penanda_jeda": None,
-            "kata_aksen": ["barons"] if lid == "B01-02" else [],
-            "kata_ts": kata_ts_fixture() if lid == "B01-02" else None})
-    (td / "vo-manifest.json").write_text(json.dumps({
-        "versi_manifest": "1.0", "hanya_id": None, "unit": units}))
+    vo_writer = (ROOT.parents[1] / "02-voice-over" / "vo-production"
+                 / "creator" / "scripts" / "vo_manifest.py")
+    r = subprocess.run(
+        [sys.executable, "-I", str(vo_writer), "--naskah",
+         str(td / "script.md"), "--vo-dir", str(td / "vo"),
+         "--bahasa", "en", "--speed", "92",
+         "--batch-id", "fixture-batch",
+         "--keluar", str(td / "vo-manifest.json")],
+        capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"02 vo_manifest.py failed: {r.stdout}{r.stderr}")
+    vo = json.loads((td / "vo-manifest.json").read_text())
+    for u in vo["unit"]:
+        if u["id_baris"] == "B1-01":
+            u["kata_ts"] = kata_ts_fixture()
+    (td / "vo-manifest.json").write_text(json.dumps(vo))
     for rel, dur in (("audio/bed.wav", 2.0), ("audio/room.wav", 2.0),
                      ("audio/sfx.wav", 1.0)):
         write_wav(td / rel, dur)
@@ -240,10 +257,10 @@ def write_tree(td):
          "sumber": "mixkit",
          "lisensi": "Mixkit Sound Effects Free License",
          "lisensi_url": "https://mixkit.co/free-sound-effects/",
-         "atribusi": "", "dipakai_di": "B01-01", "status": "jelas",
+         "atribusi": "", "dipakai_di": "B1-01", "status": "jelas",
          "catatan": f"file=sfx.wav sha256={asha('audio/sfx.wav')}"}]}))
     (td / "cues.json").write_text(json.dumps([
-        {"id": "C01", "anchor": "B01-01", "trigger": "map zoom starts",
+        {"id": "C01", "anchor": "B1-01", "trigger": "map zoom starts",
          "kind": "SFX", "description": "soft whoosh",
          "asset_id": "sfx01", "family": "whoosh"}]))
     (td / "sfx_cues.json").write_text(json.dumps(
@@ -326,27 +343,27 @@ def main():
 
         # --- P0-1 fake quote fase / burn_in:false
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][1]["burn_in"] = False
+        m["acts"][0]["blocks"][1]["lines"][0]["burn_in"] = False
         probe("P0-1 burn_in:false on ordinary line FAIL", m, 1,
               "does not overlap a quote fase")
         m = final_manifest(sha)
         fase = m["acts"][1]["blocks"][0]["rel_in"]["fase"]
-        fase[1].update(mulai_s=500.0, selesai_s=507.0)
+        fase[2].update(mulai_s=500.0, selesai_s=507.0)
         probe("P0-1 quote fase at t=500 FAIL", m, 1,
               "outside the block span")
         m = final_manifest(sha)
-        m["acts"][1]["blocks"][0]["rel_in"]["fase"][1]["quote"] = \
+        m["acts"][1]["blocks"][0]["rel_in"]["fase"][2]["quote"] = \
             "An invented quote"
         probe("P1-2 quote text != script [QUOTE] FAIL", m, 1,
               "!= any script")
 
         # --- P0-2 kata_ts / ts_sumber per word (02 contract)
         m = final_manifest(sha)
-        for k in m["acts"][0]["blocks"][0]["lines"][2]["kata_ts"]:
+        for k in m["acts"][0]["blocks"][1]["lines"][0]["kata_ts"]:
             k["ts_sumber"] = "estimated"
         probe("P0-2 kata_ts estimated FINAL FAIL", m, 1, "estimated")
         m = final_manifest(sha)
-        del m["acts"][0]["blocks"][0]["lines"][2]["kata_ts"]
+        del m["acts"][0]["blocks"][1]["lines"][0]["kata_ts"]
         # VO manifest still carries kata_ts; remove binding source too
         m["vo_manifest"] = "vo-manifest-nokata.json"
         vo = json.loads((td / "vo-manifest.json").read_text())
@@ -356,11 +373,11 @@ def main():
         probe("P0-2 kata_ts missing on tagged line FINAL FAIL", m, 1,
               "tagged words")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][1]["ts_sumber"] = "estimated"
+        m["acts"][0]["blocks"][1]["lines"][0]["ts_sumber"] = "estimated"
         probe("P0-2 line-level ts_sumber invented shape FAIL", m, 1,
               "per word")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][2]["kata_ts"][0][
+        m["acts"][0]["blocks"][1]["lines"][0]["kata_ts"][0][
             "ts_sumber"] = ""
         probe("P0-2 kata_ts ts_sumber empty FINAL FAIL", m, 1, "empty")
 
@@ -383,26 +400,22 @@ def main():
 
         # --- P1-1/P1-2 order and directed pauses
         m = final_manifest(sha)
-        lns = m["acts"][0]["blocks"][0]["lines"]
-        lns[0]["onset_s"], lns[1]["onset_s"] = 4.5, 1.0
+        m["acts"][0]["blocks"][0]["lines"][0]["onset_s"] = 5.5
+        m["acts"][0]["blocks"][1]["lines"][0]["onset_s"] = 0.0
         probe("P1-1 swapped line onsets FAIL", m, 1, "onset order")
         m = final_manifest(sha)
         blk = m["acts"][1]["blocks"][0]
-        blk["onset_s"] = 15.0
-        blk["rel_in"]["fase"] = [
-            {"nama": "quote", "mulai_s": 15.5, "selesai_s": 22.5,
-             "jenis": "quote", "quote": "A verified quote"}]
         blk["lines"][0]["onset_s"] = 15.5
-        probe("P1-2 directed hening 3s mapped to 0.5s FAIL", m, 1,
-              "directed pause")
+        probe("P1-2 directed hening+quote 10s mapped to 0.5s FAIL",
+              m, 1, "directed pause")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["rel_in"]["fase"].append(
-            {"nama": "hening", "mulai_s": 3.0, "selesai_s": 6.0,
+        m["acts"][0]["blocks"][1]["rel_in"]["fase"].append(
+            {"nama": "hening", "mulai_s": 6.0, "selesai_s": 9.0,
              "jenis": "silence"})
         probe("P1-2 silence fase overlapping VO FAIL", m, 1,
               "silence fase")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][1]["onset_s"] = float("nan")
+        m["acts"][0]["blocks"][1]["lines"][0]["onset_s"] = float("nan")
         probe("P2 NaN onset FAIL", m, 1, "non-finite")
 
         # --- P1-3 VO manifest binding
@@ -411,8 +424,8 @@ def main():
         probe("P1-3 FINAL without VO manifest = exit 3", m, 3,
               "VO manifest binding")
         vo = json.loads((td / "vo-manifest.json").read_text())
-        vo["unit"][2]["berkas"] = "JN1.wav"
-        vo["unit"][2]["sha256"] = vo["unit"][0]["sha256"]
+        vo["unit"][1]["berkas"] = "P01.wav"
+        vo["unit"][1]["sha256"] = vo["unit"][0]["sha256"]
         (td / "vo-manifest-swapped.json").write_text(json.dumps(vo))
         m = final_manifest(sha)
         m["vo_manifest"] = "vo-manifest-swapped.json"
@@ -424,26 +437,26 @@ def main():
             "fallback_tier"]
         probe("P1-4 fallback_tier missing FAIL", m, 1, "missing")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][1]["images"][0].update(
+        m["acts"][0]["blocks"][1]["lines"][0]["images"][0].update(
             fallback_tier=1)
         probe("fallback_tier>0 FAIL", m, 1, "fallback_tier")
         (td / "img/a-copy.png").write_bytes((td / "img/a.png").read_bytes())
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][1]["images"][0]["file"] = \
+        m["acts"][0]["blocks"][1]["lines"][0]["images"][0]["file"] = \
             "img/a-copy.png"
         probe("P1-4 duplicate image content, renamed, FAIL", m, 1,
               "duplicate image content")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][1]["images"] = []
+        m["acts"][0]["blocks"][1]["lines"][0]["images"] = []
         probe("images empty non-JN FAIL", m, 1, "images empty")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["rel_in"].pop("map")
+        m["acts"][1]["blocks"][0]["rel_in"].pop("map")
         probe("missing Rel map FAIL", m, 1, "Rel input map")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["rel_in"].update(jn_line_id="JN9")
+        m["acts"][1]["blocks"][0]["rel_in"].update(jn_line_id="JN9")
         probe("jn_line_id dangling FAIL", m, 1, "jn_line_id")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][1]["text"] = \
+        m["acts"][0]["blocks"][1]["lines"][0]["text"] = \
             "Baghdad was something else entirely."
         probe("text != locked script FAIL", m, 1, "locked script")
         m = final_manifest(sha)
@@ -456,16 +469,56 @@ def main():
         del m["font_dir"]
         probe("font_dir missing FAIL", m, 1, "font_dir")
         m = final_manifest(sha)
-        m["acts"][1]["blocks"][0]["rel_in"]["fase"][1].update(
-            selesai_s=100015.0)
+        m["acts"][1]["blocks"][0]["rel_in"]["fase"][2].update(
+            selesai_s=100025.0)
         probe("quote fase 99999s FAIL", m, 1, "quote fase")
         m = manifest(sha)
-        m["acts"][0]["blocks"][0]["rel_in"].update(peta_jenis="still")
+        m["acts"][0]["blocks"][1]["rel_in"].update(peta_jenis="still")
         probe("peta_jenis still opening WARN [TEST pending], "
               "does not hold", m, 0, "TEST pending")
         m = final_manifest(sha)
-        m["acts"][0]["blocks"][0]["lines"][1]["duration_s"] = 4.5
+        m["acts"][0]["blocks"][1]["lines"][0]["duration_s"] = 6.5
         probe("duration_s != real WAV FAIL", m, 1, "real WAV")
+
+        # --- JN over rail + hening/quote sub-gaps (01 template)
+        m = final_manifest(sha)
+        del m["acts"][1]["blocks"][0]["rel_in"]["jn_line_id"]
+        probe("JN summary not referenced by destination Rel FAIL",
+              m, 1, "not referenced")
+        m = final_manifest(sha)
+        m["acts"][1]["blocks"][0]["rel_in"]["fase"][0].update(
+            jenis="zoom")
+        probe("JN not spoken over rail movement FAIL", m, 1,
+              "over rail movement")
+        m = final_manifest(sha)
+        m["acts"][1]["blocks"][0]["rel_in"]["fase"][0].update(
+            selesai_s=13.5)
+        probe("rail fase ends mid-JN FAIL", m, 1,
+              "over rail movement")
+        m = final_manifest(sha)
+        m["acts"][1]["blocks"][0]["onset_s"] = 13.0
+        probe("destination onset after JN onset FAIL", m, 1,
+              "starts after JN")
+        m = final_manifest(sha)
+        del m["acts"][1]["blocks"][0]["rel_in"]["fase"][1]
+        probe("hening 3s without silence fase FAIL", m, 1,
+              "silence fase covering")
+        m = final_manifest(sha)
+        del m["acts"][1]["blocks"][0]["rel_in"]["fase"][2]
+        probe("quote 7s without quote fase FAIL", m, 1,
+              "quote fase covering")
+        m = final_manifest(sha)
+        fase = m["acts"][1]["blocks"][0]["rel_in"]["fase"]
+        fase[1].update(mulai_s=22.0, selesai_s=25.0)
+        fase[2].update(mulai_s=15.0, selesai_s=22.0)
+        fase[1], fase[2] = fase[2], fase[1]
+        probe("quote before hening (marker order swapped) FAIL",
+              m, 1, "fase covering")
+        m = final_manifest(sha)
+        jn = m["acts"][0]["blocks"][1]["lines"].pop()
+        m["acts"][1]["blocks"][0]["lines"].insert(0, jn)
+        probe("JN moved into destination block FAIL (script "
+              "membership)", m, 1, "!= script headings")
 
         # --- P0-4 audio coverage
         m = final_manifest(sha)
@@ -500,7 +553,7 @@ def main():
         (td / "sfx_cues-nolink.json").write_text(json.dumps(
             {"fps": 30, "cues": [{"id": "C01", "frame": 135}]}))
         (td / "cues-noasset.json").write_text(json.dumps([
-            {"id": "C01", "anchor": "B01-01", "kind": "SFX",
+            {"id": "C01", "anchor": "B1-01", "kind": "SFX",
              "description": "whoosh", "empty_reason": "not searched"}]))
         m = final_manifest(sha)
         m["audio"]["sfx_cues"] = "sfx_cues-nolink.json"
@@ -587,14 +640,14 @@ def main():
         srt = (td / "subs.srt").read_text()
         check("ASS plaque colour BGR &H00C0DCE8", "&H00C0DCE8" in ass, ass)
         check("ASS OutlineColour in Format", "OutlineColour" in ass)
-        check("burn_in:false quote line SRT-only",
-              "verified quote is held" in srt
-              and "verified quote is held" not in ass)
+        check("JN line subtitled over the rail (ASS + SRT)",
+              "river ran black" in srt
+              and "river ran black" in ass)
         check("multi-word name not split across lines",
               all("Badr al-Din" not in ln or "Lu'lu'" in ln
                   for ln in srt.splitlines()))
         bad = manifest(sha)
-        bad["acts"][0]["blocks"][0]["lines"][1]["burn_in"] = False
+        bad["acts"][0]["blocks"][1]["lines"][0]["burn_in"] = False
         badp = td / "bad.json"; badp.write_text(json.dumps(bad))
         code, out = run("creator/scripts/build_subtitles.py",
                         "--manifest", str(badp),
@@ -602,7 +655,8 @@ def main():
         check("P0-1 builder burn_in:false ordinary line FAIL",
               code == 1 and "does not overlap" in out, out)
         bad = manifest(sha)
-        bad["acts"][1]["blocks"][0]["rel_in"]["fase"][1].update(
+        bad["acts"][1]["blocks"][0]["lines"][0]["burn_in"] = False
+        bad["acts"][1]["blocks"][0]["rel_in"]["fase"][2].update(
             mulai_s=500.0, selesai_s=507.0)
         badp.write_text(json.dumps(bad))
         code, out = run("creator/scripts/build_subtitles.py",
@@ -675,7 +729,7 @@ def main():
                         "--manifest", str(man), "--script", str(script))
         check("qc lost capital FAIL (no .lower())", code == 1, out)
         bad = manifest(sha)
-        bad["acts"][0]["blocks"][0]["lines"][1]["text"] = \
+        bad["acts"][0]["blocks"][1]["lines"][0]["text"] = \
             "Baghdad was something else entirely."
         badp.write_text(json.dumps(bad))
         code, out = run(qc, "--srt", str(td / "subs.srt"),
@@ -686,7 +740,7 @@ def main():
                         "--manifest", str(man), "--script", str(script),
                         "--aac-priming-s", "100")
         check("qc priming 100s = exit 2", code == 2, out)
-        trunc = re.sub(r"(--> )00:00:04,000", r"\g<1>00:00:02,000",
+        trunc = re.sub(r"(--> )00:00:03,000", r"\g<1>00:00:02,000",
                        srt, count=1)
         (td / "trunc.srt").write_text(trunc)
         code, out = run(qc, "--srt", str(td / "trunc.srt"),
@@ -751,10 +805,13 @@ def main():
                 {"id": "act-2", "blocks": [
                     {"id": "B2",
                      "heading": "Blok 2 — Egypt · visit I (1260)",
-                     "onset_s": 26.5,
-                     "rel_in": rel("rel/still3.png", [
+                     "onset_s": 22.5,
+                     "rel_in": dict(rel("rel/still3.png", [
+                         {"nama": "rail-jn", "mulai_s": 22.5,
+                          "selesai_s": 26.5, "jenis": "jn"},
                          {"nama": "hening", "mulai_s": 26.5,
                           "selesai_s": 29.5, "jenis": "silence"}]),
+                         jn_line_id="JN1"),
                      "lines": lines[5:7]}]}]
             offp = td / "official-manifest.json"
             offp.write_text(json.dumps(off))
@@ -777,7 +834,7 @@ def main():
             print("NOT MEASURED media fixtures (ffmpeg/ffprobe absent)")
             incomplete = True
         else:
-            def gen(name, vsrc, asrc, dur=28):
+            def gen(name, vsrc, asrc, dur=32):
                 media = td / name
                 r = subprocess.run(
                     ["ffmpeg", "-nostdin", "-v", "error",
@@ -787,7 +844,7 @@ def main():
                      "format=yuv420p,setparams=range=tv:"
                      "color_primaries=bt709:color_trc=bt709:"
                      "colorspace=bt709",
-                     "-c:v", "libx264", "-preset", "ultrafast",
+                     "-c:v", "libx264", "-preset", "ultrafast", "-crf", "32",
                      "-pix_fmt", "yuv420p",
                      "-color_primaries", "bt709", "-color_trc", "bt709",
                      "-colorspace", "bt709", "-r", "30",
@@ -798,7 +855,7 @@ def main():
             probe_wav = td / "probe.wav"
             subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f",
                             "lavfi", "-i",
-                            "sine=frequency=440:sample_rate=48000:d=28",
+                            "sine=frequency=440:sample_rate=48000:d=32",
                             str(probe_wav)], capture_output=True)
             r = subprocess.run(["ffmpeg", "-nostdin", "-i", str(probe_wav),
                                 "-af", "ebur128=peak=true", "-f", "null",
@@ -829,7 +886,7 @@ def main():
                 w.setframerate(48000)
                 amp = 7000  # sine peak -13.4 dBFS, ~-16 LUFS
                 frames = []
-                for i in range(48000 * 28):
+                for i in range(48000 * 32):
                     t = i / 48000
                     v = 0 if 10.0 <= t < 10.8 else int(
                         amp * math.sin(2 * math.pi * 440 * t))
@@ -840,10 +897,10 @@ def main():
             r = subprocess.run(
                 ["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi",
                  "-i", "testsrc2=size=1920x1080:rate=30",
-                 "-i", str(gap_wav), "-t", "28", "-vf",
+                 "-i", str(gap_wav), "-t", "32", "-vf",
                  "format=yuv420p,setparams=range=tv:"
                  "color_primaries=bt709:color_trc=bt709:colorspace=bt709",
-                 "-c:v", "libx264", "-preset", "ultrafast",
+                 "-c:v", "libx264", "-preset", "ultrafast", "-crf", "32",
                  "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
                  "-color_trc", "bt709", "-colorspace", "bt709",
                  "-r", "30", "-c:a", "aac", "-b:a", "320k", str(gap)],
@@ -857,7 +914,8 @@ def main():
             else:
                 segs = td / "segments.json"
                 segs.write_text(json.dumps(
-                    [{"id": "B01", "path": str(good)},
+                    [{"id": "PROLOG", "path": str(good)},
+                     {"id": "B01", "path": str(good)},
                      {"id": "B02", "path": str(good)}]))
                 full = ["--detect", "--srt", str(td / "subs.srt"),
                         "--manifest", str(man), "--script", str(script),

@@ -149,8 +149,14 @@ def baca_penanda(isi, napas_dtk):
 
 def tempel_penanda(row, isi, napas_dtk):
     """Attach a gap marker to the unit it follows. A marker duration that
-    conflicts with an explicit jeda= note fails hard; repeated markers
-    accumulate and are all recorded in penanda_jeda."""
+    conflicts with an explicit jeda= note fails hard. Sequential markers
+    (the 01 template's act-boundary [NAPAS — hening 3 s] followed by
+    [QUOTE 7 s — ...]) accumulate into the total designed gap, but each
+    marker keeps its own kind and duration in penanda_jeda_rinci, in
+    script order — downstream fase checks judge the 3 s silence and the
+    7 s quote separately, never as one 10 s silence. jeda_jenis names
+    the kind only when every marker shares it; a mixed sequence leaves
+    jeda_jenis null rather than mislabelling the whole gap."""
     baca = baca_penanda(isi, napas_dtk)
     if baca is None:
         return False  # [Layar gelap]
@@ -159,15 +165,20 @@ def tempel_penanda(row, isi, napas_dtk):
     label = f"[{isi.strip()}]"
     row["penanda_jeda"] = label if not row.get("penanda_jeda") \
         else row["penanda_jeda"] + " + " + label
-    if row.get("jeda_jenis") is None:
+    row.setdefault("penanda_jeda_rinci", []).append(
+        {"jenis": jenis, "durasi_dtk": durasi, "label": label})
+    if row.get("jeda_jenis") is None and \
+            len({p["jenis"] for p in row["penanda_jeda_rinci"]}) == 1:
         row["jeda_jenis"] = jenis
+    elif row.get("jeda_jenis") not in (None, jenis):
+        row["jeda_jenis"] = None  # mixed kinds: rinci is the truth
     return True
 
 
 def parse_naskah(path, napas_dtk):
     """Baca naskah format panggung script-forge (atau tabel lama) ->
     [dict(id_baris, teks_kanon, jeda, kata_aksen, jeda_jenis,
-    jeda_fungsi, babak, penanda_jeda)]. Unreadable VO lines fail hard;
+    jeda_fungsi, babak, penanda_jeda, penanda_jeda_rinci)]. Unreadable VO lines fail hard;
     nothing is skipped silently. Body stops at ## Lampiran."""
     lines = open(path, encoding="utf-8").read().splitlines()
     cols = None
@@ -200,7 +211,8 @@ def parse_naskah(path, napas_dtk):
                 sys.exit(f"{id_baris}: teks VO kosong sesudah flag ujung dibuang")
             catatan = parse_catatan(kelompok + kelompok_ujung, id_baris)
             rows.append({"id_baris": id_baris, "teks_kanon": teks, "babak": babak,
-                         "penanda_jeda": None, "penanda_total": 0.0, **catatan})
+                         "penanda_jeda": None, "penanda_jeda_rinci": [],
+                         "penanda_total": 0.0, **catatan})
             continue
         if KODE_AWAL.match(s):
             sys.exit(f"baris VO tidak terbaca: {s[:80]}")
@@ -232,7 +244,8 @@ def parse_naskah(path, napas_dtk):
             catatan_teks = (catatan_teks[:mpen.start()] + catatan_teks[mpen.end():]).strip(" ;")
         catatan = parse_catatan([catatan_teks] + kelompok_ujung, id_baris)
         row = {"id_baris": id_baris, "teks_kanon": teks, "babak": babak,
-               "penanda_jeda": None, "penanda_total": 0.0, **catatan}
+               "penanda_jeda": None, "penanda_jeda_rinci": [],
+               "penanda_total": 0.0, **catatan}
         if penanda_isi:
             tempel_penanda(row, penanda_isi, napas_dtk)
         rows.append(row)
@@ -457,6 +470,7 @@ def main():
             "laju_naskah": round(kk / durasi, 3) if durasi else None,
             "jeda_sesudah_rancang": jr, "jeda_sesudah_terukur": hening,
             "penanda_jeda": row["penanda_jeda"],
+            "penanda_jeda_rinci": row["penanda_jeda_rinci"],
             "kata_aksen": row["kata_aksen"], "jeda_jenis": row["jeda_jenis"],
             "jeda_fungsi": row["jeda_fungsi"],
             "kata_ts": kata_ts,

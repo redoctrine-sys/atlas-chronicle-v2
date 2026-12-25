@@ -25,6 +25,12 @@ integrated LUFS), `kata_kanon`, `kata_tts`, `pace`,
 `penanda_jeda` (script gap marker that produced the designed gap,
 e.g. `[NAPAS — hening 3 s]`; `null` when the gap came from a `jeda=`
 note or there is none — a marker with designed gap 0 FAILs G-VO),
+`penanda_jeda_rinci[]` (`{jenis, durasi_dtk, label}` per marker, in
+script order; sequential markers — the 01 template's act-boundary
+`[NAPAS — hening 3 s]` then `[QUOTE 7 s — ...]` — sum into
+`jeda_sesudah_rancang` (10 s) but stay separate entries here, so
+assembly judges a 3 s silence fase and a 7 s quote fase, never one
+10 s silence; `jeda_jenis` is `null` for a mixed-kind sequence),
 `kata_aksen[]` (beat-accent words from director note `aksen=...`),
 `jeda_jenis` (`breath | silence | curtain | quote`) / `jeda_fungsi`
 (`rest | punch | transition | act_boundary`) from director notes,

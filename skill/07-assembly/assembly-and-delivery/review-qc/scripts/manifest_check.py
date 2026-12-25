@@ -28,7 +28,16 @@ inputs, FINAL/ANIMATIC gate):
   block's time span, silence fase 3.0 s / quote fase 7.0 s, silence
   fase never overlapping VO, quote fase text equalling a script
   [QUOTE ...] entry (a fake quote fase FAILs), burn_in:false only
-  on a line whose interval overlaps that quote fase;
+  on a line whose interval overlaps that quote fase. The JN summary
+  keeps its script membership as the last line of the finished block
+  (01 template) while the destination block's rel_in.jn_line_id
+  points back at it and its jn/gerak fase covers the JN interval —
+  JN spoken over rail movement [LOCKED 2026-12-23] and heading
+  equality hold at once; the destination onset is the transition
+  start, at or before the JN onset. Sequential act-boundary markers
+  (hening 3 s then quote 7 s) are judged per marker from the 02
+  penanda_jeda_rinci, each sub-gap covered by its own fase in order,
+  never as one 10 s silence;
 - images present (JN rail line exempt), fallback_tier present and 0,
   potong_kata or written reason on multi-image lines, no duplicate
   image content (sha256) across line contexts, Rel still unique
@@ -472,9 +481,26 @@ def main():
             return float(onset), float(onset) + float(dur)
         return None
 
+    # JN references live on the DESTINATION block's rel_in but point
+    # back at the last line of the finished block (01 template); a
+    # same-block first-line JN (entry bridge) is also accepted.
+    jn_ref, quote_fase_all = {}, []
+    for bi, (_, block) in enumerate(flat):
+        rel0 = block.get("rel_in")
+        if isinstance(rel0, dict):
+            if rel0.get("jn_line_id"):
+                jn_ref[bi] = rel0["jn_line_id"]
+            for f in rel0.get("fase") or []:
+                if isinstance(f, dict) and f.get("jenis") == "quote" \
+                        and finite(f.get("mulai_s")) \
+                        and finite(f.get("selesai_s")):
+                    quote_fase_all.append((float(f["mulai_s"]),
+                                           float(f["selesai_s"])))
+    jn_ids = set(jn_ref.values())
+
     seen_ids, seen_image_hash, seen_still_hash = set(), {}, {}
     all_lines, all_fase = [], []  # dicts with block id + interval
-    prev_block_end = None
+    prev_lines_info = None  # [(line id, end)] of previous block
     for bi, (act_id, block) in enumerate(flat):
         bid = block.get("id", "?")
         lines = block.get("lines", [])
@@ -490,12 +516,18 @@ def main():
             if bi + 1 < len(flat) else None
         span_end = float(next_onset) if finite(next_onset) else \
             (max(line_ends) if line_ends else float(onset_b))
-        if prev_block_end is not None and float(onset_b) < \
-                prev_block_end - TOL:
-            fail(f"{bid}: block onset {onset_b} overlaps previous "
-                 f"block's last line end {prev_block_end}")
-        if line_ends:
-            prev_block_end = max(line_ends)
+        if prev_lines_info is not None:
+            # The transition may start while the previous block's JN
+            # summary is still being spoken over the rail; it may not
+            # start over any other previous line.
+            prev_content = [end for lid0, end in prev_lines_info
+                            if lid0 != jn_ref.get(bi)]
+            if prev_content and float(onset_b) < \
+                    max(prev_content) - TOL:
+                fail(f"{bid}: block onset {onset_b} overlaps previous "
+                     f"block's last line end {max(prev_content)}")
+        prev_lines_info = [(l.get("id"), iv[1])
+                           for l, iv in zip(lines, intervals) if iv]
         rel = block.get("rel_in")
         if rel is None and bi > 0:
             fail(f"{bid}: rel_in missing (Rel at every block "
@@ -581,9 +613,24 @@ def main():
                                      "start": fs, "end": fe,
                                      "quote": f.get("quote")})
             jn_id = rel.get("jn_line_id")
-            if jn_id and jn_id not in {l.get("id") for l in lines}:
-                fail(f"{bid}: jn_line_id {jn_id} is not a line in "
-                     "this block (JN lines are ordinary lines entries)")
+            if jn_id:
+                own_ids = [l.get("id") for l in lines]
+                prev_ids = [l.get("id") for l in
+                            flat[bi - 1][1].get("lines", [])] \
+                    if bi > 0 else []
+                if jn_id in own_ids and own_ids.index(jn_id) != 0:
+                    fail(f"{bid}: jn_line_id {jn_id} sits mid-block; "
+                         "a same-block JN is the entry bridge (first "
+                         "line), a summary JN is the last line of "
+                         "the finished block")
+                elif jn_id in prev_ids and prev_ids[-1] != jn_id:
+                    fail(f"{bid}: jn_line_id {jn_id} is not the last "
+                         "line of the previous block (the JN summary "
+                         "closes the finished block, 01 template)")
+                elif jn_id not in own_ids and jn_id not in prev_ids:
+                    fail(f"{bid}: jn_line_id {jn_id} is not a line in "
+                         "this or the previous block (JN lines are "
+                         "ordinary lines entries)")
         else:
             jn_id = None
         for line, iv in zip(lines, intervals):
@@ -617,7 +664,23 @@ def main():
             dur = end - onset
             if onset < 0 or dur <= 0:
                 fail(f"{lid}: onset {onset} / duration {dur} invalid")
-            if onset < float(onset_b) - TOL or end > span_end + TOL:
+            # A transition JN belongs to the finished block in the
+            # script but is spoken after the destination onset, over
+            # the rail; it may run past this block's span end, never
+            # past the destination block's first line.
+            is_transition_jn = bool(lines) and \
+                lines[-1].get("id") == lid and \
+                jn_ref.get(bi + 1) == lid
+            next_first = None
+            if bi + 1 < len(flat):
+                nxt = flat[bi + 1][1].get("lines") or []
+                if nxt and finite(nxt[0].get("onset_s")):
+                    next_first = float(nxt[0]["onset_s"])
+            if onset < float(onset_b) - TOL or \
+                    (end > span_end + TOL and not (
+                        is_transition_jn and
+                        (next_first is None or
+                         end <= next_first + TOL))):
                 fail(f"{lid}: line {onset}-{end}s lies outside block "
                      f"{bid} span {onset_b}-{span_end}s")
             pause = line.get("pause_after_s")
@@ -675,14 +738,15 @@ def main():
             check_kata_ts(lid, line, unit, row_by_id.get(lid),
                           want_final, fail)
             if line.get("burn_in") is False and not any(
-                    onset < fe and fs < end for fs, fe in quote_fase):
+                    onset < fe and fs < end
+                    for fs, fe in quote_fase_all):
                 fail(f"{lid}: burn_in:false but the line interval "
                      f"{onset}-{end}s does not overlap a quote fase "
                      "in its block (burned-in subtitles mandatory; "
                      "only the quote card hides, and only while it "
                      "is on screen)")
             images = line.get("images", [])
-            if not images and lid != jn_id:
+            if not images and lid not in jn_ids:
                 fail(f"{lid}: images empty (every VO line carries "
                      "its visual; only the JN rail line may be "
                      "imageless)")
@@ -774,7 +838,32 @@ def main():
                      f"mapped to {gap:.2f}s < designed {need:.2f}s "
                      f"({row.get('penanda_jeda') or 'pause_after_s'}; "
                      "a mapped directed pause of 0 s is a FAIL)")
-            if row.get("jeda_jenis") == "silence" and jeda:
+            rinci = row.get("penanda_jeda_rinci") or []
+            if rinci:
+                # Sequential markers in script order: each silence /
+                # quote sub-gap needs its own fase covering exactly
+                # that stretch (hening 3 s then quote 7 s at an act
+                # boundary is not a 10 s silence).
+                offset = 0.0
+                for pen in rinci:
+                    dur_p = float(pen.get("durasi_dtk") or 0.0)
+                    if pen.get("jenis") in ("silence", "quote") \
+                            and dur_p:
+                        gs = prev["end"] + offset
+                        ge = gs + dur_p
+                        if not any(f["jenis"] == pen["jenis"] and
+                                   f["start"] <= gs + TOL and
+                                   f["end"] >= ge - TOL
+                                   for f in all_fase):
+                            fail(f"{prev['id']}: script "
+                                 f"{pen['jenis']} marker "
+                                 f"{pen.get('label')} has no "
+                                 f"{pen['jenis']} fase covering "
+                                 f"{gs:.2f}-{ge:.2f}s (designed in "
+                                 "fase, in marker order, never "
+                                 "implied)")
+                    offset += dur_p
+            elif row.get("jeda_jenis") == "silence" and jeda:
                 cover = [min(f["end"], l["onset"]) -
                          max(f["start"], prev["end"])
                          for f in all_fase if f["jenis"] == "silence"]
@@ -784,6 +873,46 @@ def main():
                          "gap (silence is designed in fase, never "
                          "implied)")
         prev = l
+    # JN spoken over rail movement [LOCKED 2026-12-23]: the
+    # destination block's jn/gerak fase must cover the whole JN
+    # interval, and the transition (destination onset) starts at or
+    # before the JN does.
+    line_map = {l["id"]: l for l in all_lines}
+    for bi, jn_id in sorted(jn_ref.items()):
+        bid = flat[bi][1].get("id", "?")
+        jl = line_map.get(jn_id)
+        if jl is None:
+            continue  # dangling reference already FAILed above
+        onset_b = flat[bi][1].get("onset_s")
+        if finite(onset_b) and float(onset_b) > jl["onset"] + TOL:
+            fail(f"{bid}: block onset {onset_b} starts after JN "
+                 f"{jn_id} onset {jl['onset']} (the Rel transition "
+                 "carries the JN; it cannot begin after it)")
+        rail = sorted((f["start"], f["end"]) for f in all_fase
+                      if f["block"] == bid
+                      and f["jenis"] in ("jn", "gerak"))
+        cursor = jl["onset"]
+        for fs, fe in rail:
+            if fs <= cursor + TOL:
+                cursor = max(cursor, fe)
+        if cursor < jl["end"] - TOL:
+            fail(f"{bid}: JN {jn_id} {jl['onset']}-{jl['end']}s is "
+                 "not spoken over rail movement (jn/gerak fase "
+                 f"covers only to {cursor:.2f}s) [LOCKED 2026-12-23]")
+    if segments:
+        for si, seg in enumerate(segments[:-1]):
+            if not (seg["heading"] or "").lower().startswith("blok") \
+                    or not (segments[si + 1]["heading"] or "") \
+                    .lower().startswith("blok"):
+                continue  # epilog Rel pattern is [TEST pending]
+            last_id = seg["line_ids"][-1]
+            if re.fullmatch(r"JN\d+[a-z]*", last_id) and \
+                    jn_ref.get(si + 1) != last_id:
+                fail(f"{last_id}: script JN summary closing "
+                     f"{seg['heading']} is not referenced by the "
+                     "next block's rel_in.jn_line_id (JN spoken "
+                     "over the Rel rail movement) [LOCKED "
+                     "2026-12-23]")
     for f in all_fase:
         for l in all_lines:
             overlap = l["onset"] < f["end"] and f["start"] < l["end"]

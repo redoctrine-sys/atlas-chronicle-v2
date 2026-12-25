@@ -1,0 +1,414 @@
+{
+  "schema": "atlas-audio-pack-catalog/1",
+  "checked": "2026-12-25",
+  "note": "Pack catalog only. Audio files stay outside this repo (episode/pack assets are not pushed). Per-asset ledger entry still required before use in an episode.",
+  "sfx_packs": [
+    {
+      "name": "Motion Asset Pack v1.0 (Szaaonly)",
+      "kind": "SFX",
+      "url": "https://github.com/Szaaonly/motion-asset-pack/releases/download/v1.0/motion-asset-pack.zip",
+      "zip_sha256": "d6c696f492feedd3e0868c4fc16c1fe95814c8acd6a8f991ea31042e5dac17c5",
+      "zip_bytes": 45482861,
+      "entries_total": 739,
+      "audio_files_total": 197,
+      "local_path": "~/workspace/audio-packs/motion-asset-pack-extracted/motion-asset-pack/sfx/",
+      "audit": "180 WAV from wyzowl/sfx-kit CC0 1.0 (verified upstream github.com/wyzowl/sfx-kit, no credit required); 2 keyboard MP3 from sfxfree.com CC0 (source pages fs-709460, fs-546164, CC0 icons checked 2026-12-25); 15 Mixkit SFX under Mixkit License (no attribution, never redistribute raw files standalone). UI-card code in the ZIP (MIT repos + Jarvis kit) is not audio and is not catalogued here. No executables in ZIP; nothing was run.",
+      "folders": [
+        {
+          "folder": "sfx/01-whoosh-swipe",
+          "audio_files": 16,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "move-bounce.wav",
+            "move-zoom-in.wav",
+            "move-zoom-out.wav",
+            "reverse-whoosh-long-soft.wav",
+            "reverse-whoosh-medium-soft.wav",
+            "reverse-whoosh-short-soft.wav",
+            "swish-hard.wav",
+            "swish-medium.wav",
+            "whoosh-fast-medium.wav",
+            "whoosh-fast-soft.wav",
+            "whoosh-medium-medium.wav",
+            "whoosh-medium-soft.wav",
+            "whoosh-slow-medium.wav",
+            "whoosh-slow-soft.wav",
+            "zip-in-medium.wav",
+            "zip-out-medium.wav"
+          ]
+        },
+        {
+          "folder": "sfx/02-pop-blip",
+          "audio_files": 18,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "appear-dissolve.wav",
+            "appear-flip-quick.wav",
+            "appear-flip-slow.wav",
+            "appear-materialise.wav",
+            "appear-poof.wav",
+            "pop-large-in.wav",
+            "pop-medium-bubble.wav",
+            "pop-medium-in.wav",
+            "pop-medium-out.wav",
+            "pop-small-in.wav",
+            "pop-small-out.wav",
+            "tone-ding-high.wav",
+            "tone-ding-mid.wav",
+            "tone-step-1.wav",
+            "tone-step-2.wav",
+            "tone-step-3.wav",
+            "tone-step-4.wav",
+            "tone-step-5.wav"
+          ]
+        },
+        {
+          "folder": "sfx/03-ui-click-tap",
+          "audio_files": 14,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "click-button-firm.wav",
+            "click-button-medium.wav",
+            "click-button-soft.wav",
+            "click-hover-soft.wav",
+            "click-mouse-medium.wav",
+            "click-mouse-soft.wav",
+            "click-snap-medium.wav",
+            "click-tap-firm.wav",
+            "click-tap-medium.wav",
+            "click-tap-soft.wav",
+            "click-toggle-off-medium.wav",
+            "click-toggle-off-soft.wav",
+            "click-toggle-on-medium.wav",
+            "click-toggle-on-soft.wav"
+          ]
+        },
+        {
+          "folder": "sfx/04-keyboard",
+          "audio_files": 13,
+          "licence": "CC0 1.0 (sfx-kit WAV) + CC0 (2 sfxfree MP3 in keyboard-creamy/)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "keyboard-creamy-hhkb-topre-sfxfree.mp3",
+            "keyboard-creamy-lubed-brown-sfxfree.mp3",
+            "keyboard-letter-firm.wav",
+            "keyboard-letter-medium.wav",
+            "keyboard-letter-soft.wav",
+            "keyboard-return-firm.wav",
+            "keyboard-return-medium.wav",
+            "keyboard-space-firm.wav",
+            "keyboard-space-medium.wav",
+            "keyboard-typing-quick-medium.wav",
+            "keyboard-typing-steady-long.wav",
+            "keyboard-typing-steady-medium.wav",
+            "keyboard-typing-steady-short.wav"
+          ]
+        },
+        {
+          "folder": "sfx/05-shimmer-sparkle",
+          "audio_files": 9,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "shimmer-long-bright.wav",
+            "shimmer-long-soft.wav",
+            "shimmer-long-sparkle.wav",
+            "shimmer-medium-bright.wav",
+            "shimmer-medium-soft.wav",
+            "shimmer-medium-sparkle.wav",
+            "shimmer-short-bright.wav",
+            "shimmer-short-soft.wav",
+            "shimmer-short-sparkle.wav"
+          ]
+        },
+        {
+          "folder": "sfx/06-card-swipe",
+          "audio_files": 8,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "foley-card-slide.wav",
+            "foley-card-touch.wav",
+            "swipe-fast-firm.wav",
+            "swipe-fast-soft.wav",
+            "swipe-medium-firm.wav",
+            "swipe-medium-soft.wav",
+            "swipe-slow-firm.wav",
+            "swipe-slow-soft.wav"
+          ]
+        },
+        {
+          "folder": "sfx/07-riser-faller",
+          "audio_files": 9,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "faller-1s-soft.wav",
+            "faller-2s-soft.wav",
+            "faller-2s-strong.wav",
+            "riser-1s-soft.wav",
+            "riser-1s-strong.wav",
+            "riser-2s-soft.wav",
+            "riser-2s-strong.wav",
+            "riser-4s-soft.wav",
+            "riser-4s-strong.wav"
+          ]
+        },
+        {
+          "folder": "sfx/08-impact-sub",
+          "audio_files": 14,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "bass-sub-drop-medium.wav",
+            "bass-sub-drop-short.wav",
+            "boom-drop-medium.wav",
+            "boom-hit-medium.wav",
+            "boom-hit-soft.wav",
+            "boom-hit-strong.wav",
+            "cinematic-drum-big.wav",
+            "cinematic-slam-big.wav",
+            "impact-deep-hard.wav",
+            "impact-deep-soft.wav",
+            "impact-heavy-firm.wav",
+            "impact-light-firm.wav",
+            "impact-medium-firm.wav",
+            "impact-medium-soft.wav"
+          ]
+        },
+        {
+          "folder": "sfx/09-notification-chime",
+          "audio_files": 12,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "notification-alert-soft.wav",
+            "notification-error-soft.wav",
+            "notification-failure-knock.wav",
+            "notification-message-in-clear.wav",
+            "notification-message-in-soft.wav",
+            "notification-message-out-soft.wav",
+            "notification-success-chime.wav",
+            "notification-success-soft.wav",
+            "notification-success-sparkle.wav",
+            "notification-success-warm.wav",
+            "phone-ring-modern.wav",
+            "phone-vibrate-table.wav"
+          ]
+        },
+        {
+          "folder": "sfx/10-glitch-digital",
+          "audio_files": 13,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "digital-blip-subtle.wav",
+            "digital-decrypt.wav",
+            "digital-denied.wav",
+            "digital-glitch-clear.wav",
+            "digital-glitch-subtle.wav",
+            "digital-power-down.wav",
+            "digital-power-up.wav",
+            "digital-process-clear.wav",
+            "digital-process-subtle.wav",
+            "digital-scan-clear.wav",
+            "digital-scan-subtle.wav",
+            "digital-scramble.wav",
+            "digital-static.wav"
+          ]
+        },
+        {
+          "folder": "sfx/11-panel-slide",
+          "audio_files": 11,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "foley-glass-slide.wav",
+            "foley-paper-slide.wav",
+            "foley-plastic-slide.wav",
+            "foley-wood-slide.wav",
+            "props-book-close.wav",
+            "props-box-open.wav",
+            "props-page-turn.wav",
+            "transform-fill.wav",
+            "transform-grow.wav",
+            "transform-morph.wav",
+            "transform-shrink.wav"
+          ]
+        },
+        {
+          "folder": "sfx/12-logo-sting",
+          "audio_files": 10,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "sting-airy-long.wav",
+            "sting-airy-short.wav",
+            "sting-bold-short.wav",
+            "sting-bright-long.wav",
+            "sting-bright-short.wav",
+            "sting-minimal-short.wav",
+            "sting-tech-long.wav",
+            "sting-tech-short.wav",
+            "sting-warm-long.wav",
+            "sting-warm-short.wav"
+          ]
+        },
+        {
+          "folder": "sfx/13-data-progress",
+          "audio_files": 10,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "data-bar-grow.wav",
+            "data-chart-reveal.wav",
+            "data-countup-long.wav",
+            "data-countup-medium.wav",
+            "data-countup-short.wav",
+            "data-decrease-medium.wav",
+            "data-number-land.wav",
+            "data-progress-long.wav",
+            "data-progress-short.wav",
+            "data-tick.wav"
+          ]
+        },
+        {
+          "folder": "sfx/14-foley-props",
+          "audio_files": 13,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "mechanical-lock-light.wav",
+            "mechanical-shutter-light.wav",
+            "mechanical-slider-light.wav",
+            "mechanical-switch-heavy.wav",
+            "mechanical-switch-light.wav",
+            "props-scissors.wav",
+            "props-splash.wav",
+            "props-zip.wav",
+            "writing-highlighter.wav",
+            "writing-marker-draw.wav",
+            "writing-pen-tick.wav",
+            "writing-pen-write.wav",
+            "writing-pencil-write.wav"
+          ]
+        },
+        {
+          "folder": "sfx/15-celebration-money-time",
+          "audio_files": 12,
+          "licence": "CC0 1.0 (wyzowl/sfx-kit)",
+          "attribution": "none required",
+          "status": "verified-upstream-2026-12-25",
+          "files": [
+            "celebration-applause-small.wav",
+            "celebration-confetti.wav",
+            "celebration-fireworks.wav",
+            "celebration-popper.wav",
+            "money-card-tap.wav",
+            "money-coin-drop.wav",
+            "money-coin-stack.wav",
+            "money-register.wav",
+            "time-clock-fast.wav",
+            "time-clock.wav",
+            "time-countdown.wav",
+            "time-timer.wav"
+          ]
+        },
+        {
+          "folder": "sfx/16-mixkit-downloaded",
+          "audio_files": 15,
+          "licence": "Mixkit License (SFX)",
+          "attribution": "none required; no standalone redistribution of raw files",
+          "status": "verified-license-page-2026-12-25",
+          "files": [
+            "browser-download-20261218T202822.448983534Z-3-mixkit-air-woosh-1489.wav",
+            "browser-download-20261218T202839.442976485Z-4-mixkit-cinematic-whoosh-fast-transition-1492.wav",
+            "browser-download-20261218T202901.535643125Z-5-mixkit-fast-small-sweep-transition-166.wav",
+            "browser-download-20261218T202929.265627005Z-6-mixkit-fast-whoosh-transition-1490.wav",
+            "browser-download-20261218T202946.144010608Z-7-mixkit-transition-windy-swoosh-1474.wav",
+            "browser-download-20261218T202957.538844417Z-8-mixkit-long-pop-2358.wav",
+            "browser-download-20261218T203014.168643874Z-9-mixkit-message-pop-alert-2354.mp3",
+            "browser-download-20261218T203030.655624853Z-10-mixkit-explainer-video-pops-whoosh-light-pop-3005.wav",
+            "browser-download-20261218T203047.441194822Z-11-mixkit-bubble-pop-up-alert-notification-2357.wav",
+            "browser-download-20261218T203103.232811040Z-12-mixkit-camera-shutter-click-1133.wav",
+            "browser-download-20261218T203119.344286942Z-13-mixkit-fast-double-click-on-mouse-275.wav",
+            "browser-download-20261218T203135.735701605Z-14-mixkit-select-click-1109.wav",
+            "browser-download-20261218T203149.359988106Z-15-mixkit-software-interface-start-2574.wav",
+            "browser-download-20261218T203204.339615141Z-16-mixkit-positive-notification-951.wav",
+            "browser-download-20261218T203216.740971682Z-17-mixkit-magic-sparkle-whoosh-2350.wav"
+          ]
+        }
+      ],
+      "unverified": []
+    }
+  ],
+  "bgm_packs": [
+    {
+      "name": "Incompetech / Kevin MacLeod",
+      "kind": "BGM",
+      "url": "https://incompetech.com/music/royalty-free/",
+      "licence": "CC BY 4.0",
+      "attribution": "Mandatory exact 3-line credit per track: \"<Title> Kevin MacLeod (incompetech.com) / Licensed under Creative Commons: By Attribution 4.0 / https://creativecommons.org/licenses/by/4.0/\" on closing credit card + description",
+      "status": "verified-2026-12-25",
+      "note": "7 tracks already held in asset-catalog.json. No-credit use needs paid Standard License. Content ID claims possible; dispute with credit."
+    },
+    {
+      "name": "Pixabay Music",
+      "kind": "BGM",
+      "url": "https://pixabay.com/music/",
+      "licence": "Pixabay Content License",
+      "attribution": "none required (optional \"by [Contributor] via Pixabay\")",
+      "status": "verified-2026-12-25",
+      "note": "No standalone distribution. Some tracks Content-ID registered: keep licence certificate per track."
+    },
+    {
+      "name": "Mixkit Music",
+      "kind": "BGM",
+      "url": "https://mixkit.co/free-stock-music/",
+      "licence": "Mixkit Free License (music, separate from SFX licence)",
+      "attribution": "none required",
+      "status": "verified-2026-12-25",
+      "note": "Music barred in CD/DVD/games/TV-radio per existing catalog rule; never transfer SFX permission to music."
+    },
+    {
+      "name": "Free Music Archive",
+      "kind": "BGM",
+      "url": "https://freemusicarchive.org/License_Guide",
+      "licence": "Per-track Creative Commons",
+      "attribution": "CC BY/CC BY-SA: credit artist + licence link per track; CC0: none",
+      "status": "verified-license-guide-2026-12-25",
+      "note": "Atlas accepts CC0 and CC BY tracks only. NC, ND, SA (share-alike on derivative) and FMA-Limited rejected for monetised episodes. Licence read on each track page, recorded in ledger."
+    },
+    {
+      "name": "OpenGameArt music",
+      "kind": "BGM",
+      "url": "https://opengameart.org/",
+      "licence": "Per-track CC0 / CC BY / CC BY-SA / GPL / OGA-BY",
+      "attribution": "CC BY/OGA-BY: credit per submission Copyright/Attribution Notice; CC0: none",
+      "status": "verified-per-track-only",
+      "note": "Atlas accepts CC0 and CC BY tracks only; SA/GPL rejected. User uploads: verify track page before use."
+    }
+  ],
+  "rejected_or_unverified": [
+    "Openverse: index only, does not verify licences (candidate search only).",
+    "Any NC/ND/SA/GPL/FMA-Limited or ambiguous licence: fail-closed at ledger gate.",
+    "Motion Asset Pack UI-card code: not audio, excluded from this catalog."
+  ]
+}

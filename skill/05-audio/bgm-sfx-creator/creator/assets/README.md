@@ -34,3 +34,23 @@ episodes still needs Skipper's verdict and an ear check.
 - Any NC, ND, Sampling+, or licence written ambiguously: fail-closed
   at the ledger gate, including long-form licence names.
 - Royalty-free claims without a licence page: UNVERIFIED, rejected.
+
+## Audio packs (`pack-catalog.json`, checked 2026-12-25)
+
+- **SFX pack held locally:** Motion Asset Pack v1.0 (Szaaonly),
+  197 audio files audited per folder — 180 WAV from wyzowl/sfx-kit
+  CC0 1.0 (no attribution), 2 keyboard MP3 from sfxfree CC0, 15
+  Mixkit SFX under Mixkit License (no attribution, never redistribute
+  raw files standalone). ZIP sha256 and per-folder file lists in
+  `pack-catalog.json`; audio itself stays outside this repo at
+  `~/workspace/audio-packs/`. UI-card code in the ZIP is not audio
+  and is excluded.
+- **BGM packs (catalog + URL + attribution, no bulk download):**
+  Incompetech/Kevin MacLeod CC BY 4.0 (exact 3-line credit, card +
+  description), Pixabay Music (Content License, no attribution,
+  keep licence certificate), Mixkit Music (free licence, separate
+  from SFX), Free Music Archive and OpenGameArt (per-track licence;
+  Atlas accepts CC0 and CC BY only — NC/ND/SA/GPL/FMA-Limited
+  rejected for monetised episodes).
+- Every pack asset still needs a per-episode ledger entry before use;
+  pack-level licence never replaces the ledger gate.

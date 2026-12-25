@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """vo_manifest.py — writes vo-manifest.json, the single downstream timing ruler, from the locked script plus VO files. Deterministic, stdlib only. CLI flags and manifest field names are v1 data-format tokens, unchanged."""
-import argparse, hashlib, json, os, re, struct, sys, wave
+import argparse, datetime, hashlib, json, math, os, re, struct, sys, wave
 
 WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
 ID_BARIS = re.compile(r"^([SDNV]\d{2,3}[a-z]?|P\d{2}|B\d+-\d{2})$")  # + kode produksi (audit Duet 2026-12-15)   # kontrak ID script-forge §10 (rev. 2026-12-10: + N/V)
@@ -46,29 +46,44 @@ def parse_naskah(path):
 
 
 def ukur_wav(path):
-    """-> (durasi_dtk, hening_ekor_dtk|None, (rate, kanal, lebar_sampel))"""
+    """-> dict durasi/hening ekor/onset/offset/rms_dbfs/peak_dbfs/format.
+
+    Onset/offset: first/last frame above AMBANG_DBFS. rms_dbfs is the
+    per-unit loudness-lane proxy (not integrated LUFS; assembly owns the
+    master loudnorm). 16-bit WAV only; other widths measure duration only.
+    """
     w = wave.open(path, "rb")
     rate, kanal, lebar = w.getframerate(), w.getnchannels(), w.getsampwidth()
     n = w.getnframes()
     raw = w.readframes(n) if lebar == 2 else b""
     w.close()
     durasi = n / rate
-    hening = None
+    hasil = {"durasi_dtk": round(durasi, 3), "hening_ekor_dtk": None,
+             "onset_dtk": None, "offset_dtk": None,
+             "rms_dbfs": None, "peak_dbfs": None, "format": (rate, kanal, lebar)}
     if lebar == 2 and n:
+        semua = struct.unpack(f"<{n * kanal}h", raw)
         if kanal == 1:
-            sampel = struct.unpack(f"<{n}h", raw)
+            sampel = [abs(x) for x in semua]
         else:
-            semua = struct.unpack(f"<{n * kanal}h", raw)
             sampel = [max(abs(semua[i * kanal + c]) for c in range(kanal)) for i in range(n)]
         ambang = 32768 * 10 ** (AMBANG_DBFS / 20.0)
         ekor = 0
         for x in reversed(sampel):
-            if abs(x) <= ambang:
+            if x <= ambang:
                 ekor += 1
             else:
                 break
-        hening = round(ekor / rate, 3) if ekor / rate >= LARI_MIN_DTK else 0.0
-    return round(durasi, 3), hening, (rate, kanal, lebar)
+        hasil["hening_ekor_dtk"] = round(ekor / rate, 3) if ekor / rate >= LARI_MIN_DTK else 0.0
+        bersuara = [i for i, x in enumerate(sampel) if x > ambang]
+        if bersuara:
+            hasil["onset_dtk"] = round(bersuara[0] / rate, 3)
+            hasil["offset_dtk"] = round((bersuara[-1] + 1) / rate, 3)
+        rms = math.sqrt(sum(x * x for x in semua) / len(semua)) / 32768.0
+        peak = max(sampel) / 32768.0
+        hasil["rms_dbfs"] = round(20 * math.log10(rms), 2) if rms else None
+        hasil["peak_dbfs"] = round(20 * math.log10(peak), 2) if peak else None
+    return hasil
 
 
 def main():
@@ -81,6 +96,10 @@ def main():
     ap.add_argument("--bahasa", default="id")
     ap.add_argument("--speed", type=int, default=100, help="tts CLI scale 1-200 (default 100)")
     ap.add_argument("--take", type=int, default=1)
+    ap.add_argument("--batch-id", help="batch identity recorded in header and per unit; default batch-<tanggal>-s<speed>")
+    ap.add_argument("--tanggal", default=datetime.date.today().isoformat(), help="batch date YYYY-MM-DD (default today)")
+    ap.add_argument("--retake", action="append", default=[], metavar="ID:ALASAN",
+                    help="single-line retake in this batch, repeatable; logged in header retake_log, unit take +1")
     ap.add_argument("--target-pace", type=float)
     ap.add_argument("--target-asal", default="")
     ap.add_argument("--pita", type=float, default=0.05)
@@ -96,6 +115,14 @@ def main():
         if len(tts_lines) != len(rows):
             sys.exit(f"tts-texts ({len(tts_lines)} baris) tidak cocok dengan naskah ({len(rows)} baris)")
 
+    batch_id = a.batch_id or f"batch-{a.tanggal}-s{a.speed}"
+    retake_log = []
+    for r in a.retake:
+        rid, _, alasan = r.partition(":")
+        retake_log.append({"id_baris": rid.strip(), "alasan": alasan.strip(),
+                           "tanggal": a.tanggal, "batch_id": batch_id})
+    retake_ids = {r["id_baris"] for r in retake_log}
+
     units, hilang, format_set = [], [], set()
     tot_kanon = tot_tts = 0
     tot_dur = 0.0
@@ -107,8 +134,9 @@ def main():
             hilang.append(nama)
             continue
         teks_tts = tts_lines[i] if tts_lines else teks_kanon
-        durasi, hening, fmt = ukur_wav(path)
-        format_set.add(fmt)
+        ukur = ukur_wav(path)
+        durasi, hening = ukur["durasi_dtk"], ukur["hening_ekor_dtk"]
+        format_set.add(ukur["format"])
         sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
         kk, kt = hitung_kata(teks_kanon), hitung_kata(teks_tts)
         tot_kanon += kk; tot_tts += kt; tot_dur += durasi
@@ -119,8 +147,13 @@ def main():
             "teks_kanon": teks_kanon, "teks_tts": teks_tts,
             "suara": {"penyedia": a.penyedia, "id": a.suara_id, "versi": "-"},
             "param": {"speed": a.speed, "pitch": None, "gaya": None},
-            "take": a.take, "berkas": nama, "sha256": sha,
-            "durasi_dtk": durasi, "kata_kanon": kk, "kata_tts": kt,
+            "batch_id": batch_id,
+            "take": a.take + 1 if id_baris in retake_ids else a.take,
+            "berkas": nama, "sha256": sha,
+            "durasi_dtk": durasi, "onset_dtk": ukur["onset_dtk"],
+            "offset_dtk": ukur["offset_dtk"],
+            "rms_dbfs": ukur["rms_dbfs"], "peak_dbfs": ukur["peak_dbfs"],
+            "kata_kanon": kk, "kata_tts": kt,
             "pace": round(kt / durasi, 3) if durasi else None,
             "laju_naskah": round(kk / durasi, 3) if durasi else None,
             "jeda_sesudah_rancang": jr, "jeda_sesudah_terukur": hening,
@@ -133,6 +166,10 @@ def main():
     minimum_film = round(tot_dur + tot_jeda, 3)
     manifest = {
         "versi_manifest": "1.0",
+        "batch": {"batch_id": batch_id, "tanggal": a.tanggal,
+                  "suara": {"penyedia": a.penyedia, "id": a.suara_id, "versi": "-"},
+                  "speed": a.speed, "bahasa": a.bahasa,
+                  "retake_log": retake_log},
         "bahasa": a.bahasa,
         "folder_vo": a.vo_dir,
         "suara": {"penyedia": a.penyedia, "id": a.suara_id, "versi": "-"},
@@ -140,7 +177,7 @@ def main():
             "nilai": a.target_pace,
             "asal": a.target_asal or ("belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini"
                                       if a.target_pace is None else ""),
-            "pita": a.pita, "satuan": "kata/dtk, basis teks_tts",
+            "pita": a.pita, "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)",
         },
         "agregat": {
             "n_unit": len(units),

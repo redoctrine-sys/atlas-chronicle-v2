@@ -55,6 +55,20 @@ wins [LOCKED Skipper 2026-12-25]; superseded items live in
   and the heaviest punches. No extra JN pad: the Rel transition already
   gives about 4.2 s after a JN summary (see superseded).
 
+## Batch identity and retakes
+
+- [TEST 2026-12-25] Every batch records its identity in the manifest
+  header and per unit: `batch_id`, date, voice, `speed`, language.
+  A manifest without batch identity is an old manifest, recorded as
+  such at G-VO, never silently trusted. Units from more than one
+  batch in one manifest fail G-VO (mixed batch).
+- [TEST 2026-12-25] A single-line retake never re-records the batch:
+  same voice, model, and settings as the batch, same normalisation
+  lane, logged in the header `retake_log` (line id, reason, date,
+  batch) with the unit `take` incremented, and heard in sequence
+  with its neighbours before assembly. A retake that cannot match
+  the batch settings is a mixed batch and is reported, not hidden.
+
 ## Pronunciation
 
 - [LOCKED, date unknown] One pronunciation lexicon per series
@@ -64,6 +78,12 @@ wins [LOCKED Skipper 2026-12-25]; superseded items live in
 - [LOCKED, date unknown] Target: zero mispronounced names/numbers,
   verified by word-level ASR on units containing lexicon entries;
   failure fixes the entry and re-records the unit.
+- [TEST 2026-12-25] The ASR gate is WhisperX + Silero VAD run outside
+  this repo (`review-qc/references/asr-gate.md`): transcript diff
+  against the locked script builds the re-listen list, word
+  timestamps feed subtitles/trigger words, heard pace and gaps audit
+  the [TEST] speed 88 + 0.50 s candidate. ASR is evidence, never the
+  verdict; Skipper's ear decides pronunciation.
 
 ## Manifest and timing
 
@@ -87,8 +107,18 @@ wins [LOCKED Skipper 2026-12-25]; superseded items live in
 - [LOCKED, date unknown] Strip ID3 headers before use; uniform sample
   rate/channels; per-unit normalisation; probe every file before
   downstream timing.
+- [TEST 2026-12-25] Per-unit normalisation target: one loudness lane
+  for the whole batch — every unit within ±0.5 dB of the batch median
+  per-unit RMS (`rms_dbfs` in the manifest, a lane proxy, not
+  integrated LUFS). Units outside the lane are reported at G-VO as
+  warnings (mixed-batch/retake suspects), never silently re-gained
+  per unit. Whole-file RMS includes tail silence, so long directed
+  gaps skew a unit low; read lane warnings with the gap statistics. Onset/offset per unit are recorded in the manifest;
+  gap statistics (count, median, max, tails ≥1.5 s, speech ratio)
+  are reported at G-VO, verifying directed gaps with numbers.
 - Loudness numbers are not set here; assembly owns −16 LUFS ±0.5,
-  true peak ≤ −1.0 (internal lock, not a YouTube rule).
+  true peak ≤ −1.0 (internal lock, not a YouTube rule). The two-pass
+  loudnorm master stays in assembly; this stage measures and points.
 - [PROPOSAL, date unknown] Batch consistency: pace drift beyond ±5%
   or pitch/energy jumps flag a mixed batch; units beyond 15% pace
   deviation are inspection points.

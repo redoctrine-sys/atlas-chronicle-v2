@@ -4,10 +4,17 @@ Written by `creator/scripts/vo_manifest.py` from the locked script plus
 the VO folder (plus the exact TTS texts when available). Deterministic,
 stdlib only; durations and tail silence measured from WAV.
 
+Header `batch`: `batch_id`, `tanggal`, `suara{penyedia,id,versi}`,
+`speed`, `bahasa`, `retake_log[]` (`{id_baris, alasan, tanggal,
+batch_id}` per single-line retake). [TEST 2026-12-25]
+
 Per unit: `id_unit`, `id_baris` (script-forge line ID), `teks_kanon`,
 `teks_tts` (after lexicon), `suara{penyedia,id,versi}`,
-`param{speed,pitch,gaya}` (CLI speed scale), `take`, `berkas`,
-`sha256`, `durasi_dtk`, `kata_kanon`, `kata_tts`, `pace`,
+`param{speed,pitch,gaya}` (CLI speed scale), `batch_id`, `take`
+(incremented on retaken lines), `berkas`,
+`sha256`, `durasi_dtk`, `onset_dtk`/`offset_dtk` (first/last frame
+above −50 dBFS), `rms_dbfs`/`peak_dbfs` (loudness-lane proxy, not
+integrated LUFS), `kata_kanon`, `kata_tts`, `pace`,
 `laju_naskah`, `jeda_sesudah_rancang` vs `jeda_sesudah_terukur`,
 `kata_ts` (per word `{kata, i, mulai_s, selesai_s, ts_sumber}` relative
 to unit start; `null` until made; a changed WAV voids its `kata_ts`).

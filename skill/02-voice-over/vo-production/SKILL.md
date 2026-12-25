@@ -12,8 +12,8 @@ Two lanes (Skipper, 2026-12-25):
   (manifest contract, pace history, superseded), and
   `creator/scripts/vo_manifest.py`.
 - **Review/QC** — checking the VO: `review-qc/review-checklist.md`
-  (gate G-VO), `review-qc/references/recurring-defects.md`, and
-  `review-qc/scripts/gvo_check.py`.
+  (gate G-VO), `review-qc/references/` (recurring defects, ASR gate),
+  and `review-qc/scripts/` (`gvo_check.py`, `asr_diff.py`).
 
 This file holds only procedure and gates; rules are not copied here.
 
@@ -37,10 +37,14 @@ This file holds only procedure and gates; rules are not copied here.
    the opening block), measure with `vo_manifest.py`, adjust `speed`
    until aggregate pace is inside the band, then lock `speed`.
 4. Generate the full batch: one voice, one `speed`, new folder per
-   script version; old VO is never overwritten.
+   script version; old VO is never overwritten. The batch gets an
+   identity (`--batch-id`); single-line retakes keep batch settings
+   and are logged, never a silent re-record (`creator/vo-rules.md`).
 5. Rewrite the manifest from the real WAV files; a pre-record manifest
    is never the timing ruler.
 6. Run gate G-VO (`review-qc/review-checklist.md`): automatic items by
-   `gvo_check.py`, pronunciation by ASR, listening test by Skipper.
+   `gvo_check.py`, pronunciation by the ASR gate
+   (`review-qc/references/asr-gate.md`, diff by `asr_diff.py`),
+   listening test by Skipper.
 7. Hand the manifest downstream; word timestamps for tagged words are
    completed before final render (`creator/vo-rules.md`).

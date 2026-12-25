@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """gvo_check.py — automatic items of gate G-VO over vo-manifest.json plus the VO folder. Manual items (pronunciation ASR, Skipper listening test) are never marked passed by this script. CLI flags are v1 tokens, unchanged."""
-import argparse, hashlib, json, os, sys, wave
+import argparse, hashlib, json, math, os, statistics, struct, sys, wave
 
 GAGAL = []
 
@@ -139,6 +139,56 @@ def main():
         klimaks = next((u["id_baris"] for u in berpausa_sorted if u["id_baris"] != ids[-1]), ids[len(ids) // 2])
         baris("MENUNGGU", f"uji dengar user pada 3 unit BELUM tercatat — saran sampel: {ids[0]} (awal), {klimaks} (klimaks/jeda terbesar), {ids[-1]} (akhir). "
                           f"Setelah user mendengar, jalankan ulang dengan --uji-dengar {ids[0]},{klimaks},{ids[-1]} --pendengar user")
+
+    # 8. Identitas batch + log retake (rekomendasi pengayaan 2026-12-25, TEST)
+    batch = m.get("batch") or {}
+    unit_batches = {u.get("batch_id") for u in units if u.get("batch_id")}
+    if not batch.get("batch_id"):
+        baris("TERCATAT", "batch: manifest tanpa identitas batch (manifest lama) — tulis ulang dengan vo_manifest.py --batch-id")
+    elif len(unit_batches) > 1:
+        baris("GAGAL", f"batch campuran: unit dari batch {sorted(unit_batches)} dalam satu manifest")
+    else:
+        retakes = batch.get("retake_log") or []
+        baris("LOLOS", f"batch {batch['batch_id']} ({batch.get('tanggal')}, speed {batch.get('speed')}); "
+                       f"retake tercatat: {len(retakes)}"
+                       + (f" ({', '.join(r.get('id_baris', '?') for r in retakes)})" if retakes else ""))
+
+    # 9. Lajur normalisasi per unit + statistik jeda/onset (TEST 2026-12-25).
+    # rms_dbfs = proksi lajur, bukan LUFS terintegrasi; master loudnorm milik
+    # assembly. Di luar ±0,5 dB dari median batch = WARNING, bukan FAIL.
+    rms_units = []
+    for u in units:
+        rms = u.get("rms_dbfs")
+        if rms is None:
+            p = os.path.join(a.vo_dir, u["berkas"])
+            if os.path.exists(p):
+                w = wave.open(p, "rb")
+                n, kanal, lebar = w.getnframes(), w.getnchannels(), w.getsampwidth()
+                raw = w.readframes(n) if lebar == 2 else b""
+                w.close()
+                if lebar == 2 and n:
+                    semua = struct.unpack(f"<{n * kanal}h", raw)
+                    r = math.sqrt(sum(x * x for x in semua) / len(semua)) / 32768.0
+                    rms = round(20 * math.log10(r), 2) if r else None
+        if rms is not None:
+            rms_units.append((u["id_baris"], rms))
+    if rms_units:
+        median_rms = statistics.median(r for _, r in rms_units)
+        luar = [(i, r) for i, r in rms_units if abs(r - median_rms) > 0.5]
+        baris("TERCATAT", f"lajur normalisasi [TEST]: median rms {median_rms:.2f} dBFS, "
+                          f"{len(rms_units) - len(luar)}/{len(rms_units)} unit dalam ±0,5 dB")
+        for i, r in luar:
+            print(f"  [WARNING] unit {i} rms {r:.2f} dBFS menyimpang {r - median_rms:+.2f} dB dari median batch (cek batch campuran/retake)")
+    tails = [u["jeda_sesudah_terukur"] for u in units if u.get("jeda_sesudah_terukur") is not None]
+    spans = [(u["offset_dtk"] - u["onset_dtk"], u["durasi_dtk"]) for u in units
+             if u.get("onset_dtk") is not None and u.get("offset_dtk") is not None and u.get("durasi_dtk")]
+    if tails:
+        panjang = [units[i]["id_baris"] for i, t in enumerate(
+            [u.get("jeda_sesudah_terukur") for u in units]) if t is not None and t >= 1.5]
+        rasio = (f"; rasio bicara {100 * sum(s for s, _ in spans) / sum(d for _, d in spans):.0f}%"
+                 if spans else "")
+        baris("TERCATAT", f"statistik jeda ekor terukur: n={len(tails)} median {statistics.median(tails):.3f} dtk "
+                          f"maks {max(tails):.3f} dtk; ekor ≥1,5 dtk: {', '.join(panjang) if panjang else 'tidak ada'}{rasio}")
 
     print()
     if GAGAL:

@@ -12,4 +12,10 @@
   episode 2 v2.9).
 - Digit-dropping in estimated word timestamps shifting later words.
 - Mixed batch (voice/engine changed mid-batch) assembled unchecked.
+- Single-line retake at different settings, unlogged, heard only in
+  isolation — the join is where the narrator change is audible.
+- Per-unit loudness jumps passed through by assembly's single gain;
+  the lane check (±0.5 dB of batch median) exists to catch them here.
+- Trusting ASR timestamps on a wrong transcript; diff first,
+  timestamps second.
 - Claiming an agent listening judgement; only Skipper's ear decides.

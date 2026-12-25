@@ -15,6 +15,9 @@ every automatic item passes; the script says so in its summary.
 | 5 | Gaps both sides | script | every script gap note recorded as designed gap; measured gap filled (assembly completes inserted-gap measurement) |
 | 6 | Lexicon pronunciation | MANUAL (ASR + confirm) | units containing lexicon entries listed; word-level ASR on them: 0 mispronounced, recorded in production log |
 | 7 | Skipper listening test | HUMAN | 3 sampled units — first, climax (largest gap/marked), last, plus a what-if unit when present — heard and recorded |
+| 8 | Batch identity + retake log [TEST] | script | header batch recorded, one batch across units (mixed batch FAILs), retakes logged with reason |
+| 9 | Normalisation lane + gap stats [TEST] | script | per-unit RMS within ±0.5 dB of batch median (outside = warning); gap/onset statistics reported, tails ≥1.5 s listed |
+| 10 | ASR gate [TEST] | script + MANUAL | WhisperX/VAD transcript diff vs locked script (`references/asr-gate.md`, `scripts/asr_diff.py`): re-listen list cleared by Skipper's ear; heard pace/gaps audit the speed 88 + 0.50 s candidate |
 
 The agent does not listen: numbers (pace, duration, ASR) are agent
 evidence; how the voice sounds is Skipper's ear (or a labelled

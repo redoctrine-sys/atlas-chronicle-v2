@@ -350,3 +350,31 @@ score without a rubric locked by Skipper).
   2026-12-25 search (README says MIT, no LICENSE file found).
   Study-only until verified; the argument-map pattern needs no
   tool.
+
+## 11. Measurement scripts and open-source synthesis [TEST 2026-12-25, Skipper order 19:04 WIB]
+
+The skill is image/video/text based, not text-only. Measure with
+`creator/scripts/` before interpreting:
+
+- `measure_video.py` — ffmpeg `scdet` shot detection, shot
+  durations and pacing distribution, loudnorm loudness, optional
+  contact sheet. Pattern synthesised from Reverse-any-video
+  (MIT, github.com/rahul-kumbhar0/Reverse-any-video):
+  probe -> cut detection -> keyframes/contact sheet -> pacing.
+  No code copied.
+- `measure_image.py` — Pillow (MIT-CMU) palette with shares,
+  luminance histogram, metadata keys, OCR via tesseract
+  (Apache-2.0) when installed, else `NOT MEASURED`.
+- `measure_text.py` — stdlib structure, sentence lengths,
+  heading outline, question share.
+
+Other open-source tools recorded for optional adoption, licences
+checked 2026-12-25: PySceneDetect BSD-3, faster-whisper MIT,
+librosa ISC, OpenCV Apache-2.0, colorgram MIT, ImageHash BSD-2,
+trafilatura Apache-2.0, Readability Apache-2.0. ffmpeg and
+ExifTool are external tools only (build/licence dependent),
+never vendored. beegnyc-editing-taste (redoctrine-sys, no
+licence file) enters as trial proposal only [TEST pending
+Skipper], never as rule: question chain, leak-point taxonomy,
+audio-only pass. Findings must cite script output as evidence;
+a finding without measurement evidence FAILs the checker.

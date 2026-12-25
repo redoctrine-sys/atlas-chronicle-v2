@@ -4,6 +4,22 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.6.0] - 2026-12-25
+
+- Who: Kowalski (agent lane), on Skipper's explicit approval
+  2026-12-25 19:04 WIB to apply in repo v2.
+- What: measurement scripts `creator/scripts/measure_video.py`
+  (ffmpeg scdet shots, pacing, loudness, contact sheet),
+  `measure_image.py` (Pillow palette/shares, histogram,
+  metadata, OCR or NOT MEASURED), `measure_text.py` (structure,
+  sentence lengths); rules section 11 recording open-source
+  synthesis (Reverse-any-video MIT pattern, PySceneDetect BSD-3,
+  faster-whisper MIT, Pillow MIT-CMU, tesseract Apache-2.0) and
+  beegnyc as [TEST] trial proposal only. Tested on our own
+  prolog clip and parchment still with real numbers.
+- Why: the skill was written rules only; Skipper ordered it
+  image/video based with working measurement, not a tool list.
+
 ## [0.5.0] - 2026-12-25
 
 - Who: Kowalski (agent lane), applying the 2026-12-25 deepening

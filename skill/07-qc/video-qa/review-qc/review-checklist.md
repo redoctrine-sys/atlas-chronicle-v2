@@ -17,24 +17,34 @@ failure at an early gate never reaches the full watch.
 ## Gate 1 — container (mechanical)
 
 - [ ] 06-assembly `assembly_qc.py` report attached, RESULT PASS,
-      sha256 == this file [TEST pending Skipper: technical-QC
-      ownership]. No report or RESULT INCOMPLETE = WARN reported
-      pending Skipper, never a gate hold ([TEST] does not hold);
-      a present report that FAILs or names another sha256 FAILs.
+      sha256 + bytes == this file, item lines consistent with
+      the RESULT, RESULT last [TEST pending Skipper:
+      technical-QC ownership undecided]. No report or RESULT
+      INCOMPLETE = the 06-report-only items are NOT MEASURED
+      (exit 3), never PASS; a defective/contradictory report
+      (handwritten two-line PASS, PASS-then-FAIL, another
+      file's sha256) or RESULT FAIL FAILs. A measured [LOCKED]
+      violation FAILs in 07 whoever owns technical QC, PASS
+      report or not.
 - [ ] `scripts/video_qc.py --file ... --expect <episode lock>
       --expect-fps ... --expect-codec ... --expect-duration-s ...
       --subtitle ... --assembly-report ... --whitelist ...` exit 0
       (exit 3 NOT MEASURED listed and blocking, never PASS;
-      expectation mismatches WARN here, FAIL in the 06 report).
+      declared-lock/brief mismatches FAIL here [LOCKED];
+      [TEST] findings WARN only).
 - [ ] Resolution/fps/codec/duration printed vs episode lock;
       subtitle stream (non-empty) or sidecar with well-formed cues
       inside the file (a declared sidecar is validated even beside
       a stream); audio/video duration difference printed; sha256 +
       bytes recorded; unreleased mp4 not in a public repo.
 - [ ] Detector intervals all printed incl. short black; whitelist
-      never whitewashes full-file black (cumulative >= 95%) or
-      digital silence (>= 0.5 s at/below -80 dB, aligned threshold
-      in creator rules) [LOCKED]; cream/white edge margin measured
+      never whitewashes majority/full black (cumulative >= 50%,
+      operational fraction) or whole-file digital silence
+      [LOCKED]; a digital-silence interval >= 0.5 s at/below
+      -80 dB WARNs [TEST pending Skipper: agent-origin number,
+      never FAIL on the number alone]; full decode clean (a
+      truncated file FAILs despite its header); cream/white
+      edge margin measured
       per edge/pair by `video_qc.py` (numbers: continuity-review
       rules [TEST], WARN).
 
@@ -72,9 +82,9 @@ failure at an early gate never reaches the full watch.
 - [ ] Claim sentence proven by rendered frame + rendered VO per shot;
       unchecked recorded Unverified.
 - [ ] Rendered sync offsets reported measured, never rounded.
-- [ ] Loudness/true peak measured and printed vs the 06-assembly
-      master lock (FAIL governed by the 06 report; digital silence
-      FAIL here [LOCKED]); burned subtitles present on all
+- [ ] Loudness/true peak measured vs the 06-assembly master
+      lock [LOCKED] — a measured violation FAILs in 07 whoever
+      owns technical QC; burned subtitles present on all
       surfaces, plaque not covering the AI badge.
 
 ## Publish blockers (one present = not public)

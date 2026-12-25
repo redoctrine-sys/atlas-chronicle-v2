@@ -50,7 +50,17 @@ and `riset-qc-opensource-beegnyc-20261225.md` (2026-12-25).
 - "2 black frames" as a join bridge -> removed 2026-12-25; no black
   frames at joins [LOCKED, 06-assembly].
 - Whitelist whitewashing anything (full black file passed) ->
-  whitelist limits [LOCKED]: full-file black and digital silence
-  FAIL whatever the whitelist says; [TEST] detector thresholds WARN
-  only; technical QC subordinate to the 06 report + sha256
-  [TEST pending Skipper ownership].
+  whitelist limits [LOCKED]: majority/full black and whole-file
+  digital silence FAIL whatever the whitelist says; [TEST]
+  detector thresholds WARN only.
+- Missing/INCOMPLETE 06 report as WARN that never holds, and
+  expectation/loudness mismatches as WARN because "06 governs"
+  (a damaged file exited 0 PASS without a report, Sonnet P0
+  2026-12-25) -> measured [LOCKED] violations FAIL in 07
+  whoever owns technical QC; 06-report-only items without a
+  PASS report are NOT MEASURED; ownership itself stays
+  [TEST pending Skipper], undecided.
+- Digital-silence 0.5 s threshold as an "aligned FAIL"
+  threshold ("newer agent constant wins") -> agent-origin
+  number [TEST pending Skipper], WARN in 07, never FAIL on
+  the number alone; the prohibition stays [LOCKED].

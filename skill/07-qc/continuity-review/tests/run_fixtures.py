@@ -21,8 +21,14 @@ Sonnet S1: VP8/VP8L/JPEG sheet dimensions measured, unreadable
 dimensions FAIL + NOT MEASURED (never skipped). S2: tiny image,
 header-only PNG/JPEG, truncated PNG/WebP, missing fingerprint
 all FAIL. S4: every sheet WARNs the MANUAL in-image panel check.
-JPEG/WebP fixtures are structural (segment/chunk complete), like
-the audit itself; PNG fixtures are fully decodable.
+Sonnet P1: interlaced PNG with a 1-byte IDAT, illegal PNG colour
+type / bit depth, and a JPEG with a 1-byte entropy scan all
+refuse; "complete": "false" (string), a display typo
+("full-screen") that would lower the dimension floor,
+fallback_tier: false and a kind typo all refuse.
+JPEG/WebP fixtures are structural (segment/chunk complete, JPEG
+scan sized plausibly for its dimensions), like the audit
+itself; PNG fixtures are fully decodable.
 Exit 0 all pass, 1 mismatch.
 """
 import copy, hashlib, json, pathlib, struct, subprocess, sys, tempfile, zlib
@@ -37,29 +43,39 @@ SCRIPT = """# Fixture script (locked)
 """
 
 
-def png(width, height, rgb):
+def png(width, height, rgb, bit_depth=8, color_type=2,
+        interlace=0, idat=None):
     def chunk(kind, data):
         c = struct.pack(">I", len(data)) + kind + data
         return c + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
     raw = b"".join(b"\x00" + bytes(rgb) * width for _ in range(height))
     return (b"\x89PNG\r\n\x1a\n"
             + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height,
-                                         8, 2, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress(raw))
+                                         bit_depth, color_type,
+                                         0, 0, interlace))
+            + chunk(b"IDAT", zlib.compress(raw) if idat is None
+                    else idat)
             + chunk(b"IEND", b""))
 
 
-def jpeg(width, height, sof=True, scan=True):
+def jpeg(width, height, sof=True, scan=True, scan_bytes=None):
     def seg(marker, payload):
         return b"\xff" + bytes([marker]) + struct.pack(
             ">H", len(payload) + 2) + payload
     out = b"\xff\xd8" + seg(0xE0, b"JFIF\x00" + b"\x00" * 9)
+    out += seg(0xDB, b"\x00" + b"\x10" * 64)          # DQT
+    out += seg(0xC4, b"\x00" + b"\x00" * 16 + b"\x00")  # DHT
     if sof:
         out += seg(0xC0, struct.pack(">BHHB", 8, height, width, 1)
                    + b"\x01\x11\x00")
     if scan:
         out += seg(0xDA, b"\x01\x01\x00\x00\x3f\x00")
-        out += b"\x00\x11\x22\xff\x00\x33"
+        # entropy scan sized plausibly for the dimensions (the
+        # audit is structural, so the bytes need only not contain
+        # an unstuffed marker); scan_bytes=1 builds the stub
+        n = scan_bytes if scan_bytes is not None else \
+            max(128, width * height // 256)
+        out += (b"\x11\x22\xff\x00\x33" * (n // 5 + 1))[:n]
     return out + b"\xff\xd9"
 
 
@@ -243,6 +259,41 @@ def main():
         case("S2 fingerprint missing FAIL integration gate", 1,
              lambda m, s, p: m["units"][0].pop("fingerprint"),
              needle="no state fingerprint")
+        # Sonnet P1-1: stub images refuse
+        case("P1 interlaced PNG 1-byte IDAT FAIL", 1,
+             swap_image(png(1920, 1080, (1, 2, 3), interlace=1,
+                            idat=zlib.compress(b"\x00"))),
+             needle="decodes to 1 bytes")
+        case("P1 PNG colour type 5 illegal FAIL", 1,
+             swap_image(png(1280, 720, (1, 2, 3), color_type=5)),
+             needle="colour type 5 illegal")
+        case("P1 PNG bit depth 0 illegal FAIL", 1,
+             swap_image(png(1280, 720, (1, 2, 3), bit_depth=0)),
+             needle="bit depth 0 illegal")
+        case("P1 JPEG 1-byte entropy scan FAIL", 1,
+             swap_image(jpeg(1920, 1080, scan_bytes=1)),
+             needle="entropy scan is 1 byte")
+        # Sonnet P1-2: loose manifest types refuse
+        case('P1 sheet complete:"false" string FAIL', 1,
+             lambda m, s, p: m["sheets"][0].update(complete="false"),
+             needle="not a JSON boolean")
+        case("P1 display typo full-screen FAIL, floor not lowered", 1,
+             lambda m, s, p: (
+                 (p / "img/m1.png").write_bytes(png(480, 270,
+                                                    (1, 2, 3))),
+                 m["units"][2]["images"][0].update(
+                     display="full-screen",
+                     sha256=hashlib.sha256(
+                         png(480, 270, (1, 2, 3))).hexdigest())),
+             needle="display 'full-screen' is not a schema value")
+        case("P1 fallback_tier:false FAIL (not integer 0)", 1,
+             lambda m, s, p: m["units"][0]["images"][0]
+             .update(fallback_tier=False),
+             needle="not the integer 0")
+        case("P1 kind typo FAIL", 1,
+             lambda m, s, p: m["units"][2]["images"][0]
+             .update(kind="stil"),
+             needle="kind 'stil' is not a schema value")
         # Sonnet S4: plain sheet never passes silently
         case("S4 plain sheet WARN manual, not silent PASS", 0,
              needle="plain/blank sheet does not pass silently")

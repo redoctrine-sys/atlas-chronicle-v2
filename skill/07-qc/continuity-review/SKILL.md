@@ -57,7 +57,8 @@ the verdict, it never restates the rule with new numbers.
    `review-qc/scripts/manifest_audit.py --manifest frame-manifest.json
    --script <locked script>` — it opens every image/sheet file,
    verifies real sha256, parses dimensions and checks image/sheet
-   integrity (header-only/truncated/tiny refused; unreadable
+   integrity (header-only/stub/truncated/tiny refused,
+   exact manifest types; unreadable
    dimensions FAIL + NOT MEASURED), matches panels to units, and
    compares script lines both ways. Exit 1 = FAIL items listed;
    exit 2 = cannot run; exit 3 = NOT MEASURED (e.g. no

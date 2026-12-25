@@ -88,15 +88,23 @@ the gate can judge from proof, not from claims. Formats:
   fingerprint refuses (without it the exemption cannot be proven).
   Every image/sheet file is opened: dimensions parsed (PNG, JPEG
   any SOF, WebP VP8/VP8L/VP8X, GIF), structural integrity checked
-  (PNG chunks/CRC/IDAT decode; JPEG segments/SOS/EOI; WebP
+  (PNG chunks/CRC, legal IHDR colour-type/bit-depth, IDAT
+  decoding to exactly the declared raster size, Adam7 passes
+  included; JPEG DQT/DHT/SOF/SOS structure plus an operational
+  minimum entropy-scan size for the declared dimensions; WebP
   RIFF/chunk sizes plus a real image chunk), and operational
   minimum dimensions per display kind enforced (fullscreen
   960x540, panel 480x270, inset/pop-up 240x135, sheet 240x135 —
-  operational floors, not Skipper numbers). A header-only,
-  truncated or thumbnail-size file refuses; unreadable dimensions
-  are FAIL plus NOT MEASURED, never a silently skipped size
-  check. JPEG/WebP pixel data is not decoded by the audit (no
-  stdlib decoder); their integrity check is structural only.
+  operational floors, not Skipper numbers). A header-only, stub
+  (1-byte IDAT/scan under a large header), truncated or
+  thumbnail-size file refuses; unreadable dimensions are FAIL
+  plus NOT MEASURED, never a silently skipped size check.
+  JPEG/WebP pixel data is not decoded by the audit (no stdlib
+  decoder); their integrity check is structural plausibility
+  only, never claimed as decode. Manifest types are exact:
+  `complete` a JSON boolean (`"false"` refuses), `display`/
+  `kind` schema values (a `full-screen` typo refuses, never
+  lowers the floor), `fallback_tier` the integer 0.
 - [LOCKED 2026-12-24] Contact sheet before render, and the sheet
   shown to Skipper passes the sheet gate below before it may be
   called QC-passed.

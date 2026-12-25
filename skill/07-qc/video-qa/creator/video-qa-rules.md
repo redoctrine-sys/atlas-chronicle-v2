@@ -43,20 +43,33 @@ episode-2+ rules never re-judge the published episode 1.
   found here returns to continuity-review as a continuity finding,
   fixed in data/assets + skill, not re-judged as a new check here.
 - [TEST 2026-12-25, pending Skipper: technical-QC ownership
-  undecided] Interim working model: the assembled file's technical
-  QC is owned by `06-assembly` (`assembly_qc.py` report); video-qa
-  verifies that report names this exact file by sha256 and its
-  RESULT, and measures/prints its own evidence (fps, codec,
-  duration, subtitle presence, audio/video duration difference,
-  black intervals including short ones, loudness, cream/white edge
-  margin). Expectation mismatches and [TEST] detector findings are
-  WARN here. Because this ownership model is itself [TEST], it
-  never holds G-VIDEO-QA: a missing or INCOMPLETE 06 report is
-  WARN, reported pending Skipper's verdict, and 07 evidence stands
-  on its own. A report that is present but FAILs, or names another
-  file by sha256, still FAILs here — that is an evidence
-  contradiction, not the ownership question. The two layers must
-  never contradict: 06 FAIL holds, 07 evidence explains.
+  undecided] Who owns the assembled file's technical QC —
+  `06-assembly` (`assembly_qc.py` report) or video-qa — is
+  undecided and this skill does not decide it. Three things are
+  decided, because a gate that passes a damaged file is worse
+  than no gate. (1) A measured violation of a [LOCKED] rule
+  FAILs in 07 whoever owns the check: resolution against the
+  declared episode lock, the master loudness lock owned by
+  06-assembly, majority/full black picture, whole-file digital
+  silence (-inf LUFS), gross missing audio/video coverage,
+  missing subtitles, and mismatch against the declared brief
+  (fps/codec/duration expectations; the brief is the spec
+  [LOCKED], measurement tolerances operational). A PASS report
+  does not override a measured [LOCKED] violation — evidence
+  contradiction FAILs. (2) Items only the 06 report holds and
+  `video_qc.py` does not measure (pix_fmt/colour tags,
+  per-segment A/V difference, 1-frame black at joins,
+  designed-silence/quote exemptions, SRT vs manifest/locked
+  script) are NOT MEASURED when the report is absent or RESULT
+  INCOMPLETE — never PASS; the ownership question staying
+  [TEST] does not turn unmeasured items into measured ones.
+  (3) [TEST] findings WARN and never hold the gate. The report
+  itself is evidence, not confession: exactly one
+  `INFO sha256 ... bytes N` line naming this file, exactly one
+  RESULT line last, item lines consistent with it — a
+  handwritten two-line PASS or PASS-then-FAIL refuses. The file
+  is also fully decoded: a truncated file whose faststart
+  header still claims the full duration FAILs on decode.
 - [LOCKED 2026-12-25] Render hold (owned by `06-assembly`, pointed
   to here): no full-episode render without a new Skipper order;
   evidence-pack and fixture work may proceed, and a green
@@ -230,32 +243,43 @@ episode-2+ rules never re-judge the published episode 1.
   layer is NOT MEASURED — Atlas grammar deliberately contains
   stills, holds, designed silence and flat parchment that a naive
   detector reads as damage. **Whitelist limits [LOCKED]: a
-  whitelist can never whitewash a full-file black picture or
-  digital silence** (room tone fills silence, digital silence is
-  forbidden [LOCKED 2026-12-23]; no black frames at joins,
-  06-assembly). Those FAIL whatever the whitelist says. Full-file
-  black is cumulative: black intervals totalling >= 95% of the
-  duration, single or split, FAIL here; shorter black is WARN
-  here [TEST] and FAIL-governed by the 06 report (06 `blackdetect`
-  FAILs any black >= 1 frame), so the layers never contradict.
-  The aligned digital-silence FAIL threshold is **0.5 s at/below
-  -80 dB**: source `video_qc.py` 2026-12-25 (commit `a5b576b`),
-  newer and tighter than 06 `assembly_qc.py`'s 1.0 s (commit
-  `9605f3e`, same day), so 0.5 s wins; the 06 executor was flipped to 0.5 s
-  2026-12-25 (Sonnet S5), pointer bullet in 06 assembly rules.
+  whitelist can never whitewash a majority/full black picture
+  or whole-file digital silence** (room tone fills silence,
+  digital silence is forbidden [LOCKED 2026-12-23]; no black
+  frames at joins, 06-assembly). Majority black is cumulative:
+  black intervals totalling >= 50% of the duration, single or
+  split, FAIL here whatever the whitelist or a PASS report
+  says — visible damage [LOCKED]; the 50% fraction is an
+  operational threshold, not a Skipper number (the earlier
+  95% full-file figure was likewise operational, now subsumed).
+  Shorter black is WARN here [TEST trial threshold]; 1-frame
+  black at joins is a 06-report-only item (NOT MEASURED
+  without a PASS report). The digital-silence interval
+  threshold **0.5 s at/below -80 dB** is agent-origin
+  (`video_qc.py` 2026-12-25, commit `a5b576b`; 06
+  `assembly_qc.py` had 1.0 s the same day — "newer wins"
+  between agent constants is not a Skipper lock), so its
+  status is [TEST pending Skipper]: an interval over it WARNs
+  in 07 and never FAILs on the number alone, whitelisted or
+  not. The prohibition stays [LOCKED] and FAILs in its
+  unambiguous forms: -inf LUFS whole file, no audio stream,
+  gross missing audio coverage. (The 06 executor currently
+  FAILs at 0.5 s; aligning its label is the 06 owner's lane,
+  not decided here.)
 - [TEST 2026-12-25, pending Skipper] Trial thresholds, to calibrate
   on one real episode before any status rise, WARN only in this
-  layer (the 06 report governs FAIL): black interval over 0.5 s
+  layer: black interval over 0.5 s
   outside a registered fade, freeze over 3 s outside the
   whitelist, silence over 3 s outside registered designed silence
   (noise floor calibrated to the episode's bed, not a universal
   number). Every detected interval is printed with its length,
   including short black intervals under the WARN threshold.
-  Loudness and true peak are measured and printed against the
-  master lock owned by `06-assembly` (-16 LUFS ±0.5, TP <= -1.0, an
-  Atlas skill lock, not a YouTube rule); outside it is WARN here
-  and FAIL in the governing 06 report, except -inf LUFS (digital
-  silence), which FAILs here too [LOCKED]. The cream/white
+  Loudness and true peak are measured against the master lock
+  owned by `06-assembly` (-16 LUFS ±0.5, TP <= -1.0, an Atlas
+  skill lock [LOCKED], not a YouTube rule); a measured
+  violation FAILs in 07 whoever owns technical QC — ownership
+  of the numbers stays with 06, enforcement of a measured
+  [LOCKED] violation does not wait for the ownership verdict. The cream/white
   edge-margin measurement is executed by `video_qc.py` on the
   assembled file; its numbers' one home is continuity-review
   rules, pointed to, never restated. The executor applies those
@@ -268,11 +292,13 @@ episode-2+ rules never re-judge the published episode 1.
   measured 2026-12-25: peak RSS 194 MB (interpreter + ffmpeg
   child) over 48 sampled 1080p margin frames, fixture bound
   250 MB, so a 20-minute episode costs O(one frame), not ~1.3 GB
-  of held frames. A declared subtitle sidecar is validated cue by
-  cue (well-formed timestamps, end after start, inside the file,
-  non-empty text) even when a subtitle stream exists; a bare
-  `-->` proves nothing, and an empty (zero-duration) subtitle
-  stream FAILs. `signalstats`-style figures are reported as
+  of held frames. A declared subtitle sidecar is validated cue block by cue
+  block (exactly one well-formed timestamp per block,
+  minutes/seconds < 60, end after start, in order, inside the
+  file, non-empty text) even when a subtitle stream exists; a
+  malformed cue beside a good one FAILs, never silently
+  dropped; a bare `-->` proves nothing, and an empty
+  (zero-duration) subtitle stream FAILs. `signalstats`-style figures are reported as
   per-block distributions against the episode median, never as an
   absolute broadcast gate.
 - [TEST 2026-12-25, pending Skipper] One lever per fix pass; after a

@@ -80,17 +80,25 @@ assembly manifests without translation.
   (opened by the audit; missing/unreadable/not an image = FAIL),
   `sha256` (must equal the real file hash; duplicates are judged
   by real hash, not path), `kind`
-  (`map|still|data-sheet|popup|rel|other`), `display`
-  (`fullscreen|panel|inset|popup`), `owner` (stage that owns the
-  asset), `fallback_tier` (must be 0), `potong_kata` (trigger word
+  (`map|still|data-sheet|popup|rel|other` — any other value,
+  typo included, FAILs), `display`
+  (`fullscreen|panel|inset|popup` — any other value, e.g.
+  `full-screen`, FAILs and never lowers the dimension floor),
+  `owner` (stage that owns the asset), `fallback_tier` (the
+  integer 0 exactly; `false` FAILs), `potong_kata` (trigger word
   for every second-and-later image; must occur in `teks_kanon` as
   a word-boundary phrase). `placeholder: true` or `waiting: true`
   on any image = FAIL (a waiting unit is refused, never invented).
   Dimensions are parsed (PNG/JPEG/WebP VP8/VP8L/VP8X/GIF) and
-  integrity checked structurally; header-only, truncated or
-  below-minimum files (fullscreen 960x540, panel 480x270,
-  inset/pop-up 240x135; operational floors) are FAIL, and
-  unreadable dimensions are FAIL + NOT MEASURED. A duplicate real
+  integrity checked: PNG IHDR must be legal (colour type/bit
+  depth) and IDAT must decode to exactly the declared raster
+  size (Adam7 included); JPEG must carry DQT/DHT/SOF/SOS and
+  an entropy scan plausibly sized for its dimensions
+  (operational floor; structural only, pixels not decoded).
+  Header-only, stub, truncated or below-minimum files
+  (fullscreen 960x540, panel 480x270, inset/pop-up 240x135;
+  operational floors) are FAIL, and unreadable dimensions are
+  FAIL + NOT MEASURED. A duplicate real
   hash in a different unit is FAIL unless the
   later image declares `echo_of: "<unit id>"` naming an **earlier
   unit that really contains that exact hash** (declared prolog
@@ -101,9 +109,11 @@ assembly manifests without translation.
   verdict list — `collides_with` is not a creator-manifest field
   and is ignored with a WARN if present.
 - `sheets[]` — every contact sheet in the pack: `file` (opened and
-  hashed; declared `sha256`, when present, must match), `complete`
-  declared explicitly (`complete: false` = FAIL: an incomplete
-  sheet cannot pass G-CONT), `columns` (maximum 4),
+  hashed; declared `sha256`, when present, must be 64 hex and
+  match), `complete` declared explicitly as a JSON boolean
+  (`complete: false` = FAIL: an incomplete sheet cannot pass
+  G-CONT; `"false"`/`"true"` strings FAIL as non-boolean),
+  `columns` (integer, maximum 4),
   `panel_width_px` (measured by the audit as sheet image width /
   columns; a declared value differing from the measured one =
   FAIL; measured under 480 px = WARN [TEST]), `panels` and

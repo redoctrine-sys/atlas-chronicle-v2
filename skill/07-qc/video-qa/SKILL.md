@@ -18,8 +18,11 @@ Two lanes (Skipper, 2026-12-25):
   `review-qc/references/` (recurring defects, open-source synthesis,
   beegnyc [TEST] review clusters), and
   `review-qc/scripts/video_qc.py` (technical QC evidence checked
-  against the 06-assembly report + sha256 [TEST pending Skipper
-  ownership; a missing/INCOMPLETE report is WARN, never a hold]:
+  against the 06-assembly report + sha256/bytes [TEST pending
+  Skipper ownership undecided; a missing/INCOMPLETE report
+  leaves the 06-report-only items NOT MEASURED, never PASS,
+  and a measured [LOCKED] violation FAILs in 07 whoever owns
+  the check]:
   fps/codec/duration/subtitle/A-V difference, detector intervals
   incl. short black, loudness, cream/white edge margin per
   edge/pair, streamed/bounded memory).
@@ -34,9 +37,11 @@ points at the violated item and gives the verdict.
 ## Inputs and outputs
 
 - In: rendered episode/block file **plus its `assembly_qc.py`
-  report** from `06-assembly` (technical QC owner [TEST pending
-  Skipper]; when present the report must name this file by
-  sha256, when absent it is WARN pending Skipper, not a hold),
+  report** from `06-assembly` (technical-QC ownership [TEST
+  pending Skipper], undecided; when present the report must
+  name this file by sha256 + bytes with consistent item
+  lines, when absent/INCOMPLETE the 06-report-only items are
+  NOT MEASURED, never PASS),
   shot plan /
   shot briefs (`03-shot-plan`), continuity verdict list + claim
   sentences (`07-qc/continuity-review`), VO manifest (`02-voice-over`),
@@ -68,13 +73,16 @@ points at the violated item and gives the verdict.
    final.mp4 --expect 1920x1080 --expect-fps 30 --expect-codec h264
    --expect-duration-s <shot plan> --subtitle subs.srt
    --assembly-report assembly-qc-report.txt --whitelist
-   whitelist.json`. Exit 1 = FAIL (present 06 report FAIL/sha
-   mismatch, cumulative full black >= 95%, digital silence
-   >= 0.5 s at/below -80 dB, invalid subtitle sidecar); exit 2 =
-   cannot run (incl. missing tool); exit 3 = NOT MEASURED (no
-   whitelist/subtitle or undeclared expectation), never a pass.
-   [TEST] findings WARN, incl. a missing/INCOMPLETE 06 report
-   reported pending Skipper.
+   whitelist.json`. Exit 1 = FAIL (measured [LOCKED] violation:
+   resolution/loudness/declared-brief mismatch, majority/full
+   black, whole-file digital silence, gross missing stream
+   coverage, defective 06 report, invalid subtitle sidecar,
+   truncated/corrupt decode); exit 2 = cannot run (incl.
+   missing tool); exit 3 = NOT MEASURED (no/INCOMPLETE 06
+   report for the 06-only items, no whitelist/subtitle, or
+   undeclared expectation), never a pass. [TEST] findings
+   WARN only, incl. a digital-silence interval over the
+   agent-origin 0.5 s threshold [TEST pending Skipper].
 4. Review/QC verdicts per shot ship / fix (one variable) / cut per
    `review-qc/review-checklist.md` (G-VIDEO-QA), including join
    continuity and the four publish blockers. In an episode v1 QC pass

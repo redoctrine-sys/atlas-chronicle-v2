@@ -21,8 +21,9 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
       (no script line missing from the manifest),
       `script_sha256` matches.
 - [ ] Every image file opened, real sha256 == declared, dimensions
-      parsed and integrity checked (header-only/truncated/tiny
-      refused; unreadable dimensions FAIL + NOT MEASURED, never
+      parsed and integrity checked (header-only/stub/truncated/tiny
+      refused; exact manifest types: `complete` boolean,
+      `display`/`kind` schema values, `fallback_tier` integer 0; unreadable dimensions FAIL + NOT MEASURED, never
       skipped); state fingerprint present per unit; fallback
       tier 0 everywhere; no placeholder/waiting image; duplicate
       real-hash content across units 0 (declared prolog echo naming

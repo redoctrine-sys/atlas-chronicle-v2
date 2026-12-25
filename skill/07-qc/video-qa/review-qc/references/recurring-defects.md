@@ -37,8 +37,11 @@ Real caught classes; each already birthed its rule in
     findings on legitimate stills, designed silence and Rel holds
     training the team to ignore QC — and the opposite failure, a
     whitelist passing a full black file. Whitelist written before
-    final render; without one, detectors only WARN; full-file black
-    and digital silence FAIL whatever the whitelist says [LOCKED].
+    final render; without one, detectors only WARN; majority/full
+    black and whole-file digital silence FAIL whatever the
+    whitelist says [LOCKED]; a digital-silence interval over
+    the agent-origin 0.5 s threshold WARNs [TEST pending
+    Skipper], never FAIL on the number alone.
     Short black intervals are printed, never silently dropped.
 11. **Sheet hiding duration.** A 6 s sampled sheet looking clean
     while a defect lasts between samples. Duration claims measured

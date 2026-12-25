@@ -58,22 +58,26 @@ Written before final render, derived from the shot plan:
 
 `kind` is `black|freeze|silence|all`; every range needs a written
 `reason` and must lie inside the file duration. A detector finding
-fully inside a matching range drops to INFO; partially covered
+fully inside a matching range drops to INFO (digital-silence
+intervals stay WARN [TEST pending Skipper]); partially covered
 findings keep the uncovered part; every interval is printed with
 its length, short black intervals included. **Whitelist limits
-[LOCKED]: no range, `all` included, can whitewash a full-file
-black picture or digital silence** — those FAIL whatever the
-whitelist says. Without a whitelist file the technical script
-reports detector findings as WARN only and the gate is
-NOT MEASURED.
+[LOCKED]: no range, `all` included, can whitewash a
+majority/full black picture or whole-file digital silence** —
+those FAIL whatever the whitelist says. Without a whitelist
+file the technical script reports detector findings as WARN
+only and the gate is NOT MEASURED.
 
 ## 06-assembly technical QC report [TEST pending Skipper ownership]
 
 The pack carries the `assembly_qc.py` report for the exact file
-(sha256 + RESULT lines). `video_qc.py --assembly-report` verifies
-the sha256 matches this file and RESULT is PASS; RESULT FAIL or a
-sha256 mismatch holds 07 FAIL. RESULT INCOMPLETE or a missing
-report is WARN reported pending Skipper — the ownership model is
-[TEST] and never holds G-VIDEO-QA. 07's own measurements are
-evidence (WARN on mismatch), never a second technical verdict
-that can contradict a present 06 report.
+(`INFO sha256 ... bytes N` line, item lines, RESULT last).
+`video_qc.py --assembly-report` verifies sha256 + bytes match
+this file, exactly one RESULT, and item lines consistent with
+it; RESULT FAIL or a defective/contradictory report (handwritten
+two-line PASS, PASS-then-FAIL, another file's sha256) FAILs.
+RESULT INCOMPLETE or a missing report leaves the items only
+06 holds NOT MEASURED (exit 3), never PASS — ownership stays
+[TEST pending Skipper], undecided, but unmeasured is not
+measured. A measured [LOCKED] violation FAILs in 07 whoever
+owns technical QC, even beside a PASS report.

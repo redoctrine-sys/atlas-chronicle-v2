@@ -14,8 +14,21 @@ integrity is checked structurally (PNG chunks + CRC + IDAT decode
 to the declared size; JPEG segments + SOS + EOI; WebP RIFF/chunk
 sizes + a real image chunk; GIF trailer) and against operational
 minimum dimensions per display kind, so a header-only, truncated
-or thumbnail-size file is refused. JPEG/WebP pixel data is not
-decoded (no stdlib decoder); their check is structural only.
+or thumbnail-size file is refused. PNG IHDR fields must be legal
+(colour type / bit depth combination, compression, filter,
+interlace) and IDAT must decode to exactly the declared raster
+size, Adam7 interlaced passes included — a 1-byte IDAT under a
+1920x1080 IHDR refuses. JPEG/WebP pixel data is not decoded (no
+stdlib decoder); their check is structural only, and for JPEG
+that includes DQT/DHT/SOF/SOS structure plus an operational
+minimum entropy-scan size for the declared dimensions, so a
+1-byte scan under a large SOF refuses — structural plausibility,
+never claimed as pixel decode. Manifest field types are exact:
+`complete` must be a JSON boolean (`"false"` the string refuses),
+`display`/`kind` must be schema values (a typo such as
+`full-screen` refuses instead of silently lowering the dimension
+floor), and `fallback_tier` must be the integer 0 (`false`
+refuses).
 Duplicate content is judged by that real hash; `echo_of`
 is valid only when it names an earlier unit that really contains
 the same hash. Sheet panel width is measured from the sheet image
@@ -87,10 +100,32 @@ def parse_locked_script(script_path):
     return mod.parse_locked_script(script_path)
 
 
+def _png_raster_rows(w, h, channels, bit_depth, interlace):
+    """[(row_bytes, row_count)] per pass: one entry non-interlaced,
+    seven Adam7 passes interlaced. Empty passes contribute nothing."""
+    if not interlace:
+        return [(-(-w * channels * bit_depth // 8), h)]
+    passes = [(0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4),
+              (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)]
+    rows = []
+    for x0, y0, dx, dy in passes:
+        pw = (w - x0 + dx - 1) // dx if w > x0 else 0
+        ph = (h - y0 + dy - 1) // dy if h > y0 else 0
+        if pw and ph:
+            rows.append((-(-pw * channels * bit_depth // 8), ph))
+    return rows
+
+
+# Legal PNG bit depths per colour type (PNG spec, IHDR).
+_PNG_DEPTHS = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8),
+               4: (8, 16), 6: (8, 16)}
+
+
 def _png_info(data, problems):
     w = h = None
     pos, idat, seen_iend, first = 8, [], False, True
     bit_depth = color_type = interlace = None
+    seen_ihdr = seen_plte = False
     while pos + 8 <= len(data):
         length = struct.unpack(">I", data[pos:pos + 4])[0]
         kind = data[pos + 4:pos + 8]
@@ -106,9 +141,37 @@ def _png_info(data, problems):
         if first and kind != b"IHDR":
             problems.append("PNG first chunk is not IHDR")
         first = False
-        if kind == b"IHDR" and length >= 13:
-            w, h = struct.unpack(">II", body[:8])
-            bit_depth, color_type, interlace = body[8], body[9], body[12]
+        if kind == b"IHDR":
+            if seen_ihdr:
+                problems.append("PNG has more than one IHDR")
+            seen_ihdr = True
+            if length != 13:
+                problems.append(f"PNG IHDR length {length} != 13")
+            else:
+                w, h = struct.unpack(">II", body[:8])
+                bit_depth, color_type = body[8], body[9]
+                compression, filter_method, interlace = \
+                    body[10], body[11], body[12]
+                if not w or not h:
+                    problems.append(f"PNG IHDR dimensions {w}x{h} "
+                                    "not positive")
+                    w = h = None
+                if color_type not in _PNG_DEPTHS:
+                    problems.append(f"PNG colour type {color_type} "
+                                    "illegal (not 0/2/3/4/6)")
+                elif bit_depth not in _PNG_DEPTHS[color_type]:
+                    problems.append(
+                        f"PNG bit depth {bit_depth} illegal for "
+                        f"colour type {color_type} (legal: "
+                        f"{_PNG_DEPTHS[color_type]})")
+                if compression != 0 or filter_method != 0:
+                    problems.append("PNG IHDR compression/filter "
+                                    "method not 0")
+                if interlace not in (0, 1):
+                    problems.append(f"PNG interlace method "
+                                    f"{interlace} illegal (not 0/1)")
+        elif kind == b"PLTE":
+            seen_plte = True
         elif kind == b"IDAT":
             idat.append(body)
         elif kind == b"IEND":
@@ -118,34 +181,63 @@ def _png_info(data, problems):
         pos = end + 4
     if not seen_iend:
         problems.append("PNG has no IEND (truncated/header-only)")
+    elif pos != len(data):
+        problems.append(f"PNG has {len(data) - pos} trailing byte(s) "
+                        "after IEND")
+    if color_type == 3 and not seen_plte:
+        problems.append("PNG colour type 3 without PLTE palette")
     if not idat:
         problems.append("PNG has no IDAT (header-only, no pixels)")
-    elif w and h and color_type in (0, 2, 3, 4, 6) and bit_depth:
+    elif w and h and color_type in _PNG_DEPTHS \
+            and bit_depth in _PNG_DEPTHS[color_type] \
+            and interlace in (0, 1):
         channels = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[color_type]
-        row = -(-w * channels * bit_depth // 8)
-        expected = h * (1 + row)
-        cap = expected + 1 if not interlace else expected * 2 + 1024
+        passes = _png_raster_rows(w, h, channels, bit_depth, interlace)
+        expected = sum((1 + row) * count for row, count in passes)
         try:
             d = zlib.decompressobj()
-            out = d.decompress(b"".join(idat), cap)
+            out = d.decompress(b"".join(idat), expected + 1)
             if not d.eof:
                 problems.append("PNG IDAT stream truncated "
                                 "(zlib stream never ends)")
-            elif not interlace and len(out) != expected:
-                problems.append(f"PNG IDAT decodes to {len(out)} bytes, "
-                                f"declared {w}x{h} needs {expected}")
-            elif interlace and not out:
-                problems.append("PNG IDAT decodes to zero bytes")
+            elif d.unused_data:
+                problems.append("PNG IDAT has trailing bytes after "
+                                "the zlib stream")
+            elif len(out) != expected:
+                problems.append(
+                    f"PNG IDAT decodes to {len(out)} bytes, declared "
+                    f"{w}x{h} {'interlaced ' if interlace else ''}"
+                    f"needs {expected} (stub/truncated pixels)")
+            else:
+                at = 0
+                for row, count in passes:
+                    for _ in range(count):
+                        if out[at] > 4:
+                            problems.append(
+                                f"PNG scanline filter byte {out[at]} "
+                                "illegal (not 0-4)")
+                            at = None
+                            break
+                        at += 1 + row
+                    if at is None:
+                        break
         except zlib.error as e:
             problems.append(f"PNG IDAT undecodable: {e}")
     return w, h
 
 
 def _jpeg_info(data, problems):
+    """Structural JPEG walk: markers, DQT/DHT/SOF/SOS headers and
+    entropy-scan size. Pixel data is not decoded (no stdlib
+    decoder); a scan too small to carry the declared dimensions
+    refuses under an operational floor (see below), which is
+    structural plausibility, not a decode claim."""
     w = h = None
     sof = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
            0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
-    i, seen_sos = 2, False
+    i, seen_sos, scan_bytes = 2, False, 0
+    seen_dqt = seen_dht = False
+    sof_components = None
     while i + 1 < len(data):
         if data[i] != 0xFF:
             problems.append(f"JPEG segment walk lost sync at byte {i}")
@@ -154,11 +246,15 @@ def _jpeg_info(data, problems):
         while marker == 0xFF and i + 2 < len(data):  # padding bytes
             i += 1
             marker = data[i + 1]
-        if marker == 0xD9:  # EOI before SOS: header-only
+        if marker == 0xD9:  # EOI
+            i += 2
             break
         if marker == 0x01 or 0xD0 <= marker <= 0xD8:
             i += 2
             continue
+        if marker == 0x00:
+            problems.append("JPEG stuffed 0xFF00 outside scan data")
+            break
         if i + 4 > len(data):
             problems.append("JPEG segment header truncated")
             break
@@ -167,18 +263,101 @@ def _jpeg_info(data, problems):
             problems.append(f"JPEG segment 0xFF{marker:02X} truncated "
                             f"(declares {seglen} bytes past EOF)")
             break
-        if marker in sof and seglen >= 7:
-            h, w = struct.unpack(">HH", data[i + 5:i + 9])
-        if marker == 0xDA:  # SOS: entropy data follows to EOI
+        body = data[i + 4:i + 2 + seglen]
+        if marker == 0xDB:
+            seen_dqt = True
+        elif marker == 0xC4:
+            seen_dht = True
+        elif marker in sof:
+            if sof_components is not None:
+                problems.append("JPEG has more than one SOF")
+            if seglen < 8:
+                problems.append("JPEG SOF segment too short")
+            else:
+                precision = body[0]
+                h, w = struct.unpack(">HH", body[1:5])
+                ncomp = body[5]
+                if precision not in (8, 12):
+                    problems.append(f"JPEG sample precision "
+                                    f"{precision} illegal")
+                if not w or not h:
+                    problems.append(f"JPEG SOF dimensions {w}x{h} "
+                                    "not positive")
+                    w = h = None
+                if not 1 <= ncomp <= 4 or seglen != 8 + 3 * ncomp:
+                    problems.append(
+                        f"JPEG SOF component count {ncomp} / segment "
+                        f"length {seglen} inconsistent")
+                    sof_components = set()
+                else:
+                    sof_components = set()
+                    for c in range(ncomp):
+                        cid, sampling = body[6 + 3 * c], body[7 + 3 * c]
+                        sof_components.add(cid)
+                        if not 1 <= sampling >> 4 <= 4 \
+                                or not 1 <= sampling & 0x0F <= 4:
+                            problems.append(
+                                "JPEG SOF sampling factor illegal")
+        elif marker == 0xDA:  # SOS: entropy data follows
             seen_sos = True
-            if len(data) - (i + 2 + seglen) < 3:
-                problems.append("JPEG SOS with no scan data (header-only)")
-            break
+            if sof_components is None:
+                problems.append("JPEG SOS before any SOF")
+            if not seen_dqt or not seen_dht:
+                problems.append("JPEG SOS without preceding "
+                                "DQT/DHT tables (stub header)")
+            if seglen < 6:
+                problems.append("JPEG SOS segment too short")
+            else:
+                ns = body[0]
+                if not 1 <= ns <= 4 or seglen != 6 + 2 * ns:
+                    problems.append(
+                        f"JPEG SOS component count {ns} / segment "
+                        f"length {seglen} inconsistent")
+                elif sof_components:
+                    for c in range(ns):
+                        if body[1 + 2 * c] not in sof_components:
+                            problems.append(
+                                "JPEG SOS names a component the SOF "
+                                "does not declare")
+            # entropy-coded data: runs to the next real marker;
+            # 0xFF00 is a stuffed data byte, 0xFFD0-D7 restarts,
+            # 0xFFFF padding — anything else ends the scan
+            j = i + 2 + seglen
+            start = j
+            while j + 1 < len(data):
+                if data[j] != 0xFF:
+                    j += 1
+                    continue
+                nxt = data[j + 1]
+                if nxt == 0x00 or 0xD0 <= nxt <= 0xD7:
+                    j += 2
+                    continue
+                if nxt == 0xFF:
+                    j += 1
+                    continue
+                break
+            scan_bytes += j - start
+            i = j
+            continue
         i += 2 + seglen
     if not seen_sos:
         problems.append("JPEG has no SOS scan (header-only/truncated)")
     if data[-2:] != b"\xff\xd9":
         problems.append("JPEG does not end with EOI (truncated)")
+    elif i != len(data):
+        problems.append("JPEG has trailing bytes after EOI")
+    if seen_sos and w and h:
+        # Operational scan-size floor (not a Skipper number): even
+        # a solid-colour frame entropy-codes at least roughly a
+        # bit per 8x8 block, so a scan under ~1 byte per 512
+        # pixels cannot carry the declared dimensions. Real JPEGs
+        # clear this by a wide margin; a 1-byte stub refuses.
+        floor = max(64, -(-w * h // 512))
+        if scan_bytes < floor:
+            problems.append(
+                f"JPEG entropy scan is {scan_bytes} byte(s) for "
+                f"declared {w}x{h} (operational minimum {floor}; "
+                "stub scan, structural check only)")
     return w, h
 
 
@@ -279,6 +458,9 @@ def main():
     except Exception as e:
         print(f"cannot run: manifest unreadable: {e}")
         return 2
+    if not isinstance(man, dict):
+        print("cannot run: manifest is not a JSON object")
+        return 2
     base = mpath.resolve().parent
     fails, warns, not_measured = [], [], []
 
@@ -291,7 +473,7 @@ def main():
         print("WARN", msg)
 
     def resolve(file):
-        p = pathlib.Path(file or "")
+        p = pathlib.Path(file if isinstance(file, str) else "")
         return p if p.is_absolute() else base / p
 
     if man.get("schema") != "frame-manifest/1":
@@ -303,16 +485,23 @@ def main():
     seen_ids, seen_sha, unit_hashes = set(), {}, {}
     images_opened = 0
     for u in units:
+        if not isinstance(u, dict):
+            fail(f"unit entry is not an object: {u!r}")
+            continue
         uid = u.get("id")
         if not uid or uid in seen_ids:
             fail(f"unit id missing/duplicate: {uid!r}")
             continue
         seen_ids.add(uid)
         unit_hashes[uid] = set()
-        text = u.get("teks_kanon") or ""
+        text = u.get("teks_kanon")
+        if not isinstance(text, str):
+            fail(f"{uid}: teks_kanon is not a string")
+            text = ""
         if not text.strip():
             fail(f"{uid}: teks_kanon empty")
-        if not (u.get("claim") or "").strip():
+        if not isinstance(u.get("claim"), str) \
+                or not u["claim"].strip():
             warn(f"{uid}: claim sentence missing [TEST fact pack]")
         if not u.get("fact_refs"):
             if u.get("unverified"):
@@ -325,10 +514,18 @@ def main():
             fail(f"{uid}: no state fingerprint (integration gate: a "
                  "passed beat is only exempt from re-judging while "
                  "its fingerprint is recorded and unchanged)")
-        labels = u.get("labels") or []
+        labels = u.get("labels")
+        if labels is None:
+            labels = []
+        if not isinstance(labels, list):
+            fail(f"{uid}: labels is not a list")
+            labels = []
         label_texts = []
         for lab in labels:
-            lt = lab.get("text") or ""
+            if not isinstance(lab, dict):
+                fail(f"{uid}: label entry is not an object: {lab!r}")
+                continue
+            lt = lab.get("text") if isinstance(lab.get("text"), str) else ""
             label_texts.append(lt)
             if contains_phrase(text, lt):
                 continue
@@ -370,13 +567,33 @@ def main():
                 print(f"INFO {uid}: single image, reason recorded: "
                       f"{u['single_image_reason']}")
         for i, img in enumerate(images):
+            if not isinstance(img, dict):
+                fail(f"{uid} image[{i}] entry is not an object: {img!r}")
+                continue
             where = f"{uid} image[{i}] {img.get('file')!r}"
             for k in ("file", "kind", "display", "owner"):
-                if not img.get(k):
-                    fail(f"{where}: missing {k}")
-            if img.get("fallback_tier") != 0:
-                fail(f"{where}: fallback_tier {img.get('fallback_tier')!r} != 0")
-            if img.get("placeholder") or img.get("waiting"):
+                if not isinstance(img.get(k), str) or not img[k].strip():
+                    fail(f"{where}: missing/not a string {k}")
+            # exact schema values: a typo must refuse, never fall
+            # back to a lower dimension floor or evade a kind check
+            if img.get("display") not in MIN_DIMS:
+                fail(f"{where}: display {img.get('display')!r} is not "
+                     f"a schema value {sorted(MIN_DIMS)} (a typo "
+                     "never lowers the dimension floor)")
+            if img.get("kind") not in ("map", "still", "data-sheet",
+                                       "popup", "rel", "other"):
+                fail(f"{where}: kind {img.get('kind')!r} is not a "
+                     "schema value")
+            if type(img.get("fallback_tier")) is not int \
+                    or img["fallback_tier"] != 0:
+                fail(f"{where}: fallback_tier "
+                     f"{img.get('fallback_tier')!r} is not the "
+                     "integer 0")
+            for k in ("placeholder", "waiting"):
+                if k in img and type(img[k]) is not bool:
+                    fail(f"{where}: {k} {img[k]!r} is not a boolean")
+            if img.get("placeholder") is True \
+                    or img.get("waiting") is True:
                 fail(f"{where}: placeholder/waiting image in QC pack")
             info = image_info(resolve(img.get("file"))) if img.get("file") else None
             if info is None:
@@ -394,18 +611,19 @@ def main():
                     print(f"NOT MEASURED {where}: image dimensions "
                           "unreadable, size check cannot run")
                 else:
-                    floor = MIN_DIMS.get(img.get("display"))
-                    if floor is None:
-                        warn(f"{where}: display {img.get('display')!r} "
-                             "not a known kind, panel floor applied")
-                        floor = MIN_DIMS["panel"]
+                    # unknown display already FAILed above; the
+                    # strictest floor still applies so the size
+                    # check itself is never weakened by the typo
+                    floor = MIN_DIMS.get(img.get("display"),
+                                         MIN_DIMS["fullscreen"])
                     if info["w"] < floor[0] or info["h"] < floor[1]:
                         fail(f"{where}: image {info['w']}x{info['h']} "
                              f"below {img.get('display')} minimum "
                              f"{floor[0]}x{floor[1]} (operational "
                              "integrity floor, integration gate)")
-                declared = img.get("sha256") or ""
-                if not re.fullmatch(r"[0-9a-f]{64}", declared):
+                declared = img.get("sha256")
+                if not isinstance(declared, str) \
+                        or not re.fullmatch(r"[0-9a-f]{64}", declared):
                     fail(f"{where}: sha256 missing/not 64 hex")
                 elif declared != real_sha:
                     fail(f"{where}: declared sha256 != real file sha256 "
@@ -450,6 +668,9 @@ def main():
         sheets = []
     covered = set()
     for s in sheets:
+        if not isinstance(s, dict):
+            fail(f"sheet entry is not an object: {s!r}")
+            continue
         where = f"sheet {s.get('file')!r}"
         if "labels_match" in s:
             warn(f"{where}: labels_match is a reviewer finding, not a "
@@ -481,16 +702,24 @@ def main():
                 fail(f"{where}: sheet {sheet_w}x{sheet_h} below "
                      f"minimum {SHEET_MIN_DIMS[0]}x{SHEET_MIN_DIMS[1]} "
                      "(operational integrity floor, integration gate)")
-            if s.get("sha256") and s["sha256"] != real_sha:
-                fail(f"{where}: declared sha256 != real sheet sha256")
+            if "sha256" in s and (not isinstance(s["sha256"], str)
+                                  or not re.fullmatch(
+                                      r"[0-9a-f]{64}", s["sha256"])
+                                  or s["sha256"] != real_sha):
+                fail(f"{where}: declared sha256 is not the real "
+                     "sheet sha256 (64 hex, exact match)")
         if "complete" not in s:
             fail(f"{where}: complete/incomplete not declared")
             continue
-        if not s["complete"]:
+        if type(s["complete"]) is not bool:
+            fail(f"{where}: complete {s['complete']!r} is not a "
+                 "JSON boolean (the string \"false\" is not false, "
+                 "and \"true\" is not evidence of completeness)")
+        elif not s["complete"]:
             fail(f"{where}: declared incomplete — an incomplete sheet "
                  "cannot pass G-CONT (placeholder panels live only here)")
         columns = s.get("columns")
-        if not isinstance(columns, int) or columns < 1:
+        if type(columns) is not int or columns < 1:
             fail(f"{where}: columns {columns!r} missing/invalid")
             columns = None
         elif columns > 4:
@@ -499,7 +728,9 @@ def main():
             measured = sheet_w // columns
             print(f"INFO {where}: measured panel width {measured}px "
                   f"(sheet {sheet_w}px / {columns} columns)")
-            if s.get("panel_width_px") not in (None, measured):
+            if s.get("panel_width_px") is not None and (
+                    type(s["panel_width_px"]) is not int
+                    or s["panel_width_px"] != measured):
                 fail(f"{where}: declared panel_width_px "
                      f"{s.get('panel_width_px')} != measured {measured}")
             if measured < PANEL_MIN_PX:
@@ -510,13 +741,22 @@ def main():
             fail(f"{where}: panels_detail missing/empty — panels must be "
                  "matched to manifest units, not self-confessed")
             detail = []
-        if s.get("panels") != len(detail) or s.get("filled") != len(detail):
+        if type(s.get("panels")) is not int \
+                or type(s.get("filled")) is not int \
+                or s["panels"] != len(detail) \
+                or s["filled"] != len(detail):
             fail(f"{where}: panels {s.get('panels')} / filled "
                  f"{s.get('filled')} != panels_detail entries {len(detail)} "
                  "(empty or undeclared slot)")
         for j, panel in enumerate(detail):
-            puid = (panel or {}).get("unit_id")
-            label = (panel or {}).get("label") or ""
+            if not isinstance(panel, dict):
+                fail(f"{where} panel[{j}] entry is not an object: "
+                     f"{panel!r}")
+                continue
+            puid = panel.get("unit_id")
+            label = panel.get("label")
+            if not isinstance(label, str):
+                label = ""
             if puid not in seen_ids:
                 fail(f"{where} panel[{j}]: unit_id {puid!r} not in manifest")
                 continue
@@ -550,6 +790,8 @@ def main():
             print(f"cannot run: official script parser unavailable: {e}")
             return 2
         for u in units:
+            if not isinstance(u, dict):
+                continue
             uid = u.get("id")
             if uid not in locked:
                 fail(f"{uid}: not in locked script")

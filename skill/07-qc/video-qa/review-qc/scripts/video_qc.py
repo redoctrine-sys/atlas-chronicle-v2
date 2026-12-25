@@ -1,33 +1,62 @@
 #!/usr/bin/env python3
 """Technical QC evidence for a rendered Atlas file. Findings, no score.
 
-Ownership [TEST 2026-12-25, pending Skipper]: the interim model
-puts the assembled file's technical QC with 06-assembly
-(`assembly_qc.py`); this script verifies the report
-(--assembly-report) names this exact file by sha256 and its RESULT,
-and it measures and prints its own evidence — resolution, fps,
-codec, format/stream durations, audio/video duration difference,
-subtitle stream/sidecar, black/freeze/silence intervals (short
-black intervals included, never silently dropped), loudness, and
-the cream/white edge-margin measurement per edge and per edge pair
-(executor here; the numbers' one home is continuity-review
-creator/continuity-rules.md). Expectation mismatches and [TEST]
-detector thresholds are WARN here. Because the ownership model is
-itself [TEST], a missing or INCOMPLETE 06 report is WARN reported
-pending Skipper's verdict — it never holds this gate; a report that
-is present but FAILs, or names another file by sha256, still FAILs
-here (evidence contradiction, not ownership).
+Ownership [TEST 2026-12-25, pending Skipper]: who owns the
+assembled file's technical QC (06-assembly `assembly_qc.py` or
+07 video-qa) is undecided, and this script does not decide it.
+What it does decide, because a gate that passes a damaged file
+is worse than no gate:
 
+- A measured violation of a [LOCKED] rule FAILs here whoever
+  owns the check: resolution against the declared episode lock
+  (episode 2+ final 1920x1080 [LOCKED 2026-12-21]), the master
+  loudness lock owned by 06-assembly (-16 LUFS +/-0.5, TP
+  <= -1.0 [LOCKED]), no black frames at joins / visible damage
+  (a majority-black picture FAILs; the fraction is an
+  operational threshold, not a Skipper number), digital silence
+  as a whole file (-inf LUFS; room tone fills silence
+  [LOCKED 2026-12-23]), subtitles mandatory [LOCKED], and the
+  declared brief itself (fps/codec/duration expectations the
+  caller declares from the episode lock / shot plan — the brief
+  is the spec [LOCKED]; measurement tolerances are operational).
+  A present 06 report that says PASS does not override a
+  measured [LOCKED] violation: that is an evidence
+  contradiction, and it FAILs.
+- Items only the 06 report holds and this script does not
+  measure (pix_fmt/colour tags, per-segment A/V difference,
+  1-frame black at joins, designed-silence/quote exemptions,
+  SRT against manifest/locked script) are NOT MEASURED when
+  the report is absent or RESULT INCOMPLETE — never PASS, exit
+  3. The ownership question staying [TEST pending Skipper]
+  does not turn unmeasured items into measured ones.
+- [TEST] items WARN and never hold the gate: detector trial
+  thresholds, cream/white edge margin, and the digital-silence
+  interval threshold 0.5 s at/below -80 dB, whose number comes
+  from an agent script (2026-12-25), not from Skipper — its
+  status is [TEST pending Skipper], so an interval over it
+  WARNs here and never FAILs on that number alone. The
+  prohibition itself stays [LOCKED] (see -inf / missing-audio
+  coverage above).
+
+Evidence is not taken on trust: the 06 report must be a real
+assembly_qc.py report (exactly one `INFO sha256 ... bytes N`
+line naming this file's sha256 and byte size, exactly one
+RESULT line as the last line, item lines consistent with that
+RESULT — a two-line handwritten PASS, or PASS followed by
+FAIL, refuses); a declared subtitle sidecar is validated cue
+block by cue block (a malformed cue refuses, never silently
+dropped beside a good one); and the file is fully decoded, so
+a truncated file whose faststart header still claims the full
+duration FAILs on decode errors / short decoded duration.
 Whitelist limits [LOCKED]: a whitelist can never whitewash a
-full-file black picture (black intervals totalling >= 95% of the
-duration, single or cumulative) or digital silence (room tone
-fills silence, digital silence is forbidden [LOCKED 2026-12-23];
-no black frames at joins, 06-assembly). Those FAIL whatever the
-whitelist says. Other whitelisted findings drop to INFO; without
-a whitelist detectors only WARN and the gate is NOT MEASURED.
-Memory is bounded: the file hash and the edge-margin frames are
-streamed (one collage frame held at a time), never the whole file
-or every sampled frame.
+majority/full black picture or whole-file digital silence.
+Other whitelisted detector findings drop to INFO, except
+digital-silence intervals, which stay WARN [TEST pending
+Skipper] even whitelisted; without a whitelist detectors only
+WARN and the gate is NOT MEASURED. Memory is bounded: the
+file hash and the edge-margin frames are streamed (one
+collage frame held at a time), never the whole file or every
+sampled frame.
 
 Exit 0 all measured gate items pass, 1 a gate item fails,
 2 cannot run (missing file/tool, invalid arguments/whitelist),
@@ -37,15 +66,27 @@ External ffmpeg/ffprobe only; nothing is installed.
 import argparse, hashlib, json, math, pathlib, re, subprocess, sys
 from collections import Counter
 
-TARGET_I, TOL_I, MAX_TP = -16.0, 0.5, -1.0  # owned by 06-assembly
-# Aligned digital-silence FAIL threshold: 0.5 s at/below -80 dB.
-# Source: this script, 2026-12-25 (a5b576b) — newer and tighter
-# than 06-assembly assembly_qc.py's 1.0 s (9605f3e, same day), so
-# 0.5 s wins and is recorded in creator/video-qa-rules.md; the 06
-# executor flip is owed by the 06 owner (pointer in 06 rules).
+TARGET_I, TOL_I, MAX_TP = -16.0, 0.5, -1.0  # master lock [LOCKED],
+# numbers owned by 06-assembly; a measured violation FAILs here
+# whoever owns technical QC (see docstring).
+# Digital-silence interval threshold 0.5 s at/below -80 dB: the
+# number comes from an agent script (this script, 2026-12-25,
+# a5b576b; 06 assembly_qc.py had 1.0 s the same day), not from
+# Skipper. "Newer wins" between two agent constants is not a
+# lock, so the threshold is [TEST pending Skipper] and an
+# interval over it WARNs here, never FAILs on the number alone.
+# The prohibition (room tone fills silence) is [LOCKED
+# 2026-12-23] and FAILs in its unambiguous forms: -inf LUFS
+# whole file, no audio stream, gross missing audio coverage.
 DIGITAL_SILENCE_S, DIGITAL_SILENCE_DB = 0.5, -80
-FULL_BLACK_FRACTION = 0.95  # cumulative black >= this = full-file
-# (warn_s,) trial thresholds [TEST 2026-12-25]: WARN only, never FAIL
+# Cumulative black at/over this fraction of the duration is a
+# majority-black picture: visible damage [LOCKED publish
+# blocker; no black frames at joins], FAIL whatever the
+# whitelist says. The fraction is an operational threshold
+# (not a Skipper number), set at a majority so no fade/join
+# grammar can reach it; shorter black stays [TEST] WARN.
+MAJORITY_BLACK_FRACTION = 0.5
+# trial thresholds [TEST 2026-12-25]: WARN only, never FAIL
 WARN_S = {"black": 0.5, "freeze": 3.0, "silence": 3.0}
 FILTERS = {"black": ("blackdetect=d=0.03:pix_th=0.10", False),
            "freeze": ("freezedetect=n=0.001:d=0.5", False),
@@ -106,9 +147,10 @@ def detect(path, kind, duration):
 
 
 def digital_silence(path, duration):
-    """Intervals at/below -80 dB for >= DIGITAL_SILENCE_S (aligned
-    0.5 s, see constant): digital silence, not designed silence
-    over room tone. Whitelist can never exempt these."""
+    """Intervals at/below -80 dB for >= DIGITAL_SILENCE_S (0.5 s
+    [TEST pending Skipper], see constant): digital silence, not
+    designed silence over room tone. Reported WARN; the number
+    alone never FAILs."""
     code, _, err = run(["ffmpeg", "-nostdin", "-i", str(path), "-vn",
                         "-af", f"silencedetect=noise="
                                f"{DIGITAL_SILENCE_DB}dB:"
@@ -120,6 +162,119 @@ def digital_silence(path, duration):
     ends = [float(x) for x in re.findall(r"silence_end:\s*(-?[\d.]+)", err)]
     return [(max(s, 0.0), min(ends[i] if i < len(ends) else duration, duration))
             for i, s in enumerate(starts)]
+
+
+def decode_check(path, duration):
+    """(ok, message): fully decode video+audio. A truncated file
+    whose faststart header still claims the full duration must
+    not pass on probe metadata alone: decode errors, or a
+    decoded duration grossly short of the declared one, FAIL."""
+    code, _, err = run(["ffmpeg", "-nostdin", "-v", "error",
+                        "-stats", "-i", str(path),
+                        "-map", "0:v?", "-map", "0:a?",
+                        "-f", "null", "-"])
+    times = re.findall(r"time=(\d+):(\d{2}):(\d{2}(?:\.\d+)?)", err)
+    decoded = None
+    if times:
+        hh, mm, ss = times[-1]
+        decoded = int(hh) * 3600 + int(mm) * 60 + float(ss)
+    errors = [ln.strip() for ln in err.splitlines()
+              if ln.strip() and "time=" not in ln
+              and not ln.strip().startswith(("frame=", "size="))]
+    if code != 0:
+        return False, (f"full decode failed (ffmpeg exit {code}): "
+                       + (errors[0] if errors else "no detail"))
+    if errors:
+        return False, (f"full decode reported {len(errors)} "
+                       f"error(s), first: {errors[0]} "
+                       "(corrupt/truncated file, header metadata "
+                       "does not overrule decode)")
+    if decoded is None:
+        return False, "full decode produced no decoded duration"
+    if duration > 0 and decoded < duration - 0.5:
+        return False, (f"decoded duration {decoded:.2f}s is "
+                       f"grossly short of declared {duration:.2f}s "
+                       "(truncated file; 0.5 s is an operational "
+                       "tolerance, not a Skipper number)")
+    return True, (f"full decode clean, decoded {decoded:.2f}s of "
+                  f"declared {duration:.2f}s")
+
+
+# Items only the 06 report holds; this script does not measure
+# them, so without a PASS report they are NOT MEASURED.
+REPORT_ONLY_ITEMS = (
+    "06-report-only items (pix_fmt/colour tags, per-segment A/V "
+    "difference, 1-frame black at joins, designed-silence/quote "
+    "exemptions, SRT vs manifest/locked script)")
+
+
+def parse_assembly_report(text, file_sha, file_bytes):
+    """(state, problems): state in PASS/FAIL/INCOMPLETE/INVALID.
+
+    A real assembly_qc.py report: exactly one
+    `INFO sha256 <64hex> bytes <n>` line naming this file,
+    exactly one RESULT line and it is the last non-empty line,
+    and PASS/FAIL/NOT MEASURED item lines consistent with the
+    RESULT. Anything else is defective evidence: a handwritten
+    two-line PASS, PASS followed by FAIL, or a report for
+    another file refuses instead of being read first-match."""
+    lines = [ln.rstrip() for ln in text.splitlines() if ln.strip()]
+    problems = []
+    sha_lines = [ln for ln in lines
+                 if re.match(r"INFO sha256 [0-9a-f]{64} bytes \d+$",
+                             ln)]
+    if len(sha_lines) != 1:
+        problems.append(f"{len(sha_lines)} 'INFO sha256 ... bytes "
+                        "N' line(s), expected exactly 1")
+    else:
+        m = re.match(r"INFO sha256 ([0-9a-f]{64}) bytes (\d+)$",
+                     sha_lines[0])
+        if m.group(1) != file_sha:
+            problems.append(f"sha256 {m.group(1)[:12]}… != file "
+                            f"sha256 {file_sha[:12]}… (report is "
+                            "for another file)")
+        if int(m.group(2)) != file_bytes:
+            problems.append(f"bytes {m.group(2)} != file bytes "
+                            f"{file_bytes}")
+    results = [ln for ln in lines
+               if re.match(r"RESULT (PASS|FAIL|INCOMPLETE)\b", ln)]
+    if len(results) != 1:
+        problems.append(f"{len(results)} RESULT line(s), expected "
+                        "exactly 1")
+        return "INVALID", problems
+    if not lines or lines[-1] != results[0]:
+        problems.append("RESULT line is not the last line of the "
+                        "report (trailing content after the verdict)")
+    result = re.match(r"RESULT (PASS|FAIL|INCOMPLETE)\b",
+                      results[0]).group(1)
+    pass_items = [ln for ln in lines if ln.startswith("PASS ")]
+    fail_items = [ln for ln in lines if ln.startswith("FAIL ")]
+    nm_items = [ln for ln in lines
+                if ln.startswith("NOT MEASURED")]
+    if result == "PASS":
+        if not pass_items:
+            problems.append("RESULT PASS with no PASS item lines "
+                            "(not an assembly_qc.py report)")
+        if fail_items:
+            problems.append(f"RESULT PASS but {len(fail_items)} "
+                            "FAIL item line(s) present")
+        if nm_items:
+            problems.append(f"RESULT PASS but {len(nm_items)} "
+                            "NOT MEASURED line(s) present")
+    elif result == "FAIL" and not fail_items:
+        problems.append("RESULT FAIL with no FAIL item lines "
+                        "(not an assembly_qc.py report)")
+    elif result == "INCOMPLETE":
+        if fail_items:
+            problems.append("RESULT INCOMPLETE but FAIL item "
+                            "line(s) present")
+        if not nm_items:
+            problems.append("RESULT INCOMPLETE with no NOT "
+                            "MEASURED lines (not an "
+                            "assembly_qc.py report)")
+    if problems:
+        return "INVALID", problems
+    return result, []
 
 
 def uncovered(start, end, ranges):
@@ -254,40 +409,91 @@ def _cue_seconds(h, m, s, ms):
 
 
 def subtitle_sidecar(path, duration):
-    """(ok, message): a sidecar passes only with >= 1 well-formed
-    cue (end > start, inside the file, non-empty text) — a bare
-    '-->' anywhere in the file proves nothing."""
+    """(ok, message): validated cue block by cue block. Every
+    block (blank-line separated; WEBVTT header and NOTE/STYLE/
+    REGION blocks excepted) must carry exactly one well-formed
+    timestamp line (minutes/seconds < 60, end after start,
+    inside the file) and non-empty text. A malformed cue beside
+    a good one refuses — broken cues are never silently dropped
+    and counted away; a bare '-->' proves nothing."""
     spath = pathlib.Path(path)
     if not spath.exists() or spath.stat().st_size == 0:
         return False, f"subtitle sidecar {path} missing/empty"
-    text = spath.read_text(errors="replace")
-    cues = list(_CUE_TS.finditer(text))
+    text = spath.read_text(errors="replace").replace("\r\n", "\n")
+    blocks = [b for b in re.split(r"\n[ \t]*\n", text.strip())
+              if b.strip()]
+    cues, prev_start = 0, -1.0
+    for bi, block in enumerate(blocks):
+        lines = [ln for ln in block.split("\n") if ln.strip()]
+        head = lines[0].strip()
+        if bi == 0 and head.startswith("WEBVTT"):
+            # header block: any '-->' inside it is a broken cue,
+            # not header metadata
+            if "-->" in block:
+                return False, (f"subtitle sidecar {path} WEBVTT "
+                               "header block contains a cue "
+                               "timestamp (broken cue layout)")
+            continue
+        if head.startswith(("NOTE", "STYLE", "REGION")):
+            if "-->" in block:
+                return False, (f"subtitle sidecar {path} {head} "
+                               "block contains a cue timestamp "
+                               "(broken cue layout)")
+            continue
+        ts_at = [i for i, ln in enumerate(lines) if "-->" in ln]
+        if len(ts_at) != 1:
+            return False, (f"subtitle sidecar {path} cue block "
+                           f"{bi + 1} has {len(ts_at)} timestamp "
+                           "line(s), expected exactly 1 (broken "
+                           "cue is not dropped): "
+                           f"{head[:60]!r}")
+        i = ts_at[0]
+        if i > 1:
+            return False, (f"subtitle sidecar {path} cue block "
+                           f"{bi + 1} has {i} line(s) before its "
+                           "timestamp (broken cue)")
+        m = _CUE_TS.match(lines[i].strip())
+        if not m or lines[i].strip()[m.end():].strip() \
+                and not re.fullmatch(
+                    r"[\w-]+:[^\s]+(\s+[\w-]+:[^\s]+)*",
+                    lines[i].strip()[m.end():].strip()):
+            return False, (f"subtitle sidecar {path} cue block "
+                           f"{bi + 1} timestamp line malformed: "
+                           f"{lines[i].strip()[:60]!r}")
+        if int(m.group(2)) >= 60 or int(m.group(3)) >= 60 \
+                or int(m.group(6)) >= 60 or int(m.group(7)) >= 60:
+            return False, (f"subtitle sidecar {path} cue block "
+                           f"{bi + 1} timestamp has minutes/"
+                           f"seconds >= 60: {lines[i].strip()[:60]!r}")
+        start = _cue_seconds(*m.group(1, 2, 3, 4))
+        end = _cue_seconds(*m.group(5, 6, 7, 8))
+        cues += 1
+        if end <= start:
+            return False, (f"subtitle sidecar {path} cue {cues} "
+                           f"ends at/before its start ({start:.2f}-"
+                           f"{end:.2f}s)")
+        if start < prev_start:
+            return False, (f"subtitle sidecar {path} cue {cues} "
+                           f"starts at {start:.2f}s before the "
+                           f"previous cue's {prev_start:.2f}s "
+                           "(out of order)")
+        prev_start = start
+        if duration > 0 and (start >= duration
+                             or end > duration + 1.0):
+            return False, (f"subtitle sidecar {path} cue {cues} "
+                           f"{start:.2f}-{end:.2f}s lies outside the "
+                           f"{duration:.2f}s file")
+        body = re.sub(r"<[^>]+>", "", "\n".join(lines[i + 1:])).strip()
+        if not body:
+            return False, (f"subtitle sidecar {path} cue {cues} "
+                           "has no text")
     if not cues:
         return False, (f"subtitle sidecar {path} has no well-formed "
                        "cue timestamps")
-    for i, m in enumerate(cues):
-        start = _cue_seconds(*m.group(1, 2, 3, 4))
-        end = _cue_seconds(*m.group(5, 6, 7, 8))
-        body = text[m.end():cues[i + 1].start()
-                    if i + 1 < len(cues) else len(text)]
-        body = re.sub(r"<[^>]+>", "", body).strip()
-        # drop a trailing cue index number of the next cue
-        body = re.sub(r"\n\s*\d+\s*$", "", body).strip()
-        if end <= start:
-            return False, (f"subtitle sidecar {path} cue {i + 1} "
-                           f"ends at/before its start ({start:.2f}-"
-                           f"{end:.2f}s)")
-        if duration > 0 and (start >= duration
-                             or end > duration + 1.0):
-            return False, (f"subtitle sidecar {path} cue {i + 1} "
-                           f"{start:.2f}-{end:.2f}s lies outside the "
-                           f"{duration:.2f}s file")
-        if not body:
-            return False, (f"subtitle sidecar {path} cue {i + 1} "
-                           "has no text")
     return True, (f"subtitle sidecar {path} present with "
-                  f"{len(cues)} well-formed cue(s) (burn-in presence "
-                  "is frame evidence, checklist-owned)")
+                  f"{cues} well-formed cue(s), every cue block "
+                  "validated (burn-in presence is frame evidence, "
+                  "checklist-owned)")
 
 
 def main():
@@ -302,7 +508,7 @@ def main():
     ap.add_argument("--expect-duration-s", type=float,
                     help="expected duration from the shot plan")
     ap.add_argument("--duration-tol-s", type=float, default=0.5,
-                    help="operational [TEST] duration tolerance")
+                    help="operational duration tolerance")
     ap.add_argument("--subtitle", help="subtitle sidecar (SRT/VTT) path")
     ap.add_argument("--assembly-report",
                     help="06-assembly assembly_qc.py report for this file")
@@ -350,37 +556,40 @@ def run_qc(a, src, exp_w, exp_h):
     file_sha = hasher.hexdigest()
     print(f"INFO sha256 {file_sha} bytes {nbytes}")
 
-    # 06-assembly report model [TEST pending Skipper ownership]:
-    # absence/INCOMPLETE is WARN reported pending Skipper, never a
-    # gate hold; a present FAIL or sha mismatch still FAILs below.
+    # Ownership [TEST pending Skipper] is not decided here, but
+    # unmeasured is unmeasured: without a PASS report the items
+    # only 06 holds are NOT MEASURED (exit 3), never PASS; a
+    # defective/contradictory report FAILs as evidence; measured
+    # [LOCKED] violations below FAIL whoever owns the check.
     if not a.assembly_report:
-        warn("no 06-assembly technical QC report: ownership model "
-             "[TEST pending Skipper], reported, does not hold "
-             "G-VIDEO-QA; 07 evidence below stands on its own")
+        warn("no 06-assembly technical QC report: ownership "
+             "[TEST pending Skipper], undecided")
+        not_measured.append(REPORT_ONLY_ITEMS + " — no 06 report")
+        print("NOT MEASURED " + REPORT_ONLY_ITEMS
+              + " (no 06-assembly report; not PASS)")
     else:
         rpath = pathlib.Path(a.assembly_report)
         if not rpath.exists():
             print(f"cannot run: assembly report not found: {rpath}")
             return 2
-        report = rpath.read_text(errors="replace")
-        rsha = re.search(r"sha256\s+([0-9a-f]{64})", report)
-        rresult = re.search(r"RESULT\s+(PASS|FAIL|INCOMPLETE)", report)
-        if not rsha or not rresult:
-            fail("assembly report carries no sha256/RESULT line "
-                 "(not an assembly_qc.py report)")
-        elif rsha.group(1) != file_sha:
-            fail(f"assembly report sha256 {rsha.group(1)[:12]}… != file "
-                 f"sha256 {file_sha[:12]}… (report is for another file)")
-        elif rresult.group(1) == "FAIL":
-            fail("06-assembly technical QC RESULT FAIL — 07 cannot pass "
-                 "what 06 failed")
-        elif rresult.group(1) == "INCOMPLETE":
+        state, problems = parse_assembly_report(
+            rpath.read_text(errors="replace"), file_sha, nbytes)
+        if state == "INVALID":
+            fail("06-assembly report is defective evidence: "
+                 + "; ".join(problems))
+        elif state == "FAIL":
+            fail("06-assembly technical QC RESULT FAIL — 07 cannot "
+                 "pass what 06 failed")
+        elif state == "INCOMPLETE":
             warn("06-assembly report RESULT INCOMPLETE: ownership "
-                 "model [TEST pending Skipper], reported, does not "
-                 "hold G-VIDEO-QA")
+                 "[TEST pending Skipper], undecided")
+            not_measured.append(REPORT_ONLY_ITEMS
+                                + " — 06 report INCOMPLETE")
+            print("NOT MEASURED " + REPORT_ONLY_ITEMS
+                  + " (06 report INCOMPLETE; not PASS)")
         else:
-            print("INFO 06-assembly report RESULT PASS, sha256 matches "
-                  "this file")
+            print("INFO 06-assembly report RESULT PASS, sha256 + "
+                  "bytes match this file, item lines consistent")
 
     streams = info.get("streams", [])
     video = [s for s in streams if s.get("codec_type") == "video"]
@@ -404,20 +613,24 @@ def run_qc(a, src, exp_w, exp_h):
               f"INFO video {v.get('width')}x{v.get('height')} "
               f"codec {v.get('codec_name')} fps unreadable")
         if (v.get("width"), v.get("height")) != (exp_w, exp_h):
-            warn(f"resolution {v.get('width')}x{v.get('height')} != expect "
-                 f"{a.expect} [TEST pending Skipper: 06 report governs]")
+            fail(f"resolution {v.get('width')}x{v.get('height')} != "
+                 f"declared episode lock {a.expect} [LOCKED "
+                 "resolution; FAILs in 07 whoever owns technical "
+                 "QC, a PASS report does not override it]")
         if a.expect_fps is None:
             not_measured.append("fps expectation not declared")
             print("NOT MEASURED fps expectation (no --expect-fps)")
         elif fps is None or abs(fps - a.expect_fps) > 0.01:
-            warn(f"fps {fps} != expect {a.expect_fps} "
-                 "[TEST pending Skipper: 06 report governs]")
+            fail(f"fps {fps} != declared episode lock "
+                 f"{a.expect_fps} (brief is the spec [LOCKED]; "
+                 "0.01 is an operational measurement tolerance)")
         if a.expect_codec is None:
             not_measured.append("codec expectation not declared")
             print("NOT MEASURED codec expectation (no --expect-codec)")
         elif v.get("codec_name") != a.expect_codec:
-            warn(f"codec {v.get('codec_name')} != expect {a.expect_codec} "
-                 "[TEST pending Skipper: 06 report governs]")
+            fail(f"codec {v.get('codec_name')} != declared "
+                 f"expectation {a.expect_codec} (brief is the "
+                 "spec [LOCKED])")
     if not audio:
         fail("no audio stream")
     if duration <= 0:
@@ -429,8 +642,10 @@ def run_qc(a, src, exp_w, exp_h):
             print("NOT MEASURED duration expectation "
                   "(no --expect-duration-s from the shot plan)")
         elif abs(duration - a.expect_duration_s) > a.duration_tol_s:
-            warn(f"duration {duration:.2f}s != expect "
-                 f"{a.expect_duration_s}s (tol {a.duration_tol_s}s [TEST])")
+            fail(f"duration {duration:.2f}s != declared shot-plan "
+                 f"duration {a.expect_duration_s}s (brief is the "
+                 f"spec [LOCKED]; tol {a.duration_tol_s}s is an "
+                 "operational tolerance, not a Skipper number)")
     if video and audio:
         vd, ad = video[0].get("duration"), audio[0].get("duration")
         if vd is None or ad is None:
@@ -443,10 +658,20 @@ def run_qc(a, src, exp_w, exp_h):
             print(f"INFO audio/video duration difference {diff:.3f}s "
                   f"(video {float(vd):.2f}s, audio {float(ad):.2f}s, "
                   f"1 frame = {frame:.3f}s)")
-            if diff > frame + 0.1:
-                warn(f"audio/video duration difference {diff:.3f}s over "
-                     "1 frame + AAC priming allowance "
-                     "[TEST pending Skipper: 06 report governs]")
+            if diff > 0.5:
+                # audio (or video) coverage simply ends: the
+                # remainder is missing/digitally silent, which
+                # is audible damage, not the [TEST] 0.5 s
+                # silence-interval threshold. 0.5 s here is an
+                # operational gross-coverage bound.
+                fail(f"audio/video duration difference {diff:.3f}s: "
+                     "one stream ends grossly before the other "
+                     "(missing coverage / trailing digital "
+                     "silence) [LOCKED audible damage]")
+            elif diff > frame + 0.1:
+                warn(f"audio/video duration difference {diff:.3f}s "
+                     "over 1 frame + AAC priming allowance "
+                     "[TEST integration gate, pending Skipper]")
     if subs:
         sub_durs = []
         for s in subs:
@@ -472,17 +697,29 @@ def run_qc(a, src, exp_w, exp_h):
         print("NOT MEASURED subtitles (no subtitle stream, no "
               "--subtitle sidecar; burn-in not measured by this script)")
 
+    ok, msg = decode_check(src, duration)
+    if ok:
+        print("INFO", msg)
+    else:
+        fail(msg)
+
     whitelist = None
     if a.whitelist:
         try:
             wl = json.loads(pathlib.Path(a.whitelist).read_text())
+            assert isinstance(wl, dict)
             assert wl.get("schema") == "qc-whitelist/1"
-            whitelist = wl.get("ranges") or []
+            whitelist = wl.get("ranges")
+            assert isinstance(whitelist, list)
             for r in whitelist:
+                assert isinstance(r, dict)
                 assert r["kind"] in ("black", "freeze", "silence", "all")
+                assert type(r["start_s"]) in (int, float)
+                assert type(r["end_s"]) in (int, float)
                 assert float(r["end_s"]) > float(r["start_s"]) >= 0
                 assert duration == 0 or float(r["end_s"]) <= duration + 0.5
-                assert r.get("reason")
+                assert isinstance(r.get("reason"), str) \
+                    and r["reason"].strip()
         except Exception as e:
             print(f"cannot run: whitelist unreadable/invalid: {e}")
             return 2
@@ -501,19 +738,22 @@ def run_qc(a, src, exp_w, exp_h):
         ranges = [(float(r["start_s"]), float(r["end_s"]))
                   for r in (whitelist or [])
                   if r["kind"] in (kind, "all")]
-        # full-file black is cumulative: intervals totalling >= 95%
-        # of the duration FAIL whatever the whitelist says [LOCKED
-        # whitelist limit]; shorter black is WARN here [TEST] and
-        # FAIL-governed by the 06 report (06 blackdetect FAILs any
-        # black >= 1 frame), so the two layers never contradict
+        # Majority/full black is cumulative: intervals totalling
+        # >= 50% of the duration FAIL whatever the whitelist or
+        # a PASS report says (visible damage / no black frames
+        # at joins [LOCKED]; the fraction is operational).
+        # Shorter black is WARN here [TEST trial threshold];
+        # 1-frame black at joins is a 06-report-only item above.
+        black_total = sum(e - s for s, e in found)
         full_black = kind == "black" and duration > 0 and \
-            sum(e - s for s, e in found) >= FULL_BLACK_FRACTION * duration
+            black_total >= MAJORITY_BLACK_FRACTION * duration
         if full_black:
-            fail(f"black intervals total "
-                 f"{sum(e - s for s, e in found):.2f}s of "
-                 f"{duration:.2f}s (>= {FULL_BLACK_FRACTION:.0%}) — "
-                 "a whitelist can never whitewash a full black "
-                 "picture [LOCKED]")
+            fail(f"black intervals total {black_total:.2f}s of "
+                 f"{duration:.2f}s "
+                 f"({black_total / duration:.0%}, majority/full "
+                 "black picture) — a whitelist can never "
+                 "whitewash it [LOCKED visible damage; fraction "
+                 "operational, not a Skipper number]")
         for s, e in found:
             length = e - s
             print(f"INFO {kind} interval {s:.2f}-{e:.2f}s ({length:.2f}s)")
@@ -534,12 +774,15 @@ def run_qc(a, src, exp_w, exp_h):
             print("NOT MEASURED digital-silence detect")
         else:
             for s, e in ds:
-                fail(f"digital silence {s:.2f}-{e:.2f}s (>= "
+                warn(f"digital silence {s:.2f}-{e:.2f}s (>= "
                      f"{DIGITAL_SILENCE_S}s at/below "
-                     f"{DIGITAL_SILENCE_DB} dB, aligned threshold) — "
-                     "room tone fills silence, digital silence is "
-                     "forbidden [LOCKED 2026-12-23]; a whitelist can "
-                     "never exempt it")
+                     f"{DIGITAL_SILENCE_DB} dB) — room tone fills "
+                     "silence, digital silence is forbidden "
+                     "[LOCKED 2026-12-23], but the 0.5 s number "
+                     "is agent-origin [TEST pending Skipper], so "
+                     "this interval WARNs and never FAILs on the "
+                     "number alone; a whitelist does not drop it "
+                     "to INFO")
         loud = loudness(src)
         if loud is None:
             not_measured.append("loudness unmeasurable")
@@ -548,11 +791,15 @@ def run_qc(a, src, exp_w, exp_h):
             i_lufs, tp = loud
             print(f"INFO loudness I={i_lufs} LUFS TP={tp} dBFS")
             if not math.isfinite(i_lufs):
-                fail("loudness -inf LUFS (digital silence) [LOCKED]")
+                fail("loudness -inf LUFS (whole-file digital "
+                     "silence) [LOCKED]")
             elif abs(i_lufs - TARGET_I) > TOL_I or tp > MAX_TP:
-                warn(f"loudness I={i_lufs} LUFS TP={tp} dBFS outside the "
-                     "06-assembly master lock "
-                     "[TEST pending Skipper: 06 report governs]")
+                fail(f"loudness I={i_lufs} LUFS TP={tp} dBFS "
+                     "outside the master lock owned by "
+                     f"06-assembly ({TARGET_I} +/-{TOL_I} LUFS, "
+                     f"TP <= {MAX_TP}) [LOCKED; FAILs in 07 "
+                     "whoever owns technical QC, a PASS report "
+                     "does not override the measurement]")
     if video and a.margin_every_s > 0:
         margin = edge_margin(src, int(video[0].get("width") or 0),
                              int(video[0].get("height") or 0),
@@ -588,8 +835,9 @@ def run_qc(a, src, exp_w, exp_h):
         return 1
     if not_measured:
         return 3
-    print("PASS technical QC evidence (WARNs above stand, incl. any "
-          "[TEST pending Skipper] item; eye/ear verdict still owed)")
+    print("PASS technical QC evidence (all gate items measured; "
+          "WARNs above stand, incl. any [TEST pending Skipper] "
+          "item; eye/ear verdict still owed)")
     return 0
 
 

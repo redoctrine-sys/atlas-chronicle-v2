@@ -1,22 +1,34 @@
 #!/usr/bin/env python3
 """Fixtures: good media must PASS, every bad path must be caught.
 
-Covers video_qc.py under the [TEST pending Skipper] ownership
-model: good media + PASS report for this sha256 + whitelist +
+Covers video_qc.py after the Sonnet P0/P1 fix: good media +
+realistic PASS report for this sha256/bytes + whitelist +
 subtitle sidecar + declared fps/codec/duration expectations =
-exit 0; no report / INCOMPLETE report = WARN pending Skipper,
-exit 0 (S3: [TEST] never holds the gate); no whitelist / no
-subtitle / undeclared expectations = exit 3 NOT MEASURED; report
-sha mismatch or RESULT FAIL = exit 1; full-file black FAIL even
-whitelisted, cumulative >= 95% included [LOCKED]; digital silence
-FAIL even whitelisted at the aligned 0.5 s threshold (0.7 s gap
-FAILs, 0.3 s gap does not) [LOCKED]; short black interval
-printed; cream edge margin WARN per edge/pair (left+right-only
-and left-only margins WARN) [TEST]; garbage/out-of-file subtitle
-sidecar FAIL, also beside a good subtitle stream; bounded memory
-on a long sampled margin run (streamed frames, peak RSS asserted);
-wrong --expect WARN only; invalid whitelist exit 2; --expect has
-no default (missing = exit 2).
+exit 0. No report / INCOMPLETE report = NOT MEASURED for the
+06-report-only items, exit 3, never PASS (ownership itself
+[TEST pending Skipper] undecided). Damaged files FAIL in 07
+whoever owns technical QC, with no report, an INCOMPLETE
+report, or even a PASS report: black 75% of the file,
+320x180 against a 1920x1080 lock, audio ending at 2 s of a
+6 s video, loudness about -52 LUFS against the -16 lock,
+wrong --expect. Defective evidence refuses: a report with
+PASS then FAIL RESULT lines, a handwritten two-line report,
+a subtitle sidecar with 1 good + 2 broken cue blocks, and a
+file truncated to 50% whose faststart header still claims
+6 s (full-decode check). Report sha mismatch or RESULT FAIL
+= exit 1; no whitelist / no subtitle / undeclared
+expectations = exit 3 NOT MEASURED; full/majority black FAIL
+even whitelisted [LOCKED]; whole-file digital silence FAIL
+even whitelisted (-inf LUFS) [LOCKED], while a 0.7 s digital-
+silence gap only WARNs — the 0.5 s threshold is agent-origin
+[TEST pending Skipper] and never FAILs on the number alone
+(0.3 s gap does not even WARN); short black interval printed;
+cream edge margin WARN per edge/pair (left+right-only and
+left-only margins WARN) [TEST]; garbage/out-of-file subtitle
+sidecar FAIL, also beside a good subtitle stream; bounded
+memory on a long sampled margin run (streamed frames, peak
+RSS asserted); invalid whitelist exit 2; --expect has no
+default (missing = exit 2).
 And contact_sheet.py: episode pagination (never one giant PNG),
 shot mode (first/tail/last labelled), join mode (before/last-A/
 first-B/after labelled), out-of-duration times refused exit 2
@@ -61,10 +73,31 @@ def gen(td, name, vsrc, asrc, dur=6, extra_vf=None, extra_af=None):
 
 
 def report_for(td, name, media, result="PASS"):
+    """A realistic assembly_qc.py report: sha256+bytes line, item
+    lines consistent with the RESULT, RESULT last. A two-line
+    handwritten report is a separate refusal fixture below."""
     sha = hashlib.sha256(media.read_bytes()).hexdigest()
     p = td / name
-    p.write_text(f"INFO sha256 {sha} bytes {media.stat().st_size}\n"
-                 f"RESULT {result}\n")
+    lines = [f"INFO sha256 {sha} bytes {media.stat().st_size}",
+             "INFO burn-in presence not measured by this script; "
+             "checklist frame evidence owns it",
+             "PASS video-stream", "PASS audio-stream",
+             "PASS resolution", "PASS fps", "PASS pix_fmt yuv420p",
+             "PASS av-duration-diff", "PASS loudness-I",
+             "PASS true-peak", "PASS blackdetect none",
+             "PASS freezedetect none", "PASS digital-silence none"]
+    if result == "PASS":
+        lines.append("RESULT PASS (all items measured)")
+    elif result == "FAIL":
+        lines += ["FAIL blackdetect starts at [0.0]",
+                  "RESULT FAIL fails: blackdetect"]
+    else:
+        lines += ["NOT MEASURED subtitles (--srt not given)",
+                  "NOT MEASURED items: subtitles — gate cannot "
+                  "fully pass on these",
+                  "RESULT INCOMPLETE (nothing failed, items not "
+                  "measured; gate not passed)"]
+    p.write_text("\n".join(lines) + "\n")
     return p
 
 
@@ -123,12 +156,35 @@ def main():
             td, "cumblack.mp4", "color=c=black:size=640x360:rate=30",
             tone, extra_vf="drawbox=x=0:y=0:w=iw:h=ih:color=white:"
                            "t=fill:enable='between(t,2.9,3.1)'")
+        # P0 damaged-file probes (640x360 unless the damage is size)
+        black75 = gen(
+            td, "black75.mp4", "testsrc2=size=640x360:rate=30", tone,
+            extra_vf="drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:"
+                     "enable='lt(t,4.5)'")
+        small320 = gen(td, "small320.mp4",
+                       "testsrc2=size=320x180:rate=30", tone)
+        quiet = gen(td, "quiet.mp4", "testsrc2=size=640x360:rate=30",
+                    f"sine=frequency=440:sample_rate=48000,"
+                    f"volume={gain - 36:.2f}dB")
+        audiostop = td / "audiostop.mp4"
+        r = subprocess.run(
+            ["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi",
+             "-i", "testsrc2=size=640x360:rate=30", "-f", "lavfi",
+             "-t", "2", "-i",
+             "sine=frequency=440:sample_rate=48000,"
+             f"volume={gain:.2f}dB", "-t", "6",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+             "-c:a", "aac", "-b:a", "192k", str(audiostop)],
+            capture_output=True, text=True)
+        if r.returncode != 0 or not audiostop.exists():
+            audiostop = None
         long1080 = gen(td, "long1080.mp4",
                        "color=c=0x336699:size=1920x1080:rate=30", tone,
                        dur=12)
         if not (good and black and silent and shortblack and cream
                 and good360 and lrcream and leftcream and gap07
-                and gap03 and cumblack and long1080):
+                and gap03 and cumblack and long1080 and black75
+                and small320 and quiet and audiostop):
             print("NOT MEASURED media fixtures (ffmpeg generate failed)")
             return 3
         wl_empty = td / "whitelist.json"
@@ -177,15 +233,18 @@ def main():
               and "audio/video duration difference" in out
               and "edge margin" in out, out)
         code, out = q(good)
-        check("S3 no 06 report = WARN pending Skipper, exit 0",
-              code == 0 and "WARN no 06-assembly" in out
-              and "pending Skipper" in out, out)
+        check("P0 no 06 report = NOT MEASURED exit 3, never PASS",
+              code == 3 and "NOT MEASURED" in out
+              and "06-report-only" in out
+              and "pending Skipper" in out
+              and "PASS technical" not in out, out)
         rep_inc = report_for(td, "report-inc.txt", good,
                              result="INCOMPLETE")
         code, out = q(good, rep_inc)
-        check("S3 06 report INCOMPLETE = WARN pending Skipper, exit 0",
-              code == 0 and "RESULT INCOMPLETE" in out
-              and "pending Skipper" in out, out)
+        check("P0 06 report INCOMPLETE = NOT MEASURED exit 3",
+              code == 3 and "NOT MEASURED" in out
+              and "INCOMPLETE" in out
+              and "PASS technical" not in out, out)
         code, out = q(good, rep_black)
         check("06 report sha256 mismatch FAIL", code == 1, out)
         code, out = q(good, rep_fail)
@@ -219,8 +278,8 @@ def main():
                         "--expect-duration-s", "6", "--subtitle", str(srt),
                         "--whitelist", str(wl_empty),
                         "--assembly-report", str(rep_good))
-        check("wrong --expect WARN only (06 report governs)",
-              code == 0 and "WARN resolution" in out, out)
+        check("wrong --expect FAIL [LOCKED resolution in 07]",
+              code == 1 and "FAIL resolution" in out, out)
         code, out = q(good, rep_good, extra=("--whitelist", str(wl_bad)))
         check("invalid whitelist exit 2", code == 2, out)
         code, out = run(qc, "--file", str(good))
@@ -247,19 +306,95 @@ def main():
               code == 0 and "WARN cream/white box margin" in out
               and "left (cream+white 1.000" in out, out)
         code, out = q360(gap07)
-        check("S5 0.7s digital-silence gap FAIL (aligned 0.5s)",
-              code == 1 and "digital silence" in out, out)
+        check("P1 0.7s digital-silence gap WARN only [TEST pending]",
+              code == 0 and "WARN digital silence" in out
+              and "TEST pending Skipper" in out
+              and "FAIL digital silence" not in out, out)
         code, out = q360(gap03)
-        check("S5 0.3s digital-silence gap does not FAIL",
-              code == 0 and "FAIL digital silence" not in out, out)
+        check("P1 0.3s digital-silence gap does not WARN/FAIL",
+              code == 0 and "digital silence" not in out, out)
         code, out = q360(cumblack, extra=("--whitelist", str(wl_all)))
         check("P2 cumulative black >=95% whitelisted still FAIL",
               code == 1 and "whitelist can never whitewash" in out, out)
+        # --- P0 break-one-thing probes: damaged file, no report /
+        # INCOMPLETE / PASS report must never exit 0 PASS
+        def q360_report(media, report):
+            args = ["--file", str(media), *base360]
+            if report:
+                args += ["--assembly-report", str(report)]
+            return run(qc, *args)
+        code, out = q360_report(black75, None)
+        check("P0 black 75% no report FAIL (not exit 0 PASS)",
+              code == 1 and "FAIL black intervals total" in out
+              and "75%" in out, out)
+        rep_b75_inc = report_for(td, "report-b75-inc.txt", black75,
+                                 result="INCOMPLETE")
+        code, out = q360_report(black75, rep_b75_inc)
+        check("P0 black 75% INCOMPLETE report FAIL",
+              code == 1 and "FAIL black intervals total" in out, out)
+        code, out = q360(black75)
+        check("P0 black 75% PASS report still FAIL in 07",
+              code == 1 and "FAIL black intervals total" in out, out)
+        code, out = run(qc, "--file", str(small320),
+                        "--expect", "1920x1080", "--expect-fps", "30",
+                        "--expect-codec", "h264",
+                        "--expect-duration-s", "6",
+                        "--subtitle", str(srt),
+                        "--whitelist", str(wl_empty))
+        check("P0 320x180 vs 1920x1080 lock no report FAIL",
+              code == 1 and "FAIL resolution 320x180" in out, out)
+        code, out = q360_report(audiostop, None)
+        check("P0 audio stops at 2s of 6s no report FAIL",
+              code == 1
+              and "FAIL audio/video duration difference" in out, out)
+        code, out = q360_report(quiet, None)
+        check("P0 loudness ~-52 LUFS no report FAIL [LOCKED]",
+              code == 1 and "FAIL loudness" in out, out)
+        # --- P1 defective-evidence probes
+        sha360 = hashlib.sha256(good360.read_bytes()).hexdigest()
+        rep_two = td / "report-two-result.txt"
+        rep_two.write_text(
+            f"INFO sha256 {sha360} bytes {good360.stat().st_size}\n"
+            "PASS resolution\nRESULT PASS (all items measured)\n"
+            "FAIL blackdetect\nRESULT FAIL fails: blackdetect\n")
+        code, out = q360_report(good360, rep_two)
+        check("P1 report PASS then FAIL RESULT refused",
+              code == 1 and "defective evidence" in out, out)
+        rep_hand = td / "report-handwritten.txt"
+        rep_hand.write_text(
+            f"INFO sha256 {sha360} bytes {good360.stat().st_size}\n"
+            "RESULT PASS\n")
+        code, out = q360_report(good360, rep_hand)
+        check("P1 handwritten two-line report refused",
+              code == 1 and "defective evidence" in out, out)
+        broken_srt = td / "broken.srt"
+        broken_srt.write_text(
+            "1\n00:00:00,000 --> 00:00:01,000\nGood cue.\n\n"
+            "2\n00:00:XX,000 --> 00:00:03,000\nBroken cue.\n\n"
+            "3\nnot-a-timestamp\nAlso broken.\n")
+        code, out = q360(good360,
+                         extra=("--subtitle", str(broken_srt)))
+        check("P1 sidecar 1 good + 2 broken cues FAIL, none dropped",
+              code == 1 and "cue block" in out, out)
+        trunc_src = td / "trunc-src.mp4"
+        r = subprocess.run(
+            ["ffmpeg", "-nostdin", "-v", "error", "-i", str(good360),
+             "-c", "copy", "-movflags", "+faststart", str(trunc_src)],
+            capture_output=True, text=True)
+        trunc = td / "trunc.mp4"
+        if r.returncode == 0 and trunc_src.exists():
+            data = trunc_src.read_bytes()
+            trunc.write_bytes(data[:len(data) // 2])
+            code, out = q360(trunc)
+            check("P1 file truncated 50% FAIL on full decode",
+                  code == 1 and "decode" in out, out)
+        else:
+            check("P1 truncated fixture generated", False, r.stderr)
         bad_srt = td / "bad.srt"
         bad_srt.write_text("not a cue --> not a cue\nhello\n")
         code, out = q360(good360, extra=("--subtitle", str(bad_srt)))
         check("P2 garbage subtitle sidecar FAIL (bare -->)",
-              code == 1 and "no well-formed cue" in out, out)
+              code == 1 and "timestamp line malformed" in out, out)
         late_srt = td / "late.srt"
         late_srt.write_text("1\n00:00:30,000 --> 00:00:32,000\n"
                             "Outside the file.\n")
@@ -283,7 +418,7 @@ def main():
                   code == 0 and "subtitle stream" in out, out)
             code, out = run(qc, *args, "--subtitle", str(bad_srt))
             check("P2 garbage sidecar FAIL beside good stream",
-                  code == 1 and "no well-formed cue" in out, out)
+                  code == 1 and "timestamp line malformed" in out, out)
         else:
             check("P2 subtitle stream fixture generated", False,
                   r.stderr)

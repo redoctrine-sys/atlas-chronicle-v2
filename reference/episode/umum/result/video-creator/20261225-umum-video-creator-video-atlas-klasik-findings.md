@@ -1,0 +1,37 @@
+# Atlas classic taste — findings
+
+- Source: Atlas Chronicle own prologue proof prolog-baghdad-vo88-540p-20261225.mp4 (Skipper-approved laneH2 model), measured 2026-12-25
+- Licence: Own work, Atlas Chronicle; no external licence
+- Episode: umum
+- Mode: video
+- Target skill: video-creator
+- Status: [TEST pending Skipper]
+- Verdict: none yet — [TEST pending Skipper]
+- Recorded: 2026-12-25, deconstructed with reference-deconstructor
+  measure scripts (measure_video.py); study copy kept outside
+  this repository, nothing copied in.
+
+## Measurements
+
+- Counting rule declared before measuring: ffmpeg scdet cuts at
+  threshold 10; full 156.63 s prologue proof, 960x540.
+- measure_video.py: 14 shots, mean 11.188 s, median 9.367 s,
+  min 4.4 s, max 24.8 s, 4.98 cuts/min, loudness -16.45 LUFS.
+  Cuts at 5.40, 9.80, 15.43, 24.53, 48.63, 58.27, 66.87,
+  91.67, 100.17, 111.87, 120.83, 130.83, 141.20 s.
+- single-source: own render, shot list known (18 VO lines);
+  scdet merges stepped zooms inside one shot, so 14 shots under
+  18 VO units is expected, not a discrepancy to average away.
+
+## Findings (trial proposals, not rules)
+
+- [TEST pending Skipper] Atlas classic pace is an order slower than Fern/Vox editorial medians (9.37 s vs 1.4-1.6 s): breathing room is the taste, risk is empty-map dwell. Evidence: 0:24-0:48 longest shot 24.8 s
+- [TEST pending Skipper] Cuts land on VO unit boundaries, zoom steps inside shots do the annotation work Vox does with label steps. Evidence: 0:48-1:06 two shots carrying zoom play
+- [TEST pending Skipper] Loudness -16.45 LUFS inside locked -16 +/-0.5, unlike Vox -14.65 and Ollie -20.62 samples. Evidence: 0:00-2:36 loudnorm measure
+
+## Do not copy
+
+Technique and structure only. No verbatim text, frames, artwork,
+music or code from this source enters Atlas output or this repo
+unless its licence above explicitly allows it and the credit is
+recorded in the episode credits manifest.

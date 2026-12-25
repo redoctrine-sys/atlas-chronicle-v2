@@ -12,13 +12,14 @@
 
 ## Measurements
 
-- NOT MEASURED — catalogued before the precision rule (rules section 8, 2026-12-25); re-measure with two tools before any verdict rests on these findings.
+- Re-measured 2026-12-25, first 180.00 s: 2 shots, one cut at
+  143.76 s, 0.33 cuts/min, loudness -18.25 LUFS. Full entry:
+  umum epic-history measured. Discrepancy: none, single hard cut.
 
 ## Findings (trial proposals, not rules)
 
-- Transition and map-motion reference for the 1204 pilot. Evidence: NOT MEASURED
-- Camera move tied to the narration beat, one move per transition. Evidence: NOT MEASURED
-
+- [TEST pending Skipper] Transition and map-motion reference for the 1204 pilot; continuous map camera, first cut 143.76 s. Evidence: 0:00-2:23
+- [TEST pending Skipper] Camera move tied to the narration beat, one move per transition. Evidence: 0:00-2:23 single shot
 ## Do not copy
 
 Technique and structure only. No verbatim text, frames, artwork,

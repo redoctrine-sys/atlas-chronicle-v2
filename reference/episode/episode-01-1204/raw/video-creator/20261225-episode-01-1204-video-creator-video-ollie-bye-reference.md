@@ -12,13 +12,14 @@
 
 ## Measurements
 
-- NOT MEASURED — catalogued before the precision rule (rules section 8, 2026-12-25); re-measure with two tools before any verdict rests on these findings.
+- Re-measured 2026-12-25, first 180.00 s: 1 shot, 0 cuts at
+  scdet t10, loudness -20.62 LUFS. Full entry: umum ollie-bye
+  measured. Discrepancy: t3 reads 5 shots, morph not cuts.
 
 ## Findings (trial proposals, not rules)
 
-- Year-by-year map sweep as opening grammar. Evidence: NOT MEASURED
-- Territory colour change carries the story beat. Evidence: NOT MEASURED
-
+- [TEST pending Skipper] Year-by-year map sweep as opening grammar; zero cuts in 180 s. Evidence: 0:00-3:00
+- [TEST pending Skipper] Territory colour change carries the story beat. Evidence: 0:42-2:18 longest span
 ## Do not copy
 
 Technique and structure only. No verbatim text, frames, artwork,

@@ -12,14 +12,15 @@
 
 ## Measurements
 
-- NOT MEASURED — catalogued before the precision rule (rules section 8, 2026-12-25); re-measure with two tools before any verdict rests on these findings.
+- Re-measured 2026-12-25, first 180.01 s: 88 shots t10 / 64 t20,
+  median 1.397-1.606 s, loudness -14.65 LUFS. Full entry: umum
+  vox measured. Discrepancy: t10 counts annotation steps.
 
 ## Findings (trial proposals, not rules)
 
-- Vox technique inside classic Atlas grammar ('Vox style versi klasik'). Evidence: NOT MEASURED
-- World map with continuous zoom levels replaces region/tactical frame categories (Skipper, 2026-12-25). Evidence: NOT MEASURED
-- Data sheet fullscreen or panel by amount of information; small generative vignette allowed, never fully generative. Evidence: NOT MEASURED
-
+- [TEST pending Skipper] Vox technique inside classic Atlas grammar ('Vox style versi klasik'); stepped labels 0.7-1.5 s apart. Evidence: 0:26-0:35
+- [TEST pending Skipper] World map with continuous zoom levels replaces region/tactical frame categories. Evidence: 0:09-0:19 held graphic
+- [TEST pending Skipper] Data sheet fullscreen or panel by amount of information; small generative vignette allowed. Evidence: region 640x360 px frame at 1:00
 ## Do not copy
 
 Technique and structure only. No verbatim text, frames, artwork,

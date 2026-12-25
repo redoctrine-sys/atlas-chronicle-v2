@@ -4,6 +4,20 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.6.1] - 2026-12-25
+
+- Who: Kowalski (agent lane), on Skipper's order 2026-12-25
+  19:59 WIB to deconstruct the four references for real.
+- What: first end-to-end measured deconstructions shelved under
+  `reference/episode/umum/` raw+result — map-based (Ollie Bye,
+  HistoryMarche, Epic History TV), Fern, Vox, Atlas classic
+  assets, plus four-style comparison; older episode cards for
+  the same channels re-measured; beegnyc text card measured.
+- Why: findings previously rested on unmeasured cataloguing;
+  every finding now carries measured evidence, [TEST pending
+  Skipper]. Delacroix card remains unmeasured, checker FAILs it
+  honestly.
+
 ## [0.6.0] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's explicit approval

@@ -15,7 +15,7 @@ Two lanes (Skipper, 2026-12-25):
   `review-qc/scripts/shotplan_check.py`.
 
 This file holds only procedure and gates; rules are not copied here.
-The `*/CLASSIFICATION.md` catalogs are the unselected v1 material
+The `result/*/CLASSIFICATION.md` catalogs (index: `result/CLASSIFICATION.md`) are the unselected v1 material
 this skill was selected from (2026-12-25); they are provenance, not
 active rules. Where a catalog and `creator/shot-rules.md` disagree,
 the rules file wins.
@@ -66,5 +66,5 @@ S=skill/04-shot-plan/story-and-shots
 python3 -I $S/review-qc/scripts/shotplan_check.py --manifest block.json \
   --stage render --script script.md --vo-manifest vo-manifest.json \
   --asset-manifest aset.json   # missing inputs at render = HELD
-python3 -I $S/tests/run_fixtures.py
+python3 -I $S/review-qc/tests/run_fixtures.py
 ```

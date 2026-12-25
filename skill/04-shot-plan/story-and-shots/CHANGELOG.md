@@ -1,5 +1,26 @@
 # Changelog — story-and-shots
 
+## [2.0.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:41 WIB (shot-plan folder still mixed; a skill folder holds
+  only creator/, review-qc/, result/).
+- What: the 9 migrated v1 classification catalogs
+  (beat-shot-grammar, visual-choice, vo-trigger-timing,
+  zoom-levels, rel-transitions, contact-sheet-review,
+  shot-manifest, motion-thesis-effects, raw-asset-dependency)
+  and their CLASSIFICATION.md index moved into result/ by kind;
+  tests/ moved to review-qc/tests/; stray .gitkeep removed.
+  Skill folder now holds only creator/, result/, review-qc/
+  (plus SKILL/VERSION/CHANGELOG/README). References updated
+  (SKILL.md, README.md, fixture runner path, motion adapter
+  fixture paths); ownership checker now FAILs any other folder
+  in 04-shot-plan. Fixtures: shot-plan 3/3 + probes 25/25,
+  ownership 17/17.
+- Why: same canonical layout Skipper ordered for raw-asset
+  23:32 WIB — migrated material is a result, not a fourth room.
+  Major bump: paths changed.
+
 ## [1.3.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

@@ -13,23 +13,12 @@ README only explains the folder and points to them.
 ## Contents
 
 - `CHANGELOG.md` — dated record of every version: who changed what, and why
-- `CLASSIFICATION.md` — selection record of classified v1 items for this folder
 - `README.md` — this file
 - `SKILL.md` — the skill itself: rules, lanes and gates (canonical; this README only points to it)
 - `VERSION` — current version, kept in sync with the top entry of `CHANGELOG.md`
-- `beat-shot-grammar/`
-- `contact-sheet-review/`
-- `creator/` — creator lane: how the work is produced
-- `motion-thesis-effects/`
-- `raw-asset-dependency/`
-- `rel-transitions/`
-- `result/` — work results produced with this skill (see Results below)
-- `review-qc/` — review/QC lane: how the work is checked
-- `shot-manifest/`
-- `tests/` — tests for the skill's scripts/gates
-- `visual-choice/`
-- `vo-trigger-timing/`
-- `zoom-levels/`
+- `creator/` — creator lane: how the work is produced (`creator/support/`, `creator/scripts/`)
+- `result/` — work results produced with this skill (see Results below), including the migrated v1 classification catalogs by kind (`result/CLASSIFICATION.md` index, `result/<kind>/CLASSIFICATION.md`)
+- `review-qc/` — review/QC lane: how the work is checked (`review-qc/support/`, `review-qc/scripts/`, `review-qc/tests/`)
 
 ## How to use
 

@@ -12,7 +12,7 @@ breaks exactly one thing: it must FAIL, or for [TEST] items WARN
 without holding the gate."""
 import copy, hashlib, json, pathlib, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
-CHECK = HERE.parent / "review-qc" / "scripts" / "shotplan_check.py"
+CHECK = HERE.parent / "scripts" / "shotplan_check.py"
 def run(name, *extra):
     r = subprocess.run([sys.executable, "-I", str(CHECK), "--manifest", str(HERE / name), *extra],
                        capture_output=True, text=True)

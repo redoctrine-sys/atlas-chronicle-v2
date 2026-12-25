@@ -17,8 +17,8 @@ FAILs when:
      - unknown top-level entry, unknown stage, unknown skill folder
      - binary asset files outside skill/03-raw-asset/*/result/
        (migrated assets live in result/; Skipper 2026-12-25 23:32)
-     - a raw-asset skill folder other than creator/, result/,
-       review-qc/
+     - a raw-asset or shot-plan skill folder other than creator/,
+       result/, review-qc/ (shot-plan: Skipper 2026-12-25 23:41)
      - a raw-asset result/ folder named for status, episode or
        candidacy instead of asset type (calon-*, locked, test,
        *-terkunci, episode-*; Skipper 2026-12-25 23:38), an
@@ -109,15 +109,15 @@ def main(root: Path) -> int:
                         fails.append(f"incomplete skill {stage.name}/{child.name}: missing {need}")
                 if not (child / "result").is_dir():
                     fails.append(f"incomplete skill {stage.name}/{child.name}: missing result/")
-                if stage.name == "03-raw-asset":
+                if stage.name in ("03-raw-asset", "04-shot-plan"):
                     for subdir in sorted(child.iterdir()):
                         if subdir.is_dir() and subdir.name not in (
                                 "creator", "result", "review-qc"):
                             fails.append(
-                                f"wrong room: raw-asset skill folder "
+                                f"wrong room: {stage.name} skill folder "
                                 f"{child.name}/{subdir.name} (only creator/, "
                                 f"result/, review-qc/)")
-                    for path in sorted(child.rglob("*")):
+                    for path in sorted(child.rglob("*")) if stage.name == "03-raw-asset" else []:
                         rel = path.relative_to(child)
                         if path.is_dir() and "assets" in rel.parts:
                             fails.append(

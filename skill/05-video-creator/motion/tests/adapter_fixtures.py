@@ -13,9 +13,9 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]  # skill/
 ADAPTER = HERE.parent / "creator" / "scripts" / "adapter_04_05.py"
-PLAN = ROOT / "04-shot-plan/story-and-shots/tests/fixture-good.json"
-VO = ROOT / "04-shot-plan/story-and-shots/tests/fixture-vo-manifest.json"
-ASSETS = ROOT / "04-shot-plan/story-and-shots/tests/fixture-asset-manifest.json"
+PLAN = ROOT / "04-shot-plan/story-and-shots/review-qc/tests/fixture-good.json"
+VO = ROOT / "04-shot-plan/story-and-shots/review-qc/tests/fixture-vo-manifest.json"
+ASSETS = ROOT / "04-shot-plan/story-and-shots/review-qc/tests/fixture-asset-manifest.json"
 CHECKS = {
     "states.json": ("05-video-creator/effects/review-qc/scripts/state_check.py", "--states"),
     "effects.json": ("05-video-creator/motion/review-qc/scripts/effect_check.py", "--effects"),

@@ -1,5 +1,17 @@
 # Changelog — effects
 
+## [1.4.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:21 WIB ("Oke coba pecah dulu" — split engine v1 per v2 stage).
+- What: 11 engine v1 Python files moved into this skill
+  (creator/scripts/, tests in tests/): animasi_efek.py, animasi_wilayah.py, contoh_animasi_efek.py, contoh_belah_b21_02.py, cut_scene_uji.py, efek_beat.py, regrading_war_micro.py, test_animasi_efek.py, test_animasi_wilayah.py, test_cut_scene_uji.py, test_efek_beat.py. Byte-identical
+  copies from the v1 working tree (sha256 verified); no behaviour
+  changed. Full split map: skill/00-tools/ENGINE-MAP.md.
+- Why: engine v1 was one block per episode; v2 is split per stage
+  01-08, so each module now lives with the skill that owns its
+  rules. Minor bump: new scripts added, no rule meaning changed.
+
 ## [1.3.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

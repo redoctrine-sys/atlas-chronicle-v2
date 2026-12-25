@@ -1,5 +1,17 @@
 # Changelog — data-sheets
 
+## [1.3.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:21 WIB ("Oke coba pecah dulu" — split engine v1 per v2 stage).
+- What: 5 engine v1 Python files moved into this skill
+  (creator/scripts/, tests in tests/): info.py, lembar_klaim.py, panel_datasheet.py, pohon_keluarga.py, test_panel_pohon.py. Byte-identical
+  copies from the v1 working tree (sha256 verified); no behaviour
+  changed. Full split map: skill/00-tools/ENGINE-MAP.md.
+- Why: engine v1 was one block per episode; v2 is split per stage
+  01-08, so each module now lives with the skill that owns its
+  rules. Minor bump: new scripts added, no rule meaning changed.
+
 Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`

@@ -1,5 +1,17 @@
 # Changelog — motion
 
+## [1.5.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:21 WIB ("Oke coba pecah dulu" — split engine v1 per v2 stage).
+- What: 13 engine v1 Python files moved into this skill
+  (creator/scripts/, tests in tests/): beat.py, block_engine.py, kamera_world.py, movement.py, perf.py, rigging.py, selera_gerak.py, test_beat.py, test_movement.py, test_perf.py, test_rigging.py, test_selera_gerak.py, war_anim.py. Byte-identical
+  copies from the v1 working tree (sha256 verified); no behaviour
+  changed. Full split map: skill/00-tools/ENGINE-MAP.md.
+- Why: engine v1 was one block per episode; v2 is split per stage
+  01-08, so each module now lives with the skill that owns its
+  rules. Minor bump: new scripts added, no rule meaning changed.
+
 ## [1.4.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

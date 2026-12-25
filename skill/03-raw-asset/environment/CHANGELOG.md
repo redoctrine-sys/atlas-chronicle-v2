@@ -1,5 +1,17 @@
 # Changelog — environment
 
+## [4.1.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:21 WIB ("Oke coba pecah dulu" — split engine v1 per v2 stage).
+- What: 18 engine v1 Python files moved into this skill
+  (creator/scripts/, tests in tests/): api_world.py, base_zoom_1258.py, buat-mask-paket-a.py, build_region16.py, build_tactical16.py, build_war16.py, partition.py, region_parchment.py, region_v17.py, render_peta_dunia_1204_v4.py, render_peta_dunia_1258.py, river_route.py, sea_region.py, tactical_v17.py, terrain_layer.py, terrarium.py, war_v18.py, world_parchment.py. Byte-identical
+  copies from the v1 working tree (sha256 verified); no behaviour
+  changed. Full split map: skill/00-tools/ENGINE-MAP.md.
+- Why: engine v1 was one block per episode; v2 is split per stage
+  01-08, so each module now lives with the skill that owns its
+  rules. Minor bump: new scripts added, no rule meaning changed.
+
 Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`

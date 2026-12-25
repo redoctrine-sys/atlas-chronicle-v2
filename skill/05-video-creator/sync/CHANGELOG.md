@@ -1,5 +1,17 @@
 # Changelog — sync
 
+## [1.3.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:21 WIB ("Oke coba pecah dulu" — split engine v1 per v2 stage).
+- What: 2 engine v1 Python files moved into this skill
+  (creator/scripts/, tests in tests/): apply_selingan.py, test_teks_selingan.py. Byte-identical
+  copies from the v1 working tree (sha256 verified); no behaviour
+  changed. Full split map: skill/00-tools/ENGINE-MAP.md.
+- Why: engine v1 was one block per episode; v2 is split per stage
+  01-08, so each module now lives with the skill that owns its
+  rules. Minor bump: new scripts added, no rule meaning changed.
+
 ## [1.2.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), applying the 2026-12-25

@@ -1,5 +1,17 @@
 # Changelog — video-qa
 
+## [1.4.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:21 WIB ("Oke coba pecah dulu" — split engine v1 per v2 stage).
+- What: 18 engine v1 Python files moved into this skill
+  (creator/scripts/, tests in tests/): accept_region_v17.py, audit_routes.py, audit_shotplan_qc.py, buat_contact_sheet_rel.py, build_asset_tree.py, bukti_efek_blok21.py, bukti_perf_layers.py, cek_qc_log.py, compare_frames.py, fallback_baghdad_1258.py, panel_gate.py, pixel_qc.py, preflight.py, qa_sea_as_land.py, test_gate_ep2.py, test_pixel_qc.py, ukur_ms_frame_efek.py, visual_gate.py. Byte-identical
+  copies from the v1 working tree (sha256 verified); no behaviour
+  changed. Full split map: skill/00-tools/ENGINE-MAP.md.
+- Why: engine v1 was one block per episode; v2 is split per stage
+  01-08, so each module now lives with the skill that owns its
+  rules. Minor bump: new scripts added, no rule meaning changed.
+
 Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`

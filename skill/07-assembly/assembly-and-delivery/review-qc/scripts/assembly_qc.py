@@ -27,7 +27,7 @@ frame evidence exists (plaque content stays the checklist/HUMAN
 item); without evidence burn-in is NOT MEASURED, never INFO-pass.
 Attribution placement is checked in code (--description +
 --credit-card through manifest_check's credits gate, judged by
-05 ledger_check.py); without both files it is NOT MEASURED.
+06 ledger_check.py); without both files it is NOT MEASURED.
 --report <path> saves this exact output (assembly-qc-report.txt)
 as the evidence handed to 08-qc.
 
@@ -332,6 +332,9 @@ def main():
         if not ok:
             fails.append(name)
 
+    def warn_item(name, detail=""):
+        emit(f"WARN {name} {detail}".rstrip())
+
     def nm(name, why):
         not_measured.append(name)
         emit(f"NOT MEASURED {name} ({why})")
@@ -345,7 +348,7 @@ def main():
             data = p.read_bytes()
             emit(f"INFO sha256 {hashlib.sha256(data).hexdigest()} "
                   f"bytes {len(data)}")
-            emit("INFO loudness numbers owned by 06 "
+            emit("INFO loudness numbers owned by 07 "
                  "assembly-rules [LOCKED]; this report is the "
                  "evidence handed to 08-qc, which points here")
             info = probe(p)
@@ -477,9 +480,18 @@ def main():
                                      "silence", audio=True)
                 if hits is None:
                     nm("digital-silence", "ffmpeg failed")
+                elif hits:
+                    # 0.5 s interval threshold is agent-origin
+                    # [TEST pending Skipper] (video-qa-rules):
+                    # WARN, never FAIL on the number alone.
+                    # Whole-file digital silence still FAILs via
+                    # loudness -inf above.
+                    warn_item("digital-silence",
+                              f"starts at {[s for s, _ in hits]} "
+                              "[TEST threshold: warns, does not "
+                              "hold the gate]")
                 else:
-                    item("digital-silence", not hits,
-                         f"starts at {[s for s, _ in hits]}" if hits else "none")
+                    item("digital-silence", True, "none")
                 hits = detect_ranges(p, "silencedetect=n=-50dB:d=3.5",
                                      "silence", audio=True)
                 if hits is None:

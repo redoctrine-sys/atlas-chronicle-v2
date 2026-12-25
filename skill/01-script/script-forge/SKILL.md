@@ -115,7 +115,7 @@ python3 -I skill/01-script/script-forge/review-qc/scripts/script_check.py lint s
 - Scan the new script's violence lines; record the IDs in the
   version-notes file, for
   documentary tone and non-graphic stills
-  (`skill/01-script/script-forge/creator/script-rules.md` §2; the QC topic is
-  not in the v2 repository yet).
+  (`skill/01-script/script-forge/creator/script-rules.md` §2;
+  downstream QC home `skill/08-qc/`, pointed to here).
 - The full numbered script is shown for verdict; locking happens only
   on Skipper's verdict.

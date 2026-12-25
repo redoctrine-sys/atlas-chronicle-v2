@@ -20,8 +20,10 @@ not confused with root `reference/`. Start from the stage README, then the skill
 then `SKILL.md`. Tools to install per stage/skill (version,
 licence, required vs optional, VM status) live in
 `skill/00-tools/TOOLS.md`, before the production stages;
-root-level changes are logged in root `CHANGELOG.md`. Unreleased
-episode MP4/VO/assets and credentials never enter this repository.
+root-level changes are logged in root `CHANGELOG.md`. Episode
+assets enter this repository under their owning skill (Skipper
+2026-12-25 17:05); unreleased episode MP4/VO and credentials
+never enter.
 
 ```text
 reference/             BEFORE the skill stages
@@ -160,10 +162,13 @@ files are marked `"external-name": true` in their asset
 `MANIFEST.json`, with the source and licence recorded there;
 renaming them to fit the rule is prohibited.
 
-Unreleased episode material — MP4, VO audio and episode assets —
-never enters this repository, including any `result/` folder.
-`result/` holds only trackable work products (scripts, plans,
-manifests, reports, specs and the like). Catalogue folders are not
+Episode assets enter this repository (Skipper 2026-12-25
+17:05): asset files under the owning raw-asset skill's
+`assets/` with a manifest entry, work products under the
+producing skill's `result/`. Unreleased episode MP4 and VO
+audio never enter, including any `result/` folder. `result/`
+holds only trackable work products (scripts, plans, manifests,
+reports, specs and the like). Catalogue folders are not
 result stores; their READMEs point to the owning skill's `result/`.
 
 ## Versioning and changelogs

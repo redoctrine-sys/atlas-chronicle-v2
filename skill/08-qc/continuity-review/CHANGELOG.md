@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.3.2] - 2026-12-25
+
+- Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.
+- What: Region/tactical [TEST] corrected to [LOCKED 2026-12-25 Vox zoom, home 04]; [TEST] potong_kata/fingerprint WARN; troops/empty-map deduped to pointers.
+- Why: close false-green gates, one rule one home, stale text/pointers; taste decisions stay pending Skipper. Patch bump: gate honesty/pointers, no rule meaning changed.
+
 ## [1.3.1] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's approval 2026-12-25.

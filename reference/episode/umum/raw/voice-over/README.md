@@ -6,4 +6,4 @@ Raw source cards: `YYYYMMDD-umum-voice-over-<source-slug>-reference.md` (catalog
 card). Deconstruction results live in `../../result/voice-over/` as
 `-findings.md`. Status on every entry;
 findings are trial proposals, not rules, until Skipper verdicts
-them. Index: `../../../CATALOG.md`.
+them. Index: `../../../../CATALOG.md`.

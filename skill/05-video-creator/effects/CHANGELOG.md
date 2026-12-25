@@ -1,5 +1,11 @@
 # Changelog — effects
 
+## [1.1.1] - 2026-12-25
+
+- Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.
+- What: Rel/JN deduped to 04/01/07 pointers; quote-placement conflict recorded pending Skipper; dead pointers fixed.
+- Why: close false-green gates, one rule one home, stale text/pointers; taste decisions stay pending Skipper. Patch bump: gate honesty/pointers, no rule meaning changed.
+
 ## 1.1.0 — 2026-12-25
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25 17:12 WIB.
 - What: merged vfx-shaders, state-machine into the single function skill

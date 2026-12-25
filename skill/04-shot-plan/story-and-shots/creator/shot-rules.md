@@ -143,6 +143,13 @@ nothing below decides a pending verdict.
 
 ## Rel transitions
 
+Transition grammar lives here. JN content (what the summary
+says) is owned by `01-script` script-rules; the legal state
+sequence by `05-video-creator/effects` state-rules; execution
+and timing enforcement by `07-assembly`. Those stages point
+here for the transition and are pointed to for their own part —
+no stage restates another's rule.
+
 - [LOCKED Skipper 2026-12-23] Every block transition is Rel
   Fullscreen: coloured rail per arc, still cards with leader lines,
   zoom out → travel the rail → next still fullscreen with the rail
@@ -181,12 +188,12 @@ nothing below decides a pending verdict.
 
 ## Troops and contact
 
-- [LOCKED Skipper 2026-12-24] Troop blocks only when acting/moving:
-  a garrison that is idle and makes no contact is not drawn and not
-  in the legend. A vassal contingent named in the VO gets its own
-  labelled, differently coloured block. A contact beat must show
-  contact. Troops leave a castle only when the script says exit /
-  surrender / sortie. Legend lists only who appears.
+- [LOCKED Skipper 2026-12-24] Acting-troops law (idle garrison,
+  VO-named vassal block, visible contact, castle exit, legend):
+  home `05-video-creator/motion/creator/constraint-rules.md`,
+  pointed to here, never restated. Shot-plan consequence only:
+  a beat declares `pasukan[]` for acting parties alone, so the
+  plan never asks the frame to draw a party the law forbids.
 
 ## Motion thesis and effects
 

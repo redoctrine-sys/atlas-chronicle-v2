@@ -93,6 +93,18 @@ def main():
         m["beats"][3]["fullscreen"] = True; m["beats"][3]["still"]["asal_popup"] = True
         rc, out = probe(manifest=m); expect("04-C fullscreen without vonis_fullscreen WARNs, PASS",
                                             rc == 0 and "WARN" in out and "vonis_fullscreen" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["efek"][0]["kata_pemicu"] = "Damascus"
+        rc, out = probe(manifest=m); expect("04-C effect kata_pemicu not in vo WARNs, PASS",
+                                            rc == 0 and "WARN" in out and "kata_pemicu" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["teks_layar"] = ["B1-01 status: UNVERIFIED"]
+        rc, out = probe(manifest=m); expect("04-C production code in teks_layar WARNs, PASS",
+                                            rc == 0 and "WARN" in out and "teks_layar" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["kanvas"]["frame_km"] = 900
+        rc, out = probe(manifest=m); expect("04-C frame_km != kanvas.frame_km WARNs, PASS",
+                                            rc == 0 and "WARN" in out and "frame_km" in out, out)
         # but a withdrawn popup asset is a locked-rule FAIL, not [TEST]
         m = copy.deepcopy(good)
         m["beats"][1]["popup"] = {"aset_ref": "still/library", "kata_pemicu": "Baghdad"}

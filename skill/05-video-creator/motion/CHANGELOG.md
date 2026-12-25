@@ -1,5 +1,24 @@
 # Changelog — motion
 
+
+## 1.2.0 — 2026-12-25
+- Who: Kowalski (subagent lane B), on Skipper's order 2026-12-25
+  (repair steps 2+5 from the Opus whole-repo review).
+- What: v1 engine pinned for calls from v2 — `engine-pin.json`
+  (repo path `~/workspace/engine-lanjut-20261218`, commit
+  `6268ab1383ecc1e0db089d45e752cdeb1da42995`, entrypoints),
+  `engine_check.py` existence/version checker (HEAD == pin,
+  entrypoints in worktree + pinned tree, `engines/` clean), call
+  shape documented in `engine-executor.md`, fixtures added. The
+  engine is not moved or copied into v2.
+- Why: P0-4 step 5 — stage 05 had no engine and no pinned way to
+  call the v1 executor.
+## [1.1.1] - 2026-12-25
+
+- Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.
+- What: Vassal different-colour enforced in constraint_check (declared color, missing/equal FAIL); zoom + empty-map deduped to 04 pointers; dead pointers fixed.
+- Why: close false-green gates, one rule one home, stale text/pointers; taste decisions stay pending Skipper. Patch bump: gate honesty/pointers, no rule meaning changed.
+
 ## 1.1.0 — 2026-12-25
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25 17:12 WIB.
 - What: merged camera, keyframe-curve, rigging, constraint into the single function skill

@@ -5,6 +5,26 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+
+## [0.8.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane B), on Skipper's order 2026-12-25
+  (repair steps 2+5 from the Opus whole-repo review).
+- What: Sequential gap markers (01 template act boundary:
+  `[NAPAS — hening 3 s]` then `[QUOTE 7 s — ...]`) now record each
+  marker in the additive `penanda_jeda_rinci[]` field
+  (`{jenis, durasi_dtk, label}`, script order); the designed gap
+  still totals 10 s, but `jeda_jenis` stays `null` for a mixed-kind
+  sequence instead of labelling the whole gap `silence`. Contract
+  and vo-rules documented; fixture added.
+- Why: P0-3 — parser summed hening+quote into a 10 s silence, so
+  the locked template pattern could never PASS assembly.
+## [0.7.2] - 2026-12-25
+
+- Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.
+- What: Loudness numbers removed; pointer to 07-assembly home only.
+- Why: close false-green gates, one rule one home, stale text/pointers; taste decisions stay pending Skipper. Patch bump: gate honesty/pointers, no rule meaning changed.
+
 ## [0.7.1] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's approval 2026-12-25.

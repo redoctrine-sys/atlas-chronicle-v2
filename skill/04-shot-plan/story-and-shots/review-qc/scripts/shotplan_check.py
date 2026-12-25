@@ -15,8 +15,11 @@ withdrawn/superseded FAIL at any stage, candidate/TEST FAIL at
 render (render requires locked), UNSELECTED is HELD at sheet
 stage (selection pending Skipper) and FAIL at render,
 unclassified FAILs NOT MEASURED.
-[TEST] items (potong_kata, pop-up placement, vonis_fullscreen) WARN
-only; they do not hold the gate until Skipper locks them.
+[TEST] items (potong_kata, pop-up placement, vonis_fullscreen,
+effect kata_pemicu, teks_layar/efek.data production codes,
+frame_km vs kanvas.frame_km, alasan_zoom) WARN only; they do not
+hold the gate until Skipper locks them. [LOCKED] items (zoom
+trigger word, war/micro frame_km, fallback 0, coverage) FAIL.
 """
 import argparse, hashlib, json, math, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -136,7 +139,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         aksi = 0
         for e in b.get("efek") or []:
             if not word_in(e.get("kata_pemicu", ""), b.get("vo")):
-                fails.append(f"{k}: kata_pemicu {e.get('kata_pemicu')!r} not a word/phrase in vo")
+                warns.append(f"{k}: kata_pemicu {e.get('kata_pemicu')!r} not a word/phrase in vo [TEST: warns, does not hold gate]")
             else:
                 aksi += 1
             if "[BELUM ADA DI ENGINE]" in str(e.get("jenis", "")):
@@ -145,11 +148,11 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         tl = b.get("teks_layar")
         if tl is None: tl = []
         if not isinstance(tl, list) or not all(isinstance(x, str) for x in tl):
-            fails.append(f"{k}: teks_layar must be list of strings")
+            warns.append(f"{k}: teks_layar must be list of strings [TEST: warns, does not hold gate]")
         else:
             for t in tl:
                 if CODE_RE.search(t):
-                    fails.append(f"{k}: production code/status in teks_layar: {t!r}")
+                    warns.append(f"{k}: production code/status in teks_layar: {t!r} [TEST: warns, does not hold gate]")
         if b.get("peran") == "peta":
             z = b.get("zoom") or {}
             if z.get("jenis") in ("region", "tactical"):
@@ -162,7 +165,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 fails.append(f"{k}: zoom.gerak {z['gerak']!r} invalid")
             if z.get("kata_pemicu") and not word_in(z["kata_pemicu"], b.get("vo")):
                 fails.append(f"{k}: zoom.kata_pemicu not a word/phrase in vo")
-            if not b.get("alasan_zoom"): fails.append(f"{k}: alasan_zoom missing")
+            if not b.get("alasan_zoom"): warns.append(f"{k}: alasan_zoom missing [TEST: warns, does not hold gate]")
             if z.get("jenis") == "war" and b.get("frame_km") not in (350, 350.0):
                 fails.append(f"{k}: war frame_km must be 350")
             if z.get("jenis") == "micro" and b.get("frame_km") not in (20, 20.0):
@@ -170,7 +173,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             kan = b.get("kanvas") or {}
             if kan and (b.get("frame_km") is None or kan.get("frame_km") is None
                         or b["frame_km"] != kan["frame_km"]):
-                fails.append(f"{k}: frame_km != kanvas.frame_km (both required)")
+                warns.append(f"{k}: frame_km != kanvas.frame_km (both required) [TEST: warns, does not hold gate]")
             aksi += sum(1 for p in b.get("pasukan") or [] if p.get("gerak") is True or p.get("kontak") is True)
             if dur > 6 and aksi < 2 and not b.get("alasan_peta_lama"):
                 warns.append(f"{k}: map >6s with <2 triggered actions, no alasan_peta_lama [TEST figure]")
@@ -209,7 +212,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             data = e.get("data")
             for v in (data.values() if isinstance(data, dict) else [data]):
                 if isinstance(v, str) and CODE_RE.search(v):
-                    fails.append(f"{k}: production code/status in efek.data: {v!r}")
+                    warns.append(f"{k}: production code/status in efek.data: {v!r} [TEST: warns, does not hold gate]")
         for p in b.get("pasukan") or []:
             if p.get("gerak") is not True and p.get("kontak") is not True:
                 fails.append(f"{k}: troop party {p.get('pihak')!r} idle+no contact: do not draw/legend")

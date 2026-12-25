@@ -57,6 +57,20 @@ def main() -> int:
     case("duplicate rule in second home fails", lambda r: (
         r / "skill/05-video-creator/scene/creator/layout-rules.md"
     ).write_text(RULE + "\n"), 1)
+    case("duplicate rule re-wrapped in second home fails", lambda r: (
+        r / "skill/05-video-creator/scene/creator/layout-rules.md"
+    ).write_text("- Troop blocks are drawn only when the force\n"
+                 "  acts or moves; an idle garrison that makes\n"
+                 "  no contact is never drawn.\n"), 1)
+    case("shared header boilerplate in two homes passes", lambda r: (
+        (r / "skill/01-script/script-forge/creator/script-rules.md")
+        .write_text("[LOCKED Skipper 2026-12-25] Newer wins only "
+                    "between [LOCKED] rules; [TEST] and [PROPOSAL] "
+                    "never override [LOCKED].\n"),
+        (r / "skill/05-video-creator/scene/creator/layout-rules.md")
+        .write_text("[LOCKED Skipper 2026-12-25] Newer wins only "
+                    "between [LOCKED] rules; [TEST] and [PROPOSAL] "
+                    "never override [LOCKED].\n")), 0)
     case("binary outside raw-asset fails", lambda r: (
         r / "skill/05-video-creator/scene/b.png").write_bytes(b"\x89PNG"), 1)
     case("unknown skill folder fails", lambda r: (

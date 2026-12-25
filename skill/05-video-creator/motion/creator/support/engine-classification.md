@@ -4,7 +4,7 @@ Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TE
 
 | Material | Verdict | Home / reason |
 |---|---|---|
-| Engine skill: asset tree, frame render, QA gate, regression | POINTER | EXECUTOR.md contract; code stays v1 |
+| Engine skill: asset tree, frame render, QA gate, regression | POINTER | engine-executor.md contract; code stays v1 |
 | Episode 1204 engine | POINTER | episode 1, not re-rendered |
 | Episode 1258 Baghdad engine | POINTER | reuse per production, beat-path history recorded |
 | Rel Fullscreen engine + examples | POINTER | executes state-machine declarations |

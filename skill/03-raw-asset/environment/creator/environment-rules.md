@@ -7,12 +7,12 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 
 ## §1 Zoom model — newer wins
 
-- [LOCKED Skipper 2026-12-25] Vox model for the world map; the
-  differentiator is its zoom play. Region and tactical are removed
-  as frame categories, replaced by continuous zoom level out of the
-  world map. This beats the five locked levels of 2026-12-22/23
-  (world / region 2000 / tactical 1000 / war 350 / micro 20 km);
-  the old table is superseded, see `support/superseded.md`.
+- [LOCKED Skipper 2026-12-25 10:28-10:29] Vox continuous-zoom
+  model, region/tactical deleted as frame categories: home
+  `04-shot-plan` shot-rules, pointed to here, never restated.
+  Environment consequence only: this skill supplies the one Vox
+  world base the zoom plays on; the old five-level table is
+  superseded, see `support/superseded.md`.
 - [TEST pending Skipper] Zoom-band furniture/label/token re-derivation
   under continuous zoom (audit 2026-12-25: locked assets/furniture
   for only 1 of 152 map units); zoom numbers per beat (1x world,
@@ -31,8 +31,8 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 
 ## §2 Bases and data (E1–E5, E9, E11)
 
-- [LOCKED Skipper 2026-12-25] Vox model + continuous zoom + region/
-  tactical removal (decision). [TEST pending Skipper] the current
+- [TEST pending Skipper] (Vox zoom decision: home `04-shot-plan`
+  shot-rules [LOCKED 2026-12-25], pointed to here.) The current
   flat Vox base facts (1920×1080, no contour/relief, no rivers;
   local 5–8x needs base ≥3840 px wide) and motion feel; relief fade-in on deep zoom
   is [TEST pending Skipper] and production relief must be a clean

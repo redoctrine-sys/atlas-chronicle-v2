@@ -6,4 +6,4 @@ Raw source cards: `YYYYMMDD-episode-02-baghdad-audio-<source-slug>-reference.md`
 card). Deconstruction results live in `../../result/audio/` as
 `-findings.md`. Status on every entry;
 findings are trial proposals, not rules, until Skipper verdicts
-them. Index: `../../../CATALOG.md`.
+them. Index: `../../../../CATALOG.md`.

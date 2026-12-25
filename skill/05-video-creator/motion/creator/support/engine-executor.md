@@ -3,9 +3,36 @@
 The engine is the **executor**, not a discipline and not a rule
 home. It renders what the discipline skills declare; it does not
 decide camera, colour, layout, rigging, effects, state, or sync.
-No engine code is copied into this repository by this selection;
-the v1 engines stay in the v1 repository until a separate,
-explicit migration decision by Skipper.
+No engine code is copied into this repository; the v1 engines stay
+in the v1 repository and are called from v2 at a pinned version
+(below). Moving the engine into v2 remains a separate, explicit
+migration decision by Skipper, not taken here.
+
+## Pinned call from v2 (2026-12-25)
+
+- Pin (single home): `engine-pin.json` beside this file — v1 repo
+  path `~/workspace/engine-lanjut-20261218`, full commit
+  `6268ab1383ecc1e0db089d45e752cdeb1da42995`, and the entrypoints
+  v2 may call (block engine, Rel Fullscreen engine, thumbnail
+  engine).
+- Before any engine call from v2, run
+  `python3 skill/05-video-creator/motion/review-qc/scripts/engine_check.py`
+  from the v2 root. It PASSes only when the pinned repo exists,
+  its HEAD equals the pinned commit, every entrypoint exists in
+  the worktree and the pinned tree, and the `engines/` tree is
+  clean. A dirty `engines/` tree FAILs: the worktree code is then
+  not the pinned version, and rendering with it would be
+  unrecorded code. FAIL = do not call the engine; return to the
+  v1 owner lane.
+- Call shape: invoke the entrypoint by absolute path under the
+  pinned repo, e.g.
+  `python3 ~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/block_engine.py <args>`,
+  with episode inputs/outputs outside both repos as the producing
+  stage declares. The render report records the pin commit.
+- Bumping the pin is a deliberate v2 commit touching
+  `engine-pin.json` (plus this skill's CHANGELOG/VERSION) after
+  the new v1 commit exists and `engine_check.py` PASSes against
+  it. Never edit the pin to match a dirty worktree.
 
 ## What exists in v1 (recorded, not migrated)
 

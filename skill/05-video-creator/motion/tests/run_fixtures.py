@@ -2,7 +2,7 @@
 """Run every former-discipline fixture suite of motion."""
 import subprocess, sys
 from pathlib import Path
-SUITES=['constraint_fixtures.py', 'keyframe-curve_fixtures.py']
+SUITES=['constraint_fixtures.py', 'keyframe-curve_fixtures.py', 'engine_fixtures.py']
 def main():
     here=Path(__file__).resolve().parent; bad=0
     for s in SUITES:

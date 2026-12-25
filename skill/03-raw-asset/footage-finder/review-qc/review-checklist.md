@@ -46,9 +46,9 @@ never PASS.
 9. Reference/production separation: no study file in the package,
    no production asset in the study folder.
 10. Atlas panel originals: anachronism label recorded. The panel
-    route/style rules are not migrated yet (empty story-and-shots
-    v2 folder; v1 does not contain them), so the style verdict is
-    NOT MEASURED, never PASS by citation.
+    route/style rules live in `03-raw-asset/still` +
+    `04-shot-plan` (pointed to here); the style verdict is judged
+    there / in 08-qc, never PASS by citation from this skill.
 
 ## [TEST] diagnostics (report only)
 

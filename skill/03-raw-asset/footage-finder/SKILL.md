@@ -32,14 +32,14 @@ Skill-level `support/` holds cross-lane synthesis notes.
   (selected + backup files, systematic names, sha256), and one
   credit-manifest entry per asset in the exact shape of
   `creator/support/output-contract.md`.
-- 04 story-and-shots is not migrated yet (its v2 folder is empty),
-  so the panel-image route (original / generate / card) and the
-  still style rules have no readable home to point at; the v1 skill
-  of that name does not contain them or the credit-manifest schema,
-  and must not be cited as if it did. Until migration, this skill
-  proves licence + floor for panel originals and records the style
-  verdict NOT MEASURED. The `credits-manifest/1` shape used here is
-  the one the 06-audio and 07-assembly judges in this repo read.
+- Panel-image route and still style live in this repo:
+  `03-raw-asset/still` still-rules (panel/style) and
+  `04-shot-plan` shot-rules (which visual per beat), pointed to
+  here. This skill proves licence + era floor for panel
+  originals; the style verdict itself is judged under the still
+  rules / 08-qc, never re-decided here. The
+  `credits-manifest/1` shape used here is the one the 06-audio
+  and 07-assembly judges in this repo read.
 - Not here: shot planning (story-and-shots), still generation,
   map creation, assembly, style study (reference footage is a
   separate folder and separate rules, `creator/footage-rules.md`).

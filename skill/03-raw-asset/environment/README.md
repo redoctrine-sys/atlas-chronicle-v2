@@ -44,7 +44,8 @@ YYYYMMDD-<episode-or-project>-environment-<result-type>-v<major.minor.patch>.<ex
 
 Example: `20261225-baghdad-environment-map-base-selection-v1.0.1.md`
 
-Unreleased episode material (MP4, VO audio, episode assets) never
-enters this repository, including `result/`. The canonical naming
+Episode assets enter this repository under their owning skill
+(Skipper 2026-12-25 17:05); unreleased episode MP4 and VO audio
+never enter this repository, including `result/`. The canonical naming
 and versioning rules are in the repository root `README.md`
 (`../../../README.md`); `result/README.md` repeats the short form.

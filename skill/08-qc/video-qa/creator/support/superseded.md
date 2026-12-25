@@ -14,8 +14,9 @@ and `riset-qc-opensource-beegnyc-20261225.md` (2026-12-25).
   (continuity-review).
 - Five rigid frame levels as QC categories (per-level inset/legend/
   title gates) -> continuous zoom from the world map is the working
-  grammar; region/tactical retirement [TEST 2026-12-25, pending
-  Skipper: lock or trial undecided]; war/micro remain their own
+  grammar; region/tactical deleted as frame categories [LOCKED
+  Skipper 2026-12-25 10:28-10:29, home `04-shot-plan`];
+  war/micro remain their own
   categories. A correct continuous-zoom frame is never failed by a
   per-level gate.
 - HARD H3 wash -> wash dose +1 [2026-12-23]; micro 10 km -> 20 km;

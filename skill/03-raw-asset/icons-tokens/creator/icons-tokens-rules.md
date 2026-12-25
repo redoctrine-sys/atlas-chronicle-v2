@@ -50,13 +50,14 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   covering location. Prolog fire pin accumulation (all fires lit
   together at end, Baghdad same size) is [TEST pending Skipper]
   Vox-classic prolog rule 2026-12-24.
-- [LOCKED Skipper 2026-12-24] Troop blocks (I8) acting-troops rule:
-  blocks only when acting/moving; still garrison making no contact
-  is not drawn; vassal contingent named in VO gets own labelled,
-  differently coloured block; contact shot must show contact; troops
-  leave castle only when script says exit/surrender/sortie. Readable
-  faction colour enforced (Mongol red (168,52,42), Abbasid blue
-  (45,105,185), no black/near-black dots). [LOCKED Skipper
+- [LOCKED Skipper 2026-12-24] Troop blocks (I8): the
+  acting-troops law (idle garrison, vassal block, contact,
+  castle exit, legend) lives in
+  `05-video-creator/motion/creator/constraint-rules.md`, pointed
+  to here, never restated. Token consequence only: a block token
+  exists per acting party, in that party's declared colour
+  (readable faction colours: home `05-video-creator/scene`
+  color-rules, pointed to here). [LOCKED Skipper
   2026-12-23] micro block scale 0.70, logo 0.85.
   Anti-stiffness rigging [TEST pending Skipper], default off.
 - Banner (I9): region/tactical-only scope superseded by continuous

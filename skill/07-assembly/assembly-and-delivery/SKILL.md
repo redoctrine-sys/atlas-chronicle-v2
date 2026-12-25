@@ -37,11 +37,11 @@ copied here — they live in `creator/assembly-rules.md`.
   before any SIAP TINJAU claim; burned-in subtitles plus SRT/VTT
   sidecars, closing credit card, chapters, description draft,
   review sheet and render log — the morning package at status
-  SIAP TINJAU (ready for Skipper review) only after 07, then
-  Unlisted upload only on Skipper's order.
+  SIAP TINJAU (ready for Skipper review) only after 08-qc
+  G-VIDEO-QA, then Unlisted upload only on Skipper's order.
 - Not here: script, VO recording, shot planning, map/still creation,
-  music/SFX choice, title/thumbnail rules (04), visual QC verdicts
-  (07). Assembly rejects failed inputs back to their owner stage.
+  music/SFX choice, title/thumbnail rules (03-raw-asset/thumbnail),
+  visual QC verdicts (08). Assembly rejects failed inputs back to their owner stage.
 
 ## Procedure
 
@@ -60,7 +60,7 @@ copied here — they live in `creator/assembly-rules.md`.
    completeness, fallback 0, text/order/directed pauses == locked
    script via the official 02 parser, blocks == script headings,
    Rel five inputs, kata_ts per word, VO binding, every used
-   BGM/SFX/room-tone asset judged by 05's ledger_check.py in both
+   BGM/SFX/room-tone asset judged by 06's ledger_check.py in both
    ledger and catalog shapes, attribution in two places). Exit 1 =
    refuse to start, return to the owning stage; exit 3 = NOT
    MEASURED, gate not passed.
@@ -85,13 +85,13 @@ copied here — they live in `creator/assembly-rules.md`.
    come from the manifest output, burn-in without frame evidence
    and attribution without both texts are NOT MEASURED (exit 3),
    never a pass. FINAL also requires the G-AUDIO-B pointer
-   (05-owned, [TEST pending] code-vs-checklist, see rules);
+   (06-owned, [TEST pending] code-vs-checklist, see rules);
    otherwise ANIMATIC.
 8. Hand the assembled file + saved `assembly-qc-report.txt`
    (sha256 + RESULT; loudness numbers owned by assembly-rules,
    pointed to downstream, never waived) to `08-qc/video-qa` for
-   G-VIDEO-QA; only after 07 does the delivery package reach SIAP
-   TINJAU for Skipper's eye/ear verdict.
+   G-VIDEO-QA; only after 08-qc does the delivery package reach
+   SIAP TINJAU for Skipper's eye/ear verdict.
    Only after explicit approval, and only on Skipper's order:
    upload Unlisted first with the AI label and badge; public
    release is a separate Skipper order.
@@ -99,7 +99,7 @@ copied here — they live in `creator/assembly-rules.md`.
 Not shipped in v2 yet: the mix tool (FINAL/ANIMATIC exit-code
 convention in the rules) and a standalone credits gate (`--final`
 binary). Until they ship, FINAL rests on `manifest_check.py
---final` (05's ledger_check.py judging ledger and catalog alike)
+--final` (06's ledger_check.py judging ledger and catalog alike)
 plus the checklist ledger items; without that evidence the output
 cannot be called FINAL. [Status note, not a Skipper lock.]
 

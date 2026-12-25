@@ -66,8 +66,7 @@ illustration, generative, named in `search_spec` and present in
 
 Shared schema `credits-manifest/1` (the shape the 06-audio and
 07-assembly judges in this repo read — no second schema; the
-story-and-shots home is not migrated yet and v1 must not be cited
-for it): top-level `{"aset": [...]}`, per entry `id`, `jenis`
+shot-plan home is `04-shot-plan` shot-rules in this repo): top-level `{"aset": [...]}`, per entry `id`, `jenis`
 (`still`/`clip`; `clip` is [TEST pending Skipper]; unknown `jenis`
 FAILs), `nama`, `sumber` (file-page URL, or own-work marker),
 `lisensi`, `lisensi_url` (evidence matching the licence class),

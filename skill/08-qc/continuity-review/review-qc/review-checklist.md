@@ -4,8 +4,8 @@ Gate name G-CONT [TEST 2026-12-25, pending Skipper]; items are
 pass/fail per written rule in `../creator/continuity-rules.md`
 (pointed to, never restated with new numbers). No score. NOT MEASURED
 is not PASS. [TEST] items are WARN and do not hold the gate pending
-Skipper's verdict, except items marked integration gate in the
-rules, which refuse exactly as written. Render hold [LOCKED
+Skipper's verdict — including "integration gate" items; FAIL
+only under [LOCKED] / evidence integrity. Render hold [LOCKED
 2026-12-25, owned by 07-assembly]: no full-episode render without a
 new Skipper order; a green G-CONT never lifts it. Skipper's eye is
 the last item; the gate never fully passes while it is open.
@@ -44,8 +44,8 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
       empty/placeholder panel; panels/filled == `panels_detail`
       count; every panel matched to a manifest unit with its
       displayed label naming that unit; every unit on a sheet.
-      (Mechanics [TEST, integration gate, pending Skipper]; the
-      combined sheet gate itself is [LOCKED 2026-12-24].)
+      (Mechanics [TEST, pending Skipper]; completeness/coverage
+      FAIL under the combined sheet gate [LOCKED 2026-12-24].)
 - [ ] MANUAL, mandatory: the panels and labels inside the sheet
       image itself checked against `panels_detail` — the script
       cannot prove them and WARNs this on every sheet; a
@@ -56,9 +56,10 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 - [ ] Maximum 4 columns; measured panel width reported, under
       480 px WARN [TEST threshold], or phone-readable version;
       full-size still check also done.
-- [ ] [TEST pending Skipper: region/tactical undecided] Region
-      base carries a readable territory wash. WARN/report only,
-      does not hold the gate.
+- [ ] [TEST pending Skipper] Zoomed map base / data-sheet inset
+      carries a readable territory wash. WARN/report only, does
+      not hold the gate. (Region/tactical categories deleted
+      [LOCKED 2026-12-25], home `04-shot-plan`.)
 - [ ] Rel transition sheet: 2 panels per transition, no empty slot.
 - [ ] Sheet gate result recorded per sheet (file, panels, width,
       failed items); failed sheet not shown as pass evidence.
@@ -98,7 +99,7 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
       `wash-lingkaran`, `popup-menutup-legend`,
       `vignette-berulang`, `label-tempelan`, `region-tanpa-wash`
       — no [LOCKED] tag, so no FAIL), [LOCKED] tells and
-      integration-gate items FAIL (`support/tells-anti-ppt.md`).
+      evidence-integrity items FAIL (`support/tells-anti-ppt.md`).
 - [ ] A defect the eye caught that the audit passed has birthed a new
       tell/check entry plus an upstream lock.
 

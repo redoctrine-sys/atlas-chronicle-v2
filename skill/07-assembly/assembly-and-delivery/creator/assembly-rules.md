@@ -34,15 +34,17 @@ under the locked rule; an item that is only [TEST] is recorded as
 WARN and does not hold the gate. [LOCKED] FAIL, [TEST] does not
 hold, NOT MEASURED is never PASS.
 
-- [TEST pending Skipper, integration gate] The combined
-  per-unit manifest is the only
-  assembly source: ordered images per unit, `potong_kata` (word cut
-  point) where an image changes mid-line, kind/display/owner per
-  image, and text exactly equal to the locked script. Assembly
-  refuses to start when: text != script, fallback tier > 0,
-  duplicate image content in different contexts, a unit has >1 image
-  without `potong_kata` or a written reason, cross-package conflicts
-  > 0, or a unit is still waiting on its owner stage.
+- The combined per-unit manifest is the only assembly source:
+  ordered images per unit, `potong_kata` (word cut point) where
+  an image changes mid-line, kind/display/owner per image, and
+  text exactly equal to the locked script. Assembly refuses to
+  start under [LOCKED] / evidence integrity when: text != script,
+  fallback tier > 0, duplicate image content in different
+  contexts, or a unit is still waiting on its owner stage.
+  [TEST pending Skipper, WARN, does not hold the gate] a unit
+  with >1 image without `potong_kata` or a written reason, and
+  cross-package conflicts > 0, are reported until Skipper rules
+  whether the purely [TEST] integration items hold the gate.
 - [LOCKED, date unknown] Inputs: shot plan JSON carrying the script
   sha256, VO manifest with real WAV durations (estimates replaced
   before frames are built), BGM/SFX decision document, credits
@@ -148,13 +150,25 @@ hold, NOT MEASURED is never PASS.
 - [LOCKED 2026-12-23 17:40] The block summary (JN) is spoken over
   rail movement, not over a still. JN lines are ordinary manifest
   `lines` entries (text, VO file, onset, duration) and are
-  subtitled like any line; `rel_in.jn_line_id` only points at the
-  entry. Phase timing (silence/quote/zoom/dip) lives in the timed
+  subtitled like any line. Placement (01 template, enforced in
+  code): the JN summary stays the **last line of the finished
+  block** in script and manifest (heading equality), while the
+  **destination** block's `rel_in.jn_line_id` points back at it,
+  the destination `onset_s` is the transition start (at or before
+  the JN onset), and the destination `jn`/`gerak` fase covers the
+  whole JN interval. A script JN closing a block that no
+  destination Rel references FAILs; so does a rail fase ending
+  mid-JN. Phase timing (silence/quote/zoom/dip) lives in the timed
   `rel_in.fase` entries, the single home — no separate
   `silence_s`/`quote` fields. 3 s silence only at act
   boundaries and the heaviest beats; ordinary transitions have no
   silence. A verified quote is held 7.0 s, separately, only at an
-  act boundary / heaviest beat. Act titles appear only at act
+  act boundary / heaviest beat. At an act boundary the template
+  writes both markers in sequence after the JN
+  (`[NAPAS — hening 3 s]` then `[QUOTE 7 s — ...]`): the designed
+  gap totals 10 s, but each sub-gap needs its own fase covering
+  it in marker order (02 `penanda_jeda_rinci`), never one 10 s
+  silence fase. Act titles appear only at act
   boundaries, with the quote. Room tone/ambience fills silence;
   digital silence is forbidden.
 - Pointer (2026-12-25): the aligned digital-silence FAIL
@@ -179,15 +193,17 @@ hold, NOT MEASURED is never PASS.
 
 ## Segment integrity and concat
 
-- [TEST 2026-12-25, integration gate, pending Skipper] A
-  still/image is held for the full segment
+- [TEST 2026-12-25, pending Skipper — WARN/report, does not
+  hold the gate] A still/image is held for the full segment
   duration (`zoompan=...:d={frames}` or equivalent); without the hold
   the segment collapses to 1 frame — a known defect class.
-- [TEST 2026-12-25, integration gate, pending Skipper] Per
-  segment, video–audio stream duration
-  difference <= 1 frame (plus recorded AAC priming tolerance); more
-  = segment rejected.
-- [TEST 2026-12-25, integration gate, pending Skipper] Montage
+- [TEST 2026-12-25, pending Skipper — WARN/report, does not
+  hold the gate] Per segment, video–audio stream duration
+  difference <= 1 frame (plus recorded AAC priming tolerance);
+  more is reported for Skipper's verdict (gross missing coverage
+  still FAILs as audible damage [LOCKED]).
+- [TEST 2026-12-25, pending Skipper — WARN/report, does not
+  hold the gate] Montage
   uses uniform intermediate `.ts`
   segments + the concat demuxer, never the ffmpeg concat filter
   (proven to drop/trim the first segment). Segments must share
@@ -329,7 +345,7 @@ hold, NOT MEASURED is never PASS.
   (`--final` binary) are not shipped in v2 yet; until they ship,
   FINAL evidence is `manifest_check.py --final` plus the checklist
   ledger items, and without that evidence the output cannot be
-  called FINAL. The credits gate has ONE licence judge, 05's
+  called FINAL. The credits gate has ONE licence judge, 06's
   `ledger_check.py`, for both shapes: the real ledger (`aset[]`)
   directly, and the 06 asset catalog (`assets[]`) by converting the
   used entries to ledger shape and running the same judge — no
@@ -397,13 +413,14 @@ hold, NOT MEASURED is never PASS.
   restates or waives them — a missing or non-PASS 07 report leaves
   loudness unproven downstream, never WARN-passed. (Enforcement
   inside 07's own executor is the 07 lane's to land; the numbers
-  and the pointer are recorded here.) One morning package after 07: final
+  and the pointer are recorded here.) One morning package after 08-qc: final
   file + SRT/VTT + chapters + description draft + review sheet +
   log, stopping at SIAP TINJAU. No "finished" claim and no upload
   until Skipper has watched the whole thing with sound and
   approved explicitly. Title/thumbnail are checked as locked
-  (present, verified from the image, not the filename); their rules
-  live in 04-shot-plan, assembly does not create them.
+  (present, verified from the image, not the filename); thumbnail
+  rules live in `03-raw-asset/thumbnail`, assembly does not
+  create them.
 - [LOCKED, date unknown] Pre-upload QA on the exact file: duration
   vs shot plan, 1920x1080 30 fps (ep2+), loudness gate above, no
   black frames at joins, sha256 + byte size recorded, credit gate

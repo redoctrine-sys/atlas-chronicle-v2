@@ -134,10 +134,10 @@ never hold this technical gate.
 - [ ] Chapters from final-file onsets, first 00:00, jump-verified in
       the final file; titles carry year range.
 - [ ] Assembled file + saved `assembly-qc-report.txt` (sha256 +
-      RESULT; loudness numbers [LOCKED] here, pointed to by 07,
+      RESULT; loudness numbers [LOCKED] in assembly-rules, pointed to by 08,
       missing/non-PASS report = loudness unproven downstream,
       never WARN-pass) handed to `08-qc/video-qa` (G-VIDEO-QA) —
-      not straight to SIAP TINJAU. Morning package complete after 07 (final +
+      not straight to SIAP TINJAU. Morning package complete after 08-qc (final +
       SRT/VTT + chapters + description draft + review sheet + log)
       at SIAP TINJAU; title and locked thumbnail present and
       verified from the image.

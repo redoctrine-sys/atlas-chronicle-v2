@@ -5,6 +5,29 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+
+## [2.4.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane B), on Skipper's order 2026-12-25
+  (repair steps 2+5 from the Opus whole-repo review).
+- What: JN summary keeps script membership as the last line of the
+  finished block while the destination block's `rel_in.jn_line_id`
+  points back at it, destination onset is the transition start,
+  and the destination jn/gerak fase must cover the whole JN
+  interval (JN over rail movement enforced, unreferenced script
+  JN FAILs). Sequential hening 3 s + quote 7 s markers are judged
+  per sub-gap from 02 `penanda_jeda_rinci`, in marker order.
+  Fixture rewritten to the 01 template shape as written, VO
+  manifest produced by the real 02 writer; break-one-thing probes
+  added for JN reference/rail coverage and silence/quote fase.
+- Why: P0-2/P0-3 — the locked JN-over-Rel pattern and the
+  act-boundary hening+quote sequence could not PASS together.
+## [2.3.2] - 2026-12-25
+
+- Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.
+- What: [TEST] items WARN (potong_kata, digital-silence 0.5s interval); integration items split [LOCKED]/[TEST]; stale stage numbers (06 ledger, SIAP after 08, thumbnail home 03) fixed.
+- Why: close false-green gates, one rule one home, stale text/pointers; taste decisions stay pending Skipper. Patch bump: gate honesty/pointers, no rule meaning changed.
+
 ## [2.3.1] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's approval 2026-12-25.

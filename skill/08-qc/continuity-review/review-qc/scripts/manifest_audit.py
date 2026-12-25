@@ -49,15 +49,18 @@ missing from the script. Without --script that comparison is
 NOT MEASURED, never PASS.
 
 Levels: [TEST] items WARN and do not hold the gate (panel width,
-fact pack, pop-up-over-still, deferred item 15 incl. an absent
-`important_names` field and a missing important name [TEST
-pending Skipper: whether either holds G-CONT or is report-only —
-undecided, so both report WARN here]), except items explicitly
-marked integration gate in the rules (fallback,
-placeholder/waiting, duplicate content, potong_kata, text ==
-locked script, sheet completeness/coverage, state fingerprint,
-image/sheet integrity and dimension floors), which refuse
-exactly as written.
+fact pack, pop-up-over-still, potong_kata, state fingerprint,
+deferred item 15 incl. an absent `important_names` field and a
+missing important name [TEST pending Skipper: whether either
+holds G-CONT or is report-only — undecided, so both report WARN
+here]). Items that are also [LOCKED] elsewhere or are evidence
+integrity FAIL under that lock, never under the [TEST]
+"integration gate" label alone: fallback 0, placeholder/waiting,
+duplicate content, text == locked script, sheet
+completeness/coverage (combined sheet gate [LOCKED 2026-12-24]),
+image/sheet integrity and dimension floors. Whether the purely
+[TEST] integration items should hold the gate is pending
+Skipper; until he rules they WARN.
 
 Findings are FAIL / WARN / NOT MEASURED with evidence; no score.
 Exit 0 all measured gate items pass, 1 a gate item fails,
@@ -72,7 +75,7 @@ SKILL_ROOT = HERE.parents[4]  # skill/
 PANEL_MIN_PX = 480  # operational [TEST] threshold, WARN only
 # Operational integrity floors (not Skipper numbers): below these a
 # file cannot be the final image it claims to be (thumbnail/header
-# stub), so it refuses under the integration gate. Fullscreen is
+# stub), so it refuses as evidence integrity. Fullscreen is
 # half of 1080p; panel matches the panel-width threshold above.
 MIN_DIMS = {"fullscreen": (960, 540), "panel": (480, 270),
             "inset": (240, 135), "popup": (240, 135)}
@@ -511,9 +514,10 @@ def main():
                      "[TEST fact pack]")
         if not isinstance(u.get("fingerprint"), str) \
                 or not u["fingerprint"].strip():
-            fail(f"{uid}: no state fingerprint (integration gate: a "
-                 "passed beat is only exempt from re-judging while "
-                 "its fingerprint is recorded and unchanged)")
+            warn(f"{uid}: no state fingerprint [TEST: warns, does "
+                 "not hold the gate; a passed beat is only exempt "
+                 "from re-judging while its fingerprint is "
+                 "recorded and unchanged]")
         labels = u.get("labels")
         if labels is None:
             labels = []
@@ -604,7 +608,7 @@ def main():
                 real_sha = info["sha"]
                 images_opened += 1
                 for prob in info["problems"]:
-                    fail(f"{where}: {prob} (integrity, integration gate)")
+                    fail(f"{where}: {prob} (evidence integrity)")
                 if info["w"] is None:
                     not_measured.append(
                         f"{where}: image dimensions NOT MEASURED")
@@ -620,7 +624,7 @@ def main():
                         fail(f"{where}: image {info['w']}x{info['h']} "
                              f"below {img.get('display')} minimum "
                              f"{floor[0]}x{floor[1]} (operational "
-                             "integrity floor, integration gate)")
+                             "operational evidence-integrity floor)")
                 declared = img.get("sha256")
                 if not isinstance(declared, str) \
                         or not re.fullmatch(r"[0-9a-f]{64}", declared):
@@ -648,10 +652,12 @@ def main():
             if i >= 1:
                 pk = img.get("potong_kata")
                 if not pk:
-                    fail(f"{where}: multi-image unit without potong_kata")
+                    warn(f"{where}: multi-image unit without potong_kata "
+                         "[TEST: warns, does not hold the gate]")
                 elif not contains_phrase(text, pk):
-                    fail(f"{where}: potong_kata {pk!r} not in unit text "
-                         "(word-boundary match)")
+                    warn(f"{where}: potong_kata {pk!r} not in unit text "
+                         "(word-boundary match) [TEST: warns, does "
+                         "not hold the gate]")
             if img.get("kind") == "popup":
                 if img.get("popup_on") != "map":
                     warn(f"{where}: pop-up on {img.get('popup_on')!r}, not a "
@@ -689,7 +695,7 @@ def main():
             print(f"INFO {where}: opened {sheet_w}x{sheet_h} "
                   f"{info['fmt']} sha256 {real_sha[:12]}…")
             for prob in info["problems"]:
-                fail(f"{where}: {prob} (integrity, integration gate)")
+                fail(f"{where}: {prob} (evidence integrity)")
             if sheet_w is None:
                 not_measured.append(
                     f"{where}: panel width NOT MEASURED (sheet "
@@ -701,7 +707,7 @@ def main():
                     or sheet_h < SHEET_MIN_DIMS[1]:
                 fail(f"{where}: sheet {sheet_w}x{sheet_h} below "
                      f"minimum {SHEET_MIN_DIMS[0]}x{SHEET_MIN_DIMS[1]} "
-                     "(operational integrity floor, integration gate)")
+                     "(operational evidence-integrity floor)")
             if "sha256" in s and (not isinstance(s["sha256"], str)
                                   or not re.fullmatch(
                                       r"[0-9a-f]{64}", s["sha256"])

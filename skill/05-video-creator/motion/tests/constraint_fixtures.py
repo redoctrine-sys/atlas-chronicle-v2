@@ -25,9 +25,11 @@ CLEAN = {"shots": [{"id": "S1", "has_legend": True,
                     "route": True, "route_source": "fact sheet",
                     "schematic": False,
                     "parties": [
-                        party("Mongols", drawn=True, acting=True),
+                        party("Mongols", drawn=True, acting=True,
+                              color="#a8342a"),
                         party("Georgian vassals", drawn=True, acting=True,
-                              vassal=True, vo_named=True, labelled=True),
+                              vassal=True, vo_named=True, labelled=True,
+                              color=[70, 110, 180]),
                         party("Garrison", garrison=True)]}]}
 
 
@@ -41,7 +43,7 @@ CASES = [
     ("clean", CLEAN, 0),
     ("idle-garrison", variant(lambda s: s["parties"][2].update(drawn=True)), 1),
     ("garrison-contact-ok", variant(lambda s: (
-        s["parties"][2].update(drawn=True, contact=True),
+        s["parties"][2].update(drawn=True, contact=True, color="#555555"),
         s["legend"].append("Garrison"))), 0),
     ("vassal-unlabelled", variant(
         lambda s: s["parties"][1].update(labelled=False)), 1),
@@ -68,6 +70,14 @@ CASES = [
         lambda s: s["parties"][2].update(contact=True)), 1),
     ("vassal-not-acting", variant(
         lambda s: s["parties"][1].update(acting=False)), 1),
+    ("vassal-same-colour-as-overlord", variant(
+        lambda s: s["parties"][1].update(color="#A8342A")), 1),
+    ("vassal-colour-missing", variant(
+        lambda s: s["parties"][1].pop("color")), 1),
+    ("overlord-colour-missing", variant(
+        lambda s: s["parties"][0].pop("color")), 1),
+    ("vassal-colour-unreadable", variant(
+        lambda s: s["parties"][1].update(color="blue-ish")), 1),
     # 05-B probes: legend_symbols is a closed enum, never party names
     ("franks-as-symbol", variant(lambda s: s.update(
         legend=["Mongols", "Georgian vassals", "Franks"],

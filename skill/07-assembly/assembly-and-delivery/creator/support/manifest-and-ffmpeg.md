@@ -54,41 +54,46 @@ onsets (assembly-rules, VO placement).
                    "script": "<full script description>",
                    "still": "stills/B01.png", "map": "maps/B01.png",
                    "peta_jenis": "world",
-                   "jn_line_id": "JN1",
                    "fase": [
-                     {"nama": "zoom-out", "mulai_s": 0.0, "selesai_s": 1.0,
-                      "jenis": "gerak"},
-                     {"nama": "rail-move", "mulai_s": 1.0, "selesai_s": 4.0,
-                      "jenis": "jn"},
-                     {"nama": "hening", "mulai_s": 4.0, "selesai_s": 7.0,
-                      "jenis": "silence"},
-                     {"nama": "quote", "mulai_s": 7.0, "selesai_s": 14.0,
-                      "jenis": "quote", "quote": "<verified quote text>"}]},
+                     {"nama": "rail-move", "mulai_s": 0.0,
+                      "selesai_s": 2.5, "jenis": "gerak"}]},
         "lines": [
-          {"id": "JN1", "text": "<locked JN summary text>",
-           "vo_file": "vo/JN1.wav", "onset_s": 1.0,
-           "duration_s": 3.0, "pause_after_s": 0.5,
-           "images": [{"file": "img/JN1.png", "kind": "map",
-                       "display": "fullscreen", "owner": "05",
-                       "potong_kata": null, "fallback_tier": 0}]},
-          {"id": "B01-01", "text": "<locked VO text exactly>",
-           "vo_file": "vo/B01-01.wav", "onset_s": 14.40,
-           "duration_s": 4.10, "pause_after_s": 0.5,
+          {"id": "B1-01", "text": "<locked VO text exactly>",
+           "vo_file": "vo/B1-01.wav", "onset_s": 2.5,
+           "duration_s": 4.10, "pause_after_s": 0.0,
            "kata_ts": [{"kata": "<word>", "i": 0, "mulai_s": 0.0,
                         "selesai_s": 0.3, "ts_sumber": "listened"}],
            "burn_in": true,
-           "images": [{"file": "img/B01-01a.png", "kind": "map",
+           "images": [{"file": "img/B1-01a.png", "kind": "map",
                        "display": "fullscreen", "owner": "05",
-                       "potong_kata": null, "fallback_tier": 0}]}
+                       "potong_kata": null, "fallback_tier": 0}]},
+          {"id": "JN1", "text": "<locked JN summary of Blok 1>",
+           "vo_file": "vo/JN1.wav", "onset_s": 7.0,
+           "duration_s": 3.0, "pause_after_s": 10.0,
+           "images": []}
         ]},
-       {"id": "B02", "heading": "<script heading>", "onset_s": 60.0,
+       {"id": "B02", "heading": "Blok 2 — <family> · <visit> (<years>)",
+        "onset_s": 7.0,
         "rel_in": {"background": "rel/bg.png", "rel": "rel/rail.png",
                    "script": "<full script description>",
                    "still": "stills/B02.png", "map": "maps/B02.png",
-                   "peta_jenis": "world",
-                   "fase": [{"nama": "rail-move", "mulai_s": 60.0,
-                             "selesai_s": 63.0, "jenis": "gerak"}]},
-        "lines": []}
+                   "peta_jenis": "world", "jn_line_id": "JN1",
+                   "fase": [
+                     {"nama": "rail-jn", "mulai_s": 7.0,
+                      "selesai_s": 10.0, "jenis": "jn"},
+                     {"nama": "hening", "mulai_s": 10.0,
+                      "selesai_s": 13.0, "jenis": "silence"},
+                     {"nama": "quote", "mulai_s": 13.0,
+                      "selesai_s": 20.0, "jenis": "quote",
+                      "quote": "<verified quote text>"}]},
+        "lines": [
+          {"id": "B2-01", "text": "<locked VO text exactly>",
+           "vo_file": "vo/B2-01.wav", "onset_s": 20.0,
+           "duration_s": 4.0, "pause_after_s": 0.0,
+           "images": [{"file": "img/B2-01a.png", "kind": "still",
+                       "display": "fullscreen", "owner": "05",
+                       "potong_kata": null, "fallback_tier": 0}]}
+        ]}
      ]}
   ],
   "audio": {"vo_ref_lufs": -23.0,
@@ -105,7 +110,13 @@ onsets (assembly-rules, VO placement).
 
 - JN lines are ordinary entries in `lines` with text, `vo_file`,
   `onset_s`, `duration_s` — spoken over rail movement and subtitled
-  like any line. `rel_in.jn_line_id` only points at that entry.
+  like any line. The JN summary is the last line of the finished
+  block (script membership); the destination block's
+  `rel_in.jn_line_id` points back at it, the destination `onset_s`
+  is the transition start, and its `jn` fase covers the JN
+  interval. At an act boundary the JN `pause_after_s` totals the
+  sequential markers (hening 3 s + quote 7 s = 10 s) while the
+  silence and quote fase cover their sub-gaps in that order.
 - `rel_in` carries all five Rel inputs (Background, Rel, Script,
   Still, Map) plus `peta_jenis`. `fase` is the single home for
   phase timing: silence/quote cues are read from its timed entries
@@ -113,7 +124,7 @@ onsets (assembly-rules, VO placement).
   fields and never recomputed.
 - `"burn_in": false` on a line (quote card) hides only the burned
   subtitle; the SRT stays complete. It is valid only while the line
-  interval overlaps the quote `fase` in its block, and that fase's
+  interval overlaps a quote `fase`, and that fase's
   quote text must equal a script [QUOTE ...] entry.
 - Block `heading` + line membership equal the script headings
   (`## PROLOG` / `### Blok n` segments); merging blocks to skip a

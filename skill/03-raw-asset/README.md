@@ -37,8 +37,9 @@ YYYYMMDD-<episode-or-project>-<skill>-<result-type>-v<major.minor.patch>.<ext>
 
 Example: `20261225-baghdad-data-sheets-data-sheet-selection-v1.0.1.md` (in `data-sheets/result/`).
 
-Unreleased episode material (MP4, VO audio, episode assets) never
-enters this repository. Canonical naming and versioning rules:
+Episode assets enter this repository under their owning skill
+(Skipper 2026-12-25 17:05); unreleased episode MP4 and VO audio
+never enter this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
 
 ## Workflow position

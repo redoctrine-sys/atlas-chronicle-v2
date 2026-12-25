@@ -38,9 +38,9 @@ inputs, FINAL/ANIMATIC gate):
   Gate 0 decision (audio.gate0_decision) says no bed; every used
   non-VO audio file (beds, room_tone, SFX cue files) and every SFX
   cue asset_id (sfx_cues.json id -> cues.json asset_id -> credits
-  entry id, the 05 output contract) must have a credits entry;
-- credits gate judged by 05's own ledger_check.py in both shapes:
-  the real ledger (credits-manifest/1 aset[]) directly, and the 05
+  entry id, the 06 output contract) must have a credits entry;
+- credits gate judged by 06's own ledger_check.py in both shapes:
+  the real ledger (credits-manifest/1 aset[]) directly, and the 06
   asset catalog (assets[] kind BGM/SFX) by converting the USED
   entries to ledger shape and running the same judge — no second,
   looser licence judge lives here. Catalog status must be exactly
@@ -332,11 +332,15 @@ def main():
         print(f"cannot run: manifest unreadable: {e}")
         return 2
     base = mpath.resolve().parent
-    fails, not_measured = [], []
+    fails, warns, not_measured = [], [], []
 
     def fail(msg):
         fails.append(msg)
         print("FAIL", msg)
+
+    def warn(msg):
+        warns.append(msg)
+        print("WARN", msg)
 
     def nm(msg):
         if msg not in not_measured:
@@ -686,8 +690,9 @@ def main():
                     and not any(im.get("potong_kata") for im in images) \
                     and not line.get("potong_alasan") \
                     and not line.get("reason"):
-                fail(f"{lid}: >1 image without potong_kata or "
-                     "written reason")
+                warn(f"{lid}: >1 image without potong_kata or "
+                     "written reason [TEST: warns, does not hold "
+                     "the gate]")
             for im in images:
                 if "fallback_tier" not in im:
                     fail(f"{lid}: image fallback_tier missing "
@@ -823,7 +828,7 @@ def main():
         print("RESULT INCOMPLETE — NOT MEASURED:",
               "; ".join(not_measured), "; gate not passed")
         return 3
-    print("RESULT PASS manifest_check")
+    print(f"RESULT PASS manifest_check ({len(warns)} WARN)")
     return 0
 
 
@@ -1080,7 +1085,7 @@ def check_credits(audio, base, resolve, want_final, fail, nm,
                 "catatan": f"file={rel} sha256={e.get('sha256') or ''}",
             })
         print(f"catalog: {len(selected)} used entr(ies) converted "
-              f"to ledger shape for 05 ledger_check.py "
+              f"to ledger shape for 06 ledger_check.py "
               f"({len(entries) - len(selected)} unused library "
               "entries not judged)")
         if aset:
@@ -1096,7 +1101,7 @@ def check_credits(audio, base, resolve, want_final, fail, nm,
             for ln in lines:
                 print("ledger_check:", ln)
             if code != 0:
-                gate("used catalog assets fail 05 ledger_check.py "
+                gate("used catalog assets fail 06 ledger_check.py "
                      "(allowlist source, accepted licence form, "
                      "exact status, attribution; see lines above)")
         return

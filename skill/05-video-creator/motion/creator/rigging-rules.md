@@ -5,8 +5,8 @@ Single canonical home for troop/ship movement-rig rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`support/superseded.md`, one line each. The five war-model
-profiles live in `support/rig-profiles.md`.
+`support/rigging-superseded.md`, one line each. The five war-model
+profiles live in `support/rigging-rig-profiles.md`.
 
 Status honesty: the five rigs and the anti-stiff rig are
 [TEST 2026-12-23, Skipper's order to build, feel awaiting his

@@ -6,4 +6,4 @@ Raw source cards: `YYYYMMDD-umum-shot-plan-<source-slug>-reference.md` (catalogu
 card). Deconstruction results live in `../../result/shot-plan/` as
 `-findings.md`. Status on every entry;
 findings are trial proposals, not rules, until Skipper verdicts
-them. Index: `../../../CATALOG.md`.
+them. Index: `../../../../CATALOG.md`.

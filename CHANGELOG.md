@@ -4,6 +4,18 @@ Root-level changes only (README, structure). Skill changes
 live in each skill's own `CHANGELOG.md`. Every entry records the
 date, who changed it, what changed, and why.
 
+## 2026-12-25 — episode assets enter; ownership per rule item
+
+- Who: Kowalski (lane C), Opus full-repo review fix steps 6+7.
+- What: Root + stage/skill READMEs: episode assets enter under
+  their owning skill (Skipper 2026-12-25 17:05); unreleased
+  MP4/VO + credentials still never enter. Reference shelf
+  README pointers fixed one level. check_ownership duplicate
+  detection is per rule sentence (wrapped lines joined), not
+  per physical line; fixtures 10/10.
+- Why: README ban contradicted the 17:05 decision; duplicate
+  rules re-wrapped in a second home passed the old checker.
+
 ## 2026-12-25 — skill references/ folders renamed to support/
 
 - Who: Kowalski, on Skipper's approval (2026-12-25 18:14 WIB,

@@ -57,7 +57,8 @@ not permission.
   (Pexels, Mixkit, Coverr, Pixabay via connector), motion preferred.
 - Era object/artefact/document: museum open access + Commons.
 - Space/weather/earth: NASA first, always.
-- Atlas panel original: panel route not migrated yet (style NOT
-  MEASURED); this map supplies the licence verification.
+- Atlas panel original: panel route/style in `03-raw-asset/still`
+  + `04-shot-plan` (pointed to here); this map supplies the
+  licence verification.
 - Three routes empty for a specific subject = gap signal; climb the
   ladder in writing, never loosen verification.

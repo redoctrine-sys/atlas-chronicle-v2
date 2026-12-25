@@ -17,7 +17,7 @@ home; this file only points.
 | Ship v4, war/micro, movement, anti-stiff, rigging models | rigging (+ ship raw-asset pointer in EXECUTOR) |
 | Subtitle, Rel, title fade, beat, Vox prologue/world zoom | audio-visual-sync (sync) + typography (style) + state-machine (Rel) + layout (title) + camera (zoom) |
 | Data-sheet panel catalogue | layout (placement/set) + keyframe-curve (fill timing) |
-| Active-rules index ATURAN-AKTIF | Selection checklist only; superseded list distributed to each discipline's `creator/support/superseded.md` |
+| Active-rules index ATURAN-AKTIF | Selection checklist only; superseded list distributed to each discipline's `creator/support/<discipline>-superseded.md` |
 | Budget/gates, retention, orchestrator, history, date verification | Other stages / archive; not video-creator rules |
 
 Rule for readers: if a v1 map-timeline statement conflicts with a

@@ -5,7 +5,7 @@ Single canonical home for hard shot constraints.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`support/superseded.md`, one line each.
+`support/constraint-superseded.md`, one line each.
 
 ## Troops that may appear
 

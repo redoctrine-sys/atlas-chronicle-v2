@@ -1,6 +1,6 @@
 # Rel Transitions — classification catalog
 
-[UNSELECTED — awaiting Skipper selection]
+[Historical classification — disposition recorded in `../creator/support/selection-ledger.md` (2026-12-25); UNSELECTED below is the pre-ledger standing, not current]
 
 Material gathered from Atlas v1, custom skills, and beegnyc, classified by kind. Nothing here is an active v2 rule until Skipper selects it one by one. Standing notes record the material's standing in v1 (locked / test / proposal / archive), not a v2 verdict. Shot plan is based on raw asset (stage 03): every visual decision below names the raw material it depends on.
 

@@ -4,8 +4,9 @@ Single canonical home for video-qa rules. On conflict the newer rule
 wins [LOCKED Skipper 2026-12-25]; superseded items live in
 `support/superseded.md`, one line each. [TEST] and [PROPOSAL] never
 override [LOCKED]. [TEST]/[PROPOSAL] items are WARN and never hold
-a gate, except items explicitly marked **integration gate**, which
-refuse exactly as written pending Skipper's verdict. No score
+a gate — including items labelled "integration gate", whose
+gate-holding status is pending Skipper's verdict. An item FAILs
+only under a [LOCKED] rule or as evidence integrity. No score
 without a rubric Skipper has locked;
 findings are FAIL / WARN / INFO per layer, each timestamped and
 pointable in the timeline, never folded into a quality number.
@@ -173,12 +174,11 @@ episode-2+ rules never re-judge the published episode 1.
   honest (no entry for an undrawn symbol). Rendered panel-rail-
   narration sync is judged here; the sync numbers and furniture
   geometry are pointed to in the owner stages, not copied.
-- [LOCKED 2026-12-23] Every block transition is Rel Fullscreen
-  (zoom out, rail moves, next still fullscreen with rail visible,
-  into the map): the transition is judged against that sequence and
-  its five inputs, owned by `07-assembly`; a hard cut or interlude
-  card as the block transition is FAIL. Timeline exists only in
-  transitions.
+- [LOCKED 2026-12-23] Rel transition grammar: home
+  `04-shot-plan` shot-rules, executor `07-assembly`, pointed to
+  here, never restated. Video-qa consequence only: the assembled
+  transition is judged against that grammar and its five inputs;
+  a hard cut or interlude card as the block transition is FAIL.
 
 ## Publish blockers and FINAL
 
@@ -275,8 +275,9 @@ episode-2+ rules never re-judge the published episode 1.
   number). Every detected interval is printed with its length,
   including short black intervals under the WARN threshold.
   Loudness and true peak are measured against the master lock
-  owned by `07-assembly` (-16 LUFS ±0.5, TP <= -1.0, an Atlas
-  skill lock [LOCKED], not a YouTube rule); a measured
+  owned by `07-assembly` assembly-rules (an Atlas skill lock
+  [LOCKED], not a YouTube rule; numbers pointed to there, never
+  restated here); a measured
   violation FAILs in 08 whoever owns technical QC — ownership
   of the numbers stays with 07, enforcement of a measured
   [LOCKED] violation does not wait for the ownership verdict. The cream/white

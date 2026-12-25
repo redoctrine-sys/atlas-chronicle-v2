@@ -9,7 +9,16 @@ Input JSON: {"shots": [{"id": str, "has_legend": bool,
   "parties": [{"name": str, "drawn": bool, "acting": bool,
                "contact": bool, "garrison": bool, "vassal": bool,
                "vo_named": bool, "labelled": bool,
-               "exits_castle": bool, "script_exit": bool}]}]}
+               "exits_castle": bool, "script_exit": bool,
+               "color": "#rrggbb" or [r, g, b]}]}]}
+A VO-named vassal must declare `color`, different from the
+declared colour of every other drawn party in the shot
+[LOCKED 2026-12-24: own labelled block, different colour from
+its overlord]. A missing/unreadable colour on the vassal or on
+any other drawn party FAILs as NOT MEASURED — the difference
+is never taken on trust. Exact equality FAILs; near-identical
+but distinct colours are the MANUAL frame item (no threshold
+is invented here).
 Every flag above is required and must be a real boolean; a missing
 or mistyped flag FAILs as NOT MEASURED, never defaults to false.
 Exit 0 pass, 1 FAIL, 2 cannot run.
@@ -34,6 +43,21 @@ LEGEND_SYMBOLS = {"flood", "fire", "attack", "flank", "retreat",
                   "rout", "route", "sea-route", "contact", "siege",
                   "castle", "port", "capital", "pin", "ship",
                   "banner", "shield"}
+
+
+def norm_color(v):
+    """'#rrggbb' / 'rrggbb' / [r,g,b] -> (r,g,b) ints, else None."""
+    if isinstance(v, str):
+        s = v.strip().lstrip("#")
+        if len(s) == 6 and all(c in "0123456789abcdefABCDEF"
+                               for c in s):
+            return tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))
+        return None
+    if isinstance(v, list) and len(v) == 3 and all(
+            isinstance(x, int) and not isinstance(x, bool)
+            and 0 <= x <= 255 for x in v):
+        return tuple(v)
+    return None
 
 
 def norm_symbol(v):
@@ -86,6 +110,34 @@ def check_shot(shot):
                              f"labelled block: {name}")
         if p["exits_castle"] and not p["script_exit"]:
             fails.append(f"{sid}: castle exit not in script: {name}")
+    for p in parties:
+        if not (isinstance(p, dict) and p.get("name")
+                and p.get("vassal") is True
+                and p.get("vo_named") is True):
+            continue
+        name = p["name"]
+        own = norm_color(p.get("color"))
+        if own is None:
+            fails.append(f"{sid}: VO-named vassal {name} without a "
+                         "readable declared color (#rrggbb or "
+                         "[r,g,b]): different-colour rule NOT "
+                         "MEASURED")
+            continue
+        for q in parties:
+            if q is p or not isinstance(q, dict) \
+                    or q.get("drawn") is not True:
+                continue
+            other = norm_color(q.get("color"))
+            if other is None:
+                fails.append(
+                    f"{sid}: drawn party {q.get('name')} without a "
+                    f"readable declared color: vassal {name} "
+                    "different-colour rule NOT MEASURED")
+            elif other == own:
+                fails.append(
+                    f"{sid}: VO-named vassal {name} colour "
+                    f"{own} equals drawn party {q.get('name')} "
+                    "colour: vassal must differ from its overlord")
     legend = shot.get("legend")
     symbols = shot.get("legend_symbols", [])
     if not isinstance(symbols, list):

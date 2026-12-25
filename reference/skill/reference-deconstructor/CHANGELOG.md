@@ -4,6 +4,12 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.4.1] - 2026-12-25
+
+- Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.
+- What: reference_check per finding: [LOCKED] finding needs own Skipper verdict+date, result/ shelf checked (unknown file FAIL, findings without raw FAIL, raw without findings WARN); fixtures 19/19.
+- Why: close false-green gates, one rule one home, stale text/pointers; taste decisions stay pending Skipper. Patch bump: gate honesty/pointers, no rule meaning changed.
+
 ## [0.4.0] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's approval 2026-12-25

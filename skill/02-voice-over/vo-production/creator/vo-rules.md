@@ -63,7 +63,13 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   default **2.5 s [TEST, awaiting Skipper's verdict — not locked]**.
   `[Layar gelap]` is the end marker and carries no gap. A marker whose
   duration conflicts with an explicit `jeda=` note fails the manifest
-  write; write one or the other.
+  write; write one or the other. Sequential markers (act boundary:
+  `[NAPAS — hening 3 s]` then `[QUOTE 7 s — ...]`, 01 template) sum
+  into the designed gap but are recorded one by one in
+  `penanda_jeda_rinci[]` with kind and duration each; the sequence is
+  never collapsed into a single kind (`jeda_jenis` stays `null` when
+  kinds mix), so 07 can require the 3 s silence fase and the 7 s quote
+  fase separately, in that order.
 - [TEST 2026-12-25, beegnyc trial proposal] Every directed gap
   records its kind and function in the manifest (`jeda_jenis`,
   `jeda_fungsi`, from director notes `jeda_jenis=...`,
@@ -175,8 +181,9 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   gaps skew a unit low; read lane warnings with the gap statistics. Onset/offset per unit are recorded in the manifest;
   gap statistics (count, median, max, tails ≥1.5 s, speech ratio)
   are reported at G-VO, verifying directed gaps with numbers.
-- Loudness numbers are not set here; assembly owns −16 LUFS ±0.5,
-  true peak ≤ −1.0 (internal lock, not a YouTube rule). The two-pass
+- Loudness numbers are not set here; master loudness is owned
+  by `07-assembly` assembly-rules, pointed to here, never
+  restated (internal lock, not a YouTube rule). The two-pass
   loudnorm master stays in assembly; this stage measures and points.
 - [PROPOSAL, date unknown] Batch consistency: pace drift beyond ±5%
   or pitch/energy jumps flag a mixed batch; units beyond 15% pace

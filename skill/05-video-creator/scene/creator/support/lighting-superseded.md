@@ -12,7 +12,7 @@ re-imported as a rule later.
 - Three.js room lighting blueprints (threejs-scenes) -> REJECTED
   as a lighting home; standing limit kept (never for locked
   labels/levels/thumbnail/fortress). Concept note only in
-  `../../support/open-source-synthesis.md`.
+  `../../support/lighting-open-source-synthesis.md`.
 - HyperFrames 3D light/materials -> REJECTED as a rule home;
   Atlas terrain is flat-shaded parchment, not a 3D material scene.
 - Lighting-and-colour one-line habit (cinematic-direction) ->

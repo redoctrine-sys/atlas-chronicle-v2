@@ -9,11 +9,11 @@ line each.
 
 This skill finds and proves visual assets. It does not plan shots,
 generate stills, or assemble. The panel-image route and still style
-belong to story-and-shots, which is not migrated yet (empty v2
-folder; the v1 skill does not contain them), so there is no readable
-home to point at: panel style verdicts are NOT MEASURED here, never
-cited from v1. The `credits-manifest/1` shape is the one the
-06-audio and 07-assembly judges in this repo read.
+live in `03-raw-asset/still` still-rules and `04-shot-plan`
+shot-rules, pointed to here: panel style verdicts are judged
+there / in 08-qc, never re-decided or cited from v1 here. The
+`credits-manifest/1` shape is the one the 06-audio and
+07-assembly judges in this repo read.
 
 ## Position
 
@@ -110,9 +110,10 @@ cited from v1. The `credits-manifest/1` shape is the one the
   (St. Helens seismogram lesson).
 - [LOCKED 2026-12-03] A location beat defaults to a map when a map
   can carry the claim. Atlas exception: panel images follow the
-  story-and-shots panel route (one style per episode; a modern
-  photo that breaks the style is rejected `GAYA`); that route is
-  not migrated yet, so the style verdict is NOT MEASURED here.
+  panel route (one style per episode; a modern photo that breaks
+  the style is rejected `GAYA`); the route/style rules live in
+  `03-raw-asset/still` + `04-shot-plan`, pointed to here, and
+  the style verdict is judged there, not in this skill.
 - [LOCKED, date unknown] Reconstruction is a named fill route, not
   a visual class: parallax-2.5D over a licensed flat base (base
   needs at least 1.15x display area for push-in headroom), or a
@@ -140,7 +141,7 @@ cited from v1. The `credits-manifest/1` shape is the one the
 | Satellite / terrain | NASA, Commons, DVIDS | Date of imagery recorded; terrain that decides an event must be true terrain, representative terrain labelled schematic |
 | Painting | Commons, museum OA | Original only for the event it actually depicts; other-subject painting is not "atmosphere", it is unlabelled anachronism; flat scan, not museum-wall photo |
 | Illustration | Commons, Pixabay, own graphics | Period illustration labelled with its real date; style-transferring a photo makes a labelled AI still, not an illustration pass |
-| Generative (fallback) | own generation under the still rules (not migrated yet; NOT MEASURED here) | Only after original routes for the type are exhausted or unfit, with `original_search_evidence` + `generative_brief` written in the candidate set, `AI generated` label from handover, named figures behind/far/silhouette, non-graphic |
+| Generative (fallback) | own generation under the still rules (`03-raw-asset/still`, pointed to here) | Only after original routes for the type are exhausted or unfit, with `original_search_evidence` + `generative_brief` written in the candidate set, `AI generated` label from handover, named figures behind/far/silhouette, non-graphic |
 
 - [LOCKED Skipper 2026-12-25] A candidate set that only searched
   paintings for a shot whose type is person/place/map/document/
@@ -263,8 +264,9 @@ cited from v1. The `credits-manifest/1` shape is the one the
   4 own graphics, labelled · 5 generated AI under project rules,
   never posing as archive · 6 propose shot change/removal to the
   script owner (this skill proposes with evidence; it does not
-  decide). Atlas panel gaps follow the story-and-shots panel route
-  order instead (not migrated yet; NOT MEASURED here).
+  decide). Atlas panel gaps follow the panel route order in
+  `03-raw-asset/still` + `04-shot-plan` instead (pointed to
+  here).
 - [LOCKED, date unknown] No yt-dlp or similar downloader for
   production footage from any platform. No press-archive, creator
   clip, film/TV material without an explicit written licence.

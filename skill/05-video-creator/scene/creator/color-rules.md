@@ -5,19 +5,18 @@ Single canonical home for colour rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`support/superseded.md`, one line each.
+`support/color-pipeline-superseded.md`, one line each.
 
 ## Wash and bases
 
-- [LOCKED Skipper 2026-12-23 20:55] Territory colouring is wash
-  dose +1, strong-wash gradient, **not HARD H3**: edge 16 px,
-  peak act 0.80 / background 0.55 / vassal 0.65 / grey 0.44,
-  centre fill 0.24. (Vassal peak is stronger than background in
-  the locked values; the older weaker-vassal densities are
-  superseded.) Wash never resembles parchment: it must read
-  clearly different from the parchment base, never merge into it.
-  No verified pixel threshold exists for wash-vs-parchment, so
-  the eye check is mandatory and no threshold is invented.
+- [LOCKED Skipper 2026-12-23 20:55] Wash dose/gradient/peak
+  numbers: home `03-raw-asset/textures-frames`
+  textures-frames-rules §2, pointed to here, never restated.
+  Colour consequence only: wash never resembles parchment — it
+  must read clearly different from the parchment base, never
+  merge into it. No verified pixel threshold exists for
+  wash-vs-parchment, so the eye check is mandatory and no
+  threshold is invented.
 - [LOCKED 2026-12-23] World base feel: parchment olive land, sea
   tonality of the locked land reference, not bluish; no oval
   globe border (2026-12-23), sea unbroken to frame edge. Region/tactical

@@ -6,4 +6,4 @@ Raw source cards: `YYYYMMDD-episode-01-1204-qc-<source-slug>-reference.md` (cata
 card). Deconstruction results live in `../../result/qc/` as
 `-findings.md`. Status on every entry;
 findings are trial proposals, not rules, until Skipper verdicts
-them. Index: `../../../CATALOG.md`.
+them. Index: `../../../../CATALOG.md`.

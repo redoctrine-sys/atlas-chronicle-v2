@@ -929,9 +929,10 @@ def main():
                       and "RESULT FAIL" in
                       (td / "quiet-report.txt").read_text(), out)
                 code, out = run(qc, "--file", str(gap), *full)
-                check("P2 qc 0.8s mid-file digital silence FAIL "
-                      "(0.5s threshold)",
-                      code == 1 and "FAIL digital-silence" in out, out)
+                check("P2 qc 0.8s mid-file digital silence WARN "
+                      "[TEST 0.5s threshold, does not hold gate]",
+                      "WARN digital-silence" in out
+                      and "FAIL digital-silence" not in out, out)
                 code, out = run(qc, "--file", str(black), *full)
                 check("qc black video FAIL (blackdetect)",
                       code == 1 and "FAIL blackdetect" in out, out)

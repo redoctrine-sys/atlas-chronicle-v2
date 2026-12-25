@@ -11,7 +11,8 @@ YYYYMMDD-<episode-or-project>-vo-production-<result-type>-v<major.minor.patch>.<
 
 Example: `20261225-baghdad-vo-production-vo-manifest-v0.7.1.json`
 
-Unreleased episode material — MP4, VO audio and episode assets —
-never enters this repository, including this folder. Keep only
+Episode assets enter this repository under their owning skill
+(Skipper 2026-12-25 17:05); unreleased episode MP4 and VO audio
+never enter this repository, including this folder. Keep only
 results that are meant to be tracked (scripts, plans, manifests,
 reports, specs and the like).

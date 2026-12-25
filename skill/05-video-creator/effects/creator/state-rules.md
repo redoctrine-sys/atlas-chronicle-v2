@@ -5,19 +5,22 @@ Single canonical home for shot/beat state and transition rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`support/superseded.md`, one line each.
+`support/state-machine-superseded.md`, one line each.
 
 States: `map`, `still`, `data-sheet`, `rel`, `quote`. A sequence
 is data; an undeclared state or transition does not render.
 
 ## Rel Fullscreen transitions
 
-- [LOCKED Skipper 2026-12-23] Every block/story change passes
-  through Rel Fullscreen: zoom out -> move/zoom along the rail
-  -> next still fullscreen with the rail still visible -> map.
-  The rail is coloured per arc; still cards connect by leader
-  lines. The timeline exists only inside this transition, never
-  as a frame bar (layout).
+- [LOCKED Skipper 2026-12-23] Rel transition grammar (every
+  block change, sequence, five-input checklist, JN over rail
+  movement, silence/quote placement): home `04-shot-plan`
+  shot-rules; JN content home `01-script` script-rules;
+  executor `07-assembly`. All pointed to here, never restated.
+  State consequence only: `rel` is a legal declared state
+  between block states, and an undeclared transition into or
+  out of it does not render. The timeline exists only inside
+  this transition, never as a frame bar (layout).
 - [LOCKED Skipper 2026-12-23] Rel background is one whole
   parchment sheet (not a split book, not clean white) with faint
   map/compass, regenerated whole per episode with the episode
@@ -28,19 +31,13 @@ is data; an undeclared state or transition does not render.
   numbers on/in the rail, small nodes only; year lives in the
   small caption under the still (year + short description from
   the script).
-- [LOCKED Skipper 2026-12-23] Five-input checklist — Background,
-  Rel, Script, Still, Map; one missing input and final render
-  refuses. The summary (JN lines) is written in the script and
-  spoken by VO over the rail movement, not over a frozen
-  origin-block still; movement does not stop for long.
-- [LOCKED Skipper 2026-12-23 17:40] Breathing silence 3 s only
-  at act boundaries and the heaviest punches, after the spoken
-  summary over the rail; ordinary block transitions carry no
-  silence and no per-block breath hold. A verified quote card
-  appears **only at an act boundary**, held **7 s** after the
-  silence, separate from the caption (Baghdad example: Juwayni
-  T03). Act title likewise only at act boundaries. Subtitle
-  hides only while a quote card shows (assembly gate).
+- Quote placement conflict, PENDING Skipper, not decided here:
+  `01-script` allows a verified quote only at an act boundary;
+  `04-shot-plan`/`07-assembly` also allow the heaviest punch.
+  Until he rules, the state machine declares whichever the shot
+  plan records and G-STATE reports the conflict; neither reading
+  is presented as settled. Subtitle hides only while a quote
+  card shows (assembly gate).
 - [LOCKED Skipper 2026-12-23 17:40] Map entry at most 1.4 s
   after the fullscreen still. Pending Skipper verdict, not
   decided here: map-entry style (push-in + clean cut is the
@@ -91,5 +88,6 @@ is data; an undeclared state or transition does not render.
 - Patching the Rel background; year numbers on the rail;
   summary spoken over a frozen still instead of rail movement.
 - Engine render phases claimed as state rules: executor phases
-  are recorded in `../../atlas-chronicle-engine/EXECUTOR.md`,
+  are recorded in
+  `../../motion/creator/support/engine-executor.md`,
   not copied here.

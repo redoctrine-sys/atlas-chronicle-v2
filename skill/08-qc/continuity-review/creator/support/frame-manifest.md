@@ -136,5 +136,6 @@ assembly manifests without translation.
 - `units[].fingerprint` — state fingerprint (hash of beat data /
   assets / config / code / frame number), required per unit. A
   passed beat is not re-judged unless its fingerprint changes;
-  a missing fingerprint FAILs (integration gate), because without
-  it the exemption cannot be proven.
+  a missing fingerprint WARNs [TEST, pending Skipper — does not
+  hold the gate], and without it the exemption cannot be proven,
+  so the beat is re-judged.

@@ -5,7 +5,7 @@ Single canonical home for data-driven effect and curve rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`support/superseded.md`, one line each.
+`support/keyframe-curve-superseded.md`, one line each.
 
 Status honesty: the effect system is [TEST 2026-12-24, Skipper's
 order to build it data-driven; feel awaiting his eye on sequential

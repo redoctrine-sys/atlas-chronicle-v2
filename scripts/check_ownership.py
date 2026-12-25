@@ -6,10 +6,13 @@ ownership map in the root README is the human-readable home of
 that rule; this script is its machine enforcement).
 
 FAILs when:
-  1. The same rule line (>= 80 normalised chars) appears in the
-     creator/*-rules.md files of two different skills -- a rule
-     copied into a second home instead of pointed to. (SKILL.md
-     procedure boilerplate is shared template, not rule text.)
+  1. The same rule sentence (>= 80 normalised chars, wrapped
+     lines joined, so re-wrapping a copied bullet does not hide
+     it) appears in the creator/*-rules.md files of two
+     different skills -- a rule copied into a second home
+     instead of pointed to. Shared header boilerplate (newer-
+     wins / superseded-pointer / gate-level template sentences,
+     BOILERPLATE below) is template, not rule text.
   2. A file/folder sits in the wrong room:
      - unknown top-level entry, unknown stage, unknown skill folder
      - binary asset files outside skill/03-raw-asset/*/assets/
@@ -49,6 +52,18 @@ BINARY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".zip",
           ".ttf", ".otf", ".tif", ".tiff", ".psd", ".mp4", ".wav"}
 REF_TARGETS = {"script", "voice-over", "raw-asset", "shot-plan",
                "video-creator", "audio", "assembly", "qc"}
+# Header template sentences repeated by design in every rules
+# file; matched as substrings of the normalised sentence.
+BOILERPLATE = (
+    "newer wins only between locked rules",
+    "test and proposal never override locked",
+    "on conflict the newer rule wins",
+    "superseded items live in",
+    "an undated locked rule counts as older",
+    "items are warn and never hold a gate",
+    "single canonical home",
+    "no score without a rubric",
+)
 
 
 def skill_home(rel: Path):
@@ -77,6 +92,8 @@ def main(root: Path) -> int:
             fails.append(f"wrong room: unknown stage skill/{stage.name}")
             continue
         for child in sorted(stage.iterdir()):
+            if child.name == "__pycache__":
+                continue  # gitignored build residue, not a room
             if child.is_dir() and child.name not in STAGES[stage.name]:
                 fails.append(f"wrong room: unknown skill {stage.name}/{child.name}")
             if child.is_dir() and child.name in STAGES[stage.name]:
@@ -121,16 +138,30 @@ def main(root: Path) -> int:
         if home is None:
             fails.append(f"wrong room: rule file with no skill home: {rel}")
             continue
-        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-            norm = re.sub(r"\s+", " ", line.strip().lstrip("-*># ").lower())
-            if len(norm) < 80 or norm.startswith(("http", "|")):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        # Per rule item, not per physical line: join wrapped
+        # lines into bullets/paragraphs, then judge sentences,
+        # so a copied rule re-wrapped at another width still
+        # collides with its home.
+        for block in re.split(r"\n(?=- |# )", text):
+            flat = re.sub(r"\s+", " ", block.replace("\n", " "))
+            flat = flat.strip(" -*#>")
+            if flat.startswith("|"):
                 continue
-            if norm in seen and seen[norm][0] != home:
-                fails.append(
-                    f"duplicate rule in two homes: {seen[norm][0]} ({seen[norm][1]}) "
-                    f"and {home} ({rel}): {norm[:90]}...")
-            else:
-                seen.setdefault(norm, (home, rel.as_posix()))
+            for sent in re.split(r"(?<=[.!?])\s+", flat):
+                norm = re.sub(r"[^a-z0-9 ]", "", sent.lower())
+                norm = re.sub(r"\s+", " ", norm).strip()
+                if len(norm) < 80:
+                    continue
+                if any(b in norm for b in BOILERPLATE):
+                    continue
+                if norm in seen and seen[norm][0] != home:
+                    fails.append(
+                        f"duplicate rule in two homes: {seen[norm][0]} "
+                        f"({seen[norm][1]}) and {home} ({rel}): "
+                        f"{norm[:90]}...")
+                else:
+                    seen.setdefault(norm, (home, rel.as_posix()))
 
     for path in sorted(skill_root.rglob("references")):
         if path.is_dir():

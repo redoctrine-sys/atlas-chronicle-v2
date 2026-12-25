@@ -30,8 +30,9 @@ YYYYMMDD-<episode-or-project>-<skill>-<result-type>-v<major.minor.patch>.<ext>
 
 Example: `20261225-baghdad-assembly-and-delivery-assembly-manifest-v2.3.1.json` (in `assembly-and-delivery/result/`).
 
-Unreleased episode material (MP4, VO audio, episode assets) never
-enters this repository. Canonical naming and versioning rules:
+Episode assets enter this repository under their owning skill
+(Skipper 2026-12-25 17:05); unreleased episode MP4 and VO audio
+never enter this repository. Canonical naming and versioning rules:
 repository root `README.md` (`../../README.md`).
 
 ## Workflow position

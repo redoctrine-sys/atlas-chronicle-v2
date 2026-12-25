@@ -4,8 +4,9 @@ Single canonical home for continuity-review rules. On conflict the
 newer rule wins [LOCKED Skipper 2026-12-25]; superseded items live in
 `support/superseded.md`, one line each. [TEST] and [PROPOSAL] never
 override [LOCKED]. [TEST]/[PROPOSAL] items are WARN and never hold
-a gate, except items explicitly marked **integration gate**, which
-refuse exactly as written pending Skipper's verdict. No score without a rubric Skipper has locked;
+a gate — including items labelled "integration gate", whose
+gate-holding status is pending Skipper's verdict. An item FAILs
+only under a [LOCKED] rule or as evidence integrity. No score without a rubric Skipper has locked;
 gates pass or fail per written item, and a finding is recorded as
 FAIL / WARN / INFO with its evidence, never folded into a number.
 
@@ -193,14 +194,13 @@ Skipper's eye, never silently upgraded or hidden).
   Skipper's eye; the period/face/glyph checks above stay full FAIL.
   Inset on a map surface and inset on a still/data sheet are
   different surfaces; do not flatten the distinction.
-- [LOCKED 2026-12-24] Troops only when acting: a garrison that is
-  still **and** makes no contact (both conditions, exact wording) is
-  not drawn; a vassal contingent named in the VO gets its own
-  labelled, differently coloured block; a contact shot shows contact;
-  troops leave a castle only when the script says exit/surrender/
-  sortie; the legend lists only who appears. Readable Abbasid blue
-  with an anti-near-black gate. The drawing rules live in
-  `05-video-creator`; the verdict and the tells catalogue
+- [LOCKED 2026-12-24] Acting-troops law: home
+  `05-video-creator/motion/creator/constraint-rules.md`, pointed
+  to here, never restated. Continuity consequence only: a frame
+  breaking that law is a FAIL finding here, judged against the
+  constraint home (readable troop colours / anti-near-black
+  gate: home `05-video-creator/scene` color-rules); the verdict
+  list and tells catalogue
   (`../review-qc/support/tells-anti-ppt.md`) live here.
 - [TEST 2026-12-25, pending Skipper] A flood is an irregular wash,
   never a circle (`wash-lingkaran` tell). WARN/report until
@@ -219,13 +219,14 @@ Skipper's eye, never silently upgraded or hidden).
   judged here: zoom lands on the place word, clean still, one slow
   camera move, the same map never two beats running (WARN at sheet
   level; the beat-data dispatcher refusing it upstream is a different
-  layer, do not equalise the levels without a verdict), empty map
-  over 3 s warned, over 6 s needs a written reason or a different
-  visual. Region/tactical retirement as frame categories is
-  [TEST 2026-12-25, pending Skipper: lock or trial undecided]:
-  continuous zoom from the world map is the working grammar, so no
-  per-level gate may fail a correct continuous-zoom frame, and this
-  skill does not present the retirement as locked. War/micro
+  layer, do not equalise the levels without a verdict). Empty-map
+  principle + figures: home `04-shot-plan` shot-rules, pointed to
+  here, never restated. Region/tactical are deleted as frame categories
+  [LOCKED Skipper 2026-12-25 10:28-10:29; rule home
+  `04-shot-plan` shot-rules, pointed to here]: continuous zoom
+  from the Vox world map is the grammar, so no per-level gate may
+  fail a correct continuous-zoom frame, and a frame declared
+  region/tactical is stale data, not a category to judge. War/micro
   remain their own categories.
 
 ## Sheet gate and integration gate
@@ -254,26 +255,30 @@ Skipper's eye, never silently upgraded or hidden).
   the in-image panel/label check is MANUAL and mandatory
   (checklist B), and the audit WARNs it on every sheet so a
   plain/blank sheet never passes silently.
-- [TEST 2026-12-25, pending Skipper: region/tactical retirement
-  lock-or-trial undecided] Region base (including a data-sheet
-  region inset) without a readable territory wash distinct from
-  plain parchment/terrain (`region-tanpa-wash` tell) is reported
-  WARN. It does not hold the gate and no per-level verdict is
-  given while the region/tactical question is open.
-- [TEST 2026-12-25, integration gate, pending Skipper] Draft
-  integration items, proven by real draft defects: fallback tier 0
-  everywhere before render (fallback > 0 refuses render); duplicate
-  image content across units in different contexts = FAIL, checked by
-  hash/content not path, legitimate only as a prolog echo declared in
-  writing in the manifest; multi-image units carry `potong_kata` for
-  every second-and-later image or a written single-image reason, the
-  trigger word present in the unit text; manifest unit text equals
-  the active script word for word (JN lines without the pause-marker
-  prefix); after a script revision, shifted codes mean panel two,
-  Rel, pace sample, manifest, music onsets and subtitles are all
-  re-mapped before assembly. One FAIL refuses integration/final
-  render; in draft mode it is an explicitly recorded failure, never
-  silent.
+- [TEST 2026-12-25, pending Skipper] A zoomed map base
+  (including a data-sheet inset crop) without a readable
+  territory wash distinct from plain parchment/terrain
+  (`region-tanpa-wash` tell) is reported WARN. It does not hold
+  the gate: the wash-readability threshold is undecided. The
+  frame-category question is closed — region/tactical are
+  deleted [LOCKED Skipper 2026-12-25 10:28-10:29, home
+  `04-shot-plan`]; no per-level verdict is given because there
+  are no such levels.
+- Integration items, proven by real draft defects. FAIL under
+  their [LOCKED] homes / evidence integrity, never under a
+  [TEST] label alone: fallback tier 0 everywhere before render
+  (fallback > 0 refuses render); duplicate image content across
+  units in different contexts, checked by hash/content not path,
+  legitimate only as a prolog echo declared in writing in the
+  manifest; manifest unit text equals the active script word for
+  word (JN lines without the pause-marker prefix). [TEST pending
+  Skipper, WARN, does not hold the gate] multi-image units carry
+  `potong_kata` for every second-and-later image or a written
+  single-image reason, the trigger word present in the unit text;
+  after a script revision, shifted codes mean panel two, Rel,
+  pace sample, manifest, music onsets and subtitles are all
+  re-mapped before assembly. Whether the purely [TEST] items
+  should hold the gate is pending Skipper's verdict.
 - [TEST 2026-12-25, pending Skipper] Fullscreen map reaches the
   frame edge; a cream/white box margin on the **assembled frame**
   (not the source panel) is WARN. **This bullet is the one home
@@ -292,8 +297,8 @@ Skipper's eye, never silently upgraded or hidden).
   addressed `panel:beat` in the form **evidence + thesis question**:
   evidence is measured (number/field/hash/colour), motion criticism
   carries a number, not a feeling. [TEST] findings are WARN for
-  Skipper's eye and never hold the gate; only integration-gate
-  items FAIL as written. Passing the audit is
+  Skipper's eye and never hold the gate; an item FAILs only
+  under a [LOCKED] rule or as evidence integrity. Passing the audit is
   not proof of taste and never replaces the eye/ear verdict; a defect
   the eye catches that the audit passed must birth a new tell/check
   entry plus an upstream lock. In v2 the shipped mechanical layer is

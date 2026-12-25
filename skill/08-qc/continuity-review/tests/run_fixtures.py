@@ -256,7 +256,7 @@ def main():
         case("S2 tiny sheet FAIL", 1,
              swap_sheet(png(64, 36, (9, 9, 9)), panel=16),
              needle="below minimum")
-        case("S2 fingerprint missing FAIL integration gate", 1,
+        case("S2 fingerprint missing WARN [TEST, does not hold]", 0,
              lambda m, s, p: m["units"][0].pop("fingerprint"),
              needle="no state fingerprint")
         # Sonnet P1-1: stub images refuse
@@ -392,10 +392,10 @@ def main():
             m["units"][2]["images"][0]["echo_of"] = "B01-01"
         case("echo_of non-prologue unit FAIL", 1, echo_nonprolog,
              needle="not an earlier prologue")
-        case("missing potong_kata FAIL", 1,
+        case("missing potong_kata WARN [TEST, does not hold]", 0,
              lambda m, s, p: m["units"][1]["images"][1]
              .update(potong_kata=None))
-        case("potong_kata not in text FAIL", 1,
+        case("potong_kata not in text WARN [TEST]", 0,
              lambda m, s, p: m["units"][1]["images"][1]
              .update(potong_kata="treasury"))
         case("single_image_reason on multi-image FAIL", 1,

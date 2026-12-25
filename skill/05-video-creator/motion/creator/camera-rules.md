@@ -5,18 +5,16 @@ Single canonical home for map-camera rules.
 [TEST]/[PROPOSAL] never override [LOCKED]. An undated [LOCKED] rule
 counts as older than any dated one; two undated rules in conflict go
 to Skipper. Superseded/rejected items live in
-`support/superseded.md`, one line each.
+`support/camera-superseded.md`, one line each.
 
 ## Zoom model — newer wins
 
-- [LOCKED Skipper 2026-12-25] The Vox model is used for the world
-  map, and its difference is the zoom play. The **region
-  (2000 km) and tactical (1000 km) frame categories are deleted**,
-  replaced by **continuous zoom levels from one Vox world-map
-  base**. This deletion supersedes the five-level frame system
-  (2026-12-22/23) for those two categories; war (350 km) and
-  micro (20 km) are not deleted and keep their own bases/rules
-  (rigging, layout).
+- [LOCKED Skipper 2026-12-25 10:28-10:29] Vox continuous zoom,
+  region/tactical deleted as frame categories, war/micro remain:
+  home `04-shot-plan` shot-rules, pointed to here, never
+  restated. Camera consequence only: moves are declared as zoom
+  factor + move kind on the one world base; no region/tactical
+  category may appear in new shot data.
 - [TEST 2026-12-25] Zoom grammar, awaiting Skipper's eye on a
   sounded clip: zoom factor named per beat (readability proposal,
   not Skipper's numbers — about 1x whole world, 2–3x region,
@@ -43,12 +41,11 @@ to Skipper. Superseded/rejected items live in
   the still enters on the event word; one slow camera move per
   transition. "Slow / not dizzying" carries no number until a
   sounded clip is verdicted.
-- [LOCKED Skipper 2026-12-24] Principle, in his words: "I do
-  not want an empty map without action for too long."
-  [TEST pending Skipper] The 3 s warn / 6 s written-reason
-  numbers come from a v1 trial row, not a final lock; they warn
-  and demand a written reason in the shot plan, and are put to
-  Skipper for a verdict rather than gated as locks.
+- Empty-map principle + figures: home `04-shot-plan` shot-rules
+  ([LOCKED] principle, [TEST] figures), pointed to here, never
+  restated. Camera consequence only: a held framing that the
+  plan's written reason does not cover is reported, not filled
+  with invented motion.
 - [TEST 2026-12-24] Content alternates (fire / still / zoom in /
   zoom out); the same map two beats running is rejected at plan
   check. A place-marking fullscreen still is preceded by a zoom

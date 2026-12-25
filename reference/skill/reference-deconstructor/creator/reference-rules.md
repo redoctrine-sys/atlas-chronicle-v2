@@ -61,6 +61,12 @@ is NOT MEASURED, never PASS.
 - On Skipper's verdict: record it on the entry with date; adopted
   findings are written as rules in the target skill's home with
   its changelog entry; rejected findings stay marked rejected.
+  Status is per finding: a finding tagged [LOCKED] carries its
+  own Skipper verdict + date in the bullet, and the checker
+  FAILs it otherwise — a [TEST] tag elsewhere in the file
+  exempts nothing. The result/ shelf is checked: findings pair
+  with their raw card, unknown shelf files FAIL, a raw card
+  without findings WARNs.
 - No score without a rubric locked by Skipper.
 
 ## 6. Workflow position [LOCKED Skipper 2026-12-25]

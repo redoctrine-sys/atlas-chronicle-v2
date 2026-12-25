@@ -44,7 +44,7 @@ script-checked when its input is absent.
 | `inset-di-atas-still` | WARN [TEST, pending Skipper] | inset over a clean still (same status as the rule: WARN for Skipper's eye) |
 | `panel-kosong` | FAIL (sheet) | empty/placeholder panel on a sheet claimed complete (74-panel sheet, 4 empty slots) |
 | `sheet-basi-label/-aset/-hash` | FAIL (sheet) | stale sheet: label, asset or hash behind the manifest |
-| `region-tanpa-wash` | WARN [TEST, pending Skipper: region/tactical undecided] | region base without readable territory wash |
+| `region-tanpa-wash` | WARN [TEST, pending Skipper] | zoomed map base / data-sheet inset without readable territory wash (region/tactical categories deleted [LOCKED 2026-12-25]) |
 | `margin-krem-putih` | WARN [TEST] | cream/white box margin on the assembled frame (continuity owns the numbers, video-qa `video_qc.py` executes) |
 | `popup-di-atas-still` | WARN [TEST, pending Skipper] | pop-up over a fullscreen still (13 removed in one draft) |
 | `popup-menutup-legend` | WARN [TEST, pending Skipper] | pop-up covering legend/label/contact (6 units in one lane); fix position/size from the clean base, recorded as a reviewer finding |

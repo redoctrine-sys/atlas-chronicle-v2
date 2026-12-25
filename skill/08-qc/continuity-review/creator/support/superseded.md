@@ -39,11 +39,10 @@ and `riset-qc-videoqa-20261225.md` (2026-12-25).
   v6.5 and episode-2+ Rel Fullscreen / continuous zoom are separate
   surfaces, episode-1 gates never judge episode-2+ frames.
 - HARD H3 wash -> wash dose +1 with graded edge [2026-12-23]; micro
-  10 km -> 20 km [2026-12-23]; region/tactical frame categories ->
-  continuous zoom from the world map is the working grammar
-  [TEST 2026-12-25, pending Skipper: retirement lock or trial
-  undecided — not presented as locked] (drawing numbers owned by
-  05-video-creator, pointed to here).
+  10 km -> 20 km [2026-12-23]; region/tactical frame categories
+  deleted -> continuous zoom from the Vox world map [LOCKED
+  Skipper 2026-12-25 10:28-10:29; rule home `04-shot-plan`
+  shot-rules, pointed to here].
 - Generic figurant archive (lineup, uniform/age ranks, sizing,
   signature accessories, render register, 12 generic checks) ->
   archived, not Atlas rules (named figures from behind/far/silhouette,
@@ -60,6 +59,9 @@ and `riset-qc-videoqa-20261225.md` (2026-12-25).
   width, panels matched to units; reviewer findings live in the
   verdict list [2026-12-25, Opus review fix].
 - Fact pack + verdict list, Rel/specimen sheet formats, pop-up over
-  still, region/tactical retirement written [LOCKED] -> downgraded
-  [TEST pending Skipper] 2026-12-25; [TEST] findings WARN and never
-  hold the gate except explicit integration-gate items.
+  still. Region/tactical retirement was downgraded to [TEST] in
+  this skill 2026-12-25 and restored to [LOCKED Skipper
+  2026-12-25 10:28-10:29] the same day (Vox zoom verdict, home
+  `04-shot-plan`); the downgrade is superseded. [TEST] findings
+  WARN and never hold the gate; FAIL only under [LOCKED] /
+  evidence integrity.

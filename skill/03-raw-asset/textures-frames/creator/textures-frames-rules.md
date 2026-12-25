@@ -39,7 +39,9 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   0.80/background 0.55/vassal 0.65/grey 0.44, centre 0.24, 16 px
   gradient are the region/tactical-era locked numbers; under
   continuous zoom their zoom-band application is [TEST pending
-  Skipper].
+  Skipper]. Vassal peak (0.65, stronger than background 0.55) vs
+  a thinner-than-overlord vassal is likewise pending Skipper's
+  verdict; the numbers above stand until he rules.
   Wash must not resemble/merge into parchment. Disputed = diagonal
   hatching only; vassals overlord colour lower opacity. Change by
   re-rendering base, never patch. Masks: environment E6/E7.

@@ -1,5 +1,11 @@
 # Changelog — scene
 
+## [1.1.1] - 2026-12-25
+
+- Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.
+- What: Wash numbers deduped to 03 textures pointer; zoom home pointer fixed to 04; dead pointers fixed (superseded per discipline, map-creator-pointer).
+- Why: close false-green gates, one rule one home, stale text/pointers; taste decisions stay pending Skipper. Patch bump: gate honesty/pointers, no rule meaning changed.
+
 ## 1.1.0 — 2026-12-25
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25 17:12 WIB.
 - What: merged layout, lighting, color-pipeline into the single function skill

@@ -4,6 +4,34 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.5.0] - 2026-12-25
+
+- Who: Kowalski (agent lane), applying the 2026-12-25 deepening
+  research report on Skipper's order; beegnyc and open-source
+  material enter as trial synthesis only.
+- What: rules section 9 [TEST 2026-12-25 pending Skipper] —
+  output format per mode (video shot table + distribution +
+  sequential profile, image palette roles + small-size
+  legibility, text counts + argument map + disclosure order),
+  counting rules and discrepancy tolerance declared before
+  measuring, claim discipline (confidence mark per finding,
+  dead/failed material kept, single-reference labelled, locked
+  rules pointed at not re-proposed); rules section 10 rejected
+  list with reasons (generate/mimic, similarity/quality scores,
+  authorship/AI-detection, readability grade as target,
+  AGPL/GPL dependencies, brand-token extraction, other
+  creators' engagement benchmarks, Argdown until its licence
+  is verified); review checklist additions + machine-check
+  target corrected to `../../episode`; recurring defects
+  extended; SKILL.md procedure points at sections 9-10.
+  Checker code unchanged in this bump; fixtures re-run.
+- Why: a summary could pass as a deconstruction because no
+  finished-output format existed, and counting/claim rules were
+  decided after measuring. Findings stay [TEST] trial proposals,
+  not rules, until Skipper's verdict on worked entries; no
+  score is assigned (section 5). Minor bump: new trial output
+  contract, no locked rule meaning changed.
+
 ## [0.4.1] - 2026-12-25
 
 - Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.

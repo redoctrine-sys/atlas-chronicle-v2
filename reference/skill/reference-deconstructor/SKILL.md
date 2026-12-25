@@ -35,7 +35,14 @@ Skipper.
    measure first (`## Measurements` before `## Findings`), two
    tools for the same measurement with discrepancies flagged,
    every finding ends with an `Evidence:` pointer (timestamp,
-   pixel region, or line); no evidence fails the gate. Findings
+   pixel region, or line); no evidence fails the gate. Output
+   format per mode, counting rules declared before measuring,
+   and claim discipline (confidence mark per finding, dead/failed
+   material kept, single-reference labelled) are rules §9
+   [TEST 2026-12-25 pending Skipper], synthesised from beegnyc
+   (trial proposal, not Atlas rule) and open-source practice;
+   §10 lists what that synthesis rejected and why (no
+   generate/mimic path, no score, no AI-detection). Findings
    per target skill: technique, structure, numbers with their
    origin. No verbatim copying.
 4. Mark every finding `[TEST pending Skipper]`; list conflicts

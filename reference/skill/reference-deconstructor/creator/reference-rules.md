@@ -171,3 +171,180 @@ worked entries.
   MEASURED` is honest bookkeeping for entries catalogued before
   this rule; it also fails the gate until the entry is re-measured
   — it never passes as evidence.
+
+## 9. Output format per mode, counting rules, claim discipline
+[TEST 2026-12-25 pending Skipper]
+
+Synthesis [TEST 2026-12-25] of beegnyc editing-taste (trial
+proposal, not Atlas rule) and open-source practice checked
+2026-12-25 (patterns only, no code vendored; licences as reported
+in the research report, verify the LICENSE file before adopting
+any tool). Trial proposal, not locked rule: findings under this
+section are not rules without Skipper's verdict, and no score is
+assigned anywhere in it (section 5). It answers the missing piece
+in section 7: what a finished deconstruction looks like, so a
+summary cannot pass as one. Numbers proposed by beegnyc or
+open-source sources are local trial values, not Atlas gates,
+until Skipper judges worked entries.
+
+### 9.1 Before measuring (all modes)
+
+- One narrow question, one sentence, written on the raw card before
+  the source is opened ("why does the map stay readable while it
+  zooms?", not "Vox style"). Findings that answer no question are
+  notes, not findings.
+- Sample manifest: source, URL or file identity, date accessed,
+  version/commit for a repository, and the exact range studied
+  (video timecode range, image file, text lines). A finding outside
+  the studied range does not exist.
+- Counting rules written before measuring: what counts as a shot,
+  whether title/credit cards count, playback speed, what counts as
+  one new piece of information, the tolerance inside which two
+  tools agree (section 8 Discrepancy is judged against this, set in
+  advance, never after seeing both numbers).
+- Engagement, if recorded, is recorded as-is with its date and
+  labelled attention signal, never evidence that a technique works.
+  The source's interest (vendor, agency, platform, SEO) is recorded
+  beside it.
+- What could not be read is declared not read. An unread source is
+  never reconstructed from its title, snippet, or reputation.
+
+### 9.2 Claim discipline (all modes)
+
+- Every finding carries, beside its Evidence pointer (section 8),
+  one confidence mark: [measured] tool number under it, [inferred]
+  reading of measured material, [unknown] not enough information.
+  Inventing a value is worse than writing [unknown].
+- Adjectives without a pointer are banned in findings ("dynamic",
+  "cinematic", "engaging"). A finding is a testable statement:
+  what happens, where, how often, under what condition.
+- Dead and failed material stays in: shots/frames/lines that do
+  nothing or break the pattern are listed, not trimmed away to make
+  the conclusion clean. A pattern and its breaks are both findings.
+- One reference yields opinion. A pattern seen in two or more
+  references of the same format and absent in one different format
+  may be proposed as a candidate pattern [TEST]; anything from a
+  single reference is labelled single-reference on the entry.
+  Numbers are never imported from another context (ad, short,
+  film) as Atlas numbers; they enter only as local trial values.
+- Fixed vs flexible: each finding says whether the reference holds
+  it fixed or varies it, and what to imitate vs ignore is written
+  per finding, not once for the whole source. The do-not list
+  (what this reference must not teach us) is a required section.
+- Provenance is not truth: metadata or Content Credentials present
+  does not prove a claim; absent does not prove fake or AI-made.
+- A finding that restates an already [LOCKED] Atlas rule is not a
+  finding: the entry points at the locked rule's home instead.
+  Reference work must not reopen locked rules by relabelling them
+  [TEST], nor claim our own rules as outside findings.
+
+### 9.3 Mode video — output
+
+Measurements, in this order: probe; counting rules; cut list from
+two detectors (section 8) with disputed boundaries listed for human
+check — cut detection is a measurement, never timeline truth,
+least of all under continuous zoom; shot table (one row per shot:
+start, end, duration, transition in, camera movement, on-screen
+text and its dwell time, VO words over the shot); distribution
+(count, ASL, median, longest, percent under 1 s) per segment, not
+ASL alone; sequential profile (shot lengths in order per segment);
+audio (loudness, silence spans, music/SFX onsets against cuts);
+colour flow per shot (dominant palette change between shots);
+zoom rate and easing where the camera moves, with the method
+named; information density under the counting rule declared in
+9.1. A trendline claim must survive the shuffle test: if shuffled
+shot lengths wiggle the same way, the structure claim is dropped.
+Outliers (long takes) are kept and named as decisions, not trimmed
+for a tidy distribution.
+
+Findings rest on a contact sheet of one frame per beat/decision,
+timestamped, read mute as a silent story before the video is
+re-watched with sound; frames that change nothing are marked dead.
+Rhythm and sound conclusions are never drawn from the sheet alone.
+VO-to-picture sync is reported as measured offset against the word
+timing, not as an impression of tightness.
+
+### 9.4 Mode image — output
+
+Measurements: dimensions and provenance (EXIF/IPTC/XMP, Content
+Credentials if present); palette with shares and roles (what each
+colour does — ground, entity, accent, text — not a hex list);
+histogram/luminance; OCR text with positions; perceptual hash
+against near-duplicates; negative-space and hierarchy measured by
+named method (region shares, focal point position), not asserted.
+Legibility is tested at small size: the frame downscaled to the
+sizes viewers actually see, what survives recorded.
+Findings cover subject and iconography, depth, brushwork/texture
+where relevant, and period accuracy — the last as a fact-check
+list handed to the target skill, never settled by looking.
+A reference that is a series of works is deconstructed as a corpus:
+per-work rows plus what is fixed across the series vs what varies
+per work; one frame never speaks for the series. Permanent style
+traits are separated from one-off/episode traits before either
+becomes a finding.
+
+### 9.5 Mode text — output
+
+Measurements: extraction by two tools (section 8); section and
+sentence counts; sentence-length distribution (median, spread,
+longest), paragraph shape, transition and hedging rates, register
+markers — counted before read. Readability formulas, if recorded,
+are descriptive numbers with their origin named, never a quality
+judgement and never a target.
+Findings cover structure, argument (claim, evidence, counterpoint,
+in plain-text argument-map form), disclosure order (what is
+revealed when, and what the reader is made to wait for), language
+style as a DO/DON'T checklist a writer can violate, and rhythm
+when read aloud (sentence lengths against breath, checked by
+reading, not only counting). Source quality is recorded per claim
+the reference makes, not once for the document. A repository
+reference records the exact version/commit read and deconstructs
+folder/rule organisation, not just prose. Voice is profiled,
+content is not extracted: arguments and facts of the source never
+become our material. Sample size is stated; a profile from few
+samples is labelled low-confidence.
+
+## 10. Rejected in the 2026-12-25 synthesis [TEST pending Skipper]
+
+Not adopted, with reasons, so they do not re-enter through another
+door. This list is itself a trial synthesis, not a locked ban,
+except where it restates an already [LOCKED] rule (section 5, no
+score without a rubric locked by Skipper).
+
+- **Generate/mimic from a reference** (clipmimic `--generate`,
+  replicate rebuild, anydesign rebuild-prompt, Reverse-any-video
+  style-spec as a production prompt): reverses this skill's
+  direction. The deconstructor produces [TEST] findings for
+  Skipper's verdict; a path that directly produces an imitation
+  skips the verdict and blurs style vs content. The measurement
+  patterns are taken, the production path is not.
+- **Style-similarity scores/rankings** (CLIP semantic ranking,
+  palette score, quality score, taste-model QC score): no rubric
+  locked by Skipper exists; a score without a rubric is banned by
+  section 5. Measured similarity is not a taste verdict.
+- **Authorship/AI-detection** (pystylometry modules): answers a
+  question this skill does not ask, and its output is easily read
+  as a provenance verdict. Rejected, not postponed.
+- **Readability grade as quality/target**: the formulas were built
+  for English school text; a history VO script is not that.
+  Descriptive numbers are allowed, gates are not.
+- **Essentia (AGPL + non-commercial weights) and aubio (GPL-3.0)
+  as dependencies**: licence burden out of proportion; librosa
+  (ISC) + external ffmpeg already cover tempo/energy/coarse
+  onsets. VIAN/Advene (GPL) likewise: pattern allowed, vendoring
+  not.
+- **DESIGN.md/brand tokens as findings**: extracting another
+  site's design system for reuse copies the surface; only the
+  "role + evidence" pattern and its stability classification may
+  enter, tested on our own material.
+- **Other creators' retention/engagement benchmarks**: platform
+  definitions are recorded as definitions, not targets; someone
+  else's curve is not our data.
+- **One reference → rule, ASL alone, trendline without the shuffle
+  test, numbers from another context imported raw**: each already
+  rejected by its own source (beegnyc, trial proposal); recorded
+  here so they do not enter through the open-source door.
+- **Argdown as a dependency now**: its licence is unclear from the
+  2026-12-25 search (README says MIT, no LICENSE file found).
+  Study-only until verified; the argument-map pattern needs no
+  tool.

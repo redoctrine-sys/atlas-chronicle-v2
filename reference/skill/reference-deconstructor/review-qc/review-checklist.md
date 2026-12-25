@@ -17,4 +17,30 @@
       single-source; every finding ends with an Evidence pointer
       (timestamp / pixel region / line). No evidence = FAIL.
 - [ ] Machine check passes:
-      `python3 review-qc/scripts/reference_check.py ..`
+      `python3 review-qc/scripts/reference_check.py ../../episode`
+
+## Additions — output format and claim discipline (rules section 9)
+[TEST 2026-12-25 pending Skipper]
+
+Synthesis [TEST 2026-12-25] of beegnyc (trial proposal, not
+Atlas rule) and open-source practice; findings checked here are
+not rules without Skipper's verdict, and no score is assigned.
+
+- [ ] Narrow question, sample manifest (range studied, date,
+      version/commit), and counting rules present before
+      Measurements; discrepancy tolerance declared in advance.
+- [ ] Output format of the mode present: video shot table +
+      distribution + sequential profile; image palette roles +
+      small-size legibility; text counts + argument map +
+      disclosure order. A summary without the mode's table FAILs.
+- [ ] Every finding: Evidence pointer, confidence mark
+      ([measured]/[inferred]/[unknown]), fixed-vs-flexible,
+      imitate-vs-ignore; do-not list present; dead/failed
+      material listed; single-reference findings labelled.
+- [ ] No finding restates a [LOCKED] rule as [TEST]; locked
+      material is pointed at, not re-proposed.
+- [ ] Engagement dated and labelled attention signal; source
+      interest recorded; unread parts declared unread.
+- [ ] Nothing from the rejected list (rules section 10) used:
+      no generate/mimic path, no similarity/quality score, no
+      authorship/AI-detection, no readability grade as target.

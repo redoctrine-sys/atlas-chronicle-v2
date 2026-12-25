@@ -142,6 +142,9 @@
   events of the arc audit. Locked examples: "The World When
   Constantinople First Fell (1198–1215)", "The World When Baghdad
   Fell (1251–1264)".
+- [LOCKED Skipper 2026-12-25] Years outside the title range are
+  never spoken as specific years. Use relative wording instead:
+  "decades before", "a generation earlier", "years later".
 - [LOCKED Skipper 2026-12-23] At every block and act boundary the
   script carries its own VO line (code JNn): one short summary of
   the block or act just finished plus the bridge to the next. The

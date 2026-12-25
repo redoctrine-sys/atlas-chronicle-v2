@@ -17,8 +17,11 @@ skill/
   03-raw-asset/       still, footage-finder (filled),
                       environment, typography
   04-shot-plan/       story-and-shots
-  05-video-creator/   map-timeline, map-creator, map-code-animation,
-                      atlas-chronicle-engine, rigging-*
+  05-video-creator/   lighting, camera, layout, rigging, constraint,
+                      keyframe-curve, vfx-shaders, color-pipeline,
+                      state-machine, audio-visual-sync,
+                      atlas-chronicle-engine, map-timeline, map-creator,
+                      map-code-animation
   06-audio/           bgm-sfx-creator (filled)
   07-assembly/        assembly-and-delivery (filled)
   08-qc/              continuity-review, video-qa (filled)

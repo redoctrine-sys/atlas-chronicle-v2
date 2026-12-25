@@ -113,7 +113,7 @@
   "old_name": "parchment/blank-antique-parchment-paper-hibrida-c.webp"
  },
  {
-  "name": "parchment/code/region_parchment.py",
+  "name": "parchment/region_parchment.py", "old_name": "parchment/code/region_parchment.py",
   "size": 3777,
   "sha256": "1d46344a925e143dd7a57c267f4b1bab462081df6e13fa869220c864ce3f563a",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -121,7 +121,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/region_parchment.py"
  },
  {
-  "name": "parchment/code/regrading_war_micro.py",
+  "name": "parchment/regrading_war_micro.py", "old_name": "parchment/code/regrading_war_micro.py",
   "size": 13511,
   "sha256": "b65a45193150554141556c769cfb98a5efc802d40216960da4fe6e9de6987695",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -129,7 +129,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/regrading_war_micro.py"
  },
  {
-  "name": "parchment/code/world_parchment.py",
+  "name": "parchment/world_parchment.py", "old_name": "parchment/code/world_parchment.py",
   "size": 2899,
   "sha256": "eb73d207f9fd4bc9598e475aca2fd1b1219ec448e6da21ffe26e3afeac1d8218",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -200,7 +200,7 @@
   "old_name": "rel-background/rel-model-terkunci-20261223.webp"
  },
  {
-  "name": "wash-reference/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png",
+  "name": "wash/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png", "old_name": "wash-reference/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png",
   "size": 2817581,
   "sha256": "a6cf18f65f5ef65fe1d9e93d1b7b1979528f06f3c3b528af64fd56f4935f1e2b",
   "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
@@ -209,7 +209,7 @@
   "old_name": "wash-reference/region-wash-kuat-terkunci-20261223.png"
  },
  {
-  "name": "wash-reference/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png",
+  "name": "wash/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png", "old_name": "wash-reference/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png",
   "size": 2731935,
   "sha256": "918fe26b961fd544b6b7ded6e79496113bc3c67a4d3956470a918e75510bea4e",
   "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",

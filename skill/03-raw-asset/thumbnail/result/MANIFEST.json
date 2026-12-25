@@ -1,6 +1,6 @@
 [
  {
-  "name": "20261225-umum-thumbnail-md-readme-aturan-border-thumbnail.md",
+  "name": "docs/20261225-umum-thumbnail-md-readme-aturan-border-thumbnail.md", "old_name": "20261225-umum-thumbnail-md-readme-aturan-border-thumbnail.md",
   "size": 2790,
   "sha256": "a328457c6689c298a52c9ae37424a0d6d955bac485db431c38a8228ed97fc214",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -9,7 +9,7 @@
   "old_name": "README-aturan-border-thumbnail.md"
  },
  {
-  "name": "20261225-umum-thumbnail-md-readme-aturan-map-thumbnail.md",
+  "name": "docs/20261225-umum-thumbnail-md-readme-aturan-map-thumbnail.md", "old_name": "20261225-umum-thumbnail-md-readme-aturan-map-thumbnail.md",
   "size": 2492,
   "sha256": "e70279bf48a4bb2bae6f737a8dac3a93435f1ce22ca2ca0c26b77bd4506022b6",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -18,7 +18,7 @@
   "old_name": "README-aturan-map-thumbnail.md"
  },
  {
-  "name": "20261225-umum-thumbnail-md-readme-engine-thumbnail.md",
+  "name": "docs/20261225-umum-thumbnail-md-readme-engine-thumbnail.md", "old_name": "20261225-umum-thumbnail-md-readme-engine-thumbnail.md",
   "size": 4510,
   "sha256": "731f7c6aae4810ae2a9b85951829452c137b4205b7d9e8005f82bb8eb9bf3323",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -27,7 +27,7 @@
   "old_name": "README-engine-thumbnail.md"
  },
  {
-  "name": "20261222-umum-thumbnail-png-border-thumbnail-terkunci.png",
+  "name": "border/20261222-umum-thumbnail-png-border-thumbnail-terkunci.png", "old_name": "20261222-umum-thumbnail-png-border-thumbnail-terkunci.png",
   "size": 1328179,
   "sha256": "0349a7fc110bc6b4c9d724d0459e48716abea4673db32b64005379b54d5fb6cf",
   "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
@@ -36,7 +36,7 @@
   "old_name": "border-thumbnail-terkunci-20261222.png"
  },
  {
-  "name": "20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-checker.jpg",
+  "name": "border/20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-checker.jpg", "old_name": "20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-checker.jpg",
   "size": 293952,
   "sha256": "2667ca0aca6fd9dc4d2b61492442932e2c09131078265a2f0ce6cfdc21dbe1c6",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -45,7 +45,7 @@
   "old_name": "border-thumbnail-terkunci-preview-checker-20261222.jpg"
  },
  {
-  "name": "20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-cream.jpg",
+  "name": "border/20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-cream.jpg", "old_name": "20261222-umum-thumbnail-jpg-border-thumbnail-terkunci-preview-cream.jpg",
   "size": 289195,
   "sha256": "9a01ab7a0a81f5c3075ac1d554bf644065f1ab45d9ae15572857e2b71bfad395",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -54,7 +54,7 @@
   "old_name": "border-thumbnail-terkunci-preview-cream-20261222.jpg"
  },
  {
-  "name": "20261222-umum-thumbnail-json-config-engine-thumbnail-terkunci.json",
+  "name": "config/20261222-umum-thumbnail-json-config-engine-thumbnail-terkunci.json", "old_name": "20261222-umum-thumbnail-json-config-engine-thumbnail-terkunci.json",
   "size": 4568,
   "sha256": "104f34565d72a15475585a4e84f6491a7dd31655bf49208ce5f1c0fef41b16c1",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -63,7 +63,7 @@
   "old_name": "config-engine-thumbnail-terkunci-20261222.json"
  },
  {
-  "name": "20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json",
+  "name": "config/20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json", "old_name": "20261222-umum-thumbnail-json-config-map-thumbnail-terkunci.json",
   "size": 6347,
   "sha256": "af75408feae6d31171870b179737332aca3e8aed2d511294510767af24f8ec70",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -72,7 +72,7 @@
   "old_name": "config-map-thumbnail-terkunci-20261222.json"
  },
  {
-  "name": "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20.jpg",
+  "name": "map/20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20.jpg", "old_name": "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20.jpg",
   "size": 412319,
   "sha256": "0f1ebc0abea8b0aad01dd27faf8eaeff27294925ac9e2e3b84fb9029b4e0f899",
   "licence": "Project-proprietary render (font OFL 1.1; Natural Earth river data licence not recorded in v1 thumbnail docs — verify before reuse)",
@@ -81,7 +81,7 @@
   "old_name": "map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg"
  },
  {
-  "name": "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320.jpg",
+  "name": "map/20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320.jpg", "old_name": "20261222-umum-thumbnail-jpg-map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320.jpg",
   "size": 29598,
   "sha256": "bfacab87d762441b77e3ddd621775c3ae172f4217f1986242db57f4fe3958856",
   "licence": "Project-proprietary render (font OFL 1.1; Natural Earth river data licence not recorded in v1 thumbnail docs — verify before reuse)",
@@ -90,7 +90,7 @@
   "old_name": "map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320-20261222.jpg"
  },
  {
-  "name": "render_map_thumbnail_terkunci.py",
+  "name": "code/render_map_thumbnail_terkunci.py", "old_name": "render_map_thumbnail_terkunci.py",
   "size": 4525,
   "sha256": "630df8d2116dbcc86f8a082cdae1c7832b819606b187f591d216162adb945d86",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -98,7 +98,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/aset-terkunci/render_map_thumbnail_terkunci.py"
  },
  {
-  "name": "20261222-umum-thumbnail-jpg-result-thumbnail-border-map-terkunci-cek320.jpg",
+  "name": "border/20261222-umum-thumbnail-jpg-result-thumbnail-border-map-terkunci-cek320.jpg", "old_name": "20261222-umum-thumbnail-jpg-result-thumbnail-border-map-terkunci-cek320.jpg",
   "size": 43791,
   "sha256": "552c6d9d05119e45dbf36fe40bd255a718c3e551f9442cbe8357e9438c173ec2",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -107,7 +107,7 @@
   "old_name": "result-thumbnail-border-map-terkunci-cek320-20261222.jpg"
  },
  {
-  "name": "20261222-umum-thumbnail-jpg-result-thumbnail-border-map-terkunci-final.jpg",
+  "name": "border/20261222-umum-thumbnail-jpg-result-thumbnail-border-map-terkunci-final.jpg", "old_name": "20261222-umum-thumbnail-jpg-result-thumbnail-border-map-terkunci-final.jpg",
   "size": 556147,
   "sha256": "4cdeddff4151975ec240bf051d2728e7ca0fc871ca8fe981c197bb3978e11d23",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -116,7 +116,7 @@
   "old_name": "result-thumbnail-border-map-terkunci-final-20261222.jpg"
  },
  {
-  "name": "thumbnail_engine.py",
+  "name": "code/thumbnail_engine.py", "old_name": "thumbnail_engine.py",
   "size": 5744,
   "sha256": "341846bc02630839a647fa10abbd8ad988c0607f6c0c9f1120da0e9bcd8c820a",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -124,7 +124,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/thumbnail-engine/thumbnail_engine.py"
  },
  {
-  "name": "baghdad/20261225-baghdad-thumbnail-baghdad-1.png",
+  "name": "cover/20261225-baghdad-thumbnail-baghdad-1.png", "old_name": "baghdad/20261225-baghdad-thumbnail-baghdad-1.png",
   "size": 373906,
   "sha256": "e9176a7a44c1e5e40cb4a20dc5bb2d11a55c2dba17c486f846e00471cc80a3da",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
@@ -133,7 +133,7 @@
   "old_name": "calon-20261225/20261225-baghdad-thumbnail-calon-baghdad-1.png"
  },
  {
-  "name": "baghdad/20261225-baghdad-thumbnail-baghdad-2.png",
+  "name": "cover/20261225-baghdad-thumbnail-baghdad-2.png", "old_name": "baghdad/20261225-baghdad-thumbnail-baghdad-2.png",
   "size": 361104,
   "sha256": "27939a2a33d8b3febf9817d1cf9949f2e43517d9c8d66eccd47441e52448daf8",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
@@ -142,7 +142,7 @@
   "old_name": "calon-20261225/20261225-baghdad-thumbnail-calon-baghdad-2.png"
  },
  {
-  "name": "baghdad/20261225-baghdad-thumbnail-baghdad-3.png",
+  "name": "cover/20261225-baghdad-thumbnail-baghdad-3.png", "old_name": "baghdad/20261225-baghdad-thumbnail-baghdad-3.png",
   "size": 353701,
   "sha256": "4393c1f60fbc132b8a6aebc7aa0761f0666e2008793a30e5ec9bd34ebe1c140d",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
@@ -151,7 +151,7 @@
   "old_name": "calon-20261225/20261225-baghdad-thumbnail-calon-baghdad-3.png"
  },
  {
-  "name": "baghdad/20261225-baghdad-thumbnail-baghdad-4.png",
+  "name": "cover/20261225-baghdad-thumbnail-baghdad-4.png", "old_name": "baghdad/20261225-baghdad-thumbnail-baghdad-4.png",
   "size": 361071,
   "sha256": "3b349085921caaeaa415871a97c23b27dac275f58af6d154b703440d96cdca26",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",

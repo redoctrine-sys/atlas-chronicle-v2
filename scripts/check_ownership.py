@@ -19,6 +19,11 @@ FAILs when:
        (migrated assets live in result/; Skipper 2026-12-25 23:32)
      - a raw-asset skill folder other than creator/, result/,
        review-qc/
+     - a raw-asset result/ folder named for status, episode or
+       candidacy instead of asset type (calon-*, locked, test,
+       *-terkunci, episode-*; Skipper 2026-12-25 23:38), an
+       assets/ folder anywhere in raw-asset, or a loose file in
+       result/ root other than MANIFEST.json/README.md
      - *-rules.md outside a skill's creator/
      - reference raw cards outside reference/episode/*/raw/,
        findings outside reference/episode/*/result/
@@ -112,6 +117,31 @@ def main(root: Path) -> int:
                                 f"wrong room: raw-asset skill folder "
                                 f"{child.name}/{subdir.name} (only creator/, "
                                 f"result/, review-qc/)")
+                    for path in sorted(child.rglob("*")):
+                        rel = path.relative_to(child)
+                        if path.is_dir() and "assets" in rel.parts:
+                            fails.append(
+                                f"wrong room: assets/ folder in raw-asset "
+                                f"{child.name}/{rel}")
+                        if rel.parts[0] == "result" and path.is_dir():
+                            for part in rel.parts[1:]:
+                                if (part.startswith("calon")
+                                        or part in ("locked", "test")
+                                        or part.endswith("-terkunci")
+                                        or part.startswith("episode-")):
+                                    fails.append(
+                                        f"wrong room: raw-asset result folder "
+                                        f"named for status/episode, not type: "
+                                        f"{child.name}/{rel}")
+                                    break
+                        if (rel.parts[0] == "result" and len(rel.parts) == 2
+                                and path.is_file()
+                                and path.name not in ("MANIFEST.json",
+                                                      "README.md")):
+                            fails.append(
+                                f"wrong room: loose file in raw-asset "
+                                f"result/ root, not in a type folder: "
+                                f"{child.name}/{rel}")
 
     ref_ep = root / "reference" / "episode"
     if ref_ep.is_dir():

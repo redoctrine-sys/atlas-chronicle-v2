@@ -21,13 +21,13 @@ def build(root: Path):
                          ("05-video-creator", "scene")):
         d = root / "skill" / stage / skill
         (d / "creator").mkdir(parents=True)
-        (d / "result").mkdir()
+        (d / "result" / "pop-up").mkdir(parents=True)
         (d / "SKILL.md").write_text("# skill\n")
         (d / "VERSION").write_text("0.1.0\n")
         (d / "CHANGELOG.md").write_text("# changelog\n")
         (d / "README.md").write_text("# readme\n")
     (root / "skill/01-script/script-forge/creator/script-rules.md").write_text(RULE + "\n")
-    (root / "skill/03-raw-asset/still/result/a.png").write_bytes(b"\x89PNG")
+    (root / "skill/03-raw-asset/still/result/pop-up/a.png").write_bytes(b"\x89PNG")
     (root / "reference/episode/umum/raw/script").mkdir(parents=True)
     (root / "reference/episode/umum/result/script").mkdir(parents=True)
     (root / "reference/skill").mkdir(parents=True)
@@ -74,6 +74,16 @@ def main() -> int:
         r / "skill/05-video-creator/scene/b.png").write_bytes(b"\x89PNG"), 1)
     case("assets folder in raw-asset skill fails", lambda r: (
         r / "skill/03-raw-asset/still/assets").mkdir(), 1)
+    case("calon folder in raw-asset result fails", lambda r: (
+        r / "skill/03-raw-asset/still/result/calon-20261225").mkdir(), 1)
+    case("status folder in raw-asset result fails", lambda r: (
+        r / "skill/03-raw-asset/still/result/locked").mkdir(), 1)
+    case("episode folder in raw-asset result fails", lambda r: (
+        r / "skill/03-raw-asset/still/result/episode-1258").mkdir(), 1)
+    case("loose file in raw-asset result root fails", lambda r: (
+        r / "skill/03-raw-asset/still/result/x.md").write_text("# x\n"), 1)
+    case("type folder in raw-asset result passes", lambda r: (
+        r / "skill/03-raw-asset/still/result/rel-still").mkdir(), 0)
     case("unknown skill folder fails", lambda r: (
         r / "skill/05-video-creator/bogus").mkdir(), 1)
     case("rules file outside creator fails", lambda r: (

@@ -1,5 +1,18 @@
 # Changelog — data-sheets
 
+## [4.0.0] - 2026-12-25
+
+- Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
+  23:38 WIB ("Lakukan kanonikal ini di semua folder raw asset" —
+  folder named for the asset type, no `calon xxx` folder).
+- What: 17 file(s) regrouped by type: `locked/` and `test/` status folders dissolved into type folders (`t3/`, `panel/`, `contact-sheet/`, `claim-sheet/`, `vignette/`); `family-tree/code/` flattened into `family-tree/`.
+  Status/episode stay in file names and `MANIFEST.json`
+  (`old_name` records each previous path); file names unchanged.
+- Why: one canonical folder grammar across all raw-asset
+  skills — folder = type, never status, episode or candidacy.
+  Ownership checker now FAILs `calon*`/`locked`/`test`/
+  `*-terkunci`/`episode-*` folders and loose `result/` root files.
+
 ## [3.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

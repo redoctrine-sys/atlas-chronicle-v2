@@ -1,6 +1,6 @@
 [
  {
-  "name": "code/mapstyle/ep2_frame.py",
+  "name": "code/ep2_frame.py", "old_name": "code/mapstyle/ep2_frame.py",
   "size": 23553,
   "sha256": "c75e1b0a65b47fe0c9b59e86ca9a44de3d8ad38ee2be9957b1d71492d7a6f34b",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -8,7 +8,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/ep2_frame.py"
  },
  {
-  "name": "code/mapstyle/info.py",
+  "name": "code/info.py", "old_name": "code/mapstyle/info.py",
   "size": 9744,
   "sha256": "9291a4762ee9d2f57d905e5dd0dd3f2924ffb1725b139bb279a54f2583bb9840",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -16,7 +16,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/info.py"
  },
  {
-  "name": "code/mapstyle/kit.py",
+  "name": "code/kit.py", "old_name": "code/mapstyle/kit.py",
   "size": 24500,
   "sha256": "da630ba22e5557ec82f7c42de24a69d5cb801f3b1ad9649f29cf645967dbd70c",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -24,7 +24,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/kit.py"
  },
  {
-  "name": "code/mapstyle/label_hierarki.py",
+  "name": "code/label_hierarki.py", "old_name": "code/mapstyle/label_hierarki.py",
   "size": 34261,
   "sha256": "0077e86ee22ecb61ae280406e95f7749578b26fa45be427f4c117b6ea5c8b60b",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -32,7 +32,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/label_hierarki.py"
  },
  {
-  "name": "code/mapstyle/micro_dot.py",
+  "name": "code/micro_dot.py", "old_name": "code/mapstyle/micro_dot.py",
   "size": 15548,
   "sha256": "e8d9f334fc96c51ec9c0cfb6e9f847977fbd3dbda920e459f7169190b5542d3a",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -40,7 +40,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/micro_dot.py"
  },
  {
-  "name": "code/mapstyle/movement.py",
+  "name": "code/movement.py", "old_name": "code/mapstyle/movement.py",
   "size": 46702,
   "sha256": "6d1ad8c0b2c874dbb3262aa7cf0ecfa5bbe00f19b3c7b6e16a5a7762d5061bf1",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -48,7 +48,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/movement.py"
  },
  {
-  "name": "code/mapstyle/region_v17.py",
+  "name": "code/region_v17.py", "old_name": "code/mapstyle/region_v17.py",
   "size": 39084,
   "sha256": "0b9fc65d81452ba291107fd1c909886cfbe65aa20f4c1043157bb31556984fed",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -56,7 +56,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/region_v17.py"
  },
  {
-  "name": "code/mapstyle/sym16.py",
+  "name": "code/sym16.py", "old_name": "code/mapstyle/sym16.py",
   "size": 12173,
   "sha256": "c9b609a92769b9c85aa5ce599cadcc9e9ced341ce33f6cf68cff96361a1e5610",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -64,7 +64,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/sym16.py"
  },
  {
-  "name": "code/mapstyle/symbols.py",
+  "name": "code/symbols.py", "old_name": "code/mapstyle/symbols.py",
   "size": 8903,
   "sha256": "27cc2eb33c628d3c2ae65c8b7d867fbcc168d391740072dafdfd09ea95363599",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -72,7 +72,7 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/symbols.py"
  },
  {
-  "name": "shield/atlas-chronicle-1204/20261225-1204-icons-tokens-shield-shield-kinds.json",
+  "name": "shield/20261225-1204-icons-tokens-shield-shield-kinds.json", "old_name": "shield/atlas-chronicle-1204/20261225-1204-icons-tokens-shield-shield-kinds.json",
   "size": 1496,
   "sha256": "0ee4ab787d3c9a16eea86cd52d7b703c95d8a6c15118b876ce99721a442f7d4c",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -81,7 +81,7 @@
   "old_name": "shield/atlas-chronicle-1204/shield-kinds.json"
  },
  {
-  "name": "shield/atlas-chronicle-1204/20261225-1204-icons-tokens-shield-shield-removed.json",
+  "name": "shield/20261225-1204-icons-tokens-shield-shield-removed.json", "old_name": "shield/atlas-chronicle-1204/20261225-1204-icons-tokens-shield-shield-removed.json",
   "size": 77901,
   "sha256": "c2e858adee1c5d1495e1d2b874db3a77aec51ff0efce3cd906a354b78b7d0281",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -90,7 +90,7 @@
   "old_name": "shield/atlas-chronicle-1204/shield-removed.json"
  },
  {
-  "name": "shield/atlas-chronicle-1258/20261225-baghdad-icons-tokens-shield-shield-kinds.json",
+  "name": "shield/20261225-baghdad-icons-tokens-shield-shield-kinds.json", "old_name": "shield/atlas-chronicle-1258/20261225-baghdad-icons-tokens-shield-shield-kinds.json",
   "size": 972,
   "sha256": "0062614f2b6dad049e0f862a9b440cd9df7afe40d6e371c2e22dd31ab7f52d76",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -99,7 +99,7 @@
   "old_name": "shield/atlas-chronicle-1258/shield-kinds.json"
  },
  {
-  "name": "ship-v4-terkunci/20261225-umum-icons-tokens-ship-v4-terkunci-readme-aturan-ship-v4-terkunci.md",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-readme-aturan-ship-v4-terkunci.md", "old_name": "ship-v4-terkunci/20261225-umum-icons-tokens-ship-v4-terkunci-readme-aturan-ship-v4-terkunci.md",
   "size": 2556,
   "sha256": "f448274bcd6be18ed59150c15f97b404c0f4b77a9cd3e7f6a03803b1ed861c2d",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -108,7 +108,7 @@
   "old_name": "ship-v4-terkunci/README-aturan-ship-v4-terkunci.md"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-besar300.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-besar300.png",
   "size": 63249,
   "sha256": "9c126b5f8d0ed9dfcedb5b482580867f745994e5b86486f4ed1e0dca1fd89b4e",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -117,7 +117,7 @@
   "old_name": "ship-v4-terkunci/png/ship-bizantium-besar300.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-micro86.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-micro86.png",
   "size": 12428,
   "sha256": "7a50df0ab231e4f91cff8fa22cf73b253d30fc2a00353b1eb2d6d25375d1049c",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -126,7 +126,7 @@
   "old_name": "ship-v4-terkunci/png/ship-bizantium-micro86.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-war48.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-war48.png",
   "size": 5434,
   "sha256": "6a1800689bc986ec64e80971e5ef9d03f825752c74b7ed547100bc5e5e190ac8",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -135,7 +135,7 @@
   "old_name": "ship-v4-terkunci/png/ship-bizantium-war48.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-besar300.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-besar300.png",
   "size": 63316,
   "sha256": "2de2e4c7122b89739811fee59b32ff815cb667093757769647a4cf5a772d4b91",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -144,7 +144,7 @@
   "old_name": "ship-v4-terkunci/png/ship-genoa-besar300.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-micro86.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-micro86.png",
   "size": 12428,
   "sha256": "46f1c23f167816d05e4d53b101d490bca0d977a39aa4b79480c515ba861050e6",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -153,7 +153,7 @@
   "old_name": "ship-v4-terkunci/png/ship-genoa-micro86.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-war48.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-war48.png",
   "size": 5445,
   "sha256": "480cc8ebe88e9ed16bc9d8b69e3216300302e28e2f8c9ee81587ee9eb0832c16",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -162,7 +162,7 @@
   "old_name": "ship-v4-terkunci/png/ship-genoa-war48.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-besar300.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-besar300.png",
   "size": 62856,
   "sha256": "a2b92657ad2b596b0e1e43ef61aa8b931deaa2b937b9b42ddb8716ecce4725c2",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -171,7 +171,7 @@
   "old_name": "ship-v4-terkunci/png/ship-latin-besar300.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-micro86.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-micro86.png",
   "size": 12369,
   "sha256": "bf5cd356bd02f503184ebb82552a8ca166dd4bc747aef1b0dfcc90e8a45a1ebb",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -180,7 +180,7 @@
   "old_name": "ship-v4-terkunci/png/ship-latin-micro86.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-war48.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-war48.png",
   "size": 5422,
   "sha256": "d8d18a121d294daa188b353c8c2d3981c055ff232f0c2741ea52173b602d47ac",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -189,7 +189,7 @@
   "old_name": "ship-v4-terkunci/png/ship-latin-war48.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-besar300.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-besar300.png",
   "size": 63654,
   "sha256": "05d27dec261de2a13cd6473e2fe998097d1d1ebe19dfb48cfb43789f0249b568",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -198,7 +198,7 @@
   "old_name": "ship-v4-terkunci/png/ship-mamluk-besar300.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-micro86.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-micro86.png",
   "size": 12471,
   "sha256": "41b5c1964a390a425f4a6ecbce3d801ba4cff2e49ebde38baa5696e8c160dcbf",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -207,7 +207,7 @@
   "old_name": "ship-v4-terkunci/png/ship-mamluk-micro86.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-war48.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-war48.png",
   "size": 5462,
   "sha256": "0c8aaf3dda50186de93bcb465a0121a7782a301e1a7916b3d07e939d80d614dd",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -216,7 +216,7 @@
   "old_name": "ship-v4-terkunci/png/ship-mamluk-war48.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-besar300.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-besar300.png",
   "size": 63105,
   "sha256": "1cdbec89e8bd479a045df0d3d2f1c86eb415d5a21eb5329c51847468b1618a34",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -225,7 +225,7 @@
   "old_name": "ship-v4-terkunci/png/ship-mongol-besar300.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-micro86.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-micro86.png",
   "size": 12396,
   "sha256": "32156f55a16c648764fba1c9e9590f992910de661bc8592a3130edffc4e3fd37",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -234,7 +234,7 @@
   "old_name": "ship-v4-terkunci/png/ship-mongol-micro86.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-war48.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-war48.png",
   "size": 5430,
   "sha256": "bddf4a58a5ffca2720b2c62c6e115f6f481d0062730ca119b0e7a9c788b3938f",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -243,7 +243,7 @@
   "old_name": "ship-v4-terkunci/png/ship-mongol-war48.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-besar300.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-besar300.png",
   "size": 63582,
   "sha256": "49e5e8527b7411f1e74496e58786cdf66c00dc0a6aeda2ba7e933abb2a7dd1a9",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -252,7 +252,7 @@
   "old_name": "ship-v4-terkunci/png/ship-venesia-besar300.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-micro86.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-micro86.png",
   "size": 12488,
   "sha256": "bc9475e691d6fe46be82f8b0a823ae8b600f4030a4d9ba35061926d509a61f5e",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -261,7 +261,7 @@
   "old_name": "ship-v4-terkunci/png/ship-venesia-micro86.png"
  },
  {
-  "name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-war48.png", "old_name": "ship-v4-terkunci/png/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-war48.png",
   "size": 5456,
   "sha256": "a0ba87ddb7f30bc7bd254acaa8adb88a6920c19c58e1bf1f73cb2b11f0b9368e",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -270,7 +270,7 @@
   "old_name": "ship-v4-terkunci/png/ship-venesia-war48.png"
  },
  {
-  "name": "ship-v4-terkunci/20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png",
+  "name": "ship/20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png", "old_name": "ship-v4-terkunci/20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png",
   "size": 457157,
   "sha256": "bafdec0a2774556d42cc2d8ff86914cd347c7affe0a3d2911cdc92725a375d12",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -279,7 +279,7 @@
   "old_name": "ship-v4-terkunci/ship-v4-terkunci-sheet-20261222.png"
  },
  {
-  "name": "ship-v4-terkunci/ship_v4_terkunci.py",
+  "name": "ship/ship_v4_terkunci.py", "old_name": "ship-v4-terkunci/ship_v4_terkunci.py",
   "size": 11442,
   "sha256": "325196d54d9c7e15aea838475f991daf3306efebf8c44ab429cd7ce5b56c816a",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",

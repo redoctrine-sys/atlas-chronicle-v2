@@ -167,7 +167,14 @@ Episode assets enter this repository (Skipper 2026-12-25
 skill's `result/` with a manifest entry there — there is no
 `assets/` folder; a raw-asset skill's folders are only
 `creator/`, `result/`, and `review-qc/` (Skipper 2026-12-25
-23:32 WIB). Work products of other skills likewise live
+23:32 WIB). Inside a raw-asset `result/`, folders are named
+for the asset type only (Skipper 2026-12-25 23:35-23:38 WIB):
+no `calon-*` candidate folders, no status folders (`locked/`,
+`test/`, `*-terkunci/`), no episode folders (`episode-*/`,
+city names) — status and episode live in the file name and
+`MANIFEST.json`, never in the folder name. Loose files do not
+sit in `result/` root (only `MANIFEST.json` and `README.md`);
+every asset sits in its type folder. Work products of other skills likewise live
 under the producing skill's `result/`. Unreleased episode
 MP4 and VO audio never enter, including any `result/` folder.
 

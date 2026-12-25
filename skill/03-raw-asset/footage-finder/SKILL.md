@@ -9,9 +9,9 @@ Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — finding the asset: `creator/footage-rules.md` (the
   single canonical home for footage rules), `creator/support/`
-  (source map, provenance registry, output contract, superseded),
-  `creator/assets/` (checked source-route catalog; routes checked
-  2026-12-25, not verified assets), and
+  (source map, provenance registry, output contract, superseded,
+  and the checked source-route catalog; routes checked 2026-12-25,
+  not verified assets), and
   `creator/scripts/candidate_check.py`.
 - **Review/QC** — proving the asset: `review-qc/review-checklist.md`
   (gate G-FOOTAGE), `review-qc/support/recurring-defects.md`, and

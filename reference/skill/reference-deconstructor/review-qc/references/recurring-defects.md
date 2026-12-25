@@ -8,3 +8,6 @@
 - Video read as stills only, pacing/sync never measured.
 - Text reference summarised instead of deconstructed (structure, argument, style).
 - GPL tool code (ffmpeg build, ExifTool, pandoc) vendored instead of run externally.
+- Interpretation written before measurement, impression dressed as finding.
+- Two tools disagree and the difference is averaged away silently.
+- Finding with no evidence pointer (timestamp/pixel/line), or NOT MEASURED passed as evidence.

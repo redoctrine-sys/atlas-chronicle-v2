@@ -10,11 +10,15 @@
 - Recorded: 2026-12-25 (catalogued from existing project references;
   no source material copied into this repository)
 
+## Measurements
+
+- NOT MEASURED — catalogued before the precision rule (rules section 8, 2026-12-25); re-measure with two tools before any verdict rests on these findings.
+
 ## Findings (trial proposals, not rules)
 
-- One painterly style per episode; AI stills in that style when no original exists.
-- Named figures from behind / far / silhouette; anonymous figurants may face camera.
-- Non-graphic stills, no blood; battle aftermath, not contact.
+- One painterly style per episode; AI stills in that style when no original exists. Evidence: NOT MEASURED
+- Named figures from behind / far / silhouette; anonymous figurants may face camera. Evidence: NOT MEASURED
+- Non-graphic stills, no blood; battle aftermath, not contact. Evidence: NOT MEASURED
 
 ## Do not copy
 

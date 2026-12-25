@@ -11,5 +11,10 @@
       a rule; conflicts with locked rules listed.
 - [ ] Numbers carry their origin; no score without a locked
       rubric.
+- [ ] Precision (rules section 8 [TEST]): Measurements recorded
+      before Findings; same measurement run with two tools where
+      possible, Discrepancy flagged not averaged, or marked
+      single-source; every finding ends with an Evidence pointer
+      (timestamp / pixel region / line). No evidence = FAIL.
 - [ ] Machine check passes:
       `python3 review-qc/scripts/reference_check.py ..`

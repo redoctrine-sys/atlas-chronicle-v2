@@ -135,3 +135,33 @@ the licence allows and the point needs the exact wording.
 - Numbers from tools carry their origin; a vision/reading pass
   gives meaning. Numbers without reading are dry, reading
   without numbers invents.
+
+## 8. Precision: measure first, evidence per finding [TEST 2026-12-25, Skipper approval 17:36 WIB]
+
+Trial proposal, not locked rule, until Skipper's verdict on
+worked entries.
+
+- **Measure first, interpret second.** Tool numbers are recorded
+  in a `## Measurements` section before `## Findings` is written:
+  video cut list/pacing/word timing, image palette shares/
+  histogram/OCR positions, text extraction/section and sentence
+  counts. A vision or reading interpretation cites the measurement
+  it rests on; an interpretation with no measurement under it is
+  an impression, marked as such, never a finding.
+- **Two tools for the same measurement.** Where a second tool can
+  measure the same thing (PySceneDetect vs ffmpeg `scdet`,
+  colorgram vs Color Thief, trafilatura vs Readability), run both.
+  A disagreement is flagged on the entry (`Discrepancy: ...`),
+  never averaged away silently; the finding resting on a disputed
+  measurement says so. Where only one tool exists, the measurement
+  is marked `single-source`.
+- **Every finding points at its evidence.** Each finding bullet
+  ends with `Evidence:` naming where in the source it was seen:
+  video a timestamp or range (`Evidence: 00:42-00:47`), image a
+  pixel region (`Evidence: region x=120-640 y=80-300 px`), text a
+  line or short quoted fragment where the licence allows
+  (`Evidence: line 132`). A finding without an evidence pointer
+  fails G-REFERENCE in the machine checker. `Evidence: NOT
+  MEASURED` is honest bookkeeping for entries catalogued before
+  this rule; it also fails the gate until the entry is re-measured
+  — it never passes as evidence.

@@ -4,6 +4,24 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.4.0] - 2026-12-25
+
+- Who: Kowalski (agent lane), on Skipper's approval 2026-12-25
+  17:36 WIB ("Boleh").
+- What: Precision rules section 8 [TEST]: measure first then
+  interpret (`## Measurements` before `## Findings`), two tools
+  for the same measurement with `Discrepancy:` flagged never
+  averaged (or `single-source` mark), every finding ends with an
+  `Evidence:` pointer (video timestamp, image pixel region, text
+  line). Checker enforces all three; finding without evidence
+  FAILs, `Evidence: NOT MEASURED` FAILs too. Fixtures 10/10.
+  Six pre-existing entries marked NOT MEASURED honestly; the
+  gate now FAILs them until re-measured, by design.
+- Why: Skipper asked what makes deconstruction more precise and
+  approved: tool numbers before vision/reading interpretation,
+  cross-checking tools, and evidence pointers per finding, so a
+  deconstruction is measurement with meaning, not impression.
+
 ## [0.3.0] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's correction 2026-12-25

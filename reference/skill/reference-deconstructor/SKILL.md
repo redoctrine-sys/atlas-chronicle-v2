@@ -31,9 +31,13 @@ Skipper.
 2. Record source and licence first; unknown licence = study only.
 3. Deconstruct in the entry's mode (rules §7): video as a timed
    sequence, image as one whole frame, text as structure,
-   argument and language style. Findings per target skill:
-   technique, structure, numbers with their origin. No verbatim
-   copying.
+   argument and language style. Precision (rules §8 [TEST]):
+   measure first (`## Measurements` before `## Findings`), two
+   tools for the same measurement with discrepancies flagged,
+   every finding ends with an `Evidence:` pointer (timestamp,
+   pixel region, or line); no evidence fails the gate. Findings
+   per target skill: technique, structure, numbers with their
+   origin. No verbatim copying.
 4. Mark every finding `[TEST pending Skipper]`; list conflicts
    with locked rules instead of resolving them silently.
 5. Gate G-REFERENCE: entry complete, licence recorded, status

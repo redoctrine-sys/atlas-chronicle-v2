@@ -10,11 +10,15 @@
 - Recorded: 2026-12-25 (catalogued from existing project references;
   no source material copied into this repository)
 
+## Measurements
+
+- NOT MEASURED — catalogued before the precision rule (rules section 8, 2026-12-25); re-measure with two tools before any verdict rests on these findings.
+
 ## Findings (trial proposals, not rules)
 
-- In Atlas: [usulan uji, BUKAN aturan] until Skipper's eye verdict.
-- Clean proposals already trialled per stage (question chain, pulse report, spotting sheet) stay [TEST].
-- Rejected where it conflicts with locked rules: hook curve/CTA, optional captions, scratch voice, cliffhanger per chapter.
+- In Atlas: [usulan uji, BUKAN aturan] until Skipper's eye verdict. Evidence: NOT MEASURED
+- Clean proposals already trialled per stage (question chain, pulse report, spotting sheet) stay [TEST]. Evidence: NOT MEASURED
+- Rejected where it conflicts with locked rules: hook curve/CTA, optional captions, scratch voice, cliffhanger per chapter. Evidence: NOT MEASURED
 
 ## Do not copy
 

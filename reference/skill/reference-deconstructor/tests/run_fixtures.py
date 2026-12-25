@@ -11,8 +11,10 @@ GOOD="""# X
 - Target skill: qc
 - Status: [TEST pending Skipper]
 - Verdict: none yet
+## Measurements
+- trafilatura vs Readability section count 12 both. Discrepancy: none.
 ## Findings
-- f
+- f Evidence: line 132
 ## Do not copy
 - nothing
 """
@@ -37,4 +39,12 @@ rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.repl
 cek("invalid mode fails",rc==1 and "mode" in out,out)
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-x-reference.md":GOOD})
 cek("filename without mode token fails",rc==1 and "mode token" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace(" Evidence: line 132","")})
+cek("finding without evidence fails",rc==1 and "evidence" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("Evidence: line 132","Evidence: NOT MEASURED")})
+cek("NOT MEASURED evidence fails",rc==1 and "NOT MEASURED" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("## Measurements\n- trafilatura vs Readability section count 12 both. Discrepancy: none.\n","")})
+cek("missing measurements fails",rc==1 and "Measurements" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace(" Discrepancy: none.","")})
+cek("no discrepancy or single-source fails",rc==1 and "Discrepancy" in out,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

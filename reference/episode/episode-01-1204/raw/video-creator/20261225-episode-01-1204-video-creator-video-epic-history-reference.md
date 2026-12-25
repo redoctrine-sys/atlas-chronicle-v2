@@ -10,10 +10,14 @@
 - Recorded: 2026-12-25 (catalogued from existing project references;
   no source material copied into this repository)
 
+## Measurements
+
+- NOT MEASURED — catalogued before the precision rule (rules section 8, 2026-12-25); re-measure with two tools before any verdict rests on these findings.
+
 ## Findings (trial proposals, not rules)
 
-- Transition and map-motion reference for the 1204 pilot.
-- Camera move tied to the narration beat, one move per transition.
+- Transition and map-motion reference for the 1204 pilot. Evidence: NOT MEASURED
+- Camera move tied to the narration beat, one move per transition. Evidence: NOT MEASURED
 
 ## Do not copy
 

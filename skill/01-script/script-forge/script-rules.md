@@ -51,7 +51,7 @@
 - [LOCKED Skipper, date unknown] On-screen quotes only when
   verified word for word against their edition (episode 2: Juwayni
   only).
-- [PROPOSAL — active in v1, lock pending Skipper] Motives are stated
+- [LOCKED Skipper 2026-12-25] Motives are stated
   only when sourced. An event is told once. A returning figure
   whose side or state has changed is reintroduced. Irony comes from
   two adjacent facts, never from the narrator explaining it. A
@@ -102,18 +102,18 @@
   are separated before prose. Every fact rests on two independent
   sources; an important fact needs at least one tier 1–2 source
   (tiers and independence: `references/source-hierarchy.md`).
-- [PROPOSAL — active in v1, lock pending Skipper] Secondary facts
+- [LOCKED Skipper 2026-12-25] Secondary facts
   must be hedged with attribution no stronger than their source, or
   verified against an opened source before locking. Attribution
   names a checkable source; empty attribution is forbidden. A
   single source enters only in distanced wording.
-- [PROPOSAL — active in v1, lock pending Skipper] Who-does-what is
+- [LOCKED Skipper 2026-12-25] Who-does-what is
   matched against the chronicle or original source: subject,
   action, object, order. The direction of an action never comes
   from a summary alone; a collective action is not narrowed to one
   figure without basis. A day-precise date points to a source with
   the same day precision.
-- [PROPOSAL — active in v1, lock pending Skipper] One VO line is 1–2
+- [LOCKED Skipper 2026-12-25] One VO line is 1–2
   sentences, one speaking breath. Names and numbers are spelled
   correctly in the text; speak-spelling lives only in the
   pronunciation list. No VO span over 140 seconds without [NAPAS].
@@ -130,7 +130,7 @@
   every VO line and is no substitute for the spoken mention. A
   backward jump requires a spoken backward marker; returning from
   an insert restates the present year.
-- [PROPOSAL — active in v1, lock pending Skipper] Titles follow no
+- [LOCKED Skipper 2026-12-25] Titles follow no
   cliché pattern ("The Year That Changed the World" and the like)
   and pass the move test: swap in a comparable event and the title
   no longer holds. The title is paid by the content.
@@ -157,7 +157,7 @@
   internal IDs and working terms. On-screen cards/labels match the
   image shown with them, checked by eye clause by clause, not by
   text audit alone.
-- [PROPOSAL — active in v1, lock pending Skipper] Violence trigger
+- [LOCKED Skipper 2026-12-25] Violence trigger
   words are forbidden in the title, thumbnail, and the first 500
   characters of the description; in the narration body they are
   allowed when factual and documentary. Mark non-English names

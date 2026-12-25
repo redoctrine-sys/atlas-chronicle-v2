@@ -20,8 +20,7 @@ def run(obj,extra_args=()):
     # files (placeholder sha "a"*64 becomes the real hash) and a slots file
     # covering the items, unless the caller supplies that input itself.
     extra=list(extra_args); obj=copy.deepcopy(obj)
-    items=obj.get("items") if isinstance(obj,dict) else None
-    items=items if isinstance(items,list) else []
+    items=obj if isinstance(obj,list) else []
     td=None
     if "--assets-dir" not in extra:
         td=tempfile.mkdtemp()
@@ -46,17 +45,18 @@ def cek(name,cond,detail=""):
     if not cond: fails.append(name)
 def badcase(name,obj,needle):
     rc,out=run(obj); cek(name,rc==1 and needle in out and "Traceback" not in out,out)
-rc,out=run({"items":ITEMS}); cek("good manifest passes",rc==0,out)
+rc,out=run(ITEMS); cek("good manifest passes",rc==0,out)
 bad=copy.deepcopy(GOOD); bad.pop('source')
-badcase("missing required field fails",{"items":[bad]+ITEMS[1:]},"missing")
-badcase("duplicate id fails",{"items":ITEMS+[GOOD]},"duplicate")
+badcase("missing required field fails",[bad]+ITEMS[1:],"missing")
+badcase("duplicate id fails",ITEMS+[GOOD],"duplicate")
 bad=copy.deepcopy(GOOD); bad["licence_status"]="BELUM"
-badcase("BELUM licence fails allowlist",{"items":[bad]+ITEMS[1:]},"allowlist")
+badcase("BELUM licence fails allowlist",[bad]+ITEMS[1:],"allowlist")
 bad=copy.deepcopy(GOOD); bad["licence_status"]="cc-by-nc-sa"
-badcase("NC-SA licence fails allowlist",{"items":[bad]+ITEMS[1:]},"allowlist")
+badcase("NC-SA licence fails allowlist",[bad]+ITEMS[1:],"allowlist")
 bad=copy.deepcopy(GOOD); bad["status"]="SUPERSEDED"
-badcase("SUPERSEDED status fails",{"items":[bad]+ITEMS[1:]},"SUPERSEDED")
-badcase("empty manifest fails, never skips",{"items":[]},"no items")
+badcase("SUPERSEDED status fails",[bad]+ITEMS[1:],"SUPERSEDED")
+badcase("empty manifest fails, never skips",[],"no items")
+badcase("legacy items[] wrapper fails, one shape only",{"items":ITEMS},"plain list")
 badcase("unrecognised shape fails",{},"no items")
 badcase("broken JSON fails", "{not json","unreadable")
 badcase("empty file fails","","unreadable")
@@ -64,13 +64,13 @@ _mf_slots=tempfile.NamedTemporaryFile("w",suffix=".json",delete=False); json.dum
 r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True)
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
 bad=copy.deepcopy(GOOD); bad["token"]="pine-glyph"
-rc,out=run({"items":[bad]}); cek("retired glyph fails",rc==1 and "retired" in out,out)
+rc,out=run([bad]); cek("retired glyph fails",rc==1 and "retired" in out,out)
 bad=copy.deepcopy(GOOD); bad["charge"]="crescent"
-rc,out=run({"items":[bad]}); cek("charge without verification field fails",rc==1 and "unverified charge" in out,out)
+rc,out=run([bad]); cek("charge without verification field fails",rc==1 and "unverified charge" in out,out)
 # slots coverage + assets-dir hash proof
 with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
     json.dump({"slot_ids":["NOPE-404"]},f); slots=f.name
-rc,out=run({"items":ITEMS},(slots,)); os.unlink(slots)
+rc,out=run(ITEMS,(slots,)); os.unlink(slots)
 cek("uncovered slot fails",rc==1 and "not covered" in out,out)
 import hashlib
 with tempfile.TemporaryDirectory() as td:
@@ -80,10 +80,10 @@ with tempfile.TemporaryDirectory() as td:
     for other in ITEMS[1:]:
         fp2=os.path.join(td,other["path"]); os.makedirs(os.path.dirname(fp2),exist_ok=True)
         open(fp2,"wb").write(data); other["sha256"]=hashlib.sha256(data).hexdigest()
-    rc,out=run({"items":[item]+ITEMS[1:]},("--assets-dir",td))
+    rc,out=run([item]+ITEMS[1:],("--assets-dir",td))
     cek("assets-dir hash match passes",rc==0,out)
     item["sha256"]="b"*64
-    rc,out=run({"items":[item]+ITEMS[1:]},("--assets-dir",td))
+    rc,out=run([item]+ITEMS[1:],("--assets-dir",td))
     cek("assets-dir hash mismatch fails",rc==1 and "mismatch" in out,out)
 
 # 03-A probes: one measurement input removed -> NOT MEASURED exit 2, never PASS;
@@ -91,13 +91,33 @@ with tempfile.TemporaryDirectory() as td:
 with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
     json.dump({"slot_ids":[GOOD.get("slot_id") or GOOD["id"]]},f); _slots=f.name
 with tempfile.TemporaryDirectory() as _td:
-    rc,out=_exec({"items":ITEMS},(_slots,))
+    rc,out=_exec(ITEMS,(_slots,))
     cek("no --assets-dir is NOT MEASURED exit 2",rc==2 and "NOT MEASURED" in out,out)
-    rc,out=_exec({"items":ITEMS},("--assets-dir",_td))
+    rc,out=_exec(ITEMS,("--assets-dir",_td))
     cek("no slots is NOT MEASURED exit 2",rc==2 and "NOT MEASURED" in out,out)
-    rc,out=_exec({"items":ITEMS},())
+    rc,out=_exec(ITEMS,())
     cek("neither input is NOT MEASURED exit 2",rc==2 and "NOT MEASURED" in out,out)
-    rc,out=_exec({"items":ITEMS},(_slots,"--assets-dir",_td))
+    rc,out=_exec(ITEMS,(_slots,"--assets-dir",_td))
     cek("fictional asset file fails with both inputs",rc==1 and "missing under --assets-dir" in out,out)
 os.unlink(_slots)
+
+# Real repo manifest (plain list) inventory + UNSELECTED slot HELD probe.
+_real=os.path.join(os.path.dirname(HERE),"assets","MANIFEST.json")
+if os.path.isfile(_real):
+    r=subprocess.run([sys.executable,"-I",CHECK,_real,"--assets-dir",
+                      os.path.dirname(_real),"--inventory"],
+                     capture_output=True,text=True)
+    cek("real MANIFEST.json inventory passes, pending reported",
+        r.returncode==0 and "PASS" in r.stdout,r.stdout+r.stderr)
+    _inv=json.load(open(_real))
+    _uns=[x for x in _inv if "UNSELECTED" in str(x.get("status",""))]
+    if _uns:
+        with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
+            json.dump({"slot_ids":[_uns[0]["name"]]},f); _sl=f.name
+        r=subprocess.run([sys.executable,"-I",CHECK,_real,_sl,"--assets-dir",
+                          os.path.dirname(_real)],capture_output=True,text=True)
+        os.unlink(_sl)
+        cek("slot citing UNSELECTED entry is HELD pending Skipper",
+            r.returncode==2 and "HELD" in r.stdout and "pending Skipper" in r.stdout,
+            r.stdout+r.stderr)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

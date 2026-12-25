@@ -5,7 +5,7 @@ bad and Opus-review manifests FAIL on each named gap.
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
-asset manifest items[] (fixture-asset-manifest.json). Each probe
+asset manifest plain list (fixture-asset-manifest.json). Each probe
 breaks exactly one thing: it must FAIL, or for [TEST] items WARN
 without holding the gate."""
 import copy, hashlib, json, pathlib, subprocess, sys, tempfile
@@ -57,27 +57,27 @@ def main():
             print(f"[PASS] {name}")
 
         # 04-A: real stage-02 shape passes at render with full inputs
-        rc, out = probe(); expect("04-A real vo unit[] + asset items[] render PASS", rc == 0 and "PASS" in out, out)
+        rc, out = probe(); expect("04-A real vo unit[] + asset plain list render PASS", rc == 0 and "PASS" in out, out)
         v = copy.deepcopy(vo); v["unit"][1]["teks_kanon"] = "In Damascus, the caliph waited."
         rc, out = probe(vo_m=v); expect("04-A one teks_kanon changed FAILs", rc == 1 and "teks_kanon" in out, out)
         v = copy.deepcopy(vo); v["unit"][1]["id_baris"] = "B1-99"
         rc, out = probe(vo_m=v); expect("04-A one id_baris renamed FAILs", rc == 1 and "not in vo-manifest" in out, out)
 
-        # 04-B: status from asset manifest items[], beat declaration ignored
+        # 04-B: status from asset manifest list, beat declaration ignored
         for status, stage, want_rc, needle in (
                 ("withdrawn", "render", 1, "withdrawn"), ("withdrawn", "sheet", 1, "withdrawn"),
                 ("candidate", "render", 1, "render requires locked"),
                 ("TEST", "render", 1, "render requires locked"),
                 ("candidate", "sheet", 0, "not locked yet")):
             a = copy.deepcopy(assets)
-            for it in a["items"]:
+            for it in a:
                 if it["id"] == "still/library": it["status"] = status
             # beat still declares still.status=locked; manifest must win
             rc, out = probe(asset_m=a, stage=stage)
             expect(f"04-B still {status} at {stage} -> exit {want_rc}",
                    rc == want_rc and needle in out, out)
-        a = copy.deepcopy(assets); a["items"] = [i for i in a["items"] if i["id"] != "still/library"]
-        rc, out = probe(asset_m=a); expect("04-B aset_ref absent from items[] FAILs",
+        a = [i for i in copy.deepcopy(assets) if i["id"] != "still/library"]
+        rc, out = probe(asset_m=a); expect("04-B aset_ref absent from asset list FAILs",
                                            rc == 1 and "not in asset manifest" in out, out)
 
         # 04-C: [TEST] warns, never holds the gate
@@ -97,11 +97,46 @@ def main():
         m = copy.deepcopy(good)
         m["beats"][1]["popup"] = {"aset_ref": "still/library", "kata_pemicu": "Baghdad"}
         a = copy.deepcopy(assets)
-        for it in a["items"]:
+        for it in a:
             if it["id"] == "still/library": it["status"] = "withdrawn"
         rc, out = probe(manifest=m, asset_m=a)
         expect("04-B/C withdrawn popup asset still FAILs", rc == 1 and "withdrawn" in out, out)
 
+
+        # 04-D: UNSELECTED (real inventory wording) HELD at sheet, FAIL render
+        a = copy.deepcopy(assets)
+        for it in a:
+            if it["id"] == "still/library":
+                it["status"] = "locked form; UNSELECTED \u2014 awaiting Skipper selection"
+        rc, out = probe(asset_m=a, stage="sheet")
+        expect("04-D UNSELECTED sheet HELD pending Skipper",
+               rc == 2 and "UNSELECTED" in out and "pending Skipper" in out, out)
+        rc, out = probe(asset_m=a, stage="render")
+        expect("04-D UNSELECTED render FAILs", rc == 1 and "UNSELECTED" in out, out)
+        # legacy wrapper rejected by name, never crash
+        rc, out = probe(asset_m={"items": assets})
+        expect("04-D legacy items[] wrapper FAILs, no crash",
+               rc == 1 and "plain list" in out and "Traceback" not in out, out)
+        # real repo manifest: locked environment entry resolves by name
+        real = (HERE.parents[2] / "03-raw-asset" / "environment"
+                / "assets" / "MANIFEST.json")
+        if real.is_file():
+            m = copy.deepcopy(good)
+            m["beats"][1]["aset_ref"] = "code-dem/terrarium.py"
+            (td / "m.json").write_text(json.dumps(m), encoding="utf-8")
+            (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8")
+            r = subprocess.run([sys.executable, "-I", str(CHECK),
+                                "--manifest", str(td / "m.json"),
+                                "--stage", "sheet",
+                                "--script", str(td / "script.md"),
+                                "--vo-manifest", str(td / "vo.json"),
+                                "--asset-manifest", str(real),
+                                "--asset-manifest",
+                                str(HERE / "fixture-asset-manifest.json")],
+                               capture_output=True, text=True)
+            expect("04-D real environment MANIFEST.json locked ref resolves",
+                   r.returncode == 0 and "PASS" in r.stdout,
+                   r.stdout + r.stderr)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

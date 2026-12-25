@@ -25,8 +25,8 @@
   },
   {
     "name": "code-dem/ep2-1258/api_world.py",
-    "size": 7058,
-    "sha256": "e4e19ac29a991c2391f13f36bfc01d85e26d93772ec6bd6e9b50420d667df856",
+    "size": 7027,
+    "sha256": "3379b36a2e3822416b6a10d5f97149895dc3b864010a6927f080b4e7cb0f23b3",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/api_world.py"
@@ -49,24 +49,24 @@
   },
   {
     "name": "code-dem/ep2-1258/kamera_world.py",
-    "size": 7383,
-    "sha256": "6ca806d56750c98365b2c1853a1e1f5331665e3a9b4929aed180d8b92affe1cf",
+    "size": 7321,
+    "sha256": "3f0cfca9442d07aa71e23226caf63807ceeaccd6b7ed0dbe7743983ff3e303e6",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/kamera_world.py"
   },
   {
     "name": "code-dem/ep2-1258/render_peta_dunia_1258.py",
-    "size": 23276,
-    "sha256": "e976f7f3e336d5394dc6902a158d8227839eb2549f0f7276c88b9e7de1bc7491",
+    "size": 23245,
+    "sha256": "69a7eb4191d3cf9ed800384cc026b386752af00b4fd81086938a6a040d7ed4f7",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E10 ep2 world camera/zoom code; continuous-zoom starting implementation [TEST pending Skipper]",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/peta/render_peta_dunia_1258.py"
   },
   {
     "name": "code-dem/landscape.py",
-    "size": 26976,
-    "sha256": "917b3eebf0cfe85caf5f0e78c3bab5b01d5dcf818e8e81feeb444e92db8e81b8",
+    "size": 26945,
+    "sha256": "68a4452a7f4a44da5a656b84f2f488639e9df50e53333fc027dcd717bd7e82a9",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E11 war/micro generative landscape code, locked model",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/landscape.py"
@@ -81,16 +81,16 @@
   },
   {
     "name": "code-dem/render_peta_dunia_1204_v4.py",
-    "size": 49588,
-    "sha256": "955d692374cff8d474881b0d8cfc9e1870a917325b0c0cb116245f9e844ba382",
+    "size": 49371,
+    "sha256": "2fcf6d8034900b8e6b22669729355e8e2fec2e9b230addc9a50a3f375285152b",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "E2 world render v4 reference implementation locked",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/render_peta_dunia_1204_v4.py"
   },
   {
     "name": "code-dem/terrain_layer.py",
-    "size": 10383,
-    "sha256": "b87893dae7f613b5c82785d1ac70eec75d484010e88db333dec7621207d87923",
+    "size": 10290,
+    "sha256": "78bc1bc01accc9c7df3c83bfdb43fc6371c42f71e5e8c1cbe44cbef1da941ea0",
     "licence": "Own code; DEM data Terrarium constituent licences (SRTM/GMTED2010/3DEP/ETOPO1 public domain, EU-DEM Copernicus free-and-open); exact attribution mandatory",
     "status": "E3 Terrarium DEM pipeline locked 2026-12-15; tiles fetched per project, no cache copied",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/terrain_layer.py"
@@ -105,8 +105,8 @@
   },
   {
     "name": "data/20261225-umum-environment-data-readme-cliopatria.md",
-    "size": 719,
-    "sha256": "7d73148286614d5153d0193aa8838b2f87ac702fed97b1c8ead515ae0c64c2a3",
+    "size": 626,
+    "sha256": "4060b8aa09f65d38c0168897544bdfcdcce62cddc12fc8b5f1b83caee8b8c946",
     "licence": "CC BY 4.0 (Seshat Global History Databank / Cliopatria); attribution required",
     "status": "E4 dataset readme",
     "source": "~/workspace/engine-lanjut-20261218/peta/README.md",

@@ -26,6 +26,13 @@ its own `README.md`, `creator/`, `review-qc/`, `tests/` and a
 `result/` folder. This stage README points; it does not restate
 rules.
 
+Input adapter: `motion/creator/scripts/adapter_04_05.py` converts the real 04
+shot plan + 02 vo-manifest + 03 asset manifest (plain list) into
+the JSON each 05 checker reads, plus the combined per-unit
+manifest 07 consumes. Geometry/flags 04 does not declare are
+reported NOT MEASURED, never invented. Fixtures:
+`motion/tests/adapter_fixtures.py`.
+
 ## Workflow position: parallel lanes, then two late passes
 
 ```text

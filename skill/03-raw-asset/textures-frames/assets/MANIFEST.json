@@ -17,8 +17,8 @@
   },
   {
     "name": "code/frame_furniture.py",
-    "size": 26013,
-    "sha256": "0fba6939674573015534e2bbf14f84732097989ce65789ca4983d5f98a78808c",
+    "size": 25951,
+    "sha256": "51ee1ca854d2bef694b49fff22e82c7d4bbae34414d09d9cfd42cb0b35cc3837",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "T3/T7/T8/T9/T10 torn book-plate border + plaques + plates, locked v1, shared module",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/frame_furniture.py"
@@ -49,8 +49,8 @@
   },
   {
     "name": "code/panel_datasheet.py",
-    "size": 13419,
-    "sha256": "aef95f84b57a762aa6f74a8b93d80a075380fe1fb1df5d15ed19862e9a87608e",
+    "size": 13388,
+    "sha256": "20cafe12cdbeac48b42922f99227b07f343f714ccd7fce6ff30a7535cac34a7a",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "T9 data-sheet panel surface, shared module",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/panel_datasheet.py"
@@ -89,8 +89,8 @@
   },
   {
     "name": "code/tactical_v17.py",
-    "size": 16911,
-    "sha256": "e6843fc874a6d2d6fd9b5b714d6ba8b15429c27224009846bbbcef7ff98b273f",
+    "size": 16880,
+    "sha256": "8a5b1920f8327abc6c2fadc395d2c74a7451720aa3d6250a6da80bfd6dbd93c1",
     "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
     "status": "T5/T10 wash + card/banner furniture, shared module",
     "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/tactical_v17.py"

@@ -7,14 +7,21 @@ Exit 0 PASS (manual items may still be open), 1 FAIL, 2 HELD
 Without --script/--vo-manifest/--asset-manifest those cross-checks
 are reported NOT MEASURED, never passed silently.
 Cross-stage shapes are the real ones: stage-02 vo-manifest
-unit[].id_baris + teks_kanon; stage-03 asset manifest items[]
-(id, status). Asset status is read from that manifest, never from a
-beat's own declaration: withdrawn/superseded FAIL at any stage,
-candidate/TEST FAIL at render (render requires locked).
+unit[].id_baris + teks_kanon; stage-03 asset manifest plain list
+(03-raw-asset/asset-manifest-contract.md; inventory name/status or
+selection id/status). Asset status class is read from that
+manifest, never from a beat's own declaration:
+withdrawn/superseded FAIL at any stage, candidate/TEST FAIL at
+render (render requires locked), UNSELECTED is HELD at sheet
+stage (selection pending Skipper) and FAIL at render,
+unclassified FAILs NOT MEASURED.
 [TEST] items (potong_kata, pop-up placement, vonis_fullscreen) WARN
 only; they do not hold the gate until Skipper locks them.
 """
-import argparse, hashlib, json, math, re, sys
+import argparse, hashlib, json, math, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset"))
+from asset_manifest import classify_status, entry_refs, load_manifest
 
 PERAN = {"peta", "still", "data", "rel"}
 ZOOM_OK = {"kontinu", "war", "micro"}
@@ -24,21 +31,28 @@ CODE_RE = re.compile(r"(SP-\d+|BELUM ADA|vonis_|status\s*:|TODO|UNVERIFIED|\b[A-
 def word_in(phrase, text):
     return bool(phrase) and re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text or "") is not None
 
-def check_asset_status(k, ref, assets, stage, fails, warns):
-    """Status comes from the stage-03 asset manifest items[], not the beat."""
+def check_asset_status(k, ref, assets, stage, fails, warns, held=None):
+    """Status class from the stage-03 asset manifest list, not the beat."""
     if ref not in assets:
         fails.append(f"{k}: aset_ref {ref!r} not in asset manifest")
         return
-    status = str(assets[ref] or "").strip().lower()
+    status = classify_status(assets[ref])
     if status == "locked":
         return
-    if status in ("withdrawn", "superseded"):
+    if status == "superseded":
         fails.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: withdrawn asset is unusable")
-    elif status in ("candidate", "test"):
+    elif status == "test":
         if stage == "render":
             fails.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: render requires locked")
         else:
             warns.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: not locked yet (sheet stage)")
+    elif status == "unselected":
+        if stage == "render":
+            fails.append(f"{k}: aset_ref {ref!r} UNSELECTED in asset manifest: selection pending Skipper, render requires locked")
+        elif held is not None:
+            held.append(f"{k}: aset_ref {ref!r} UNSELECTED in asset manifest: selection pending Skipper, not decided here")
+        else:
+            warns.append(f"{k}: aset_ref {ref!r} UNSELECTED (sheet stage)")
     else:
         fails.append(f"{k}: aset_ref {ref!r} status {assets[ref]!r} in asset manifest not recognised: NOT MEASURED")
 
@@ -91,7 +105,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         elif assets is not None:
             refs = b["aset_ref"] if isinstance(b["aset_ref"], list) else [b["aset_ref"]]
             for ref in refs:
-                check_asset_status(k, ref, assets, stage, fails, warns)
+                check_asset_status(k, ref, assets, stage, fails, warns, held)
         if assets is not None:
             extra_refs = []
             pop0 = b.get("popup")
@@ -101,7 +115,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 if isinstance(im, dict) and im.get("aset_ref"):
                     extra_refs.append(im["aset_ref"])
             for ref in extra_refs:
-                check_asset_status(k, ref, assets, stage, fails, warns)
+                check_asset_status(k, ref, assets, stage, fails, warns, held)
         fb = b.get("fallback")
         if not isinstance(fb, int) or isinstance(fb, bool) or fb != 0:
             fails.append(f"{k}: fallback must be integer 0, got {fb!r}")
@@ -181,8 +195,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             # still.status in the beat is a declaration, never evidence:
             # the asset-manifest status of aset_ref decides (checked above).
             if assets is not None and st.get("status") and b.get("aset_ref") in assets:
-                declared = str(st["status"]).strip().lower()
-                actual = str(assets[b["aset_ref"]] or "").strip().lower()
+                declared = classify_status(st["status"])
+                actual = classify_status(assets[b["aset_ref"]])
                 if declared != actual:
                     warns.append(f"{k}: beat-declared still.status {declared!r} ignored; asset manifest says {actual!r}")
             if b.get("fullscreen") and st.get("asal_popup") and not b.get("vonis_fullscreen"):
@@ -235,7 +249,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--stage", choices=("sheet", "render"), default="render")
-    ap.add_argument("--script"); ap.add_argument("--vo-manifest"); ap.add_argument("--asset-manifest")
+    ap.add_argument("--script"); ap.add_argument("--vo-manifest")
+    ap.add_argument("--asset-manifest", action="append", default=[])
     a = ap.parse_args()
     m = json.load(open(a.manifest, encoding="utf-8"))
     script_bytes = open(a.script, "rb").read() if a.script else None
@@ -251,23 +266,27 @@ def main():
             units = vm.get("units") or vm.get("baris") or []
             vo_units = {u.get("kode") or u.get("id"): u.get("teks_kanon") or u.get("teks") or "" for u in units if isinstance(u, dict)}
     if a.asset_manifest:
-        am = json.load(open(a.asset_manifest, encoding="utf-8"))
-        # Stage-03 real shape: items[] with id (+ slot_id) and status.
-        # Legacy assets/aset list read as fallback.
-        items = am.get("items")
-        if not isinstance(items, list):
-            items = am.get("assets") or am.get("aset") or []
+        # Stage-03 real shape: plain list (asset-manifest-contract.md).
+        # Repeat --asset-manifest to cite several library manifests;
+        # a duplicate ref with a different status class is a FAIL,
+        # never a silent overwrite.
         assets = {}
-        if isinstance(items, list):
+        for path in a.asset_manifest:
+            am = json.load(open(path, encoding="utf-8"))
+            items, err = load_manifest(am)
+            if err:
+                print(f"FAIL asset manifest {path}: {err}")
+                return 1
             for i in items:
                 if not isinstance(i, dict):
                     continue
-                if i.get("id"):
-                    assets[i["id"]] = i.get("status")
-                if i.get("slot_id") and i["slot_id"] not in assets:
-                    assets[i["slot_id"]] = i.get("status")
-        else:
-            assets = items
+                for ref in entry_refs(i):
+                    if (ref in assets and classify_status(assets[ref])
+                            != classify_status(i.get("status"))):
+                        print(f"FAIL asset ref {ref!r} has conflicting "
+                              "status classes across manifests")
+                        return 1
+                    assets.setdefault(ref, i.get("status"))
     fails, warns, held = check(m, a.stage, script_bytes, vo_units, assets)
     beats = m.get("beats") or []
     print(f"examined: beats={len(beats)} assets={sum(1 for b in beats if b.get('aset_ref'))} "

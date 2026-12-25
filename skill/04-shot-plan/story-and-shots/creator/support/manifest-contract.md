@@ -11,7 +11,7 @@ stays readable.
 | `blok` | block code |
 | `naskah_sha256` | sha256 of the locked script this plan was built from; a mismatch voids locked Rel descriptions |
 | `vo_manifest` | path/id of the G-VO-passed `vo-manifest.json` (timing ruler); stage-02 shape `unit[].id_baris` + `teks_kanon` |
-| `aset_manifest` | path/id of the stage-03 asset manifest; shape `items[]` (`id`, `status`), the only source of asset status |
+| `aset_manifest` | path/id of the stage-03 asset manifest; plain list per `03-raw-asset/asset-manifest-contract.md` (inventory `name`/`status` or selection `id`/`status`), the only source of asset status class |
 | `baris_wajib[]` | every VO line code this block must cover (orphan check) |
 | `jn_hening[]` | JN codes allowed 3 s silence (act boundary / heaviest) |
 | `rel_checklist` | five inputs background/rel/script/still/map, each `pass|fail|pending`; item 5 conflict recorded HELD + `pending_skipper: true` (see rules) |
@@ -37,11 +37,12 @@ named, `alasan_zoom`, `durasi_detik`, and `alasan_peta_lama` when a
 map panel runs over 6 s. `zoom.jenis: region|tactical` is invalid —
 superseded categories. War = 350 km, micro = 20 km frame.
 
-Still beats: `still{file, asal_popup}`. Asset status is read from
-the stage-03 asset manifest `items[]` for the beat's `aset_ref`,
+Still beats: `still{file, asal_popup}`. Asset status class is read
+from the stage-03 asset manifest list for the beat's `aset_ref`,
 never from a status typed into the beat: render requires `locked`;
 `withdrawn`/`superseded` fail at any stage, `candidate`/`TEST` fail
-at render. `vonis_fullscreen` when a pop-up-origin asset is used
+at render, `UNSELECTED` is HELD at sheet stage (selection pending
+Skipper) and fails at render, unclassified fails NOT MEASURED. `vonis_fullscreen` when a pop-up-origin asset is used
 fullscreen [TEST: missing verdict WARNs, does not hold the gate].
 Pop-ups live on map beats only [TEST: WARN]: `popup{aset_ref, kata_pemicu}`.
 Every beat: `durasi_detik` > 0, `fallback` integer 0, optional

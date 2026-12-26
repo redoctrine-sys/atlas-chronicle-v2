@@ -1,5 +1,24 @@
 # Changelog — data-sheets
 
+## [4.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 19:42 WIB
+  ("Oke kunci ini untuk data sheet peletakan 1. Pastikan
+  1. Peletakan font tengah dari border text 2. Pisah font,
+  base gulungan, still, dan border text sebagai layer").
+- What: scroll peletakan 1 locked in creator/data-sheets-rules.md
+  §6; result/scroll/ holds the four separate 2048x1152 alpha
+  layers (base gulungan, Baghdad still specimen, 8 surviving
+  border variants sepia/scale 80%/opacity 80%/+80px, one font
+  layer per border centred on that border's bbox cx within
+  0.5 px); creator/scripts/scroll_peletakan1.py centres any new
+  text layer and verifies layers/alpha/centres (8/8 PASS);
+  locked contact sheet in result/contact-sheet/; 19 MANIFEST
+  entries locked, border licence recorded NOT verified
+  (Pinterest clipart).
+- Why: Skipper's eye verdict locks the model; font centring and
+  layer separation are part of the lock, not optional.
+
 ## [4.1.1] - 2026-12-26
 
 - Who: Kowalski, manifest label repair alongside Skipper's

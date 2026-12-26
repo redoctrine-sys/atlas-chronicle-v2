@@ -1,0 +1,88 @@
+"""Scroll data-sheet peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB].
+
+Four separate alpha layers, all 2048x1152, stacked in this order:
+base gulungan (scroll) -> still -> border text -> font.
+Placement 1: still left, text panel right. Eight border variants
+(R1C1, R1C5, R2C1, R2C3, R2C4, R2C5, R3C3, R3C4; the seven Skipper
+marked were deleted), sepia ink, scale 80%, opacity 80%, shifted
++80 px right from the first surviving set.
+
+Font rule (Skipper 2026-12-26 19:42 WIB): the font/text block is
+centred horizontally on the chosen border's alpha bbox centre.
+centre_font() enforces it for any text layer; the locked specimen
+font layers in result/scroll/ were produced with it, one per border,
+so font cx == border cx within 0.5 px. Vertical placement stays as
+approved in the locked sheet.
+
+Usage: python3 scroll_peletakan1.py [result/scroll dir]
+Verifies layer separation, alpha corners, and font/border centres;
+prints one line per border and exits non-zero on any failure.
+"""
+import os
+import sys
+
+from PIL import Image
+
+W, H = 2048, 1152
+BORDERS = ["r1c1", "r1c5", "r2c1", "r2c3", "r2c4", "r2c5", "r3c3", "r3c4"]
+PREFIX = "20261226-umum-data-sheets-scroll-peletakan1"
+BASE = f"{PREFIX}-base-gulungan-alpha.png"
+STILL = "20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png"
+
+
+def bbox_cx(layer):
+    bb = layer.getchannel("A").getbbox()
+    return bb, (bb[0] + bb[2]) / 2
+
+
+def centre_font(font_layer, border_layer):
+    """Return font_layer shifted so its bbox cx == border bbox cx."""
+    _, border_cx = bbox_cx(border_layer)
+    _, font_cx = bbox_cx(font_layer)
+    dx = round(border_cx - font_cx)
+    out = Image.new("RGBA", font_layer.size, (0, 0, 0, 0))
+    out.alpha_composite(font_layer, (dx, 0))
+    return out, dx
+
+
+def composite(base, still, border, font):
+    gab = Image.new("RGBA", (W, H), (216, 207, 192, 255))
+    for layer in (base, still, border, font):
+        gab.alpha_composite(layer)
+    return gab.convert("RGB")
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+        here, "..", "..", "result", "scroll")
+    base = Image.open(os.path.join(d, BASE)).convert("RGBA")
+    still = Image.open(os.path.join(d, STILL)).convert("RGBA")
+    fails = 0
+    for name, layer in (("base", base), ("still", still)):
+        if layer.size != (W, H):
+            print(f"FAIL {name} size {layer.size}")
+            fails += 1
+    for b in BORDERS:
+        border = Image.open(os.path.join(
+            d, f"{PREFIX}-border-{b}-alpha.png")).convert("RGBA")
+        font = Image.open(os.path.join(
+            d, f"{PREFIX}-font-{b}-alpha.png")).convert("RGBA")
+        _, bcx = bbox_cx(border)
+        _, fcx = bbox_cx(font)
+        corners = [border.getchannel("A").getpixel(p)
+                   for p in ((0, 0), (W - 1, 0), (0, H - 1), (W - 1, H - 1))]
+        ok = (border.size == font.size == (W, H)
+              and abs(bcx - fcx) <= 0.5
+              and corners == [0, 0, 0, 0]
+              and border.getchannel("A").getextrema()[1] == 204)
+        print(f"{'PASS' if ok else 'FAIL'} {b} border_cx={bcx} "
+              f"font_cx={fcx} diff={abs(bcx - fcx)} corners={corners} "
+              f"alpha_max={border.getchannel('A').getextrema()[1]}")
+        fails += 0 if ok else 1
+    print("FAILURES", fails)
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

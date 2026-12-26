@@ -135,3 +135,30 @@ applied. No new type until status/source/renderer are consistent.
   T3 Hulagu portrait BELUM ADA (renderer refuses to invent one);
   Sicily debt chain sheet BELUM ADA (engine ready, sourced nodes
   not yet in repo; nominal never shown unverified).
+
+## §6 Scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]
+
+- [LOCKED Skipper 2026-12-26 19:42 WIB] Scroll data-sheet,
+  peletakan 1: still left, text panel right, on a parchment scroll.
+  Four separate alpha layers, all 2048×1152, stacked base gulungan
+  (scroll) -> still -> border text -> font; never flattened into one
+  image for production. Assets in `result/scroll/`, checker and
+  centring helper in `creator/scripts/scroll_peletakan1.py`.
+- [LOCKED Skipper 2026-12-26 19:42 WIB] Font/text block centred
+  horizontally on the chosen border's alpha bbox centre (font cx ==
+  border cx within 0.5 px, verified per border by the checker);
+  vertical placement as approved in the locked sheet. New text is
+  rendered as its own font layer (Cormorant SC + Italianno) and
+  centred with `centre_font()`, never baked into base/still/border.
+- [LOCKED Skipper 2026-12-26] Eight border variants survive
+  (R1C1, R1C5, R2C1, R2C3, R2C4, R2C5, R3C3, R3C4); the seven
+  Skipper marked (R1C2, R1C3, R1C4, R2C2, R3C1, R3C2, R3C5) are
+  deleted and not revived. Border form: vintage ornamental recreated
+  from Pinterest pin 665688388649108498 pixels, sepia ink matching
+  the border-pisah sheet, scale 80%, opacity 80% (alpha max 204),
+  shifted +80 px right. Licence of the pin clipart is NOT verified
+  (recorded in MANIFEST.json); do not claim it as own artwork.
+- Still layer is per-episode (Baghdad city still is the locked
+  specimen); swapping the still does not unlock base/border/font
+  geometry. Other placements (panel left, still top, ...) are not
+  locked by this section.

@@ -324,5 +324,157 @@
   "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
   "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
   "source": "creator/scripts/uji_terkecil.py"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png",
+  "size": 3957796,
+  "sha256": "bef3a6348f143de01a4fde0d6c20d5ea70e64d4a8ba8faa919bc5b94988b46e1",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/base-scroll-alpha.png"
+ },
+ {
+  "name": "scroll/20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png",
+  "size": 1407606,
+  "sha256": "8d8caea19a9c6950d853b0c8ce77c9b417d8d5fa4301993d01d71be9426dcea2",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/still-kota-alpha.png"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r1c1-alpha.png",
+  "size": 171753,
+  "sha256": "703a756e7a3759698a84770136e48407b388875a455bff558f4f5c08d6d04b69",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r1c1-alpha.png",
+  "size": 43890,
+  "sha256": "a13d3048efe930363a9f976e9abe1541dc7fb032f048b339e79e639d54634c31",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r1c1 by creator/scripts/scroll_peletakan1.py"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r1c5-alpha.png",
+  "size": 125417,
+  "sha256": "26b6ebf1a3a14aaec297140cdb69c5ec460e3424dfdfc873c60ebdde3d01a171",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r1c5-alpha.png",
+  "size": 43872,
+  "sha256": "5d0ab058e2a8f076e8ef163f8e53f4395838833722a42232f18834a4b75ea1f2",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r1c5 by creator/scripts/scroll_peletakan1.py"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r2c1-alpha.png",
+  "size": 101671,
+  "sha256": "5c550e9f4023948761b97dfe9ddf2170cdc20a83ce02a42c9d609ea11781aca0",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r2c1-alpha.png",
+  "size": 43881,
+  "sha256": "8be5e018efc3b5551747ce93e437de13019bcdfe440cdc094748fbd69ecd1bc2",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r2c1 by creator/scripts/scroll_peletakan1.py"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r2c3-alpha.png",
+  "size": 89083,
+  "sha256": "33f84373b025a710cfa6aecab430d3a2a66998305543ba192ce468e193b5e00d",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r2c3-alpha.png",
+  "size": 43894,
+  "sha256": "55ecb923d2387a9ed4a1e74927242fbaa7be9413d9b464320cf067958d762e74",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r2c3 by creator/scripts/scroll_peletakan1.py"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r2c4-alpha.png",
+  "size": 139280,
+  "sha256": "4df7b12c9049d94c1e0fc0b61e58512a61ccbd975114720fd73f1a8415d09c12",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r2c4-alpha.png",
+  "size": 43885,
+  "sha256": "4964fda24000394a0b35ed7971020beab9d6414461a776b8767a7c5688cf65fd",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r2c4 by creator/scripts/scroll_peletakan1.py"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r2c5-alpha.png",
+  "size": 107278,
+  "sha256": "190447e436017bf14f8cd56cf993241197851cc6fe9731616151cc41f7d83f5a",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r2c5-alpha.png",
+  "size": 43890,
+  "sha256": "a13d3048efe930363a9f976e9abe1541dc7fb032f048b339e79e639d54634c31",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r2c5 by creator/scripts/scroll_peletakan1.py"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r3c3-alpha.png",
+  "size": 78554,
+  "sha256": "9722cd6d14eed11a565b60b30fbadf2420593ab7978b01b6605afa6c85c5b2f5",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r3c3-alpha.png",
+  "size": 43886,
+  "sha256": "8389863851aed95c0d5f8bb9e3a128552e21eeb0325e8783c218cca4fad699ff",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r3c3 by creator/scripts/scroll_peletakan1.py"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r3c4-alpha.png",
+  "size": 87561,
+  "sha256": "4bbbc564c16755455a737bbd8e3705640d8562d3525d369bf5cf9aa007703232",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
+ },
+ {
+  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r3c4-alpha.png",
+  "size": 43872,
+  "sha256": "5d0ab058e2a8f076e8ef163f8e53f4395838833722a42232f18834a4b75ea1f2",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r3c4 by creator/scripts/scroll_peletakan1.py"
+ },
+ {
+  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-scroll-peletakan1-terkunci.png",
+  "size": 1899193,
+  "sha256": "d70a41c97585464b9925b4e8dd42d08096003ba7a6abcc363f171f46ab2446b4",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
+  "source": "~/workspace/your_files/20261226-data-sheet-scroll-peletakan1-terkunci.png"
  }
 ]

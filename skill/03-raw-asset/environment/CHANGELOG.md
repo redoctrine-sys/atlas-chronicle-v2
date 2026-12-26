@@ -1,6 +1,27 @@
 # Changelog — environment
 
 
+## [6.10.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdict 2026-12-26 22:01 WIB
+  ("Opsi B kunci") over sheet
+  20261226-environment-base-bersih.png.
+- What: base-map opsi B rapat locked as canonical §1E (tint
+  0,595 and sea-wash mean opacity 0,525 unchanged; sea
+  variasi/pooling 0,07→0,02, floor/ceil 0,385/0,644→0,46/0,59;
+  paper texture 2,1×→1,0×; relief sigma 0,9→1,8, gain 0,72);
+  political wash unchanged (gradasi 9px, fill 0,20, celah 6px).
+  Finished B panels entered result/base-map/ (region+tactical)
+  and embedded in §1E; sheet script entered
+  creator/scripts/buat_sheet_base_bersih.py; BASE_MAP_OPSI_B
+  constant in sea_region.py (old SEA_WASH_EP2 default not yet
+  replaced globally); T6 pointer, superseded entry, checklist
+  row 17, MANIFEST entries.
+- Why: Skipper verdicted B; one rule one home. Honest limits
+  recorded in §1E: render inputs still in production workspace
+  outside repo, plain base tiers §1D still BELUM ADA, font
+  dynamic size not separately locked, no lake label in panel B.
+
 ## [6.9.0] - 2026-12-26
 
 - Who: Kowalski (subagent lane shot-plan gate), Opus pre-render

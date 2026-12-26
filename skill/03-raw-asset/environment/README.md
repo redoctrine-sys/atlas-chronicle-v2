@@ -23,7 +23,9 @@ README only explains the folder and points to them.
   Maps only in `result/`: `world-map/` (locked composite),
   `war-map/`, `micro-map/`, `wash/` (T5 references), `furniture/`
   (alpha proof set [TEST]), `tier-proof/` (1,500 km proof still
-  [TEST]), plus `MANIFEST.json` and the locked-reference manifest.
+  [TEST]), `base-map/` (opsi B rapat locked panels §1E,
+  Skipper 2026-12-26 22:01 WIB), plus `MANIFEST.json` and the
+  locked-reference manifest.
   Plain base tiers (§1D) BELUM ADA. No `assets/` folder (Skipper 2026-12-25 23:32 WIB).
 
 ## How to use

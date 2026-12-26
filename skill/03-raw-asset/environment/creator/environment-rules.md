@@ -184,6 +184,64 @@ wording below (episode-1 v4 lock stands for ep1 only).
   Composite HELDs a continuous-zoom sheet and FAILs render;
   plain tiers remain BELUM ADA until a tier render exists.
 
+## §1E Base map opsi B rapat — canonical home
+
+[LOCKED Skipper 2026-12-26 22:01 WIB] "Opsi B kunci", atas sheet
+`20261226-environment-base-bersih.png` (panel A/B/C region +
+tactical B). Yang dikunci adalah perlakuan wash/tekstur **base
+map** — bukan wash politik penanda wilayah, yang tidak diubah.
+This section is the one canonical home for these numbers; script
+`scripts/buat_sheet_base_bersih.py` (provenance sheet, opsi A/C
+tidak dipilih) and constant `BASE_MAP_OPSI_B` in
+`scripts/sea_region.py` carry the same values.
+
+- Wash base map dirapatkan, rata-rata tetap: tint darat 0,595
+  tetap; sea wash rata-rata (opacity) 0,525 tetap, variasi/
+  pooling sea 0,07 → 0,02, floor/ceil 0,385/0,644 → 0,46/0,59;
+  tekstur kertas (paper_texture/tex) 2,1× → 1,0×; relief sigma
+  0,9 → 1,8 (shading lebih merata/halus, gain tetap 0,72).
+  Basis render panel yang sama: kontur 250 alpha 0,52,
+  mottling 0,26, pantai alpha 0,62 — dicatat sebagai basis
+  sheet, bukan kunci baru terpisah. Nilai basis lama (tex 2,1×,
+  sigma 0,9, variasi sea 0,07, floor/ceil 0,385/0,644) dan opsi
+  A/C superseded/tidak dipilih, see `support/superseded.md`.
+- Wash politik penanda wilayah TIDAK diubah oleh kunci ini:
+  gradasi 9px, fill tengah 0,20, celah antarwilayah 6px,
+  densitas puncak asli basis sheet (T5 dose rules stand).
+  mott 0,26 hanya memodulasi alpha wash politik di kit, bukan
+  tekstur base map; tekstur base adalah paper_texture/tex.
+- Contoh jadi opsi B (panel komposit region + tactical-equivalent,
+  1840px, render dari sumber DEM+vector pada skala panel, bukan
+  crop-zoom PNG world map):
+
+![Base map opsi B — panel region](../result/base-map/20261226-baghdad-environment-base-map-opsi-b-region.png)
+
+![Base map opsi B — panel tactical](../result/base-map/20261226-baghdad-environment-base-map-opsi-b-tactical.png)
+
+- Panel contoh di atas memuat overlay basis sheet yang sama —
+  road putus-putus sepia region/tactical, pin kota terkunci
+  city-pin ukuran sheet terakhir (region 53/25/18, tactical
+  50/22/17), label negara/kota/sungai "R."/laut/geografi/
+  pegunungan-bukit, posisi kota data koordinat terkunci — tetapi
+  kunci §1E hanya mengunci parameter base map di atas; overlay
+  itu tidak dikunci ulang/melebihi statusnya di rumah masing-
+  masing. Font panel Cormorant SC + Italianno dengan dynamic
+  size diterapkan atas persetujuan Skipper, belum dikunci
+  terpisah — status itu apa adanya, tidak naik jadi [LOCKED]
+  oleh §1E. Label danau tidak ada di panel B sheet ini dan
+  tidak diklaim ada.
+- Jujur soal jalur render: panel B dirender dari workspace
+  produksi di luar repo (DEM Terrarium cache produksi-1258,
+  Cliopatria irisan 1258, Natural Earth rivers produksi-1204,
+  road/pin/label dari script sheet font-pin-kecil di luar repo;
+  celah wash politik 6px lewat salinan memori kit). Plain base
+  tier resmi §1D tetap BELUM ADA; §1E mengunci parameter base
+  map-nya, bukan mengklaim tier resmi sudah ada. Default lama
+  `SEA_WASH_EP2` di sea_region.py belum diganti global (jalur
+  render lain belum disesuaikan); pemanggil base map memakai
+  `BASE_MAP_OPSI_B` eksplisit. World sea D (T6) dan war/micro
+  generatif tidak diubah oleh kunci ini.
+
 ## §2 Bases and data (E1–E5, E9, E11)
 
 - [LOCKED Skipper 2026-12-25 22:41] World base episode 2+ =
@@ -325,7 +383,10 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   paper-toned cream (sea D), one tone to frame edge, no Robinson
   oval border; region/tactical-era sea soft bluish wash
   (172,199,217 at ~0.75 opacity) — which sea tone at which zoom
-  band is [TEST pending Skipper]. Flood wash irregular bluish
+  band is [TEST pending Skipper], except the base-map sea wash
+  parameters locked rapat in §1E (opacity rata-rata 0,525,
+  variasi/pooling 0,02, floor/ceil 0,46/0,59; newer wins for
+  base-map render). Flood wash irregular bluish
   following terrain/canals, gradient edge — geometric
   circle/oval flood prohibited.
 - [LOCKED Skipper, date unknown] War/tactical card +

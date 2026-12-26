@@ -31,6 +31,18 @@ SEA_WASH_EP2 = dict(
     opacity=0.75, variasi=0.10, variasi_px=90.0,
     pooling=0.10, pooling_px=36.0, floor=0.55, ceil=0.92)
 
+# Base map opsi B rapat [LOCKED Skipper 2026-12-26 22:01 WIB
+# "Opsi B kunci"; aturan kanonik environment-rules.md §1E].
+# tint/sea rata-rata tetap dari basis sheet; variasi sea dirapatkan,
+# tekstur kertas diturunkan, relief sigma diperhalus. SEA_WASH_EP2 di
+# atas adalah default era lama dan BELUM diganti global: jalur render
+# lain (block_engine dsb.) belum disesuaikan ke B, jadi pemanggil base
+# map wajib memakai konstanta ini eksplisit, bukan default lama.
+BASE_MAP_OPSI_B = dict(
+    tint=0.595, sigma=1.8, tex=1.0,
+    sea=dict(opacity=0.525, variasi=0.02, pooling=0.02,
+             floor=0.46, ceil=0.59))
+
 MODEL = SEA_WASH_EP2['model']
 MODEL_LAMA_FILL_PAKSA = 'sea-kebiruan-lembut-wash-opacity-region-tactical'
 OPACITY_WASH_SEA = SEA_WASH_EP2['opacity']
@@ -76,7 +88,7 @@ TOUCHUP_LAND_SEA_WORLD = dict(
     fill_olive_dosis_tambahan=0.35,
     fill_olive_gain_land=(0.904, 0.936, 0.904))
 
-__all__ = ['MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
+__all__ = ['BASE_MAP_OPSI_B', 'MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
            'WARNA_SEA_KEBIRUAN', 'WARNA_SEA_REGION',
            'WARNA_SEA_TACTICAL', 'LEVEL_SEA_KEBIRUAN',
            'INSET_IKUT_KEBIRUAN', 'SEA_WASH_EP2', 'SEA_WORLD_MICRO',

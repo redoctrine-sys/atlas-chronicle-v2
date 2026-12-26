@@ -11,6 +11,12 @@
 - Copernicus GLO-30 / FABDEM as terrain sources → Terrarium only
   (FABDEM CC BY-NC-SA excluded) → 2026-12-15.
 - Borders baked into base → border-line masks + formula only (E8).
+- Base-map wash/texture basis sheet lama (tekstur kertas 2,1×,
+  relief sigma 0,9, variasi/pooling sea 0,07, floor/ceil sea
+  0,385/0,644) dan opsi uji A (opacity turun −30%) / C (base
+  polos) → base map opsi B rapat [LOCKED Skipper 2026-12-26
+  22:01 WIB "Opsi B kunci"], environment-rules §1E → 2026-12-26.
+  Wash politik penanda wilayah tidak ikut berubah.
 - Terrain glyphs (tree/mountain/rock/hachure code) and the
   same-day "better generatif" direction → base map only, no
   added trees/mountains (§1C) → 2026-12-26. Terrain folder

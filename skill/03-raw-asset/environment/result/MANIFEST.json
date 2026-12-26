@@ -94,5 +94,21 @@
   "licence": "factual coordinate data (rounded modern city lon/lat); original source not recorded in v1, spot-checked 2026-12-26",
   "status": "[LOCKED Skipper 2026-12-21 22:13 WIB v1; entered raw-asset 2026-12-26 20:52 WIB] city list + coordinates region/tactical, 87 entries, roles penting/cerita/tambahan",
   "source": "v1 engine-lanjut-20261218 kota-kecil-region.json"
+ },
+ {
+  "name": "base-map/20261226-baghdad-environment-base-map-opsi-b-region.png",
+  "size": 2456287,
+  "sha256": "c712d83bc62fd382654e5f9c73911b1d860666109d2b95244e0a7e00790ce675",
+  "licence": "own render (own work) from Terrarium DEM (attribution text in environment-rules §2 E3), Cliopatria (CC BY 4.0, Seshat) and Natural Earth rivers (public domain); attribution mandatory",
+  "status": "[LOCKED Skipper 2026-12-26 22:01 WIB 'Opsi B kunci'] base map opsi B rapat panel region contoh jadi (environment-rules §1E): tint 0,595, sea opacity 0,525 variasi/pooling 0,02 floor/ceil 0,46/0,59, tekstur kertas 1,0x, relief sigma 1,8 gain 0,72; wash politik tidak diubah; panel komposit memuat road/pin/label basis sheet (bukan bagian kunci §1E); plain base tier §1D BELUM ADA",
+  "source": "~/workspace/your_files/environment-base-bersih/result/panel-b-region.png via creator/scripts/buat_sheet_base_bersih.py; render inputs in production workspace outside repo (DEM Terrarium produksi-1258, Cliopatria 1258, NE rivers produksi-1204)"
+ },
+ {
+  "name": "base-map/20261226-baghdad-environment-base-map-opsi-b-tactical.png",
+  "size": 2546872,
+  "sha256": "52a476afd77f781b3935eb09eb69cf56cb69aa73f9822865ca039a5731092b0c",
+  "licence": "own render (own work) from Terrarium DEM (attribution text in environment-rules §2 E3), Cliopatria (CC BY 4.0, Seshat) and Natural Earth rivers (public domain); attribution mandatory",
+  "status": "[LOCKED Skipper 2026-12-26 22:01 WIB 'Opsi B kunci'] base map opsi B rapat panel tactical contoh jadi (environment-rules §1E): tint 0,595, sea opacity 0,525 variasi/pooling 0,02 floor/ceil 0,46/0,59, tekstur kertas 1,0x, relief sigma 1,8 gain 0,72; wash politik tidak diubah; panel komposit memuat road/pin/label basis sheet (bukan bagian kunci §1E); plain base tier §1D BELUM ADA",
+  "source": "~/workspace/your_files/environment-base-bersih/result/panel-b-tactical.png via creator/scripts/buat_sheet_base_bersih.py; render inputs in production workspace outside repo (DEM Terrarium produksi-1258, Cliopatria 1258, NE rivers produksi-1204)"
  }
 ]

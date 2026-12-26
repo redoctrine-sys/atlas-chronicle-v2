@@ -34,6 +34,33 @@ live in `../flag/` and `../coa/`, shield tokens in
   attach the fan web source and the Paradox mention.
   Render: `creator/scripts/banner_coa.py --alpha-dir result`
   (example alpha PNGs for 8 parties in `result/`).
+- Banner cloth colour [LOCKED Skipper 2026-12-26 11:08 WIB]:
+  "buat aturan banner agar warna bendera di modifikasi agar
+  tidak bertabrakan dengan COA nya, mungkin dominan
+  colournya dirubah". The cloth is modified so it never
+  collides with its CoA; the dominant colour is the one
+  changed. Machine check in `banner_coa.py`
+  (`coa_palette`/`collides`/`cloth_colour`): CoA palette from
+  opaque interior pixels of the token (crop 20-80% width,
+  15-85% height, channels quantised //32*32+16); significant
+  colours are clusters >= 15% of interior pixels, the
+  dominant is the largest cluster. Cloth collides with a
+  significant colour when RGB distance < 55, or both are
+  saturated (HLS saturation >= 0.25) with hue difference
+  <= 30 degrees and lightness difference < 0.12, or both are
+  near-neutral (saturation < 0.25) with lightness difference
+  < 0.25. Cloth ladder, first candidate passing against
+  every significant colour wins: party colour unchanged;
+  dominant colour darkened (party hue/saturation kept,
+  lightness set to 0.11); dominant colour lightened
+  (lightness 0.82); neutral companion dark (58,46,34), then
+  light (240,232,210). No passing candidate is an error,
+  never a silently colliding cloth. Example outcome
+  2026-12-26: Mongol, Byzantium, England, Castile and
+  Teutonic cloth darkened (red-on-red and white-on-white
+  collisions); Abbasid, Mamluk and Rum party cloth unchanged.
+  Per-party dominant/significant/cloth values are recorded in
+  `result/MANIFEST.json`.
 - Legend shows drawn symbols/parties only, cross-checked
   with typography. Labels never cover the location they
   name. Code: `creator/scripts/banner_troop.py`,

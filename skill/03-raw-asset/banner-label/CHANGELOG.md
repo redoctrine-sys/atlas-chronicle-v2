@@ -1,5 +1,28 @@
 # Changelog — banner-label
 
+## [1.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 11:08 WIB
+  ("buat aturan banner agar warna bendera di modifikasi agar
+  tidak bertabrakan dengan COA nya, mungkin dominan
+  colournya dirubah").
+- What: banner cloth-colour rule locked — cloth is modified
+  so it never collides with its CoA, the dominant colour is
+  the one changed. Machine check in `banner_coa.py`
+  (`coa_palette`/`collides`/`cloth_colour`): significant CoA
+  colours are interior clusters >= 15%; collision is RGB
+  distance < 55, or saturated hue within 30 degrees with
+  lightness difference < 0.12, or near-neutral lightness
+  difference < 0.25. Cloth ladder: party colour unchanged,
+  dominant darkened (lightness 0.11), dominant lightened
+  (0.82), neutral companion; no passing candidate errors.
+  Example alpha PNGs re-rendered: Mongol, Byzantium,
+  England, Castile, Teutonic cloth darkened; Abbasid,
+  Mamluk, Rum unchanged. MANIFEST records
+  dominant/significant/cloth per party.
+- Why: red cloth under red CoA and white cloth under white
+  CoA merged; the CoA must read on the cloth.
+
 ## [1.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's orders 2026-12-26 11:04,

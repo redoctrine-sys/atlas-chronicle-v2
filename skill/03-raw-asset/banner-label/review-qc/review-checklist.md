@@ -9,6 +9,13 @@ Rules in `../creator/banner-label-rules.md`.
   directly on the cloth, no empty shield filled first, no
   invented emblem [LOCKED 2026-12-26]; fan-source +
   Paradox credit attached wherever the banner is used.
+- Cloth colour never collides with its CoA [LOCKED
+  2026-12-26]: `banner_coa.cloth_colour` check passes
+  against every significant CoA colour (>= 15% interior
+  cluster); colliding party cloth is modified by changing
+  the dominant colour (darkened lightness 0.11, then
+  lightened 0.82, then neutral companion), and the
+  dominant/cloth values are in `result/MANIFEST.json`.
 - Legend = drawn parties only; labels uncovered.
 - Ownership checker PASS with `banner-label` registered; code only
   in `creator/scripts/`, images only in `result/`.

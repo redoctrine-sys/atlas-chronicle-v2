@@ -17,5 +17,9 @@ Banner [LOCKED Skipper 2026-12-26]: variant-3 banner marks
 troop units only on world/regional/tactical (far/mid zoom);
 war/micro uses troop + leader CoA shield, no banner. The
 CoA sits directly on the cloth — no empty shield filled
-first. Example alpha PNGs for 8 parties in `result/`,
-rendered by `creator/scripts/banner_coa.py`.
+first. Cloth colour is modified so it never collides with
+its CoA: the dominant colour is changed (darkened, then
+lightened, then neutral companion) under the machine check
+in `banner_coa.py` [LOCKED Skipper 2026-12-26 11:08 WIB].
+Example alpha PNGs for 8 parties in `result/`, rendered by
+`creator/scripts/banner_coa.py`.

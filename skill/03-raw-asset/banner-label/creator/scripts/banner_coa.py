@@ -15,6 +15,16 @@ frame sejak 2026-12-25): banner = penanda unit pasukan di
 zoom jauh-menengah world map; zoom dekat war/micro memakai
 unit troop dengan leader bershield CoA, tanpa banner.
 
+Warna kain [LOCKED Skipper 2026-12-26 11:08 WIB]: "buat
+aturan banner agar warna bendera di modifikasi agar tidak
+bertabrakan dengan COA nya, mungkin dominan colournya
+dirubah" — kain tidak boleh bertabrakan dengan CoA-nya;
+bila warna pihak bertabrakan dengan warna dominan/besar
+CoA, warna dominan itu diubah untuk kain (hue identitas
+dipertahankan, lightness digeser gelap, lalu terang, lalu
+warna pendamping netral) sampai CoA terbaca di atas kain.
+Ceknya di cloth_colour()/collides() di bawah.
+
 Bentuk banner varian 3 terkunci Skipper 2026-12-21
 (banner_troop.draw_banner). Shield di kain ditempel dari
 token shield flag/coa terkunci di ../../shield/result/
@@ -26,9 +36,12 @@ Usage (from banner-label/):
   python3 creator/scripts/banner_coa.py --alpha-dir result
 """
 import argparse
+import colorsys
 import hashlib
 import json
+import math
 import sys
+from collections import Counter
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -74,25 +87,116 @@ SRC_PAGE = {"ck3": "https://ck3db.com/coat-of-arms",
             "eu4": "https://eu4db.com/country-tags/"}
 
 
+# --- Warna kain tidak bertabrakan dengan CoA [LOCKED 2026-12-26] ---
+# Palet CoA: piksel opak crop interior token (20-80% lebar,
+# 15-85% tinggi, menghindari bingkai logam), kanal dikuantisasi
+# //32*32+16. Warna signifikan = klaster >= 15% piksel interior;
+# dominan = klaster terbesar. Kain bertabrakan dengan warna
+# signifikan bila jarak RGB < 55, atau keduanya jenuh
+# (saturasi HLS >= 0,25) dengan selisih hue <= 30 derajat dan
+# selisih lightness < 0,12, atau keduanya nyaris netral
+# (saturasi < 0,25) dengan selisih lightness < 0,25.
+# Tangga kain: warna pihak apa adanya bila lolos; bila
+# bertabrakan, warna dominan diubah — hue/saturasi warna pihak
+# dipertahankan, lightness diturunkan ke 0,11 (kain gelap),
+# lalu dinaikkan ke 0,82 (kain terang), lalu warna pendamping
+# netral gelap/terang. Kandidat pertama yang lolos cek lawan
+# semua warna signifikan yang dipakai; tidak ada yang lolos =
+# error, bukan kain bertabrakan diam-diam.
+SIGNIFICANT_SHARE = 0.15
+CLOTH_DARK_L, CLOTH_LIGHT_L = 0.11, 0.82
+NEUTRAL_COMPANIONS = ((58, 46, 34), (240, 232, 210))
+
+
+def coa_palette(shield):
+    w, h = shield.size
+    interior = shield.crop((int(w * 0.2), int(h * 0.15),
+                            int(w * 0.8), int(h * 0.85)))
+    counts = Counter()
+    for r, g, b, a in interior.getdata():
+        if a > 128:
+            counts[(r // 32 * 32 + 16, g // 32 * 32 + 16,
+                    b // 32 * 32 + 16)] += 1
+    total = sum(counts.values())
+    if not total:
+        raise ValueError("CoA token has no opaque interior pixels")
+    palette = [(colour, n / total)
+               for colour, n in counts.most_common()]
+    significant = [c for c, share in palette
+                   if share >= SIGNIFICANT_SHARE]
+    return palette[0][0], significant
+
+
+def _hls(colour):
+    return colorsys.rgb_to_hls(*(c / 255 for c in colour))
+
+
+def collides(cloth, colour):
+    if math.dist(cloth, colour) < 55:
+        return True
+    h1, l1, s1 = _hls(cloth)
+    h2, l2, s2 = _hls(colour)
+    hue_diff = min(abs(h1 - h2), 1 - abs(h1 - h2)) * 360
+    if s1 >= 0.25 and s2 >= 0.25:
+        return hue_diff <= 30 and abs(l1 - l2) < 0.12
+    if s1 < 0.25 and s2 < 0.25:
+        return abs(l1 - l2) < 0.25
+    return False
+
+
+def _with_lightness(colour, lightness):
+    h, _, s = _hls(colour)
+    return tuple(round(c * 255)
+                 for c in colorsys.hls_to_rgb(h, lightness, s))
+
+
+def cloth_colour(party, shield):
+    """(kain, info) — kain lolos cek tabrakan lawan CoA."""
+    dominant, significant = coa_palette(shield)
+    base = PARTIES[party]
+    candidates = [(base, "party colour unchanged"),
+                  (_with_lightness(base, CLOTH_DARK_L),
+                   "dominant colour darkened"),
+                  (_with_lightness(base, CLOTH_LIGHT_L),
+                   "dominant colour lightened")]
+    candidates += [(c, "neutral companion")
+                   for c in NEUTRAL_COMPANIONS]
+    for cloth, how in candidates:
+        if not any(collides(cloth, c) for c in significant):
+            return cloth, {"coa_dominant": list(dominant),
+                           "coa_significant": [list(c)
+                                               for c in significant],
+                           "cloth": list(cloth),
+                           "cloth_modified": cloth != base,
+                           "cloth_how": how}
+    raise ValueError(f"{party}: no cloth colour passes the "
+                     f"CoA collision check vs {significant}")
+
+
 def shield_file(party):
     return SHIELD / (f"20261226-baghdad-icons-tokens-shield-"
                      f"{party}-flag-coa-alpha.png")
 
 
 def render(party):
+    return render_info(party)[0]
+
+
+def render_info(party):
     src = shield_file(party)
     if not src.is_file():
         raise FileNotFoundError(f"{party}: missing shield {src}")
+    shield = Image.open(src).convert("RGBA")
+    cloth, info = cloth_colour(party, shield)
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(canvas)
-    draw_banner(d, POLE_X, BASE_Y, PARTIES[party],
+    draw_banner(d, POLE_X, BASE_Y, cloth,
                 BANNER_W, BANNER_H, charge="coa")
     # Shield CoA di kain: pusat sama dengan shield kertas lama
     # di draw_banner (cx = x + 3sx + w/2, cy = top + 0.42h).
     sx = BANNER_W / 38.0
     cx = POLE_X + 3 * sx + BANNER_W / 2
     cy = (BASE_Y - BANNER_H) + BANNER_H * 0.42
-    shield = Image.open(src).convert("RGBA")
     bbox = shield.getchannel("A").getbbox()
     if bbox:
         shield = shield.crop(bbox)
@@ -101,7 +205,7 @@ def render(party):
     canvas.alpha_composite(
         shield, (round(cx - shield.width / 2),
                  round(cy - shield.height / 2)))
-    return canvas
+    return canvas, info
 
 
 def out_name(party):
@@ -115,7 +219,8 @@ def write_alpha(alpha_dir):
     for party in PARTIES:
         game = "eu4" if party in EU4 else "ck3"
         dest = alpha_dir / out_name(party)
-        render(party).save(dest, "PNG")
+        image, info = render_info(party)
+        image.save(dest, "PNG")
         data = dest.read_bytes()
         entries.append({
             "name": out_name(party),
@@ -127,13 +232,15 @@ def write_alpha(alpha_dir):
                        "banner hanya penanda unit pasukan di "
                        "world/regional/tactical (zoom "
                        "jauh-menengah), war/micro pakai troop "
-                       "+ leader shield CoA; kredit web fan + "
-                       "mentioning Paradox wajib"),
+                       "+ leader shield CoA; warna kain "
+                       "dimodifikasi agar tidak bertabrakan "
+                       "dengan CoA (dominan diubah); kredit "
+                       "web fan + mentioning Paradox wajib"),
             "source": (f"shield token {shield_file(party).name} "
                        f"via {SRC_PAGE[game]}; rendered by "
                        "creator/scripts/banner_coa.py "
                        "--alpha-dir result"),
-            "party": party, "game": game,
+            "party": party, "game": game, **info,
         })
         print("alpha", party, game, file=sys.stderr)
     return entries

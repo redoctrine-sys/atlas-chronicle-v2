@@ -1,16 +1,32 @@
 # Engine map — v1 split per v2 stage
 
+**STATUS: inventory, NOT canonical [Opus review 2026-12-26].**
+The engine does not run from v2 yet (import wiring not done,
+modules missing — see Adjustments). The executor stays v1,
+pinned in `skill/05-video-creator/motion/creator/support/`
+(`engine-executor.md` + `engine-pin.json`), until a running
+proof from v2 passes. Nothing in this map may be called as
+the production engine before that proof.
+
 Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
 23:21 WIB ("Oke coba pecah dulu").
 Why: engine v1 was one block per episode (1204, 1258, Rel,
-ship, thumbnail); v2 is split per stage 01-08. Each module now
-lives in the `creator/scripts/` of the skill that owns its
-rules; its tests live in that skill's `tests/`.
+ship, thumbnail); v2 is split per stage 01-08. Each module was
+copied into the `creator/scripts/` of the skill that owns its
+rules; its tests live in that skill's `tests/`. Copied for
+inventory — the copies are not called; only pinned v1 runs.
 
 Source: v1 working tree `engines/` (HEAD 6268ab1 plus
 uncommitted working files, incl. the code-animation modules).
-106 of 131 Python files moved, byte-identical (sha256
-verified), compile-checked. No behaviour changed in this split.
+106 of 131 Python files copied, byte-identical at copy time
+2026-12-25 (sha256 verified), compile-checked; no behaviour
+changed in the split itself. Since then some copies have
+diverged from v1 (e.g. `region_v17.py`, `tactical_v17.py`
+edited for city-pin, `block_engine.py` differs — origin of
+that difference BELUM VERIFIED), and the Files column below
+is the 2026-12-25 snapshot, not today's count (measured
+2026-12-26: environment 25 scripts, data-sheets 11,
+typography 4, rel-timeline 4, banner-label 7).
 
 ## Split
 
@@ -51,16 +67,42 @@ verified), compile-checked. No behaviour changed in this split.
 
 1. **Continuous zoom** [LOCKED Skipper 2026-12-25]: region and
    tactical are no longer frame categories; they are zoom
-   levels of the one locked world map. `build_region16.py`,
-   `build_tactical16.py`, `region_v17.py`, `tactical_v17.py`
-   moved as-is for reference/history but must not be called as
-   separate frame levels; shot plan writes a zoom level, not a
-   level name. War 350 km and micro 20 km remain.
+   levels of the one locked world map. `build_region16.py` and
+   `build_tactical16.py` were deleted on Skipper's order and
+   re-entered through this split — that is a defect, not a
+   legitimate archive; they must not be called, and re-deletion
+   awaits Skipper's word in this loop (no file deleted here).
+   `region_v17.py`/`tactical_v17.py` likewise must not be
+   called as separate frame levels (their fate is open:
+   `war_v18.py` still imports `load_rivers_all` from
+   `tactical_v17`); shot plan writes a zoom level, not a level
+   name. War 350 km and micro 20 km remain.
 2. **Import wiring**: v1 modules import each other by bare name
    (`from sym16 import *`) assuming one folder. After the split
    those names live in different skills, so running the engine
    from v2 needs a path adapter (add each owning
    `creator/scripts/` to `sys.path`) or import rewrites. Not done
    here: this split changed location only, not behaviour.
+   A path adapter alone is NOT enough: modules the copies import
+   are absent from v2 — `sym16`, `symbols`, `micro_dot`,
+   `kota_region`, the `mapstyle` package, and
+   `render_peta_regional_uji90` (imported at module level by
+   `block_engine.py`, so it is a live dependency, not a
+   superseded experiment as listed above). Engine tests that
+   import `mapstyle` at module level cannot run from v2
+   [TIDAK BISA JALAN DARI v2] until that package is homed.
 3. Tree/pohon: there is no tree image asset; trees were drawn
    by code. `pohon_keluarga.py` (family tree) is in data-sheets.
+4. **Furniture locks not yet in the copies** [LOCKED Skipper
+   2026-12-26]: scale bar removed, compass world-zoom only.
+   `scene/creator/scripts/ep2_frame.py` `draw_kompas_scale`
+   still draws compass + scale bar on war/micro; disable that
+   path before any v2 engine proof. Base map option B and
+   per-zoom furniture are locked in environment §1A/§1E; the
+   copies predate them.
+5. **Duplicate script pairs** (one home each, undecided):
+   `label_kota_negara.py`≈`label_hierarki.py`,
+   `shield_castle_banner.py`≈scene `kit.py`,
+   `wash_label.py`≈data-sheets `info.py`, `panel_gate.py` in
+   both data-sheets and video-qa. The ownership checker only
+   detects duplicate `.md` rules, so these pass silently.

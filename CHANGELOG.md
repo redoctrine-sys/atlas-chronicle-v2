@@ -1,5 +1,32 @@
 # Changelog — repository root
 
+## 2026-12-26 — 00-tools Opus review fixes (lane B loop)
+
+- Who: Kowalski, applying Opus review findings, on Skipper's
+  order 2026-12-26 23:05 WIB (loop review Opus per skill,
+  fix, review the fix). Raw review:
+  `your_files/loop-malam-20261227/lane-b-opus-00-tools-review.md`
+  (outside repo).
+- What: ENGINE-MAP now states STATUS inventory/not canonical,
+  pinned v1 stays executor, copies not called; counts labelled
+  2026-12-25 snapshot with 2026-12-26 measured counts; missing
+  modules (`sym16`, `symbols`, `micro_dot`, `kota_region`,
+  `mapstyle`, `render_peta_regional_uji90`) recorded so a path
+  adapter is not claimed sufficient; re-entered
+  `build_region16`/`build_tactical16` marked defect/do-not-call
+  (no file deleted in this loop; re-deletion awaits Skipper);
+  compass/scale-bar lock and duplicate script pairs recorded
+  as adjustments. TOOLS: dependency map corrected from real
+  imports (Pillow checker exceptions, scene/motion/effects,
+  06/07/08 engine code, Shapely scope incl. venv gap, OpenCV
+  direct importers), ship code removed from skill column,
+  Cormorant SC + Italianno font rows and Antigravity CLI row
+  added, FFmpeg/Pillow Required-for-mode, system-vs-venv
+  versions noted. 00-tools README points at ENGINE-MAP.
+- Why: the map read as canonical/runnable and the tool list
+  understated real dependencies — both could send production
+  to the wrong engine. Revert: this commit.
+
 ## 2026-12-26 — cleanup superseded/unselected, castle renamed city-pin, round pin + banner-nama entered
 
 - Who: Kowalski, on Skipper's orders 2026-12-26 17:18 WIB

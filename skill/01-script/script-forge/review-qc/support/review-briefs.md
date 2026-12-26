@@ -29,7 +29,7 @@ placement and feel.
    clarity findings.
 2. MUST-FIX — table: line | problem | replacement | basis. Only:
    facts/who-does-what, reversed causes, broken order/connections,
-   misdirected references, missed irony, breathing, a single premise,
+   misdirected references, breathing, a single premise,
    forced neatness, and any breach of a [LOCKED] rule in
    script-rules §2–§2.1 (cite the rule). Open the source
    for risky lines and state which were OPENED, SNIPPET, or

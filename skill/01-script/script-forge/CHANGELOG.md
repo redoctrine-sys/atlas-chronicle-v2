@@ -5,6 +5,28 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.1.1] - 2026-12-26
+
+- Who: Kowalski, applying Opus fix-review findings (lane B
+  round 2), on Skipper's order 2026-12-26 23:05 WIB.
+- What: last block without JN is READ (epilogue exception),
+  not FAIL — no JN after the final punch; non-last blocks
+  still FAIL. All trailing flags read (two-flag lines).
+  `sync` beats: empty plan FAILs, a touched block must be
+  covered whole. Quote gate: trailing text after the marker
+  FAILs, duration must be the locked 7 s, page/section
+  required. Family visits >3 READ. PASS card on an
+  [UNVERIFIED]-marked line READ. UNVERIFIED status written in
+  script-rules; violence word list marked PENDING Skipper;
+  irony cell/MUST-FIX no longer press the loose-diagnosis
+  rule. Fixtures 17 cases FAILURES 0; repo e2e 01/02 stages
+  pass again (its later manifest-count failure is pre-existing
+  and recorded open in ENGINE-MAP). Open: quote-at-heaviest-
+  punch wording in 03/05, motive/late-figure lock provenance,
+  >2-sentence FAIL impact on candidate v2.9 — Skipper.
+- Why: round-1 gates false-failed the closing block and could
+  false-pass sync/quote shapes. Patch bump. Revert: this commit.
+
 ## [4.1.0] - 2026-12-26
 
 - Who: Kowalski, applying Opus review findings, on Skipper's

@@ -66,9 +66,18 @@ def case(name, args, files, want_exit, want_text=None):
 case("good script check passes", ["check", "s.md"], {"s.md": GOOD}, 0, "FAIL 0")
 case("good script sources passes", ["sources", "s.md", "c.md"],
      {"s.md": GOOD, "c.md": CARDS}, 0, "FAIL 0")
-case("missing JN fails", ["check", "s.md"],
+two_blocks = GOOD.replace("## Lampiran A",
+    "### Blok 2 — Other (1258)\n"
+    "- **B2-01** [TAHUN: 1258] — The other city sent riders east.\n"
+    "- **JN2** [TAHUN: 1258] — So both cities waited for news.\n"
+    "## Lampiran A").replace("| I — 1251 · Test | 1 | B1-01 JN1 |",
+    "| I — 1251 · Test | 1 | B1-01 JN1 |\n| I — 1251 · Test | 2 | B2-01 JN2 |")
+case("missing JN in non-last block fails", ["check", "s.md"],
+     {"s.md": two_blocks.replace("- **JN1** [TAHUN: 1251] — So the army marched, and the city waited.\n", "")
+                        .replace("B1-01 JN1", "B1-01")}, 1, "no JN summary line")
+case("last block without JN is READ not FAIL", ["check", "s.md"],
      {"s.md": GOOD.replace("- **JN1** [TAHUN: 1251] — So the army marched, and the city waited.\n", "")
-                   .replace("B1-01 JN1", "B1-01")}, 1, "no JN summary line")
+                   .replace("B1-01 JN1", "B1-01")}, 0, "epilogue exception")
 case("unreadable title range fails, never skipped", ["check", "s.md"],
      {"s.md": GOOD.replace("# Script: The World When Test Fell (1251–1264)", "# NASKAH KANDIDAT")},
      1, "title year range unreadable")
@@ -99,6 +108,22 @@ case("sync beats shape passes", ["sync", "s.md", "plan.json"],
 bad = {"beats": [{"kode": "BT1", "baris": ["B1-01"], "vo": "Different text."}]}
 case("sync beats text mismatch fails", ["sync", "s.md", "plan.json"],
      {"s.md": GOOD, "plan.json": json.dumps(bad)}, 1, "vo text ≠ joined script text")
+
+case("two trailing flags both read (UNVERIFIED not lost)", ["sources", "s.md", "c.md"],
+     {"s.md": unv.replace("[UNVERIFIED]", "[UNVERIFIED] [CHECK-PRONUNCIATION]"),
+      "c.md": cards_unv}, 0, "UNVERIFIED card, line marked")
+case("sync empty beats fails", ["sync", "s.md", "plan.json"],
+     {"s.md": GOOD, "plan.json": json.dumps({"beats": []})}, 1, "covers no VO lines")
+partial = {"beats": [{"kode": "BT1", "baris": ["B1-01"],
+                      "vo": "The king sent his army east, because he wanted the river."}]}
+case("sync incomplete block fails", ["sync", "s.md", "plan.json"],
+     {"s.md": GOOD, "plan.json": json.dumps(partial)}, 1, "must cover its whole block")
+case("quote with trailing do-not-show fails", ["check", "s.md"],
+     {"s.md": GOOD.replace('**[QUOTE 7 s — Juwayni, Tarikh, p. 1: "verbatim words"]**',
+                           '**[QUOTE 7 s — Juwayni, Tarikh, p. 1: "verbatim words"]** JANGAN TAMPILKAN')},
+     1, "quote marker incomplete")
+case("quote duration other than 7s fails", ["check", "s.md"],
+     {"s.md": GOOD.replace("QUOTE 7 s", "QUOTE 3 s")}, 1, "quote marker incomplete")
 
 print(f"\nFAILURES {len(failures)}")
 sys.exit(1 if failures else 0)

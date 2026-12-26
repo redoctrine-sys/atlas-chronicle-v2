@@ -80,7 +80,8 @@ def baca(path):
         u = {"blok": blok, "nama": nama, "babak": babak, "no": no, "kode": None, "teks": "", "bendera": []}
         m = BARIS.match(ln)
         if m:
-            ekor = re.findall(r"\[([^\]]*)\]\s*$", m.group(3))
+            ekor_m = EKOR.search(m.group(3))
+            ekor = re.findall(r"\[([^\]]*)\]", ekor_m.group(0)) if ekor_m else []
             u.update(j="vo", kode=m.group(1), tahun_layar=m.group(2),
                      teks=EKOR.sub("", m.group(3)).strip(),
                      bendera=[e.strip().upper() for e in ekor])
@@ -93,7 +94,7 @@ def baca(path):
                 "tirai" if t.startswith("TIRAI") else "besar" if t.startswith("ADEGAN BESAR") else \
                 "layar" if t.startswith("LAYAR") else "kutipan" if t.startswith("QUOTE") else None
             if j:
-                u.update(j=j, teks=m.group(1))
+                u.update(j=j, teks=m.group(1), ekor=m.group(2).strip())
                 out.append(u)
                 continue
         longgar = re.match(r"^\s*(?:\d+[.)]\s*)?(?:[-*]\s+)?(?:\*\*)?[A-Z]{1,4}\d+[a-z]*(?:[-·]\d+[a-z]*)?(?:\*\*)?\s*\[TAHUN", ln)
@@ -250,19 +251,36 @@ def cmd_cek(a):
             lihat.append(f"Appendix A block {b}: code order differs from body → run `appendix`")
     if a.silences is not None and hen != a.silences:
         lihat.append(f"silences {hen}, expected {a.silences}")
-    for b in blk:
-        if b and b.isdigit() and not any(x["blok"] == b and str(x["kode"]).startswith("JN") for x in v):
-            gagal.append(f"block {b}: no JN summary line (creator/script-rules.md \u00a72,"
-                         " JN at every block boundary, spoken in VO)")
+    numeric_blk = [b for b in blk if b and b.isdigit()]
+    for b in numeric_blk:
+        if not any(x["blok"] == b and str(x["kode"]).startswith("JN") for x in v):
+            if b == numeric_blk[-1]:
+                lihat.append(f"block {b} (last): no JN summary line — epilogue exception?"
+                             " (no line after the final punch; READ, not FAIL)")
+            else:
+                gagal.append(f"block {b}: no JN summary line (creator/script-rules.md \u00a72,"
+                             " JN at every block boundary, spoken in VO)")
     for x in u:
         if x["j"] == "kutipan":
             q = x["teks"]
-            if "JANGAN TAMPIL" in q.upper() or not re.match(r"QUOTE\s+\d+(?:\.\d+)?\s*s\b", q, re.I) \
-                    or len(re.findall(r"[,;:]", q)) < 2:
+            if "JANGAN TAMPIL" in (q + " " + x.get("ekor", "")).upper() or x.get("ekor") \
+                    or not re.match(r"QUOTE\s+7(?:\.0)?\s*s\b", q, re.I) \
+                    or len(re.findall(r"[,;:]", q)) < 2 \
+                    or not re.search(r"\bp{1,2}\.\s*\d|\bhlm\.?\s*\d|§\s*\d", q, re.I):
                 gagal.append(f"L{x['no']}: quote marker incomplete (need duration, author, edition,"
                              f" page; no do-not-show quotes): {q[:70]}")
             elif x.get("babak") in ("", "Prolog"):
                 lihat.append(f"L{x['no']}: quote outside an act — act boundary or heaviest punch?")
+    fam_visits = {}
+    for b in numeric_blk:
+        nama_b = next((x["nama"] for x in v if x["blok"] == b), b)
+        fam = re.sub(r"\s*\([^)]*\)\s*$", "", nama_b or b)
+        fam = re.sub(r"\s*·\s*(?:I{1,3}|IV)$", "", fam).strip()
+        fam_visits.setdefault(fam, []).append(b)
+    for fam, bs in fam_visits.items():
+        if len(bs) > 3:
+            lihat.append(f"family {fam}: {len(bs)} visits (blocks {', '.join(bs)}) — over 3,"
+                         " act spine 4 declared?")
     for flag in ("UNVERIFIED", "CHECK-PRONUNCIATION"):
         kena = [x["kode"] for x in v if any(flag in b for b in x.get("bendera", []))]
         if kena:
@@ -429,6 +447,8 @@ def cmd_sumber(a):
             gagal.append(f"{k}: only BACKUP cards")
         for r in rows:
             st = r.get("status", "").upper()
+            if st.startswith(("LOLOS", "PASS")) and any("UNVERIFIED" in b for b in x.get("bendera", [])):
+                lihat_s.append(f"{k}: PASS card but line marked [UNVERIFIED] — card or mark is stale")
             if st.startswith(("NONFAKTA", "NON-FACT")):
                 if TAHUN.search(x["teks"]) or re.search(r"\d", x["teks"]):
                     lihat_s.append(f"{k}: NON-FACT card but line carries a number/year — fact in disguise?")
@@ -524,8 +544,17 @@ def cmd_sinkron(a):
         script_codes = [x["kode"] for x in v]
         ok_slice = bool(covered) and covered[0] in script_codes and \
             covered == script_codes[script_codes.index(covered[0]):script_codes.index(covered[0]) + len(covered)]
+        if not covered:
+            gagal.append("beats plan covers no VO lines — empty plan never syncs green")
         if covered and not ok_slice:
             gagal.append(f"beats codes not an in-order slice of script: {covered}")
+        touched = {x["blok"] for x in v if x["kode"] in set(covered)}
+        for b in touched:
+            want_codes = [x["kode"] for x in v if x["blok"] == b]
+            got_codes = [c for c in covered if c in want_codes]
+            if got_codes != want_codes:
+                gagal.append(f"block {b}: plan covers {got_codes}, script block is {want_codes}"
+                             " — a per-block plan must cover its whole block")
         for beat in d["beats"]:
             want = rapat0(" ".join(tmap.get(c, "") for c in beat.get("baris", [])))
             if rapat0(beat.get("vo")) != want:

@@ -23,7 +23,8 @@ Open decisions for Skipper: <…>
 | Act | Block | Family (visit #) | Who | Why it matters | Effect on other families | One-sentence irony | Entry bridge | Verdict |
 |---|---|---|---|---|---|---|---|---|
 
-Check before submitting: every cell filled · at most 3 visits per
+Check before submitting: every cell filled (irony cell may read
+"none found — diagnosis"; arc strength is never a gate) · at most 3 visits per
 family (act spine 4, declared) · backward jumps marked · 0 blocks
 that only "happened in the same year".
 

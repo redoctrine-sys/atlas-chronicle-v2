@@ -119,7 +119,8 @@
 - [LOCKED Skipper, date unknown] Material determines the gate: fact
   lines only from fact cards/sheets that pass; no material from
   memory or invention disguised as fact. Every VO line has a card:
-  PASS, PASS — SINGLE SOURCE (distanced wording), or NON-FACT
+  PASS, PASS — SINGLE SOURCE (distanced wording), NON-FACT, or
+  UNVERIFIED (marked + attributed, verified before lock)
   (bridge, question, or punch with no new claim). A claim not yet
   checked against the chronicle keeps its card, carries attribution
   in the VO, and is marked [UNVERIFIED]. Primary and backup cards
@@ -185,7 +186,8 @@
   image shown with them, checked by eye clause by clause, not by
   text audit alone.
 - [LOCKED Skipper 2026-12-25] Violence trigger
-  words are forbidden in the title, thumbnail, and the first 500
+  words [word list PENDING Skipper's verdict — not yet written;
+  downstream pointers to it are open until then] are forbidden in the title, thumbnail, and the first 500
   characters of the description; in the narration body they are
   allowed when factual and documentary. Mark non-English names
   [CHECK-PRONUNCIATION] at the end of the line; the listening test

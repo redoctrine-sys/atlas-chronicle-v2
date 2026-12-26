@@ -1,5 +1,5 @@
 """Shared information helpers: ONE wash style (palette + density rule), ONE font family (Alegreya)."""
-from kit import *
+from shield_castle_banner import *
 from shapely.ops import polylabel
 from shapely.geometry import box
 

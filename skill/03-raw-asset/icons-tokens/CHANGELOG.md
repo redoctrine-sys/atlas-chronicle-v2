@@ -1,5 +1,28 @@
 # Changelog — icons-tokens
 
+## [5.0.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 09:48 WIB
+  ("Ganti namanya asset spesifik. Misal troop maka troop, panah
+  gerak maka panah gerak, panah contact maka panah contact dll.
+  Coba lakukan penataan folder asset icon itu").
+- What: every code file in `creator/scripts/` renamed for the
+  specific asset it draws (micro_dot→troop, movement→panah_gerak,
+  symbols→banner_troop, kit→shield_castle_banner,
+  sym16→glyph_terrain, ship_v4_terkunci→ship,
+  venice_symbol→ship_venesia, label_hierarki→label_kota_negara,
+  kota_region→kota_kecil_region, info→wash_label,
+  ep2_frame→frame_peta, region_v17→peta_region); internal imports
+  updated. Result images regrouped/renamed by specific asset
+  (troop-maju/mundur, panah-contact/, pin-api/, ship-<faction>-<size>
+  without the repeated ship-v4-terkunci prefix, shield-kinds/removed
+  without the doubled shield prefix); `result/MANIFEST.json`
+  `old_name` records each previous path. Index in `README.md`.
+  No asset content, status or locked rule changed; candidate
+  shield/troop assets stay [UNSELECTED] as they were.
+- Why: an asset's name says what the asset is. Major bump: asset
+  and module paths changed (incompatible).
+
 ## [4.0.1] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 09:34 WIB

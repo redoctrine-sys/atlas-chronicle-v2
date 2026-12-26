@@ -6,7 +6,7 @@ penggabungan menunggu perintah Skipper terpisah.
 
 ## Aturan terkunci
 
-- Basis geometri: kapal Venesia existing engine `venice_symbol`
+- Basis geometri: kapal Venesia existing engine `ship_venesia.py` (v1: `venice_symbol`)
   (`_HULL/_SAILS/_SPARS/_PENNANT`), bukan kapal gambar ulang dari nol.
 - **Bodi kapal cokelat kayu `#7A4F2B`, bukan hitam**; garis papan/tepi
   cokelat gelap `#4E311B`, tiang/penopang cokelat `#5D3D22`.
@@ -33,15 +33,14 @@ penggabungan menunggu perintah Skipper terpisah.
 
 ## Isi folder
 
-- `20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png` — sheet yang dikunci Skipper
+- `20261222-umum-icons-tokens-ship-sheet-v4.png` — sheet yang dikunci Skipper
   (sha256 `bafdec0a2774556d42cc2d8ff86914cd347c7affe0a3d2911cdc92725a375d12`).
   Catatan: teks "belum dikunci" di dalam sheet adalah teks saat sheet
   dibuat; vonis "Kunci" 07:57 WIB menggantikannya.
-- `ship_v4_terkunci.py` — salinan kode render v4
+- `creator/scripts/ship.py` — salinan kode render v4 (nama lama `ship_v4_terkunci.py`)
   (sumber: `~/workspace/produksi-1258/loop-micro-war/sonnet_ship_variasi_v4.py`,
   sha256 `325196d54d9c7e15aea838475f991daf3306efebf8c44ab429cd7ce5b56c816a`).
-- `png/ship-<faksi>-war48.png`, `png/ship-<faksi>-micro86.png`,
-  `png/ship-<faksi>-besar300.png` — PNG transparan per faksi hasil
+- `20261225-umum-icons-tokens-ship-<faksi>-war48.png`, `-micro86.png`, `-besar300.png` di folder ini — PNG transparan per faksi hasil
   fungsi `kapal()` kode di atas.
 
 ## Batasan

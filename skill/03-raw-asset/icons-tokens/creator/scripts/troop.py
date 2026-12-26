@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""micro_dot — blok titik wash war/micro ep2+ (renderer produksi).
+"""troop — blok titik wash war/micro ep2+ (renderer produksi).
 
 Dipindah dari skrip sampel produksi-1258/loop-micro-war/
 buat_bulat_kecil_warna_wash.py (wash_dot_block) + badge dari

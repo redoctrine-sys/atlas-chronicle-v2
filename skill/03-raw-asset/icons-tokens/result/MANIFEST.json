@@ -1,7 +1,7 @@
 [
  {
-  "name": "shield/20261225-1204-icons-tokens-shield-shield-kinds.json",
-  "old_name": "shield/atlas-chronicle-1204/shield-kinds.json",
+  "name": "shield/20261225-1204-icons-tokens-shield-kinds.json",
+  "old_name": "shield/20261225-1204-icons-tokens-shield-shield-kinds.json",
   "size": 1496,
   "sha256": "0ee4ab787d3c9a16eea86cd52d7b703c95d8a6c15118b876ce99721a442f7d4c",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -9,8 +9,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/shield-kinds.json"
  },
  {
-  "name": "shield/20261225-1204-icons-tokens-shield-shield-removed.json",
-  "old_name": "shield/atlas-chronicle-1204/shield-removed.json",
+  "name": "shield/20261225-1204-icons-tokens-shield-removed.json",
+  "old_name": "shield/20261225-1204-icons-tokens-shield-shield-removed.json",
   "size": 77901,
   "sha256": "c2e858adee1c5d1495e1d2b874db3a77aec51ff0efce3cd906a354b78b7d0281",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -18,8 +18,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/data/shield-removed.json"
  },
  {
-  "name": "shield/20261225-baghdad-icons-tokens-shield-shield-kinds.json",
-  "old_name": "shield/atlas-chronicle-1258/shield-kinds.json",
+  "name": "shield/20261225-baghdad-icons-tokens-shield-kinds.json",
+  "old_name": "shield/20261225-baghdad-icons-tokens-shield-shield-kinds.json",
   "size": 972,
   "sha256": "0062614f2b6dad049e0f862a9b440cd9df7afe40d6e371c2e22dd31ab7f52d76",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -27,17 +27,17 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/engine-block/data/shield-kinds.json"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-readme-aturan-ship-v4-terkunci.md",
-  "old_name": "ship-v4-terkunci/README-aturan-ship-v4-terkunci.md",
-  "size": 2556,
-  "sha256": "f448274bcd6be18ed59150c15f97b404c0f4b77a9cd3e7f6a03803b1ed861c2d",
+  "name": "ship/20261225-umum-icons-tokens-ship-aturan-v4.md",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-readme-aturan-ship-v4-terkunci.md",
+  "size": 2595,
+  "sha256": "da73d956163e5c6bc1b48a2840178e91bab0db74cdc0d79ea4dd89a3d2148217",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
   "status": "I2 ship v4 locked in v1 (Skipper 2026-12-22); UNSELECTED — awaiting Skipper selection",
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/README-aturan-ship-v4-terkunci.md"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-besar300.png",
-  "old_name": "ship-v4-terkunci/png/ship-bizantium-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-bizantium-besar300.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-besar300.png",
   "size": 63249,
   "sha256": "9c126b5f8d0ed9dfcedb5b482580867f745994e5b86486f4ed1e0dca1fd89b4e",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -45,8 +45,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-besar300.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-micro86.png",
-  "old_name": "ship-v4-terkunci/png/ship-bizantium-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-bizantium-micro86.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-micro86.png",
   "size": 12428,
   "sha256": "7a50df0ab231e4f91cff8fa22cf73b253d30fc2a00353b1eb2d6d25375d1049c",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -54,8 +54,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-micro86.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-war48.png",
-  "old_name": "ship-v4-terkunci/png/ship-bizantium-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-bizantium-war48.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-bizantium-war48.png",
   "size": 5434,
   "sha256": "6a1800689bc986ec64e80971e5ef9d03f825752c74b7ed547100bc5e5e190ac8",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -63,8 +63,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-bizantium-war48.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-besar300.png",
-  "old_name": "ship-v4-terkunci/png/ship-genoa-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-genoa-besar300.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-besar300.png",
   "size": 63316,
   "sha256": "2de2e4c7122b89739811fee59b32ff815cb667093757769647a4cf5a772d4b91",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -72,8 +72,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-besar300.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-micro86.png",
-  "old_name": "ship-v4-terkunci/png/ship-genoa-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-genoa-micro86.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-micro86.png",
   "size": 12428,
   "sha256": "46f1c23f167816d05e4d53b101d490bca0d977a39aa4b79480c515ba861050e6",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -81,8 +81,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-micro86.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-war48.png",
-  "old_name": "ship-v4-terkunci/png/ship-genoa-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-genoa-war48.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-genoa-war48.png",
   "size": 5445,
   "sha256": "480cc8ebe88e9ed16bc9d8b69e3216300302e28e2f8c9ee81587ee9eb0832c16",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -90,8 +90,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-genoa-war48.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-besar300.png",
-  "old_name": "ship-v4-terkunci/png/ship-latin-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-latin-besar300.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-besar300.png",
   "size": 62856,
   "sha256": "a2b92657ad2b596b0e1e43ef61aa8b931deaa2b937b9b42ddb8716ecce4725c2",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -99,8 +99,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-besar300.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-micro86.png",
-  "old_name": "ship-v4-terkunci/png/ship-latin-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-latin-micro86.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-micro86.png",
   "size": 12369,
   "sha256": "bf5cd356bd02f503184ebb82552a8ca166dd4bc747aef1b0dfcc90e8a45a1ebb",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -108,8 +108,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-micro86.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-war48.png",
-  "old_name": "ship-v4-terkunci/png/ship-latin-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-latin-war48.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-latin-war48.png",
   "size": 5422,
   "sha256": "d8d18a121d294daa188b353c8c2d3981c055ff232f0c2741ea52173b602d47ac",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -117,8 +117,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-latin-war48.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-besar300.png",
-  "old_name": "ship-v4-terkunci/png/ship-mamluk-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-mamluk-besar300.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-besar300.png",
   "size": 63654,
   "sha256": "05d27dec261de2a13cd6473e2fe998097d1d1ebe19dfb48cfb43789f0249b568",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -126,8 +126,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-besar300.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-micro86.png",
-  "old_name": "ship-v4-terkunci/png/ship-mamluk-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-mamluk-micro86.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-micro86.png",
   "size": 12471,
   "sha256": "41b5c1964a390a425f4a6ecbce3d801ba4cff2e49ebde38baa5696e8c160dcbf",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -135,8 +135,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-micro86.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-war48.png",
-  "old_name": "ship-v4-terkunci/png/ship-mamluk-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-mamluk-war48.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mamluk-war48.png",
   "size": 5462,
   "sha256": "0c8aaf3dda50186de93bcb465a0121a7782a301e1a7916b3d07e939d80d614dd",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -144,8 +144,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mamluk-war48.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-besar300.png",
-  "old_name": "ship-v4-terkunci/png/ship-mongol-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-mongol-besar300.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-besar300.png",
   "size": 63105,
   "sha256": "1cdbec89e8bd479a045df0d3d2f1c86eb415d5a21eb5329c51847468b1618a34",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -153,8 +153,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-besar300.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-micro86.png",
-  "old_name": "ship-v4-terkunci/png/ship-mongol-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-mongol-micro86.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-micro86.png",
   "size": 12396,
   "sha256": "32156f55a16c648764fba1c9e9590f992910de661bc8592a3130edffc4e3fd37",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -162,8 +162,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-micro86.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-war48.png",
-  "old_name": "ship-v4-terkunci/png/ship-mongol-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-mongol-war48.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-mongol-war48.png",
   "size": 5430,
   "sha256": "bddf4a58a5ffca2720b2c62c6e115f6f481d0062730ca119b0e7a9c788b3938f",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -171,8 +171,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-mongol-war48.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-besar300.png",
-  "old_name": "ship-v4-terkunci/png/ship-venesia-besar300.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-venesia-besar300.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-besar300.png",
   "size": 63582,
   "sha256": "49e5e8527b7411f1e74496e58786cdf66c00dc0a6aeda2ba7e933abb2a7dd1a9",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -180,8 +180,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-besar300.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-micro86.png",
-  "old_name": "ship-v4-terkunci/png/ship-venesia-micro86.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-venesia-micro86.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-micro86.png",
   "size": 12488,
   "sha256": "bc9475e691d6fe46be82f8b0a823ae8b600f4030a4d9ba35061926d509a61f5e",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -189,8 +189,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-micro86.png"
  },
  {
-  "name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-war48.png",
-  "old_name": "ship-v4-terkunci/png/ship-venesia-war48.png",
+  "name": "ship/20261225-umum-icons-tokens-ship-venesia-war48.png",
+  "old_name": "ship/20261225-umum-icons-tokens-ship-v4-terkunci-ship-venesia-war48.png",
   "size": 5456,
   "sha256": "a0ba87ddb7f30bc7bd254acaa8adb88a6920c19c58e1bf1f73cb2b11f0b9368e",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -198,8 +198,8 @@
   "source": "~/workspace/engine-lanjut-20261218/engines/ship-v4-terkunci/png/ship-venesia-war48.png"
  },
  {
-  "name": "ship/20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png",
-  "old_name": "ship-v4-terkunci/ship-v4-terkunci-sheet-20261222.png",
+  "name": "ship/20261222-umum-icons-tokens-ship-sheet-v4.png",
+  "old_name": "ship/20261222-umum-icons-tokens-ship-v4-terkunci-ship-v4-terkunci-sheet.png",
   "size": 457157,
   "sha256": "bafdec0a2774556d42cc2d8ff86914cd347c7affe0a3d2911cdc92725a375d12",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
@@ -369,22 +369,22 @@
   "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-shield-iceland.png"
  },
  {
-  "name": "troop/20261225-baghdad-icons-tokens-troop-advance.png",
+  "name": "troop/20261225-baghdad-icons-tokens-troop-maju.png",
   "size": 95386,
   "sha256": "92ccba8a52da56e8a6cfb4df97fe3786e6bb18fcbd791e68396027145442f622",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
   "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
   "source": "generated calon 2026-12-25: Pasukan maju",
-  "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-troop-advance.png"
+  "old_name": "troop/20261225-baghdad-icons-tokens-troop-advance.png"
  },
  {
-  "name": "troop/20261225-baghdad-icons-tokens-troop-contact.png",
+  "name": "panah-contact/20261225-baghdad-icons-tokens-panah-contact-troop.png",
   "size": 96217,
   "sha256": "129bf35f6cf683b544ac9211c1e66195c3507139a723abb2bd6ae2ac3c57c85a",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
   "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
   "source": "generated calon 2026-12-25: Kontak",
-  "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-troop-contact.png"
+  "old_name": "troop/20261225-baghdad-icons-tokens-troop-contact.png"
  },
  {
   "name": "troop/20261225-baghdad-icons-tokens-troop-rout.png",
@@ -396,22 +396,22 @@
   "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-troop-rout.png"
  },
  {
-  "name": "troop/20261225-baghdad-icons-tokens-troop-retreat.png",
+  "name": "troop/20261225-baghdad-icons-tokens-troop-mundur.png",
   "size": 95998,
   "sha256": "7d824a65c35b2f4c8267e37aa4c3e69097e1526022b27f8be248697f5a0c8b07",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
   "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
   "source": "generated calon 2026-12-25: Mundur",
-  "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-troop-retreat.png"
+  "old_name": "troop/20261225-baghdad-icons-tokens-troop-retreat.png"
  },
  {
-  "name": "pin/20261225-baghdad-icons-tokens-pin-fire.png",
+  "name": "pin-api/20261225-baghdad-icons-tokens-pin-api.png",
   "size": 122007,
   "sha256": "ae6fc39f72677437cc7f40cbc01a23a602bf33e316b0c67e48e3c69a87d99d16",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
   "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
   "source": "generated calon 2026-12-25: Pin api",
-  "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-pin-fire.png"
+  "old_name": "pin/20261225-baghdad-icons-tokens-pin-fire.png"
  },
  {
   "name": "castle/20261225-baghdad-icons-tokens-castle-denah.png",
@@ -423,21 +423,21 @@
   "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-castle-denah.png"
  },
  {
-  "name": "ship/20261225-baghdad-icons-tokens-ship.png",
+  "name": "ship/20261225-baghdad-icons-tokens-ship-layar.png",
   "size": 111152,
   "sha256": "dd1c8784840f4b319adca591e754a29924b23229475e6a74abd076987e201b63",
   "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
   "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
   "source": "generated calon 2026-12-25: Kapal calon",
-  "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-ship-calon.png"
+  "old_name": "ship/20261225-baghdad-icons-tokens-ship.png"
  },
  {
-  "name": "contact-sheet/20261225-baghdad-icons-tokens-contact-sheet.png",
+  "name": "contact-sheet/20261225-baghdad-icons-tokens-contact-sheet-pasukan.png",
   "size": 501293,
   "sha256": "83234019facc0563e9e23a2aba10f65e14ebc4d659bb03003699eb32a1d71a40",
   "licence": "own work — generated by code (PIL), no external assets",
   "status": "[UNSELECTED calon — awaiting Skipper selection] contact sheet for per-folder verdict 2026-12-25",
   "source": "generated calon 2026-12-25 contact sheet",
-  "old_name": "calon-20261225/20261225-baghdad-icons-tokens-calon-contact-sheet.png"
+  "old_name": "contact-sheet/20261225-baghdad-icons-tokens-contact-sheet.png"
  }
 ]

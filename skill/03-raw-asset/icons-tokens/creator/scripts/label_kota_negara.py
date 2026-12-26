@@ -342,7 +342,7 @@ try:
     from river_route import NAMA_SERAGAM as NAMA_SUNGAI_SERAGAM
     from river_route import nama_seragam as _nama_seragam
     from river_route import pilih_sungai as _pilih_sungai
-except ImportError:   # diimpor sebagai mapstyle.label_hierarki
+except ImportError:   # diimpor sebagai mapstyle.label_kota_negara
     from mapstyle.river_route import NAMA_SERAGAM as NAMA_SUNGAI_SERAGAM
     from mapstyle.river_route import nama_seragam as _nama_seragam
     from mapstyle.river_route import pilih_sungai as _pilih_sungai

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ep2_frame — compose frame lima level ep2+ 1920x1080 (produksi).
+"""frame_peta — compose frame lima level ep2+ 1920x1080 (produksi).
 
 Satu pintu furniture frame ep2 supaya block_engine hanya memanggil
 compose_ep2(...) dan jalur ep1 tidak berubah sama sekali. Urutan
@@ -256,7 +256,7 @@ def draw_legend(frame, title, entries, height=None):
             # tidak digambar, legend-nya ikut tidak tampil).
             colr = {"mongol": (168, 52, 42), "abbasid": (45, 105, 185),
                     "georgian": (190, 45, 85),
-                    "armenian": (214, 138, 28)}[kind]  # abbasid = micro_dot.BIRU_ABBASID; biru lama (72,102,140) terbaca hitam di war (Skipper 2026-12-24 07:07)
+                    "armenian": (214, 138, 28)}[kind]  # abbasid = troop.BIRU_ABBASID; biru lama (72,102,140) terbaca hitam di war (Skipper 2026-12-24 07:07)
             for yy in range(ey - 10, ey + 11, 7):
                 for xx in range(cx - 14, cx + 15, 7):
                     d.ellipse([xx - 2, yy - 2, xx + 2, yy + 2], fill=colr)

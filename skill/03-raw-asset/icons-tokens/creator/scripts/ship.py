@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Variasi kapal per faksi + dayung emas (Sonnet, 2026-12-22).
 
-Geometri = venice_symbol existing (_HULL/_SAILS/_SPARS/_PENNANT, halo krem, supersample), impor
+Geometri = ship_venesia existing (_HULL/_SAILS/_SPARS/_PENNANT, halo krem, supersample), impor
 read-only. HANYA kapal; benteng/castle TIDAK disentuh (salah kata Skipper). Repo tidak diubah.
 Perubahan terhadap kapal_revisi() Opus:
   - dayung: inti emas kusam #CE9E3A, tepi cokelat tua #603E1A, tebal total ~0,085r, sama semua faksi
@@ -18,7 +18,7 @@ ENG = os.path.expanduser("~/workspace/engine-lanjut-20261218/engines/atlas-chron
 OUT = os.path.expanduser("~/workspace/your_files")
 sys.path[:0] = [ENG + "/mapstyle", ENG]
 os.environ.setdefault("MAP_DATA", ENG + "/mapstyle/fonts")
-import venice_symbol as VS                      # read-only
+import ship_venesia as VS                      # read-only
 from engine import font as efont
 
 SAIL_CREAM = (246, 239, 222)

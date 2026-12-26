@@ -4,8 +4,8 @@ Only the shot-specific inputs are parameters: view, clio polities, active set, l
 Returns the map WITHOUT names (base) and the names layer (arc labels + cities/shields) separately, so the engine can fade names under the still.
 Acceptance: render_region() at the mockup view with the mockup inputs == region_1204.jpg (qa/accept_region_v17.py)."""
 import math, json, os
-from info import *
-from sym16 import *
+from wash_label import *
+from glyph_terrain import *
 
 ACTIVE_1204 = {'Byzantine Empire', 'Republic of Venice', 'Kingdom of Hungary', 'County of Champagne', 'County of Blois', 'County of Flanders'}
 STRAIT_1204 = [([(25.95, 39.95), (26.2, 40.06), (26.45, 40.2), (26.7, 40.35), (27.0, 40.43), (27.3, 40.5)], 4)]
@@ -37,9 +37,9 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6, gradasi=gradasi, sea_wash=sea_wash, grade_base_level=grade_base_level)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     _sk = 1.0 if level == 'micro' else (0.75 if label_hierarki else 1.0)   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); micro 1,0x ikut war (SKALA_LEVEL), font kota micro tidak kena faktor 0,75 region (audit 2026-12-22); tanpa hierarki ep1 persis
-    from label_hierarki import skala_font as _skala_font_negara
+    from label_kota_negara import skala_font as _skala_font_negara
     _fn = _skala_font_negara(level, 'negara') if label_hierarki else 1.0   # font negara nomor 3 terkunci 19:44 'No 3 deh' (nomor 2 dibatalkan): ukuran+tracking label negara 1,40x, shield mengikuti sz label
-    from label_hierarki import skala_simbol as _skala_simbol
+    from label_kota_negara import skala_simbol as _skala_simbol
     _ku = _skala_simbol(level, 'kota_utama') if label_hierarki else 1.0   # region 2000 kota besar logo -20% dari 1,55x; tactical acuan lama
     _kk = _skala_simbol(level, 'kota_kecil') if label_hierarki else 1.0   # region kota kecil logo +20% dari proporsi sheet; tactical 2,10x
     fl = lambda sz: font(sz * S, bold=True)
@@ -104,7 +104,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             L_ = text_w(f, ln, tr * S); yy = y + (i - (len(lines) - 1) / 2) * sz * S * 1.15
             lab_paths.append((arc_through(x, yy, L_, 0.10 * L_), ln, f, tr * S)); lab_gid.append(t)
     fc = font(14.625 * S)
-    from label_hierarki import skala_font as _skala_font
+    from label_kota_negara import skala_font as _skala_font
     _fb = _skala_font(level, 'kota_besar') if label_hierarki else 1.0   # opsi B terkunci 19:31: kota besar 1,67x (opsi C 1,45x +15%) region saja
     _fk = _skala_font(level, 'kota_kecil') if label_hierarki else 1.0   # kota kecil 1,65x dibesarkan lagi di atas opsi B
     fc_penting = font(19 * _sk * _fb * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x font opsi B 1,67x
@@ -340,7 +340,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for pth, ln, f, tr in lab_paths: text_on_path(lay, pth, ln, f, (120, 95, 60, 220) if label_hierarki else (48, 36, 28, 255), track=tr)   # wilayah A renggang sepia ep2+
     if label_hierarki:   # shield di ATAS nama negara nomor 1 TERKUNCI (Skipper 2026-12-21 19:08 shield dipindah dari castle ke nama negara, 19:12 samping kiri/kanan diuji, 19:16 '1 aja' memilih di atas); shield castle dihapus di bawah
-        from label_hierarki import draw_shield_kecil as _dsk, SHIELD_NAIK_REGION as _shield_naik, skala_simbol as _skala_shield, shield_negara as _shield_negara   # shield naik 8*S nomor 2 terkunci 19:27
+        from label_kota_negara import draw_shield_kecil as _dsk, SHIELD_NAIK_REGION as _shield_naik, skala_simbol as _skala_shield, shield_negara as _shield_negara   # shield naik 8*S nomor 2 terkunci 19:27
         _d = ImageDraw.Draw(lay)
         for _gid in dict.fromkeys(lab_gid):
             if _gid not in lab_geom: continue
@@ -363,13 +363,13 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             _dsk(_d, _x, _atas - _bow - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _field, charge=_charge)   # shield dari titik tertinggi busur label: jarak konstan label pendek/panjang (Skipper 20:09-20:11); naik 8xS nomor 2 tetap
     _extra_boxes = []
     if label_hierarki:
-        from label_hierarki import draw_label_laut, draw_label_sungai, skala_font as _sf, SEA_REGION_JELAS as _sea_jelas
+        from label_kota_negara import draw_label_laut, draw_label_sungai, skala_font as _sf, SEA_REGION_JELAS as _sea_jelas
         _aman_label = (_vis[0] + 52 * S, _vis[1] + 52 * S, _vis[2] - 52 * S, _vis[3] - 52 * S)   # font SEA presisi (Skipper 2026-12-22 22:12, river dibatalkan 22:24): footprint laut utuh di dalam border sobek
         _hind_label = list(lab_boxes) + list(avoid) + [b_tx for _n,_x,_y,_ch,_bs,b_tx in city_geo if b_tx] + [(x-34*S,y-34*S,x+34*S,y+34*S) for _n,x,y,_ch,_bs,_bt in city_geo]
         for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot: {text, lon, lat, angle}; anchor digeser presisi sampai footprint teks+ombak di air
             _lx, _ly = P(lb['lon'], lb['lat'])
             _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * _sf(level, 'laut') * S, italic=True), 7 * _sk * _sf(level, 'laut') * S, angle=lb.get('angle', 5), alpha=255, color=_sea_jelas, hindari=_hind_label + _extra_boxes, aman=_aman_label, land=land))   # nama laut diperjelas opsi B terkunci 19:31: 1,25x alpha penuh warna tegas, region saja
-        from label_hierarki import sungai_tergambar
+        from label_kota_negara import sungai_tergambar
         for lb in sungai_tergambar(v.bbox, DATA, level_sungai, sungai_cerita=label_sungai or ()):   # nama sungai "Nama R." TERKUNCI 19:26: river route diperbaiki 19:51 semua wilayah region ep2+: seleksi sungai utuh ambang 120 km busur river_route sama dengan garis landscape sungai_route utuh-km-ep2, sungai cerita data-shot label_sungai eksplisit, nama ganda seragam, anchor tengah busur
             _pts = [P(lo_, la_) for lo_, la_ in lb['pts']]
             _hind = [b_tx for _n,_x,_y,_ch,_bs,b_tx in city_geo if b_tx] + [(x-34*S,y-34*S,x+34*S,y+34*S) for _n,x,y,_ch,_bs,_bt in city_geo] + list(_extra_boxes)
@@ -380,10 +380,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         _kind = city_kind.get(n) if label_hierarki else None
         _fc = fc_penting if _kind == 'penting' else (fc_biasa if _kind == 'biasa' else fc)
         if _kind == 'penting':
-            from label_hierarki import draw_kastil_lingkaran_merah
+            from label_kota_negara import draw_kastil_lingkaran_merah
             draw_kastil_lingkaran_merah(d, x, y, 17 * _sk * S * _ku)   # kota utama 1,55x nomor 3; shield castle DIHAPUS, shield pindah di atas nama negara (terkunci 19:16 '1 aja')
         elif _kind == 'biasa':
-            from label_hierarki import draw_titik_kota_merah
+            from label_kota_negara import draw_titik_kota_merah
             draw_titik_kota_merah(d, x, y, 4 * _sk * S * _kk)   # kota kecil 2,10x nomor 3
         else:
             d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)

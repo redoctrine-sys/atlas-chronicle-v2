@@ -47,3 +47,33 @@ Episode assets enter this repository under their owning skill
 never enter this repository, including `result/`. The canonical naming
 and versioning rules are in the repository root `README.md`
 (`../../../README.md`); `result/README.md` repeats the short form.
+
+## Specific asset names (Skipper 2026-12-26)
+
+Assets are named for what they are: troop is `troop`, a movement
+arrow is `panah-gerak`, a contact arrow/mark is `panah-contact`,
+and so on. Code lives in `creator/scripts/`, image results in
+`result/<asset-type>/`.
+
+Code (`creator/scripts/`):
+
+| File | Asset |
+|---|---|
+| `troop.py` | troop dot-wash blocks + unit/leader badge + gradient-A arrow + castle plan (was `micro_dot.py`) |
+| `panah_gerak.py` | troop movement model + movement arrows (was `movement.py`) |
+| `banner_troop.py` | troop banner/block + terrain/building glyphs (was `symbols.py`) |
+| `shield_castle_banner.py` | shield, castle/tower/anchor/capital marks, banner, tag, contact X, legend, compass, scale bar (was `kit.py`) |
+| `glyph_terrain.py` | terrain glyphs: mountain, hill, tree, hachure (was `sym16.py`) |
+| `ship.py` | ship v4 per faction, gold oars (was `ship_v4_terkunci.py`) |
+| `ship_venesia.py` | Venetian ship geometry (was `venice_symbol.py`) |
+| `label_kota_negara.py` | city/country/sea/river label hierarchy + small shield (was `label_hierarki.py`) |
+| `kota_kecil_region.py` | extra small region cities (was `kota_region.py`) |
+| `wash_label.py` | polity wash palette/density + label fitting (was `info.py`) |
+| `frame_peta.py` | map frame furniture: torn border, inset, legend, subtitle plaque, title (was `ep2_frame.py`) |
+| `peta_region.py` | region map drawer (was `region_v17.py`) |
+
+Results (`result/`): `troop/` (maju/mundur/rout), `panah-contact/`,
+`shield/` (per party + kinds/removed data), `ship/` (per faction and
+size, sheet, aturan), `castle/` (denah), `pin-api/`,
+`contact-sheet/` (pasukan). Previous names are recorded per file in
+`result/MANIFEST.json` (`old_name`).

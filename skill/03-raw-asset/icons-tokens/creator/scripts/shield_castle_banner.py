@@ -102,7 +102,7 @@ def feel_cfg(cfg):
 try:
     from mapstyle.sea_region import SEA_WASH_EP2, sea_wash_cfg, sea_wash_layer
     from mapstyle.regrading_war_micro import grade_base_array, TARGET_PERKAMEN
-except ImportError:  # kit dimuat top-level (info.py: from kit import *)
+except ImportError:  # kit dimuat top-level (info.py: from shield_castle_banner import *)
     from sea_region import SEA_WASH_EP2, sea_wash_cfg, sea_wash_layer
     from regrading_war_micro import grade_base_array, TARGET_PERKAMEN
 

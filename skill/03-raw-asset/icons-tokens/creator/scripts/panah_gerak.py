@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""movement — model gerak pasukan war 350 km / micro 20 km ep2+.
+"""panah_gerak — model gerak pasukan war 350 km / micro 20 km ep2+.
 
 Perintah Skipper 2026-12-23 21:35-21:36: pindahkan MOVEMENT DAN ANIMASI
 SAJA dari loop Ain Jalut acuan Cannae (opus_regenerate_ain_jalut_v3.py,
 "Motion v3 Ain Jalut = acuan emas arah gerak") ke engine produksi.
 Aset terkunci tidak diganti: modul ini TIDAK menggambar unit, shield,
 panah, atau peta sendiri. Blok dan logo dirender fungsi terkunci
-micro_dot.wash_dot_block/badge lalu dipindahkan sebagai sprite; panah
+troop.wash_dot_block/badge lalu dipindahkan sebagai sprite; panah
 digambar resep terkunci war_anim._draw_arrow_gradasi.
 
 Yang diambil dari v3:
@@ -75,13 +75,13 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 try:
-    from mapstyle import micro_dot as MD
+    from mapstyle import troop as MD
     from mapstyle.war_anim import _chaikin, _draw_arrow_gradasi
 except ImportError:  # dipanggil dari dalam mapstyle/
-    import micro_dot as MD
+    import troop as MD
     from war_anim import _chaikin, _draw_arrow_gradasi
 
-KOLOM, BARIS = 5, 13          # grid blok terkunci micro_dot
+KOLOM, BARIS = 5, 13          # grid blok terkunci troop
 SELA_KOLOM = 1.18             # jarak antarblok dalam kolom, x ukuran blok
 TUMBUH_PANAH = 0.8            # detik panah rute tumbuh sebelum blok jalan
 PUDAR_PANAH = 0.5             # detik panah rute memudar sesudah tiba
@@ -346,7 +346,7 @@ def _tempel(kanvas, im, x, y, alpha=1.0):
 
 
 def gambar_panah(kanvas, P, warna, tipe, frac, lebar=1.0, pudar=1.0):
-    """Panah gradasi A terkunci (micro_dot.draw_arrow_gradasi_a) yang
+    """Panah gradasi A terkunci (troop.draw_arrow_gradasi_a) yang
     tumbuh: verteks sama, kanvas dipotong ke sekitar panah saja."""
     if frac <= 0.02 or pudar <= 0.01:
         return

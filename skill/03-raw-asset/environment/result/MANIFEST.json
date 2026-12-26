@@ -350,5 +350,13 @@
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; mask metadata: per-mask bbox px, px nonzero, centroid, sha256, source, licence, id mapping and BELUM ADA list (12 id/year without polygon)",
   "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+ },
+ {
+  "name": "contact-sheet/20261226-baghdad-environment-contact-sheet-mask-wilayah.png",
+  "size": 141868,
+  "sha256": "0f05069df08e6b7588e10157c46973e278fa5f902c47b77f1eaf64acaf279fbe",
+  "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; proof sheet (grid mask irisan 1258, 1920x1940) attached on his order 2026-12-26 22:16-22:17 WIB and embedded in environment-rules §3; example only, not locked, not an exact-year border claim",
+  "source": "creator/scripts/buat_mask_wilayah.py --sheet from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON); byte-identical to ~/workspace/your_files/20261226-environment-mask-wilayah.png shown to Skipper"
  }
 ]

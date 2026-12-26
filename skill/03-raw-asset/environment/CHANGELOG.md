@@ -1,6 +1,28 @@
 # Changelog — environment
 
 
+## [6.12.1] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 22:16–22:17 WIB
+  (mask wilayah: script + skill + aturan + "Ini lampirkan juga"
+  / "Iya push").
+- What: verified builder creator/scripts/buat_mask_wilayah.py
+  already in repo and reproducible (rerun to a temp dir: 24
+  masks, 12 BELUM ADA, proof sheet byte-identical to the sheet
+  shown to Skipper); SKILL.md procedure/commands now point at
+  the mask builder, §3 rules, result/mask/ and the proof sheet
+  explicitly (masks stay in environment, no separate skill);
+  §3 gains the attribution line, the no-invented-mask line, and
+  the embedded proof sheet
+  result/contact-sheet/20261226-baghdad-environment-contact-sheet-mask-wilayah.png
+  with [TEST pending Skipper] caption; README folder list and
+  MANIFEST +1 entry for the sheet.
+- Why: script/skill/rules/attachment for the masks complete in
+  one home. Status unchanged: [TEST pending Skipper] UNSELECTED,
+  entered is not locked; mask PNGs untouched; BELUM ADA list
+  unchanged (byzantium/georgia/nizari/novgorod both slices,
+  abbasid/dali/goryeo/rum in 1264).
+
 ## [6.12.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 22:04 WIB (mask

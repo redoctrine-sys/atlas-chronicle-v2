@@ -26,7 +26,8 @@ README only explains the folder and points to them.
   [TEST]), `base-map/` (opsi B rapat locked panels §1E +
   map-rapat sheet §1F), `road/` (region/tactical alpha §1G),
   `font-style/` (dynamic-size specimen §1H), `mask/` (soft-alpha
-  polity masks 1258/1264 for VO-named polities [TEST], §3), plus
+  polity masks 1258/1264 for VO-named polities [TEST], §3),
+  `contact-sheet/` (mask proof sheet [TEST], embedded in §3), plus
   `MANIFEST.json` and the locked-reference manifest.
   Plain base tiers (§1D) BELUM ADA. No `assets/` folder (Skipper 2026-12-25 23:32 WIB).
 

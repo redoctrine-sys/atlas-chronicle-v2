@@ -33,6 +33,14 @@ rubric locked by Skipper.
 2. Build/choose bases by `creator/environment-rules.md`: plain base
    tiers (§1D, wash/label/compass as layers) + continuous zoom;
    DEM terrain; masks only for VO-named polities, source + status.
+   Polity masks live in this skill (no separate mask skill/folder):
+   builder `creator/scripts/buat_mask_wilayah.py`, rules §3 (+ §1D
+   mask gate), masks + source polygons + metadata in
+   `result/mask/`, proof sheet in `result/contact-sheet/`
+   (embedded in §3). Source Cliopatria CC BY 4.0 with attribution;
+   status [TEST pending Skipper] UNSELECTED until his eye verdicts
+   them — entered is not locked. Polities with no source polygon
+   are BELUM ADA (listed in §3/metadata); never invent a mask.
 3. Diff every new map set against the single locked manifest /
    reference frames; missing described assets are gaps, not assumed.
 4. Gate G-ENVIRONMENT: attribution present, masks sourced, machine
@@ -43,6 +51,7 @@ rubric locked by Skipper.
 ```text
 python3 review-qc/scripts/environment_check.py manifest.json slots.json --assets-dir <dir>
 python3 review-qc/tests/run_fixtures.py
+CLIOPATRIA_GEOJSON=<path cliopatria.geojson> python3 creator/scripts/buat_mask_wilayah.py [--out-dir <dir>] [--sheet <path>]
 ```
 
 Gate G-ENVIRONMENT does not pass on missing, empty, or unrecognised-shape

@@ -446,7 +446,19 @@ region native hanya ~260×138px, pecah). Berlaku untuk sheet
   nominal "(...)" entries dropped, mamluk 1258 Syria cut lat>31,6 &
   lon>33,5, delhi = "Mamluk Dynasty"). Entered is not locked:
   UNSELECTED until Skipper's eye verdicts them; snapshot polygons
-  are not exact-year borders.
+  are not exact-year borders. Attribution required wherever the
+  masks are used: "Map data: Cliopatria (Seshat Global History
+  Databank), CC BY 4.0 — borders approximate". A BELUM ADA polity
+  gets no invented mask, wash or label; the gap is declared, not
+  papered over. Contoh hasil (sheet bukti builder, grid mask
+  irisan 1258) dilampirkan atas perintah Skipper 2026-12-26
+  22:16–22:17 WIB ("Ini lampirkan juga" / "Iya push"):
+
+![Mask wilayah — sheet bukti mask 1258 [TEST pending Skipper]](../result/contact-sheet/20261226-baghdad-environment-contact-sheet-mask-wilayah.png)
+
+  Caption: sheet contoh mask wilayah di atas berstatus
+  [TEST pending Skipper] UNSELECTED, sama dengan mask-nya —
+  contoh hasil, bukan kunci dan bukan klaim batas tahun persis.
 - [LOCKED Skipper, date unknown] Borders drawn only via border-line
   masks + formula, never baked into base (E8) — but only the index
   is present in v1; 134 mask rasters are missing and must be

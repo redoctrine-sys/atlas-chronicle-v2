@@ -122,13 +122,15 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   `contact-sheet/…-opus-gabungan.png`. Maker scripts:
   `creator/scripts/buat_layer_opus.py` (rerun reproduces the
   locked layers byte-for-byte) and `creator/scripts/buat_sheet_opus.py`.
-- [LOCKED Skipper 2026-12-26 17:06 WIB] Replacement fonts for the
-  original generative lettering on this surface: Cormorant SC
-  (title and small-caps labels) + Pinyon Script (small city
-  labels such as Mosul/Tikrit), both SIL OFL 1.1, bundled in
-  `result/font/cormorant-sc/` and `result/font/pinyon-script/`
-  with their OFL texts. Alegreya (§1) is not the font for this
-  surface; §1 locks stand elsewhere.
+- [LOCKED Skipper 2026-12-26 17:06 WIB; script font replaced
+  17:10 WIB] Replacement fonts for the original generative
+  lettering on this surface: Cormorant SC (title and small-caps
+  labels) + Italianno (small city labels such as Mosul/Tikrit),
+  both SIL OFL 1.1, bundled in `result/font/cormorant-sc/` and
+  `result/font/italianno/` with their OFL texts. Skipper:
+  "Pakai italiano dibanding pinyon" — Italianno replaces
+  Pinyon Script, which is removed. Alegreya (§1) is not the
+  font for this surface; §1 locks stand elsewhere.
 - The inset geography inside the original frame is generator
   invention, not data: `inset-isi-alpha` is style/proof only and
   must never be presented as real geography; real inset content

@@ -1,6 +1,6 @@
 ---
 name: typography
-description: "Select and prove Atlas type: Alegreya family (SIL OFL 1.1), Opus generative frame layered plaque/legend/inset/label model with Cormorant SC + Pinyon Script (SIL OFL 1.1, LOCKED Skipper 2026-12-26), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live here (T8, superseded for those surfaces by the Opus model); this folder owns fonts and text rules."
+description: "Select and prove Atlas type: Alegreya family (SIL OFL 1.1), Opus generative frame layered plaque/legend/inset/label model with Cormorant SC + Italianno (SIL OFL 1.1, LOCKED Skipper 2026-12-26), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live here (T8, superseded for those surfaces by the Opus model); this folder owns fonts and text rules."
 ---
 
 # typography

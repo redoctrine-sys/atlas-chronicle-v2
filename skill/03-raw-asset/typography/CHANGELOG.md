@@ -1,5 +1,16 @@
 # Changelog — typography
 
+## [4.5.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:10 WIB
+  ("Pakai italiano dibanding pinyon").
+- What: Italianno Regular (SIL OFL 1.1, Google Fonts GitHub,
+  URL in MANIFEST.json) replaces Pinyon Script for small city
+  labels; Pinyon Script font + OFL removed from result/font/.
+  Rules/README/SKILL/manifest updated; comparison sheet
+  your_files/20261226-font-italianno-vs-pinyon.png.
+- Why: Skipper chose Italianno over Pinyon Script.
+
 ## [4.4.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:06 WIB

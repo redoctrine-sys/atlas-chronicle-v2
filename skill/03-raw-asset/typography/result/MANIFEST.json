@@ -311,21 +311,21 @@
   "external-name": true
  },
  {
-  "name": "font/pinyon-script/PinyonScript-Regular.ttf",
-  "size": 151412,
-  "sha256": "4aab130a6ed27f8b8117738c84a5602edf9300cdcc0651a9a65bf96f451ac29a",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/pinyon-script/OFL.txt",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Pinyon Script Regular for small city labels (Mosul/Tikrit), replacement for original generative lettering",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/pinyonscript/PinyonScript-Regular.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
+  "name": "font/italianno/Italianno-Regular.ttf",
+  "size": 223708,
+  "sha256": "f6ae96dea0da46c73370eb0575848ab0eda190315bdfda3f5b252bba3dc9173c",
+  "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/italianno/OFL.txt",
+  "status": "LOCKED Skipper 2026-12-26 17:10 WIB — Italianno Regular for small city labels (Mosul/Tikrit), replacing Pinyon Script",
+  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/italianno/Italianno-Regular.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
   "external-name": true
  },
  {
-  "name": "font/pinyon-script/OFL.txt",
-  "size": 4384,
-  "sha256": "61d07cb0eaa943943648df2b11d0c2210e772053c192871e13f680b53fe0b77e",
+  "name": "font/italianno/OFL.txt",
+  "size": 4483,
+  "sha256": "bce79721f0203586872bbd7016922baf449980bdd1c44550a821112a3b547185",
   "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; full OFL 1.1 licence text beside Pinyon Script font",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/pinyonscript/OFL.txt (Google Fonts GitHub, downloaded 2026-12-26)",
+  "status": "LOCKED Skipper 2026-12-26 17:10 WIB — full OFL 1.1 licence text beside Italianno font",
+  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/italianno/OFL.txt (Google Fonts GitHub, downloaded 2026-12-26)",
   "external-name": true
  }
 ]

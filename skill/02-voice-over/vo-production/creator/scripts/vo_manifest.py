@@ -213,12 +213,16 @@ def parse_naskah(path, napas_dtk):
             teks, kelompok_ujung = pisah_flag_ujung(mb.group(3).strip(), id_baris)
             if not teks:
                 sys.exit(f"{id_baris}: teks VO kosong sesudah flag ujung dibuang")
+            if "[" in teks or "]" in teks:
+                sys.exit(f"{id_baris}: kurung tersisa di teks VO: {teks[:80]} — "
+                         "penanda/flag tidak masuk teks_kanon/TTS")
             catatan = parse_catatan(kelompok + kelompok_ujung, id_baris)
             rows.append({"id_baris": id_baris, "teks_kanon": teks, "babak": babak,
                          "penanda_jeda": None, "penanda_jeda_rinci": [],
                          "penanda_total": 0.0, **catatan})
             continue
-        if re.match(r"^[-*]\s+\*{0,2}\[", s):
+        if re.match(r"^(?:[-*]\s+)?\*{0,2}\[(?:NAPAS|HENING|QUOTE|JEDA|LAYAR)", s, re.I) \
+                or re.match(r"^[-*]\s+\*{0,2}\[", s):
             sys.exit(f"penanda tidak terbaca (berekor teks / bentuk tak dikenal): {s[:80]} — "
                      "bentuk sah: - **[NAPAS]**, - **[NAPAS — hening <n> s]**, "
                      "- **[QUOTE <n> s — ...]**, - **[Layar gelap]**; penanda tidak dibuang diam-diam")
@@ -369,6 +373,8 @@ def main():
     napas_dtk = a.napas_dtk
     if napas_dtk is not None and napas_dtk <= 0:
         sys.exit("--napas-dtk harus > 0 (penanda jeda 0 detik adalah FAIL, bukan hening)")
+    if a.target_pace is not None and not a.target_asal.strip():
+        sys.exit("--target-pace tanpa --target-asal: target tanpa sumber vonis tidak ditulis")
     if a.jeda_antarunit is not None and a.jeda_antarunit < 0:
         sys.exit("--jeda-antarunit tidak boleh negatif")
     naskah_bytes = open(a.naskah, "rb").read()
@@ -394,7 +400,7 @@ def main():
         if len(tts_lines) != len(rows):
             sys.exit(f"tts-texts ({len(tts_lines)} baris) tidak cocok dengan naskah ({len(rows)} baris)")
 
-    batch_id = a.batch_id or f"batch-{a.tanggal}-s{a.speed}"
+    batch_id = a.batch_id  # resolved after reading previous manifest
     retake_baru = []
     for r in a.retake:
         rid, _, alasan = r.partition(":")
@@ -408,6 +414,11 @@ def main():
         sys.exit("--retake untuk id yang tidak ada di naskah: " + ", ".join(tak_dikenal))
 
     lama = baca_manifest_lama(a.keluar)
+    if batch_id is None:
+        batch_id = (lama.get("batch") or {}).get("batch_id") if lama else None
+        batch_id = batch_id or f"batch-{a.tanggal}-s{a.speed}"
+    for r in retake_baru:
+        r["batch_id"] = batch_id
     if lama and a.hanya_id and not lama.get("hanya_id"):
         sys.exit("manifest parsial --hanya-id tidak boleh menimpa manifest penuh di path yang sama — "
                  "tulis uji pace ke path lain")
@@ -465,6 +476,8 @@ def main():
             and lama_u.get("teks_tts") == teks_tts
         if lama_u and lama_u.get("sha256") and not sha_sama and id_baris not in retake_ids:
             berubah.append(id_baris)
+        if lama_u and sha_sama and teks_sama and id_baris in retake_ids:
+            berubah.append(id_baris + " (retake dinyatakan tetapi WAV tidak berubah)")
         if lama_u and sha_sama and not teks_sama:
             berubah.append(id_baris + " (teks naskah berubah, WAV lama — rekam ulang)")
         kata_ts = lama_u.get("kata_ts") if (sha_sama and teks_sama and lama_u.get("kata_ts")) else None
@@ -486,7 +499,12 @@ def main():
         tot_kanon += kk; tot_tts += kt; tot_dur += durasi
         jr = row["jeda"] if row["jeda"] is not None else 0.0
         tot_jeda += jr
-        antar = (a.jeda_antarunit or 0.0) if i < len(rows) - 1 else 0.0
+        # candidate model: pad ordinary units only — never after a JN
+        # summary (Rel transition) or a unit already carrying a
+        # directed gap, so directed durations stay exact
+        antar = (a.jeda_antarunit or 0.0) if (
+            i < len(rows) - 1 and not id_baris.startswith("JN")
+            and not row["penanda_jeda"] and not row["jeda"]) else 0.0
         units.append({
             "id_unit": f"u{i + 1:03d}", "id_baris": id_baris,
             "babak": row["babak"],
@@ -519,7 +537,7 @@ def main():
                        " — nyatakan --retake <ID>:<alasan> per unit, atau batch baru di folder/manifest baru")
     if masalah:
         sys.exit("; ".join(masalah))
-    tot_antar = round((a.jeda_antarunit or 0.0) * max(0, len(units) - 1), 3)
+    tot_antar = round(sum(u["jeda_antarunit_dtk"] for u in units), 3)
     if kata_ts_dibawa:
         print(f"kata_ts dibawa dari manifest lama: {kata_ts_dibawa} unit (sha256 sama)")
 

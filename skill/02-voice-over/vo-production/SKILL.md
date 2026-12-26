@@ -71,15 +71,16 @@ V=skill/02-voice-over/vo-production
 python3 -I $V/creator/scripts/vo_manifest.py --naskah script.md --vo-dir vo/ \
   --hanya-id P01,B1-01,B1-02a,JN1 --bahasa en --speed <candidate> \
   --target-pace <target> --target-asal <origin> \
-  --keluar vo-manifest-pace.json
+  --napas-dtk <candidate> --keluar vo-manifest-pace.json
 python3 -I $V/review-qc/scripts/gvo_check.py --manifest vo-manifest-pace.json \
   --vo-dir vo/ --uji-pace
 # full batch manifest + gate
 python3 -I $V/creator/scripts/vo_manifest.py --naskah script.md --vo-dir vo/ \
   --tts-texts tts.txt --bahasa en --speed <locked> --target-pace <target> \
-  --napas-dtk <approved> --batch-id <id> --keluar vo-manifest.json
+  --target-asal <verdict> --napas-dtk <approved> \
+  --jeda-antarunit <approved> --batch-id <id> --keluar vo-manifest.json
 python3 -I $V/review-qc/scripts/gvo_check.py --manifest vo-manifest.json \
-  --vo-dir vo/ --leksikon lexicon-<series>.tsv
+  --vo-dir vo/ --naskah script.md --leksikon lexicon-<series>.tsv
 python3 -I $V/review-qc/scripts/asr_diff.py --manifest vo-manifest.json \
   --transcripts transcripts.json --leksikon lexicon-<series>.tsv
 ```

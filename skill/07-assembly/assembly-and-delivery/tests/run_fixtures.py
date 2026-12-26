@@ -223,7 +223,7 @@ def write_tree(td):
     r = subprocess.run(
         [sys.executable, "-I", str(vo_writer), "--naskah",
          str(td / "script.md"), "--vo-dir", str(td / "vo"),
-         "--bahasa", "en", "--speed", "92",
+         "--bahasa", "en", "--speed", "92", "--napas-dtk", "2.5",  # plain [NAPAS]: explicit since vo-production 0.9.0
          "--batch-id", "fixture-batch",
          "--keluar", str(td / "vo-manifest.json")],
         capture_output=True, text=True)

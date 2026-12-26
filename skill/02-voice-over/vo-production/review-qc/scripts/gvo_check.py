@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--leksikon", help="lexicon-<series>.tsv file (canonical<TAB>tts_text<TAB>note)")
     ap.add_argument("--uji-dengar", help="listening-tested line ids, at least 3 incl. first and last, e.g. P01,B1-01,JN1")
     ap.add_argument("--pendengar", help="who listened: user or skipper (nobody else passes item 7)")
+    ap.add_argument("--naskah", help="locked script path; its sha256 must match manifest naskah_sha256")
     ap.add_argument("--uji-pace", action="store_true",
                     help="pace-test run: item 3 without a target pace is recorded, not failed (never a full G-VO pass)")
     a = ap.parse_args()
@@ -71,6 +72,15 @@ def main():
         print()
         print(f"G-VO: FAIL on {len(GAGAL)} automatic items.")
         return 1
+    if a.naskah:
+        import hashlib as _h
+        sha_naskah = _h.sha256(open(a.naskah, "rb").read()).hexdigest()
+        if m.get("naskah_sha256") and sha_naskah != m["naskah_sha256"]:
+            baris("GAGAL", "naskah tidak cocok dengan naskah_sha256 manifest — manifest dari naskah lain/versi lain")
+        elif not m.get("naskah_sha256"):
+            baris("GAGAL", "manifest tanpa naskah_sha256 — tulis ulang dengan vo_manifest.py")
+        else:
+            baris("LOLOS", "naskah cocok dengan naskah_sha256 manifest")
     ids = [u["id_baris"] for u in units]
     ganda = sorted({i for i in ids if ids.count(i) > 1})
     if ganda:
@@ -139,7 +149,7 @@ def main():
         baris("GAGAL", "target pace tanpa asal (target_asal kosong) — target tanpa sumber vonis tidak dinilai")
     else:
         dev = abs(laju_ag - target) / target
-        status = "LOLOS" if dev <= pita else "GAGAL"
+        status = "TERCATAT" if a.uji_pace else ("LOLOS" if dev <= pita else "GAGAL")
         baris(status, f"laju_naskah agregat {laju_ag} vs target {target} kata/dtk (deviasi {dev * 100:.1f}%, pita ±{pita * 100:.0f}%) "
                       f"[pace agregat {pace_ag} basis teks_tts hanya informatif]")
     if laju_ag:
@@ -157,13 +167,13 @@ def main():
         lo, hi = (float(x) for x in a.jendela_film.split(","))
         anggaran = (round(lo - minimum, 1), round(hi - minimum, 1))
         if anggaran[1] < 0:
-            baris("GAGAL", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk sudah melewati jendela film {lo}-{hi} dtk "
+            baris("GAGAL", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} + jeda antarunit {ag.get('total_jeda_antarunit_dtk', 0)} = {minimum} dtk sudah melewati jendela film {lo}-{hi} dtk "
                            f"sebelum waktu non-bicara apa pun — target durasi tidak tercapai pada pace terukur (laporkan; teks tidak diubah)")
         else:
-            baris("LOLOS", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk; jendela film {lo}-{hi} dtk "
+            baris("LOLOS", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} + jeda antarunit {ag.get('total_jeda_antarunit_dtk', 0)} = {minimum} dtk; jendela film {lo}-{hi} dtk "
                            f"menyisakan anggaran non-bicara {anggaran[0]} s/d {anggaran[1]} dtk")
     else:
-        baris("TERCATAT", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} = {minimum} dtk (durasi film minimum); "
+        baris("TERCATAT", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} + jeda antarunit {ag.get('total_jeda_antarunit_dtk', 0)} = {minimum} dtk (durasi film minimum); "
                           f"wpm_film batas atas {ag.get('estimasi_wpm_film_batas_atas')} — tanpa --jendela-film gerbang durasi tidak dinilai")
 
     # 5. Jeda tertulis tercatat dua sisi. Penanda jeda ([NAPAS] dsb) yang

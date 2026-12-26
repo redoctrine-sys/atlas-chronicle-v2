@@ -39,7 +39,16 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   The 0.50 enters the timing ruler only via `--jeda-antarunit`
   (recorded per unit as `jeda_antarunit_dtk`, in the aggregate
   and minimum-film estimate); unset means no inter-unit gap in
-  the ruler — assembly must not insert an unrecorded 0.50. Measured
+  the ruler — assembly must not insert an unrecorded 0.50.
+  Coverage [TEST]: ordinary units only — no pad after a JN
+  summary (Rel transition) or a unit already carrying a
+  directed gap, so directed durations (3 s silence, 7 s quote)
+  stay exact. OPEN downstream (recorded 2026-12-26): 05
+  adapter and 07 manifest check do not yet read
+  `jeda_antarunit_dtk`, 07 still parses plain `[NAPAS]` as
+  2.5 s, and 05 movement does not read `kata_ts.mulai_s` — a
+  manifest carrying `--jeda-antarunit` must not feed shot
+  plan/assembly until those readers land. Measured
   basis: speed 92 on the episode 2 script read pace 2.315, opening
   block 2.527 — a locked speed does not guarantee pace across scripts.
 - [TEST 2026-12-25] Every new script/episode re-measures before the
@@ -48,8 +57,8 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   full re-measured aggregate; the fastest block is rechecked and
   outliers are reported, never silently retuned.
 - [LOCKED, date unknown] `speed` uses the CLI scale 1–200. Batch speed
-  passes through the TTS command override; per-unit speed only via
-  direct per-unit CLI calls, recorded per unit. The manifest writer has
+  passes through the TTS command override; per-unit speed is not a standing exception (see Manifest
+  and timing); any exception needs Skipper's verdict + field. The manifest writer has
   no `--speed`/`--bahasa` default: both are passed explicitly, so an
   English episode can never silently inherit Indonesian speed-100
   metadata.

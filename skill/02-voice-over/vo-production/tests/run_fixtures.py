@@ -286,6 +286,7 @@ def main():
         for nama, isi in (
             ("penanda berekor teks", "- **B1-01** — A spoken line with enough words in it.\n- **[HENING]** — judul babak\n"),
             ("flag JEDA NAPAS palsu", "- **JN1** — [JEDA NAPAS] A summary line with enough words.\n"),
+            ("penanda tanpa bullet", "- **B1-01** — A spoken line with enough words in it.\n[NAPAS] — akhir episode\n"),
         ):
             p = os.path.join(tmp, "rusak2.md")
             open(p, "w", encoding="utf-8").write("STATUS: LOCKED BY SKIPPER 2026-12-25\n## BABAK I — uji\n" + isi)
@@ -301,9 +302,16 @@ def main():
                                                      "--jeda-antarunit", "0.5"))
         ma = muat(m8) if rc == 0 else {}
         cek("--jeda-antarunit masuk penggaris (field + agregat + minimum)",
-            rc == 0 and ma["agregat"]["total_jeda_antarunit_dtk"] == 3.0
+            rc == 0 and ma["agregat"]["total_jeda_antarunit_dtk"] == 1.0
             and ma["unit"][0]["jeda_antarunit_dtk"] == 0.5
-            and ma["unit"][-1]["jeda_antarunit_dtk"] == 0.0, out)
+            and ma["unit"][-1]["jeda_antarunit_dtk"] == 0.0
+            and ma["agregat"]["estimasi_durasi_film_minimum_dtk"] ==
+                round(ma["agregat"]["total_durasi_dtk"]
+                      + ma["agregat"]["total_jeda_rancang_dtk"] + 1.0, 3), out)
+        cek("antarunit: tanpa pad sesudah JN/jeda terarah",
+            rc == 0 and all(u["jeda_antarunit_dtk"] == 0.0 for u in ma["unit"]
+                            if u["id_baris"].startswith("JN") or u["penanda_jeda"]
+                            or u["jeda_sesudah_rancang"] > 0), out)
         rc, out = gvo(m7, vo_dir)
         cek("manifest parsial tanpa --uji-pace: G-VO exit 1",
             rc == 1 and "parsial" in out, out)

@@ -6,6 +6,32 @@ Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
 
+## [0.9.1] - 2026-12-26
+
+- Who: Kowalski, applying Opus fix-review findings (lane B
+  round 2), on Skipper's order 2026-12-26 23:05 WIB.
+- What: marker without bullet (`[NAPAS] — …`, v2.9 shape)
+  fails hard; bracket residue in VO text fails. Inter-unit
+  pad coverage matches the candidate model: ordinary units
+  only, never after JN or a directed gap; aggregate sums the
+  per-unit fields. Writer refuses `--target-pace` without
+  `--target-asal`; SKILL commands completed (target-asal,
+  napas, antarunit, gate `--naskah`). G-VO gains `--naskah`
+  sha check; pace-test deviation recorded, not gated; duration
+  line prints inter-unit total. Retake on unchanged WAV
+  fails; batch_id reused from previous manifest when flag
+  absent. Checklist 0.50 claim removed. Downstream OPEN
+  recorded in vo-rules: 05/07 do not yet read
+  `jeda_antarunit_dtk`, 07 parses plain `[NAPAS]` as 2.5 s,
+  05 movement does not read `kata_ts.mulai_s` — antarunit
+  manifests must not feed shot plan/assembly until readers
+  land. One-line caller fix in 07 assembly fixture
+  (`--napas-dtk 2.5` explicit; suite runs 85 checks, media
+  NOT MEASURED in this VM). Fixtures 02 all PASS.
+- Why: round-1 left a silent-drop shape, pad coverage wider
+  than the candidate, and official commands that failed their
+  own gate. Patch bump. Revert: this commit.
+
 ## [0.9.0] - 2026-12-26
 
 - Who: Kowalski, applying Opus review findings, on Skipper's

@@ -255,3 +255,15 @@ live in `../flag/` and `../coa/`, shield tokens in
   with typography. Labels never cover the location they
   name. Code: `creator/scripts/banner_troop.py`,
   `banner_coa.py`, `label_kota_negara.py`, `wash_label.py`.
+
+
+## Cleanup 2026-12-26 — one banner model
+
+- [LOCKED Skipper 2026-12-26 17:18 WIB] All superseded banner
+  models above (variant-3 code, Pinterest gonfalon, Pinterest-2
+  vintage, Gemini 4-form, generative base) are deleted from
+  `result/` (git history 49aa713); the sections above are the
+  lock history, not active assets. The only active banner model
+  is the alpha-clean 5-form twist set (gemini-detail).
+- Banner-nama (name plaque) candidates in `result/` are
+  [UNSELECTED — awaiting Skipper verdict]; no version locked.

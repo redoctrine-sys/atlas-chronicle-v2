@@ -1,7 +1,8 @@
 # result — banner-label
 
-Example banner alpha PNGs (8 parties, variant 3, CoA
-directly on the cloth) rendered by
-`../creator/scripts/banner_coa.py --alpha-dir result`;
-per-file source/licence in `MANIFEST.json`. Rules in
-`../creator/banner-label-rules.md`.
+Final banner model only: alpha-clean 5-form twist set
+(gemini-detail bases, colour/texture variants, real CoA examples)
+rendered by `../creator/scripts/banner_gemini_detail.py`, plus
+3 banner-nama candidate sheets [UNSELECTED — awaiting Skipper
+verdict]. Per-file source/licence/status in `MANIFEST.json`.
+Rules in `../creator/banner-label-rules.md`.

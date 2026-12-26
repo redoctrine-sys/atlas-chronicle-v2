@@ -1,5 +1,12 @@
 # Changelog — panah-contact
 
+## [1.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB
+  ("Oke bersihkan. Yang belum masuk repo di push").
+- What: deleted the 1 [UNSELECTED] schematic contact candidate from result/ + MANIFEST. The locked red circled-X contact mark rule is unchanged (code-drawn, no image asset kept). Deleted file remains in git history (49aa713).
+- Why: folder cleaned to locked material only.
+
 ## [1.0.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's final order 2026-12-26 10:56

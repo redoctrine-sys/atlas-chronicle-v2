@@ -1,223 +1,228 @@
 [
- {
-  "name": "divider/20261225-umum-typography-png-divider-acanthus-sepia.png", "old_name": "20261225-umum-typography-png-divider-acanthus-sepia.png",
-  "size": 242390,
-  "sha256": "63cfd08133063b3555add604b141f7efc8b672248b13c6eaaae37ffbcf3a6623",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T-18 locked in v1 as part of top act title; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/assets/divider-acanthus-sepia.png",
-  "old_name": "divider-acanthus-sepia.png"
- },
- {
-  "name": "font/alegreya/Alegreya-Italic-VF.ttf", "old_name": "fonts/mapstyle/Alegreya-Italic-VF.ttf",
-  "size": 425852,
-  "sha256": "fa915eec76227935dc5fb678953c94b71287c360928013cfdb441dfe52f5a391",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-  "status": "T-02 locked use in v1 map labels; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-Italic-VF.ttf",
-  "external-name": true
- },
- {
-  "name": "font/alegreya/Alegreya-VF.ttf", "old_name": "fonts/mapstyle/Alegreya-VF.ttf",
-  "size": 425288,
-  "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-  "status": "T-01 locked furniture family ep2+ in v1; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-VF.ttf",
-  "external-name": true
- },
- {
-  "name": "font/alegreya/AlegreyaSC-Bold.ttf", "old_name": "fonts/mapstyle/AlegreyaSC-Bold.ttf",
-  "size": 378796,
-  "sha256": "3ef96cbf3be7b84d9dff9b1aa1e2ac40eec0cf323ccd0638395cdef9c5a91528",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-  "status": "T-03 locked in v1; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/AlegreyaSC-Bold.ttf",
-  "external-name": true
- },
- {
-  "name": "font/alegreya/LICENSE-Alegreya.txt", "old_name": "fonts/mapstyle/LICENSE-Alegreya.txt",
-  "size": 136,
-  "sha256": "ea7c34d3e143211cd201e7df298bdf8d437d61c3faf19b4c413bdff4f3b248e2",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-  "status": "OFL notice beside T-01..T-03 in v1 (short notice, not full OFL text); UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/LICENSE-Alegreya.txt"
- },
- {
-  "name": "font/alegreya/Alegreya.ttf", "old_name": "fonts/peta/Alegreya.ttf",
-  "size": 425288,
-  "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-  "status": "T-04 episode-1/peta set in v1, also ep2+ subtitle plaque font file; byte-identical to Alegreya-VF.ttf in v1; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/Alegreya.ttf",
-  "external-name": true
- },
- {
-  "name": "title/20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp",
-  "size": 173930,
-  "sha256": "0022df5c2e76f176b73a0feaa79e0fe5a8be57c959d611a213a281e41138dbcb",
-  "licence": "Project-proprietary (own generated artwork)",
-  "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail font, generated font-only on white (generator emits no alpha), style reference (old-style gradient lettering); not the composition, not the background",
-  "source": "Generated 2026-12-26 font-only, regenerated (not patched) with the locked gradient old-style lettering as style reference"
- },
- {
-  "name": "plaque/20261226-umum-typography-plaque-opus-plakat-judul-kosong-alpha.png",
-  "size": 256659,
-  "sha256": "f6f85cbd7eed0bdb14b62b1dc6f2d5aeefcbd8b868476c4f5bebe46bdaef4633",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; empty title plaque alpha layer 2048x1152, below title text",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "title/20261226-umum-typography-title-opus-teks-judul-alpha.png",
-  "size": 40246,
-  "sha256": "2b39407f4b12b97bf0092c36339e55947941ac63ca38a3dc1838b4e9faa6e36b",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; title text alpha layer 2048x1152, above empty title plaque",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "label/20261226-umum-typography-label-opus-label-kota-alpha.png",
-  "size": 45072,
-  "sha256": "c99ad30836079ec2df6456a6e112799ff867def6ff33602d5f61500c000e76ab",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; small city label alpha layer 2048x1152 (Mosul/Tikrit style)",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "plaque/20261226-umum-typography-plaque-opus-plakat-legend-kosong-alpha.png",
-  "size": 99602,
-  "sha256": "daeb5a02e15a659b89d6acef64a75beff7153398936af1a0b908e29e61e6a089",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; empty legend plaque alpha layer 2048x1152, below legend content",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "plaque/20261226-umum-typography-plaque-opus-isi-legend-alpha.png",
-  "size": 114574,
-  "sha256": "b9cb2b9f9f06239cafd6bce2c2662817c9d10f7c7d47841c27c4b365c483d236",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; legend content alpha layer 2048x1152, above empty legend plaque",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "plaque/20261226-umum-typography-plaque-opus-plakat-subtitle-kosong-alpha.png",
-  "size": 130722,
-  "sha256": "e2f2a61f47e39d476882ff8ca04d444f76d26ccc07e35950ff66e03c36d620d6",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; empty subtitle plaque alpha layer 2048x1152",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "inset/20261226-umum-typography-inset-opus-inset-border-alpha.png",
-  "size": 82346,
-  "sha256": "78aa916016b8ca56fb45a73012ad5fd1019f4552870c606a8e9e03c47a7394df",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; inset border-only alpha layer 2048x1152, centre transparent, separate layer",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "inset/20261226-umum-typography-inset-opus-inset-isi-alpha.png",
-  "size": 310221,
-  "sha256": "b27e168cb3e7cd5a2354f84fb9409cb8cdc8987be0572ed4ec20012e73f6f456",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; inset content alpha layer 2048x1152; generator-invented geography, style/proof only, not data",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "contact-sheet/20261226-umum-typography-contact-sheet-opus-gabungan.png",
-  "size": 1272759,
-  "sha256": "3acd8d565db6a75a301befbc420876c0577dc655bb636269f4fbea27025d74bf",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; proof composite of locked layers stacked at (0,0) over parchment",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "contact-sheet/20261226-umum-typography-contact-sheet-opus-frame-asli.png",
-  "size": 1996107,
-  "sha256": "0ce21794192ce1998a9e44cbc6746ca3a586fc58bbe9b9d46571fc243536bd88",
-  "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; original Opus generative frame the layers were cut from (provenance/source)",
-  "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
- },
- {
-  "name": "font/cormorant-sc/CormorantSC-Light.ttf",
-  "size": 764892,
-  "sha256": "d3dfcbf1aa9281743cb123292851862b4419602efbf29c4867e680d53774a2ae",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC Light for title/small-caps labels, replacement for original generative lettering",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-Light.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
-  "external-name": true
- },
- {
-  "name": "font/cormorant-sc/CormorantSC-Regular.ttf",
-  "size": 763624,
-  "sha256": "a51985a075f3884d8dc9b2d20367c51b6b05e53fdb912959acb785084579aeaa",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC Regular for title/small-caps labels, replacement for original generative lettering",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-Regular.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
-  "external-name": true
- },
- {
-  "name": "font/cormorant-sc/CormorantSC-Medium.ttf",
-  "size": 762320,
-  "sha256": "7ec02e6b6c20697fd8d5038349452b6f3c628c16440a04156650d42e3fef89bf",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC Medium for title/small-caps labels, replacement for original generative lettering",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-Medium.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
-  "external-name": true
- },
- {
-  "name": "font/cormorant-sc/CormorantSC-SemiBold.ttf",
-  "size": 762872,
-  "sha256": "648cd1c932871e4e8e1d147b593315409e8ea82282f88e9397e2cceae83d065b",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC SemiBold for title/small-caps labels, replacement for original generative lettering",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-SemiBold.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
-  "external-name": true
- },
- {
-  "name": "font/cormorant-sc/CormorantSC-Bold.ttf",
-  "size": 763124,
-  "sha256": "78f70c79b5c0a1e66641d4b4a2e2ed32e1a45774b3de94e56f8de68510219177",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC Bold for title/small-caps labels, replacement for original generative lettering",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-Bold.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
-  "external-name": true
- },
- {
-  "name": "font/cormorant-sc/OFL.txt",
-  "size": 4387,
-  "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-  "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; full OFL 1.1 licence text beside Cormorant SC fonts",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/OFL.txt (Google Fonts GitHub, downloaded 2026-12-26)",
-  "external-name": true
- },
- {
-  "name": "font/italianno/Italianno-Regular.ttf",
-  "size": 223708,
-  "sha256": "f6ae96dea0da46c73370eb0575848ab0eda190315bdfda3f5b252bba3dc9173c",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/italianno/OFL.txt",
-  "status": "LOCKED Skipper 2026-12-26 17:10 WIB — Italianno Regular for small city labels (Mosul/Tikrit), replacing Pinyon Script",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/italianno/Italianno-Regular.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
-  "external-name": true
- },
- {
-  "name": "font/italianno/OFL.txt",
-  "size": 4483,
-  "sha256": "bce79721f0203586872bbd7016922baf449980bdd1c44550a821112a3b547185",
-  "licence": "OFL 1.1 (SIL Open Font License 1.1)",
-  "status": "LOCKED Skipper 2026-12-26 17:10 WIB — full OFL 1.1 licence text beside Italianno font",
-  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/italianno/OFL.txt (Google Fonts GitHub, downloaded 2026-12-26)",
-  "external-name": true
- },
- {
-   "name": "contact-sheet/20261226-umum-typography-contact-sheet-plakat-legend-inset-bersih.png",
-   "size": 1246508,
-   "sha256": "c0f5b2fc133d50d129039f648fa743054ae2bcd27e34a7763b0f93df3fd0253d",
-   "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-   "status": "LOCKED Skipper 2026-12-26 17:17 WIB — clean plaque/legend/inset proof: empty title plaque, empty legend plaque, inset filled with map, no added typography/text",
-   "source": "~/workspace/your_files/20261226-plakat-legend-inset-bersih.png (composed from locked Opus frame layers in result/plaque/ and result/inset/)"
- }
+  {
+    "name": "divider/20261225-umum-typography-png-divider-acanthus-sepia.png",
+    "old_name": "divider-acanthus-sepia.png",
+    "size": 242390,
+    "sha256": "63cfd08133063b3555add604b141f7efc8b672248b13c6eaaae37ffbcf3a6623",
+    "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
+    "status": "T-18 locked in v1 as part of top act title; [LOCKED — active typography-rules §1/§2, kept 2026-12-26 cleanup: still referenced, not deleted]",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/assets/divider-acanthus-sepia.png"
+  },
+  {
+    "name": "font/alegreya/Alegreya-Italic-VF.ttf",
+    "old_name": "fonts/mapstyle/Alegreya-Italic-VF.ttf",
+    "size": 425852,
+    "sha256": "fa915eec76227935dc5fb678953c94b71287c360928013cfdb441dfe52f5a391",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-02 locked use in v1 map labels; [LOCKED — active typography-rules §1/§2, kept 2026-12-26 cleanup: still referenced, not deleted]",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-Italic-VF.ttf",
+    "external-name": true
+  },
+  {
+    "name": "font/alegreya/Alegreya-VF.ttf",
+    "old_name": "fonts/mapstyle/Alegreya-VF.ttf",
+    "size": 425288,
+    "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-01 locked furniture family ep2+ in v1; [LOCKED — active typography-rules §1/§2, kept 2026-12-26 cleanup: still referenced, not deleted]",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/Alegreya-VF.ttf",
+    "external-name": true
+  },
+  {
+    "name": "font/alegreya/AlegreyaSC-Bold.ttf",
+    "old_name": "fonts/mapstyle/AlegreyaSC-Bold.ttf",
+    "size": 378796,
+    "sha256": "3ef96cbf3be7b84d9dff9b1aa1e2ac40eec0cf323ccd0638395cdef9c5a91528",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-03 locked in v1; [LOCKED — active typography-rules §1/§2, kept 2026-12-26 cleanup: still referenced, not deleted]",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/AlegreyaSC-Bold.ttf",
+    "external-name": true
+  },
+  {
+    "name": "font/alegreya/LICENSE-Alegreya.txt",
+    "old_name": "fonts/mapstyle/LICENSE-Alegreya.txt",
+    "size": 136,
+    "sha256": "ea7c34d3e143211cd201e7df298bdf8d437d61c3faf19b4c413bdff4f3b248e2",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "OFL notice beside T-01..T-03 in v1 (short notice, not full OFL text); [LOCKED — active typography-rules §1/§2, kept 2026-12-26 cleanup: still referenced, not deleted]",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/fonts/LICENSE-Alegreya.txt"
+  },
+  {
+    "name": "font/alegreya/Alegreya.ttf",
+    "old_name": "fonts/peta/Alegreya.ttf",
+    "size": 425288,
+    "sha256": "ba5564634b93a8f8ba57b48cd4f1ae7417d2b4656fbac779028679b00de3cf12",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "T-04 episode-1/peta set in v1, also ep2+ subtitle plaque font file; byte-identical to Alegreya-VF.ttf in v1; [LOCKED — active typography-rules §1/§2, kept 2026-12-26 cleanup: still referenced, not deleted]",
+    "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/peta/fonts/Alegreya.ttf",
+    "external-name": true
+  },
+  {
+    "name": "title/20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp",
+    "size": 173930,
+    "sha256": "0022df5c2e76f176b73a0feaa79e0fe5a8be57c959d611a213a281e41138dbcb",
+    "licence": "Project-proprietary (own generated artwork)",
+    "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail font, generated font-only on white (generator emits no alpha), style reference (old-style gradient lettering); not the composition, not the background",
+    "source": "Generated 2026-12-26 font-only, regenerated (not patched) with the locked gradient old-style lettering as style reference"
+  },
+  {
+    "name": "plaque/20261226-umum-typography-plaque-opus-plakat-judul-kosong-alpha.png",
+    "size": 256659,
+    "sha256": "f6f85cbd7eed0bdb14b62b1dc6f2d5aeefcbd8b868476c4f5bebe46bdaef4633",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; empty title plaque alpha layer 2048x1152, below title text",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "title/20261226-umum-typography-title-opus-teks-judul-alpha.png",
+    "size": 40246,
+    "sha256": "2b39407f4b12b97bf0092c36339e55947941ac63ca38a3dc1838b4e9faa6e36b",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; title text alpha layer 2048x1152, above empty title plaque",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "label/20261226-umum-typography-label-opus-label-kota-alpha.png",
+    "size": 45072,
+    "sha256": "c99ad30836079ec2df6456a6e112799ff867def6ff33602d5f61500c000e76ab",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; small city label alpha layer 2048x1152 (Mosul/Tikrit style)",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "plaque/20261226-umum-typography-plaque-opus-plakat-legend-kosong-alpha.png",
+    "size": 99602,
+    "sha256": "daeb5a02e15a659b89d6acef64a75beff7153398936af1a0b908e29e61e6a089",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; empty legend plaque alpha layer 2048x1152, below legend content",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "plaque/20261226-umum-typography-plaque-opus-isi-legend-alpha.png",
+    "size": 114574,
+    "sha256": "b9cb2b9f9f06239cafd6bce2c2662817c9d10f7c7d47841c27c4b365c483d236",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; legend content alpha layer 2048x1152, above empty legend plaque",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "plaque/20261226-umum-typography-plaque-opus-plakat-subtitle-kosong-alpha.png",
+    "size": 130722,
+    "sha256": "e2f2a61f47e39d476882ff8ca04d444f76d26ccc07e35950ff66e03c36d620d6",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; empty subtitle plaque alpha layer 2048x1152",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "inset/20261226-umum-typography-inset-opus-inset-border-alpha.png",
+    "size": 82346,
+    "sha256": "78aa916016b8ca56fb45a73012ad5fd1019f4552870c606a8e9e03c47a7394df",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; inset border-only alpha layer 2048x1152, centre transparent, separate layer",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "inset/20261226-umum-typography-inset-opus-inset-isi-alpha.png",
+    "size": 310221,
+    "sha256": "b27e168cb3e7cd5a2354f84fb9409cb8cdc8987be0572ed4ec20012e73f6f456",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; inset content alpha layer 2048x1152; generator-invented geography, style/proof only, not data",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "contact-sheet/20261226-umum-typography-contact-sheet-opus-gabungan.png",
+    "size": 1272759,
+    "sha256": "3acd8d565db6a75a301befbc420876c0577dc655bb636269f4fbea27025d74bf",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; proof composite of locked layers stacked at (0,0) over parchment",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "contact-sheet/20261226-umum-typography-contact-sheet-opus-frame-asli.png",
+    "size": 1996107,
+    "sha256": "0ce21794192ce1998a9e44cbc6746ca3a586fc58bbe9b9d46571fc243536bd88",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; original Opus generative frame the layers were cut from (provenance/source)",
+    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
+  },
+  {
+    "name": "font/cormorant-sc/CormorantSC-Light.ttf",
+    "size": 764892,
+    "sha256": "d3dfcbf1aa9281743cb123292851862b4419602efbf29c4867e680d53774a2ae",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC Light for title/small-caps labels, replacement for original generative lettering",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-Light.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
+    "external-name": true
+  },
+  {
+    "name": "font/cormorant-sc/CormorantSC-Regular.ttf",
+    "size": 763624,
+    "sha256": "a51985a075f3884d8dc9b2d20367c51b6b05e53fdb912959acb785084579aeaa",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC Regular for title/small-caps labels, replacement for original generative lettering",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-Regular.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
+    "external-name": true
+  },
+  {
+    "name": "font/cormorant-sc/CormorantSC-Medium.ttf",
+    "size": 762320,
+    "sha256": "7ec02e6b6c20697fd8d5038349452b6f3c628c16440a04156650d42e3fef89bf",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC Medium for title/small-caps labels, replacement for original generative lettering",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-Medium.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
+    "external-name": true
+  },
+  {
+    "name": "font/cormorant-sc/CormorantSC-SemiBold.ttf",
+    "size": 762872,
+    "sha256": "648cd1c932871e4e8e1d147b593315409e8ea82282f88e9397e2cceae83d065b",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC SemiBold for title/small-caps labels, replacement for original generative lettering",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-SemiBold.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
+    "external-name": true
+  },
+  {
+    "name": "font/cormorant-sc/CormorantSC-Bold.ttf",
+    "size": 763124,
+    "sha256": "78f70c79b5c0a1e66641d4b4a2e2ed32e1a45774b3de94e56f8de68510219177",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/cormorant-sc/OFL.txt",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; Cormorant SC Bold for title/small-caps labels, replacement for original generative lettering",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/CormorantSC-Bold.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
+    "external-name": true
+  },
+  {
+    "name": "font/cormorant-sc/OFL.txt",
+    "size": 4387,
+    "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; full OFL 1.1 licence text beside Cormorant SC fonts",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantsc/OFL.txt (Google Fonts GitHub, downloaded 2026-12-26)",
+    "external-name": true
+  },
+  {
+    "name": "font/italianno/Italianno-Regular.ttf",
+    "size": 223708,
+    "sha256": "f6ae96dea0da46c73370eb0575848ab0eda190315bdfda3f5b252bba3dc9173c",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1); full text font/italianno/OFL.txt",
+    "status": "LOCKED Skipper 2026-12-26 17:10 WIB — Italianno Regular for small city labels (Mosul/Tikrit), replacing Pinyon Script",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/italianno/Italianno-Regular.ttf (Google Fonts GitHub, downloaded 2026-12-26)",
+    "external-name": true
+  },
+  {
+    "name": "font/italianno/OFL.txt",
+    "size": 4483,
+    "sha256": "bce79721f0203586872bbd7016922baf449980bdd1c44550a821112a3b547185",
+    "licence": "OFL 1.1 (SIL Open Font License 1.1)",
+    "status": "LOCKED Skipper 2026-12-26 17:10 WIB — full OFL 1.1 licence text beside Italianno font",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/italianno/OFL.txt (Google Fonts GitHub, downloaded 2026-12-26)",
+    "external-name": true
+  },
+  {
+    "name": "contact-sheet/20261226-umum-typography-contact-sheet-plakat-legend-inset-bersih.png",
+    "size": 1246508,
+    "sha256": "c0f5b2fc133d50d129039f648fa743054ae2bcd27e34a7763b0f93df3fd0253d",
+    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+    "status": "LOCKED Skipper 2026-12-26 17:17 WIB — clean plaque/legend/inset proof: empty title plaque, empty legend plaque, inset filled with map, no added typography/text",
+    "source": "~/workspace/your_files/20261226-plakat-legend-inset-bersih.png (composed from locked Opus frame layers in result/plaque/ and result/inset/)"
+  }
 ]

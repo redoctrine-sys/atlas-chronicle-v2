@@ -25,7 +25,7 @@ FAILs when:
        assets/ folder anywhere in raw-asset, or a loose file in
        result/ root other than MANIFEST.json/README.md
        (specific asset folders flag/coa/troop/panah-gerak/
-       panah-contact/shield/ship/castle/pin-api/banner-label
+       panah-contact/shield/ship/city-pin/pin-api/banner-label
        are themselves the type folder, Skipper
        2026-12-26 10:56, so their result/ root holds the
        images directly)
@@ -55,7 +55,7 @@ STAGES = {
                      "typography", "data-sheets", "rel-thumbnail",
                      "rel-timeline", "flag", "coa", "troop",
                      "panah-gerak", "panah-contact", "shield",
-                     "ship", "castle", "pin-api",
+                     "ship", "city-pin", "pin-api",
                      "banner-label"},
     "04-shot-plan": {"story-and-shots"},
     "05-video-creator": {"scene", "motion", "effects", "sync"},
@@ -64,7 +64,7 @@ STAGES = {
     "08-qc": {"continuity-review", "video-qa"},
 }
 SPECIFIC_ASSET = {"flag", "coa", "troop", "panah-gerak",
-                  "panah-contact", "shield", "ship", "castle",
+                  "panah-contact", "shield", "ship", "city-pin",
                   "pin-api", "banner-label"}
 TOP_OK = {"README.md", "CHANGELOG.md", "LICENSE", ".gitignore",
           ".gitattributes", "reference", "skill", "scripts"}

@@ -18,7 +18,7 @@ live in `../flag/` and `../coa/`, shield tokens in
   `creator/scripts/troop.py --alpha-dir result`, one file
   per variant (infanteri/leader/cav/arch/vassal), rerun
   byte-identical. Schematic candidates troop-maju/mundur/
-  rout stay [UNSELECTED], NOT part of this lock.
+  rout candidates were [UNSELECTED] and deleted 2026-12-26 cleanup (git history), NOT part of this lock.
 - [LOCKED Skipper 2026-12-24] Acting-troops law (idle
   garrison not drawn, vassal block labelled, contact
   visible, castle exit only as scripted, legend only

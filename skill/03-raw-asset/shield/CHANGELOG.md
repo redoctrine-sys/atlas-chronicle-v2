@@ -1,5 +1,12 @@
 # Changelog — shield
 
+## [1.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB
+  ("Oke bersihkan. Yang belum masuk repo di push").
+- What: deleted 39 files from result/ + MANIFEST: 18 letter-emblem schematic shields and 18 code CK3/EU4 shields [SUPERSEDED 2026-12-26], plus 3 [UNSELECTED] shield JSON data files. Kept: the 18 locked flag/CoA alpha shields only. Deleted files remain in git history (49aa713).
+- Why: folder cleaned to locked material only.
+
 ## [1.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB

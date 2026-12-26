@@ -39,7 +39,7 @@ skill/
   03-raw-asset/       still, footage-finder (filled), environment,
                       typography, data-sheets, rel-thumbnail, rel-timeline,
                       flag, coa, troop, panah-gerak,
-                      panah-contact, shield, ship, castle,
+                      panah-contact, shield, ship, city-pin,
                       pin-api, banner-label
                       (thumbnail floral system,
                       textures-frames and terrain deleted

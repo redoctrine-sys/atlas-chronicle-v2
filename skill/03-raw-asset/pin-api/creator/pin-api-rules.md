@@ -36,5 +36,4 @@ live in `../flag/` and `../coa/`, shield tokens in
   is the locked model above.
 - Code lives in shared symbol modules under `../shield/`
   and `../banner-label/`; the old schematic standalone
-  fire-pin candidate in `result/` is [SUPERSEDED
-  2026-12-26], kept for history, not for production.
+  fire-pin candidate was [SUPERSEDED 2026-12-26] and deleted in the 2026-12-26 cleanup (git history), not for production. It sits over the round city pin in `../city-pin/`.

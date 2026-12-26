@@ -1,5 +1,27 @@
 # Changelog — repository root
 
+## 2026-12-26 — cleanup superseded/unselected, castle renamed city-pin, round pin + banner-nama entered
+
+- Who: Kowalski, on Skipper's orders 2026-12-26 17:18 WIB
+  ("Oke bersihkan. Yang belum masuk repo di push") and 17:19 WIB
+  ("ganti nama castle jadi city pin").
+- What: deleted superseded/unselected result files + MANIFEST
+  entries: shield 39, troop 4, castle denah 1, panah-contact 1,
+  pin-api 1, banner-label 129 (+3 old renderer scripts); kept
+  only locked sets. Typography deleted nothing: Alegreya
+  (T-01..T-04) + licence + acanthus divider (T-18) are still
+  referenced by active locked rules, kept with corrected
+  MANIFEST status. Folder castle/ renamed city-pin/ (checker,
+  root/raw READMEs updated; history keeps the old name); round
+  generative city pin alpha (besar gold ring/sedang/kecil) +
+  proof sheet entered [LOCKED Skipper 2026-12-26]; 3 banner-nama
+  candidate sheets entered [UNSELECTED — awaiting verdict].
+  Still, rel-timeline still-cards, footage-finder candidates,
+  data-sheets and environment maps untouched.
+- Why: one locked model per folder, no stacked superseded sets;
+  what had not entered the repo is now in it, unjudged material
+  labelled unjudged.
+
 ## 2026-12-26 — terrain deleted, base-map rule rehomed
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:53 WIB

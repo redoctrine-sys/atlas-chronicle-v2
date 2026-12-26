@@ -1,5 +1,12 @@
 # Changelog — pin-api
 
+## [1.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB
+  ("Oke bersihkan. Yang belum masuk repo di push").
+- What: deleted the 1 [SUPERSEDED] schematic standalone fire-pin candidate from result/ + MANIFEST. Kept: the 6 locked generative stop-motion fire frames at 70% opacity only. Deleted file remains in git history (49aa713).
+- Why: folder cleaned to locked material only.
+
 ## [1.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 15:32 WIB

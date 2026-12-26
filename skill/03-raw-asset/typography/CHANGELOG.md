@@ -1,5 +1,12 @@
 # Changelog — typography
 
+## [4.7.1] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB
+  ("Oke bersihkan. Yang belum masuk repo di push").
+- What: no file deleted. The 6 remaining entries previously labelled UNSELECTED (Alegreya VF T-01, Alegreya Italic VF T-02, AlegreyaSC-Bold T-03, Alegreya static T-04, Alegreya licence, acanthus divider T-18) are still referenced by active locked rules (typography-rules §1/§2: subtitle/legend/inset/act title/labels), so they are kept and their MANIFEST status corrected to [LOCKED — active §1/§2].
+- Why: deleting them would break locked furniture/label rules; the UNSELECTED label was stale.
+
 ## [4.7.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:17 WIB

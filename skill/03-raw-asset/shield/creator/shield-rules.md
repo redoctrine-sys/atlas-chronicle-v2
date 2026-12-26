@@ -37,5 +37,4 @@ live in `../flag/` and `../coa/`, shield tokens in
   BELUM VERIFIED) stays in `creator/scripts/shield.py`.
 - [SUPERSEDED 2026-12-26] Letter-emblem schematic shields
   and code-redrawn ck3eu4 shields replaced by the flag/coa
-  shields; kept on disk marked superseded in MANIFEST, not
-  deleted, not for production.
+  shields; deleted 2026-12-26 cleanup, in git history; not deleted, not for production.

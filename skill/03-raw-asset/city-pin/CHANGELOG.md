@@ -1,0 +1,26 @@
+# Changelog — city-pin (formerly castle)
+
+## [1.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB
+  ("Oke bersihkan. Yang belum masuk repo di push").
+- What: folder renamed castle/ -> city-pin/ on Skipper's order 2026-12-26 17:19 WIB ("ganti nama castle jadi city pin"); rules file castle-rules.md -> city-pin-rules.md. Deleted the 1 [UNSELECTED] old castle denah candidate. Added the round generative city pin alpha set (besar gold ring / sedang / kecil, 480x480) + proof contact sheet, [LOCKED Skipper 2026-12-26]: simple round pin hierarchy, not a castle shape; the locked pin-api fire (opacity 70%) sits over it for a burning city. Ownership checker, root/raw-asset READMEs updated; old name castle remains only in history/changelog.
+- Why: the place mark is a round city pin, not a castle; folder name follows the asset.
+
+## [1.0.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's final order 2026-12-26 10:56
+  WIB ("atau malah dihapus aja icon token, langsung
+  spesifik, flag, troop dll"), replacing the grouping under
+  icons-tokens ordered 10:55 WIB.
+- What: castle became its own specific folder directly in
+  `03-raw-asset/` when the icons-tokens container was
+  deleted; creator/result/review-qc/SKILL/README/VERSION/
+  CHANGELOG completed, code in `creator/scripts/`, images
+  in `result/`, MANIFEST per folder. Locked rules for this
+  asset kind carried over unchanged into
+  `creator/castle-rules.md` (see there for lock dates and
+  Skipper's words); no asset content changed by the move.
+- Why: specific asset folders, no container, per Skipper.
+- Status: as recorded in the rules file; candidate assets
+  stay [UNSELECTED] unless a lock there says otherwise.

@@ -1,5 +1,12 @@
 # Changelog — banner-label
 
+## [1.11.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB
+  ("Oke bersihkan. Yang belum masuk repo di push").
+- What: deleted 129 superseded banner files from result/ + MANIFEST (variant-3 code CoA set, Pinterest gonfalon, Pinterest-2 vintage, Gemini 4-form set, generative-base set) and 3 old renderer scripts (banner_pinterest.py, banner_pinterest2.py, banner_gemini.py). Kept only the final model: alpha-clean 5-form twist set (gemini-detail, 80 files incl. 5 generative base webp, package bbf3c67); banner_coa.py/banner_generatif.py kept as helpers imported by the final renderer. Added 3 banner-nama (name plaque) candidate sheets as [UNSELECTED — awaiting Skipper verdict] (code pita+tag, Gemini-lane code plaque ribbon shield-left, Opus-lane code plaque shield-left); no banner-nama version is locked. Deleted files remain in git history (49aa713).
+- Why: one banner model only; banner-nama entered unjudged, not locked.
+
 ## [1.10.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB

@@ -1,5 +1,12 @@
 # Changelog — troop
 
+## [1.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB
+  ("Oke bersihkan. Yang belum masuk repo di push").
+- What: deleted 4 [UNSELECTED] files from result/ + MANIFEST: schematic maju/mundur/rout candidates and the old pasukan contact sheet. Kept: the 5 locked alpha troop tokens only. Deleted files remain in git history (49aa713).
+- Why: folder cleaned to locked material only.
+
 ## [1.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB

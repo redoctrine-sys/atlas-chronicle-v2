@@ -13,4 +13,4 @@ live in `../flag/` and `../coa/`, shield tokens in
   motion constraint-rules, pointed to from `../troop/`).
 - Code lives in `../shield/creator/scripts/shield_castle_banner.py`
   (shared symbol module); candidate image in `result/`
-  stays [UNSELECTED] schematic.
+  was [UNSELECTED] schematic, deleted 2026-12-26 cleanup (git history); the locked red X is code-drawn.

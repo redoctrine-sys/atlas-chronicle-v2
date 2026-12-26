@@ -7,8 +7,8 @@ yang ini"): this folder owns EU4 country flags only, CK3
 coats of arms moved to `../coa/`. Every EU4 flag copied on
 Skipper's order 2026-12-26 10:10 WIB ("Disalin gapapa.
 Ambil semua aset benderanya"), expanded 10:14 WIB ("Kok
-cuma 18 flag. Semua flag aja"). Candidate set [UNSELECTED],
-awaiting Skipper's lock verdict; rules in
+cuma 18 flag. Semua flag aja"). Locked set [LOCKED Skipper 2026-12-26 11:02 WIB,
+"kunci 1 dan 2"] — all 974 EU4 flags; rules in
 `creator/flag-rules.md`, code `creator/scripts/ambil_flag.py`
 run from this folder, images in `result/`, per-file
 source and licence in `result/MANIFEST.json`. Result naming

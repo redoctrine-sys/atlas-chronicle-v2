@@ -8,14 +8,13 @@ EU4 country flag images.
 
 ## Set and status
 
-- [UNSELECTED 2026-12-26] The full copied EU4 set — one
-  flag per country tag — is a candidate awaiting Skipper's
-  lock verdict. Ordered by Skipper 2026-12-26 10:10 WIB
+- [LOCKED Skipper 2026-12-26 11:02 WIB, "kunci 1 dan 2"]
+  The full copied EU4 set — all 974 flags, one per country
+  tag — is locked. Ordered by Skipper 2026-12-26 10:10 WIB
   ("Disalin gapapa. Ambil semua aset benderanya"), expanded
   10:14 WIB ("Kok cuma 18 flag. Semua flag aja"), split
   into its own folder 10:53 WIB ("flag, coa dll ini
-  difolder sendiri sendiri"). Nothing in this folder is
-  locked until Skipper verdicts it.
+  difolder sendiri sendiri").
 - A game flag is a game invention until checked: it never
   proves a period charge, and the shield
   verified-charge note still records which charges are

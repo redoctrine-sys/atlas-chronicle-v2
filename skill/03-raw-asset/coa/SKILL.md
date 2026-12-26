@@ -1,6 +1,6 @@
 ---
 name: coa
-description: "coa: every CK3 coat of arms copied as a candidate set (Skipper 2026-12-26 'Semua flag aja'; specific folders, icons-tokens container deleted 10:56 WIB), own raw-asset folder beside shield/troop/etc. Fetched by creator/scripts/ambil_coa.py, source and licence per file in result/MANIFEST.json, status UNSELECTED awaiting Skipper's lock verdict. Shield tokens in ../shield/ are rendered from these assets."
+description: "coa: every CK3 coat of arms copied as a locked set [LOCKED Skipper 2026-12-26 11:02 WIB] (Skipper 2026-12-26 'Semua flag aja'; specific folders, icons-tokens container deleted 10:56 WIB), own raw-asset folder beside shield/troop/etc. Fetched by creator/scripts/ambil_coa.py, source and licence per file in result/MANIFEST.json, status locked. Shield tokens in ../shield/ are rendered from these assets."
 ---
 
 # coa

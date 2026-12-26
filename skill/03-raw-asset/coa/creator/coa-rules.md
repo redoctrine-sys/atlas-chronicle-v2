@@ -7,15 +7,14 @@ this folder owns only the copied CK3 coat-of-arms images.
 
 ## Set and status
 
-- [UNSELECTED 2026-12-26] The full copied CK3 set — one
-  coat per title with a written coat of arms — is a
-  candidate awaiting Skipper's lock verdict. Copied on
+- [LOCKED Skipper 2026-12-26 11:02 WIB, "kunci 1 dan 2"]
+  The full copied CK3 set — all 1,807 coats, one per title
+  with a written coat of arms — is locked. Copied on
   Skipper's order 2026-12-26 10:10 WIB ("Disalin gapapa.
   Ambil semua aset benderanya"), expanded 10:14 WIB ("Kok
   cuma 18 flag. Semua flag aja"), given its own folder
   10:53 WIB ("flag, coa dll ini difolder sendiri
-  sendiri"). Nothing here is locked until Skipper
-  verdicts it.
+  sendiri").
 - A CK3 coat is a game invention until checked against
   history: it never proves a period charge, and the
   shield verified-charge note still records which

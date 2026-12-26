@@ -1,5 +1,18 @@
 # Changelog — flag
 
+## [2.1.0] - 2026-12-26 (set locked)
+
+- Who: Kowalski, on Skipper's verdict 2026-12-26 11:02 WIB
+  ("kunci 1 dan 2" — 1 = flag EU4 974, 2 = coa CK3 1,807).
+- What: the full EU4 flag set is [LOCKED Skipper
+  2026-12-26]; all 974 MANIFEST entries changed from
+  UNSELECTED candidate to locked status. Rules, checklist,
+  README and SKILL updated; fetcher STATUS constant updated
+  so a refresh keeps the locked status.
+- Unchanged: locked credit rule — attach both the fan web
+  source (eu4db.com) and a Paradox Interactive mention.
+  A game flag is a game invention until checked and never
+  proves a period charge.
 ## [2.0.0] - 2026-12-26 (specific-folder move)
 
 - Who: Kowalski, on Skipper's final order 2026-12-26 10:56

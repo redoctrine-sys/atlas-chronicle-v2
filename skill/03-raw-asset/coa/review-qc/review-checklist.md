@@ -1,8 +1,7 @@
 # Coa review checklist (CK3)
 
-Candidate set [UNSELECTED 2026-12-26], rules in
-`../creator/coa-rules.md`. Nothing here is locked until
-Skipper verdicts the set.
+Locked set [LOCKED Skipper 2026-12-26 11:02 WIB, "kunci 1
+dan 2"], rules in `../creator/coa-rules.md`.
 
 - Count check: files in `result/` equal the MANIFEST
   entries; the total printed by `ambil_coa.py` matches the

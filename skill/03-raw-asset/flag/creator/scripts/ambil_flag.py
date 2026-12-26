@@ -15,8 +15,8 @@ into a guide/video/wiki/blog with the page named as source;
 the underlying game art belongs to Paradox Interactive.
 CK3 coats of arms live in ../coa/.
 No licence is claimed beyond what that page states. Game
-art (C) Paradox Interactive; copies are a candidate working
-set for Atlas, status UNSELECTED until Skipper verdicts.
+art (C) Paradox Interactive; copies are the locked Atlas
+set [LOCKED Skipper 2026-12-26 11:02 WIB].
 
 Usage (from this folder):
   python3 creator/scripts/ambil_flag.py
@@ -36,7 +36,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 RESULT = ROOT / "result"
 UA = {"User-Agent": "Mozilla/5.0 (Atlas Chronicle asset fetch)"}
-STATUS = "UNSELECTED candidate — awaiting Skipper lock verdict"
+STATUS = "[LOCKED Skipper 2026-12-26] EU4 flag set; credit both fan source (eu4db.com) and Paradox mention"
 
 import html
 

@@ -6,8 +6,8 @@ flag, coa dll ini difolder sendiri sendiri, shield kita
 ganti pakai yang ini"). Every CK3 coat copied on Skipper's
 order 2026-12-26 10:10 WIB ("Disalin gapapa. Ambil semua
 aset benderanya"), expanded 10:14 WIB ("Kok cuma 18 flag.
-Semua flag aja"). Candidate set [UNSELECTED], awaiting
-Skipper's lock verdict; rules in `creator/coa-rules.md`,
+Semua flag aja"). Locked set [LOCKED Skipper 2026-12-26 11:02 WIB,
+"kunci 1 dan 2"] — all 1,807 CK3 coats; rules in `creator/coa-rules.md`,
 code `creator/scripts/ambil_coa.py` run from this folder,
 images in `result/`, per-file source and licence in
 `result/MANIFEST.json`. Result naming follows the

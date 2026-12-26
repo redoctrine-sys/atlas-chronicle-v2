@@ -79,20 +79,21 @@ This file holds only procedure and gates; rules are not copied here.
    lock and overrides metrics. At most 2 revision rounds per gate.
 9. **Sync once** from the locked text: shot plan and subtitles,
    `script_stage.py sync` FAIL 0 before assembly. VO is recorded only
-   from locked text. Handoff: this station runs only when the
-   story-and-shots v2 skill exists; the script stage itself ends at
-   station 8. Subtitles are rebuilt from the measured VO.
-   `shot_plan.json` shape read by `sync`: `{"baris": [{"kode",
-   "teks", "subtitle": {"tampil", "cue": [{"teks", "baris",
-   "mulai_dtk", "durasi_dtk"}]}, "mt": {"panel_aktif"}}],
-   "panel_registry": [{"panel_id"}]}` (Indonesian keys are the
+   from locked text. Subtitles are rebuilt from the measured VO;
+   subtitle visibility/cue rules are owned downstream (05/07),
+   `sync` checks codes, order and text only. `sync` reads both
+   shot-plan shapes: stage-04 per-block `{"beats": [{"baris":
+   [codes], "vo": text}]}` (codes covered in order, joined `vo`
+   equals joined script text) and the legacy
+   `{"baris": [{"kode", "teks", …}]}` (Indonesian keys are the
    existing data format).
 
 ## Commands
 
-Working file: `script-<slug>-v<n>-stage.md`, kept with the episode's
-working files (never in this repository). Run from the repository
-root.
+Working draft: `script-<slug>-v<n>-stage.md`, kept with the
+episode's working files outside this repository; the finished
+script result enters `result/` under the canonical naming rule
+(Skipper 2026-12-25). Run from the repository root.
 
 ```text
 S=skill/01-script/script-forge/creator/scripts/script_stage.py

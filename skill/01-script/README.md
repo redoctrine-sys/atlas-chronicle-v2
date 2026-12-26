@@ -10,7 +10,8 @@ Turns fact cards into a locked, numbered VO script for an episode. Everything do
 |---|---|
 | [`script-forge/`](script-forge/README.md) | Write and revise Atlas episode scripts from fact cards to numbered VO lines ready to lock. |
 
-Each skill folder carries `SKILL.md` (the rules), `VERSION`,
+Each skill folder carries `SKILL.md` (procedure/gates; rules in
+its `creator/` home), `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
 work results. One rule, one home: this stage README points to the
 skills, it does not restate their rules.

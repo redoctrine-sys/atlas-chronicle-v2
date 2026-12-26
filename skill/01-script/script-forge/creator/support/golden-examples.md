@@ -1,7 +1,9 @@
 # Golden examples — the target script sound
 
-Example lines from the locked episode 1. Imitate the **move**, not the
-sentence. The rules behind these examples:
+Example lines from locked episode 1, except the prologue
+flashes below, which are from the episode 2 candidate v2.9 —
+NOT locked: the flash pattern is locked, that wording is not.
+Imitate the **move**, not the sentence. The rules behind these examples:
 `skill/01-script/script-forge/creator/script-rules.md` §2–§2.1; this file is
 only examples, not a home for rules.
 
@@ -40,5 +42,4 @@ The opening promise is paid in the last line; no line comes after it.
 people to buy his son a crown in Sicily, while his people were
 starving." / "In Prussia, a conquered people rose in revolt, because
 the knights who ruled them had lost a battle at Durbe."
-(The England flash runs 28 words, over the 25-word aim: a READ to
-justify when it happens, not a model length.)
+(Candidate wording, not locked — see header.)

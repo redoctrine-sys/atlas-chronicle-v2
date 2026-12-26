@@ -5,6 +5,39 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.1.0] - 2026-12-26
+
+- Who: Kowalski, applying Opus review findings, on Skipper's
+  order 2026-12-26 23:05 WIB (loop review Opus per skill, fix,
+  review the fix). Raw review outside repo:
+  `your_files/loop-malam-20261227/lane-b-opus-01-script-review.md`.
+  Kowalski opinion recorded: the visual-twist permission stays
+  scoped to episode 2 (not generalised as Opus suggested);
+  widening needs Skipper's verdict.
+- What: rules — arc strength loose diagnosis never gate/score/
+  tier, three absolute prohibitions, series not bound to
+  Mongol/Crusade thread; motive must be stated (gap recorded,
+  never invented); quote at act boundary OR heaviest punch;
+  new figure after ~60% is a warning; 30-word sentence aim
+  [TEST] machine READ while >2 sentences/line (locked) is now
+  machine FAIL. Checker — UNVERIFIED card status (marked line
+  READ, unmarked FAIL), NON-FACT-with-number READ, optional
+  Tier column READ, JN required per block, quote marker
+  completeness (do-not-show FAILs), bracket marker inside VO
+  FAILs, unreadable title year range FAILs instead of silently
+  skipping the year check, [UNVERIFIED]/[CHECK-PRONUNCIATION]
+  counts READ, late-figure READ in `names`, appendix Act
+  column from `## BABAK`, `sync` reads stage-04 `beats[]`
+  shape and no longer FAILs hidden subtitles (owned 05/07).
+  Golden-example flashes labelled episode-2 candidate v2.9
+  not locked; superseded entries recorded; README pointers
+  fixed to `creator/script-rules.md`; new `tests/run_fixtures.py`
+  (11 cases, FAILURES 0).
+- Why: written rules contradicted Skipper's locks and the gate
+  passed scripts violating locked rules (false green), while
+  an honest UNVERIFIED card could not pass at all. Minor bump:
+  gate behaviour changed. Revert: this commit.
+
 ## [4.0.2] - 2026-12-25
 
 - Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.

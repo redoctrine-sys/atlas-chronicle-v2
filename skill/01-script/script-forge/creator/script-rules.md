@@ -20,6 +20,13 @@
   information about how chaotic the world was; they are not made to
   feel like its inhabitants. A "news spreading" mechanism is
   rejected as the connector.
+- [LOCKED Skipper 2026-12-24] Arc strength is a loose diagnosis,
+  never a gate, score, or tier. Absolute rejection is only for
+  three prohibitions: material included for a region's sake,
+  ambiguity (no-ambiguity rule below), and invented data
+  (fact-card rules below). The series is not bound to the
+  Mongol or Crusade thread; episode proposals must also offer
+  candidates outside that thread.
 - [LOCKED Skipper, date unknown] G0: no script or VO is executed
   before Skipper approves the event list. Duration follows
   breathing and detail, never a minute target; story is not added
@@ -44,7 +51,9 @@
   without Skipper's permission, including to follow the visual.
   (Episode 2 only, 2026-12-21: after the visual style is locked,
   Skipper may approve specific wording changes to follow the visual,
-  including dramatic war detail.) Anything unverified is marked
+  including dramatic war detail; that twist permission is
+  scoped to episode 2 and is not a general licence — widening
+  it needs Skipper's verdict.) Anything unverified is marked
   [UNVERIFIED], hedged, and never becomes exact fact in VO or
   labels.
 - [LOCKED Skipper 2026-12-24] No score without a rubric locked by
@@ -52,8 +61,10 @@
 - [LOCKED Skipper, date unknown] On-screen quotes only when
   verified word for word against their edition (episode 2: Juwayni
   only).
-- [LOCKED Skipper 2026-12-25] Motives are stated
-  only when sourced. An event is told once. A returning figure
+- [LOCKED Skipper 2026-12-25] Motive must be stated for every
+  decision the script shows, attributed or hedged no stronger
+  than its source; if no motive is found, record the gap —
+  never invent one, never let it vanish silently. An event is told once. A returning figure
   whose side or state has changed is reintroduced. Irony comes from
   two adjacent facts, never from the narrator explaining it. A
   figure who will not return is given a role, not a name.
@@ -70,7 +81,8 @@
 
 - [LOCKED Skipper, date unknown] A whole family, pre–event–post:
   who, why it matters, what the effect is, an irony speakable in one
-  sentence. If not, it does not enter yet. Significance: changing a
+  sentence — a loose diagnosis (above), not an entry gate.
+  Significance: changing a
   decision, a throne, another family's fate, or many people's lives
   with a connected consequence.
 - [LOCKED Skipper, date unknown] At most 3 visits per family (act
@@ -164,7 +176,8 @@
   the block or act just finished plus the bridge to the next. The
   first block has only its entry bridge. Breathing-pause (JN)
   summaries are written in the script and spoken in the VO. A
-  verified quote appears only at an act boundary, held 7 seconds;
+  verified quote appears only at an act boundary or the
+  heaviest punch, held 7 seconds;
   3 seconds of silence only at act boundaries and the heaviest
   punches, never at ordinary block transitions.
 - [LOCKED Skipper, date unknown] Viewer-facing text is free of
@@ -177,6 +190,12 @@
   allowed when factual and documentary. Mark non-English names
   [CHECK-PRONUNCIATION] at the end of the line; the listening test
   belongs to vo-production, before final VO.
+- [LOCKED Skipper, date unknown] A new named figure first
+  appearing after roughly 60% of the VO lines is a warning to
+  justify (plant earlier or demote to a role), never a ban.
+- [TEST 2026-12-26, pending Skipper] Sentence length aim: no
+  sentence over 30 words (machine READ, not FAIL — the locked
+  rule is 1–2 sentences per VO line, machine FAIL above 2).
 - [PROPOSAL Opus] Name discipline: one lead + at most two supporting
   figures per block, one-off figures become roles; one-sentence
   callback; the first 60 seconds of Block 1 go straight to stakes

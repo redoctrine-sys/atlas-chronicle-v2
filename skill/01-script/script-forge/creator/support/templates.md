@@ -48,7 +48,11 @@ One table per block. Column names exact; the stage script reads them.
   Before the draft, use temporary codes.
 - **Status:** `PASS` (two independent sources opened) ·
   `PASS — SINGLE SOURCE` (distanced wording only) · `NON-FACT`
-  (bridge, question, punch with no new claim) · `BACKUP` · `REJECT`.
+  (bridge, question, punch with no new claim) · `UNVERIFIED`
+  (claim not yet checked: line must carry [UNVERIFIED] +
+  attribution in VO; `sources` READs it, FAILs if unmarked) ·
+  `BACKUP` · `REJECT`. Optional `Tier` column (source-hierarchy
+  tiers); without it, tier/independence is checked by eye.
 - A source carries a URL or page. A name alone is not a source.
 - The script rejects known derivative sites; unknown ones remain the
   writer's responsibility. Source judging: `source-hierarchy.md`.
@@ -90,15 +94,16 @@ STATUS: DRAFT | READY TO LOCK | LOCKED BY SKIPPER <date>
 - **JN1** [TAHUN: 1253] — <summary of the finished block + bridge>
 - **[NAPAS — hening 3 s]**      (act boundary or heaviest punch only)
 - **[QUOTE 7 s — <author, edition, page>: "<verbatim>"]**
-  (act boundary only; verified quote only)
+  (act boundary or heaviest punch only; verified quote only)
 - **[Layar gelap]**             (after the final punch; no VO after it)
 ## Lampiran A                   (printed by `script_stage.py appendix`)
 ```
 
 Keep these Indonesian tokens; the parser reads them. The body stops
 at `## Lampiran`; `### Block n` and `[HENING]` are not recognised.
-One code = one line, never reused. Aim for ≤25 words per line; no
-sentence over 30 (machine FAIL).
+One code = one line, never reused. Aim for ≤25 words per line;
+no sentence over 30 words [TEST, machine READ]; more than 2
+sentences in one VO line is a machine FAIL (locked rule).
 
 Year marker: the year of that line's event; `A–B` for a process,
 `A→B` for two points (older first), `c.` for uncertain, `TODAY` for

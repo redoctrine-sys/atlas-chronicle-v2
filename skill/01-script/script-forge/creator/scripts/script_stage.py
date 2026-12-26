@@ -5,7 +5,7 @@ Format read (creator/support/templates.md, stage format):
   ### Blok 7 — England–France I (1199–1203)
   - **PA05a** — exact VO text [trailing bracket notes are dropped]
   - **[NAPAS]** / **[NAPAS — hening 3 s]** / **[TIRAI]** / **[Layar gelap]**
-  - **[QUOTE 7 s — author, edition, page: "verbatim"]** (act boundary only)
+  - **[QUOTE 7 s — author, edition, page: "verbatim"]** (act boundary or heaviest punch only)
 The script body stops at the first `## Lampiran`.
 
 Subcommands:
@@ -59,7 +59,7 @@ def kalimat(t):
 
 def baca(path):
     """Return the ordered element list: {j: vo|napas|hening|tirai|besar|layar|kutipan|asing, kode, teks, blok, nama, no}."""
-    out, blok, nama = [], None, ""
+    out, blok, nama, babak = [], None, "", ""
     with open(path, encoding="utf-8") as f:
         isi = f.read().splitlines()
     for no, ln in enumerate(isi, 1):
@@ -67,16 +67,23 @@ def baca(path):
             break
         m = re.match(r"^##\s+PROLOG(?:UE)?\b(.*)", ln, re.I)
         if m:
-            blok, nama = "Prolog", m.group(1).strip(" —")
+            blok, nama, babak = "Prolog", m.group(1).strip(" —"), "Prolog"
+            continue
+        m = re.match(r"^##\s+BABAK\s+(\S+.*)$", ln, re.I)
+        if m:
+            babak = m.group(1).strip()
             continue
         m = re.match(r"^###\s+Blok\s+(\d+)\s*[—–-]*\s*(.*)", ln)
         if m:
             blok, nama = m.group(1), m.group(2).strip()
             continue
-        u = {"blok": blok, "nama": nama, "no": no, "kode": None, "teks": ""}
+        u = {"blok": blok, "nama": nama, "babak": babak, "no": no, "kode": None, "teks": "", "bendera": []}
         m = BARIS.match(ln)
         if m:
-            u.update(j="vo", kode=m.group(1), tahun_layar=m.group(2), teks=EKOR.sub("", m.group(3)).strip())
+            ekor = re.findall(r"\[([^\]]*)\]\s*$", m.group(3))
+            u.update(j="vo", kode=m.group(1), tahun_layar=m.group(2),
+                     teks=EKOR.sub("", m.group(3)).strip(),
+                     bendera=[e.strip().upper() for e in ekor])
             out.append(u)
             continue
         m = TANDA.match(ln)
@@ -227,10 +234,13 @@ def cmd_cek(a):
             gagal.append(f"{x['kode']}: no [TAHUN: …] marker")
         for s in kalimat(x["teks"]):
             if len(kata(s)) > 30:
-                gagal.append(f"{x['kode']}: sentence of {len(kata(s))} words (> 30)")
+                lihat.append(f"{x['kode']}: sentence of {len(kata(s))} words (> 30) [TEST aim]")
         if len(kalimat(x["teks"])) > 2:
-            lihat.append(f"{x['kode']}: more than 2 sentences in one VO line"
+            gagal.append(f"{x['kode']}: more than 2 sentences in one VO line"
                          " (creator/script-rules.md \u00a72, one VO line is 1\u20132 sentences)")
+        if "[" in x["teks"] or "]" in x["teks"]:
+            gagal.append(f"{x['kode']}: bracket marker inside VO text — it would be spoken"
+                         f" (\u201c{x['teks'][:60]}\u201d)")
     la = lampiran_a(isi)
     for b, kode in la.items():
         badan = [x["kode"] for x in v if x["blok"] == b]
@@ -240,8 +250,28 @@ def cmd_cek(a):
             lihat.append(f"Appendix A block {b}: code order differs from body → run `appendix`")
     if a.silences is not None and hen != a.silences:
         lihat.append(f"silences {hen}, expected {a.silences}")
+    for b in blk:
+        if b and b.isdigit() and not any(x["blok"] == b and str(x["kode"]).startswith("JN") for x in v):
+            gagal.append(f"block {b}: no JN summary line (creator/script-rules.md \u00a72,"
+                         " JN at every block boundary, spoken in VO)")
+    for x in u:
+        if x["j"] == "kutipan":
+            q = x["teks"]
+            if "JANGAN TAMPIL" in q.upper() or not re.match(r"QUOTE\s+\d+(?:\.\d+)?\s*s\b", q, re.I) \
+                    or len(re.findall(r"[,;:]", q)) < 2:
+                gagal.append(f"L{x['no']}: quote marker incomplete (need duration, author, edition,"
+                             f" page; no do-not-show quotes): {q[:70]}")
+            elif x.get("babak") in ("", "Prolog"):
+                lihat.append(f"L{x['no']}: quote outside an act — act boundary or heaviest punch?")
+    for flag in ("UNVERIFIED", "CHECK-PRONUNCIATION"):
+        kena = [x["kode"] for x in v if any(flag in b for b in x.get("bendera", []))]
+        if kena:
+            lihat.append(f"[{flag}] on {len(kena)} line(s): {', '.join(kena)}")
     judul = next((ln for ln in isi if ln.startswith("# Script:")), "")
     rentang_judul = re.search(r"\((\d{3,4})\s*[\u2013\u2014-]\s*(\d{3,4})\)", judul)
+    if not rentang_judul:
+        gagal.append("title year range unreadable (need '# Script: … (YYYY–YYYY)') —"
+                     " the outside-range year check cannot run and is never skipped silently")
     if rentang_judul:
         awal, akhir_judul = int(rentang_judul.group(1)), int(rentang_judul.group(2))
         for x in v:
@@ -386,8 +416,8 @@ def cmd_sumber(a):
             r = dict(zip(kol, c))
             for k in re.split(r"[,\s]+", r["kode"].strip("`* ")):
                 kartu.setdefault(k, []).append(r)
-    gagal = [f"L{x['no']}: unrecognised line, not counted and not card-checked: {x['teks'][:60]}"
-             for x in u_sumber if x["j"] == "asing"]
+    gagal, lihat_s = [f"L{x['no']}: unrecognised line, not counted and not card-checked: {x['teks'][:60]}"
+             for x in u_sumber if x["j"] == "asing"], []
     if not vo(u_sumber):
         gagal.append("no VO lines read from the script — wrong format? (0 lines checked)")
     for k, x in v.items():
@@ -400,6 +430,14 @@ def cmd_sumber(a):
         for r in rows:
             st = r.get("status", "").upper()
             if st.startswith(("NONFAKTA", "NON-FACT")):
+                if TAHUN.search(x["teks"]) or re.search(r"\d", x["teks"]):
+                    lihat_s.append(f"{k}: NON-FACT card but line carries a number/year — fact in disguise?")
+                continue
+            if st.startswith("UNVERIFIED"):
+                if any("UNVERIFIED" in b for b in x.get("bendera", [])):
+                    lihat_s.append(f"{k}: UNVERIFIED card, line marked [UNVERIFIED] — attribution in VO? verify before lock")
+                else:
+                    gagal.append(f"{k}: UNVERIFIED card but line not marked [UNVERIFIED]")
                 continue
             if not st.startswith(("LOLOS", "PASS")):
                 gagal.append(f"{k}: status “{r.get('status', '')}” — not allowed into the script yet")
@@ -417,11 +455,16 @@ def cmd_sumber(a):
                     gagal.append(f"{k}: {nm} is a summary/Wikipedia-derivative site — not a source (“{s[:50]}”)")
             if s1 and s1 == s2:
                 gagal.append(f"{k}: source 1 = source 2 (one chain)")
+            tier = (r.get("tier") or "").strip()
+            if tier and not re.search(r"[12]", tier):
+                lihat_s.append(f"{k}: no tier 1–2 source recorded (tier column: {tier})")
             if not r.get("siapa → tindakan → objek → urutan", r.get("klaim", "")):
                 gagal.append(f"{k}: who → action → object → order column empty")
-    print(f"lines checked {len(v)} · with cards {sum(1 for k in v if k in kartu)} · FAIL {len(gagal)}")
+    print(f"lines checked {len(v)} · with cards {sum(1 for k in v if k in kartu)} · FAIL {len(gagal)} · READ {len(lihat_s)}")
     for g in gagal:
         print("FAIL  " + g)
+    for g in lihat_s:
+        print("READ   " + g)
     print("# The script only checks card completeness. Claim truth is still checked by opening the source (creator/script-rules.md §2).")
     return 1 if gagal else 0
 
@@ -437,6 +480,12 @@ def cmd_tokoh(a):
                 if len(w) < 3 or w in BULAN or umum[w.lower()] or (m.start() == 0 and w.lower() in umum):
                     continue
                 nama.setdefault(w, []).append(x)
+    total_vo = len(v)
+    for w, xs in nama.items():
+        first_idx = v.index(xs[0]) if xs[0] in v else 0
+        if total_vo and first_idx > 0.6 * total_vo:
+            print(f"READ   {w}: first appears at VO line {first_idx + 1}/{total_vo} (>60%)"
+                  " — new figure late: justify, plant earlier, or demote to a role (warning, not a ban)")
     print("name | blocks | first → last appearance | last sentence before returning")
     for w, xs in nama.items():
         bl = list(OrderedDict.fromkeys(x["blok"] for x in xs))
@@ -457,8 +506,8 @@ def cmd_lampiran(a):
           f"\n\n| Act | Block | Contents (line codes, display order) |\n|---|---|---|")
     g = OrderedDict()
     for x in v:
-        g.setdefault((x["blok"], x["nama"]), []).append(x["kode"])
-    for (b, n), ks in g.items():
+        g.setdefault((x.get("babak") or x["nama"], x["blok"]), []).append(x["kode"])
+    for (n, b), ks in g.items():
         print(f"| {n} | {b} | {', '.join(ks)} |")
     return 0
 
@@ -467,7 +516,25 @@ def cmd_sinkron(a):
     v = vo(baca(a.files[0])[0])
     with open(a.files[1], encoding="utf-8") as f:
         d = json.load(f)
-    R, gagal = d["baris"], []
+    gagal = []
+    if "beats" in d and "baris" not in d:
+        tmap = {x["kode"]: x["teks"] for x in v}
+        rapat0 = lambda s: re.sub(r"\s+", " ", s or "").strip()
+        covered = [c for beat in d["beats"] for c in beat.get("baris", [])]
+        script_codes = [x["kode"] for x in v]
+        ok_slice = bool(covered) and covered[0] in script_codes and \
+            covered == script_codes[script_codes.index(covered[0]):script_codes.index(covered[0]) + len(covered)]
+        if covered and not ok_slice:
+            gagal.append(f"beats codes not an in-order slice of script: {covered}")
+        for beat in d["beats"]:
+            want = rapat0(" ".join(tmap.get(c, "") for c in beat.get("baris", [])))
+            if rapat0(beat.get("vo")) != want:
+                gagal.append(f"beat {beat.get('kode')}: vo text ≠ joined script text for {beat.get('baris')}")
+        print(f"script {len(v)} lines · beats {len(d['beats'])} · covered {len(covered)} · FAIL {len(gagal)}")
+        for g in gagal:
+            print("FAIL  " + g)
+        return 1 if gagal else 0
+    R = d["baris"]
     A, B = [x["kode"] for x in v], [r["kode"] for r in R]
     if A != B:
         gagal.append(f"codes/order differ: script only {[k for k in A if k not in B]} · shot plan only {[k for k in B if k not in A]}"
@@ -482,9 +549,9 @@ def cmd_sinkron(a):
             gagal.append(f"{k}: shot plan text ≠ script")
         s = r.get("subtitle") or mt.get("subtitle") or {}
         cue = s.get("cue") or []
-        if s.get("tampil") is False:
-            gagal.append(f"{k}: subtitle hidden — subtitles are mandatory")
-        elif s.get("tampil", True):
+        # subtitle visibility is owned downstream (05/07; quote cards
+        # may hide it) — sync checks text/cues only when shown
+        if s.get("tampil", True):
             if not cue:
                 gagal.append(f"{k}: no subtitle cue")
             elif rapat(" ".join(c.get("teks", "") for c in cue)) != rapat(r["teks"]):

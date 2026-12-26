@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Fixtures for script_stage.py gates added 2026-12-26 (Opus review lane B).
+
+Each case writes a small stage script (+ cards / shot plan) to a temp
+dir and runs the real CLI. FAILURES 0 required.
+"""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGE = ROOT / "creator" / "scripts" / "script_stage.py"
+
+GOOD = """# Script: The World When Test Fell (1251–1264)
+STATUS: DRAFT
+## PROLOG
+- **P01** [TAHUN: 1251–1264] — This is the story of the years 1251 to 1264.
+- **[NAPAS]**
+## BABAK I — 1251 · Test
+### Blok 1 — Family (1251)
+- **B1-01** [TAHUN: 1251] — The king sent his army east, because he wanted the river.
+- **JN1** [TAHUN: 1251] — So the army marched, and the city waited.
+- **[NAPAS — hening 3 s]**
+- **[QUOTE 7 s — Juwayni, Tarikh, p. 1: "verbatim words"]**
+- **[Layar gelap]**
+## Lampiran A
+| Act | Block | Contents |
+|---|---|---|
+| Prolog | Prolog | P01 |
+| I — 1251 · Test | 1 | B1-01 JN1 |
+"""
+
+CARDS = """| Code | Who → action → object → order | Source 1 | Source 2 | Status | Safe wording / note |
+|---|---|---|---|---|---|
+| P01 | frame | https://example.org/a | https://example.org/b | PASS | — |
+| B1-01 | king → sends → army | https://example.org/a | https://example.org/b | PASS | — |
+| JN1 | summary | — | — | NON-FACT | — |
+"""
+
+failures = []
+
+
+def run(args, files):
+    with tempfile.TemporaryDirectory() as td:
+        paths = {}
+        for name, content in files.items():
+            p = Path(td) / name
+            p.write_text(content, encoding="utf-8")
+            paths[name] = str(p)
+        cmd = [sys.executable, "-I", str(STAGE)] + [paths.get(a, a) for a in args]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+
+def case(name, args, files, want_exit, want_text=None):
+    code, out = run(args, files)
+    ok = code == want_exit and (want_text is None or want_text in out)
+    print(f"[{'PASS' if ok else 'FAIL'}] {name} (exit {code})")
+    if not ok:
+        failures.append(name)
+        print(out)
+
+
+case("good script check passes", ["check", "s.md"], {"s.md": GOOD}, 0, "FAIL 0")
+case("good script sources passes", ["sources", "s.md", "c.md"],
+     {"s.md": GOOD, "c.md": CARDS}, 0, "FAIL 0")
+case("missing JN fails", ["check", "s.md"],
+     {"s.md": GOOD.replace("- **JN1** [TAHUN: 1251] — So the army marched, and the city waited.\n", "")
+                   .replace("B1-01 JN1", "B1-01")}, 1, "no JN summary line")
+case("unreadable title range fails, never skipped", ["check", "s.md"],
+     {"s.md": GOOD.replace("# Script: The World When Test Fell (1251–1264)", "# NASKAH KANDIDAT")},
+     1, "title year range unreadable")
+case("bracket marker inside VO fails", ["check", "s.md"],
+     {"s.md": GOOD.replace("So the army marched", "[JEDA NAPAS] So the army marched")},
+     1, "bracket marker inside VO")
+case("three sentences in one line fails", ["check", "s.md"],
+     {"s.md": GOOD.replace("The king sent his army east, because he wanted the river.",
+                           "The king sent his army east. He wanted the river. The city waited.")},
+     1, "more than 2 sentences")
+case("do-not-show quote fails", ["check", "s.md"],
+     {"s.md": GOOD.replace('QUOTE 7 s — Juwayni, Tarikh, p. 1: "verbatim words"',
+                           'QUOTE LAYAR — JANGAN TAMPILKAN')},
+     1, "quote marker incomplete")
+unv = GOOD.replace("because he wanted the river.",
+                   "because he wanted the river, the chronicle claims. [UNVERIFIED]")
+cards_unv = CARDS.replace("| B1-01 | king → sends → army | https://example.org/a | https://example.org/b | PASS | — |",
+                          "| B1-01 | king → sends → army | — | — | UNVERIFIED | — |")
+case("UNVERIFIED card + marked line = READ, exit 0", ["sources", "s.md", "c.md"],
+     {"s.md": unv, "c.md": cards_unv}, 0, "UNVERIFIED card, line marked")
+case("UNVERIFIED card + unmarked line fails", ["sources", "s.md", "c.md"],
+     {"s.md": GOOD, "c.md": cards_unv}, 1, "not marked [UNVERIFIED]")
+beats = {"beats": [{"kode": "BT1", "baris": ["B1-01", "JN1"],
+                    "vo": "The king sent his army east, because he wanted the river. "
+                          "So the army marched, and the city waited."}]}
+case("sync beats shape passes", ["sync", "s.md", "plan.json"],
+     {"s.md": GOOD, "plan.json": json.dumps(beats)}, 0, "FAIL 0")
+bad = {"beats": [{"kode": "BT1", "baris": ["B1-01"], "vo": "Different text."}]}
+case("sync beats text mismatch fails", ["sync", "s.md", "plan.json"],
+     {"s.md": GOOD, "plan.json": json.dumps(bad)}, 1, "vo text ≠ joined script text")
+
+print(f"\nFAILURES {len(failures)}")
+sys.exit(1 if failures else 0)

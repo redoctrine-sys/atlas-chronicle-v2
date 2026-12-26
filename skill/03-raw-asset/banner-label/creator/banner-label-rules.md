@@ -21,6 +21,15 @@ live in `../flag/` and `../coa/`, shield tokens in
   upright pole, top crossbar, gold finial, swallowtail
   cloth in the party colour (`banner_troop.draw_banner`,
   region scale 0.52x).
+- Plain cloth [LOCKED Skipper 2026-12-26 11:12 WIB]: "kok
+  efek tekukan bannernya jadi jelek? atau benderanya polos
+  aja coloringnya langsung ada COA diatasnya". The cloth
+  is one flat colour — the anti-collision colour below —
+  with no fold/bend lines and no shading; the CoA sits
+  directly on that plain colouring. Variant-3 shape
+  (swallowtail, pole + crossbar, gold finial) unchanged.
+  The old vertical fold stripes in `draw_banner` are
+  removed, not patched over.
 - Banner logo/shield [LOCKED Skipper 2026-12-26 11:04 and
   11:07 WIB]: "banner ini nanti logo dan shieldnya pakai
   yang bersumber dari COA" and "banner ini tidak usah di

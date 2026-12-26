@@ -25,6 +25,14 @@ dipertahankan, lightness digeser gelap, lalu terang, lalu
 warna pendamping netral) sampai CoA terbaca di atas kain.
 Ceknya di cloth_colour()/collides() di bawah.
 
+Kain polos [LOCKED Skipper 2026-12-26 11:12 WIB]: "kok
+efek tekukan bannernya jadi jelek? atau benderanya polos
+aja coloringnya langsung ada COA diatasnya" — kain satu
+warna rata hasil aturan anti-tabrakan di atas, tanpa
+garis lipatan/tekukan/shading, CoA langsung di atasnya.
+Bentuk varian 3 (takik ekor burung, tiang+palang, finial
+emas) tetap.
+
 Bentuk banner varian 3 terkunci Skipper 2026-12-21
 (banner_troop.draw_banner). Shield di kain ditempel dari
 token shield flag/coa terkunci di ../../shield/result/
@@ -232,9 +240,12 @@ def write_alpha(alpha_dir):
                        "banner hanya penanda unit pasukan di "
                        "world/regional/tactical (zoom "
                        "jauh-menengah), war/micro pakai troop "
-                       "+ leader shield CoA; warna kain "
-                       "dimodifikasi agar tidak bertabrakan "
-                       "dengan CoA (dominan diubah); kredit "
+                       "+ leader shield CoA; kain polos satu "
+                       "warna rata tanpa efek tekukan/lipatan/"
+                       "shading, CoA langsung di atasnya; "
+                       "warna kain dimodifikasi agar tidak "
+                       "bertabrakan dengan CoA (dominan "
+                       "diubah); kredit "
                        "web fan + mentioning Paradox wajib"),
             "source": (f"shield token {shield_file(party).name} "
                        f"via {SRC_PAGE[game]}; rendered by "

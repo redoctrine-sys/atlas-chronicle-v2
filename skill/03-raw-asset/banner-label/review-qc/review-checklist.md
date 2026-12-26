@@ -9,6 +9,10 @@ Rules in `../creator/banner-label-rules.md`.
   directly on the cloth, no empty shield filled first, no
   invented emblem [LOCKED 2026-12-26]; fan-source +
   Paradox credit attached wherever the banner is used.
+- Cloth is plain, one flat colour, no fold/bend lines and
+  no shading, CoA directly on the plain colouring
+  [LOCKED Skipper 2026-12-26 11:12 WIB]; any fold stripe
+  on the cloth fails review.
 - Cloth colour never collides with its CoA [LOCKED
   2026-12-26]: `banner_coa.cloth_colour` check passes
   against every significant CoA colour (>= 15% interior

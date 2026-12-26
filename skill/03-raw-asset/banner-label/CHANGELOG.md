@@ -1,5 +1,23 @@
 # Changelog — banner-label
 
+## [1.3.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's correction 2026-12-26 11:12
+  WIB ("kok efek tekukan bannernya jadi jelek? atau
+  benderanya polos aja coloringnya langsung ada COA
+  diatasnya").
+- What: plain-cloth rule locked — the banner cloth is one
+  flat colour (the anti-collision colour of 1.2.0) with
+  no fold/bend lines and no shading; the CoA sits
+  directly on the plain colouring. The vertical fold
+  stripes were removed from `banner_troop.draw_banner`
+  in code, not patched over in the image; variant-3
+  shape (swallowtail, pole + crossbar, gold finial)
+  unchanged. Example alpha PNGs for 8 parties re-rendered
+  by `banner_coa.py`, MANIFEST updated.
+- Why: the fold effect read ugly on the darkened cloth;
+  plain colouring with the CoA on top is the model.
+
 ## [1.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 11:08 WIB

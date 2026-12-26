@@ -37,9 +37,11 @@ skill/
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,
-                      typography, icons-tokens, textures-frames,
+                      typography, textures-frames,
                       data-sheets, rel-thumbnail, rel-timeline,
-                      flag
+                      flag, coa, troop, panah-gerak,
+                      panah-contact, shield, ship, castle,
+                      pin-api, banner-label, terrain
                       (thumbnail floral system deleted
                       Skipper 2026-12-26, superseded by
                       Rel Thumbnail)

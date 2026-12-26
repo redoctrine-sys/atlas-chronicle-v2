@@ -24,6 +24,11 @@ FAILs when:
        *-terkunci, episode-*; Skipper 2026-12-25 23:38), an
        assets/ folder anywhere in raw-asset, or a loose file in
        result/ root other than MANIFEST.json/README.md
+       (specific asset folders flag/coa/troop/panah-gerak/
+       panah-contact/shield/ship/castle/pin-api/banner-label/
+       terrain are themselves the type folder, Skipper
+       2026-12-26 10:56, so their result/ root holds the
+       images directly)
      - *-rules.md outside a skill's creator/
      - script/code in raw-asset result/ (creator/scripts/ owns
        code; result/ owns jpg/image results; Skipper 2026-12-26)
@@ -47,15 +52,21 @@ STAGES = {
     "01-script": {"script-forge"},
     "02-voice-over": {"vo-production"},
     "03-raw-asset": {"still", "footage-finder", "environment",
-                     "typography", "icons-tokens", "textures-frames",
+                     "typography", "textures-frames",
                      "data-sheets", "rel-thumbnail",
-                     "rel-timeline", "flag"},
+                     "rel-timeline", "flag", "coa", "troop",
+                     "panah-gerak", "panah-contact", "shield",
+                     "ship", "castle", "pin-api",
+                     "banner-label", "terrain"},
     "04-shot-plan": {"story-and-shots"},
     "05-video-creator": {"scene", "motion", "effects", "sync"},
     "06-audio": {"bgm-sfx-creator"},
     "07-assembly": {"assembly-and-delivery"},
     "08-qc": {"continuity-review", "video-qa"},
 }
+SPECIFIC_ASSET = {"flag", "coa", "troop", "panah-gerak",
+                  "panah-contact", "shield", "ship", "castle",
+                  "pin-api", "banner-label", "terrain"}
 TOP_OK = {"README.md", "CHANGELOG.md", "LICENSE", ".gitignore",
           ".gitattributes", "reference", "skill", "scripts"}
 BINARY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".zip",
@@ -144,6 +155,7 @@ def main(root: Path) -> int:
                                 f"result/, belongs in creator/scripts/: "
                                 f"{child.name}/{rel}")
                         if (rel.parts[0] == "result" and len(rel.parts) == 2
+                                and child.name not in SPECIFIC_ASSET
                                 and path.is_file()
                                 and path.name not in ("MANIFEST.json",
                                                       "README.md")):

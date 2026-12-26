@@ -216,7 +216,7 @@ and nothing here is selected for v2 yet. Every entry is
 - Type: date card top-right (month + year, parties as subtitle,
   faction-colour accent lines), parchment ribbon banners carrying
   place names beside their points, double thin sepia map frame at
-  tactical/war, scale bar bottom-right (see icons-tokens I10).
+  tactical/war, scale bar bottom-right (see `../panah-contact/` + `../terrain/`).
 - Status: **locked** styling in v1 via the v17/v18 reference sets
   (environment E12); these card/ribbon forms replace torn-paper
   plates for those elements at tactical/war.

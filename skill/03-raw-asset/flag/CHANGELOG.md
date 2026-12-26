@@ -1,5 +1,41 @@
 # Changelog — flag
 
+## [2.0.0] - 2026-12-26 (specific-folder move)
+
+- Who: Kowalski, on Skipper's final order 2026-12-26 10:56
+  WIB ("atau malah dihapus aja icon token, langsung
+  spesifik, flag, troop dll").
+- What: flag sits directly in `03-raw-asset/` as a specific
+  folder (no icons-tokens container); code in
+  `creator/scripts/ambil_flag.py`, images flat in `result/`,
+  MANIFEST names flattened. Locked credit rule unchanged:
+  attach fan source + Paradox mention.
+- Status: set candidate [UNSELECTED]; credit rule [LOCKED
+  Skipper 2026-12-26].
+
+## [2.0.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 10:53 WIB
+  ("oke, flag, coa dll ini difolder sendiri sendiri, shield
+  kita ganti pakai yang ini").
+- What: split into own folders — this folder now owns EU4
+  country flags only (`result/eu4/`, 974 files, MANIFEST
+  split per game); CK3 coats of arms moved to the new
+  `../coa/` folder (`result/ck3/`, 1,807 files). Fetcher
+  split with it: `ambil_flag.py` fetches EU4 only,
+  `../coa/creator/scripts/ambil_coa.py` fetches CK3 only.
+  Rules, checklist, SKILL and README rewritten for the EU4
+  lane; the locked credit rule (attach fan source +
+  Paradox mention) applies here for eu4db.com and in coa
+  for ck3db.com. Shield tokens in icons-tokens now render
+  from these flag/coa assets (icons-tokens changelog).
+- Why: flag and coa are different asset kinds and get
+  their own homes, per Skipper.
+- Status: set remains candidate [UNSELECTED] awaiting
+  Skipper's lock verdict; credit rule stays [LOCKED
+  Skipper 2026-12-26]. Major bump: folder scope and paths
+  changed.
+
 ## [1.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's decision 2026-12-26 10:52 WIB

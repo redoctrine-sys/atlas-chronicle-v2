@@ -69,7 +69,7 @@ v4, furniture) do not change because a rig moves them.
   reverse gradient, shot growing dot. At most 2 arrows per side
   at once [TEST 2026-12-23].
 - [LOCKED 2026-12-22] Ship v4 is the locked naval unit asset
-  (asset home 03-raw-asset/icons-tokens I2). Naval shots
+  (asset home 03-raw-asset/ship). Naval shots
   without ship v4 fail the gate.
 - [LOCKED 2026-12-23] Micro: 20 km zoom, troop block scale 0.70,
   logo scale 0.85, flat top-down castle plan (footprint walls,

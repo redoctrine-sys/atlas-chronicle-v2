@@ -2,7 +2,7 @@
 
 ## What this stage is
 
-Selects and proves the raw material an episode is built from: stills, footage, map bases/environment, typography, icons/tokens, textures/frames, data sheets, rel thumbnail, rel timeline, and the specific asset folders flag, coa, troop, panah-gerak, panah-contact, shield, ship, castle, pin-api, banner-label, terrain (icons-tokens container deleted Skipper 2026-12-26). Selection and proof live here; how assets move and compose on screen belongs to stage 05.
+Selects and proves the raw material an episode is built from: stills, footage, map bases/environment, typography, icons/tokens, textures/frames, data sheets, rel thumbnail, rel timeline, and the specific asset folders flag, coa, troop, panah-gerak, panah-contact, shield, ship, castle, pin-api, banner-label (icons-tokens container deleted Skipper 2026-12-26; terrain deleted 2026-12-26, its base-map-only rule lives in environment §1C). Selection and proof live here; how assets move and compose on screen belongs to stage 05.
 
 ## Contents
 
@@ -19,7 +19,6 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`castle/`](castle/README.md) | Castle flat-plan denah + disc marks. |
 | [`pin-api/`](pin-api/README.md) | Place pins and prolog fire pins. |
 | [`banner-label/`](banner-label/README.md) | Banners, tags, legend, place labels. |
-| [`terrain/`](terrain/README.md) | Terrain glyphs [REJECTED Skipper 2026-12-26, generative direction] + map-frame code. |
 | [`still/`](still/README.md) | Select, brief, generate and prove episode stills (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder). |
 | [`rel-thumbnail/`](rel-thumbnail/README.md) | Rel Thumbnail episode thumbnail surface: locked plain parchment + locked blurred-brush wash map + generative gradient old-style font centred large, multiply composite; per episode only the font layer is regenerated (Skipper locked 2026-12-26). |
 | [`rel-timeline/`](rel-timeline/README.md) | Rel Timeline collage model locked Skipper 2026-12-26: per-arc rails, still collage prolog+blocks+epilog, descriptions without border, leader lines ending in round dots. |
@@ -63,6 +62,6 @@ repository root `README.md` (`../../README.md`).
 
 ## Workflow position
 
-**Position: sequential, after 02-voice-over, before 04-shot-plan.** Assets are gathered after VO so the shot plan is built on assets that actually exist. Inside the stage, asset types (still, footage, environment, typography, data-sheets, rel-thumbnail, rel-timeline, flag, coa, troop, panah-gerak, panah-contact, shield, ship, castle, pin-api, banner-label, terrain) can be gathered in parallel.
+**Position: sequential, after 02-voice-over, before 04-shot-plan.** Assets are gathered after VO so the shot plan is built on assets that actually exist. Inside the stage, asset types (still, footage, environment, typography, data-sheets, rel-thumbnail, rel-timeline, flag, coa, troop, panah-gerak, panah-contact, shield, ship, castle, pin-api, banner-label) can be gathered in parallel.
 
 Full order (sequential / parallel / final): root `README.md`.

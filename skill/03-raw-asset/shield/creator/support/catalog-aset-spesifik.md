@@ -201,7 +201,7 @@ and nothing here is selected for v2 yet. Every entry is
 - Licence: own code/artwork.
 - Files: shared modules; 0 stored assets
 
-### I11. Terrain glyphs (mountain, tree, rock, hachure) — [UNSELECTED — awaiting Skipper selection]
+### I11. Terrain glyphs (mountain, tree, rock, hachure) — [REJECTED Skipper 2026-12-26]
 
 - Source (exact): `engines/atlas-chronicle-1204/engine-block/mapstyle/sym16.py`
   (`mountain`, `hill`, `tree_ink`, `peak`, clusters),
@@ -212,9 +212,11 @@ and nothing here is selected for v2 yet. Every entry is
   Skipper's verdict; forest is terrain texture instead,
   `skills/map-creator/SKILL.md` §4.11) and region/tactical show no
   tree/mountain glyphs; micro trees/mountains/contours come from the
-  generative base (environment E11), not glyph code. These glyphs are
-  therefore largely **history/test** material, kept in the catalog so
-  selection can retire them explicitly.
+  generative base (environment E11), not glyph code. Retired
+  explicitly 2026-12-26: glyph terrain rejected, terrain is
+  base map only with no added trees/mountains, canonical home
+  environment §1C; terrain folder deleted whole that day,
+  glyph code is git history at a8933f5.
 - Licence: own code.
 - Files: 2 shared modules
 

@@ -80,14 +80,14 @@ Checker scripts are stdlib Python; the asset production code under
 | still, environment, typography, troop/shield/ship/flag/coa, data-sheets, rel-thumbnail, rel-timeline | Pillow | 10.2.0 | MIT-CMU | `pip install Pillow` | Required — crop/resize/contact-sheet/alpha proof, deterministic hash+dimensions | Installed |
 | environment, troop/shield/ship, rel-timeline | NumPy | 1.26.4 | BSD-3-Clause | `pip install numpy` | Required — DEM/mask/wash array work in asset code | Installed |
 | environment | SciPy | 1.11.4 | BSD-3-Clause | `pip install scipy` | Required — imported by DEM/parchment asset code | Installed |
-| environment, terrain/shield | Shapely | pin at adoption | BSD-3-Clause | `pip install shapely` | Required for the v1 asset code that imports it (geometry); not needed by the v2 checkers | **Not installed** |
+| environment, shield | Shapely | pin at adoption | BSD-3-Clause | `pip install shapely` | Required for the v1 asset code that imports it (geometry); not needed by the v2 checkers | **Not installed** |
 | environment | OpenCV (`cv2`) | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Required for the DEM asset code that imports it; run that code with the visual venv python | Installed (venv) |
 | environment | FFmpeg | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Required — war-frame sequence encode in asset code | Installed |
 | typography | fontTools | 4.46.0 | MIT | `pip install fonttools` | Optional [TEST] — verify bundled font name/weight/licence metadata in gate | Installed |
 | typography | Alegreya fonts | bundled in `typography/result/` | SIL OFL 1.1 | none — licence file travels with the fonts | Required asset, not a tool | In repo (LFS) |
 | footage-finder | Wikimedia Commons API, Openverse API | — | per-file / per-item CC | none — HTTP APIs, candidate discovery only, never licence proof | Required route, no install | — |
 | environment | MapLibre GL JS | — | BSD-3-Clause | do not install | Concept only — continuous-zoom mental model; Atlas renders offline frames | — |
-| terrain/banner-label | Lucide | — | ISC | do not install | Concept only — drawing-grid discipline; glyphs do not enter Atlas | — |
+| banner-label | Lucide | — | ISC | do not install | Concept only — drawing-grid discipline; glyphs do not enter Atlas | — |
 
 Datasets (Cliopatria CC BY 4.0, Natural Earth public domain, AWS
 Terrain Tiles) are data with their own attribution rules in the

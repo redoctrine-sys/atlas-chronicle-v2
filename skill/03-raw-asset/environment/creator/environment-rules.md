@@ -102,6 +102,34 @@ point here and do not restate it.
   shot plan (which anchor, labelled or shape-read); a zoom
   beat with no named anchor is not ready to render.
 
+## §1C Terrain: base map only — canonical home
+
+[LOCKED Skipper 2026-12-26 12:49 WIB] "terrain ini menurutku
+pakai base map aja ya, gausah diberi pohon dan gunung ya" —
+moved here unchanged when the terrain folder was deleted on
+Skipper's order 2026-12-26 13:53 WIB ("Hapus"). This section
+is the one canonical home for the terrain rule.
+
+- Terrain uses the base map only: no added trees or mountains
+  on the map — neither code-drawn glyphs nor a generative
+  terrain layer drawn/generated on top of the base. The base
+  map here (world parchment DEM base; war/micro bases §2 E11)
+  carries whatever relief it already has; nothing terrain-like
+  is added over it. War/micro generative landscape is the base
+  itself (E11), not a terrain layer on top of a base.
+- Glyph terrain is [REJECTED Skipper 2026-12-26] ("Glyph
+  terrain aku ga cocok. Sepertinya better generatif" — the
+  "better generatif" direction was itself superseded the same
+  day by the base-map-only lock above, so generative terrain
+  is NOT the replacement). Pine-tree logo prohibited. The
+  glyph/frame/region code deleted with the terrain folder
+  (glyph_terrain, frame_peta, peta_region, kota_kecil_region)
+  is history in git (last present at a8933f5), not production.
+- Compass + scale bar live with furniture §1A: compass world
+  zoom only then fade, scale bar close-theatre + war/micro
+  (micro 0–2–4 km starting value); final form/timing stays
+  [TEST pending Skipper] (T10, §Surfaces).
+
 ## §2 Bases and data (E1–E5, E9, E11)
 
 - [LOCKED Skipper 2026-12-25 22:41] World base episode 2+ =

@@ -11,3 +11,8 @@
 - Copernicus GLO-30 / FABDEM as terrain sources → Terrarium only
   (FABDEM CC BY-NC-SA excluded) → 2026-12-15.
 - Borders baked into base → border-line masks + formula only (E8).
+- Terrain glyphs (tree/mountain/rock/hachure code) and the
+  same-day "better generatif" direction → base map only, no
+  added trees/mountains (§1C) → 2026-12-26. Terrain folder
+  deleted whole 2026-12-26 13:53 WIB; glyph code is git
+  history (a8933f5), not production.

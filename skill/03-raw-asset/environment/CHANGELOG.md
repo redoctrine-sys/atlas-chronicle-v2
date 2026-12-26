@@ -1,5 +1,18 @@
 # Changelog — environment
 
+## [6.4.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:53 WIB
+  ("Hapus", deleting the terrain folder).
+- What: terrain rule moved here unchanged as canonical §1C —
+  base map only, no added trees/mountains [LOCKED Skipper
+  2026-12-26 12:49 WIB]; glyph terrain [REJECTED Skipper
+  2026-12-26] recorded as history, pine-tree logo prohibited;
+  compass/scale bar stay with furniture §1A, final form
+  [TEST pending Skipper]. Checklist #13, superseded entry.
+- Why: terrain overlapped environment (base map carries the
+  terrain); one rule, one home.
+
 ## [6.3.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:51 WIB

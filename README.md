@@ -40,11 +40,13 @@ skill/
                       typography, data-sheets, rel-thumbnail, rel-timeline,
                       flag, coa, troop, panah-gerak,
                       panah-contact, shield, ship, castle,
-                      pin-api, banner-label, terrain
-                      (thumbnail floral system and
-                      textures-frames deleted Skipper
-                      2026-12-26; locked surfaces moved to
-                      environment/typography/rel-*)
+                      pin-api, banner-label
+                      (thumbnail floral system,
+                      textures-frames and terrain deleted
+                      Skipper 2026-12-26; locked surfaces
+                      moved to environment/typography/rel-*,
+                      terrain base-map-only rule to
+                      environment §1C)
   04-shot-plan/       story-and-shots
   05-video-creator/   scene, motion, effects, sync
                       (four function skills, slimmed 2026-12-25

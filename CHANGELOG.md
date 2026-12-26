@@ -1,4 +1,24 @@
 # Changelog — repository root
+
+## 2026-12-26 — terrain deleted, base-map rule rehomed
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:53 WIB
+  ("Hapus").
+- What: `skill/03-raw-asset/terrain/` deleted whole (14 files,
+  no result images; MANIFEST empty). Locked rule moved
+  unchanged first: terrain = base map only, no added
+  trees/mountains [LOCKED Skipper 2026-12-26 12:49 WIB], now
+  canonical environment §1C; glyph terrain [REJECTED Skipper
+  2026-12-26] and pine-tree-logo prohibition recorded there
+  and in environment superseded; compass/scale bar stay with
+  environment furniture §1A, final form [TEST pending
+  Skipper]. Deleted code (glyph_terrain, frame_peta,
+  peta_region, kota_kecil_region) is git history at a8933f5.
+  Ownership checker, root/raw READMEs, TOOLS, ENGINE-MAP and
+  the shield catalog I11 pointer updated.
+- Why: the folder held only rejected glyph code and a rule
+  whose home is the base map in environment; one rule, one
+  home.
 ## 2026-12-26 — textures-frames deleted, locked surfaces rehomed
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:51 WIB

@@ -1,3 +1,3 @@
 # creator — pin-api
 
-Pin code lives in `../shield/creator/shield_castle_banner.py` / banner code; no separate pin script.
+Tidak ada skrip di folder ini; aset api = 6 frame terkunci di `../result/`. Bentuk pin kota: `../../city-pin/`.

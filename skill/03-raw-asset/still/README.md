@@ -7,8 +7,8 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 Select, brief, generate and prove episode stills — generated per episode, the asset set is not locked as a reusable library (LOCKED Skipper 2026-12-26 12:49 WIB); the rules + G-STILL QC gate are what carry over. Episode stills: (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder).
 
-The rules themselves live in `SKILL.md` (one rule, one home); this
-README only explains the folder and points to them.
+Aturan ada di `creator/still-rules.md` (rumah tunggal); `SKILL.md` hanya
+memuat prosedur dan gate. README ini hanya menunjuk.
 
 ## Contents
 

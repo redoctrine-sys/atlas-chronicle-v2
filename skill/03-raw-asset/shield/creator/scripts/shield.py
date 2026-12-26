@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Shield tokens enriched with CK3/EU4-referenced heraldic data.
 
-Candidate set [UNSELECTED, awaiting Skipper verdict 2026-12-26].
+Hanya catatan verified-charge. Shield gambar code dari modul ini SUPERSEDED 2026-12-26; jangan dirender ke result/.
 Skipper order: "Shield ini. Coba kamu perkaya dengan menggunakan
 ck3 atau eu4 data shield".
 

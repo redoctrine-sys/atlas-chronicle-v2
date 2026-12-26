@@ -240,8 +240,8 @@ there / in 08-qc, never re-decided or cited from v1 here. The
   FAILs, and format input may raise floors, never lower them
   (frame floor 1920x1080 likewise). Below floor is `RES` with a
   visible decision. (Stated here as the floor this skill enforces
-  when sourcing panel originals; the panel route itself is not
-  migrated yet.)
+  when sourcing panel originals; panel route/style live in
+  ../still/ and 04-shot-plan.)
 - [LOCKED, date unknown] Rejection taxonomy, one code per rejected
   candidate: `LIS` licence outside allowlist · `RES` below floor
   without visible decision · `ERA` material era/variant error ·
@@ -321,3 +321,15 @@ there / in 08-qc, never re-decided or cited from v1 here. The
   source, status stated in one place only; a new sourcing rule
   needs one trial on own footage before it becomes habit.
   Diagnostic only.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Hanya bila narasi menyebut artefak/bukti asli (surat,
+  koin, manuskrip, foto arsip) atau karya asli dicari
+  sebelum generate. Footage tidak wajib di format Atlas;
+  AI tidak memalsukan artefak. Lisensi dibuktikan per file
+  di halamannya sendiri sebelum dipakai; CC BY-SA dan
+  potret frontal [TEST pending Skipper].
+- Rute dan gaya panel berumah di `../still/` dan
+  04-shot-plan; skill ini menegakkan lisensi, era, dan
+  lantai resolusi. Daftar kandidat bukan pustaka terkunci.

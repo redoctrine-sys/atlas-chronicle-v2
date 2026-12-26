@@ -326,3 +326,40 @@ reproduces the placement example above (max difference
 1/255, alpha-compositing rounding). The three earlier
 banner-nama candidate sheets are superseded by this model,
 kept in `result/` as history, not to be used.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+Enam benda, enam tugas — jangan tertukar: banner kain =
+pasukan siapa yang beraksi dilihat jauh; banner-nama = siapa
+nama pihak ini; troop block (`../troop/`) = apa yang dilakukan
+pasukan dari dekat; leader shield (`../shield/`) = formasi ini
+milik siapa; shield token = komponen, bukan penanda sendiri;
+flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
+
+- Banner kain + bearer: hanya unit pasukan yang **beraksi**
+  di zoom kontinu world-to-theatre (mars, kepung, kirim
+  pasukan, serang dari jauh; trigger VO contoh "marched / rode
+  / advanced / besieged / sent an army"). Bearer diam adalah
+  bagian gambar dan sah; yang wajib beraksi pihak-nya.
+  Garnisun diam/menunggu tidak memakai banner (mask + satu
+  nama, atau pop-up/kartu bila orangnya disebut). Tidak di
+  war/micro, tidak bersama troop block, tidak morph: banner
+  bertahan sampai frame terakhir sebelum cut bersih ke war,
+  troop + leader shield sudah ada di frame pertama war.
+  Satu banner per unit yang disebut terpisah di VO.
+- Banner-nama: plakat nama pihak, bukan penanda pasukan.
+  Memperkenalkan pihak atau mengangkar ulang sesudah absen
+  panjang/ganti babak [TEST pending Skipper — waktu pakai
+  belum divonis]. Tidak di samping banner kain pihak yang
+  sama (CoA dobel) dan menggantikan label wilayah: satu nama
+  per tempat per frame. Label kecil di samping banner kain =
+  label teks warna faksi (`../typography/`), bukan banner-nama.
+- Bentuk + warna kain tetap per pihak sepanjang episode
+  [TEST pending Skipper untuk pilihan Mongol/Teutonic yang
+  kini punya dua contoh]; banner pihak yang belum ada
+  ditumpuk kode dari base 5 bentuk × warna + CoA shield
+  token, tidak digenerate dari nol.
+- Vassal disebut VO dan beraksi di zoom jauh: banner sendiri
+  beda warna dari induk + label asal [TEST pending Skipper].
+  Pihak tanpa CoA/flag: laporkan kosong, jangan karang
+  emblem; kain polos + label nama [TEST pending Skipper].

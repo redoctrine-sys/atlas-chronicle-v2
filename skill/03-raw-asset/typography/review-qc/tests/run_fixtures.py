@@ -65,6 +65,10 @@ r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slo
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
 bad=copy.deepcopy(GOOD); bad["element"]="legend-title"; bad["font"]="Alegreya Sans"; bad["size_px_1080p"]=19
 rc,out=run([bad]); cek("Sans legend fails",rc==1 and "Sans" in out,out)
+good=copy.deepcopy(GOOD); good["element"]="legend-title"; good["font"]="Cormorant SC"; good["size_px_1080p"]=19
+rc,out=run([good]); cek("Cormorant SC locked font passes",rc==0,out)
+good=copy.deepcopy(GOOD); good["element"]="label-kota"; good["font"]="Italianno"; good["size_px_1080p"]=18
+rc,out=run([good]); cek("Italianno locked font passes",rc==0,out)
 bad=copy.deepcopy(GOOD); bad["size_px_1080p"]=40
 rc,out=run([bad]); cek("locked subtitle size enforced",rc==1 and "24px" in out,out)
 # slots coverage + assets-dir hash proof

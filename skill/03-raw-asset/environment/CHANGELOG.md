@@ -1,6 +1,19 @@
 # Changelog — environment
 
 
+## [6.13.0] - 2026-12-26
+
+- Who: Kowalski (lane F2) menerapkan review Opus sungguhan
+  per kelompok + laporan lane A kapan-pakai, atas perintah
+  Skipper 2026-12-26 23:05-23:06 WIB. Model terkunci tidak
+  diubah; yang belum divonis tetap [TEST pending Skipper];
+  tidak ada file dihapus.
+- What: Kapan-pakai peta/road/kompas/inset/mask, istilah region/tactical = pita zoom, status 4 entri unclassified jadi test [TEST pending], README furniture kompas LOCKED, celah ford/banjir/mars dicatat.
+- Why: status LOCKED/TEST/UNSELECTED dan aturan kapan-pakai
+  harus konsisten antar SKILL/README/rules/MANIFEST/checker
+  supaya perencana shot-plan tidak menebak dan aset
+  superseded/NOT verified tidak lolos diam-diam.
+
 ## [6.12.1] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 22:16–22:17 WIB

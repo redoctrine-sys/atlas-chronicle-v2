@@ -1,3 +1,5 @@
+> SUPERSEDED 2026-12-26 oleh `creator/rel-timeline-rules.md` (collage v7). Arsip, jangan dijadikan acuan render.
+
 # Aturan Model Rel — Rel Fullscreen (TERKUNCI 2026-12-23 14:55 WIB)
 
 Vonis Skipper: "Okelah. Kunci rel ini. Tapi backgroundnya bukan ini.

@@ -1,3 +1,5 @@
+> RIWAYAT katalog v1. Status di bawah bukan status v2; status berlaku ada di rules dan MANIFEST folder masing-masing.
+
 # Icons & tokens — raw-asset catalog (Atlas Chronicle v2)
 
 New raw-asset kind, created because these materials are real and

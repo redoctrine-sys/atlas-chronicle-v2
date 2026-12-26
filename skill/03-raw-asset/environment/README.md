@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Maps only (Skipper 2026-12-25 23:15 WIB): the locked world map, the generative war map, and the generative micro map. No data, code, or palette assets live here.
+Maps only (Skipper 2026-12-25 23:15 WIB): the locked world map, the generative war map, and the generative micro map, plus their supporting data in `result/` (`kota/` 87 city coordinates, mask GeoJSON, `reference/` locked-reference manifest). Code only in `creator/scripts/`.
 
 The rules themselves live in `SKILL.md` (one rule, one home); this
 README only explains the folder and points to them.
@@ -22,7 +22,7 @@ README only explains the folder and points to them.
 - `review-qc/` — review/QC lane: how the work is checked (incl. `review-qc/tests/`)
   Maps only in `result/`: `world-map/` (locked composite),
   `war-map/`, `micro-map/`, `wash/` (T5 references), `furniture/`
-  (alpha proof set [TEST]), `tier-proof/` (1,500 km proof still
+  (kompas sketsa [LOCKED Skipper 2026-12-26 20:08 WIB]; border sobekan [TEST pending Skipper]), `tier-proof/` (1,500 km proof still
   [TEST]), `base-map/` (opsi B rapat locked panels §1E +
   map-rapat sheet §1F), `road/` (region/tactical alpha §1G),
   `font-style/` (dynamic-size specimen §1H), `mask/` (soft-alpha

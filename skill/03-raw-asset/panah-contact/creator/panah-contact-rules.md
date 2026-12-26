@@ -27,3 +27,21 @@ live in `../flag/` and `../coa/`, shield tokens in
 - Licence: generative artwork made for this project from the
   option sheet Skipper verdicted; prompt/model not recorded in
   generation metadata, recorded as-is in `result/MANIFEST.json`.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Meski bernama panah, aset ini bukan panah arah; panah
+  arah ada di `../panah-gerak/`.
+- Contact shot (dua pasukan bertemu/kontak terlihat,
+  "clashed / met / fought / stormed") tanpa tanda contact
+  gagal review. Shot sebelum kontak, pasukan yang hanya
+  bergerak, atau pengepungan tanpa bentrokan tidak memakai
+  tanda ini. Tidak menutup nama tempat.
+- Kontak yang dinarasikan di zoom kontinu: cut/zoom ke war
+  atau tanpa mark [TEST pending Skipper].
+- Status integrasi (Opus review 2026-12-26): engine di
+  05-video-creator masih menggambar X merah lama di
+  beberapa renderer; frame dengan X merah gagal review
+  sampai memakai PNG pedang silang terkunci ini. Checker
+  folder ini hanya menjaga file di `result/`; X merah di
+  kode renderer dicek terpisah.

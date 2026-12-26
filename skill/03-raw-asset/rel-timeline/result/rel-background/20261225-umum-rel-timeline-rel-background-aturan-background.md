@@ -1,3 +1,5 @@
+> SUPERSEDED 2026-12-26 oleh `creator/rel-timeline-rules.md` (collage v7). Arsip, jangan dijadikan acuan render.
+
 # Butir 1 — Background Rel Fullscreen TERKUNCI (Skipper 2026-12-23 14:28 "Oke. Kunci")
 
 Perintah Skipper 2026-12-23 14:25 WIB: "Kita buat sebagai contoh.

@@ -1,3 +1,3 @@
 # creator — panah-contact
 
-Contact mark X code lives in `../shield/creator/shield_castle_banner.py`.
+Aset contact = PNG pedang silang terkunci di `../result/`. `scripts/` hanya checker; `xcontact` di modul shield adalah bentuk lama SUPERSEDED, tidak dipakai.

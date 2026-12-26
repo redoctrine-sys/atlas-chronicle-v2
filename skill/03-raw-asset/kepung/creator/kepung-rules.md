@@ -3,7 +3,7 @@
 One rule, one home: neighbouring asset folders are pointed at, not
 copied. This folder owns siege symbols only; troop blocks live in
 `../troop/`, contact mark in `../panah-contact/`, bases and map
-furniture (kompas, scale bar) in `../environment/`, labels in
+furniture (kompas) in `../environment/`, labels in
 `../typography/`.
 
 - [LOCKED Skipper 2026-12-26 19:56 WIB] Ponton (boat bridge),
@@ -29,3 +29,19 @@ furniture (kompas, scale bar) in `../environment/`, labels in
   the locked generative symbols and deleted, recoverable from git
   history before this lock. Do not regenerate code tokens over
   the locked files.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- War/micro, hanya bila aksinya dinarasikan: ponton hanya
+  bila jembatan perahu disebut ("bridge of boats"), bukan
+  untuk VO "crossed" saja (ford belum ada asetnya); tanggul
+  hanya bila pekerjaan tanah kepung disebut; mesin kepung
+  hanya bila mesin pelontar disebut. Kata "dikepung" saja
+  tidak cukup untuk ketiganya.
+- Simbol kepung tidak menggantikan ring pengepung; shot
+  pengepungan tetap wajib tertutup (acting-troops law,
+  home di motion constraint-rules).
+- Vonis 19:56 hanya mengunci tiga simbol ini. Status
+  terkini tetangga: contact terkunci di `../panah-contact/`,
+  kompas terkunci di `../environment/` §1A; scale bar
+  tidak dipakai [LOCKED Skipper 2026-12-26 19:57 WIB].

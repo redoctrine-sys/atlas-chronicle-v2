@@ -65,6 +65,8 @@ r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slo
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
 bad=copy.deepcopy(GOOD); bad["card_type"]="two-claims"
 rc,out=run([bad]); cek("test type as LOCKED fails",rc==1 and "test type" in out,out)
+good=copy.deepcopy(GOOD); good["card_type"]="scroll"
+rc,out=run([good]); cek("scroll card type passes",rc==0,out)
 bad=copy.deepcopy(GOOD); bad["card_type"]="mystery"
 rc,out=run([bad]); cek("unknown card type fails",rc==1 and "unknown" in out,out)
 # slots coverage + assets-dir hash proof

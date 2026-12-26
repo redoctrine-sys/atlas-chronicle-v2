@@ -34,3 +34,28 @@ live in `../flag/` and `../coa/`, shield tokens in
   not entered the repo (17:18 WIB) and the folder rename
   castle -> city-pin (17:19 WIB). For a burning city the locked
   pin-api fire (6 frames, opacity 70%) sits over this pin.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Pin bulat = penanda lokasi kota; denah castle = gambar
+  tapak bangunan di micro, bukan penanda kota. Keduanya
+  tidak saling menggantikan; batas zoom pergantiannya
+  [TEST pending Skipper].
+- Pakai pin hanya untuk kota yang disebut VO atau
+  dibutuhkan shot plan; jangan pasang pin tanpa fungsi
+  memenuhi frame. Besar = kota penting/event kota, sedang =
+  kota cerita, kecil = kota tambahan/jangkar; kriteria
+  tingkat per beat [TEST pending Skipper].
+- Satu titik per kota, pin di darat, nama di samping pin
+  tidak menutup lokasi [LOCKED Skipper, date unknown —
+  dipindah dari pin-api 2026-12-26, label utuh]. Penanda
+  lain yang tetap berlaku: pelabuhan = jangkar dalam
+  cakram; ibu kota = bintang emas di cakram biru faksi;
+  jembatan/benteng pulau hanya bila dinarasikan. Shield
+  faksi di label kota penting (typography T-09)
+  [TEST pending Skipper, lihat ../shield/].
+- PNG di `result/` acuan bentuk terkunci; `city_pin_icon`/
+  `draw_city_pin` gambar kode untuk renderer lama
+  (disetujui Skipper 2026-12-26 21:48 WIB). Tidak ada
+  skrip di folder ini; kode pin di
+  `../shield/creator/scripts/shield_castle_banner.py`.

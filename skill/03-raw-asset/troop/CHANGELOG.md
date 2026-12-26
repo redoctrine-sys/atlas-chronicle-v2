@@ -1,5 +1,18 @@
 # Changelog — troop
 
+## [1.3.0] - 2026-12-26
+
+- Who: Kowalski (lane F2) menerapkan review Opus sungguhan
+  per kelompok + laporan lane A kapan-pakai, atas perintah
+  Skipper 2026-12-26 23:05-23:06 WIB. Model terkunci tidak
+  diubah; yang belum divonis tetap [TEST pending Skipper];
+  tidak ada file dihapus.
+- What: Kapan-pakai varian ikut VO, lambang leader dari shield + kredit ganda, vassal zoom jauh [TEST], fixture manifest baru.
+- Why: status LOCKED/TEST/UNSELECTED dan aturan kapan-pakai
+  harus konsisten antar SKILL/README/rules/MANIFEST/checker
+  supaya perencana shot-plan tidak menebak dan aset
+  superseded/NOT verified tidak lolos diam-diam.
+
 ## [1.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB

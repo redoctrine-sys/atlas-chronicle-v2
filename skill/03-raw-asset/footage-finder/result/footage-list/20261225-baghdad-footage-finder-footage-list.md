@@ -2,7 +2,7 @@
 
 Generated 2026-12-25 per Skipper order 21:41 WIB. No external file
 downloaded or copied; this is a candidate search list only, licence
-to verify per item before any use. Do not lock before Skipper verdict.
+to verify per item before any use. [UNSELECTED] Daftar pencarian saja, bukan pustaka terkunci (Skipper 2026-12-26 13:03 WIB).
 
 | Blok | Candidate evidence | Source type to check |
 |---|---|---|
@@ -19,4 +19,4 @@ to verify per item before any use. Do not lock before Skipper verdict.
 | 22 Montaperti | Siena banner/coin | museum open access |
 | 23 Islandia | Icelandic manuscript | museum open access |
 
-Status: [UNSELECTED calon — awaiting Skipper selection]
+Status: [UNSELECTED calon — bukan pustaka terkunci; tiap item baru boleh dipakai setelah lisensi per file terbukti dan lolos G-FOOTAGE]

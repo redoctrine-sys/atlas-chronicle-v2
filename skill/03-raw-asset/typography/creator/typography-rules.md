@@ -79,7 +79,7 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   generative old-style lettering with a brown-to-gold gradient
   inside the letters, generated over the locked plain parchment
   background (rel-thumbnail T2a). Style reference, font only:
-  `result/title/20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp` (generated font-only on white; generator emits no alpha; never patch/remove background from a composite — regenerate)`.
+  `result/title/20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp` (generated font-only on white; generator emits no alpha; never patch/remove background from a composite — regenerate).
   The lock covers the lettering style, not that frame's
   composition or placement. Exact title/year/kicker text must be
   verified letter by letter before use; no extra letters.
@@ -150,3 +150,24 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   plaque (Cormorant SC / Italianno above); the inset map fill
   stays under the border-only layer and remains style/proof,
   not geography data.
+
+## Kapan dipakai — permukaan dan font (lane A + Opus 2026-12-26)
+
+- Permukaan model Opus (plakat judul/legend/subtitle, inset,
+  label kota kecil): font Cormorant SC + Italianno
+  [LOCKED Skipper 2026-12-26 17:06/17:10 WIB]; Alegreya di
+  §1–§2 superseded untuk permukaan itu, kunci §1 tetap di
+  tempat lain. Apakah ukuran px §2 tetap berlaku dengan
+  font baru [TEST pending Skipper].
+- Label peta ep2+: kelas dan ukuran dinamis environment
+  §1H; hanya angka batas pita zoom [TEST pending Skipper].
+  T-02/T-03 untuk label peta catatan versi lama.
+- Subtitle selalu tampil, hilang hanya di quote card.
+  Plakat judul act di awal blok lalu fade; timing
+  [TEST pending Skipper]. Label AI di tiap still AI.
+- Legend hanya simbol tampil yang tidak berlabel sendiri;
+  entry Shield tidak masuk legend. Year top-left di zoom
+  kontinu, date card menggantikannya di war/micro; dobel
+  dengan C3c data-sheets [TEST pending Skipper].
+- Teks lengkap OFL 1.1 Alegreya wajib ada di samping font
+  sebelum font didistribusikan (kini baru short notice).

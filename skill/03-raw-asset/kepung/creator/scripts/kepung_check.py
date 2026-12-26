@@ -5,8 +5,9 @@ kepung only (general symbols, not story-specific). Panah-contact,
 kompas and scale-bar from the same generative sheet were explicitly
 not locked by that verdict and must not appear here as locked.
 """
-import hashlib, json, os, sys
-from PIL import Image
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+from asset_manifest import verify_asset_file
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 RESULT = os.path.join(ROOT, "result")
@@ -24,16 +25,18 @@ def main():
         path = os.path.join(RESULT, name)
         if not os.path.exists(path):
             fails.append(f"{name}: missing"); continue
-        data = open(path, "rb").read()
         entry = by_name.get(name)
         if entry is None:
             fails.append(f"{name}: no manifest entry"); continue
-        if entry["sha256"] != hashlib.sha256(data).hexdigest():
-            fails.append(f"{name}: sha256 mismatch")
-        if entry["size"] != len(data):
-            fails.append(f"{name}: size mismatch")
+        verr = verify_asset_file(path, entry)  # LFS pointer via oid/size
+        if verr:
+            fails.append(f"{name}: {verr}")
         if not entry["status"].startswith("locked"):
             fails.append(f"{name}: status not locked")
+        if open(path, "rb").read(64).startswith(b"version https://git-lfs"):
+            print(f"NOT MEASURED alpha {name}: file masih pointer LFS")
+            continue
+        from PIL import Image
         im = Image.open(path)
         if im.mode != "RGBA":
             fails.append(f"{name}: mode {im.mode}, not RGBA"); continue

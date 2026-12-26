@@ -14,5 +14,5 @@ Example: `20261225-baghdad-footage-finder-candidate-set-v1.2.1.md`
 Episode assets enter this repository under their owning skill
 (Skipper 2026-12-25 17:05); unreleased episode MP4 and VO audio
 never enter this repository, including this folder. Keep only
-results that are meant to be tracked (scripts, plans, manifests,
-reports, specs and the like).
+results that are meant to be tracked (plans, manifests,
+reports, specs and the like); code lives in `../creator/scripts/`.

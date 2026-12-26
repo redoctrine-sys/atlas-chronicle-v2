@@ -5,7 +5,7 @@ Skipper, 2026-12-26 10:53 WIB: "oke, flag, coa dll ini
 difolder sendiri sendiri, shield kita ganti pakai yang ini"
 — our shield is replaced by these flag/coa assets. The
 letter-emblem schematic shields and the code-redrawn
-ck3eu4 shields are superseded (kept on disk, marked
+ck3eu4 shields are superseded (deleted 2026-12-26 cleanup, marked
 superseded in MANIFEST, not deleted).
 
 Mapping: each of the 18 Baghdad parties points at one

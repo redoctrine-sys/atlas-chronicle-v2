@@ -56,3 +56,14 @@ folder. It re-fetches ck3db.com, rewrites `result/` and
 `result/MANIFEST.json`, and prints the total plus every
 failure by title key. A failed fetch is reported, never
 filled from another party.
+
+## Kapan dipakai
+
+Folder ini perpustakaan sumber, bukan simbol siap tayang.
+Di peta CoA tampil lewat `../shield/` (token leader/layer
+banner-nama) atau `../banner-label/` (kain/banner-nama);
+jangan tempel PNG 128x128 mentah ke frame. Trigger dan zoom
+ikut folder pemakai. Verified-charge record:
+`../shield/creator/scripts/shield.py`. Refresh script hanya
+mengunduh gambar yang belum ada; tarik objek LFS dulu,
+pointer LFS akan dilaporkan GAGAL dan hilang dari MANIFEST.

@@ -30,3 +30,21 @@ live in `../flag/` and `../coa/`, shield tokens in
 - Troop appears only at war/micro, never together with the
   banner and never by morphing from it: environment §1A
   [LOCKED Skipper 2026-12-26], pointed to here.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Troop = blok titik war/micro saja; kain/pembawa panji di
+  zoom jauh dan banner-nama milik `../banner-label/`.
+- Varian ikut yang disebut VO: infanteri = pasukan tanpa
+  jenis khusus disebut, cav = kavaleri disebut, arch =
+  pemanah disebut; jangan menebak jenis yang tidak disebut.
+  Leader = formasi dipimpin tokoh bernama/pihak utama,
+  ada sejak frame pertama sesudah cut bersih. Vassal =
+  kontingen vassal/subjek disebut VO dan beraksi, beda
+  warna + label asal; varian vassal terkunci dirender
+  dengan badge perisai leader. Vassal di zoom jauh
+  [TEST pending Skipper, lihat ../banner-label/].
+- PNG leader di `result/` memakai emblem contoh generik;
+  di produksi lambang leader diambil dari token CoA
+  `../shield/`, kredit ganda Paradox mengikuti
+  `../flag/creator/flag-rules.md`.

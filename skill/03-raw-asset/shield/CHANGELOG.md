@@ -1,6 +1,19 @@
 # Changelog — shield
 
 
+## [1.4.0] - 2026-12-26
+
+- Who: Kowalski (lane F2) menerapkan review Opus sungguhan
+  per kelompok + laporan lane A kapan-pakai, atas perintah
+  Skipper 2026-12-26 23:05-23:06 WIB. Model terkunci tidak
+  diubah; yang belum divonis tetap [TEST pending Skipper];
+  tidak ada file dihapus.
+- What: Kapan-pakai token komponen, bentrok shield-kota/plain-shield [TEST pending Skipper], teks deleted kontradiktif diperbaiki, checker banner, katalog v1 ditandai riwayat.
+- Why: status LOCKED/TEST/UNSELECTED dan aturan kapan-pakai
+  harus konsisten antar SKILL/README/rules/MANIFEST/checker
+  supaya perencana shot-plan tidak menebak dan aset
+  superseded/NOT verified tidak lolos diam-diam.
+
 ## [1.3.0] - 2026-12-26
 
 - Who: Kowalski (subagent lane shot-plan gate), Skipper approved

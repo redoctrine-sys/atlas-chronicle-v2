@@ -5,6 +5,19 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.3.0] - 2026-12-26
+
+- Who: Kowalski (lane F2) menerapkan review Opus sungguhan
+  per kelompok + laporan lane A kapan-pakai, atas perintah
+  Skipper 2026-12-26 23:05-23:06 WIB. Model terkunci tidak
+  diubah; yang belum divonis tetap [TEST pending Skipper];
+  tidak ada file dihapus.
+- What: Kapan-pakai still/pop-up, ST-31 tata letak Rel ikut collage v7, kredit ganda Paradox untuk lambang still, status 204 entri bukan pustaka terkunci.
+- Why: status LOCKED/TEST/UNSELECTED dan aturan kapan-pakai
+  harus konsisten antar SKILL/README/rules/MANIFEST/checker
+  supaya perencana shot-plan tidak menebak dan aset
+  superseded/NOT verified tidak lolos diam-diam.
+
 ## [4.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's decision 2026-12-26 12:49 WIB

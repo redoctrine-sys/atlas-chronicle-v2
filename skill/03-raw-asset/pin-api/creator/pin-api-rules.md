@@ -36,4 +36,22 @@ live in `../flag/` and `../coa/`, shield tokens in
   is the locked model above.
 - Code lives in shared symbol modules under `../shield/`
   and `../banner-label/`; the old schematic standalone
-  fire-pin candidate was [SUPERSEDED 2026-12-26] and deleted in the 2026-12-26 cleanup (git history), not for production. It sits over the round city pin in `../city-pin/`.
+  fire-pin candidate was [SUPERSEDED 2026-12-26] and deleted in the 2026-12-26 cleanup (git history), not for production. Api terkunci sits over the round city pin in `../city-pin/`.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Folder ini hanya memiliki api; bentuk dan tingkat pin
+  kota milik `../city-pin/`.
+- Api muncul hanya bila VO/shot plan menyatakan kota itu
+  terbakar/dijarah ("burned / sacked / set ablaze"), di atas
+  pin kota yang sama, opacity 70%. Dikepung, direbut, atau
+  menyerah tanpa kebakaran tidak memakai api. Kebakaran
+  gedung/manusia = still (`../still/`), bukan pin-api.
+- Api di pin besar (kota penting); pemakaian di pin
+  sedang/kecil dan di war/micro [TEST pending Skipper].
+  Akumulasi api prolog tetap [TEST pending Skipper].
+- Status integrasi (Opus review 2026-12-26): engine
+  `api_world.py`/`api_berdenyut` di 05-video-creator masih
+  menggambar api lingkaran lama + glow; keluaran itu gagal
+  review dan tidak boleh masuk produksi sampai memakai 6
+  frame terkunci ini. Perbaikan engine di luar folder ini.

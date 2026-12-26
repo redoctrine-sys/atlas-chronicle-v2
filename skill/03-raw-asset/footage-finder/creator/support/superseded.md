@@ -1,9 +1,9 @@
 # Superseded
 
 - v1 §14 map-timeline panel rules as footage-finder text —
-  superseded 2026-12-21. Correction 2026-12-25: they are not in
-  the v1 story-and-shots skill and the v2 folder is empty, so no
-  pointer is cited; panel style is NOT MEASURED until migration.
+  superseded 2026-12-21. Panel route/style now live in
+  ../../still/ and 04-shot-plan; this skill enforces licence,
+  era, and resolution floor only.
 - v1 §13 long adaptation-rights matrix as active rules —
   superseded: archived in v1; the active two-layer test and
   verified-licence-only rule live in `../footage-rules.md`.

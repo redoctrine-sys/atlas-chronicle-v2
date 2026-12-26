@@ -129,12 +129,11 @@ applied. No new type until status/source/renderer are consistent.
   Ariq/Kublai colouring no longer takes sides, plaque clear of
   the subtitle zone; two Great Khans 1260 shown in retak state.
   Proof renders in result/family-tree/20261226-* (newer than JSON).
-- Gaps recorded, not invented: border sobekan/kompas/scale bar
-  alpha in environment/result/furniture/ [TEST]; siege tokens
-  ponton/tanggul/mesin kepung in ../kepung/ [LOCKED Skipper
-  2026-12-26 19:56 WIB, generative alpha, general]; panah-contact
-  alpha in ../panah-contact/ [TEST form, locked mark rule];
-  boundary masks + M1/M2 BELUM ADA (no source in repo, not drawn);
+- Status aset tetangga dibaca di foldernya: ../environment/
+  (§1A furniture: kompas LOCKED, scale bar tidak dipakai,
+  border sobekan [TEST]; §3 mask [TEST UNSELECTED]),
+  ../kepung/ [LOCKED], ../panah-contact/ [LOCKED].
+  Overlay M1/M2 BELUM ADA (no source in repo, not drawn);
   T3 Hulagu portrait BELUM ADA (renderer refuses to invent one);
   Sicily debt chain sheet BELUM ADA (engine ready, sourced nodes
   not yet in repo; nominal never shown unverified).
@@ -421,3 +420,33 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   rerun until those are supplied — the locked layers in `result/`
   are the production assets. Reference licence NOT verified (above)
   applies to every file of this package in `result/MANIFEST.json`.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Orang diperkenalkan/diangkar ulang = kartu tokoh;
+  orang disebut di tengah aksi peta = pop-up still
+  (`../still/`); negara = banner-nama/label wilayah.
+  Pilihan T3 §1 vs kartu A/B §9 dan pilih A vs B
+  [TEST pending Skipper]. Wajah token simbolik, tidak
+  diklaim wajah asli; lisensi reference kartu NOT verified.
+- Family tree §10: hanya bila relasi keluarga menentukan
+  keputusan/tahta ("son of / brother / cousin / heir");
+  relasi tak terverifikasi tidak digambar; lisensi
+  reference NOT verified. Engine multi-state [TEST].
+- A3 = angka diperselisihkan/hedge; rantai = mekanisme
+  sebab/utang [TEST], node Sicily BELUM ADA; P3 =
+  peristiwa+akibat; C3c vs date card typography
+  [TEST pending Skipper].
+- Scroll §6–§8: tempat + informasi teks satu sheet;
+  border berotasi, tidak sama dua berurutan, dipotong
+  bukan di-scale. Bentuk border LOCKED tetapi lisensi
+  sumber clipart Pinterest/creativemarket NOT verified:
+  pemakaian di video terbit menunggu keputusan lisensi
+  Skipper [TEST pending Skipper]. Kapan scroll dipilih
+  dibanding kartu biasa [TEST pending Skipper].
+- Shield pada kartu: token polos tetap; bila memakai aset
+  `../shield/`, kredit ganda ck3db/eu4db + Paradox
+  Interactive wajib (`../flag/creator/flag-rules.md`);
+  penggantian token polos [TEST pending Skipper].
+- Quote card: hanya kutipan terverifikasi; teks Juwayni
+  belum ada di folder ini, jangan karang.

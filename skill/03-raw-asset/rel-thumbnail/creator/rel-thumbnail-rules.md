@@ -31,3 +31,16 @@ lalu tambah 1 folder yaitu gabungan"). The same copies also sit in rel-timeline/
   title/year, same locked lettering style, exact text verified
   letter by letter); background and wash map stay the locked
   layers. Code in `creator/`, images in `result/`.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Hanya permukaan thumbnail/judul episode. Jangan untuk
+  transisi antarblok (`../rel-timeline/`), still panel
+  (`../still/`), atau peta. Tidak dipicu baris VO.
+- Per episode hanya layer font digenerate ulang;
+  background + wash tetap terkunci, tidak dipatch.
+- Script komposit belum tersimpan di folder ini; cover
+  Baghdad hasil terkunci, render ulangnya BELUM TERBUKTI.
+  Episode baru wajib menyertakan script multiply di
+  `creator/scripts/` dan catatan sha256 layer vs MANIFEST;
+  tanpa catatan = NOT MEASURED, bukan PASS.

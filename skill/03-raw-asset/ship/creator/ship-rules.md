@@ -23,3 +23,15 @@ live in `../flag/` and `../coa/`, shield tokens in
   repo dihapus"); they remain in git history at a0ef399
   and must not be used in production. Faction identity is
   not carried on the sail.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Pakai kapal hanya bila VO/shot plan menyebut armada,
+  pelayaran, atau aksi laut ("sailed / fleet / ships /
+  crossed the sea"); armada = tempatkan single berulang.
+  Kapal tidak di darat/sungai sempit dan bukan hiasan laut.
+- Unit laut yang sama tidak memakai banner kain; identitas
+  pihak lewat label pasukan/banner-nama di dekat kapal
+  [TEST pending Skipper untuk bentuk penanda pihak].
+- War/micro; pemakaian di zoom kontinu world-to-theatre
+  [TEST pending Skipper].

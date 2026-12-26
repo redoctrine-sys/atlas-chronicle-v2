@@ -550,3 +550,35 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   locked compass); kompas [LOCKED Skipper 2026-12-26] sketch
   compass rose generative alpha (§1A). Scale bar deleted, not
   used. Locked bases untouched, no patching.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Peta dipakai bila kalimat VO menjawab "di mana/ke mana";
+  pilihan peta/still/data-sheet mengikuti 04-shot-plan.
+- Istilah region/tactical di §1E–§1H hanya menunjuk pita
+  zoom panel (setara region/tactical), bukan kategori frame
+  yang dihapus 2026-12-25 (§1). Angka batas pita zoom
+  [TEST pending Skipper].
+- Road: hanya pita setara region/tactical, jaringan
+  jalan/rute antar kota yang terbaca; bukan world/war/micro,
+  tidak diklaim jalur historis persis. Rentang frame_km
+  zoom kontinu [TEST pending Skipper].
+- Kompas: world zoom saja, fade saat zoom mendekat;
+  referensi Pinterest, lisensi NOT verified, jangan diklaim
+  bebas lisensi. Border sobekan [TEST pending Skipper].
+  Scale bar tidak dipakai.
+- Inset/legend: kondisional sesudah cut war/micro lalu
+  fade, atau inset sebagai jangkar lokasi §1B; tidak
+  permanen. Durasi tampil [TEST pending Skipper].
+- Mask/wash hanya negara disebut VO beat itu [TEST
+  UNSELECTED]; 12 id/tahun tanpa poligon BELUM ADA, jangan
+  karang mask. Plain tier BELUM ADA: world base komposit
+  acuan tampilan, bukan base render zoom.
+- Celah aset tercatat, belum ada: penanda ford, genangan
+  banjir, panah/garis mars netral, raster border-line,
+  overlay M1/M2. Jangan generate kecuali beat produksi
+  membutuhkannya; bentuk final vonis mata Skipper.
+- Sumber relief world map belum konsisten antara rules
+  (DEM) dan MANIFEST (Natural Earth SR_50M): cocokkan
+  dengan script render sebelum teks kredit final; gambar
+  terkunci tidak diubah [TEST pending Skipper].

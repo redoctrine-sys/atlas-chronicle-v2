@@ -4,8 +4,7 @@
 Skipper, 2026-12-26: "Disalin gapapa. Ambil semua aset
 benderanya", expanded "Kok cuma 18 flag. Semua flag aja",
 then split into own folders 10:53 WIB ("flag, coa dll ini
-difolder sendiri sendiri"). Candidate set, awaiting
-Skipper's lock verdict; nothing here is locked.
+difolder sendiri sendiri"). Set terkunci [LOCKED Skipper 2026-12-26 11:02 WIB].
 
 Source (accessed 2026-12-26): https://ck3db.com/raw/coats-of-arms.json
 — every title with a written coat in

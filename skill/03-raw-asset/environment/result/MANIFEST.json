@@ -116,7 +116,7 @@
   "size": 121231,
   "sha256": "d04f22acd11333a2d1ab175a8d502fbbacd1d44602efe701ff301bd9a7be70ca",
   "licence": "own code-drawn alpha layer (project); schematic routes between locked city coordinates, not historical-path claim",
-  "status": "[Divonis Skipper 2026-12-26 21:11 'Oke nice'] road alpha layer region (environment-rules §1G): dashed sepia, main pale-yellow glow, secondary no glow, small nodes; region/tactical only",
+  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Divonis Skipper 2026-12-26 21:11 'Oke nice'] road alpha layer region (environment-rules §1G): dashed sepia, main pale-yellow glow, secondary no glow, small nodes; region/tactical only",
   "source": "~/workspace/your_files/environment-font-pin-kecil/result/road-region-alpha.png via creator/scripts/buat_sheet_font_pin_kecil.py"
  },
  {
@@ -124,7 +124,7 @@
   "size": 130443,
   "sha256": "03847c69b3f7bf52552e3a96d0fc6f9365a63052c997ee8cbda90bb6a943c273",
   "licence": "own code-drawn alpha layer (project); schematic routes between locked city coordinates, not historical-path claim",
-  "status": "[Divonis Skipper 2026-12-26 21:11 'Oke nice'] road alpha layer tactical (environment-rules §1G): dashed sepia, main pale-yellow glow, secondary no glow, small nodes; region/tactical only",
+  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Divonis Skipper 2026-12-26 21:11 'Oke nice'] road alpha layer tactical (environment-rules §1G): dashed sepia, main pale-yellow glow, secondary no glow, small nodes; region/tactical only",
   "source": "~/workspace/your_files/environment-font-pin-kecil/result/road-tactical-alpha.png via creator/scripts/buat_sheet_font_pin_kecil.py"
  },
  {
@@ -132,7 +132,7 @@
   "size": 2801926,
   "sha256": "805a950b052f25574a1b541b293026ce05a625c048f79d9fa91800f1fb5f508d",
   "licence": "own render (own work); Cormorant SC + Italianno SIL OFL 1.1 (typography); Cliopatria CC BY 4.0 + Natural Earth public domain in map crop",
-  "status": "[Diterapkan Skipper 2026-12-26 21:52 'Boleh terapkan'] font style map dynamic-size specimen sheet (environment-rules §1H); sheet title still says usulan/belum dikunci (made before approval)",
+  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Diterapkan Skipper 2026-12-26 21:52 'Boleh terapkan'] font style map dynamic-size specimen sheet (environment-rules §1H); sheet title still says usulan/belum dikunci (made before approval)",
   "source": "~/workspace/your_files/20261226-environment-font-style-map.png via creator/scripts/buat_sheet_font_style_map.py"
  },
  {
@@ -140,7 +140,7 @@
   "size": 5735604,
   "sha256": "1c40510db2404e0d381e801deb720d3439bc2775091a2a572bb4e2b02f1c0a8b",
   "licence": "own render (own work) from Terrarium DEM (attribution §2 E3), Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution mandatory",
-  "status": "[Divonis Skipper 2026-12-26 21:38 'Nah iya ini. Bagus.'] map rapat bertekstur sheet region+tactical (environment-rules §1F); sigma 0,9/tex 2,1x in sheet superseded by opsi B §1E (1,8/1,0x)",
+  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Divonis Skipper 2026-12-26 21:38 'Nah iya ini. Bagus.'] map rapat bertekstur sheet region+tactical (environment-rules §1F); sigma 0,9/tex 2,1x in sheet superseded by opsi B §1E (1,8/1,0x)",
   "source": "~/workspace/your_files/20261226-environment-map-rapat.png via creator/scripts/buat_sheet_map_rapat.py; render inputs outside repo"
  },
  {

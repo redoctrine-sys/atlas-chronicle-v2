@@ -185,12 +185,30 @@ and `...-collage-gabungan-v1.2.0.png`.
 
 ## Rel Fullscreen background (T2, moved from textures-frames 2026-12-26)
 
-- [LOCKED Skipper 2026-12-23] Rel Fullscreen background (T2):
-  one whole generated parchment sheet per episode (torn/deckled
-  edges, faint antique world map + compass in paper, episode
-  title inside sheet) carrying arc rails/still cards/leader
-  lines. Regenerate whole per episode; never patch/stack code
-  title or elements over locked background. Baghdad files in
-  `result/rel-background/` are example/reference, not a reusable
-  blank. Plain parchment + wash layers: rel-thumbnail (T2a/T2b
-  canonical there since textures-frames deletion 2026-12-26).
+- [SUPERSEDED 2026-12-26 oleh layer Rel Thumbnail + collage
+  v7 LOCKED Skipper 2026-12-26 09:29 WIB; konfirmasi satu
+  baris Skipper TEST pending] T2 lama: one whole generated
+  parchment sheet per episode, title inside sheet. Disimpan
+  sebagai riwayat/contoh di `result/rel-background/`, bukan
+  aturan render dan bukan blank pakai ulang. Larangan
+  menambal lapisan tetap berlaku. Plain parchment + wash
+  layers: rel-thumbnail (T2a/T2b canonical there).
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Hanya pada pergantian blok (transisi Rel), ringkasan
+  blok diucapkan di gerak rel; bukan bilah waktu tetap di
+  atas peta dan bukan thumbnail (`../rel-thumbnail/`).
+  Trigger/urutan/JN-VO mengikuti 04-shot-plan dan
+  07-assembly.
+- Render hanya lewat `rel_timeline_collage.py`; `ref` dan
+  `per_arc` modul pendukung, `rel_timeline_alpha.py`
+  SUPERSEDED. Default script menunjuk your_files/ di luar
+  repo: isi --bg/--wash/--judul dari result/ dan tentukan
+  --naskah/--alpha/--gabungan eksplisit.
+- Acuan gaya awal Behance "Urban Lab. Millenium Mills";
+  lisensinya NOT verified, hanya inspirasi tata letak.
+- Still-card Baghdad [TEST pending Skipper] gambarnya
+  belum divonis kunci; yang LOCKED model collage v7.
+  Blok 7 dan 9 dihapus dari naskah v2.9, still-nya tidak
+  dipakai. Placeholder PROLOG dan Blok 22 belum produksi.

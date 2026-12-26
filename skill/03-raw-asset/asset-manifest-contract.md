@@ -1,14 +1,14 @@
 # Asset-manifest contract (03 ↔ 04, one shape)
 
 Canonical home for the stage-03 asset manifest shape. Readers:
-the seven `*/review-qc/scripts/*_check.py` gates in this stage and
+the `*/review-qc/scripts/*_check.py` gates in this stage and
 stage 04 `shotplan_check.py`. Shared code: `asset_manifest.py`
 (this folder) — classification and file verification live there
 only, never copied per checker.
 
 ## The one shape
 
-A plain JSON **list** of entries — the shape of the seven real
+A plain JSON **list** of entries — the shape of the real
 `*/result/MANIFEST.json` files. The legacy `{"items": [...]}`
 wrapper is rejected by name; it is not a second accepted shape.
 
@@ -37,7 +37,9 @@ record) and an enum on selection entries. `classify_status()` in
   Skipper**. Reported as pending/HELD; never treated as locked,
   never decided by a checker. (256 of 370 repo entries at
   2026-12-25.)
-- `superseded` — withdrawn/superseded entry (leading verdict).
+- `superseded` — withdrawn/superseded entry (leading verdict,
+  bracketed or not: `[SUPERSEDED … by locked model]` is
+  superseded, never locked).
 - `unclassified` — no verdict class in the text (74 of 370 at
   2026-12-25). Inventory reports it; citing it in a shot plan
   fails NOT MEASURED until a human classifies it.
@@ -53,7 +55,17 @@ Selection entries: `licence_status` against the allowlist in
 onto the same allowlist by phrase; unresolved text (e.g. "verify
 before reuse") is licence-pending — reported in inventory, fails
 when the entry is selected/cited. Unlisted licences (BELUM,
-unclear, NC-SA, all-rights-reserved…) fail.
+unclear, NC-SA, all-rights-reserved…) fail. A recorded
+"licence NOT verified" (scroll border clipart, compass, kartu
+tokoh and family-tree references) is always licence-pending,
+even when another part of the entry is OFL or own work; it never
+passes by silence. Own/project generative work recorded as such
+is `own-generated`; a provenance gap written in the entry
+("prompt/model not recorded") stays on record but is not a
+third-party licence question. Paradox game art passes only with
+both recorded credits (fan source ck3db.com/eu4db.com + Paradox
+Interactive credit), per the locked credit rule in
+`flag/creator/flag-rules.md`.
 
 ## File proof
 

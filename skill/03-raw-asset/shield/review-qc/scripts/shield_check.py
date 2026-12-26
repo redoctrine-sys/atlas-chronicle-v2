@@ -89,7 +89,7 @@ def main(argv):
             if any(k in str(it.get("token","")).lower() for k in ("pine","castle-3d","venice","saladin","crescent-generic")):
                 fails.append(f"{ident} token superseded/retired")
             if it.get("token")=="banner" and classify_status(it.get("status"))=="locked":
-                fails.append(f"{ident} zoom-band banner is TEST pending Skipper, not LOCKED")
+                fails.append(f"{ident} banner bukan token shield; periksa di ../banner-label/")
             if it.get("charge") and it.get("charge_verified") is not True:
                 fails.append(f"{ident} unverified charge drawn")
 

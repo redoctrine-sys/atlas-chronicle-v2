@@ -110,10 +110,12 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 - [LOCKED Skipper 2026-12-23] Breathing interlude (ST-30): verified
   quote + act title, block/act summary in script and spoken over Rel
   motion, 3 s silence only at act boundaries/heaviest beats, quote
-  held 7 s at act boundaries only. Rel Fullscreen stills (ST-31):
-  small varied upright stills above/below arc-coloured rails, leader
-  line to node, caption = year + short script description, zoom out
-  → travel rail → still fullscreen with rail visible → block map.
+  held 7 s at act boundaries only. Rel stills (ST-31): tata
+  letak mengikuti `../../rel-timeline/creator/rel-timeline-rules.md`
+  collage v7 [LOCKED Skipper 2026-12-26] — lebar still seragam,
+  tinggi ikut rasio, leader line ke node; "small varied upright
+  stills" (2026-12-23) SUPERSEDED. Folder ini hanya mengatur
+  isi dan QC gambar still.
   Conflict recorded, not silently decided: v1 sequence shows rail
   over the fullscreen still, v1 also lists rail-over-still,
   map-entry style and non-verdicted phase durations as awaiting
@@ -259,3 +261,20 @@ here; the rest stays in its existing rule above.
   search runs in parallel with date verification, not after it.
   The G0 gate (no final panel execution before Skipper approves the
   event/arc list) is shot-plan's home, pointed at not copied.
+
+## Kapan dipakai (lane A + Opus review 2026-12-26)
+
+- Still episode: dampak manusia/aksi cerita/interlude
+  ("starved / wept / begged / prayed"), generate per
+  episode, bukan pustaka terkunci. Pop-up: kalimat aktif
+  tokoh bernama di beat peta, terikat kata nama/kerja.
+  Orang diperkenalkan = kartu tokoh (`../data-sheets/`);
+  kota terbakar sebagai lokasi = pin-api, gedung/manusia
+  terbakar = still. Still scroll kota watercolour-sepia
+  hanya di dalam scroll; di luar scroll gaya episode.
+- Bila lambang pada still memakai aset `../flag/` atau
+  `../coa/`, kredit ganda wajib menurut aturan kredit
+  folder asal; tanpa keduanya still gagal review.
+- Set still Baghdad di result/ UNSELECTED materi/bukti
+  episode, bukan pustaka terkunci dan tidak menunggu
+  pemilihan sebagai set (Skipper 2026-12-26 12:49 WIB).

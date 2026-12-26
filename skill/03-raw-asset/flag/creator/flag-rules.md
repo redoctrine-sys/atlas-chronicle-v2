@@ -47,9 +47,9 @@ video description and in the channel About:
 2. A mention of Paradox Interactive as the owner of the
    game art, and of Europa Universalis IV as inspiration.
 
-Ready-to-paste description template (drop the CK3 line
-when no coat is used; coa template lives in
-`../coa/creator/coa-rules.md`):
+Ready-to-paste description template (the only template,
+for EU4 and CK3; drop the CK3 line when no coat is used
+and the EU4 line when no flag is used):
 
 ```
 Flag and coat-of-arms artwork: Paradox Interactive
@@ -76,3 +76,16 @@ folder. It re-fetches eu4db.com, rewrites `result/` and
 `result/MANIFEST.json`, and prints the total plus every
 failure by tag. A failed fetch is reported, never filled
 from another party.
+
+## Kapan dipakai
+
+Folder ini perpustakaan sumber, bukan simbol siap tayang.
+Flag EU4 dipakai hanya bila CK3 tidak punya CoA pihak itu
+(kini Mamluk dan Teutonic), dan di peta tampil lewat
+`../shield/` atau `../banner-label/`; jangan tempel PNG
+64x64 mentah ke frame atau menyebutnya bendera asli periode
+itu. Template kredit di atas satu-satunya untuk EU4 dan CK3:
+hapus baris CK3 bila tidak ada CoA, baris EU4 bila tidak ada
+flag. Verified-charge record:
+`../shield/creator/scripts/shield.py`. Refresh script hanya
+mengunduh gambar yang belum ada; tarik objek LFS dulu.

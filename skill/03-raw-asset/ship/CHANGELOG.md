@@ -1,5 +1,18 @@
 # Changelog — ship
 
+## [2.1.0] - 2026-12-26
+
+- Who: Kowalski (lane F2) menerapkan review Opus sungguhan
+  per kelompok + laporan lane A kapan-pakai, atas perintah
+  Skipper 2026-12-26 23:05-23:06 WIB. Model terkunci tidak
+  diubah; yang belum divonis tetap [TEST pending Skipper];
+  tidak ada file dihapus.
+- What: Kapan-pakai kapal/armada + trigger VO, penanda pihak dan zoom jauh [TEST], fixture manifest baru.
+- Why: status LOCKED/TEST/UNSELECTED dan aturan kapan-pakai
+  harus konsisten antar SKILL/README/rules/MANIFEST/checker
+  supaya perencana shot-plan tidak menebak dan aset
+  superseded/NOT verified tidak lolos diam-diam.
+
 ## [2.0.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's orders 2026-12-26 16:51 WIB

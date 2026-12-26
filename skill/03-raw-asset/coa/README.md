@@ -25,5 +25,5 @@ mentioning"]: every use of a CK3 coat from this folder
 carries both credits in the video description and the
 channel About — ck3db.com as the fan web source and a
 mention of Paradox Interactive as art owner plus Crusader
-Kings III as inspiration. Template and full rule in
-`creator/coa-rules.md`.
+Kings III as inspiration. Template and full rule:
+`../flag/creator/flag-rules.md`.

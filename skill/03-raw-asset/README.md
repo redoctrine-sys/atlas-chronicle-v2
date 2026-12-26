@@ -19,7 +19,7 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`city-pin/`](city-pin/README.md) | Round city pins (besar gold ring/sedang/kecil) + micro denah rule. |
 | [`pin-api/`](pin-api/README.md) | Place pins; generative stop-motion fire over a burning city's pin [LOCKED Skipper 2026-12-26], alpha PNG 70% opacity. |
 | [`banner-label/`](banner-label/README.md) | Banners, tags, legend, place labels. |
-| [`kepung/`](kepung/README.md) | Siege tokens ponton/tanggul/mesin kepung, alpha PNG [TEST pending Skipper 2026-12-26]. |
+| [`kepung/`](kepung/README.md) | Siege symbols ponton/tanggul/mesin kepung, generative alpha PNG, general not story-specific [LOCKED Skipper 2026-12-26 19:56 WIB]. |
 | [`still/`](still/README.md) | Select, brief, generate and prove episode stills (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder). |
 | [`rel-thumbnail/`](rel-thumbnail/README.md) | Rel Thumbnail episode thumbnail surface: locked plain parchment + locked blurred-brush wash map + generative gradient old-style font centred large, multiply composite; per episode only the font layer is regenerated (Skipper locked 2026-12-26). |
 | [`rel-timeline/`](rel-timeline/README.md) | Rel Timeline collage model locked Skipper 2026-12-26: per-arc rails, still collage prolog+blocks+epilog, descriptions without border, leader lines ending in round dots. |

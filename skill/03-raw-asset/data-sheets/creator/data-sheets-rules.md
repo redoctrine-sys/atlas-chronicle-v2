@@ -129,7 +129,8 @@ applied. No new type until status/source/renderer are consistent.
   Proof renders in result/family-tree/20261226-* (newer than JSON).
 - Gaps recorded, not invented: border sobekan/kompas/scale bar
   alpha in environment/result/furniture/ [TEST]; siege tokens
-  ponton/tanggul/mesin kepung in ../kepung/ [TEST]; panah-contact
+  ponton/tanggul/mesin kepung in ../kepung/ [LOCKED Skipper
+  2026-12-26 19:56 WIB, generative alpha, general]; panah-contact
   alpha in ../panah-contact/ [TEST form, locked mark rule];
   boundary masks + M1/M2 BELUM ADA (no source in repo, not drawn);
   T3 Hulagu portrait BELUM ADA (renderer refuses to invent one);

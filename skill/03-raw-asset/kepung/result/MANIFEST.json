@@ -1,26 +1,34 @@
 [
  {
   "name": "20261226-umum-kepung-ponton-alpha.png",
-  "size": 37853,
-  "sha256": "fcd0b1c42797fdafb53b546ef4771a81b63354937346d34ba3d56f0cb67aa374",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/kepung.py"
+  "size": 108351,
+  "sha256": "7ca005e993e6e1da47a0d927bd6c1ccf6f29c29f295910bc8b604a25f871c416",
+  "licence": "Project generative artwork (image_gen set of six medieval map symbols, 2026-12-26; prompt/model not recorded in generation metadata); alpha lifted from magenta by chroma-key + despill",
+  "status": "locked — [LOCKED Skipper 2026-12-26 19:56 WIB] generative alpha symbol, general (not story-specific); panah-contact, kompas and scale-bar from the same sheet explicitly NOT locked by this verdict",
+  "source": "generative symbol sheet 2026-12-26 (ponton (boat bridge)), alpha separate PNG"
  },
  {
   "name": "20261226-umum-kepung-tanggul-alpha.png",
-  "size": 48911,
-  "sha256": "c443fda9239193761c6152daedd1041cdf633cd295ed4889ca1ce5dc8780378c",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/kepung.py"
+  "size": 151296,
+  "sha256": "d6bc08b1d895b81095bcf2f6a8ea5eb4d8545fc8e248f2204278879adf0f7fa3",
+  "licence": "Project generative artwork (image_gen set of six medieval map symbols, 2026-12-26; prompt/model not recorded in generation metadata); alpha lifted from magenta by chroma-key + despill",
+  "status": "locked — [LOCKED Skipper 2026-12-26 19:56 WIB] generative alpha symbol, general (not story-specific); panah-contact, kompas and scale-bar from the same sheet explicitly NOT locked by this verdict",
+  "source": "generative symbol sheet 2026-12-26 (tanggul (earth ramp/dike)), alpha separate PNG"
  },
  {
   "name": "20261226-umum-kepung-mesin-kepung-alpha.png",
-  "size": 62263,
-  "sha256": "a558d98904b750dbe734049e0de3f8be1b6fd1ab7612533ff36e23514843bbb1",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/kepung.py"
+  "size": 113280,
+  "sha256": "6250b73654083a5f21048b9ba2bd0156e78fede9adac63e21466f01786effe90",
+  "licence": "Project generative artwork (image_gen set of six medieval map symbols, 2026-12-26; prompt/model not recorded in generation metadata); alpha lifted from magenta by chroma-key + despill",
+  "status": "locked — [LOCKED Skipper 2026-12-26 19:56 WIB] generative alpha symbol, general (not story-specific); panah-contact, kompas and scale-bar from the same sheet explicitly NOT locked by this verdict",
+  "source": "generative symbol sheet 2026-12-26 (mesin kepung (trebuchet)), alpha separate PNG"
+ },
+ {
+  "name": "contact-sheet/20261226-umum-kepung-contact-sheet-simbol-generatif-terkunci.png",
+  "size": 607508,
+  "sha256": "9a11a0178bdc12578a081be553889ba80efc469bad2a87ed26f46571586aa0ab",
+  "licence": "Project proof sheet composited from the three locked generative alpha symbols above",
+  "status": "locked — proof of [LOCKED Skipper 2026-12-26 19:56 WIB] kepung generative symbols on checker and parchment",
+  "source": "composited from result/ locked alpha PNGs"
  }
 ]

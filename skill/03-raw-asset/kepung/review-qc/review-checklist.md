@@ -3,7 +3,9 @@
 Rules in `../creator/kepung-rules.md`.
 
 - Alpha PNGs only in `result/`, code only in `creator/scripts/`;
-  rerun of `kepung.py --alpha-dir result` byte-identical.
-- Token reads at war/micro size without covering the place name;
-  form stays [TEST pending Skipper] until his eye verdict.
+  `kepung_check.py` PASS (manifest hash/size, locked status,
+  corner alpha 0, no panah-contact/kompas/scale entries).
+- Symbol reads at war/micro size without covering the place name;
+  form is [LOCKED Skipper 2026-12-26 19:56 WIB], general not
+  story-specific — a per-story redraw is a new verdict, not a fix.
 - Ownership checker PASS with `kepung` registered.

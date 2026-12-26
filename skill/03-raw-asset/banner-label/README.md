@@ -12,3 +12,10 @@ matches the top entry.
 
 Folder rule (code in `creator/`, images in `result/`):
 canonical home is `../README.md` (Skipper 2026-12-26).
+
+Banner [LOCKED Skipper 2026-12-26]: variant-3 banner marks
+troop units only on world/regional/tactical (far/mid zoom);
+war/micro uses troop + leader CoA shield, no banner. The
+CoA sits directly on the cloth — no empty shield filled
+first. Example alpha PNGs for 8 parties in `result/`,
+rendered by `creator/scripts/banner_coa.py`.

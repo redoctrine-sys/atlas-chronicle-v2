@@ -32,7 +32,10 @@ def draw_banner(d, x, y, col, w, h, alpha=255, charge='cross'):
     Mengembalikan kotak (x0, y0, x1, y1) yang ditempati banner.
     charge='cross' hanya kekuasaan Kristen terverifikasi (default lama
     ep1/war); charge=None = shield kain POLOS (aturan shield negara
-    Skipper 2026-12-22 21:52, mis. banner Mongols tactical Baghdad)."""
+    Skipper 2026-12-22 21:52, mis. banner Mongols tactical Baghdad);
+    charge='coa' = tanpa shield kertas code, pemanggil menempel
+    shield/logo bersumber CoA di kain (Skipper 2026-12-26 11:04,
+    lihat banner_coa.py)."""
     col = tuple(col[:3]); sx, sy = w / 38.0, h / 104.0
     a = lambda v: int(v * alpha / 255)
     d.ellipse([x - w * 0.45, y - 3 * sy, x + w * 1.15, y + 5 * sy], fill=(60, 45, 30, a(70)))
@@ -49,7 +52,8 @@ def draw_banner(d, x, y, col, w, h, alpha=255, charge='cross'):
     cx, cy, sw, shh = x + 3 * sx + w / 2, top + h * 0.42, w * 0.52, h * 0.34   # shield kecil di kain
     shield = [(cx - sw / 2, cy - shh / 2), (cx + sw / 2, cy - shh / 2),
               (cx + sw / 2, cy + shh * 0.12), (cx, cy + shh / 2), (cx - sw / 2, cy + shh * 0.12)]
-    d.polygon(shield, fill=BANNER_PAPER + (alpha,), outline=BANNER_GOLD + (alpha,))
+    if charge != 'coa':
+        d.polygon(shield, fill=BANNER_PAPER + (alpha,), outline=BANNER_GOLD + (alpha,))
     if charge == 'cross':
         d.line([cx, cy - shh / 2 + 4 * sy, cx, cy + shh / 2 - 6 * sy], fill=col + (alpha,), width=max(1, round(4 * sx)))
         d.line([cx - sw / 2 + 4 * sx, cy - shh * 0.12, cx + sw / 2 - 4 * sx, cy - shh * 0.12],

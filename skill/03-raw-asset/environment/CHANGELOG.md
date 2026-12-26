@@ -1,6 +1,28 @@
 # Changelog — environment
 
 
+## [6.12.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 22:04 WIB (mask
+  wilayah — masks for VO-named polities — enter the repo).
+- What: result/mask/ with 24 soft-alpha PNGs 3840×2160 mode L
+  Robinson (14 for 1258 slice, 10 for 1264) for the 18 locked
+  Baghdad parties (tier_render.NEGARA_ALIAS ids) that have a
+  Cliopatria polygon, plus source-polygon GeoJSON subset and
+  metadata JSON (bbox/px nonzero/centroid/sha256, mapping,
+  BELUM ADA list); builder creator/scripts/buat_mask_wilayah.py
+  (Cliopatria CC BY 4.0 via CLIOPATRIA_GEOJSON, nominal "(...)"
+  dropped, wash alpha/0,05 as mask v1, mamluk 1258 Syria cut,
+  delhi = "Mamluk Dynasty"); MANIFEST +26; README folder list,
+  CATALOG E6–E8 status, rules §3 + §1D pointer.
+- Why: mask gate (§1D) had no mask files in repo. Honest limits:
+  [TEST pending Skipper] UNSELECTED, entered is not locked;
+  byzantium/georgia/nizari/novgorod have no Cliopatria polygon in
+  either slice and abbasid/dali/goryeo/rum none in 1264 — no mask
+  invented for them; snapshot polygons are not exact-year borders
+  (dali 1258 and latin 1264 warnings in metadata); no Natural
+  Earth land intersection (not a builder input).
+
 ## [6.11.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 22:03 WIB

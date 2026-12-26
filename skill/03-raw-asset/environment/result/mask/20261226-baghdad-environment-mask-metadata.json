@@ -1,0 +1,740 @@
+{
+ "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; not locked",
+ "sumber": "Cliopatria cliopatria.geojson (dataset tidak di repo; path via --cliopatria/CLIOPATRIA_GEOJSON)",
+ "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+ "proyeksi": "Robinson base world (proj() render_peta_dunia_1204_v4.py), mask 3840x2160 mode L",
+ "metode_mask": "isian poligon snapshot (POLITY, nominal \"(...)\" dibuang) ∩ outline globe pada kanvas 2x, turun 1x BOX, wash() renderer EVENT_DENS 0,92, mask = alpha/0,05 seperti ekspor mask v4; tanpa ∩ darat Natural Earth (bukan masukan skrip ini)",
+ "catatan_snapshot": "snapshot dataset 1250-1259 untuk irisan 1258 dan 1260-1271 untuk irisan 1264; poligon bukan batas persis tahun irisan, rentang FromYear-ToYear per mask di bawah",
+ "pemetaan_id_ke_cliopatria": {
+  "abbasid": "Abbasid Caliphate",
+  "byzantium": null,
+  "castile": "Crown of Castile",
+  "dai-viet": "Đại Việt",
+  "dali": "Kingdom of Dali",
+  "delhi": "Mamluk Dynasty",
+  "england": "Kingdom of England",
+  "georgia": null,
+  "goryeo": "Goryeo",
+  "iceland": "Icelandic Commonwealth",
+  "latin": "Latin Empire",
+  "mamluk": "Mamluk Sultanate",
+  "mongol": "Mongol Empire",
+  "nizari": null,
+  "novgorod": null,
+  "rum": "Sultanate of Rum",
+  "song": "Southern Song",
+  "teutonic": "Teutonic Order"
+ },
+ "mask": {
+  "abbasid-1258": {
+   "id_kanonik": "abbasid",
+   "nama_cliopatria": "Abbasid Caliphate",
+   "tahun_irisan": 1258,
+   "from_year": 1216,
+   "to_year": 1259,
+   "area_km2_cliopatria": 168200.42191034163,
+   "file": "mask/20261226-baghdad-environment-mask-abbasid-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2320,
+    661,
+    2400,
+    749
+   ],
+   "px_nonzero": 3821,
+   "px_penuh": 2637,
+   "centroid_px": [
+    2359.2,
+    705.1
+   ],
+   "sha256": "7ae761fd790b80fac9952a360b97b93507ff75c13ba33e011b8f628f727c1b84",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "castile-1258": {
+   "id_kanonik": "castile",
+   "nama_cliopatria": "Crown of Castile",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1259,
+   "area_km2_cliopatria": 354824.9502939895,
+   "file": "mask/20261226-baghdad-environment-mask-castile-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    1828,
+    571,
+    1921,
+    669
+   ],
+   "px_nonzero": 6750,
+   "px_penuh": 5032,
+   "centroid_px": [
+    1874.8,
+    616.3
+   ],
+   "sha256": "207b34a376ebe0973b45ec61a591300d24b7a58ccfa49781093ee6122c017e32",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "castile-1264": {
+   "id_kanonik": "castile",
+   "nama_cliopatria": "Crown of Castile",
+   "tahun_irisan": 1264,
+   "from_year": 1260,
+   "to_year": 1284,
+   "area_km2_cliopatria": 354775.8942188389,
+   "file": "mask/20261226-baghdad-environment-mask-castile-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    1829,
+    571,
+    1920,
+    668
+   ],
+   "px_nonzero": 6192,
+   "px_penuh": 4232,
+   "centroid_px": [
+    1875.2,
+    615.2
+   ],
+   "sha256": "f90457f96435022117e614ec7a317ffdc13dd8d882175688feb45fb6417aca44",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "dai-viet-1258": {
+   "id_kanonik": "dai-viet",
+   "nama_cliopatria": "Đại Việt",
+   "tahun_irisan": 1258,
+   "from_year": 1241,
+   "to_year": 1278,
+   "area_km2_cliopatria": 140362.14899108812,
+   "file": "mask/20261226-baghdad-environment-mask-dai-viet-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2940,
+    805,
+    3002,
+    891
+   ],
+   "px_nonzero": 3128,
+   "px_penuh": 1710,
+   "centroid_px": [
+    2971.6,
+    842.0
+   ],
+   "sha256": "f764384fca77ac13e71ce6bc0632a2001c56dcbea0aa412e4181e56155ea042f",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "dai-viet-1264": {
+   "id_kanonik": "dai-viet",
+   "nama_cliopatria": "Đại Việt",
+   "tahun_irisan": 1264,
+   "from_year": 1241,
+   "to_year": 1278,
+   "area_km2_cliopatria": 140362.14899108812,
+   "file": "mask/20261226-baghdad-environment-mask-dai-viet-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2940,
+    806,
+    3001,
+    890
+   ],
+   "px_nonzero": 3040,
+   "px_penuh": 1595,
+   "centroid_px": [
+    2970.6,
+    841.0
+   ],
+   "sha256": "b491756357f95fcdbef185638e9e5e8cf2dd6309f2225da8391be359183d7f2e",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "dali-1258": {
+   "id_kanonik": "dali",
+   "nama_cliopatria": "Kingdom of Dali",
+   "tahun_irisan": 1258,
+   "from_year": 1056,
+   "to_year": 1259,
+   "area_km2_cliopatria": 359754.6309120147,
+   "file": "mask/20261226-baghdad-environment-mask-dali-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2878,
+    739,
+    2980,
+    841
+   ],
+   "px_nonzero": 6435,
+   "px_penuh": 4854,
+   "centroid_px": [
+    2922.6,
+    792.3
+   ],
+   "sha256": "149869e2cdb5b392cb9f08a1961010b62bdb470c79ad81f7a9aa4a8004cf8797",
+   "koreksi": "polygon snapshot 1056-1259 as-is, but Dali fell 1253-54; the 1258 world render washes this area in Mongol colour with no Dali label — not a claim Dali ruled in 1258",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "delhi-1258": {
+   "id_kanonik": "delhi",
+   "nama_cliopatria": "Mamluk Dynasty",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1259,
+   "area_km2_cliopatria": 1338157.418479729,
+   "file": "mask/20261226-baghdad-environment-mask-delhi-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2581,
+    681,
+    2830,
+    840
+   ],
+   "px_nonzero": 20435,
+   "px_penuh": 15776,
+   "centroid_px": [
+    2691.7,
+    773.4
+   ],
+   "sha256": "b7484b9aedd856c166b549e37c711317be18856d4f80d4a14ecda9ecf468b74e",
+   "koreksi": "Cliopatria name \"Mamluk Dynasty\" = Delhi Mamluk dynasty; nominal duplicate \"(Delhi Sultanate)\" filtered out (render_peta_dunia_1258.py)",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "delhi-1264": {
+   "id_kanonik": "delhi",
+   "nama_cliopatria": "Mamluk Dynasty",
+   "tahun_irisan": 1264,
+   "from_year": 1260,
+   "to_year": 1293,
+   "area_km2_cliopatria": 1345121.5360741979,
+   "file": "mask/20261226-baghdad-environment-mask-delhi-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2581,
+    678,
+    2830,
+    840
+   ],
+   "px_nonzero": 20611,
+   "px_penuh": 16045,
+   "centroid_px": [
+    2684.3,
+    770.7
+   ],
+   "sha256": "e0e9a26c3c7f00ca3a9338ef9775999da63764839ac6eb9ea324e5b7374f661d",
+   "koreksi": "Cliopatria name \"Mamluk Dynasty\" = Delhi Mamluk dynasty; nominal duplicate \"(Delhi Sultanate)\" filtered out (render_peta_dunia_1258.py)",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "england-1258": {
+   "id_kanonik": "england",
+   "nama_cliopatria": "Kingdom of England",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1271,
+   "area_km2_cliopatria": 225480.73944897004,
+   "file": "mask/20261226-baghdad-environment-mask-england-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    1823,
+    437,
+    1941,
+    595
+   ],
+   "px_nonzero": 6525,
+   "px_penuh": 3626,
+   "centroid_px": [
+    1894.0,
+    490.8
+   ],
+   "sha256": "d21421bfbd655a89c2df42336ddeb0ba72e0cc7694081e77dd41fa24b2ea27ec",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "england-1264": {
+   "id_kanonik": "england",
+   "nama_cliopatria": "Kingdom of England",
+   "tahun_irisan": 1264,
+   "from_year": 1250,
+   "to_year": 1271,
+   "area_km2_cliopatria": 225480.73944897004,
+   "file": "mask/20261226-baghdad-environment-mask-england-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    1822,
+    436,
+    1942,
+    596
+   ],
+   "px_nonzero": 7128,
+   "px_penuh": 4058,
+   "centroid_px": [
+    1892.5,
+    491.8
+   ],
+   "sha256": "548174b5ae04be39bb1548cc5e31e75b9d242a1f7b1bd6fa691706af8f52f9e0",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "goryeo-1258": {
+   "id_kanonik": "goryeo",
+   "nama_cliopatria": "Goryeo",
+   "tahun_irisan": 1258,
+   "from_year": 1227,
+   "to_year": 1259,
+   "area_km2_cliopatria": 142610.79693604473,
+   "file": "mask/20261226-baghdad-environment-mask-goryeo-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    3092,
+    621,
+    3163,
+    690
+   ],
+   "px_nonzero": 2852,
+   "px_penuh": 1633,
+   "centroid_px": [
+    3128.8,
+    653.7
+   ],
+   "sha256": "bcc2e6f76d61ee26e813d6f4025e96ff3ac5b62ac14b9c7b75ce71c377609c38",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "iceland-1258": {
+   "id_kanonik": "iceland",
+   "nama_cliopatria": "Icelandic Commonwealth",
+   "tahun_irisan": 1258,
+   "from_year": 936,
+   "to_year": 1271,
+   "area_km2_cliopatria": 112098.29109959542,
+   "file": "mask/20261226-baghdad-environment-mask-iceland-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    1726,
+    322,
+    1823,
+    368
+   ],
+   "px_nonzero": 3537,
+   "px_penuh": 2226,
+   "centroid_px": [
+    1775.8,
+    345.3
+   ],
+   "sha256": "6cfa4f676303ac634761413d91fb86ec546847880ccbfdbb4c18aeb4c803d530",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "iceland-1264": {
+   "id_kanonik": "iceland",
+   "nama_cliopatria": "Icelandic Commonwealth",
+   "tahun_irisan": 1264,
+   "from_year": 936,
+   "to_year": 1271,
+   "area_km2_cliopatria": 112098.29109959542,
+   "file": "mask/20261226-baghdad-environment-mask-iceland-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    1726,
+    322,
+    1821,
+    369
+   ],
+   "px_nonzero": 3576,
+   "px_penuh": 2281,
+   "centroid_px": [
+    1772.6,
+    344.5
+   ],
+   "sha256": "beba0ce107a955ed74120dc71b1cd29bae6a8b125ec78cdb8892413990a7e145",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "latin-1258": {
+   "id_kanonik": "latin",
+   "nama_cliopatria": "Latin Empire",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1271,
+   "area_km2_cliopatria": 2851.739802283197,
+   "file": "mask/20261226-baghdad-environment-mask-latin-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2144,
+    598,
+    2196,
+    639
+   ],
+   "px_nonzero": 709,
+   "px_penuh": 59,
+   "centroid_px": [
+    2167.3,
+    616.4
+   ],
+   "sha256": "d905298f7912aca7a0b09cb836e2ee511784b6a32efb47d2d0291ee5cd12a80b",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "latin-1264": {
+   "id_kanonik": "latin",
+   "nama_cliopatria": "Latin Empire",
+   "tahun_irisan": 1264,
+   "from_year": 1250,
+   "to_year": 1271,
+   "area_km2_cliopatria": 2851.739802283197,
+   "file": "mask/20261226-baghdad-environment-mask-latin-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2143,
+    598,
+    2196,
+    640
+   ],
+   "px_nonzero": 789,
+   "px_penuh": 117,
+   "centroid_px": [
+    2167.2,
+    616.6
+   ],
+   "sha256": "5ca1fa71a424853f27055063e072f842a2e316a0a403906ff3754db38d546456",
+   "koreksi": "Cliopatria polygon 1250-1271 outlives the Latin Empire's fall in 1261 (v1 mask paket A metadata: extinguish manually, plan's job) — not a 1264 ruling/border claim",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "mamluk-1258": {
+   "id_kanonik": "mamluk",
+   "nama_cliopatria": "Mamluk Sultanate",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1259,
+   "area_km2_cliopatria": 1516946.1975749163,
+   "file": "mask/20261226-baghdad-environment-mask-mamluk-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2097,
+    695,
+    2371,
+    884
+   ],
+   "px_nonzero": 19503,
+   "px_penuh": 14822,
+   "centroid_px": [
+    2249.0,
+    767.3
+   ],
+   "sha256": "aa0a17d966b0269a2ba37d34f5f1d6f34e67cec7e3732405f9e93a3259daa5b7",
+   "koreksi": "Syria cut (lat>31.6 & lon>33.5 removed; that territory was Ayyubid until 1260, left neutral) per render_peta_dunia_1258.py; GeoJSON keeps the source polygon, the cut is applied to the mask",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "mamluk-1264": {
+   "id_kanonik": "mamluk",
+   "nama_cliopatria": "Mamluk Sultanate",
+   "tahun_irisan": 1264,
+   "from_year": 1260,
+   "to_year": 1271,
+   "area_km2_cliopatria": 1343907.0484421798,
+   "file": "mask/20261226-baghdad-environment-mask-mamluk-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2097,
+    681,
+    2371,
+    884
+   ],
+   "px_nonzero": 20337,
+   "px_penuh": 15012,
+   "centroid_px": [
+    2248.7,
+    763.2
+   ],
+   "sha256": "07bae4f021454a66861fc551a93ea65cefed6b12f82d7e40ba1938107c45b417",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "mongol-1258": {
+   "id_kanonik": "mongol",
+   "nama_cliopatria": "Mongol Empire",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1259,
+   "area_km2_cliopatria": 24047304.551300913,
+   "file": "mask/20261226-baghdad-environment-mask-mongol-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2103,
+    366,
+    3174,
+    814
+   ],
+   "px_nonzero": 317107,
+   "px_penuh": 293573,
+   "centroid_px": [
+    2657.6,
+    559.4
+   ],
+   "sha256": "d98d66efa0ba1958a7576c16490a8670cff9a9e9946116f075821849078a6fe7",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "mongol-1264": {
+   "id_kanonik": "mongol",
+   "nama_cliopatria": "Mongol Empire",
+   "tahun_irisan": 1264,
+   "from_year": 1260,
+   "to_year": 1271,
+   "area_km2_cliopatria": 25801246.20948208,
+   "file": "mask/20261226-baghdad-environment-mask-mongol-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2103,
+    367,
+    3175,
+    842
+   ],
+   "px_nonzero": 336288,
+   "px_penuh": 312119,
+   "centroid_px": [
+    2661.6,
+    568.3
+   ],
+   "sha256": "19971ee30b4e42e3611c6f5c6a38d2378f1278f8c384f063132a622ba4b176ce",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "rum-1258": {
+   "id_kanonik": "rum",
+   "nama_cliopatria": "Sultanate of Rum",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1259,
+   "area_km2_cliopatria": 192183.94459508552,
+   "file": "mask/20261226-baghdad-environment-mask-rum-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2175,
+    589,
+    2260,
+    670
+   ],
+   "px_nonzero": 4285,
+   "px_penuh": 2896,
+   "centroid_px": [
+    2222.5,
+    632.1
+   ],
+   "sha256": "7395fe99439d76026be8a49fadb401d6129832cf3728ab3285b67f9412f2e4dc",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "song-1258": {
+   "id_kanonik": "song",
+   "nama_cliopatria": "Southern Song",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1259,
+   "area_km2_cliopatria": 1944454.3884380634,
+   "file": "mask/20261226-baghdad-environment-mask-song-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2896,
+    676,
+    3118,
+    876
+   ],
+   "px_nonzero": 25983,
+   "px_penuh": 21278,
+   "centroid_px": [
+    3017.4,
+    758.2
+   ],
+   "sha256": "6d37cce1e42f91aea67812276e5d7889c2609f225f1d96dd4209463abdf365ef",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "song-1264": {
+   "id_kanonik": "song",
+   "nama_cliopatria": "Southern Song",
+   "tahun_irisan": 1264,
+   "from_year": 1260,
+   "to_year": 1278,
+   "area_km2_cliopatria": 1731661.8732124702,
+   "file": "mask/20261226-baghdad-environment-mask-song-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2935,
+    676,
+    3119,
+    877
+   ],
+   "px_nonzero": 23134,
+   "px_penuh": 19614,
+   "centroid_px": [
+    3030.4,
+    761.6
+   ],
+   "sha256": "d4686bd366afe2674755222179af219b6599a93a1e7f15a4cec9147bc87e88c5",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "teutonic-1258": {
+   "id_kanonik": "teutonic",
+   "nama_cliopatria": "Teutonic Order",
+   "tahun_irisan": 1258,
+   "from_year": 1250,
+   "to_year": 1259,
+   "area_km2_cliopatria": 95772.906575725,
+   "file": "mask/20261226-baghdad-environment-mask-teutonic-1258.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2073,
+    398,
+    2162,
+    481
+   ],
+   "px_nonzero": 4064,
+   "px_penuh": 2171,
+   "centroid_px": [
+    2117.6,
+    434.9
+   ],
+   "sha256": "fe5887119ad048bef40848025f16513cd02894813540bb35b037eddf8e13eaae",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  },
+  "teutonic-1264": {
+   "id_kanonik": "teutonic",
+   "nama_cliopatria": "Teutonic Order",
+   "tahun_irisan": 1264,
+   "from_year": 1260,
+   "to_year": 1271,
+   "area_km2_cliopatria": 112646.49807132082,
+   "file": "mask/20261226-baghdad-environment-mask-teutonic-1264.png",
+   "ukuran_px": [
+    3840,
+    2160
+   ],
+   "mode": "L",
+   "bbox_px_nonzero": [
+    2073,
+    398,
+    2162,
+    480
+   ],
+   "px_nonzero": 4085,
+   "px_penuh": 1604,
+   "centroid_px": [
+    2116.1,
+    437.0
+   ],
+   "sha256": "8573d7446238667622c1911413538b8a5ffbec6be26eeb7adda5e76ee75120ad",
+   "koreksi": "",
+   "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\""
+  }
+ },
+ "belum_ada": {
+  "abbasid-1264": "no \"Abbasid Caliphate\" POLITY polygon covering 1264 in Cliopatria slice",
+  "byzantium-1258": "\"Byzantine Empire\" absent 1227-1278 in Cliopatria; \"Nicaean Empire\" is a separate polity and the 1258 world render forbids a Byzantine label in 1258, so it is not renamed",
+  "byzantium-1264": "\"Byzantine Empire\" absent 1227-1278 in Cliopatria; \"Nicaean Empire\" is a separate polity and the 1258 world render forbids a Byzantine label in 1258, so it is not renamed",
+  "dali-1264": "no \"Kingdom of Dali\" POLITY polygon covering 1264 in Cliopatria slice",
+  "georgia-1258": "\"Kingdom of Georgia\" last polygon 1236-1240",
+  "georgia-1264": "\"Kingdom of Georgia\" last polygon 1236-1240",
+  "goryeo-1264": "no \"Goryeo\" POLITY polygon covering 1264 in Cliopatria slice",
+  "nizari-1258": "no Nizari/Ismaili/Assassin polity name in Cliopatria",
+  "nizari-1264": "no Nizari/Ismaili/Assassin polity name in Cliopatria",
+  "novgorod-1258": "\"Novgorod Republic\" gap 1241-1284 in Cliopatria",
+  "novgorod-1264": "\"Novgorod Republic\" gap 1241-1284 in Cliopatria",
+  "rum-1264": "no \"Sultanate of Rum\" POLITY polygon covering 1264 in Cliopatria slice"
+ }
+}

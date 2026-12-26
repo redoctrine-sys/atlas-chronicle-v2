@@ -177,7 +177,9 @@ wording below (episode-1 v4 lock stands for ep1 only).
   Baghdad parties in the same script; wired into the shot-plan
   gate 2026-12-26: map beats declare `negara_vo[]`/`mask[]`,
   undeclared HELDs at render). Subject/vassal named in VO
-  still must have mask + colour + label (§3).
+  still must have mask + colour + label (§3). Baghdad masks
+  entered `result/mask/` 2026-12-26 [TEST pending Skipper,
+  UNSELECTED, §3] — the gate is unchanged.
 - Composite base gate (2026-12-26): shot-plan map beats declare
   `jenis_base: komposit|polos` (asset-manifest entry wins; the
   locked world PNG entries carry `jenis_base: komposit`).
@@ -433,6 +435,18 @@ region native hanya ~260×138px, pecah). Berlaku untuk sheet
   Successor masks dated after the beat year are not exact-year
   borders and must be declared as such. Prolog opening stays plain
   (no wash); prolog masks serve event beats.
+- [TEST pending Skipper, entered on his order 2026-12-26 22:04 WIB]
+  Baghdad polity masks are now in the repo: `result/mask/` soft-alpha
+  PNGs 3840×2160 mode L Robinson (14 for the 1258 slice, 10 for
+  1264) for the 18 `tier_render.NEGARA_ALIAS` parties that have a
+  Cliopatria polygon, plus source-polygon GeoJSON and metadata with
+  the BELUM ADA list (byzantium/georgia/nizari/novgorod both slices;
+  abbasid/dali/goryeo/rum in 1264 — no polygon, none invented).
+  Builder `scripts/buat_mask_wilayah.py` (Cliopatria CC BY 4.0,
+  nominal "(...)" entries dropped, mamluk 1258 Syria cut lat>31,6 &
+  lon>33,5, delhi = "Mamluk Dynasty"). Entered is not locked:
+  UNSELECTED until Skipper's eye verdicts them; snapshot polygons
+  are not exact-year borders.
 - [LOCKED Skipper, date unknown] Borders drawn only via border-line
   masks + formula, never baked into base (E8) — but only the index
   is present in v1; 134 mask rasters are missing and must be

@@ -153,6 +153,18 @@ Skipper's selection, not this catalog's.
 - Licence: derived from Cliopatria (CC BY 4.0) ∩ Natural Earth land
   (public domain).
 - Files: 28 (26 masks, 1 metadata, 1 builder)
+- Update 2026-12-26 (Skipper's order 22:04 WIB): Baghdad-episode
+  polity masks entered the repo as new renders, not copies of the v1
+  files above — `result/mask/` holds 24 soft-alpha PNGs (3840×2160,
+  mode L, Robinson; 14 for the 1258 slice, 10 for 1264) for the
+  VO-named parties of `tier_render.NEGARA_ALIAS`, plus source-polygon
+  GeoJSON subset and metadata JSON, built by
+  `creator/scripts/buat_mask_wilayah.py` from Cliopatria (CC BY 4.0).
+  Status **[TEST pending Skipper] UNSELECTED** — entered, not locked.
+  No polygon in Cliopatria, so no mask made: byzantium, georgia,
+  nizari, novgorod (both slices) and abbasid, dali, goryeo, rum
+  (1264 slice); reasons in the metadata `belum_ada` list. The v1
+  mask files listed above remain uncopied.
 
 ### E7. Prolog masks — [UNSELECTED — awaiting Skipper selection]
 
@@ -166,6 +178,8 @@ Skipper's selection, not this catalog's.
   opening (data-peta §5).
 - Licence: derived from Cliopatria (CC BY 4.0).
 - Files: 15
+- Update 2026-12-26: prolog masks not entered; the `result/mask/`
+  entry under E6 covers Baghdad 1258/1264 VO-named polities only.
 
 ### E8. Border-line masks index (garis-v4) — [UNSELECTED — awaiting Skipper selection]
 
@@ -179,6 +193,9 @@ Skipper's selection, not this catalog's.
   masks + the §3 formula; never baked into the base).
 - Licence: derived from Cliopatria (CC BY 4.0).
 - Files: 1 present (134 described, absent)
+- Update 2026-12-26: border-line masks still not entered and the 134
+  rasters still absent; `result/mask/` (E6 update) is wash masks,
+  not border-line masks.
 
 ### E9. Regional map builders and experiments — [UNSELECTED — awaiting Skipper selection]
 

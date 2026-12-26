@@ -40,7 +40,7 @@ skill/
                       typography, data-sheets, rel-thumbnail, rel-timeline,
                       flag, coa, troop, panah-gerak,
                       panah-contact, shield, ship, city-pin,
-                      pin-api, banner-label
+                      pin-api, banner-label, kepung
                       (thumbnail floral system,
                       textures-frames and terrain deleted
                       Skipper 2026-12-26; locked surfaces

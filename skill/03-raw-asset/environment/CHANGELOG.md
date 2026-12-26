@@ -1,5 +1,19 @@
 # Changelog — environment
 
+## [6.5.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:47-17:51 WIB
+  ("Yaudah. Terapkan saran mereka", "Kalau perlu generatif
+  gapapa", font Cormorant+Italianno utama Alegreya opsi tambahan,
+  "Lanjutkan keduanya juga"), applying the Opus+Gemini
+  data-sheet/raw-asset review. Form [TEST pending Skipper]
+  unless a lock is named.
+- What: furniture alpha proof set result/furniture/
+  (border sobekan, kompas, scale bar) via creator/scripts/
+  furniture.py; rule note in environment-rules.md.
+- Why: one rule one home; gaps closed with proof renders, missing
+  sourced material recorded BELUM ADA instead of invented.
+
 ## [6.4.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:53 WIB

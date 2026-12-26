@@ -268,3 +268,10 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   ribbons, double thin sepia frame at close zoom, scale bar
   bottom-right. When each surface appears per zoom: §1A.
   Compass/scale-bar final form [TEST pending Skipper].
+
+- [TEST pending Skipper 2026-12-26] Furniture alpha proof set in
+  `result/furniture/` (border sobekan 1920x1080, kompas, scale bar
+  without numerals — scale value is shot data, not asset), drawn
+  deterministically by `creator/scripts/furniture.py` applying the
+  Opus+Gemini gap review on Skipper's order. Final compass/scale
+  form stays [TEST] per §1A; locked bases untouched, no patching.

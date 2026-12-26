@@ -16,14 +16,80 @@ PARCH, SEPIA, INK = (246, 236, 212), (122, 90, 52), (62, 44, 26)
 RED, MUT, KREM = (154, 44, 36), (110, 88, 60), (252, 247, 232)
 BINGKAI = (76, 76, W - 76, H - 76)  # garis dalam; semua isi di dalamnya
 _DI_SINI = os.path.dirname(os.path.abspath(__file__))
+# Data bawaan di result/family-tree repo ini (path v1 lama salah).
 DATA_BAWAAN = os.path.normpath(os.path.join(
-    _DI_SINI, "..", "..", "..", "atlas-chronicle-1258", "data",
+    _DI_SINI, "..", "..", "result", "family-tree",
     "20261225-umum-data-sheets-family-tree-pohon-mongol.json"))
+FONT_DIR = os.path.normpath(os.path.join(
+    _DI_SINI, "..", "..", "..", "typography", "result", "font"))
+SUBTITLE_SAFE_BOTTOM = H - 140  # plakat tidak masuk zona subtitle
 
 
-def _f(ukuran):
-    return ImageFont.truetype(os.path.join(_DI_SINI, "fonts",
-                                           "Alegreya-VF.ttf"), ukuran)
+def _f(ukuran, sc=False, script=False, font_opsi="cormorant-italianno"):
+    """Cormorant SC + Italianno utama; Alegreya opsi kedua
+    terdokumentasi, tidak dihapus (Skipper 2026-12-26)."""
+    if font_opsi == "alegreya":
+        nama = "AlegreyaSC-Bold.ttf" if sc else "Alegreya.ttf"
+        return ImageFont.truetype(os.path.join(FONT_DIR, "alegreya", nama), ukuran)
+    if font_opsi != "cormorant-italianno":
+        raise ValueError("font_opsi tak dikenal: %r" % font_opsi)
+    if script:
+        path = os.path.join(FONT_DIR, "italianno", "Italianno-Regular.ttf")
+    elif sc:
+        path = os.path.join(FONT_DIR, "cormorant-sc", "CormorantSC-Bold.ttf")
+    else:
+        path = os.path.join(FONT_DIR, "cormorant-sc", "CormorantSC-Regular.ttf")
+    return ImageFont.truetype(path, ukuran)
+
+
+def validasi(data):
+    """Skema multi-keadaan/multi-dinasti: kartu/relasi/keadaan wajib;
+    rumah/dinasti per kartu opsional; koordinat opsional (auto-layout
+    per generasi+rumah). Kembalikan daftar galat, kosong = sah."""
+    galat = []
+    for kunci in ("kartu", "relasi", "keadaan"):
+        if not isinstance(data.get(kunci), dict) or not data[kunci]:
+            galat.append("data pohon: %s kosong/bukan dict" % kunci)
+    if galat:
+        return galat
+    for i, c in data["kartu"].items():
+        if not c.get("nama") or not c.get("tampil"):
+            galat.append("kartu %s: nama/tampil wajib" % i)
+    for i, r in data["relasi"].items():
+        for a in r.get("kartu", []) + r.get("kartu_lain", []):
+            if a not in data["kartu"]:
+                galat.append("relasi %s: kartu tak dikenal %s" % (i, a))
+        # merah hanya konflik: konsisten, tidak memihak
+        if list(r.get("warna", [])) == list(RED) and not r.get("konflik"):
+            galat.append("relasi %s: merah tanpa konflik" % i)
+    for nama, k in data["keadaan"].items():
+        for a in k.get("kartu", []):
+            if a not in data["kartu"]:
+                galat.append("keadaan %s: kartu tak dikenal %s" % (nama, a))
+        for a in k.get("relasi", []):
+            if a not in data["relasi"]:
+                galat.append("keadaan %s: relasi tak dikenal %s" % (nama, a))
+    return galat
+
+
+def tata_otomatis(data, nama):
+    """Isi x/y kartu yang belum punya koordinat: baris per generasi,
+    urut rumah/dinasti lalu nama. Kartu berkoordinat tidak digeser."""
+    k, kartu, _ = susun(data, nama)
+    kurang = [i for i, c in kartu.items() if "x" not in c or "y" not in c]
+    if not kurang:
+        return kartu
+    generasi = {}
+    for i in kurang:
+        generasi.setdefault(kartu[i].get("generasi", 1), []).append(i)
+    for g, ids in sorted(generasi.items()):
+        ids.sort(key=lambda i: (str(kartu[i].get("rumah", "")),
+                                kartu[i]["nama"]))
+        for n, i in enumerate(ids):
+            kartu[i].setdefault("w", 250)
+            kartu[i]["x"] = W * (n + 1) / (len(ids) + 1)
+            kartu[i]["y"] = 300 + g * 240
+    return kartu
 
 
 def muat(berkas=None):
@@ -129,6 +195,9 @@ def periksa_tata_letak(tata):
         if (k[0] < BINGKAI[0] or k[1] < BINGKAI[1]
                 or k[2] > BINGKAI[2] or k[3] > BINGKAI[3]):
             galat.append("keluar bingkai: %s" % n)
+    for n, k, _ in teks:
+        if n == "plakat" and k[3] > SUBTITLE_SAFE_BOTTOM:
+            galat.append("plakat masuk zona subtitle: %s" % n)
     ids = list(kartu)
     for i, a in enumerate(ids):
         galat += ["kartu tumpang: %s/%s" % (a, b) for b in ids[i + 1:]
@@ -152,15 +221,20 @@ def periksa_tata_letak(tata):
     return sorted(set(galat))
 
 
-def render_pohon(nama, berkas=None, kembalikan_tata=False):
+def render_pohon(nama, berkas=None, kembalikan_tata=False,
+                 font_opsi="cormorant-italianno"):
     data = muat(berkas)
+    galat_skema = validasi(data)
+    if galat_skema:
+        raise ValueError("; ".join(galat_skema))
     k, kartu, relasi = susun(data, nama)
+    kartu = tata_otomatis(data, nama)
     img, d, acak = _dasar(1258 if k["warna_rumah"] else 1264)
     tata = {"kartu": {}, "teks": [], "garis": []}
     sorot = set(k["sorot"])
 
     def teks(label, xy, s, ukuran, warna, jangkar="mm", induk=None, halo=False):
-        huruf = _f(ukuran)
+        huruf = _f(ukuran, font_opsi=font_opsi)
         if halo:
             for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
                 d.text((xy[0] + dx, xy[1] + dy), s, font=huruf, fill=PARCH,
@@ -198,8 +272,9 @@ def render_pohon(nama, berkas=None, kembalikan_tata=False):
                                 lab["teks"], lab["ukuran"], lw))
     for i, c in kartu.items():
         w, redup = c["w"], c.get("redup", False)
-        x0, y0 = c["x"] - w / 2, c["y"] - TINGGI_KARTU / 2
-        kotak = (x0, y0, x0 + w, y0 + TINGGI_KARTU)
+        tinggi = c.get("h", TINGGI_KARTU)
+        x0, y0 = c["x"] - w / 2, c["y"] - tinggi / 2
+        kotak = (x0, y0, x0 + w, y0 + tinggi)
         warna = tuple(c["warna"])
         if i in sorot:
             d.rounded_rectangle([x0 - 7, y0 - 7, kotak[2] + 7, kotak[3] + 7],
@@ -212,16 +287,22 @@ def render_pohon(nama, berkas=None, kembalikan_tata=False):
         _perisai(d, x0 + 42, c["y"], (190, 178, 155) if redup else warna)
         warna_sub = MUT if redup else tuple(
             c.get("warna_sub") or (warna if k["warna_rumah"] else INK))
-        teks("nama:" + i, (x0 + 78, c["y"] - 24), c["nama"], 34,
-             MUT if redup else RED, "lm", i)
+        kecil = tinggi < TINGGI_KARTU  # simpul penjelas (mis. Tolui)
+        teks("nama:" + i, (x0 + 78, c["y"] - (12 if kecil else 24)),
+             c["nama"], 30 if kecil else 34,
+             MUT if redup else INK, "lm", i)
         for n, baris in enumerate(c["sub"]):
-            teks("sub:%s:%d" % (i, n), (x0 + 78, c["y"] + 16 + n * 26), baris,
-                 21, warna_sub, "lm", i)
+            teks("sub:%s:%d" % (i, n),
+                 (x0 + 78, c["y"] + (16 if kecil else 16) + n * 26), baris,
+                 20 if kecil else 21, warna_sub, "lm", i)
     for label, xy, s, ukuran, warna in label_tunda:
         teks(label, xy, s, ukuran, warna, halo=True)
     if k.get("plakat"):
-        d.rounded_rectangle([320, H - 138, 1600, H - 76], 10, fill=KREM,
+        # Aman subtitle: plakat berakhir di atas zona subtitle.
+        d.rounded_rectangle([320, SUBTITLE_SAFE_BOTTOM - 62, 1600,
+                             SUBTITLE_SAFE_BOTTOM], 10, fill=KREM,
                             outline=SEPIA, width=3)
-        teks("plakat", (W // 2, H - 107), k["plakat"], 27, INK)
+        teks("plakat", (W // 2, SUBTITLE_SAFE_BOTTOM - 31),
+             k["plakat"], 27, INK)
     galat = periksa_tata_letak(tata)
     return (img, galat, tata) if kembalikan_tata else (img, galat)

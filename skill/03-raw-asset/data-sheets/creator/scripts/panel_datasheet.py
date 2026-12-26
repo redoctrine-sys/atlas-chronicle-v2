@@ -20,7 +20,7 @@ PANEL_DATA_SHEET = {
     "terkunci": "2026-12-23",
     "tokoh_T3": {
         "portrait": "generatif outline court-card krem senada plakat",
-        "judul_nama": "merah peristiwa (154,44,36), AlegreyaSC-Bold",
+        "judul_nama": "merah peristiwa (154,44,36), Cormorant SC Bold",
         "isi": ["nama", "jabatan/wilayah", "shield 50x61",
                 "4 baris data (masa, dinasti, menyerah, eksekusi)"],
         "peletakan": {
@@ -44,7 +44,7 @@ PANEL_DATA_SHEET = {
                                 "peristiwa + keterangan jarak hari"},
     "gaya": {"isi_plakat": [246, 236, 212], "bingkai_sepia": [122, 90, 52],
              "merah_peristiwa": [154, 44, 36], "tinta": [58, 42, 26],
-             "font": "Alegreya / AlegreyaSC-Bold"},
+             "font": "Cormorant SC + Italianno utama; Alegreya opsi kedua terdokumentasi (typography result/font, OFL) 2026-12-26"},
 }
 
 
@@ -96,25 +96,53 @@ _MERAH = (154, 44, 36)
 _TINTA = (58, 42, 26)
 
 
-def _font(size, weight="Regular", sc=False):
+_FONT_DIR = _os.path.normpath(_os.path.join(
+    _os.path.dirname(_os.path.abspath(__file__)), "..", "..", "..",
+    "typography", "result", "font"))
+
+
+def _font(size, weight="Regular", sc=False, script=False, font_opsi="cormorant-italianno"):
+    """Data-sheet type [LOCKED direction Skipper 2026-12-26, applying
+    Opus+Gemini]: Cormorant SC for headings/numbers/body, Italianno
+    only for quote/accent lines. Alegreya is documented second option (font_opsi="alegreya"), not deleted.
+    Font files are the OFL files in typography/result/font."""
     from PIL import ImageFont
-    if sc:
-        path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
-                             "fonts", "AlegreyaSC-Bold.ttf")
-        return ImageFont.truetype(path, size)
-    try:
-        from mapstyle.frame_furniture import furniture_font
-    except ImportError:
-        from frame_furniture import furniture_font
-    return furniture_font(size, weight=weight)
+    if font_opsi == "alegreya":  # opsi kedua terdokumentasi, tidak dihapus
+        nama = "AlegreyaSC-Bold.ttf" if sc else "Alegreya.ttf"
+        return ImageFont.truetype(_os.path.join(_FONT_DIR, "alegreya", nama), size)
+    if font_opsi != "cormorant-italianno":
+        raise ValueError("font_opsi tak dikenal: %r" % font_opsi)
+    if script:
+        path = _os.path.join(_FONT_DIR, "italianno", "Italianno-Regular.ttf")
+    elif sc or weight == "Bold":
+        path = _os.path.join(_FONT_DIR, "cormorant-sc", "CormorantSC-Bold.ttf")
+    elif weight == "SemiBold":
+        path = _os.path.join(_FONT_DIR, "cormorant-sc", "CormorantSC-SemiBold.ttf")
+    else:
+        path = _os.path.join(_FONT_DIR, "cormorant-sc", "CormorantSC-Regular.ttf")
+    if not _os.path.exists(path):
+        raise FileNotFoundError("font data-sheet tidak ada: %s" % path)
+    return ImageFont.truetype(path, size)
 
 
 def _plakat(frame, rect):
-    try:
-        from mapstyle.frame_furniture import draw_subtitle_style_panel
-    except ImportError:
-        from frame_furniture import draw_subtitle_style_panel
-    draw_subtitle_style_panel(frame, rect)
+    """Classic parchment plaque drawn in-module (no frame_furniture
+    dependency, which does not exist in v2)."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(frame, "RGBA")
+    x0, y0, x1, y1 = rect
+    d.rectangle([x0 + 6, y0 + 8, x1 + 6, y1 + 8], fill=(60, 44, 26, 70))
+    d.rectangle(rect, fill=_PLAKAT, outline=_SEPIA, width=3)
+    d.rectangle([x0 + 10, y0 + 10, x1 - 10, y1 - 10],
+                outline=(170, 138, 92), width=1)
+
+
+def _cek_teks(galat, label, teks, huruf, lebar_maks):
+    lebar = huruf.getlength(str(teks))
+    if lebar > lebar_maks:
+        galat.append("%s: teks %d px > ruang %d px: %r"
+                     % (label, round(lebar), lebar_maks, str(teks)))
+    return lebar
 
 
 def _shield(d, x, y, warna, w=50, h=61):
@@ -173,7 +201,13 @@ _A3_REDUP = (150, 138, 118)
 def _a3_klaim(d, data):
     galat = []
     bawaan = "redup" if data.get("redup") else "terisi"
-    for i, k in enumerate(data.get("klaim", [])[:2]):
+    klaim_semua = data.get("klaim", [])
+    if len(klaim_semua) > 2:
+        galat.append("A3: %d klaim > maks 2 kolom (density); "
+                     "kelebihan tidak dibuang diam-diam" % len(klaim_semua))
+    if not klaim_semua:
+        galat.append("A3: klaim kosong")
+    for i, k in enumerate(klaim_semua[:2]):
         if isinstance(k, dict):
             keadaan = k.get("keadaan", bawaan)
         else:
@@ -186,6 +220,9 @@ def _a3_klaim(d, data):
             # wadah saja; angka/sumber tidak disentuh agar tidak bocor
             d.rounded_rectangle([cx, 306, cx + 280, 410], radius=8,
                                 outline=_A3_REDUP, width=2)
+            continue
+        if isinstance(k, dict) and ("angka" not in k or "sumber" not in k):
+            galat.append("A3 klaim %d: angka/sumber wajib (sumber menempel angka)" % (i + 1))
             continue
         angka, sumber = ((k["angka"], k["sumber"]) if isinstance(k, dict) else k)
         tinta = _A3_REDUP if keadaan == "redup" else _TINTA
@@ -226,6 +263,14 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         # koreksi Skipper 11:10 card lama): judul bbox atas 237
         # rata kotak portrait, font 40; subjudul font 30; garis
         # 322; baris font 28 mulai 348 langkah 50.
+        galat_teks = []
+        _cek_teks(galat_teks, "T3 nama", data["nama"], _font(40, sc=True), 616 - tx)
+        _cek_teks(galat_teks, "T3 subjudul", data.get("subjudul", ""),
+                  _font(30), 616 - tx)
+        if len(data.get("baris", [])) > 4:
+            galat_teks.append("T3: %d baris > maks 4 (density); "
+                              "kelebihan tidak dibuang diam-diam"
+                              % len(data["baris"]))
         d.text((tx, 223), data["nama"], font=_font(40, sc=True),
                fill=_MERAH, anchor="la")
         d.text((tx, 273), data.get("subjudul", ""),
@@ -234,6 +279,8 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         d.line([(tx, 322), (616, 322)], fill=_SEPIA, width=2)
         y = 348
         for label, nilai in data.get("baris", [])[:4]:
+            _cek_teks(galat_teks, "T3 baris", "%s  %s" % (label, nilai),
+                      _font(28), 616 - tx)
             d.text((tx, y), str(label), font=_font(28),
                    fill=_TINTA, anchor="la")
             d.text((616, y), str(nilai), font=_font(28),
@@ -244,34 +291,58 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
             kotak, judul_atas=237, baris_terakhir_bawah=baris_bawah,
             shield_xy=(566, 240), subjudul_baseline=307,
             kepala_atas=kepala_atas, skala_xy=skala_xy)
-        return rect, galat
+        return rect, galat + galat_teks
     if model == "P3":
         rect = (56, 198, 640, 470)
         _plakat(frame, rect)
         d = ImageDraw.Draw(frame)
+        galat = []
+        _cek_teks(galat, "P3 judul", data["judul"], _font(40, sc=True), 612 - 84)
+        if len(data.get("kronologi", [])) > 4:
+            galat.append("P3: %d baris kronologi > maks 4 (density)"
+                         % len(data["kronologi"]))
         d.text((84, 226), data["judul"], font=_font(40, sc=True),
                fill=_MERAH, anchor="la")
         y = 292
         for baris in data.get("kronologi", []):
+            _cek_teks(galat, "P3 kronologi", baris, _font(29), 612 - 84)
             d.text((84, y), str(baris), font=_font(29),
                    fill=_TINTA, anchor="la")
             y += 44
         if data.get("akibat"):
+            _cek_teks(galat, "P3 akibat", data["akibat"], _font(29), 612 - 84)
+            if y + 16 + 36 > rect[3] - 14:
+                galat.append("P3: akibat melewati bawah plakat (%d > %d)"
+                             % (y + 52, rect[3] - 14))
             d.line([(84, y + 2), (612, y + 2)], fill=_SEPIA, width=2)
             d.text((84, y + 16), str(data["akibat"]), font=_font(29),
                    fill=_TINTA, anchor="la")
-        return rect, []
+        elif y - 44 + 36 > rect[3] - 14 and data.get("kronologi"):
+            galat.append("P3: kronologi melewati bawah plakat")
+        if data.get("quote"):
+            # Quote-card lives inside the Peristiwa (P3) family,
+            # not a loose new type (Opus+Gemini, Skipper 2026-12-26).
+            if not data.get("quote_sumber"):
+                galat.append("P3 quote: quote_sumber wajib menempel quote")
+            _cek_teks(galat, "P3 quote", data["quote"], _font(40, script=True), 612 - 84)
+        return rect, galat
     if model == "A3":
         rect = (56, 198, 700, 500)
         _plakat(frame, rect)
         d = ImageDraw.Draw(frame)
+        galat = []
+        _cek_teks(galat, "A3 hedge", data["hedge"], _font(38, sc=True), 676 - 84)
         d.text((84, 226), data["hedge"], font=_font(38, sc=True),
                fill=_MERAH, anchor="la")
-        return rect, _a3_klaim(d, data)
+        return rect, galat + _a3_klaim(d, data)
     if model == "C3c":
         rect = (56, 198, 520, 340)
         _plakat(frame, rect)
         d = ImageDraw.Draw(frame)
+        galat = []
+        _cek_teks(galat, "C3c tanggal", data["tanggal"], _font(34, sc=True), 496 - 84)
+        _cek_teks(galat, "C3c peristiwa", data.get("peristiwa", ""), _font(30), 496 - 84)
+        _cek_teks(galat, "C3c jarak", data.get("jarak", ""), _font(25), 496 - 84)
         d.rectangle([56, 198, 520, 252], fill=_MERAH)
         d.text((84, 208), str(data["tanggal"]), font=_font(34, sc=True),
                fill=(246, 239, 222), anchor="la")
@@ -280,7 +351,7 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         if data.get("jarak"):
             d.text((84, 306), str(data["jarak"]), font=_font(25),
                    fill=_TINTA, anchor="la")
-        return rect, []
+        return rect, galat
     if model == "POHON":
         # fullscreen; isi dari data/pohon-mongol.json (pohon_keluarga.py)
         try:

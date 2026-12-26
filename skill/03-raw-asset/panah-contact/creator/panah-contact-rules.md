@@ -11,6 +11,8 @@ live in `../flag/` and `../coa/`, shield tokens in
   name; a battle shot without the X fails. Contact must be
   visible in contact shots (acting-troops law, home in
   motion constraint-rules, pointed to from `../troop/`).
-- Code lives in `../shield/creator/scripts/shield_castle_banner.py`
-  (shared symbol module); candidate image in `result/`
-  was [UNSELECTED] schematic, deleted 2026-12-26 cleanup (git history); the locked red X is code-drawn.
+- Alpha form [TEST pending Skipper 2026-12-26, Opus+Gemini gap
+  applied on his order]: `creator/scripts/panah_contact.py` draws
+  panah-contact + x-lingkaran alpha PNGs in `result/` (code
+  painterly, deterministic, not generative). The locked mark rule
+  above is unchanged; only this rendered form awaits his eye.

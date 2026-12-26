@@ -6,8 +6,13 @@ IDs are cited per rule so every classified item has a disposition.
 One rule, one home: neighbouring folders are pointed at, not copied.
 
 [LOCKED Skipper 2026-12-23] Shared furniture: parchment plaque (246,236,212), sepia frame
-(122,90,52), Alegreya/AlegreyaSC-Bold (typography), event red
-(154,44,36), shield token 50×61 plain no invented emblem (icons).
+(122,90,52), event red (154,44,36), shield token 50×61 plain no
+invented emblem (shield). Sheet font [LOCKED Skipper 2026-12-26
+17:49 WIB]: Cormorant SC + Italianno primary (OFL files in
+typography/result/font), Alegreya documented additional option
+(font_opsi="alegreya" in every renderer), never deleted. Card
+geometry of §1 unchanged by the font swap; rendered form stays
+[TEST pending Skipper] until his eye passes it.
 
 ## §1 Locked variation-3 cards (D-01–D-04)
 
@@ -85,3 +90,48 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   density gate until that separation is measured; a sheet pruned
   to a bare map with furniture dominating is a failed variant,
   judged by Skipper's eye, not by a score.
+
+## §5 Five families, applied 2026-12-26 [TEST pending Skipper]
+
+Applied on Skipper's order 2026-12-26 17:47 WIB ("Yaudah. Terapkan
+saran mereka") from the Opus+Gemini data-sheet/raw-asset review.
+Form is [TEST pending Skipper]; nothing here is locked by being
+applied. No new type until status/source/renderer are consistent.
+
+- [TEST] A data sheet carries only what map and ear carry badly:
+  disputed/hedged numbers, kinship, parallel comparison, dense
+  dates, cause-effect chains. Geographic movement is the map's;
+  atmosphere is the still's.
+- [TEST] Five families: Tokoh T3 (D-01); Peristiwa P3/C3c
+  (D-02/D-04, quote-card inside this family, verified Juwayni
+  only — quote text BELUM ADA in this folder, renderer refuses a
+  quote without its source attached); Klaim & banding A3/D-06/D-09
+  one two-column parameterised engine (lembar_klaim.gambar,
+  before-after inside this family, not a loose type); Relasi D-05
+  family tree (multi-state/multi-dynasty engine pohon_keluarga,
+  not one Mongol picture); Rantai D-08 (lembar_klaim.gambar_rantai,
+  cause/debt nodes, unverified nominal never displayed, a value
+  without attached source is an error).
+- [TEST] D-10 is map composition, D-11 style, D-12 claim states
+  (kosong/terisi/redup, at most one terisi = sorot satu), D-13
+  layout, D-07 timeline postponed (clashes with Rel). Vox/Fern
+  contribution is rhythm — staged reveal, one highlight — not
+  look: sterile white and dark ground rejected, parchment stays.
+- [TEST] Density: max 2 columns, 4 rows per column, parchment
+  negative space >=30% (kerapatan() gate). Sources attach to the
+  number/claim they support. Silent truncation is a bug class:
+  overflow raises/returns gate errors in every renderer
+  (lembar_klaim, panel_datasheet, pohon_keluarga), never cuts.
+- [TEST] Mongol tree defects fixed neutrally: Tolui explainer node
+  connects Genghis to the four brothers, red only conflict,
+  Ariq/Kublai colouring no longer takes sides, plaque clear of
+  the subtitle zone; two Great Khans 1260 shown in retak state.
+  Proof renders in result/family-tree/20261226-* (newer than JSON).
+- Gaps recorded, not invented: border sobekan/kompas/scale bar
+  alpha in environment/result/furniture/ [TEST]; siege tokens
+  ponton/tanggul/mesin kepung in ../kepung/ [TEST]; panah-contact
+  alpha in ../panah-contact/ [TEST form, locked mark rule];
+  boundary masks + M1/M2 BELUM ADA (no source in repo, not drawn);
+  T3 Hulagu portrait BELUM ADA (renderer refuses to invent one);
+  Sicily debt chain sheet BELUM ADA (engine ready, sourced nodes
+  not yet in repo; nominal never shown unverified).

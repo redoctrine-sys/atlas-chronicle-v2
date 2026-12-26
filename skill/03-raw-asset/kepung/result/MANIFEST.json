@@ -1,0 +1,26 @@
+[
+ {
+  "name": "20261226-umum-kepung-ponton-alpha.png",
+  "size": 37853,
+  "sha256": "fcd0b1c42797fdafb53b546ef4771a81b63354937346d34ba3d56f0cb67aa374",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/kepung.py"
+ },
+ {
+  "name": "20261226-umum-kepung-tanggul-alpha.png",
+  "size": 48911,
+  "sha256": "c443fda9239193761c6152daedd1041cdf633cd295ed4889ca1ce5dc8780378c",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/kepung.py"
+ },
+ {
+  "name": "20261226-umum-kepung-mesin-kepung-alpha.png",
+  "size": 62263,
+  "sha256": "a558d98904b750dbe734049e0de3f8be1b6fd1ab7612533ff36e23514843bbb1",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/kepung.py"
+ }
+]

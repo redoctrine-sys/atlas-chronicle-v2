@@ -1,5 +1,5 @@
 {
- "_catatan": "Hanya hubungan eksplisit naskah (20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-alat.md §1). Tahun 'dari' = gerbang keadaan; tahun 1262/1263 untuk pajak/nikah/sekutu belum diverifikasi ke sumber. Nama tiga pangeran tidak ditulis.",
+ "_catatan": "Hanya hubungan eksplisit naskah (20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-alat.md §1). Tahun 'dari' = gerbang keadaan; tahun 1262/1263 untuk pajak/nikah/sekutu belum diverifikasi ke sumber. Nama tiga pangeran tidak ditulis. Perbaikan 2026-12-26 (Opus+Gemini, Skipper 'Terapkan saran mereka'): Tolui simpul penjelas bersumber menyambungkan Genghis ke empat saudara; warna netral konsisten (merah hanya konflik, Ariq tidak lagi merah memihak); warna_rumah retak-1264 true; plakat aman subtitle di renderer.",
  "header": {
   "jochi": {
    "teks": "HOUSE OF JOCHI",
@@ -9,17 +9,6 @@
     96,
     124,
     84
-   ],
-   "dari": 1251
-  },
-  "saudara": {
-   "teks": "THE BROTHERS",
-   "x": 1015,
-   "y": 382,
-   "warna": [
-    154,
-    44,
-    36
    ],
    "dari": 1251
   },
@@ -51,7 +40,8 @@
      "dari": 1206,
      "sub": []
     }
-   ]
+   ],
+   "rumah": "mongol"
   },
   "berke": {
    "x": 300,
@@ -84,7 +74,8 @@
       "Baybars' ally"
      ]
     }
-   ]
+   ],
+   "rumah": "jochi"
   },
   "mongke": {
    "x": 625,
@@ -103,9 +94,9 @@
       "Great Khan, 1251"
      ],
      "warna_sub": [
-      154,
-      44,
-      36
+      122,
+      90,
+      52
      ]
     },
     {
@@ -116,7 +107,8 @@
      ],
      "redup": true
     }
-   ]
+   ],
+   "rumah": "tolui"
   },
   "kublai": {
    "x": 885,
@@ -150,7 +142,8 @@
       "Kaiping, 1260"
      ]
     }
-   ]
+   ],
+   "rumah": "tolui"
   },
   "hulagu": {
    "x": 1145,
@@ -180,11 +173,12 @@
     {
      "dari": 1260,
      "sub": [
-      "Persia & Iraq,",
-      "Baghdad included"
+      "Persia & Iraq",
+      "Baghdad too"
      ]
     }
-   ]
+   ],
+   "rumah": "tolui"
   },
   "ariq": {
    "x": 1405,
@@ -209,14 +203,10 @@
      "sub": [
       "Great Khan",
       "Karakorum, 1260"
-     ],
-     "warna": [
-      154,
-      44,
-      36
      ]
     }
-   ]
+   ],
+   "rumah": "tolui"
   },
   "chagatai": {
    "x": 1685,
@@ -242,7 +232,8 @@
       "Central Asia"
      ]
     }
-   ]
+   ],
+   "rumah": "chagatai"
   },
   "pangeran": {
    "x": 250,
@@ -273,7 +264,8 @@
      "redup": true,
      "w": 300
     }
-   ]
+   ],
+   "rumah": "jochi"
   },
   "alghu": {
    "x": 1400,
@@ -300,7 +292,8 @@
       "turned on Ariq"
      ]
     }
-   ]
+   ],
+   "rumah": "chagatai"
   },
   "orghana": {
    "x": 1710,
@@ -327,7 +320,8 @@
       "regent"
      ]
     }
-   ]
+   ],
+   "rumah": "chagatai"
   },
   "baybars": {
    "x": 690,
@@ -345,6 +339,29 @@
      "sub": [
       "Mamluk sultan",
       "ally, not family"
+     ]
+    }
+   ],
+   "rumah": "mamluk"
+  },
+  "tolui": {
+   "x": 1015,
+   "y": 380,
+   "w": 300,
+   "h": 64,
+   "nama": "Tolui",
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "rumah": "tolui",
+   "generasi": 1,
+   "tampil": [
+    {
+     "dari": 1191,
+     "sub": [
+      "father of the four"
      ]
     }
    ]
@@ -470,12 +487,12 @@
    ],
    "label": {
     "teks": "brothers",
-    "x": 1015,
+    "x": 715,
     "y": 428,
     "warna": [
-     154,
-     44,
-     36
+     122,
+     90,
+     52
     ],
     "ukuran": 23,
     "sampai": 1259
@@ -506,18 +523,18 @@
     ]
    ],
    "warna": [
-    154,
+    122,
     90,
-    60
+    52
    ],
    "label": {
     "teks": "cousins",
     "x": 462,
     "y": 628,
     "warna": [
-     154,
+     122,
      90,
-     60
+     52
     ],
     "ukuran": 23
    },
@@ -650,24 +667,23 @@
     ]
    ],
    "warna": [
-    154,
-    44,
-    36
+    122,
+    96,
+    140
    ],
    "label": {
     "teks": "married",
     "x": 1558,
     "y": 776,
     "warna": [
-     154,
-     44,
-     36
+     122,
+     90,
+     52
     ],
     "ukuran": 20
    },
    "putus": false,
-   "tebal": 3,
-   "konflik": true
+   "tebal": 3
   },
   "pajak": {
    "dari": 1262,
@@ -767,7 +783,7 @@
    ],
    "label": {
     "teks": "each called the other a usurper",
-    "x": 1145,
+    "x": 1245,
     "y": 429,
     "warna": [
      154,
@@ -787,6 +803,79 @@
    "kartu_lain": [
     "hulagu"
    ]
+  },
+  "genghis-tolui": {
+   "dari": 1191,
+   "kartu": [
+    "genghis",
+    "tolui"
+   ],
+   "jalur": [
+    [
+     [
+      960,
+      321
+     ],
+     [
+      960,
+      334
+     ],
+     [
+      1015,
+      348
+     ]
+    ]
+   ],
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "label": {
+    "teks": "son",
+    "x": 925,
+    "y": 332,
+    "warna": [
+     122,
+     90,
+     52
+    ],
+    "ukuran": 22
+   },
+   "putus": false,
+   "tebal": 4
+  },
+  "tolui-saudara": {
+   "dari": 1209,
+   "kartu": [
+    "tolui",
+    "mongke"
+   ],
+   "jalur": [
+    [
+     [
+      1015,
+      412
+     ],
+     [
+      1015,
+      452
+     ]
+    ]
+   ],
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "label": null,
+   "putus": false,
+   "tebal": 4,
+   "kartu_lain": [
+    "kublai",
+    "hulagu",
+    "ariq"
+   ]
   }
  },
  "keadaan": {
@@ -796,6 +885,7 @@
    "subjudul": "one family, one empire — 1257",
    "kartu": [
     "genghis",
+    "tolui",
     "berke",
     "mongke",
     "kublai",
@@ -809,7 +899,9 @@
     "genghis-chagatai",
     "saudara",
     "sepupu-mongke",
-    "berke-pangeran"
+    "berke-pangeran",
+    "genghis-tolui",
+    "tolui-saudara"
    ],
    "sorot": [],
    "plakat": "“Berke still acknowledged Möngke. The family still called itself one empire.”",
@@ -821,6 +913,7 @@
    "subjudul": "two Great Khans · cousins at war — 1260–1264",
    "kartu": [
     "genghis",
+    "tolui",
     "berke",
     "mongke",
     "kublai",
@@ -842,11 +935,13 @@
     "chagatai-alghu",
     "alghu-orghana",
     "pajak",
-    "sekutu-baybars"
+    "sekutu-baybars",
+    "genghis-tolui",
+    "tolui-saudara"
    ],
    "sorot": [],
    "plakat": "“Four Mongol colours, four courts, four armies. One family, no longer one empire.”",
-   "warna_rumah": false
+   "warna_rumah": true
   },
   "SH015": {
    "tahun": 1257,
@@ -854,6 +949,7 @@
    "subjudul": "one family, one empire — 1257",
    "kartu": [
     "genghis",
+    "tolui",
     "berke",
     "mongke",
     "kublai",
@@ -865,7 +961,9 @@
     "genghis-berke",
     "genghis-chagatai",
     "saudara",
-    "sepupu-mongke"
+    "sepupu-mongke",
+    "genghis-tolui",
+    "tolui-saudara"
    ],
    "sorot": [
     "berke",
@@ -880,6 +978,7 @@
    "subjudul": "one family, one empire — 1257",
    "kartu": [
     "genghis",
+    "tolui",
     "berke",
     "mongke",
     "kublai",
@@ -893,7 +992,9 @@
     "genghis-chagatai",
     "saudara",
     "sepupu-mongke",
-    "berke-pangeran"
+    "berke-pangeran",
+    "genghis-tolui",
+    "tolui-saudara"
    ],
    "sorot": [
     "pangeran",
@@ -908,6 +1009,7 @@
    "subjudul": "one family, one empire — 1251",
    "kartu": [
     "genghis",
+    "tolui",
     "berke",
     "mongke",
     "kublai",
@@ -919,7 +1021,9 @@
     "genghis-berke",
     "genghis-chagatai",
     "saudara",
-    "sepupu-mongke"
+    "sepupu-mongke",
+    "genghis-tolui",
+    "tolui-saudara"
    ],
    "sorot": [
     "mongke",
@@ -931,5 +1035,6 @@
    "plakat": null,
    "warna_rumah": true
   }
- }
+ },
+ "_sumber_tolui": "Tolui (c.1191-1232) youngest son of Genghis Khan and Borte; sons by Sorghaghtani: Mongke, Kublai, Hulagu, Ariq Boke. Checked 2026-12-26: en.wikipedia.org/wiki/Tolui (issue/father) + Ariq Boke page (father Tolui)."
 }

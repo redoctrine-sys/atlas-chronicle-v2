@@ -56,7 +56,7 @@ STAGES = {
                      "rel-timeline", "flag", "coa", "troop",
                      "panah-gerak", "panah-contact", "shield",
                      "ship", "city-pin", "pin-api",
-                     "banner-label"},
+                     "banner-label", "kepung"},
     "04-shot-plan": {"story-and-shots"},
     "05-video-creator": {"scene", "motion", "effects", "sync"},
     "06-audio": {"bgm-sfx-creator"},
@@ -65,7 +65,7 @@ STAGES = {
 }
 SPECIFIC_ASSET = {"flag", "coa", "troop", "panah-gerak",
                   "panah-contact", "shield", "ship", "city-pin",
-                  "pin-api", "banner-label"}
+                  "pin-api", "banner-label", "kepung"}
 TOP_OK = {"README.md", "CHANGELOG.md", "LICENSE", ".gitignore",
           ".gitattributes", "reference", "skill", "scripts"}
 BINARY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".zip",

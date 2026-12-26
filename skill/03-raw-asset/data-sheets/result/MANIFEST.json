@@ -28,8 +28,8 @@
  },
  {
   "name": "family-tree/20261225-umum-data-sheets-family-tree-pohon-mongol.json",
-  "size": 12082,
-  "sha256": "798def5dc0bfb9a01a26304a0645c4211c6893616c28896ac14b46c8745c9d29",
+  "size": 13967,
+  "sha256": "a126af16a31774bbddbdad1b63a773710663d540a85502ffe5775613d84747ae",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
   "status": "test — D-05 family tree jenis disetujui Skipper 2026-12-24 gaya bawah, cacat contoh tercatat wajib diperbaiki sebelum produksi; UNSELECTED — awaiting Skipper selection",
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/data/pohon-mongol.json",
@@ -268,5 +268,61 @@
   "status": "[UNSELECTED calon — awaiting Skipper selection] contact sheet for per-folder verdict 2026-12-25",
   "source": "generated calon 2026-12-25 contact sheet",
   "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-contact-sheet.png"
+ },
+ {
+  "name": "family-tree/20261226-umum-data-sheets-family-tree-pohon-mongol-dasar.png",
+  "size": 142643,
+  "sha256": "8764eaf5d52c27086a6beb438a3d07cdbe0a4b0b82cf17af162df59ff0d7750c",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/uji_terkecil.py + pohon_keluarga.py"
+ },
+ {
+  "name": "family-tree/20261226-umum-data-sheets-family-tree-pohon-mongol-retak.png",
+  "size": 173984,
+  "sha256": "0b2561b1f698ea140907ae37d88cdc834b62f4aa80288c6a2c4e766a22bab36b",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/uji_terkecil.py + pohon_keluarga.py"
+ },
+ {
+  "name": "claim-sheet/20261226-baghdad-data-sheets-claim-sheet-aleppo-damascus.png",
+  "size": 105875,
+  "sha256": "2b5af5f3c51a0fb8d523b4188b2d25d4ca3e587af63cfe173b93f4741db4ef68",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/uji_terkecil.py + lembar_klaim.py"
+ },
+ {
+  "name": "claim-sheet/20261226-baghdad-data-sheets-claim-sheet-rantai-khalifah.png",
+  "size": 92738,
+  "sha256": "e5bb4108d1f0ec8914e593b3d1e48e522708488af999330a6b804885556e7572",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/uji_terkecil.py + lembar_klaim.gambar_rantai"
+ },
+ {
+  "name": "a3/20261226-baghdad-data-sheets-a3-korban-baghdad-uji.png",
+  "size": 94205,
+  "sha256": "438db6c9901308b17c7f0f98c1eafcf5f66061a019b27a2884ae013b2a8b4b53",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/uji_terkecil.py + lembar_klaim.py"
+ },
+ {
+  "name": "contact-sheet/20261226-baghdad-data-sheets-contact-sheet-uji-terkecil.png",
+  "size": 348179,
+  "sha256": "ff34ed92b994a4ddf4cad6fc711d7ab559440f00acf632e6fe6ce80b74de0961",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/uji_terkecil.py"
+ },
+ {
+  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-lima-keluarga-token.png",
+  "size": 736929,
+  "sha256": "9c5f572a6deada68b303f2b5efd01f59db6077809a33e565772ed13592eb9f32",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/uji_terkecil.py"
  }
 ]

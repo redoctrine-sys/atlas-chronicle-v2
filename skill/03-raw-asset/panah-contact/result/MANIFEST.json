@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "name": "20261226-umum-panah-contact-panah-contact-alpha.png",
+  "size": 46452,
+  "sha256": "3ef95e68f8e57f6388a474f4744a7a894e79b5716b05470345fca010e3987c18",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye (mark rule itself LOCKED)",
+  "source": "creator/scripts/panah_contact.py"
+ },
+ {
+  "name": "20261226-umum-panah-contact-x-lingkaran-alpha.png",
+  "size": 60142,
+  "sha256": "9506dd8a29e2860a1e61d0a2fa949a161d2456fee715262fbe4fa7f0db0ed3d4",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye (mark rule itself LOCKED)",
+  "source": "creator/scripts/panah_contact.py"
+ }
+]

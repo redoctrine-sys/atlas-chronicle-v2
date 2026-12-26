@@ -52,5 +52,29 @@
   "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
   "status": "T5 locked strong wash reference tactical-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
   "source": "~/workspace/your_files/tactical-wash-kuat-terkunci-20261223.png | moved from textures-frames/result/wash/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png 2026-12-26, textures-frames deleted on Skipper order"
+ },
+ {
+  "name": "furniture/20261226-umum-environment-furniture-border-sobekan-alpha.png",
+  "size": 136683,
+  "sha256": "fd6bf2bc49e000424fd7ac2695d11248ddc7000f76944966d49c3322b2391630",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/furniture.py"
+ },
+ {
+  "name": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+  "size": 122473,
+  "sha256": "2839a18e1537e3babdea341e7e64aa46e58e52e4e55be3cc8a5b5e39debd29a3",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/furniture.py"
+ },
+ {
+  "name": "furniture/20261226-umum-environment-furniture-scale-bar-alpha.png",
+  "size": 8489,
+  "sha256": "72ff2b77778ac05b908236ed74bb428a5fcb9b21667491de2f7cf5e26f8f14b1",
+  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
+  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "source": "creator/scripts/furniture.py"
  }
 ]

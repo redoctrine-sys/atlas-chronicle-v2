@@ -1,5 +1,24 @@
 # Changelog — data-sheets
 
+## [4.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:47-17:51 WIB
+  ("Yaudah. Terapkan saran mereka", "Kalau perlu generatif
+  gapapa", font Cormorant+Italianno utama Alegreya opsi tambahan,
+  "Lanjutkan keduanya juga"), applying the Opus+Gemini
+  data-sheet/raw-asset review. Form [TEST pending Skipper]
+  unless a lock is named.
+- What: five families in creator/data-sheets-rules.md §5;
+  lembar_klaim one two-column engine (A3/D-06/D-09, before-after
+  and quote inside families) + gambar_rantai D-08; panel/pohon
+  overflow gates, no silent truncation; Cormorant SC + Italianno
+  primary font, Alegreya documented option; Mongol tree Tolui
+  node, neutral colour, subtitle-safe plaque, fresh 20261226
+  proof renders + Aleppo-Damascus, A3 korban, rantai khalifah,
+  contact sheets (uji_terkecil.py).
+- Why: one rule one home; gaps closed with proof renders, missing
+  sourced material recorded BELUM ADA instead of invented.
+
 ## [4.0.1] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 09:34 WIB

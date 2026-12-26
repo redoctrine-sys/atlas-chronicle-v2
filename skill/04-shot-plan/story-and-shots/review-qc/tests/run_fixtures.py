@@ -14,6 +14,17 @@ mask gate + composite base (§1D), furniture tightening (§1A,
 scale-bar removed, compass war/micro), tahan dari==ke, anchor
 name/label/inset, ST-37 missing HELD + lag-row unification,
 gap masking, wrong-type readable FAIL.
+Probes 04-H cover lane D2 (Opus review 612bd25 celah 1-9 + false
+FAIL list): negara_vo without VO evidence FAILs, mask missing
+HELDs, polos needs manifest evidence, furniture matched to
+pasukan/kontak both ways, banner cloth vs banner-nama vs leader
+shield triggers, duplicate/conflicting entries, negative lag,
+river/sea anchor labels, alias outside the 18, aset_ref wrong
+type, efek name sync with efek_beat.JENIS, kartu tokoh/family
+tree vocabulary, hash-bound G-SHOT bukti, Paradox two credits.
+Two 04-F/04-G probes that ratified the old holes are reversed
+in place (banner+pasukan[] kontinu PASSes; Mamluks declared
+without VO evidence FAILs).
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -208,14 +219,15 @@ def main():
         for b in m["beats"][1:]:
             b["peran"] = "peta"; b["durasi_detik"] = 25; b["efek"] = []
             b.pop("pasukan", None)
-            b.setdefault("zoom", {"jenis": "kontinu", "dari": 3, "ke": 3,
-                                  "gerak": "tahan", "kata_pemicu": "library"})
-            b.setdefault("pusat", "Baghdad"); b.setdefault("alasan_zoom", "hold")
-            b.setdefault("jangkar_lokasi", {"nama": "Baghdad", "jenis": "kota-berlabel",
-                                            "cara_baca": "berlabel"})
-            b.setdefault("furniture", ["label-kota", "tahun", "subtitle", "border"])
-            b.setdefault("negara_vo", []); b.setdefault("mask", [])
-            b.setdefault("jenis_base", "polos")
+            b["zoom"] = {"jenis": "kontinu", "dari": 3, "ke": 3,
+                         "gerak": "tahan"}
+            b["pusat"] = "Baghdad"; b["alasan_zoom"] = "hold"
+            b["jangkar_lokasi"] = {"nama": "Baghdad", "jenis": "kota-berlabel",
+                                   "cara_baca": "berlabel"}
+            b["furniture"] = ["label-kota", "tahun", "subtitle", "border"]
+            b["negara_vo"] = []; b["mask"] = []
+            # polos only with manifest evidence (lane D2)
+            b["aset_ref"] = "env/world-vox"; b["jenis_base"] = "polos"
             b["fungsi_kalimat"] = "di-mana-ke-mana"
         rc, out = probe(manifest=m)
         expect("04-E pacing monotony + >45s no-new-info WARN item 18, PASS",
@@ -246,11 +258,22 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-F banner on war beat FAILs §1A",
                rc == 1 and "banner on war" in out, out)
+        # REVERSED lane D2: banner cloth + pasukan[] on kontinu is
+        # the §1A unit marker, not a violation; banner cloth +
+        # troop-block furniture is.
         m = copy.deepcopy(good); m["beats"][1]["furniture"].append("banner")
-        m["beats"][1]["pasukan"] = [{"pihak": "Hulagu", "gerak": True}]
+        m["beats"][1]["kredit_game"] = "ck3"
+        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
+                                     "wujud": "banner",
+                                     "banner": {"bentuk": "swallowtail",
+                                                "warna_kain": "hitam"}}]
         rc, out = probe(manifest=m)
-        expect("04-F banner together with troops FAILs §1A",
-               rc == 1 and "banner together with troop" in out, out)
+        expect("04-F/H banner cloth + pasukan[] on kontinu PASSes §1A (reversed)",
+               rc == 0 and "banner" not in out, out)
+        m["beats"][1]["furniture"].append("pasukan")
+        rc, out = probe(manifest=m)
+        expect("04-H banner cloth + troop-block furniture FAILs §1A",
+               rc == 1 and "banner cloth together with troop-block" in out, out)
         m = copy.deepcopy(good); m["beats"][1]["furniture"].append("pasukan")
         rc, out = probe(manifest=m)
         expect("04-F troop furniture on kontinu FAILs §1A",
@@ -308,11 +331,14 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-G mask mamluk+byzantium on Baghdad beat FAILs §1D",
                rc == 1 and "mask 'mamluk'" in out and "mask 'byzantium'" in out, out)
+        # REVERSED lane D2: declaring Mamluks in negara_vo+mask on a
+        # beat whose VO never names them was the planner-assertion
+        # hole (celah 1); it FAILs now.
         m = copy.deepcopy(good)
         m["beats"][1]["negara_vo"] = ["Mamluks"]; m["beats"][1]["mask"] = ["mamluk"]
         rc, out = probe(manifest=m)
-        expect("04-G alias Mamluks in negara_vo covers mask mamluk, PASS",
-               rc == 0 and "mask gate" not in out, out)
+        expect("04-G/H negara_vo Mamluks without VO evidence FAILs §1D (reversed)",
+               rc == 1 and "not evidenced in vo" in out, out)
         m = copy.deepcopy(good)
         del m["beats"][1]["negara_vo"]; del m["beats"][1]["mask"]
         rc, out = probe(manifest=m)
@@ -460,6 +486,326 @@ def main():
             rc, out = probe(manifest=m)
             expect(f"04-G wrong type {name} FAILs readable, no traceback",
                    rc == 1 and "FAIL" in out and "Traceback" not in out, out)
+        # 04-H: lane D2 regression probes (Opus 612bd25 celah 1-9)
+        m = copy.deepcopy(good); del m["beats"][1]["mask"]
+        rc, out = probe(manifest=m)
+        expect("04-H mask[] missing (negara_vo declared) HELDs render",
+               rc == 2 and "mask[] not declared" in out, out)
+        rc, out = probe(manifest=m, stage="sheet")
+        expect("04-H mask[] missing WARNs sheet, PASS",
+               rc == 0 and "mask[] not declared" in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["negara_vo"]; m["beats"][1]["mask"] = []
+        rc, out = probe(manifest=m)
+        expect("04-H negara_vo[] missing with mask [] HELDs render",
+               rc == 2 and "negara_vo[] not declared" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["aset_ref"] = "still/library"  # no jenis_base in manifest
+        rc, out = probe(manifest=m)
+        expect("04-H polos claimed on still asset without manifest evidence FAILs",
+               rc == 1 and "plain-base claim" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["furniture"] = []
+        rc, out = probe(manifest=m)
+        expect("04-H furniture [] on map beat FAILs subtitle, border WARNs §1A",
+               rc == 1 and "FAIL" in out and "subtitle not in furniture" in out
+               and "border not in furniture" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["pasukan"] = [{"pihak": "Hulagu", "gerak": True}]
+        rc, out = probe(manifest=m)
+        expect("04-H pasukan[] kontinu without banner cloth FAILs",
+               rc == 1 and "without banner" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["pasukan"][0]["kontak"] = True
+        rc, out = probe(manifest=m)
+        expect("04-H kontak war without contact furniture FAILs",
+               rc == 1 and "contact furniture not" in out, out)
+        m["beats"][2]["furniture"].append("contact")
+        rc, out = probe(manifest=m)
+        expect("04-H kontak war with contact furniture PASSes",
+               rc == 0 and "contact" not in out, out)
+        m = copy.deepcopy(good); m["beats"][2]["furniture"].append("contact")
+        rc, out = probe(manifest=m)
+        expect("04-H contact furniture without kontak FAILs",
+               rc == 1 and "no pasukan kontak" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["furniture"] = [f for f in m["beats"][2]["furniture"]
+                                      if f != "pasukan"]
+        rc, out = probe(manifest=m)
+        expect("04-H pasukan[] war without pasukan furniture FAILs",
+               rc == 1 and "without pasukan furniture" in out, out)
+        m = copy.deepcopy(good); m["beats"][2]["pasukan"] = []
+        rc, out = probe(manifest=m)
+        expect("04-H pasukan/shield furniture without pasukan[] FAILs",
+               rc == 1 and "pasukan[] empty" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["furniture"] += [{"jenis": "legend", "sifat": "permanen"},
+                                       {"jenis": "legend", "sifat": "sementara"}]
+        rc, out = probe(manifest=m)
+        expect("04-H legend permanen+sementara duplicate/conflict FAILs",
+               rc == 1 and "conflicting sifat" in out, out)
+        m = copy.deepcopy(good); m["beats"][3]["lag_detik"] = -50
+        rc, out = probe(manifest=m)
+        expect("04-H still lag -50s HELDs render [TEST lower bound]",
+               rc == 2 and "lower bound" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["furniture"] = [f for f in m["beats"][2]["furniture"]
+                                      if f != "label-sungai"]
+        rc, out = probe(manifest=m)
+        expect("04-H sungai anchor berlabel without label-sungai FAILs",
+               rc == 1 and "no label-sungai declared" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["jangkar_lokasi"] = {"nama": "Mediterranean",
+                                           "jenis": "laut",
+                                           "cara_baca": "berlabel"}
+        m["beats"][1]["furniture"].append("label-laut")
+        rc, out = probe(manifest=m)
+        expect("04-H laut anchor with label-laut PASSes (vocab known)",
+               rc == 0 and "label-laut" not in out, out)
+        # alias outside the 18 + ambiguous bare word
+        m = copy.deepcopy(good); v = copy.deepcopy(vo)
+        teks = "The Ayyubids held Damascus, and France watched."
+        m["beats"][1]["vo"] = teks
+        m["beats"][1]["zoom"]["kata_pemicu"] = "Damascus"
+        m["beats"][1]["negara_vo"] = ["ayyubid", "france"]
+        m["beats"][1]["mask"] = ["ayyubid"]
+        for u in v["unit"]:
+            if u["id_baris"] == "B1-01": u["teks_kanon"] = teks
+        rc, out = probe(manifest=m, vo_m=v)
+        expect("04-H ayyubid+france evidenced in VO PASS (alias luar 18)",
+               rc == 0 and "not evidenced" not in out, out)
+        m = copy.deepcopy(good); v = copy.deepcopy(vo)
+        teks = "In Baghdad, a song rose over the river."
+        m["beats"][1]["vo"] = teks
+        m["beats"][1]["negara_vo"] = ["song"]; m["beats"][1]["mask"] = ["song"]
+        for u in v["unit"]:
+            if u["id_baris"] == "B1-01": u["teks_kanon"] = teks
+        rc, out = probe(manifest=m, vo_m=v)
+        expect("04-H bare word song is not Song-dynasty evidence FAILs",
+               rc == 1 and "not evidenced in vo" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["negara_vo"] = ["abbasid", "Abbasids"]
+        rc, out = probe(manifest=m)
+        expect("04-H negara_vo canonical duplicate FAILs",
+               rc == 1 and "duplicate entry" in out, out)
+        # aset_ref types
+        m = copy.deepcopy(good); m["beats"][3]["aset_ref"] = ["still/library"]
+        rc, out = probe(manifest=m)
+        expect("04-H still aset_ref list[str] + still.status PASSes",
+               rc == 0 and "Traceback" not in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][3]["aset_ref"] = 123; m["beats"][3]["fallback"] = 1
+        rc, out = probe(manifest=m)
+        expect("04-H aset_ref int FAILs readable, fallback finding not masked",
+               rc == 1 and "aset_ref must be a string" in out
+               and "fallback must be integer 0" in out
+               and "Traceback" not in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][3]["aset_ref"] = ["still/library", "still/library"]
+        rc, out = probe(manifest=m)
+        expect("04-H aset_ref duplicate FAILs",
+               rc == 1 and "aset_ref duplicate" in out, out)
+        # efek name sync with engine dispatcher
+        import importlib.util, re as _re
+        _spec = importlib.util.spec_from_file_location("shotplan_check", CHECK)
+        _sc = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_sc)
+        _efek_src = (HERE.parents[3] / "05-video-creator" / "effects"
+                     / "creator" / "scripts" / "efek_beat.py").read_text(encoding="utf-8")
+        _jenis = _re.search(r"JENIS = \((.*?)\)", _efek_src, _re.S).group(1)
+        _engine = set(_re.findall(r"'([a-z-]+)'", _jenis))
+        expect(f"04-H efek_beat.JENIS {len(_engine)} kinds all in gate MODE_EFEK",
+               len(_engine) == 17 and _engine <= set(_sc.MODE_EFEK),
+               str(sorted(_engine - set(_sc.MODE_EFEK))))
+        m = copy.deepcopy(good)
+        m["beats"][1]["efek"][0]["jenis"] = "belah-wilayah"
+        rc, out = probe(manifest=m)
+        expect("04-H engine efek belah-wilayah known, fills gap, PASS",
+               rc == 0 and "does not fill" not in out, out)
+        # kartu tokoh / family tree vocabulary
+        m = copy.deepcopy(good); b = m["beats"][3]
+        b["peran"] = "data"; b["keluarga_data"] = "tokoh"
+        b["fungsi_kalimat"] = "siapa"; b["kartu_tokoh_variasi"] = "panel-lengkung"
+        rc, out = probe(manifest=m)
+        expect("04-H kartu tokoh panel-lengkung PASSes §9 vocab",
+               rc == 0 and "kartu_tokoh" not in out, out)
+        m["beats"][3]["kartu_tokoh_variasi"] = "panel-emas"
+        rc, out = probe(manifest=m)
+        expect("04-H kartu tokoh invalid variasi FAILs",
+               rc == 1 and "kartu_tokoh_variasi" in out, out)
+        m = copy.deepcopy(good); b = m["beats"][3]
+        b["peran"] = "data"; b["keluarga_data"] = "relasi"
+        b["fungsi_kalimat"] = "hubungan-keluarga"
+        b["family_tree_model"] = "lima-layer-base-parch"
+        rc, out = probe(manifest=m)
+        expect("04-H family tree lima-layer PASSes §10 vocab",
+               rc == 0 and "family_tree" not in out, out)
+        m["beats"][3]["keluarga_data"] = "tokoh"
+        rc, out = probe(manifest=m)
+        expect("04-H family_tree_model on tokoh beat FAILs",
+               rc == 1 and "family_tree_model on a beat" in out, out)
+        # banner-nama trigger
+        m = copy.deepcopy(good)
+        m["beats"][1]["furniture"].append("banner-nama")
+        m["beats"][1]["teks_layar"] = []
+        rc, out = probe(manifest=m)
+        expect("04-H banner-nama without name text FAILs",
+               rc == 1 and "banner-nama declared but no name" in out, out)
+        m["beats"][1]["teks_layar"] = ["Baghdad"]
+        m["beats"][1]["kredit_game"] = "ck3"
+        rc, out = probe(manifest=m)
+        expect("04-H banner-nama with name text PASSes",
+               rc == 0 and "banner-nama" not in out, out)
+        # hash-bound G-SHOT bukti
+        (td / "m.json").write_text(json.dumps(good), encoding="utf-8")
+        (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8")
+        (td / "aset.json").write_text(json.dumps(assets), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", str(CHECK),
+                            "--manifest", str(td / "m.json"),
+                            "--stage", "render",
+                            "--script", str(td / "script.md"),
+                            "--vo-manifest", str(td / "vo.json"),
+                            "--asset-manifest", str(td / "aset.json"),
+                            "--tulis-bukti", str(td / "bukti.json")],
+                           capture_output=True, text=True)
+        expect("04-H render PASS writes hash-bound bukti",
+               r.returncode == 0 and (td / "bukti.json").is_file(),
+               r.stdout + r.stderr)
+        r = subprocess.run([sys.executable, "-I", str(CHECK),
+                            "--manifest", str(td / "m.json"),
+                            "--cek-bukti", str(td / "bukti.json")],
+                           capture_output=True, text=True)
+        expect("04-H cek-bukti verifies same manifest PASS",
+               r.returncode == 0 and "verified" in r.stdout, r.stdout)
+        m2 = copy.deepcopy(good); m2["blok"] = "B2"
+        (td / "m2.json").write_text(json.dumps(m2), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", str(CHECK),
+                            "--manifest", str(td / "m2.json"),
+                            "--cek-bukti", str(td / "bukti.json")],
+                           capture_output=True, text=True)
+        expect("04-H cek-bukti rejects bukti for another manifest",
+               r.returncode == 1 and "does not match" in r.stdout, r.stdout)
+        r = subprocess.run([sys.executable, "-I", str(CHECK),
+                            "--manifest", str(td / "m.json"),
+                            "--cek-bukti", str(td / "bukti.json"),
+                            "--blok", "2"],
+                           capture_output=True, text=True)
+        expect("04-I cek-bukti rejects bukti for another block",
+               r.returncode == 1 and "another block" in r.stdout, r.stdout)
+        r = subprocess.run([sys.executable, "-I", str(CHECK),
+                            "--manifest", str(td / "m.json"),
+                            "--cek-bukti", str(td / "bukti.json"),
+                            "--blok", "1"],
+                           capture_output=True, text=True)
+        expect("04-I cek-bukti accepts bukti for its own block",
+               r.returncode == 0 and "verified" in r.stdout, r.stdout)
+        # Paradox two credits (celah 9)
+        sys.path.insert(0, str(HERE.parents[3] / "03-raw-asset"))
+        from asset_manifest import licence_state
+        expect("04-H paradox-credit ck3db.com alone FAILs",
+               licence_state({"licence_status": "paradox-credit",
+                              "source": "ck3db.com"})[0] == "fail", "")
+        expect("04-H paradox-credit both credits recorded PASSes",
+               licence_state({"licence_status": "paradox-credit",
+                              "source": "ck3db.com",
+                              "attribution": "credit: Paradox Interactive"})[0] == "ok", "")
+        # 04-I: lane A raw-asset kapan-pakai fields
+        m = copy.deepcopy(good)
+        m["beats"][2]["pasukan"][0]["wujud"] = "banner"
+        rc, out = probe(manifest=m)
+        expect("04-I pasukan wujud banner on war FAILs §1A",
+               rc == 1 and "wujud banner on war" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["kredit_game"] = "ck3"
+        m["beats"][1]["furniture"].append("banner")
+        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
+                                     "wujud": "blok"}]
+        rc, out = probe(manifest=m)
+        expect("04-I pasukan wujud blok on kontinu FAILs §1A",
+               rc == 1 and "wujud blok outside" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["pasukan"][0].update(
+            {"varian": "vassal", "pihak": "georgia"})
+        rc, out = probe(manifest=m)
+        expect("04-I vassal blok without label_asal FAILs",
+               rc == 1 and "without label_asal" in out, out)
+        m["beats"][2]["pasukan"][0]["label_asal"] = "Georgian contingent"
+        rc, out = probe(manifest=m)
+        expect("04-I vassal blok with label_asal PASSes",
+               rc == 0 and "label_asal" not in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["simbol"] = [{"jenis": "api", "di": "Baghdad",
+                                    "kata_pemicu": "Baghdad"}]
+        rc, out = probe(manifest=m)
+        expect("04-I simbol api without city pin same place FAILs",
+               rc == 1 and "without a city pin" in out, out)
+        m["beats"][1]["simbol"].append({"jenis": "pin-besar",
+                                        "di": "Baghdad"})
+        rc, out = probe(manifest=m)
+        expect("04-I simbol api over pin-besar same place PASSes",
+               rc == 0 and "simbol api" not in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["simbol"] = [{"jenis": "ponton"}]
+        rc, out = probe(manifest=m)
+        expect("04-I kepung simbol without kata_pemicu in vo FAILs",
+               rc == 1 and "kepung" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["kredit_game"] = "ck3"
+        m["beats"][1]["furniture"] += ["banner", "banner-nama"]
+        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
+                                     "wujud": "banner",
+                                     "banner": {"bentuk": "swallowtail",
+                                                "warna_kain": "hitam"}}]
+        m["beats"][1]["identitas_pihak"] = [
+            {"pihak": "mongol", "cara": "banner-nama"}]
+        rc, out = probe(manifest=m)
+        expect("04-I banner-nama beside same party banner cloth FAILs",
+               rc == 1 and "beside its banner cloth" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["identitas_pihak"].append(
+            {"pihak": "abbasid", "cara": "banner-nama"})
+        rc, out = probe(manifest=m)
+        expect("04-I two map names for one party FAILs",
+               rc == 1 and "two map names" in out, out)
+        m = copy.deepcopy(good); del m["beats"][2]["kredit_game"]
+        rc, out = probe(manifest=m)
+        expect("04-I shield art without kredit_game FAILs",
+               rc == 1 and "kredit_game" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["rute_aset"] = "belum-ada"
+        rc, out = probe(manifest=m)
+        expect("04-I rute_aset belum-ada without celah_aset FAILs",
+               rc == 1 and "belum-ada without celah_aset" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["furniture"].append("shield-kota")
+        rc, out = probe(manifest=m)
+        expect("04-I shield-kota HELDs pending Skipper T-09 vs §1A",
+               rc == 2 and "shield-kota" in out and "pending Skipper" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["aset_ref"] = ("base-map/20261226-baghdad-"
+                                     "environment-base-map-opsi-b-region.png")
+        rc, out = probe(manifest=m)
+        expect("04-I opsi-B composite panel declared polos FAILs",
+               rc == 1 and "jenis_base declared 'polos'" in out, out)
+        m = copy.deepcopy(good); b = m["beats"][3]
+        b["peran"] = "data"; b["keluarga_data"] = "tokoh"
+        b["fungsi_kalimat"] = "siapa"
+        b["kartu"] = {"varian": "tokoh-a", "border": "scroll-1",
+                      "peletakan": "kiri"}
+        b["kartu_tokoh_variasi"] = "sketsa-sepia"
+        rc, out = probe(manifest=m)
+        expect("04-I kartu tokoh-a conflicts kartu_tokoh_variasi FAILs",
+               rc == 1 and "conflicts with kartu_tokoh_variasi" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["kredit_game"] = "ck3"
+        m["beats"][1]["furniture"] += ["banner", "contact"]
+        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
+                                     "kontak": True, "wujud": "banner",
+                                     "banner": {"bentuk": "swallowtail",
+                                                "warna_kain": "hitam"}}]
+        rc, out = probe(manifest=m)
+        expect("04-I contact on kontinu WARNs [TEST pending Skipper], PASS",
+               rc == 0 and "contact mark on kontinu" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["simbol"] = [{"jenis": "panah-serang",
+                                    "kata_pemicu": "Baghdad"}]
+        rc, out = probe(manifest=m)
+        expect("04-I panah on kontinu WARNs [TEST], PASS",
+               rc == 0 and "panah-serang on kontinu" in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

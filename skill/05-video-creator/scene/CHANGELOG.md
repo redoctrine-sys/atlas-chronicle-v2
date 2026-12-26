@@ -1,6 +1,22 @@
 # Changelog — scene
 
 
+## [1.5.0] - 2026-12-26
+
+- Who: Kowalski (lane D2), Opus review perbaikan 2026-12-26
+  (P0-3), Skipper loop order 23:05 WIB (no file deleted).
+- What: ep2_frame.compose_ep2 no longer draws compass or scale
+  bar on war/micro (environment §1A locked: compass world zoom
+  only then fade, scale bar not used; draw_kompas_scale stays
+  defined for legacy, compose never calls it). Inset+legend
+  alpha mechanism shot["inset_legend_alpha"] 0..1 for the §1A
+  conditional-brief-then-fade behaviour; alpha 0 draws nothing
+  and rects stay None. pixel_qc (08-qc) aligned in the same
+  package: kompas/scale_bar forbidden war/micro, inset/legend
+  no longer mandatory every frame.
+- Why: ep2 frames violated §1A and pixel QC mandated the
+  violation. Minor: furniture draw + alpha mechanism.
+
 ## [1.4.0] - 2026-12-26
 
 - Who: Kowalski (subagent lane shot-plan gate), Skipper approved

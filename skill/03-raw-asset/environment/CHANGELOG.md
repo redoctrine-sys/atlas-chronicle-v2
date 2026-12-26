@@ -1,8 +1,11 @@
 # Changelog — environment
 
 
-## [6.13.0] - 2026-12-26
+## [6.14.0] - 2026-12-26
 
+- Integrasi lane G: lane F dan lane D sama-sama menaikkan
+  6.12.1 ke 6.13.0; gabungan keduanya dicatat 6.14.0,
+  isi kedua lane dipertahankan utuh di bawah.
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan
   per kelompok + laporan lane A kapan-pakai, atas perintah
   Skipper 2026-12-26 23:05-23:06 WIB. Model terkunci tidak
@@ -14,6 +17,20 @@
   harus konsisten antar SKILL/README/rules/MANIFEST/checker
   supaya perencana shot-plan tidak menebak dan aset
   superseded/NOT verified tidak lolos diam-diam.
+- Who: Kowalski (lane D2), Opus gate review 612bd25 + lane A,
+  Skipper loop order 2026-12-26 23:05 WIB (no deletion).
+- What: tier_render alias table +ayyubid/france and
+  byzantines/georgians plurals [TEST pending Skipper which
+  parties outside the 18 are official]; ambiguous bare "song"/
+  "latin"/"china" removed as VO evidence (canonical id still
+  resolves). build_war16 no longer draws scale bar or compass on
+  war; build_tactical16 no longer draws scale bar (environment
+  §1A locked: compass world zoom only then fade, scale bar not
+  used). Opsi-B panel MANIFEST entries carry jenis_base
+  komposit (panel komposit, plain tier §1D BELUM ADA).
+- Why: VO naming Ayyubids/France could never pass the mask gate,
+  a song could pass as Song dynasty, and specimen builders still
+  drew furniture §1A removed. Minor: alias rows + builder draws.
 
 ## [6.12.1] - 2026-12-26
 

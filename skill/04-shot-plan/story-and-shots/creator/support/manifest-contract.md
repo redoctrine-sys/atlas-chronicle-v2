@@ -25,8 +25,8 @@ stays readable.
 | `baris[]` | VO line codes covered (explicit merges) |
 | `vo` | exact locked-script text of the beat |
 | `peran` | `peta\|still\|data\|rel` |
-| `aset_ref` | raw-asset manifest reference(s) this beat depends on; `null` only with `celah_aset` naming the gap |
-| `efek[]` | `{jenis, kata_pemicu, durasi_detik, data, mulai, target, redup[], keadaan_akhir}`; `kata_pemicu` exact substring of `vo`; uninstalled effect `jenis` carries `[BELUM ADA DI ENGINE]`. Internal-beat fields [TEST 2026-12-26 Opus A1/A5, WARN item 22]: `mulai` seconds from beat start in [0, `durasi_detik`), entries ordered by `mulai`; `target` what it acts on; `redup[]` names dimmed (`[]` = none, explicit); `keadaan_akhir` state left behind. Motion mode is derived from `jenis` by the checker (stepped: route-draw/arrow-grow/leader-grow/highlight/dim/container-fill/label-stagger/pin-drop/contact-pop/hatch-grow/counter; kontinu: wash-reveal/border-morph/merge/trail-fade), never typed — a typed `mode_gerak` disagreeing with the derived mode WARNs, an unlisted `jenis` is NOT MEASURED |
+| `aset_ref` | raw-asset manifest reference(s) this beat depends on: a string or list of strings, no duplicates; wrong type FAILs readably (lane D2); `null` only with `celah_aset` naming the gap |
+| `efek[]` | `{jenis, kata_pemicu, durasi_detik, data, mulai, target, redup[], keadaan_akhir}`; `kata_pemicu` exact substring of `vo`; uninstalled effect `jenis` carries `[BELUM ADA DI ENGINE]`. Internal-beat fields [TEST 2026-12-26 Opus A1/A5, WARN item 22]: `mulai` seconds from beat start in [0, `durasi_detik`), entries ordered by `mulai`; `target` what it acts on; `redup[]` names dimmed (`[]` = none, explicit); `keadaan_akhir` state left behind. Motion mode is derived from `jenis` by the checker (stepped: route-draw/arrow-grow/leader-grow/highlight/dim/container-fill/label-stagger/pin-drop/contact-pop/hatch-grow/counter + engine arsir-tumbuh/dim-wilayah/border-chase/rute-draw-on/panah-lengkung/pin-spring/leader-line/api-berdenyut/data-sheet; kontinu: wash-reveal/border-morph/merge/trail-fade + engine belah-wilayah/gabung-wilayah/wash-menyebar/jejak-memudar/kamera-drift/momentum-handoff — the 17 `efek_beat.JENIS` names are the same vocabulary, sync-probed lane D2), never typed — a typed `mode_gerak` disagreeing with the derived mode WARNs, an unlisted `jenis` is NOT MEASURED |
 | `teks_layar[]` | English viewer text only; no codes/status |
 | `catatan` | production notes, codes, verification status |
 
@@ -51,12 +51,15 @@ Map beats also carry, checked by G-SHOT item 23:
   is the anchor). `nama` must be a real geographic name (no
   `-`/placeholder); a labelled city/territory anchor needs its
   label declared (`label-kota`/`label-wilayah` in `furniture[]`,
-  or `label_baca`/`teks_layar` naming it); an inset anchor needs a
-  declared temporary inset in `furniture[]`.
+  or `label_baca`/`teks_layar` naming it); sungai/laut/danau/
+  pegunungan anchors read `berlabel` likewise need
+  `label-sungai`/`label-laut`/`label-danau`/`label-pegunungan`
+  (lane D2); an inset anchor needs a declared temporary inset in
+  `furniture[]`.
 - `furniture[]` [behaviour LOCKED environment §1A 2026-12-26 13:46;
   gate tightened 2026-12-26 Opus pre-render review, Skipper
   approved]: entries are names from
-  `banner|banner-nama|pasukan|shield|inset|legend|kompas|label-wilayah|label-kota|tahun|kartu-tanggal|subtitle|border|contact|city-pin|pin-api`,
+  `banner|banner-nama|pasukan|shield|inset|legend|kompas|label-wilayah|label-kota|label-sungai|label-laut|label-danau|label-pegunungan|tahun|kartu-tanggal|subtitle|border|contact|city-pin|pin-api`,
   or `{jenis, sifat: sementara|permanen}` (inset/legend must use
   this form). Undeclared on a map beat HELDs at render (WARN at
   sheet); non-list/bad entry and unknown names FAIL; `scale-bar`
@@ -69,23 +72,38 @@ Map beats also carry, checked by G-SHOT item 23:
   permanent on kontinu included), kompas on war/micro or non-map
   (world zoom only, then fade; sketch compass locked 2026-12-26),
   contact outside war/micro, `kartu-tanggal` outside war/micro,
-  `tahun` on war/micro. Numeric zoom bands stay [TEST] in §1A.
+  `tahun` on war/micro. Furniture is matched to beat content
+  (lane D2): `banner` cloth (kontinu unit marker) needs
+  `pasukan[]` and never coexists with troop-block furniture;
+  `banner-nama` (name plaque) needs a name text; `shield` (leader
+  CoA, war/micro) needs `pasukan[]`; `pasukan[]` kontinu without
+  banner cloth, war/micro without pasukan+shield furniture,
+  `kontak` without `contact` furniture (or the reverse), and
+  `furniture: []` on a map beat (subtitle+border §1A) FAIL.
+  Singleton furniture (inset/legend/kompas/tahun/kartu-tanggal/
+  subtitle/border) declared twice, or any kind with conflicting
+  `sifat`, FAILs. Numeric zoom bands stay [TEST] in §1A.
   `furniture[]` may be declared on non-map beats, checked the same.
 - `negara_vo[]` + `mask[]` [LOCKED environment §1D mask gate]:
   polities named in this beat's VO, and polities whose
   wash/border/label is drawn. Mask outside `negara_vo` FAILs
-  (`tier_render.check_mask_gate`, alias table of the 18 locked
-  Baghdad parties there); mask drawn without `negara_vo` FAILs;
-  both undeclared HELDs at render (WARN sheet); a `negara_vo` entry
-  the alias table cannot evidence in the VO WARNs. Unknown polity
-  in `mask[]` FAILs (unverifiable wash).
+  (`tier_render.check_mask_gate`, alias table there: 18 locked
+  Baghdad parties + ayyubid/france [TEST pending Skipper, lane
+  D2]; ambiguous bare words like "song"/"latin" are not VO
+  evidence); mask drawn without `negara_vo` FAILs; either field
+  missing HELDs at render (WARN sheet); a `negara_vo` entry the
+  alias table cannot evidence in the beat VO FAILs (lane D2 — it
+  was WARN, which let a planner assertion pass). Unknown polity
+  and duplicate entries FAIL.
 - `jenis_base: komposit|polos` [LOCKED environment §1D]: on
   continuous-zoom beats, from the beat or the asset-manifest entry
   (manifest wins; known locked world PNGs are komposit, declaring
-  them polos FAILs). Composite HELDs a zoom sheet and FAILs
-  render; undeclared HELDs at render. Plain base tiers are BELUM
-  ADA — the gate refuses honestly, it never reads the [LOCKED]
-  composite PNG as a render base.
+  them polos FAILs). `polos` needs asset-manifest evidence — a
+  beat declaration alone FAILs when an asset manifest was supplied
+  (lane D2). Composite HELDs a zoom sheet and FAILs render;
+  undeclared HELDs at render. Plain base tiers are BELUM ADA —
+  the gate refuses honestly, it never reads the [LOCKED] composite
+  PNG as a render base.
 
 Longest empty gap (jeda kosong terpanjang) [TEST 2026-12-26 Opus
 A6, item 22]: generated by the checker from timed known internal
@@ -105,11 +123,15 @@ data-sheets). Missing/mismatch WARNs, never holds the gate.
 Sync fields (one tolerance table per kind in shot-rules, item 17):
 `lag_cut_detik` cut vs VO onset [TEST +0.3…+0.8 s, WARN];
 effect/panel `lag_detik` entry vs trigger word [TEST −0.5…+0.6 s,
-WARN], effect `konten_lag_detik` ≤1 s [TEST, WARN]; still/data
-beat `lag_detik` is judged by the ST-37 row only (≤1 s passes,
->1 s FAILs [LOCKED still ST-37], missing/non-numeric HELDs at
-render — never an INFO pass, and never also WARNed by the
-efek/panel row).
+WARN], effect `konten_lag_detik` ≤1 s [TEST, WARN]; beat `lag_detik` is judged by the ST-37 row only
+(−0.5…+1 s passes, >1 s or <−0.5 s FAILs [LOCKED still ST-37],
+missing/non-numeric HELDs at render — never an INFO pass, and
+never also WARNed by the efek/panel row). Data beats also carry
+form vocabulary (lane D2): data/tokoh `kartu_tokoh_variasi:
+panel-lengkung|sketsa-sepia` (data-sheets §9 locked variations)
+and data/relasi `family_tree_model: lima-layer-base-parch`
+(data-sheets §10); invalid or wrong-family values FAIL, missing
+declaration WARNs NOT MEASURED.
 Filler: `creator/scripts/isi_field_shotplan.py` derives derivable
 fields from data already in the manifest (fungsi/keluarga,
 negara_vo alias scan, jangkar from pusat+label, jenis_base from
@@ -136,9 +158,68 @@ gate until Skipper locks it].
 Field mapping to 07/08: `kode`→`id`, `vo`→`teks_kanon`,
 `fallback`→`fallback_tier` (0 = no fallback).
 
-Troop beats: `pasukan[]{pihak, gerak|kontak}` — a listed party with
-neither motion nor contact that beat must not be drawn or legended;
-the gate fails it so the plan removes it.
+Troop beats: `pasukan[]{pihak, pemimpin, unit, aksi, kata_pemicu,
+mulai, selesai, gerak|kontak, wujud, varian, induk, label_asal,
+warna, banner{bentuk, warna_kain, aset_ref}}` — a listed party
+with neither motion nor contact that beat must not be drawn or
+legended; the gate fails it so the plan removes it.
+Representation follows zoom (§1A): `wujud: banner` cloth marks
+the acting unit at kontinu (banner cloth + `pasukan[]` passes;
+FAIL is only banner meeting the `wujud: blok` form), `wujud:
+blok` + leader shield at war/micro, `wujud: kapal` for a fleet
+unit; `varian: infanteri|leader|cav|arch|vassal` (vassal blok
+needs `label_asal` and a colour differing from `warna_induk`;
+vassal banner on kontinu is [TEST pending Skipper] WARN).
+`banner.bentuk: swallowtail|shield|membulat|lancip-v|hravenian`;
+form+cloth colour stay fixed per party per episode (change
+WARNs [TEST]). Missing `wujud`/`varian`/`banner{}` WARNs NOT
+MEASURED — FAIL only enforces [LOCKED] rules (lane A).
+
+Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
+- `simbol[]{jenis, pihak, di, kata_pemicu, mulai, selesai,
+  skematik}` — `jenis: panah-serang|panah-flank|panah-mundur|
+  panah-rout|panah-tembakan|kapal|ponton|tanggul|mesin-kepung|
+  ford|contact|api|pin-besar|pin-sedang|pin-kecil`. Unknown jenis
+  FAILs; `api` without a city pin for the same `di` FAILs;
+  kepung/ford without `kata_pemicu` in the VO FAILs (used when
+  narrated); panah on prolog/rel FAILs, on kontinu WARNs [TEST];
+  contact on kontinu WARNs [TEST pending Skipper: cut to war or
+  no mark]. `ford`/neutral-march/flood assets are BELUM ADA —
+  schematic code symbol + `skematik: true` only until Skipper
+  verdicts a form.
+- `identitas_pihak[]{pihak, cara, alasan}` — `cara:
+  label-wilayah|banner-nama|label-pasukan|popup|kartu-tokoh`.
+  Banner-nama introduces/re-anchors a party (record `alasan` for
+  re-anchoring) and never sits beside that party's banner cloth;
+  two map names (`label-wilayah` + `banner-nama`) for one party
+  FAIL. A `negara_vo` party without an entry WARNs.
+- `kredit_game: ck3|eu4|keduanya|tidak` — mandatory when
+  shield/banner/banner-nama furniture shows CoA/flag-derived art
+  (both credits locked); missing/`tidak` then FAILs.
+- `rute_aset: pakai-ulang|tumpuk-kode|render-data|generate|
+  cari-footage|belum-ada` — `belum-ada` without `celah_aset`
+  FAILs; missing WARNs.
+- `kartu{varian, border, peletakan}` — `varian: t3|tokoh-a|
+  tokoh-b|p3|a3|c3c|tree|rantai|scroll`; scroll border never the
+  same two in a row (FAIL, data-sheets scroll locked); tokoh-a/b
+  must agree with `kartu_tokoh_variasi`. Data beat without
+  `kartu{}` WARNs.
+- `mode_still: fullscreen|popup|rel|scroll|artefak` — still beat
+  without it WARNs; still without `label-ai` furniture WARNs.
+- Furniture vocabulary also: `label-pasukan`, `label-geografi`,
+  `road` (kontinu region/tactical-equivalent only, war/micro
+  FAILs), `kapal`, `judul-act`, `kartu-quote` (subtitle hidden),
+  `label-ai`, `shield-kota` (HELD render pending Skipper: T-09
+  faction shield on city labels vs §1A leader shield).
+Deferred WARN-later fields (lane A §6.6, not added): `bagian`,
+`fungsi_sumber`, `frame_km_akhir`.
+
+G-SHOT bukti (lane D2): a render-stage PASS can write a hash-bound
+proof (`shotplan_check.py --tulis-bukti bukti.json`: manifest +
+checker + input sha256). `block_engine.py` full render ep2+
+requires `--shot-manifest` + `--gshot-bukti` and verifies via
+`--cek-bukti`; preflight verifies an explicit pair and requires
+it on `--final` ep2+. A sheet-stage PASS never authorizes render.
 
 Rel beats: `peta_jenis` records the honest destination frame kind
 (`peta|still|data`).

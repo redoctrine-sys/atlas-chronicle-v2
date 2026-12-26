@@ -462,25 +462,38 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
              # banner hanya region+tactical (Skipper 2026-12-23
              # 09:26): war/micro/world dinyatakan [] = tidak ada
              "banner_rects": [] if level in ("war", "micro", "world") else None}
-    # kompas+scale war/micro di atas border, sebelum inset/legend;
-    # lebar frame micro dari deklarasi shot zoom_micro (default
-    # terkunci 20 km Skipper 2026-12-23 10:33)
-    _lebar = shot.get("zoom_micro") if level == "micro" else None
-    rects.update(draw_kompas_scale(out, level, lebar_km=_lebar))
+    # Kompas + scale bar TIDAK digambar di war/micro (environment
+    # §1A [LOCKED Skipper 2026-12-26]: kompas world zoom only then
+    # fade, scale bar not used; Opus P0-3 lane D2). draw_kompas_scale
+    # stays defined for legacy reproduction, compose never calls it.
+    # Inset+legend kondisional sebentar sesudah cut war/micro lalu
+    # fade (§1A): pemanggil menyatakan alpha lewat
+    # shot["inset_legend_alpha"] 0..1 (default 1); alpha 0 = tidak
+    # digambar, rect None dinyatakan apa adanya.
+    _alpha_il = shot.get("inset_legend_alpha", 1)
+    try:
+        _alpha_il = min(1.0, max(0.0, float(_alpha_il)))
+    except (TypeError, ValueError):
+        _alpha_il = 1.0
+    _lapis = out.copy() if _alpha_il < 1.0 else out
     parent_level = INSET_PARENT.get(level)
-    if level != "world" and parent_img is not None and parent_level:
+    if level != "world" and parent_img is not None and parent_level \
+            and _alpha_il > 0:
         rects["inset"] = draw_inset(
-            out, parent_img,
+            _lapis, parent_img,
             parent_label or parent_level.upper(), box_frac)
-    if level != "world":
+    if level != "world" and _alpha_il > 0:
         leg = shot.get("legend_ep2") or {}
         title, entries = LEGEND_BAWAAN.get(level, (None, []))
         title = leg.get("title", title)
         entries = leg.get("entries", entries)
         if title and entries:
             rects["legend"] = draw_legend(
-                out, title, [tuple(e) for e in entries],
+                _lapis, title, [tuple(e) for e in entries],
                 height=leg.get("height"))
+    if _alpha_il < 1.0 and _alpha_il > 0:
+        out = Image.blend(out, _lapis, _alpha_il)
+    rects["inset_legend_alpha"] = _alpha_il
     # Panel data sheet variasi 3 TERKUNCI (Skipper 2026-12-23
     # 11:01 "Nice. Kunci ini"): T3/P3/A3/C3c dari shot panel_data,
     # digambar sesudah legend sebelum subtitle; rect + galat gate

@@ -183,22 +183,46 @@ nothing below decides a pending verdict.
   only, never together, no morph. Numeric zoom bands stay [TEST].
   Shot-plan consequence only: every map beat declares `furniture[]`
   (names, or `{jenis, sifat: sementara|permanen}` for inset/legend)
-  and G-SHOT item 23 checks the declaration against §1A — banner on
-  war/micro or together with a troop block, troop/shield furniture
+  and G-SHOT item 23 checks the declaration against §1A and against
+  the beat's own content (lane D2 2026-12-26): three triggers are
+  not conflated — `banner` cloth marks a troop unit at
+  world-theatre/kontinu and needs `pasukan[]` (banner cloth +
+  troop-block furniture FAILs, banner cloth + `pasukan[]` passes),
+  `banner-nama` is a name plaque and needs a name text, `shield`
+  is the leader CoA at war/micro and needs `pasukan[]` there.
+  `pasukan[]` kontinu without banner cloth, war/micro without
+  pasukan+shield furniture, `kontak` without the `contact` mark
+  (or the mark without kontak), furniture `[]` on a map beat
+  (subtitle+border §1A), singleton duplicates and conflicting
+  `sifat` all FAIL. Banner on war/micro, troop/shield furniture
   outside war/micro, inset outside war/micro, permanent
-  inset/legend, date card outside war/micro, year on war/micro all
-  FAIL; inset/legend without `sifat`, permanent legend on kontinu,
-  kompas on war/micro (world zoom only, then fade), unknown
-  furniture names and `scale-bar` (removed Skipper 2026-12-26)
-  FAIL too. Undeclared `furniture[]` HELDs at render (WARN at
-  sheet): absence is not proof of compliance. Numeric zoom bands
-  stay [TEST] in §1A.
+  inset/legend, date card outside war/micro, year on war/micro,
+  inset/legend without `sifat`, kompas on war/micro (world zoom
+  only, then fade), unknown furniture names and `scale-bar`
+  (removed Skipper 2026-12-26) FAIL too. Undeclared `furniture[]`
+  HELDs at render (WARN at sheet): absence is not proof of
+  compliance. Numeric zoom bands stay [TEST] in §1A.
 - [LOCKED Skipper 2026-12-26 17:59] Mask only for VO-named
   polities + plain base separate layers: canonical home
   03-raw-asset/environment §1D, pointed to here. Shot-plan
   consequence only: map beats declare `negara_vo[]`/`mask[]` and
-  `jenis_base`; G-SHOT item 25 FAILs mask outside the VO and
-  composite base at render (plain tiers BELUM ADA).
+  `jenis_base`; G-SHOT item 25 FAILs mask outside the VO,
+  `negara_vo` without alias evidence in the beat VO (a planner
+  assertion is not evidence, lane D2), and composite base at
+  render (plain tiers BELUM ADA; opsi-B example panels are
+  composite, lane A). One of `negara_vo[]`/`mask[]` missing HELDs
+  at render. `jenis_base: polos` is only valid with
+  asset-manifest evidence; a beat declaration alone FAILs.
+- [TEST 2026-12-26 lane A, Opus raw-asset kapan-pakai] Asset
+  trigger fields are contract, severity FAIL only for [LOCKED]:
+  `pasukan[].wujud banner|blok|kapal` (+ `varian`, `banner{}`),
+  `simbol[]`, `identitas_pihak[]`, `kredit_game`, `rute_aset`,
+  `kartu{}`, `mode_still`, wider label vocabulary — see
+  manifest-contract. Banner cloth marks the acting unit at
+  kontinu; banner-nama introduces/re-anchors a party and never
+  sits beside that party's banner cloth; contact on kontinu is
+  [TEST pending Skipper] WARN (cut to war or no mark);
+  `shield-kota` HELDs pending Skipper (T-09 vs §1A).
 - [LOCKED Skipper 2026-12-26 13:48] Zoom location anchor: canonical
   home `03-raw-asset/environment` §1B, pointed to here. Shot-plan
   consequence only: every map beat names `jangkar_lokasi{nama,
@@ -299,7 +323,7 @@ Source/licence table for trial figures in this file:
   |---|---|---|---|
   | cut | `lag_cut_detik` (cut vs VO onset) | +0.3 to +0.8 s after onset | [TEST] proposal (Fern/Vox median onset→cut 0.5/0.7 s); WARN G-SHOT 17 |
   | efek/panel entry | `lag_detik`, `konten_lag_detik` | entry −0.5 to +0.6 s of trigger word; content ≤1 s after entering | [TEST] house rule above; WARN G-SHOT 17 |
-  | still/data panel | beat `lag_detik` | keyword lag ≤1 s (this row only; the efek/panel row does not also judge it) | [LOCKED still ST-37] ep2+ ERROR beyond; FAIL G-SHOT 17; missing/non-numeric HELD at render |
+  | still/data panel | beat `lag_detik` | keyword lag −0.5…+1 s (this row only; the efek/panel row does not also judge it) | [LOCKED still ST-37] ep2+ ERROR beyond +1 s; below −0.5 s FAIL too (lane D2: a negative lag is not a pass); missing/non-numeric HELD at render |
   | visual onset | measured in 05 | 0–300 ms after word onset, max 1 s | [TEST] 05 sync-rules, pointed to, not re-measured here |
 - [TEST 2026-12-25, Mayer pre-training/segmenting, lab context] Name
   before mechanism: a new actor/place/mechanism is named and shown

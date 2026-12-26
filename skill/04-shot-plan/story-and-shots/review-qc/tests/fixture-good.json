@@ -36,7 +36,7 @@
    "baris": [
     "B1-01"
    ],
-   "vo": "In Baghdad, the caliph waited.",
+   "vo": "In Baghdad, the Abbasid caliph waited.",
    "peran": "peta",
    "aset_ref": "env/world-vox",
    "durasi_detik": 5,
@@ -91,7 +91,8 @@
     "label-kota",
     "tahun",
     "subtitle",
-    "border"
+    "border",
+    "label-wilayah"
    ],
    "negara_vo": [
     "abbasid"
@@ -99,7 +100,16 @@
    "mask": [
     "abbasid"
    ],
-   "jenis_base": "polos"
+   "jenis_base": "polos",
+   "identitas_pihak": [
+    {
+     "pihak": "abbasid",
+     "cara": "label-wilayah",
+     "alasan": "wilayah disebut VO, satu nama peta"
+    }
+   ],
+   "rute_aset": "render-data",
+   "kredit_game": "tidak"
   },
   {
    "kode": "B1-02",
@@ -122,7 +132,11 @@
     {
      "pihak": "Kitbuqa",
      "gerak": true,
-     "mulai": 1.0
+     "mulai": 1.0,
+     "wujud": "blok",
+     "varian": "leader",
+     "aksi": "crossed",
+     "kata_pemicu": "crossed"
     }
    ],
    "efek": [],
@@ -142,12 +156,13 @@
     "shield",
     "kartu-tanggal",
     "subtitle",
-    "border"
+    "border",
+    "label-sungai"
    ],
-   "negara_vo": [
-    "mongol"
-   ],
-   "mask": []
+   "negara_vo": [],
+   "mask": [],
+   "kredit_game": "ck3",
+   "rute_aset": "pakai-ulang"
   },
   {
    "kode": "B1-03",
@@ -169,7 +184,14 @@
    "durasi_detik": 4,
    "fungsi_kalimat": "dampak-manusia",
    "lag_cut_detik": 0.5,
-   "lag_detik": 0.4
+   "lag_detik": 0.4,
+   "mode_still": "fullscreen",
+   "rute_aset": "generate",
+   "furniture": [
+    "label-ai",
+    "subtitle",
+    "border"
+   ]
   }
  ],
  "jn_hening": []

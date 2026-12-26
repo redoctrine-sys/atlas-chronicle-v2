@@ -66,6 +66,8 @@ the rules file wins.
 S=skill/04-shot-plan/story-and-shots
 python3 -I $S/review-qc/scripts/shotplan_check.py --manifest block.json \
   --stage render --script script.md --vo-manifest vo-manifest.json \
-  --asset-manifest aset.json   # missing inputs at render = HELD
+  --asset-manifest aset.json --tulis-bukti bukti-gshot.json
+  # missing inputs at render = HELD; PASS writes hash-bound bukti,
+  # which block_engine full render ep2+ and preflight --final verify
 python3 -I $S/review-qc/tests/run_fixtures.py
 ```

@@ -43,9 +43,12 @@ ap = argparse.ArgumentParser()
 ap.add_argument('config'); ap.add_argument('--assets', default=''); ap.add_argument('--out', default='out')
 ap.add_argument('--frames', default=''); ap.add_argument('--times', default=''); ap.add_argument('--stride', type=int, default=0)
 ap.add_argument('--sheet-frames', action='store_true'); ap.add_argument('--gate', action='store_true', help='probe one settled frame per shot, run the QA gates, exit 2 on failure (full render refuses to start if this fails)'); ap.add_argument('--legacy-compat', action='store_true'); ap.add_argument('--no-video', action='store_true'); ap.add_argument('--cache', default='', help='dir for per-shot region map cache (speeds up re-renders)')
+ap.add_argument('--shot-manifest', default='', help='shot manifest blok ini (pasangan --gshot-bukti)')
+ap.add_argument('--gshot-bukti', default='', help='bukti PASS G-SHOT terikat hash (shotplan_check --tulis-bukti); full render ep2+ menolak tanpa bukti sah')
 ap.add_argument('--set', action='append', default=[], help='config override a.b.c=<json>')
 args = ap.parse_args()
 CFG = json.load(open(args.config, encoding='utf8'))
+_EPISODE_AWAL = CFG.get('episode')  # before --set: --set episode=1204 must not fake ep1 (Opus P1-4)
 if os.environ.get('LANDSCAPE')=='sketch': CFG.setdefault('style',{})['landscape']={'on':True,'glyphs':'sketch'}   # sketch glyphs (mountains + tree clumps) for contact sheets
 elif os.environ.get('LANDSCAPE')=='1': CFG.setdefault('style',{})['landscape']={'on':True}   # contact-sheet test switch: landscape ON without editing the config (the config flag style.landscape stays default OFF)
 for kv in args.set:
@@ -61,13 +64,41 @@ CFG.setdefault('route_style', {'_default': {'color': [150, 60, 50], 'width': 6, 
 # diam-diam terpakai untuk episode lain. 1204 dikenali dari path config /
 # field episode / style khas ep1 (spec+venice).
 IS_1204 = ('atlas-chronicle-1204' in os.path.abspath(args.config)
-           or CFG.get('episode') == 1204
+           or _EPISODE_AWAL == 1204
            or bool(CFG.get('rail') and CFG.get('style', {}).get('venice_xy')
                    and not (CFG.get('style', {}).get('frame_furniture_terkunci') or {}).get('on')))
 EP2 = bool((CFG.get('style', {}).get('frame_furniture_terkunci') or {}).get('on')) and not IS_1204
 if not IS_1204 and not args.assets:
     sys.exit('ERROR: config bukan 1204 (%s) wajib --assets <root aset episode> '
              '(pohon aset ep2 lane C); menolak memakai aset ep1 diam-diam' % args.config)
+# G-SHOT pra-render terikat hash (lane D2 2026-12-26, Opus gate
+# review: tidak ada langkah render yang memanggil gate). Full
+# render ep2+ wajib bukti PASS untuk manifest persis ini,
+# diverifikasi shotplan_check --cek-bukti. Sheet-frames/--gate
+# adalah probe kontak/gate untuk mata Skipper, bukan render final;
+# ep1 1204 legacy apa adanya; --legacy-compat reproduksi lama.
+if not IS_1204 and not args.sheet_frames and not args.gate:
+    # --legacy-compat reproduces ep1 frames; on ep2 it does not
+    # exempt the G-SHOT gate (Opus P1-4).
+    if not (args.shot_manifest and args.gshot_bukti):
+        sys.exit('ERROR: full render ep2+ wajib --shot-manifest + '
+                 '--gshot-bukti (bukti PASS G-SHOT terikat hash, '
+                 'shotplan_check.py --stage render --tulis-bukti); '
+                 'menolak render tanpa gate pra-render')
+    _cek = os.path.normpath(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), '..', '..', '..',
+        '..', '04-shot-plan', 'story-and-shots', 'review-qc',
+        'scripts', 'shotplan_check.py'))
+    _blok_render = (CFG.get('block') or {}).get('number')
+    _cmd = [sys.executable, '-I', _cek, '--manifest',
+            args.shot_manifest, '--cek-bukti', args.gshot_bukti]
+    if _blok_render is not None:
+        _cmd += ['--blok', str(_blok_render)]
+    _r = subprocess.run(_cmd, capture_output=True, text=True)
+    if _r.returncode != 0:
+        sys.exit('ERROR: bukti G-SHOT tidak sah: '
+                 + (_r.stdout + _r.stderr).strip())
+    print(_r.stdout.strip())
 FIX = CFG.get('fixes', {})
 BASE = args.assets or os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT = args.out; os.makedirs(OUT, exist_ok=True); ASET = OUT
@@ -113,7 +144,7 @@ def _fix_shot(s):
     _rt = CFG.get('style', {}).get('region_tactical_terkunci') or {}
     if isinstance(_rt, dict) and _rt.get('banner_hanya') and s.get('shields'):
         _wkm = s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1]))
-        _lvl0 = s.get('level') or ('region' if _wkm >= 1500 else ('war' if _wkm < 150 else 'tactical'))
+        _lvl0 = s.get('level') or ('region' if _wkm >= 1500 else ('war' if _wkm <= 350 * 1.05 else 'tactical'))  # war frame terkunci 350 km (selaras preflight, Opus P1-5)
         if _lvl0 not in _rt['banner_hanya']:   # banner pasukan hanya region/tactical (vonis Skipper 2026-12-23 09:26-09:28, menggantikan tactical/war); shield pasukan di level lain di-strip, shield negara tetap
             try: _negara = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'shield-kinds.json'), encoding='utf-8'))['negara'])
             except Exception: _negara = set()
@@ -150,7 +181,7 @@ assert len(SHOTS) == len(rows) == CFG['block']['expected_shots'], (len(SHOTS), l
 for _s, _r in zip(SHOTS, rows): assert _s['kode'] == _r['kode'], (_s['kode'], _r['kode'])
 DUR = rows[-1]['offset_lokal_dtk'] + rows[-1]['vo']['durasi_dtk'] + CFG['block'].get('tail_s', 1.2)
 print('durasi blok', DUR)
-LVL_RULE = {**dict(region_min_km=1500, war_max_km=150), **CFG.get('style', {}).get('level_rule', {})}   # Ridho 2026-12-16: region = wide Mediterranean-class shots only; France/Normandy zoom = tactical; battle = war
+LVL_RULE = {**dict(region_min_km=1500, war_max_km=350), **CFG.get('style', {}).get('level_rule', {})}   # war frame terkunci 350 km (selaras preflight §1A, Opus P1-5; region/tactical di sini tier render internal kontinu, bukan kategori frame)
 SHIELD_DY=-36   # px (1280 frame) shield centre above its pin
 def draw_leader(frame,p0,p1,width,col,alpha=255):
     S4=4; pad=int(width)+4; x0=int(min(p0[0],p1[0]))-pad; y0=int(min(p0[1],p1[1]))-pad; x1=int(max(p0[0],p1[0]))+pad; y1=int(max(p0[1],p1[1]))+pad
@@ -2436,8 +2467,8 @@ for i in _times:
                 else:
                     _pb=_peristiwa_box(x,y,nama,_sk,_ev)
                     if u>0: draw_label_peristiwa(frame,x,y+27*_sk*_ev,nama,map_font(20*_sk*(0.7+0.3*_ev),True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')   # peristiwa region 0,75x event 1,80x nomor 3, tactical/war 1,0x
-                if nama in s.get('pin_kota', ()):   # cincin peristiwa mengelilingi kastil, TANPA titik kedua (Baghdad 20:11)
-                    _rk=24*_sk*_ev; d.ellipse([x-_rk,y-_rk,x+_rk,y+_rk],outline=col+(int(255*u),),width=3)
+                if nama in s.get('pin_kota', ()):   # cincin city-pin kota penting mengelilingi pin, TANPA titik kedua (Baghdad 20:11); ring EMAS city-pin besar terkunci 2026-12-26, bukan warna event (warna event tetap di label) — lane D2
+                    _rk=24*_sk*_ev; d.ellipse([x-_rk,y-_rk,x+_rk,y+_rk],outline=(201,162,39,int(255*u)),width=3)
                     d.ellipse([x-_rk-4,y-_rk-4,x+_rk+4,y+_rk+4],outline=(255,240,200,int(160*u)),width=2)
                 else:
                     d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
@@ -2674,7 +2705,7 @@ for i in _times:
         QC_PIXEL_SAMPEL[rows[si]['kode']]=dict(frame=frame.copy(),level=_qc_lvl,
             furniture=_furn_qc,label_rects=(_g_qc.get('label_rects_qc') or [tuple(b) for b in baked_boxes(si)]),
             label_nama=_nama_qc,label_wajib=s.get('label_wajib_gate'),
-            elemen=({k:_furn_qc.get(k) for k in ('kompas','scale_bar')} if _qc_lvl in ('war','micro') else {}),   # kompas+scale bar war/micro digambar compose_ep2 (lane B 2026-12-23), rect dinyatakan apa adanya
+            elemen=({k:_furn_qc.get(k) for k in ('kompas','scale_bar')} if _qc_lvl in ('war','micro') else {}),   # kompas/scale_bar war/micro TIDAK digambar (§1A terkunci 2026-12-26); rect None dinyatakan apa adanya, pixel_qc melarangnya
             banner_rects=_banner_qc,sungai=None)   # banner war/micro/world [] dinyatakan compose_ep2; polyline sungai base generatif belum dinyatakan: gate FAIL SUNGAI_TIDAK_TERPERIKSA, bukan PASS palsu
     if sel: frame.save(os.path.join(OUT,'f%05d.png'%i))
     elif proc: proc.stdin.write(frame.tobytes())

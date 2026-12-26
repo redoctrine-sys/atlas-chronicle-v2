@@ -68,6 +68,48 @@ beat lag is judged by the ST-37 row only, not also the efek/panel
 row. Unknown efek jenis does not fill the empty gap; untimed
 troops/pop-up do not fill it either (timed mulai points do).
 Wrong-typed input FAILs with a readable message, never a traceback.
+
+2026-12-26/27 lane D2 (Opus gate review 612bd25, Skipper loop order
+23:05 WIB): the planner-assertion holes are closed. negara_vo[]
+without alias evidence in the beat VO FAILs (it was WARN; a beat
+could write mamluk into negara_vo+mask and pass); mask[] missing
+while negara_vo[] is declared HELDs at render (it was silent, and
+that is the filler's default output); jenis_base polos is only
+valid with asset-manifest evidence (a beat declaration alone
+FAILs when an asset manifest was supplied). Furniture is matched
+against beat content: pasukan[]/kontak vs pasukan/shield/contact
+furniture both ways, banner cloth (kontinu unit marker, needs
+pasukan[]) vs banner-nama (name plaque, needs a name text) vs
+leader shield (war/micro + pasukan[]) are three different
+triggers, empty furniture[] on a map beat FAILs (subtitle+border
+§1A), singleton furniture duplicates / conflicting sifat FAIL.
+Still/data lag below -0.5 s FAILs (ST-37 lower bound). River/sea/
+lake/mountain anchors read berlabel need their label furniture
+(label-sungai/laut/danau/pegunungan). aset_ref wrong type FAILs
+readably and never masks other findings. efek jenis vocabulary is
+the union of the derived-mode table and efek_beat.JENIS (17 engine
+kinds), kept in sync by a fixture probe. Kartu tokoh variations
+(data-sheets §9) and the family-tree five-layer model (§10) are
+contract vocabulary. --tulis-bukti writes a hash-bound G-SHOT PASS
+proof (render stage only); --cek-bukti verifies it; block_engine
+(full render, ep2+) and preflight (--final / explicit pair) call
+--cek-bukti, so a PASS for another manifest/checker cannot render.
+
+Lane A raw-asset kapan-pakai (Opus review 2026-12-26 23:05 WIB,
+applied same night): pasukan[].wujud banner|blok|kapal is the
+representation field — banner cloth + pasukan[] on kontinu is the
+locked §1A unit marker and passes, FAIL is only banner meeting
+the blok form. pasukan[].varian/banner{}, simbol[],
+identitas_pihak[], kredit_game, rute_aset, kartu{}, mode_still
+and the wider label vocabulary (label-pasukan/geografi, road,
+kapal, judul-act, kartu-quote, label-ai, shield-kota HELD pending
+Skipper T-09 vs §1A) are contract fields. Severity: FAIL only
+enforces [LOCKED] rules; new-field absence/figures WARN, pending
+Skipper decisions HELD. Banner-nama introduces/re-anchors a party
+and never sits beside that party's banner cloth (CoA doubled).
+Contact on kontinu WARNs [TEST pending Skipper: cut to war or no
+mark], it is not a new FAIL. Opsi-B composite panels are known
+composite bases (§1E example, plain tier §1D BELUM ADA).
 """
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -97,12 +139,58 @@ CARA_BACA = {"berlabel", "bentuk"}
 FURNITURE = {"banner", "banner-nama", "pasukan", "shield", "inset",
              "legend", "kompas", "label-wilayah", "label-kota", "tahun",
              "kartu-tanggal", "subtitle", "border", "contact",
-             "city-pin", "pin-api"}
+             "city-pin", "pin-api", "label-sungai", "label-laut",
+             "label-danau", "label-pegunungan", "label-pasukan",
+             "label-geografi", "road", "kapal", "judul-act",
+             "kartu-quote", "label-ai", "shield-kota"}
+# Furniture that exists once per frame; declaring it twice (or with
+# conflicting sifat) is a duplicate-entry FAIL. Multi-instance kinds
+# (label-*, city-pin, pin-api, banner, banner-nama, pasukan) may repeat.
+FURNITURE_TUNGGAL = {"inset", "legend", "kompas", "tahun",
+                     "kartu-tanggal", "subtitle", "border"}
+# Anchor jenis -> label furniture that evidences cara_baca=berlabel.
+JANGKAR_LABEL = {"kota-berlabel": "label-kota",
+                 "wilayah-berlabel": "label-wilayah",
+                 "sungai": "label-sungai", "laut": "label-laut",
+                 "danau": "label-danau",
+                 "pegunungan": "label-pegunungan"}
+# Data-sheet form vocabulary: kartu tokoh two locked variations
+# (data-sheets §9, Skipper 2026-12-26 20:34) and family-tree
+# five-layer base-parch model (§10, 23:02). Form is locked; which
+# variation a figure gets is a placement choice, so a missing
+# declaration WARNs, an invalid/wrong-family value FAILs.
+KARTU_TOKOH_VARIASI = {"panel-lengkung", "sketsa-sepia"}
+FAMILY_TREE_MODEL = {"lima-layer-base-parch"}
 JENIS_BASE = {"komposit", "polos"}
 # Locked world PNGs are composite reference look, never plain base
 # (environment §1D/§2): declaring them polos FAILs.
 BASE_KOMPOSIT_DIKENAL = ("world-map-base-3840.png",
-                         "world-map-base-dasar-3840.png")
+                         "world-map-base-dasar-3840.png",
+                         # §1E opsi-B example panels are composite
+                         # (road/pin/label baked), not plain tiers
+                         # (lane A P0-2); plain tier §1D BELUM ADA.
+                         "base-map-opsi-b-region.png",
+                         "base-map-opsi-b-tactical.png",
+                         "panel-b-region.png", "panel-b-tactical.png")
+# Lane A contract vocabularies (2026-12-26).
+WUJUD_PASUKAN = {"banner", "blok", "kapal"}
+VARIAN_TROOP = {"infanteri", "leader", "cav", "arch", "vassal"}
+BENTUK_BANNER = {"swallowtail", "shield", "membulat", "lancip-v",
+                 "hravenian"}
+SIMBOL_JENIS = {"panah-serang", "panah-flank", "panah-mundur",
+                "panah-rout", "panah-tembakan", "kapal", "ponton",
+                "tanggul", "mesin-kepung", "ford", "contact", "api",
+                "pin-besar", "pin-sedang", "pin-kecil"}
+SIMBOL_PANAH = {s for s in SIMBOL_JENIS if s.startswith("panah-")}
+SIMBOL_KEPUNG = {"ponton", "tanggul", "mesin-kepung", "ford"}
+IDENTITAS_CARA = {"label-wilayah", "banner-nama", "label-pasukan",
+                  "popup", "kartu-tokoh"}
+KREDIT_GAME = {"ck3", "eu4", "keduanya", "tidak"}
+RUTE_ASET = {"pakai-ulang", "tumpuk-kode", "render-data", "generate",
+             "cari-footage", "belum-ada"}
+KARTU_VARIAN = {"t3", "tokoh-a", "tokoh-b", "p3", "a3", "c3c",
+                "tree", "rantai", "scroll"}
+MODE_STILL = {"fullscreen", "popup", "rel", "scroll", "artefak"}
 ANCHOR_PLACEHOLDER = {"-", "—", "–", "?", "tbd", "unknown", "belum",
                       "belum ada", "none", "null", "n/a", "x", "xx"}
 # [TEST 2026-12-26 Opus A4] fungsi_kalimat -> expected visual.
@@ -128,6 +216,17 @@ MODE_EFEK = {
     "hatch-grow": "stepped", "counter": "stepped",
     "wash-reveal": "kontinu", "border-morph": "kontinu",
     "merge": "kontinu", "trail-fade": "kontinu",
+    # efek_beat.JENIS (05 effects dispatcher, 17 engine kinds) —
+    # same names, no second vocabulary; a fixture probe asserts
+    # every engine kind is a key here (lane D2 sync).
+    "belah-wilayah": "kontinu", "gabung-wilayah": "kontinu",
+    "wash-menyebar": "kontinu", "arsir-tumbuh": "stepped",
+    "dim-wilayah": "stepped", "border-chase": "stepped",
+    "rute-draw-on": "stepped", "panah-lengkung": "stepped",
+    "jejak-memudar": "kontinu", "pin-spring": "stepped",
+    "leader-line": "stepped", "api-berdenyut": "stepped",
+    "kamera-drift": "kontinu", "momentum-handoff": "kontinu",
+    "data-sheet": "stepped",
 }
 
 def is_num(x):
@@ -176,6 +275,30 @@ def furniture_jenis(b):
             out.append(entry["jenis"])
     return out
 
+def valid_refs(k, value, fails, field="aset_ref"):
+    """aset_ref as str or list[str]; wrong type FAILs readably and
+    yields [] so the rest of the beat is still checked (one bad
+    type never masks other findings, lane D2). Duplicates FAIL."""
+    if value is None or value == "":
+        return []
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        out = []
+        for v in value:
+            if isinstance(v, str) and v.strip():
+                if v in out:
+                    fails.append(f"{k}: {field} duplicate entry {v!r}")
+                else:
+                    out.append(v)
+            else:
+                fails.append(f"{k}: {field} entry {v!r} must be a "
+                             f"non-empty string, got {type(v).__name__}")
+        return out
+    fails.append(f"{k}: {field} must be a string or list of strings, "
+                 f"got {type(value).__name__} {value!r}")
+    return []
+
 def check_furniture(k, b, fails, warns, held, stage):
     """Declared furniture[] against environment §1A [LOCKED 2026-12-26].
 
@@ -202,16 +325,30 @@ def check_furniture(k, b, fails, warns, held, stage):
         fails.append(f"{k}: furniture must be a list of names / "
                      "{jenis, sifat}, got " + type(furn).__name__)
         return
-    jenis_list, sifat = [], {}
+    jenis_list, sifat, sifat_semua = [], {}, {}
     for entry in furn:
         if isinstance(entry, str):
             jenis_list.append(entry)
+            sifat_semua.setdefault(entry, set()).add(None)
         elif isinstance(entry, dict) and isinstance(entry.get("jenis"), str):
             jenis_list.append(entry["jenis"])
             sifat[entry["jenis"]] = entry.get("sifat")
+            _sf = entry.get("sifat")
+            sifat_semua.setdefault(entry["jenis"], set()).add(
+                _sf if isinstance(_sf, str) else repr(_sf))
         else:
             fails.append(f"{k}: furniture entry {entry!r} not a name or "
                          "{jenis, sifat}")
+    for j in sorted(set(jenis_list)):
+        if j in FURNITURE_TUNGGAL and jenis_list.count(j) > 1:
+            fails.append(f"{k}: furniture {j!r} declared "
+                         f"{jenis_list.count(j)}x; singleton furniture "
+                         "is declared once (duplicate entry)")
+        nyata = {s for s in sifat_semua.get(j, set()) if s is not None}
+        if len(nyata) > 1:
+            fails.append(f"{k}: furniture {j!r} declared with "
+                         f"conflicting sifat {sorted(nyata)}; the last "
+                         "entry does not silently win (§1A)")
     for j in jenis_list:
         if j == "scale-bar":
             fails.append(f"{k}: scale-bar furniture declared but scale bar "
@@ -223,17 +360,90 @@ def check_furniture(k, b, fails, warns, held, stage):
     present = set(jenis_list)
     zoom_jenis = (b.get("zoom") or {}).get("jenis") if b.get("peran") == "peta" else None
     war_micro = zoom_jenis in ("war", "micro")
-    troops_declared = "pasukan" in present or bool(b.get("pasukan"))
+    # Beat content the furniture must match (lane D2): pasukan[]
+    # parties and contact. Three different triggers share similar
+    # names and must not be conflated: banner = cloth marking a
+    # troop unit at world-theatre/kontinu zoom (needs pasukan[]);
+    # banner-nama = name plaque (needs a name text); shield =
+    # leader CoA shield at war/micro (needs pasukan[] there).
+    pasukan_data = [p for p in b["pasukan"]
+                    if isinstance(p, dict)] \
+        if isinstance(b.get("pasukan"), list) else []
+    ada_pasukan = bool(pasukan_data)
+    ada_kontak = b.get("kontak") is True or any(
+        p.get("kontak") is True for p in pasukan_data)
     if "banner" in present and war_micro:
-        fails.append(f"{k}: banner on {zoom_jenis} beat (environment §1A locked: banner world-theatre only)")
+        fails.append(f"{k}: banner on {zoom_jenis} beat (environment §1A locked: banner cloth world-theatre only; war/micro uses troop block + leader shield)")
     if "banner" in present and b.get("peran") != "peta":
-        fails.append(f"{k}: banner on non-map beat (environment §1A locked: banner is map furniture, world-theatre only)")
-    if "banner" in present and troops_declared:
-        fails.append(f"{k}: banner together with troop block (environment §1A locked: never together, no morph)")
+        fails.append(f"{k}: banner on non-map beat (environment §1A locked: banner cloth is map furniture, world-theatre only)")
+    if "banner" in present and "pasukan" in present:
+        fails.append(f"{k}: banner cloth together with troop-block furniture (environment §1A locked: never together, no morph; the change is the clean cut into war)")
+    if "banner" in present and not ada_pasukan:
+        fails.append(f"{k}: banner cloth declared but pasukan[] empty; "
+                     "banner cloth marks a troop unit (environment "
+                     "§1A) — declare the unit in pasukan[] or drop "
+                     "the banner (a name plaque is banner-nama)")
+    if ada_pasukan and b.get("peran") != "peta":
+        fails.append(f"{k}: pasukan[] on non-map beat; troop units "
+                     "are map content (banner cloth kontinu, troop "
+                     "block + leader shield war/micro, §1A)")
+    simbol_jenis = {s.get("jenis") for s in b["simbol"]
+                    if isinstance(s, dict)} \
+        if isinstance(b.get("simbol"), list) else set()
+    if ada_pasukan and b.get("peran") == "peta" and not war_micro \
+            and "banner" not in present:
+        # Per party (Opus P1-6): one kapal does not exempt land
+        # parties from banner cloth.
+        tanpa = [p.get("pihak") for p in pasukan_data
+                 if p.get("wujud") != "kapal"]
+        if tanpa:
+            fails.append(f"{k}: pasukan[] beraksi {tanpa} on kontinu "
+                         "beat without banner cloth furniture; at "
+                         "world-theatre zoom the acting unit is "
+                         "marked by its banner (§1A), troop blocks "
+                         "belong to war/micro")
+    darat = [p for p in pasukan_data if p.get("wujud") != "kapal"]
+    if darat and war_micro and "pasukan" not in present:
+        fails.append(f"{k}: pasukan[] on {zoom_jenis} beat without "
+                     "pasukan furniture declared; drawn troop blocks "
+                     "must be declared (§1A furniture match)")
+    # Leader shield is required only for a leader-variant party
+    # (Opus F-1: infantry without badge is locked troop form);
+    # a kapal party at war needs no troop/shield furniture (F-2).
+    if any(p.get("varian") == "leader" for p in darat) and war_micro \
+            and "shield" not in present:
+        fails.append(f"{k}: leader pasukan on {zoom_jenis} beat "
+                     "without leader shield furniture; the leader "
+                     "CoA shield marks the formation (§1A)")
     if "pasukan" in present and not war_micro:
         fails.append(f"{k}: troop-block furniture outside war/micro (environment §1A locked: troop + leader shield war/micro only)")
+    if "pasukan" in present and not ada_pasukan:
+        fails.append(f"{k}: pasukan furniture declared but pasukan[] "
+                     "empty; troop blocks without a party are not "
+                     "drawn (§1A furniture match)")
     if "shield" in present and not war_micro:
-        fails.append(f"{k}: leader shield furniture outside war/micro (environment §1A locked)")
+        fails.append(f"{k}: leader shield furniture outside war/micro (environment §1A locked: kontinu units carry banner cloth, not leader shield)")
+    if "shield" in present and not ada_pasukan:
+        fails.append(f"{k}: leader shield declared but pasukan[] "
+                     "empty; the shield belongs to a troop leader "
+                     "(§1A furniture match)")
+    if ada_kontak and not war_micro:
+        # Lane A §6.5: contact narrated on kontinu is Skipper's
+        # decision (cut to war or no mark), not a gate FAIL.
+        warns.append(f"{k}: kontak declared on kontinu beat; contact "
+                     "mark is war/micro (panah-contact) — cut to war "
+                     "or record alasan_visual [TEST pending Skipper: "
+                     "warns, does not hold gate]")
+    if ada_kontak and war_micro and "contact" not in present \
+            and "contact" not in simbol_jenis:
+        fails.append(f"{k}: kontak true but contact furniture not "
+                     "declared; a battle/contact shot without the "
+                     "crossed-swords contact mark fails (panah-contact "
+                     "locked, §1A furniture match)")
+    if "contact" in present and not ada_kontak:
+        fails.append(f"{k}: contact furniture declared but no "
+                     "pasukan kontak / beat kontak; the mark sits "
+                     "where two armies meet (panah-contact locked)")
     anchor_inset = (isinstance(b.get("jangkar_lokasi"), dict)
                     and b["jangkar_lokasi"].get("jenis") == "inset")
     if "inset" in present and not war_micro and not anchor_inset:
@@ -252,10 +462,39 @@ def check_furniture(k, b, fails, warns, held, stage):
     if "kompas" in present and b.get("peran") != "peta":
         fails.append(f"{k}: kompas on non-map beat (environment §1A locked: compass is map furniture, world zoom only)")
     if "contact" in present and not war_micro:
-        fails.append(f"{k}: contact mark outside war/micro (panah-contact locked: crossed swords mark where two armies meet)")
-    for j in ("banner-nama", "city-pin", "pin-api"):
+        warns.append(f"{k}: contact mark on kontinu beat "
+                     "(panah-contact is war/micro; cut to war or "
+                     "record alasan_visual) [TEST pending Skipper: "
+                     "warns, does not hold gate]")
+    for j in ("banner-nama", "city-pin", "pin-api", "label-sungai",
+              "label-laut", "label-danau", "label-pegunungan",
+              "label-kota", "label-wilayah"):
         if j in present and b.get("peran") != "peta":
             fails.append(f"{k}: {j} on non-map beat (map furniture only)")
+    if "banner-nama" in present:
+        teks = b.get("teks_layar") if isinstance(b.get("teks_layar"), list) else []
+        label_teks = (b.get("label_baca") or {}).get("teks") \
+            if isinstance(b.get("label_baca"), dict) else None
+        if not any(isinstance(x, str) and x.strip() for x in teks) \
+                and not (isinstance(label_teks, str) and label_teks.strip()):
+            fails.append(f"{k}: banner-nama declared but no name text "
+                         "(teks_layar[]/label_baca.teks empty); a name "
+                         "plaque carries a name — troop cloth is "
+                         "banner, leader CoA is shield")
+    if "pin-api" in present and "city-pin" not in present \
+            and not (simbol_jenis & {"pin-besar", "pin-sedang", "pin-kecil"}):
+        fails.append(f"{k}: pin-api without city-pin; the locked fire "
+                     "sits over the burning city's pin, never as a "
+                     "standalone fire pin (pin-api locked)")
+    if "road" in present and war_micro:
+        fails.append(f"{k}: road furniture on {zoom_jenis} beat; road "
+                     "alpha is region/tactical-equivalent kontinu "
+                     "only (environment §1G)")
+    if "shield-kota" in present:
+        msg = (f"{k}: shield-kota declared; T-09 faction shield on "
+               "city labels vs §1A leader-shield war/micro is "
+               "pending Skipper — HELD, not decided here")
+        (held if stage == "render" else warns).append(msg)
     if "kartu-tanggal" in present and not war_micro:
         fails.append(f"{k}: date card outside war/micro (environment §1A locked: it replaces the year at war/micro)")
     if "tahun" in present and war_micro:
@@ -263,18 +502,283 @@ def check_furniture(k, b, fails, warns, held, stage):
     if jenis_list.count("label-wilayah") > 3:
         warns.append(f"{k}: {jenis_list.count('label-wilayah')} territory labels declared; §1A allows at most 2-3 at close zoom "
                      "[TEST item 23: warns, does not hold gate]")
-    if b.get("peran") == "peta" and "subtitle" not in present:
-        warns.append(f"{k}: subtitle not in furniture[] (§1A: subtitle always, quote cards excepted) "
-                     "[TEST item 23: warns, does not hold gate]")
+    if b.get("peran") == "peta":
+        # Declared furniture is matched, not just scanned for
+        # violations: furniture: [] on a map beat is a declaration
+        # that nothing is drawn, which breaks §1A (subtitle always,
+        # quote cards excepted; border is fixed frame furniture).
+        if "subtitle" not in present and not b.get("quote") \
+                and "kartu-quote" not in present:
+            fails.append(f"{k}: subtitle not in furniture[] on map "
+                         "beat (environment §1A locked: subtitle "
+                         "always present, quote cards excepted)")
+        if "border" not in present:
+            warns.append(f"{k}: border not in furniture[] on map beat "
+                         "(§1A fixes its screen size; asset still "
+                         "[TEST]) [TEST: warns, does not hold gate]")
 
-def check_mask_dan_base(k, b, assets, stage, fails, warns, held):
+def check_lane_a(k, b, stage, fails, warns, held):
+    """Lane A fields: pasukan wujud/varian/banner, simbol[],
+    identitas_pihak[], kredit_game, rute_aset, kartu{}, mode_still.
+    FAIL only enforces [LOCKED] rules; absence of new fields WARNs,
+    pending Skipper decisions HELD. Returns banner form records
+    [(pihak, bentuk, warna_kain)] for episode consistency."""
+    zoom_jenis = (b.get("zoom") or {}).get("jenis") \
+        if isinstance(b.get("zoom"), dict) else None
+    war_micro = zoom_jenis in ("war", "micro")
+    furn = set(furniture_jenis(b))
+    pasukan = [p for p in b["pasukan"] if isinstance(p, dict)] \
+        if isinstance(b.get("pasukan"), list) else []
+    simbol = b.get("simbol")
+    if simbol is not None and not isinstance(simbol, list):
+        fails.append(f"{k}: simbol must be a list, got "
+                     f"{type(simbol).__name__}")
+        simbol = []
+    simbol = simbol or []
+    simbol_jenis = set()
+    pin_di = set()
+    for s in simbol:
+        if not isinstance(s, dict):
+            fails.append(f"{k}: simbol entry {s!r} must be an object")
+            continue
+        jenis = s.get("jenis")
+        if jenis not in SIMBOL_JENIS:
+            fails.append(f"{k}: simbol jenis {jenis!r} not in "
+                         f"{sorted(SIMBOL_JENIS)} (unknown symbol "
+                         "cannot be checked)")
+            continue
+        simbol_jenis.add(jenis)
+        if jenis in ("pin-besar", "pin-sedang", "pin-kecil"):
+            pin_di.add(s.get("di") if isinstance(s.get("di"), str)
+                       else repr(s.get("di")))
+        if jenis in SIMBOL_KEPUNG and not word_in(s.get("kata_pemicu", ""),
+                                                  b.get("vo")):
+            fails.append(f"{k}: simbol {jenis} without kata_pemicu in "
+                         "vo; siege/ford assets are used when the VO "
+                         "narrates them (kepung locked, lane A)")
+        if jenis in SIMBOL_PANAH:
+            if b.get("peran") == "rel" or b.get("bagian") == "prolog" \
+                    or (isinstance(k, str) and len(k) > 1
+                        and k[0] == "P" and k[1].isdigit()):
+                fails.append(f"{k}: simbol {jenis} on prolog/rel beat; "
+                             "battle arrows belong to war/micro beats")
+            elif zoom_jenis == "kontinu":
+                warns.append(f"{k}: simbol {jenis} on kontinu beat "
+                             "[TEST: warns, does not hold gate]")
+            if s.get("skematik") is None and s.get("schematic") is None:
+                warns.append(f"{k}: simbol {jenis} without skematik "
+                             "flag; an unverified route is schematic, "
+                             "never claimed exact [TEST: warns]")
+        if b.get("peran") != "peta":
+            fails.append(f"{k}: simbol {jenis} on non-map beat; "
+                         "map symbols belong to map beats")
+        if jenis == "contact" and war_micro and not (
+                b.get("kontak") is True or any(
+                    p.get("kontak") is True for p in pasukan)):
+            fails.append(f"{k}: simbol contact without kontak; the "
+                         "mark sits where two armies meet "
+                         "(panah-contact locked)")
+        if jenis == "contact" and not war_micro and b.get("peran") == "peta":
+            warns.append(f"{k}: simbol contact on kontinu beat "
+                         "[TEST pending Skipper: warns, does not hold gate]")
+    for s in simbol:
+        if isinstance(s, dict) and s.get("jenis") == "api" \
+                and (s.get("di") if isinstance(s.get("di"), str)
+                     else repr(s.get("di"))) not in pin_di \
+                and "city-pin" not in furn:
+            fails.append(f"{k}: simbol api at {s.get('di')!r} without "
+                         "a city pin for the same place; fire sits "
+                         "over the city pin (pin-api locked)")
+    banner_forms = []
+    for p in pasukan:
+        pihak = p.get("pihak")
+        wujud = p.get("wujud")
+        if wujud is None:
+            warns.append(f"{k}: pasukan {pihak!r} without wujud "
+                         "banner|blok|kapal (lane A field; form NOT "
+                         "MEASURED) [TEST: warns, does not hold gate]")
+        elif wujud not in WUJUD_PASUKAN:
+            fails.append(f"{k}: pasukan {pihak!r} wujud {wujud!r} not "
+                         f"in {sorted(WUJUD_PASUKAN)}")
+        elif wujud == "blok" and not war_micro:
+            fails.append(f"{k}: pasukan {pihak!r} wujud blok outside "
+                         "war/micro (environment §1A locked: troop "
+                         "block war/micro, banner cloth kontinu)")
+        elif wujud == "banner" and war_micro:
+            fails.append(f"{k}: pasukan {pihak!r} wujud banner on "
+                         f"{zoom_jenis} beat (environment §1A locked: "
+                         "banner cloth world-theatre only)")
+        elif wujud == "banner" and "banner" not in furn:
+            fails.append(f"{k}: pasukan {pihak!r} wujud banner but "
+                         "banner furniture not declared (§1A match)")
+        elif wujud == "kapal" and "kapal" not in furn \
+                and "kapal" not in simbol_jenis:
+            warns.append(f"{k}: pasukan {pihak!r} wujud kapal without "
+                         "kapal furniture/simbol declared [TEST: warns]")
+        varian = p.get("varian")
+        if varian is not None and varian not in VARIAN_TROOP:
+            fails.append(f"{k}: pasukan {pihak!r} varian {varian!r} "
+                         f"not in {sorted(VARIAN_TROOP)} (troop locked "
+                         "5 variants)")
+        elif varian is None and wujud == "blok":
+            warns.append(f"{k}: pasukan {pihak!r} wujud blok without "
+                         "varian infanteri|leader|cav|arch|vassal "
+                         "[TEST: warns, does not hold gate]")
+        if varian == "vassal":
+            if wujud == "blok" and not p.get("label_asal"):
+                fails.append(f"{k}: vassal pasukan {pihak!r} blok "
+                             "without label_asal; a VO-named vassal "
+                             "is labelled by origin, never merged "
+                             "into the parent colour (locked)")
+            if p.get("warna") and p.get("warna_induk") \
+                    and p["warna"] == p["warna_induk"]:
+                fails.append(f"{k}: vassal pasukan {pihak!r} warna "
+                             "same as induk; vassal colour differs "
+                             "(locked)")
+            if wujud == "banner":
+                warns.append(f"{k}: vassal pasukan {pihak!r} wujud "
+                             "banner on kontinu [TEST pending Skipper "
+                             "vassal zoom-jauh: warns, does not hold gate]")
+        banner = p.get("banner")
+        if wujud == "banner" and not isinstance(banner, dict):
+            warns.append(f"{k}: pasukan {pihak!r} wujud banner without "
+                         "banner{{bentuk,warna_kain,aset_ref}} [TEST: warns]")
+        if isinstance(banner, dict):
+            if banner.get("bentuk") is not None \
+                    and banner["bentuk"] not in BENTUK_BANNER:
+                fails.append(f"{k}: pasukan {pihak!r} banner.bentuk "
+                             f"{banner['bentuk']!r} not in "
+                             f"{sorted(BENTUK_BANNER)} (banner-label "
+                             "locked 5 forms)")
+            banner_forms.append((pihak, banner.get("bentuk"),
+                                 banner.get("warna_kain")))
+        if p.get("kata_pemicu") and not word_in(p["kata_pemicu"],
+                                                b.get("vo")):
+            warns.append(f"{k}: pasukan {pihak!r} kata_pemicu "
+                         f"{p['kata_pemicu']!r} not in vo [TEST: warns]")
+    # identitas_pihak: one map name per party; banner-nama never
+    # beside that party's banner cloth (CoA doubled, lane A §2.6).
+    identitas = b.get("identitas_pihak")
+    if identitas is not None and not isinstance(identitas, list):
+        fails.append(f"{k}: identitas_pihak must be a list, got "
+                     f"{type(identitas).__name__}")
+        identitas = []
+    banner_pihak = {p.get("pihak") for p in pasukan
+                    if p.get("wujud") == "banner" or "banner" in furn}
+    nama_peta = {}
+    for e in identitas or []:
+        if not isinstance(e, dict):
+            fails.append(f"{k}: identitas_pihak entry {e!r} must be an object")
+            continue
+        cara, pihak = e.get("cara"), e.get("pihak")
+        if cara not in IDENTITAS_CARA:
+            fails.append(f"{k}: identitas_pihak cara {cara!r} not in "
+                         f"{sorted(IDENTITAS_CARA)}")
+            continue
+        if cara in ("label-wilayah", "banner-nama"):
+            if pihak in nama_peta:
+                fails.append(f"{k}: pihak {pihak!r} has two map names "
+                             f"({nama_peta[pihak]} + {cara}); one name "
+                             "per place per frame (locked)")
+            nama_peta[pihak] = cara
+        if cara == "banner-nama" and pihak in banner_pihak:
+            fails.append(f"{k}: banner-nama for {pihak!r} beside its "
+                         "banner cloth; CoA/name doubled — use a "
+                         "small label-pasukan instead (lane A §2.6)")
+    if "banner" in furn and "banner-nama" in furn and not identitas:
+        warns.append(f"{k}: banner cloth + banner-nama both declared "
+                     "without identitas_pihak proving different "
+                     "parties; banner-nama never sits beside the "
+                     "same party's banner cloth [TEST: warns]")
+    for name in b.get("negara_vo") if isinstance(
+            b.get("negara_vo"), list) else []:
+        if identitas is not None and not any(
+                isinstance(e, dict) and e.get("pihak") == name
+                for e in identitas):
+            warns.append(f"{k}: negara_vo {name!r} without "
+                         "identitas_pihak entry (how the viewer knows "
+                         "this party NOT MEASURED) [TEST: warns]")
+    # kredit_game: CoA/flag-derived art needs both credits (locked).
+    kredit = b.get("kredit_game")
+    if kredit is not None and kredit not in KREDIT_GAME:
+        fails.append(f"{k}: kredit_game {kredit!r} not in "
+                     f"{sorted(KREDIT_GAME)}")
+    if any(isinstance(e, dict) and e.get("cara") == "banner-nama"
+           for e in identitas or []) and "banner-nama" not in furn:
+        warns.append(f"{k}: identitas_pihak banner-nama without "
+                     "banner-nama furniture declared [TEST: warns]")
+    game_art = furn & {"shield", "banner", "banner-nama"}
+    if any(isinstance(e, dict) and e.get("cara") == "banner-nama"
+           for e in identitas or []):
+        game_art = game_art | {"banner-nama"}
+    if game_art and kredit is None:
+        fails.append(f"{k}: {sorted(game_art)} furniture shows "
+                     "CoA/flag-derived art but kredit_game missing; "
+                     "both credits are mandatory (fan ck3db/eu4db + "
+                     "Paradox Interactive mention, locked 2026-12-26)")
+    elif kredit == "tidak" and game_art == {"banner"}:
+        # Plain cloth for a party without CoA awaits Skipper
+        # (lane A decision 2, Opus F-8): HELD, not FAIL.
+        msg = (f"{k}: banner cloth with kredit_game tidak (plain "
+               "cloth, no CoA) pending Skipper — HELD")
+        (held if stage == "render" else warns).append(msg)
+    elif kredit == "tidak" and game_art:
+        fails.append(f"{k}: {sorted(game_art)} furniture shows "
+                     "CoA/flag-derived art but kredit_game tidak; "
+                     "both credits are mandatory (locked 2026-12-26)")
+    rute = b.get("rute_aset")
+    if rute is not None and rute not in RUTE_ASET:
+        fails.append(f"{k}: rute_aset {rute!r} not in {sorted(RUTE_ASET)}")
+    elif rute == "belum-ada" and not b.get("celah_aset"):
+        fails.append(f"{k}: rute_aset belum-ada without celah_aset "
+                     "record; a missing asset is a recorded gap, "
+                     "never silently planned")
+    elif rute is None and b.get("peran") != "rel":
+        warns.append(f"{k}: rute_aset not declared "
+                     "pakai-ulang|tumpuk-kode|render-data|generate|"
+                     "cari-footage|belum-ada [TEST: warns, does not "
+                     "hold gate]")
+    kartu = b.get("kartu")
+    if kartu is not None:
+        if not isinstance(kartu, dict):
+            fails.append(f"{k}: kartu must be an object, got "
+                         f"{type(kartu).__name__}")
+        elif kartu.get("varian") not in KARTU_VARIAN:
+            fails.append(f"{k}: kartu.varian {kartu.get('varian')!r} "
+                         f"not in {sorted(KARTU_VARIAN)}")
+        else:
+            peta_varian = {"tokoh-a": "panel-lengkung",
+                           "tokoh-b": "sketsa-sepia"}
+            if kartu["varian"] in peta_varian and \
+                    b.get("kartu_tokoh_variasi") not in \
+                    (None, peta_varian[kartu["varian"]]):
+                fails.append(f"{k}: kartu.varian {kartu['varian']} "
+                             "conflicts with kartu_tokoh_variasi "
+                             f"{b.get('kartu_tokoh_variasi')!r} (§9)")
+    elif b.get("peran") == "data":
+        warns.append(f"{k}: data beat without kartu{{varian,border,"
+                     "peletakan}} (form NOT MEASURED) [TEST: warns]")
+    mode_still = b.get("mode_still")
+    if mode_still is not None and mode_still not in MODE_STILL:
+        fails.append(f"{k}: mode_still {mode_still!r} not in "
+                     f"{sorted(MODE_STILL)}")
+    elif b.get("peran") == "still" and mode_still is None:
+        warns.append(f"{k}: still beat without mode_still "
+                     "fullscreen|popup|rel|scroll|artefak [TEST: warns]")
+    if b.get("peran") == "still" and "label-ai" not in furn:
+        warns.append(f"{k}: still beat without label-ai furniture; "
+                     "AI stills carry a small readable AI label "
+                     "(monetisation audit) [TEST: warns]")
+    return banner_forms
+
+def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
     """Mask gate + composite-base gate (environment §1D [LOCKED]).
 
     negara_vo[] = polities named in this beat's VO; mask[] = polities
     whose wash/border/label is drawn. Mask outside negara_vo FAILs
     (tier_render.check_mask_gate, alias-aware). A negara_vo entry the
-    alias table cannot evidence in the VO text WARNs (planner
-    assertion, visible, not silent). jenis_base komposit|polos:
+    alias table cannot evidence in the VO text FAILs (lane D2).
+    jenis_base komposit|polos:
     composite HELDs a continuous-zoom sheet, FAILs render; plain
     tiers are BELUM ADA, so a render needing one is refused, never
     passed on the composite [LOCKED] PNG.
@@ -287,53 +791,130 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held):
                                     and all(isinstance(x, str) for x in val)):
             fails.append(f"{k}: {field} must be a list of polity names")
             return
-    if negara_vo is None and mask is None:
-        msg = (f"{k}: negara_vo[]/mask[] not declared on map beat; mask "
-               "gate NOT MEASURED (environment §1D: wash only for "
-               "VO-named polities)")
-        (held if stage == "render" else warns).append(msg)
-    elif mask and negara_vo is None:
+    if mask and negara_vo is None:
         fails.append(f"{k}: mask {mask} drawn but negara_vo[] not declared; "
                      "wash for a polity the VO does not name fails review "
                      "(environment §1D mask gate)")
+    elif negara_vo is None or mask is None:
+        # One field declared, the other missing: the gate cannot run
+        # (lane D2 — mask missing was silent, and that is exactly the
+        # filler's default output; negara_vo missing with mask []
+        # was silent too). HELD at render, WARN at sheet.
+        missing = [f for f, v in (("negara_vo[]", negara_vo),
+                                  ("mask[]", mask)) if v is None]
+        msg = (f"{k}: {'/'.join(missing)} not declared on map beat; "
+               "mask gate NOT MEASURED (environment §1D: wash only "
+               "for VO-named polities; declare both, [] = none)")
+        (held if stage == "render" else warns).append(msg)
     else:
-        negara_vo = negara_vo or []
-        mask = mask or []
+        for field, names in (("negara_vo", negara_vo), ("mask", mask)):
+            seen_canon = {}
+            for name in names:
+                canon = canonical_negara(name) or name.strip().lower()
+                if canon in seen_canon:
+                    fails.append(f"{k}: {field} duplicate entry "
+                                 f"{name!r} (same polity as "
+                                 f"{seen_canon[canon]!r})")
+                seen_canon[canon] = name
         for name in negara_vo:
             canon = canonical_negara(name)
             if canon is None:
-                warns.append(f"{k}: negara_vo {name!r} not in the locked "
-                             "party alias table (tier_render.NEGARA_ALIAS); "
-                             "mask gate cannot verify it")
+                fails.append(f"{k}: negara_vo {name!r} not in the "
+                             "party alias table "
+                             "(tier_render.NEGARA_ALIAS); an unverifiable "
+                             "polity cannot be declared VO-named — add "
+                             "it to the alias table on record or remove "
+                             "it (§1D mask gate)")
             elif not any(word_in(a, b.get("vo")) for a in NEGARA_ALIAS[canon]):
-                warns.append(f"{k}: negara_vo {name!r} not evidenced in vo "
-                             "by the alias table; planner assertion, check "
-                             "the VO really names this polity (§1D)")
+                fails.append(f"{k}: negara_vo {name!r} not evidenced "
+                             "in vo by the alias table "
+                             f"{NEGARA_ALIAS[canon]}; negara_vo is what "
+                             "the VO names, not a planner assertion "
+                             "(environment §1D mask gate)")
         for bad in check_mask_gate(negara_vo, mask):
             fails.append(f"{k}: mask {bad!r} drawn but not named in VO "
                          f"(negara_vo={negara_vo}); unnamed neighbours stay "
                          "plain parchment (environment §1D mask gate)")
+        # Cross-checks (Opus P1-1): negara/mask [] must not silently
+        # allow wash/labels/identity for unnamed parties, and a
+        # VO-named party missing from negara_vo is visible.
+        canon_vo = {canonical_negara(n) for n in negara_vo}
+        furn = set(furniture_jenis(b))
+        efek_jenis = {e.get("jenis") for e in b["efek"]
+                      if isinstance(e, dict)} \
+            if isinstance(b.get("efek"), list) else set()
+        if not negara_vo and not mask and (
+                "label-wilayah" in furn or efek_jenis & {"wash-reveal",
+                                                         "wash-menyebar"}):
+            warns.append(f"{k}: negara_vo/mask [] but wash/label-"
+                         "wilayah declared; wash+label only for "
+                         "VO-named polities (§1D) [TEST: warns]")
+        for canon, names in NEGARA_ALIAS.items():
+            if canon not in canon_vo and any(
+                    word_in(a, b.get("vo")) for a in names):
+                warns.append(f"{k}: VO names {canon!r} but negara_vo "
+                             "does not declare it (§1D mask gate "
+                             "input incomplete) [TEST: warns]")
+        for p in b["pasukan"] if isinstance(b.get("pasukan"), list) else []:
+            if isinstance(p, dict):
+                pc = canonical_negara(str(p.get("pihak") or ""))
+                if pc and pc not in canon_vo:
+                    warns.append(f"{k}: pasukan pihak {p.get('pihak')!r} "
+                                 "not in negara_vo; acting party "
+                                 "identity/mask unchecked (§1D) "
+                                 "[TEST: warns]")
     # jenis_base: asset-manifest entry wins over beat declaration.
     zoom_jenis = (b.get("zoom") or {}).get("jenis")
     declared = b.get("jenis_base")
     if declared is not None and declared not in JENIS_BASE:
         fails.append(f"{k}: jenis_base {declared!r} not in {sorted(JENIS_BASE)}")
         declared = None
-    refs = b.get("aset_ref")
-    refs = refs if isinstance(refs, list) else ([refs] if refs else [])
-    manifest_base = None
+    manifest_bases = set()
     for ref in refs:
         entry = (assets or {}).get(ref)
         if isinstance(entry, dict) and entry.get("jenis_base") in JENIS_BASE:
-            manifest_base = entry["jenis_base"]
+            if entry["jenis_base"] == "polos":
+                # Evidence must look like a base asset (Opus P1-2):
+                # kind naming a base/map and a sha256 on record.
+                kind = str(entry.get("kind") or "")
+                if kind and not any(w in kind for w in
+                                    ("base", "map", "tier")):
+                    fails.append(f"{k}: aset_ref {ref!r} jenis_base "
+                                 f"polos but kind {kind!r} is not a "
+                                 "base/map asset (§1D evidence)")
+                    continue
+                sha = str(entry.get("sha256") or "")
+                if len(sha) != 64 or any(c not in "0123456789abcdef"
+                                         for c in sha.lower()):
+                    fails.append(f"{k}: aset_ref {ref!r} jenis_base "
+                                 "polos without sha256 on record; "
+                                 "plain-base evidence incomplete (§1D)")
+                    continue
+            manifest_bases.add(entry["jenis_base"])
         if isinstance(ref, str) and any(ref.endswith(n)
                                         for n in BASE_KOMPOSIT_DIKENAL):
-            manifest_base = "komposit"
+            manifest_bases.add("komposit")
+    if len(manifest_bases) > 1:
+        fails.append(f"{k}: aset_ref entries disagree on jenis_base "
+                     f"{sorted(manifest_bases)} in asset manifest; one "
+                     "beat, one base kind (environment §1D)")
+    manifest_base = next(iter(manifest_bases), None)
     if manifest_base and declared and manifest_base != declared:
         fails.append(f"{k}: jenis_base declared {declared!r} but asset "
                      f"manifest / known composite base says {manifest_base!r} "
                      "(environment §1D: locked world PNG is composite, "
                      "not plain base)")
+    elif declared == "polos" and assets is not None \
+            and "polos" not in manifest_bases:
+        # Lane D2: polos is a claim about the asset, and the asset
+        # manifest is its only evidence. A locked still/war asset
+        # with no jenis_base in the manifest could be claimed polos
+        # and pass render while plain tiers are BELUM ADA.
+        fails.append(f"{k}: jenis_base 'polos' claimed on the beat "
+                     "but no aset_ref entry in the asset manifest "
+                     "carries jenis_base 'polos'; a plain-base claim "
+                     "needs manifest evidence (environment §1D: "
+                     "plain base tiers BELUM ADA)")
     jenis_base = manifest_base or declared
     if zoom_jenis == "kontinu":
         if jenis_base is None:
@@ -388,6 +969,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     if beats[0].get("peran") != "rel":
         fails.append("first beat must be the opening rel beat")
     seen, covered, prev_frame, img_hash = set(), [], None, {}
+    banner_tetap, prev_scroll_border = {}, None  # lane A episode checks
     nm_mode = nm_fungsi = nm_cut_lag = 0
     gap_records = []  # (longest empty gap s, kode) per measured map beat
     for b in beats:
@@ -412,24 +994,26 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                               if c in vo_units)
             if (b.get("baris") and not joined) or (joined and b.get("vo") != joined):
                 fails.append(f"{k}: vo != vo-manifest teks_kanon for its baris")
-        if not b.get("aset_ref"):
+        refs_valid = valid_refs(k, b.get("aset_ref"), fails)
+        if not refs_valid and not b.get("aset_ref"):
             celah = b.get("celah_aset")
             if isinstance(celah, dict) and all(celah.get(x) for x in ("aset", "alasan", "keputusan_fallback")):
                 held.append(f"{k}: recorded asset gap {celah['aset']} — DRAFT, not sheet/render ready")
             else:
                 fails.append(f"{k}: no aset_ref and celah_aset not {{aset,alasan,keputusan_fallback}}")
         elif assets is not None:
-            refs = b["aset_ref"] if isinstance(b["aset_ref"], list) else [b["aset_ref"]]
-            for ref in refs:
+            for ref in refs_valid:
                 check_asset_status(k, ref, assets, stage, fails, warns, held)
         if assets is not None:
             extra_refs = []
             pop0 = b.get("popup")
             if isinstance(pop0, dict) and pop0.get("aset_ref"):
-                extra_refs.append(pop0["aset_ref"])
+                extra_refs += valid_refs(k, pop0["aset_ref"], fails,
+                                         "popup.aset_ref")
             for im in b["gambar"] if isinstance(b.get("gambar"), list) else []:
                 if isinstance(im, dict) and im.get("aset_ref"):
-                    extra_refs.append(im["aset_ref"])
+                    extra_refs += valid_refs(k, im["aset_ref"], fails,
+                                             "gambar.aset_ref")
             for ref in extra_refs:
                 check_asset_status(k, ref, assets, stage, fails, warns, held)
         fb = b.get("fallback")
@@ -570,9 +1154,9 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                                  "not a real geographic name (placeholder "
                                  "anchors fail §1B: zoom never stops unnamed)")
                 furn_jenis = furniture_jenis(b)
-                if jl["jenis"] in ("kota-berlabel", "wilayah-berlabel"):
-                    label_kind = ("label-kota" if jl["jenis"] == "kota-berlabel"
-                                  else "label-wilayah")
+                if jl["cara_baca"] == "berlabel" \
+                        and jl["jenis"] in JANGKAR_LABEL:
+                    label_kind = JANGKAR_LABEL[jl["jenis"]]
                     label_teks = (b.get("label_baca") or {}).get("teks") \
                         if isinstance(b.get("label_baca"), dict) else None
                     teks_layar = b.get("teks_layar") \
@@ -582,10 +1166,25 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                             and not any(isinstance(t, str) and nama in t
                                         for t in teks_layar)):
                         fails.append(f"{k}: jangkar_lokasi {jl['jenis']} "
-                                     f"{nama!r} but no {label_kind} declared "
-                                     "in furniture[] (label_baca/teks_layar "
+                                     f"{nama!r} cara_baca=berlabel but no "
+                                     f"{label_kind} declared in "
+                                     "furniture[] (label_baca/teks_layar "
                                      "naming it also counts); a labelled "
                                      "anchor without its label fails §1B")
+                if jl["cara_baca"] == "berlabel" \
+                        and jl["jenis"] == "garis-pantai":
+                    label_teks = (b.get("label_baca") or {}).get("teks") \
+                        if isinstance(b.get("label_baca"), dict) else None
+                    teks_layar = b.get("teks_layar") \
+                        if isinstance(b.get("teks_layar"), list) else []
+                    if (label_teks != nama
+                            and not any(isinstance(t, str) and nama in t
+                                        for t in teks_layar)):
+                        fails.append(f"{k}: jangkar_lokasi garis-pantai "
+                                     f"{nama!r} cara_baca=berlabel but "
+                                     "nothing names it (label_baca/"
+                                     "teks_layar); a labelled anchor "
+                                     "without its label fails §1B")
                 if jl["jenis"] == "inset" and "inset" not in furn_jenis:
                     fails.append(f"{k}: jangkar_lokasi inset anchor but inset "
                                  "not declared in furniture[] as "
@@ -600,7 +1199,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                         or b["frame_km"] != kan["frame_km"]):
                 warns.append(f"{k}: frame_km != kanvas.frame_km (both required) [TEST: warns, does not hold gate]")
             check_furniture(k, b, fails, warns, held, stage)
-            check_mask_dan_base(k, b, assets, stage, fails, warns, held)
+            check_mask_dan_base(k, b, assets, stage, fails, warns, held,
+                                refs_valid)
             # [TEST 2026-12-26 Opus A6] longest empty gap measured from
             # efek mulai times (head 0->first, interior, tail last->end),
             # not effect count: two effects at 0s/1s in a 10s beat leave
@@ -653,14 +1253,51 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             st = b.get("still") if isinstance(b.get("still"), dict) else {}
             # still.status in the beat is a declaration, never evidence:
             # the asset-manifest status of aset_ref decides (checked above).
-            if assets is not None and st.get("status") and b.get("aset_ref") in assets:
+            if assets is not None and st.get("status"):
                 declared = classify_status(st["status"])
-                _e = assets[b["aset_ref"]]
-                actual = classify_status(_e.get("status") if isinstance(_e, dict) else _e)
-                if declared != actual:
-                    warns.append(f"{k}: beat-declared still.status {declared!r} ignored; asset manifest says {actual!r}")
+                for _ref in refs_valid:
+                    if _ref not in assets:
+                        continue
+                    _e = assets[_ref]
+                    actual = classify_status(_e.get("status") if isinstance(_e, dict) else _e)
+                    if declared != actual:
+                        warns.append(f"{k}: beat-declared still.status {declared!r} ignored; asset manifest says {actual!r} for {_ref!r}")
             if b.get("fullscreen") and st.get("asal_popup") and not b.get("vonis_fullscreen"):
                 warns.append(f"{k}: pop-up-origin asset fullscreen without vonis_fullscreen [TEST: warns, does not hold gate]")
+        # Kartu tokoh / family-tree form vocabulary (data-sheets
+        # §9/§10 locked forms; lane D2 contract entry).
+        ktv = b.get("kartu_tokoh_variasi")
+        if ktv is not None:
+            if ktv not in KARTU_TOKOH_VARIASI:
+                fails.append(f"{k}: kartu_tokoh_variasi {ktv!r} not in "
+                             f"{sorted(KARTU_TOKOH_VARIASI)} (data-sheets "
+                             "§9: panel-lengkung A / sketsa-sepia B)")
+            elif not (b.get("peran") == "data"
+                      and b.get("keluarga_data") == "tokoh") \
+                    and not b.get("popup"):
+                fails.append(f"{k}: kartu_tokoh_variasi on a beat that "
+                             "is not data/tokoh (or a map pop-up); the "
+                             "card is the Tokoh T3 family (data-sheets §9)")
+        elif b.get("peran") == "data" and b.get("keluarga_data") == "tokoh":
+            warns.append(f"{k}: data/tokoh beat without "
+                         "kartu_tokoh_variasi panel-lengkung|sketsa-sepia "
+                         "(data-sheets §9 locked variations; form NOT "
+                         "MEASURED) [TEST: warns, does not hold gate]")
+        ftm = b.get("family_tree_model")
+        if ftm is not None:
+            if ftm not in FAMILY_TREE_MODEL:
+                fails.append(f"{k}: family_tree_model {ftm!r} not in "
+                             f"{sorted(FAMILY_TREE_MODEL)} (data-sheets "
+                             "§10 five-layer base-parch model)")
+            elif not (b.get("peran") == "data"
+                      and b.get("keluarga_data") == "relasi"):
+                fails.append(f"{k}: family_tree_model on a beat that "
+                             "is not data/relasi (data-sheets §10)")
+        elif b.get("peran") == "data" and b.get("keluarga_data") == "relasi":
+            warns.append(f"{k}: data/relasi beat without "
+                         "family_tree_model lima-layer-base-parch "
+                         "(data-sheets §10; form NOT MEASURED) "
+                         "[TEST: warns, does not hold gate]")
         if b.get("level") in ("region", "tactical"):
             fails.append(f"{k}: legacy level field {b['level']} superseded")
         if b.get("peran") != "peta" and isinstance(b.get("zoom"), dict) and b["zoom"].get("jenis") in ("region", "tactical"):
@@ -680,6 +1317,25 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 continue
             if p.get("gerak") is not True and p.get("kontak") is not True:
                 fails.append(f"{k}: troop party {p.get('pihak')!r} idle+no contact: do not draw/legend")
+        for pihak, bentuk, warna in check_lane_a(k, b, stage, fails,
+                                                 warns, held):
+            if pihak is None or (bentuk is None and warna is None):
+                continue
+            tetap = banner_tetap.setdefault(pihak, (bentuk, warna))
+            if tetap != (bentuk, warna):
+                warns.append(f"{k}: banner {pihak!r} bentuk/warna "
+                             f"{(bentuk, warna)} differs from earlier "
+                             f"{tetap}; banner form+cloth colour stay "
+                             "fixed per party per episode [TEST "
+                             "pending Skipper choice: warns]")
+        kartu = b.get("kartu") if isinstance(b.get("kartu"), dict) else {}
+        if kartu.get("varian") == "scroll" and kartu.get("border"):
+            if kartu["border"] == prev_scroll_border:
+                fails.append(f"{k}: scroll border {kartu['border']!r} "
+                             "same as previous scroll; border types "
+                             "rotate, never the same two in a row "
+                             "(data-sheets scroll locked)")
+            prev_scroll_border = kartu["border"]
         if b.get("peran") == "rel":
             if b.get("peta_jenis") not in PERAN - {"rel"}:
                 fails.append(f"{k}: rel beat without honest peta_jenis (peta|still|data)")
@@ -770,6 +1426,13 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 (held if stage == "render" else warns).append(msg)
             elif beat_lag > 1:
                 fails.append(f"{k}: still/data keyword lag {beat_lag}s > 1s (still ST-37 locked, ep2+ ERROR)")
+            elif beat_lag < -0.5:
+                # ST-37 locks only <=1s; -0.5 is the [TEST] efek row
+                # (Opus F-3): HELD render / WARN sheet, not FAIL.
+                msg = (f"{k}: still/data keyword lag {beat_lag}s < "
+                       "-0.5s; enters before its keyword beyond the "
+                       "[TEST] sync lower bound (ST-37 locks <=1s)")
+                (held if stage == "render" else warns).append(msg)
             lags = []
         else:
             lags = [("lag_detik", b.get("lag_detik"))]
@@ -878,13 +1541,93 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         fails.append(f"rel_checklist.map {rel.get('map')!r} without pending_skipper record")
     return fails, warns, held, infos
 
+def _sha256_file(path):
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+
+def _bukti_deps():
+    root = pathlib.Path(__file__).resolve().parents[4]
+    return {
+        "tier_render.py": root / "03-raw-asset" / "environment"
+        / "creator" / "scripts" / "tier_render.py",
+        "asset_manifest.py": root / "03-raw-asset" / "asset_manifest.py",
+    }
+
+def _blok_norm(v):
+    s = str(v or "").strip().upper()
+    digits = "".join(c for c in s if c.isdigit())
+    return int(digits) if digits else s
+
+def cek_bukti(manifest_path, bukti_path, blok=None):
+    """Verify a hash-bound G-SHOT PASS proof. -> (ok, message).
+
+    The proof binds the exact manifest bytes and the exact checker
+    bytes that passed it at render stage; a proof for another
+    manifest, a sheet-stage proof, or a proof issued by a different
+    checker version does not authorize render (lane D2)."""
+    try:
+        bukti = json.loads(pathlib.Path(bukti_path).read_text(encoding="utf-8"))
+    except Exception as e:
+        return False, f"G-SHOT bukti unreadable: {e}"
+    if not isinstance(bukti, dict) or bukti.get("gate") != "G-SHOT" \
+            or bukti.get("hasil") != "PASS":
+        return False, "G-SHOT bukti is not a PASS proof"
+    if bukti.get("stage") != "render":
+        return False, (f"G-SHOT bukti stage {bukti.get('stage')!r} is "
+                       "not render; a sheet PASS does not authorize render")
+    try:
+        manifest_sha = _sha256_file(manifest_path)
+    except Exception as e:
+        return False, f"shot manifest unreadable: {e}"
+    if bukti.get("manifest_sha256") != manifest_sha:
+        return False, ("G-SHOT bukti manifest_sha256 does not match "
+                       "this shot manifest; re-run the gate on the "
+                       "manifest being rendered")
+    if bukti.get("checker_sha256") != _sha256_file(__file__):
+        return False, ("G-SHOT bukti was issued by a different "
+                       "shotplan_check.py; re-run the gate")
+    for dep, path in _bukti_deps().items():
+        if (bukti.get("deps_sha256") or {}).get(dep) != _sha256_file(path):
+            return False, (f"G-SHOT bukti stale: {dep} changed since "
+                           "the PASS; re-run the gate")
+    try:
+        manifest = json.loads(pathlib.Path(manifest_path)
+                              .read_text(encoding="utf-8"))
+    except Exception:
+        manifest = {}
+    if bukti.get("blok") is not None and manifest.get("blok") is not None \
+            and _blok_norm(bukti["blok"]) != _blok_norm(manifest["blok"]):
+        return False, ("G-SHOT bukti blok does not match this "
+                       "manifest's blok; re-run the gate")
+    if blok is not None and _blok_norm(bukti.get("blok")) != _blok_norm(blok):
+        return False, (f"G-SHOT bukti is for blok {bukti.get('blok')!r}, "
+                       f"not blok {blok!r}; a PASS for another block "
+                       "does not authorize this render")
+    return True, (f"G-SHOT PASS bukti verified "
+                  f"(manifest {manifest_sha[:12]}…, "
+                  f"blok={bukti.get('blok')}, beats={bukti.get('beats')}, "
+                  "manual items still open)")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--stage", choices=("sheet", "render"), default="render")
     ap.add_argument("--script"); ap.add_argument("--vo-manifest")
     ap.add_argument("--asset-manifest", action="append", default=[])
+    ap.add_argument("--tulis-bukti", default="",
+                    help="on render-stage PASS, write hash-bound "
+                         "G-SHOT proof JSON here")
+    ap.add_argument("--cek-bukti", default="",
+                    help="verify a hash-bound G-SHOT PASS proof for "
+                         "--manifest and exit (render/preflight step)")
+    ap.add_argument("--blok", default="",
+                    help="with --cek-bukti: block being rendered; "
+                         "bukti must be for this block")
     a = ap.parse_args()
+    if a.cek_bukti:
+        ok, msg = cek_bukti(a.manifest, a.cek_bukti,
+                            blok=a.blok or None)
+        print(("PASS " if ok else "FAIL ") + msg)
+        return 0 if ok else 1
     try:
         m = json.load(open(a.manifest, encoding="utf-8"))
         script_bytes = open(a.script, "rb").read() if a.script else None
@@ -951,10 +1694,40 @@ def main():
     for h in held: print(f"HELD {h}")
     for f in fails: print(f"FAIL {f}")
     if fails:
-        print("G-SHOT automatic: FAIL"); return 1
+        print("G-SHOT automatic: FAIL")
+        if a.tulis_bukti:
+            print("G-SHOT bukti not written: gate did not PASS")
+        return 1
     if held:
-        print("G-SHOT automatic: HELD (pending verdict / asset gap; manual items open)"); return 2
-    print("G-SHOT automatic: PASS (manual items still open)"); return 0
+        print("G-SHOT automatic: HELD (pending verdict / asset gap; manual items open)")
+        if a.tulis_bukti:
+            print("G-SHOT bukti not written: gate is HELD, not PASS")
+        return 2
+    print("G-SHOT automatic: PASS (manual items still open)")
+    if a.tulis_bukti:
+        if a.stage != "render":
+            print("G-SHOT bukti not written: proof is render-stage only")
+            return 1
+        bukti = {
+            "gate": "G-SHOT", "hasil": "PASS", "stage": a.stage,
+            "manifest_sha256": _sha256_file(a.manifest),
+            "checker_sha256": _sha256_file(__file__),
+            "script_sha256": _sha256_file(a.script) if a.script else None,
+            "vo_manifest_sha256": (_sha256_file(a.vo_manifest)
+                                   if a.vo_manifest else None),
+            "asset_manifest_sha256": [_sha256_file(x)
+                                      for x in a.asset_manifest],
+            "beats": len(beats),
+            "blok": m.get("blok") if isinstance(m, dict) else None,
+            "deps_sha256": {k2: _sha256_file(v2)
+                            for k2, v2 in _bukti_deps().items()},
+            "manual_items": "open",
+        }
+        pathlib.Path(a.tulis_bukti).write_text(
+            json.dumps(bukti, indent=1) + "\n", encoding="utf-8")
+        print(f"G-SHOT bukti written: {a.tulis_bukti} "
+              f"(manifest {bukti['manifest_sha256'][:12]}…)")
+    return 0
 
 if __name__ == "__main__":
     sys.exit(main())

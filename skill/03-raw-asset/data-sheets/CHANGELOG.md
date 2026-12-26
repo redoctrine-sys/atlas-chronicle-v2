@@ -1,5 +1,17 @@
 # Changelog — data-sheets
 
+## [4.7.1] - 2026-12-26
+
+- Who: Kowalski (lane D2), Opus gate review 612bd25, Skipper
+  loop order 2026-12-26 23:05 WIB (no file deleted).
+- What: uji_terkecil.py no longer references the deleted
+  scale-bar alpha asset (caption + token list); compass token
+  stays (world zoom only, then fade, §1A).
+- Why: the script would fail opening a PNG removed with the
+  §1A scale-bar removal. Patch: reference fix only.
+- Integrasi lane G: digabung sesudah lane F 4.7.0; isi kedua
+  lane dipertahankan, versi 4.7.1 (patch D di atas minor F).
+
 ## [4.7.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

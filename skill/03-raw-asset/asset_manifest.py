@@ -112,7 +112,7 @@ def entry_refs(entry):
     return refs
 
 
-def _paradox_credit_state(entry, text):
+def _paradox_credit_state(entry, text, wajib=False):
     """Locked CK3/EU4 game-art route (Skipper 2026-12-26 credit rule,
     flag/creator/flag-rules.md): Paradox art passes ONLY with both
     credits recorded — the fan web source (ck3db.com / eu4db.com)
@@ -120,14 +120,23 @@ def _paradox_credit_state(entry, text):
     entry. Anything less fails; this is not a blanket allowlist
     entry and claims no licence beyond the recorded statement."""
     t = text.lower()
-    if "paradox interactive" not in t:
-        return None
+    if "paradox interactive" not in t and not wajib:
+        return None  # not a Paradox entry at all; other rules judge it
+    # The licence_status token itself ("paradox-credit") is not
+    # evidence: it contains "credit" and the caller used to inject
+    # "Paradox Interactive", so naming ck3db.com alone passed (Opus
+    # gate review 2026-12-26 celah 9). Evidence must be recorded in
+    # source/attribution/licence/status text of the entry itself.
     haystack = " ".join(str(entry.get(f) or "") for f in
-                        ("licence", "licence_status", "source",
-                         "attribution", "status")).lower()
+                        ("licence", "source", "attribution",
+                         "status")).lower()
+    if "paradox interactive" not in haystack:
+        return "fail", ("Paradox game art without both recorded credits "
+                        "(fan source ck3db.com/eu4db.com + Paradox "
+                        "Interactive credit) fails the locked credit rule")
     fan_source = "ck3db.com" in haystack or "eu4db.com" in haystack
     credit = ("credit" in haystack or "paradox mention" in haystack
-              or "attribution" in haystack)
+              or "mentioning paradox" in haystack)
     if fan_source and credit:
         return "ok", ("paradox-credit conditional: fan source + "
                       "Paradox Interactive credit recorded "
@@ -154,8 +163,8 @@ def licence_state(entry):
             return "ok", str(ls)
         if str(ls).strip().lower() == "paradox-credit":
             return _paradox_credit_state(
-                entry, "Paradox Interactive " +
-                str(entry.get("attribution") or ""))
+                entry, str(entry.get("attribution") or "") + " " +
+                str(entry.get("source") or ""), wajib=True)
         return "fail", f"licence not in allowlist: {ls}"
     text = str(entry.get("licence") or "").strip()
     if not text:

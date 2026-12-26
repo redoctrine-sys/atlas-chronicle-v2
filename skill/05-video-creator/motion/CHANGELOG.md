@@ -1,5 +1,20 @@
 # Changelog — motion
 
+## [1.6.0] - 2026-12-26
+
+- Who: Kowalski (lane D2), Opus gate review 612bd25, Skipper
+  loop order 2026-12-26 23:05 WIB (no file deleted).
+- What: block_engine full render ep2+ requires --shot-manifest +
+  --gshot-bukti and verifies the hash-bound G-SHOT PASS via
+  shotplan_check --cek-bukti before rendering (sheet-frames/
+  --gate probes, ep1 1204 legacy and --legacy-compat exempt).
+  Event/city-pin ring drawn gold (city-pin besar ring emas
+  locked 2026-12-26), not event colour; event colour stays on
+  the label.
+- Why: no render step called the shot-plan gate, so a PASS for
+  another manifest (or no PASS) could render; ring colour
+  contradicted the locked city-pin. Minor: render gate + ring.
+
 ## [1.5.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

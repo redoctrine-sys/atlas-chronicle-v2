@@ -26,7 +26,7 @@ for n,lo,la,side in cities:
     b=(x+F(10),y-F(11),x+F(12)+tw,y+F(11)) if side=='l' else (x-F(12)-tw,y-F(11),x-F(10),y+F(11))
     kb('city:'+n,b,3*S); cv2.circle(keep,(int(x),int(y)),int(F(12)),1,-1); city_geo.append((n,x,y,side,b))
 kb('title',(W*0.5-F(215),F(30),W*0.5+F(215),F(78)))
-kb('datecard',(W-F(26)-F(235),F(20),W-F(20),F(132)),0); kb('scale',(W-F(26)-F(310),H-F(26)-F(80),W-F(20),H-F(20)),0); kb('legend',(F(20),H-F(26)-F(70),F(20)+F(190),H-F(20)),0)
+kb('datecard',(W-F(26)-F(235),F(20),W-F(20),F(132)),0); kb('legend',(F(20),H-F(26)-F(70),F(20)+F(190),H-F(20)),0)  # no scale box: scale bar not used (§1A locked 2026-12-26, lane D2)
 cv2.rectangle(keep,(0,0),(W,int(F(26))),1,-1); cv2.rectangle(keep,(0,int(H-F(26))),(W,H),1,-1); cv2.rectangle(keep,(0,0),(int(F(26)),H),1,-1); cv2.rectangle(keep,(int(W-F(26)),0),(W,H),1,-1)
 # rivers (thin) + roads (dashed, schematic)
 rivers=[]
@@ -88,14 +88,14 @@ for i in range(0,44,9): dd.line([lx+16+i-6,y1+10,lx+16+i+6,y1-10],fill=(128,38,4
 dd.text((lx+64,y1),'Disputed land',font=font(22),fill=INK,anchor='lm')
 dd.polygon([(lx+16,y2-3),(lx+40,y2-3),(lx+40,y2-10),(lx+54,y2),(lx+40,y2+10),(lx+40,y2+3),(lx+16,y2+3)],fill=BLUE,outline=(28,48,98))
 dd.text((lx+64,y2),'Movement',font=font(22),fill=INK,anchor='lm')
-scale_bar(dd,W-26*S,H-26*S,v,100,['0','50','100 km'])
+# scale_bar intentionally not drawn: scale bar not used (§1A)
 res=np.asarray(L.convert('RGB'),np.float32); compose(res,'Normandy, 1204.',name='tactical_1204.jpg')
 # ---- exports + metrics
 fx,fy=v.unproj(arrow[:,0],arrow[:,1])
 json.dump(dict(id='arrow_philip_1203',frame='working_px_2240x1244',unit="French royal army",date='1203',path=[[round(float(a),1),round(float(b),1)] for a,b in arrow]),open(os.path.join(OUT,'tactical_arrow_path.json'),'w'))
 def ov(a,b): return not(a[2]<=b[0] or b[2]<=a[0] or a[3]<=b[1] or b[3]<=a[1])
-lb=[b for k,b in boxes.items() if k not in('datecard','scale','legend')]
-names=[k for k in boxes if k not in('datecard','scale','legend')]
+lb=[b for k,b in boxes.items() if k not in('datecard','legend')]
+names=[k for k in boxes if k not in('datecard','legend')]
 prs=[(names[i],names[j]) for i in range(len(lb)) for j in range(i+1,len(lb)) if ov(lb[i],lb[j])]; print('overlap',prs)
 lab_ov=len(prs)
 sym_ov=sum(1 for k,x,y,r in PL.items for b in boxes.values() if ov((x-r,y-r,x+r,y+r),b))

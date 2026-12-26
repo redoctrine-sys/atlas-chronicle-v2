@@ -1,6 +1,51 @@
 # Changelog — story-and-shots
 
 
+## [2.3.0] - 2026-12-26
+
+- Who: Kowalski (lane D2), Opus gate review 612bd25 + lane A
+  raw-asset kapan-pakai review, Skipper loop order 2026-12-26
+  23:05-23:06 WIB (no file deleted, changelog per change).
+- What: planner-assertion holes closed — negara_vo[] without
+  alias evidence in the beat VO FAILs (was WARN), mask[] missing
+  HELDs at render (was silent), jenis_base polos needs
+  asset-manifest evidence (beat claim alone FAILs), opsi-B
+  composite panels are known composite bases (plain tier BELUM
+  ADA). Furniture matched to beat content both ways
+  (pasukan[]/kontak vs pasukan/shield/contact), banner cloth
+  (kontinu acting unit, needs pasukan[]) vs banner-nama (name
+  plaque, needs name text, never beside same party's banner
+  cloth) vs leader shield (war/micro + pasukan[]) triggers,
+  furniture [] FAILs, singleton duplicate/conflicting sifat
+  FAILs. Still/data lag < -0.5s FAILs. River/sea/lake/mountain
+  berlabel anchors need label furniture. aset_ref wrong type
+  FAILs readably without masking other findings. efek jenis
+  synced with efek_beat.JENIS (17 engine kinds, probe-asserted).
+  Lane A fields: pasukan[].wujud/varian/banner{}, simbol[],
+  identitas_pihak[], kredit_game (CoA art without it FAILs),
+  rute_aset, kartu{} (+ scroll border rotation FAIL), mode_still,
+  label-pasukan/geografi/road/kapal/judul-act/kartu-quote/
+  label-ai vocab, shield-kota HELD pending Skipper, contact on
+  kontinu WARN [TEST pending Skipper]. Kartu tokoh A/B + family
+  tree five-layer vocabulary. Hash-bound G-SHOT bukti:
+  --tulis-bukti (render PASS only) / --cek-bukti, called by
+  block_engine full render ep2+ and preflight --final/pair.
+  Paradox-credit two-credit leak closed in
+  03-raw-asset/asset_manifest.py (token alone is not evidence).
+  Fixtures reversed where they ratified holes (banner+pasukan[]
+  kontinu PASSes; Mamluks declared without VO evidence FAILs).
+  Fixtures 3/3, probes 131/131 (04-H 35 + 04-I 18 new). Opus
+  review-perbaikan round applied same night: preflight bukti
+  path fixed, bukti bound to block + checker deps, ep2_frame/
+  pixel_qc §1A (scene 1.5.0), leader-shield/kapal/lag/border/
+  plain-cloth severity corrected, alias adjectives, cross-check
+  WARNs negara/mask vs wash/label/pasukan.
+- Why: Opus verdict was fit as contract, not yet as pre-render
+  gate — each P0 could be passed by one planner-filled field and
+  no render step called the gate. FAIL only enforces [LOCKED]
+  rules; new lane-A field absence WARNs, Skipper decisions HELD.
+  Minor: gate severity + contract fields on locked rules.
+
 ## [2.2.0] - 2026-12-26
 
 - Who: Kowalski (subagent lane shot-plan gate), Opus pre-render

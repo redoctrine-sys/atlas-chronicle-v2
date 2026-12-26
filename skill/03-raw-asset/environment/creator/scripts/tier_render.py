@@ -81,34 +81,49 @@ def tier_table(lat_deg=33.31):
     return rows
 
 
-# Alias table for the mask gate: canonical polity -> names the VO /
-# shot plan may use for it. Parties are the 18 locked Baghdad parties
-# (shield PARTIES registry, shield_flag_coa.py); no territory data is
-# invented here. A polity outside this table is unverifiable by the
-# gate and must be added from a locked party list, never guessed.
+# Alias table for the mask gate: canonical polity -> VO evidence
+# names for it. Base parties are the 18 locked Baghdad parties
+# (shield PARTIES registry, shield_flag_coa.py). 2026-12-26 lane D2
+# (Opus gate review, false-FAIL list): ayyubid + france added and
+# byzantines/georgians plurals, because a VO naming them could never
+# pass; [TEST pending Skipper] which parties outside the 18 are
+# official — adding a row here is the recorded way in, never a
+# planner assertion in negara_vo[]. Ambiguous bare words are NOT VO
+# evidence: "song" (a song), "latin" (the language) and "china"
+# (not Song by itself) were removed as evidence aliases; the
+# canonical id itself still resolves via _ALIAS_TO_CANON below, so
+# mask "song" is a known id whose VO evidence must read e.g.
+# "Song dynasty". No territory data is invented here.
 NEGARA_ALIAS = {
     "abbasid": ("abbasid", "abbasids", "abbasid caliphate",
                 "sunni caliphate", "the caliphate"),
-    "byzantium": ("byzantium", "byzantine", "byzantine empire"),
+    "ayyubid": ("ayyubid", "ayyubids", "ayyubid dynasty"),
+    "byzantium": ("byzantium", "byzantine", "byzantines",
+                  "byzantine empire"),
     "castile": ("castile", "castille", "kingdom of castile"),
     "dai-viet": ("dai viet", "dai-viet", "daiviet"),
     "dali": ("dali", "kingdom of dali"),
     "delhi": ("delhi", "delhi sultanate"),
-    "england": ("england", "kingdom of england"),
-    "georgia": ("georgia", "kingdom of georgia"),
+    "england": ("england", "english", "kingdom of england"),
+    "france": ("france", "french", "kingdom of france",
+               "french kingdom"),
+    "georgia": ("georgia", "georgian", "georgians",
+                "kingdom of georgia"),
     "goryeo": ("goryeo", "samhan"),
     "iceland": ("iceland",),
-    "latin": ("latin", "latin empire"),
+    "latin": ("latin empire", "latin emperor", "latins"),
     "mamluk": ("mamluk", "mamluks", "mamluk sultanate"),
     "mongol": ("mongol", "mongols", "mongol empire"),
-    "nizari": ("nizari", "nizari imamate", "assassins"),
+    "nizari": ("nizari", "nizari imamate", "nizari ismaili"),
     "novgorod": ("novgorod",),
-    "rum": ("rum", "sultanate of rum", "seljuk rum"),
-    "song": ("song", "song dynasty", "china"),
+    "rum": ("sultanate of rum", "seljuk rum", "rum sultanate",
+            "seljuks of rum"),
+    "song": ("song dynasty", "southern song", "song empire"),
     "teutonic": ("teutonic", "teutonic order"),
 }
 _ALIAS_TO_CANON = {a: canon for canon, names in NEGARA_ALIAS.items()
                    for a in names}
+_ALIAS_TO_CANON.update({canon: canon for canon in NEGARA_ALIAS})
 
 
 def canonical_negara(name):

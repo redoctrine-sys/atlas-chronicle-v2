@@ -158,16 +158,21 @@ NAMA_ELEMEN_RECT = ('judul', 'inset', 'legend', 'subtitle', 'kompas',
 # hening memang tanpa plakat; rect subtitle yang dinyatakan tetap
 # dicek tidak kosong. Label wajib default Blok 4 Baghdad; shot lain
 # menimpa lewat label_wajib/metadata/config label_wajib_gate.
+# Selaras environment §1A [LOCKED Skipper 2026-12-26, Opus P0-3
+# lane D2]: kompas world zoom only then fade, scale bar not used,
+# inset+legend kondisional sebentar sesudah cut war/micro lalu
+# fade (bukan wajib tiap frame, bukan permanen).
 ELEMEN_WAJIB_LEVEL = {
     'world': ('judul',),
-    'region': ('judul', 'inset', 'legend'),
-    'tactical': ('judul', 'inset', 'legend'),
-    'war': ('judul', 'inset', 'legend', 'kompas', 'scale_bar'),
-    'micro': ('judul', 'inset', 'legend', 'kompas', 'scale_bar'),
+    'region': ('judul',),
+    'tactical': ('judul',),
+    'war': ('judul',),
+    'micro': ('judul',),
 }
 ELEMEN_TERLARANG_LEVEL = {
-    'world': ('inset', 'legend'),
-    'region': (), 'tactical': (), 'war': (), 'micro': (),
+    'world': ('inset', 'legend', 'scale_bar'),
+    'region': ('scale_bar',), 'tactical': ('scale_bar',),
+    'war': ('kompas', 'scale_bar'), 'micro': ('kompas', 'scale_bar'),
 }
 BANNER_LEVEL_BOLEH = ('region', 'tactical')
 LABEL_WAJIB_LEVEL = {

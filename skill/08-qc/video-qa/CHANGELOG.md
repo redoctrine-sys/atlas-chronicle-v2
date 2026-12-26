@@ -1,6 +1,25 @@
 # Changelog — video-qa
 
 
+## [1.6.0] - 2026-12-26
+
+- Who: Kowalski (lane D2), Opus gate review 612bd25, Skipper
+  loop order 2026-12-26 23:05 WIB (no file deleted).
+- What: preflight aligned with environment §1A — _shot_level
+  honours declared zoom.jenis/frame_km and derives war at the
+  locked 350 km frame (was 150 km, war-350 read as kontinu);
+  camp_region now runs on kontinu (was dead on deleted region
+  level); war/micro inset absence is no longer ERROR (inset+
+  legend conditional brief after cut then fade §1A, permanent
+  inset ERROR, undeclared sifat WARN). G-SHOT bukti:
+  --gshot-manifest/--gshot-bukti pair verified via
+  shotplan_check --cek-bukti, required on --final ep2+.
+  Runtime NOT MEASURED in v2 clone: preflight still imports
+  mapstyle.* which is absent here (known engine inventory gap);
+  syntax-compiled only.
+- Why: preflight contradicted the newer §1A lock and never
+  called the shot-plan gate. Minor: gate alignment + bukti.
+
 ## [1.5.0] - 2026-12-26
 
 - Who: Kowalski (subagent lane shot-plan gate), Opus pre-render

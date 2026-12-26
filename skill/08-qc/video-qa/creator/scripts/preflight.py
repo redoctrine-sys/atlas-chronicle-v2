@@ -47,7 +47,8 @@ Gate:
   sea_region ERROR ep2+: sea WASH MASKING SELECTION land mask asli base map opacity 0,75 world+region+tactical TERKUNCI (Skipper 23:50 wash bukan solid + 23:52-23:56 cara fill paksa frame jadi salah, konsul Sonnet: selection ~land di render_base sebelum garis pantai/paper_texture/label; polygon pantai kira-kira/heuristik warna/recolor frame jadi DILARANG) (Skipper 2026-12-22 23:26 "Di tactical juga. Kunci." + 23:29-23:30 "Sea kebiruan.", menggantikan 23:24 sea region = warna sungai war (212,197,164)); sea region+tactical (Mediterania/Persian Gulf/Dead Sea bila tampak) = pigmen wash (172,199,217) opacity rata-rata 0,75 hasil median ~(189,205,209) B>R (23:40 lembut+penuh; 23:43 world ikut; 23:50 wash bukan solid), label sea biru tetap terbaca, tekstur parchment tembus lewat paper_texture sesudah wash; inset REGION di tactical ikut kebiruan bila sea tampak; inset WORLD di region tidak kebiruan (sea world D land micro); label sea/garis pantai/wash pink/furniture tidak berubah; config style.sea_region_terkunci wajib model sea-wash-masking-selection-land-mask-base warna_sea_region [172,199,217] opacity_wash 0.75 level [world, region, tactical], deklarasi sea_region_style/sea_style/sea_tactical_style menyimpang/model sungai-war lama = ERROR; hanya dimensi warna sea, kunci lain tetap
   castle_micro ERROR ep2+: castle/building micro = DENAH datar tampak atas TERKUNCI bentuk (Skipper 2026-12-22 23:33 'Micro denah castle', meneruskan 20:38 building seperti denah); footprint dinding keliling+menara persegi+gerbang+blok atap/footprint bangunan+jalan+jembatan datar, BUKAN kastel piktorial 3D/menara berdiri; berlaku di zoom micro berapa pun, kunci zoom micro 20 km (Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30%); config style.castle_micro_terkunci wajib model denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 20, deklarasi castle_style/building_style micro menyimpang/piktorial = ERROR
   font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
-  camp_region     ERROR ep2+: camp/event kecil hanya war/micro (city-pin besar ring emas kota penting tetap); banner world-theatre/zoom kontinu saja, troop+shield war/micro (environment §1A terkunci 2026-12-26); shield pasukan di micro diperingatkan gate banner_region
+  camp_region     ERROR ep2+: camp/event kecil hanya war/micro, bukan di zoom kontinu (city-pin besar ring emas kota penting tetap); banner cloth world-theatre/zoom kontinu saja, troop+shield war/micro (environment §1A terkunci 2026-12-26); shield pasukan di micro diperingatkan gate banner_region
+  gshot_bukti     ERROR ep2+ --final: bukti PASS G-SHOT terikat hash manifest+checker wajib (--gshot-manifest + --gshot-bukti, diverifikasi shotplan_check --cek-bukti); pasangan eksplisit diverifikasi di mode apa pun (lane D2 2026-12-26)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
   cut_scene_uji   WARN saja (aturan UJI cut/scene vonis Skipper 2026-12-23 11:48 'Ikuti saran opus', bukan kunci final, bukan FAIL keras selama ASR belum jalan): beat_jarak_still_panel >5 dtk/bingkai (hold intim beralasan maks 7), shot_panjang_beat shot >9 dtk <3 beat, beat_pertama >1,5 dtk, panel_durasi_min T3 3,5/P3 3/A3 4/chip 1,5/still 2,5 dtk, panel_lintas_zoom (melintasi cut bersih boleh), transisi_tactical_war bukan cut-bersih, caption_kilas_balik hilang, peta_diam_peringatan >3 dtk, peta_diam_tanpa_alasan >6 dtk tanpa alasan_peta_diam (batas lama 8 dtk dicabut; timpaan config yang lebih longgar dari 3/6 diabaikan); angka cermin blok aturan_uji_cut_scene config episode, timpa via style.aturan_uji_cut_scene config blok
   prolog          blok 0 = kode P01..P13 (sub-beat P01a dst): baris P tanpa configs/blok00.json = ERROR; data beat dari data_shot config bila berisi beats, lalu <assets>/data-shot/prolog.json, lalu <episode>/data-shot/prolog.json; temuan prolog dilaporkan di bagian sendiri
@@ -183,14 +184,27 @@ def _temuan_qc_pixel(path, final, blok=None):
 def _shot_level(s, cfg):
     # Zoom kontinu (Skipper 2026-12-25): region/tactical are deleted
     # frame categories. A declared legacy level is returned as-is so
-    # the level_superseded gate can ERROR it by name; an undeclared
-    # level derives only war/micro vs kontinu from camera width.
+    # the level_superseded gate can ERROR it by name. Declared
+    # zoom.jenis / frame_km (shot-plan contract) win next: war is
+    # the locked 350 km frame, micro 20 km. Undeclared derives from
+    # camera width with the war frame as the threshold — the old
+    # 150 km threshold read a war-350 shot as kontinu and it escaped
+    # the war checks (Opus gate review 2026-12-26, lane D2).
     if s.get('level'):
         return s['level']
+    _zoom = s.get('zoom') if isinstance(s.get('zoom'), dict) else {}
+    if _zoom.get('jenis') in ('kontinu', 'war', 'micro'):
+        return _zoom['jenis']
+    if s.get('frame_km') in (350, 350.0):
+        return 'war'
+    if s.get('frame_km') in (20, 20.0):
+        return 'micro'
     import math
-    r = {**dict(war_max_km=150), **cfg.get('style', {}).get('level_rule', {})}
+    r = {**dict(war_max_km=350), **cfg.get('style', {}).get('level_rule', {})}
     w = s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1]))
-    return 'war' if w < r['war_max_km'] else 'kontinu'
+    # 5% tolerance like the micro width gate (Opus F-6): 350.1 km
+    # is still the locked war frame, not kontinu.
+    return 'war' if w <= r['war_max_km'] * 1.05 else 'kontinu'
 
 
 # ---- gate beat (kontrak beat 2026-12-24), WARN saja ------------------
@@ -1158,26 +1172,31 @@ def run_block(assets, n, deny, over, plan, ds=None):
                     add(k, 'peristiwa_kota', 'warn',
                         'titik peristiwa "%s" %.0f km dari kota penting %s (>5 km): peristiwa kota sama ditempel cincin ke kastil pada koordinat kota, bukan titik kedua; perbaiki koordinat pin data-shot'
                         % (_pn, _hit['jarak_km'], _hit['kota']))
-        # inset keymap region (aturan Skipper 2026-12-21 15:20: "Di war
-        # map. Pastikan ada region map key map. Kecil di pojokan agar
-        # orang tau lokasi dimana. Begitupun tactical map"): shot war/
-        # tactical ep2+ wajib inset keymap region kecil di pojok dengan
-        # penanda kotak/titik area zoom agar penonton tahu lokasi;
-        # deklarasi field inset_keymap di shot plan (cermin data-shot
-        # diterima). World tidak wajib; region inset=world TERKUNCI 22:24
-        # (gate region_inset_world config/deklarasi). ERROR ep2+.
+        # Inset war/micro selaras environment §1A [LOCKED Skipper
+        # 2026-12-26 13:46, newer than the 2026-12-21 inset-wajib
+        # rule]: inset+legend are conditional only — shown briefly
+        # for re-orientation after the clean cut into war/micro,
+        # then they fade; a permanent inset/legend fails review.
+        # Absence is therefore NOT an error (lane D2); a declared
+        # inset must sit kanan atas and declare sementara/fade.
         if EPISODE[0] >= 2 and (_shot_level(s, cfg) in ('war', 'micro')
                                 or s.get('war')):
             _inset = s.get('inset_keymap')
             if _inset is None:
                 _inset = (r_ or {}).get('inset_keymap')
-            if not _inset:
+            if _inset and 'permanen' in str(_inset).lower() and not any(
+                    w in str(_inset).lower() for w in
+                    ('bukan permanen', 'tidak permanen', 'non-permanen',
+                     'sementara', 'fade')):
                 add(k, 'inset_keymap', 'error',
-                    'shot %s tanpa inset_keymap: war/micro ep2+ wajib inset keymap kecil di pojok (penanda kotak/titik area zoom) agar penonton tahu lokasi; isi field inset_keymap di shot plan (aturan Skipper 2026-12-21 15:20)'
-                    % _shot_level(s, cfg))
-            elif _shot_level(s, cfg) in ('war', 'micro') and 'kanan atas' not in str(_inset).lower():
+                    'inset war/micro permanen %r: environment §1A terkunci 2026-12-26 inset kondisional sebentar sesudah cut war/micro lalu fade, bukan permanen' % (_inset,))
+            elif _inset and _shot_level(s, cfg) in ('war', 'micro') and 'kanan atas' not in str(_inset).lower():
                 add(k, 'inset_keymap', 'error',
                     'inset war/micro wajib pojok kanan atas (Skipper 2026-12-21 21:44), deklarasi sekarang: %r' % (_inset,))
+            elif _inset and not any(w in str(_inset).lower() for w in
+                                    ('sementara', 'fade', 'sebentar')):
+                add(k, 'inset_keymap', 'warn',
+                    'inset war/micro %r tanpa deklarasi sementara/fade: environment §1A inset kondisional sebentar sesudah cut lalu fade (nyatakan sifatnya)' % (_inset,))
         # Level region/tactical superseded (zoom kontinu Skipper
         # 2026-12-25): declared legacy level ERRORs by name; the old
         # region2000/tactical1000 camera demand is gone. Micro 20 km
@@ -1454,9 +1473,12 @@ def run_block(assets, n, deny, over, plan, ds=None):
             if _dek_furn and ('putih' in str(_dek_furn) and 'bukan-putih' not in str(_dek_furn) or 'skematik' in str(_dek_furn)):
                 add(k, 'base_war', 'error',
                     'furniture_war %r: kompas+inset wajib parchment sepia bukan putih, inset war = tactical map asli bukan skematik (Skipper 20:30-20:32)' % (_dek_furn,))
-        # camp/event kecil hanya tactical/war (Skipper 21:37-21:55):
-        # pin region bukan kota penting/kota resmi = camp/event kecil.
-        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('pins'):
+        # camp/event kecil hanya war/micro (Skipper 21:37-21:55;
+        # region/tactical dihapus 2026-12-25, gate ini dulu hanya
+        # jalan di level region yang sudah tidak ada = mati, lane
+        # D2): pin zoom kontinu bukan kota penting/kota resmi =
+        # camp/event kecil di tempat yang salah.
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'kontinu' and s.get('pins'):
             _cp2 = cfg.get('style', {}).get('city_priority', {})
             _kota_ok = {str(x).lower() for x in (_cp2.get('penting', _cp2.get('rank', [])) or [])}
             _kota_ok |= {str(c[0]).lower() for c in cfg.get('style', {}).get('cities', []) if c}
@@ -1464,7 +1486,7 @@ def run_block(assets, n, deny, over, plan, ds=None):
                 _base = str(_pn).rsplit(' ', 1)[0].lower() if str(_pn).rsplit(' ', 1)[-1].isdigit() else str(_pn).lower()
                 if _base not in _kota_ok:
                     add(k, 'camp_region', 'error',
-                        'camp/event kecil "%s" di region: hanya tactical/war; region hanya cincin event kota penting' % (_pn,))
+                        'camp/event kecil "%s" di zoom kontinu: hanya war/micro; kontinu hanya city-pin ring emas kota penting (environment §1A)' % (_pn,))
         if s.get('panel') == 'still' and EPISODE[0] >= 2:
             # sumber tunggal panel_* = data-shot; hanya di plan = engine mengabaikan -> ERROR
             _plan_only = [f for f in ('panel_kata_kunci', 'panel_start_dtk', 'panel_kata_kunci_dtk')
@@ -1671,6 +1693,15 @@ def main():
     ap.add_argument('--qc-pixel', default='',
                     help='path log QC piksel; tanpa --final hanya dibaca '
                          'bila flag ini diberikan')
+    ap.add_argument('--gshot-manifest', default='',
+                    help='shot manifest blok yang dirender (pasangan '
+                         '--gshot-bukti)')
+    ap.add_argument('--gshot-bukti', default='',
+                    help='bukti PASS G-SHOT terikat hash dari '
+                         'shotplan_check --tulis-bukti; wajib ep2+ '
+                         'pada --final')
+    ap.add_argument('--gshot-blok', default='',
+                    help='blok yang bukti G-SHOT-nya diverifikasi')
     a = ap.parse_args()
     plan = jload(os.path.join(a.assets, 'shot_plan.json'))
     EPISODE[0] = a.episode or (1 if re.search(r'1204|Constantinople|1198', str(plan.get('proyek', ''))) else 2)
@@ -1888,6 +1919,40 @@ def main():
         for n in (blocks if EPISODE[0] >= 2 and blocks else [None]):
             allf += _temuan_qc_pixel(
                 os.path.join(a.assets, nama_log_qc(n)), True, blok=n)
+    # G-SHOT bukti terikat hash (lane D2): pasangan eksplisit selalu
+    # diverifikasi lewat shotplan_check --cek-bukti; --final ep2+
+    # tanpa pasangan = ERROR (render tanpa PASS pra-render yang
+    # terikat manifest ini tidak lolos gate final).
+    if bool(a.gshot_manifest) != bool(a.gshot_bukti):
+        allf.append(dict(block=0, shot='*', gate='gshot_bukti',
+                         severity='error',
+                         msg='--gshot-manifest dan --gshot-bukti wajib berpasangan'))
+    elif a.gshot_manifest:
+        import subprocess as _sp
+        _cek = os.path.normpath(os.path.join(
+            HERE, '..', '..', '..', '..', '04-shot-plan',
+            'story-and-shots', 'review-qc', 'scripts',
+            'shotplan_check.py'))
+        _cmd = [sys.executable, '-I', _cek, '--manifest',
+                a.gshot_manifest, '--cek-bukti', a.gshot_bukti]
+        if a.gshot_blok:
+            _cmd += ['--blok', a.gshot_blok]
+        elif len(blocks) == 1:
+            _cmd += ['--blok', str(blocks[0])]
+        elif len(blocks) > 1:
+            allf.append(dict(block=0, shot='*', gate='gshot_bukti',
+                             severity='error',
+                             msg='satu bukti G-SHOT untuk %d blok: bukti terikat per blok, jalankan preflight per blok dengan --gshot-blok' % len(blocks)))
+        _r = _sp.run(_cmd, capture_output=True, text=True)
+        if _r.returncode != 0:
+            allf.append(dict(block=0, shot='*', gate='gshot_bukti',
+                             severity='error',
+                             msg='bukti G-SHOT tidak sah: %s'
+                                 % ((_r.stdout + _r.stderr).strip(),)))
+    elif a.final and EPISODE[0] >= 2:
+        allf.append(dict(block=0, shot='*', gate='gshot_bukti',
+                         severity='error',
+                         msg='--final ep2+ tanpa --gshot-manifest/--gshot-bukti: bukti PASS G-SHOT terikat hash manifest wajib sebelum render (shotplan_check --tulis-bukti)'))
     for f in allf:
         if RE_PROLOG.match(str(f['shot'])):
             f['bagian'] = 'prolog'

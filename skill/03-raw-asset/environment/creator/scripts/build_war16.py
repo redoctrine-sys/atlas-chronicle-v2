@@ -179,7 +179,9 @@ shield(d,gx-F(100),gy-F(108),F(32),F(40),RED2,'lions'); tag(d,gx-F(80),gy-F(108)
 shield(d,gx+F(228),gy-F(192),F(32),F(40),BLUE2,'lis'); tag(d,gx+F(248),gy-F(192),'Philip',font(F(17),bold=True))
 double_frame(d,10*S)
 lay=shadow_pass(lay,blur=3,off=(3,4),alpha=70); L.alpha_composite(lay); dd=ImageDraw.Draw(L)
-# date card, compact legend, compass, scale
+# date card, compact legend (no compass on war, no scale bar:
+# environment §1A locked 2026-12-26 — compass world zoom only then
+# fade, scale bar not used; lane D2 removed both draw calls)
 Wc=230; x0,y0=W-Wc-26*S,26*S
 dd.rectangle([x0,y0,x0+Wc,y0+100],fill=PAPERC,outline=(60,46,34),width=3); dd.rectangle([x0+6,y0+6,x0+Wc-6,y0+94],outline=(150,130,100),width=1)
 dd.text((x0+Wc/2,y0+40),'Mar 1204',font=font(44,bold=True),fill=INK,anchor='mm'); dd.text((x0+Wc/2,y0+74),'England–France',font=font(24),fill=INK,anchor='mm'); dd.rectangle([x0+18,y0+83,x0+Wc-18,y0+88],fill=BLUE2)
@@ -191,8 +193,7 @@ for i,(t,c1,c2,k) in enumerate(rows):
     if k=='b': dd.rectangle([lx+F(10),yy-F(8),lx+F(40),yy+F(8)],fill=c1,outline=c2,width=2)
     else: dd.polygon([(lx+F(10),yy-F(3)),(lx+F(30),yy-F(3)),(lx+F(30),yy-F(9)),(lx+F(42),yy),(lx+F(30),yy+F(9)),(lx+F(30),yy+F(3)),(lx+F(10),yy+F(3))],fill=c1,outline=c2)
     dd.text((lx+F(50),yy),t,font=font(F(13.5)),fill=INK,anchor='lm')
-scale_bar(dd,W-26*S,H-26*S,v,10,['0','5','10 km'])
-compass(dd,F(1052),F(200),F(32))
+# scale_bar/compass intentionally not drawn on war (§1A)
 
 res=np.asarray(L.convert('RGB'),np.float32)
 compose(res,'The siege of Château Gaillard.',name='war_static_base.png')          # STATIC BASE LAYER (rendered once)

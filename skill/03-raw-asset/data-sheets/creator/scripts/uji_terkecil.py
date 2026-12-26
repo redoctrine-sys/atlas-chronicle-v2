@@ -156,14 +156,16 @@ def render_lima_keluarga(akar_result, akar_raw):
                fill=(154, 44, 36))
     # strip token: kepung + panah-contact + furniture di atas parchment
     d.text((24, 972), "Token baru alpha (code painterly, bukan generatif): "
-           "ponton · tanggul · mesin kepung · panah-contact · kompas · scale bar",
+           "ponton · tanggul · mesin kepung · panah-contact · kompas",
            font=lk.font(30, sc=True), fill=(52, 38, 24))
     token = ["kepung/result/20261226-umum-kepung-ponton-alpha.png",
              "kepung/result/20261226-umum-kepung-tanggul-alpha.png",
              "kepung/result/20261226-umum-kepung-mesin-kepung-alpha.png",
-             "panah-contact/result/20261226-umum-panah-contact-x-lingkaran-alpha.png",
-             "environment/result/furniture/20261226-umum-environment-furniture-kompas-alpha.png",
-             "environment/result/furniture/20261226-umum-environment-furniture-scale-bar-alpha.png"]
+             "panah-contact/result/20261226-umum-panah-contact-pedang-silang-alpha.png",
+             # scale-bar alpha was deleted with the §1A scale-bar
+             # removal (Skipper 2026-12-26); do not reference it
+             # (lane D2). Compass stays: world zoom only, then fade.
+             "environment/result/furniture/20261226-umum-environment-furniture-kompas-alpha.png"]
     x = 24
     for rel in token:
         t = Image.open(os.path.join(akar_raw, rel)).convert("RGBA")

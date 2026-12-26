@@ -1,5 +1,20 @@
 # Changelog — typography
 
+## [4.6.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:14 WIB
+  ("Bersihkan dari typography").
+- What: deleted the 9 [UNSELECTED calon] 2026-12-25 candidate
+  images (label/legend/subtitle plaques, date chip, title card,
+  act title, divider, contact sheet) and the superseded
+  Alegreya Sans set (3 fonts + licence) from result/ and
+  MANIFEST.json. Kept: locked Opus generative frame layers
+  (plaque/legend/inset/label) + Cormorant SC + Italianno, and
+  other locked material (Alegreya §1, acanthus divider,
+  Rel Thumbnail font specimen).
+- Why: typography folder cleaned to locked material only;
+  deleted files remain in git history (a0413af).
+
 ## [4.5.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:10 WIB

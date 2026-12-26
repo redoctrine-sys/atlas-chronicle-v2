@@ -21,7 +21,9 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   choice, not a taste lock; do not silently swap rendering.
 - Alegreya Sans Regular (T-05), Medium (T-06), Bold (T-07): episode-1 material,
   superseded for ep2+ legend/inset (2026-12-22 "not Alegreya Sans
-  anymore"); see superseded. Licence OFL 1.1 for all seven; fonts
+  anymore"); font files deleted from result/ 2026-12-26 17:14 WIB
+  ("Bersihkan dari typography"), in git history a0413af; see
+  superseded. Licence OFL 1.1 for all seven; fonts
   may be used/modified/redistributed under OFL, never sold alone;
   licence file travels beside bundled fonts.
 

@@ -13,7 +13,7 @@ and nothing here is selected for v2 yet. Every entry is
 - Boundary: stills, typography (including the Alegreya font files) and
   footage are catalogued by their own lanes and are not listed here.
   Code-drawn symbols live in the specific asset folders (`../shield/creator/support/catalog-aset-spesifik.md`); parchment,
-  wash and frame furniture live in `../textures-frames/CATALOG.md`.
+  wash and frame furniture rules live in `creator/environment-rules.md` §Surfaces.
   This folder covers map bases, terrain, borders/masks and the
   geographic data under them.
 

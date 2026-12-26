@@ -29,7 +29,7 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 
 - [LOCKED Skipper 2026-12-22] Subtitle plaque text (T-08): Alegreya
   24 px/1080p, max 2 lines × 42 chars, bottom-centre, hidden only
-  during quote cards. Plaque shape: textures-frames T8.
+  during quote cards. Plaque shape: T8 below.
 - [LOCKED Skipper 2026-12-22] Legend B text (T-10): only symbols
   actually drawn; width 272 px, Alegreya Bold 19/Medium 18, no
   Shield entry, world frame has no legend (2026-12-22 lock).
@@ -76,8 +76,24 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 - [LOCKED Skipper 2026-12-26] Rel Thumbnail title font is
   generative old-style lettering with a brown-to-gold gradient
   inside the letters, generated over the locked plain parchment
-  background (textures-frames T2a). Style reference, font only:
+  background (rel-thumbnail T2a). Style reference, font only:
   `result/title/20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp` (generated font-only on white; generator emits no alpha; never patch/remove background from a composite — regenerate)`.
   The lock covers the lettering style, not that frame's
   composition or placement. Exact title/year/kicker text must be
   verified letter by letter before use; no extra letters.
+
+## Plaque surfaces moved from textures-frames (deleted Skipper 2026-12-26)
+
+- [LOCKED Skipper 2026-12-22] Acanthus divider surface (T7):
+  stored sepia ornament, generated once as an original (not a
+  copy of the reference image); placement/title home T-13/T-18.
+- [LOCKED Skipper 2026-12-22] Parchment plaques (T8): one
+  plaque language subtitle/legend/inset — radius 8, outer sepia
+  line (116,84,50) 2 px, inner line inset 4 px alpha 140, cream
+  gradient (250,242,222)→(232,214,178), soft shadow. Sizes/type
+  T-10/T-11; furniture-per-zoom behaviour environment §1A.
+  Floral legend border cancelled 2026-12-22.
+- [LOCKED Skipper, date unknown] Torn-paper UI plates (T9):
+  jagged plates + shadow, no straight outline, paper pad
+  (238,229,208), grey pads fail, active tag faction colour +
+  pointer. Data-sheet panel variants: data-sheets folder.

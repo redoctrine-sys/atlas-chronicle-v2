@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Select and prove Atlas data sheets: locked T3/P3/A3/C3c cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in textures-frames.
+Select and prove Atlas data sheets: locked T3/P3/A3/C3c cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in typography.
 
 The rules themselves live in `SKILL.md` (one rule, one home); this
 README only explains the folder and points to them.

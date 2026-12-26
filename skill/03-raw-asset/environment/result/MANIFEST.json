@@ -34,5 +34,23 @@
   "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
   "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-dasar-3840.png"
+ },
+ {
+  "name": "wash/20261223-umum-environment-wash-reference-region-wash-kuat-terkunci.png",
+  "old_name": "wash/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png",
+  "size": 2817581,
+  "sha256": "a6cf18f65f5ef65fe1d9e93d1b7b1979528f06f3c3b528af64fd56f4935f1e2b",
+  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
+  "status": "T5 locked strong wash reference region-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
+  "source": "~/workspace/your_files/region-wash-kuat-terkunci-20261223.png | moved from textures-frames/result/wash/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png 2026-12-26, textures-frames deleted on Skipper order"
+ },
+ {
+  "name": "wash/20261223-umum-environment-wash-reference-tactical-wash-kuat-terkunci.png",
+  "old_name": "wash/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png",
+  "size": 2731935,
+  "sha256": "918fe26b961fd544b6b7ded6e79496113bc3c67a4d3956470a918e75510bea4e",
+  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
+  "status": "T5 locked strong wash reference tactical-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
+  "source": "~/workspace/your_files/tactical-wash-kuat-terkunci-20261223.png | moved from textures-frames/result/wash/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png 2026-12-26, textures-frames deleted on Skipper order"
  }
 ]

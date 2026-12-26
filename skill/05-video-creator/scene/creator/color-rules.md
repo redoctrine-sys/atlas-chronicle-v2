@@ -10,8 +10,8 @@ to Skipper. Superseded/rejected items live in
 ## Wash and bases
 
 - [LOCKED Skipper 2026-12-23 20:55] Wash dose/gradient/peak
-  numbers: home `03-raw-asset/textures-frames`
-  textures-frames-rules §2, pointed to here, never restated.
+  numbers: home `03-raw-asset/environment`
+  environment-rules §Surfaces (T5), pointed to here, never restated.
   Colour consequence only: wash never resembles parchment — it
   must read clearly different from the parchment base, never
   merge into it. No verified pixel threshold exists for
@@ -30,7 +30,7 @@ to Skipper. Superseded/rejected items live in
   172,199,217 at 0.75 opacity), parchment texture showing
   through; never solid fill, never forced fill over a finished
   frame. [TEST pending Skipper] Sea tone per continuous-zoom
-  band is not decided (03-raw-asset/textures-frames marks it
+  band is not decided (03-raw-asset/environment marks it
   pending); G-COLOR reports it, never FAILs a zoom frame for
   choosing otherwise until verdicted. Sea masking comes from
   the real land mask at base render, before

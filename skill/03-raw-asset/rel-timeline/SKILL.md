@@ -18,4 +18,4 @@ Two lanes:
 
 Neighbouring homes, pointed at not copied: Rel Thumbnail
 (episode-title surface, `../rel-thumbnail/`), background and
-wash in textures-frames, font in typography, stills in still.
+wash in rel-thumbnail, font in typography, stills in still.

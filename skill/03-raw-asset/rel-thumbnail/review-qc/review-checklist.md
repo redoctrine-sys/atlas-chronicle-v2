@@ -1,7 +1,7 @@
 # Rel Thumbnail review checklist
 
 - Background is the locked plain parchment (result/background/,
-  canonical textures-frames T2a), wash map the locked
+  canonical rel-thumbnail T2a), wash map the locked
   blurred-brush full map (result/wash/, canonical T2b), font the
   locked gradient old-style lettering (result/font/, canonical
   typography); composite cover in result/gabungan/. Layer

@@ -1,5 +1,14 @@
 # Changelog — rel-timeline
 
+## [1.3.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:51 WIB
+  ("Hapus aja deh ini texture frames").
+- What: Locked Rel Fullscreen background T2 rule and its 7 Baghdad/example files moved here from textures-frames.
+- Why: textures-frames overlapped rel-thumbnail/rel-timeline/
+  environment; locked material keeps one canonical home,
+  11 schematic [UNSELECTED] candidates deleted with the folder.
+
 ## [1.2.1] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 09:34 WIB

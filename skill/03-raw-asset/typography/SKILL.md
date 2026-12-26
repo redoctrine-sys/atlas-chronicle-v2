@@ -1,6 +1,6 @@
 ---
 name: typography
-description: "Select and prove Atlas type: Alegreya family (SIL OFL 1.1), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live in textures-frames; this folder owns fonts and text rules."
+description: "Select and prove Atlas type: Alegreya family (SIL OFL 1.1), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live here (T8); this folder owns fonts and text rules."
 ---
 
 # typography

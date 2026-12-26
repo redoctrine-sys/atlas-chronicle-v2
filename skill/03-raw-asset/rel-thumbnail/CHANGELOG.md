@@ -1,5 +1,14 @@
 # Changelog — rel-thumbnail
 
+## [1.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:51 WIB
+  ("Hapus aja deh ini texture frames").
+- What: T2a plain parchment and T2b wash map are canonical here now; copies already hash-identical.
+- Why: textures-frames overlapped rel-thumbnail/rel-timeline/
+  environment; locked material keeps one canonical home,
+  11 schematic [UNSELECTED] candidates deleted with the folder.
+
 ## [1.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 10:58-10:59 WIB

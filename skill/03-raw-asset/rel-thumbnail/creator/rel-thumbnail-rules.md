@@ -1,11 +1,10 @@
 # Rel Thumbnail rules
 
-One rule, one home: canonical locked layers live in
-textures-frames (T2a/T2b) and typography; `result/` here holds
-the working copies grouped specific (Skipper 2026-12-26:
-"kelompokkan, lalu tambah 1 folder yaitu gabungan"), each
-manifest entry pointing at its canonical source with identical
-sha256. The same copies also sit in rel-timeline/result/
+One rule, one home: canonical locked layers live here
+(T2a/T2b, since textures-frames was deleted on Skipper's order
+2026-12-26) and in typography (font); `result/` here holds the
+layers grouped specific (Skipper 2026-12-26: "kelompokkan,
+lalu tambah 1 folder yaitu gabungan"). The same copies also sit in rel-timeline/result/
 (rel-background/, wash/, title/) for the rail collage.
 
 - [LOCKED Skipper 2026-12-26] The first Rel Fullscreen screen —
@@ -14,11 +13,9 @@ sha256. The same copies also sit in rel-timeline/result/
   called Rel Fullscreen; that name stays with the
   block-transition rail (Rel Timeline collage).
 - [LOCKED Skipper 2026-12-26] Layers, grouped in `result/`:
-  - `result/background/` — plain parchment locked in
-    textures-frames T2a (no font, no map silhouette in the
+  - `result/background/` — plain parchment, canonical here (T2a) (no font, no map silhouette in the
     sheet): `20261226-umum-rel-thumbnail-background-parchment-polos.webp`
-  - `result/wash/` — full blurred-brush wash map locked in
-    textures-frames T2b:
+  - `result/wash/` — full blurred-brush wash map, canonical here (T2b):
     `20261226-umum-rel-thumbnail-wash-map-kuas-kabur-terkunci.webp`
   - `result/font/` — generative gradient old-style font locked
     in typography:

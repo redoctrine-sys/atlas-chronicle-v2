@@ -182,3 +182,15 @@ and `...-collage-gabungan-v1.2.0.png`.
   rail) is the arrangement in `rel_timeline_per_arc.py`, made
   because the script has no official arc list; it is data for
   this episode, not a series rule.
+
+## Rel Fullscreen background (T2, moved from textures-frames 2026-12-26)
+
+- [LOCKED Skipper 2026-12-23] Rel Fullscreen background (T2):
+  one whole generated parchment sheet per episode (torn/deckled
+  edges, faint antique world map + compass in paper, episode
+  title inside sheet) carrying arc rails/still cards/leader
+  lines. Regenerate whole per episode; never patch/stack code
+  title or elements over locked background. Baghdad files in
+  `result/rel-background/` are example/reference, not a reusable
+  blank. Plain parchment + wash layers: rel-thumbnail (T2a/T2b
+  canonical there since textures-frames deletion 2026-12-26).

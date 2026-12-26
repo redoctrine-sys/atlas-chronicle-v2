@@ -1,5 +1,14 @@
 # Changelog — environment
 
+## [6.3.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:51 WIB
+  ("Hapus aja deh ini texture frames").
+- What: Locked map surfaces T1/T3/T5/T6/T10 and the two T5 strong-wash references moved here unchanged from textures-frames.
+- Why: textures-frames overlapped rel-thumbnail/rel-timeline/
+  environment; locked material keeps one canonical home,
+  11 schematic [UNSELECTED] candidates deleted with the folder.
+
 ## [6.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:48 WIB

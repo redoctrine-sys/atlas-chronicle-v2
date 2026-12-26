@@ -11,7 +11,7 @@ the top changelog entry.
 blurred-brush wash map layer), `font/` (locked generative
 title font layer, regenerated per episode), `gabungan/` (the
 multiplied composite cover). Canonical locked originals live in
-textures-frames (T2a/T2b) and typography; manifest entries here
+rel-thumbnail (T2a/T2b, canonical here) and typography; manifest entries here
 point at them with identical sha256. The same layer copies also
 sit in `../rel-timeline/result/` for the rail collage.
 

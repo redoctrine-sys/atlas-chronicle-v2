@@ -1,5 +1,14 @@
 # Changelog — typography
 
+## [4.3.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:51 WIB
+  ("Hapus aja deh ini texture frames").
+- What: Locked plaque surfaces T7/T8/T9 moved here unchanged from textures-frames.
+- Why: textures-frames overlapped rel-thumbnail/rel-timeline/
+  environment; locked material keeps one canonical home,
+  11 schematic [UNSELECTED] candidates deleted with the folder.
+
 ## [4.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB

@@ -1,4 +1,22 @@
 # Changelog — repository root
+## 2026-12-26 — textures-frames deleted, locked surfaces rehomed
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:51 WIB
+  ("Hapus aja deh ini texture frames").
+- What: `skill/03-raw-asset/textures-frames/` deleted whole.
+  Locked material moved unchanged first: T2a parchment + T2b
+  wash canonical in rel-thumbnail (copies already hash-identical
+  in rel-thumbnail/rel-timeline), T2 Rel Fullscreen background
+  rule + 7 files to rel-timeline, T1/T3/T5/T6/T10 rules + 2 T5
+  wash references to environment, T7/T8/T9 plaque rules to
+  typography. Its 16 creator scripts were byte-identical
+  duplicates in environment/typography/data-sheets/scene/effects
+  (frame_furniture differed only in one asset filename, scene
+  copy kept). 11 schematic [UNSELECTED] candidates and the T1
+  hybrid-C test parchment deleted with the folder. Ownership
+  checker, root/raw READMEs, TOOLS and pointers updated.
+- Why: the folder overlapped rel-thumbnail/rel-timeline/
+  environment; one rule, one home.
 
 Root-level changes only (README, structure). Skill changes
 live in each skill's own `CHANGELOG.md`. Every entry records the

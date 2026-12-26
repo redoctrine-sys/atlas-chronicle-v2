@@ -77,10 +77,10 @@ Checker scripts are stdlib Python; the asset production code under
 
 | Skill | Tool | Version | Licence | Install | Need | VM |
 |---|---|---|---|---|---|---|
-| still, environment, typography, troop/shield/ship/flag/coa, textures-frames, data-sheets, rel-thumbnail, rel-timeline | Pillow | 10.2.0 | MIT-CMU | `pip install Pillow` | Required — crop/resize/contact-sheet/alpha proof, deterministic hash+dimensions | Installed |
-| environment, troop/shield/ship, textures-frames, rel-timeline | NumPy | 1.26.4 | BSD-3-Clause | `pip install numpy` | Required — DEM/mask/wash array work in asset code | Installed |
-| environment, textures-frames | SciPy | 1.11.4 | BSD-3-Clause | `pip install scipy` | Required — imported by DEM/parchment asset code | Installed |
-| environment, terrain/shield, textures-frames | Shapely | pin at adoption | BSD-3-Clause | `pip install shapely` | Required for the v1 asset code that imports it (geometry); not needed by the v2 checkers | **Not installed** |
+| still, environment, typography, troop/shield/ship/flag/coa, data-sheets, rel-thumbnail, rel-timeline | Pillow | 10.2.0 | MIT-CMU | `pip install Pillow` | Required — crop/resize/contact-sheet/alpha proof, deterministic hash+dimensions | Installed |
+| environment, troop/shield/ship, rel-timeline | NumPy | 1.26.4 | BSD-3-Clause | `pip install numpy` | Required — DEM/mask/wash array work in asset code | Installed |
+| environment | SciPy | 1.11.4 | BSD-3-Clause | `pip install scipy` | Required — imported by DEM/parchment asset code | Installed |
+| environment, terrain/shield | Shapely | pin at adoption | BSD-3-Clause | `pip install shapely` | Required for the v1 asset code that imports it (geometry); not needed by the v2 checkers | **Not installed** |
 | environment | OpenCV (`cv2`) | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Required for the DEM asset code that imports it; run that code with the visual venv python | Installed (venv) |
 | environment | FFmpeg | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Required — war-frame sequence encode in asset code | Installed |
 | typography | fontTools | 4.46.0 | MIT | `pip install fonttools` | Optional [TEST] — verify bundled font name/weight/licence metadata in gate | Installed |

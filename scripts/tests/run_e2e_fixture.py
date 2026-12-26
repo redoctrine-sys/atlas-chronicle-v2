@@ -43,7 +43,7 @@ STATUS: LOCKED BY SKIPPER 2026-12-25
 - **B1-02** [TAHUN: 1258] — Kitbuqa crossed the river toward the city.
 ## Lampiran A
 """
-REL_REF = ("rel-background/20261225-baghdad-textures-frames-"
+REL_REF = ("rel-background/20261225-baghdad-rel-timeline-"
            "rel-background-background-baghdad.png")
 WORLD_REF = ("world-map/20261225-baghdad-environment-"
              "world-map-base-3840.png")

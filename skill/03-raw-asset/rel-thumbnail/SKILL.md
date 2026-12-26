@@ -15,7 +15,7 @@ Two lanes:
   composite cover; `result/MANIFEST.json` indexes them with
   source + sha256.
 
-Canonical locked originals live in textures-frames (T2a/T2b)
+Canonical locked originals live in rel-thumbnail (T2a/T2b, canonical here)
 and typography; the copies here are identical-hash working
 layers, and the same copies sit in rel-timeline/result/. The old floral-border thumbnail folder was deleted
 Skipper 2026-12-26, superseded by this surface; Rel Timeline

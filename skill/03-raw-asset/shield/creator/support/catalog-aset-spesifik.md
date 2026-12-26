@@ -189,7 +189,7 @@ and nothing here is selected for v2 yet. Every entry is
   `engines/atlas-chronicle-1204/engine-block/mapstyle/war_v18.py` /
   `mapstyle/movement.py`; compass rose baked into the world base
   (`../environment/CATALOG.md` E1) and as ornament in the Rel
-  background (`../textures-frames/CATALOG.md`); scale bar in
+  background (rel-timeline T2); scale bar in
   `engines/atlas-chronicle-1204/engine-block/mapstyle/frame_furniture.py`
   and `mapstyle/ep2_frame.py`
 - Type: large red circled ✕ at the contact point (not covering the

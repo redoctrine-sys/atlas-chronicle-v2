@@ -40,8 +40,7 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 furniture", after agreeing inset is not needed at regional/
 tactical zoom, and the label, troop/banner and dynamic-scale
 behaviour below. This section is the one canonical home for
-furniture-per-zoom behaviour; textures-frames (surfaces),
-typography (type), banner-label, shield and troop point here
+furniture-per-zoom behaviour; typography (type), banner-label, shield and troop point here
 and do not restate it. Numeric zoom bands (Gemini/Opus
 proposals) stay [TEST pending Skipper] until the 1,500 km
 still from the locked base is verdicted — no proposal number
@@ -74,7 +73,7 @@ is locked by this section.
 - Compass at world zoom only, then it fades out as the zoom
   closes. Scale bar from close-theatre zoom and at war/micro.
   Final compass/scale-bar form stays [TEST pending Skipper]
-  (textures-frames T10).
+  (T10, §Surfaces below).
 
 ## §1B Zoom location anchor — canonical home
 
@@ -200,3 +199,44 @@ point here and do not restate it.
   Natural Earth public domain, Terrarium constituent attributions,
   M1 GFDL/CC BY-SA. Unclear licence blocks use (footage-finder
   manifest shape).
+
+## §Surfaces moved from textures-frames (deleted Skipper 2026-12-26)
+
+Canonical home for map surfaces since textures-frames was deleted
+on Skipper's order 2026-12-26 13:51 WIB ("Hapus aja deh ini
+texture frames"); locked rules below moved unchanged, IDs kept.
+
+- [LOCKED Skipper 2026-12-23] Parchment surface (T1) for the
+  pre-Vox world/region bases: cream paper sea (238,229,208),
+  foxing, 8% sepia, burnt edge, antique graticule/water-lining
+  in v4 world style. Episode-1 world v4 lock stands for ep1.
+  Grading once on base layer, never patched on top. Ep2+ world
+  surface is §2 (newer wins).
+- [LOCKED Skipper, date unknown] Torn book-plate frame border
+  (T3): border itself torn, outside pure white, soft gradient
+  outline (8 px in + 5 px out, peak alpha 0.52, ink 116,84,50),
+  no separate line/wash edge; one furniture language at all
+  zooms; no timeline bar ep2+.
+- [LOCKED Skipper 2026-12-23] Watercolour wash dose +1, strong
+  gradient, explicitly not HARD H3 (T5): pigment pooling at wash
+  edge (border is wash edge, not solid line). Peak active
+  0.80/background 0.55/vassal 0.65/grey 0.44, centre 0.24, 16 px
+  gradient are the region/tactical-era locked numbers; under
+  continuous zoom their zoom-band application is [TEST pending
+  Skipper]. Wash must not resemble/merge into parchment.
+  Disputed = diagonal hatching only; vassals overlord colour
+  lower opacity. Change by re-rendering base, never patch.
+  Locked strong-wash references: `result/wash/20261223-umum-environment-wash-reference-region-wash-kuat-terkunci.png`
+  and `...-tactical-wash-kuat-terkunci.png`.
+- [LOCKED Skipper 2026-12-23/24] Sea wash (T6): world sea
+  paper-toned cream (sea D), one tone to frame edge, no Robinson
+  oval border; region/tactical-era sea soft bluish wash
+  (172,199,217 at ~0.75 opacity) — which sea tone at which zoom
+  band is [TEST pending Skipper]. Flood wash irregular bluish
+  following terrain/canals, gradient edge — geometric
+  circle/oval flood prohibited.
+- [LOCKED Skipper, date unknown] War/tactical card +
+  banner-ribbon furniture (T10): date card top-right, parchment
+  ribbons, double thin sepia frame at close zoom, scale bar
+  bottom-right. When each surface appears per zoom: §1A.
+  Compass/scale-bar final form [TEST pending Skipper].

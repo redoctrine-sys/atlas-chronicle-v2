@@ -1,6 +1,6 @@
 ---
 name: data-sheets
-description: "Select and prove Atlas data sheets: locked T3/P3/A3/C3c cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in textures-frames."
+description: "Select and prove Atlas data sheets: locked T3/P3/A3/C3c cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in typography."
 ---
 
 # data-sheets

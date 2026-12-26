@@ -21,7 +21,8 @@ live in `../flag/` and `../coa/`, shield tokens in
   variant 3 — upright pole, top crossbar, gold finial,
   swallowtail cloth (`banner_troop.draw_banner`). Assets
   kept, not deleted; new banners use the gonfalon form.
-- Gonfalon form [LOCKED Skipper 2026-12-26 11:21 WIB]:
+- Gonfalon form, first pin [SUPERSEDED 2026-12-26 by vintage
+  heraldic gonfalon below; LOCKED Skipper 2026-12-26 11:21 WIB]:
   pin https://id.pinterest.com/pin/1147925392571646656/
   "buat seperti itu aja". Tall narrow vertical hanging
   banner: straight square top, straight sides, bottom
@@ -47,6 +48,38 @@ live in `../flag/` and `../coa/`, shield tokens in
   White background lifted by flood-fill from the edge,
   banner not patched. Render:
   `creator/scripts/banner_pinterest.py --alpha-dir result`.
+- Vintage heraldic gonfalon form [LOCKED Skipper 2026-12-26
+  11:29 WIB]: pin
+  https://id.pinterest.com/pin/610519293262255902/
+  "pakai ini aja" (pin 614319205478651557 before it was
+  cancelled with "stop"). Vintage hand-drawn heraldic
+  illustration style, like an old manuscript plate /
+  antique heraldry catalogue: tall narrow vertical hanging
+  fantasy-medieval gonfalon banner, rounded top, straight
+  sides tapering to a long sharp pointed bottom tip,
+  hanging from a horizontal crossbar with ornate finials
+  at both ends, a thin vertical pole continuing from the
+  pointed tip straight down below the banner, narrow gold
+  trim along the cloth edges, small side ribbons and
+  tassels, muted aged colours, thin ink outlines, lightly
+  textured flat colouring. Only the base is generative
+  (plain one-colour muted cloth, no emblem/text/figure;
+  base in `result/20261226-umum-banner-label-banner-base-
+  pinterest2-generatif.webp`, media.image_gen,
+  prompt/model/log-usage in MANIFEST); the real CoA from
+  the locked `../coa/` set (shield token, Mamluk/Teutonic
+  EU4 flag) is stacked in the centre of the cloth, never
+  drawn by the generator. A set of 10 cloth-colour bases
+  (merah, biru, hijau, hitam, krem, emas, ungu, cokelat,
+  abu, turkuois) lives in `result/` as alpha PNGs, cloth
+  and side ribbons recoloured by code keeping the light
+  texture: pick the base whose cloth does not collide
+  with the CoA under the anti-collision rule below, then
+  stack the CoA. White background lifted by flood-fill
+  from the edge, banner not patched. This replaces the
+  first-pin gonfalon form above as the banner model;
+  older assets are kept, not deleted. Render:
+  `creator/scripts/banner_pinterest2.py --alpha-dir result`.
 - Plain cloth [LOCKED Skipper 2026-12-26 11:12 WIB, code banner; gonfalon satin folds above are the generative model]: "kok
   efek tekukan bannernya jadi jelek? atau benderanya polos
   aja coloringnya langsung ada COA diatasnya". The cloth

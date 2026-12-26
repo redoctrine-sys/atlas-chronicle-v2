@@ -1054,5 +1054,407 @@
   "source": "media.image_gen 768x1344, prompt: single medieval gonfalon hanging banner, tall narrow vertical banner, straight square top edge, straight sides, bottom tapering to a sharp pointed V tip, hanging from a short horizontal brass-gold crossbar with diamond-shaped finials at both ends, cloth looped over the bar through three wide fabric sleeve tabs in the cloth colour with thin gold trim, painted satin cloth with soft gentle vertical folds, plain flat solid crimson red cloth with absolutely no emblem, no symbol, no text, no letters, thin gold line border along the cloth edges, small gold diamond accents near the border, a small gold bead and a crimson tassel hanging from the pointed bottom tip, symmetrical, front view, centred, isolated on pure white background, game asset illustration style, clean edges",
   "model": "media.image_gen (Muse image model)",
   "log_usage": "1 generate, 2026-12-26 11:21 WIB, hasil dipakai"
+ },
+ {
+  "name": "20261226-baghdad-banner-label-banner-mongol-pinterest2-alpha.png",
+  "size": 141000,
+  "sha256": "69c665d05e20f8278d81057ef917b76625a757a11971cf8c3a72069ddb0939f2",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); Banner cloth/pole own work (PIL); shield art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+  "status": "[LOCKED Skipper 2026-12-26] banner gonfalon vintage heraldik gaya pin 610519293262255902: base generatif atas membulat bawah lancip panjang, palang berfinial, tiang tipis ke bawah, trim emas, pita/tassel; CoA nyata ditumpuk di tengah kain; banner hanya penanda unit pasukan di world/regional/tactical (zoom jauh-menengah), war/micro pakai troop + leader shield CoA; warna kain anti-tabrakan CoA; kredit web fan + mentioning Paradox wajib",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); shield token 20261226-baghdad-icons-tokens-shield-mongol-flag-coa-alpha.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "party": "mongol",
+  "game": "ck3",
+  "coa_dominant": [
+   48,
+   80,
+   112
+  ],
+  "coa_significant": [
+   [
+    48,
+    80,
+    112
+   ],
+   [
+    112,
+    48,
+    48
+   ]
+  ],
+  "cloth": [
+   45,
+   14,
+   11
+  ],
+  "cloth_modified": true,
+  "cloth_how": "dominant colour darkened"
+ },
+ {
+  "name": "20261226-baghdad-banner-label-banner-abbasid-pinterest2-alpha.png",
+  "size": 173877,
+  "sha256": "cdd03d45463ab5dab953a869c6c5f5d9b3d93782dc8b4fbe2af6720480b253d2",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); Banner cloth/pole own work (PIL); shield art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+  "status": "[LOCKED Skipper 2026-12-26] banner gonfalon vintage heraldik gaya pin 610519293262255902: base generatif atas membulat bawah lancip panjang, palang berfinial, tiang tipis ke bawah, trim emas, pita/tassel; CoA nyata ditumpuk di tengah kain; banner hanya penanda unit pasukan di world/regional/tactical (zoom jauh-menengah), war/micro pakai troop + leader shield CoA; warna kain anti-tabrakan CoA; kredit web fan + mentioning Paradox wajib",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); shield token 20261226-baghdad-icons-tokens-shield-abbasid-flag-coa-alpha.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "party": "abbasid",
+  "game": "ck3",
+  "coa_dominant": [
+   176,
+   176,
+   176
+  ],
+  "coa_significant": [
+   [
+    176,
+    176,
+    176
+   ]
+  ],
+  "cloth": [
+   45,
+   105,
+   185
+  ],
+  "cloth_modified": false,
+  "cloth_how": "party colour unchanged"
+ },
+ {
+  "name": "20261226-baghdad-banner-label-banner-byzantium-pinterest2-alpha.png",
+  "size": 131065,
+  "sha256": "17c4f18950dd67117914e4c61b604a291d53358da866257835afb71ec398531e",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); Banner cloth/pole own work (PIL); shield art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+  "status": "[LOCKED Skipper 2026-12-26] banner gonfalon vintage heraldik gaya pin 610519293262255902: base generatif atas membulat bawah lancip panjang, palang berfinial, tiang tipis ke bawah, trim emas, pita/tassel; CoA nyata ditumpuk di tengah kain; banner hanya penanda unit pasukan di world/regional/tactical (zoom jauh-menengah), war/micro pakai troop + leader shield CoA; warna kain anti-tabrakan CoA; kredit web fan + mentioning Paradox wajib",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); shield token 20261226-baghdad-icons-tokens-shield-byzantium-flag-coa-alpha.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "party": "byzantium",
+  "game": "ck3",
+  "coa_dominant": [
+   112,
+   48,
+   48
+  ],
+  "coa_significant": [
+   [
+    112,
+    48,
+    48
+   ],
+   [
+    112,
+    48,
+    16
+   ]
+  ],
+  "cloth": [
+   45,
+   11,
+   11
+  ],
+  "cloth_modified": true,
+  "cloth_how": "dominant colour darkened"
+ },
+ {
+  "name": "20261226-baghdad-banner-label-banner-england-pinterest2-alpha.png",
+  "size": 131969,
+  "sha256": "dab578343bbac6267b1f3eb69065fd14c268f49466bedee9cc06473745182622",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); Banner cloth/pole own work (PIL); shield art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+  "status": "[LOCKED Skipper 2026-12-26] banner gonfalon vintage heraldik gaya pin 610519293262255902: base generatif atas membulat bawah lancip panjang, palang berfinial, tiang tipis ke bawah, trim emas, pita/tassel; CoA nyata ditumpuk di tengah kain; banner hanya penanda unit pasukan di world/regional/tactical (zoom jauh-menengah), war/micro pakai troop + leader shield CoA; warna kain anti-tabrakan CoA; kredit web fan + mentioning Paradox wajib",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); shield token 20261226-baghdad-icons-tokens-shield-england-flag-coa-alpha.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "party": "england",
+  "game": "ck3",
+  "coa_dominant": [
+   112,
+   48,
+   48
+  ],
+  "coa_significant": [
+   [
+    112,
+    48,
+    48
+   ],
+   [
+    112,
+    48,
+    16
+   ]
+  ],
+  "cloth": [
+   45,
+   11,
+   11
+  ],
+  "cloth_modified": true,
+  "cloth_how": "dominant colour darkened"
+ },
+ {
+  "name": "20261226-baghdad-banner-label-banner-castile-pinterest2-alpha.png",
+  "size": 130857,
+  "sha256": "a601ab5cb50c3f9345518b5e6e28e751694080e77e4ee742571033d434553471",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); Banner cloth/pole own work (PIL); shield art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+  "status": "[LOCKED Skipper 2026-12-26] banner gonfalon vintage heraldik gaya pin 610519293262255902: base generatif atas membulat bawah lancip panjang, palang berfinial, tiang tipis ke bawah, trim emas, pita/tassel; CoA nyata ditumpuk di tengah kain; banner hanya penanda unit pasukan di world/regional/tactical (zoom jauh-menengah), war/micro pakai troop + leader shield CoA; warna kain anti-tabrakan CoA; kredit web fan + mentioning Paradox wajib",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); shield token 20261226-baghdad-icons-tokens-shield-castile-flag-coa-alpha.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "party": "castile",
+  "game": "ck3",
+  "coa_dominant": [
+   112,
+   48,
+   48
+  ],
+  "coa_significant": [
+   [
+    112,
+    48,
+    48
+   ],
+   [
+    112,
+    48,
+    16
+   ]
+  ],
+  "cloth": [
+   45,
+   11,
+   11
+  ],
+  "cloth_modified": true,
+  "cloth_how": "dominant colour darkened"
+ },
+ {
+  "name": "20261226-baghdad-banner-label-banner-teutonic-pinterest2-alpha.png",
+  "size": 140405,
+  "sha256": "2805629a0f428252285ef3d4d13c50eadcbd4cf3192d37dc812fa3fd3ba9fe35",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); Banner cloth/pole own work (PIL); shield art (c) Paradox Interactive, copied from eu4db.com (unofficial; creators page allows reuse in guide/video/wiki/blog with the page named as source). No licence beyond that is claimed.",
+  "status": "[LOCKED Skipper 2026-12-26] banner gonfalon vintage heraldik gaya pin 610519293262255902: base generatif atas membulat bawah lancip panjang, palang berfinial, tiang tipis ke bawah, trim emas, pita/tassel; CoA nyata ditumpuk di tengah kain; banner hanya penanda unit pasukan di world/regional/tactical (zoom jauh-menengah), war/micro pakai troop + leader shield CoA; warna kain anti-tabrakan CoA; kredit web fan + mentioning Paradox wajib",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); shield token 20261226-baghdad-icons-tokens-shield-teutonic-flag-coa-alpha.png via https://eu4db.com/country-tags/; rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "party": "teutonic",
+  "game": "eu4",
+  "coa_dominant": [
+   240,
+   240,
+   240
+  ],
+  "coa_significant": [
+   [
+    240,
+    240,
+    240
+   ]
+  ],
+  "cloth": [
+   41,
+   33,
+   15
+  ],
+  "cloth_modified": true,
+  "cloth_how": "dominant colour darkened"
+ },
+ {
+  "name": "20261226-baghdad-banner-label-banner-mamluk-pinterest2-alpha.png",
+  "size": 152841,
+  "sha256": "e94c429b26e8dab52edee2fc2c4ebf8b76d1e04520f49eea524295851decb002",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); Banner cloth/pole own work (PIL); shield art (c) Paradox Interactive, copied from eu4db.com (unofficial; creators page allows reuse in guide/video/wiki/blog with the page named as source). No licence beyond that is claimed.",
+  "status": "[LOCKED Skipper 2026-12-26] banner gonfalon vintage heraldik gaya pin 610519293262255902: base generatif atas membulat bawah lancip panjang, palang berfinial, tiang tipis ke bawah, trim emas, pita/tassel; CoA nyata ditumpuk di tengah kain; banner hanya penanda unit pasukan di world/regional/tactical (zoom jauh-menengah), war/micro pakai troop + leader shield CoA; warna kain anti-tabrakan CoA; kredit web fan + mentioning Paradox wajib",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); shield token 20261226-baghdad-icons-tokens-shield-mamluk-flag-coa-alpha.png via https://eu4db.com/country-tags/; rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "party": "mamluk",
+  "game": "eu4",
+  "coa_dominant": [
+   240,
+   208,
+   48
+  ],
+  "coa_significant": [
+   [
+    240,
+    208,
+    48
+   ]
+  ],
+  "cloth": [
+   52,
+   120,
+   90
+  ],
+  "cloth_modified": false,
+  "cloth_how": "party colour unchanged"
+ },
+ {
+  "name": "20261226-baghdad-banner-label-banner-rum-pinterest2-alpha.png",
+  "size": 163473,
+  "sha256": "0f64b9539d17e813dc08c137e475d10b68992ab2dce8b1eeb5f8ee6dd1601cbd",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); Banner cloth/pole own work (PIL); shield art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+  "status": "[LOCKED Skipper 2026-12-26] banner gonfalon vintage heraldik gaya pin 610519293262255902: base generatif atas membulat bawah lancip panjang, palang berfinial, tiang tipis ke bawah, trim emas, pita/tassel; CoA nyata ditumpuk di tengah kain; banner hanya penanda unit pasukan di world/regional/tactical (zoom jauh-menengah), war/micro pakai troop + leader shield CoA; warna kain anti-tabrakan CoA; kredit web fan + mentioning Paradox wajib",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); shield token 20261226-baghdad-icons-tokens-shield-rum-flag-coa-alpha.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "party": "rum",
+  "game": "ck3",
+  "coa_dominant": [
+   176,
+   176,
+   176
+  ],
+  "coa_significant": [
+   [
+    176,
+    176,
+    176
+   ]
+  ],
+  "cloth": [
+   80,
+   130,
+   110
+  ],
+  "cloth_modified": false,
+  "cloth_how": "party colour unchanged"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-merah-pinterest2-alpha.png",
+  "size": 153836,
+  "sha256": "16c8c2f2a60d244ffd592a64cb542ccd9b549f72348ad7d8db2b34e841487a85",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   150,
+   35,
+   35
+  ],
+  "colour": "merah"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-biru-pinterest2-alpha.png",
+  "size": 171622,
+  "sha256": "805e3f146e96ca50825559534268dfd1bd3910e816d3fc262d4a5838b0271149",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   45,
+   105,
+   185
+  ],
+  "colour": "biru"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-hijau-pinterest2-alpha.png",
+  "size": 157106,
+  "sha256": "5a980e8e8535e620c93199256a64d8917d7d53aff8ac8e7145b24654ca4b3c32",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   52,
+   120,
+   90
+  ],
+  "colour": "hijau"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-hitam-pinterest2-alpha.png",
+  "size": 129408,
+  "sha256": "7bde532f31280d25d217487550020f2ead4782774631cba1b0a97773a4b02dc6",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   35,
+   32,
+   30
+  ],
+  "colour": "hitam"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-krem-pinterest2-alpha.png",
+  "size": 172322,
+  "sha256": "15868e747277c6da6a929a597c3f33bddbe834ec66229c5e1b66799f04a84157",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   240,
+   232,
+   210
+  ],
+  "colour": "krem"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-emas-pinterest2-alpha.png",
+  "size": 174211,
+  "sha256": "b462638bc3de3dc245b9d5e7a0864eb6170a0ee4d1b7c4d8a40a5364524b6864",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   196,
+   150,
+   44
+  ],
+  "colour": "emas"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-ungu-pinterest2-alpha.png",
+  "size": 158334,
+  "sha256": "77d9506e9b7796db3b6585560c71405933d5d346a96f1458116f41c3de70289a",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   104,
+   62,
+   128
+  ],
+  "colour": "ungu"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-cokelat-pinterest2-alpha.png",
+  "size": 154303,
+  "sha256": "4e3a402e8de9c251a3c1ce86fa086c6ad57eccbf7b075dbfe8785b1ab12a3859",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   110,
+   72,
+   44
+  ],
+  "colour": "cokelat"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-abu-pinterest2-alpha.png",
+  "size": 140128,
+  "sha256": "b0ba6a3c318d0e89159dabcfc4f22533395e41c2b506a29930f17fe2c1bd8c64",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   128,
+   128,
+   128
+  ],
+  "colour": "abu"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-turkuois-pinterest2-alpha.png",
+  "size": 151763,
+  "sha256": "c01946e7bcc92d50b77e1c28c41af610d9fde9144b5a46c183a1ddf9859bf20b",
+  "licence": "Base banner generative vintage heraldic gonfalon (media.image_gen, own prompt, no emblem); cloth recoloured by code keeping light texture. No third-party art.",
+  "status": "[LOCKED Skipper 2026-12-26] set base banner gonfalon vintage warna berbeda-beda; pilih base yang tidak bertabrakan dengan CoA lalu tumpuk CoA nyata di tengah kain",
+  "source": "base 20261226-umum-banner-label-banner-base-pinterest2-generatif.webp (generative); rendered by creator/scripts/banner_pinterest2.py --alpha-dir result",
+  "cloth": [
+   64,
+   150,
+   150
+  ],
+  "colour": "turkuois"
+ },
+ {
+  "name": "20261226-umum-banner-label-banner-base-pinterest2-generatif.webp",
+  "size": 136782,
+  "sha256": "585b28eb8c61818fe09e6f61b896b1b523e109ebe3cdce8d873515a99758a9ca",
+  "licence": "Generative image (media.image_gen) from own prompt; no emblem, no third-party art. Style reference pin https://id.pinterest.com/pin/610519293262255902/ named by Skipper, not copied.",
+  "status": "[LOCKED Skipper 2026-12-26] base banner gonfalon vintage heraldik generatif asli",
+  "source": "media.image_gen 768x1344, prompt: single vintage hand-drawn heraldic illustration of one medieval fantasy gonfalon hanging banner, tall narrow vertical banner in the style of an old manuscript plate and antique heraldry catalogue, muted aged colours, thin ink outlines, lightly textured flat colouring, rounded top edge, straight sides tapering down to a long sharp pointed bottom tip like a shield shape, hanging from a short horizontal crossbar at the top with small ornate gold finials at both ends, a thin vertical pole continuing from the pointed bottom tip straight down below the banner, plain solid muted crimson red cloth with absolutely no emblem, no symbol, no coat of arms, no text, no letters, no person, no figure, narrow gold trim along the cloth edges, small side ribbons and a small tassel, symmetrical, front view, centred, isolated on pure plain white background, clean edges",
+  "model": "media.image_gen (Muse image model)",
+  "log_usage": "1 generate, 2026-12-26 11:29 WIB, hasil dipakai"
  }
 ]

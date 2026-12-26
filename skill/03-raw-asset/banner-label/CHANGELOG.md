@@ -1,5 +1,29 @@
 # Changelog — banner-label
 
+## [1.6.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 11:29 WIB
+  (Pinterest pin 610519293262255902, "pakai ini aja"; pin
+  614319205478651557 before it was cancelled with "stop").
+- What: vintage heraldic gonfalon banner form locked,
+  replacing the first-pin gonfalon as the banner model
+  (older assets kept, not deleted): vintage hand-drawn
+  heraldic illustration, tall narrow hanging banner,
+  rounded top, long sharp pointed bottom tip, horizontal
+  crossbar with ornate finials, thin vertical pole below
+  the tip, gold edge trim, side ribbons/tassels, muted
+  aged colours, thin ink outlines, lightly textured flat
+  colouring. Only the base is generative (media.image_gen,
+  1 generate, plain muted crimson cloth no emblem, base
+  webp + prompt/model/log-usage in MANIFEST); set of 10
+  cloth-colour bases recoloured by code keeping the light
+  texture, plus 8 examples with the real CoA stacked in
+  the centre, cloth colour passing the anti-collision
+  rule. Rendered by `creator/scripts/banner_pinterest2.py`;
+  white background lifted by flood-fill, banner not
+  patched.
+- Why: Skipper named the new pin as the model to use.
+
 ## [1.5.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 11:21 WIB

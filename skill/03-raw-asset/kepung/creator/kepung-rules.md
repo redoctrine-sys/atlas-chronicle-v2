@@ -33,7 +33,8 @@ furniture (kompas) in `../environment/`, labels in
 ## Kapan dipakai (lane A + Opus review 2026-12-26)
 
 - War/micro, hanya bila aksinya dinarasikan: ponton hanya
-  bila jembatan perahu disebut ("bridge of boats"), bukan
+  bila jembatan perahu disebut ("bridge of boats")
+  [TEST pending Skipper], bukan
   untuk VO "crossed" saja (ford belum ada asetnya); tanggul
   hanya bila pekerjaan tanah kepung disebut; mesin kepung
   hanya bila mesin pelontar disebut. Kata "dikepung" saja

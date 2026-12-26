@@ -69,6 +69,10 @@ good=copy.deepcopy(GOOD); good["element"]="legend-title"; good["font"]="Cormoran
 rc,out=run([good]); cek("Cormorant SC locked font passes",rc==0,out)
 good=copy.deepcopy(GOOD); good["element"]="label-kota"; good["font"]="Italianno"; good["size_px_1080p"]=18
 rc,out=run([good]); cek("Italianno locked font passes",rc==0,out)
+bad=copy.deepcopy(GOOD); bad["element"]="legend-title"; bad["font"]="Alegreya"; bad["size_px_1080p"]=19
+rc,out=run([bad]); cek("Alegreya on Opus legend surface fails",rc==1 and "Cormorant SC" in out,out)
+bad=copy.deepcopy(GOOD); bad["element"]="legend-title"; bad["font"]="Cormorant Garamond"; bad["size_px_1080p"]=19
+rc,out=run([bad]); cek("Cormorant Garamond is not Cormorant SC",rc==1,out)
 bad=copy.deepcopy(GOOD); bad["size_px_1080p"]=40
 rc,out=run([bad]); cek("locked subtitle size enforced",rc==1 and "24px" in out,out)
 # slots coverage + assets-dir hash proof

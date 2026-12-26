@@ -17,10 +17,9 @@ Rules in `../creator/banner-label-rules.md`.
   directly on the cloth, no empty shield filled first, no
   invented emblem [LOCKED 2026-12-26]; fan-source +
   Paradox credit attached wherever the banner is used.
-- Code banner cloth is plain flat colour, no fold stripes
-  [LOCKED Skipper 2026-12-26 11:12 WIB]; vintage gonfalon cloth is
-  generative lightly textured flat colouring, CoA stacked
-  in the centre.
+- Kain banner aktif: base gemini-detail lima bentuk, CoA
+  nyata ditumpuk di tengah kain; model code/gonfalon lama
+  SUPERSEDED (riwayat di rules).
 - Cloth colour never collides with its CoA [LOCKED
   2026-12-26]: `banner_coa.cloth_colour` check passes
   against every significant CoA colour (>= 15% interior

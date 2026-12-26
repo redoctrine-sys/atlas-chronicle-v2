@@ -2,7 +2,7 @@
 
 - v1 §14 map-timeline panel rules as footage-finder text —
   superseded 2026-12-21. Panel route/style now live in
-  ../../still/ and 04-shot-plan; this skill enforces licence,
+  ../../../still/ and 04-shot-plan; this skill enforces licence,
   era, and resolution floor only.
 - v1 §13 long adaptation-rights matrix as active rules —
   superseded: archived in v1; the active two-layer test and

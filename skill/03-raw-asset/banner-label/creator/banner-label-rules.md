@@ -346,13 +346,14 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   war/micro, tidak bersama troop block, tidak morph: banner
   bertahan sampai frame terakhir sebelum cut bersih ke war,
   troop + leader shield sudah ada di frame pertama war.
-  Satu banner per unit yang disebut terpisah di VO.
+  Satu banner per unit yang disebut terpisah di VO
+  [TEST pending Skipper].
 - Banner-nama: plakat nama pihak, bukan penanda pasukan.
   Memperkenalkan pihak atau mengangkar ulang sesudah absen
   panjang/ganti babak [TEST pending Skipper — waktu pakai
   belum divonis]. Tidak di samping banner kain pihak yang
   sama (CoA dobel) dan menggantikan label wilayah: satu nama
-  per tempat per frame. Label kecil di samping banner kain =
+  per tempat per frame [TEST pending Skipper]. Label kecil di samping banner kain =
   label teks warna faksi (`../typography/`), bukan banner-nama.
 - Bentuk + warna kain tetap per pihak sepanjang episode
   [TEST pending Skipper untuk pilihan Mongol/Teutonic yang

@@ -8,6 +8,7 @@
   diubah; yang belum divonis tetap [TEST pending Skipper];
   tidak ada file dihapus.
 - What: Kapan-pakai kartu/family-tree/scroll, lisensi border/kartu/family NOT verified ditegaskan pending, status tetangga diperbarui, checker menerima card_type scroll + fixture.
+- Review perbaikan Opus: temuan lanjutan diterapkan di paket yang sama.
 - Why: status LOCKED/TEST/UNSELECTED dan aturan kapan-pakai
   harus konsisten antar SKILL/README/rules/MANIFEST/checker
   supaya perencana shot-plan tidak menebak dan aset

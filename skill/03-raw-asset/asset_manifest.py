@@ -141,6 +141,13 @@ def licence_state(entry):
     """-> (state, detail): state ok|pending|fail."""
     if not isinstance(entry, dict):
         return "fail", "not an object"
+    # NOT verified recorded anywhere on the entry wins, selection
+    # entries included: an allowlisted licence_status must not
+    # launder a NOT verified border/reference (Opus review fix).
+    hay = " ".join(str(entry.get(f) or "") for f in
+                   ("licence", "source", "attribution")).lower()
+    if "licence not verified" in hay or "license not verified" in hay:
+        return "pending", "licence NOT verified recorded on entry"
     ls = entry.get("licence_status")
     if ls is not None:
         if str(ls).strip().lower() in ALLOWED_LICENCE:
@@ -166,6 +173,8 @@ def licence_state(entry):
     if any(p in t for p in _LICENCE_BAD) and not any(
             p in t for p in _LICENCE_OK_OVERRIDE):
         return "fail", f"licence not in allowlist: {text}"
+    if "verify before reuse" in t:
+        return "pending", text
     if any(p in t for p in _LICENCE_OK):
         return "ok", text
     if any(p in t for p in _LICENCE_PENDING) and not any(

@@ -13,6 +13,7 @@ Canonical versioning rules: repository root `README.md`
   diubah; yang belum divonis tetap [TEST pending Skipper];
   tidak ada file dihapus.
 - What: Kapan-pakai artefak/bukti, keterangan panel-route basi diperbaiki, status footage-list bukan pustaka terkunci, rumah aturan README.
+- Review perbaikan Opus: temuan lanjutan diterapkan di paket yang sama.
 - Why: status LOCKED/TEST/UNSELECTED dan aturan kapan-pakai
   harus konsisten antar SKILL/README/rules/MANIFEST/checker
   supaya perencana shot-plan tidak menebak dan aset

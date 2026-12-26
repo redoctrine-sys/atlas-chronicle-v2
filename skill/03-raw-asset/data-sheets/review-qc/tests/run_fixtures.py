@@ -67,6 +67,8 @@ bad=copy.deepcopy(GOOD); bad["card_type"]="two-claims"
 rc,out=run([bad]); cek("test type as LOCKED fails",rc==1 and "test type" in out,out)
 good=copy.deepcopy(GOOD); good["card_type"]="scroll"
 rc,out=run([good]); cek("scroll card type passes",rc==0,out)
+bad=copy.deepcopy(GOOD); bad["card_type"]="scroll"; bad["licence"]="border clipart; licence NOT verified"
+rc,out=run([bad]); cek("scroll NOT verified licence fails selection",rc==1 and "pending" in out,out)
 bad=copy.deepcopy(GOOD); bad["card_type"]="mystery"
 rc,out=run([bad]); cek("unknown card type fails",rc==1 and "unknown" in out,out)
 # slots coverage + assets-dir hash proof

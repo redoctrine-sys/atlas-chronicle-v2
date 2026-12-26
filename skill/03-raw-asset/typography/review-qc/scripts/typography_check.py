@@ -87,7 +87,11 @@ def main(argv):
             fails.append(f"{ident} {verr}")
         if selection:
             el=str(it.get("element","")).lower()
-            if not str(it.get("font","")).lower().startswith(("alegreya","cormorant","italianno")):
+            font=str(it.get("font","")).lower()
+            opus_surface=el.startswith(("plaque","legend","inset","label-kota","label_kota"))
+            if opus_surface and not font.startswith(("cormorant sc","italianno")):
+                fails.append(f"{ident} Opus-surface font must be Cormorant SC/Italianno, not {it.get('font')}")
+            elif not font.startswith(("alegreya","cormorant sc","italianno")):
                 fails.append(f"{ident} font outside locked families (Alegreya/Cormorant SC/Italianno)")
             if "sans" in str(it.get("font","")).lower() and (el.startswith("legend") or el.startswith("inset") or el.startswith("subtitle")):
                 fails.append(f"{ident} Alegreya Sans superseded for ep2+ legend/inset")

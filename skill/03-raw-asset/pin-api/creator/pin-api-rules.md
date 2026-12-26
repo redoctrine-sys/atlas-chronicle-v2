@@ -6,9 +6,8 @@ live in `../flag/` and `../coa/`, shield tokens in
 `../shield/`, bases in `../environment/`, labels in
 `../typography/`.
 
-- [LOCKED Skipper, date unknown] Pins: one point per
-  city, pin on land, ship/sea-route marks at sea, name
-  beside pin never covering the location.
+- Aturan pin kota (satu titik per kota, di darat, nama di
+  samping): rumahnya `../city-pin/creator/city-pin-rules.md`.
 - [LOCKED Skipper 2026-12-26 15:32 WIB, "kunci apinya"]
   Fire model: generative stop-motion fire sitting **over
   the important-city pin of a burning city** — the fire is
@@ -50,8 +49,9 @@ live in `../flag/` and `../coa/`, shield tokens in
 - Api di pin besar (kota penting); pemakaian di pin
   sedang/kecil dan di war/micro [TEST pending Skipper].
   Akumulasi api prolog tetap [TEST pending Skipper].
-- Status integrasi (Opus review 2026-12-26): engine
-  `api_world.py`/`api_berdenyut` di 05-video-creator masih
-  menggambar api lingkaran lama + glow; keluaran itu gagal
-  review dan tidak boleh masuk produksi sampai memakai 6
-  frame terkunci ini. Perbaikan engine di luar folder ini.
+- Status integrasi (Opus review 2026-12-26): renderer lama
+  `../environment/creator/scripts/api_world.py` (di stage 03)
+  masih menggambar api lingkaran dan `api_berdenyut` di
+  05-video-creator menambah glow; keluaran itu gagal review
+  dan tidak boleh masuk produksi sampai memakai 6 frame
+  terkunci ini.

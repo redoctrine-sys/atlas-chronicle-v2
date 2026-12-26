@@ -160,8 +160,10 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   tempat lain. Apakah ukuran px §2 tetap berlaku dengan
   font baru [TEST pending Skipper].
 - Label peta ep2+: kelas dan ukuran dinamis environment
-  §1H; hanya angka batas pita zoom [TEST pending Skipper].
-  T-02/T-03 untuk label peta catatan versi lama.
+  §1H disetujui diterapkan, kunci belum diucapkan terpisah
+  [TEST pending Skipper], termasuk angka batas pita zoom.
+  T-02/T-03 LOCKED lama untuk label peta: resmi gugur atau
+  tidak [TEST pending Skipper].
 - Subtitle selalu tampil, hilang hanya di quote card.
   Plakat judul act di awal blok lalu fade; timing
   [TEST pending Skipper]. Label AI di tiap still AI.

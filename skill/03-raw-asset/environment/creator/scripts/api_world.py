@@ -15,6 +15,11 @@ Keadaan api: "nyala" (diucapkan), "redup" (sudah pernah disebut),
 tempat dan keadaan; yang berubah hanya warna.
 
 Pakai:  python api_world.py P12 keluaran.png   (butuh render --polos dulu)
+
+SUPERSEDED sebagai bentuk api (Opus review 2026-12-26): lingkaran
+berwarna di pin() bukan model api terkunci; produksi wajib memakai
+6 frame generatif stop-motion opacity 70% di ../../pin-api/result/.
+File ini riwayat/prolog proof, jangan render produksi dari sini.
 """
 import json
 import math

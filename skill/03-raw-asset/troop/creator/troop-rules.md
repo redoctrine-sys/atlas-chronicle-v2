@@ -36,7 +36,8 @@ live in `../flag/` and `../coa/`, shield tokens in
 - Troop = blok titik war/micro saja; kain/pembawa panji di
   zoom jauh dan banner-nama milik `../banner-label/`.
 - Varian ikut yang disebut VO: infanteri = pasukan tanpa
-  jenis khusus disebut, cav = kavaleri disebut, arch =
+  jenis khusus disebut [TEST pending Skipper], cav =
+  kavaleri disebut, arch =
   pemanah disebut; jangan menebak jenis yang tidak disebut.
   Leader = formasi dipimpin tokoh bernama/pihak utama,
   ada sejak frame pertama sesudah cut bersih. Vassal =

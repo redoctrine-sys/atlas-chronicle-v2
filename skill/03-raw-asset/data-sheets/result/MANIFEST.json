@@ -1,13 +1,5 @@
 [
  {
-  "name": "family-tree/pohon_keluarga.py", "old_name": "family-tree/code/pohon_keluarga.py",
-  "size": 9716,
-  "sha256": "cead2899573a5469db18728b8a1d0ae4168e7de67ab773bfa2dd4a0c838069c7",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "test — D-05 family tree jenis disetujui Skipper 2026-12-24 gaya bawah, cacat contoh tercatat wajib diperbaiki sebelum produksi; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/pohon_keluarga.py"
- },
- {
   "name": "family-tree/20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-alat.md",
   "size": 13276,
   "sha256": "a304591492f91d3662289698a9dec2d436568839a2bffbdba42b8e3e4359a621",
@@ -44,145 +36,121 @@
   "old_name": "family-tree/pohon-mongol.json"
  },
  {
-  "name": "panel/panel_datasheet.py", "old_name": "locked/code/panel_datasheet.py",
-  "size": 13388,
-  "sha256": "20cafe12cdbeac48b42922f99227b07f343f714ccd7fce6ff30a7535cac34a7a",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (renderer T3/P3/A3/C3c)",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/panel_datasheet.py"
- },
- {
-  "name": "panel/panel_gate.py", "old_name": "locked/code/panel_gate.py",
-  "size": 4252,
-  "sha256": "b26e27ed2fc86cf208a606dde809df48419da802cb1cd63c42faddb4da469d86",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (gate panel)",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/panel_gate.py"
- },
- {
-  "name": "contact-sheet/20261223-umum-data-sheets-locked-contact-sheet-panel-t3-b1-pas-sebelum-sesudah.png", "old_name": "locked/20261223-umum-data-sheets-locked-contact-sheet-panel-t3-b1-pas-sebelum-sesudah.png",
+  "name": "contact-sheet/20261223-umum-data-sheets-locked-contact-sheet-panel-t3-b1-pas-sebelum-sesudah.png",
+  "old_name": "locked/contact-sheet-panel-t3-b1-pas-sebelum-sesudah-20261223.png",
   "size": 375272,
   "sha256": "d0239f22f00cff5aa4d5b6f00347bc732b382195aa5fba7280d1d9db5b095cc2",
   "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
   "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (sebelum/sesudah peletakan T3)",
-  "source": "~/workspace/your_files/contact-sheet-panel-t3-b1-pas-sebelum-sesudah-20261223.png",
-  "old_name": "locked/contact-sheet-panel-t3-b1-pas-sebelum-sesudah-20261223.png"
+  "source": "~/workspace/your_files/contact-sheet-panel-t3-b1-pas-sebelum-sesudah-20261223.png"
  },
  {
-  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet-terkunci.md", "old_name": "locked/docs/20261225-umum-data-sheets-locked-panel-data-sheet-terkunci.md",
+  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet-terkunci.md",
+  "old_name": "locked/docs/PANEL-DATA-SHEET-TERKUNCI.md",
   "size": 1810,
   "sha256": "f086cfaea7d7638b6cbd0d4ec901a32c579ee9e58de9b629e7ca561ec0852000",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
   "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (dokumen keputusan)",
-  "source": "~/workspace/engine-lanjut-20261218/docs/PANEL-DATA-SHEET-TERKUNCI.md",
-  "old_name": "locked/docs/PANEL-DATA-SHEET-TERKUNCI.md"
+  "source": "~/workspace/engine-lanjut-20261218/docs/PANEL-DATA-SHEET-TERKUNCI.md"
  },
  {
-  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet.md", "old_name": "locked/docs/20261225-umum-data-sheets-locked-panel-data-sheet.md",
+  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet.md",
+  "old_name": "locked/docs/PANEL-DATA-SHEET.md",
   "size": 11347,
   "sha256": "b5cc3d837802942e657846fd224c676a536ac2dd45d49a52887219e0fb736dab",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
   "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (dokumen sumber; juga memuat seksi uji D-05..D-14)",
-  "source": "~/workspace/engine-lanjut-20261218/skills/map-timeline/PANEL-DATA-SHEET.md",
-  "old_name": "locked/docs/PANEL-DATA-SHEET.md"
+  "source": "~/workspace/engine-lanjut-20261218/skills/map-timeline/PANEL-DATA-SHEET.md"
  },
  {
-  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet.json", "old_name": "locked/20261225-umum-data-sheets-locked-panel-data-sheet.json",
+  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet.json",
+  "old_name": "locked/panel-data-sheet.json",
   "size": 1412,
   "sha256": "4b2613c6402472af99de3650e776db61fe6ccdcbe397bdcd88812e0e7e1b994b",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
   "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (config)",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/engine-block/configs/panel-data-sheet.json",
-  "old_name": "locked/panel-data-sheet.json"
+  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/engine-block/configs/panel-data-sheet.json"
  },
  {
-  "name": "t3/20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png", "old_name": "locked/20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png",
+  "name": "t3/20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png",
+  "old_name": "locked/panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png",
   "size": 2697336,
   "sha256": "b7925f95e18c1d7c6071dacb0d29430551a13dae51c1e3b1a45de8b45ecdab7d",
   "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
   "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (acuan visual T3)",
-  "source": "~/workspace/your_files/panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png",
-  "old_name": "locked/panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png"
+  "source": "~/workspace/your_files/panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png"
  },
  {
-  "name": "t3/20261225-umum-data-sheets-locked-portrait-t3-b1-krem.png", "old_name": "locked/20261225-umum-data-sheets-locked-portrait-t3-b1-krem.png",
+  "name": "t3/20261225-umum-data-sheets-locked-portrait-t3-b1-krem.png",
+  "old_name": "locked/portrait-t3-b1-krem.png",
   "size": 1790273,
   "sha256": "e6cd0fa4b0ab829b81e11275b25e9437361dd2c002274a8dfe8aa37674b2917d",
   "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
   "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (portrait T3 al-Musta'sim B1 krem, aset episode)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/panel/portrait-t3-b1-krem.png",
-  "old_name": "locked/portrait-t3-b1-krem.png"
+  "source": "~/workspace/produksi-1258/assets-ep2-20261223/panel/portrait-t3-b1-krem.png"
  },
  {
-  "name": "claim-sheet/lembar_klaim.py", "old_name": "test/code/lembar_klaim.py",
-  "size": 4979,
-  "sha256": "1e4511e1c6d5cb8962eac4253bffb306096a50eac8ed73dbc657422d051cbfe3",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/lembar_klaim.py"
- },
- {
-  "name": "contact-sheet/20261224-umum-data-sheets-test-contact-sheet-data-sheet-vignette.png", "old_name": "test/20261224-umum-data-sheets-test-contact-sheet-data-sheet-vignette.png",
+  "name": "contact-sheet/20261224-umum-data-sheets-test-contact-sheet-data-sheet-vignette.png",
+  "old_name": "test/contact-sheet-data-sheet-vignette-20261224.png",
   "size": 822852,
   "sha256": "d95e377ea349b285e0cfda1e90ed19b1c69fe4d3fc9d4c3d34b5e81c9ef4bd36",
   "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
   "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/your_files/contact-sheet-data-sheet-vignette-20261224.png",
-  "old_name": "test/contact-sheet-data-sheet-vignette-20261224.png"
+  "source": "~/workspace/your_files/contact-sheet-data-sheet-vignette-20261224.png"
  },
  {
-  "name": "contact-sheet/20261224-umum-data-sheets-test-contact-sheet-katalog-data-sheet.png", "old_name": "test/20261224-umum-data-sheets-test-contact-sheet-katalog-data-sheet.png",
+  "name": "contact-sheet/20261224-umum-data-sheets-test-contact-sheet-katalog-data-sheet.png",
+  "old_name": "test/contact-sheet-katalog-data-sheet-20261224.png",
   "size": 1305129,
   "sha256": "2b0f88d7f157467c5bf084e67121e7e73e96650795ca9dd6b6d282f23207a78a",
   "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
   "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/your_files/contact-sheet-katalog-data-sheet-20261224.png",
-  "old_name": "test/contact-sheet-katalog-data-sheet-20261224.png"
+  "source": "~/workspace/your_files/contact-sheet-katalog-data-sheet-20261224.png"
  },
  {
-  "name": "vignette/20261225-umum-data-sheets-test-manifest-asal-usul.json", "old_name": "test/vignette/20261225-umum-data-sheets-test-manifest-asal-usul.json",
+  "name": "vignette/20261225-umum-data-sheets-test-manifest-asal-usul.json",
+  "old_name": "test/vignette/MANIFEST-ASAL-USUL.json",
   "size": 556,
   "sha256": "d5aef65732742dce13ec77a5710c15b216af6dccdf0e9a56addca18d230531fd",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
   "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/MANIFEST-ASAL-USUL.json",
-  "old_name": "test/vignette/MANIFEST-ASAL-USUL.json"
+  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/MANIFEST-ASAL-USUL.json"
  },
  {
-  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp", "old_name": "test/vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp",
+  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp",
+  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp",
   "size": 1157164,
   "sha256": "f228036ccef0e22abb220b47901bf30d37728406cb66b3852130b0ef6a905983",
   "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
   "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection (vignette generatif data-sheet)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp",
-  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp"
+  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp"
  },
  {
-  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp", "old_name": "test/vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp",
+  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp",
+  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp",
   "size": 1067230,
   "sha256": "73037bfc44e04458fbcaba0d5cf7852fe67349d6a2a978e58297f46f8cf1ac1f",
   "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
   "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection (vignette generatif data-sheet)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp",
-  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp"
+  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp"
  },
  {
-  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp", "old_name": "test/vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp",
+  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp",
+  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp",
   "size": 1120238,
   "sha256": "3123bad7198afef1640f92b5ec6c9e7f983fef33ef101a0e0648536fcb168316",
   "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
   "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection (vignette generatif data-sheet)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp",
-  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp"
+  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp"
  },
  {
-  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp", "old_name": "test/vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp",
+  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp",
+  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp",
   "size": 892994,
   "sha256": "3edcb769ca07343d8fa5d0cf949762f34312717b1d982dec2d994ee2bdfff94e",
   "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
   "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection (vignette generatif data-sheet)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp",
-  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp"
+  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp"
  },
  {
   "name": "t3/20261225-baghdad-data-sheets-t3-berke.png",

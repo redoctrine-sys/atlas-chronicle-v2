@@ -1,109 +1,5 @@
 [
  {
-  "name": "code/animasi_wilayah.py",
-  "size": 18833,
-  "sha256": "c5756f8c8e4e5199e8f1e579f6a07663d616c13b71be6390267d4539faa339ec",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T5 wash animation, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/animasi_wilayah.py"
- },
- {
-  "name": "code/ep2_frame.py",
-  "size": 23553,
-  "sha256": "c75e1b0a65b47fe0c9b59e86ca9a44de3d8ad38ee2be9957b1d71492d7a6f34b",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T3 ep2 frame furniture, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/ep2_frame.py"
- },
- {
-  "name": "code/frame_furniture.py",
-  "size": 25951,
-  "sha256": "51ee1ca854d2bef694b49fff22e82c7d4bbae34414d09d9cfd42cb0b35cc3837",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T3/T7/T8/T9/T10 torn book-plate border + plaques + plates, locked v1, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/frame_furniture.py"
- },
- {
-  "name": "code/info.py",
-  "size": 9744,
-  "sha256": "9291a4762ee9d2f57d905e5dd0dd3f2924ffb1725b139bb279a54f2583bb9840",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T9 torn-paper plates/info, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/info.py"
- },
- {
-  "name": "code/inset_keymap.py",
-  "size": 2200,
-  "sha256": "7653e28b73cf4875fe0c95a9d16a42ed0478b7f517d893aac56e2d6b7d2843cf",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T8 inset keymap furniture, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/inset_keymap.py"
- },
- {
-  "name": "code/kit.py",
-  "size": 24500,
-  "sha256": "da630ba22e5557ec82f7c42de24a69d5cb801f3b1ad9649f29cf645967dbd70c",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T9 torn-paper plates, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/kit.py"
- },
- {
-  "name": "code/panel_datasheet.py",
-  "size": 13388,
-  "sha256": "20cafe12cdbeac48b42922f99227b07f343f714ccd7fce6ff30a7535cac34a7a",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T9 data-sheet panel surface, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/panel_datasheet.py"
- },
- {
-  "name": "code/partition.py",
-  "size": 6064,
-  "sha256": "ce5b554ed441b9c7fe9ead274eb6edac673e67cc9b712da77129405b7f5a5af7",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T5 partition wash, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/partition.py"
- },
- {
-  "name": "code/region_v17.py",
-  "size": 39084,
-  "sha256": "0b9fc65d81452ba291107fd1c909886cfbe65aa20f4c1043157bb31556984fed",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T5 watercolour wash dose+1 strong gradient locked 2026-12-23, not HARD H3, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/region_v17.py"
- },
- {
-  "name": "code/sea_region.py",
-  "size": 7192,
-  "sha256": "8312b2dabcbad22383ec23fbf498d22010d76b496db22b0bea978f9f30a4b37a",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T6 sea wash locked sea D 2026-12-23, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/sea_region.py"
- },
- {
-  "name": "code/subtitle_plakat.py",
-  "size": 4962,
-  "sha256": "6a71bedac90b99efca1c60b1b550acdc7bee0aa17d8a62db240b548327c1821b",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T8 subtitle plaque, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/subtitle_plakat.py"
- },
- {
-  "name": "code/tactical_v17.py",
-  "size": 16880,
-  "sha256": "8a5b1920f8327abc6c2fadc395d2c74a7451720aa3d6250a6da80bfd6dbd93c1",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T5/T10 wash + card/banner furniture, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/tactical_v17.py"
- },
- {
-  "name": "code/war_v18.py",
-  "size": 21696,
-  "sha256": "7145c4b7dd9d47c093edd114d2500c5d6f2acc7f2c5f52605cd8f18ae476a05c",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T10 war card/banner furniture, shared module",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/war_v18.py"
- },
- {
   "name": "parchment/20261225-umum-textures-frames-parchment-blank-antique-parchment-paper-hibrida-c.webp",
   "size": 919740,
   "sha256": "229348c4cada0bc93ae80758e0d1daf230fe38a8656c82c18040323866562378",
@@ -111,30 +7,6 @@
   "status": "T1 blank antique parchment texture, hybrid-C test material (not locked surface)",
   "source": "~/workspace/produksi-1258/loop-micro-war/aset-hibrida-c/media-generation-blank-antique-parchment-paper-0-dfdf6e5d-1d31-4469-89ac-a43e46aed801.webp",
   "old_name": "parchment/blank-antique-parchment-paper-hibrida-c.webp"
- },
- {
-  "name": "parchment/region_parchment.py", "old_name": "parchment/code/region_parchment.py",
-  "size": 3777,
-  "sha256": "1d46344a925e143dd7a57c267f4b1bab462081df6e13fa869220c864ce3f563a",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T1 parchment surface code, locked looks v1; grading once on base, never patch",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/region_parchment.py"
- },
- {
-  "name": "parchment/regrading_war_micro.py", "old_name": "parchment/code/regrading_war_micro.py",
-  "size": 13511,
-  "sha256": "b65a45193150554141556c769cfb98a5efc802d40216960da4fe6e9de6987695",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T1 parchment surface code, locked looks v1; grading once on base, never patch",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/regrading_war_micro.py"
- },
- {
-  "name": "parchment/world_parchment.py", "old_name": "parchment/code/world_parchment.py",
-  "size": 2899,
-  "sha256": "eb73d207f9fd4bc9598e475aca2fd1b1219ec448e6da21ffe26e3afeac1d8218",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "T1 parchment surface code, locked looks v1; grading once on base, never patch",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/world_parchment.py"
  },
  {
   "name": "rel-background/20261225-umum-textures-frames-rel-background-aturan-background.md",
@@ -200,22 +72,22 @@
   "old_name": "rel-background/rel-model-terkunci-20261223.webp"
  },
  {
-  "name": "wash/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png", "old_name": "wash-reference/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png",
+  "name": "wash/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png",
+  "old_name": "wash-reference/region-wash-kuat-terkunci-20261223.png",
   "size": 2817581,
   "sha256": "a6cf18f65f5ef65fe1d9e93d1b7b1979528f06f3c3b528af64fd56f4935f1e2b",
   "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
   "status": "T5 locked strong wash reference region-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
-  "source": "~/workspace/your_files/region-wash-kuat-terkunci-20261223.png",
-  "old_name": "wash-reference/region-wash-kuat-terkunci-20261223.png"
+  "source": "~/workspace/your_files/region-wash-kuat-terkunci-20261223.png"
  },
  {
-  "name": "wash/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png", "old_name": "wash-reference/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png",
+  "name": "wash/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png",
+  "old_name": "wash-reference/tactical-wash-kuat-terkunci-20261223.png",
   "size": 2731935,
   "sha256": "918fe26b961fd544b6b7ded6e79496113bc3c67a4d3956470a918e75510bea4e",
   "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
   "status": "T5 locked strong wash reference tactical-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
-  "source": "~/workspace/your_files/tactical-wash-kuat-terkunci-20261223.png",
-  "old_name": "wash-reference/tactical-wash-kuat-terkunci-20261223.png"
+  "source": "~/workspace/your_files/tactical-wash-kuat-terkunci-20261223.png"
  },
  {
   "name": "parchment/20261225-baghdad-textures-frames-parchment-a.png",

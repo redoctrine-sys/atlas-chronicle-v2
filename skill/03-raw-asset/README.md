@@ -23,6 +23,15 @@ Each skill folder carries `SKILL.md` (the rules), `VERSION`,
 work results. One rule, one home: this stage README points to the
 skills, it does not restate their rules.
 
+## Folder rule: code in creator, images in result
+
+[LOCKED Skipper 2026-12-26 09:34 WIB] For every folder in this
+stage: scripts/code live in `creator/` (`creator/scripts/`);
+jpg/image results live in `result/`. Nothing code-shaped in
+`result/` except `MANIFEST.json`, no images outside `result/`.
+Enforced by `scripts/check_ownership.py`. This README is the
+canonical home; skill folders point here, not copy it.
+
 ## How to use
 
 Work the skills in the order `SKILL.md` files and the episode's

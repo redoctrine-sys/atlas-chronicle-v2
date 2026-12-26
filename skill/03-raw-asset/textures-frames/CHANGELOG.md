@@ -1,5 +1,15 @@
 # Changelog — textures-frames
 
+## [4.2.1] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 09:34 WIB
+  (script/code in creator/, jpg/image results in result/,
+  for all raw-asset folders).
+- What: code files moved from `result/` to `creator/scripts/`;
+  their entries removed from `result/MANIFEST.json`. Canonical
+  rule in `../../README.md`, enforced by ownership checker.
+- Why: one kind of material, one home.
+
 Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`

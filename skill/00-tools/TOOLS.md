@@ -73,12 +73,12 @@ Manifest and gate scripts are stdlib Python. The ASR gate is
 ## skill/03-raw-asset
 
 Checker scripts are stdlib Python; the asset production code under
-`*/result/code*` is what needs the imaging stack.
+`*/creator/scripts/*` is what needs the imaging stack.
 
 | Skill | Tool | Version | Licence | Install | Need | VM |
 |---|---|---|---|---|---|---|
-| still, environment, typography, icons-tokens, textures-frames, data-sheets, thumbnail | Pillow | 10.2.0 | MIT-CMU | `pip install Pillow` | Required — crop/resize/contact-sheet/alpha proof, deterministic hash+dimensions | Installed |
-| environment, icons-tokens, textures-frames, thumbnail | NumPy | 1.26.4 | BSD-3-Clause | `pip install numpy` | Required — DEM/mask/wash array work in asset code | Installed |
+| still, environment, typography, icons-tokens, textures-frames, data-sheets, rel-thumbnail, rel-timeline | Pillow | 10.2.0 | MIT-CMU | `pip install Pillow` | Required — crop/resize/contact-sheet/alpha proof, deterministic hash+dimensions | Installed |
+| environment, icons-tokens, textures-frames, rel-timeline | NumPy | 1.26.4 | BSD-3-Clause | `pip install numpy` | Required — DEM/mask/wash array work in asset code | Installed |
 | environment, textures-frames | SciPy | 1.11.4 | BSD-3-Clause | `pip install scipy` | Required — imported by DEM/parchment asset code | Installed |
 | environment, icons-tokens, textures-frames | Shapely | pin at adoption | BSD-3-Clause | `pip install shapely` | Required for the v1 asset code that imports it (geometry); not needed by the v2 checkers | **Not installed** |
 | environment | OpenCV (`cv2`) | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Required for the DEM asset code that imports it; run that code with the visual venv python | Installed (venv) |

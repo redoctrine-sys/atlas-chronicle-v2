@@ -25,6 +25,8 @@ FAILs when:
        assets/ folder anywhere in raw-asset, or a loose file in
        result/ root other than MANIFEST.json/README.md
      - *-rules.md outside a skill's creator/
+     - script/code in raw-asset result/ (creator/scripts/ owns
+       code; result/ owns jpg/image results; Skipper 2026-12-26)
      - reference raw cards outside reference/episode/*/raw/,
        findings outside reference/episode/*/result/
      - a skill folder missing SKILL.md/VERSION/CHANGELOG.md/
@@ -135,6 +137,12 @@ def main(root: Path) -> int:
                                         f"named for status/episode, not type: "
                                         f"{child.name}/{rel}")
                                     break
+                        if (rel.parts[0] == "result" and path.is_file()
+                                and path.suffix.lower() in (".py", ".js", ".sh")):
+                            fails.append(
+                                f"wrong room: script/code in raw-asset "
+                                f"result/, belongs in creator/scripts/: "
+                                f"{child.name}/{rel}")
                         if (rel.parts[0] == "result" and len(rel.parts) == 2
                                 and path.is_file()
                                 and path.name not in ("MANIFEST.json",

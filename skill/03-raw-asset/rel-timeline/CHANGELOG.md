@@ -1,5 +1,15 @@
 # Changelog — rel-timeline
 
+## [1.2.1] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 09:34 WIB
+  ("Untuk script atau code. Masukkan ke folder creator.
+  Sedangkan untuk hasil jpg atau image masukkan ke result").
+- What: folder rule recorded in README; audited — all code in
+  `creator/scripts/`, all jpg/image results in `result/`,
+  nothing had to move.
+- Why: one kind of material, one home.
+
 ## [1.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's verdict 2026-12-26 09:29 WIB

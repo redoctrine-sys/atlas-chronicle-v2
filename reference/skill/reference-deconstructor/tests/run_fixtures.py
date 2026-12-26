@@ -15,7 +15,7 @@ GOOD="""# X
 ## Measurements
 - trafilatura vs Readability section count 12 both. Discrepancy: none.
 ## Findings
-- f Evidence: line 132
+- [TEST pending Skipper] f Evidence: line 132
 ## Do not copy
 - nothing
 """
@@ -36,9 +36,9 @@ cek("missing licence fails",rc==1 and "Licence" in out,out)
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("[TEST pending Skipper]","[LOCKED]")})
 cek("locked status without verdict fails",rc==1 and "Status claims" in out,out)
 # per-finding: [TEST] elsewhere in file exempts no [LOCKED] finding
-rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- f Evidence:","- [LOCKED] f Evidence:")})
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- [TEST pending Skipper] f Evidence:","- [LOCKED] f Evidence:")})
 cek("locked finding without own verdict fails despite TEST status",rc==1 and "[LOCKED] finding" in out,out)
-rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- f Evidence:","- [LOCKED Skipper 2026-12-25] f Evidence:")})
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- [TEST pending Skipper] f Evidence:","- [LOCKED Skipper 2026-12-25] f Evidence:")})
 cek("locked finding with own Skipper verdict+date passes",rc==0,out)
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("Status: [TEST pending Skipper]","Status: [LOCKED]").replace("Verdict: none yet","Verdict: awaiting Skipper")})
 cek("awaiting Skipper is not a verdict",rc==1,out)
@@ -83,7 +83,7 @@ cek("detailed report missing sections fails",rc==1 and "detailed report missing"
 DET_OK=(DET.replace("## Measurements","## Question and sample\n- question, sample 12 lines, counting rules declared\n## Measurements")
     .replace("- trafilatura vs Readability section count 12 both. Discrepancy: none.",
              "| tool | sections |\n|---|---|\n| trafilatura | 12 |\n| Readability | 12 |\nDiscrepancy: none.")
-    .replace("- f Evidence: line 132","- [TEST pending Skipper] [measured] f, fixed in source. Evidence: line 132")
+    .replace("- [TEST pending Skipper] f Evidence: line 132","- [TEST pending Skipper] [measured] f, fixed in source. Evidence: line 132")
     .replace("## Do not copy","## Comparison\n- compared on sections\n## Recommendation\n- adopt, smallest test: one entry\n## Limitations\n- single reference\n## Do not copy"))
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD,
             "episode/umum/result/qc/20261225-umum-qc-text-x-findings.md":DET_OK})
@@ -112,7 +112,20 @@ rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.repl
 cek("unknown licence without study-only fails",rc==1 and "study-only" in out,out)
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("Status: [TEST pending Skipper]","Status: approved")})
 cek("status outside vocabulary fails",rc==1 and "vocabulary" in out,out)
-NM=GOOD.replace("section count 12 both. Discrepancy: none.","section count 12 both; OCR NOT MEASURED (tool absent). Discrepancy: none.")
+NM=GOOD.replace("section count 12 both. Discrepancy: none.","section count 12 both. Discrepancy: none.\n- OCR NOT MEASURED (tool absent).")
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":NM})
 cek("per-dimension NOT MEASURED warns, not fails",rc==0 and "NOT MEASURED" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace(
+    "- trafilatura vs Readability section count 12 both. Discrepancy: none.",
+    "- NOT MEASURED sejak 2026-12-25; single-source")})
+cek("all-NOT-MEASURED measurements fail (date is not a number)",rc==1 and "without any number" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace(
+    "- [TEST pending Skipper] f Evidence:","- [LOCKED Skipper 2026-12-25] wilayah belum disebut, f Evidence:")})
+cek("locked finding with belum in body passes verdict segment",rc==0,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace(
+    "- Licence: study only","- Licence: Public domain; author unknown")})
+cek("public domain licence passes without study-only",rc==0,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace(
+    "- Licence: study only","- Licence: All rights reserved")})
+cek("all-rights-reserved without study-only fails",rc==1 and "study-only" in out,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

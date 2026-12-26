@@ -4,6 +4,30 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.9.1] - 2026-12-26
+
+- Who: Kowalski, applying Opus fix-review findings (lane B
+  round 2), on Skipper's order 2026-12-26 23:05 WIB.
+- What: checker — all-NOT-MEASURED measurements FAIL (dates/
+  section refs are not measurement numbers); verdict judged
+  on its segment only with a decision word (a finding body
+  containing "belum" no longer false-FAILs); licence logic
+  both ways (open/public-domain passes, all-rights-reserved
+  without study-only FAILs); detailed table needs header +
+  separator + data row and Recommendation a smallest test;
+  every finding needs a [TEST pending Skipper]/verdict tag;
+  empty Status FAILs. Rules section 9 enforcement honesty.
+  Fixtures 37 cases FAILURES 0. Shelf check still FAILs only
+  Delacroix (unmeasured, untagged findings — honest).
+  Open (not done, recorded): dated correction notes on old
+  entries (flow doubt, Discrepancy wording, Vox hold
+  timecode, LOCKED-labelled-TEST) pending Skipper's word on
+  annotating history; references/ -> support/ rename;
+  raw/result twin shelves; PySceneDetect install decision;
+  flow re-measure; Pinterest lock confirmation.
+- Why: round-1 checker could false-PASS empty measurement and
+  false-FAIL honest findings. Patch bump. Revert: this commit.
+
 ## [0.9.0] - 2026-12-26
 
 - Who: Kowalski, applying Opus review findings, on Skipper's

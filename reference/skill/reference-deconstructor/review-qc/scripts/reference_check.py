@@ -32,8 +32,16 @@ MODES=("video","image","text")
 EVIDENCE=re.compile(r"Evidence:\s*(\d{1,2}:\d{2}(:\d{2})?|region\b[^.\n]*\bpx\b|line\s+\d+|L\d+\b)",re.I)
 DATE=r"\d{4}-\d{2}-\d{2}"
 def verdict_ok(s):
-    if re.search(r"(?i)awaiting|pending|none yet|belum",s or ""): return False
-    return bool(re.search(r"Skipper\b[^.\n]*"+DATE,s or ""))
+    # judge only the verdict segment: a [LOCKED Skipper DATE] tag, or a
+    # Verdict: segment carrying Skipper + date + a decision word.
+    # Words elsewhere in a finding ("belum disebut") never poison it.
+    s=s or ""
+    if re.search(r"\[LOCKED Skipper\s+"+DATE+r"\]",s): return True
+    seg=re.search(r"Verdict:\s*([^\n]*)",s)
+    seg=seg.group(1) if seg else s
+    if re.search(r"(?i)awaiting|pending|none yet|belum",seg): return False
+    return bool(re.search(r"Skipper\b[^.\n]*"+DATE,seg)
+                and re.search(r"(?i)adopt|reject|lock|approve|verdict|kunci|setuju|tolak|diterima|ditolak",seg))
 def section(t,head):
     m=re.search(rf"^## {head}.*$",t,re.M)
     if not m: return ""
@@ -106,11 +114,12 @@ def main():
         if not field(t,"Licence"):
             fails.append(f"{p}: Licence field empty: NOT MEASURED")
         lic=field(t,"Licence").lower()
-        if re.search(r"unknown|copyrighted|no licence|none",lic) and not re.search(
+        open_lic=re.search(r"public domain|own work|karya sendiri|cc0|cc by|mit|apache|bsd|ofl|not copyrighted",lic)
+        if lic and not open_lic and not re.search(
                 r"study.only|study proposal|trial proposal only|usulan studi",lic):
-            fails.append(f"{p}: licence unknown/copyrighted without study-only mark (rules section 4)")
+            fails.append(f"{p}: licence not clearly open and without study-only mark (rules section 4)")
         status,verdict=field(t,"Status"),field(t,"Verdict")
-        if status and not re.search(r"\[TEST pending Skipper\]|\[LOCKED|rejected",status,re.I):
+        if not status or not re.search(r"\[TEST pending Skipper\]|\[LOCKED|rejected",status,re.I):
             fails.append(f"{p}: Status not in vocabulary ([TEST pending Skipper] / [LOCKED …] / rejected): {status}")
         if "[LOCKED" in status and not verdict_ok(verdict):
             fails.append(f"{p}: Status claims [LOCKED] but Verdict "
@@ -121,10 +130,13 @@ def main():
         if im>=0 and ifl>=0 and im>ifl:
             fails.append(f"{p}: Measurements after Findings, measure first then interpret")
         meas=section(t,"Measurements")
-        if meas and re.search(r"NOT MEASURED|belum diukur",meas) and re.search(r"\d",meas):
+        meas_num="\n".join(l for l in meas.splitlines()
+                            if not re.search(r"NOT MEASURED|belum diukur",l))
+        meas_num=re.sub(r"\d{4}-\d{2}-\d{2}|section \d+|§\s*\d+|v\d+\.\d+","",meas_num)
+        if meas and re.search(r"NOT MEASURED|belum diukur",meas) and re.search(r"\d",meas_num):
             warns.append(f"{p}: some dimensions NOT MEASURED/belum diukur (honest per-dimension mark; "
                          "findings must not rest on them)")
-        if meas and not re.search(r"\d",meas):
+        if meas and not re.search(r"\d",meas_num):
             fails.append(f"{p}: Measurements without any number: NOT MEASURED")
         elif meas and "Discrepancy:" not in meas and "single-source" not in meas:
             fails.append(f"{p}: Measurements lacks two-tool Discrepancy line or single-source mark")
@@ -150,8 +162,13 @@ def main():
                             fails.append(f"{p}: detailed report section ## {head} is empty (rules section 12)")
                 if pos!=sorted(pos):
                     fails.append(f"{p}: detailed report sections out of order (rules section 12)")
-                if meas and "|" not in meas:
-                    fails.append(f"{p}: detailed report Measurements without a table (rules section 12)")
+                rows=[l for l in meas.splitlines() if l.strip().startswith("|")]
+                sep=[r for r in rows if re.fullmatch(r"[|:\- ]+",r.strip())]
+                if len(rows)<3 or not sep:
+                    fails.append(f"{p}: detailed report Measurements without a real table "
+                                 "(header + separator + data row, rules section 12)")
+                if not re.search(r"(?i)smallest test|uji terkecil|uji a/b|membuktikan atau membunuh|pass/fail",section(t,"Recommendation")):
+                    fails.append(f"{p}: detailed Recommendation without smallest test/uji terkecil (rules section 12)")
                 for b in bullets(section(t,"Findings")):
                     if not re.search(r"\[(measured|inferred|unknown)\]",b):
                         fails.append(f"{p}: detailed finding without confidence mark "
@@ -160,6 +177,8 @@ def main():
         if not finds:
             fails.append(f"{p}: no finding bullets")
         for b in finds:
+            if "[TEST pending Skipper]" not in b and "[LOCKED" not in b and "rejected" not in b.lower():
+                fails.append(f"{p}: finding without [TEST pending Skipper]/verdict tag: {b[:80]}")
             if "[LOCKED" in b and not verdict_ok(b):
                 fails.append(f"{p}: [LOCKED] finding without its own "
                              f"Skipper verdict + date: {b[:80]}")

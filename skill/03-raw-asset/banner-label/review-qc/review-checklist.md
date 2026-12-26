@@ -46,6 +46,17 @@ Rules in `../creator/banner-label-rules.md`.
   soldier holding the pole generated together with the
   banner; a banner without crest detail or without its
   bearer fails review (old assets kept).
+- Clean bearer alpha [LOCKED Skipper 2026-12-26 12:02
+  WIB]: white fill inside the bearer figure is alpha
+  (opaque-white pixels in the bearer zone = 0), ink sketch
+  readable, banner part coloured/opaque; a white halo or
+  white-filled bearer fails review.
+- Five forms + twist [LOCKED Skipper 2026-12-26 12:03 and
+  12:04 WIB]: swallowtail, shield, rounded, V-point and
+  Hravenian forms present, each twisted slightly from the
+  reference (crest/ornament/proportions/trim), vintage
+  heraldic style kept; a form copied 100 percent from the
+  reference fails review.
 - Legend = drawn parties only; labels uncovered.
 - Ownership checker PASS with `banner-label` registered; code only
   in `creator/scripts/`, images only in `result/`.

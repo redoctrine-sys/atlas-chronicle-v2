@@ -84,5 +84,13 @@
   "licence": "Project-proprietary (own code/artwork; measurements sidecar, no third-party licence recorded)",
   "status": "test \u2014 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB \u00a71D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
   "source": "creator/scripts/tier_render.py proof1500"
+ },
+ {
+  "name": "kota/20261226-umum-environment-kota-koordinat-region-tactical.json",
+  "size": 7218,
+  "sha256": "6c80d5b4c36369b6b33fff77bce0b53a871cc5df921cc581ce35a621ae727988",
+  "licence": "factual coordinate data (rounded modern city lon/lat); original source not recorded in v1, spot-checked 2026-12-26",
+  "status": "[LOCKED Skipper 2026-12-21 22:13 WIB v1; entered raw-asset 2026-12-26 20:52 WIB] city list + coordinates region/tactical, 87 entries, roles penting/cerita/tambahan",
+  "source": "v1 engine-lanjut-20261218 kota-kecil-region.json"
  }
 ]

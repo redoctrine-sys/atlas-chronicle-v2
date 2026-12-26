@@ -250,8 +250,12 @@ wording below (episode-1 v4 lock stands for ep1 only).
   is present in v1; 134 mask rasters are missing and must be
   regenerated/located before use. Gap recorded, not papered over.
 - [LOCKED Skipper, date unknown] Event colours (E13) locked per
-  polity palette; geometry overrides/small-city/straits data are
-  episode data, rebuilt per episode. Readable faction colour rule
+  polity palette; geometry overrides/straits data are
+  episode data, rebuilt per episode. Small-city list +
+  coordinates (region/tactical, 87 entries, locked Skipper
+  2026-12-21) live in result/kota/20261226-umum-environment-
+  kota-koordinat-region-tactical.json (entered 2026-12-26;
+  coordinate source not recorded in v1, spot-checked). Readable faction colour rule
   (no near-black wash/dots) is icons/textures-adjacent; palette
   values live here.
 - [LOCKED Skipper, date unknown] Manual border patches only for

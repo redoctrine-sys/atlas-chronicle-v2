@@ -1,5 +1,18 @@
 # Changelog — environment
 
+## [6.8.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 20:52 WIB
+  ("Masukkan aset dong. Lalu cek sourcenya lalu tambahkan").
+- What: v1 locked city list + coordinates (87 entries,
+  region/tactical, roles penting/cerita/tambahan) entered as
+  result/kota/20261226-umum-environment-kota-koordinat-region-tactical.json
+  with _source note; MANIFEST entry; rules pointer.
+- Why: data was locked in v1 (2026-12-21) but absent from
+  raw-asset. Source check: original coordinate source not
+  recorded in v1; coordinates are rounded modern city lon/lat,
+  spot-checked (London, Paris, Constantinople, Baghdad).
+
 ## [6.7.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's verdicts 2026-12-26 19:57 WIB

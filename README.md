@@ -38,7 +38,8 @@ skill/
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,
                       typography, icons-tokens, textures-frames,
-                      data-sheets, rel-thumbnail, rel-timeline
+                      data-sheets, rel-thumbnail, rel-timeline,
+                      flag
                       (thumbnail floral system deleted
                       Skipper 2026-12-26, superseded by
                       Rel Thumbnail)

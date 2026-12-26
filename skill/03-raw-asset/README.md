@@ -2,7 +2,7 @@
 
 ## What this stage is
 
-Selects and proves the raw material an episode is built from: stills, footage, map bases/environment, typography, icons/tokens, textures/frames, data sheets, rel thumbnail and rel timeline. Selection and proof live here; how assets move and compose on screen belongs to stage 05.
+Selects and proves the raw material an episode is built from: stills, footage, map bases/environment, typography, icons/tokens, textures/frames, data sheets, rel thumbnail, rel timeline and flag. Selection and proof live here; how assets move and compose on screen belongs to stage 05.
 
 ## Contents
 
@@ -16,6 +16,7 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`textures-frames/`](textures-frames/README.md) | Select and prove Atlas surfaces and frames: parchment, Rel Fullscreen background, torn book-plate border, thumbnail floral border frame, watercolour/sea/flood wash, acanthus divider, plaques and torn-paper plates. Type on plaques lives in typography; thumbnail composition in rel-thumbnail. |
 | [`rel-thumbnail/`](rel-thumbnail/README.md) | Rel Thumbnail episode thumbnail surface: locked plain parchment + locked blurred-brush wash map + generative gradient old-style font centred large, multiply composite; per episode only the font layer is regenerated (Skipper locked 2026-12-26). |
 | [`rel-timeline/`](rel-timeline/README.md) | Rel Timeline collage model locked Skipper 2026-12-26: per-arc rails, still collage prolog+blocks+epilog, descriptions without border, leader lines ending in round dots. |
+| [`flag/`](flag/README.md) | Every CK3 coat of arms and every EU4 country flag copied as a candidate set [UNSELECTED] awaiting Skipper lock verdict, per-file source and licence in its MANIFEST. Shield tokens live in icons-tokens. |
 | [`typography/`](typography/README.md) | Select and prove Atlas type: Alegreya family (SIL OFL 1.1), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live in textures-frames; this folder owns fonts and text rules. |
 
 Each skill folder carries `SKILL.md` (the rules), `VERSION`,
@@ -54,6 +55,6 @@ repository root `README.md` (`../../README.md`).
 
 ## Workflow position
 
-**Position: sequential, after 02-voice-over, before 04-shot-plan.** Assets are gathered after VO so the shot plan is built on assets that actually exist. Inside the stage, asset types (still, footage, environment, typography, icons-tokens, textures-frames, data-sheets, rel-thumbnail, rel-timeline) can be gathered in parallel.
+**Position: sequential, after 02-voice-over, before 04-shot-plan.** Assets are gathered after VO so the shot plan is built on assets that actually exist. Inside the stage, asset types (still, footage, environment, typography, icons-tokens, textures-frames, data-sheets, rel-thumbnail, rel-timeline, flag) can be gathered in parallel.
 
 Full order (sequential / parallel / final): root `README.md`.

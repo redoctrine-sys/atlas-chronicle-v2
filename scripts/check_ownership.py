@@ -49,7 +49,7 @@ STAGES = {
     "03-raw-asset": {"still", "footage-finder", "environment",
                      "typography", "icons-tokens", "textures-frames",
                      "data-sheets", "rel-thumbnail",
-                     "rel-timeline"},
+                     "rel-timeline", "flag"},
     "04-shot-plan": {"story-and-shots"},
     "05-video-creator": {"scene", "motion", "effects", "sync"},
     "06-audio": {"bgm-sfx-creator"},

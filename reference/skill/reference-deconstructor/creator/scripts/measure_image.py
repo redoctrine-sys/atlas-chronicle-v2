@@ -6,7 +6,12 @@ Tools: Pillow (MIT-CMU); OpenCV (Apache-2.0); colorgram.py (MIT);
 ImageHash (BSD-2-Clause); tesseract (Apache-2.0) external.
 Run with the visual venv python where installed (see skill/00-tools)."""
 import argparse, json, shutil, subprocess, sys
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    print(json.dumps({"mode": "image", "status": "NOT MEASURED",
+                      "reason": "Pillow not installed (use the visual venv python)"}))
+    sys.exit(2)
 
 def nm(reason): return {"status": "NOT MEASURED", "reason": reason}
 
@@ -77,6 +82,8 @@ def main():
       "dark_share":dark,"bright_share":bright,
       "edges_texture":cv2_edges(a.image),
       "perceptual_hash":perceptual_hash(rgb),
-      "metadata_keys":sorted(str(k) for k in im.info.keys()),"ocr":ocr}, indent=2))
+      "metadata_keys":sorted(str(k) for k in im.info.keys()),"ocr":ocr,
+      "not_measured":["EXIF/IPTC/XMP provenance detail (ExifTool not run)",
+        "OCR text positions","small-size legibility","negative-space/hierarchy shares"]}, indent=2))
     return 0
 if __name__ == "__main__": sys.exit(main())

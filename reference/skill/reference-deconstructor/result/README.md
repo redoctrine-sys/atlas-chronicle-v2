@@ -10,7 +10,7 @@ Naming (canonical rule: repository root `README.md`):
 YYYYMMDD-<episode-or-project>-reference-deconstructor-<result-type>-v<major.minor.patch>.<ext>
 ```
 
-Example: `20261225-baghdad-reference-deconstructor-findings-v0.1.0.md`
+Example: `20261225-baghdad-reference-deconstructor-qc-report-v0.1.0.md`
 
 No copied source material, no large files, no unreleased episode
 material in this folder.

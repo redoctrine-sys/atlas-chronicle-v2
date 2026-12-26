@@ -35,9 +35,12 @@ assets, no unreleased material on the shelves.
 ## 3. Entry contract [TEST pending Skipper]
 
 Every entry records: Source, Licence, Episode, Mode, Target skill,
-Status, Verdict, recorded date, findings, and a do-not-copy note.
-An entry missing any field fails G-REFERENCE; an empty shelf set
-is NOT MEASURED, never PASS.
+Status, Verdict, Recorded date, findings, and a do-not-copy note.
+An entry missing any field (Recorded included) fails
+G-REFERENCE; an empty shelf set is NOT MEASURED, never PASS.
+Status vocabulary: `[TEST pending Skipper]`, `[LOCKED …]` with
+verdict, or rejected — anything else fails. "Awaiting/pending
+Skipper" with a date is still not a verdict.
 
 ## 4. Licence [TEST pending Skipper]
 
@@ -50,6 +53,11 @@ is NOT MEASURED, never PASS.
 - Public-domain / CC material still needs per-file proof through
   footage-finder before it is used as an asset; a reference entry
   is not licence proof.
+- Unknown/copyrighted licence without a study-only mark fails
+  the checker. External source assets keep their credit naming
+  (root README external-name exception, pointed to here).
+  Pinterest is reference only: twist it, never copy 100%
+  [LOCKED Skipper 2026-12-26].
 
 ## 5. Status and verdict [LOCKED Skipper 2026-12-25]
 
@@ -170,7 +178,13 @@ worked entries.
   fails G-REFERENCE in the machine checker. `Evidence: NOT
   MEASURED` is honest bookkeeping for entries catalogued before
   this rule; it also fails the gate until the entry is re-measured
-  — it never passes as evidence.
+  — it never passes as evidence. A per-dimension `NOT MEASURED`
+  / `belum diukur` inside Measurements (with other dimensions
+  measured) WARNs, never FAILs the whole entry — honest labels
+  must not be punished into euphemisms; findings must not rest
+  on an unmeasured dimension. Self-referential pointers
+  (`line N of this card/result file`) FAIL for entries recorded
+  after 2026-12-25 and WARN on older ones.
 
 ## 9. Output format per mode, counting rules, claim discipline
 [TEST 2026-12-25 pending Skipper]
@@ -358,26 +372,43 @@ The skill is image/video/text based, not text-only. Measure with
 
 - `measure_video.py` — ffmpeg `scdet` shot detection, shot
   durations and pacing distribution, loudnorm loudness, optional
-  contact sheet. Pattern synthesised from Reverse-any-video
+  contact sheet (uniform-time sampling, labelled as such), and
+  OpenCV optical flow + ImageHash when installed. Flow pairs
+  crossing a detected cut are excluded and counted; direction
+  coherence is magnitude-weighted and reports NOT MEASURED at
+  near-zero flow. Flow/coherence numbers recorded before
+  2026-12-26 used unweighted coherence and cut-crossing pairs —
+  treat them as doubted, re-measure before resting a finding
+  on them. Pattern synthesised from Reverse-any-video
   (MIT, github.com/rahul-kumbhar0/Reverse-any-video):
   probe -> cut detection -> keyframes/contact sheet -> pacing.
   No code copied.
 - `measure_image.py` — Pillow (MIT-CMU) palette with shares,
   luminance histogram, metadata keys, OCR via tesseract
-  (Apache-2.0) when installed, else `NOT MEASURED`.
-- `measure_text.py` — stdlib structure, sentence lengths,
-  heading outline, question share.
+  (Apache-2.0), colorgram palette, OpenCV edges/texture,
+  ImageHash — each degrading to `NOT MEASURED` when absent
+  (including Pillow itself: run the visual venv python).
+- `measure_text.py` — stdlib structure, sentence lengths
+  (tables/code/lists excluded from sentence statistics and
+  counted separately), heading outline, question share.
+- Every measure script lists its `not_measured` dimensions in
+  the JSON; a missing tool is `NOT MEASURED` + reason (exit 2),
+  never a traceback. Install status lives in
+  `skill/00-tools/TOOLS.md`, pointed to here.
 
 Other open-source tools recorded for optional adoption, licences
 checked 2026-12-25: PySceneDetect BSD-3, faster-whisper MIT,
-librosa ISC, OpenCV Apache-2.0, colorgram MIT, ImageHash BSD-2,
-trafilatura Apache-2.0, Readability Apache-2.0. ffmpeg and
+librosa ISC, trafilatura Apache-2.0, Readability Apache-2.0.
+OpenCV, colorgram and ImageHash are installed in the visual
+venv since 2026-12-25 (status: `skill/00-tools/TOOLS.md`). ffmpeg and
 ExifTool are external tools only (build/licence dependent),
 never vendored. beegnyc-editing-taste (redoctrine-sys, no
 licence file) enters as trial proposal only [TEST pending
 Skipper], never as rule: question chain, leak-point taxonomy,
 audio-only pass. Findings must cite script output as evidence;
-a finding without measurement evidence FAILs the checker.
+a finding without an Evidence pointer FAILs the checker;
+whether the pointer matches the measure-script JSON is checked
+by the reviewer, not the checker.
 
 ## 12. Detailed report [LOCKED Skipper 2026-12-25 21:27 WIB]
 
@@ -422,8 +453,11 @@ verdict) carries all of the following, in this order:
    not teach us, beside the licence note.
 
 Enforcement: a findings file that declares `Detailed report: yes`
-in its header, or whose recorded date is after 2026-12-25, must
-carry the sections above or `reference_check.py` FAILs it.
+in its header, or whose recorded/filename date is after
+2026-12-25, must carry the sections above — in order, non-empty,
+Measurements with a table, every finding with a confidence
+mark — or `reference_check.py` FAILs it. The checker also
+verifies raw cards against `reference/CATALOG.md` both ways.
 Entries recorded on or before 2026-12-25 keep the gate they were
 written under; expanding them into detailed reports is done by
 adding a detailed report entry, not by silently rewriting history.

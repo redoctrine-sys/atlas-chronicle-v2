@@ -70,4 +70,8 @@ python3 tests/run_fixtures.py
 ```
 
 
-Measure first with `creator/scripts/measure_video.py`, `measure_image.py`, or `measure_text.py` per mode; findings cite that JSON output as evidence.
+Measure first per mode with the visual venv python (system
+python reads installed visual tools as NOT MEASURED):
+`~/workspace/tools/atlas-visual-venv/bin/python creator/scripts/measure_video.py|measure_image.py|measure_text.py`.
+Findings cite that JSON output as evidence; each script lists
+its `not_measured` dimensions.

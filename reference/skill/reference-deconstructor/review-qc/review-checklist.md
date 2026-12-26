@@ -33,7 +33,10 @@ Synthesis [TEST 2026-12-25] of beegnyc (trial proposal, not
 Atlas rule) and open-source practice; findings checked here are
 not rules without Skipper's verdict, and no score is assigned.
 Items in this section are reported (WARN) and do not hold
-G-REFERENCE until Skipper's verdict.
+G-REFERENCE until Skipper's verdict — except where they restate
+section 12 (detailed report, LOCKED): for a detailed report,
+question/sample, confidence marks and the do-not list hold the
+gate under section 12, not WARN here.
 
 - [ ] Narrow question, sample manifest (range studied, date,
       version/commit), and counting rules present before

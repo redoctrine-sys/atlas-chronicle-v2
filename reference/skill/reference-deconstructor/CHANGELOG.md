@@ -4,6 +4,43 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.9.0] - 2026-12-26
+
+- Who: Kowalski, applying Opus review findings, on Skipper's
+  order 2026-12-26 23:05 WIB (loop review Opus per skill, fix,
+  review the fix). Raw review outside repo:
+  `your_files/loop-malam-20261227/lane-b-opus-reference-deconstructor-review.md`.
+- What: checker now enforces section 12 content, not just
+  headings — sections in order and non-empty, Measurements
+  table, confidence mark per finding; detailed trigger uses
+  recorded OR filename date; `Recorded:` required (six Gemini
+  entries completed from filename date); "awaiting Skipper"
+  with a date is not a verdict; unknown/copyrighted licence
+  needs a study-only mark (Baghdad Vox entries marked); Status
+  vocabulary enforced; per-dimension NOT MEASURED/belum diukur
+  WARNs instead of FAILing the whole entry (Delacroix still
+  FAILs honestly on unmeasured evidence); self-referential
+  evidence FAILs after 2026-12-25, WARNs before; CATALOG.md
+  checked both ways. Measure scripts: flow pairs crossing a
+  cut excluded+counted, coherence magnitude-weighted (NOT
+  MEASURED near zero flow; pre-2026-12-26 flow/coherence
+  numbers doubted in rules section 11), missing ffmpeg/Pillow
+  = NOT MEASURED JSON exit 2, every script lists
+  `not_measured` dimensions, text sentence stats exclude
+  tables/code/lists. Rules: Pinterest twist + external-name
+  pointer in section 4, checker-honesty wording, venv command
+  in SKILL, README example name fixed, superseded recorded.
+  Fixtures 33 cases, FAILURES 0. Note: changelog 0.8.0 said
+  four integration items "deliberately not integrated yet";
+  the long report records them integrated as [TEST] on
+  2026-12-25 21:28 — history not rewritten, discrepancy noted
+  here.
+- Why: a detailed report could pass as empty headings, a
+  summary without Recorded escaped section 12, and honest
+  NOT MEASURED labels were punished. Minor bump: gate
+  behaviour changed, findings stay [TEST pending Skipper].
+  Revert: this commit.
+
 ## [0.8.0] - 2026-12-25
 
 - Who: Kowalski (agent lane), on Skipper's order 2026-12-25

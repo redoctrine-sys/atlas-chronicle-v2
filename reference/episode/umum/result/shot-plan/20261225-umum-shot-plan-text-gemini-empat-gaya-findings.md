@@ -7,6 +7,7 @@
 - Target skill: shot-plan
 - Status: [TEST pending Skipper]
 - Verdict: none yet — [TEST pending Skipper]
+- Recorded: 2026-12-25
 
 ## Measurements
 

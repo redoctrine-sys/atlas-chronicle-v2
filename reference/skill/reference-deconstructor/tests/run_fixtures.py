@@ -11,6 +11,7 @@ GOOD="""# X
 - Target skill: qc
 - Status: [TEST pending Skipper]
 - Verdict: none yet
+- Recorded: 2026-12-25
 ## Measurements
 - trafilatura vs Readability section count 12 both. Discrepancy: none.
 ## Findings
@@ -75,12 +76,15 @@ cek("video-creator segment does not satisfy video mode",rc==1 and "mode token" i
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- Licence: study only","- Licence:")})
 cek("empty licence fails",rc==1 and "Licence field empty" in out,out)
 # detailed report, rules section 12 (LOCKED Skipper 2026-12-25)
-DET=GOOD.replace("- Verdict: none yet\n","- Verdict: none yet\n- Detailed report: yes\n- Recorded: 2026-12-25\n")
+DET=GOOD.replace("- Verdict: none yet\n","- Verdict: none yet\n- Detailed report: yes\n")
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD,
             "episode/umum/result/qc/20261225-umum-qc-text-x-findings.md":DET})
 cek("detailed report missing sections fails",rc==1 and "detailed report missing" in out,out)
-DET_OK=DET.replace("## Measurements","## Question and sample\n- q\n## Measurements").replace(
-    "## Do not copy","## Comparison\n- c\n## Recommendation\n- r\n## Limitations\n- l\n## Do not copy")
+DET_OK=(DET.replace("## Measurements","## Question and sample\n- question, sample 12 lines, counting rules declared\n## Measurements")
+    .replace("- trafilatura vs Readability section count 12 both. Discrepancy: none.",
+             "| tool | sections |\n|---|---|\n| trafilatura | 12 |\n| Readability | 12 |\nDiscrepancy: none.")
+    .replace("- f Evidence: line 132","- [TEST pending Skipper] [measured] f, fixed in source. Evidence: line 132")
+    .replace("## Do not copy","## Comparison\n- compared on sections\n## Recommendation\n- adopt, smallest test: one entry\n## Limitations\n- single reference\n## Do not copy"))
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD,
             "episode/umum/result/qc/20261225-umum-qc-text-x-findings.md":DET_OK})
 cek("detailed report with all sections passes",rc==0,out)
@@ -88,4 +92,27 @@ rc,out=run({"episode/umum/raw/qc/20261226-umum-qc-text-x-reference.md":GOOD,
             "episode/umum/result/qc/20261226-umum-qc-text-x-findings.md":GOOD.replace(
                 "- Verdict: none yet\n","- Verdict: none yet\n- Recorded: 2026-12-26\n")})
 cek("findings recorded after 2026-12-25 must be detailed",rc==1 and "detailed report missing" in out,out)
+# 2026-12-26 Opus lane B: detailed content, Recorded, verdict, licence, NOT MEASURED
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- Recorded: 2026-12-25\n","")})
+cek("missing Recorded fails",rc==1 and "Recorded" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261226-umum-qc-text-x-reference.md":GOOD,
+            "episode/umum/result/qc/20261226-umum-qc-text-x-findings.md":GOOD})
+cek("filename date after 2026-12-25 must be detailed even without Recorded trigger",rc==1 and "detailed" in out,out)
+DET_EMPTY=DET_OK.replace("- question, sample 12 lines, counting rules declared\n","")
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD,
+            "episode/umum/result/qc/20261225-umum-qc-text-x-findings.md":DET_EMPTY})
+cek("detailed report empty section fails",rc==1 and "empty" in out,out)
+DET_NOMARK=DET_OK.replace("[measured] ","")
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD,
+            "episode/umum/result/qc/20261225-umum-qc-text-x-findings.md":DET_NOMARK})
+cek("detailed finding without confidence mark fails",rc==1 and "confidence" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("Status: [TEST pending Skipper]","Status: [LOCKED]").replace("Verdict: none yet","Verdict: awaiting Skipper 2026-12-25")})
+cek("awaiting Skipper with date is not a verdict",rc==1,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- Licence: study only","- Licence: unknown")})
+cek("unknown licence without study-only fails",rc==1 and "study-only" in out,out)
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("Status: [TEST pending Skipper]","Status: approved")})
+cek("status outside vocabulary fails",rc==1 and "vocabulary" in out,out)
+NM=GOOD.replace("section count 12 both. Discrepancy: none.","section count 12 both; OCR NOT MEASURED (tool absent). Discrepancy: none.")
+rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":NM})
+cek("per-dimension NOT MEASURED warns, not fails",rc==0 and "NOT MEASURED" in out,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

@@ -1,7 +1,7 @@
 # Vox — map explainer grammar, classic version
 
 - Source: Vox explainer videos (map/data-sheet technique), studied 2026-12-24
-- Licence: Copyrighted video; technique studied, raw Vox style rejected by Skipper
+- Licence: Copyrighted video; study only, technique studied, raw Vox style rejected by Skipper
 - Episode: episode-02-baghdad
 - Mode: video
 - Target skill: shot-plan / video-creator

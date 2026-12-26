@@ -59,6 +59,7 @@ Code (`creator/scripts/`):
 
 | File | Asset |
 |---|---|
+| `shield.py` | shield tokens enriched with CK3/EU4-referenced heraldic data, alpha PNG per party [UNSELECTED candidate] |
 | `troop.py` | troop dot-wash blocks + unit/leader badge + gradient-A arrow + castle plan (was `micro_dot.py`) |
 | `panah_gerak.py` | troop movement model + movement arrows (was `movement.py`) |
 | `banner_troop.py` | troop banner/block + terrain/building glyphs (was `symbols.py`) |
@@ -81,7 +82,10 @@ gradient-A type — serang/flank/mundur/rout/tembakan [LOCKED
 Skipper 2026-12-26], rendered by `python3
 creator/scripts/panah_gerak.py --alpha-dir result/panah-gerak`),
 `panah-contact/`,
-`shield/` (per party + kinds/removed data), `ship/` (per faction and
+`shield/` (per party + kinds/removed data; CK3/EU4-enriched
+alpha PNG per party [UNSELECTED candidate awaiting Skipper
+verdict], rendered by `python3 creator/scripts/shield.py
+--alpha-dir result/shield`), `ship/` (per faction and
 size, sheet, aturan), `castle/` (denah), `pin-api/`,
 `contact-sheet/` (pasukan). Previous names are recorded per file in
 `result/MANIFEST.json` (`old_name`).

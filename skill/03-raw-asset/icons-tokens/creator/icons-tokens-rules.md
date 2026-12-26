@@ -15,6 +15,27 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   50×61 px at 1080p retained as starting value; zoom-band sizing
   [TEST pending Skipper]. Solid leader shield beside war/micro
   formations, no banner there.
+- [UNSELECTED candidate, awaiting Skipper verdict 2026-12-26]
+  Shield set enriched with CK3/EU4-referenced heraldic data
+  (Skipper: "Shield ini. Coba kamu perkaya dengan menggunakan
+  ck3 atau eu4 data shield"): 18 party alpha PNGs in
+  `result/shield/` (`*-ck3eu4-alpha.png`), redrawn by
+  `creator/scripts/shield.py --alpha-dir result/shield`.
+  Licence discipline: no Paradox game asset copied — CK3/EU4
+  game content is copyright Paradox Interactive; Paradox Wikis
+  article text is CC BY-SA 3.0 but images may carry a different
+  licence. Only heraldic facts (field, pattern, charge) are
+  taken, cross-checked historically. Verified charge for
+  1251–1264: Byzantium (Palaiologos tetragrammatic cross, 1261),
+  Castile (quarterly castle/lion), England (three lions),
+  Georgia (five crosses, roots disputed), Latin Empire (cross
+  between crosslets in annulets), Mamluk (Baybars panther, from
+  1260), Rum (Seljuk double-headed eagle), Teutonic (black cross
+  on white). BELUM VERIFIED, plain party colour, no invented
+  charge: Abbasid, Dai Viet, Dali, Delhi, Goryeo, Iceland,
+  Mongol, Nizari, Novgorod, Song. Per-party source notes live
+  in `creator/scripts/shield.py` (`PARTIES`) and MANIFEST.
+  Not locked until Skipper verdicts the comparison sheet.
 - [LOCKED Skipper 2026-12-22] Ship v4 (I2): stored PNG set war48/
   micro86/besar300, wooden-brown hull #7A4F2B, cream sail +35%,
   eight gold oval oars over hull, faction colour on sail lines/

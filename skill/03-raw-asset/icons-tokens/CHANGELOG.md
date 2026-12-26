@@ -1,5 +1,27 @@
 # Changelog — icons-tokens
 
+## [5.3.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 10:05 WIB on the
+  per-asset shield image ("Shield ini. Coba kamu perkaya dengan
+  menggunakan ck3 atau eu4 data shield").
+- What: shield set enriched as [UNSELECTED candidate, awaiting
+  Skipper verdict]: new `creator/scripts/shield.py` redraws 18
+  party shields as alpha PNGs in `result/shield/`
+  (`*-ck3eu4-alpha.png`) from CK3/EU4-referenced heraldic facts.
+  No Paradox game asset copied (game content copyright Paradox
+  Interactive; Paradox Wikis text CC BY-SA 3.0, images separate
+  licence). Verified charge for 1251–1264 for 8 parties
+  (Byzantium, Castile, England, Georgia, Latin, Mamluk, Rum,
+  Teutonic); 10 parties BELUM VERIFIED stay plain party colour
+  with no invented charge (Abbasid, Dai Viet, Dali, Delhi,
+  Goryeo, Iceland, Mongol, Nizari, Novgorod, Song). Per-party
+  sources in the script registry + MANIFEST; rules §1 +
+  checklist row 12 record the candidate. Not locked.
+- Why: letter-emblem schematic shields enriched with real
+  heraldic data before Skipper locks shield per asset. Minor
+  bump: new candidate assets + code, no rule meaning broken.
+
 ## [5.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's verdict 2026-12-26 09:55 WIB on the

@@ -120,4 +120,26 @@ if os.path.isfile(_real):
         cek("slot citing UNSELECTED entry is HELD pending Skipper",
             r.returncode==2 and "HELD" in r.stdout and "pending Skipper" in r.stdout,
             r.stdout+r.stderr)
+# Paradox game art: conditional on both recorded credits (locked
+# credit rule 2026-12-26), never a blanket allowlist entry.
+bad=copy.deepcopy(GOOD)
+bad["licence_status"]="paradox-credit"
+bad["attribution"]="Paradox Interactive via ck3db.com; credit both"
+rc,out=run([bad]); cek("paradox-credit with both credits passes",rc==0,out)
+bad=copy.deepcopy(GOOD)
+bad["licence_status"]="paradox-credit"; bad.pop("attribution",None)
+rc,out=run([bad])
+cek("paradox-credit without recorded credits fails",
+    rc==1 and "both recorded credits" in out,out)
+inv={"name":"shield/x.png","path":"shield/x.png","slot_id":"shield/x.png",
+     "size":26,"sha256":"a"*64,
+     "licence":"Game art (c) Paradox Interactive, copied from ck3db.com. No licence beyond that is claimed.",
+     "status":"[LOCKED] shield; credit both fan source and Paradox mention",
+     "source":"ck3db.com"}
+rc,out=run([inv]); cek("inventory Paradox with credit record passes",rc==0,out)
+inv2=dict(inv); inv2["status"]="[LOCKED] shield"; inv2["source"]="somewhere"
+inv2["licence"]="Game art (c) Paradox Interactive. No licence beyond that is claimed."
+rc,out=run([inv2])
+cek("inventory Paradox without fan source/credit fails",
+    rc==1 and "both recorded credits" in out,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

@@ -15,7 +15,9 @@
   "path": "maps/world.png",
   "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "source": "E1/E4/E5",
-  "status": "LOCKED"
+  "status": "LOCKED",
+  "jenis_base": "polos",
+  "catatan": "fixture plain base (real plain tiers BELUM ADA, environment §1D)"
  },
  {
   "attribution": "own",

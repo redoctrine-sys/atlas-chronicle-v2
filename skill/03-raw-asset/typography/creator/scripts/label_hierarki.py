@@ -205,51 +205,43 @@ def _put(layer, lay, cx, cy, angle=0):
             cx + lay.width / 2, cy + lay.height / 2)
 
 
-def draw_kastil_lingkaran_merah(d, cx, cy, r, alpha=255):
-    """Logo kota penting: lingkaran merah PENUH, kastil parchment tiga
-    menara berpanji emas di dalamnya, gerbang/jendela merah (panel
-    acuan contact-sheet-kastil-lingkaran-20261221-merah-kota.png,
-    dikonfirmasi Skipper 18:15 "Nah"; merah tetap semua kota penting).
-    Digambar dari kode supersample 4x; mengembalikan kotak glyph."""
+def draw_city_pin(d, cx, cy, r, alpha=255, tingkat="besar"):
+    """Round city pin [LOCKED Skipper 2026-12-26, city-pin rules]:
+    besar = important city, gold ring; sedang/kecil smaller hierarchy.
+    Replaces the superseded castle disc — no castle shape is drawn.
+    Code-drawn form of the locked generative pin hierarchy."""
     SS = 4
     size = int((r * 2 + 8) * SS)
     lay = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     dd = ImageDraw.Draw(lay)
     c = size / 2
     R = r * SS
-    X = lambda u: c + u * R
-    Y = lambda v: c + v * R
-    dd.ellipse([c - R, c - R, c + R, c + R], fill=RED + (255,))
-    # panji: tiang parchment + kain segitiga emas
-    dd.line([X(0), Y(-0.86), X(0), Y(-0.52)], fill=PAPER + (255,),
-            width=max(2, int(0.055 * R)))
-    dd.polygon([(X(0), Y(-0.86)), (X(0.34), Y(-0.76)), (X(0), Y(-0.65))],
-               fill=GOLD + (255,))
-    # badan kastil parchment: dinding penghubung + tiga menara
-    base = 0.62
-    dd.rectangle([X(-0.62), Y(0.02), X(0.62), Y(base)], fill=PAPER + (255,))
-    for x0, x1, top in ((-0.62, -0.30, -0.20), (-0.25, 0.25, -0.56),
-                        (0.30, 0.62, -0.20)):
-        dd.rectangle([X(x0), Y(top), X(x1), Y(base)], fill=PAPER + (255,))
-        w = x1 - x0
-        for i in range(3):   # crenellation
-            dd.rectangle([X(x0 + i * w / 3 + w * 0.04), Y(top - 0.13),
-                          X(x0 + (i + 1) * w / 3 - w * 0.04), Y(top)],
-                         fill=PAPER + (255,))
-    # celah jendela menara sisi + gerbang lengkung, merah lingkaran
-    for wx in (-0.46, 0.46):
-        dd.rectangle([X(wx - 0.045), Y(0.10), X(wx + 0.045), Y(0.30)],
-                     fill=RED + (255,))
-    dd.pieslice([X(-0.15), Y(0.20), X(0.15), Y(0.50)], 180, 360,
-                fill=RED + (255,))
-    dd.rectangle([X(-0.15), Y(0.35), X(0.15), Y(base)], fill=RED + (255,))
+    if tingkat == "besar":
+        dd.ellipse([c - R, c - R, c + R, c + R], fill=GOLD + (255,))
+        ri = R * 0.78
+        dd.ellipse([c - ri, c - ri, c + ri, c + ri], fill=RED + (255,))
+        rc = R * 0.30
+        dd.ellipse([c - rc, c - rc, c + rc, c + rc], fill=PAPER + (255,))
+    elif tingkat == "sedang":
+        dd.ellipse([c - R, c - R, c + R, c + R], fill=RED + (255,),
+                   outline=PAPER + (255,), width=max(2, int(R * 0.18)))
+        rc = R * 0.32
+        dd.ellipse([c - rc, c - rc, c + rc, c + rc], fill=PAPER + (255,))
+    else:  # kecil
+        dd.ellipse([c - R, c - R, c + R, c + R], fill=RED + (255,),
+                   outline=PAPER + (255,), width=max(1, int(R * 0.25)))
     lay = lay.resize((size // SS, size // SS), Image.LANCZOS)
     if alpha < 255:
         lay.putalpha(lay.getchannel("A").point(lambda v: int(v * alpha / 255)))
-    # d adalah ImageDraw di atas layer RGBA tujuan; tempel lewat layer-nya
     d._image.alpha_composite(lay, (int(cx - lay.width / 2),
                                    int(cy - lay.height / 2)))
     return (cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4)
+
+def draw_kastil_lingkaran_merah(d, cx, cy, r, alpha=255):
+    """SUPERSEDED name (castle disc, replaced Skipper 2026-12-26):
+    kept only so old callers draw the locked round city pin besar
+    with gold ring instead of a castle. New code: draw_city_pin."""
+    return draw_city_pin(d, cx, cy, r, alpha=alpha, tingkat="besar")
 
 def draw_titik_kota_merah(d, cx, cy, r, alpha=255):
     """Kota biasa/kota cerita B: titik merah berlis kertas."""

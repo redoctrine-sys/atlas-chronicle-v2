@@ -1,5 +1,21 @@
 # Changelog — video-qa
 
+
+## [1.5.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan gate), Opus pre-render
+  gate review, Skipper approved 2026-12-26 21:48 WIB.
+- What: preflight aligned with current rules: shield model
+  ...-ring-emas-city-pin (no-ring model rejected, event_ring emas
+  stays), zoom_kontinu_terkunci war350/micro20 replaces
+  lima_level region2000/tactical1000 demand (legacy config/level
+  ERROR superseded), inset keymap war/micro, banner wording §1A.
+  Test config/probes aligned. NOTE: test_gate_ep2.py was already
+  unrunnable in this clone before this change (preflight path +
+  mapstyle legacy deps absent); not claimed passing.
+- Why: preflight demanded both no-ring and gold event ring, and
+  deleted region/tactical categories.
+
 ## [1.4.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

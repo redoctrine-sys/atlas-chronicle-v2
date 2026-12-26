@@ -7,7 +7,7 @@ NOT in this version: the reference's Node/resvg vector layer (trees/hills as SVG
 Returns the same dict shape as tactical_v17.render_tactical: img, land, rel, wash, finish, names, boxes, overlaps, dropped, trees.
 
 shot['war'] schema (lengths in km, angles in degrees, 0 = east, clockwise on screen):
-  site:   {lon, lat}                                   centre; castle icon
+  site:   {lon, lat}                                   centre; city-pin besar (gold ring)
   rivers: [Natural Earth river names]
   towns:  [{lon, lat, houses, church}]
   bridge: {lon, lat, fort}
@@ -20,7 +20,7 @@ import math, json, os
 from info import *
 from sym16 import *
 from symbols import house, church, hachure, tuft, rot_rect, draw_block, draw_banner, banner_size
-from kit import castle_icon, tower_icon, render_base, to_rgba, shadow_pass, mean_lab
+from kit import city_pin_icon, tower_icon, render_base, to_rgba, shadow_pass, mean_lab
 
 _CAL = None
 def _calib():
@@ -230,7 +230,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     else:
         for b in blocks:
             if not b[10]: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
-    if site: castle_icon(d, gx, gy, F(30), MAROON, big=True)
+    if site: city_pin_icon(d, gx, gy, F(30), MAROON, big=True)  # city-pin besar ring emas [LOCKED 2026-12-26, castle disc superseded]
     lay = shadow_pass(lay, blur=3, off=(3, 4), alpha=70)
     ter.alpha_composite(lay)
     # ---- names (halo text; italic = descriptive, bold tracked caps = regions)

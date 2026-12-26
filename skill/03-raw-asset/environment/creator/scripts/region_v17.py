@@ -380,8 +380,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         _kind = city_kind.get(n) if label_hierarki else None
         _fc = fc_penting if _kind == 'penting' else (fc_biasa if _kind == 'biasa' else fc)
         if _kind == 'penting':
-            from label_hierarki import draw_kastil_lingkaran_merah
-            draw_kastil_lingkaran_merah(d, x, y, 17 * _sk * S * _ku)   # kota utama 1,55x nomor 3; shield castle DIHAPUS, shield pindah di atas nama negara (terkunci 19:16 '1 aja')
+            from label_hierarki import draw_city_pin
+            draw_city_pin(d, x, y, 17 * _sk * S * _ku, tingkat='besar')   # city-pin besar ring emas [LOCKED 2026-12-26, castle disc superseded]; shield di atas nama negara (terkunci 19:16 '1 aja')
         elif _kind == 'biasa':
             from label_hierarki import draw_titik_kota_merah
             draw_titik_kota_merah(d, x, y, 4 * _sk * S * _kk)   # kota kecil 2,10x nomor 3

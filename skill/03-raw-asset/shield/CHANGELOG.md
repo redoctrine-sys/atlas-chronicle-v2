@@ -1,5 +1,19 @@
 # Changelog — shield
 
+
+## [1.3.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan gate), Skipper approved
+  2026-12-26 21:48 WIB.
+- What: city_pin_icon (besar gold ring/sedang/kecil) in
+  shield_castle_banner.py; castle_icon name delegates to the pin,
+  draws no castle. Licence gate: locked Paradox flag/CoA art
+  passes only with both recorded credits (fan source + Paradox
+  mention, asset_manifest conditional route); fixture 18/18 real
+  manifest now passes, uncredited Paradox probes FAIL.
+- Why: castle disc superseded; shield fixture failed 18/18
+  "licence not in allowlist" despite the locked credit rule.
+
 ## [1.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB

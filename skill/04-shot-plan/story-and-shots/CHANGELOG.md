@@ -1,5 +1,33 @@
 # Changelog — story-and-shots
 
+
+## [2.2.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan gate), Opus pre-render
+  gate review 2026-12-26 18:19 WIB, Skipper approved the fix
+  21:48 WIB.
+- What: mask gate wired (negara_vo[]/mask[], alias table in
+  environment tier_render, mask outside VO FAILs); jenis_base
+  komposit/polos gate (composite HELD sheet / FAIL render, plain
+  tiers BELUM ADA); furniture tightened (undeclared HELD render,
+  unknown/scale-bar FAIL, inset/legend sifat wajib, permanent
+  FAIL, kompas war/micro FAIL, contact/banner-nama/city-pin/
+  pin-api vocabulary); gerak=tahan dari==ke; anchor real name +
+  label/inset evidence; ST-37 missing lag HELD render + lag-row
+  unification (0.8s still passes without efek-row WARN); unknown
+  efek / untimed troops/pop-up no longer fill the empty gap;
+  wrong-typed input readable FAIL, no traceback; real-manifest
+  fixture path fixed (result/, composite HELD probe now runs);
+  filler creator/scripts/isi_field_shotplan.py + one proof block
+  result/shot-manifest/20261226-...-blok-bukti-pengisi-v1.0.0.json
+  (repo-documented Baghdad fixture beats, NOT a real production
+  block; sheet HELD on composite base + recorded asset gaps).
+  Fixtures 3/3, probes 78/78 (04-G regression), filler test 11/11.
+- Why: locked §1A/§1B/§1D/ST-37 rules could still be violated
+  without a FAIL (Opus: fit as contract, not yet as pre-render
+  gate). Minor: new contract fields + gate severity on already
+  locked rules; no new taste rule locked.
+
 ## [2.1.0] - 2026-12-26
 
 - Who: Kowalski (subagent lane shot-plan contract), applying the

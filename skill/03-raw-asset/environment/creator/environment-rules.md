@@ -173,8 +173,16 @@ wording below (episode-1 v4 lock stands for ep1 only).
   for polities named in the VO of that beat**. Unnamed neighbours
   stay plain parchment — no background wash, no label. A mask
   for a polity the VO does not name fails review
-  (`tier_render.check_mask_gate`). Subject/vassal named in VO
+  (`tier_render.check_mask_gate`, alias table of the 18 locked
+  Baghdad parties in the same script; wired into the shot-plan
+  gate 2026-12-26: map beats declare `negara_vo[]`/`mask[]`,
+  undeclared HELDs at render). Subject/vassal named in VO
   still must have mask + colour + label (§3).
+- Composite base gate (2026-12-26): shot-plan map beats declare
+  `jenis_base: komposit|polos` (asset-manifest entry wins; the
+  locked world PNG entries carry `jenis_base: komposit`).
+  Composite HELDs a continuous-zoom sheet and FAILs render;
+  plain tiers remain BELUM ADA until a tier render exists.
 
 ## §2 Bases and data (E1–E5, E9, E11)
 

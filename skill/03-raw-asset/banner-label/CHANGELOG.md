@@ -1,5 +1,14 @@
 # Changelog — banner-label
 
+
+## [1.13.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan gate), Skipper approved
+  2026-12-26 21:48 WIB.
+- What: draw_city_pin in label_kota_negara.py replaces castle-disc
+  drawing; old name delegates to the pin.
+- Why: castle disc superseded by round city pin [LOCKED 2026-12-26].
+
 ## [1.12.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 20:48 WIB

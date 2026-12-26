@@ -1,0 +1,197 @@
+{
+ "blok": "B1-bukti-pengisi",
+ "naskah_sha256": "abc123",
+ "vo_manifest": "vo-manifest.json",
+ "aset_manifest": "aset.json",
+ "baris_wajib": [
+  "JN1",
+  "B1-01",
+  "B1-02",
+  "B1-03"
+ ],
+ "rel_checklist": {
+  "background": "pass",
+  "rel": "pass",
+  "script": "pass",
+  "still": "pass",
+  "map": "pass"
+ },
+ "beats": [
+  {
+   "kode": "B1-R",
+   "baris": [
+    "JN1"
+   ],
+   "vo": "Summary line.",
+   "peran": "rel",
+   "peta_jenis": "peta",
+   "teks_layar": [],
+   "efek": [],
+   "fallback": 0,
+   "durasi_detik": 4,
+   "celah_aset": {
+    "aset": "rel B1",
+    "alasan": "tidak ada aset rel nyata di clone untuk beat bukti ini",
+    "keputusan_fallback": "HELD, bukan render-ready"
+   }
+  },
+  {
+   "kode": "B1-01",
+   "baris": [
+    "B1-01"
+   ],
+   "vo": "In Baghdad, the caliph waited.",
+   "peran": "peta",
+   "aset_ref": "world-map/20261225-baghdad-environment-world-map-base-3840.png",
+   "durasi_detik": 5,
+   "frame_km": 800,
+   "kanvas": {
+    "id": "world",
+    "frame_km": 800
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 1,
+    "ke": 3,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Baghdad"
+   },
+   "efek": [
+    {
+     "jenis": "highlight",
+     "kata_pemicu": "Baghdad",
+     "durasi_detik": 1.2,
+     "mulai": 1.0,
+     "target": "Baghdad",
+     "redup": [],
+     "keadaan_akhir": "Baghdad tampil penuh"
+    },
+    {
+     "jenis": "label-stagger",
+     "kata_pemicu": "caliph",
+     "durasi_detik": 0.8,
+     "mulai": 3.5,
+     "target": "label Baghdad",
+     "redup": [],
+     "keadaan_akhir": "label Baghdad tampil penuh"
+    }
+   ],
+   "teks_layar": [
+    "Baghdad, 1258"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "place word landing",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "furniture": [
+    "label-kota",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "negara_vo": [],
+   "mask": [],
+   "jenis_base": "komposit"
+  },
+  {
+   "kode": "B1-02",
+   "baris": [
+    "B1-02"
+   ],
+   "vo": "Kitbuqa crossed the river.",
+   "peran": "peta",
+   "aset_ref": "war-map/20261225-baghdad-environment-war-map-base-350-baghdad.webp",
+   "durasi_detik": 6,
+   "frame_km": 350,
+   "zoom": {
+    "jenis": "war",
+    "dari": 1,
+    "ke": 1,
+    "gerak": "tahan",
+    "kata_pemicu": "Kitbuqa"
+   },
+   "pasukan": [
+    {
+     "pihak": "Kitbuqa",
+     "gerak": true,
+     "mulai": 1.0
+    }
+   ],
+   "efek": [],
+   "teks_layar": [],
+   "fallback": 0,
+   "pusat": "Euphrates",
+   "alasan_zoom": "war category",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "furniture": [
+    "pasukan",
+    "shield",
+    "kartu-tanggal",
+    "subtitle",
+    "border"
+   ],
+   "negara_vo": [],
+   "mask": [],
+   "jangkar_lokasi": {
+    "nama": "Euphrates",
+    "jenis": "sungai",
+    "cara_baca": "berlabel"
+   }
+  },
+  {
+   "kode": "B1-03",
+   "baris": [
+    "B1-03"
+   ],
+   "vo": "The library burned for days.",
+   "peran": "still",
+   "still": {
+    "file": "library.png",
+    "status": "locked"
+   },
+   "efek": [],
+   "teks_layar": [
+    "Mamluk accounts say"
+   ],
+   "fallback": 0,
+   "durasi_detik": 4,
+   "celah_aset": {
+    "aset": "still perpustakaan Baghdad",
+    "alasan": "tidak ada still nyata di clone untuk beat bukti ini",
+    "keputusan_fallback": "HELD, bukan render-ready"
+   },
+   "fungsi_kalimat": "dampak-manusia"
+  }
+ ],
+ "jn_hening": [],
+ "catatan_sumber": "Blok bukti pengisi field 2026-12-26: beat Baghdad dari fixture-good.json repo ini (VO contoh terdokumentasi di repo, BUKAN blok produksi nyata 1258 — data blok nyata tidak ada di clone); field kontrak baru dikosongkan lalu diisi isi_field_shotplan.py; aset peta menunjuk manifest environment nyata (world komposit §1D, war 350), still celah_aset jujur.",
+ "catatan_pengisi": [
+  "B1-01: fungsi_kalimat <- peran (di-mana-ke-mana)",
+  "B1-01: efek 'highlight' redup [] eksplisit",
+  "B1-01: efek 'highlight' keadaan_akhir mekanis dari target (periksa manusia)",
+  "B1-01: efek 'label-stagger' redup [] eksplisit",
+  "B1-01: efek 'label-stagger' keadaan_akhir mekanis dari target (periksa manusia)",
+  "B1-01: furniture[] baku §1A kontinu (deklarasi perencana, periksa)",
+  "B1-01: jangkar_lokasi <- pusat + label-kota (Baghdad)",
+  "B1-01: negara_vo <- pindai alias VO ([])",
+  "B1-01: mask [] (--mask-kosong: perencana menyatakan tidak ada wash digambar)",
+  "B1-01: jenis_base komposit (PNG world terkunci = komposit §1D)",
+  "B1-01: lag_cut_detik BELUM TERISI (butuh data timing, tidak dikarang)",
+  "B1-02: fungsi_kalimat <- peran (di-mana-ke-mana)",
+  "B1-02: furniture[] baku §1A war (deklarasi perencana, periksa)",
+  "B1-02: jangkar_lokasi BELUM TERISI (jenis jangkar pilihan perencana §1B)",
+  "B1-02: negara_vo <- pindai alias VO ([])",
+  "B1-02: mask [] (--mask-kosong: perencana menyatakan tidak ada wash digambar)",
+  "B1-02: jenis_base BELUM TERISI (plain base tiers BELUM ADA §1D)",
+  "B1-02: lag_cut_detik BELUM TERISI (butuh data timing, tidak dikarang)",
+  "B1-03: fungsi_kalimat <- peran (dampak-manusia)",
+  "B1-03: lag_detik BELUM TERISI (ST-37; butuh data timing, tidak dikarang)",
+  "B1-03: lag_cut_detik BELUM TERISI (butuh data timing, tidak dikarang)",
+  "B1-02: jangkar_lokasi sungai Euphrates diisi perencana (pengisi menolak menebak jenis jangkar)"
+ ]
+}

@@ -1,5 +1,21 @@
 # Changelog — environment
 
+
+## [6.9.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan gate), Opus pre-render
+  gate review, Skipper approved 2026-12-26 21:48 WIB.
+- What: tier_render NEGARA_ALIAS (18 locked Baghdad parties) +
+  alias-aware check_mask_gate, now called by the shot-plan gate;
+  scale-bar removed from tier layer list; result/MANIFEST world
+  PNG entries carry jenis_base: komposit; region_v17/tactical_v17/
+  war_v18/build_war16 draw round city-pin besar gold ring instead
+  of castle disc; §1D gate-wiring notes. Also corrected the 6.6.0
+  wording below: 1,500 km measured 12.3x upscale, usability
+  awaiting Skipper's eye (was "measured unusable").
+- Why: mask-only-VO and plain-base rules had no gate; castle disc
+  superseded 2026-12-26 still drew in four renderers.
+
 ## [6.8.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 20:52 WIB
@@ -46,8 +62,10 @@
   pending Skipper eye]; checklist rows 14-16; manifest war/micro
   status given explicit [LOCKED] label (was unclassified/lagging)
   + LFS-pointer note, world composite note, tier-proof entries.
-- Why: one rule one home; single-raster zoom measured unusable at
-  1,500 km; missing tier inputs recorded BELUM ADA, not invented.
+- Why: one rule one home; single-raster zoom measured at 1,500 km
+  as 156x87 native px / 12.3x upscale, usability awaiting Skipper's
+  eye verdict (not verdicted unusable); missing tier inputs
+  recorded BELUM ADA, not invented.
 
 ## [6.5.0] - 2026-12-26
 

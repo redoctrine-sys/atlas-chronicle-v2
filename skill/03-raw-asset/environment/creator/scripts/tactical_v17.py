@@ -154,8 +154,8 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     for n, x, y, kind, b in city_geo:
         _fc = fc_penting if (label_hierarki and kind == 'star') else (fc_biasa if label_hierarki else fc)
         if label_hierarki and kind == 'star':
-            from label_hierarki import draw_kastil_lingkaran_merah
-            draw_kastil_lingkaran_merah(d, x, y, 17 * S)   # shield castle dihapus; shield di atas nama negara (19:16, region+tactical 20:11)
+            from label_hierarki import draw_city_pin
+            draw_city_pin(d, x, y, 17 * S, tingkat='besar')   # city-pin besar ring emas [LOCKED 2026-12-26, castle disc superseded]; shield di atas nama negara (19:16)
         elif label_hierarki:
             from label_hierarki import draw_titik_kota_merah
             draw_titik_kota_merah(d, x, y, 4 * S)

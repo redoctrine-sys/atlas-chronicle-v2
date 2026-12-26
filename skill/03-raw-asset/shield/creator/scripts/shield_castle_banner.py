@@ -229,21 +229,33 @@ def shadow_pass(layer, blur=6, off=(4, 5), alpha=70):
     out.alpha_composite(layer)
     return out
 
-def castle_glyph(d, cx, cy, r, col):
-    w, h = r * 0.95, r * 0.78
-    x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2 + r * 0.10, cy + h / 2 + r * 0.10
-    d.rectangle([x0, y0, x1, y1], fill=col)
-    tw = w / 5
-    for i in (0, 2, 4):
-        d.rectangle([x0 + i * tw, y0 - r * 0.2, x0 + (i + 1) * tw, y0 + 1], fill=col)
-    d.rectangle([cx - r * 0.12, y1 - r * 0.32, cx + r * 0.12, y1], fill=MAROON if col == (255, 255, 255) else (255, 255, 255))
+def city_pin_icon(d, cx, cy, r, side=MAROON, big=False, tingkat=None):
+    """Round city pin [LOCKED Skipper 2026-12-26, city-pin rules]:
+    besar (big) = important city with gold ring, sedang/kecil the
+    smaller hierarchy. Replaces the superseded castle disc; no
+    castle shape is drawn."""
+    tingkat = tingkat or ("besar" if big else "sedang")
+    if tingkat == "besar":
+        d.ellipse([cx - r * 1.28, cy - r * 1.28, cx + r * 1.28, cy + r * 1.28],
+                  fill=GOLD, outline=INK, width=2)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side,
+                  outline=(255, 255, 255), width=max(2, int(r * 0.12)))
+        rc = r * 0.30
+        d.ellipse([cx - rc, cy - rc, cx + rc, cy + rc], fill=PAPERC)
+    elif tingkat == "sedang":
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side,
+                  outline=(255, 255, 255), width=max(2, int(r * 0.12)))
+        rc = r * 0.32
+        d.ellipse([cx - rc, cy - rc, cx + rc, cy + rc], fill=PAPERC)
+    else:  # kecil
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side,
+                  outline=(255, 255, 255), width=max(1, int(r * 0.2)))
 
 def castle_icon(d, cx, cy, r, side=MAROON, big=False):
-    if big:
-        d.ellipse([cx - r * 1.28, cy - r * 1.28, cx + r * 1.28, cy + r * 1.28], fill=PAPERC, outline=INK, width=2)
-        d.ellipse([cx - r * 1.12, cy - r * 1.12, cx + r * 1.12, cy + r * 1.12], outline=INK, width=2)
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side, outline=(255, 255, 255), width=max(2, int(r * 0.12)))
-    castle_glyph(d, cx, cy, r * 0.86, (255, 255, 255))
+    """SUPERSEDED name (castle disc, replaced Skipper 2026-12-26):
+    old callers now draw the locked round city pin, never a castle.
+    New code: city_pin_icon."""
+    return city_pin_icon(d, cx, cy, r, side=side, big=big)
 
 def tower_icon(d, cx, cy, r, side=MAROON):
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side, outline=(255, 255, 255), width=max(2, int(r * 0.12)))

@@ -1,5 +1,16 @@
 # Changelog — typography
 
+
+## [4.8.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan gate), Skipper approved
+  2026-12-26 21:48 WIB.
+- What: draw_city_pin (besar gold ring/sedang/kecil) in
+  label_hierarki.py replaces castle-disc drawing;
+  draw_kastil_lingkaran_merah delegates to the pin.
+- Why: castle disc superseded by round city pin [LOCKED
+  2026-12-26]; renderers still drew it.
+
 ## [4.7.1] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB

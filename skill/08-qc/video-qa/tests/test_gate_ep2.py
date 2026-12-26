@@ -18,7 +18,7 @@ os.chdir(os.path.dirname(HERE))
 
 
 def shot(kode, **kw):
-    s = dict(kode=kode, cam=[30.0, 40.0, 20.0], level='region', pins=[],
+    s = dict(kode=kode, cam=[30.0, 40.0, 20.0], level='kontinu', pins=[],
              shields=[], caption='', year_dec=1258.0)
     s.update(kw)
     return s
@@ -80,7 +80,7 @@ def config_blok(n, style_extra=None):
                       border_gradasi=dict(on=True, lebar_px=16, fill_tengah=0.24, peak=dict(act=0.8, bg=0.55, vas=0.65, grey=0.44)),
                       shield_river_plakat_terkunci=dict(
                           on=True,
-                          model='shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring',
+                          model='shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-ring-emas-city-pin',
                           border_pattern='plakat-subtitle-radius8-garis-ganda-sepia',
                           inset_border_pattern='plakat-subtitle-radius8-garis-ganda-sepia'),
                       region_inset_world_terkunci=dict(
@@ -121,11 +121,9 @@ def config_blok(n, style_extra=None):
                       castle_micro_terkunci=dict(
                           on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=20),
                       war_micro_terkunci=dict(on=True, zoom_micro_km=20, blok_pasukan_micro_skala=0.7),
-                      lima_level_terkunci=dict(
-                          on=True, model='lima-level-terkunci-region-final-tactical-apply-region',
-                          zoom_km=dict(region=2000, tactical=1000, war=350, micro=20),
-                          inset_parent=dict(region='world', tactical='region',
-                                            war='tactical', micro='war'))),
+                      zoom_kontinu_terkunci=dict(
+                          on=True, model='zoom-kontinu-war350-micro20',
+                          zoom_km=dict(war=350, micro=20))),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -487,8 +485,8 @@ def main():
             zoom_km=dict(region=2000, tactical=1000, war=350, micro=10),
             inset_parent=dict(region='world', tactical='region',
                               war='tactical', micro='war'))))
-    cek('config micro10 lama sebagai terkunci = ERROR lima_level (micro 20 Skipper 2026-12-23 10:33)',
-        rc == 2 and 'lima_level' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    cek('config lima_level lama region2000/tactical1000 = ERROR zoom_kontinu superseded (zoom kontinu Skipper 2026-12-25)',
+        rc == 2 and 'zoom_kontinu' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(regrading_war_micro_terkunci=dict(
             on=True, model='tanpa-regrading-warna-lama',
@@ -797,8 +795,8 @@ def main():
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='tactical')],
         [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)])
-    cek('tactical tanpa inset_keymap = ERROR inset_keymap',
-        rc != 0 and 'inset_keymap' in gates(t),
+    cek('level tactical superseded = ERROR level_superseded (zoom kontinu 2026-12-25)',
+        rc != 0 and 'level_superseded' in gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='war', war=dict(blocks=[]))],
@@ -808,83 +806,41 @@ def main():
         rc == 0 and 'inset_keymap' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
-        [shot_pembuka(), shot('B1-02', level='region')],
+        [shot_pembuka(), shot('B1-02', level='kontinu')],
         [pembuka(), baris('B1-02', 'The region waits.', offset=10)])
-    cek('POSITIF region tanpa inset = tanpa warn inset_keymap (tidak wajib)',
+    cek('POSITIF kontinu tanpa inset = tanpa warn inset_keymap (tidak wajib)',
         rc == 0 and 'inset_keymap' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
-    # 0a5b. zoom tactical TERKUNCI 1000 km (Skipper 20:36)
-    _style_tac = dict(tactical_dari_region=dict(on=True, zoom_km=1000))
+    # 0a5b/c. region2000/tactical1000 DIHAPUS (zoom kontinu Skipper
+    # 2026-12-25): deklarasi level lama ERROR superseded, lebar
+    # kamera berapa pun; kontinu lebar berapa pun tidak dituntut
+    # 2000/1000.
     _deg1000 = 1000 / (111.32 * 0.7660444431)  # lat 40
-    rc, t, out = run_preflight(
-        [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, 20.0],
-                              inset_keymap='pojok kiri bawah')],
-        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
-        style_extra=_style_tac)
-    cek('tactical bukan 1000 km tanpa alasan_zoom = ERROR zoom_tactical',
-        rc != 0 and 'zoom_tactical' in gates(t),
-        'rc=%s %s' % (rc, gates(t, 'warn')))
-    rc, t, out = run_preflight(
-        [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
-                              inset_keymap='pojok kanan atas')],
-        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
-        style_extra=_style_tac)
-    cek('POSITIF tactical 1000 km = tanpa warn zoom_tactical',
-        rc == 0 and 'zoom_tactical' not in gates(t, 'warn') and not gates(t),
-        'rc=%s %s' % (rc, gates(t, 'warn')))
-    rc, t, out = run_preflight(
-        [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, 20.0],
-                              inset_keymap='pojok kanan atas',
-                              alasan_zoom='dua teater sekaligus (fixture)')],
-        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
-        style_extra=_style_tac)
-    cek('POSITIF tactical bukan 1000 km beralasan_zoom = tanpa warn zoom_tactical',
-        rc == 0 and 'zoom_tactical' not in gates(t, 'warn') and not gates(t),
-        'rc=%s %s' % (rc, gates(t, 'warn')))
-
-    # 0a5c. region 2000 TERKUNCI + inset tactical kanan atas + banner region
-    _style_rt = dict(tactical_dari_region=dict(on=True, zoom_km=1000),
-                     region_tactical_terkunci=dict(on=True, zoom_region_km=2000,
-                                                   banner_hanya=['tactical', 'war']))
     _deg2000 = 2000 / (111.32 * 0.7660444431)
+    for _lvl in ('region', 'tactical'):
+        rc, t, out = run_preflight(
+            [shot_pembuka(), shot('B1-02', level=_lvl, cam=[30.0, 40.0, _deg1000],
+                                  inset_keymap='pojok kanan atas')],
+            [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)])
+        cek('level %s superseded = ERROR level_superseded' % _lvl,
+            rc != 0 and 'level_superseded' in gates(t),
+            'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
-        [shot_pembuka(), shot('B1-02', level='region', cam=[30.0, 40.0, 20.0])],
-        [pembuka(), baris('B1-02', 'The region waits.', offset=10)],
-        style_extra=_style_rt)
-    cek('region bukan 2000 km tanpa alasan_zoom = ERROR zoom_region',
-        rc != 0 and 'zoom_region' in gates(t),
+        [shot_pembuka(), shot('B1-02', level='kontinu', cam=[30.0, 40.0, 20.0])],
+        [pembuka(), baris('B1-02', 'The region waits.', offset=10)])
+    cek('POSITIF kontinu bukan 2000/1000 km = tanpa ERROR zoom_region/zoom_tactical',
+        rc == 0 and 'zoom_region' not in gates(t, 'warn')
+        and 'zoom_tactical' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
-        [shot_pembuka(cam=[30.0, 40.0, _deg2000]), shot('B1-02', level='region', cam=[30.0, 40.0, _deg2000])],
-        [pembuka(), baris('B1-02', 'The region waits.', offset=10)],
-        style_extra=_style_rt)
-    cek('POSITIF region 2000 km = tanpa warn zoom_region',
-        rc == 0 and 'zoom_region' not in gates(t, 'warn') and not gates(t),
-        'rc=%s %s' % (rc, gates(t, 'warn')))
-    rc, t, out = run_preflight(
-        [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
+        [shot_pembuka(), shot('B1-02', level='war', cam=[30.0, 40.0, _deg1000],
                               inset_keymap='pojok kiri bawah')],
-        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
-        style_extra=_style_rt)
-    cek('inset tactical bukan kanan atas = ERROR inset_keymap',
+        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)])
+    cek('inset war bukan kanan atas = ERROR inset_keymap',
         rc != 0 and 'inset_keymap' in gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
-    rc, t, out = run_preflight(
-        [shot_pembuka(cam=[30.0, 40.0, _deg2000]), shot('B1-02', level='region', cam=[30.0, 40.0, _deg2000],
-                              shields=[['Crusaders', 30.0, 40.0, [[1,2,3],[4,5,6]], 'cross']])],
-        [pembuka(), baris('B1-02', 'The Crusaders army waits.', offset=10)],
-        style_extra=_style_rt)
-    cek('banner pasukan di region = ERROR banner_region',
-        rc != 0 and 'banner_region' in gates(t),
-        'rc=%s %s %s' % (rc, gates(t, 'warn'), gates(t)))
-    rc, t, out = run_preflight(
-        [shot_pembuka(cam=[30.0, 40.0, _deg2000]), shot('B1-02', level='region', cam=[30.0, 40.0, _deg2000],
-                              pins=[['Crusader camp', 30.0, 40.0]])],
-        [pembuka(), baris('B1-02', 'The camp waits.', offset=10)],
-        style_extra=_style_rt)
-    cek('camp di region = ERROR camp_region', rc != 0 and 'camp_region' in gates(t),
-        'rc=%s %s' % (rc, gates(t)))
+
     # 0a5d. micro 20 TERKUNCI (Skipper 2026-12-23 10:33 'Micro ganti 20 km' + 10:34 blok pasukan skala 0,70, menggantikan 10 km 2026-12-22)
     _style_micro = dict(war_micro_terkunci=dict(on=True, zoom_micro_km=20, blok_pasukan_micro_skala=0.7, sungai_micro_terkunci='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro_terkunci=dict(model='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(sungai_micro='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
     _deg60 = 20 / (111.32 * 0.7660444431)   # nama lama, nilai micro 20 km terkunci 2026-12-23 10:33
@@ -1070,29 +1026,18 @@ def main():
         rc == 0 and 'panah_micro' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
-    # 0a5e. transisi region->tactical TERKUNCI zoom saja (Skipper memilih C klip uji 1 2026-12-22)
-    _style_tr = dict(tactical_dari_region=dict(on=True, zoom_km=1000),
-                     region_tactical_terkunci=dict(on=True, zoom_region_km=2000,
-                                                   transisi_region_tactical='zoom-saja',
-                                                   transisi_region_tactical_dtk=0.8))
-    rc, t, out = run_preflight(
-        [shot_pembuka(cam=[30.0, 40.0, _deg2000]),
-         shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
-              inset_keymap='pojok kanan atas')],
-        [pembuka(), baris('B1-02', 'The demand arrives.', offset=10)],
-        style_extra=_style_tr)
-    cek('region->tactical tanpa deklarasi zoom-saja = ERROR transisi_region_tactical',
-        rc != 0 and 'transisi_region_tactical' in gates(t),
-        'rc=%s %s' % (rc, gates(t, 'warn')))
+    # 0a5e. transisi region->tactical superseded bersama kategorinya
+    # (zoom kontinu Skipper 2026-12-25): tidak ada gate transisi itu
+    # lagi; level lama tetap ERROR level_superseded.
     rc, t, out = run_preflight(
         [shot_pembuka(cam=[30.0, 40.0, _deg2000]),
          shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
               inset_keymap='pojok kanan atas',
               transisi_dari_sebelumnya='zoom-saja', transisi_durasi_dtk=0.8)],
-        [pembuka(), baris('B1-02', 'The demand arrives.', offset=10)],
-        style_extra=_style_tr)
-    cek('POSITIF region->tactical zoom-saja = tanpa ERROR transisi',
-        rc == 0 and 'transisi_region_tactical' not in gates(t, 'warn') and not gates(t),
+        [pembuka(), baris('B1-02', 'The demand arrives.', offset=10)])
+    cek('region->tactical lama = ERROR level_superseded, bukan transisi',
+        rc != 0 and 'level_superseded' in gates(t)
+        and 'transisi_region_tactical' not in gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
     # hierarki label negara/vassal + data kota resmi

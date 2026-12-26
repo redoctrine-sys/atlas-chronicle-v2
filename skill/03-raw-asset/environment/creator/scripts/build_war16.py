@@ -39,7 +39,7 @@ fx,fy=R[min(ci+int(F(14)/3),len(R)-1)]
 nrm=np.array([gx-fx,gy-fy]); nrm/=np.hypot(*nrm)+1e-9
 bx,by=R[ci]
 jj=int(np.argmin(np.hypot(R[:,0]-W*0.30,R[:,1]-H*0.88)))
-# ---- layout (final px relative to castle)
+# ---- layout (final px relative to city pin)
 BLUE2=(40,76,156); RED2=(176,38,42); REDE=(84,16,22); BLUEE=(20,40,96)
 def pol(r,adeg): a=math.radians(adeg); return gx+F(r)*math.cos(a), gy+F(r)*math.sin(a), a
 blocks=[]   # (cx,cy,len,thick,ang,fill,edge,cols,rows)
@@ -152,17 +152,17 @@ sym.alpha_composite(with_opacity(hmL,0.5)); ter.alpha_composite(sym)
 ter=shadow_pass(ter,blur=2,off=(2,2),alpha=40); L.alpha_composite(ter)
 # ---- foreground: landmarks, formations, arrows, labels, UI
 lay=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(lay)
-# Les Andelys: houses + church on the castle-side bank
+# Les Andelys: houses + church on the city-pin-side bank
 rngh=np.random.default_rng(5)
 for k in range(12):
     px=fx+nrm[0]*F(20)+rngh.uniform(-F(26),F(26)); py=fy+nrm[1]*F(20)+rngh.uniform(-F(14),F(18))
-    if rmask[int(py),int(px)] or math.hypot(px-gx,py-gy)<F(62): continue    # nothing peeks out from under the castle logo
+    if rmask[int(py),int(px)] or math.hypot(px-gx,py-gy)<F(62): continue    # nothing peeks out from under the city pin
     house(d,px,py,F(12),S)
 chx,chy=fx+nrm[0]*F(34)-F(20),fy+nrm[1]*F(34)+F(8)
 if math.hypot(chx-gx,chy-gy)>=F(62): church(d,chx,chy,F(12),S)
 d.rectangle([bx-F(30),by-F(3),bx+F(30),by+F(3)],fill=(150,112,70,255),outline=INK+(255,))
 tower_icon(d,bx,by,F(10),RED2)
-castle_icon(d,gx,gy,F(30),MAROON,big=True)   # same round castle logo as the previous war map
+city_pin_icon(d,gx,gy,F(30),MAROON,big=True)   # city-pin besar ring emas [LOCKED 2026-12-26, castle disc superseded]
 # siege line + contact
 ang=np.radians(np.linspace(-50,50,60)); dashed(d,np.stack([gx+F(176)*np.cos(ang),gy+F(176)*np.sin(ang)],1),12*S,7*S,BLUEE+(255,),3*S)
 th=np.linspace(0,6.283,90); dashed(d,np.stack([gx+F(98)*np.cos(th),gy+F(98)*np.sin(th)],1),10*S,6*S,REDE+(255,),2*S)

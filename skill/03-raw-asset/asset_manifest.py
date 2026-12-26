@@ -98,6 +98,31 @@ def entry_refs(entry):
     return refs
 
 
+def _paradox_credit_state(entry, text):
+    """Locked CK3/EU4 game-art route (Skipper 2026-12-26 credit rule,
+    flag/creator/flag-rules.md): Paradox art passes ONLY with both
+    credits recorded — the fan web source (ck3db.com / eu4db.com)
+    and a Paradox Interactive mention / credit obligation in the
+    entry. Anything less fails; this is not a blanket allowlist
+    entry and claims no licence beyond the recorded statement."""
+    t = text.lower()
+    if "paradox interactive" not in t:
+        return None
+    haystack = " ".join(str(entry.get(f) or "") for f in
+                        ("licence", "licence_status", "source",
+                         "attribution", "status")).lower()
+    fan_source = "ck3db.com" in haystack or "eu4db.com" in haystack
+    credit = ("credit" in haystack or "paradox mention" in haystack
+              or "attribution" in haystack)
+    if fan_source and credit:
+        return "ok", ("paradox-credit conditional: fan source + "
+                      "Paradox Interactive credit recorded "
+                      "(locked credit rule 2026-12-26)")
+    return "fail", ("Paradox game art without both recorded credits "
+                    "(fan source ck3db.com/eu4db.com + Paradox "
+                    "Interactive credit) fails the locked credit rule")
+
+
 def licence_state(entry):
     """-> (state, detail): state ok|pending|fail."""
     if not isinstance(entry, dict):
@@ -106,10 +131,17 @@ def licence_state(entry):
     if ls is not None:
         if str(ls).strip().lower() in ALLOWED_LICENCE:
             return "ok", str(ls)
+        if str(ls).strip().lower() == "paradox-credit":
+            return _paradox_credit_state(
+                entry, "Paradox Interactive " +
+                str(entry.get("attribution") or ""))
         return "fail", f"licence not in allowlist: {ls}"
     text = str(entry.get("licence") or "").strip()
     if not text:
         return "fail", "licence missing"
+    paradox = _paradox_credit_state(entry, text)
+    if paradox is not None:
+        return paradox
     t = text.lower()
     if any(p in t for p in _LICENCE_BAD) and not any(
             p in t for p in _LICENCE_OK_OVERRIDE):

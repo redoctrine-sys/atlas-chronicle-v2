@@ -1,5 +1,14 @@
 # Changelog — scene
 
+
+## [1.4.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan gate), Skipper approved
+  2026-12-26 21:48 WIB.
+- What: kit.py city_pin_icon (besar gold ring/sedang/kecil);
+  castle_icon delegates to the pin, draws no castle.
+- Why: castle disc superseded by round city pin [LOCKED 2026-12-26].
+
 ## [1.3.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

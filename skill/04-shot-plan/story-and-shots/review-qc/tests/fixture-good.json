@@ -92,7 +92,14 @@
     "tahun",
     "subtitle",
     "border"
-   ]
+   ],
+   "negara_vo": [
+    "abbasid"
+   ],
+   "mask": [
+    "abbasid"
+   ],
+   "jenis_base": "polos"
   },
   {
    "kode": "B1-02",
@@ -114,7 +121,8 @@
    "pasukan": [
     {
      "pihak": "Kitbuqa",
-     "gerak": true
+     "gerak": true,
+     "mulai": 1.0
     }
    ],
    "efek": [],
@@ -132,11 +140,14 @@
    "furniture": [
     "pasukan",
     "shield",
-    "scale-bar",
     "kartu-tanggal",
     "subtitle",
     "border"
-   ]
+   ],
+   "negara_vo": [
+    "mongol"
+   ],
+   "mask": []
   },
   {
    "kode": "B1-03",

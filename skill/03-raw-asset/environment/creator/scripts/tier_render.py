@@ -36,7 +36,8 @@ LOCKED_DASAR = os.path.join(
 # list may be baked into a base tier (environment-rules section 1D).
 LAYERS = ["plain-base-tier", "wash-mask (VO-named polities only)",
           "border-line (from mask edge)", "label (territory/city/sea)",
-          "banner/troop/shield (per section 1A)", "compass/scale-bar",
+          "banner/troop/shield (per section 1A)",
+          "compass (world zoom only, section 1A; scale bar not used)",
           "border-plaque/subtitle/date-card furniture", "credit"]
 
 # [TEST] proposal spans; war 350 km / micro 20 km stay locked generative
@@ -80,11 +81,50 @@ def tier_table(lat_deg=33.31):
     return rows
 
 
+# Alias table for the mask gate: canonical polity -> names the VO /
+# shot plan may use for it. Parties are the 18 locked Baghdad parties
+# (shield PARTIES registry, shield_flag_coa.py); no territory data is
+# invented here. A polity outside this table is unverifiable by the
+# gate and must be added from a locked party list, never guessed.
+NEGARA_ALIAS = {
+    "abbasid": ("abbasid", "abbasids", "abbasid caliphate",
+                "sunni caliphate", "the caliphate"),
+    "byzantium": ("byzantium", "byzantine", "byzantine empire"),
+    "castile": ("castile", "castille", "kingdom of castile"),
+    "dai-viet": ("dai viet", "dai-viet", "daiviet"),
+    "dali": ("dali", "kingdom of dali"),
+    "delhi": ("delhi", "delhi sultanate"),
+    "england": ("england", "kingdom of england"),
+    "georgia": ("georgia", "kingdom of georgia"),
+    "goryeo": ("goryeo", "samhan"),
+    "iceland": ("iceland",),
+    "latin": ("latin", "latin empire"),
+    "mamluk": ("mamluk", "mamluks", "mamluk sultanate"),
+    "mongol": ("mongol", "mongols", "mongol empire"),
+    "nizari": ("nizari", "nizari imamate", "assassins"),
+    "novgorod": ("novgorod",),
+    "rum": ("rum", "sultanate of rum", "seljuk rum"),
+    "song": ("song", "song dynasty", "china"),
+    "teutonic": ("teutonic", "teutonic order"),
+}
+_ALIAS_TO_CANON = {a: canon for canon, names in NEGARA_ALIAS.items()
+                   for a in names}
+
+
+def canonical_negara(name):
+    """Canonical polity id for a VO/mask name, or None if unknown."""
+    if not isinstance(name, str):
+        return None
+    return _ALIAS_TO_CANON.get(" ".join(name.strip().lower().split()))
+
+
 def check_mask_gate(vo_polities, mask_polities):
     """[LOCKED 2026-12-26] mask/wash/label only for VO-named polities.
-    Returns the offending names; empty list = pass."""
-    vo = {p.strip().lower() for p in vo_polities}
-    return [p for p in mask_polities if p.strip().lower() not in vo]
+    Alias-aware: 'Mamluks' in the VO covers mask 'mamluk'. Returns
+    the offending mask names (unknown polity counts as offending:
+    unverifiable wash never passes); empty list = pass."""
+    vo = {c for c in (canonical_negara(p) for p in vo_polities) if c}
+    return [p for p in mask_polities if canonical_negara(p) not in vo]
 
 
 def input_inventory():

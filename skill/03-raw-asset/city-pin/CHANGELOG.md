@@ -1,5 +1,15 @@
 # Changelog — city-pin (formerly castle)
 
+
+## [1.2.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan gate), Skipper approved
+  2026-12-26 21:48 WIB.
+- What: code-drawn pin wired into the four legacy renderers
+  (region_v17/tactical_v17/war_v18/build_war16) and shared symbol/
+  label modules; rules record code locations. No asset change.
+- Why: pin was locked in text/assets but castle disc still drew.
+
 ## [1.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB

@@ -19,7 +19,12 @@ live in `../flag/` and `../coa/`, shield tokens in
   narrated stay as narrated marks. Zoom-band thresholds
   [TEST pending Skipper].
 - Code lives in `../shield/creator/scripts/shield_castle_banner.py`
-  (shared symbol module).
+  (`city_pin_icon`, shared symbol module; scene kit copy in
+  05-video-creator) and label modules (`draw_city_pin` in
+  typography/banner-label). The four legacy renderers
+  (region_v17/tactical_v17/war_v18/build_war16) draw this pin since
+  2026-12-26; old `castle_icon`/`draw_kastil_lingkaran_merah` names
+  delegate to the pin and draw no castle.
 
 - [LOCKED Skipper 2026-12-26] Round city pin: simple round pin,
   hierarchy besar (important city, gold ring) / sedang / kecil,

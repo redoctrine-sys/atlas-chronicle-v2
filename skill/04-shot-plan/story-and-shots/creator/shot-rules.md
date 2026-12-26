@@ -187,9 +187,18 @@ nothing below decides a pending verdict.
   war/micro or together with a troop block, troop/shield furniture
   outside war/micro, inset outside war/micro, permanent
   inset/legend, date card outside war/micro, year on war/micro all
-  FAIL. Undeclared `furniture[]` WARNs NOT MEASURED [TEST]:
-  absence is not proof of violation. Compass/scale-bar zoom bands
-  are numeric [TEST] in §1A and are not gated here.
+  FAIL; inset/legend without `sifat`, permanent legend on kontinu,
+  kompas on war/micro (world zoom only, then fade), unknown
+  furniture names and `scale-bar` (removed Skipper 2026-12-26)
+  FAIL too. Undeclared `furniture[]` HELDs at render (WARN at
+  sheet): absence is not proof of compliance. Numeric zoom bands
+  stay [TEST] in §1A.
+- [LOCKED Skipper 2026-12-26 17:59] Mask only for VO-named
+  polities + plain base separate layers: canonical home
+  03-raw-asset/environment §1D, pointed to here. Shot-plan
+  consequence only: map beats declare `negara_vo[]`/`mask[]` and
+  `jenis_base`; G-SHOT item 25 FAILs mask outside the VO and
+  composite base at render (plain tiers BELUM ADA).
 - [LOCKED Skipper 2026-12-26 13:48] Zoom location anchor: canonical
   home `03-raw-asset/environment` §1B, pointed to here. Shot-plan
   consequence only: every map beat names `jangkar_lokasi{nama,
@@ -200,7 +209,8 @@ nothing below decides a pending verdict.
   G-SHOT item 23: a zoom never stops unnamed. This is not
   `jangkar_mata` (eye-flow anchor, item 15).
 - [TEST 2026-12-26, Opus A2] `gerak: tahan` needs no
-  `zoom.kata_pemicu` — the camera holds, there is no landing word.
+  `zoom.kata_pemicu` — the camera holds, there is no landing word;
+  it requires `dari == ke` (a hold does not move).
   A declared trigger on a tahan beat must still be a word/phrase in
   the beat VO; zoom-in/zoom-out/pan without one still FAIL.
 - [TEST 2026-12-25, beegnyc 32 trial + iart-ai map-animation
@@ -289,7 +299,7 @@ Source/licence table for trial figures in this file:
   |---|---|---|---|
   | cut | `lag_cut_detik` (cut vs VO onset) | +0.3 to +0.8 s after onset | [TEST] proposal (Fern/Vox median onset→cut 0.5/0.7 s); WARN G-SHOT 17 |
   | efek/panel entry | `lag_detik`, `konten_lag_detik` | entry −0.5 to +0.6 s of trigger word; content ≤1 s after entering | [TEST] house rule above; WARN G-SHOT 17 |
-  | still/data panel | beat `lag_detik` | keyword lag ≤1 s | [LOCKED still ST-37] ep2+ ERROR beyond; FAIL G-SHOT 17 |
+  | still/data panel | beat `lag_detik` | keyword lag ≤1 s (this row only; the efek/panel row does not also judge it) | [LOCKED still ST-37] ep2+ ERROR beyond; FAIL G-SHOT 17; missing/non-numeric HELD at render |
   | visual onset | measured in 05 | 0–300 ms after word onset, max 1 s | [TEST] 05 sync-rules, pointed to, not re-measured here |
 - [TEST 2026-12-25, Mayer pre-training/segmenting, lab context] Name
   before mechanism: a new actor/place/mechanism is named and shown

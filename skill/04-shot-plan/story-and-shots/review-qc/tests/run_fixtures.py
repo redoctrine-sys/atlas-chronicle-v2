@@ -9,6 +9,11 @@ Probes 04-F cover the 2026-12-26 Opus A1-A6 contract (G-SHOT
 mode, longest empty gap, fungsi_kalimat table, cut lag WARN [TEST];
 jangkar_lokasi (§1B), banner/furniture (§1A), still lag >1s
 (ST-37) FAIL [LOCKED]; gerak=tahan without kata_pemicu passes.
+Probes 04-G cover the 2026-12-26 Opus pre-render gate review:
+mask gate + composite base (§1D), furniture tightening (§1A,
+scale-bar removed, compass war/micro), tahan dari==ke, anchor
+name/label/inset, ST-37 missing HELD + lag-row unification,
+gap masking, wrong-type readable FAIL.
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -139,11 +144,12 @@ def main():
         expect("04-D legacy items[] wrapper FAILs, no crash",
                rc == 1 and "plain list" in out and "Traceback" not in out, out)
         # real repo manifest: locked environment entry resolves by name
-        real = (HERE.parents[2] / "03-raw-asset" / "environment"
-                / "assets" / "MANIFEST.json")
+        real = (HERE.parents[3] / "03-raw-asset" / "environment"
+                / "result" / "MANIFEST.json")
         if real.is_file():
             m = copy.deepcopy(good)
             m["beats"][1]["aset_ref"] = "world-map/20261225-baghdad-environment-world-map-base-3840.png"
+            m["beats"][1]["jenis_base"] = "komposit"  # honest: §1D composite
             (td / "m.json").write_text(json.dumps(m), encoding="utf-8")
             (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8")
             r = subprocess.run([sys.executable, "-I", str(CHECK),
@@ -155,8 +161,12 @@ def main():
                                 "--asset-manifest",
                                 str(HERE / "fixture-asset-manifest.json")],
                                capture_output=True, text=True)
-            expect("04-D real environment MANIFEST.json locked ref resolves",
-                   r.returncode == 0 and "PASS" in r.stdout,
+            # Locked world PNG resolves, but it is composite (§1D):
+            # a continuous-zoom sheet on it HELDs, never PASSes as a
+            # plain render base.
+            expect("04-D real environment MANIFEST.json composite base HELDs sheet",
+                   r.returncode == 2 and "composite base" in r.stdout
+                   and "HELD" in r.stdout,
                    r.stdout + r.stderr)
         # 04-E: [TEST] G-SHOT 15-18 WARN/INFO, never hold the gate
         m = copy.deepcopy(good)
@@ -204,6 +214,8 @@ def main():
             b.setdefault("jangkar_lokasi", {"nama": "Baghdad", "jenis": "kota-berlabel",
                                             "cara_baca": "berlabel"})
             b.setdefault("furniture", ["label-kota", "tahun", "subtitle", "border"])
+            b.setdefault("negara_vo", []); b.setdefault("mask", [])
+            b.setdefault("jenis_base", "polos")
             b["fungsi_kalimat"] = "di-mana-ke-mana"
         rc, out = probe(manifest=m)
         expect("04-E pacing monotony + >45s no-new-info WARN item 18, PASS",
@@ -245,7 +257,10 @@ def main():
                rc == 1 and "troop-block furniture outside war/micro" in out, out)
         m = copy.deepcopy(good); del m["beats"][1]["furniture"]
         rc, out = probe(manifest=m)
-        expect("04-F furniture[] undeclared WARNs item 23, PASS",
+        expect("04-F/G furniture[] undeclared HELDs render (gate review)",
+               rc == 2 and "furniture[] not declared" in out, out)
+        rc, out = probe(manifest=m, stage="sheet")
+        expect("04-G furniture[] undeclared WARNs sheet, PASS",
                rc == 0 and "furniture[] not declared" in out, out)
         # A1: each efek contract field missing WARNs item 22, PASS.
         for field in ("mulai", "target", "redup", "keadaan_akhir"):
@@ -284,6 +299,167 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-F still keyword lag 1.5s FAILs ST-37",
                rc == 1 and "ST-37" in out, out)
+
+        # 04-G: Opus pre-render gate review 2026-12-26 regression
+        # probes. Each of these passed (or only WARNed) before the fix.
+        # P0-1 mask gate: wash for VO-unnamed polities FAILs.
+        m = copy.deepcopy(good)
+        m["beats"][1]["mask"] = ["abbasid", "mamluk", "byzantium"]
+        rc, out = probe(manifest=m)
+        expect("04-G mask mamluk+byzantium on Baghdad beat FAILs §1D",
+               rc == 1 and "mask 'mamluk'" in out and "mask 'byzantium'" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["negara_vo"] = ["Mamluks"]; m["beats"][1]["mask"] = ["mamluk"]
+        rc, out = probe(manifest=m)
+        expect("04-G alias Mamluks in negara_vo covers mask mamluk, PASS",
+               rc == 0 and "mask gate" not in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["negara_vo"]; del m["beats"][1]["mask"]
+        rc, out = probe(manifest=m)
+        expect("04-G negara_vo/mask undeclared HELDs render",
+               rc == 2 and "mask gate NOT MEASURED" in out, out)
+        m = copy.deepcopy(good); del m["beats"][1]["negara_vo"]
+        rc, out = probe(manifest=m)
+        expect("04-G mask drawn without negara_vo FAILs",
+               rc == 1 and "negara_vo[] not declared" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["mask"] = ["atlantis"]
+        rc, out = probe(manifest=m)
+        expect("04-G unknown polity mask FAILs (unverifiable wash)",
+               rc == 1 and "mask 'atlantis'" in out, out)
+        # P0-2 composite base: HELD sheet, FAIL render; polos lie FAILs.
+        m = copy.deepcopy(good); m["beats"][1]["jenis_base"] = "komposit"
+        a = copy.deepcopy(assets)
+        for it in a:
+            if it["id"] == "env/world-vox": it.pop("jenis_base", None)
+        rc, out = probe(manifest=m, asset_m=a)
+        expect("04-G composite base kontinu FAILs render §1D",
+               rc == 1 and "composite base" in out and "BELUM ADA" in out, out)
+        rc, out = probe(manifest=m, asset_m=a, stage="sheet")
+        expect("04-G composite base kontinu HELDs sheet §1D",
+               rc == 2 and "composite base" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["aset_ref"] = ("world-map/20261225-baghdad-environment-"
+                                    "world-map-base-3840.png")
+        rc, out = probe(manifest=m)
+        expect("04-G known composite PNG declared polos FAILs",
+               rc == 1 and "jenis_base declared 'polos'" in out, out)
+        m = copy.deepcopy(good); del m["beats"][1]["jenis_base"]
+        a = copy.deepcopy(assets)
+        for it in a:
+            if it["id"] == "env/world-vox": it.pop("jenis_base", None)
+        rc, out = probe(manifest=m, asset_m=a)
+        expect("04-G jenis_base undeclared HELDs render",
+               rc == 2 and "jenis_base not declared" in out, out)
+        # P1-3 furniture tightening.
+        m = copy.deepcopy(good); m["beats"][1]["furniture"] = "banner"
+        rc, out = probe(manifest=m)
+        expect("04-G furniture as string FAILs readable",
+               rc == 1 and "furniture must be a list" in out
+               and "Traceback" not in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["furniture"].append("hologram")
+        rc, out = probe(manifest=m)
+        expect("04-G unknown furniture FAILs",
+               rc == 1 and "furniture 'hologram'" in out, out)
+        m = copy.deepcopy(good); m["beats"][2]["furniture"].append("scale-bar")
+        rc, out = probe(manifest=m)
+        expect("04-G scale-bar FAILs (removed Skipper 2026-12-26)",
+               rc == 1 and "scale-bar" in out and "not used" in out, out)
+        m = copy.deepcopy(good); m["beats"][2]["furniture"].append("kompas")
+        rc, out = probe(manifest=m)
+        expect("04-G kompas on war FAILs §1A",
+               rc == 1 and "kompas on war" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["furniture"].append("kompas")
+        rc, out = probe(manifest=m)
+        expect("04-G kompas on kontinu PASSes (world zoom, then fade)",
+               rc == 0 and "kompas on" not in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["furniture"].append({"jenis": "legend",
+                                           "sifat": "permanen"})
+        rc, out = probe(manifest=m)
+        expect("04-G permanent legend on kontinu FAILs §1A",
+               rc == 1 and "permanent legend" in out, out)
+        m = copy.deepcopy(good); m["beats"][2]["furniture"].append("legend")
+        rc, out = probe(manifest=m)
+        expect("04-G legend without sifat FAILs",
+               rc == 1 and "legend must declare sifat" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["furniture"].append({"jenis": "inset",
+                                           "sifat": "sementara"})
+        m["beats"][2]["furniture"].append({"jenis": "legend",
+                                           "sifat": "sementara"})
+        rc, out = probe(manifest=m)
+        expect("04-G temporary inset+legend on war PASS",
+               rc == 0 and "permanent" not in out, out)
+        # P1-4 tahan shortcut.
+        m = copy.deepcopy(good)
+        m["beats"][2]["zoom"].update({"dari": 1, "ke": 3})
+        del m["beats"][2]["zoom"]["kata_pemicu"]
+        rc, out = probe(manifest=m)
+        expect("04-G gerak=tahan dari!=ke FAILs",
+               rc == 1 and "gerak=tahan but zoom dari" in out, out)
+        # P1-5 anchor shape-only holes.
+        m = copy.deepcopy(good); m["beats"][1]["jangkar_lokasi"]["nama"] = "-"
+        rc, out = probe(manifest=m)
+        expect("04-G anchor nama '-' FAILs §1B",
+               rc == 1 and "not a real geographic name" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["furniture"] = [f for f in m["beats"][1]["furniture"]
+                                      if f != "label-kota"]
+        m["beats"][1]["teks_layar"] = []  # no label evidence anywhere
+        rc, out = probe(manifest=m)
+        expect("04-G kota-berlabel anchor without label-kota FAILs",
+               rc == 1 and "no label-kota declared" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["jangkar_lokasi"] = {"nama": "Baghdad inset",
+                                           "jenis": "inset",
+                                           "cara_baca": "berlabel"}
+        rc, out = probe(manifest=m)
+        expect("04-G inset anchor without declared inset FAILs",
+               rc == 1 and "inset anchor but inset not declared" in out, out)
+        m["beats"][1]["furniture"].append({"jenis": "inset",
+                                           "sifat": "sementara"})
+        rc, out = probe(manifest=m)
+        expect("04-G declared temporary inset anchor on kontinu PASSes",
+               rc == 0 and "inset outside" not in out, out)
+        # P1-6/14 ST-37 missing HELDs; 0.8s passes without +0.6 WARN.
+        m = copy.deepcopy(good); del m["beats"][3]["lag_detik"]
+        rc, out = probe(manifest=m)
+        expect("04-G still lag_detik missing HELDs render ST-37",
+               rc == 2 and "ST-37 keyword lag NOT MEASURED" in out, out)
+        m = copy.deepcopy(good); m["beats"][3]["lag_detik"] = "cepat"
+        rc, out = probe(manifest=m)
+        expect("04-G still lag_detik non-numeric HELDs render ST-37",
+               rc == 2 and "ST-37 keyword lag NOT MEASURED" in out, out)
+        m = copy.deepcopy(good); m["beats"][3]["lag_detik"] = 0.8
+        rc, out = probe(manifest=m)
+        expect("04-G still lag 0.8s PASSes ST-37, no efek-row WARN",
+               rc == 0 and "outside [-0.5, +0.6]" not in out, out)
+        # P2-13 gap masking: unknown efek / untimed troops do not fill.
+        m = copy.deepcopy(good); b = m["beats"][1]; b["durasi_detik"] = 10
+        b["efek"] = [{"jenis": "sparkle-magic", "kata_pemicu": "Baghdad",
+                      "mulai": 5.0, "target": "Baghdad", "redup": [],
+                      "keadaan_akhir": "berkilau"}]
+        rc, out = probe(manifest=m)
+        expect("04-G unknown efek does not fill empty gap (10.00s WARN)",
+               rc == 0 and "jeda kosong terpanjang 10.00s" in out
+               and "does not fill the empty gap" in out, out)
+        m = copy.deepcopy(good); b = m["beats"][2]
+        b["durasi_detik"] = 10; del b["pasukan"][0]["mulai"]
+        rc, out = probe(manifest=m)
+        expect("04-G untimed acting troop does not fill gap (10.00s WARN)",
+               rc == 0 and "jeda kosong terpanjang 10.00s" in out, out)
+        # P2-12 wrong types: readable FAIL, never traceback.
+        for name, mut in (
+                ("beats as dict", lambda m: m.update(beats={})),
+                ("beat as string", lambda m: m["beats"].__setitem__(1, "x")),
+                ("efek as dict", lambda m: m["beats"][1].update(efek={})),
+                ("pasukan as string", lambda m: m["beats"][2].update(pasukan="Hulagu")),
+                ("zoom as list", lambda m: m["beats"][1].update(zoom=[])),
+                ("baris as string", lambda m: m["beats"][1].update(baris="B1-01"))):
+            m = copy.deepcopy(good); mut(m)
+            rc, out = probe(manifest=m)
+            expect(f"04-G wrong type {name} FAILs readable, no traceback",
+                   rc == 1 and "FAIL" in out and "Traceback" not in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

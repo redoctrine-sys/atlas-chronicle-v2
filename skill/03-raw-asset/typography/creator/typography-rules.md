@@ -140,3 +140,13 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 - Superseded by this lock for these surfaces: the code-drawn T8
   parchment-plaque shape language above (kept as record, not
   deleted); newer [LOCKED] wins.
+- [LOCKED Skipper 2026-12-26 17:17 WIB] Clean plaque/legend/
+  inset form confirmed as-is: empty title plaque, empty legend
+  plaque and inset filled with its map, with no added
+  typography/text on the surfaces. Skipper: "Kunci ini".
+  Proof sheet:
+  `result/contact-sheet/20261226-umum-typography-contact-sheet-plakat-legend-inset-bersih.png`.
+  Text, when needed, is a separate layer above the empty
+  plaque (Cormorant SC / Italianno above); the inset map fill
+  stays under the border-only layer and remains style/proof,
+  not geography data.

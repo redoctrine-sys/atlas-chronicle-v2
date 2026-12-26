@@ -211,5 +211,13 @@
   "status": "LOCKED Skipper 2026-12-26 17:10 WIB — full OFL 1.1 licence text beside Italianno font",
   "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/italianno/OFL.txt (Google Fonts GitHub, downloaded 2026-12-26)",
   "external-name": true
+ },
+ {
+   "name": "contact-sheet/20261226-umum-typography-contact-sheet-plakat-legend-inset-bersih.png",
+   "size": 1246508,
+   "sha256": "c0f5b2fc133d50d129039f648fa743054ae2bcd27e34a7763b0f93df3fd0253d",
+   "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
+   "status": "LOCKED Skipper 2026-12-26 17:17 WIB — clean plaque/legend/inset proof: empty title plaque, empty legend plaque, inset filled with map, no added typography/text",
+   "source": "~/workspace/your_files/20261226-plakat-legend-inset-bersih.png (composed from locked Opus frame layers in result/plaque/ and result/inset/)"
  }
 ]

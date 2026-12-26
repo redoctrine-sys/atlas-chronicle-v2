@@ -1,5 +1,17 @@
 # Changelog — typography
 
+## [4.7.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:17 WIB
+  ("Kunci ini").
+- What: clean plaque/legend/inset form locked as-is — empty
+  title plaque, empty legend plaque, inset filled with its
+  map, no added typography/text on the surfaces. Proof sheet
+  added to result/contact-sheet/ and MANIFEST.json; rule
+  recorded in creator/typography-rules.md. Locked layers
+  themselves unchanged from the 17:06 WIB Opus frame lock.
+- Why: Skipper confirmed the clean surfaces for locking.
+
 ## [4.6.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:14 WIB

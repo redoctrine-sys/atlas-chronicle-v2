@@ -1,5 +1,27 @@
 # Changelog — data-sheets
 
+## [4.4.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 19:51 WIB
+  ("Setelah itu buat aturan visual still data sheet menggunakan
+  pewarnaan dan style seperti ini. Fokus ke image kotanya bukan
+  ke bordernya ya").
+- What: rules §8 locks the scroll data-sheet still's city-image
+  colour and style — translucent watercolour + fine sepia ink on
+  aged parchment, cream sky, sandstone/ochre/muted-gold
+  architecture, muted teal/sage accents only, panoramic layered
+  skyline with a foreground place anchor, irregular feathered
+  alpha edge dissolving into the scroll, no baked border/text,
+  pink keying fringe recorded as a defect, mandatory generation
+  style block, palette anchors measured from the locked Baghdad
+  specimen (median opaque (209,176,124)) as description, not a
+  numeric gate. Scope is the still layer inside §6/§7 only; the
+  Delacroix episode-still style (still ST-01–ST-05) is unchanged.
+  Review checklist item 8 and recurring-defects entries added.
+- Why: the city image carries the sheet's place and mood; without
+  a written style each new city still drifts (photoreal, saturated,
+  hard-edged) and stops sitting on the parchment scroll.
+
 ## [4.3.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 19:48 WIB

@@ -193,3 +193,60 @@ applied. No new type until status/source/renderer are consistent.
   `result/contact-sheet/`. Four separate alpha layers (§6) still
   apply to every placement. Border licence remains NOT verified
   (§6) for the pin-derived types and their regenerations.
+
+## §8 Scroll data-sheet still: city-image colour and style [LOCKED Skipper 2026-12-26 19:51 WIB]
+
+Scope first: this section governs ONLY the still layer inside a
+scroll data-sheet (§6/§7). It is about the city image itself, not
+the border, base scroll, or font. It does not replace the episode
+still style in `../../still/creator/still-rules.md` (Delacroix
+ST-01–ST-05); a fullscreen/panel episode still keeps that style.
+The locked specimen is the Baghdad city still in `result/scroll/`
+(`20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png`);
+its architecture is Baghdad content, not a template to copy onto
+other cities.
+
+- [LOCKED Skipper 2026-12-26 19:51 WIB] Medium: translucent
+  watercolour with fine sepia ink linework on aged parchment.
+  Visible paper grain, soft wash gradients, and atmospheric haze;
+  architecture detailed enough to read as a real place, but never
+  photoreal, 3D-rendered, flat vector, medieval miniature,
+  engraving, or heavy oil impasto. Warm diffuse daylight, golden
+  haze; smoke only when the story beat calls for it.
+- [LOCKED Skipper 2026-12-26 19:51 WIB] Colouring follows the
+  specimen: parchment-cream sky and highlights, sandstone / ochre /
+  muted gold as the dominant architecture colours, sepia-brown ink
+  and shadow, and muted teal-blue plus sage/olive only as accents
+  (domes, water, foliage). Measured anchors from the specimen's
+  opaque pixels, recorded as description, not a numeric gate:
+  median (209,176,124); dominant cream ~(240,208,176), sandstone
+  midtones ~(208,176,112) and ~(176,144,80), sepia shadow
+  ~(112,80,48). Saturated modern colour, neon, mint/sterile white,
+  and dark grounds fail. A pink/magenta fringe left by keying is a
+  defect to clean (despill), never part of the style.
+- [LOCKED Skipper 2026-12-26 19:51 WIB] Composition: a panoramic
+  cityscape read at a distance — layered skyline with the place's
+  own landmarks, a foreground anchor that places it (river, coast,
+  road, plain, harbour), and parchment-negative sky above. The
+  image dissolves into the scroll through an irregular feathered
+  watercolour alpha edge; no hard rectangular photo edge, no frame
+  or border baked into the still layer, no text/signage/glyphs.
+  The still stays its own alpha layer in the §6 stack, generated
+  per episode/place; swapping it does not unlock base/border/font.
+- [LOCKED Skipper 2026-12-26 19:51 WIB] Content fidelity still
+  binds inside this style: year + region in the brief, architecture,
+  vegetation, vessels, and dress from a sourced period profile of
+  that place (still ST-18/ST-20 pointed at, not copied); generic
+  orientalist fantasy pasted onto any city fails. People, if any,
+  are tiny and anonymous; named figures keep the still silhouette
+  rule (ST-13); non-graphic consequence only (ST-17).
+- Mandatory style block for generating this still (place/year and
+  sourced details are added per brief, outside the block):
+  "Historic cityscape vignette for a parchment scroll data sheet,
+  translucent watercolour and fine sepia ink on aged parchment,
+  warm sandstone, ochre and muted gold architecture, cream hazy
+  sky, muted teal and sage accents only in water, domes and
+  foliage, soft atmospheric depth, irregular feathered watercolour
+  edge dissolving into transparency, no rectangular frame, no
+  border, no text, no letters, no signage, not photoreal, not 3D,
+  not flat vector, no saturated modern colour."

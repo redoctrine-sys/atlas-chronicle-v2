@@ -1,6 +1,6 @@
 # pin-api
 
-Place pins and prolog fire pins. Specific folder directly in `03-raw-asset/` —
+Place pins and the locked generative stop-motion fire over a burning city's pin [LOCKED Skipper 2026-12-26, alpha, 70% opacity]. Specific folder directly in `03-raw-asset/` —
 Skipper deleted the icons-tokens container 2026-12-26
 10:56 WIB ("atau malah dihapus aja icon token, langsung
 spesifik, flag, troop dll"); this asset kind is its own

@@ -17,7 +17,7 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`shield/`](shield/README.md) | Shield tokens rendered from flag/coa assets [LOCKED Skipper 2026-12-26], alpha PNG per party. |
 | [`ship/`](ship/README.md) | Ship v4 tokens [LOCKED Skipper 2026-12-22]. |
 | [`castle/`](castle/README.md) | Castle flat-plan denah + disc marks. |
-| [`pin-api/`](pin-api/README.md) | Place pins and prolog fire pins. |
+| [`pin-api/`](pin-api/README.md) | Place pins; generative stop-motion fire over a burning city's pin [LOCKED Skipper 2026-12-26], alpha PNG 70% opacity. |
 | [`banner-label/`](banner-label/README.md) | Banners, tags, legend, place labels. |
 | [`still/`](still/README.md) | Select, brief, generate and prove episode stills (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder). |
 | [`rel-thumbnail/`](rel-thumbnail/README.md) | Rel Thumbnail episode thumbnail surface: locked plain parchment + locked blurred-brush wash map + generative gradient old-style font centred large, multiply composite; per episode only the font layer is regenerated (Skipper locked 2026-12-26). |

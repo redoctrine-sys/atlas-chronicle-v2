@@ -1,5 +1,27 @@
 # Changelog — pin-api
 
+## [1.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 15:32 WIB
+  ("kunci apinya").
+- What: locked the generative stop-motion fire — 6 alpha
+  PNG frames (480x480) at 70% opacity (alpha max 178,
+  lowered 100% -> 85% -> 70% on Skipper's orders) in
+  `result/20261226-umum-pin-api-api-generatif-stop-motion-alpha-opacity70-frame-1.png`
+  .. `-frame-6.png`, recorded in `result/MANIFEST.json`.
+  Rules in `creator/pin-api-rules.md`: fire sits over the
+  important-city pin of a burning city, never a standalone
+  pin; paper-cut tongues changing frame to frame, no glow;
+  wide lower edge spreading like burning parchment.
+  Checklist updated to fail other opacities, standalone
+  fire pins, and the old schematic candidate.
+- Why: Skipper judged the fire model by eye (generative
+  stop-motion, alpha background, opacity lowered twice)
+  and locked it; the schematic standalone fire pin is
+  [SUPERSEDED], kept for history.
+- Status: fire model [LOCKED Skipper 2026-12-26]; prolog
+  fire accumulation stays [TEST pending Skipper].
+
 ## [1.0.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's final order 2026-12-26 10:56

@@ -39,11 +39,14 @@ stated.
   ({year})` (prologue/epilogue without act/arc), acanthus divider
   above the text only, 90% scale, never squashed; title shows at
   block start then fades, leaving the year in the top-left corner
-  (war/micro: year shifted right of the compass). Title timing
+  (war/micro: date card instead of the year — furniture per zoom
+  [LOCKED Skipper 2026-12-26], home environment §1A). Title timing
   numbers (3.0 s + 0.5 s fade) are [TEST], not locked.
-- [TEST 2026-12-25] Compass and scale-bar final form/timing were
-  still unlocked at the last v1 record (micro scale bar 0–2–4 km
-  exists); they are declared per shot, not assumed.
+- [LOCKED Skipper 2026-12-26] Scale bar REMOVED (never drawn, any
+  zoom); compass world/continuous-zoom only, never war/micro.
+  Furniture per zoom canonical home: 03-raw-asset environment §1A.
+  Inset/legend conditional after a war/micro cut, then fade —
+  never permanent. Banner world-theatre only, never with troops.
 
 ## Inset and legend
 

@@ -126,6 +126,10 @@ bed-to-VO relations, cue density, licence completeness.
 
 ## Bed choice
 
+- [LOCKED] BGM/SFX are chosen following the picture and the VO
+  rhythm (gambar/ritme VO), after VO exists — never as raw assets
+  picked before the shot/VO timing they must follow.
+
 - [LOCKED, date unknown] One track per segment; for a documentary the
   segment is the act, not the whole video. Mood follows the beat;
   no vocals competing with VO (in doubt, the track is out); track

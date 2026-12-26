@@ -16,7 +16,8 @@ CLEAN = {
                   "visual_onset_s": 10.1, "word_onset_s": 10.0,
                   "visual_onset_source": "rendered"}],
     "subtitle_cues": [{"id": "C1", "line_id": "L1",
-                       "start_s": 10.0, "end_s": 13.0}],
+                       "start_s": 10.0, "end_s": 13.0,
+                       "text": "Baghdad fell in 1258"}],
 }
 
 
@@ -64,6 +65,16 @@ CASES = [
         lambda d: d["vo_lines"].append(
             {"id": "L2", "text": "A verified quote",
              "onset_s": 13.0, "end_s": 20.0, "burn_in": False})), 0),
+    ("planned-not-measured", variant(
+        lambda d: d["bindings"][0].update(
+            visual_onset_source="planned")), 3),
+    ("cue-text-missing", variant(
+        lambda d: d["subtitle_cues"][0].pop("text")), 1),
+    ("cue-split-ok", variant(lambda d: d.update(subtitle_cues=[
+        {"id": "C1", "line_id": "L1", "start_s": 10.0, "end_s": 11.5,
+         "text": "Baghdad fell"},
+        {"id": "C2", "line_id": "L1", "start_s": 11.5, "end_s": 13.0,
+         "text": "in 1258"}])), 0),
     ("line-without-end", variant(
         lambda d: d["vo_lines"][0].pop("end_s")), 1),
 ]

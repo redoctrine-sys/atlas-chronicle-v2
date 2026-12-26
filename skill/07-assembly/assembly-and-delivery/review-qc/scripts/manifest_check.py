@@ -75,6 +75,9 @@ SKILL_ROOT = HERE.parents[4]  # skill/
 sys.path.insert(0, str(HERE.parents[2] / "creator" / "scripts"))
 from cue_rules import norm_text
 
+REQUIRED_GATES = ("shotplan_check", "constraint_check", "state_check",
+                  "sync_check", "layout_check", "effect_check",
+                  "cue_check", "manifest_audit")
 STYLE_KEYS = ("font", "font_size", "text_color", "plaque_color",
               "outline_px", "margin_lr_px", "margin_v_px", "alignment")
 REL_FILES = ("background", "rel", "still", "map")
@@ -390,6 +393,11 @@ def main():
             missing = [k for k in STYLE_KEYS if k not in style]
             if missing:
                 fail(f"format subtitles style missing {missing}")
+            elif want_final and (style.get("font") != "Alegreya"
+                                 or style.get("font_size") != 24):
+                fail(f"subtitle style {style.get('font')!r} "
+                     f"{style.get('font_size')!r}px != Alegreya 24px "
+                     "[LOCKED ep2 plaque]")
         except Exception as e:
             fail(f"format_file unreadable: {e}")
     if not man.get("font_dir"):
@@ -786,6 +794,7 @@ def main():
                               "end": end, "pause": float(pause),
                               "burn_in": line.get("burn_in")})
 
+    script_silences = []  # (start,end) script-directed silence markers
     # order, directed pauses, fase/VO overlap
     listed = [l["id"] for l in all_lines]
     if rows:
@@ -851,6 +860,8 @@ def main():
                             and dur_p:
                         gs = prev["end"] + offset
                         ge = gs + dur_p
+                        if pen["jenis"] == "silence":
+                            script_silences.append((gs, ge))
                         if not any(f["jenis"] == pen["jenis"] and
                                    f["start"] <= gs + TOL and
                                    f["end"] >= ge - TOL
@@ -864,6 +875,7 @@ def main():
                                  "implied)")
                     offset += dur_p
             elif row.get("jeda_jenis") == "silence" and jeda:
+                script_silences.append((prev["end"], prev["end"] + jeda))
                 cover = [min(f["end"], l["onset"]) -
                          max(f["start"], prev["end"])
                          for f in all_fase if f["jenis"] == "silence"]
@@ -928,6 +940,19 @@ def main():
                      f"{l['id']} whose subtitle is burned in (only "
                      "the hidden quote-card line may sit under a "
                      "quote fase)")
+    # Reverse: every silence fase needs a script silence marker
+    # [LOCKED ep2+: ordinary transitions have no silence]. Only
+    # judged when the locked script was read (else NOT MEASURED
+    # already holds via missing script).
+    if rows:
+        for f in all_fase:
+            if f["jenis"] != "silence":
+                continue
+            if not any(s <= f["start"] + TOL and e >= f["end"] - TOL
+                       for s, e in script_silences):
+                fail(f"{f['block']}: silence fase {f['start']}-{f['end']}s "
+                     "has no script silence marker (ordinary transition "
+                     "silence is forbidden ep2+)")
     if vo_units:
         for lid in sorted(set(vo_units) - seen_ids):
             fail(f"{lid}: in VO manifest, missing from assembly "
@@ -935,6 +960,38 @@ def main():
     if not seen_ids:
         fail("manifest has no lines")
 
+    # Upstream gate evidence [LOCKED render calls its gates]: FINAL
+    # manifest carries gates[] {nama, laporan, sha256, hasil}; a
+    # missing required gate is NOT MEASURED (exit 3), FAIL/sha
+    # mismatch FAILs. ANIMATIC may omit, reported WARN.
+    gates = man.get("gates")
+    if not isinstance(gates, list):
+        gates = []
+        if want_final:
+            nm("gates[] upstream evidence missing (required: "
+               + ", ".join(REQUIRED_GATES) + ")")
+    seen_gates = {}
+    for g in gates:
+        if not isinstance(g, dict) or not g.get("nama"):
+            fail(f"gates entry unreadable: {g!r}")
+            continue
+        seen_gates[g["nama"]] = g
+        hasil = str(g.get("hasil", "")).upper()
+        if hasil == "FAIL":
+            fail(f"gate {g['nama']} hasil FAIL (upstream gate holds)")
+        elif hasil in ("INCOMPLETE", "NOT MEASURED", "NOT_MEASURED"):
+            nm(f"gate {g['nama']} hasil {hasil}")
+        elif hasil != "PASS":
+            fail(f"gate {g['nama']} hasil {g.get('hasil')!r} not PASS/FAIL")
+        lap = g.get("laporan")
+        if not lap or not exists(lap):
+            fail(f"gate {g['nama']} laporan {lap!r} missing")
+        elif g.get("sha256") != sha256_file(resolve(lap)):
+            fail(f"gate {g['nama']} laporan sha256 mismatch")
+    if want_final:
+        for req in REQUIRED_GATES:
+            if req not in seen_gates:
+                nm(f"required upstream gate {req} evidence missing")
     audio = man.get("audio", {}) or {}
     used = audio_used(man, base)
     for msg in used["problems"]:
@@ -1066,7 +1123,7 @@ def normalise_catalog_licence(lic):
 
 def check_credits(audio, base, resolve, want_final, fail, nm,
                   used_files, used_ids, placement):
-    """Credits gate: 05 ledger_check.py judges both shapes."""
+    """Credits gate: 06 ledger_check.py judges both shapes."""
     def gate(msg):
         if want_final:
             fail(msg)
@@ -1098,7 +1155,7 @@ def check_credits(audio, base, resolve, want_final, fail, nm,
         for ln in lines:
             print("ledger_check:", ln)
         if code != 0:
-            gate("credits ledger fails 05 ledger_check.py "
+            gate("credits ledger fails 06 ledger_check.py "
                  "(see ledger_check lines above)")
         listed, by_id = {}, {}
         for e in credits["aset"]:

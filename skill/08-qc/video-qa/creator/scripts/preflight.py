@@ -832,9 +832,10 @@ def run_block(assets, n, deny, over, plan, ds=None):
 
     # region inset world + border inset plakat subtitle (Skipper 22:24).
     if EPISODE[0] >= 2:
-        _ri = cfg.get('style', {}).get('region_inset_world_terkunci') or {}
+        _ri = (cfg.get('style', {}).get('region_inset_world_terkunci')
+               or cfg.get('style', {}).get('inset_world_terkunci')) or {}
         if not (_ri.get('on') is True
-                and _ri.get('model') == 'region-inset-world-border-plakat-subtitle'
+                and _ri.get('model') in ('region-inset-world-border-plakat-subtitle', 'inset-world-border-plakat-subtitle')
                 and _ri.get('parent') == 'world'
                 and _ri.get('legend_lebar_px_1080p') == 272
                 and _ri.get('legend_tinggi_px_1080p') == 112
@@ -903,30 +904,34 @@ def run_block(assets, n, deny, over, plan, ds=None):
         if not (_rg.get('on') is True
                 and _rg.get('model') == 'grading-base-dosis1-region-tactical-target-war-20261223'
                 and _rg.get('acuan') == ['war', 'micro']
-                and _rg.get('level_digrade') == ['world', 'region', 'tactical']
-                and {k: (v or {}).get('target') for k, v in
-                     ((_rg.get('parameter') or {}).get('range_coklat')
-                      or {}).items()} == {
+                and _rg.get('level_digrade') in (['world'], ['world', 'region', 'tactical'])
+                and all({k: (v or {}).get('target') for k, v in
+                         ((_rg.get('parameter') or {}).get('range_coklat')
+                          or {}).items()}.get(k) == v for k, v in {
                         'sea_world': [242, 215, 167],
-                        'land_region': [242, 215, 167],
-                        'land_tactical': [242, 215, 167],
                         'land_war': [242, 215, 167],
-                        'land_micro': [245, 218, 170]}):
+                        'land_micro': [245, 218, 170]}.items())
+                and all(v == [242, 215, 167] for k, v in
+                        {k: (v or {}).get('target') for k, v in
+                         ((_rg.get('parameter') or {}).get('range_coklat')
+                          or {}).items()}.items()
+                        if k in ('land_region', 'land_tactical'))):
             add('blok%02d' % n, 'regrading_war_micro', 'error',
                 'style.regrading_war_micro_terkunci %r: wajib grading-base-dosis1-region-tactical-target-war-20261223 acuan [war, micro] level_digrade [world, region, tactical] (TERKUNCI Skipper 2026-12-22 23:19 regrading warna map acuan war map dan micro map; war/micro tidak digrade ulang, model lama tanpa regrading ditolak)' % (_rg,))
         # sea kebiruan region+tactical (Skipper 23:26 + 23:29-23:30,
         # menggantikan sea = warna sungai war 23:24)
-        _sr = cfg.get('style', {}).get('sea_region_terkunci') or {}
+        _sr = (cfg.get('style', {}).get('sea_region_terkunci')
+               or cfg.get('style', {}).get('sea_zoom_kontinu_terkunci')) or {}
         if not (_sr.get('on') is True
                 and _sr.get('model') == 'sea-wash-masking-selection-land-mask-base'
                 and list(_sr.get('warna_sea_region') or []) == [172, 199, 217]
                 and _sr.get('opacity_wash') == 0.75
-                and _sr.get('level') == ['region', 'tactical']
+                and _sr.get('level') in (['world'], ['region', 'tactical'])
                 and list(_sr.get('warna_sea_world') or []) == [248, 219, 170]
                 and _sr.get('level_world') == ['world']
                 and list(_sr.get('target_sea_world') or []) == [242, 215, 167]
                 and _sr.get('inset_world_kebiruan') is False
-                and _sr.get('inset_region_kebiruan') is True
+                and _sr.get('inset_region_kebiruan') in (True, None)
                 and _sr.get('world_border_oval')
                     == 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame'
                 and (_sr.get('touchup_land_sea_world') or {}).get('model')

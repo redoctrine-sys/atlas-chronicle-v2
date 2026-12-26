@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""ep2_frame — compose frame lima level ep2+ 1920x1080 (produksi).
+"""ep2_frame — compose frame ep2+ 1920x1080 (produksi).
+
+[LOCKED Skipper 2026-12-25/26] Zoom kontinu: region/tactical BUKAN
+kategori frame (compose_ep2 menolaknya); war 350 km / micro 20 km
+cut bersih. Scale bar DICABUT; kompas hanya world; inset/legend
+kondisional hanya bila dideklarasikan di shot furniture[] (§1A).
 
 Satu pintu furniture frame ep2 supaya block_engine hanya memanggil
 compose_ep2(...) dan jalur ep1 tidak berubah sama sekali. Urutan
@@ -319,13 +324,16 @@ PARCHMENT = (232, 214, 178)
 
 
 def draw_kompas_scale(frame, level, lebar_km=None):
-    """Kompas kiri atas + scale bar kiri bawah, war/micro saja.
+    """[SUPERSEDED 2026-12-26] Scale bar dicabut, kompas world saja:
+    fungsi ini TIDAK menggambar apa pun lagi (inventaris bentuk lama).
+    Kompas kiri atas + scale bar kiri bawah, war/micro saja (lama).
     Mengembalikan dict rect kompas/scale untuk gate.
 
     lebar_km: lebar frame sebenarnya dari shot (micro zoom_micro).
     Default = lebar terkunci level (war 350, micro 20; Skipper
     2026-12-23 10:33 menggantikan micro 10). Segmen dipilih
     lebar/10 (20 km -> 2 km/192px, scale bar 0-2-4 km)."""
+    return {}  # [LOCKED 2026-12-26] scale bar dicabut; kompas bukan war/micro
     cfg = KOMPAS_SCALE.get(level)
     if not cfg:
         return {}
@@ -445,7 +453,8 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
     """Frame map satu level -> frame final ep2 1920x1080.
 
     frame: PIL map level ini (ukuran bebas, di-fit_cover).
-    level: world|region|tactical|war|micro.
+    level: world|war|micro (zoom kontinu di antara world-war;
+    region/tactical ditolak [LOCKED 2026-12-25]).
     shot: dict data-shot (judul_atas, legend_ep2, subtitle_lines).
     cfg: config blok utuh. parent_img: map parent TANPA furniture
     dari cache/PNG world pemanggil (None = inset dilewati, world
@@ -453,23 +462,33 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
     kunci inset/legend/subtitle/judul (None bila tidak digambar)
     untuk gate piksel lane B."""
     shot = shot or {}
+    if level in ("region", "tactical"):
+        raise ValueError(f"level {level!r} superseded: zoom kontinu "
+                         "[LOCKED Skipper 2026-12-25], bukan kategori frame")
+    if level not in ("world", "war", "micro"):
+        raise ValueError(f"level {level!r} tidak dikenal: NOT MEASURED")
+    _furn = shot.get("furniture")
+    _furn_jenis = {e if isinstance(e, str) else e.get("jenis")
+                   for e in _furn} if isinstance(_furn, list) else set()
+    if "scale-bar" in _furn_jenis or "scale_bar" in _furn_jenis:
+        raise ValueError("scale-bar dideklarasikan tapi DICABUT [LOCKED 2026-12-26]")
     out = border_sobekan_plat(frame, cfg, assets_root)
     rects = {"inset": None, "legend": None,
              "subtitle": None, "judul": None, "tahun_pojok": None,
              "judul_alpha": judul_alpha(t_blok, cfg),
              "kompas": None, "scale_bar": None,
              "panel_data": None, "panel_data_gate": [],
-             # banner hanya region+tactical (Skipper 2026-12-23
-             # 09:26): war/micro/world dinyatakan [] = tidak ada
-             "banner_rects": [] if level in ("war", "micro", "world") else None}
+             # banner hanya world/zoom-kontinu [LOCKED 2026-12-26]:
+             # war/micro dinyatakan [] = tidak ada; world None = belum diukur
+             "banner_rects": [] if level in ("war", "micro") else None}
     # Kompas + scale bar TIDAK digambar di war/micro (environment
     # §1A [LOCKED Skipper 2026-12-26]: kompas world zoom only then
-    # fade, scale bar not used; Opus P0-3 lane D2). draw_kompas_scale
-    # stays defined for legacy reproduction, compose never calls it.
-    # Inset+legend kondisional sebentar sesudah cut war/micro lalu
-    # fade (§1A): pemanggil menyatakan alpha lewat
-    # shot["inset_legend_alpha"] 0..1 (default 1); alpha 0 = tidak
-    # digambar, rect None dinyatakan apa adanya.
+    # fade, scale bar not used; lane D2 + lane C2 no-op). compose
+    # never calls draw_kompas_scale (integrasi lane G).
+    # Inset+legend kondisional: hanya bila dideklarasikan di
+    # furniture[] (lane C2), sebentar sesudah cut war/micro lalu
+    # fade lewat shot["inset_legend_alpha"] 0..1 (lane D2,
+    # default 1); alpha 0 = tidak digambar, rect None apa adanya.
     _alpha_il = shot.get("inset_legend_alpha", 1)
     try:
         _alpha_il = min(1.0, max(0.0, float(_alpha_il)))
@@ -477,12 +496,13 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
         _alpha_il = 1.0
     _lapis = out.copy() if _alpha_il < 1.0 else out
     parent_level = INSET_PARENT.get(level)
-    if level != "world" and parent_img is not None and parent_level \
+    if "inset" in _furn_jenis and parent_img is not None and parent_level \
             and _alpha_il > 0:
         rects["inset"] = draw_inset(
             _lapis, parent_img,
             parent_label or parent_level.upper(), box_frac)
-    if level != "world" and _alpha_il > 0:
+    if level != "world" and _alpha_il > 0 and \
+            ("legend" in _furn_jenis or shot.get("legend_ep2")):
         leg = shot.get("legend_ep2") or {}
         title, entries = LEGEND_BAWAAN.get(level, (None, []))
         title = leg.get("title", title)

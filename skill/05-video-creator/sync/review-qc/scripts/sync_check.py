@@ -8,13 +8,15 @@ Input JSON: {"vo_lines": [{"id": str, "text": str, "onset_s": n,
                            "word_onset_s": n, "estimated": bool}],
              "subtitle_cues": [{"id": str, "line_id": str,
                                 "start_s": n, "end_s": n,
-                                "text": str (optional)}]}
+                                "text": str (required; split cues join in order)}]}
 word_onset_s is required: a missing word onset is NOT MEASURED,
 never silently replaced by the line onset. Estimated timing is
 declared per binding and WARNs. Bindings and cues must be
 non-empty. FAIL: dead anchor, trigger absent, cue overlap, cue
 text differing from its VO line. WARN [TEST]: delta outside
-0..0.3s, estimated timing. Exit 0/1/2.
+0..0.3s, estimated timing. Exit 0 pass, 1 FAIL, 2 cannot run,
+3 INCOMPLETE/NOT MEASURED (any planned visual onset: delta not
+measured, never PASS).
 
 Subtitle coverage [LOCKED]: every VO line carries at least one cue
 inside its own onset_s..end_s range, and every cue lies inside its
@@ -56,7 +58,7 @@ def main() -> int:
         print(f"ERROR cannot read sync data: {exc}")
         return 2
 
-    fails, warns = [], []
+    fails, warns, incomplete = [], [], []
     for b in bindings:
         if not isinstance(b, dict):
             fails.append("unreadable binding: NOT MEASURED")
@@ -83,8 +85,8 @@ def main() -> int:
             fails.append(f"{bid}: visual_onset_source must be planned|rendered, "
                          f"got {b.get('visual_onset_source')!r}: NOT MEASURED")
         elif b.get("visual_onset_source") == "planned":
-            warns.append(f"{bid}: visual onset is planned (= word onset), "
-                         "delta NOT MEASURED until a rendered onset exists")
+            incomplete.append(f"{bid}: visual onset is planned (= word onset), "
+                              "delta NOT MEASURED until a rendered onset exists")
         elif delta < 0 or delta > 0.3:
             warns.append(f"{bid}: visual delta {delta:+.3f}s vs trigger "
                          "word [TEST 0..0.3s]")
@@ -107,6 +109,7 @@ def main() -> int:
 
     spans = []
     cued = set()
+    cue_texts = {}  # line_id -> [(start, text)] split cues join in order
     for c in cues:
         if not isinstance(c, dict):
             fails.append("unreadable cue: NOT MEASURED")
@@ -117,13 +120,17 @@ def main() -> int:
         if line is None:
             fails.append(f"{cid}: subtitle cue dead anchor "
                          f"{c.get('line_id')!r}")
-        elif c.get("text") is not None and c["text"] != line.get("text"):
-            fails.append(f"{cid}: cue text differs from locked VO line")
+        elif not isinstance(c.get("text"), str) or not c["text"].strip():
+            fails.append(f"{cid}: cue text missing: NOT MEASURED "
+                         "(subtitle text is required, never assumed)")
         if not num(c.get("start_s")) or not num(c.get("end_s")) \
                 or c["end_s"] <= c["start_s"]:
             fails.append(f"{cid}: bad cue span")
             continue
         spans.append((c["start_s"], c["end_s"], cid))
+        if line is not None and isinstance(c.get("text"), str):
+            cue_texts.setdefault(line["id"], []).append(
+                (c["start_s"], c["text"]))
         if line is not None and num(line.get("onset_s")) \
                 and num(line.get("end_s")):
             if c["start_s"] < line["onset_s"] - 0.001 \
@@ -133,6 +140,10 @@ def main() -> int:
                              f"{line['onset_s']}..{line['end_s']}s)")
             else:
                 cued.add(line["id"])
+    for lid, parts in cue_texts.items():
+        joined = " ".join(t.strip() for _, t in sorted(parts))
+        if joined != str(lines[lid].get("text") or "").strip():
+            fails.append(f"{lid}: joined cue text differs from locked VO line")
     for ln in lines.values():
         if ln["id"] in cued:
             continue
@@ -147,11 +158,14 @@ def main() -> int:
 
     for msg in warns:
         print(f"WARN {msg}")
+    for msg in incomplete:
+        print(f"NOT MEASURED {msg}")
     for msg in fails:
         print(f"FAIL {msg}")
-    print(f"{'FAIL' if fails else 'PASS'} bindings={len(bindings)} "
-          f"cues={len(cues)} warns={len(warns)}")
-    return 1 if fails else 0
+    verdict = "FAIL" if fails else "INCOMPLETE" if incomplete else "PASS"
+    print(f"{verdict} bindings={len(bindings)} "
+          f"cues={len(cues)} warns={len(warns)} incomplete={len(incomplete)}")
+    return 1 if fails else 3 if incomplete else 0
 
 
 if __name__ == "__main__":

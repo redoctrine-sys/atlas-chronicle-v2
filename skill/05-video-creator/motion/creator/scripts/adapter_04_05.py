@@ -252,14 +252,22 @@ def main():
             "no beat declares pasukan[]; constraint shots empty")
 
     # --- rects (05 scene): declared geometry only ---
-    rects = []
+    rects, rect_levels = [], set()
     for blok, b in beats:
         for r in b.get("rects") or []:
             rects.append(r)
+            jenis = (b.get("zoom") or {}).get("jenis")
+            rect_levels.add({"kontinu": "world"}.get(jenis, jenis))
     if rects:
+        level = rect_levels.pop() if len(rect_levels) == 1 else None
+        if level not in ("world", "war", "micro"):
+            report["not_measured"].append(
+                f"layout rects level {level!r} not declared as "
+                "world/war/micro; furniture check NOT MEASURED")
+            level = None
         (out / "rects.json").write_text(json.dumps(
-            {"frame": [1920, 1080], "rects": rects}, indent=1),
-            encoding="utf-8")
+            {"frame": [1920, 1080], "level": level, "rects": rects},
+            indent=1), encoding="utf-8")
     else:
         report["not_measured"].append(
             "layout rects: no beat declares rects[]; geometry is "

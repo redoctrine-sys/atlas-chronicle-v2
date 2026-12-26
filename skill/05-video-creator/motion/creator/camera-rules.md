@@ -112,3 +112,10 @@ to Skipper. Superseded/rejected items live in
 - Declaring region/tactical as frame categories in new shot
   data; old data is migrated to a zoom factor or marked legacy
   episode-1/2 data, never silently reinterpreted.
+
+- [LOCKED Skipper 2026-12-26] Every stopped zoom frame carries a
+  readable geographic anchor (`jangkar_lokasi`, named in the shot
+  plan); canonical home 03-raw-asset environment §1B, enforced at
+  plan stage by 04 shotplan_check. Execution/QC verify the named
+  anchor is actually readable in the rendered frame — a zoom that
+  lands on unanchored parchment FAILs, however smooth.

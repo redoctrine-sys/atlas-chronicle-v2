@@ -7,7 +7,7 @@ fixtures: `python3 -I tests/run_fixtures.py`.
 | # | Item | Runner | Pass condition |
 |---|---|---|---|
 | 1 | Rel between blocks | script | every block change passes through a rel state [LOCKED 2026-12-23] |
-| 2 | Quote placement | script | quote only at act boundary, verified only, hold 7 s [LOCKED 2026-12-23] |
+| 2 | Quote placement | script | verified only + hold 7 s [LOCKED]; placement act-boundary vs heaviest punch [TEST pending Skipper] WARN, tidak menahan |
 | 3 | Silence placement | script + MANUAL | silence exactly 3 s, only at boundary/heaviest, after spoken summary [LOCKED] |
 | 4 | Rel five inputs | MANUAL | Background/Rel/Script/Still/Map complete or final render refuses [LOCKED]; item 5 (enter the map) on a data-sheet/still opening is HELD pending Skipper, not FAIL |
 | 5 | Background whole | MANUAL | regenerated whole per episode, title inside generation, no patch/stack [LOCKED] |

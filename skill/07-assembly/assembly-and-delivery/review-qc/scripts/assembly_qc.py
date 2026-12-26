@@ -401,8 +401,15 @@ def main():
             tol = 1.0 / eff_fps + a.aac_priming_s
             if v and au and "duration" in v and "duration" in au:
                 diff = abs(float(v["duration"]) - float(au["duration"]))
-                item("av-duration-diff", diff <= tol,
-                     f"{diff:.3f}s (1 frame + {a.aac_priming_s}s priming)")
+                # [TEST] <=1 frame WARN; gross missing coverage FAIL
+                if diff > max(1.0, 10 * tol):
+                    item("av-duration-diff", False,
+                         f"{diff:.3f}s gross A/V mismatch [LOCKED]")
+                elif diff > tol:
+                    warn_item("av-duration-diff",
+                              f"{diff:.3f}s > 1 frame [TEST WARN]")
+                else:
+                    item("av-duration-diff", True, f"{diff:.3f}s")
             else:
                 nm("av-duration-diff", "stream durations absent")
             if a.segments:
@@ -411,7 +418,7 @@ def main():
                 except Exception as e:
                     emit(f"cannot run: segments unreadable: {e}")
                     return finish(2)
-                bad = []
+                bad, seg_warn = [], []
                 if not isinstance(segs, list) or not segs:
                     bad.append("segments list empty (no segment measured)")
                 elif man:
@@ -434,8 +441,12 @@ def main():
                             or "duration" not in sa:
                         bad.append(f"{seg.get('id','?')}: stream/duration absent")
                     elif abs(float(sv["duration"]) - float(sa["duration"])) > tol:
-                        bad.append(f"{seg.get('id','?')}: diff "
-                                   f"{abs(float(sv['duration'])-float(sa['duration'])):.3f}s")
+                        d = abs(float(sv["duration"]) - float(sa["duration"]))
+                        (bad if d > 1.0 else seg_warn).append(
+                            f"{seg.get('id','?')}: diff {d:.3f}s")
+                if seg_warn:
+                    warn_item("av-duration-diff-segments",
+                              "; ".join(seg_warn[:5]) + " [TEST WARN]")
                 item("av-duration-diff-segments", not bad, "; ".join(bad[:5]))
             else:
                 nm("av-duration-diff-segments", "--segments not given")
@@ -473,9 +484,11 @@ def main():
                     nm("freezedetect", "ffmpeg failed")
                 else:
                     bad = [h for h in hits if not exempt(h, quote)]
-                    item("freezedetect", not bad,
-                         f"starts at {[s for s, _ in bad]} "
-                         "(quote fase exempt)" if bad else "none")
+                    if bad:  # [TEST threshold] WARN, tidak menahan
+                        warn_item("freezedetect",
+                                  f"starts at {[s for s, _ in bad]} [TEST WARN]")
+                    else:
+                        item("freezedetect", True, "none")
                 hits = detect_ranges(p, "silencedetect=n=-80dB:d=0.5",
                                      "silence", audio=True)
                 if hits is None:
@@ -498,9 +511,11 @@ def main():
                     nm("silencedetect", "ffmpeg failed")
                 else:
                     bad = [h for h in hits if not exempt(h, designed)]
-                    item("silencedetect>3.5s", not bad,
-                         f"starts at {[s for s, _ in bad]} "
-                         "(justify vs Rel fase)" if bad else "none")
+                    if bad:  # [TEST threshold] WARN, tidak menahan
+                        warn_item("silencedetect>3.5s",
+                                  f"starts at {[s for s, _ in bad]} [TEST WARN]")
+                    else:
+                        item("silencedetect>3.5s", True, "none")
             else:
                 nm("black/freeze/silence-detect", "--detect not given")
             if not a.srt:

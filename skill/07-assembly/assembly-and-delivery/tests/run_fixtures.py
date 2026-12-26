@@ -178,9 +178,22 @@ def manifest(script_sha):
                       "burn_in": True}}
 
 
+GATE_NAMES = ("shotplan_check", "constraint_check", "state_check",
+              "sync_check", "layout_check", "effect_check",
+              "cue_check", "manifest_audit")
+
+
+def gate_entries():
+    return [{"nama": n, "laporan": f"gates/{n}.txt",
+             "sha256": hashlib.sha256(
+                 f"PASS {n}\n".encode()).hexdigest(),
+             "hasil": "PASS"} for n in GATE_NAMES]
+
+
 def final_manifest(script_sha):
     m = manifest(script_sha)
     m["output"]["kind"] = "FINAL"
+    m["gates"] = gate_entries()
     return m
 
 
@@ -268,6 +281,9 @@ def write_tree(td):
     (td / "description.txt").write_text(
         "Fixture description.\n\n" + ATTRIBUTION + "\n")
     (td / "credit-card.txt").write_text("Music\n" + ATTRIBUTION + "\n")
+    for n in GATE_NAMES:
+        gp = td / f"gates/{n}.txt"; gp.parent.mkdir(parents=True, exist_ok=True)
+        gp.write_text(f"PASS {n}\n")
     man = td / "assembly-manifest.json"
     man.write_text(json.dumps(manifest(sha)))
     return man, sha
@@ -337,6 +353,19 @@ def main():
         check("manifest_check good PASS", code == 0, out)
         probe("FINAL good PASS (ledger+placement+VO binding)",
               final_manifest(sha), 0, "RESULT PASS")
+        m = final_manifest(sha); del m["gates"]
+        probe("FINAL no gates evidence = exit 3 NOT MEASURED", m, 3,
+              "gates[] upstream evidence missing")
+        m = final_manifest(sha); m["gates"][0]["hasil"] = "FAIL"
+        probe("FINAL gate FAIL holds", m, 1, "hasil FAIL")
+        m = final_manifest(sha); m["gates"][0]["sha256"] = "0" * 64
+        probe("FINAL gate sha mismatch FAIL", m, 1, "sha256 mismatch")
+        m = final_manifest(sha)
+        m["acts"][1]["blocks"][0]["rel_in"]["fase"].append(
+            {"nama": "hening liar", "mulai_s": 25.0, "selesai_s": 28.0,
+             "jenis": "silence"})
+        probe("silence fase without script marker FAIL", m, 1,
+              "no script silence marker")
         code, out = run(mc, "--manifest", str(man))
         check("manifest_check no script = exit 3 NOT MEASURED",
               code == 3 and "NOT MEASURED" in out, out)
@@ -994,6 +1023,19 @@ def main():
                 code, out = run(qc, "--file", str(black), *full)
                 check("qc black video FAIL (blackdetect)",
                       code == 1 and "FAIL blackdetect" in out, out)
+        # --- assembler guards (P0: no gate / ep2 render held)
+        asm = "creator/scripts/assemble_full_episode.py"
+        code, out = run(asm, "--assets", str(td), "--render-dir",
+                        str(td), "--out", str(td / "o1"),
+                        "--episode", "2")
+        check("assembler ep2 render held exit 2, no output",
+              code != 0 and "RENDER DITAHAN" in out
+              and not (td / "o1").exists(), out)
+        code, out = run(asm, "--assets", str(td), "--render-dir",
+                        str(td), "--out", str(td / "o2"))
+        check("assembler without manifest refused before ffmpeg",
+              code != 0 and "wajib --manifest" in out
+              and not (td / "o2").exists(), out)
     if FAILURES:
         print(f"FAIL fixtures ({COUNT[0]} checks):",
               ", ".join(FAILURES))

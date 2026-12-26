@@ -2,9 +2,13 @@
 """G-LAYOUT rect proof: label overlap and out-of-frame are FAIL.
 
 Input JSON: {"frame": [w, h], "safe_margin": px (optional),
-"rects": [{"id": str, "kind": "label|inset|legend|title|panel|other",
+"level": "world|war|micro" (wajib; region/tactical superseded),
+"rects": [{"id": str, "kind": "label|inset|legend|title|panel|other|banner|troop|compass|scale-bar|subtitle|date-card",
 "x": n, "y": n, "w": n, "h": n}, ...]}
-Exit 0 pass (WARN allowed), 1 FAIL, 2 cannot run.
+Exit 0 pass (WARN allowed), 1 FAIL, 2 cannot run, 3 NOT MEASURED
+(level tidak dideklarasikan). Furniture [LOCKED 2026-12-26]:
+scale-bar terlarang; compass world saja; banner bukan war/micro
+& tidak bersama troop; date-card war/micro saja.
 [TEST] safe-area violations WARN only; overlap/out-of-frame FAIL.
 """
 import argparse
@@ -33,7 +37,13 @@ def main() -> int:
         print(f"ERROR cannot read rects: {exc}")
         return 2
 
+    level = data.get("level")
     fails, warns = [], []
+    if level in ("region", "tactical"):
+        fails.append(f"level {level!r} superseded: zoom kontinu [LOCKED 2026-12-25]")
+    elif level not in ("world", "war", "micro"):
+        print(f"NOT MEASURED level {level!r} tidak dideklarasikan/dikenal")
+        return 3
     seen = set()
     clean = []
     for r in rects:
@@ -46,8 +56,9 @@ def main() -> int:
         if not all(math.isfinite(v) for v in (x, y, w, h)) or w <= 0 or h <= 0:
             fails.append(f"{rid}: non-finite or empty rect")
             continue
-        if kind not in ("label", "inset", "legend", "title",
-                        "panel", "other"):
+        if kind not in ("label", "inset", "legend", "title", "panel",
+                        "other", "banner", "troop", "compass",
+                        "scale-bar", "subtitle", "date-card"):
             fails.append(f"{rid}: unknown kind {kind!r}: NOT MEASURED")
             continue
         if rid in seen:
@@ -58,11 +69,23 @@ def main() -> int:
         if margin and (x < margin or y < margin
                        or x + w > fw - margin or y + h > fhgt - margin):
             warns.append(f"{rid}: outside safe margin {margin} [TEST]")
+        if kind == "scale-bar":
+            fails.append(f"{rid}: scale-bar DICABUT [LOCKED 2026-12-26]")
+        if kind == "compass" and level != "world":
+            fails.append(f"{rid}: compass di {level} [LOCKED: world saja]")
+        if kind == "banner" and level in ("war", "micro"):
+            fails.append(f"{rid}: banner di {level} [LOCKED: world-theatre saja]")
+        if kind == "date-card" and level not in ("war", "micro"):
+            fails.append(f"{rid}: date-card di {level} [LOCKED: war/micro saja]")
         clean.append((rid, kind, x, y, w, h))
 
+    kinds = {r[1] for r in clean}
+    if "banner" in kinds and "troop" in kinds:
+        fails.append("banner bersama troop [LOCKED 2026-12-26]")
     labels = [r for r in clean if r[1] == "label"]
     furniture = [r for r in clean if r[1] in
-                 ("inset", "legend", "title", "panel")]
+                 ("inset", "legend", "title", "panel", "subtitle",
+                  "date-card", "banner", "compass")]
     for a in labels:
         for b in furniture:
             if (a[2] < b[2] + b[4] and b[2] < a[2] + a[4]

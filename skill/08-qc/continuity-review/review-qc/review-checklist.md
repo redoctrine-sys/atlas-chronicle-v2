@@ -92,13 +92,21 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
       not two beats running, empty map over 3 s warned / over 6 s
       written reason. No per-level gate on continuous-zoom frames.
 
+- [ ] Furniture per zoom [LOCKED 2026-12-26, home environment §1A]:
+      scale bar tidak ada; kompas world saja; banner world-theatre
+      saja, tidak bersama troop, bukan war/micro; inset/legend
+      kondisional sesudah cut war/micro lalu fade; date card
+      war/micro. Jangkar zoom `jangkar_lokasi` (§1B) terbaca di
+      frame berhenti.
+
 ## E. Mechanical tells
 
 - [ ] Audit findings addressed `panel:beat`, evidence + thesis
       question; [TEST] tells WARN for the eye (incl.
-      `wash-lingkaran`, `popup-menutup-legend`,
+      `popup-menutup-legend`,
       `vignette-berulang`, `label-tempelan`, `region-tanpa-wash`
-      — no [LOCKED] tag, so no FAIL), [LOCKED] tells and
+      — no [LOCKED] tag, so no FAIL; `wash-lingkaran` is [LOCKED]
+      FAIL, home effects vfx-rules), [LOCKED] tells and
       evidence-integrity items FAIL (`support/tells-anti-ppt.md`).
 - [ ] A defect the eye caught that the audit passed has birthed a new
       tell/check entry plus an upstream lock.

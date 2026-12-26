@@ -158,27 +158,25 @@ NAMA_ELEMEN_RECT = ('judul', 'inset', 'legend', 'subtitle', 'kompas',
 # hening memang tanpa plakat; rect subtitle yang dinyatakan tetap
 # dicek tidak kosong. Label wajib default Blok 4 Baghdad; shot lain
 # menimpa lewat label_wajib/metadata/config label_wajib_gate.
-# Selaras environment §1A [LOCKED Skipper 2026-12-26, Opus P0-3
-# lane D2]: kompas world zoom only then fade, scale bar not used,
-# inset+legend kondisional sebentar sesudah cut war/micro lalu
-# fade (bukan wajib tiap frame, bukan permanen).
+# [LOCKED Skipper 2026-12-25/26] Zoom kontinu (region/tactical bukan
+# kategori frame); scale bar DICABUT semua level; kompas world saja
+# lalu fade; inset/legend kondisional sebentar sesudah cut war/micro
+# lalu fade (wajib hanya bila dideklarasikan, lalu pikselnya dicek;
+# bukan wajib tiap frame, bukan permanen); banner world-theatre saja.
+# Integrasi lane G: struktur lane C2 + catatan fade lane D2.
 ELEMEN_WAJIB_LEVEL = {
     'world': ('judul',),
-    'region': ('judul',),
-    'tactical': ('judul',),
     'war': ('judul',),
     'micro': ('judul',),
 }
 ELEMEN_TERLARANG_LEVEL = {
     'world': ('inset', 'legend', 'scale_bar'),
-    'region': ('scale_bar',), 'tactical': ('scale_bar',),
-    'war': ('kompas', 'scale_bar'), 'micro': ('kompas', 'scale_bar'),
+    'war': ('scale_bar', 'kompas'),
+    'micro': ('scale_bar', 'kompas'),
 }
-BANNER_LEVEL_BOLEH = ('region', 'tactical')
+BANNER_LEVEL_BOLEH = ('world',)
 LABEL_WAJIB_LEVEL = {
     'world': (),
-    'region': ('MONGOL EMPIRE', 'ABBASID', 'MOSUL', 'Baghdad'),
-    'tactical': ('MOSUL', 'ABBASID', 'Baghdad'),
     'war': ('Baghdad',),
     'micro': ('Baghdad',),
 }
@@ -1036,7 +1034,7 @@ def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
     tinta/simpangan = ELEMEN_KOSONG. Elemen terlarang level ini
     (world: inset/legend) yang dinyatakan ada = ELEMEN_TERLARANG.
     Banner: banner_rects [] = dinyatakan tidak ada, None = tidak
-    dinyatakan; banner ada di luar region/tactical =
+    dinyatakan; banner ada di luar world/zoom-kontinu =
     BANNER_TERLARANG_LEVEL (Skipper 2026-12-23).
     Label wajib: nama dari label_rects bernama + label_nama;
     keduanya kosong = tidak dinyatakan (ketat ERROR), nama ada
@@ -1052,7 +1050,16 @@ def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
     if banner_rects is None:
         banner_rects = f_lain.get('banner_rects')
     judul_pudar = judul_alpha is not None and judul_alpha < 1.0
-    wajib = ELEMEN_WAJIB_LEVEL.get(level, ('judul', 'inset', 'legend'))
+    if level in ('region', 'tactical'):
+        out.append(_temuan(
+            'LEVEL_SUPERSEDED',
+            'level %s superseded: zoom kontinu [LOCKED 2026-12-25], '
+            'bukan kategori frame' % level, None))
+    wajib = list(ELEMEN_WAJIB_LEVEL.get(level, ('judul',)))
+    # inset/legend kondisional: dideklarasikan -> piksel dicek
+    for _nama in ('inset', 'legend'):
+        if deklarasi.get(_nama) and _nama not in wajib:
+            wajib.append(_nama)
     for nama in wajib:
         if nama not in deklarasi:
             out.append(_temuan(
@@ -1161,13 +1168,13 @@ def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
             out.append(_temuan(
                 'BANNER_TIDAK_TERPERIKSA',
                 'banner level %s tidak dinyatakan renderer; larangan '
-                'banner (hanya region+tactical) belum terbukti'
+                'banner war/micro belum terbukti'
                 % level, None, tingkat=tingkat_belum))
         elif len(banner_rects):
             out.append(_temuan(
                 'BANNER_TERLARANG_LEVEL',
                 '%d banner digambar di level %s; banner hanya '
-                'region+tactical (Skipper 2026-12-23)'
+                'world-theatre (Skipper 2026-12-26)'
                 % (len(banner_rects), level),
                 _rect_aman(banner_rects[0])))
     # label wajib

@@ -4,7 +4,9 @@
 Schema: creator/support/output-contract.md. Each cue: {"id", "anchor"
 (script line ID + offset, e.g. "PA05a", "B1-01+0.4"), "trigger", "kind"
 SFX|BED|HENING, "description", "asset_id" or "empty_reason", optional
-"family" (e.g. "impact"), "marker_word", HENING "duration_s"}.
+"family" (e.g. "impact"), "marker_word", HENING "duration_s" +
+"act_boundary"|"heaviest" (ep2+ [LOCKED]: exactly 3.0s, only at
+act boundary/heaviest punch; --episode 1 declares legacy ep1).
 Seconds in a cue FAIL: seconds belong in sfx_cues.json, computed by
 assembly from measured VO onsets. Density caps are READ-only [TEST] and
 never hold the gate, computed from a separate --onsets file (list of
@@ -119,6 +121,8 @@ def densest(times, window=60.0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cues", required=True)
+    ap.add_argument("--episode", type=int, default=2,
+                    help="default 2 (ep2+ silence lock); 1 = legacy ep1")
     ap.add_argument("--onsets", help="assembly onset JSON; density READ from here")
     ap.add_argument("--vo-manifest", help="VO manifest JSON with id_baris values")
     ap.add_argument("--manifest", help="credit manifest JSON; asset_id "
@@ -186,9 +190,16 @@ def main():
         if key in seen:
             fails.append(f"{tag}: duplicate anchor+kind {key}")
         seen.add(key)
-        if kind == "HENING" and not (_num(c.get("duration_s"))
-                                     and c["duration_s"] > 0):
-            fails.append(f"{tag}: HENING cue without a positive duration_s")
+        if kind == "HENING":
+            if not (_num(c.get("duration_s")) and c["duration_s"] > 0):
+                fails.append(f"{tag}: HENING cue without a positive duration_s")
+            elif a.episode >= 2 and abs(c["duration_s"] - 3.0) > 0.05:
+                fails.append(f"{tag}: HENING {c['duration_s']}s != locked 3.0s ep2+")
+            if a.episode >= 2 and not (c.get("act_boundary") is True
+                                       or c.get("heaviest") is True):
+                fails.append(f"{tag}: HENING without act_boundary/heaviest "
+                             "placement [LOCKED ep2+: ordinary transitions "
+                             "have no silence]")
     if line_ids is None:
         reads.append("anchors not checked against script (pass --vo-manifest)")
     if asset_ids is None and any(str(c.get("asset_id", "")).strip()

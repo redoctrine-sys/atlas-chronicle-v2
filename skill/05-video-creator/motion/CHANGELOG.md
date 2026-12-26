@@ -1,7 +1,9 @@
 # Changelog — motion
 
-## [1.6.0] - 2026-12-26
+## [1.7.0] - 2026-12-26
 
+- Integrasi lane G: lane D dan lane C sama-sama 1.6.0;
+  gabungan dicatat 1.7.0, isi kedua lane dipertahankan.
 - Who: Kowalski (lane D2), Opus gate review 612bd25, Skipper
   loop order 2026-12-26 23:05 WIB (no file deleted).
 - What: block_engine full render ep2+ requires --shot-manifest +
@@ -14,6 +16,9 @@
 - Why: no render step called the shot-plan gate, so a PASS for
   another manifest (or no PASS) could render; ring colour
   contradicted the locked city-pin. Minor: render gate + ring.
+- Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).
+- What: engine-executor/pin corrected: v2 copies are INVENTORY, v1 pin executor; block_engine v2 copy refuses direct run exit 2; zoom anchor §1B pointer + checklist row; fixture runner includes adapter_fixtures (pre-existing hidden failure fixed: stale unknown-effect probe, rects level from zoom jenis, sync INCOMPLETE) and prints engine tests NOT RUN; legend shield symbol removed.
+- Why: engine v2 must not be claimed canonical without running proof; runner claimed more than it ran (Opus review lane C). Minor bump: gate behaviour tightened to locked rules, [TEST] stays [TEST pending Skipper].
 
 ## [1.5.0] - 2026-12-25
 

@@ -10,7 +10,13 @@
   dilakukan terpisah dgn ffmpeg loudnorm (diukur + diterapkan), lalu
   di-mux ke tes-90-detik-v4.mp4. vo/ TIDAK disentuh (hanya dibaca).
 """
-import os, wave
+import os, sys, wave
+# [INVENTARIS ep1 — rute sintesis SFX/mixing lama terkunci mati,
+# audio-rules.md] Jangan jalankan untuk produksi ep2+.
+if __name__ == "__main__" and os.environ.get("ATLAS_EP1_AUDIO_INVENTORY_OK") != "1":
+    print("INVENTARIS ep1: build_audio_v4 mensintesis SFX + mixing lama "
+          "(rute terkunci mati); pakai cue_check/ledger_check + 07 assembly.")
+    sys.exit(2)
 import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))

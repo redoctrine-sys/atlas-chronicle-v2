@@ -1,5 +1,11 @@
 # Changelog — sync
 
+## [1.4.0] - 2026-12-26
+
+- Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).
+- What: sync_check planned visual onset = INCOMPLETE exit 3 NOT MEASURED (never PASS); cue text required, split cues joined in order vs locked VO line; fixtures planned/missing-text/split.
+- Why: adapter always writes planned onsets, so PASS proved no sync (Opus review lane C). Minor bump: gate behaviour tightened to locked rules, [TEST] stays [TEST pending Skipper].
+
 ## [1.3.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

@@ -171,11 +171,10 @@ hold, NOT MEASURED is never PASS.
   silence fase. Act titles appear only at act
   boundaries, with the quote. Room tone/ambience fills silence;
   digital silence is forbidden.
-- Pointer (2026-12-25): the aligned digital-silence FAIL
-  threshold is 0.5 s at/below -80 dB, recorded in
-  `08-qc/video-qa/creator/video-qa-rules.md` (newer/tighter);
-  `assembly_qc.py` detects at 0.5 s (flipped 2026-12-25,
-  Sonnet S5).
+- Pointer: digital silence is forbidden [LOCKED]; the 0.5 s at/below
+  -80 dB interval threshold is agent-origin [TEST pending Skipper]
+  (home `08-qc/video-qa/creator/video-qa-rules.md`): WARN in
+  `assembly_qc.py`, never FAIL on the number alone.
 - [LOCKED 2026-12-23] Which transitions carry silence/quote is read
   from the episode head / Rel phase manifest; episode-specific JN
   codes are instances, never frozen into this rule.

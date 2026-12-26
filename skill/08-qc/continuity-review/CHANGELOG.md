@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.4.0] - 2026-12-26
+
+- Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).
+- What: flood wash-lingkaran FAIL [LOCKED 2026-12-24, home effects vfx-rules] pointer, no longer [TEST] WARN; checklist furniture-per-zoom + zoom anchor row.
+- Why: one rule one home; locked flood form was WARN here (Opus review lane C). Minor bump: gate behaviour tightened to locked rules, [TEST] stays [TEST pending Skipper].
+
 ## [1.3.2] - 2026-12-25
 
 - Who: Kowalski (lane C), Opus full-repo review fix steps 6+7, on Skipper's order.

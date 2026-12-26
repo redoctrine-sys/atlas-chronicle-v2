@@ -202,10 +202,10 @@ Skipper's eye, never silently upgraded or hidden).
   gate: home `05-video-creator/scene` color-rules); the verdict
   list and tells catalogue
   (`../review-qc/support/tells-anti-ppt.md`) live here.
-- [TEST 2026-12-25, pending Skipper] A flood is an irregular wash,
-  never a circle (`wash-lingkaran` tell). WARN/report until
-  Skipper locks the flood form; the troops/blue lock above is
-  unchanged.
+- [LOCKED Skipper 2026-12-24 08:02] Flood form home:
+  `05-video-creator/effects/creator/vfx-rules.md` (irregular wash,
+  circle/oval forbidden). Continuity consequence only:
+  `wash-lingkaran` is a FAIL finding here.
 - [TEST 2026-12-25, pending Skipper] Pop-up only on a map shot,
   never over a clean still; pop-ups are re-mapped to the active
   script sentence, dropped/doubled pop-ups recorded; a pop-up does

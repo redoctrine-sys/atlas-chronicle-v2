@@ -25,8 +25,34 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--episode', type=int, default=1, help='1 = ep1 (default, reproduksi lama); 2 = scaffold 1258; lain wajib --config')
 ap.add_argument('--config', default='', help='config audio episode; kosong = menurut --episode')
 ap.add_argument('--credits-video'); ap.add_argument('--credits-description'); ap.add_argument('--credits-manifest')
+ap.add_argument('--manifest', help='assembly-manifest.json (wajib: gerbang manifest_check --final sebelum ffmpeg pertama)')
+ap.add_argument('--script', help='naskah terkunci untuk manifest_check')
+ap.add_argument('--skipper-order', help='file catatan perintah render Skipper (tanggal+Kutipan); belum membuka ep>=2 selama jalur ini 720p')
 ap.add_argument('--video', choices=['auto', 'reencode'], default='auto', help='auto: stream copy when all segments are compatible; reencode: always crf 17 medium')
-a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+a = ap.parse_args()
+# [LOCKED Skipper] Render full ep>=2 DITAHAN sampai perintah baru;
+# jalur ini juga masih ep1 (credits 1280x720, loudnorm dua pass,
+# anullsrc) — bukan jalur final ep2+ 1080p. Tolak sebelum ffmpeg.
+if a.episode >= 2:
+    sys.exit('RENDER DITAHAN ep>=2 [LOCKED]: render full menunggu '
+             'perintah Skipper; jalur assemble_full_episode masih '
+             'ep1 720p/loudnorm, bukan final 1080p ep2+. '
+             'Bangun jalur ep2+ + gerbang dulu (assembly-rules).')
+if not a.manifest:
+    sys.exit('wajib --manifest: render tanpa gerbang manifest_check '
+             'dilarang [LOCKED render memanggil gate]')
+os.makedirs(a.out, exist_ok=True)
+_mc = subprocess.run([sys.executable, '-I', '-X', 'utf8',
+                      os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   '..', 'review-qc', 'scripts',
+                                   'manifest_check.py'),
+                      '--manifest', a.manifest, '--final'] +
+                     (['--script', a.script] if a.script else []),
+                     capture_output=True, text=True)
+print(_mc.stdout); print(_mc.stderr, file=sys.stderr)
+if _mc.returncode != 0:
+    sys.exit(f'manifest_check --final exit {_mc.returncode}: '
+             'render ditahan (FAIL/INCOMPLETE bukan PASS)')
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if not a.config:
     if a.episode == 1:

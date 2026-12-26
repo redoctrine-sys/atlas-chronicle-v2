@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Adapter 04->05 fixtures: real 04 fixture shapes in, 05 checker
 shapes out. Undeclared geometry/flags are NOT MEASURED (exit 2),
-never invented; a fully declared plan passes every 05 checker.
+never invented; a fully declared plan passes every 05 checker except sync, which
+is INCOMPLETE (exit 3) until rendered onsets exist — planned
+onsets are NOT MEASURED, never PASS.
 Each probe breaks exactly one thing."""
 import copy
 import json
@@ -77,8 +79,12 @@ def main():
         rc, out, odir = adapt(td, plan)
         cek("undeclared geometry/flags exit 2 NOT MEASURED",
             rc == 2 and "NOT_MEASURED" in out and "rects" in out, out)
+        plan = json.loads(PLAN.read_text(encoding="utf-8"))
+        plan["beats"][1]["efek"] = [{"jenis": "zoom-ajaib",
+                                     "kata_pemicu": "Baghdad"}]
+        rc, out, odir = adapt(td, plan)
         cek("unknown effect kind unmapped, not renamed",
-            "UNMAPPED" in out and "zoom" in out, out)
+            rc == 2 and "UNMAPPED" in out and "zoom-ajaib" in out, out)
         cek("no rects.json fabricated", not (odir / "rects.json").exists())
         combined = json.loads((odir / "combined-manifest.json")
                               .read_text(encoding="utf-8"))
@@ -89,16 +95,22 @@ def main():
             and combined["units"][1]["images"][0]["file"] == "maps/world.png",
             json.dumps(combined)[:400])
 
-        # Fully declared plan: adapter PASS + every 05 checker PASS.
+        # Fully declared plan: adapter PASS; 05 checkers PASS except
+        # sync INCOMPLETE (planned onsets NOT MEASURED).
         rc, out, odir = adapt(td, declared_plan())
         cek("declared plan adapter PASS", rc == 0, out)
         for name, (script, flag) in CHECKS.items():
             r = subprocess.run([sys.executable, "-I", str(ROOT / script),
                                 flag, str(odir / name)],
                                capture_output=True, text=True)
-            cek(f"05 checker passes adapter {name}",
-                r.returncode == 0 and "PASS" in r.stdout,
-                r.stdout + r.stderr)
+            if name == "sync.json":
+                cek("05 sync INCOMPLETE on planned onsets (not PASS)",
+                    r.returncode == 3 and "INCOMPLETE" in r.stdout,
+                    r.stdout + r.stderr)
+            else:
+                cek(f"05 checker passes adapter {name}",
+                    r.returncode == 0 and "PASS" in r.stdout,
+                    r.stdout + r.stderr)
 
         # Probes: break exactly one thing.
         plan = declared_plan()

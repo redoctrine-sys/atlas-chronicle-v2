@@ -1,5 +1,11 @@
 # Changelog — assembly-and-delivery
 
+## [2.6.0] - 2026-12-26
+
+- Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).
+- What: assemble_full_episode: ep>=2 render held exit 2 before ffmpeg (held + ep1 720p/loudnorm path), --manifest required and manifest_check --final must PASS before ffmpeg; manifest_check FINAL gates[] upstream evidence (missing NOT MEASURED exit 3, FAIL/sha mismatch FAIL), silence fase needs script marker, subtitle Alegreya 24px value check, 06 ledger naming; assembly_qc [TEST] av-diff/freeze/silence WARN, gross FAIL.
+- Why: P0: full-episode assembler ran gateless and ep2 render hold was prose only (Opus review lane C). Minor bump: gate behaviour tightened to locked rules, [TEST] stays [TEST pending Skipper].
+
 ## [2.5.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

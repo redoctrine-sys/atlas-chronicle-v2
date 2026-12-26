@@ -9,25 +9,36 @@ from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent.parent / "review-qc/scripts/layout_check.py"
 CASES = [
-    ("pass", {"frame": [1920, 1080], "rects": [
+    ("pass", {"frame": [1920, 1080], "level": "war", "rects": [
         {"id": "a", "kind": "label", "x": 100, "y": 100, "w": 200, "h": 40},
         {"id": "inset", "kind": "inset", "x": 1616, "y": 32, "w": 272, "h": 154}]}, 0),
-    ("overlap", {"frame": [1920, 1080], "rects": [
+    ("overlap", {"frame": [1920, 1080], "level": "war", "rects": [
         {"id": "a", "kind": "label", "x": 100, "y": 100, "w": 200, "h": 40},
         {"id": "b", "kind": "label", "x": 150, "y": 110, "w": 200, "h": 40}]}, 1),
-    ("out-of-frame", {"frame": [1920, 1080], "rects": [
+    ("out-of-frame", {"frame": [1920, 1080], "level": "war", "rects": [
         {"id": "a", "kind": "label", "x": 1900, "y": 100, "w": 200, "h": 40}]}, 1),
-    ("safe-warn", {"frame": [1920, 1080], "safe_margin": 64, "rects": [
+    ("safe-warn", {"frame": [1920, 1080], "level": "war", "safe_margin": 64, "rects": [
         {"id": "a", "kind": "label", "x": 10, "y": 100, "w": 200, "h": 40}]}, 0),
-    ("empty", {"frame": [1920, 1080], "rects": []}, 2),
-    ("bad-kind", {"frame": [1920, 1080], "rects": [
+    ("empty", {"frame": [1920, 1080], "level": "war", "rects": []}, 2),
+    ("bad-kind", {"frame": [1920, 1080], "level": "war", "rects": [
         {"id": "a", "kind": "Label", "x": 100, "y": 100, "w": 10, "h": 10},
         {"id": "b", "kind": "Label", "x": 100, "y": 100, "w": 10, "h": 10}]}, 1),
-    ("label-over-inset", {"frame": [1920, 1080], "rects": [
+    ("label-over-inset", {"frame": [1920, 1080], "level": "war", "rects": [
         {"id": "a", "kind": "label", "x": 1650, "y": 50, "w": 200, "h": 40},
         {"id": "inset", "kind": "inset", "x": 1616, "y": 32,
          "w": 272, "h": 154}]}, 1),
-    ("duplicate", {"frame": [1920, 1080], "rects": [
+    ("scale-bar-fail", {"frame": [1920, 1080], "level": "war", "rects": [
+        {"id": "s", "kind": "scale-bar", "x": 60, "y": 1015, "w": 300, "h": 12}]}, 1),
+    ("compass-war-fail", {"frame": [1920, 1080], "level": "war", "rects": [
+        {"id": "c", "kind": "compass", "x": 60, "y": 60, "w": 64, "h": 64}]}, 1),
+    ("banner-troop-fail", {"frame": [1920, 1080], "level": "world", "rects": [
+        {"id": "b", "kind": "banner", "x": 100, "y": 100, "w": 80, "h": 120},
+        {"id": "t", "kind": "troop", "x": 400, "y": 400, "w": 40, "h": 40}]}, 1),
+    ("region-superseded", {"frame": [1920, 1080], "level": "region", "rects": [
+        {"id": "a", "kind": "label", "x": 100, "y": 100, "w": 10, "h": 10}]}, 1),
+    ("no-level-not-measured", {"frame": [1920, 1080], "rects": [
+        {"id": "a", "kind": "label", "x": 100, "y": 100, "w": 10, "h": 10}]}, 3),
+    ("duplicate", {"frame": [1920, 1080], "level": "war", "rects": [
         {"id": "a", "kind": "label", "x": 100, "y": 100, "w": 10, "h": 10},
         {"id": "a", "kind": "label", "x": 300, "y": 100, "w": 10, "h": 10}]}, 1),
 ]

@@ -1,5 +1,11 @@
 # Changelog — bgm-sfx-creator
 
+## [2.5.0] - 2026-12-26
+
+- Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).
+- What: build_audio_v4 inventory guard exit 2 (synth/mixing route locked off); cue_check ep2+ HENING exactly 3.0s + act_boundary/heaviest placement (--episode 1 legacy); BGM/SFX follow picture/VO rhythm locked sentence; fixtures 73/73.
+- Why: silence lock and locked-off route were unenforced (Opus review lane C). Minor bump: gate behaviour tightened to locked rules, [TEST] stays [TEST pending Skipper].
+
 ## [2.4.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

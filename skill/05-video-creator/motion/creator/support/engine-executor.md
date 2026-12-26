@@ -3,10 +3,13 @@
 The engine is the **executor**, not a discipline and not a rule
 home. It renders what the discipline skills declare; it does not
 decide camera, colour, layout, rigging, effects, state, or sync.
-No engine code is copied into this repository; the v1 engines stay
-in the v1 repository and are called from v2 at a pinned version
-(below). Moving the engine into v2 remains a separate, explicit
-migration decision by Skipper, not taken here.
+Engine code copies DO exist in v2 (split per stage 2026-12-25) as
+INVENTORY ONLY: not canonical, not proven runnable in v2 (imports
+such as `mapstyle.*` are absent; region/tactical builders that
+Skipper ordered removed re-entered). Review Opus 2026-12-26:
+inventory, not canonical. The executor remains v1 at the pinned
+version below until a v2 running proof passes Skipper's eye.
+Never claim v2 engine canonical/production-ready without that proof.
 
 ## Pinned call from v2 (2026-12-25)
 

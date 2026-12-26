@@ -545,6 +545,30 @@ def main():
             check(name, r.returncode == 2
                   and "tool missing" in r.stdout + r.stderr,
                   r.stdout + r.stderr)
+    # Inventory tests needing absent mapstyle: NOT RUN, never PASS
+    for _t in ("test_pixel_qc.py", "test_gate_ep2.py"):
+        print(_t, "NOT RUN (butuh mapstyle/engine v1; bukan PASS)")
+    # audit_shotplan_qc: [TEST] tidak menahan, level superseded ERROR
+    with tempfile.TemporaryDirectory() as td_s:
+        td = pathlib.Path(td_s)
+        plan = td / "plan.json"
+        plan.write_text(json.dumps({"blok": [{"id": "B1", "beats": [
+            {"id": "B1-01", "visual": "peta", "level": "war", "km": 350}]}]}))
+        code, out = run("creator/scripts/audit_shotplan_qc.py", str(plan))
+        check("audit TEST-only findings exit 0 WARN", code == 0, out)
+        plan.write_text(json.dumps({"blok": [{"id": "B1", "beats": [
+            {"id": "B1-01", "visual": "peta", "level": "tactical",
+             "km": 1000}]}]}))
+        code, out = run("creator/scripts/audit_shotplan_qc.py", str(plan))
+        check("audit tactical superseded exit 1", code == 1
+              and "level-superseded" in out, out)
+        log = td / "qc-pixel-blok01.json"
+        log.write_text(json.dumps({"frames": [
+            {"frame": "f1", "temuan": [], "cakupan": {"ketat": True}}]}))
+        code, out = run("creator/scripts/cek_qc_log.py",
+                        "--qc-pixel", str(log), "--final")
+        check("cek_qc_log pixel-only coverage --final NOT MEASURED",
+              code == 2 and "NOT MEASURED" in out, out)
     print("FAILURES:", FAILURES or "none")
     return 1 if FAILURES else 0
 

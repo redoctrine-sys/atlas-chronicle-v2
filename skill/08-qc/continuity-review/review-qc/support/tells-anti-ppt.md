@@ -40,7 +40,7 @@ script-checked when its input is absent.
 | `titik-hitam` | FAIL [LOCKED 2026-12-24] | troop dots near-black (channel under 40); readable Abbasid blue + anti-near-black gate |
 | `garnisun-diam-digambar` | FAIL [LOCKED 2026-12-24] | garrison still **and** no contact, drawn anyway (both conditions) |
 | `label-tempelan` | WARN [TEST, pending Skipper] | label pasted over a scene that does not show it; escalation when it claims an undrawn event is undecided, report-only for now |
-| `wash-lingkaran` | WARN [TEST, pending Skipper] | circular flood wash; the working flood form is an irregular wash, lock undecided |
+| `wash-lingkaran` | FAIL [LOCKED Skipper 2026-12-24, home effects vfx-rules] | circular flood wash; flood is an irregular terrain-following wash |
 | `inset-di-atas-still` | WARN [TEST, pending Skipper] | inset over a clean still (same status as the rule: WARN for Skipper's eye) |
 | `panel-kosong` | FAIL (sheet) | empty/placeholder panel on a sheet claimed complete (74-panel sheet, 4 empty slots) |
 | `sheet-basi-label/-aset/-hash` | FAIL (sheet) | stale sheet: label, asset or hash behind the manifest |

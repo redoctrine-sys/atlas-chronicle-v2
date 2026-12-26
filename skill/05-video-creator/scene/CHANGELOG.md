@@ -1,7 +1,13 @@
 # Changelog — scene
 
+## [1.6.0] - 2026-12-26
 
-## [1.5.0] - 2026-12-26
+- Integrasi lane G: lane C dan lane D sama-sama 1.5.0;
+  gabungan dicatat 1.6.0, isi kedua lane dipertahankan
+  (entri C lalu entri D di bawah).
+- Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).
+- What: layout-rules furniture lock pointer (scale bar removed, compass world-only, date card war/micro); ep2_frame rejects region/tactical + scale-bar declaration, draws no compass/scale in war/micro, inset/legend only when declared in furniture[]; layout_check level-aware furniture FAILs + NOT MEASURED exit 3 without level; fixtures per prohibition.
+- Why: locked furniture per zoom 2026-12-26 was contradicted by docs/code/checker (Opus review lane C). Minor bump: gate behaviour tightened to locked rules, [TEST] stays [TEST pending Skipper].
 
 - Who: Kowalski (lane D2), Opus review perbaikan 2026-12-26
   (P0-3), Skipper loop order 23:05 WIB (no file deleted).

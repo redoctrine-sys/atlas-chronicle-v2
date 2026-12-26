@@ -42,7 +42,7 @@ PARTY_FLAGS = ["drawn", "acting", "contact", "garrison", "vassal",
 LEGEND_SYMBOLS = {"flood", "fire", "attack", "flank", "retreat",
                   "rout", "route", "sea-route", "contact", "siege",
                   "castle", "port", "capital", "pin", "ship",
-                  "banner", "shield"}
+                  "banner"}  # no Shield legend entry [LOCKED layout]
 
 
 def norm_color(v):

@@ -1,7 +1,13 @@
 # Changelog — video-qa
 
+## [1.7.0] - 2026-12-26
 
-## [1.6.0] - 2026-12-26
+- Integrasi lane G: lane C dan lane D sama-sama 1.6.0;
+  gabungan dicatat 1.7.0, isi kedua lane dipertahankan
+  (entri C lalu entri D di bawah).
+- Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).
+- What: pixel_qc furniture lock: scale_bar forbidden, compass world-only, banner world-only, inset/legend conditional-declared, region/tactical LEVEL_SUPERSEDED; preflight accepts world-only/alias config forms (legacy colour locks kept); audit_shotplan_qc LOCKED vs TEST status, TEST WARN never holds, panel<480 WARN pending, tactical superseded ERROR; cek_qc_log pixel-only coverage --final NOT MEASURED + mapstyle-absent fallback; runner prints inventory tests NOT RUN + audit/cek probes.
+- Why: correct frames FAILed and [TEST] held gates (Opus review lane C). Minor bump: gate behaviour tightened to locked rules, [TEST] stays [TEST pending Skipper].
 
 - Who: Kowalski (lane D2), Opus gate review 612bd25, Skipper
   loop order 2026-12-26 23:05 WIB (no file deleted).

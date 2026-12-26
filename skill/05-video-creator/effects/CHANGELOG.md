@@ -1,5 +1,11 @@
 # Changelog — effects
 
+## [1.5.0] - 2026-12-26
+
+- Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).
+- What: state_check quote-at-heaviest [TEST pending Skipper] WARN exit 0, no longer HELD exit 2; checklist quote placement status corrected (verified+7s LOCKED, placement TEST).
+- Why: [TEST] must not hold the gate (Opus review lane C). Minor bump: gate behaviour tightened to locked rules, [TEST] stays [TEST pending Skipper].
+
 ## [1.4.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

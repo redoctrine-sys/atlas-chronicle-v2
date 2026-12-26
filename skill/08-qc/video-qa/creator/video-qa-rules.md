@@ -263,9 +263,8 @@ episode-2+ rules never re-judge the published episode 1.
   in 08 and never FAILs on the number alone, whitelisted or
   not. The prohibition stays [LOCKED] and FAILs in its
   unambiguous forms: -inf LUFS whole file, no audio stream,
-  gross missing audio coverage. (The 07 executor currently
-  FAILs at 0.5 s; aligning its label is the 07 owner's lane,
-  not decided here.)
+  gross missing audio coverage. (07 `assembly_qc.py` WARNs at
+  0.5 s, aligned 2026-12-26 lane C.)
 - [TEST 2026-12-25, pending Skipper] Trial thresholds, to calibrate
   on one real episode before any status rise, WARN only in this
   layer: black interval over 0.5 s

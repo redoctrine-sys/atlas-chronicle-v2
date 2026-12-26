@@ -21,7 +21,7 @@ def good_cues():
              "asset_id": "sfx-thunder", "marker_word": "lightning"},
             {"id": "C02", "anchor": "JN1", "trigger": "act boundary summary ends",
              "kind": "HENING", "description": "bed and SFX drop, VO stops",
-             "duration_s": 3}]
+             "duration_s": 3, "act_boundary": True}]
 
 
 def good_manifest():
@@ -79,6 +79,15 @@ def main():
         cue_case("anchor-not-line-id", c, 1, "not a script line ID")
         c = good_cues(); del c[1]["duration_s"]
         cue_case("hening-no-duration", c, 1, "HENING cue without a positive duration_s")
+        c = good_cues(); del c[0]["asset_id"]
+        c = good_cues(); c[1]["duration_s"] = 10
+        cue_case("hening-10s-fail", c, 1, "!= locked 3.0s")
+        c = good_cues(); del c[1]["act_boundary"]
+        cue_case("hening-no-placement-fail", c, 1, "without act_boundary/heaviest")
+        c = good_cues(); c[1]["duration_s"] = 4
+        cue_case("hening-ep1-legacy-ok", c, 0, "PASS", ["--episode", "1"])
+        check("build-audio-v4-inventory-guard",
+              "creator/scripts/build_audio_v4.py", [], 2, "INVENTARIS ep1")
         c = good_cues(); del c[0]["asset_id"]
         cue_case("no-asset-link", c, 1, "neither asset_id nor empty_reason")
         # Density: 7 onsets clustered in one minute, rest far away; the old

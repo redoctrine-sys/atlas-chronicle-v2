@@ -5,6 +5,16 @@ One config per block (configs/blokNN.json) + per-shot data (data-shot/blokNN.jso
     python block_engine.py configs/blok01.json --assets <asset_root> --out <dir> [--frames N,..] [--times s,..] [--stride N] [--sheet-frames]
                            [--legacy-compat] [--no-video]
 --legacy-compat = every fix off (reproduces render_blok01_v5 frames)."""
+# [INVENTARIS v2 — BUKAN kanonik, belum terbukti jalan di v2; review
+# Opus 2026-12-26] Eksekutor tetap v1 pin (engine-pin.json). Menjalankan
+# salinan v2 ini langsung ditolak supaya tidak ada render tak tercatat
+# dari kode inventaris (region/tactical lama masih di dalamnya).
+import os as _os, sys as _sys
+if __name__ == "__main__" and _os.environ.get("ATLAS_V2_ENGINE_INVENTORY_OK") != "1":
+    print("INVENTARIS v2: block_engine salinan belum kanonik/belum "
+          "terbukti jalan; pakai v1 pin (engine-executor.md). "
+          "Set ATLAS_V2_ENGINE_INVENTORY_OK=1 hanya untuk uji inventaris.")
+    _sys.exit(2)
 # ===== SPESIFIKASI URUTAN ep2 (lane A, dari skrip sampel terkunci) =====
 # Sumber kebenaran urutan: produksi-1258/loop-micro-war/
 # buat_region_tactical_base_kita_fix.py (render_map/frame_final),

@@ -112,8 +112,11 @@ AMBANG_NYARIS_HITAM = 40
 
 
 def _temuan(daftar, level, kode, panel, beat, bukti, pertanyaan):
+    status = 'LOCKED' if kode in KODE_LOCKED else 'TEST'
+    if level == 'ERROR' and status == 'TEST':
+        level = 'WARN'  # [TEST pending Skipper] tidak menahan
     daftar.append({
-        'level': level, 'kode': kode,
+        'level': level, 'status': status, 'kode': kode,
         'lokasi': '%s:%s' % (panel or '-', beat or '-'),
         'panel': panel, 'beat': beat,
         'bukti': bukti, 'pertanyaan_tesis': pertanyaan,
@@ -336,7 +339,14 @@ def _cek_antar_blok(blok, temuan):
 POLA_TEKS_INTERNAL = re.compile(
     r'BELUM VERIFIED|JANJI|DITANAM|DIBAYAR|PLANTED|PAID\s*·|'
     r'\bB\d+-\d+[a-z]?\b|fallback|bukan panel final', re.I)
-LEVEL_KM = {'region': 2000, 'tactical': 1000, 'war': 350, 'micro': 20}
+LEVEL_KM = {'war': 350, 'micro': 20}  # region/tactical superseded [LOCKED 2026-12-25]
+# Temuan LOCKED menahan (ERROR); sisanya [TEST pending Skipper] WARN
+# saja, tidak menahan gerbang (kecuali --ketat eksplisit).
+KODE_LOCKED = {'garnisun-diam-digambar', 'inset-di-atas-still',
+               'wash-lingkaran', 'panel-kosong', 'sheet-basi-label',
+               'sheet-basi-aset', 'sheet-basi-hash', 'tidak-ada-beat',
+               'audit-crash', 'level-superseded', 'jn-bukan-rel',
+               'warna-pihak'}
 WARNA_PIHAK = {'mongol': (168, 52, 42), 'abbasid': (45, 105, 185)}
 
 
@@ -530,6 +540,10 @@ def _cek_beat(beat, blok_id, temuan):
                     'Kenapa jeda napas ini bukan segmen Rel?')
     # level vs km (SP-5)
     level = str(beat.get('level') or '').lower()
+    if level in ('region', 'tactical'):
+        _temuan(temuan, 'ERROR', 'level-superseded', None, bid,
+                'level %s superseded: zoom kontinu [LOCKED 2026-12-25]'
+                % level, 'Zoom kontinu berapa km beat ini?')
     km = beat.get('km') or beat.get('frame_km')
     if level in LEVEL_KM and isinstance(km, (int, float)) \
             and km != LEVEL_KM[level]:

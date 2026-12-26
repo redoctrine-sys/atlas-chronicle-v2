@@ -11,8 +11,8 @@ qc-pixel: log JSON gate piksel per blok (qc-pixel-blokNN.json, prolog =
 qc-pixel-prolog.json; mapstyle.pixel_qc.nama_log_qc); temuan tingkat error per frame = ERROR,
 tingkat warn = warn; log hilang/rusak/tanpa frame = ERROR dengan
 --final (warn tanpa --final). Frame yang cakupannya piksel-saja
-(tanpa label_rects/sungai) = warn: overlap label dan sungai putus
-belum diperiksa, PASS-nya tidak penuh.
+(tanpa label_rects/sungai) = NOT MEASURED: ERROR dengan --final
+(warn tanpa), overlap label dan sungai putus belum diperiksa.
 
 Pakai:
   python tools/cek_qc_log.py --qc-ledger ledger.json --log-usage log-usage.md
@@ -25,7 +25,30 @@ Exit 2 bila ada ERROR.
 import argparse, json, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from mapstyle.pixel_qc import baca_log_qc, nama_log_qc
+try:
+    from mapstyle.pixel_qc import baca_log_qc, nama_log_qc
+except ImportError:  # v2 inventaris: mapstyle absen, baca log langsung
+    def baca_log_qc(path):
+        if not path or not os.path.exists(path):
+            return [], ['log QC piksel tidak ada: %s' % path]
+        try:
+            data = json.load(open(path, encoding='utf-8'))
+        except Exception as e:
+            return [], ['log QC piksel rusak (%s): %r' % (path, e)]
+        frames = data.get('frames') if isinstance(data, dict) else None
+        if not isinstance(frames, list):
+            return [], ['log QC piksel tanpa list frames: %s' % path]
+        return frames, []
+
+    def nama_log_qc(blok=None):
+        if blok is None:
+            return 'qc-pixel-blok04.json'
+        if str(blok).strip().lower() == 'prolog':
+            return 'qc-pixel-prolog.json'
+        n = int(blok)
+        if n < 0:
+            raise ValueError('nomor blok negatif: %r' % (blok,))
+        return 'qc-pixel-prolog.json' if n == 0 else 'qc-pixel-blok%02d.json' % n
 
 QC_FIELDS = ('qc_glif', 'qc_wajah_bernama', 'qc_anakronisme')
 
@@ -84,9 +107,10 @@ def cek_qc_pixel(path, final):
             (warns if t.get('tingkat') == 'warn' else errs).append(msg)
         cak = fr.get('cakupan') or {}
         if not cak.get('label_rects') and not cak.get('sungai'):
-            warns.append('%s: cakupan piksel saja (tanpa label_rects/sungai '
-                         'renderer); overlap label + sungai putus belum '
-                         'diperiksa' % nama)
+            (errs if final else warns).append(
+                '%s: NOT MEASURED cakupan piksel saja (tanpa '
+                'label_rects/sungai renderer); overlap label + sungai '
+                'putus belum diperiksa' % nama)
         if cak.get('ketat') is not True:
             (errs if final else warns).append(
                 '%s: log gate piksel ditulis mode longgar/tanpa penanda '

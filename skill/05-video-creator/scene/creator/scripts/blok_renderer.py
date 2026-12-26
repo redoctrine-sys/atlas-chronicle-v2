@@ -181,7 +181,7 @@ def run_gate(cfg, out, allow_held, stage):
 def draw_subtitle(frame, teks, tahun, kode):
     d = ImageDraw.Draw(frame, "RGBA")
     f = ImageFont.truetype(resolve(FONT_SC), 40)
-    lines = textwrap.wrap(teks, 52)[:3]
+    lines = textwrap.wrap(teks, 58)[:4]
     lh, pad = 50, 22
     bh = lh*len(lines)+pad*2
     d.rounded_rectangle([W//2-760, H-bh-36, W//2+760, H-36], 18,

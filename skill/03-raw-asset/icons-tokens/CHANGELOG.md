@@ -1,5 +1,25 @@
 # Changelog — icons-tokens
 
+## [5.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdict 2026-12-26 09:54 WIB on the
+  per-asset troop image ("Aku kunci ini. Jadikan alpha png ya").
+- What: troop model locked [LOCKED Skipper 2026-12-26] in
+  `creator/icons-tokens-rules.md` §2 (I8) + checklist row 9:
+  wash dot block grid 5×13, badge top-right (infantry none,
+  leader solid shield no banner, cav/arch outline badge),
+  vassal different colour with origin label in the shot;
+  acting-troops law 2026-12-24 unchanged. Locked variants
+  delivered as transparent alpha PNGs in `result/troop/`
+  (infanteri/leader/cav/arch/vassal), rendered by new
+  `creator/scripts/troop.py --alpha-dir` from the same
+  `wash_dot_block`, rerun byte-identical; MANIFEST entries
+  status locked. Schematic candidates troop-maju/mundur/rout
+  stay [UNSELECTED], explicitly not part of this lock.
+- Why: Skipper locked the troop model per asset and ordered it
+  as alpha PNG. Minor bump: new locked model + assets, no path
+  or rule meaning broken.
+
 ## [5.0.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 09:48 WIB

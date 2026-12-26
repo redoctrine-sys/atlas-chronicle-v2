@@ -60,6 +60,20 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   color-rules, pointed to here). [LOCKED Skipper
   2026-12-23] micro block scale 0.70, logo 0.85.
   Anti-stiffness rigging [TEST pending Skipper], default off.
+- [LOCKED Skipper 2026-12-26] Troop model (I8), verdict on the
+  per-asset troop image ("Aku kunci ini. Jadikan alpha png ya"):
+  wash dot block, upright rectangle grid 5×13, one badge at the
+  top-right corner — infantry no badge, leader solid shield
+  (no banner at war/micro), cavalry/archer outline badge on a
+  cream disc; vassal block in a different colour from its
+  overlord, origin label declared in the shot (label is not part
+  of the token). Locked variants are delivered as transparent
+  alpha PNGs rendered by `creator/scripts/troop.py`
+  (`--alpha-dir result/troop`), one file per variant
+  (infanteri/leader/cav/arch/vassal) in `result/troop/`,
+  rerun byte-identical. The schematic candidate images
+  troop-maju/mundur/rout stay [UNSELECTED] and are NOT part of
+  this lock.
 - Banner (I9): region/tactical-only scope superseded by continuous
   zoom 2026-12-25. [TEST pending Skipper] banner by zoom band when
   shot declares acting troops at far/mid zoom; no banner at close

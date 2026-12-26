@@ -330,3 +330,62 @@ def denah_castle(img, crop=(0, 0), skala=1.0):
                fill=wall_c + (180,), width=max(1, round(2 * s)))
     img.alpha_composite(ov)
     return img
+
+
+# --- Alpha PNG aset troop terkunci [LOCKED Skipper 2026-12-26] ---
+# Vonis Skipper 2026-12-26 09:54 WIB menunjuk image troop
+# (blok titik wash + badge): "Aku kunci ini. Jadikan alpha png ya".
+# Tiap varian dirender transparan dari wash_dot_block yang sama
+# (bukan gambar terpisah): blok 2x ukuran kanonik (92x224 px,
+# grid 5x13), badge diskala 2,0 supaya proporsinya sama model
+# terkunci, seed tetap supaya rerun identik byte-per-byte.
+# Warna contoh: infanteri/leader/cav merah Mongol, arch biru
+# Abbasid, vassal oker beda warna (label asal vassal urusan shot,
+# bukan token). Image calon troop-maju/mundur/rout skematik
+# [UNSELECTED] BUKAN bagian kunci ini.
+WARNA_VASSAL = (196, 138, 32)
+VARIAN_TROOP_ALPHA = {
+    "infanteri": (MERAH_MONGOL, None, False),
+    "leader": (MERAH_MONGOL, None, True),
+    "cav": (MERAH_MONGOL, "cav", False),
+    "arch": (BIRU_ABBASID, "arch", False),
+    "vassal": (WARNA_VASSAL, None, True),
+}
+
+
+def render_troop_alpha(varian):
+    """Satu varian troop terkunci sebagai Image RGBA transparan."""
+    if varian not in VARIAN_TROOP_ALPHA:
+        raise ValueError("varian troop tidak dikenal %r; pilihan: %s"
+                         % (varian, ", ".join(VARIAN_TROOP_ALPHA)))
+    color, unit, leader = VARIAN_TROOP_ALPHA[varian]
+    img = Image.new("RGBA", (192, 320), (0, 0, 0, 0))
+    wash_dot_block(img, 96, 160, color, unit=unit, leader=leader,
+                   bw=92, bh=224, seed=7, skala_logo=2.0)
+    return img
+
+
+def tulis_troop_alpha(dir_keluar):
+    """Tulis alpha PNG semua varian ke dir_keluar; kembalikan path."""
+    import os
+    os.makedirs(dir_keluar, exist_ok=True)
+    paths = []
+    for varian in VARIAN_TROOP_ALPHA:
+        path = os.path.join(
+            dir_keluar,
+            "20261226-umum-icons-tokens-troop-%s-alpha.png" % varian)
+        render_troop_alpha(varian).save(path)
+        paths.append(path)
+    return paths
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(
+        description="Render alpha PNG varian troop terkunci "
+                    "[LOCKED Skipper 2026-12-26].")
+    ap.add_argument("--alpha-dir", required=True,
+                    help="folder keluaran alpha PNG (result/troop/)")
+    args = ap.parse_args()
+    for p in tulis_troop_alpha(args.alpha_dir):
+        print(p)

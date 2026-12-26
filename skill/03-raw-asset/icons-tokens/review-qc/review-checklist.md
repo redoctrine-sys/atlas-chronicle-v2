@@ -10,3 +10,4 @@
 | 6 | Readable colours, no near-black dots; contact ✕ present, name uncovered | yes |
 | 7 | Legend = drawn symbols only (typography cross-check) | yes |
 | 8 | Machine `icons_tokens_check.py` PASS; zoom-band sizes/banner [TEST] | yes |
+| 9 | Troop model locked 2026-12-26: wash dot block 5×13, badge top-right (infantry none, leader solid shield no banner, cav/arch outline badge), vassal different colour + origin label in shot; alpha PNG per variant in `result/troop/` rerun byte-identical from `creator/scripts/troop.py --alpha-dir`; troop-maju/mundur/rout candidates [UNSELECTED], not part of the lock | yes |

@@ -192,3 +192,61 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   render accepts only LOCKED or sheet-verdicted TEST, reuse only on
   place/year/figure/action match (ST-55); defect-tell thresholds
   (ST-56). Tells already locked elsewhere stay full FAIL.
+
+## §6 Style and generation detail pulled from ex-nano-banana-artwork (ST-57–ST-64)
+
+Pulled 2026-12-26 on Skipper's correction ("Dulu kan ada skill still
+kan yaitu terkait style dan aturan aturan tertentu") from the v1
+story-and-shots sections that absorbed `nano-banana-artwork`
+(2026-12-21): period check, generate still/artwork, panel image
+route. Only gaps not already carried in ST-01–ST-56 are written
+here; the rest stays in its existing rule above.
+
+- [LOCKED Skipper 2026-12-08] Episode period profile before any
+  still is made (ST-57): year range + region, then per culture/party
+  shown — civilian and clergy dress, armour/weapons, mounted troops,
+  fleet/ships, buildings/castle/city, heraldry, everyday objects —
+  an allowed list and a forbidden (anachronism) list, each item
+  sourced. The profile's contents are episode data, not skill rules.
+  A fact sheet without material culture is not enough; an unknown
+  visual fact is recorded as a gap, never guessed by the model, and
+  composition avoids unsourced items (distance, silhouette, crop)
+  or is simplified when in doubt.
+- [LOCKED Skipper 2026-12-08] Heraldry follows the emblem used on
+  the episode map (ST-58); plain when in doubt or when the emblem is
+  not recorded as used by that party in that period.
+- [LOCKED Skipper 2026-12-08] Period-end boundary (ST-59): nothing
+  that first appeared after the episode's year range, including
+  things that appeared after the event year but inside the range
+  when the shot claims that event year.
+- [LOCKED Skipper 2026-12-21] AI tells are rejected (ST-60):
+  malformed hands/fingers, broken figurant faces, fake letters,
+  uncanny symmetry, 3D-render sheen. One failed category in the
+  per-still QC (period profile per party, heraldry, named figure
+  faceless, AI tells, consistent style, "AI generated" label) =
+  regenerated, not noted and kept.
+- [LOCKED Skipper 2026-12-21] Crop/inpaint is valid only if it
+  passes full-size re-QC (ST-61). The ledger line per still carries
+  `qc_glif`, `qc_wajah_bernama`, `qc_anakronisme` (PASS/FAIL, a FAIL
+  naming the object/area); a still referenced by the plan without
+  all three fields, or with any FAIL, is not handed over.
+- [LOCKED Skipper 2026-12-21] Record the actual output dimensions;
+  never a 2:3 poster ratio (ST-62). Resolution floor: file width
+  ≥1,280 px AND the crop area actually used ≥ the episode panel
+  slot size in native pixels; below that is rejected `RES` with a
+  visible decision.
+- [LOCKED Skipper 2026-12-21] No real person's photo as identity
+  anchor for a historical figure (ST-63) — that produces a fake
+  portrait; references are painting style anchors only. A
+  different-style original (miniature, engraving) is not a panel
+  image: it may serve as artefact data or as visual reference for
+  an AI still.
+- [LOCKED Skipper 2026-12-21] Usage log completeness (ST-64): every
+  attempt incl. failures records tool, exact model, inputs, outputs,
+  dimensions, Flow credit when any, fail/retry; the ledger carries
+  `ai_generated: true`, tool, date, `prompt_ref`,
+  `ai.label_layar: "AI generated"`. No AI ledger entry = not handed
+  over, and the label never disappears on reuse. Original-image
+  search runs in parallel with date verification, not after it.
+  The G0 gate (no final panel execution before Skipper approves the
+  event/arc list) is shot-plan's home, pointed at not copied.

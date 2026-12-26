@@ -5,6 +5,25 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.1.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane), on Skipper's correction
+  2026-12-26 07:12 WIB ("Dulu kan ada skill still kan yaitu terkait
+  style dan aturan aturan tertentu").
+- What: pulled the ex-`nano-banana-artwork` style/still rules
+  (absorbed into v1 story-and-shots 2026-12-21: period check,
+  generate still/artwork, panel image route) into
+  `creator/still-rules.md` §6 as ST-57–ST-64 — only gaps not
+  already in ST-01–ST-56: mandatory episode period profile,
+  heraldry, period-end boundary, AI tells, crop/inpaint + QC
+  ledger fields, dimensions/no-2:3/`RES` floor, no real-photo
+  identity anchor, usage-log completeness. Checklist rows 4/7/8
+  and recurring-defects point at the new rules; no rule body
+  duplicated. Candidate still assets untouched, nothing locked.
+- Why: still needs rules, not locked candidate assets; the style
+  skill Skipper named had only partly reached v2 still. Minor
+  bump: compatible rules added, nothing incompatible.
+
 ## [4.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

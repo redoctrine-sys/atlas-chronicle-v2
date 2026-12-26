@@ -261,3 +261,79 @@ layer stays the full-canvas alpha specimen above, unchanged.
   edge dissolving into transparency, no rectangular frame, no
   border, no text, no letters, no signage, not photoreal, not 3D,
   not flat vector, no saturated modern colour."
+
+## §9 Kartu tokoh dua variasi [LOCKED Skipper 2026-12-26 20:34 WIB]
+
+Locked on Skipper's verdict 2026-12-26 20:34 WIB over the proof
+sheet `result/contact-sheet/20261226-umum-data-sheets-contact-sheet-kartu-tokoh-dua-variasi.png`:
+"Oke kunci keduanya sebagai variasi" — and his 20:35 WIB addition
+that the rules must be written down ("aturan-aturannya juga ditulis
+ya"), which is what this section is. Both variations are locked AS
+VARIATIONS: neither replaces the other, and neither deletes or
+replaces the §1 T3 variation-3 figure card, which stays locked as
+it is. A kartu tokoh is the Tokoh T3 family (§5) card used when a
+named figure is introduced or re-anchored for the viewer; for a new
+figure, pick variation A or B per placement (the two may alternate
+across figures/episodes) and generate that figure in the chosen
+variation's form — the locked specimens below are the form
+reference, not artwork to reuse for another person.
+
+- [LOCKED Skipper 2026-12-26 20:34 WIB] Variation A — panel
+  lengkung: a tall Art Nouveau arched panel; outline thin and soft
+  in light brown, deliberately NOT as firm/heavy as the first
+  reference; colour kept slight — parchment cream, a dusty-rose
+  wash, and faded tan only (saturated red, blue, bright gold, and
+  teal are removed, not merely muted); a pale sun halo behind the
+  figure; flowing curved lines cutting across the panel; a city
+  skyline along the bottom; a ribbon plaque carrying the name.
+  Specimen: `result/t3/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png`
+  (740×2448).
+- [LOCKED Skipper 2026-12-26 20:34 WIB] Variation B — sketsa sepia
+  samping: a sepia handbook sketch — fine sepia ink on cream
+  parchment; filigree in all four corners; a brown disc with a wing
+  emblem behind the figure; an ornamented plaque carrying the name;
+  the figure turned somewhat to the side (body three-quarter, head
+  almost in profile). Specimen:
+  `result/t3/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png`
+  (1216×1904).
+- [LOCKED Skipper 2026-12-26 20:34 WIB] Face rule: on this card the
+  face may face the viewer (A) or turn somewhat aside (B) — this is
+  the §1 symbolic-token-face exception to the still silhouette rule
+  (still ST-13), which stays in force everywhere else. The face is
+  a symbolic token, never a claim of the person's real face. Facial
+  detail is simplified and not fully clear: in A the face is the
+  more indistinct of the two (eyes as curved lines, nose–mouth a
+  one-line gesture, no detailed pupils, no portrait shading; in the
+  specimen the eyes read as downcast/closed); in B the face is a
+  little clearer (small readable pupils, brows, a profile nose
+  line, light hatched moustache/beard) but still a simple sketch,
+  never a realistic portrait. The artwork as a whole stays sharp
+  at normal contrast — an earlier blurred version was rejected by
+  Skipper ("Terlalu blur... detail wajahnya ga terlalu jelas");
+  only the facial detail is simplified, nothing else is blurred.
+- [LOCKED Skipper 2026-12-26 20:34 WIB] Name/text rule: the card is
+  generated with an EMPTY plaque; the name and title are set in
+  code with the sheet fonts — name in Cormorant SC, title line in
+  Italianno (OFL files in `../../typography/result/font/`, §1 font
+  lock) — never letters invented by the generator baked into the
+  artwork. In the specimens "QUTUZ / Sultan of Egypt" is that code
+  text over the generated empty plaque.
+- The Qutuz specimens are examples of the two forms only, not a
+  face or costume template for other figures: the next figure's
+  dress, headgear, and attributes follow that figure's own sourced
+  period profile. Honest record: the A and B faces are not
+  identical (generated separately); that is accepted in the locked
+  specimens and is not a licence to let one figure drift between
+  appearances.
+- Forbidden in this card: a firm/heavy outline or many colours in
+  variation A; overall blur or ghosting; a detailed realistic
+  portrait face; generator-invented lettering; presenting the
+  symbolic face as the person's real face; claiming the reference
+  model (an image Skipper sent, via Pinterest) as own artwork or
+  licence-clean — its licence is NOT verified, recorded as such in
+  `result/MANIFEST.json`.
+- Locked assets: the two specimens in `result/t3/` above, the proof
+  contact sheet in `result/contact-sheet/` above, and the builder/
+  checker `creator/scripts/kartu_tokoh_sheet.py`, which rebuilds
+  the sheet from the two repo PNGs (repo-relative paths, Cormorant
+  SC from typography) and checks both inputs at their locked sizes.

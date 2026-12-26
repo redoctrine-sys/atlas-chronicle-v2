@@ -1,5 +1,36 @@
 # Changelog — data-sheets
 
+## [4.5.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdict 2026-12-26 20:34 WIB
+  ("Oke kunci keduanya sebagai variasi") over the kartu tokoh
+  revision sheet, plus his 20:35 WIB addition that the rules be
+  written down ("aturan-aturannya juga ditulis ya").
+- What: rules §9 locks the kartu tokoh in two variations, both
+  locked as variations (neither replaces the other; §1 T3
+  variation-3 unchanged): A panel lengkung Art Nouveau, thin soft
+  light-brown outline, slight colour only (parchment cream,
+  dusty-rose wash, faded tan), pale sun halo, curved lines cutting
+  the panel, skyline below, ribbon plaque; B sketsa sepia handbook,
+  fine sepia ink on cream parchment, four-corner filigree, brown
+  wing-emblem disc, figure somewhat side-on, ornamented plaque.
+  Face may face viewer or turn aside on this card (§1 symbolic
+  token exception to still ST-13), facial detail simplified (A
+  more indistinct, B a little clearer) while the artwork stays
+  sharp — the blurred version was rejected; name/title set in code
+  (Cormorant SC + Italianno) on the generated empty plaque, never
+  generator lettering; Qutuz specimens are form examples, not a
+  face/costume template; reference licence NOT verified.
+  Specimens in result/t3/, proof sheet in result/contact-sheet/,
+  builder/checker creator/scripts/kartu_tokoh_sheet.py (rebuild
+  byte-identical to the judged sheet), 3 MANIFEST entries locked,
+  review checklist item 9 added.
+- Why: a locked model without written rules drifts at the next
+  figure; §9 makes the two variations reusable for the next
+  figure/episode and records what is forbidden (firm outline and
+  many colours in A, overall blur, realistic portrait detail,
+  generator letters, licence claims).
+
 ## [4.4.2] - 2026-12-26
 
 - Who: Kowalski, on Skipper's correction 2026-12-26 19:54 WIB

@@ -10,3 +10,4 @@
 | 6 | Shield plain token, no invented emblem; portrait not real-face claim | yes |
 | 7 | Machine `data_sheets_check.py` PASS | yes |
 | 8 | Scroll still (§8): watercolour/sepia-ink city image, cream–sandstone–ochre palette with muted teal/sage accents, feathered alpha edge, no baked border/text, no pink keying fringe, place/period content sourced | yes |
+| 9 | Kartu tokoh (§9): one of the two locked variations (A panel lengkung thin soft outline + slight cream/dusty-rose/faded-tan colour, or B sepia handbook sketch side-on), face symbolic token with simplified detail but artwork sharp not blurred, name/title in Cormorant SC + Italianno code text on empty plaque, no generator lettering, specimen not copied as another figure's face/costume | yes |

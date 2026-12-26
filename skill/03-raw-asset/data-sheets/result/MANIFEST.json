@@ -740,5 +740,69 @@
   "licence": "Generative artwork made for Atlas after a reference model image sent by Skipper (via Pinterest); reference licence NOT verified — do not claim as own artwork or licence-clean; name/title text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
   "status": "locked — kartu tokoh dua variasi, rules §9 [LOCKED Skipper 2026-12-26 20:34 WIB]",
   "source": "~/workspace/your_files/20261226-kartu-tokoh-revisi.png (proof sheet Skipper judged; repo copy rebuilt byte-identical by creator/scripts/kartu_tokoh_sheet.py)"
+ },
+ {
+  "name": "family-tree/20261226-baghdad-data-sheets-family-tree-layer-base-parch.png",
+  "size": 4692527,
+  "sha256": "356eb104215c548032d3e6b1f4cee5992b0d41f5fd30969b1b66317ace198aa9",
+  "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
+  "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
+  "source": "~/workspace/your_files/family-tree-layer/result/base-parch.png (creator/scripts/buat_family_tree_base_parch.py)"
+ },
+ {
+  "name": "family-tree/20261226-baghdad-data-sheets-family-tree-layer-border.png",
+  "size": 440135,
+  "sha256": "9e1622335b746d8ca546208dc0fdb7c9ed72c74784c9f9a81ecc8f4972efb55d",
+  "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
+  "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
+  "source": "~/workspace/your_files/family-tree-layer/result/border.png (creator/scripts/buat_family_tree_layer.py)"
+ },
+ {
+  "name": "family-tree/20261226-baghdad-data-sheets-family-tree-layer-tree.png",
+  "size": 9034,
+  "sha256": "a0696c12fc1b68026d66961ae689b4ea44d4ffa415e34276ada1dcca50d7717c",
+  "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
+  "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
+  "source": "~/workspace/your_files/family-tree-layer/result/tree.png (creator/scripts/buat_family_tree_layer.py)"
+ },
+ {
+  "name": "family-tree/20261226-baghdad-data-sheets-family-tree-layer-portrait.png",
+  "size": 367400,
+  "sha256": "715ae4756e24d3dff715029c01361876ed0f29e363826115a4c85a0e9d827458",
+  "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
+  "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
+  "source": "~/workspace/your_files/family-tree-layer/result/portrait.png (creator/scripts/buat_family_tree_layer.py; bust clip kartu tokoh variasi B sketsa sepia, wajah token simbolik)"
+ },
+ {
+  "name": "family-tree/20261226-baghdad-data-sheets-family-tree-layer-name-border.png",
+  "size": 93711,
+  "sha256": "fcd0205f96323b5b5d34b0af9cdf3bd40983d02121582321acb3b09731fe8ae8",
+  "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
+  "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
+  "source": "~/workspace/your_files/family-tree-layer/result/name-border.png (creator/scripts/buat_family_tree_layer.py)"
+ },
+ {
+  "name": "family-tree/20261226-baghdad-data-sheets-family-tree-hasil-akhir.png",
+  "size": 4304190,
+  "sha256": "9a7426c2c94452598e6fcc384d44076fec94d6157c8ea19c8eec8cb2e1451ac1",
+  "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
+  "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
+  "source": "komposit kelima layer terkunci base-parch>border>tree>portrait>name-border (creator/scripts/buat_family_tree_base_parch.py; recomposite max diff 0/255)"
+ },
+ {
+  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-base-parch.png",
+  "size": 5316968,
+  "sha256": "3baca96f5264b55b9d4c585efda5f35bc6e3d14abae99433485f372ccc738b4e",
+  "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
+  "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
+  "source": "~/workspace/your_files/20261226-family-tree-base-parch.png (sheet yang divonis Skipper 2026-12-26 23:02 WIB \"Oke kunci\")"
+ },
+ {
+  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-layer.png",
+  "size": 1246453,
+  "sha256": "84e156e4d16fd32516a2bffb4c3e70c699a349498a3ccf840c1104b4c888a39e",
+  "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
+  "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
+  "source": "~/workspace/your_files/20261226-family-tree-layer.png (contact sheet layer, creator/scripts/buat_family_tree_layer.py)"
  }
 ]

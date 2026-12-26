@@ -1,5 +1,40 @@
 # Changelog — data-sheets
 
+## [4.6.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdict 2026-12-26 23:02 WIB
+  ("Oke kunci") over the family-tree base-parch sheet.
+- What: rules §10 locks the family-tree visual model: genealogical
+  layout after the Queen Victoria reference (general layout only,
+  licence NOT verified), five aligned 1920x1080 RGBA layers stacked
+  base-parch -> border -> tree -> portrait -> name-border; base =
+  locked Rel Thumbnail parchment one whole sheet (2048x1152,
+  sha256 d9bf14a4...) resized 1920x1080 no crop/patch + title text,
+  plain parchment base superseded and not in repo; border = double
+  gold frame + baroque filigree four corners + ornamental gold
+  crown inside the border above the title; portrait = oval
+  medallions clipped from kartu tokoh variation B sepia sketch,
+  symbolic token faces, clean supersample+feather masking;
+  name-border = name plaques + JOCHI/HIS PRINCES nodes + relation
+  pills (cousins, sons of Tolui — brothers, his sons, of Jochi's
+  house) + closing plaque, neat labelling; Cormorant SC + Italianno
+  code text, never generator lettering; content per episode from
+  data, Mongol 1257 specimen not a content template. §2 visual form
+  superseded where it conflicts, §2 content rules stay; the
+  multi-state/multi-dynasty engine stays [TEST pending Skipper],
+  nothing else locked by this package. Five layers + final
+  composite in result/family-tree/, two proof sheets in
+  result/contact-sheet/, builders creator/scripts/
+  buat_family_tree_layer.py + buat_family_tree_base_parch.py
+  (generative bust/crown/corner sources outside repo, recorded
+  honestly in §10), 8 MANIFEST entries locked, review checklist
+  item 10 added. Verified: recompositing repo layers = final
+  composite max diff 0/255, alpha corners 0 on the four alpha
+  layers, base opaque.
+- Why: the judged sheet becomes a reusable locked model with
+  separable layers instead of one flattened picture, so the next
+  episode's tree is built from data in the same form.
+
 ## [4.5.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's verdict 2026-12-26 20:34 WIB

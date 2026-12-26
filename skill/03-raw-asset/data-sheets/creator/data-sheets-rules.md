@@ -44,7 +44,9 @@ geometry of §1 unchanged by the font swap; rendered form stays
   relations only, allies outside tree on dashed lines. Known v1
   example defects (wrong line attachment, card crossing frame,
   covered text) must be fixed before production — defect list is
-  part of the lock, not optional.
+  part of the lock, not optional. Visual form superseded by §10
+  [LOCKED Skipper 2026-12-26 23:02 WIB] where the two conflict;
+  this section's content rules remain in force (see §10).
 
 ## §3 Test types and model (D-06–D-14) — all [TEST pending Skipper]
 
@@ -337,3 +339,85 @@ reference, not artwork to reuse for another person.
   checker `creator/scripts/kartu_tokoh_sheet.py`, which rebuilds
   the sheet from the two repo PNGs (repo-relative paths, Cormorant
   SC from typography) and checks both inputs at their locked sizes.
+
+## §10 Family tree visual model, five layers [LOCKED Skipper 2026-12-26 23:02 WIB]
+
+Locked on Skipper's verdict 2026-12-26 23:02 WIB ("Oke kunci") over
+the base-parch sheet
+`result/contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-base-parch.png`
+(final composite on top, plain base vs parch base below); layer
+contact sheet
+`result/contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-layer.png`.
+This locks the family-tree VISUAL MODEL (form). It supersedes the
+visual form of the §2 "lower" style example (plain shield token per
+house, house-coloured label form) where the two conflict — newer
+[LOCKED] beats older — while §2's content rules stay in force:
+kinship beats only, verified relations only, state follows the shot
+story year, allies outside the tree on dashed lines, known v1
+defects fixed before production. It does NOT lock anything else:
+the multi-state/multi-dynasty engine (`pohon_keluarga`, §5) stays
+[TEST pending Skipper] exactly as it was, and the Mongol 1257
+specimen below is one state of one episode, not a locked engine.
+
+![Hasil akhir family tree terkunci — Mongol 1257, base parch + border + tree + portrait + name-border](../result/family-tree/20261226-baghdad-data-sheets-family-tree-hasil-akhir.png)
+
+Example: the locked final composite (Mongol family, 1257 specimen),
+stacked from the five layers below; recompositing the repo layers
+reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
+
+- [LOCKED Skipper 2026-12-26 23:02 WIB] Layout: a genealogical-tree
+  layout after the Queen Victoria family-tree reference Skipper
+  supplied — general layout only. The reference licence is NOT
+  verified (recorded in `result/MANIFEST.json`); do not claim it as
+  own artwork or licence-clean. Content per episode comes from
+  data: the Mongol 1257 specimen (who is in the tree, names,
+  relations, closing plaque) is NOT a content template for another
+  episode/family.
+- [LOCKED Skipper 2026-12-26 23:02 WIB] Five separate layers, all
+  aligned 1920×1080 RGBA, stacked in this order and never flattened
+  into one image for production:
+  1. base — parch style: the locked Rel Thumbnail parchment, one
+     whole sheet (2048×1152, sha256 d9bf14a4…,
+     `../../rel-thumbnail/result/background/20261226-umum-rel-thumbnail-background-parchment-polos.webp`),
+     resized 1920×1080 (same 16:9, no crop, no patch) + title text
+     (GENEALOGICAL TREE OF / THE MONGOL FAMILY / one family, one
+     empire — 1257 in the specimen); opaque. The earlier plain
+     parchment base is superseded and is not a locked asset.
+  2. border — double gold frame + baroque filigree in all four
+     corners + ornamental gold crown INSIDE the border, centred
+     above the title; alpha, centre transparent.
+  3. tree — right-angle genealogical lines + dashed lines (cousins
+     etc.) + end dots; alpha.
+  4. portrait — oval medallions of the figures (8 in the specimen):
+     bust clip in the kartu tokoh variation B sepia-sketch style
+     (§9), gold ring + bead, no name plaque; alpha. Faces are
+     simple symbolic tokens, never a claim of the real face (§1/§9
+     exception; still ST-13 stays in force elsewhere).
+  5. name-border — every figure's name plaque + text nodes (JOCHI,
+     HIS PRINCES in the specimen) + relation pills (cousins, sons
+     of Tolui — brothers, his sons, of Jochi's house) + closing
+     plaque; alpha.
+  Specimen layers and final composite in `result/family-tree/`
+  (`20261226-baghdad-data-sheets-family-tree-layer-*.png`,
+  `…-family-tree-hasil-akhir.png`); builders
+  `creator/scripts/buat_family_tree_layer.py` (border/tree/
+  portrait/name-border) and
+  `creator/scripts/buat_family_tree_base_parch.py` (base-parch +
+  composite + proof sheet).
+- [LOCKED Skipper 2026-12-26 23:02 WIB] Masking/labelling: oval
+  portrait masking clean (supersample + feather, no ragged or
+  fringed edge), name plaques and relation pills neat and aligned
+  to their medallion/line — a plaque or pill crossing the frame,
+  covering text, or attached to the wrong line fails (§2 defect
+  list).
+- [LOCKED Skipper 2026-12-26 23:02 WIB] Type: title and labels set
+  in code with Cormorant SC + Italianno (OFL files in
+  `../../typography/result/font/`, §1 font lock), never generator
+  lettering baked into artwork.
+- Honest record: the generative source assets the layer builder
+  clips from (bust sheet, crown, corner ornament) live outside this
+  repo (`~/workspace/your_files/family-tree-*/`, override
+  `ATLAS_FAMILY_TREE_SRC`); from a clean clone the builder cannot
+  rerun until those are supplied — the locked layers in `result/`
+  are the production assets. Reference licence NOT verified (above)
+  applies to every file of this package in `result/MANIFEST.json`.

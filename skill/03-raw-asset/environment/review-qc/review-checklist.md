@@ -11,4 +11,5 @@
 | 7 | Estimates labelled | dashed/hatch + approximate label; schematic never exact |
 | 8 | Reference diff | new set diffed vs single locked manifest incl. colour; only ordered dimension changed |
 | 9 | Machine | `environment_check.py` PASS |
-| 10 | [TEST] | zoom-band furniture reported pending Skipper; war 350/micro 20 km + clean cut stay LOCKED |
+| 10 | Furniture per zoom | §1A locked 2026-12-26: no permanent inset/legend under continuous zoom (conditional, brief after war/micro cut, then fade); territory labels sparse world, max 2–3 close, city labels close; legend only unlabelled symbols; year top-left, date card replaces it war/micro; subtitle always; banner world–theatre only, troop+leader shield war/micro only, never together, no morph; banner/shield/label scale dynamic damped, furniture fixed screen px, threshold fades no pop; compass world only then fade, scale bar close-theatre + war/micro |
+| 11 | [TEST] | numeric zoom bands (Gemini/Opus proposals) pending Skipper until 1,500 km still; war 350/micro 20 km + clean cut stay LOCKED |

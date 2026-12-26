@@ -79,8 +79,10 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   language subtitle/legend/inset — radius 8, outer sepia line
   (116,84,50) 2 px, inner line inset 4 px alpha 140, cream gradient
   (250,242,222)→(232,214,178), soft shadow. Inset/legend sizes and
-  type: typography T-10/T-11 (one home); zoom-band furniture
-  [TEST pending Skipper]. Inset-anchor home: data-sheets D-14.
+  type: typography T-10/T-11 (one home); furniture-per-zoom
+  behaviour: environment §1A [LOCKED Skipper 2026-12-26],
+  pointed to here, not restated. Inset-anchor home:
+  data-sheets D-14.
   Floral legend border cancelled 2026-12-22.
 - [LOCKED Skipper, date unknown] Torn-paper UI plates (T9): jagged
   plates + shadow, no straight outline, paper pad (238,229,208),
@@ -89,5 +91,6 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 - [LOCKED Skipper, date unknown] War/tactical card + banner-ribbon
   furniture (T10): date card top-right, parchment ribbons, double
   thin sepia frame at close zoom, scale bar bottom-right. Level
-  names superseded; zoom-band assignment [TEST pending Skipper].
+  names superseded; when each surface appears per zoom:
+  environment §1A [LOCKED Skipper 2026-12-26].
   Compass/scale-bar final form [TEST pending Skipper] (icons I10).

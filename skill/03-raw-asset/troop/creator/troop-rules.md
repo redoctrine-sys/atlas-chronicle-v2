@@ -27,3 +27,6 @@ live in `../flag/` and `../coa/`, shield tokens in
   pointed to here, never restated. Micro block scale 0.70,
   logo 0.85 [LOCKED Skipper 2026-12-23]. Anti-stiffness
   rigging [TEST pending Skipper], default off.
+- Troop appears only at war/micro, never together with the
+  banner and never by morphing from it: environment §1A
+  [LOCKED Skipper 2026-12-26], pointed to here.

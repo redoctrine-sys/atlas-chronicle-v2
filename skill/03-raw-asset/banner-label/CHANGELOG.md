@@ -1,5 +1,13 @@
 # Changelog — banner-label
 
+## [1.10.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB
+  ("Oke. Kunci deh untuk furniture").
+- What: Banner per-zoom behaviour/dynamic scale pointed to environment §1A [LOCKED Skipper 2026-12-26]; banner scope/form unchanged.
+- Why: one rule, one home — environment §1A is canonical,
+  neighbouring folders point there instead of restating.
+
 ## [1.9.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's orders 2026-12-26 12:02 WIB

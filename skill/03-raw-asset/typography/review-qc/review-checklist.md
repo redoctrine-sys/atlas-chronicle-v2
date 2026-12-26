@@ -9,4 +9,4 @@
 | 5 | Labels: names from episode data, event label hard keep-out, title zone clear | yes |
 | 6 | AI label ≥14 px apparent at 1280, not covered by subtitle | yes |
 | 7 | Acanthus origin recorded (generated original; tool/date unrecorded) | recorded |
-| 8 | Machine `typography_check.py` PASS; zoom-band scales marked [TEST] | yes |
+| 8 | Machine `typography_check.py` PASS; label/legend/inset per zoom per environment §1A locked 2026-12-26; numeric bands/multipliers [TEST] | yes |

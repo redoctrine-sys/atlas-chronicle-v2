@@ -1,5 +1,13 @@
 # Changelog — troop
 
+## [1.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB
+  ("Oke. Kunci deh untuk furniture").
+- What: Troop war/micro-only, never with banner/no morph, pointed to environment §1A [LOCKED Skipper 2026-12-26].
+- Why: one rule, one home — environment §1A is canonical,
+  neighbouring folders point there instead of restating.
+
 ## [1.0.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's final order 2026-12-26 10:56

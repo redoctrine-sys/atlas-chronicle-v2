@@ -4,5 +4,6 @@ Rules in `../creator/troop-rules.md`.
 
 - Troop alpha variants rerun byte-identical from `creator/scripts/troop.py --alpha-dir result`; candidates [UNSELECTED] not used as locked.
 - Acting-troops law obeyed: no idle-garrison blocks, vassal labelled, contact visible.
+- Troop war/micro only, never with banner, no morph: environment §1A locked 2026-12-26.
 - Ownership checker PASS with `troop` registered; code only
   in `creator/scripts/`, images only in `result/`.

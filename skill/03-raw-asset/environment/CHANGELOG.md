@@ -1,5 +1,13 @@
 # Changelog — environment
 
+## [6.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB
+  ("Oke. Kunci deh untuk furniture").
+- What: Furniture per zoom locked as canonical §1A (no permanent inset/legend under continuous zoom, conditional brief inset+legend after war/micro cut then fade; label counts; banner world–theatre vs troop war/micro never together/no morph; dynamic damped banner/shield/label scale, furniture fixed screen px, threshold fades; compass world only, scale bar close-theatre + war/micro). Numeric Gemini/Opus zoom bands stay [TEST] until the 1,500 km still.
+- Why: one rule, one home — environment §1A is canonical,
+  neighbouring folders point there instead of restating.
+
 ## [6.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

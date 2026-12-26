@@ -4,7 +4,9 @@ Rules in `../creator/banner-label-rules.md`.
 
 - Banner only marks troop units at world/regional/tactical
   (far/mid zoom) [LOCKED 2026-12-26]; war/micro frames show
-  troop + leader CoA shield and no banner.
+  troop + leader CoA shield and no banner. Per-zoom
+  behaviour/dynamic scale: environment §1A locked
+  2026-12-26 (never banner+troop together, no morph).
 - Banner is the vintage heraldic gonfalon form [LOCKED
   Skipper 2026-12-26 11:29 WIB, pin 610519293262255902]:
   rounded top, long sharp pointed bottom tip, horizontal

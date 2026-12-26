@@ -9,4 +9,4 @@
 | 5 | Torn border outside pure white; no timeline bar ep2+ | yes |
 | 6 | Flood irregular terrain-following; sea tone per zoom band [TEST], world sea one tone to edge | yes |
 | 7 | Acanthus origin recorded (generated original) | tool/date gap declared |
-| 8 | Machine `textures_frames_check.py` PASS; zoom-band furniture [TEST] | yes |
+| 8 | Machine `textures_frames_check.py` PASS; furniture per zoom per environment §1A locked 2026-12-26 (no permanent inset/legend; numeric bands [TEST]) | yes |

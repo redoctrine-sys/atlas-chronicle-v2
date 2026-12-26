@@ -17,6 +17,9 @@ live in `../flag/` and `../coa/`, shield tokens in
   categories 2026-12-25): banner at far/mid zoom of the
   world map, troop + leader CoA shield at close war/micro
   zoom. This replaces the banner-by-zoom-band [TEST].
+  Furniture-per-zoom behaviour incl. dynamic damped banner
+  scale: environment §1A [LOCKED Skipper 2026-12-26],
+  pointed to here, not restated.
 - Banner form [SUPERSEDED 2026-12-26 by gonfalon below]:
   variant 3 — upright pole, top crossbar, gold finial,
   swallowtail cloth (`banner_troop.draw_banner`). Assets

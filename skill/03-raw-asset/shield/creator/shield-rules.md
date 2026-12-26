@@ -20,7 +20,9 @@ live in `../flag/` and `../coa/`, shield tokens in
   EU4 flag clipped into a heater-shield silhouette); a
   party with no flag/coa asset is reported missing, never
   invented. Example size 50x61 px at 1080p starting value;
-  zoom-band sizing [TEST pending Skipper]. Solid leader
+  dynamic damped shield scale per zoom: environment §1A
+  [LOCKED Skipper 2026-12-26], numeric bands [TEST pending
+  Skipper]. Solid leader
   shield beside war/micro formations, no banner there.
 - Credit rule [LOCKED Skipper 2026-12-26]: game art (c)
   Paradox Interactive; attach both the fan web source

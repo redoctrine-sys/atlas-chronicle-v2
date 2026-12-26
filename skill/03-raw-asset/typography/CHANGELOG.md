@@ -1,5 +1,13 @@
 # Changelog — typography
 
+## [4.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB
+  ("Oke. Kunci deh untuk furniture").
+- What: Legend/inset/label behaviour per zoom pointed to environment §1A [LOCKED Skipper 2026-12-26]; type sizes stay here, numeric bands/multipliers stay [TEST].
+- Why: one rule, one home — environment §1A is canonical,
+  neighbouring folders point there instead of restating.
+
 ## [4.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 07:45 WIB

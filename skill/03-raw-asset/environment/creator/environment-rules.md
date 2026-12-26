@@ -13,21 +13,68 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   Environment consequence only: this skill supplies the one Vox
   world base the zoom plays on; the old five-level table is
   superseded, see `support/superseded.md`.
-- [TEST pending Skipper] Zoom-band furniture/label/token re-derivation
-  under continuous zoom (audit 2026-12-25: locked assets/furniture
-  for only 1 of 152 map units); zoom numbers per beat (1x world,
-  2–3x area, 5–8x local) are readability proposals, not Skipper
-  numbers, and motion feel awaits his eye verdict. War/micro and
+- Furniture/label/token behaviour under continuous zoom is
+  [LOCKED Skipper 2026-12-26 13:46 WIB] in §1A below (canonical
+  home; audit 2026-12-25: locked assets/furniture for only 1 of
+  152 map units). The numeric zoom bands are NOT locked: Gemini/
+  Opus band proposals and zoom numbers per beat (1x world, 2–3x
+  area, 5–8x local) stay [TEST pending Skipper] until the
+  1,500 km still from the locked base proves sharpness, and
+  motion feel awaits his eye verdict. War/micro and
   troop blocks are NOT deleted (2026-12-25 wording): war 350 km /
   micro 20 km and war→micro clean cut stay [LOCKED Skipper
   2026-12-22/23]. Region→tactical 0.8 s zoom is superseded with its
   categories. "Far/mid/close zoom" in sibling folders means
-  continuous-zoom bands to be re-derived [TEST], not the deleted
-  region/tactical categories.
+  continuous-zoom bands (§1A behaviour locked 2026-12-26;
+  numeric bands [TEST]), not the deleted region/tactical
+  categories.
 - [TEST pending Skipper] Episode-2 world camera/zoom code (E10,
   `base_zoom_1258.py` closest v1 code to continuous zoom) as the
-  starting implementation; inset-anchor behaviour stays test
-  (inset-anchor home: data-sheets D-14).
+  starting implementation; inset behaviour is locked in §1A,
+  inset-anchor detail stays test (inset-anchor home:
+  data-sheets D-14).
+
+## §1A Furniture per zoom — canonical home
+
+[LOCKED Skipper 2026-12-26 13:46 WIB] "Oke. Kunci deh untuk
+furniture", after agreeing inset is not needed at regional/
+tactical zoom, and the label, troop/banner and dynamic-scale
+behaviour below. This section is the one canonical home for
+furniture-per-zoom behaviour; textures-frames (surfaces),
+typography (type), banner-label, shield and troop point here
+and do not restate it. Numeric zoom bands (Gemini/Opus
+proposals) stay [TEST pending Skipper] until the 1,500 km
+still from the locked base is verdicted — no proposal number
+is locked by this section.
+
+- Inset is not permanent under continuous zoom: no inset at
+  regional/tactical-equivalent zoom, because the camera zoom
+  itself shows the journey and position is not lost. Inset +
+  legend are conditional only: shown briefly for
+  re-orientation after the clean cut into war/micro, then
+  they fade out. A permanent inset/legend column fails review.
+- Labels: territory labels sparse at world zoom, fewer as the
+  zoom closes in, at most 2–3 territory labels at close zoom;
+  important-city labels appear at close zoom. Legend only for
+  drawn symbols that carry no label of their own, never
+  permanent. Year stays top-left; the date card replaces the
+  year at war/micro. Subtitle always present (hidden only on
+  quote cards, typography T-08).
+- Banner marks troop units at world-to-theatre zoom only.
+  Troop block + leader CoA shield appear only at war/micro.
+  Banner and troop never appear together, and the banner does
+  not morph into the troop block; the change happens at the
+  clean cut into war.
+- Scale is dynamic: banner, shield and label size follow the
+  zoom but damped — they do not grow at the full map rate.
+  Furniture itself (border, plaques, inset, legend, subtitle,
+  date card, compass, scale bar) stays fixed screen px.
+  Elements fade at their zoom threshold; popping in/out
+  fails review.
+- Compass at world zoom only, then it fades out as the zoom
+  closes. Scale bar from close-theatre zoom and at war/micro.
+  Final compass/scale-bar form stays [TEST pending Skipper]
+  (textures-frames T10).
 
 ## §2 Bases and data (E1–E5, E9, E11)
 
@@ -42,8 +89,9 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   different zoom only** — no separate regional base is made or
   locked. This supersedes the flat Vox base surface question and
   the pre-Vox B parchment olive / sea D world look as the ep2+
-  world surface (newer wins); motion feel and zoom-band furniture
-  stay [TEST pending Skipper] (§1).
+  world surface (newer wins); motion feel stays [TEST pending
+  Skipper]; furniture behaviour locked §1A, numeric bands
+  [TEST] (§1).
 - [TEST pending Skipper] (Vox zoom decision: home `04-shot-plan`
   shot-rules [LOCKED 2026-12-25], pointed to here.) Zoom motion
   feel; relief fade-in on deep zoom is [TEST pending Skipper] and

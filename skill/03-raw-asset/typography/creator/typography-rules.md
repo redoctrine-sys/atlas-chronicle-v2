@@ -32,12 +32,12 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   during quote cards. Plaque shape: textures-frames T8.
 - [LOCKED Skipper 2026-12-22] Legend B text (T-10): only symbols
   actually drawn; width 272 px, Alegreya Bold 19/Medium 18, no
-  Shield entry, world frame has no legend (2026-12-22 lock;
-  applying it to the zoomed-out continuous frame is [TEST
-  pending Skipper] 2026-12-25). Inset tab
+  Shield entry, world frame has no legend (2026-12-22 lock).
+  When legend/inset appear per zoom: environment §1A
+  [LOCKED Skipper 2026-12-26], pointed to here. Inset tab
   (T-11): Alegreya Bold 15 px; inset parent chain per level is
-  superseded — parent-by-zoom-band [TEST pending Skipper]; 272×154
-  size retained as starting value [TEST pending Skipper].
+  superseded; 272×154 size retained as starting value
+  [TEST pending Skipper].
 - Date chip C3c (T-12): canonical home is data-sheets D-04;
   typography only consumes its type sizes.
 - [LOCKED Skipper 2026-12-22] Top act title (T-13): centred
@@ -61,10 +61,11 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   to wave lines; river italic blue following course "Name R."; event
   label at event point with paper halo, registered hard keep-out.
   River/sea names from episode data, never invented by engine.
-- [TEST pending Skipper] Per-level counts/scales (max 3 territory
-  labels region / 2 tactical / none war; 0.75×/1.0×/1.25×/1.30×/
-  1.65× multipliers) re-derived by zoom band under continuous zoom
-  (2026-12-25); values above are starting points, not locks.
+- Label counts per zoom and dynamic damped label scale:
+  environment §1A [LOCKED Skipper 2026-12-26]. The old
+  per-level multipliers (0.75×/1.0×/1.25×/1.30×/1.65×) stay
+  [TEST pending Skipper] starting points, not locks; numeric
+  zoom bands stay [TEST] until the 1,500 km still.
 - Caption doctrine drop/rail/embed (T-17) is general-video doctrine,
   replaced inside map format by T-08/T-16; not carried here.
   Reserved 97 px subtitle band (T-16) is episode-1 only, superseded

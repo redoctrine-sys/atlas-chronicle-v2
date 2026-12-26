@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Find and prove visual assets (archive photos, stock clips, document images, original artwork) per shot for an Atlas episode: ranked candidate set, licence verification per file on its own page, quality floor, gap ladder, credit-manifest entries. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video.
+Find and prove visual assets (archive photos, stock clips, document images, original artwork) per shot for an Atlas episode: ranked candidate set, licence verification per file on its own page, quality floor, gap ladder, credit-manifest entries. Footage assets are not locked as a set (LOCKED Skipper 2026-12-26 13:03 WIB); this search skill is what carries over, each episode searches and proves its own assets. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video.
 
 The rules themselves live in `SKILL.md` (one rule, one home); this
 README only explains the folder and points to them.

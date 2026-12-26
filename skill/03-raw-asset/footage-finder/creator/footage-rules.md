@@ -17,6 +17,15 @@ there / in 08-qc, never re-decided or cited from v1 here. The
 
 ## Position
 
+- [LOCKED Skipper 2026-12-26 13:03 WIB] Footage assets are NOT
+  locked as a set ("Footage finder juga gausah. Yang penting udah
+  ada skill pencariannya kan?"): what carries over is this search
+  skill — source map, licence verification, quality floor, gap
+  ladder, and the G-FOOTAGE gate. Each episode searches and proves
+  its own assets under these rules; a stored candidate list (e.g.
+  `result/footage-list/`) stays an unselected search list, never a
+  locked library, and no asset is cleared without per-file licence
+  proof on its own page.
 - [LOCKED Skipper 2026-12-21] Supporting skill, demoted from core:
   licence guard + era check for original images. Footage is not
   mandatory in the Atlas format (episode 1 was almost all generated

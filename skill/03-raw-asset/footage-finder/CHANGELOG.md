@@ -5,6 +5,21 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's decision 2026-12-26 13:03 WIB
+  ("Footage finder juga gausah. Yang penting udah ada skill
+  pencariannya kan?").
+- What: recorded that footage assets are not locked as a set;
+  what carries over is the search skill (source map, licence
+  verification, quality floor, gap ladder, G-FOOTAGE gate).
+  The stored Baghdad candidate list stays unselected. No asset
+  locked, moved, or deleted by this entry; [TEST] items
+  (CC BY-SA, frontal named-figure photo, reuse budget, legacy
+  manifest, beegnyc trials) stay [TEST] pending Skipper.
+- Why: each episode searches its own assets; the durable part
+  is the finding-and-proving skill, not a locked asset library.
+
 ## [4.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

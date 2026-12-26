@@ -206,6 +206,17 @@ The locked specimen is the Baghdad city still in `result/scroll/`
 its architecture is Baghdad content, not a template to copy onto
 other cities.
 
+![Contoh still kota data-sheet scroll — Baghdad, watercolour sepia di perkamen, tepi alpha feather](../result/scroll/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png)
+
+Example image (attached on Skipper's order 2026-12-26 19:52 WIB,
+"Contoh imagenya lampirkan ya"): the locked Baghdad specimen
+cropped to its alpha bbox and composited on parchment cream
+(246,236,212) so the city image, colouring, and feathered edge
+read in this document. It is a presentation crop only — the
+production layer stays the full-canvas alpha specimen above,
+unchanged. The faint pink fringe on the feathered edge is the
+known keying defect named below, not part of the style.
+
 - [LOCKED Skipper 2026-12-26 19:51 WIB] Medium: translucent
   watercolour with fine sepia ink linework on aged parchment.
   Visible paper grain, soft wash gradients, and atmospheric haze;

@@ -342,6 +342,14 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/still-kota-alpha.png"
  },
  {
+  "name": "scroll/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png",
+  "size": 1141406,
+  "sha256": "d13eb78f0afcd6fd92014db89750dd3eac9962b8678c0e84c198ac8ef2dfb1e8",
+  "licence": "Project-proprietary (generative artwork made for Atlas)",
+  "status": "locked — example image attached to rules §8 [LOCKED Skipper 2026-12-26 19:51 WIB; attach order 19:52 WIB]",
+  "source": "presentation crop of scroll/20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png alpha bbox (71,283,1279,1009) composited on parchment cream (246,236,212); production alpha specimen unchanged"
+ },
+ {
   "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r1c1-alpha.png",
   "size": 171753,
   "sha256": "703a756e7a3759698a84770136e48407b388875a455bff558f4f5c08d6d04b69",

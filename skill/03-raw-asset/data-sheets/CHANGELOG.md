@@ -1,5 +1,22 @@
 # Changelog — data-sheets
 
+## [4.4.1] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 19:52 WIB
+  ("Contoh imagenya lampirkan ya").
+- What: example city image attached inside rules §8 — the locked
+  Baghdad still specimen cropped to its alpha bbox and composited
+  on parchment cream (246,236,212) at
+  `result/scroll/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png`
+  (1208x726), embedded in `creator/data-sheets-rules.md` so the
+  colouring, medium, and feathered edge are visible where the
+  rule is read; MANIFEST entry added (locked, §8). Presentation
+  crop only: the full-canvas alpha production specimen is
+  unchanged, and the faint pink keying fringe stays recorded as
+  a defect, not style.
+- Why: a style rule without its specimen image drifts; the
+  example must sit in the rule itself, not only be named by path.
+
 ## [4.4.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 19:51 WIB

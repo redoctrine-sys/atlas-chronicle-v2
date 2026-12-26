@@ -167,5 +167,13 @@
   "status": "[UNSELECTED calon — awaiting Skipper selection] contact sheet for per-folder verdict 2026-12-25",
   "source": "generated calon 2026-12-25 contact sheet",
   "old_name": "calon-20261225/20261225-baghdad-thumbnail-calon-contact-sheet.png"
+ },
+ {
+  "name": "cover/20261226-baghdad-thumbnail-cover-rel-thumbnail-terkunci.png",
+  "size": 4879069,
+  "sha256": "da81e9e29015287298e28aa8074f6f66682ac75b727bbf2f9606f973f2071b74",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail composition Baghdad: plain parchment background + full blurred-brush wash map + generative gradient old-style font centred large",
+  "source": "Composited 2026-12-26 by multiply from the three locked layers (textures-frames T2a background, T2b wash map, typography locked font)"
  }
 ]

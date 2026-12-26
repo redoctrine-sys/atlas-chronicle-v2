@@ -22,6 +22,20 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   whole per episode; never patch/stack code title or elements over
   locked background. Baghdad PNGs are example/reference, not a
   reusable blank. Rail/still behaviour: still ST-31.
+- [LOCKED Skipper 2026-12-26] Rel Thumbnail background (T2a,
+  exception to T2 for the thumbnail surface only): the plain
+  parchment sheet `result/rel-background/20261226-umum-textures-frames-rel-background-parchment-polos.webp`
+  (2048x1152, sha256 `d9bf14a4...`) is locked as background —
+  no font, no map silhouette in the sheet. Font and map
+  silhouette are separate layers above it, styled in the current
+  model; generative or code per layer is Skipper's open verdict.
+  T2 still governs the Rel Fullscreen transition background.
+- [LOCKED Skipper 2026-12-26] Rel Thumbnail wash map (T2b):
+  full world map as blurred-brush ghost silhouette — diluted
+  sepia ink, coastlines almost dissolved, no sharp edges, no
+  red/pink, generated font-style on white (generator emits no
+  alpha), asset `result/wash/20261226-umum-textures-frames-wash-rel-thumbnail-map-kuas-kabur-terkunci.webp`.
+  Regenerate to change it; never patch.
 - [LOCKED Skipper, date unknown] Torn book-plate frame border (T3):
   border itself torn, outside pure white, soft gradient outline
   (8 px in + 5 px out, peak alpha 0.52, ink 116,84,50), no separate

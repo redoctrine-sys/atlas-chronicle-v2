@@ -167,5 +167,13 @@
   "status": "[UNSELECTED calon — awaiting Skipper selection] contact sheet for per-folder verdict 2026-12-25",
   "source": "generated calon 2026-12-25 contact sheet",
   "old_name": "calon-20261225/20261225-baghdad-typography-calon-contact-sheet.png"
+ },
+ {
+  "name": "title/20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp",
+  "size": 173930,
+  "sha256": "0022df5c2e76f176b73a0feaa79e0fe5a8be57c959d611a213a281e41138dbcb",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail font, generated font-only on white (generator emits no alpha), style reference (old-style gradient lettering); not the composition, not the background",
+  "source": "Generated 2026-12-26 font-only, regenerated (not patched) with the locked gradient old-style lettering as style reference"
  }
 ]

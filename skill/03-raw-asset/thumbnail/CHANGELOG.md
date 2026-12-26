@@ -1,5 +1,26 @@
 # Changelog — thumbnail
 
+## [4.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 08:05 WIB
+  ("Oh gitu baik. Ini dikunci ya").
+- What: Rel Thumbnail composition locked (parchment + wash map
+  + font centred large, multiply composite); Baghdad cover in
+  result/cover/, MANIFEST entry added.
+- Why: three locked layers combined and verdicted by Skipper.
+
+## [4.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 07:23 WIB
+  ("Rel fullscreen pertama kita ganti nama menjadi rel thumbnail").
+- What: §3 Rel Thumbnail added to creator/thumbnail-rules.md —
+  the episode-title parchment background is renamed Rel Thumbnail
+  and is the thumbnail surface; Rel Fullscreen name stays with
+  the block-transition rail, which Skipper plans to tear down
+  and rebuild (design verdict first). Composition verdict open.
+- Why: one name, one surface — the title background and the
+  transition rail were both called Rel Fullscreen.
+
 ## [4.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

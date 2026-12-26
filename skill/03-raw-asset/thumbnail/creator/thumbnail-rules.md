@@ -45,3 +45,38 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 [LOCKED Skipper 2026-12-22] Bottom shield must be the discussed country's shield, checked
   correct; generic/compass shield rejected. Font bottom-left part
   of border layer (typography Alegreya, OFL 1.1).
+
+## §3 Rel Thumbnail (2026-12-26)
+
+- [LOCKED Skipper 2026-12-26] The first Rel Fullscreen screen —
+  the episode-title parchment background (episode title, year
+  range, "A WORLD IN ONE SLICE OF TIME") — is renamed
+  **Rel Thumbnail** and is the thumbnail surface. It is no longer
+  called Rel Fullscreen; that name stays with the block-transition
+  rail. Composition verdict still open: as-is, or title enlarged
+  with a large still/map filling the right side, versus keeping
+  the episode-1 floral border + cream map (§1). No upload until
+  Skipper verdicts the composition and the 320×180 proof passes.
+- [LOCKED Skipper 2026-12-26] Rel Fullscreen itself is planned
+  for a full teardown/rebuild; design verdict before building.
+- [LOCKED Skipper 2026-12-26] Rel Thumbnail layers: plain
+  parchment background locked in textures-frames T2a (no font,
+  no map silhouette in the sheet); font and map silhouette are
+  separate layers above it, styled in the current model. The
+  font layer is **generative** — old-style lettering with a
+  brown-to-gold gradient inside the letters, generated over the
+  locked background per episode; exact title/year/kicker text
+  must be verified letter by letter before use. Map-silhouette
+  layer generative-or-code still open.
+
+- [LOCKED Skipper 2026-12-26] Rel Thumbnail composition:
+  locked plain parchment background (textures-frames T2a) +
+  locked full blurred-brush wash map (T2b) multiplied over it +
+  locked generative gradient old-style font (typography)
+  multiplied over both, **centred and large**. Font and wash
+  layers are generated on white (generator emits no alpha) and
+  composited by multiply. Baghdad locked cover:
+  `result/cover/20261226-baghdad-thumbnail-cover-rel-thumbnail-terkunci.png`.
+  Per episode, only the font layer is regenerated (new
+  title/year, same locked lettering style, text verified letter
+  by letter); background and wash map stay the locked layers.

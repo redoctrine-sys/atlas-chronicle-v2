@@ -5,6 +5,28 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 08:02 WIB
+  ("Nah iya. Lock ini").
+- What: Rel Thumbnail wash map locked T2b — full world
+  blurred-brush ghost silhouette, asset in result/wash/,
+  MANIFEST entry added.
+- Why: map layer above the locked plain parchment, in the
+  blurred brush silhouette effect of Rel Fullscreen v1.
+
+## [4.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 07:31 WIB
+  ("Ini lock sebagai background").
+- What: plain parchment sheet (no font, no map silhouette)
+  generated from the Rel title background, locked as Rel
+  Thumbnail background T2a in creator/textures-frames-rules.md,
+  asset in result/rel-background/, MANIFEST entry added.
+- Why: Rel Thumbnail layers font and map silhouette above a
+  plain parchment background (Skipper 2026-12-26); T2 one-sheet
+  rule remains for the Rel Fullscreen transition background.
+
 ## [4.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

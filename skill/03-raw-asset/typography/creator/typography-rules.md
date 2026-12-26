@@ -69,3 +69,14 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   replaced inside map format by T-08/T-16; not carried here.
   Reserved 97 px subtitle band (T-16) is episode-1 only, superseded
   ep2+ by plaque.
+
+## Rel Thumbnail font
+
+- [LOCKED Skipper 2026-12-26] Rel Thumbnail title font is
+  generative old-style lettering with a brown-to-gold gradient
+  inside the letters, generated over the locked plain parchment
+  background (textures-frames T2a). Style reference, font only:
+  `result/title/20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp` (generated font-only on white; generator emits no alpha; never patch/remove background from a composite — regenerate)`.
+  The lock covers the lettering style, not that frame's
+  composition or placement. Exact title/year/kicker text must be
+  verified letter by letter before use; no extra letters.

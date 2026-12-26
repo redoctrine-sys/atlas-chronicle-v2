@@ -1,5 +1,17 @@
 # Changelog — typography
 
+## [4.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 07:45 WIB
+  ("Oke deh kunci font ini. Fontnya saja").
+- What: Rel Thumbnail generative old-style gradient title font
+  locked as style reference (font only) in
+  creator/typography-rules.md; specimen crop in result/title/,
+  MANIFEST entry added.
+- Why: font layer of Rel Thumbnail is generative gradient
+  old-style lettering (Skipper 2026-12-26); composition and
+  placement remain open verdicts.
+
 ## [4.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

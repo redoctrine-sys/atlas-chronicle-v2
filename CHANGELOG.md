@@ -1,5 +1,24 @@
 # Changelog — repository root
 
+## 2026-12-26 — 00-tools Opus fix-review corrections (lane B loop round 2)
+
+- Who: Kowalski, applying Opus fix-review findings, on
+  Skipper's order 2026-12-26 23:05 WIB.
+- What: ENGINE-MAP — migration needs Skipper's explicit
+  decision, not just a passing proof; Files column honestly
+  described (sums 119, mixed 25/26 Dec rows, 98 recorded + 8
+  inferred BELUM VERIFIED); specific-asset row 14/banner 7;
+  live-dependency files separated from superseded experiments;
+  diverged-copy list extended; open outside-lane items listed
+  (executor/pin denial, e2e fixture, root README staleness,
+  hardcoded clone paths, scene layout-rules, map home). TOOLS
+  — NumPy/OpenCV/Shapely rows corrected from imports
+  (rel-timeline out, shield in, sheet scripts in), 07 NumPy +
+  efek_assembly, motion FFmpeg, agy scoped to banner-label at
+  measured 1.6.4, Need column no longer mixes install status.
+  This corrects the previous entry's "snapshot" and "corrected
+  from real imports" overclaims. Revert: this commit.
+
 ## 2026-12-26 — 00-tools Opus review fixes (lane B loop)
 
 - Who: Kowalski, applying Opus review findings, on Skipper's

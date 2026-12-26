@@ -43,11 +43,11 @@ itself is stdlib Python; the measuring tools are per mode.
 | FFmpeg + ffprobe | video | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Required for mode video (the mode itself is [TEST]) — probe, keyframes, `scdet` comparator | Installed |
 | faster-whisper | video | pin at adoption | MIT | `pip install faster-whisper` | Optional [TEST] — transcript with word timing | Not installed |
 | librosa | video | pin at adoption | ISC | `pip install librosa` | Optional [TEST] — tempo/beat/energy curve | Not installed |
-| OpenCV | video/image | 5.1.0.95 (`opencv-python-headless`, cv2 5.1.0) | Apache-2.0 | `pip install opencv-python-headless` in `~/workspace/tools/atlas-visual-venv` | Optional [TEST], installed 2026-12-25 — optical flow camera motion, Canny edge density, Laplacian texture in measure scripts | Installed (venv) |
-| colorgram.py | image | 1.2.0 | MIT | `pip install colorgram.py` in visual venv | Optional [TEST], installed 2026-12-25 — precise palette + shares + HSL in measure_image | Installed (venv) |
+| OpenCV | video/image | 5.1.0.95 (`opencv-python-headless`, cv2 5.1.0) | Apache-2.0 | `pip install opencv-python-headless` in `~/workspace/tools/atlas-visual-venv` | Optional [TEST] — optical flow camera motion, Canny edge density, Laplacian texture in measure scripts | Installed (venv) |
+| colorgram.py | image | 1.2.0 | MIT | `pip install colorgram.py` in visual venv | Optional [TEST] — precise palette + shares + HSL in measure_image | Installed (venv) |
 | ExifTool | image | pin at adoption | Artistic/GPL (external) | system package (`libimage-exiftool-perl`) | Optional [TEST] — EXIF/IPTC/XMP provenance | Not installed |
-| Tesseract | image | 5.3.4 | Apache-2.0 | system package (`tesseract-ocr`) | Optional [TEST], installed 2026-12-25 — OCR label/subtitle text + word count in measure_image | Installed |
-| ImageHash | image | 5.0.3 | BSD-2-Clause | `pip install ImageHash` in visual venv | Optional [TEST], installed 2026-12-25 — phash/dhash/ahash, frame-pair similarity in measure scripts | Installed (venv) |
+| Tesseract | image | 5.3.4 | Apache-2.0 | system package (`tesseract-ocr`) | Optional [TEST] — OCR label/subtitle text + word count in measure_image | Installed |
+| ImageHash | image | 5.0.3 | BSD-2-Clause | `pip install ImageHash` in visual venv | Optional [TEST] — phash/dhash/ahash, frame-pair similarity in measure scripts | Installed (venv) |
 | Pillow | image | 10.2.0 system (13.0.0 in visual venv) | MIT-CMU | `pip install Pillow` | Required for mode image (the mode itself is [TEST]) — `measure_image.py` imports it at top level; histogram/luminance proof | Installed |
 | scikit-image | image | pin at adoption | BSD-3-Clause | `pip install scikit-image` | Optional [TEST] — edge/saliency measurement | Not installed |
 | trafilatura | text | pin at adoption | Apache-2.0 | `pip install trafilatura` | Optional [TEST] — main-text extraction; pair with Readability | Not installed |
@@ -83,16 +83,16 @@ between interpreters, so record which one ran.
 | Skill | Tool | Version | Licence | Install | Need | VM |
 |---|---|---|---|---|---|---|
 | still, environment, typography, troop/shield/flag/coa, data-sheets, rel-thumbnail, rel-timeline, banner-label, panah-gerak, panah-contact, kepung | Pillow | 10.2.0 | MIT-CMU | `pip install Pillow` | Required — crop/resize/contact-sheet/alpha proof, deterministic hash+dimensions | Installed |
-| environment, troop/shield, rel-timeline, banner-label, data-sheets, panah-gerak, typography | NumPy | 1.26.4 | BSD-3-Clause | `pip install numpy` | Required — DEM/mask/wash array work in asset code | Installed |
+| environment, troop/shield, banner-label, data-sheets, panah-gerak, typography | NumPy | 1.26.4 | BSD-3-Clause | `pip install numpy` | Required — DEM/mask/wash array work in asset code | Installed |
 | environment, data-sheets (`info.py`), banner-label (`wash_label.py`) | SciPy | 1.11.4 | BSD-3-Clause | `pip install scipy` | Required — imported by DEM/parchment and label/info asset code | Installed |
-| environment, data-sheets (`info.py`), banner-label (`wash_label.py`), scene, motion | Shapely | pin at adoption | BSD-3-Clause | `pip install shapely` | Required for the v1 engine-inventory code that imports it (geometry, incl. scene/motion); not needed by the v2 checkers; also absent from the visual venv, so venv python alone cannot run that code | **Not installed** |
-| scene, motion (direct `cv2` imports) | OpenCV (`cv2`) | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Required for the engine-inventory code that imports it; run that code with the visual venv python (which still lacks Shapely) | Installed (venv) |
+| environment, data-sheets (`info.py`), banner-label (`wash_label.py`), scene, motion | Shapely | pin at adoption | BSD-3-Clause | `pip install shapely` | Required for the engine-inventory code that imports it (geometry, incl. scene/motion) and for the environment sheet scripts `buat_sheet_base_bersih.py`/`buat_sheet_map_rapat.py` (option-B reference sheets); not needed by the v2 checkers; also absent from the visual venv, so venv python alone cannot run that code | **Not installed** |
+| shield, scene, motion (direct `cv2` imports) | OpenCV (`cv2`) | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Required for the engine-inventory code that imports it; run that code with the visual venv python (which still lacks Shapely) | Installed (venv) |
 | environment | FFmpeg | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Required — war-frame sequence encode in asset code | Installed |
 | typography | fontTools | 4.46.0 | MIT | `pip install fonttools` | Optional [TEST] — verify bundled font name/weight/licence metadata in gate | Installed |
 | typography | Alegreya fonts | bundled in `typography/result/font/alegreya/` | SIL OFL 1.1 | none — licence file travels with the fonts | Required asset, not a tool | In repo (LFS) |
 | typography | Cormorant SC fonts | bundled in `typography/result/font/cormorant-sc/` | SIL OFL 1.1 | none — `OFL.txt` travels with the fonts | Required asset (primary map/data-sheet font), not a tool | In repo (LFS) |
 | typography | Italianno fonts | bundled in `typography/result/font/italianno/` | SIL OFL 1.1 | none — `OFL.txt` travels with the fonts | Required asset (primary font), not a tool | In repo (LFS) |
-| banner-label (and other generative asset lanes) | Antigravity CLI (`agy`) | BELUM VERIFIED in this list | proprietary service CLI | vendor install; account/quota managed outside this repo | Required route for Gemini generative assets (locked banner base made via `agy`); quota can return 429 — record usage, never credentials | Installed on VM |
+| banner-label | Antigravity CLI (`agy`) | 1.6.4 (`~/.local/bin/agy`, measured 2026-12-26) | proprietary service CLI | vendor install; account/quota managed outside this repo | Required route for the locked Gemini banner base (made via `agy`); quota can return 429 — record usage, never credentials | Installed on VM |
 | footage-finder | Wikimedia Commons API, Openverse API | — | per-file / per-item CC | none — HTTP APIs, candidate discovery only, never licence proof | Required route, no install | — |
 | environment | MapLibre GL JS | — | BSD-3-Clause | do not install | Concept only — continuous-zoom mental model; Atlas renders offline frames | — |
 | banner-label | Lucide | — | ISC | do not install | Concept only — drawing-grid discipline; glyphs do not enter Atlas | — |
@@ -110,8 +110,9 @@ it consumes the 02 VO manifest and 03 asset manifests.
 
 All four function skills ship stdlib-Python checkers only; the
 engine-inventory code copied into their `creator/scripts/`
-(scene/motion/effects) additionally imports Pillow, NumPy,
-SciPy, Shapely and OpenCV (see 03 rows) and does not run from
+(scene/motion/effects) additionally imports Pillow, NumPy and
+SciPy, scene/motion also Shapely and OpenCV (see 03 rows);
+motion `block_engine.py` also shells out to FFmpeg and does not run from
 v2 yet (ENGINE-MAP STATUS). Every open-source name in their
 synthesis files is concept/vocabulary, not an adopted runtime
 — installing them today would be bloat.
@@ -153,7 +154,7 @@ the master).
 
 | Tool | Version | Licence | Install | Need | VM |
 |---|---|---|---|---|---|
-| Pillow | 10.2.0 | MIT-CMU | `pip install Pillow` | Required for copied engine code (`credits.py`, `rel_fullscreen_engine.py`); assembly checkers are stdlib | Installed |
+| Pillow + NumPy | 10.2.0 / 1.26.4 | MIT-CMU / BSD-3-Clause | `pip install Pillow numpy` | Required for copied engine code (`credits.py`, `rel_fullscreen_engine.py`, `efek_assembly.py`); assembly checkers are stdlib | Installed |
 | FFmpeg + ffprobe (with libass) | 9.1 (GPL build, external; `ass`/`subtitles`, `loudnorm`, `ebur128` filters verified present 2026-12-25) | LGPL/GPL by build | system package (`ffmpeg`) | Required — concat, filtergraph assembly, subtitle burn-in, loudnorm two-pass, probing; binary never committed | Installed |
 | pysubs2 | pin at adoption | MIT | `pip install pysubs2` | Optional [TEST] — subtitle pattern; shipped `build_subtitles.py` is stdlib today | Not installed |
 | faster-whisper / WhisperX | pin at adoption | MIT / BSD-2-Clause | see 02 | Optional [TEST] — QC ear on the finished file; NOT MEASURED until shipped | Not installed |

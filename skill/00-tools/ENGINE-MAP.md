@@ -5,7 +5,8 @@ The engine does not run from v2 yet (import wiring not done,
 modules missing — see Adjustments). The executor stays v1,
 pinned in `skill/05-video-creator/motion/creator/support/`
 (`engine-executor.md` + `engine-pin.json`), until a running
-proof from v2 passes. Nothing in this map may be called as
+proof from v2 passes AND Skipper explicitly decides the
+migration (a passing proof alone does not move the executor). Nothing in this map may be called as
 the production engine before that proof.
 
 Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
@@ -21,12 +22,19 @@ uncommitted working files, incl. the code-animation modules).
 106 of 131 Python files copied, byte-identical at copy time
 2026-12-25 (sha256 verified), compile-checked; no behaviour
 changed in the split itself. Since then some copies have
-diverged from v1 (e.g. `region_v17.py`, `tactical_v17.py`
-edited for city-pin, `block_engine.py` differs — origin of
-that difference BELUM VERIFIED), and the Files column below
-is the 2026-12-25 snapshot, not today's count (measured
-2026-12-26: environment 25 scripts, data-sheets 11,
-typography 4, rel-timeline 4, banner-label 7).
+diverged from v1 (`region_v17.py`, `tactical_v17.py` edited
+for city-pin; `sea_region.py` carries base-map option B;
+`block_engine.py`, `war_v18.py`, `kit.py`, `label_hierarki.py`,
+`pixel_qc.py`, `preflight.py` also differ — origins BELUM
+VERIFIED except option B). The Files column below sums to
+119, not 106: most rows are the 2026-12-25 split (98 files
+recorded in skill CHANGELOGs; the other 8 copied files are
+inferred to be the since-deleted ship/thumbnail/symbol modules
+— BELUM VERIFIED against git history), while the
+specific-asset and rel-timeline rows already reflect
+2026-12-26. Measured 2026-12-26: environment 25 scripts,
+data-sheets 11, typography 4, rel-timeline 4, banner-label 7,
+specific-asset folders 14.
 
 ## Split
 
@@ -35,7 +43,7 @@ typography 4, rel-timeline 4, banner-label 7).
 | 01-script/script-forge | 0 | no engine code; script gate already in v2 |
 | 02-voice-over/vo-production | 0 | no engine code; VO manifest/gate already in v2 |
 | 03-raw-asset/environment | 18 | map base builders: world/region/tactical/war, DEM terrarium, terrain, parchment, sea/river, masks, zoom base |
-| 03-raw-asset/{troop,panah-gerak,shield,ship,banner-label,flag,coa} | 18 | specific asset code per folder (Skipper 2026-12-26): troop, panah_gerak, shield+shield_flag_coa+shield_castle_banner, banner_* (9); ship code deleted with ship v4 Skipper 2026-12-26, single generative ship alpha only, ambil_flag, ambil_coa; terrain folder deleted Skipper 2026-12-26, its glyph/frame/region code is git history at a8933f5 |
+| 03-raw-asset/{troop,panah-gerak,shield,banner-label,flag,coa} | 14 | specific asset code per folder (Skipper 2026-12-26): troop, panah_gerak, shield+shield_flag_coa+shield_castle_banner, banner_* (7); ship code deleted with ship v4 Skipper 2026-12-26, single generative ship alpha only, ambil_flag, ambil_coa; terrain folder deleted Skipper 2026-12-26, its glyph/frame/region code is git history at a8933f5 |
 | 03-raw-asset/data-sheets | 5 | data-sheet panel, info, family tree (pohon_keluarga), claim sheet + test |
 | 03-raw-asset/typography | 2 | label hierarchy, subtitle plaque |
 | 03-raw-asset/rel-timeline | 3 | Rel Timeline collage code (rel_timeline_collage.py) + per-arc/reference predecessors; old thumbnail engine deleted with thumbnail/ Skipper 2026-12-26 |
@@ -48,15 +56,21 @@ typography 4, rel-timeline 4, banner-label 7).
 | 07-assembly/assembly-and-delivery | 6 | assemble full episode, credits, effect assembly, Rel Fullscreen engine + config + test |
 | 08-qc/video-qa | 18 | pixel QC, visual/panel gates, audits, preflight, proof/measure tools, contact sheet + 2 tests |
 
-## Not migrated (25 files, superseded experiments)
+## Not migrated (25 files)
 
-- `peta/regional/*uji90*`, `render_jalur_e`, `render_r1/r2`,
+Absent from v2 but still live dependencies (see Adjustment 2):
+`render_peta_regional_uji90` (imported by `block_engine.py`),
+`mapstyle/__init__.py` (package imported by engine tests).
+
+Superseded experiments:
+
+- `peta/regional/*uji90*` (other than the live dependency
+  above), `render_jalur_e`, `render_r1/r2`,
   `gate_peta_putaran7` (14): regional test renders 2026-12-14.
 - `buat_mockup_layout{,_v5,_v6}.py` (3), `render_90s{,_v3,_v4}.py`
   (3), `render_peta_dunia_1204{,_v2,_v3}.py` (3): superseded by
   v4/v6.5 layout and the locked world map.
-- `mapstyle/__init__.py`, `palet_peta.py` (2): package marker /
-  test palette.
+- `palet_peta.py` (1): test palette.
 - Episode data/config/assets (shot JSON, block configs, PNG
   bases) did not move as code: assets already live in
   03-raw-asset `result/` (migrated assets; no `assets/` folder
@@ -99,10 +113,22 @@ typography 4, rel-timeline 4, banner-label 7).
    still draws compass + scale bar on war/micro; disable that
    path before any v2 engine proof. Base map option B and
    per-zoom furniture are locked in environment §1A/§1E; the
-   copies predate them.
+   most copies predate them (`sea_region.py` already carries
+   option B).
 5. **Duplicate script pairs** (one home each, undecided):
    `label_kota_negara.py`≈`label_hierarki.py`,
    `shield_castle_banner.py`≈scene `kit.py`,
    `wash_label.py`≈data-sheets `info.py`, `panel_gate.py` in
    both data-sheets and video-qa. The ownership checker only
    detects duplicate `.md` rules, so these pass silently.
+6. **Open, outside this lane** (recorded 2026-12-26 Opus fix
+   review; owners are the named stages, not 00-tools):
+   `engine-executor.md`/`engine-pin.json` still deny inventory
+   copies exist in v2; `scripts/tests/run_e2e_fixture.py`
+   expects 7 manifests (17 exist) and crashes on a checkerless
+   manifest; root README skill count (19 vs 28), stale
+   icons/tokens + textures/frames row, and "README + TOOLS.md
+   only"; hardcoded clone paths in three environment sheet
+   scripts; scene layout-rules compass/scale-bar stale text.
+   Home of this map itself (00-tools vs motion support) awaits
+   Skipper.

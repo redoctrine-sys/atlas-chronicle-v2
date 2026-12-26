@@ -1,7 +1,7 @@
-"""Furniture peta alpha: border sobekan, kompas, scale bar.
-Code painterly classic-medieval deterministik; [TEST pending Skipper]
-form final (environment §1A/§1C), dibuat 2026-12-26 Opus+Gemini gap.
-Scale bar tanpa angka: nilai skala data shot, bukan aset."""
+"""Furniture peta alpha: border sobekan saja [TEST pending Skipper].
+Kompas terkunci generatif 2026-12-26 (environment §1A) dan scale bar
+tidak dipakai (Skipper 2026-12-26), jadi script ini tidak menggambar
+keduanya agar tidak menimpa aset terkunci."""
 
 import math, os, random
 from PIL import Image, ImageDraw
@@ -41,29 +41,7 @@ def border_sobekan(path):
         pts+=[(inset+r.uniform(0,16),y) for y in range(H,0,-90)]
         d.line([(x*SS,y*SS) for x,y in pts+pts[:1]],fill=(116,84,50,alpha),width=int(10*SS),joint="curve")
     return finish(im,path)
-def kompas(path):
-    im=canvas(600,600); d=ImageDraw.Draw(im,"RGBA"); cx=cy=300
-    ell(d,(70,70,530,530),fill=(246,236,212,210),outline=SEPIA,width=5)
-    ell(d,(105,105,495,495),outline=(170,138,92,255),width=2)
-    for i in range(16):
-        a=math.radians(i*22.5); r1=205 if i%4==0 else 150 if i%2==0 else 105
-        wdt=26 if i%4==0 else 13
-        tip=(cx+r1*math.cos(a),cy+r1*math.sin(a))
-        pa=a+math.pi/2; base=(cx+wdt*math.cos(pa),cy+wdt*math.sin(pa)); base2=(cx-wdt*math.cos(pa),cy-wdt*math.sin(pa))
-        poly(d,[tip,base,(cx,cy)],RED if i==12 else GOLD if i%2==0 else SEPIA,INK,2,seed=i)
-        poly(d,[tip,base2,(cx,cy)],INK if i%2==0 else CREAM,INK,2,seed=30+i)
-    ell(d,(272,272,328,328),fill=GOLD,outline=INK,width=4)
-    grain(d,600,600,21,500); return finish(im,path)
-def scale_bar(path):
-    im=canvas(800,170); d=ImageDraw.Draw(im,"RGBA")
-    rect(d,(30,45,770,125),fill=(246,236,212,225),outline=SEPIA,width=4)
-    for i in range(4):
-        x=70+i*165
-        rect(d,(x,70,x+165,105),fill=INK if i%2==0 else CREAM,outline=INK,width=3)
-        line(d,[(x,58),(x,118)],INK,4,seed=i)
-    line(d,[(730,58),(730,118)],INK,4,seed=9)
-    grain(d,800,170,22,300); return finish(im,path)
-TOKENS={"border-sobekan":border_sobekan,"kompas":kompas,"scale-bar":scale_bar}
+TOKENS={"border-sobekan":border_sobekan}
 if __name__=="__main__":
     import sys
     out=sys.argv[sys.argv.index("--out-dir")+1] if "--out-dir" in sys.argv else "result/furniture"

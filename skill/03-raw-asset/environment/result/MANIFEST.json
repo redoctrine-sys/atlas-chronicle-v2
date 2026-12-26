@@ -22,7 +22,7 @@
   "size": 13087434,
   "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2); composite reference look (wash/label/border baked), bukan plain base §1D 2026-12-26; plain base tiers BELUM ADA",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules \u00a72); composite reference look (wash/label/border baked), bukan plain base \u00a71D 2026-12-26; plain base tiers BELUM ADA",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
   "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png"
  },
@@ -31,7 +31,7 @@
   "size": 12989314,
   "sha256": "d6a402f739e770ff589f85c0e3bf4a7dadf2dd7f6c493bb6e2163040dda40ce6",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2); composite reference look (wash/label/border baked), bukan plain base §1D 2026-12-26; plain base tiers BELUM ADA",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules \u00a72); composite reference look (wash/label/border baked), bukan plain base \u00a71D 2026-12-26; plain base tiers BELUM ADA",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
   "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-dasar-3840.png"
  },
@@ -58,31 +58,23 @@
   "size": 136683,
   "sha256": "fd6bf2bc49e000424fd7ac2695d11248ddc7000f76944966d49c3322b2391630",
   "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
+  "status": "test \u2014 applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
   "source": "creator/scripts/furniture.py"
  },
  {
   "name": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
-  "size": 122473,
-  "sha256": "2839a18e1537e3babdea341e7e64aa46e58e52e4e55be3cc8a5b5e39debd29a3",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/furniture.py"
- },
- {
-  "name": "furniture/20261226-umum-environment-furniture-scale-bar-alpha.png",
-  "size": 8489,
-  "sha256": "72ff2b77778ac05b908236ed74bb428a5fcb9b21667491de2f7cf5e26f8f14b1",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/furniture.py"
+  "size": 951304,
+  "sha256": "a69fa21ae13e58cc6018a6a71382601b669df3da75b9e292c01748b904463454",
+  "licence": "Generative recreation of a Pinterest sketch compass reference supplied by Skipper 2026-12-26; reference licence NOT verified",
+  "status": "locked \u2014 [LOCKED Skipper 2026-12-26 20:08 WIB simpan dan kunci]; tall sketch compass rose, ornamental N/S, sepia-ochre, 1240x1759 RGBA corner alpha 0; supersedes code-painterly compass proof",
+  "source": "generative alpha symbol, general not by-story"
  },
  {
   "name": "tier-proof/20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.png",
   "size": 976867,
   "sha256": "b76e30cf4ea594c18d63495f0ef9af1ddd8c999d99c50e1a0fdd833ab0f18060",
   "licence": "own render (own work), crop of locked composite base; Cliopatria CC BY 4.0 + Natural Earth public domain attribution mandatory",
-  "status": "test — 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB §1D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
+  "status": "test \u2014 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB \u00a71D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
   "source": "creator/scripts/tier_render.py proof1500"
  },
  {
@@ -90,7 +82,7 @@
   "size": 1020,
   "sha256": "44357708fa92e6db76b183f34ab758f36ffb97ca0206472db35648c34137179a",
   "licence": "Project-proprietary (own code/artwork; measurements sidecar, no third-party licence recorded)",
-  "status": "test — 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB §1D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
+  "status": "test \u2014 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB \u00a71D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
   "source": "creator/scripts/tier_render.py proof1500"
  }
 ]

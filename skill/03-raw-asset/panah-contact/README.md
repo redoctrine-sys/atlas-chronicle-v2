@@ -1,6 +1,8 @@
 # panah-contact
 
-Contact mark: red circled X at contact point. Specific folder directly in `03-raw-asset/` —
+Contact mark: crossed vermilion swords in a sepia ring at the
+contact point [LOCKED Skipper 2026-12-26, option A; supersedes
+the red circled-X form]. Specific folder directly in `03-raw-asset/` —
 Skipper deleted the icons-tokens container 2026-12-26
 10:56 WIB ("atau malah dihapus aja icon token, langsung
 spesifik, flag, troop dll"); this asset kind is its own

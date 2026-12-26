@@ -1,18 +1,18 @@
 [
  {
-  "name": "20261226-umum-panah-contact-panah-contact-alpha.png",
-  "size": 46452,
-  "sha256": "3ef95e68f8e57f6388a474f4744a7a894e79b5716b05470345fca010e3987c18",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye (mark rule itself LOCKED)",
-  "source": "creator/scripts/panah_contact.py"
+  "name": "20261226-umum-panah-contact-pedang-silang-alpha.png",
+  "size": 215297,
+  "sha256": "edeaf47db283c84c3b0082b10ee66edd8e22bb2a982a1af4c06ac7c848a3ef3e",
+  "licence": "Generative artwork made for this project (option A of the contact/compass option sheet verdicted by Skipper 2026-12-26); prompt/model not recorded in generation metadata",
+  "status": "locked \u2014 [LOCKED Skipper 2026-12-26 20:00 WIB option A, 20:08 WIB simpan dan kunci]; supersedes red circled-X form",
+  "source": "generative alpha symbol, general not by-story; 543x543 RGBA, corner alpha 0"
  },
  {
-  "name": "20261226-umum-panah-contact-x-lingkaran-alpha.png",
-  "size": 60142,
-  "sha256": "9506dd8a29e2860a1e61d0a2fa949a161d2456fee715262fbe4fa7f0db0ed3d4",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye (mark rule itself LOCKED)",
-  "source": "creator/scripts/panah_contact.py"
+  "name": "contact-sheet/20261226-umum-panah-contact-contact-sheet-pedang-silang-kompas-terkunci.png",
+  "size": 356749,
+  "sha256": "dc142bd5f9430250b9240ad94527b50562042e7e3df163b00bf373af28e0c3dd",
+  "licence": "Project proof sheet composited from the locked contact + compass alpha assets on parchment",
+  "status": "locked \u2014 proof sheet for the 2026-12-26 contact A + compass lock",
+  "source": "PIL composite of locked assets"
  }
 ]

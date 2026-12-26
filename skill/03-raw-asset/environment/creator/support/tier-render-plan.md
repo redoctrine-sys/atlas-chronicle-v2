@@ -34,9 +34,9 @@ zoom tier is rendered fresh from DEM + vector at full frame size.
    (§1A counts), damped dynamic scale; never baked.
 4. **Banner/troop/shield** — per §1A (banner world–theatre, troop +
    leader shield war/micro, never together).
-5. **Compass / scale-bar layer** — alpha furniture
-   (`result/furniture/`, form [TEST]); compass world zoom only then
-   fade, scale bar close-theatre + war/micro (§1A).
+5. **Compass layer** — locked sketch compass rose alpha
+   furniture (§1A, locked 2026-12-26), world zoom only then
+   fade. Scale bar not used (Skipper 2026-12-26).
 6. **Furniture** — torn border, plaques, subtitle, date card (fixed
    screen px, §1A).
 7. **Credit layer** — Cliopatria CC BY 4.0 + Terrarium attribution

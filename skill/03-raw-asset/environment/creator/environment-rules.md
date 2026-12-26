@@ -70,13 +70,23 @@ is locked by this section.
 - Scale is dynamic: banner, shield and label size follow the
   zoom but damped — they do not grow at the full map rate.
   Furniture itself (border, plaques, inset, legend, subtitle,
-  date card, compass, scale bar) stays fixed screen px.
+  date card, compass) stays fixed screen px.
   Elements fade at their zoom threshold; popping in/out
   fails review.
 - Compass at world zoom only, then it fades out as the zoom
-  closes. Scale bar from close-theatre zoom and at war/micro.
-  Final compass/scale-bar form stays [TEST pending Skipper]
-  (T10, §Surfaces below).
+  closes. Compass form [LOCKED Skipper 2026-12-26 20:08 WIB
+  "Oke. Simpan dan kunci"]: the tall sketch compass rose he
+  supplied as reference — long north spike with arrowhead and
+  ornamental N, long south spike with diamond and ornamental S,
+  double ring, eight-point star, sepia-ochre ink, generative
+  alpha `result/furniture/20261226-umum-environment-furniture-kompas-alpha.png`
+  (1240x1759 RGBA, corner alpha 0; best used fairly large,
+  filigree merges at small height). Reference licence NOT
+  verified (Pinterest reference, recreated generatively).
+  Scale bar is NOT used [LOCKED Skipper 2026-12-26 19:57 WIB
+  "Scalenya gausah pakai" / "Scale ga perlu"]: no scale-bar
+  asset, furniture, or rule; the earlier [TEST] scale-bar proof
+  was deleted in the compass-lock package.
 
 ## §1B Zoom location anchor — canonical home
 
@@ -128,10 +138,9 @@ is the one canonical home for the terrain rule.
   glyph/frame/region code deleted with the terrain folder
   (glyph_terrain, frame_peta, peta_region, kota_kecil_region)
   is history in git (last present at a8933f5), not production.
-- Compass + scale bar live with furniture §1A: compass world
-  zoom only then fade, scale bar close-theatre + war/micro
-  (micro 0–2–4 km starting value); final form/timing stays
-  [TEST pending Skipper] (T10, §Surfaces).
+- Compass lives with furniture §1A: world zoom only then fade,
+  form locked 2026-12-26 (sketch compass rose, §1A). Scale bar
+  not used (Skipper 2026-12-26, §1A).
 
 ## §1D Plain base, separate layers, tier render — canonical home
 
@@ -309,13 +318,14 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   circle/oval flood prohibited.
 - [LOCKED Skipper, date unknown] War/tactical card +
   banner-ribbon furniture (T10): date card top-right, parchment
-  ribbons, double thin sepia frame at close zoom, scale bar
-  bottom-right. When each surface appears per zoom: §1A.
-  Compass/scale-bar final form [TEST pending Skipper].
+  ribbons, double thin sepia frame at close zoom. When each
+  surface appears per zoom: §1A. Compass form locked
+  2026-12-26 (§1A); scale bar not used (Skipper 2026-12-26).
 
-- [TEST pending Skipper 2026-12-26] Furniture alpha proof set in
-  `result/furniture/` (border sobekan 1920x1080, kompas, scale bar
-  without numerals — scale value is shot data, not asset), drawn
-  deterministically by `creator/scripts/furniture.py` applying the
-  Opus+Gemini gap review on Skipper's order. Final compass/scale
-  form stays [TEST] per §1A; locked bases untouched, no patching.
+- Furniture alpha set in `result/furniture/`: border sobekan
+  1920x1080 [TEST pending Skipper] drawn deterministically by
+  `creator/scripts/furniture.py` (border only — the script no
+  longer draws compass or scale bar, so it cannot overwrite the
+  locked compass); kompas [LOCKED Skipper 2026-12-26] sketch
+  compass rose generative alpha (§1A). Scale bar deleted, not
+  used. Locked bases untouched, no patching.

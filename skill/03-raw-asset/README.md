@@ -13,7 +13,7 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`footage-finder/`](footage-finder/README.md) | Find and prove visual assets (archive photos, stock clips, document images, original artwork) per shot for an Atlas episode: ranked candidate set, licence verification per file on its own page, quality floor, gap ladder, credit-manifest entries. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video. |
 | [`troop/`](troop/README.md) | Troop blocks [LOCKED Skipper 2026-12-26], alpha PNG per variant. |
 | [`panah-gerak/`](panah-gerak/README.md) | Gradient-A movement arrows, five types [LOCKED Skipper 2026-12-26], alpha PNG per type. |
-| [`panah-contact/`](panah-contact/README.md) | Red circled-X contact mark. |
+| [`panah-contact/`](panah-contact/README.md) | Crossed-swords contact mark [LOCKED 2026-12-26]. |
 | [`shield/`](shield/README.md) | Shield tokens rendered from flag/coa assets [LOCKED Skipper 2026-12-26], alpha PNG per party. |
 | [`ship/`](ship/README.md) | Single generative ship alpha PNG, plain sail no logo [LOCKED Skipper 2026-12-26]; old ship v4 deleted. |
 | [`city-pin/`](city-pin/README.md) | Round city pins (besar gold ring/sedang/kecil) + micro denah rule. |

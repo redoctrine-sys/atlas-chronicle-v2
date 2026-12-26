@@ -1,5 +1,22 @@
 # Changelog — environment
 
+## [6.7.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdicts 2026-12-26 19:57 WIB
+  ("Scalenya gausah pakai", "Scale ga perlu"), 20:06-20:08 WIB
+  (sketch compass reference, "Oke. Simpan dan kunci"), push
+  approved 20:12 WIB.
+- What: compass locked as the tall sketch compass rose
+  (generative alpha 1240x1759, ornamental N/S, sepia-ochre)
+  replacing the code-painterly compass proof at the same
+  result/furniture/ name; §1A/§1C/T10/checklist/tier-plan
+  updated, reference licence recorded NOT verified. Scale bar
+  removed everywhere: [TEST] proof PNG deleted, rules/checklist
+  say not used, furniture.py now draws border sobekan only so
+  it cannot overwrite the locked compass.
+- Why: Skipper verdicted the compass form and rejected the
+  scale bar; superseded forms cleaned so they cannot revert.
+
 ## [6.6.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's decision 2026-12-26 17:59 WIB

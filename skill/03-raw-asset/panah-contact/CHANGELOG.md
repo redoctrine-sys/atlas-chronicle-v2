@@ -1,5 +1,19 @@
 # Changelog — panah-contact
 
+## [2.0.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdicts 2026-12-26 20:00 WIB
+  ("Contact pakai yang A"), 20:08 WIB ("Oke. Simpan dan kunci"),
+  push approved 20:12 WIB.
+- What: contact mark locked as option A — crossed vermilion
+  swords in a sepia ring, generative alpha 543x543, general not
+  by-story; supersedes the red circled-X form. The two [TEST]
+  circled-X PNGs and renderer panah_contact.py deleted
+  (recoverable from git history); panah_contact_check.py added;
+  proof contact sheet (contact + locked compass) in result/.
+- Why: Skipper verdicted the regenerated options; one locked
+  form, superseded form cleaned so it cannot revert.
+
 ## [1.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:47-17:51 WIB

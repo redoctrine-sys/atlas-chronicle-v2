@@ -1,5 +1,28 @@
 # Changelog — data-sheets
 
+## [4.3.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 19:48 WIB
+  ("Nice. Ini border typenya cuma 1 macam kan? Ada beberapa
+  lainnya. Buat aturan untuk menggunakan secara variatif dan
+  flow memotong jangan scale tadi").
+- What: rules §7 locks variative border use (eight surviving
+  types in rotation R1C1->R1C5->R2C1->R2C3->R2C4->R2C5->R3C3->
+  R3C4, never one type everywhere, never same type twice in a
+  row) and the flow potong-jangan-scale (regenerate the chosen
+  type at the panel ratio on magenta, key to alpha sepia/opacity
+  80%, cut to ornament bbox, place as-is without resize, shift
+  font to border centre). Applied to placements A-F with six
+  different types (A=R1C1, B=R1C5 as-is; C=R2C1, D=R2C3 wide;
+  E=R2C5; F=R3C3 regenerated+cut); result/scroll-variasi/ holds
+  generate raw + still/border/border-potong/font alpha layers,
+  creator/scripts/scroll_border_variatif.py builds and checks
+  (6/6 PASS), contact sheet in result/contact-sheet/, 29
+  MANIFEST entries locked, border licence NOT verified.
+- Why: one border type everywhere is monotonous, and scaling a
+  border to a panel flattens/stacks its ornaments; regenerating
+  at ratio and cutting keeps ornaments round and uncrowded.
+
 ## [4.2.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 19:42 WIB

@@ -476,5 +476,237 @@
   "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
   "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
   "source": "~/workspace/your_files/20261226-data-sheet-scroll-peletakan1-terkunci.png"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-a-r1c1-alpha.png",
+  "size": 171696,
+  "sha256": "90c8fabd6245c4779093e20a23936bc31a558d3ccec9a29f2682f260eaf23d9c",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-b-r1c5-alpha.png",
+  "size": 125541,
+  "sha256": "4cd63f8cc152a9c5e6e2f7abe755adf38e46d4f9cbddb2ca3dcd0bebe11aea5a",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-c-r2c1-alpha.png",
+  "size": 125716,
+  "sha256": "2c88ace80c0f457e87ef80807aa6dd3c536cc0261a4db4ae49e720aef3378e33",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-d-r2c3-alpha.png",
+  "size": 81362,
+  "sha256": "81f5bb0b5539c7cd77f058fd21ed3e9f1c54a827fb46c647cad9bb67db28668c",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-e-r2c5-alpha.png",
+  "size": 84942,
+  "sha256": "596cc9ba2e16ad90650b69e223bf049278a0cefd181c0b03ecb86a6bdccb56c4",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-f-r3c3-alpha.png",
+  "size": 115015,
+  "sha256": "058ecf69c6a41e583fc812425dd268582d2d7d051ebebf04b7df34945bda9760",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-a-r1c1-alpha.png",
+  "size": 148337,
+  "sha256": "0f1f310eb8566f149700f2a285e268c6586a7f9437689163e82eea9a5a61b984",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-b-r1c5-alpha.png",
+  "size": 105481,
+  "sha256": "c747e971cb41b52623f6dc964dd0887d4945bf75187706c15355d509d3b7d33b",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-c-r2c1-alpha.png",
+  "size": 111440,
+  "sha256": "c664d0179513305826e174a9fb0e3df1be9bf4fe544bbc0f73a9961655eafdbe",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-d-r2c3-alpha.png",
+  "size": 69032,
+  "sha256": "437d428829af33cb173ae11146b6ad71162d561f12dc091f4f81e3b1342373b9",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-e-r2c5-alpha.png",
+  "size": 61312,
+  "sha256": "f83a11d28379824a0fc11f348836fe3c8ed28cf162ca6082a2ac682b975970e7",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-f-r3c3-alpha.png",
+  "size": 81176,
+  "sha256": "2afc761702851c29f1f1ea4b9291c0d6e00eedebfe2d8e393804c61cf85105db",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-a-alpha.png",
+  "size": 43712,
+  "sha256": "456859afe5e01ecf8410ec49fad653cc33b87c7d39b21a45a46aee20a671ce46",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-b-alpha.png",
+  "size": 43712,
+  "sha256": "9ead0fcc89ead783de111e3fc58de4e7b7cd7032ac81335fffa56d2d90394450",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-c-alpha.png",
+  "size": 38820,
+  "sha256": "56b412f78466d47e12ba7387ab19a688600a6b5e6323f4537b0a2176fef1ffc0",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-d-alpha.png",
+  "size": 38652,
+  "sha256": "60f6dd850cf982c3e27daaeb50177763378de751b1885b9330f0bb664b7ec7e7",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-e-alpha.png",
+  "size": 40653,
+  "sha256": "276767079d2106414ec84dd77ee6ac821c5c0cfce5bc6f3b3099af2cadaa22c0",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-f-alpha.png",
+  "size": 42412,
+  "sha256": "384e6fe359b5560e2ba321f8980758d4ba5c1ef803eeb8771c9a7d1b86b248b5",
+  "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-generate-c-r2c1.webp",
+  "size": 56344,
+  "sha256": "0eebc0d81ad833881fc520424d5d25a489411b3118cd9b886878e31a9afb69eb",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-generate-d-r2c3.webp",
+  "size": 46306,
+  "sha256": "42b53413fc330b0b2efc8f64516ac31938ba606d38bf8ab762ed306c32568332",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-generate-e-r2c5.webp",
+  "size": 40782,
+  "sha256": "832bb69a8393eb63d2bee3d03018d853d77dcbe31e977105ba86f0f79bbeef18",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-generate-f-r3c3.webp",
+  "size": 44602,
+  "sha256": "a48c5cb89bd44f07b210002ad65fac4b748d550eda25f6ab264b4590c553184f",
+  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-a-alpha.png",
+  "size": 1314274,
+  "sha256": "34b5e40616b28052fb783caa1b9997cbfb1ec04edd6c28056d9d9c6ed3e56911",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-b-alpha.png",
+  "size": 1229641,
+  "sha256": "30de4b27f342c6104ee2fc7eb1a80c090a4afe9087bcde0716d6d5dfdd4062a4",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-c-alpha.png",
+  "size": 889759,
+  "sha256": "7d032c0a5492fd074db29ab89dce47c275a98d812be3753758c1d5b2f9a8493c",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-d-alpha.png",
+  "size": 843156,
+  "sha256": "ea80b8696aa6cdb5178fda70f2bac903cd27720e0c0438ded9dcc51a2ff3fe3c",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-e-alpha.png",
+  "size": 2141891,
+  "sha256": "d10ea52646817e21668fc84aa3f31d9e7472c10a7efd9ea5a6a2114f686ed2d3",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-f-alpha.png",
+  "size": 1147058,
+  "sha256": "b7fd973d0b4db9f9e95827c4dabca21d36b13a8b4179ee35fea0b366f370a416",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
+ },
+ {
+  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-scroll-border-variatif.png",
+  "size": 3834221,
+  "sha256": "fbe9e1042030926164bc0ce2c8aab8f3e0cb1404487db0385ba318d0cba73aa0",
+  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
+  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
+  "source": "~/workspace/your_files/20261226-data-sheet-scroll-border-variatif.png"
  }
 ]

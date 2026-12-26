@@ -162,3 +162,34 @@ applied. No new type until status/source/renderer are consistent.
   specimen); swapping the still does not unlock base/border/font
   geometry. Other placements (panel left, still top, ...) are not
   locked by this section.
+
+## §7 Border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]
+
+- [LOCKED Skipper 2026-12-26 19:48 WIB] The eight surviving border
+  types (§6) are used VARIATIVELY, in rotation: one type is never
+  used for every placement, two consecutive data-sheets never use
+  the same type, and the rotation continues across sheets until all
+  eight have appeared before any repeats. Rotation order:
+  R1C1 -> R1C5 -> R2C1 -> R2C3 -> R2C4 -> R2C5 -> R3C3 -> R3C4.
+  A placement sheet showing one type everywhere fails this rule.
+- [LOCKED Skipper 2026-12-26 19:48 WIB] A border is NEVER scaled or
+  stretched to fit a panel box (ornaments go flat and stack up).
+  Flow potong-jangan-scale: (1) fix the placement's panel ratio;
+  (2) if the chosen type already has that ratio, use it as-is;
+  (3) if not, REGENERATE that type at the panel ratio on solid
+  magenta, same ornament style; (4) key magenta -> alpha, sepia
+  ink ramp of §6, opacity 80% (alpha max 204); (5) CUT (crop) to
+  the ornament alpha bbox; (6) place the cut result as-is, without
+  resize, centred on the panel; (7) shift the font layer (never
+  scale it) until its centre is the border centre (§6).
+- Applied 2026-12-26: placements A-F use six different types
+  (A=R1C1, B=R1C5 as-is; C=R2C1, D=R2C3 regenerated wide
+  1248x384; E=R2C5 704x544; F=R3C3 768x640; all cut, none
+  resized). R2C4 and R3C4 are next in rotation. Assets in
+  `result/scroll-variasi/` (generate raw, still, border, border
+  potong, font per placement), builder/checker
+  `creator/scripts/scroll_border_variatif.py` (6/6 PASS: font-border
+  centre offset <=0.5 px, corner alpha 0, alpha max 204), sheet in
+  `result/contact-sheet/`. Four separate alpha layers (§6) still
+  apply to every placement. Border licence remains NOT verified
+  (§6) for the pin-derived types and their regenerations.

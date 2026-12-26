@@ -10,11 +10,13 @@ items are open, even when every automatic item passes. Run before
 contact sheets and again before render, together with the stale-asset
 check over all assets and the Rel checklist over all transitions.
 [TEST] items do not hold G-SHOT: potong_kata, pop-up placement,
-vonis_fullscreen, and items 15–21 WARN/manual only until Skipper
-locks them. What holds the gate
+vonis_fullscreen, items 15–21, and the [TEST] parts of 17/22/24
+WARN/manual only until Skipper locks them. What holds the gate
 is locked rules and data integrity (coverage, fallback = 0,
 asset status from the stage-03 manifest, zoom trigger words in
-VO). Effect trigger words, `teks_layar` codes, and `frame_km`
+VO, `jangkar_lokasi` §1B and declared `furniture[]` §1A item 23,
+still/data lag ≤1 s ST-37 item 17). Effect trigger words,
+`teks_layar` codes, and `frame_km`
 mismatch WARN only [TEST] — see items 3, 4, 8.
 No numeric score: no rubric is locked.
 
@@ -23,8 +25,8 @@ No numeric score: no rubric is locked.
 | 1 | Header + coverage | script | `naskah_sha256` present, beats > 0, every `baris_wajib` line covered (explicit merges), no duplicate `kode` |
 | 2 | Raw-asset dependency | script | every beat has `aset_ref` or named `celah_aset`; fallback = 0; multi-image unit without `potong_kata` WARNs [TEST] |
 | 3 | Role + trigger | script | `peran` in peta/still/data/rel; every `kata_pemicu` exact substring of beat VO (effect trigger mismatch WARNs [TEST]; zoom trigger mismatch FAILs); no `[BELUM ADA DI ENGINE]` effect in a render-bound plan |
-| 4 | Zoom | script | no region/tactical category; kontinu/war(350)/micro(20); `frame_km` vs `kanvas.frame_km` mismatch WARNs [TEST] |
-| 5 | Empty map [TEST figures] | script | map >6 s with <2 triggered actions and no `alasan_peta_lama`, >3 s without action, same frame two beats running: WARN (principle locked, figures test) |
+| 4 | Zoom | script | no region/tactical category; kontinu/war(350)/micro(20); `zoom.kata_pemicu` in VO, except `gerak: tahan` may omit it (declared trigger still checked); `frame_km` vs `kanvas.frame_km` mismatch WARNs [TEST] |
+| 5 | Empty map [TEST figures] | script | longest empty gap from `efek[].mulai` (head/interior/tail) >6 s without `alasan_peta_lama`, >3 s: WARN (principle locked, figures test; acting troops/pop-up untimed = upper bound, no WARN); same frame two beats running WARNs. Detail item 22 |
 | 6 | Still status | script | status read from stage-03 asset manifest `items[]`, never the beat's declaration; render requires `locked`, withdrawn/candidate FAIL; pop-up fullscreen without `vonis_fullscreen` WARNs [TEST] |
 | 7 | Troops | script | every listed party moves or makes contact that beat; idle+no-contact parties removed from drawing and legend |
 | 8 | On-screen text | script | English viewer text; panel codes/status in `teks_layar` WARN [TEST] |
@@ -36,11 +38,14 @@ No numeric score: no rubric is locked.
 | 14 | Script-version sync | MANUAL | on script change: Rel block list, descriptions, plant/payoff, JN list, trigger words, panels remapped; sha256 mismatch voids locked descriptions |
 | 15 | Join reasons [TEST] | script | every non-Rel `transisi_masuk.alasan` in {info-baru, ikut-gerak, orientasi, napas}; missing/free-text WARNs with beat codes; eye-anchor jump across frame without orientasi WARNs |
 | 16 | Labels [TEST] | script + MANUAL | additional place label spoken this/next beat or hidden (locked region/city/river/sea hierarchy never hidden); label hold vs recorded reading-floor formula (`label_baca.rumus`: beegnyc `words/3+1` or agent-video-editor `max(1.5; words×0.33+0.5)`, never averaged) reported; zoom overlapping a new label's hold WARNs |
-| 17 | Graphic lag [TEST] | script | panel/effect entry vs trigger word: >0.5 s early, content >1 s late, element >0.6 s after its word WARN with measured lag |
+| 17 | Sync tolerance per kind | script | one table (shot-rules): cut `lag_cut_detik` +0.3…+0.8 s after VO onset WARN outside [TEST]; efek/panel entry −0.5…+0.6 s of trigger word, content ≤1 s after entering WARN [TEST]; still/data keyword lag >1 s FAIL [LOCKED still ST-37]; 05 visual-onset 0–300 ms/max 1 s is a different quantity, owned by 05 sync-rules, not re-measured here |
 | 18 | Pacing distribution [TEST] | script | per block INFO: median beat, longest hold, beat count, longest no-new-information run (>45 s flagged with codes), 3 same-role near-equal (±10%) beats WARN; film ASL ≈4–5 s [Cutting 2011, study] printed as labelled reference; no score, no target |
 | 19 | Mute / freeze / small-screen [TEST] | MANUAL | sheet read muted (cause→effect legible from frames alone), one frozen frame per map segment (hierarchy + label legible), labels checked at small size; findings listed per frame, verdict remains Skipper's |
 | 20 | Data-motion congruence [TEST] | MANUAL | frozen mid-transition frame reads as true data or is labelled schematic/moving; rescale separated from value change; no mark reused for another party silently |
 | 21 | Transition grammar [TEST] | MANUAL | non-Rel joins follow the episode `grammar_sambungan` table; deletion test sampled on joins flagged decorative; Rel joins exempt (locked) |
+| 22 | Internal visual beats [TEST 2026-12-26 Opus A1/A5/A6] | script | every `efek[]` records `mulai` in [0, durasi), `target`, `redup[]` (`[]` = none), `keadaan_akhir`, ordered by `mulai`; mode derived from `jenis` (typed `mode_gerak` disagreeing WARNs, unlisted jenis NOT MEASURED); longest empty gap per map beat/block reported in seconds, >3 s / >6 s without `alasan_peta_lama` WARN (item 5); internal spacing 1.5–3 s reported, not gated. Missing fields WARN, gate not held |
+| 23 | Jangkar + furniture [LOCKED §1B/§1A] | script | every map beat names `jangkar_lokasi{nama, jenis, cara_baca}` in §1B vocabulary (missing/empty/invalid FAIL); declared `furniture[]` checked against §1A: banner war/micro or with troops, pasukan/shield outside war/micro, inset outside war/micro, permanent inset/legend, date card outside war/micro, year on war/micro FAIL; undeclared `furniture[]` WARNs NOT MEASURED [TEST]; compass/scale-bar bands numeric [TEST], not gated |
+| 24 | Fungsi kalimat [TEST 2026-12-26 Opus A4] | script | non-rel beat `fungsi_kalimat` in closed vocabulary, visual matches the shot-rules table (di-mana→peta, siapa→kartu tokoh/pop-up, keluarga→data/relasi, angka→data/klaim-banding, sebab-akibat→data/rantai, dampak→still, peristiwa→data/peristiwa) or deviation records `alasan_visual`; data beat `keluarga_data` in the five families. Missing/mismatch WARNs, gate not held |
 
 The agent does not judge taste: numbers and coverage are agent
 evidence; whether a sheet works is Skipper's eye.

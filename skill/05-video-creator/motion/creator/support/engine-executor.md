@@ -48,8 +48,9 @@ migration decision by Skipper, not taken here.
 - Thumbnail engine + locked assets — border regenerated from
   reference, never scaled flat; thumbnail home is
   03-raw-asset/rel-thumbnail.
-- Ship v4 locked asset + PNG — asset home is
-  03-raw-asset/ship (locked there); pointed to here
+- Single generative ship alpha PNG [LOCKED Skipper 2026-12-26]
+  — asset home is 03-raw-asset/ship (locked there; ship v4
+  superseded+deleted); pointed to here
   only as executor input. This selection moves nothing. Naval
   rigging declares it; constraint gates its presence.
 

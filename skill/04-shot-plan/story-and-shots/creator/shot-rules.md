@@ -83,12 +83,40 @@ nothing below decides a pending verdict.
 - [TEST Skipper-approved 2026-12-24] Map, still, and data sheet are equal
   information tools; the information in the VO beat chooses which
   appears. The map may be fullscreen or background to still/action.
+- [TEST 2026-12-26, Opus bedah shot-plan A4] First question per beat:
+  what does this VO sentence answer? Recorded as `fungsi_kalimat`
+  (rel beats exempt); the table is the default visual, a deviation
+  records `alasan_visual` instead of silently breaking it. Data
+  sheets stay within the five families owned by 03 data-sheets
+  (`keluarga_data`: tokoh / peristiwa / klaim-banding / relasi /
+  rantai), recorded on every data beat.
+
+  | `fungsi_kalimat` | Visual |
+  |---|---|
+  | `di-mana-ke-mana` | peta |
+  | `siapa` | kartu tokoh (data/tokoh, or pop-up on a map beat) |
+  | `hubungan-keluarga` | data/relasi (family tree) |
+  | `angka-diperselisihkan` | data/klaim-banding |
+  | `sebab-akibat` | data/rantai |
+  | `dampak-manusia` | still |
+  | `peristiwa` | data/peristiwa (dense dates/quote; fifth family, not in the Opus table) |
+
+  G-SHOT item 24 WARNs on missing `fungsi_kalimat`/`keluarga_data`
+  and on a table mismatch without `alasan_visual`; it does not hold
+  the gate.
 - [LOCKED Skipper 2026-12-24] Principle: "I do not want an empty map
   without action for too long." [TEST 2026-12-25] The 3 s warning /
   6 s second-action-or-`alasan_peta_lama` figures and the
   frame-similarity threshold are diagnostic proposals, not measured
-  gates. The same map frame does not run two beats in a row; fill
-  alternates (fire/still/zoom).
+  gates. [TEST 2026-12-26, Opus A6] The empty stretch is measured,
+  not counted: longest empty gap (jeda kosong terpanjang) from
+  `efek[].mulai` times — head 0→first, interior gaps, tail
+  last→beat end — reported in seconds per beat and per block
+  (G-SHOT item 22). Two effects at 0 s and 1 s in a 10 s beat leave
+  a 9 s tail and WARN, however many effects the beat lists. Acting
+  troops / pop-up are untimed actions: the gap is then an upper
+  bound and does not WARN. The same map frame does not run two
+  beats in a row; fill alternates (fire/still/zoom).
 - [TEST 2026-12-21, Skipper-approved trial] Hybrid still/keymap
   ratios per mode (region 55–70% keymap, ordinary life 80–95%,
   world 25–35%, tactical 35–45%, war 20–30%) are test targets, not
@@ -121,7 +149,7 @@ nothing below decides a pending verdict.
   The label sits next to its object (leader line if needed), not in a
   far legend the eye must search. Signaling marks the next target
   only: everything highlighted = nothing highlighted. This decides
-  place labels only, not the pending old-system furniture verdict.
+  place labels only; furniture per zoom is [LOCKED Skipper 2026-12-26 13:46 WIB] furniture per zoom, canonical home 03-raw-asset/environment §1A.
 - [TEST 2026-12-25, beegnyc case 05 trial] Map↔ground toggle states its
   function in `catatan` (bird's-eye concept vs ground consequence),
   not merely its duration. A route line gets a human at at least one
@@ -147,11 +175,34 @@ nothing below decides a pending verdict.
   change, not up-down every line; choose the scale at which the
   event is readable and record canvas + reason per map beat.
   `frame_km` must equal `kanvas.frame_km` where a canvas is named.
-- [TEST 2026-12-25, pending Skipper] Old-system furniture (inset
-  272×154, legend, banner only on region/tactical) is in tension
-  with continuous zoom and awaits Skipper's verdict on the zoom
-  proof; do not present either furniture set as locked for zoom
-  beats.
+- [LOCKED Skipper 2026-12-26 13:46 WIB] Furniture per zoom is
+  locked (canonical home 03-raw-asset/environment §1A, pointed to
+  here, not restated): no permanent inset/legend under continuous
+  zoom (conditional, brief after the war/micro cut, then fade),
+  banner world-to-theatre only vs troop+leader shield war/micro
+  only, never together, no morph. Numeric zoom bands stay [TEST].
+  Shot-plan consequence only: every map beat declares `furniture[]`
+  (names, or `{jenis, sifat: sementara|permanen}` for inset/legend)
+  and G-SHOT item 23 checks the declaration against §1A — banner on
+  war/micro or together with a troop block, troop/shield furniture
+  outside war/micro, inset outside war/micro, permanent
+  inset/legend, date card outside war/micro, year on war/micro all
+  FAIL. Undeclared `furniture[]` WARNs NOT MEASURED [TEST]:
+  absence is not proof of violation. Compass/scale-bar zoom bands
+  are numeric [TEST] in §1A and are not gated here.
+- [LOCKED Skipper 2026-12-26 13:48] Zoom location anchor: canonical
+  home `03-raw-asset/environment` §1B, pointed to here. Shot-plan
+  consequence only: every map beat names `jangkar_lokasi{nama,
+  jenis, cara_baca}` — `jenis` in laut / sungai / pegunungan /
+  danau / garis-pantai / kota-berlabel / wilayah-berlabel / inset,
+  `cara_baca` berlabel or bentuk (kota/wilayah-berlabel and inset
+  are the label itself, so berlabel). Missing/empty/invalid FAILs
+  G-SHOT item 23: a zoom never stops unnamed. This is not
+  `jangkar_mata` (eye-flow anchor, item 15).
+- [TEST 2026-12-26, Opus A2] `gerak: tahan` needs no
+  `zoom.kata_pemicu` — the camera holds, there is no landing word.
+  A declared trigger on a tahan beat must still be a word/phrase in
+  the beat VO; zoom-in/zoom-out/pan without one still FAIL.
 - [TEST 2026-12-25, beegnyc 32 trial + iart-ai map-animation
   (MIT reported, unverified from repo — idea only)]
   Continuous-zoom orientation chain: recognisable shape first, then
@@ -189,6 +240,22 @@ Source/licence table for trial figures in this file:
   an exact substring of that beat's VO text. An effect not installed
   in the engine is marked `[BELUM ADA DI ENGINE]` and cannot enter
   a render.
+- [TEST 2026-12-26, Opus A1/A5] Every `efek[]` entry is one internal
+  visual beat and records `mulai` (seconds from beat start, in
+  [0, `durasi_detik`)), `target` (what it acts on), `redup[]` (what
+  is dimmed; `[]` = nothing dimmed, explicit), and
+  `keadaan_akhir` (the state it leaves). Entries are ordered by
+  `mulai`; spacing 1.5–3 s is the [TEST] figure (Vox annotation
+  observed advancing every 0.7–1.5 s inside one hold), reported
+  via the longest empty gap, not gated. Motion mode is derived
+  from `jenis`, never typed: route/arrow/leader lines, highlight,
+  dim, container-fill, label-stagger, pin-drop, contact-pop,
+  hatch, counter are stepped; wash-reveal, border-morph, merge,
+  trail-fade are kontinu; camera/troops kontinu as before. A typed
+  `mode_gerak` disagreeing with the derived mode WARNs; a `jenis`
+  outside the derived table is NOT MEASURED, not guessed. Missing
+  fields WARN (G-SHOT item 22); they do not hold the gate until
+  Skipper locks the contract.
 - [TEST 2026-12-25, active in v1, lock untraced] Panels appear tied
   to their VO keyword; pause kinds are distinguished and keyword lag
   recorded. Stage 02 owns VO gaps; this stage only adds visual time
@@ -214,6 +281,16 @@ Source/licence table for trial figures in this file:
   (Temporal contiguity, Mayer lab median
   d≈1.31, is the study-side reason; the figures themselves are house
   practice.)
+- Sync tolerance, one table per kind [2026-12-26, Opus A3; the three
+  figures that used to disagree are three different quantities,
+  each with its owner — none overrides another]:
+
+  | Kind | Field | Tolerance | Status / owner |
+  |---|---|---|---|
+  | cut | `lag_cut_detik` (cut vs VO onset) | +0.3 to +0.8 s after onset | [TEST] proposal (Fern/Vox median onset→cut 0.5/0.7 s); WARN G-SHOT 17 |
+  | efek/panel entry | `lag_detik`, `konten_lag_detik` | entry −0.5 to +0.6 s of trigger word; content ≤1 s after entering | [TEST] house rule above; WARN G-SHOT 17 |
+  | still/data panel | beat `lag_detik` | keyword lag ≤1 s | [LOCKED still ST-37] ep2+ ERROR beyond; FAIL G-SHOT 17 |
+  | visual onset | measured in 05 | 0–300 ms after word onset, max 1 s | [TEST] 05 sync-rules, pointed to, not re-measured here |
 - [TEST 2026-12-25, Mayer pre-training/segmenting, lab context] Name
   before mechanism: a new actor/place/mechanism is named and shown
   (pop-up, label, or still) in the beat that introduces it, before a
@@ -365,6 +442,14 @@ no stage restates another's rule.
   Header may carry
   `grammar_sambungan`. Pacing distribution figures are generated from
   the manifest by the checker, never typed by hand.
+- Contract fields added 2026-12-26 (Opus A1–A6; field shapes in
+  `support/manifest-contract.md`): `efek[]{mulai, target, redup[],
+  keadaan_akhir}` + derived mode, `jangkar_lokasi` and
+  `furniture[]` on map beats, `fungsi_kalimat` (+ `keluarga_data`
+  on data beats, `alasan_visual` on table deviation),
+  `lag_cut_detik`. Severity follows the underlying rule: [LOCKED]
+  §1A/§1B/ST-37 violations FAIL; [TEST] contract fields and figures
+  WARN and never hold the gate until Skipper locks them.
 
 ## Contact sheets
 
@@ -397,6 +482,13 @@ no stage restates another's rule.
   internal beats is not an empty map, and a short empty map is
   not excused by a fast cut rate. Neither metric is a score or
   a target; both are reported for Skipper's eye verdict.
+  [TEST 2026-12-26, Opus A1/A6] Internal beats are timed
+  (`efek[].mulai`), so the empty stretch inside a hold is the
+  longest empty gap between mulai times (head/tail included),
+  reported in seconds (G-SHOT item 22); internal-beat spacing
+  1.5–3 s is the test figure. Smallest test on file: A/B the
+  24.8 s prologue hold, version B adding internal beats only —
+  cut, VO, and music unchanged. Not run here; Skipper's eye.
 - [TEST 2026-12-25] Risk recorded: micro-keyframing every word
   turns the shot into a slide. Internal beats follow spoken
   claims, not every word; a beat with no claim change does not

@@ -47,8 +47,15 @@ to Skipper. Superseded/rejected items live in
   dashed/hatched and labelled, never as a firm line.
 - [LOCKED, date unknown] No invented relation between windows,
   no quote without attribution, no anachronistic portrait
-  unlabelled, no Paradox (CK3/EU4) original assets/icons/fonts —
-  inspiration is credited in description/About, assets are ours.
+  unlabelled.
+- [LOCKED Skipper 2026-12-26] Paradox CK3 coat-of-arms / EU4 flag
+  assets are locked and copied (full sets, homes 03-raw-asset/coa
+  and 03-raw-asset/flag; shield tokens rendered from them) — not
+  prohibited. Every use carries both credits (fan source
+  ck3db.com/eu4db.com + Paradox Interactive mention, template in
+  flag-rules); use without both credits fails review. No other
+  Paradox original assets/icons/fonts beyond the locked CoA/flag
+  sets.
 - [LOCKED, date unknown] Named historical figures appear from
   behind, far, or in silhouette; anonymous figurants may face
   camera. Stills are non-graphic: no blood, battle shown by

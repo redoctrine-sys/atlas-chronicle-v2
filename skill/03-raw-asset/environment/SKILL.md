@@ -30,8 +30,9 @@ rubric locked by Skipper.
 
 1. Declare episode year range; rebuild border snapshot per episode
    (never inherited). Record data sources + attribution text.
-2. Build/choose bases by `creator/environment-rules.md`: world base
-   + continuous zoom; DEM terrain; masks with source + status.
+2. Build/choose bases by `creator/environment-rules.md`: plain base
+   tiers (§1D, wash/label/compass as layers) + continuous zoom;
+   DEM terrain; masks only for VO-named polities, source + status.
 3. Diff every new map set against the single locked manifest /
    reference frames; missing described assets are gaps, not assumed.
 4. Gate G-ENVIRONMENT: attribution present, masks sourced, machine

@@ -4,7 +4,7 @@
   "size": 518102,
   "sha256": "1e1d0a27cc04b9d620e53d9935f79d9df7081b5d2f0faf5ac39531a14d8390ca",
   "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
-  "status": "E11 micro 20km flat-plan terrain base Baghdad example (20km locked; 10km variants superseded, not copied)",
+  "status": "[LOCKED Skipper 2026-12-23 micro 20km; file generatif dipertahankan 2026-12-25 23:13-23:14 WIB] E11 micro 20km flat-plan terrain base Baghdad (10km variants superseded, not copied; acuan result/reference/20261225-umum-environment-acuan-terkunci.json); blob Git LFS, di clone ini masih pointer belum ditarik",
   "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-micro-20-denah-baghdad.webp",
   "old_name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp"
  },
@@ -13,7 +13,7 @@
   "size": 893076,
   "sha256": "77f38c28352c17961e40897d05fa080479e3116ef2ee484427ede353eb19d274",
   "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
-  "status": "E11 war 350km generative terrain base Baghdad example",
+  "status": "[LOCKED Skipper 2026-12-22/23 war 350km; file generatif dipertahankan 2026-12-25 23:13-23:14 WIB] E11 war 350km generative terrain base Baghdad (acuan result/reference/20261225-umum-environment-acuan-terkunci.json); blob Git LFS, di clone ini masih pointer belum ditarik",
   "source": "~/workspace/produksi-1258/assets-ep2-20261223/aset-generatif/base-war-350-baghdad.webp",
   "old_name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp"
  },
@@ -22,7 +22,7 @@
   "size": 13087434,
   "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2); composite reference look (wash/label/border baked), bukan plain base §1D 2026-12-26; plain base tiers BELUM ADA",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
   "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png"
  },
@@ -31,7 +31,7 @@
   "size": 12989314,
   "sha256": "d6a402f739e770ff589f85c0e3bf4a7dadf2dd7f6c493bb6e2163040dda40ce6",
   "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2)",
+  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2); composite reference look (wash/label/border baked), bukan plain base §1D 2026-12-26; plain base tiers BELUM ADA",
   "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
   "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-dasar-3840.png"
  },
@@ -76,5 +76,21 @@
   "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
   "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
   "source": "creator/scripts/furniture.py"
+ },
+ {
+  "name": "tier-proof/20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.png",
+  "size": 976867,
+  "sha256": "b76e30cf4ea594c18d63495f0ef9af1ddd8c999d99c50e1a0fdd833ab0f18060",
+  "licence": "own render (own work), crop of locked composite base; Cliopatria CC BY 4.0 + Natural Earth public domain attribution mandatory",
+  "status": "test — 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB §1D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
+  "source": "creator/scripts/tier_render.py proof1500"
+ },
+ {
+  "name": "tier-proof/20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.json",
+  "size": 1020,
+  "sha256": "44357708fa92e6db76b183f34ab758f36ffb97ca0206472db35648c34137179a",
+  "licence": "Project-proprietary (own code/artwork; measurements sidecar, no third-party licence recorded)",
+  "status": "test — 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB §1D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
+  "source": "creator/scripts/tier_render.py proof1500"
  }
 ]

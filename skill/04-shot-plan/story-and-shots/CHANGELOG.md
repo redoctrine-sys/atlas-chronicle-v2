@@ -1,5 +1,34 @@
 # Changelog — story-and-shots
 
+## [2.1.0] - 2026-12-26
+
+- Who: Kowalski (subagent lane shot-plan contract), applying the
+  Opus bedah shot-plan/raw-asset report A1-A6
+  (20261226-opus-bedah-shot-plan-raw-asset.md) at HEAD ca057ed.
+  Not committed/pushed by this lane.
+- What: efek[] internal-beat contract (mulai/target/redup[]/
+  keadaan_akhir, mode derived from jenis, never typed); longest
+  empty gap measured from efek mulai (head/interior/tail) replacing
+  effect-count empty-map check; jangkar_lokasi{nama,jenis,cara_baca}
+  FAIL when missing/empty/invalid on map beats (environment §1B
+  locked); gerak=tahan needs no zoom.kata_pemicu; furniture[]
+  declared per map beat and checked against environment §1A
+  (banner war/micro or with troops FAILs; undeclared WARNs NOT
+  MEASURED); fungsi_kalimat visual-choice table + keluarga_data
+  (five data families, alasan_visual on deviation); one sync
+  tolerance table per kind (cut +0.3..+0.8s [TEST] WARN, efek entry
+  -0.5..+0.6s/content <=1s [TEST] WARN, still/data lag >1s FAIL
+  [LOCKED ST-37], 05 onset pointed to). G-SHOT items 22-24 added,
+  4/5/17 revised. Fixtures: 3/3 + probes 43/43 (04-F = 18 new).
+- Why: the rules had absorbed the four-style lessons but the data
+  contract had no fields for zoom anchor, furniture state, or
+  internal-beat content, so the gate could not check them (Opus
+  A1-A6). Severity follows the underlying rule: [LOCKED]
+  §1A/§1B/ST-37 violations FAIL; [TEST] contract fields/figures
+  WARN and never hold the gate until Skipper locks them. Minor
+  bump: new contract fields/rules added; a manifest without a
+  named zoom anchor was already non-compliant with locked §1B.
+
 ## [2.0.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane), on Skipper's order 2026-12-25

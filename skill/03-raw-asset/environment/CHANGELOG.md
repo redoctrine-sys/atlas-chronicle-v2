@@ -1,5 +1,24 @@
 # Changelog — environment
 
+## [6.6.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's decision 2026-12-26 17:59 WIB
+  (plain base, separate wash/label/compass layers, tiered
+  DEM/vector zoom render, 1,500 km proof still, mask only for
+  VO-named polities).
+- What: rules §1D canonical (plain base; locked framed/dasar PNGs
+  re-labelled composite reference, plain tiers BELUM ADA; tier
+  render; mask VO-only gate) + §1/§2/§3/T5 notes; plan
+  creator/support/tier-render-plan.md; script
+  creator/scripts/tier_render.py (plan/proof1500/render-refuses-
+  on-BELUM-ADA); proof still result/tier-proof/ 1,500 km Baghdad
+  from locked base (156x87 native px, 12.3x upscale) [TEST
+  pending Skipper eye]; checklist rows 14-16; manifest war/micro
+  status given explicit [LOCKED] label (was unclassified/lagging)
+  + LFS-pointer note, world composite note, tier-proof entries.
+- Why: one rule one home; single-raster zoom measured unusable at
+  1,500 km; missing tier inputs recorded BELUM ADA, not invented.
+
 ## [6.5.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:47-17:51 WIB

@@ -11,11 +11,13 @@ live in `../flag/` and `../coa/`, shield tokens in
   footprint, square towers, gate, roof blocks, streets,
   flat bridge; garrison tight against inner wall, centre
   clean. Pictorial 3D castle retired.
-- [LOCKED Skipper, date unknown] Castle disc logo + place
-  marks: important city = castle disc only, ring removed;
-  anchor-in-disc ports, gold star faction-blue disc
-  capitals, bridge/island-fort where narrated. Zoom-band
-  thresholds [TEST pending Skipper].
+- [SUPERSEDED Skipper 2026-12-26] Castle disc logo (important
+  city = castle disc only, ring removed) is replaced by the round
+  city pin below (besar = gold ring); do not draw the castle disc
+  for an important city. Place marks anchor-in-disc ports, gold
+  star faction-blue disc capitals, bridge/island-fort where
+  narrated stay as narrated marks. Zoom-band thresholds
+  [TEST pending Skipper].
 - Code lives in `../shield/creator/scripts/shield_castle_banner.py`
   (shared symbol module).
 

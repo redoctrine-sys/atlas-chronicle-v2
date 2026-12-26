@@ -14,7 +14,7 @@ home; this file only points.
 | Event images / still rules §5 | 03-raw-asset/still + constraint figure limits |
 | Duration, prohibitions §6–7 | 04-shot-plan (duration) + constraint (prohibitions split, none dropped) |
 | Siege encircled, inset, map style/wash/furniture/labels, five levels | constraint, layout, color-pipeline, camera (Vox zoom supersedes region/tactical) |
-| Ship v4, war/micro, movement, anti-stiff, rigging models | rigging (+ ship raw-asset pointer in EXECUTOR) |
+| Single generative ship [LOCKED 2026-12-26], war/micro, movement, anti-stiff, rigging models | rigging (+ ship raw-asset pointer in EXECUTOR) |
 | Subtitle, Rel, title fade, beat, Vox prologue/world zoom | audio-visual-sync (sync) + typography (style) + state-machine (Rel) + layout (title) + camera (zoom) |
 | Data-sheet panel catalogue | layout (placement/set) + keyframe-curve (fill timing) |
 | Active-rules index ATURAN-AKTIF | Selection checklist only; superseded list distributed to each discipline's `creator/support/<discipline>-superseded.md` |

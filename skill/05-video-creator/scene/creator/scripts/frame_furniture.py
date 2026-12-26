@@ -63,7 +63,7 @@ REGION_LEGEND_TINGGI_ACUAN = 112  # 100->112 ke bawah (koreksi Skipper
 # 22:34 bukan sampingnya); stack inset+legend region y80..366,
 # shield di bawahnya (atas y372) tidak tertutup
 LEGEND_TANPA_SHIELD = True   # Skipper 21:52: keterangan shield tidak perlu di legend, shield terbaca dari nama negara
-EVENT_KOTA_RING = None       # Skipper 21:52: ring kota penting dihapus, logo kastel cakram merah saja tanpa ring
+EVENT_KOTA_RING = "emas"     # Skipper 2026-12-26: kota penting = city-pin bulat besar ring emas (castle disc tanpa ring superseded)
 SUNGAI_CURVE = "chaikin"     # Skipper 21:52: river bukan poligon tajam tapi curve, termasuk ikon legend
 PARCHMENT = (237, 208, 159)          # persis inset, solid
 TIMELINE_BAR = None                  # dihapus, jangan digambar
@@ -179,7 +179,7 @@ def draw_subtitle_style_panel(img, rect, skala=1.0):
 def draw_legend_panel(img, inset, tinggi=None, skala=1.0, level=None):
     """Panel legend kosong: plakat sama seperti box subtitle (22:10),
     lebar persis inset 272px, region tinggi acuan 112px (22:34). Isi simbol oleh pemanggil; entri Shield
-    DILARANG (21:52), ikon event city cakram kastel tanpa ring,
+    DILARANG (21:52), ikon event city = city-pin besar ring emas (2026-12-26),
     ikon river kurva mulus."""
     r = legend_rect(inset, tinggi, skala, level=level)
     draw_subtitle_style_panel(img, r, skala)

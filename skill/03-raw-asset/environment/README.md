@@ -20,9 +20,11 @@ README only explains the folder and points to them.
 - `creator/` — creator lane: how the work is produced (incl. `creator/support/`)
 - `result/` — migrated asset files + work results (see Results below)
 - `review-qc/` — review/QC lane: how the work is checked (incl. `review-qc/tests/`)
-  Maps only in `result/`: `world-map/` (locked), `war-map/`,
-  `micro-map/`, plus `MANIFEST.json` and the locked-reference
-  manifest. No `assets/` folder (Skipper 2026-12-25 23:32 WIB).
+  Maps only in `result/`: `world-map/` (locked composite),
+  `war-map/`, `micro-map/`, `wash/` (T5 references), `furniture/`
+  (alpha proof set [TEST]), `tier-proof/` (1,500 km proof still
+  [TEST]), plus `MANIFEST.json` and the locked-reference manifest.
+  Plain base tiers (§1D) BELUM ADA. No `assets/` folder (Skipper 2026-12-25 23:32 WIB).
 
 ## How to use
 

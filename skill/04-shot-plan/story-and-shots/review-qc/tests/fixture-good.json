@@ -54,9 +54,24 @@
    },
    "efek": [
     {
-     "jenis": "zoom",
+     "jenis": "highlight",
      "kata_pemicu": "Baghdad",
-     "durasi_detik": 1.2
+     "durasi_detik": 1.2,
+     "mulai": 1.0,
+     "target": "Baghdad",
+     "redup": [
+      "wilayah lain"
+     ],
+     "keadaan_akhir": "Baghdad terang, konteks redup"
+    },
+    {
+     "jenis": "label-stagger",
+     "kata_pemicu": "caliph",
+     "durasi_detik": 0.8,
+     "mulai": 3.5,
+     "target": "label Baghdad",
+     "redup": [],
+     "keadaan_akhir": "label Baghdad terbaca penuh"
     }
    ],
    "teks_layar": [
@@ -64,7 +79,20 @@
    ],
    "fallback": 0,
    "pusat": "Baghdad",
-   "alasan_zoom": "place word landing"
+   "alasan_zoom": "place word landing",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "tahun",
+    "subtitle",
+    "border"
+   ]
   },
   {
    "kode": "B1-02",
@@ -93,7 +121,22 @@
    "teks_layar": [],
    "fallback": 0,
    "pusat": "Euphrates",
-   "alasan_zoom": "war category"
+   "alasan_zoom": "war category",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Euphrates",
+    "jenis": "sungai",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "pasukan",
+    "shield",
+    "scale-bar",
+    "kartu-tanggal",
+    "subtitle",
+    "border"
+   ]
   },
   {
    "kode": "B1-03",
@@ -112,7 +155,10 @@
     "Mamluk accounts say"
    ],
    "fallback": 0,
-   "durasi_detik": 4
+   "durasi_detik": 4,
+   "fungsi_kalimat": "dampak-manusia",
+   "lag_cut_detik": 0.5,
+   "lag_detik": 0.4
   }
  ],
  "jn_hening": []

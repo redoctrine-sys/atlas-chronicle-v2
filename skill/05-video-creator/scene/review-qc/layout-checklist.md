@@ -8,7 +8,7 @@ defects and FAIL. Script: `scripts/layout_check.py` (commands in
 | # | Item | Runner | Pass condition |
 |---|---|---|---|
 | 1 | Zero label overlap | script | no label rect intersects another label or furniture rect; all rects inside frame, kinds valid, list non-empty |
-| 2 | Furniture geometry | MANUAL | inset/legend rects match declared geometry (272 wide family) where the frame category exists; zoom-frame furniture declared as test proposal, never assumed [pending Skipper]. Script does not measure 272 |
+| 2 | Furniture geometry | MANUAL | inset/legend rects match declared geometry (272 wide family); furniture per zoom follows environment §1A [LOCKED Skipper 2026-12-26 13:46]: no permanent inset/legend on continuous zoom, conditional brief after war/micro cut. Script does not measure 272 |
 | 3 | No timeline bar | MANUAL | episode-2+ frame carries no timeline/scroll; timeline only in Rel [LOCKED] |
 | 4 | Title/year | MANUAL | title format/scale/aspect locked form, fades to year corner; timing [TEST] reported |
 | 5 | Label placement truth | MANUAL | label not on another polity's wash, not covering its pin, one name per place, colour follows its wash |

@@ -1,7 +1,7 @@
 """Gate QC piksel frame hasil render 1920x1080 (review 2026-12-23).
 
 Gate lama hanya memeriksa deklarasi config; cacat piksel nyata lolos
-(cross di banner, sisa ring merah di castle disc, label tertutup
+(cross di banner, sisa ring merah di city-pin (ring emas wajib, castle disc superseded 2026-12-26), label tertutup
 inset/legend, label terpotong border, bercak patch keputihan dekat
 subtitle/legend, label bertumpuk antar-label, sungai putus sebelum
 border). Modul ini memeriksa piksel frame jadi + deklarasi renderer
@@ -483,14 +483,15 @@ def cek_jarak_label_kota(label_rects, level='region'):
     return out
 
 
-# ---- 3. sisa ring merah di castle disc -----------------------------
+# ---- 3. sisa ring merah di city-pin (ring emas = benar) -----------
 def _merah_kuat(px):
     r, g, b = px[:3]
     return r > 150 and r - g > 60 and r - b > 60
 
 
 def cek_ring_castle(frame, castle_discs, pakai_numpy=None):
-    """Castle disc terkunci TANPA ring (EVENT_KOTA_RING=None).
+    """City-pin besar terkunci 2026-12-26: ring EMAS wajib; yang
+    dicek di sini sisa ring MERAH (castle disc lama superseded).
 
     castle_discs: iterable dict {cx|x, cy|y, r} atau tuple (cx,cy,r)
     yang dinyatakan renderer. Annulus r+2 .. r+max(6, 0,6r) di luar
@@ -531,8 +532,8 @@ def cek_ring_castle(frame, castle_discs, pakai_numpy=None):
         if total and merah > 0.08 * total:
             out.append(_temuan(
                 'SISA_RING_MERAH_CASTLE',
-                '%d/%d piksel annulus di luar castle disc (%.0f,%.0f,r=%.0f) '
-                'merah kuat; disc terkunci tanpa ring'
+                '%d/%d piksel annulus merah di luar city-pin (%.0f,%.0f,r=%.0f) '
+                'merah kuat; city-pin terkunci ring emas, bukan ring merah'
                 % (merah, total, cx, cy, r),
                 (cx - r_luar, cy - r_luar, cx + r_luar, cy + r_luar)))
     return out

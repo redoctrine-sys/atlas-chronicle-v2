@@ -4,6 +4,11 @@ bad and Opus-review manifests FAIL on each named gap.
 
 Probes 04-E cover [TEST 2026-12-25] G-SHOT 15-18: every new item
 WARNs (or prints INFO pacing) without holding the gate.
+Probes 04-F cover the 2026-12-26 Opus A1-A6 contract (G-SHOT
+17-cut/22/23/24): efek mulai/target/redup/keadaan_akhir + derived
+mode, longest empty gap, fungsi_kalimat table, cut lag WARN [TEST];
+jangkar_lokasi (§1B), banner/furniture (§1A), still lag >1s
+(ST-37) FAIL [LOCKED]; gerak=tahan without kata_pemicu passes.
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -27,12 +32,14 @@ def main():
     assert rc == 2 and "NOT MEASURED" in out and "FAIL" not in out, out
     rc, out = run("fixture-bad.json")
     assert rc == 1, out
-    for n in ("orphan", "superseded", "kata_pemicu", "fallback", "idle+no contact", "teks_layar"):
+    for n in ("orphan", "superseded", "kata_pemicu", "fallback", "idle+no contact", "teks_layar",
+              "jangkar_lokasi", "banner on war"):
         assert n in out, (n, out)
     rc, out = run("fixture-opus.json")
     assert rc == 1, out
     for n in ("rel_checklist.background", "baris_wajib", "celah_aset", "teks_layar must be list",
-              "fallback must be integer 0", "durasi_detik", "zoom.kata_pemicu", "first beat must be"):
+              "fallback must be integer 0", "durasi_detik", "zoom.kata_pemicu", "first beat must be",
+              "jangkar_lokasi"):
         assert n in out, (n, out)
 
     # --- cross-stage probes: full inputs, render stage, real shapes ---
@@ -194,10 +201,89 @@ def main():
             b.setdefault("zoom", {"jenis": "kontinu", "dari": 3, "ke": 3,
                                   "gerak": "tahan", "kata_pemicu": "library"})
             b.setdefault("pusat", "Baghdad"); b.setdefault("alasan_zoom", "hold")
+            b.setdefault("jangkar_lokasi", {"nama": "Baghdad", "jenis": "kota-berlabel",
+                                            "cara_baca": "berlabel"})
+            b.setdefault("furniture", ["label-kota", "tahun", "subtitle", "border"])
+            b["fungsi_kalimat"] = "di-mana-ke-mana"
         rc, out = probe(manifest=m)
         expect("04-E pacing monotony + >45s no-new-info WARN item 18, PASS",
                rc == 0 and "monotony candidate" in out
                and "without new information" in out, out)
+        # 04-F: Opus A1-A6 contract (2026-12-26)
+        # A2: zoom without jangkar_lokasi FAILs (§1B locked); tahan
+        # without kata_pemicu passes; zoom-in without it still FAILs.
+        m = copy.deepcopy(good); del m["beats"][1]["jangkar_lokasi"]
+        rc, out = probe(manifest=m)
+        expect("04-F map beat without jangkar_lokasi FAILs §1B",
+               rc == 1 and "jangkar_lokasi" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["jangkar_lokasi"]["jenis"] = "padang-kosong"
+        rc, out = probe(manifest=m)
+        expect("04-F jangkar_lokasi.jenis outside §1B vocabulary FAILs",
+               rc == 1 and "jangkar_lokasi.jenis" in out, out)
+        m = copy.deepcopy(good); del m["beats"][2]["zoom"]["kata_pemicu"]
+        rc, out = probe(manifest=m)
+        expect("04-F gerak=tahan without kata_pemicu PASSes",
+               rc == 0 and "zoom.kata_pemicu" not in out, out)
+        m = copy.deepcopy(good); del m["beats"][1]["zoom"]["kata_pemicu"]
+        rc, out = probe(manifest=m)
+        expect("04-F zoom-in without kata_pemicu still FAILs",
+               rc == 1 and "zoom.kata_pemicu missing" in out, out)
+        # A6/§1A: banner on war FAILs; banner with troops FAILs;
+        # troop furniture on kontinu FAILs; undeclared furniture WARNs.
+        m = copy.deepcopy(good); m["beats"][2]["furniture"].append("banner")
+        rc, out = probe(manifest=m)
+        expect("04-F banner on war beat FAILs §1A",
+               rc == 1 and "banner on war" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["furniture"].append("banner")
+        m["beats"][1]["pasukan"] = [{"pihak": "Hulagu", "gerak": True}]
+        rc, out = probe(manifest=m)
+        expect("04-F banner together with troops FAILs §1A",
+               rc == 1 and "banner together with troop" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["furniture"].append("pasukan")
+        rc, out = probe(manifest=m)
+        expect("04-F troop furniture on kontinu FAILs §1A",
+               rc == 1 and "troop-block furniture outside war/micro" in out, out)
+        m = copy.deepcopy(good); del m["beats"][1]["furniture"]
+        rc, out = probe(manifest=m)
+        expect("04-F furniture[] undeclared WARNs item 23, PASS",
+               rc == 0 and "furniture[] not declared" in out, out)
+        # A1: each efek contract field missing WARNs item 22, PASS.
+        for field in ("mulai", "target", "redup", "keadaan_akhir"):
+            m = copy.deepcopy(good); del m["beats"][1]["efek"][0][field]
+            rc, out = probe(manifest=m)
+            expect(f"04-F efek without {field} WARNs item 22, PASS",
+                   rc == 0 and field in out and "item 22" in out, out)
+        # A5: typed mode contradicting derived mode WARNs.
+        m = copy.deepcopy(good); m["beats"][1]["efek"][0]["mode_gerak"] = "kontinu"
+        rc, out = probe(manifest=m)
+        expect("04-F mode_gerak != derived (highlight=stepped) WARNs, PASS",
+               rc == 0 and "mode_gerak" in out and "derived" in out, out)
+        # A6: 10s beat, effects at 0s and 1s -> 9s empty tail WARNs.
+        m = copy.deepcopy(good); b = m["beats"][1]; b["durasi_detik"] = 10
+        b["efek"][0]["mulai"] = 0; b["efek"][1]["mulai"] = 1
+        rc, out = probe(manifest=m)
+        expect("04-F jeda kosong terpanjang 9.00s WARNs item 22, PASS",
+               rc == 0 and "jeda kosong terpanjang 9.00s" in out, out)
+        # A4: fungsi_kalimat mismatch WARNs; recorded alasan_visual
+        # downgrades to INFO; data family checked.
+        m = copy.deepcopy(good); m["beats"][3]["fungsi_kalimat"] = "angka-diperselisihkan"
+        rc, out = probe(manifest=m)
+        expect("04-F fungsi angka on still beat WARNs item 24, PASS",
+               rc == 0 and "fungsi_kalimat angka-diperselisihkan wants data/klaim-banding" in out, out)
+        m["beats"][3]["alasan_visual"] = "angka dibacakan di atas still perpustakaan"
+        rc, out = probe(manifest=m)
+        expect("04-F fungsi mismatch with alasan_visual INFO, no WARN, PASS",
+               rc == 0 and "alasan_visual recorded" in out
+               and "no alasan_visual" not in out, out)
+        # A3: cut lag outside [0.3,0.8] WARNs; still lag >1s FAILs ST-37.
+        m = copy.deepcopy(good); m["beats"][1]["lag_cut_detik"] = 1.4
+        rc, out = probe(manifest=m)
+        expect("04-F lag_cut_detik 1.4s WARNs item 17 cut row, PASS",
+               rc == 0 and "lag_cut_detik=1.4s outside [0.3, 0.8]s" in out, out)
+        m = copy.deepcopy(good); m["beats"][3]["lag_detik"] = 1.5
+        rc, out = probe(manifest=m)
+        expect("04-F still keyword lag 1.5s FAILs ST-37",
+               rc == 1 and "ST-37" in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

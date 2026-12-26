@@ -94,7 +94,12 @@
    "teks_layar": [],
    "fallback": 0,
    "pusat": "Euphrates",
-   "alasan_zoom": "war category"
+   "alasan_zoom": "war category",
+   "furniture": [
+    "banner",
+    "pasukan",
+    "subtitle"
+   ]
   },
   {
    "kode": "B1-03",

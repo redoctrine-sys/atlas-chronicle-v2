@@ -11,4 +11,4 @@ Material gathered from Atlas v1, custom skills, and beegnyc, classified by kind.
 | Vox world map + continuous zoom, region/tactical deleted as frame categories | v1 story-and-shots lines 1588-1590; map-timeline final section (2026-12-25 10:28-10:29) | Skipper decision, test | Newer wins over five-level categories; war/micro remain |
 | Level chosen by readable scale; economical zoom only on arc/area change | v1 story-and-shots documentary section | active in v1 | Canvas + reason recorded per shot |
 | frame_km must equal kanvas.frame_km; level/canvas/reason mandatory (gate ggg) | v1 story-and-shots mt contract | binding in v1 | Manifest enforcement |
-| Inset 272x154, legend, banner only region/tactical (old system) | v1 map-timeline furniture sections | locked in v1, tension with Vox zoom | Awaiting Skipper verdict on zoom proof |
+| Inset 272x154, legend, banner only region/tactical (old system) | v1 map-timeline furniture sections | locked in v1, tension with Vox zoom | RESOLVED: furniture per zoom [LOCKED Skipper 2026-12-26 13:46, environment §1A] |

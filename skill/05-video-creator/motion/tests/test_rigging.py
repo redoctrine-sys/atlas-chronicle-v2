@@ -178,9 +178,10 @@ def main():
     cek('naval: tidak ada kapal yang dipecah jadi titik', not G.rout)
     d = jarak_regu(G, p, 'ven_tengah', 'ven_sayap')
     cek('naval: skuadron pecah', d.max() > d[0] + 100, (d[0], d.max()))
-    acuan = Image.open(os.path.join(R._KAPAL_DIR, 'ship-genoa-war48.png')).convert('RGBA')
-    cek('kapal pada ukuran acuan = PNG v4 terkunci',
-        beda(R.sprite_kapal('genoa', acuan.width), acuan).max() == 0)
+    acuan = Image.open(os.path.join(R._KAPAL_DIR, R.KAPAL_SINGLE)).convert('RGBA')
+    cek('kapal = ship single generatif terkunci 2026-12-26 (bukan ship v4)',
+        beda(R.sprite_kapal('genoa', acuan.width), acuan).max() == 0
+        and beda(R.sprite_kapal('pihak-apa-pun', acuan.width), acuan).max() == 0)
 
     # seek murni + piksel berubah + akhir statis = fungsi terkunci
     G = A['open_plain']
@@ -221,7 +222,7 @@ def main():
     salah('terrain B tanpa jembatan', B, lambda g, s: g.update(medan=[]), 'wajib medan')
     salah('ekor kolom belum selesai menyeberang', B, lambda g, s: g['medan'][0].update(frac=[.375, .18, .60, .40]), 'terlalu pendek')
     salah('terrain kosong', B, lambda g, s: g.pop('terrain'), 'A|B|C|D')
-    salah('naval tanpa ship v4', 'naval', lambda g, s: s[0].pop('kapal'), 'kapal')
+    salah('naval tanpa unit kapal', 'naval', lambda g, s: s[0].pop('kapal'), 'kapal')
     salah('serbu infanteri di laut', 'naval', lambda g, s: g['fase'][0].update(aksi='serbu'), 'aksi model')
     salah('angin tanpa sumber', 'naval', lambda g, s: g['angin'].pop('catatan'), 'angin')
     salah('sortie menembus dinding', 'castle', lambda g, s: g.update(medan=[]), 'menembus dinding')

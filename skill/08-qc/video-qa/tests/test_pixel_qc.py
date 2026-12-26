@@ -6,7 +6,7 @@ nyata yang dulu lolos gate deklarasi harus tertangkap: patch sesudah
 furniture (diff), label tertutup inset, label terpotong border,
 label bertumpuk antar-label (Najaf/Kufa), sungai putus sebelum
 border / celah garis / ujung interior tanpa deklarasi, sisa ring
-merah castle disc, cross di shield polos, bercak patch keputihan
+merah city-pin (ring emas benar, castle disc superseded 2026-12-26), cross di shield polos, bercak patch keputihan
 dan blok krem panel nyasar dekat subtitle/legend (shield krem bawah
 legend region final), sudut luar tidak putih. Elemen wajib per
 level (anti lulus palsu Opus 2026-12-23): inset hitam/kosong,
@@ -39,7 +39,7 @@ def frame_bersih():
     """(frame jadi, frame tanpa furniture) sintetis yang sah."""
     tanpa = Image.new('RGB', (1920, 1080), PARCHMENT)
     d = ImageDraw.Draw(tanpa)
-    d.ellipse([586, 586, 614, 614], fill=(178, 40, 40))     # castle disc
+    d.ellipse([586, 586, 614, 614], fill=(178, 40, 40))     # city-pin besar
     d.rectangle([300, 300, 355, 367], fill=(24, 22, 20))    # shield polos
     d.rectangle([880, 500, 1009, 531], fill=(90, 70, 50))   # label
     for box in [(0, 0, 40, 40), (1880, 0, 1919, 40),
@@ -128,7 +128,7 @@ def main():
     cek('label keluar area aman = LABEL_KELUAR_AREA_AMAN',
         'LABEL_KELUAR_AREA_AMAN' in kode(t), str(t))
 
-    # 3. sisa ring merah mengelilingi castle disc
+    # 3. sisa ring merah mengelilingi city-pin (ring emas = benar)
     jadi, tanpa = frame_bersih()
     for img in (jadi, tanpa):
         ImageDraw.Draw(img).ellipse([600 - 21, 600 - 21, 600 + 21, 600 + 21],

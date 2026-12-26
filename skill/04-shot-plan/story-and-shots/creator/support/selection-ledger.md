@@ -26,7 +26,7 @@ TEST (Skipper-approved 2026-12-24). 3. Empty-map principle SELECTED
 [LOCKED]; 3/6 s figures + similarity TEST. 4. Hybrid still/keymap ratios
 — TEST. 5. Pop-up still rules — SELECTED. 6. Fullscreen/breathing
 interlude — SELECTED. 7a. Panel 560×315 ep1 — SUPERSEDED (ep1 history). 7b. War/micro
-inset keymap — PENDING with old furniture. 7c. ep2+ panel size —
+inset keymap — RESOLVED 2026-12-26 13:46: furniture per zoom locked (environment §1A; conditional inset/legend only). 7c. ep2+ panel size —
 OTHER (05 layout), still open. 8. Source-class lock before search
 — SUPERSEDED by raw-asset-first. 9. beegnyc evidence/question chain
 — TEST.
@@ -44,7 +44,7 @@ SELECTED. 7. Cut/scene Blok 4 — TEST (beegnyc origin).
 kept). 2. Vox continuous zoom — SELECTED [LOCKED 2026-12-25, test
 in production]. 3. Readable scale, economical zoom — SELECTED.
 4. frame_km = kanvas.frame_km gate — SELECTED. 5. Inset/legend/
-banner old furniture — PENDING Skipper (tension with zoom).
+banner/inset/legend furniture — RESOLVED [LOCKED Skipper 2026-12-26 13:46, environment §1A].
 
 ## rel-transitions (7)
 1. Block opening JN/Rel/1.4 s — SELECTED. 2. Rel Fullscreen —

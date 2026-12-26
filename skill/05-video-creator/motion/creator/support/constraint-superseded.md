@@ -24,3 +24,8 @@ One line each.
   music -> 06-audio; generate-as-fallback still route ->
   03-raw-asset/still; login/OAuth/CAPTCHA by agent -> outside
   production skills, never authorised by a shot declaration.
+- Blanket "no Paradox original assets" -> SUPERSEDED 2026-12-26:
+  CK3 CoA / EU4 flag sets are [LOCKED Skipper 2026-12-26] copied
+  assets with mandatory dual credit (fan source + Paradox
+  mention, flag-rules template); only Paradox assets beyond the
+  locked CoA/flag sets stay prohibited (constraint-rules).

@@ -38,10 +38,13 @@ zone means faster outside it. Zone box must cover terrain actually
 drawn on the locked base; no new terrain is drawn, no bridge/ford
 claimed exact without source.
 
-## naval (war, micro) — ship v4
+## naval (war, micro) — single generative ship
 
-Unit is the locked ship v4 PNG (six sides in v1), war 48 px,
-micro 86 px, heading = bow direction on arrival. Ship stays whole
+Unit is the locked single generative ship alpha PNG
+[LOCKED Skipper 2026-12-26 16:51, home 03-raw-asset/ship; plain
+sail, no logo/CoA, ship v4 superseded+deleted], placed per ship
+(a fleet is placements of the one asset), war 48 px,
+micro 86 px starting sizes, heading = bow direction on arrival. Ship stays whole
 forever: never a point, never rotated; reversing is a mirror
 dissolve 0.35 s at phase start. Squadron = squad. `maju`
 acceleration and braking each about 40% of the time, no backward

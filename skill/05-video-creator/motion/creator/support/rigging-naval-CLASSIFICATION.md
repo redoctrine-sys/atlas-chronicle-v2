@@ -4,4 +4,4 @@ Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TE
 
 | Material | Verdict | Home / reason |
 |---|---|---|
-| War-model rig (phases, VO beat, prohibitions) | TEST | naval profile; ship v4 pointer |
+| War-model rig (phases, VO beat, prohibitions) | TEST | naval profile; single generative ship pointer [LOCKED 2026-12-26] |

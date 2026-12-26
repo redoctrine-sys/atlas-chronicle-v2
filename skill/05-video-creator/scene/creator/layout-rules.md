@@ -11,21 +11,20 @@ Geometry lives here; font files, plaque style, and subtitle style
 live in 03-raw-asset/typography (pointed to, never restated). Numbers are at 1920×1080 unless
 stated.
 
-## The Vox tension, recorded not resolved
+## Furniture on continuous zoom — locked
 
 - [LOCKED Skipper 2026-12-25 10:28-10:29] Region/tactical frame
   categories are deleted (home: `04-shot-plan` shot-rules,
-  pointed to here). Furniture that was locked
-  per category — inset parent chain, legend, banner icons —
-  therefore has no category to attach to on continuous-zoom
-  frames. **Which locked furniture rides a zoom frame, and at
-  what zoom, is pending Skipper's verdict** (audit 2026-12-25:
-  locked assets proposed per unit from the VO line, not fitted
-  blindly). Until then: furniture numbers below remain locked
-  for the frames that still exist (world, war, micro, data
-  sheet), and a zoom frame carrying furniture declares each item
-  in shot data as a test proposal. Neither silently dropping nor
-  silently keeping the furniture is allowed.
+  pointed to here).
+- [LOCKED Skipper 2026-12-26 13:46 WIB] Furniture per zoom is
+  locked (canonical home 03-raw-asset/environment §1A, pointed to
+  here, not restated): no permanent inset/legend under continuous
+  zoom, conditional brief inset+legend after the war/micro cut
+  then fade; banner world-to-theatre only, troop+leader shield
+  war/micro only, never together, no morph; dynamic damped
+  banner/shield/label scale, furniture fixed screen px, threshold
+  fades. Geometry numbers below stay as locked; numeric zoom
+  bands stay [TEST pending Skipper].
 
 ## Border and frame
 
@@ -57,11 +56,11 @@ stated.
 - [TEST 2026-12-24] Inset anchor lives on data sheets; stills are
   clean (no inset over a still), preceded by a zoom to the place
   (camera). Data-sheet inset is a readable region crop, not the
-  whole world shrunk. On continuous-zoom frames the inset parent
-  is a wider zoom framing of the same base [TEST pending
-  Skipper]; war inset parent was the deleted tactical frame and
-  is likewise pending re-homing — declared per shot until
-  verdicted.
+  whole world shrunk. Inset behaviour per zoom is locked
+  2026-12-26 13:46 (environment §1A): no inset at
+  regional/tactical-equivalent zoom; conditional brief inset after
+  the war/micro cut, then fade. Inset parent = wider zoom framing
+  of the same base; numeric bands [TEST].
 
 ## Labels, shields, banners
 
@@ -74,20 +73,22 @@ stated.
 - [LOCKED 2026-12-22] River labels `Name R.` on a smooth curve,
   shown only where the river line is visible; sea labels sit in
   water, maximising distance from coast, collision-free.
-- [LOCKED 2026-12-22] Important-city mark is a castle disc only,
-  no ring. Micro city-name label sits near its city (anchor at
+- [LOCKED Skipper 2026-12-26] Important-city mark is the round
+  city pin besar with gold ring (home 03-raw-asset/city-pin;
+  castle disc superseded 2026-12-26, not drawn). Micro city-name
+  label sits near its city (anchor at
   the plan edge, rect within 72 px at 1920 width, 2026-12-23).
 - [LOCKED 2026-12-22] Shield token 50×61; charge/emblem only when
   verified for that entity and date, otherwise a plain shield in
   the documented dynasty colour. No default cross, no generic
   crescent. Light shield fields carry a dark sepia outline for
   contrast (2026-12-23).
-- [LOCKED 2026-12-23, category deleted 2026-12-25] Banner troop
-  icons were region/tactical only, shown when the shot declares
-  acting troops. With those categories deleted, banner use on
-  zoom frames is pending Skipper verdict; war/micro/world have
-  no banner (unit blocks + outline logo + solid leader shield,
-  home: `../../motion`).
+- [LOCKED Skipper 2026-12-26 13:46 WIB, environment §1A] Banner
+  marks troop units at world-to-theatre zoom only, shown when the
+  shot declares acting troops; troop block + leader CoA shield at
+  war/micro only; banner and troop never together, no morph (the
+  change is the clean cut into war). Region/tactical-only banner
+  is superseded with those categories.
 
 ## Data-sheet panels
 

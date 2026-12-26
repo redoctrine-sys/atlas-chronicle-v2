@@ -41,7 +41,7 @@
   "size": 375272,
   "sha256": "d0239f22f00cff5aa4d5b6f00347bc732b382195aa5fba7280d1d9db5b095cc2",
   "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (sebelum/sesudah peletakan T3)",
+  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01 (sebelum/sesudah peletakan T3)",
   "source": "~/workspace/your_files/contact-sheet-panel-t3-b1-pas-sebelum-sesudah-20261223.png"
  },
  {
@@ -50,7 +50,7 @@
   "size": 1810,
   "sha256": "f086cfaea7d7638b6cbd0d4ec901a32c579ee9e58de9b629e7ca561ec0852000",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (dokumen keputusan)",
+  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01 (dokumen keputusan)",
   "source": "~/workspace/engine-lanjut-20261218/docs/PANEL-DATA-SHEET-TERKUNCI.md"
  },
  {
@@ -59,7 +59,7 @@
   "size": 11347,
   "sha256": "b5cc3d837802942e657846fd224c676a536ac2dd45d49a52887219e0fb736dab",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (dokumen sumber; juga memuat seksi uji D-05..D-14)",
+  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01 (dokumen sumber; juga memuat seksi uji D-05..D-14)",
   "source": "~/workspace/engine-lanjut-20261218/skills/map-timeline/PANEL-DATA-SHEET.md"
  },
  {
@@ -68,7 +68,7 @@
   "size": 1412,
   "sha256": "4b2613c6402472af99de3650e776db61fe6ccdcbe397bdcd88812e0e7e1b994b",
   "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (config)",
+  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01 (config)",
   "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/engine-block/configs/panel-data-sheet.json"
  },
  {
@@ -77,7 +77,7 @@
   "size": 2697336,
   "sha256": "b7925f95e18c1d7c6071dacb0d29430551a13dae51c1e3b1a45de8b45ecdab7d",
   "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (acuan visual T3)",
+  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01 (acuan visual T3)",
   "source": "~/workspace/your_files/panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png"
  },
  {
@@ -86,7 +86,7 @@
   "size": 1790273,
   "sha256": "e6cd0fa4b0ab829b81e11275b25e9437361dd2c002274a8dfe8aa37674b2917d",
   "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01; UNSELECTED — awaiting Skipper selection (portrait T3 al-Musta'sim B1 krem, aset episode)",
+  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3/C3c terkunci Skipper 2026-12-23 11:01 (portrait T3 al-Musta'sim B1 krem, aset episode)",
   "source": "~/workspace/produksi-1258/assets-ep2-20261223/panel/portrait-t3-b1-krem.png"
  },
  {

@@ -2,8 +2,9 @@
 
 Run on `war.gerak` data + sequential frames. Rig feel/numbers are
 [TEST] and reported, never holding the gate; false claims (route
-without source/mark, contact without contact, naval without ship
-v4, wall crossed outside gate/breach) FAIL. Whether troops may
+without source/mark, contact without contact, naval without a
+ship unit (single generative ship, LOCKED 2026-12-26; ship v4
+superseded, never required), wall crossed outside gate/breach) FAIL. Whether troops may
 appear at all is judged in constraint (G-CONSTRAINT).
 
 | # | Item | Runner | Pass condition |

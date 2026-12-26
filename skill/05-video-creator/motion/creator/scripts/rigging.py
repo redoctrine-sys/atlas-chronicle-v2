@@ -6,7 +6,8 @@ Aktif hanya bila war.gerak punya "model_perang"; tanpa itu buat() dan
 periksa() meneruskan ke movement apa adanya.
 
 Aset terkunci tidak diganti: blok/logo/shield = sprite movement.Blok,
-panah = movement.gambar_panah (gradasi A), kapal = PNG ship v4. Yang
+panah = movement.gambar_panah (gradasi A), kapal = PNG ship single
+generatif terkunci 2026-12-26 (03-raw-asset/ship; ship v4 superseded+deleted). Yang
 berbeda hanya posisi, waktu, dan alfa.
 
 Rig: satu "regu" = beberapa blok utuh dari satu pihak (sub-unit).
@@ -52,7 +53,11 @@ except ImportError:  # dipanggil dari dalam mapstyle/
 
 jepit, halus, laju, Jalur = M.jepit, M.halus, M.laju, M.Jalur
 _KAPAL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                          "..", "..", "..", "ship-v4-terkunci", "png")
+                          "..", "..", "..", "..", "03-raw-asset", "ship", "result")
+# Ship single generatif [LOCKED Skipper 2026-12-26 16:51]: satu aset
+# untuk semua pihak, plain sail tanpa logo/CoA; nama faksi lama di
+# sektor.kapal diterima sebagai penanda unit kapal saja, bukan aset.
+KAPAL_SINGLE = "20261226-umum-ship-single-generatif-alpha.png"
 FAKSI_KAPAL = ("venesia", "bizantium", "latin", "mongol", "mamluk", "genoa")
 UKURAN_KAPAL = {"war": 48, "micro": 86}     # ukuran acuan sheet terkunci
 
@@ -169,15 +174,13 @@ def buat(lapis, units, arrows, war, teks, durasi, kata_ts=None, proj=None):
 
 # -------------------------------------------------------------- kapal
 def sprite_kapal(faksi, lebar, hadap="kanan"):
-    """PNG ship v4 terkunci pada lebar px; hadap kiri = cermin (sama
-    dengan pemakaian v4 di war_map_ship_v4_existing.py)."""
-    if faksi not in FAKSI_KAPAL:
-        raise ValueError("faksi kapal %r bukan %s"
-                         % (faksi, "|".join(FAKSI_KAPAL)))
-    nama = next((n for n, w in (("war48", 51), ("micro86", 89))
-                 if lebar <= w), "besar300")
-    im = Image.open(os.path.join(_KAPAL_DIR, "ship-%s-%s.png"
-                                 % (faksi, nama))).convert("RGBA")
+    """PNG ship single generatif terkunci 2026-12-26 pada lebar px;
+    hadap kiri = cermin. `faksi` hanya penanda unit kapal (nilai
+    lama apa pun diterima); asetnya satu untuk semua pihak, plain
+    sail tanpa logo/CoA — ship v4 tidak dipakai lagi."""
+    if not faksi:
+        raise ValueError("kapal wajib penanda unit (sektor.kapal)")
+    im = Image.open(os.path.join(_KAPAL_DIR, KAPAL_SINGLE)).convert("RGBA")
     k = float(lebar) / im.width
     if abs(k - 1) > 1e-3:
         im = im.resize((max(1, round(im.width * k)),
@@ -799,9 +802,10 @@ def periksa(war, teks, durasi, kata_ts=None, level=None):
             if dipakai.setdefault((r["pihak"], k), r["id"]) != r["id"]:
                 galat.append("%s: blok %d sudah dipakai regu %s"
                              % (nama, k, dipakai[r["pihak"], k]))
-        if model == "naval" and s.get("kapal") not in FAKSI_KAPAL:
-            galat.append(nama + ": naval wajib sektor.kapal = "
-                         + "|".join(FAKSI_KAPAL))
+        if model == "naval" and not s.get("kapal"):
+            galat.append(nama + ": naval wajib sektor.kapal (penanda "
+                         "unit ship single generatif terkunci 2026-12-26; "
+                         "ship v4/faksi tidak diwajibkan)")
         if model != "naval" and s.get("kapal"):
             galat.append(nama + ": kapal hanya untuk model naval")
         if r.get("asal_frac") is not None and titik(r["asal_frac"],

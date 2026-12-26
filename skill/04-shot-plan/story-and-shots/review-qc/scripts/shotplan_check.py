@@ -25,6 +25,22 @@ until Skipper locks them. Pacing is printed as an INFO distribution
 ~4-5 s [Cutting 2011, study] as labelled reference) — no score,
 no target. Items 19-21 are manual (checklist). [LOCKED] items (zoom
 trigger word, war/micro frame_km, fallback 0, coverage) FAIL.
+
+2026-12-26 Opus bedah shot-plan A1-A6 contract: efek[] carries
+mulai/target/redup/keadaan_akhir and its motion mode is derived
+from jenis (never typed; a typed mode_gerak that disagrees WARNs),
+the longest empty gap on a map beat is measured from efek mulai
+times (head/interior/tail), fungsi_kalimat is checked against the
+visual-choice table, and sync tolerance is one table per kind
+(cut/efek/still). Those are [TEST] (G-SHOT 22, 24, and the cut row
+of 17): missing fields WARN, figures WARN, gate not held. Two
+parts FAIL because the underlying rule is already [LOCKED]:
+jangkar_lokasi on every map beat (environment §1B, 2026-12-26
+13:48) and declared furniture[] against environment §1A
+(2026-12-26 13:46; banner on war/micro or with troops FAILs), plus
+still/data keyword lag > 1 s (still ST-37). A zoom beat with
+gerak=tahan needs no kata_pemicu (camera holds); a declared one
+must still be in the VO.
 """
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -36,6 +52,42 @@ ZOOM_OK = {"kontinu", "war", "micro"}
 GERAK = {"zoom-in", "zoom-out", "pan", "tahan"}
 ALASAN_SAMBUNGAN = {"info-baru", "ikut-gerak", "orientasi", "napas"}  # [TEST 2026-12-25] item 15
 RUMUS_BACA = {"beegnyc", "agent-video-editor"}  # [TEST 2026-12-25] item 16, never averaged
+# [LOCKED environment §1B 2026-12-26] zoom location anchor kinds
+JANGKAR_JENIS = {"laut", "sungai", "pegunungan", "danau", "garis-pantai",
+                 "kota-berlabel", "wilayah-berlabel", "inset"}
+JANGKAR_BERLABEL = {"kota-berlabel", "wilayah-berlabel", "inset"}  # label/inset IS the anchor
+CARA_BACA = {"berlabel", "bentuk"}
+# furniture[] vocabulary; behaviour per zoom is environment §1A [LOCKED]
+FURNITURE = {"banner", "pasukan", "shield", "inset", "legend", "kompas",
+             "scale-bar", "label-wilayah", "label-kota", "tahun",
+             "kartu-tanggal", "subtitle", "border"}
+# [TEST 2026-12-26 Opus A4] fungsi_kalimat -> expected visual.
+# Value: (peran, keluarga_data or None, popup_ok)
+FUNGSI_VISUAL = {
+    "di-mana-ke-mana": ("peta", None, False),
+    "siapa": ("data", "tokoh", True),            # kartu tokoh, or pop-up on map
+    "hubungan-keluarga": ("data", "relasi", False),
+    "angka-diperselisihkan": ("data", "klaim-banding", False),
+    "sebab-akibat": ("data", "rantai", False),
+    "dampak-manusia": ("still", None, False),
+    "peristiwa": ("data", "peristiwa", False),   # 5th data family, not in Opus table
+}
+KELUARGA_DATA = {"tokoh", "peristiwa", "klaim-banding", "relasi", "rantai"}
+# [TEST 2026-12-26 Opus A5] motion mode derived from efek.jenis, never
+# typed: lines/circles/highlights stepped; wash/troops/camera continuous.
+# Kinds not listed have no derived mode yet (NOT MEASURED, not guessed).
+MODE_EFEK = {
+    "route-draw": "stepped", "arrow-grow": "stepped",
+    "leader-grow": "stepped", "highlight": "stepped", "dim": "stepped",
+    "container-fill": "stepped", "label-stagger": "stepped",
+    "pin-drop": "stepped", "contact-pop": "stepped",
+    "hatch-grow": "stepped", "counter": "stepped",
+    "wash-reveal": "kontinu", "border-morph": "kontinu",
+    "merge": "kontinu", "trail-fade": "kontinu",
+}
+
+def is_num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 CODE_RE = re.compile(r"(SP-\d+|BELUM ADA|vonis_|status\s*:|TODO|UNVERIFIED|\b[A-Z]\d+-\d+[a-z]?\b)")
 
 def word_in(phrase, text):
@@ -66,6 +118,68 @@ def check_asset_status(k, ref, assets, stage, fails, warns, held=None):
     else:
         fails.append(f"{k}: aset_ref {ref!r} status {assets[ref]!r} in asset manifest not recognised: NOT MEASURED")
 
+def check_furniture(k, b, fails, warns):
+    """Declared furniture[] against environment §1A [LOCKED 2026-12-26].
+
+    Entries are names, or {jenis, sifat: sementara|permanen} where the
+    temporary/permanent distinction matters (inset/legend). Missing
+    declaration on a map beat WARNs [TEST item 23] — absence is not
+    proof of violation; a declared violation of §1A FAILs. Compass /
+    scale-bar zoom bands are numeric [TEST] in §1A, not gated here.
+    """
+    furn = b.get("furniture")
+    if furn is None:
+        if b.get("peran") == "peta":
+            warns.append(f"{k}: furniture[] not declared on map beat; §1A check NOT MEASURED "
+                         "[TEST item 23: warns, does not hold gate]")
+        return
+    if not isinstance(furn, list):
+        warns.append(f"{k}: furniture must be a list [TEST item 23: warns, does not hold gate]")
+        return
+    jenis_list, sifat = [], {}
+    for entry in furn:
+        if isinstance(entry, str):
+            jenis_list.append(entry)
+        elif isinstance(entry, dict) and isinstance(entry.get("jenis"), str):
+            jenis_list.append(entry["jenis"])
+            sifat[entry["jenis"]] = entry.get("sifat")
+        else:
+            warns.append(f"{k}: furniture entry {entry!r} not a name or {{jenis, sifat}} "
+                         "[TEST item 23: warns, does not hold gate]")
+    for j in jenis_list:
+        if j not in FURNITURE:
+            warns.append(f"{k}: furniture {j!r} not in {sorted(FURNITURE)} "
+                         "[TEST item 23: warns, does not hold gate]")
+    present = set(jenis_list)
+    zoom_jenis = (b.get("zoom") or {}).get("jenis") if b.get("peran") == "peta" else None
+    war_micro = zoom_jenis in ("war", "micro")
+    troops_declared = "pasukan" in present or bool(b.get("pasukan"))
+    if "banner" in present and war_micro:
+        fails.append(f"{k}: banner on {zoom_jenis} beat (environment §1A locked: banner world-theatre only)")
+    if "banner" in present and b.get("peran") != "peta":
+        fails.append(f"{k}: banner on non-map beat (environment §1A locked: banner is map furniture, world-theatre only)")
+    if "banner" in present and troops_declared:
+        fails.append(f"{k}: banner together with troop block (environment §1A locked: never together, no morph)")
+    if "pasukan" in present and not war_micro:
+        fails.append(f"{k}: troop-block furniture outside war/micro (environment §1A locked: troop + leader shield war/micro only)")
+    if "shield" in present and not war_micro:
+        fails.append(f"{k}: leader shield furniture outside war/micro (environment §1A locked)")
+    if "inset" in present and not war_micro:
+        fails.append(f"{k}: inset outside war/micro (environment §1A locked: conditional brief inset only after war/micro cut)")
+    for j in ("inset", "legend"):
+        if sifat.get(j) == "permanen":
+            fails.append(f"{k}: permanent {j} (environment §1A locked: conditional/brief, then fade)")
+    if "kartu-tanggal" in present and not war_micro:
+        fails.append(f"{k}: date card outside war/micro (environment §1A locked: it replaces the year at war/micro)")
+    if "tahun" in present and war_micro:
+        fails.append(f"{k}: year furniture on {zoom_jenis} beat (environment §1A locked: date card replaces it)")
+    if jenis_list.count("label-wilayah") > 3:
+        warns.append(f"{k}: {jenis_list.count('label-wilayah')} territory labels declared; §1A allows at most 2-3 at close zoom "
+                     "[TEST item 23: warns, does not hold gate]")
+    if b.get("peran") == "peta" and "subtitle" not in present:
+        warns.append(f"{k}: subtitle not in furniture[] (§1A: subtitle always, quote cards excepted) "
+                     "[TEST item 23: warns, does not hold gate]")
+
 def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     fails, warns, held, infos = [], [], [], []
     beats = m.get("beats") or []
@@ -88,6 +202,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     if beats[0].get("peran") != "rel":
         fails.append("first beat must be the opening rel beat")
     seen, covered, prev_frame, img_hash = set(), [], None, {}
+    nm_mode = nm_fungsi = nm_cut_lag = 0
+    gap_records = []  # (longest empty gap s, kode) per measured map beat
     for b in beats:
         k = b.get("kode", "?")
         if k in seen: fails.append(f"{k}: duplicate kode")
@@ -143,15 +259,66 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if h and h in img_hash and not b.get("echo_of"):
                 fails.append(f"{k}: duplicate image sha256 also in {img_hash[h]} without echo_of")
             if h: img_hash[h] = k
-        aksi = 0
+        # [TEST 2026-12-26 Opus A1/A5/A6] internal-beat contract per efek:
+        # mulai (s from beat start), target, redup[] (dimmed, [] = none,
+        # explicit), keadaan_akhir; mode derived from jenis, never typed.
+        mulai_list = []
         for e in b.get("efek") or []:
+            if not isinstance(e, dict):
+                warns.append(f"{k}: efek entry not an object [TEST item 22: warns, does not hold gate]")
+                continue
             if not word_in(e.get("kata_pemicu", ""), b.get("vo")):
                 warns.append(f"{k}: kata_pemicu {e.get('kata_pemicu')!r} not a word/phrase in vo [TEST: warns, does not hold gate]")
-            else:
-                aksi += 1
             if "[BELUM ADA DI ENGINE]" in str(e.get("jenis", "")):
                 (fails if stage == "render" else warns).append(
                     f"{k}: uninstalled effect" + (" cannot enter render" if stage == "render" else " (sheet stage)"))
+            mulai = e.get("mulai")
+            if not is_num(mulai) or mulai < 0 or (dur and mulai >= dur):
+                warns.append(f"{k}: efek {e.get('jenis')!r} mulai {mulai!r} missing/not in [0, durasi_detik) "
+                             "[TEST item 22: warns, does not hold gate]")
+            else:
+                mulai_list.append(float(mulai))
+            if not (isinstance(e.get("target"), str) and e["target"].strip()):
+                warns.append(f"{k}: efek {e.get('jenis')!r} target missing/empty [TEST item 22: warns, does not hold gate]")
+            redup = e.get("redup")
+            if not isinstance(redup, list) or not all(isinstance(x, str) and x.strip() for x in redup):
+                warns.append(f"{k}: efek {e.get('jenis')!r} redup must be a list of names ([] = nothing dimmed) "
+                             "[TEST item 22: warns, does not hold gate]")
+            if not (isinstance(e.get("keadaan_akhir"), str) and e["keadaan_akhir"].strip()):
+                warns.append(f"{k}: efek {e.get('jenis')!r} keadaan_akhir missing/empty [TEST item 22: warns, does not hold gate]")
+            mode = MODE_EFEK.get(e.get("jenis"))
+            if mode is None:
+                nm_mode += 1
+            elif e.get("mode_gerak") is not None and e["mode_gerak"] != mode:
+                warns.append(f"{k}: efek {e.get('jenis')!r} mode_gerak {e['mode_gerak']!r} != derived {mode!r} "
+                             "(mode is derived from jenis, never typed) [TEST item 22: warns, does not hold gate]")
+        if mulai_list != sorted(mulai_list):
+            warns.append(f"{k}: efek not ordered by mulai {mulai_list} [TEST item 22: warns, does not hold gate]")
+        # [TEST 2026-12-26 Opus A4] visual choice by sentence function
+        if b.get("peran") != "rel":
+            fungsi = b.get("fungsi_kalimat")
+            if fungsi not in FUNGSI_VISUAL:
+                nm_fungsi += 1
+                warns.append(f"{k}: fungsi_kalimat {fungsi!r} missing/not in {sorted(FUNGSI_VISUAL)} "
+                             "[TEST item 24: warns, does not hold gate]")
+            else:
+                peran_want, keluarga_want, popup_ok = FUNGSI_VISUAL[fungsi]
+                keluarga = b.get("keluarga_data")
+                if b.get("peran") == "data" and keluarga not in KELUARGA_DATA:
+                    warns.append(f"{k}: keluarga_data {keluarga!r} missing/not in {sorted(KELUARGA_DATA)} "
+                                 "[TEST item 24: warns, does not hold gate]")
+                match = (b.get("peran") == peran_want
+                         and (keluarga_want is None or keluarga == keluarga_want)) \
+                    or (popup_ok and b.get("peran") == "peta" and bool(b.get("popup")))
+                if not match:
+                    want = peran_want + (f"/{keluarga_want}" if keluarga_want else "")
+                    got = str(b.get("peran")) + (f"/{keluarga}" if keluarga else "")
+                    if isinstance(b.get("alasan_visual"), str) and b["alasan_visual"].strip():
+                        infos.append(f"{k}: fungsi_kalimat {fungsi} wants {want}, beat is {got}; "
+                                     f"alasan_visual recorded [TEST item 24]")
+                    else:
+                        warns.append(f"{k}: fungsi_kalimat {fungsi} wants {want}, beat is {got}, "
+                                     "no alasan_visual [TEST item 24: warns, does not hold gate]")
         tl = b.get("teks_layar")
         if tl is None: tl = []
         if not isinstance(tl, list) or not all(isinstance(x, str) for x in tl):
@@ -166,12 +333,30 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 fails.append(f"{k}: zoom.jenis {z['jenis']} superseded; use kontinu/war/micro")
             elif z.get("jenis") not in ZOOM_OK:
                 fails.append(f"{k}: map beat without valid zoom.jenis")
-            for f in ("dari", "ke", "gerak", "kata_pemicu"):
+            for f in ("dari", "ke", "gerak"):
                 if z.get(f) in (None, ""): fails.append(f"{k}: zoom.{f} missing")
             if z.get("gerak") and z["gerak"] not in GERAK:
                 fails.append(f"{k}: zoom.gerak {z['gerak']!r} invalid")
+            # gerak=tahan: camera holds, no trigger word required
+            # (2026-12-26 Opus A2); a declared one must still be in vo.
+            if z.get("gerak") != "tahan" and not z.get("kata_pemicu"):
+                fails.append(f"{k}: zoom.kata_pemicu missing (only gerak=tahan may omit it)")
             if z.get("kata_pemicu") and not word_in(z["kata_pemicu"], b.get("vo")):
                 fails.append(f"{k}: zoom.kata_pemicu not a word/phrase in vo")
+            # [LOCKED environment §1B] named geographic anchor per map beat
+            jl = b.get("jangkar_lokasi")
+            if not isinstance(jl, dict) or not all(
+                    isinstance(jl.get(f), str) and jl[f].strip()
+                    for f in ("nama", "jenis", "cara_baca")):
+                fails.append(f"{k}: jangkar_lokasi {{nama, jenis, cara_baca}} missing/empty "
+                             "on map beat (environment §1B locked: zoom never stops unnamed)")
+            else:
+                if jl["jenis"] not in JANGKAR_JENIS:
+                    fails.append(f"{k}: jangkar_lokasi.jenis {jl['jenis']!r} not in {sorted(JANGKAR_JENIS)} (environment §1B)")
+                if jl["cara_baca"] not in CARA_BACA:
+                    fails.append(f"{k}: jangkar_lokasi.cara_baca {jl['cara_baca']!r} not in {sorted(CARA_BACA)} (environment §1B)")
+                elif jl["jenis"] in JANGKAR_BERLABEL and jl["cara_baca"] != "berlabel":
+                    fails.append(f"{k}: jangkar_lokasi {jl['jenis']} is the label/inset itself; cara_baca must be berlabel (environment §1B)")
             if not b.get("alasan_zoom"): warns.append(f"{k}: alasan_zoom missing [TEST: warns, does not hold gate]")
             if z.get("jenis") == "war" and b.get("frame_km") not in (350, 350.0):
                 fails.append(f"{k}: war frame_km must be 350")
@@ -181,11 +366,29 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if kan and (b.get("frame_km") is None or kan.get("frame_km") is None
                         or b["frame_km"] != kan["frame_km"]):
                 warns.append(f"{k}: frame_km != kanvas.frame_km (both required) [TEST: warns, does not hold gate]")
-            aksi += sum(1 for p in b.get("pasukan") or [] if p.get("gerak") is True or p.get("kontak") is True)
-            if dur > 6 and aksi < 2 and not b.get("alasan_peta_lama"):
-                warns.append(f"{k}: map >6s with <2 triggered actions, no alasan_peta_lama [TEST figure]")
-            elif dur > 3 and aksi == 0:
-                warns.append(f"{k}: map >3s without action [TEST figure]")
+            check_furniture(k, b, fails, warns)
+            # [TEST 2026-12-26 Opus A6] longest empty gap measured from
+            # efek mulai times (head 0->first, interior, tail last->end),
+            # not effect count: two effects at 0s/1s in a 10s beat leave
+            # a 9s tail. Acting troops / pop-up are untimed actions: the
+            # gap is then an upper bound and does not WARN.
+            if dur:
+                points = sorted(mulai_list)
+                gaps = [points[0] if points else dur]
+                gaps += [y - x for x, y in zip(points, points[1:])]
+                if points:
+                    gaps.append(dur - points[-1])
+                longest = max(gaps)
+                gap_records.append((longest, k))
+                untimed = bool(b.get("popup")) or any(
+                    isinstance(p, dict) and (p.get("gerak") is True or p.get("kontak") is True)
+                    for p in b.get("pasukan") or [])
+                if longest > 6 and not b.get("alasan_peta_lama") and not untimed:
+                    warns.append(f"{k}: jeda kosong terpanjang {longest:.2f}s (>6s) without alasan_peta_lama "
+                                 "[TEST item 22 figure; empty-map principle locked]")
+                elif longest > 3 and not untimed:
+                    warns.append(f"{k}: jeda kosong terpanjang {longest:.2f}s (>3s) "
+                                 "[TEST item 22 figure; empty-map principle locked]")
             frame = (b.get("pusat"), z.get("dari"), z.get("ke"))
             if not b.get("pusat"):
                 warns.append(f"{k}: map beat without pusat; same-frame check degraded")
@@ -198,6 +401,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                     warns.append(f"{k}: popup should be {{aset_ref, kata_pemicu in vo}} on a map beat [TEST: warns, does not hold gate]")
         else:
             prev_frame = None
+            check_furniture(k, b, fails, warns)
             if b.get("popup"):
                 warns.append(f"{k}: popup only on map beats [TEST propagation: warns, does not hold gate]")
         if b.get("peran") == "still":
@@ -286,7 +490,22 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                                      "[TEST item 16: warns, does not hold gate]")
                 else:
                     nm_zoom_timing += 1
-        # 17 graphic lag: >0.5s early, content >1s late, element >0.6s after word
+        # 17 sync tolerance, one table per kind (2026-12-26 Opus A3):
+        # cut [TEST] 0.3-0.8s after VO onset; efek/panel entry
+        # [-0.5, +0.6]s of trigger word, content <=1s after entering;
+        # still/data keyword lag <=1s [LOCKED still ST-37] FAILs beyond.
+        # 05 sync-rules visual-onset target (0-300ms, max 1s) is a
+        # different quantity, owned there, not re-measured here.
+        cut_lag = b.get("lag_cut_detik")
+        if b.get("peran") != "rel":
+            if not is_num(cut_lag):
+                nm_cut_lag += 1
+            elif not 0.3 <= cut_lag <= 0.8:
+                warns.append(f"{k}: lag_cut_detik={cut_lag}s outside [0.3, 0.8]s after VO onset "
+                             "[TEST item 17 cut row: warns, does not hold gate]")
+        beat_lag = b.get("lag_detik")
+        if b.get("peran") in ("still", "data") and is_num(beat_lag) and beat_lag > 1:
+            fails.append(f"{k}: still/data keyword lag {beat_lag}s > 1s (still ST-37 locked, ep2+ ERROR)")
         lags = [("lag_detik", b.get("lag_detik"))]
         for e in b.get("efek") or []:
             if isinstance(e, dict):
@@ -309,6 +528,15 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                  "(need zoom.selesai_detik + label_baca.mulai_detik); "
                  f"pertanyaan_peta {'present' if any(b.get('pertanyaan_peta') for b in beats) else 'NOT MEASURED (absent)'}, "
                  f"grammar_sambungan {'present' if m.get('grammar_sambungan') else 'NOT MEASURED (absent)'}")
+    if gap_records:
+        longest, lk = max(gap_records)
+        infos.append(f"jeda kosong terpanjang [TEST item 22]: {longest:.2f}s on {lk} "
+                     f"(measured on {len(gap_records)} map beat(s) from efek mulai, "
+                     "upper bound where acting troops/pop-up are untimed; "
+                     "internal-beat spacing 1.5-3s is the [TEST] figure, reported not gated)")
+    infos.append(f"items 22/24/17-cut coverage [TEST]: efek mode NOT MEASURED on {nm_mode} effect(s) "
+                 f"(jenis outside derived-mode table), fungsi_kalimat missing/invalid on {nm_fungsi} beat(s), "
+                 f"lag_cut_detik missing on {nm_cut_lag} non-rel beat(s)")
     # 18 pacing distribution: reported, never a score/target
     durs = [b["durasi_detik"] for b in beats
             if isinstance(b.get("durasi_detik"), (int, float))

@@ -5,14 +5,17 @@ Candidate set [UNSELECTED, awaiting Skipper verdict 2026-12-26].
 Skipper order: "Shield ini. Coba kamu perkaya dengan menggunakan
 ck3 atau eu4 data shield".
 
-Licence discipline: NO Paradox game asset is copied. CK3/EU4 game
-content (flag/CoA image files) is copyright Paradox Interactive;
-Paradox Wikis article text is CC BY-SA 3.0 but images may carry a
-different licence. Only heraldic FACTS (field colour, pattern,
-charge) are taken, cross-checked against historical sources, and
-every charge is redrawn here with PIL. A charge is drawn only when
-verified for the party in 1251-1264; otherwise the shield stays
-plain in the party colour and is marked BELUM VERIFIED.
+Licence discipline (synced 2026-12-26): Paradox CK3 CoA / EU4 flag
+assets ARE locked and copied (full sets in ../../coa and ../../flag,
+[LOCKED Skipper 2026-12-26 11:02]; shield tokens are rendered from
+them by shield_flag_coa.py) with mandatory dual credit — fan source
+(ck3db.com/eu4db.com) + Paradox Interactive mention (flag-rules
+template). Game art remains (c) Paradox Interactive; no licence
+beyond the fan-source statement is claimed. This module itself
+copies no game image: it is the verified-charge record (heraldic
+facts cross-checked for 1251-1264, BELUM VERIFIED where unchecked),
+kept as data; its code-redrawn shields are superseded, not
+production (shield-rules).
 
 Render: python3 creator/scripts/shield.py --alpha-dir result/shield
 """

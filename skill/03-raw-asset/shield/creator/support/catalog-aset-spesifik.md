@@ -49,7 +49,7 @@ and nothing here is selected for v2 yet. Every entry is
   their recorded historical sources, not on a third-party asset licence.
 - Files: 4 data/registry files listed + shared drawing modules
 
-### I2. Ship v4 token set — [UNSELECTED — awaiting Skipper selection]
+### I2. Ship v4 token set — [SUPERSEDED + DELETED Skipper 2026-12-26; replaced by single generative ship, LOCKED 2026-12-26 16:51, home ../../ship]
 
 - Source (exact): `engines/ship-v4-terkunci/` — `png/ship-<faction>-war48.png`,
   `png/ship-<faction>-micro86.png`, `png/ship-<faction>-besar300.png`
@@ -96,7 +96,7 @@ and nothing here is selected for v2 yet. Every entry is
 - Licence: own code.
 - Files: shared module (counted under I1/I6 drawing code)
 
-### I5. Castle disc logo and place marks — [UNSELECTED — awaiting Skipper selection]
+### I5. Castle disc logo and place marks — [SUPERSEDED Skipper 2026-12-26; important city = round city pin besar gold ring, home ../../city-pin]
 
 - Source (exact): `engines/atlas-chronicle-1204/engine-block/mapstyle/symbols.py`
   (`castle_illus`, `house`, `church`),

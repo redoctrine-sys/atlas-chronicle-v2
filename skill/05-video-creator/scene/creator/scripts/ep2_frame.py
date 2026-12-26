@@ -231,13 +231,11 @@ def draw_legend(frame, title, entries, height=None):
         elif kind == "city":
             d.ellipse([cx - 7, ey - 7, cx + 7, ey + 7], fill=RED,
                       outline=(250, 242, 222), width=2)
-        elif kind == "event":  # castle disc tanpa ring
-            d.ellipse([cx - 13, ey - 13, cx + 13, ey + 13], fill=RED)
-            d.rectangle([cx - 7, ey - 4, cx + 7, ey + 8],
-                        fill=(246, 239, 222))
-            for dx in (-7, -2, 3):
-                d.rectangle([cx + dx, ey - 9, cx + dx + 4, ey - 4],
-                            fill=(246, 239, 222))
+        elif kind == "event":  # city-pin besar ring emas (castle disc superseded 2026-12-26)
+            d.ellipse([cx - 13, ey - 13, cx + 13, ey + 13], fill=RED,
+                      outline=(212, 168, 60), width=4)
+            d.ellipse([cx - 4, ey - 4, cx + 4, ey + 4],
+                      fill=(246, 239, 222))
         elif kind == "river":
             pts = [(cx - 22 + t * 44 / 40,
                     ey + 6 * math.sin(t / 40 * math.pi * 1.6))

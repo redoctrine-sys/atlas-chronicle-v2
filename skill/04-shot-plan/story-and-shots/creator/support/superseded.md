@@ -7,9 +7,10 @@ active rules. Do not revive without a new Skipper verdict.
   tactical 1000 / war 350 / micro 20 km, locked 2026-12-22/23,
   SP-5) — superseded 2026-12-25 10:28–10:29 by Vox world map +
   continuous zoom; region/tactical deleted, war/micro kept.
-- PENDING (not superseded): banner/inset/legend furniture of the
-  five-level system vs continuous zoom — awaiting Skipper's verdict
-  on the zoom proof; neither set is locked for zoom beats.
+- Five-level banner/inset/legend furniture (permanent inset/legend,
+  banner region/tactical only) — superseded 2026-12-26 13:46 WIB by
+  furniture per zoom [LOCKED Skipper, environment §1A]: conditional
+  inset/legend, banner world-to-theatre vs troop war/micro.
 - Documentary source-class-first order (lock each shot's visual
   source class before footage search) — superseded 2026-12-25 by
   raw-asset-first stage order (03 before 04).
@@ -50,8 +51,8 @@ without a new Skipper verdict.
 - Removing subtitles/VO-repeating text (Mayer redundancy) — subtitles
   are mandatory [LOCKED]; not proposed.
 - Mandatory locator inset / levelled zoom chain — revives deleted
-  level categories + pending furniture; orientation chain kept [TEST],
-  inset not.
+  level categories; orientation chain kept [TEST]; inset is
+  conditional only per furniture lock 2026-12-26 13:46 (environment §1A), never mandatory/permanent.
 - Match cut / speed ramp as defaults — rarely anchored on maps;
   ramp conflicts with one slow camera move [TEST prologue].
 - Generate storyboard/still first, search assets after — inverts

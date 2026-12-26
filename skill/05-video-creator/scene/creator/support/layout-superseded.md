@@ -12,7 +12,7 @@ One line each.
   square inset border -> SUPERSEDED same day.
 - Legend width 304; inset 340×192; legend touching border ->
   SUPERSEDED 2026-12-22 by 272 / 272×154 / 32 px.
-- City/event rings -> SUPERSEDED; castle disc only.
+- Castle disc important-city mark -> SUPERSEDED 2026-12-26 by round city pin besar, gold ring (03-raw-asset/city-pin).
 - Whole-world 272×154 inset on fullscreen data sheet ->
   SUPERSEDED 2026-12-24 by readable region crop [TEST].
 - Inset over a still -> SUPERSEDED 2026-12-24 [TEST]: stills

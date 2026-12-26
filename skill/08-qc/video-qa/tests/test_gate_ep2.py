@@ -359,7 +359,7 @@ def main():
         _rleg == 'tetap' and _rout[1] > _rout[0] and _rout[1] >= _rout[2],
         'piksel=%s' % (_rout,))
 
-    # 0a1e. shield/river/border polos/tanpa ring (21:52, floral dibatalkan 22:07)
+    # 0a1e. shield/river/border polos + city-pin ring emas (2026-12-26; floral dibatalkan 22:07)
     rc, t, out = run_preflight(
         [shot_pembuka()], [pembuka()],
         style_extra=dict(shield_river_plakat_terkunci=dict(
@@ -377,6 +377,7 @@ def main():
         rc == 2 and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
         [shot_pembuka(shield_style='terverifikasi-polos', river_style='curve-chaikin',
+                      event_ring='emas-city-pin-besar',
                       legend_border='plakat-subtitle-radius8-garis-ganda-sepia',
                       inset_border='plakat-subtitle-radius8-garis-ganda-sepia')],
         [pembuka()])
@@ -673,13 +674,13 @@ def main():
          _Image.new('RGB', (272, 154), (170, 180, 140)))
     _band_px = sum(1 for _x in range(60, 290)
                    if _panel.getpixel((_x, 43)) != _parch)
-    cek('renderer shield/legend plakat subtitle: Abbasid hitam polos, Mongol putih polos, legend tanpa shield/ring, border legend+inset sama box subtitle radius8 garis ganda sepia, subtitle y=1029',
+    cek('renderer shield/legend plakat subtitle: Abbasid hitam polos, Mongol putih polos, legend tanpa shield, city-pin ring emas, border legend+inset sama box subtitle radius8 garis ganda sepia, subtitle y=1029',
         _sn('abbasid', (0, 150, 150)) == ((24, 22, 20), None)
         # Mongol putih polos kontras 252,248,238 (Skipper 2026-12-23
         # "Aku ingin kontras", ATURAN-AKTIF shield negara); krem lama
         # 246,239,222 tertangkap gate BLOK_KREM_PANEL, jangan dikunci lagi
         and _sn('mongol', (90, 160, 90)) == ((252, 248, 238), None)
-        and _lts is True and _ekr is None and _syb == 1029
+        and _lts is True and _ekr == 'emas' and _syb == 1029
         and _lb.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia' and _lb.get('radius_px') == 8
         and _ib.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia'
         and _panel.getpixel((34, 34)) == (232, 222, 198)

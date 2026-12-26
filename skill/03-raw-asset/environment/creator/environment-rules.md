@@ -20,7 +20,10 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   Opus band proposals and zoom numbers per beat (1x world, 2–3x
   area, 5–8x local) stay [TEST pending Skipper] until the
   1,500 km still from the locked base proves sharpness, and
-  motion feel awaits his eye verdict. War/micro and
+  motion feel awaits his eye verdict. The 1,500 km proof still
+  was rendered 2026-12-26 from the locked base (§1D, measured
+  156×87 native px, 12.3× upscale) and awaits his eye verdict;
+  bands stay [TEST] until then. War/micro and
   troop blocks are NOT deleted (2026-12-25 wording): war 350 km /
   micro 20 km and war→micro clean cut stay [LOCKED Skipper
   2026-12-22/23]. Region→tactical 0.8 s zoom is superseded with its
@@ -130,6 +133,40 @@ is the one canonical home for the terrain rule.
   (micro 0–2–4 km starting value); final form/timing stays
   [TEST pending Skipper] (T10, §Surfaces).
 
+## §1D Plain base, separate layers, tier render — canonical home
+
+[LOCKED Skipper 2026-12-26 17:59 WIB] plain base with separate
+layers (wash/label/compass as layers), zoom rendered in tiers
+from DEM/vector with a 1,500 km proof still, masks only for
+polities named in the VO. This section is the one canonical home;
+plan + measurements in `support/tier-render-plan.md`, script
+`scripts/tier_render.py`. Newer wins over any older baked-layer
+wording below (episode-1 v4 lock stands for ep1 only).
+
+- Plain base = parchment + DEM relief + coastline/rivers only.
+  Wash, territory/city/sea labels, compass, border, title,
+  subtitle and credit are separate layers composited over it,
+  never baked into a base. The locked framed/dasar world PNGs
+  (§2) are composite reference look (wash/labels/border baked),
+  not plain bases; plain base tiers are BELUM ADA. The old
+  `--polos` render mode still bakes wash + sea labels + credit
+  and does not satisfy this section.
+- Zoom is rendered in tiers: each tier is a fresh DEM + vector
+  render at full frame size for its span, crossfaded/swapped
+  during the zoom; one raster is never scaled through the zoom.
+  Measured 2026-12-26: a 1,500 km frame on Baghdad is 156×87
+  native px in the locked 3840 base (12.3× upscale to 1920) —
+  proof still `result/tier-proof/20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.png`
+  [TEST pending Skipper eye]. Tier spans/crossfade/motion feel
+  stay [TEST pending Skipper]; war 350 km / micro 20 km remain
+  locked generative bases (E11), not tiers.
+- Mask gate: wash-mask, border-line and label are drawn **only
+  for polities named in the VO of that beat**. Unnamed neighbours
+  stay plain parchment — no background wash, no label. A mask
+  for a polity the VO does not name fails review
+  (`tier_render.check_mask_gate`). Subject/vassal named in VO
+  still must have mask + colour + label (§3).
+
 ## §2 Bases and data (E1–E5, E9, E11)
 
 - [LOCKED Skipper 2026-12-25 22:41] World base episode 2+ =
@@ -139,7 +176,9 @@ is the one canonical home for the terrain rule.
   sha256 `d8bb5878…cbe7b1f`, borderless dasar sha256
   `d6a402f7…a40ce6`; sole locked reference entry in the acuan
   manifest (§4). Geography/contour is the old world's; only the
-  base texture changed. **Regional view uses the same world map,
+  base texture changed. Both PNGs are composite (wash/labels/
+  border baked) reference look, not the §1D plain base; plain
+  tiers BELUM ADA. **Regional view uses the same world map,
   different zoom only** — no separate regional base is made or
   locked. This supersedes the flat Vox base surface question and
   the pre-Vox B parchment olive / sea D world look as the ep2+
@@ -191,6 +230,9 @@ is the one canonical home for the terrain rule.
 - [LOCKED Skipper, date unknown] Polity wash masks (E6/E7) are
   factual claims (direct rule/vassal/disputed): source + status
   before render; subject polity must have mask + colour + label.
+  [LOCKED Skipper 2026-12-26 17:59 WIB] Mask/wash/label only for
+  polities named in the VO of that beat (§1D mask gate); unnamed
+  polities get no mask, wash or label, however factual.
   Successor masks dated after the beat year are not exact-year
   borders and must be declared as such. Prolog opening stays plain
   (no wash); prolog masks serve event beats.
@@ -251,7 +293,9 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   0.80/background 0.55/vassal 0.65/grey 0.44, centre 0.24, 16 px
   gradient are the region/tactical-era locked numbers; under
   continuous zoom their zoom-band application is [TEST pending
-  Skipper]. Wash must not resemble/merge into parchment.
+  Skipper]. Since §1D (2026-12-26) the dose applies only to
+  VO-named polities on the wash layer; there is no background
+  wash for unnamed polities. Wash must not resemble/merge into parchment.
   Disputed = diagonal hatching only; vassals overlord colour
   lower opacity. Change by re-rendering base, never patch.
   Locked strong-wash references: `result/wash/20261223-umum-environment-wash-reference-region-wash-kuat-terkunci.png`

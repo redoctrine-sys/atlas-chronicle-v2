@@ -1,5 +1,16 @@
 # Changelog — data-sheets
 
+## [4.1.1] - 2026-12-26
+
+- Who: Kowalski, manifest label repair alongside Skipper's
+  2026-12-26 17:59 WIB environment decision.
+- What: 6 locked T3/P3/A3/C3c entries in result/MANIFEST.json no
+  longer carry the lagging "; UNSELECTED — awaiting Skipper
+  selection" tail (it made classify_status read them unselected,
+  contradicting the 2026-12-23 11:01 lock). Test/UNSELECTED
+  entries untouched.
+- Why: manifest status must match the locked verdict.
+
 ## [4.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:47-17:51 WIB

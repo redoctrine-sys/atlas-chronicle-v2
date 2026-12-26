@@ -11,8 +11,8 @@ profiles live in `support/rigging-rig-profiles.md`.
 Status honesty: the five rigs and the anti-stiff rig are
 [TEST 2026-12-23, Skipper's order to build, feel awaiting his
 verdict]. Their numbers/names are proposals, not locks. Locked
-assets they move (blocks, logos, shields, gradient arrows, ship
-v4, furniture) do not change because a rig moves them.
+assets they move (blocks, logos, shields, gradient arrows, single
+generative ship, furniture) do not change because a rig moves them.
 
 ## Shared data contract
 
@@ -68,9 +68,14 @@ v4, furniture) do not change because a rig moves them.
   thin curved gradient, retreat dashed+gradient, rout hollow
   reverse gradient, shot growing dot. At most 2 arrows per side
   at once [TEST 2026-12-23].
-- [LOCKED 2026-12-22] Ship v4 is the locked naval unit asset
-  (asset home 03-raw-asset/ship). Naval shots
-  without ship v4 fail the gate.
+- [LOCKED Skipper 2026-12-26 16:51 WIB] The single generative
+  ship alpha PNG is the locked naval unit asset (asset home
+  03-raw-asset/ship: `20261226-umum-ship-single-generatif-alpha.png`,
+  plain sail, no logo/CoA; a fleet places this one ship). Ship v4
+  is [SUPERSEDED + DELETED 2026-12-26] and must not be required or
+  used. Naval shots without a ship unit fail the gate; the gate
+  checks `sektor.kapal` presence/truthiness only, never a v4
+  faction name.
 - [LOCKED 2026-12-23] Micro: 20 km zoom, troop block scale 0.70,
   logo scale 0.85, flat top-down castle plan (footprint walls,
   square towers, gate, roof blocks, roads, flat bridge) at any

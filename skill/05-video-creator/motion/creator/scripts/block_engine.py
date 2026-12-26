@@ -459,7 +459,7 @@ def _render_generatif(s, si, _v, _avoid):
                     lebar=(1.6 if _lvl == 'war' else 2.1)))
             for _i2, (_cx, _cy) in enumerate(_pos):
                 _seed += 1
-                if _sek.get('kapal'):   # ship v4 terkunci, tanpa logo/shield
+                if _sek.get('kapal'):   # ship single generatif terkunci 2026-12-26, plain sail tanpa logo/CoA (ship v4 superseded)
                     _wk = _RG.UKURAN_KAPAL[_lvl] * _sk; _hd = _sek.get('hadap') or 'kanan'
                     _g_unit.append(dict(cx=_cx, cy=_cy, warna=_col, unit=None, leader=False, bw=_wk, bh=_wk, seed=_seed, pihak=_pihak,
                                         lebar_panah=1.6, skala_logo=1.0, kapal=_sek['kapal'], hadap=_hd))

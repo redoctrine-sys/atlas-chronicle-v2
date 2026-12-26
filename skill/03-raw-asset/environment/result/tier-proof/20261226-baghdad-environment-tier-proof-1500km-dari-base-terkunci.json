@@ -1,0 +1,30 @@
+{
+ "proof": "1500km-wide frame centred on Baghdad, cropped from the locked composite base-dasar and Lanczos-upscaled to 1920x1080; proves single-raster scaling, NOT a tier render and NOT a plain base (wash/labels baked in source remain visible)",
+ "source": "result/world-map/20261225-baghdad-environment-world-map-base-dasar-3840.png",
+ "source_size_px": [
+  3840,
+  2160
+ ],
+ "centre_lon_lat": [
+  44.37,
+  33.31
+ ],
+ "centre_px_in_source": [
+  2347.9,
+  696.6
+ ],
+ "span_km": 1500,
+ "deg_lon_wide": 16.12,
+ "native_crop_px": [
+  156,
+  87
+ ],
+ "native_km_per_px": 9.62,
+ "upscale_factor_to_1920": 12.31,
+ "tier_target_km_per_px_at_3840": 0.391,
+ "laplacian_variance_native_crop": 333.93,
+ "laplacian_variance_upscaled_still": 1.64,
+ "still_png": "20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.png",
+ "still_sha256": "b76e30cf4ea594c18d63495f0ef9af1ddd8c999d99c50e1a0fdd833ab0f18060",
+ "status": "test — proof still awaiting Skipper eye verdict; numeric zoom bands stay [TEST] until verdicted"
+}

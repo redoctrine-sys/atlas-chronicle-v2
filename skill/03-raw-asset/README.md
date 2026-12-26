@@ -24,7 +24,7 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`rel-thumbnail/`](rel-thumbnail/README.md) | Rel Thumbnail episode thumbnail surface: locked plain parchment + locked blurred-brush wash map + generative gradient old-style font centred large, multiply composite; per episode only the font layer is regenerated (Skipper locked 2026-12-26). |
 | [`rel-timeline/`](rel-timeline/README.md) | Rel Timeline collage model locked Skipper 2026-12-26: per-arc rails, still collage prolog+blocks+epilog, descriptions without border, leader lines ending in round dots. |
 | [`flag/`](flag/README.md) | Every EU4 country flag copied as a candidate set [UNSELECTED] awaiting Skipper lock verdict, per-file source and licence in its MANIFEST. Shield tokens live in `shield/`. |
-| [`coa/`](coa/README.md) | Every CK3 coat of arms copied as a candidate set [UNSELECTED] awaiting Skipper lock verdict, per-file source and licence in its MANIFEST. Shield tokens live in `shield/`. |
+| [`coa/`](coa/README.md) | Every CK3 coat of arms copied, full set [LOCKED Skipper 2026-12-26 11:02] with dual credit (ck3db.com + Paradox mention), per-file source and licence in its MANIFEST. Shield tokens live in `shield/`. |
 | [`typography/`](typography/README.md) | Select and prove Atlas type: Alegreya family (SIL OFL 1.1), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live here (T8); this folder owns fonts and text rules. |
 
 Each skill folder carries `SKILL.md` (the rules), `VERSION`,

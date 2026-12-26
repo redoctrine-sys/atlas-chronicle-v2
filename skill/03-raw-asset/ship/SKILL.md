@@ -1,6 +1,6 @@
 ---
 name: ship
-description: "Ship v4 tokens per faction and zoom size. Specific raw-asset folder (Skipper 2026-12-26 10:56 WIB: icons-tokens container deleted, assets live in specific folders flag/coa/troop/etc directly in 03-raw-asset). Code in creator/scripts/, images in result/, MANIFEST per folder."
+description: "Single generative ship alpha PNG, plain sail no logo, locked Skipper 2026-12-26; old ship v4 set and code deleted from repo. Specific raw-asset folder directly in 03-raw-asset. Images in result/, MANIFEST per folder."
 ---
 
 # ship
@@ -8,6 +8,7 @@ description: "Ship v4 tokens per faction and zoom size. Specific raw-asset folde
 Two lanes:
 
 - **Creator** — `creator/ship-rules.md`, canonical home for
-  ship rules; code in `creator/scripts/`.
+  ship rules.
 - **Review/QC** — `review-qc/review-checklist.md`.
-- `result/` holds the ship images plus `result/MANIFEST.json`.
+- `result/` holds the single locked ship alpha PNG plus
+  `result/MANIFEST.json`.

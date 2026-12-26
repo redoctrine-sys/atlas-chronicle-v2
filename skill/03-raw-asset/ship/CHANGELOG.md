@@ -1,5 +1,21 @@
 # Changelog — ship
 
+## [2.0.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's orders 2026-12-26 16:51 WIB
+  ("Oke kunci ship pakai yang ini"; "yang sebelumnya di
+  repo dihapus").
+- What: locked the single generative ship alpha PNG
+  (1629x1344, plain sail no logo/CoA, cream fill behind
+  the sail removed) as the only ship asset; deleted the
+  old ship v4 result set (21 files) and its code
+  `ship.py` / `ship_venesia.py` from the repo. Multiple-
+  ship versions rejected by Skipper, not entered.
+- Why: Skipper liked the Kowalski generative ship on the
+  map and chose single ship only with clean alpha.
+- Status: [LOCKED Skipper 2026-12-26 16:51 WIB]; ship v4
+  [SUPERSEDED + DELETED], git history at a0ef399.
+
 ## [1.0.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's final order 2026-12-26 10:56

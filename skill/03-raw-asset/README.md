@@ -15,7 +15,7 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`panah-gerak/`](panah-gerak/README.md) | Gradient-A movement arrows, five types [LOCKED Skipper 2026-12-26], alpha PNG per type. |
 | [`panah-contact/`](panah-contact/README.md) | Red circled-X contact mark. |
 | [`shield/`](shield/README.md) | Shield tokens rendered from flag/coa assets [LOCKED Skipper 2026-12-26], alpha PNG per party. |
-| [`ship/`](ship/README.md) | Ship v4 tokens [LOCKED Skipper 2026-12-22]. |
+| [`ship/`](ship/README.md) | Single generative ship alpha PNG, plain sail no logo [LOCKED Skipper 2026-12-26]; old ship v4 deleted. |
 | [`castle/`](castle/README.md) | Castle flat-plan denah + disc marks. |
 | [`pin-api/`](pin-api/README.md) | Place pins; generative stop-motion fire over a burning city's pin [LOCKED Skipper 2026-12-26], alpha PNG 70% opacity. |
 | [`banner-label/`](banner-label/README.md) | Banners, tags, legend, place labels. |

@@ -1,12 +1,12 @@
 # ship
 
-Ship v4 tokens per faction and zoom size. Specific folder directly in `03-raw-asset/` —
-Skipper deleted the icons-tokens container 2026-12-26
-10:56 WIB ("atau malah dihapus aja icon token, langsung
-spesifik, flag, troop dll"); this asset kind is its own
-home. Rules in `creator/ship-rules.md`, code in
-`creator/scripts/`, images in `result/`, per-file source
-and licence in `result/MANIFEST.json` where present.
+Single generative ship, alpha PNG, plain sail with no logo
+[LOCKED Skipper 2026-12-26 16:51 WIB]. Specific folder
+directly in `03-raw-asset/`. Rules in
+`creator/ship-rules.md`, images in `result/`, per-file
+source and licence in `result/MANIFEST.json`. The old
+ship v4 set and code were deleted from the repo on
+Skipper's order 2026-12-26 (git history at a0ef399).
 Changelog records who changed what and why; `VERSION`
 matches the top entry.
 

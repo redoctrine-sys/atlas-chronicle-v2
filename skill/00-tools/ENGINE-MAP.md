@@ -19,7 +19,7 @@ verified), compile-checked. No behaviour changed in this split.
 | 01-script/script-forge | 0 | no engine code; script gate already in v2 |
 | 02-voice-over/vo-production | 0 | no engine code; VO manifest/gate already in v2 |
 | 03-raw-asset/environment | 18 | map base builders: world/region/tactical/war, DEM terrarium, terrain, parchment, sea/river, masks, zoom base |
-| 03-raw-asset/{troop,panah-gerak,shield,ship,banner-label,flag,coa} | 18 | specific asset code per folder (Skipper 2026-12-26): troop, panah_gerak, shield+shield_flag_coa+shield_castle_banner, ship+ship_venesia, banner_* (9), ambil_flag, ambil_coa; terrain folder deleted Skipper 2026-12-26, its glyph/frame/region code is git history at a8933f5 |
+| 03-raw-asset/{troop,panah-gerak,shield,ship,banner-label,flag,coa} | 18 | specific asset code per folder (Skipper 2026-12-26): troop, panah_gerak, shield+shield_flag_coa+shield_castle_banner, banner_* (9); ship code deleted with ship v4 Skipper 2026-12-26, single generative ship alpha only, ambil_flag, ambil_coa; terrain folder deleted Skipper 2026-12-26, its glyph/frame/region code is git history at a8933f5 |
 | 03-raw-asset/data-sheets | 5 | data-sheet panel, info, family tree (pohon_keluarga), claim sheet + test |
 | 03-raw-asset/typography | 2 | label hierarchy, subtitle plaque |
 | 03-raw-asset/rel-timeline | 3 | Rel Timeline collage code (rel_timeline_collage.py) + per-arc/reference predecessors; old thumbnail engine deleted with thumbnail/ Skipper 2026-12-26 |

@@ -1,5 +1,22 @@
 # Changelog — icons-tokens
 
+## [5.1.1] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdict 2026-12-26 09:54 WIB on the
+  per-asset glyph-terrain image ("Glyph terrain aku ga cocok.
+  Sepertinya better generatif").
+- What: recorded [REJECTED Skipper 2026-12-26] in
+  `creator/icons-tokens-rules.md` §3 (I11) + checklist row 10:
+  code-drawn terrain glyphs (tree/clump/rock/house/church/castle
+  illustration) do not suit Skipper and are not locked; the
+  replacement direction is generative. This sharpens the existing
+  retired/not-production glyph status with Skipper's own verdict.
+  No new generative terrain asset made (awaiting order); glyph
+  code/assets kept in place, nothing deleted.
+- Why: Skipper judged the glyph-terrain image per asset and
+  rejected it in favour of generative terrain. Patch bump:
+  verdict recorded, no asset or path change.
+
 ## [5.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's verdict 2026-12-26 09:54 WIB on the

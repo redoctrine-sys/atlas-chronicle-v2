@@ -89,3 +89,10 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   texture; no tree/mountain glyphs at far/mid zoom; close-zoom trees/
   mountains from generative base (environment E11). Glyph code is
   history/test, retired as production symbols — see superseded.
+  [REJECTED Skipper 2026-12-26] On the per-asset glyph-terrain image
+  Skipper's verdict: "Glyph terrain aku ga cocok. Sepertinya better
+  generatif" — code-drawn terrain glyphs (tree/clump/rock/house/
+  church/castle illustration, `glyph_terrain.py`/`banner_troop.py`)
+  do not suit and are NOT locked; the replacement direction is
+  generative. No new generative terrain asset is made until Skipper
+  orders it; glyph code/assets stay in place, not deleted.

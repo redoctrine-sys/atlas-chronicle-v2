@@ -39,6 +39,13 @@ Rules in `../creator/banner-label-rules.md`.
   WIB]; a generator-drawn emblem fails review. Base cloth
   colour comes from the 10-colour base set and passes the
   anti-collision check against its CoA.
+- Detailed Gemini set with bearer [LOCKED Skipper
+  2026-12-26 11:43 WIB]: crest ornament above crossbar,
+  beaded/diamond gold trim, side ribbons, tassels/tip
+  pattern per shape, and the pale ink-sketch bearer
+  soldier holding the pole generated together with the
+  banner; a banner without crest detail or without its
+  bearer fails review (old assets kept).
 - Legend = drawn parties only; labels uncovered.
 - Ownership checker PASS with `banner-label` registered; code only
   in `creator/scripts/`, images only in `result/`.

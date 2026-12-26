@@ -92,8 +92,47 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   line (116,84,50) 2 px, inner line inset 4 px alpha 140, cream
   gradient (250,242,222)→(232,214,178), soft shadow. Sizes/type
   T-10/T-11; furniture-per-zoom behaviour environment §1A.
-  Floral legend border cancelled 2026-12-22.
+  Floral legend border cancelled 2026-12-22. Superseded for
+  plaque/legend/inset surfaces by the Opus generative frame
+  model [LOCKED Skipper 2026-12-26 17:06 WIB] below.
 - [LOCKED Skipper, date unknown] Torn-paper UI plates (T9):
   jagged plates + shadow, no straight outline, paper pad
   (238,229,208), grey pads fail, active tag faction colour +
   pointer. Data-sheet panel variants: data-sheets folder.
+
+## Opus generative frame model (plaque/legend/inset/label)
+
+- [LOCKED Skipper 2026-12-26 17:06 WIB] Typography surfaces —
+  title plaque, legend plaque, subtitle plaque, inset and small
+  city labels — use the layered model cut from the original Opus
+  generative frame (`result/contact-sheet/20261226-umum-typography-contact-sheet-opus-frame-asli.png`),
+  not a newly redrawn image. Skipper: "Oke pakai itu. Masukkan ke
+  aset typography".
+- Layers are alpha PNGs at the original frame position,
+  2048×1152, stacked at (0,0): empty plaque below, text above it.
+  Locked layers in `result/`: `plaque/…-opus-plakat-judul-kosong-alpha.png`,
+  `title/…-opus-teks-judul-alpha.png`,
+  `label/…-opus-label-kota-alpha.png`,
+  `plaque/…-opus-plakat-legend-kosong-alpha.png`,
+  `plaque/…-opus-isi-legend-alpha.png`,
+  `plaque/…-opus-plakat-subtitle-kosong-alpha.png`,
+  `inset/…-opus-inset-border-alpha.png` (border only, centre
+  transparent — a separate layer),
+  `inset/…-opus-inset-isi-alpha.png`; proof composite
+  `contact-sheet/…-opus-gabungan.png`. Maker scripts:
+  `creator/scripts/buat_layer_opus.py` (rerun reproduces the
+  locked layers byte-for-byte) and `creator/scripts/buat_sheet_opus.py`.
+- [LOCKED Skipper 2026-12-26 17:06 WIB] Replacement fonts for the
+  original generative lettering on this surface: Cormorant SC
+  (title and small-caps labels) + Pinyon Script (small city
+  labels such as Mosul/Tikrit), both SIL OFL 1.1, bundled in
+  `result/font/cormorant-sc/` and `result/font/pinyon-script/`
+  with their OFL texts. Alegreya (§1) is not the font for this
+  surface; §1 locks stand elsewhere.
+- The inset geography inside the original frame is generator
+  invention, not data: `inset-isi-alpha` is style/proof only and
+  must never be presented as real geography; real inset content
+  goes under the border-only layer.
+- Superseded by this lock for these surfaces: the code-drawn T8
+  parchment-plaque shape language above (kept as record, not
+  deleted); newer [LOCKED] wins.

@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Select and prove Atlas type: Alegreya family (SIL OFL 1.1), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live here (T8); this folder owns fonts and text rules.
+Select and prove Atlas type: Alegreya family (SIL OFL 1.1), Opus generative frame layered plaque/legend/inset/label model with Cormorant SC + Pinyon Script (SIL OFL 1.1, LOCKED Skipper 2026-12-26), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live here (T8, superseded for those surfaces by the Opus model); this folder owns fonts and text rules.
 
 The rules themselves live in `SKILL.md` (one rule, one home); this
 README only explains the folder and points to them.

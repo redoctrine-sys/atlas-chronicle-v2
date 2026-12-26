@@ -1,5 +1,25 @@
 # Changelog — typography
 
+## [4.4.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 17:06 WIB
+  ("Oke pakai itu. Masukkan ke aset typography").
+- What: Opus generative frame layered typography model locked
+  in creator/typography-rules.md; 8 alpha layers (empty title/
+  legend/subtitle plaques, title text, city label, legend
+  content, inset border-only, inset content) + proof composite
+  + original frame in result/, maker scripts in creator/scripts/
+  (rerun byte-identical). Cormorant SC (5 weights) + Pinyon
+  Script bundled in result/font/ with full SIL OFL 1.1 texts,
+  downloaded from Google Fonts GitHub (URLs in MANIFEST.json).
+  T8 code-drawn plaque shape marked superseded for these
+  surfaces, not deleted.
+- Why: plaque/legend/inset/label surfaces use the original Opus
+  generative frame as layers (empty plaque below, text above),
+  with Cormorant SC + Pinyon Script replacing the generative
+  lettering; inset geography in the frame is generator
+  invention, not data.
+
 ## [4.3.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:51 WIB

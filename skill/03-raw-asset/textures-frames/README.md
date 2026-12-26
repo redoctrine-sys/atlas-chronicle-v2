@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Select and prove Atlas surfaces and frames: parchment, Rel Fullscreen background, torn book-plate border, thumbnail floral border frame, watercolour/sea/flood wash, acanthus divider, plaques and torn-paper plates. Type on plaques lives in typography; thumbnail composition in thumbnail.
+Select and prove Atlas surfaces and frames: parchment, Rel Fullscreen background, torn book-plate border, thumbnail floral border frame, watercolour/sea/flood wash, acanthus divider, plaques and torn-paper plates. Type on plaques lives in typography; thumbnail composition in rel-thumbnail.
 
 The rules themselves live in `SKILL.md` (one rule, one home); this
 README only explains the folder and points to them.

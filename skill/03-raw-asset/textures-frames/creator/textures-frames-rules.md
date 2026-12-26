@@ -41,7 +41,7 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   (8 px in + 5 px out, peak alpha 0.52, ink 116,84,50), no separate
   line/wash edge; one furniture language at all zooms; no timeline
   bar ep2+.
-- Thumbnail floral border frame (T4): canonical home is thumbnail
+- Thumbnail floral border frame (T4): canonical home was thumbnail (folder deleted Skipper 2026-12-26; floral system superseded by Rel Thumbnail)
   H-01 (locked 2026-12-22); textures only notes it is a stored
   frame surface, not code-drawn.
 

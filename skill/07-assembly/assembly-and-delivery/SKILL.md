@@ -40,7 +40,7 @@ copied here — they live in `creator/assembly-rules.md`.
   SIAP TINJAU (ready for Skipper review) only after 08-qc
   G-VIDEO-QA, then Unlisted upload only on Skipper's order.
 - Not here: script, VO recording, shot planning, map/still creation,
-  music/SFX choice, title/thumbnail rules (03-raw-asset/thumbnail),
+  music/SFX choice, title/thumbnail rules (03-raw-asset/rel-thumbnail),
   visual QC verdicts (08). Assembly rejects failed inputs back to their owner stage.
 
 ## Procedure

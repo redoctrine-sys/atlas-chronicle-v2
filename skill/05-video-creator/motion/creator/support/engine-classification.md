@@ -9,6 +9,6 @@ Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TE
 | Episode 1258 Baghdad engine | POINTER | reuse per production, beat-path history recorded |
 | Rel Fullscreen engine + examples | POINTER | executes state-machine declarations |
 | Ship v4 locked asset + PNG | POINTER | locked asset, home icons-tokens I2, not moved without verdict |
-| Thumbnail engine + locked assets | POINTER | 03-raw-asset/thumbnail candidate |
+| Rel Thumbnail / Rel Timeline | POINTER | 03-raw-asset/rel-thumbnail, 03-raw-asset/rel-timeline (old thumbnail engine deleted Skipper 2026-12-26) |
 | Render/QC engine notes, chunked rendering design | TEST | executor contract concepts; QC homes 08-qc |
 | Remotion / HyperFrames render routes | REJECTED for now | unselected alternatives, licence check first |

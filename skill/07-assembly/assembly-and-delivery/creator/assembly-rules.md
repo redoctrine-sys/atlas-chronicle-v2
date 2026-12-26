@@ -419,7 +419,7 @@ hold, NOT MEASURED is never PASS.
   until Skipper has watched the whole thing with sound and
   approved explicitly. Title/thumbnail are checked as locked
   (present, verified from the image, not the filename); thumbnail
-  rules live in `03-raw-asset/thumbnail`, assembly does not
+  rules live in `03-raw-asset/rel-thumbnail`, assembly does not
   create them.
 - [LOCKED, date unknown] Pre-upload QA on the exact file: duration
   vs shot plan, 1920x1080 30 fps (ep2+), loudness gate above, no

@@ -2,7 +2,7 @@
 
 ## What this stage is
 
-Selects and proves the raw material an episode is built from: stills, footage, map bases/environment, typography, icons/tokens, textures/frames, data sheets and thumbnail. Selection and proof live here; how assets move and compose on screen belongs to stage 05.
+Selects and proves the raw material an episode is built from: stills, footage, map bases/environment, typography, icons/tokens, textures/frames, data sheets, rel thumbnail and rel timeline. Selection and proof live here; how assets move and compose on screen belongs to stage 05.
 
 ## Contents
 
@@ -13,8 +13,9 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`footage-finder/`](footage-finder/README.md) | Find and prove visual assets (archive photos, stock clips, document images, original artwork) per shot for an Atlas episode: ranked candidate set, licence verification per file on its own page, quality floor, gap ladder, credit-manifest entries. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video. |
 | [`icons-tokens/`](icons-tokens/README.md) | Select and prove Atlas map symbols: shield tokens, ship v4, castle marks, arrows, pins, troop blocks, banners, contact mark and terrain glyphs, with verified-charge and acting-troops rules. Bases live in environment, labels in typography. |
 | [`still/`](still/README.md) | Select, brief, generate and prove episode stills (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder). |
-| [`textures-frames/`](textures-frames/README.md) | Select and prove Atlas surfaces and frames: parchment, Rel Fullscreen background, torn book-plate border, thumbnail floral border frame, watercolour/sea/flood wash, acanthus divider, plaques and torn-paper plates. Type on plaques lives in typography; thumbnail composition in thumbnail. |
-| [`thumbnail/`](thumbnail/README.md) | Select and prove Atlas episode thumbnails: locked floral border reference regenerated per episode over a full-bleed map/still bottom layer, map requirement example, 320x180 legibility proof and Skipper eye verdict before upload. Border frame canonical home is here (H-01); textures-frames only points here. |
+| [`textures-frames/`](textures-frames/README.md) | Select and prove Atlas surfaces and frames: parchment, Rel Fullscreen background, torn book-plate border, thumbnail floral border frame, watercolour/sea/flood wash, acanthus divider, plaques and torn-paper plates. Type on plaques lives in typography; thumbnail composition in rel-thumbnail. |
+| [`rel-thumbnail/`](rel-thumbnail/README.md) | Rel Thumbnail episode thumbnail surface: locked plain parchment + locked blurred-brush wash map + generative gradient old-style font centred large, multiply composite; per episode only the font layer is regenerated (Skipper locked 2026-12-26). |
+| [`rel-timeline/`](rel-timeline/README.md) | Rel Timeline collage model locked Skipper 2026-12-26: per-arc rails, still collage prolog+blocks+epilog, descriptions without border, leader lines ending in round dots. |
 | [`typography/`](typography/README.md) | Select and prove Atlas type: Alegreya family (SIL OFL 1.1), subtitle plaque, map label hierarchy, legend/inset type, date chip, act title, year corner and AI label. Plaque shapes live in textures-frames; this folder owns fonts and text rules. |
 
 Each skill folder carries `SKILL.md` (the rules), `VERSION`,
@@ -44,6 +45,6 @@ repository root `README.md` (`../../README.md`).
 
 ## Workflow position
 
-**Position: sequential, after 02-voice-over, before 04-shot-plan.** Assets are gathered after VO so the shot plan is built on assets that actually exist. Inside the stage, asset types (still, footage, environment, typography, icons-tokens, textures-frames, data-sheets, thumbnail) can be gathered in parallel.
+**Position: sequential, after 02-voice-over, before 04-shot-plan.** Assets are gathered after VO so the shot plan is built on assets that actually exist. Inside the stage, asset types (still, footage, environment, typography, icons-tokens, textures-frames, data-sheets, rel-thumbnail, rel-timeline) can be gathered in parallel.
 
 Full order (sequential / parallel / final): root `README.md`.

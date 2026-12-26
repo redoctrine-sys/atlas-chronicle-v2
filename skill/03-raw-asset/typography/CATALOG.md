@@ -61,7 +61,7 @@ catalog item above:
 - Floral border for legend/inset — cancelled 2026-12-22; legend and
   inset borders equal the subtitle plaque. (The floral border that
   remains locked is the thumbnail border; see
-  `../thumbnail/CATALOG.md`.)
+  `../rel-thumbnail/creator/rel-thumbnail-rules.md`.)
 - Timeline bar / scroll under the frame ep2+ — removed 2026-12-22.
 - Date-chip C3 seal variant — rejected 2026-12-23 in favour of C3c.
 - Alegreya Sans for ep2+ legend/inset — replaced 2026-12-22 by

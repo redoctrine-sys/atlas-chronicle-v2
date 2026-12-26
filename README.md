@@ -38,8 +38,10 @@ skill/
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,
                       typography, icons-tokens, textures-frames,
-                      data-sheets, thumbnail (v1 material catalogued,
-                      UNSELECTED pending selection)
+                      data-sheets, rel-thumbnail, rel-timeline
+                      (thumbnail floral system deleted
+                      Skipper 2026-12-26, superseded by
+                      Rel Thumbnail)
   04-shot-plan/       story-and-shots
   05-video-creator/   scene, motion, effects, sync
                       (four function skills, slimmed 2026-12-25
@@ -65,7 +67,7 @@ fixtures in `scripts/tests/run_fixtures.py`).
 | Tool install list | `skill/00-tools/TOOLS.md` (list only) |
 | Script rules, templates, lint | `skill/01-script/script-forge/` |
 | VO rules, manifest contract, pace | `skill/02-voice-over/vo-production/` |
-| Asset files + asset rules (still, footage, environment, typography, icons/tokens, textures/frames, data sheets, thumbnail) | `skill/03-raw-asset/<skill>/` (`result/` for migrated asset files) |
+| Asset files + asset rules (still, footage, environment, typography, icons/tokens, textures/frames, data sheets, rel thumbnail, rel timeline) | `skill/03-raw-asset/<skill>/` (`result/` for migrated asset files) |
 | Shot choice, beat grammar, zoom levels, Rel plan | `skill/04-shot-plan/story-and-shots/` |
 | Frame building: layout/lighting/colour, camera/motion/rigging, effects/state, VO sync | `skill/05-video-creator/scene|motion|effects|sync/` |
 | BGM/SFX choice, licence ledger | `skill/06-audio/bgm-sfx-creator/` |

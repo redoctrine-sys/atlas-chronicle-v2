@@ -47,7 +47,7 @@ migration decision by Skipper, not taken here.
   declarations.
 - Thumbnail engine + locked assets — border regenerated from
   reference, never scaled flat; thumbnail home is
-  03-raw-asset/thumbnail.
+  03-raw-asset/rel-thumbnail.
 - Ship v4 locked asset + PNG — asset home is
   03-raw-asset/icons-tokens (locked there, I2); pointed to here
   only as executor input. This selection moves nothing. Naval

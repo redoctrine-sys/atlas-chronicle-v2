@@ -17,4 +17,4 @@ Kinds classified from v1 story-and-shots (1590 lines), map-timeline shot section
 - [Motion Thesis and Effects](motion-thesis-effects/CLASSIFICATION.md) — 7 materials
 - [Raw Asset Dependency](raw-asset-dependency/CLASSIFICATION.md) — 7 materials
 
-Not classified here: title/thumbnail rules (v1 story-and-shots lines 539-625, raw-asset/thumbnail candidate), still generation/monetisation/era checks (raw-asset/still), map style/furniture/labels (video-creator layout/color + raw environment), subtitle plaque (typography).
+Not classified here: title/thumbnail rules (v1 story-and-shots lines 539-625, raw-asset/rel-thumbnail), still generation/monetisation/era checks (raw-asset/still), map style/furniture/labels (video-creator layout/color + raw environment), subtitle plaque (typography).

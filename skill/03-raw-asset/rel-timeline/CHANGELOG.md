@@ -1,0 +1,137 @@
+# Changelog — rel-timeline
+
+## [1.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdict 2026-12-26 09:29 WIB
+  ("Nice. Kunci. Cara membuat, aturan peletakan font, relnya,
+  codenya dll").
+- What: collage v7 locked as the Rel Timeline model
+  [LOCKED 2026-12-26]. `creator/rel-timeline-rules.md` rewritten
+  as the complete locked model: how to make it, locked layers
+  (parchment + blurred-brush wash multiply + generative font
+  multiply), title top left with 15 px negative space, one thin
+  rail per arc shifted up 132 px (about 20% of the v4 top rail
+  y), still collage 1 prologue + 22 blocks + 1 epilogue = 24 at
+  uniform width 124 px with exactly 5 px negative space,
+  borderless small descriptions, leader lines ending in round
+  dots 10 px inside the rail-facing border, code
+  `rel_timeline_collage.py` refusing to write on deviation,
+  alpha PNG plus composite. Checklist rewritten to the locked
+  model; SKILL.md and README updated. Baghdad v7 result copied
+  to `result/collage/` (alpha + gabungan, v1.2.0) with MANIFEST
+  entries.
+- Why: Skipper locked the v7 render and asked for the making,
+  font placement, rails and code to be written down.
+- Superseded, removed from active rules (kept here as history):
+  leader line ending mid-image with arrowhead (08:41), framed
+  description tile (08:41), gapless tiles (08:41), 2-4 px gap
+  and fixed height 150 px as tidy reference (08:57), title on
+  the safe edge x 66 (09:21), "design verdict before building /
+  render awaiting verdict" status of the collage revisions.
+- Not locked with the model: PROLOG placeholder still (borrows
+  Blok 5) and Blok 22 still (old Jerez image, Montaperti
+  caption); Baghdad arc grouping is episode data.
+
+## [1.1.1] - 2026-12-26 - collage revisions, superseded in part by 1.2.0 lock
+
+- Who: Claude Opus, on Skipper's revision 2026-12-26 09:23 WIB.
+- What: `creator/scripts/rel_timeline_collage.py`: leader lines
+  end 10 px (`MASUK`) inside the rail-facing border of their still
+  instead of mid-image; arrowheads replaced by round dots; title
+  moved to 15 px (`SELA_JUDUL`) from the parchment safe edge, left
+  and top (letters from x 66, y 120 to x 81, y 61), same size. New
+  check measures dot distance and roundness on the drawn leader
+  layer. Default output names end in `-v7`. Matching rule and
+  review check.
+- Why: Skipper wants the images uncovered, round line ends, and
+  the title filling the top left corner.
+
+- Who: Claude Opus, on Skipper's revision 2026-12-26 09:21 WIB.
+- What: `creator/scripts/rel_timeline_collage.py`: title layer
+  moved 157 px left, so its leftmost letter pixel sits on the
+  parchment safe edge (`JUDUL_X`, x 66). Title size, height on the
+  frame and content unchanged; alpha layer identical to v5. The
+  script refuses to write if the letters are clipped or off that
+  edge. Default output names end in `-v6`. Matching rule and
+  review check.
+- Why: Skipper wants the title to use the empty space in the top
+  left corner. The proposed 5% downward shift was cancelled.
+
+- Who: Claude Opus, on Skipper's revision 2026-12-26 09:15 WIB.
+- What: `creator/scripts/rel_timeline_collage.py`: whole
+  composition moved up 132 px through one constant (`GESER`), 20%
+  of the v4 top rail y (662 to 530); all vertical positions derive
+  from it. Blok 3 description moved from above its still to the
+  lower left. Title clearance is now measured on the rendered layer
+  against the title's letter pixels (27 px, minimum 20) instead of
+  its bounding box. Default output names end in `-v5`; a first v5
+  at 69 px (6% of canvas height) was overwritten. Matching rule and
+  review check.
+- Why: Skipper asked for the rail about 20% higher; the
+  coordinator judged 69 px too far from that.
+
+- Who: Claude Opus, on Skipper's revision 2026-12-26 09:07 WIB.
+- What: `creator/scripts/rel_timeline_collage.py`: fixed reference
+  changed from height (`TINGGI`, removed) to one 124 px width
+  (`LEBAR`) for all 24 stills; gap `CELAH` 3 to 5 px. Stills sit on
+  a 13-column grid, height follows a per-still ratio. Layout, year
+  ticks and gap/width checks redone; year-divider stubs under 12 px
+  dropped. Default output names end in `-v4`. Matching rule and
+  review check.
+- Why: Skipper set the gap at 5 px and width, not height, as the
+  tidy reference.
+
+- Who: Claude Opus, on Skipper's revision 2026-12-26 08:57 WIB.
+- What: `creator/scripts/rel_timeline_collage.py`: constant 3 px
+  gap (`CELAH`) between stills and one 150 px height (`TINGGI`)
+  for all 24; only width varies. Positions derive from these
+  constants and are checked before writing. Epilogue moved above
+  Blok 24, Blok 19 moved below the rails, 1263 and 1264 ticks
+  shifted; year dividers no longer enter the gaps. Default output
+  names end in `-v3`. Matching rule and review check.
+- Why: stills touched with no gap, and both dimensions varied, so
+  the collage had no tidy reference.
+
+- Who: Claude Opus, on Skipper's revisions 2026-12-26 08:48 and
+  08:49 WIB.
+- What: `creator/scripts/rel_timeline_collage.py`: borderless,
+  smaller descriptions; stills now 1 prologue + 22 blocks + 1
+  epilogue, checked against the script; PROLOG / BLOK n / EPILOG
+  labels; new layout, `--tanpa` and `--naskah-lama` removed.
+  Default output names end in `-v2`. Matching rule and review
+  check.
+- Why: framed descriptions were rejected, and the still count
+  must follow the script, not the old 25-card set.
+
+- Who: Claude Opus, on Skipper's revision 2026-12-26 08:41 WIB.
+- What: new `creator/scripts/rel_timeline_collage.py`: gapless
+  still and description tiles in skyline columns, arrows ending
+  mid-still, vertical year dividers; matching rule and review
+  check. `rel_timeline_per_arc.py` unchanged, used as data source.
+- Why: Skipper chose a collage reference over separate cards.
+
+- Who: Claude Opus, on Skipper's revision 2026-12-26 08:34 WIB.
+- What: `creator/scripts/rel_timeline_per_arc.py` layout slightly
+  tighter, stills upright or square, proportions after the old
+  Baghdad rail; new ratio and open-top checks; matching rule and
+  review check. Default output names now end in `-rapat`.
+- Why: landscape stills made the frame too full.
+
+## [1.1.0] - 2026-12-26
+
+- Who: Claude Opus, on Skipper's revisions 2026-12-26 08:22 and
+  08:23 WIB.
+- What: `creator/scripts/rel_timeline_per_arc.py` (one thin rail
+  per arc, small stills at irregular heights); matching rule and
+  review checks. Existing locked rules unchanged.
+- Why: the single axis with period bars was rejected; each arc
+  needs its own rail, and the rail must not dominate.
+
+## [1.0.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 08:07 WIB
+  ("Rel timeline").
+- What: new skill folder `03-raw-asset/rel-timeline/` with
+  creator/, result/, review-qc/, beside rel-thumbnail.
+- Why: the v1 rail full of still cards gets its own home for
+  the planned teardown/rebuild, separate from Rel Thumbnail.

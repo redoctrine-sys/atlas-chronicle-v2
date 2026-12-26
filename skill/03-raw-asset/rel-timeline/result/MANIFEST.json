@@ -1,0 +1,250 @@
+[
+ {
+  "name": "cover/20261226-baghdad-rel-timeline-cover.png",
+  "size": 4879069,
+  "sha256": "da81e9e29015287298e28aa8074f6f66682ac75b727bbf2f9606f973f2071b74",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Copied from Rel Thumbnail locked layers, Skipper 2026-12-26 — same background, font, wash map",
+  "source": "Rel Thumbnail locked layers (textures-frames T2a/T2b, typography font, locked composition cover)"
+ },
+ {
+  "name": "rel-background/20261226-umum-rel-timeline-rel-background-parchment-polos.webp",
+  "size": 1102606,
+  "sha256": "d9bf14a4a08a5e6cb3f877a404ae55ae9f2f76c88877408dc7956a7eff25f5b6",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Copied from Rel Thumbnail locked layers, Skipper 2026-12-26 — same background, font, wash map",
+  "source": "Rel Thumbnail locked layers (textures-frames T2a/T2b, typography font, locked composition cover)"
+ },
+ {
+  "name": "title/20261226-baghdad-rel-timeline-title-font.webp",
+  "size": 173930,
+  "sha256": "0022df5c2e76f176b73a0feaa79e0fe5a8be57c959d611a213a281e41138dbcb",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Copied from Rel Thumbnail locked layers, Skipper 2026-12-26 — same background, font, wash map",
+  "source": "Rel Thumbnail locked layers (textures-frames T2a/T2b, typography font, locked composition cover)"
+ },
+ {
+  "name": "wash/20261226-umum-rel-timeline-wash-map-kuas-kabur.webp",
+  "size": 109034,
+  "sha256": "97593f38914994949bad677f8a34249565d51a2a80b1fc28c0dd1bf5dd3a406b",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Copied from Rel Thumbnail locked layers, Skipper 2026-12-26 — same background, font, wash map",
+  "source": "Rel Thumbnail locked layers (textures-frames T2a/T2b, typography font, locked composition cover)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok01.png",
+  "size": 4222637,
+  "sha256": "ae8509fec49c2f62d7bcb81143f45bb3a9cd641cbd47e3ef8fa568b4ff993da6",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok02.png",
+  "size": 4187562,
+  "sha256": "77d21fa0afdeba1ee348a7640e00204f29b41f7da8189414e5bff12634656490",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok03.png",
+  "size": 4177136,
+  "sha256": "935a27ebac0f0e4322e870aff846a9000f6d9ef28a79efeb6cde116a81e4042a",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok04.png",
+  "size": 4521177,
+  "sha256": "0f472bc8b4d8b20194bb27f356ada01913068aba33065cd07f1b7ddb9dbcf0d6",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok05.png",
+  "size": 4176807,
+  "sha256": "5c1c7e7c60e2f5ccf789dc077489da60ee56a9bacce3531d264d2dee9aab46b8",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok06.png",
+  "size": 4105733,
+  "sha256": "f07946846382119e79611bf7ee932d32a290a3bf16d614949345496c89b53f7d",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok07.png",
+  "size": 4520575,
+  "sha256": "68b7e7b5b714db43b0e3ffc79a6f4cecc6308fe7698d154d629df6c667ee8425",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok08.png",
+  "size": 4581546,
+  "sha256": "cef7869e15d8519feec1934496d3258b340e7df1bf40e1bb49b86d2973681396",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok09.png",
+  "size": 4714167,
+  "sha256": "fcf6c5dd980d9eefc71e2645aea61fe6e3739f79a4270f26099f5349310c60bc",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok10.png",
+  "size": 3738253,
+  "sha256": "c972848240b983bbf4a8d900ca9ab280e12cc23ace5fde7ce8708b7aa63da243",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok11.png",
+  "size": 4291933,
+  "sha256": "1f43582f4568ff175692b1972f529a091f811fb266bb851cc7559c9f61918c3c",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok12.png",
+  "size": 4624043,
+  "sha256": "b7050a7dd4910e456767bc0e2763855b03c594a4fefa0f741285db1c91486d26",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok13.png",
+  "size": 4494307,
+  "sha256": "83683cf8b3f569254b74fee5bbdb91b21cceec196888f897fcb44ddedd8b1d60",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok14.png",
+  "size": 4172310,
+  "sha256": "37d32d9d8b7b48861025426768b0bb1498848734ec93057edb404c71de470ba4",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok15.png",
+  "size": 4517628,
+  "sha256": "6e062e5de8e4afb7806b6335f144cd6488f1da499c317a52de9535a7126653a3",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok16.png",
+  "size": 4380314,
+  "sha256": "4f2176ebfb76d2abb610a8addcfe3772511f6c6ae874e3f3a0f301c96fa3c102",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok17.png",
+  "size": 3787365,
+  "sha256": "2cfe3858df8d5b265133cc31df44598a40d281deedff7c2a80acc88eb19b9a2f",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok18.png",
+  "size": 4960747,
+  "sha256": "01622aee827933ea0b9945289a26b007e182fed91b8c9ca3db31a6e17188e2ee",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok19.png",
+  "size": 5024682,
+  "sha256": "9d4eae0416867573462c96b56a25e00afdb0eea62b227d595f9e36548557fb02",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok20.png",
+  "size": 4320748,
+  "sha256": "23ff233063600d27aed9e08b173e73e2181ea0d5920f9465fa0608052779a178",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok21.png",
+  "size": 5155663,
+  "sha256": "4fb96a1441b3bda5375889810f5f4f0fb10042f388b9e14ca3f37901afa2cc71",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok22.png",
+  "size": 4473295,
+  "sha256": "f30bf82f5808d45fc4b63f615f8ed12956ff6b40ce121868659e89b51745eb24",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok23.png",
+  "size": 4712570,
+  "sha256": "97b1e6a5f6959af47b3536ce407461017d9ecb95a1c17c621f94a5976864b368",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok24.png",
+  "size": 4422829,
+  "sha256": "ee00fe33e5099d5e157625f116a37f51294ea539f2e65baea0ab0c9059486085",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "still-card/20261226-baghdad-rel-timeline-still-card-blok25.png",
+  "size": 3771974,
+  "sha256": "4d105e0b0e296bba730ee6d72f0a65c279ca9e6ff783abdab54b71dd7d822bf4",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "Rel Timeline v1 still card, copied from still/result/rel-still, Skipper 2026-12-26",
+  "source": "still/result/rel-still (25 block Rel stills, Baghdad)"
+ },
+ {
+  "name": "collage/20261226-baghdad-rel-timeline-collage-alpha-v1.2.0.png",
+  "size": 1183636,
+  "sha256": "7763ff57c10745f95115748437a42f1817edbf38b228dec7e17d3f647033a02b",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "[LOCKED 2026-12-26] Rel Timeline collage v7 model, Skipper verdict 09:29 WIB; alpha PNG. Placeholder stills not final: PROLOG borrows Blok 5 still, Blok 22 still is old Jerez image under Montaperti caption.",
+  "source": "creator/scripts/rel_timeline_collage.py on locked layers (rel-background/, wash/, title/) + still-card/ set; script v2.9 parts 1 prologue + 22 blocks + 1 epilogue"
+ },
+ {
+  "name": "collage/20261226-baghdad-rel-timeline-collage-gabungan-v1.2.0.png",
+  "size": 4937921,
+  "sha256": "edf1bd429ea0c7df737090807d80722d534d1e651712cbe2ca1e43309851f449",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "[LOCKED 2026-12-26] Rel Timeline collage v7 model, Skipper verdict 09:29 WIB; composite. Placeholder stills not final: PROLOG borrows Blok 5 still, Blok 22 still is old Jerez image under Montaperti caption.",
+  "source": "creator/scripts/rel_timeline_collage.py on locked layers (rel-background/, wash/, title/) + still-card/ set; script v2.9 parts 1 prologue + 22 blocks + 1 epilogue"
+ }
+]

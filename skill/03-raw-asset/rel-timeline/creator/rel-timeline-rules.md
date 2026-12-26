@@ -1,0 +1,184 @@
+# Rel Timeline rules
+
+One rule, one home: neighbouring materials are pointed at, not
+copied.
+
+## Identity and layers
+
+- [LOCKED Skipper 2026-12-26] The block-transition rail —
+  coloured arc rails, stills with leader lines to rail nodes over
+  the episode parchment background, camera zoom out, travel along
+  the rail, zoom into the next block still with the rail still
+  visible, then enter the map — is **Rel Timeline**. Its first
+  screen is Rel Thumbnail (`../../rel-thumbnail/`), no longer part
+  of this surface.
+- [LOCKED Skipper 2026-12-26] Rel Timeline uses the same locked
+  layers as Rel Thumbnail, copied into this folder: plain
+  parchment background (`result/rel-background/`), full
+  blurred-brush wash map (`result/wash/`), generative gradient
+  old-style font (`result/title/`), and the locked composition
+  cover (`result/cover/`). Per episode only the font layer is
+  regenerated, in the same locked lettering style with the new
+  title and years, text verified letter by letter; background and
+  wash map stay locked. Layers are generated on white (no alpha),
+  composited by multiply so the white disappears into the
+  parchment, never patched — a wrong layer is regenerated whole,
+  never patched or background-removed.
+- [LOCKED Skipper 2026-12-26] The small boxes on the rail are
+  stills — one still per script part, connected by leader lines
+  to rail nodes. Baghdad source set in `result/still-card/`
+  (25 cards, Blok 1-25, copied from still/result/rel-still);
+  which of them appear follows the current script, see below.
+
+## Locked model: collage v7 [LOCKED Skipper 2026-12-26 09:29 WIB]
+
+Skipper's verdict on the v7 render: "Nice. Kunci. Cara membuat,
+aturan peletakan font, relnya, codenya dll" — the whole model
+below, as built by `creator/scripts/rel_timeline_collage.py`, is
+locked. Canvas 2048x1152. Two outputs: an alpha PNG (rails,
+stills, descriptions, leader lines, years — no background, wash
+or title) and the composite (alpha over parchment + wash +
+title). Baghdad locked result:
+`result/collage/20261226-baghdad-rel-timeline-collage-alpha-v1.2.0.png`
+and `...-collage-gabungan-v1.2.0.png`.
+
+### How to make it (cara membuat)
+
+1. Start from the locked layers: plain parchment background,
+   blurred-brush full wash map multiplied over it, generative
+   gradient old-style title font multiplied over both. Never
+   patch a layer; regenerate whole.
+2. Place the title in the top left corner (rule below).
+3. Draw one thin rail per arc below frame centre, arc labels
+   small at left, years under the lowest rail (rules below).
+4. Lay the stills as a collage above and below the rails: one
+   still per script part, uniform width, 5 px negative space,
+   stacks rising and falling (rules below).
+5. Write each part's description borderless beside its still,
+   small font, date and caption from the script (rule below).
+6. Connect every still to its arc rail with a leader line ending
+   in a round dot 10 px inside the rail-facing border (rule
+   below).
+7. Render with the code, never by hand:
+   `python3 creator/scripts/rel_timeline_collage.py` from the
+   `rel-timeline/` folder (options `--alpha`, `--gabungan`,
+   `--stills`, `--bg`, `--wash`, `--judul`, `--naskah`). The
+   script reads arcs, dates and captions from
+   `rel_timeline_per_arc.py`, checks the part list against the
+   script file, and refuses to write on any deviation from the
+   locked constants below. A refused render is fixed in the
+   data/layout, never by weakening a check.
+
+### Title placement (aturan peletakan font)
+
+- [LOCKED 2026-12-26] The title fills the remaining space in
+  the top left corner, with about 15 px of negative space
+  ("negatif space sekitar 15 px") between its letter pixels and
+  the parchment safe edge, left and top (`SELA_JUDUL` = 15;
+  Baghdad letters start x 81, y 61, safe edge x 66, y 46).
+  Measured to the actual letter/ornament pixels, not the layer's
+  white margin.
+- The locked font layer moves as one piece: no scaling, no
+  re-aligning of its centred lines, still multiply. Per episode
+  only the font layer is regenerated (see layers above); its
+  placement follows this rule.
+
+### Rails (relnya)
+
+- [LOCKED 2026-12-26] Every arc has its own coloured rail
+  ("Harusnya per arc relnya sendiri"), never one shared axis
+  with period bars. Rails are thin (2 px) and not dominant,
+  below frame centre, small arc labels at left; leader line and
+  node take the arc colour; each still connects to its own arc's
+  rail.
+- [LOCKED 2026-12-26] The whole composition — rails, arc
+  labels, years, dividers, stills, descriptions — sits shifted
+  up about 20% from the first per-arc layout ("geser secara
+  keseluruhan posisi rel ini ke atas sekitar 20%"): one constant
+  `GESER` = 132 px for Baghdad, 19.9% of the v4 top rail y
+  (662 to 530; lowest rail 764 to 632). Title, wash and
+  background do not move. Keep at least 20 px (`JARAK_JUDUL`)
+  clear of the title's letter pixels; if only a description
+  blocks the shift, move that description beside its own still,
+  never the still (Baghdad Blok 3 reads at the lower left of its
+  still).
+- Years run under the lowest rail; thin vertical dividers mark
+  phase years (Baghdad 1258-1262), stop short of the stills and
+  never run inside a gap. Year spacing follows the layout grid,
+  not proportional time.
+
+### Still collage
+
+- [LOCKED 2026-12-26] One still per script part: prologue +
+  blocks + epilogue ("sesuai dengan blok+epilog+prolog"), each
+  labelled PROLOG / BLOK n / EPILOG; parts deleted from the
+  script get no still. Baghdad v2.9: 1 + 22 + 1 = 24 stills
+  (Blok 7 and 9 deleted, numbering jumps 6 to 8 to 10). The
+  script reads the parts from the script file and refuses to
+  write on a mismatch. Dates and captions come from the script.
+- [LOCKED 2026-12-26] Stills form a collage mosaic
+  ("Still collagenya seperti ini") above and below the rails:
+  small upright or square tiles (width/height at most 1.0,
+  never landscape — "Rasio stillnya terlalu landscape sehingga
+  terlalu penuh") stacking into columns away from the rails,
+  stack heights rising and falling irregularly ("Dibuat acak
+  naik turun"), never two tidy rows. Layout slightly tight
+  ("Minta rapatkan sedikit"), not cramped; the top of the frame
+  stays open parchment except for the title, placement
+  proportions after the old Baghdad rail.
+- [LOCKED 2026-12-26] The fixed tidy reference is WIDTH
+  ("aturan kerapian itu lebarnya"): every still has the same
+  width (`LEBAR` = 124 px for Baghdad, 13 columns filling the
+  rail), never varied per still ("acuan yang ga boleh diacak").
+  Height varies per still through its upright/square ratio
+  (1:1 to 2:3). Stills sit on one column grid shared by both
+  sides of the rails; the rise and fall comes from one- and
+  two-still columns plus varied heights, never from width.
+- [LOCKED 2026-12-26] Negative space between neighbouring
+  stills, side by side or stacked, is exactly 5 px
+  ("Buat negatif spacenya 5px", `CELAH` = 5); only leader lines
+  may cross it. No still may override `LEBAR` or `CELAH`; the
+  script refuses to write on a deviation.
+
+### Descriptions
+
+- [LOCKED 2026-12-26] A description may take the place of a
+  still frame in the collage ("Deskripsi bisa mengganti frame
+  still"): date + caption text sits directly on the parchment
+  beside its own still, no border, fill or notch
+  ("ga usah pakai border"); stills keep their thin frame. No
+  leader line crosses the text.
+- [LOCKED 2026-12-26] Description font is small
+  ("font dari deskripsi lebih kecil"): date 14, caption 13, part
+  label 11 px on a 2048 px canvas, readable when the camera
+  moves in.
+
+### Leader lines
+
+- [LOCKED 2026-12-26] The leader line stops just inside its
+  still, about 10 px from the border that faces the rails
+  ("Berhenti di bagian bawah image still. Sekitar 10px dari
+  border bawah", `MASUK` = 10, measured to the end dot's
+  centre): bottom border for stills above the rails, mirrored
+  to the top border below them. It never runs to the middle of
+  the image and never covers the still's subject.
+- [LOCKED 2026-12-26] Both ends are round ("End header nya
+  berbentuk bulat"): a ring node on the rail and a filled
+  arc-colour dot with a thin light rim (`R_UJUNG`) in the still,
+  never an arrowhead. In a stack, the outer still's line runs
+  straight across the inner still and the 5 px gap, then stops
+  10 px inside its own still; the inner still shows its own dot
+  plus that passing line.
+
+### Not part of the lock
+
+- Placeholder stills are not locked with the model: Baghdad
+  PROLOG still borrows the right side of the Blok 5 still
+  (caption written from prologue line P01), and the Blok 22
+  still is the old Jerez/Mudejar image under a Montaperti
+  caption. Both need real stills before production use; swapping
+  them does not change the locked model.
+- Arc grouping for Baghdad (which block belongs to which arc
+  rail) is the arrangement in `rel_timeline_per_arc.py`, made
+  because the script has no official arc list; it is data for
+  this episode, not a series rule.

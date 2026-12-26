@@ -22,7 +22,7 @@ verified), compile-checked. No behaviour changed in this split.
 | 03-raw-asset/icons-tokens | 6 | symbols, sym16, Venice symbol, micro dots, city marks, ship v4 locked |
 | 03-raw-asset/data-sheets | 5 | data-sheet panel, info, family tree (pohon_keluarga), claim sheet + test |
 | 03-raw-asset/typography | 2 | label hierarchy, subtitle plaque |
-| 03-raw-asset/thumbnail | 2 | thumbnail engine + locked map thumbnail render |
+| 03-raw-asset/rel-timeline | 3 | Rel Timeline collage code (rel_timeline_collage.py) + per-arc/reference predecessors; old thumbnail engine deleted with thumbnail/ Skipper 2026-12-26 |
 | 04-shot-plan/story-and-shots | 9 | beat map, ep2 shot-data conversion, prologue prep, thin-config merge + 5 tests |
 | 05-video-creator/scene | 13 | landscape, frame furniture, inset/keymap, ep2 frame, kit, views, frame/sheet beat + 2 tests |
 | 05-video-creator/motion | 13 | block_engine, movement, rigging, war anim, beat, motion taste, perf, world camera + 5 tests |

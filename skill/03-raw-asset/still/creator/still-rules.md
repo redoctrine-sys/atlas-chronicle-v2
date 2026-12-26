@@ -5,6 +5,15 @@ order "Langsung aja semua berurutan" (2026-12-25 16:25 WIB). Catalog
 IDs are cited per rule so every classified item has a disposition.
 One rule, one home: neighbouring folders are pointed at, not copied.
 
+- [LOCKED Skipper 2026-12-26 12:49 WIB] Stills are generated
+  per episode ("still, ini gausah kan nanti generate per eps
+  beda. yang penting aturan dan qcnya udah ada?"): the still
+  asset set is NOT locked as a reusable set — each episode
+  generates its own stills under these rules and the G-STILL
+  QC gate (`../review-qc/review-checklist.md`). Stored episode
+  stills in `result/` are that episode's material/evidence,
+  not a locked library for the next episode.
+
 ## §1 Source and style (ST-01–ST-12)
 
 - [LOCKED Skipper 2026-12-08] One style per episode (ST-03): original

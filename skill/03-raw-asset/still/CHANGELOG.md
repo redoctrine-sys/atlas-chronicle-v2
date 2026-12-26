@@ -5,6 +5,18 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's decision 2026-12-26 12:49 WIB
+  ("still, ini gausah kan nanti generate per eps beda. yang
+  penting aturan dan qcnya udah ada?").
+- What: recorded that stills are generated per episode and
+  the still asset set is not locked as a reusable set; what
+  carries over is the rule set (ST-01–ST-64) and the G-STILL
+  QC gate. Stored episode stills stay as episode material.
+  No asset locked, moved, or deleted by this entry.
+- Why: each episode differs; rules + QC are the durable part.
+
 ## [4.1.0] - 2026-12-26
 
 - Who: Kowalski (subagent lane), on Skipper's correction

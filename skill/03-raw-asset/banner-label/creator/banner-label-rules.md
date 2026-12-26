@@ -265,5 +265,64 @@ live in `../flag/` and `../coa/`, shield tokens in
   `result/` (git history 49aa713); the sections above are the
   lock history, not active assets. The only active banner model
   is the alpha-clean 5-form twist set (gemini-detail).
-- Banner-nama (name plaque) candidates in `result/` are
-  [UNSELECTED — awaiting Skipper verdict]; no version locked.
+- Banner-nama (name plaque) candidates in `result/` were
+  [UNSELECTED — awaiting Skipper verdict] until the locked
+  model below superseded them 2026-12-26.
+
+## Banner-nama [LOCKED Skipper 2026-12-26 20:48 WIB]
+
+"Kunci. Pisah COA, banner, alpha dan fontnya. Lampirkan
+gambar jadi sebagai contoh peletakannya. Setelah itu push"
+— on the generative Kowalski model after his CoA sizing
+sequence that evening (+30%, +30% lagi, -10%, -10% lagi).
+
+![Contoh peletakan banner-nama](../result/20261226-umum-banner-label-banner-nama-contoh-peletakan-abbasid.png)
+
+The image above is the finished placement example (Abbasid
+specimen, plaque width 1500, canvas 1771x539); the judged
+contact sheet is
+`result/20261226-umum-banner-label-banner-nama-contact-sheet.png`.
+
+Three separate alpha layers on one aligned canvas, stacked
+banner -> CoA -> font; never one flattened image as the
+asset, and no layer carries another layer's content:
+
+1. **Banner layer** — generative torn-parchment plaque,
+   swallowtail V-notch at the right end, double sepia
+   ink-rule following the shape, small diamonds in the inner
+   corners, matte tan/sepia-gold parchment, soft shadow.
+   The empty base alone is
+   `result/20261226-umum-banner-label-banner-nama-base-generatif-alpha.png`
+   (1999x410 RGBA, corner alpha 0, generated on magenta and
+   keyed/despilled, no text and no emblem from the
+   generator). Specimen layer:
+   `result/20261226-umum-banner-label-banner-nama-layer-banner-alpha.png`.
+2. **CoA layer** — the real locked shield token from
+   `../shield/` (source/credit per the flag credit rule),
+   never generator-drawn, overlapping the left edge of the
+   plaque and vertically centred on it, soft shadow.
+   Locked size: shield height = plaque height x 1.16 x
+   1.30 x 1.30 x 0.90 x 0.90 (x1.5879 plaque height, so it
+   protrudes above and below the plaque), width capped at
+   plaque height x 0.95 x 1.3689; canvas padding follows
+   the CoA so it is never clipped. Specimen layer:
+   `result/20261226-umum-banner-label-banner-nama-layer-coa-abbasid-alpha.png`.
+   Another party = swap this layer only.
+3. **Font layer** — label in Cormorant SC SemiBold
+   (`../typography/` set, ink 62,45,28), centred in the
+   text zone right of the CoA and left of the swallowtail
+   notch (the notch eats ~13% of the right side; long
+   labels shrink to fit, never run under the CoA or into
+   the notch), optional faction-colour line with a centre
+   sepia diamond under the label. Specimen layer:
+   `result/20261226-umum-banner-label-banner-nama-layer-font-abbasid-alpha.png`.
+   Generator letters in the plaque fail review.
+
+Build/check: `creator/scripts/banner_name.py` renders the
+three layers + composite for any label/party/width;
+`--check` verifies corner alpha 0 on every layer, one
+aligned canvas, and that stacking the locked layers
+reproduces the placement example above (max difference
+1/255, alpha-compositing rounding). The three earlier
+banner-nama candidate sheets are superseded by this model,
+kept in `result/` as history, not to be used.

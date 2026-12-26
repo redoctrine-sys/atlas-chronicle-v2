@@ -30,5 +30,10 @@ models (variant-3 code, Pinterest gonfalon, Pinterest-2 vintage,
 Gemini 4-form, generative base) were deleted 2026-12-26 cleanup
 (git history 49aa713).
 
-Banner-nama (name plaque): 3 candidate sheets in `result/` are
-[UNSELECTED — awaiting Skipper verdict]; no version is locked.
+Banner-nama (name plaque) [LOCKED Skipper 2026-12-26 20:48 WIB]:
+generative Kowalski torn-parchment plaque, three separate alpha
+layers (banner / CoA / font) on one aligned canvas, CoA at the
+locked size (x1.5879 plaque height), finished placement example
+attached in `creator/banner-label-rules.md`; rendered/checked by
+`creator/scripts/banner_name.py`. The 3 earlier candidate sheets
+are superseded, kept as history.

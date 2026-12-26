@@ -59,6 +59,17 @@ Rules in `../creator/banner-label-rules.md`.
   reference (crest/ornament/proportions/trim), vintage
   heraldic style kept; a form copied 100 percent from the
   reference fails review.
+- Banner-nama [LOCKED Skipper 2026-12-26 20:48 WIB]: three
+  separate alpha layers (banner / CoA / font) on one aligned
+  canvas, corner alpha 0, stacked banner -> CoA -> font;
+  generative torn-parchment plaque with swallowtail notch and
+  no generator text/emblem; CoA is the real locked shield token
+  at x1.5879 plaque height overlapping the left edge, never
+  clipped; label Cormorant SC SemiBold centred right of the CoA
+  and left of the notch; `banner_name.py --check` PASS against
+  the placement example in the rules. Flattened-only asset,
+  generator letters/emblem, or a superseded candidate sheet
+  fails review.
 - Legend = drawn parties only; labels uncovered.
 - Ownership checker PASS with `banner-label` registered; code only
   in `creator/scripts/`, images only in `result/`.

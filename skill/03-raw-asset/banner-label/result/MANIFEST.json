@@ -1334,7 +1334,7 @@
     "size": 95490,
     "sha256": "910d15f8b2be1a604ab55acfd7c171c4375be3e77fc105c3869e3a16d749619a",
     "licence": "own work — code-rendered candidate sheet, no third-party art",
-    "status": "[UNSELECTED — awaiting Skipper verdict] banner-nama (name plaque) candidate entered 2026-12-26 on Skipper's push order; no version chosen yet, do not lock or use as the locked model. Distinct from the locked troop banner (5-form alpha-clean twist set).",
+    "status": "[SUPERSEDED 2026-12-26 by locked banner-nama model, Skipper 20:48 WIB] banner-nama (name plaque) candidate entered 2026-12-26 on Skipper's push order; no version chosen yet, do not lock or use as the locked model. Distinct from the locked troop banner (5-form alpha-clean twist set). Kept as history, do not use.",
     "source": "Kowalski/project code lane (sisa-code-pin): banner() paper ribbon place name + tag() person name, shield_castle_banner.py"
   },
   {
@@ -1342,7 +1342,7 @@
     "size": 45975,
     "sha256": "91990d06b166017d3c32bf21b41616d3de4ea1b2a528d05be9488e1d150be7df",
     "licence": "own work — code-rendered candidate sheet, no third-party art",
-    "status": "[UNSELECTED — awaiting Skipper verdict] banner-nama (name plaque) candidate entered 2026-12-26 on Skipper's push order; no version chosen yet, do not lock or use as the locked model. Distinct from the locked troop banner (5-form alpha-clean twist set).",
+    "status": "[SUPERSEDED 2026-12-26 by locked banner-nama model, Skipper 20:48 WIB] banner-nama (name plaque) candidate entered 2026-12-26 on Skipper's push order; no version chosen yet, do not lock or use as the locked model. Distinct from the locked troop banner (5-form alpha-clean twist set). Kept as history, do not use.",
     "source": "Gemini lane code (sisa-gemini-pin/code): plaque ribbon with small shield at left"
   },
   {
@@ -1350,7 +1350,55 @@
     "size": 442914,
     "sha256": "62749c50d270fe5c351b85070bd07bc714895f87b567d87979d538b15ea213b3",
     "licence": "own work — code-rendered candidate sheet, no third-party art",
-    "status": "[UNSELECTED — awaiting Skipper verdict] banner-nama (name plaque) candidate entered 2026-12-26 on Skipper's push order; no version chosen yet, do not lock or use as the locked model. Distinct from the locked troop banner (5-form alpha-clean twist set).",
+    "status": "[SUPERSEDED 2026-12-26 by locked banner-nama model, Skipper 20:48 WIB] banner-nama (name plaque) candidate entered 2026-12-26 on Skipper's push order; no version chosen yet, do not lock or use as the locked model. Distinct from the locked troop banner (5-form alpha-clean twist set). Kept as history, do not use.",
     "source": "Opus lane code (sisa-opus-pin): plaque with large shield at left (Army of Hulagu)"
+  },
+  {
+    "name": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+    "size": 1551198,
+    "sha256": "75ddb6812c456b98830d9b76e60908494b6f5f3f8ee83e92c0901e14f085f09f",
+    "licence": "own work — generative base (generated on magenta, keyed/despilled by code; prompt/model not recorded in generation metadata), no third-party art",
+    "status": "[LOCKED Skipper 2026-12-26 20:48 WIB] banner-nama empty plaque base, alpha layer 1 of 3 (banner). 1999x410 RGBA, corner alpha 0. Rules: creator/banner-label-rules.md Banner-nama.",
+    "source": "Kowalski generative lane 2026-12-26 evening; judged on contact sheet 20261226-umum-banner-label-banner-nama-contact-sheet.png"
+  },
+  {
+    "name": "20261226-umum-banner-label-banner-nama-layer-banner-alpha.png",
+    "size": 947116,
+    "sha256": "f15c7fcb875e0fb5b1f05d0abcbe2a3a88320042b4e4e3b0717f5d97005e920f",
+    "licence": "own work — generative base + code shadow, no third-party art",
+    "status": "[LOCKED Skipper 2026-12-26 20:48 WIB] banner-nama banner layer specimen (Abbasid placement, plaque width 1500, canvas 1771x539), alpha, aligned with CoA/font layers.",
+    "source": "creator/scripts/banner_name.py layers() from locked base"
+  },
+  {
+    "name": "20261226-umum-banner-label-banner-nama-layer-coa-abbasid-alpha.png",
+    "size": 149037,
+    "sha256": "28c7d257cc509a877314ea476d3aec72ed3364b521c90c6206395815e2c7a2d0",
+    "licence": "CoA art: Paradox Interactive (CK3), via locked shield set; fan source + Paradox credit required per flag credit rule",
+    "status": "[LOCKED Skipper 2026-12-26 20:48 WIB] banner-nama CoA layer specimen (Abbasid shield token at locked size x1.5879 plaque height), alpha, aligned canvas. Swap this layer per party.",
+    "source": "../shield/result/20261226-baghdad-icons-tokens-shield-abbasid-flag-coa-alpha.png via creator/scripts/banner_name.py"
+  },
+  {
+    "name": "20261226-umum-banner-label-banner-nama-layer-font-abbasid-alpha.png",
+    "size": 16459,
+    "sha256": "2f4414822efa15401b8dc7c3fd821ca7fb3e63d5b5d1339f6d702c3972c12196",
+    "licence": "own work — Cormorant SC SemiBold (SIL OFL 1.1, typography set) rendered by code",
+    "status": "[LOCKED Skipper 2026-12-26 20:48 WIB] banner-nama font layer specimen (ABBASID CALIPHATE + faction line/diamond), alpha, aligned canvas.",
+    "source": "creator/scripts/banner_name.py"
+  },
+  {
+    "name": "20261226-umum-banner-label-banner-nama-contoh-peletakan-abbasid.png",
+    "size": 952158,
+    "sha256": "e07f6acdf11bbc8134ab1ab3543f4d6c264bf5998e53b74a03eeba89e02c83ed",
+    "licence": "composite of the three locked layers above; CoA credit as CoA layer",
+    "status": "[LOCKED Skipper 2026-12-26 20:48 WIB] banner-nama finished placement example, attached in creator/banner-label-rules.md. Exact image Skipper judged (contoh-1 of the CoA -10% lagi sheet).",
+    "source": "Stack banner -> CoA -> font; banner_name.py --check reproduces within 1/255"
+  },
+  {
+    "name": "20261226-umum-banner-label-banner-nama-contact-sheet.png",
+    "size": 5092707,
+    "sha256": "2bf684159385ea7e500398b3523e97e814b65be9af737c447a5def80a918793c",
+    "licence": "composite sheet; CoA art Paradox Interactive via locked shield set, credit as above",
+    "status": "[LOCKED Skipper 2026-12-26 20:48 WIB] banner-nama judged contact sheet (CoA -10% lagi version): wilayah/unit/wilayah lain/nama pendek/ukuran kecil di peta/base kosong alpha.",
+    "source": "Kowalski lane sheet 20261226-banner-name-coa-kecil-lagi.png, copied byte-identical"
   }
 ]

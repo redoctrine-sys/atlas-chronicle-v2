@@ -1,5 +1,29 @@
 # Changelog — banner-label
 
+## [1.12.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 20:48 WIB
+  ("Kunci. Pisah COA, banner, alpha dan fontnya. Lampirkan
+  gambar jadi sebagai contoh peletakannya. Setelah itu push"),
+  after his CoA sizing sequence that evening (+30%, +30% lagi,
+  -10%, -10% lagi) on the generative Kowalski banner-nama model.
+- What: banner-nama locked. Generative torn-parchment plaque
+  base (1999x410 alpha, empty) + three separate alpha layers on
+  one aligned canvas (banner / CoA / font, Abbasid specimen
+  1771x539) + finished placement example attached in
+  creator/banner-label-rules.md (Banner-nama section) + judged
+  contact sheet in result/. CoA locked size x1.5879 plaque
+  height, real locked shield token, swap per party; label
+  Cormorant SC SemiBold centred right of CoA, left of the
+  swallowtail notch. New creator/scripts/banner_name.py renders
+  any label/party/width and --check verifies corner alpha 0,
+  aligned canvas, stack reproduces the example (max diff 1/255).
+  6 MANIFEST entries locked; 3 earlier candidate sheets marked
+  SUPERSEDED, kept as history, not deleted.
+- Why: Skipper judged the model and ordered it locked with
+  separated layers and the finished image attached as the
+  placement example.
+
 ## [1.11.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 17:18 WIB

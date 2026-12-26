@@ -23,6 +23,26 @@
 - Why: ep2 frames violated §1A and pixel QC mandated the
   violation. Minor: furniture draw + alpha mechanism.
 
+## [1.5.0] - 2026-12-26
+
+- Who: Kowalski (lane E), Skipper order 2026-12-26 23:05 WIB;
+  no file deleted, incl. superseded.
+- What: creator/scripts/blok_renderer.py — smallest honest block
+  renderer: PIL 1920x1080/24fps to ffmpeg, plain-tier layer
+  composite + locked assets (banner kontinu / troop war / contact
+  A / kepung / city-pin / pin-api / road), Rel Thumbnail opening
+  beat, VO per line (real wav only; missing VO = silence +
+  declared BELUM ADA), burned subtitle + .srt, loudnorm
+  -16 LUFS/TP -1.0, contact sheet. Gate: builds shot/VO/asset
+  manifests and runs shotplan_check.py before rendering; FAIL
+  refuses at any stage, HELD refuses without explicit
+  --allow-held. Default --stage sheet because plain tier/stills
+  are [TEST]/UNSELECTED pending Skipper (render stage honestly
+  FAILs until locked). ATLAS_ASSETS resolves Git LFS pointer
+  checkouts to a checkout with real bytes.
+- Why: engine v2 split was inventory only, no render path called
+  the shot-plan gate. Status [TEST pending Skipper], not locked.
+
 ## [1.4.0] - 2026-12-26
 
 - Who: Kowalski (subagent lane shot-plan gate), Skipper approved

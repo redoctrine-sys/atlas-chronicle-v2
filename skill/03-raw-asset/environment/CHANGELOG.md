@@ -1,5 +1,22 @@
 # Changelog — environment
 
+## [6.15.0] - 2026-12-26
+
+- Who: Kowalski (lane G2), integrasi paket E atas otorisasi
+  eksplisit Skipper 2026-12-26 23:05-23:06 WIB (loop
+  review/perbaiki sampai produksi beberapa blok malam ini,
+  tanpa hapus file, CHANGELOG untuk revert).
+- What: cherry-pick lane E fdedf8f (plain_tier.py + proof
+  plain-tier mesopotamia-region) di atas 1fd8bfa (paket C,
+  environment 6.14.0 gabungan lane F+D); konflik CHANGELOG
+  diresolve mempertahankan isi kedua pihak utuh — entri
+  6.14.0 di bawah, entri lane E dipertahankan sebagai
+  6.13.0 di bawahnya; proof JPG dikonversi ke pointer
+  Git LFS sebelum push. Status plain tier tetap
+  [TEST pending Skipper], bukan terkunci.
+- Why: plain tier §1D sebelumnya BELUM ADA sehingga beat
+  zoom kontinu tidak bisa dirender jujur; integrasi tidak
+  boleh menimpa aturan lane F/D yang sudah masuk.
 
 ## [6.14.0] - 2026-12-26
 
@@ -31,6 +48,24 @@
 - Why: VO naming Ayyubids/France could never pass the mask gate,
   a song could pass as Song dynasty, and specimen builders still
   drew furniture §1A removed. Minor: alias rows + builder draws.
+
+## [6.13.0] - 2026-12-26
+
+- Who: Kowalski (lane E), Skipper order 2026-12-26 23:05 WIB
+  ("jika ada engine yang bisa dibangun maka bangun... produksi
+  beberapa blok"); no file deleted, incl. superseded.
+- What: creator/scripts/plain_tier.py — plain base tier rendered
+  from source at panel scale (DEM Terrarium cache + Cliopatria
+  CC BY 4.0 + Natural Earth rivers public domain, paths recorded
+  in meta.json, no download), layers separate plain/wash-alpha/
+  rivers-alpha/labels.json (section 1D); result/plain-tier/ proof
+  images 1280px + meta + README. Proven: mesopotamia-region 1258
+  panel 2560x1472 rendered in ~64 s, wash/rivers composited proof
+  checked visually.
+- Why: plain tier was BELUM ADA, continuous-zoom beats could not
+  render honestly. Status [TEST pending Skipper], NOT locked;
+  tier_render.py unchanged (its render mode still refuses without
+  env inputs — plain_tier.py is the builder that now exists).
 
 ## [6.12.1] - 2026-12-26
 

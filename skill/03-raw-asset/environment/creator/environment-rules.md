@@ -225,11 +225,11 @@ tidak dipilih) and constant `BASE_MAP_OPSI_B` in
   pegunungan-bukit, posisi kota data koordinat terkunci — tetapi
   kunci §1E hanya mengunci parameter base map di atas; overlay
   itu tidak dikunci ulang/melebihi statusnya di rumah masing-
-  masing. Font panel Cormorant SC + Italianno dengan dynamic
-  size diterapkan atas persetujuan Skipper, belum dikunci
-  terpisah — status itu apa adanya, tidak naik jadi [LOCKED]
-  oleh §1E. Label danau tidak ada di panel B sheet ini dan
-  tidak diklaim ada.
+  masing. Font panel Cormorant SC + Italianno dynamic size
+  diterapkan atas persetujuan Skipper 21:52 — aturannya di
+  §1H, bukan dikunci oleh §1E. Label danau tidak ada di panel
+  B sheet ini dan tidak diklaim ada (kelasnya di §1H, contoh
+  belum dirender).
 - Jujur soal jalur render: panel B dirender dari workspace
   produksi di luar repo (DEM Terrarium cache produksi-1258,
   Cliopatria irisan 1258, Natural Earth rivers produksi-1204,
@@ -241,6 +241,128 @@ tidak dipilih) and constant `BASE_MAP_OPSI_B` in
   render lain belum disesuaikan); pemanggil base map memakai
   `BASE_MAP_OPSI_B` eksplisit. World sea D (T6) dan war/micro
   generatif tidak diubah oleh kunci ini.
+
+## §1F Map rapat bertekstur + wash politik basis — canonical home
+
+[Divonis Skipper 2026-12-26 21:38 WIB "Nah iya ini. Bagus."]
+map rapat bertekstur (sheet
+`result/base-map/20261226-baghdad-environment-base-map-rapat-sheet.png`,
+script `scripts/buat_sheet_map_rapat.py`). This section is the
+one canonical home for these numbers; §1E opsi B sits on top of
+them and supersedes two of them (marked below).
+
+![Map rapat bertekstur — sheet region+tactical](../result/base-map/20261226-baghdad-environment-base-map-rapat-sheet.png)
+
+- Relief gain 0,38 → 0,72; tint tanah 0,55 → 0,85 pada tahap
+  ini, lalu wash base world opacity diturunkan 30% (tint
+  0,85 → 0,595, sea 0,75 → 0,525), lalu §1E opsi B merapatkan
+  di atasnya — urutan ini yang berlaku, jangan revert ke
+  tint 0,85/sea 0,75. Kontur interval 500 → 250 alpha
+  0,30 → 0,52; garis pantai alpha 0,35 → 0,62; mottling
+  0,14 → 0,26; anak sungai scalerank ≤7 (region 10 → 16
+  sungai tampil, tactical 7 → 9); label geografis
+  letterspaced (§1H).
+- Superseded oleh §1E, jangan dua-duanya aktif: relief sigma
+  hillshade 1,4 → 0,9 pada tahap ini kini 1,8 (§1E); tekstur
+  kertas 1,30 → 2,1× pada tahap ini kini 1,0× (§1E).
+- Wash politik penanda wilayah basis terpakai sheet B:
+  gradasi 9px, fill tengah 0,20, celah antarwilayah 6px,
+  densitas puncak asli. Status jujur: basis ini bagian dari
+  paket map yang divonis bagus 21:38 + sheet base B yang
+  dikunci 22:01; tidak ada ucapan kunci terpisah untuk wash
+  politik, jadi tidak diklaim [LOCKED] terpisah. Wash
+  rapat-opacity (celah 6px/fill 0,12) DITOLAK/revert Skipper
+  21:43 "Washnya revert"; wash lebar 32px/0,34 juga bukan
+  pilihan akhir — keduanya superseded, see
+  `support/superseded.md`. T5 dose rules (§Surfaces) stand;
+  §1D mask VO-only tetap berlaku.
+
+## §1G Road region/tactical — canonical home
+
+[Divonis Skipper 2026-12-26 21:11 WIB "Oke nice", koreksi
+render-dari-sumber 21:12-21:13 §1I] road hanya di level
+region & tactical — tidak di world/war/micro. Layer alpha
+pisah per level: `result/road/20261226-baghdad-environment-road-region-alpha.png`
+dan `...-road-tactical-alpha.png`; implementasi di
+`scripts/buat_sheet_font_pin_kecil.py` (road_layer) +
+`scripts/buat_sheet_map_rapat.py`.
+
+- Putus-putus sepia; rute utama glow kuning pucat di bawah
+  dash, rute sekunder tanpa glow; node lingkaran kecil di
+  kota yang disinggahi.
+- Rute skematik antar kota dari koordinat terkunci
+  (result/kota/, 87 entri) — bukan klaim jalur historis
+  persis; jangan ditulis/dinarasikan sebagai jalur persis.
+
+## §1H Font style map dynamic + label + pin tampil — canonical home
+
+[Diterapkan atas persetujuan Skipper 2026-12-26 21:52 WIB
+"Boleh terapkan"; label bukit/pegunungan + danau diperintah
+21:53 WIB] font style map dynamic size. Bukan usulan lagi;
+statusnya diterapkan/disetujui Skipper 21:52 (sheet spesimen
+di bawah masih berjudul usulan karena dibuat sebelum
+persetujuan itu). Script spesimen
+`scripts/buat_sheet_font_style_map.py`, implementasi panel
+`scripts/buat_sheet_font_pin_kecil.py`. Typeface home tetap
+typography (Cormorant SC + Italianno OFL); angka label map
+hidup di sini.
+
+![Font style map — spesimen dynamic size](../result/font-style/20261226-umum-environment-font-style-map-sheet.png)
+
+- Dynamic size px layar @1080p: clamp(min, max, base@2000km
+  × (2000/frame_km)^0,18); tracking/halo ikut ^0,09; fade
+  in/out pita 15% batas frame. Prioritas tabrakan: negara >
+  kota besar > sungai/laut > kota cerita > tambahan.
+- Negara: Cormorant SC SemiBold track 18% sepia (74,58,40)
+  alpha 235, 34@world → 40@2000 → 44@1000km, fade <700km.
+  Kota besar: Cormorant SC SemiBold ink (62,44,28) halo 3px,
+  40 → 44 → 48 cap. Kota cerita: Italianno 52 → 56 → 60.
+  Kota tambahan: Italianno (96,72,44) alpha 225, 46 → 50.
+  Label kota panel terakhir: penting Cormorant SC 44, cerita
+  Italianno 52/56, tambahan 46/50 (label sempat dikecilkan
+  lalu Skipper minta dibesarkan lagi ke sebelumnya 21:43 —
+  ukuran kecil itu superseded).
+- Geografi: Cormorant SC Medium track 25% sepia (120,95,60)
+  alpha 185, 26 → 30, searah bentang. Label bukit/pegunungan
+  wajib tampil jelas kedua panel searah bentang (21:53):
+  ZAGROS MTS., TAURUS MTS., HAMRIN HILLS, SINJAR MTS.
+- Event di kota besar: nama merah (168,52,38) + tahun kecil
+  satu label, tidak dobel.
+- Sungai: Italianno biru (70,110,140) alpha 245 format
+  "Nama R." mengikuti alur, anchor busur (v1 terkunci);
+  tanpa garis sungai = tanpa label. Laut: Cormorant SC
+  Medium track 35% biru (70,105,125) 32 → 36 + dua garis
+  ombak alpha ≤150, footprint wajib di air (v1 terkunci).
+- Label danau (Skipper 21:53 "Danau juga"): kelas label
+  danau sekelas geografi/laut — Cormorant SC Medium
+  letterspaced biru air, di dalam air danau, footprint wajib
+  di air seperti laut. Jujur: label danau BELUM tampil di
+  sheet terakhir (panel B hanya memuat CASPIAN SEA/PERSIAN
+  GULF sebagai laut); contohnya belum dirender, jangan klaim
+  sudah tampil.
+- Pin kota tampil: aset city-pin bulat generatif
+  besar/sedang/kecil terkunci sebelumnya (home city-pin);
+  ukuran tampil terakhir semua −30% lagi atas perintah
+  Skipper 21:52 — region 53/25/18, tactical 50/22/17
+  (penting/cerita/tambahan). Ukuran tampil lama superseded.
+
+## §1I Render dari sumber — canonical home
+
+[Koreksi Skipper 2026-12-26 21:12-21:13 WIB] panel map
+dirender dari sumber (DEM + vector) pada skala panel —
+boleh zoom, tapi bukan crop-zoom PNG world map saja (crop
+region native hanya ~260×138px, pecah). Berlaku untuk sheet
+§1F-§1H dan panel §1E.
+
+- Jujur: plain base tier resmi repo §1D tetap BELUM ADA;
+  sumber render malam ini dari workspace produksi di luar
+  repo (DEM Terrarium cache produksi-1258, Cliopatria
+  produksi-1258, Natural Earth rivers produksi-1204).
+  Script sheet masuk creator/scripts/ sebagai provenance;
+  jalur tier resmi tidak diklaim ada.
+- Terrain tetap base map saja (§1C): relief/kontur §1F
+  adalah base map itu sendiri, tidak ada glyph
+  pohon/gunung yang kembali.
 
 ## §2 Bases and data (E1–E5, E9, E11)
 

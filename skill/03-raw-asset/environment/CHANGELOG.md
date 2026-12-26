@@ -1,6 +1,30 @@
 # Changelog — environment
 
 
+## [6.11.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 22:03 WIB
+  ("push semua keputusan terkait map furniture wash base
+  texture terrain kota list dll") — audit of tonight's map
+  decisions; already-pushed items verified, not duplicated
+  (city list 4ab9ccb, compass/contact/scale-bar 84ca596,
+  banner-name 5903308, furniture §1A/anchor §1B earlier).
+- What: §1F map rapat bertekstur divonis bagus 21:38 (gain
+  0,72, kontur 250/0,52, pantai 0,62, mott 0,26, scalerank
+  ≤7; sigma 0,9/tex 2,1× superseded by §1E) + wash politik
+  basis 9px/0,20/6px honest status + opacity order
+  0,85→0,595 / 0,75→0,525 then B; §1G road region/tactical
+  alpha layers result/road/; §1H font dynamic diterapkan
+  21:52 + label classes + mountain/hill labels + lake-label
+  class (example NOT yet rendered) + pin display sizes
+  53/25/18, 50/22/17; §1I render-from-source flow. Sheets
+  embedded in rules (map-rapat, font-style), scripts entered
+  creator/scripts/, MANIFEST +4, checklist rows 18-21,
+  superseded entries.
+- Why: all tonight's map decisions in repo, one rule one
+  home; plain tiers §1D still BELUM ADA, render sources
+  outside repo stated honestly.
+
 ## [6.10.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's verdict 2026-12-26 22:01 WIB

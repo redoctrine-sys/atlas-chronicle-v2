@@ -17,6 +17,17 @@
   polos) → base map opsi B rapat [LOCKED Skipper 2026-12-26
   22:01 WIB "Opsi B kunci"], environment-rules §1E → 2026-12-26.
   Wash politik penanda wilayah tidak ikut berubah.
+- Wash politik rapat-opacity (celah 6px/fill 0,12) DITOLAK
+  Skipper 21:43 "Washnya revert" dan wash lebar 32px/0,34
+  bukan pilihan akhir → basis terpakai gradasi 9px/fill
+  0,20/celah 6px (§1F) → 2026-12-26. Tint tanah 0,85/sea
+  0,75 tahap map rapat → opacity base world −30% (0,595/
+  0,525) lalu opsi B §1E; jangan revert.
+- Ukuran tampil pin lama (region 76/35/25, tactical
+  72/32/24) → semua −30% lagi 53/25/18 + 50/22/17 (§1H),
+  Skipper 21:52 → 2026-12-26. Label kota ukuran kecil
+  sesaat → dibesarkan lagi ke sebelumnya (§1H), Skipper
+  21:43 → 2026-12-26.
 - Terrain glyphs (tree/mountain/rock/hachure code) and the
   same-day "better generatif" direction → base map only, no
   added trees/mountains (§1C) → 2026-12-26. Terrain folder

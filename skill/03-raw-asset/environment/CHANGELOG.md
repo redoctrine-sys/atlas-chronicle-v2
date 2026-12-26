@@ -1,5 +1,22 @@
 # Changelog — environment
 
+## [6.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 13:48 WIB
+  ("Buat aturan zoom. Ketika zoom pastikan ada kondisi yang
+  bisa membuat penonton tahu ini dimana. Contoh. Seperti
+  pegunungan, laut dll").
+- What: Zoom location-anchor rule locked as canonical §1B:
+  every zoom stop carries at least one readable geographic
+  anchor (sea/river/mountains/lake/coastline/labelled city/
+  labelled territory), labelled where shape alone does not
+  name the place; a zoom never stops on an empty field with
+  no marker; where no natural anchor exists in frame, a
+  city/territory label or the conditional inset (§1A) is
+  mandatory; anchor named in the shot plan. Checklist #12.
+- Why: the viewer must always be able to tell where the
+  zoom has landed; one rule, one home — environment §1B.
+
 ## [6.1.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 13:46 WIB

@@ -76,6 +76,33 @@ is locked by this section.
   Final compass/scale-bar form stays [TEST pending Skipper]
   (textures-frames T10).
 
+## §1B Zoom location anchor — canonical home
+
+[LOCKED Skipper 2026-12-26 13:48 WIB] "Buat aturan zoom.
+Ketika zoom pastikan ada kondisi yang bisa membuat penonton
+tahu ini dimana. Contoh. Seperti pegunungan, laut dll"
+This section is the one canonical home for the zoom
+location-anchor rule; shot-plan and neighbouring folders
+point here and do not restate it.
+
+- Every zoom stop (the frame the zoom settles on before the
+  beat plays) must carry at least one geographic anchor the
+  viewer can read to know where this is: sea, river, mountain
+  range, lake, coastline, a labelled city, or a labelled
+  territory. The anchor must be visible in frame, and
+  labelled where the shape alone does not name the place.
+- A zoom never stops on an empty field with no location
+  marker — plain parchment, blank wash, or featureless
+  terrain with nothing to place it fails review, however
+  correct the centre coordinates are.
+- Where no natural anchor exists in frame (inland plain,
+  featureless steppe/desert, deep zoom past the coastline),
+  a city/territory label or the conditional inset (§1A) is
+  mandatory, not optional — the label/inset is the anchor.
+- The anchor is chosen at shot-plan time and named in the
+  shot plan (which anchor, labelled or shape-read); a zoom
+  beat with no named anchor is not ready to render.
+
 ## §2 Bases and data (E1–E5, E9, E11)
 
 - [LOCKED Skipper 2026-12-25 22:41] World base episode 2+ =

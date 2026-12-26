@@ -11,9 +11,9 @@ do not hold G-VO pending Skipper's verdict; item 15 is DEFERRED to
 
 | # | Item | Runner | Pass condition |
 |---|---|---|---|
-| 1 | Completeness and sha256 | script | every unit file exists, sha256 present and matches manifest; old `baris[]` schema, empty sha256, or zero units FAIL |
+| 1 | Completeness and sha256 | script | every unit file exists, sha256 present and matches manifest; old `baris[]` schema, empty sha256, zero units, partial manifest without `--uji-pace`, or a silent WAV (no onset on a text unit) FAIL |
 | 2 | Uniform format | script | same sample rate/channels/sample width on all files |
-| 3 | Pace in band | script | aggregate script rate within ±band (default 5%) of target 2.20 words/s, canonical basis; no target pace FAILs unless the run is an explicit pace test (`--uji-pace`, recorded, never a full pass) |
+| 3 | Pace in band | script | aggregate script rate within ±5% band of the episode target recorded in the manifest (episode 1 target was 2.20 words/s; later episodes record their own with origin), canonical basis; band >5% or empty origin FAILs; no target pace FAILs unless the run is an explicit pace test (`--uji-pace`, recorded, never a full pass) |
 | 4 | Total duration gate | script | speech + designed gaps ≤ film window upper bound; leftover non-speech budget reported; no window = recorded, not judged |
 | 5 | Gaps both sides | script | every script gap note/marker recorded as designed gap (`penanda_jeda` with designed gap 0 FAILs); measured gap filled (assembly completes inserted-gap measurement) |
 | 6 | Lexicon pronunciation | MANUAL (ASR + confirm) | units containing lexicon entries listed; word-level ASR on them: 0 mispronounced, recorded in production log |

@@ -36,8 +36,12 @@ This file holds only procedure and gates; rules are not copied here.
    canonical script and subtitles keep canonical spelling.
 3. Pace test: generate 20 spread units (at least 2 per act, including
    the opening block), measure the subset with `vo_manifest.py
-   --hanya-id <ids>` and `gvo_check.py --uji-pace`, adjust `speed`
-   until aggregate pace is inside the band, then lock `speed`.
+   --hanya-id <ids> --target-pace <target>` and `gvo_check.py
+   --uji-pace` on the aggregate `laju_naskah` (canonical basis,
+   the G-VO item-3 basis; a subset sample is not the film —
+   use a representative sample or the speed-ratio method in
+   `creator/support/pace-history.md`). `speed` is locked only
+   after Skipper's ear verdict, never by the band alone.
 4. Generate the full batch: one voice, one `speed`, new folder per
    script version; old VO is never overwritten. The batch gets an
    identity (`--batch-id`); single-line retakes keep batch settings
@@ -55,14 +59,18 @@ This file holds only procedure and gates; rules are not copied here.
 
 ## Commands
 
-`--bahasa` and `--speed` are required and explicit (no defaults);
-`--napas-dtk` defaults to 2.5 s [TEST, awaiting Skipper's verdict].
+`--bahasa` and `--speed` are required and explicit (no defaults).
+`--napas-dtk` has no default (2.5 s was episode 1 only) and is
+required when plain `[NAPAS]` appears [TEST pending Skipper].
+`--jeda-antarunit <s>` records the inter-unit gap candidate in
+the ruler [TEST pending Skipper]; unset = no inter-unit gap.
 
 ```text
 V=skill/02-voice-over/vo-production
 # pace test on a subset (partial manifest, recorded not gated)
 python3 -I $V/creator/scripts/vo_manifest.py --naskah script.md --vo-dir vo/ \
   --hanya-id P01,B1-01,B1-02a,JN1 --bahasa en --speed <candidate> \
+  --target-pace <target> --target-asal <origin> \
   --keluar vo-manifest-pace.json
 python3 -I $V/review-qc/scripts/gvo_check.py --manifest vo-manifest-pace.json \
   --vo-dir vo/ --uji-pace

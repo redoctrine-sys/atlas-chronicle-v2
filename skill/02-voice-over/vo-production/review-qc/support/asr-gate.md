@@ -15,8 +15,12 @@ stays with Skipper's ear, and there is no score.
   transcription + forced alignment. No diarization (single narrator).
 - Record tool name, model, and version in the production log; a
   transcript without its model identity is not evidence.
-- Out: transcripts JSON `{id_baris: {text, words[{word,start,end}]}}`
-  plus VAD spans, fed to `scripts/asr_diff.py`.
+- Out: transcripts JSON `{"_model": "<tool+model+version>",
+  id_baris: {text, words[{word,start,end}]}}` plus VAD spans,
+  fed to `scripts/asr_diff.py`, which FAILs without `_model`
+  and on an empty transcript for a text unit. VAD spans are
+  recorded in the production log; `asr_diff.py` does not read
+  them.
 
 ## What the gate checks
 
@@ -32,14 +36,16 @@ stays with Skipper's ear, and there is no score.
    timestamp on a wrong transcript is a defect, so diff first,
    timestamps second.
 3. **Pace/gap audit** — heard pace from the word span and inter-word
-   gaps ≥0.30 s are reported per unit, verifying the [TEST]
-   speed 88 + 0.50 s gap candidate and directed gaps with measured
-   numbers instead of file durations alone.
+   gaps ≥0.30 s inside a unit are reported per unit. The [TEST]
+   0.50 s inter-unit candidate cannot be verified here (input is
+   per-unit); it is verified on the assembled timeline.
 
 ## Failure handling
 
-- A unit with no transcript fails the gate run (exit 1); the gate
-  never passes blind.
+- A unit with no transcript, an empty transcript, or a
+  transcript file without `_model` identity fails the gate run
+  (exit 1); the gate never passes blind. Words without
+  start/end are skipped from the pace/gap audit and counted.
 - ASR disagreement on a lexicon name: fix the lexicon entry or
   re-record the unit (single-line retake rules in vo-rules), then
   re-run the diff on that unit.

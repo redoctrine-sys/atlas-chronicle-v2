@@ -17,9 +17,11 @@ Basis must stay readable; never quote a rate without its basis.
   2.660, retake 2.682) — fast text, not a session fault; accepted by
   Skipper 2026-12-11. Listening test must include a what-if unit when
   an episode has one.
-- Episode 2 draft: speed 92 read pace 2.315, opening block 2.527;
-  20-unit test at speed 88 landed 2.19–2.21. Candidate speed 88 +
-  0.50 s gaps, pending Skipper's ear verdict.
+- Episode 2 draft: speed 92 read pace 2.315, opening block 2.527.
+  20-unit sample at speed 88 measured 2.322 (sample, not film);
+  2.19–2.21 is a film estimate from the 88/92 ratio, not a
+  measurement. Candidate speed 88 + 0.50 s gaps, pending
+  Skipper's ear verdict.
 
 Pace is a property of script + voice + speed: another voice or speed
 is re-measured; Helio numbers are never imported.

@@ -7,10 +7,17 @@ stdlib only; durations and tail silence measured from WAV.
 Header `batch`: `batch_id`, `tanggal`, `suara{penyedia,id,versi}`,
 `speed`, `bahasa`, `retake_log[]` (`{id_baris, alasan, tanggal,
 batch_id}` per single-line retake). [TEST 2026-12-25]
-Header also records `napas_dtk{nilai,asal}` (plain `[NAPAS]` duration
-and where it came from; the 2.5 s default is [TEST, awaiting Skipper's
-verdict]) and `hanya_id` (line-id list for a partial pace-test
-manifest, else `null`).
+Header also records `napas_dtk{nilai,asal}` (plain `[NAPAS]`
+duration and where it came from; NO default — 2.5 s was episode
+1 only, `--napas-dtk` required when plain `[NAPAS]` appears
+[TEST pending Skipper]), `jeda_antarunit{nilai,asal}` (inter-unit
+gap candidate in the ruler [TEST pending Skipper]; `null` nilai
+= no inter-unit gap recorded, assembly inserts none),
+`naskah_sha256` + `naskah_status` (full batch refuses a script
+not `LOCKED BY SKIPPER`), and `hanya_id` (line-id list for a
+partial pace-test manifest, else `null`; a partial manifest
+never overwrites a full one, and FAILs G-VO without
+`--uji-pace`).
 
 Per unit: `id_unit`, `id_baris` (script-forge line ID, JN and suffixed
 codes included), `babak` (act label from the `## BABAK`/`## PROLOG`
@@ -21,7 +28,9 @@ heading, `null` before any heading), `teks_kanon`,
 `sha256`, `durasi_dtk`, `onset_dtk`/`offset_dtk` (first/last frame
 above −50 dBFS), `rms_dbfs`/`peak_dbfs` (loudness-lane proxy, not
 integrated LUFS), `kata_kanon`, `kata_tts`, `pace`,
-`laju_naskah`, `jeda_sesudah_rancang` vs `jeda_sesudah_terukur`,
+`laju_naskah`, `jeda_sesudah_rancang`, `jeda_antarunit_dtk` (designed
+inter-unit gap after this unit, 0 on the last unit) vs
+`jeda_sesudah_terukur`,
 `penanda_jeda` (script gap marker that produced the designed gap,
 e.g. `[NAPAS — hening 3 s]`; `null` when the gap came from a `jeda=`
 note or there is none — a marker with designed gap 0 FAILs G-VO),
@@ -47,21 +56,27 @@ Director-note syntax (filled in before the script locks):
 
 ```text
 - **B1-01** [TAHUN: 1251; jeda=2.0; jeda_jenis=breath; jeda_fungsi=rest; aksen=Baghdad] — <VO text>
-- **[NAPAS]**                  plain breath -> --napas-dtk (default 2.5 [TEST])
+- **[NAPAS]**                  plain breath -> --napas-dtk (required, no default [TEST])
 - **[NAPAS — hening 3 s]**     -> 3.0 s silence after the unit above
 ```
 
 Bracket groups between code and dash (a second group reads the same),
 semicolon-separated tokens, comma only inside `aksen=` or before the
 next key. A trailing bracket with `key=` tokens parses as a note;
-trailing ALL-CAPS flags (`[CHECK-PRONUNCIATION]`) are stripped, never
-spoken. Unknown/duplicate keys and unreadable VO lines fail the write.
+trailing whitelisted flags (`[CHECK-PRONUNCIATION]`,
+`[UNVERIFIED]`) are stripped, never spoken; gap words as flags
+(`[JEDA NAPAS]`, `[HENING]`) and marker lines with trailing text
+fail hard. Unknown/duplicate keys and unreadable VO lines fail
+the write. Script text changed over an unchanged WAV fails the
+rewrite (stale voice); `kata_ts` carries only when sha256 AND
+both texts are unchanged.
 The old production schema (`baris[]`, empty sha256, no batch identity)
 FAILs G-VO; it is never silently trusted.
 
 Header aggregate: total words on both bases, total speech duration,
-`pace_agregat`, `laju_naskah_agregat`, total designed gaps, minimum
-film duration estimate (speech + designed gaps), film WPM upper bound.
+`pace_agregat`, `laju_naskah_agregat`, total designed gaps,
+`total_jeda_antarunit_dtk`, minimum film duration estimate
+(speech + designed gaps + inter-unit gaps), film WPM upper bound.
 `target_pace` records value, origin, band, and unit with basis.
 
 Field names are data-format tokens from v1 and stay unchanged so

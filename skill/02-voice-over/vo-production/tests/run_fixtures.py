@@ -41,6 +41,11 @@ def buat_wav(path, kata, amplitudo=0.5):
 
 
 def tulis_manifest(vo_dir, keluar, naskah=FIXTURE, ekstra=()):
+    ekstra = list(ekstra)
+    if "--napas-dtk" not in ekstra:
+        ekstra += ["--napas-dtk", "2.5"]  # explicit: plain [NAPAS] has no default
+    if "--target-pace" in ekstra and "--target-asal" not in ekstra:
+        ekstra += ["--target-asal", "fixture"]
     return jalan(MANIFEST_PY, "--naskah", naskah, "--vo-dir", vo_dir,
                  "--bahasa", "en", "--speed", "92", "--batch-id", "fixture-batch",
                  "--keluar", keluar, *ekstra)
@@ -84,7 +89,7 @@ def main():
         cek("V1 [CHECK-PRONUNCIATION] tidak masuk teks_kanon/teks_tts",
             "CHECK" not in units["P02"]["teks_kanon"] and "CHECK" not in units["P02"]["teks_tts"])
         jeda = {i: u["jeda_sesudah_rancang"] for i, u in units.items()}
-        cek("V2 jeda: [NAPAS]=2.5 default, hening 3 s=3.0, jeda= terbaca",
+        cek("V2 jeda: [NAPAS]=2.5 eksplisit, hening 3 s=3.0, jeda= terbaca",
             jeda == {"P01": 0.0, "P02": 2.5, "B1-01": 2.0, "B1-02a": 1.5,
                      "JN1": 3.0, "PA05a": 0.0, "B2-01": 1.0}, str(jeda))
         cek("V2 penanda_jeda tersimpan",
@@ -116,7 +121,7 @@ def main():
         # --napas-dtk override (V2)
         m2 = os.path.join(tmp, "m-napas.json")
         rc, out = tulis_manifest(vo_dir, m2, ekstra=("--napas-dtk", "1.25"))
-        cek("V2 --napas-dtk 1.25 menggantikan default",
+        cek("V2 --napas-dtk 1.25 dipakai apa adanya",
             rc == 0 and {u["id_baris"]: u for u in muat(m2)["unit"]}["P02"]["jeda_sesudah_rancang"] == 1.25, out)
 
         # --- 01 template act boundary: JN, then hening 3 s + quote 7 s
@@ -124,7 +129,7 @@ def main():
         # penanda_jeda_rinci and jeda_jenis is never "silence" for 10 s.
         batas = os.path.join(tmp, "script-batas-babak.md")
         open(batas, "w", encoding="utf-8").write(
-            "## BABAK I — uji\n"
+            "STATUS: LOCKED BY SKIPPER 2026-12-25\n## BABAK I — uji\n"
             "### Blok 1 — Baghdad · visit I (1251–1258)\n"
             "- **B1-01** [TAHUN: 1251] — Baghdad was the centre of learning and wealth.\n"
             "- **JN1** [TAHUN: 1258] — The block that began in ceremony ended in silence.\n"
@@ -153,7 +158,7 @@ def main():
         # --- V2 broken fixture: marker producing 0 s must FAIL the gate
         rusak = os.path.join(tmp, "script-hening-nol.md")
         open(rusak, "w", encoding="utf-8").write(
-            "## BABAK I — uji\n"
+            "STATUS: LOCKED BY SKIPPER 2026-12-25\n## BABAK I — uji\n"
             "- **B1-01** [TAHUN: 1251] — A line that ends in a broken silence marker here.\n"
             "- **[NAPAS — hening 0 s]**\n"
             "- **B1-02** [TAHUN: 1252] — And the next line carries on regardless of it all.\n")
@@ -172,7 +177,7 @@ def main():
             ("catatan teks bebas", "- **B1-01** [pelan-pelan] — A spoken line with enough words.\n"),
         ):
             p = os.path.join(tmp, "rusak.md")
-            open(p, "w", encoding="utf-8").write("## BABAK I — uji\n" + isi)
+            open(p, "w", encoding="utf-8").write("STATUS: LOCKED BY SKIPPER 2026-12-25\n## BABAK I — uji\n" + isi)
             rc, out = tulis_manifest(vo_dir, os.path.join(tmp, "m-rusak.json"), naskah=p)
             cek(f"V1/V5 gagal keras: {nama}", rc != 0, out)
 
@@ -205,7 +210,7 @@ def main():
         tr = os.path.join(tmp, "tr.json"); simpan({}, tr)
         rc, out = jalan(ASR_PY, "--manifest", nol, "--transcripts", tr)
         cek("V10 asr_diff 0 unit: exit 1", rc == 1, out)
-        tr_ok = {u["id_baris"]: {"text": u["teks_kanon"]} for u in m["unit"]}
+        tr_ok = {"_model": "fixture-whisperx", **{u["id_baris"]: {"text": u["teks_kanon"]} for u in m["unit"]}}
         simpan(tr_ok, tr)
         rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr)
         cek("asr_diff fixture resmi: exit 0", rc == 0, out)
@@ -276,6 +281,51 @@ def main():
         rc, out = gvo(m7, vo_dir, ("--uji-pace",))
         cek("V13 manifest parsial ditandai di G-VO",
             rc == 0 and "manifest parsial" in out, out)
+
+        # --- 2026-12-26 Opus lane B: silent-drop / stale-text / ruler gaps
+        for nama, isi in (
+            ("penanda berekor teks", "- **B1-01** — A spoken line with enough words in it.\n- **[HENING]** — judul babak\n"),
+            ("flag JEDA NAPAS palsu", "- **JN1** — [JEDA NAPAS] A summary line with enough words.\n"),
+        ):
+            p = os.path.join(tmp, "rusak2.md")
+            open(p, "w", encoding="utf-8").write("STATUS: LOCKED BY SKIPPER 2026-12-25\n## BABAK I — uji\n" + isi)
+            rc, out = tulis_manifest(vo_dir, os.path.join(tmp, "m-rusak2.json"), naskah=p)
+            cek(f"gagal keras: {nama}", rc != 0, out)
+        rc, out = jalan(MANIFEST_PY, "--naskah", FIXTURE, "--vo-dir", vo_dir,
+                        "--bahasa", "en", "--speed", "92",
+                        "--keluar", os.path.join(tmp, "m-napas-pol.json"))
+        cek("[NAPAS] polos tanpa --napas-dtk gagal (tanpa default)",
+            rc != 0 and "tanpa --napas-dtk" in out, out)
+        m8 = os.path.join(tmp, "m-antar.json")
+        rc, out = tulis_manifest(vo_dir, m8, ekstra=("--target-pace", "2.2",
+                                                     "--jeda-antarunit", "0.5"))
+        ma = muat(m8) if rc == 0 else {}
+        cek("--jeda-antarunit masuk penggaris (field + agregat + minimum)",
+            rc == 0 and ma["agregat"]["total_jeda_antarunit_dtk"] == 3.0
+            and ma["unit"][0]["jeda_antarunit_dtk"] == 0.5
+            and ma["unit"][-1]["jeda_antarunit_dtk"] == 0.0, out)
+        rc, out = gvo(m7, vo_dir)
+        cek("manifest parsial tanpa --uji-pace: G-VO exit 1",
+            rc == 1 and "parsial" in out, out)
+        rc, out = tulis_manifest(vo_dir, os.path.join(tmp, "m-retake.json"),
+                                 ekstra=("--retake", "P01:"))
+        cek("--retake tanpa alasan gagal", rc != 0 and "tanpa alasan" in out, out)
+        # text changed, WAV unchanged -> stale voice must fail
+        ubah = os.path.join(tmp, "script-ubah.md")
+        open(ubah, "w", encoding="utf-8").write(
+            open(FIXTURE, encoding="utf-8").read().replace(
+                "when the old world broke apart", "when the old world fell apart"))
+        rc, out = tulis_manifest(vo_dir, m8, naskah=ubah,
+                                 ekstra=("--target-pace", "2.2", "--jeda-antarunit", "0.5"))
+        cek("teks berubah + WAV lama gagal (suara basi)",
+            rc != 0 and "teks naskah berubah" in out, out)
+        tr_kosong = {"_model": "fixture", **{u["id_baris"]: {"text": ""} for u in m["unit"]}}
+        simpan(tr_kosong, tr)
+        rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr)
+        cek("asr_diff transkrip kosong: exit 1", rc == 1 and "kosong" in out, out)
+        simpan({u["id_baris"]: {"text": u["teks_kanon"]} for u in m["unit"]}, tr)
+        rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr)
+        cek("asr_diff tanpa identitas model: exit 1", rc == 1 and "model" in out, out)
 
     print()
     if GAGAL:

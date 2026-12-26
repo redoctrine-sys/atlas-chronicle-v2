@@ -6,6 +6,41 @@ Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
 
+## [0.9.0] - 2026-12-26
+
+- Who: Kowalski, applying Opus review findings, on Skipper's
+  order 2026-12-26 23:05 WIB (loop review Opus per skill, fix,
+  review the fix). Raw review outside repo:
+  `your_files/loop-malam-20261227/lane-b-opus-02-voice-over-review.md`.
+- What: P0 silent drops closed — marker lines with trailing
+  text (`- **[HENING]** — …`, the v2.9 shape) and gap words as
+  editorial flags (`[JEDA NAPAS]`) fail hard; stripped flags
+  whitelisted. Stale voice closed — script text changed over
+  an unchanged WAV fails the rewrite; `kata_ts` carries only
+  when sha256 and both texts match. The 0.50 s inter-unit
+  candidate enters the ruler only via new `--jeda-antarunit`
+  (per-unit `jeda_antarunit_dtk`, aggregate, minimum film);
+  unset = no inter-unit gap, assembly inserts none. Plain
+  `[NAPAS]` default 2.5 s removed (episode 1 only);
+  `--napas-dtk` required [TEST pending Skipper]. Header
+  records `naskah_sha256`/`naskah_status`; full batch refuses
+  an unlocked script. `batch_id` relabel and partial-over-full
+  overwrite fail; `--retake` requires a reason. G-VO: partial
+  manifest without `--uji-pace` FAILs, band >5% or empty
+  target origin FAILs, silent WAV FAILs, retake without reason
+  FAILs, what-if no longer claimed from sample count, kata_ts
+  coverage reported. ASR: empty transcript and missing
+  `_model` identity FAIL, multi-word lexicon names matched by
+  token overlap, words without times skipped+counted. Docs:
+  pace sample 2.322 vs film estimate separated, JN-over-rail
+  lock without the 4.2 s measurement inside it, pace-test
+  basis/verdict honesty, README position/pointers. Fixtures
+  extended (all PASS).
+- Why: the parser and gate could go green while gaps vanished
+  or the voice was stale, and the timing ruler did not contain
+  the gap candidate downstream assumed. Minor bump: manifest
+  fields additive, gate behaviour changed. Revert: this commit.
+
 ## [0.8.0] - 2026-12-25
 
 - Who: Kowalski (subagent lane B), on Skipper's order 2026-12-25

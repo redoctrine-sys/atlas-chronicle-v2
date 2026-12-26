@@ -76,7 +76,10 @@ def main():
     if ganda:
         baris("GAGAL", "id_baris ganda di manifest: " + ", ".join(ganda))
     if m.get("hanya_id"):
-        print(f"  [WARNING] manifest parsial --hanya-id ({len(units)} unit, uji pace) — bukan gerbang episode penuh")
+        if a.uji_pace:
+            print(f"  [WARNING] manifest parsial --hanya-id ({len(units)} unit, uji pace) — bukan gerbang episode penuh")
+        else:
+            baris("GAGAL", "manifest parsial --hanya-id tanpa --uji-pace — manifest parsial tidak pernah lolos G-VO penuh")
 
     # 1. Kelengkapan + sha256 (sha kosong = GAGAL, bukan cocok)
     cocok = 0
@@ -112,7 +115,7 @@ def main():
         baris("GAGAL", "format WAV tidak terbaca pada unit mana pun")
 
     # 3. Pace terhadap target (agregat laju_naskah; per-unit hanya peringatan)
-    # Basis DIUBAH Skipper 2026-12-11 08:27 (produksi-vo §9 butir 3 + §12):
+    # Basis DIUBAH Skipper 2026-12-11 (vo-rules 'Pace'):
     # yang diuji laju_naskah_agregat (kata_kanon ÷ durasi), BUKAN pace_agregat
     # (teks_tts) — tahun yang dieja mengembang kata_tts ~6%.
     # Tanpa target pace butir ini GAGAL, kecuali run uji pace eksplisit
@@ -130,6 +133,10 @@ def main():
         else:
             baris("GAGAL", f"laju_naskah agregat {laju_ag} kata/dtk tanpa target pace — tetapkan --target-pace "
                            f"di vo_manifest.py, atau jalankan sebagai uji pace dengan --uji-pace")
+    elif pita is None or pita <= 0 or pita > 0.05:
+        baris("GAGAL", f"pita target pace tidak sah ({pita}) — pita terkunci ±5%; pita lebar karangan tidak meloloskan pace")
+    elif not str((m.get("target_pace") or {}).get("asal") or "").strip():
+        baris("GAGAL", "target pace tanpa asal (target_asal kosong) — target tanpa sumber vonis tidak dinilai")
     else:
         dev = abs(laju_ag - target) / target
         status = "LOLOS" if dev <= pita else "GAGAL"
@@ -173,6 +180,10 @@ def main():
     if jenis_tanpa_jeda:
         baris("GAGAL", "jeda_jenis/jeda_fungsi tercatat tetapi jeda rancang 0 dtk pada: " +
               ", ".join(jenis_tanpa_jeda))
+    senyap = [u["id_baris"] for u in units
+              if (u.get("teks_kanon") or "").strip() and u.get("onset_dtk") is None]
+    if senyap:
+        baris("GAGAL", "WAV senyap/tanpa onset pada unit berteks: " + ", ".join(senyap))
     if all(u.get("jeda_sesudah_terukur") is not None for u in units):
         if not penanda_nol and not jenis_tanpa_jeda:
             baris("LOLOS", f"jeda: {len(berpausa)} unit ber-jeda tertulis ({', '.join(u['id_baris'] + '=' + str(u['jeda_sesudah_rancang']) for u in berpausa)}); "
@@ -204,8 +215,8 @@ def main():
         tak_dikenal = [s for s in sampel if s not in ids]
         if len(sampel) >= 3 and len(set(sampel)) == len(sampel) \
                 and sampel[0] == ids[0] and sampel[-1] == ids[-1] and not tak_dikenal:
-            baris("LOLOS", f"uji dengar oleh {a.pendengar}: {', '.join(sampel)} (awal, tengah/klimaks, akhir"
-                           + (", plus what-if" if len(sampel) > 3 else "") + ")")
+            baris("LOLOS", f"uji dengar oleh {a.pendengar}: {', '.join(sampel)} "
+                           "(awal + akhir termasuk; klimaks/what-if tidak diklaim dari jumlah sampel)")
             status_dengar = "LOLOS"
         else:
             baris("GAGAL", f"uji dengar tidak sah: harus >=3 unit unik termasuk unit pertama ({ids[0]}) dan terakhir ({ids[-1]}); diterima: {sampel}")
@@ -225,6 +236,8 @@ def main():
         baris("GAGAL", f"batch campuran: unit dari batch {sorted(unit_batches)} dalam satu manifest")
     elif unit_batches and unit_batches != {batch["batch_id"]}:
         baris("GAGAL", f"batch campuran/mislabeled: unit batch {sorted(unit_batches)} != header batch {batch['batch_id']}")
+    elif any(not str(r.get("alasan") or "").strip() for r in (batch.get("retake_log") or [])):
+        baris("GAGAL", "retake_log memuat retake tanpa alasan — retake wajib beralasan")
     else:
         retakes = batch.get("retake_log") or []
         baris("LOLOS", f"batch {batch['batch_id']} ({batch.get('tanggal')}, speed {batch.get('speed')}); "
@@ -332,6 +345,10 @@ def main():
         if asing:
             print(f"  [WARNING] {label} di luar kosakata ({'|'.join(sorted(sah))}): "
                   + ", ".join(f"{i}={v!r}" for i, v in asing))
+    tanpa_ts = [u["id_baris"] for u in units if u.get("kata_aksen") and not u.get("kata_ts")]
+    baris("TERCATAT", f"kata_ts: {sum(1 for u in units if u.get('kata_ts'))}/{len(units)} unit punya kata_ts; "
+                      f"unit beraksen tanpa kata_ts: {', '.join(tanpa_ts) if tanpa_ts else 'tidak ada'} "
+                      "(wajib sebelum render final untuk kata pemicu — laporan, bukan gerbang di sini)")
     beraksen = [u for u in units if u.get("kata_aksen")]
     baris("TERCATAT", f"kata_aksen [TEST]: {len(beraksen)} unit beraksen dari {len(units)} unit")
     for u in beraksen:

@@ -10,15 +10,17 @@ Produces and measures the voice-over from the locked script and publishes the vo
 |---|---|
 | [`vo-production/`](vo-production/README.md) | Produce and measure voice-over from a locked Atlas script: run TTS per unit in the locked voice, hold pace against its target, apply the series pronunciation lexicon, and publish vo-manifest.json as the single timing ruler for every downstream stage. |
 
-Each skill folder carries `SKILL.md` (the rules), `VERSION`,
+Each skill folder carries `SKILL.md` (procedure/gates; rules in
+its `creator/` home), `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
 work results. One rule, one home: this stage README points to the
 skills, it does not restate their rules.
 
 ## How to use
 
-Work the skills in the order `SKILL.md` files and the episode's
-shot plan require; each skill's README explains its folder, and
+Work the skills in the order `SKILL.md` files require (VO
+precedes the shot plan; it is timed by the locked script);
+each skill's README explains its folder, and
 `SKILL.md` defines its lanes, inputs, outputs and gates. Results
 go in the producing skill's `result/` folder.
 
@@ -37,6 +39,9 @@ repository root `README.md` (`../../README.md`).
 
 ## Workflow position
 
-**Position: sequential, after 01-script.** VO waits for the locked script. Its locked timing later unlocks two parallel consumers: 06-audio and 05-video-creator/sync.
+**Position: sequential, after 01-script, before 03-raw-asset.**
+VO waits for the locked script; its manifest timing is the
+ruler for 04-shot-plan and every later stage (06-audio follows
+picture and VO rhythm, chosen later).
 
 Full order (sequential / parallel / final): root `README.md`.

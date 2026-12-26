@@ -33,6 +33,10 @@ def main():
               "manifest skema lama baris[] ditulis ulang dengan vo_manifest.py")
         return 1
     tr = json.load(open(a.transcripts, encoding="utf-8"))
+    model = tr.get("_model") or tr.get("model")
+    if not model:
+        print("[FAIL] transkrip tanpa identitas model (_model) — transkrip tanpa model bukan bukti (asr-gate)")
+        return 1
     lexicon = []
     if a.leksikon:
         for line in open(a.leksikon, encoding="utf-8"):
@@ -50,16 +54,24 @@ def main():
             continue
         canon = tokens(u.get("teks_kanon", ""))
         heard = tokens(entry.get("text", ""))
+        if canon and not heard:
+            gagal.append(uid)
+            print(f"[FAIL] {uid}: transkrip kosong untuk unit berteks — gerbang ASR tidak hijau atas kekosongan")
+            continue
         sm = difflib.SequenceMatcher(a=canon, b=heard, autojunk=False)
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
             if tag == "equal":
                 continue
-            nama = [e for e in lexicon if e.lower() in " ".join(canon[i1:i2])]
+            nama = [e for e in lexicon
+                    if set(tokens(e)) & set(canon[i1:i2]) and tokens(e)]
             label = f" lexicon name: {', '.join(nama)}" if nama else ""
             read_items.append(uid)
             print(f"[READ] {uid}: {tag} script {' '.join(canon[i1:i2]) or '∅'}"
                   f" vs heard {' '.join(heard[j1:j2]) or '∅'}{label} — re-listen")
-        words = entry.get("words") or []
+        words_all = entry.get("words") or []
+        words = [w for w in words_all if w.get("start") is not None and w.get("end") is not None]
+        if len(words) < len(words_all):
+            print(f"[READ] {uid}: {len(words_all) - len(words)} kata tanpa start/end dilewati dari audit pace/jeda")
         if words:
             span = words[-1]["end"] - words[0]["start"]
             pace = len(words) / span if span > 0 else 0

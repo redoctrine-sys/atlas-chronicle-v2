@@ -13,6 +13,7 @@ BARIS_VO = re.compile(
 PENANDA_BARIS = re.compile(r"^[-*]\s+(?:\*\*)?\[([^\]]+)\](?:\*\*)?\s*(?:\(.*\))?\s*$")
 BABAK_JUDUL = re.compile(r"^##\s+(BABAK(?:\s+[IVXLCDM\d]+)?|PROLOG|EPILOG)\b", re.IGNORECASE)
 FLAG_REDAKSI = re.compile(r"^[A-Z][A-Z0-9]*(?:[- ][A-Z0-9]+)*$")
+FLAG_SAH = {"CHECK-PRONUNCIATION", "UNVERIFIED"}  # editorial flags that may be stripped; gap words (JEDA/HENING/NAPAS/QUOTE) are never flags
 KUNCI_CATATAN = {"jeda", "jeda_jenis", "jeda_fungsi", "aksen"}
 
 # Directed-gap vocabulary [TEST 2026-12-25]. Case and Indonesian synonyms
@@ -63,7 +64,7 @@ def parse_catatan(kelompok, id_baris):
             if re.match(r"(?i)^TAHUN\s*[:=]", token):
                 continue
             if "=" not in token:
-                if FLAG_REDAKSI.match(token):
+                if token.strip().upper() in FLAG_SAH:
                     continue
                 sys.exit(f"{id_baris}: catatan sutradara tidak terbaca: [{token}] — "
                          "pakai sintaks kunci=nilai (jeda=, jeda_jenis=, jeda_fungsi=, aksen=) "
@@ -106,7 +107,7 @@ def pisah_flag_ujung(teks, id_baris):
         if re.search(r"(?i)(?:^|;)\s*(?:jeda|jeda_jenis|jeda_fungsi|aksen)\s*=", isi) \
                 or re.match(r"(?i)^TAHUN\s*[:=]", isi):
             kelompok.insert(0, isi)
-        elif FLAG_REDAKSI.match(isi):
+        elif isi.upper() in FLAG_SAH:
             pass  # editorial flag, e.g. [CHECK-PRONUNCIATION]: never spoken
         else:
             sys.exit(f"{id_baris}: kurung di ujung baris tidak terbaca: [{isi}] — "
@@ -117,7 +118,7 @@ def pisah_flag_ujung(teks, id_baris):
     m = re.match(r"^\[([^\]]*)\]\s*(.+)$", teks)
     if m:
         isi = m.group(1).strip()
-        if FLAG_REDAKSI.match(isi):
+        if isi.upper() in FLAG_SAH:
             teks = m.group(2).strip()
         else:
             sys.exit(f"{id_baris}: kurung di awal teks tidak terbaca: [{isi}] — "
@@ -133,6 +134,9 @@ def baca_penanda(isi, napas_dtk):
     if m:
         if m.group(1) is not None:
             return float(m.group(1).replace(",", ".")), "silence"
+        if napas_dtk is None:
+            sys.exit("[NAPAS] polos tanpa --napas-dtk: durasi napas polos tidak punya default "
+                     "(2,5 dtk hanya milik episode 1) — tetapkan --napas-dtk eksplisit [TEST pending Skipper]")
         return napas_dtk, "breath"
     if re.match(r"(?i)^NAPAS\b", s):
         sys.exit(f"penanda tidak terbaca: [{s}] — bentuk sah: [NAPAS] atau [NAPAS — hening <n> s]")
@@ -214,6 +218,10 @@ def parse_naskah(path, napas_dtk):
                          "penanda_jeda": None, "penanda_jeda_rinci": [],
                          "penanda_total": 0.0, **catatan})
             continue
+        if re.match(r"^[-*]\s+\*{0,2}\[", s):
+            sys.exit(f"penanda tidak terbaca (berekor teks / bentuk tak dikenal): {s[:80]} — "
+                     "bentuk sah: - **[NAPAS]**, - **[NAPAS — hening <n> s]**, "
+                     "- **[QUOTE <n> s — ...]**, - **[Layar gelap]**; penanda tidak dibuang diam-diam")
         if KODE_AWAL.match(s):
             sys.exit(f"baris VO tidak terbaca: {s[:80]}")
         if not s.startswith("|"):
@@ -340,7 +348,10 @@ def main():
     ap.add_argument("--bahasa", required=True, help="episode language, explicit (e.g. en); no default")
     ap.add_argument("--speed", type=int, required=True, help="locked speed on the tts CLI scale 1-200; explicit, no default")
     ap.add_argument("--napas-dtk", type=float,
-                    help="duration of a plain [NAPAS] marker, seconds; default 2.5 [TEST, awaiting Skipper verdict]")
+                    help="duration of a plain [NAPAS] marker, seconds; NO default (2.5 was episode 1 only) — required when plain [NAPAS] appears [TEST pending Skipper]")
+    ap.add_argument("--jeda-antarunit", type=float,
+                    help="designed gap between units, seconds [TEST pending Skipper, e.g. 0.50 candidate]; no default — unset means no inter-unit gap in the timing ruler")
+    ap.add_argument("--jeda-antarunit-asal", default="")
     ap.add_argument("--hanya-id", help="comma-separated line ids to include (pace test subset); manifest is marked partial")
     ap.add_argument("--take", type=int, default=1)
     ap.add_argument("--batch-id", help="batch identity recorded in header and per unit; default batch-<tanggal>-s<speed>")
@@ -355,11 +366,20 @@ def main():
     if not 1 <= a.speed <= 200:
         sys.exit("--speed di luar skala CLI tts (1-200)")
     napas_default = a.napas_dtk is None
-    napas_dtk = 2.5 if napas_default else a.napas_dtk
-    if napas_dtk <= 0:
+    napas_dtk = a.napas_dtk
+    if napas_dtk is not None and napas_dtk <= 0:
         sys.exit("--napas-dtk harus > 0 (penanda jeda 0 detik adalah FAIL, bukan hening)")
+    if a.jeda_antarunit is not None and a.jeda_antarunit < 0:
+        sys.exit("--jeda-antarunit tidak boleh negatif")
+    naskah_bytes = open(a.naskah, "rb").read()
+    naskah_sha256 = hashlib.sha256(naskah_bytes).hexdigest()
+    m_status = re.search(r"(?m)^STATUS:\s*(.+)$", naskah_bytes.decode("utf-8", "replace"))
+    naskah_status = m_status.group(1).strip() if m_status else None
 
     rows = parse_naskah(a.naskah, napas_dtk)
+    if not a.hanya_id and not (naskah_status or "").upper().startswith("LOCKED BY SKIPPER"):
+        sys.exit(f"naskah belum terkunci (STATUS: {naskah_status!r}) — batch VO penuh hanya dari "
+                 "naskah LOCKED BY SKIPPER; uji pace memakai --hanya-id")
     hanya_id = None
     if a.hanya_id:
         hanya_id = [s.strip() for s in a.hanya_id.split(",") if s.strip()]
@@ -378,6 +398,8 @@ def main():
     retake_baru = []
     for r in a.retake:
         rid, _, alasan = r.partition(":")
+        if not alasan.strip():
+            sys.exit(f"--retake {rid.strip()} tanpa alasan — retake wajib beralasan (--retake <ID>:<alasan>)")
         retake_baru.append({"id_baris": rid.strip(), "alasan": alasan.strip(),
                             "tanggal": a.tanggal, "batch_id": batch_id})
     retake_ids = {r["id_baris"] for r in retake_baru}
@@ -386,6 +408,13 @@ def main():
         sys.exit("--retake untuk id yang tidak ada di naskah: " + ", ".join(tak_dikenal))
 
     lama = baca_manifest_lama(a.keluar)
+    if lama and a.hanya_id and not lama.get("hanya_id"):
+        sys.exit("manifest parsial --hanya-id tidak boleh menimpa manifest penuh di path yang sama — "
+                 "tulis uji pace ke path lain")
+    if lama and (lama.get("batch") or {}).get("batch_id") and \
+            (lama.get("batch") or {})["batch_id"] != batch_id:
+        sys.exit(f"batch_id berubah {(lama.get('batch') or {})['batch_id']} -> {batch_id} di manifest yang sama — "
+                 "WAV lama tidak dilabeli ulang; batch baru menulis manifest di path/folder baru")
     lama_by_id = {u.get("id_baris"): u for u in lama["unit"]} if lama else {}
     if lama:
         batch_lama = lama.get("batch") or {}
@@ -432,9 +461,13 @@ def main():
         sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
         lama_u = lama_by_id.get(id_baris)
         sha_sama = bool(lama_u) and lama_u.get("sha256") == sha
+        teks_sama = bool(lama_u) and lama_u.get("teks_kanon") == teks_kanon \
+            and lama_u.get("teks_tts") == teks_tts
         if lama_u and lama_u.get("sha256") and not sha_sama and id_baris not in retake_ids:
             berubah.append(id_baris)
-        kata_ts = lama_u.get("kata_ts") if (sha_sama and lama_u.get("kata_ts")) else None
+        if lama_u and sha_sama and not teks_sama:
+            berubah.append(id_baris + " (teks naskah berubah, WAV lama — rekam ulang)")
+        kata_ts = lama_u.get("kata_ts") if (sha_sama and teks_sama and lama_u.get("kata_ts")) else None
         if kata_ts:
             kata_ts_dibawa += 1
         if lama_u and isinstance(lama_u.get("take"), int):
@@ -453,6 +486,7 @@ def main():
         tot_kanon += kk; tot_tts += kt; tot_dur += durasi
         jr = row["jeda"] if row["jeda"] is not None else 0.0
         tot_jeda += jr
+        antar = (a.jeda_antarunit or 0.0) if i < len(rows) - 1 else 0.0
         units.append({
             "id_unit": f"u{i + 1:03d}", "id_baris": id_baris,
             "babak": row["babak"],
@@ -468,7 +502,8 @@ def main():
             "kata_kanon": kk, "kata_tts": kt,
             "pace": round(kt / durasi, 3) if durasi else None,
             "laju_naskah": round(kk / durasi, 3) if durasi else None,
-            "jeda_sesudah_rancang": jr, "jeda_sesudah_terukur": hening,
+            "jeda_sesudah_rancang": jr, "jeda_antarunit_dtk": antar,
+            "jeda_sesudah_terukur": hening,
             "penanda_jeda": row["penanda_jeda"],
             "penanda_jeda_rinci": row["penanda_jeda_rinci"],
             "kata_aksen": row["kata_aksen"], "jeda_jenis": row["jeda_jenis"],
@@ -484,21 +519,20 @@ def main():
                        " — nyatakan --retake <ID>:<alasan> per unit, atau batch baru di folder/manifest baru")
     if masalah:
         sys.exit("; ".join(masalah))
-    if napas_polos and napas_default:
-        print(f"[WARNING] {napas_polos} penanda [NAPAS] polos memakai --napas-dtk default "
-              f"{napas_dtk} dtk [TEST, menunggu vonis Skipper]", file=sys.stderr)
+    tot_antar = round((a.jeda_antarunit or 0.0) * max(0, len(units) - 1), 3)
     if kata_ts_dibawa:
         print(f"kata_ts dibawa dari manifest lama: {kata_ts_dibawa} unit (sha256 sama)")
 
     tot_dur = round(tot_dur, 3)
-    minimum_film = round(tot_dur + tot_jeda, 3)
+    minimum_film = round(tot_dur + tot_jeda + tot_antar, 3)
     catatan = [
         "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
     ]
     if any(u["kata_ts"] is None for u in units):
         catatan.insert(0, "kata_ts null pada unit tanpa cap waktu kata (ASR per kata belum dijalankan, atau WAV berubah).")
-    if napas_polos and napas_default:
-        catatan.append(f"[NAPAS] polos = {napas_dtk} dtk dari default --napas-dtk [TEST, menunggu vonis Skipper].")
+    if a.jeda_antarunit is None:
+        catatan.append("jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu "
+                       "(kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).")
     if hanya_id:
         catatan.append("Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh.")
     manifest = {
@@ -510,9 +544,15 @@ def main():
         "bahasa": a.bahasa,
         "folder_vo": a.vo_dir,
         "suara": {"penyedia": a.penyedia, "id": a.suara_id, "versi": "-"},
+        "naskah_sha256": naskah_sha256,
+        "naskah_status": naskah_status,
+        "jeda_antarunit": {"nilai": a.jeda_antarunit,
+                           "asal": a.jeda_antarunit_asal or ("[TEST pending Skipper] argumen --jeda-antarunit"
+                                                             if a.jeda_antarunit is not None
+                                                             else "belum ditetapkan — tanpa jeda antarunit")},
         "napas_dtk": {"nilai": napas_dtk,
-                      "asal": "[TEST] default 2.5, awaiting Skipper verdict" if napas_default
-                              else "argumen --napas-dtk"},
+                      "asal": "tidak ditetapkan (tanpa [NAPAS] polos, atau belum dipilih) [TEST pending Skipper]"
+                              if napas_default else "argumen --napas-dtk [TEST pending Skipper]"},
         "hanya_id": hanya_id,
         "target_pace": {
             "nilai": a.target_pace,
@@ -527,6 +567,7 @@ def main():
             "pace_agregat": round(tot_tts / tot_dur, 3) if tot_dur else None,
             "laju_naskah_agregat": round(tot_kanon / tot_dur, 3) if tot_dur else None,
             "total_jeda_rancang_dtk": round(tot_jeda, 3),
+            "total_jeda_antarunit_dtk": tot_antar,
             "estimasi_durasi_film_minimum_dtk": minimum_film,
             "estimasi_wpm_film_batas_atas": round(tot_kanon / (minimum_film / 60.0), 1) if minimum_film else None,
             "format_wav": [list(f) for f in sorted(format_set)],

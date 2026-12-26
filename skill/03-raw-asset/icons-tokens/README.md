@@ -76,7 +76,11 @@ Results (`result/`): `troop/` (locked alpha PNG per variant —
 infanteri/leader/cav/arch/vassal [LOCKED Skipper 2026-12-26],
 rendered by `python3 creator/scripts/troop.py --alpha-dir
 result/troop`; plus maju/mundur/rout candidates [UNSELECTED],
-not part of the lock), `panah-contact/`,
+not part of the lock), `panah-gerak/` (locked alpha PNG per
+gradient-A type — serang/flank/mundur/rout/tembakan [LOCKED
+Skipper 2026-12-26], rendered by `python3
+creator/scripts/panah_gerak.py --alpha-dir result/panah-gerak`),
+`panah-contact/`,
 `shield/` (per party + kinds/removed data), `ship/` (per faction and
 size, sheet, aturan), `castle/` (denah), `pin-api/`,
 `contact-sheet/` (pasukan). Previous names are recorded per file in

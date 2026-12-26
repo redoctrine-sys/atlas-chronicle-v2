@@ -77,9 +77,21 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 try:
     from mapstyle import troop as MD
     from mapstyle.war_anim import _chaikin, _draw_arrow_gradasi
-except ImportError:  # dipanggil dari dalam mapstyle/
-    import troop as MD
-    from war_anim import _chaikin, _draw_arrow_gradasi
+except ImportError:
+    try:  # dipanggil dari dalam mapstyle/
+        import troop as MD
+        from war_anim import _chaikin, _draw_arrow_gradasi
+    except ImportError:  # layout repo v2: troop saudara, war_anim di motion
+        import os
+        import sys
+        _di_sini = os.path.dirname(os.path.abspath(__file__))
+        for _p in (_di_sini, os.path.join(
+                _di_sini, "..", "..", "..", "..", "05-video-creator",
+                "motion", "creator", "scripts")):
+            if _p not in sys.path:
+                sys.path.insert(0, _p)
+        import troop as MD
+        from war_anim import _chaikin, _draw_arrow_gradasi
 
 KOLOM, BARIS = 5, 13          # grid blok terkunci troop
 SELA_KOLOM = 1.18             # jarak antarblok dalam kolom, x ukuran blok
@@ -1014,3 +1026,54 @@ class Gerak:
         for s in (1, -1):
             d.line([x - r, y - s * r, x + r, y + s * r],
                    fill=(200, 25, 35, 255), width=max(1, int(7 * self.skala)))
+
+
+# --- Alpha PNG panah-gerak terkunci [LOCKED Skipper 2026-12-26] ---
+# Vonis Skipper 2026-12-26 09:55 WIB menunjuk image panah-gerak
+# per aset: "Kumci" (kunci). Modelnya panah gradasi A 5 tipe
+# (serang, flank, mundur putus-putus, rout berongga gradasi
+# terbalik, tembakan titik membesar+pekat), digambar resep
+# terkunci war_anim._draw_arrow_gradasi lewat gambar_panah di
+# atas, bukan gambar terpisah. Tiap tipe dirender transparan di
+# jalur lengkung contoh yang sama, warna contoh merah Mongol,
+# lebar 1,6 (lebar panah rute bawaan), supaya rerun identik
+# byte-per-byte. Warna/jalur/lebar produksi tetap data shot.
+WARNA_PANAH_ALPHA = (168, 52, 42)   # merah Mongol contoh
+JALUR_PANAH_ALPHA = [(60, 260), (220, 220), (400, 150), (540, 80)]
+
+
+def render_panah_alpha(tipe):
+    """Satu tipe panah-gerak terkunci sebagai Image RGBA transparan."""
+    if tipe not in TIPE_PANAH:
+        raise ValueError("tipe panah tidak dikenal %r; pilihan: %s"
+                         % (tipe, ", ".join(TIPE_PANAH)))
+    img = Image.new("RGBA", (640, 320), (0, 0, 0, 0))
+    P = _chaikin([list(p) for p in JALUR_PANAH_ALPHA], 2)
+    gambar_panah(img, P, WARNA_PANAH_ALPHA, tipe, 1.0, lebar=1.6)
+    return img
+
+
+def tulis_panah_alpha(dir_keluar):
+    """Tulis alpha PNG semua tipe ke dir_keluar; kembalikan path."""
+    import os
+    os.makedirs(dir_keluar, exist_ok=True)
+    paths = []
+    for tipe in TIPE_PANAH:
+        path = os.path.join(
+            dir_keluar,
+            "20261226-umum-icons-tokens-panah-gerak-%s-alpha.png" % tipe)
+        render_panah_alpha(tipe).save(path)
+        paths.append(path)
+    return paths
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(
+        description="Render alpha PNG panah-gerak terkunci 5 tipe "
+                    "[LOCKED Skipper 2026-12-26].")
+    ap.add_argument("--alpha-dir", required=True,
+                    help="folder keluaran alpha PNG (result/panah-gerak/)")
+    args = ap.parse_args()
+    for p in tulis_panah_alpha(args.alpha_dir):
+        print(p)

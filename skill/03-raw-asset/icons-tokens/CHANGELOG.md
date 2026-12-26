@@ -1,5 +1,26 @@
 # Changelog — icons-tokens
 
+## [5.2.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's verdict 2026-12-26 09:55 WIB on the
+  per-asset panah-gerak image ("Kumci" = kunci).
+- What: panah-gerak model locked [LOCKED Skipper 2026-12-26] in
+  `creator/icons-tokens-rules.md` §2 (I6) + checklist row 11:
+  gradient-A five types (serang solid gradient, flank thin curved,
+  mundur dashed + gradient, rout hollow reversed gradient,
+  tembakan growing dots), code `creator/scripts/panah_gerak.py`
+  (locked recipe `war_anim._draw_arrow_gradasi`). Locked types
+  delivered as transparent alpha PNGs in `result/panah-gerak/`
+  (one per type), rendered by new
+  `creator/scripts/panah_gerak.py --alpha-dir`, rerun
+  byte-identical; MANIFEST entries status locked. Import fallback
+  added so the script also runs in the v2 layout (sibling
+  `troop.py`, `war_anim` in 05-video-creator/motion). Specimen
+  colour/path in the alpha files only; production route, colour
+  and width stay shot data.
+- Why: Skipper locked the movement-arrow model per asset. Minor
+  bump: new locked model + assets, no path or rule meaning broken.
+
 ## [5.1.1] - 2026-12-26
 
 - Who: Kowalski, on Skipper's verdict 2026-12-26 09:54 WIB on the

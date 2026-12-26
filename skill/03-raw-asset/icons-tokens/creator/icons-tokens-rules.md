@@ -45,6 +45,19 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   max 2 per side in
   battle. Route geometry is per-episode data; unverified routes
   marked schematic, never claimed exact.
+- [LOCKED Skipper 2026-12-26] Panah-gerak model (I6), verdict on
+  the per-asset panah-gerak image ("Kumci" = kunci): the five
+  gradient-A types — serang solid gradient tail-transparent to
+  head-opaque, flank thin curved, mundur dashed + gradient, rout
+  hollow with reversed gradient, tembakan growing dots — drawn by
+  `creator/scripts/panah_gerak.py` (locked recipe
+  `war_anim._draw_arrow_gradasi`, one source). Locked types are
+  delivered as transparent alpha PNGs rendered by
+  `creator/scripts/panah_gerak.py --alpha-dir result/panah-gerak`,
+  one file per type (serang/flank/mundur/rout/tembakan) in
+  `result/panah-gerak/`, rerun byte-identical. Example colour/path
+  in the alpha files are specimen only; production colour, route
+  geometry and width stay shot data.
 - [LOCKED Skipper, date unknown] Pins (I7): one point per city, pin
   on land, ship/sea-route marks at sea, name beside pin never
   covering location. Prolog fire pin accumulation (all fires lit

@@ -1,5 +1,23 @@
 # Changelog — rel-thumbnail
 
+## [1.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 10:58-10:59 WIB
+  ("yang ini kok cuma 1 folder? padahal ada font, background
+  dan wash map?" / "iya, nanti kelompokkan, lalu tambah 1
+  folder yaitu gabungan").
+- What: audit found result/ held only cover/; the locked layers
+  lived in textures-frames (background T2a, wash T2b) and
+  typography (font), with identical copies in rel-timeline.
+  result/ is now grouped specific: background/, wash/, font/
+  hold working copies of the locked layers (identical sha256,
+  manifest points at the canonical originals), gabungan/ holds
+  the multiplied composite cover (moved from cover/, renamed
+  ...-gabungan-cover-terkunci.png). Rules/README/SKILL/checklist
+  updated to point at the grouped layers.
+- Why: font, background, wash map and their composite each have
+  a named home inside rel-thumbnail, like rel-timeline.
+
 ## [1.0.1] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 09:34 WIB

@@ -1,10 +1,34 @@
 [
  {
-  "name": "cover/20261226-baghdad-rel-thumbnail-cover-terkunci.png",
+  "name": "background/20261226-umum-rel-thumbnail-background-parchment-polos.webp",
+  "size": 1102606,
+  "sha256": "d9bf14a4a08a5e6cb3f877a404ae55ae9f2f76c88877408dc7956a7eff25f5b6",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail plain parchment background layer, no font, no map silhouette",
+  "source": "Copy of canonical locked layer textures-frames/result/rel-background/20261226-umum-textures-frames-rel-background-parchment-polos.webp (T2a), identical sha256; same copy also in rel-timeline/result/rel-background/"
+ },
+ {
+  "name": "wash/20261226-umum-rel-thumbnail-wash-map-kuas-kabur-terkunci.webp",
+  "size": 109034,
+  "sha256": "97593f38914994949bad677f8a34249565d51a2a80b1fc28c0dd1bf5dd3a406b",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail wash map layer, full world blurred-brush ghost silhouette on white, no red/pink, multiplied over background",
+  "source": "Copy of canonical locked layer textures-frames/result/wash/20261226-umum-textures-frames-wash-rel-thumbnail-map-kuas-kabur-terkunci.webp (T2b), identical sha256; same copy also in rel-timeline/result/wash/"
+ },
+ {
+  "name": "font/20261226-baghdad-rel-thumbnail-font-judul-terkunci.webp",
+  "size": 173930,
+  "sha256": "0022df5c2e76f176b73a0feaa79e0fe5a8be57c959d611a213a281e41138dbcb",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail Baghdad title font layer, generative gradient old-style lettering on white (generator emits no alpha), multiplied over background+wash, centred large; per episode only this layer is regenerated",
+  "source": "Copy of canonical locked layer typography/result/title/20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp, identical sha256; same copy also in rel-timeline/result/title/"
+ },
+ {
+  "name": "gabungan/20261226-baghdad-rel-thumbnail-gabungan-cover-terkunci.png",
   "size": 4879069,
   "sha256": "da81e9e29015287298e28aa8074f6f66682ac75b727bbf2f9606f973f2071b74",
   "licence": "Project-proprietary (own generated artwork)",
   "status": "LOCKED Skipper 2026-12-26 — Rel Thumbnail composition Baghdad: plain parchment + full blurred-brush wash map + generative gradient old-style font centred large",
-  "source": "Composited 2026-12-26 by multiply from the three locked layers; moved from thumbnail/result/cover/ 2026-12-26"
+  "source": "Composited 2026-12-26 by multiply from the three locked layers in background/, wash/, font/; moved from result/cover/20261226-baghdad-rel-thumbnail-cover-terkunci.png 2026-12-26 when result/ was grouped specific + gabungan/ added (Skipper)"
  }
 ]

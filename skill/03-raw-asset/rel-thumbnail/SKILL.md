@@ -10,11 +10,13 @@ Two lanes:
 - **Creator** — `creator/rel-thumbnail-rules.md`, the single
   canonical home for Rel Thumbnail rules.
 - **Review/QC** — `review-qc/review-checklist.md`.
-- `result/cover/` holds locked episode covers;
-  `result/MANIFEST.json` indexes them.
+- `result/` grouped specific: `background/`, `wash/`, `font/`
+  hold the locked working layers, `gabungan/` the multiplied
+  composite cover; `result/MANIFEST.json` indexes them with
+  source + sha256.
 
-Layer materials live in their own homes and are pointed at, not
-copied: background and wash map in textures-frames (T2a/T2b),
-font style in typography. The old floral-border thumbnail folder was deleted
+Canonical locked originals live in textures-frames (T2a/T2b)
+and typography; the copies here are identical-hash working
+layers, and the same copies sit in rel-timeline/result/. The old floral-border thumbnail folder was deleted
 Skipper 2026-12-26, superseded by this surface; Rel Timeline
 is the block-transition rail collage.

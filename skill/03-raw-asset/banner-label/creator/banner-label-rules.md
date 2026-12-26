@@ -17,11 +17,37 @@ live in `../flag/` and `../coa/`, shield tokens in
   categories 2026-12-25): banner at far/mid zoom of the
   world map, troop + leader CoA shield at close war/micro
   zoom. This replaces the banner-by-zoom-band [TEST].
-- Banner form [LOCKED Skipper 2026-12-21]: variant 3 —
-  upright pole, top crossbar, gold finial, swallowtail
-  cloth in the party colour (`banner_troop.draw_banner`,
-  region scale 0.52x).
-- Plain cloth [LOCKED Skipper 2026-12-26 11:12 WIB]: "kok
+- Banner form [SUPERSEDED 2026-12-26 by gonfalon below]:
+  variant 3 — upright pole, top crossbar, gold finial,
+  swallowtail cloth (`banner_troop.draw_banner`). Assets
+  kept, not deleted; new banners use the gonfalon form.
+- Gonfalon form [LOCKED Skipper 2026-12-26 11:21 WIB]:
+  pin https://id.pinterest.com/pin/1147925392571646656/
+  "buat seperti itu aja". Tall narrow vertical hanging
+  banner: straight square top, straight sides, bottom
+  tapering to a sharp pointed V tip, hanging from a short
+  horizontal brass/gold bar with diamond finials at both
+  ends, cloth looped through three wide sleeve tabs in
+  the cloth colour with gold trim, painted satin cloth
+  with soft vertical folds, small gold bead + cloth-colour
+  tassel at the pointed tip, thin gold line border, small
+  gold diamond accents, emblem symmetrical in the centre.
+  Only the base is generative (plain one-colour cloth, no
+  emblem/text; base in `result/20261226-umum-banner-label-
+  banner-base-pinterest-generatif.webp`, media.image_gen,
+  prompt/model/log-usage in MANIFEST); the real CoA from
+  the locked `../coa/` set (shield token, Mamluk/Teutonic
+  EU4 flag) is stacked in the centre of the cloth, never
+  drawn by the generator. A set of 10 cloth-colour bases
+  (merah, biru, hijau, hitam, krem, emas, ungu, cokelat,
+  abu, turkuois) lives in `result/` as alpha PNGs, cloth
+  recoloured by code keeping the satin shading: pick the
+  base whose cloth does not collide with the CoA under
+  the anti-collision rule below, then stack the CoA.
+  White background lifted by flood-fill from the edge,
+  banner not patched. Render:
+  `creator/scripts/banner_pinterest.py --alpha-dir result`.
+- Plain cloth [LOCKED Skipper 2026-12-26 11:12 WIB, code banner; gonfalon satin folds above are the generative model]: "kok
   efek tekukan bannernya jadi jelek? atau benderanya polos
   aja coloringnya langsung ada COA diatasnya". The cloth
   is one flat colour — the anti-collision colour below —
@@ -43,7 +69,7 @@ live in `../flag/` and `../coa/`, shield tokens in
   attach the fan web source and the Paradox mention.
   Render: `creator/scripts/banner_coa.py --alpha-dir result`
   (example alpha PNGs for 8 parties in `result/`).
-- Generative base [LOCKED Skipper 2026-12-26 11:17 and
+- Generative base, variant-3 shape [SUPERSEDED 2026-12-26 by gonfalon above; LOCKED Skipper 2026-12-26 11:17 and
   11:18 WIB]: "buat dengan generatif aja", "base
   bannernya, lalu ditumpuk dengan COA", "buat beberapa
   banner dengan colour berbeda, sehingga mudah

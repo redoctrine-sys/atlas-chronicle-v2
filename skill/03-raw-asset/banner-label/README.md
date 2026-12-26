@@ -30,3 +30,14 @@ generatively and the real CoA stacked on top [LOCKED
 Skipper 2026-12-26 11:17-11:18 WIB]: 10 cloth-colour
 generative bases plus 8 stacked examples in `result/`,
 rendered by `creator/scripts/banner_generatif.py`.
+
+Banner form is now the gonfalon [LOCKED Skipper 2026-12-26
+11:21 WIB, Pinterest pin 1147925392571646656 "buat seperti
+itu aja"]: tall narrow hanging banner, pointed V tip,
+horizontal gold bar with diamond finials, three sleeve
+tabs, satin cloth, gold border/diamond accents, bead +
+tassel at the tip, CoA stacked symmetrically in the
+centre. Generative base + 10 cloth-colour bases + 8 stacked
+examples in `result/`, rendered by
+`creator/scripts/banner_pinterest.py`. This replaces the
+variant-3 form; variant-3 assets are kept, not deleted.

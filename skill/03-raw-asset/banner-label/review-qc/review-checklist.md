@@ -5,14 +5,18 @@ Rules in `../creator/banner-label-rules.md`.
 - Banner only marks troop units at world/regional/tactical
   (far/mid zoom) [LOCKED 2026-12-26]; war/micro frames show
   troop + leader CoA shield and no banner.
-- Banner is variant 3 [LOCKED 2026-12-21]; the CoA sits
+- Banner is the gonfalon form [LOCKED Skipper 2026-12-26
+  11:21 WIB]: pointed V tip, horizontal gold bar, diamond
+  finials, three sleeve tabs, tassel at the tip; variant-3
+  shape in a new banner fails review (old assets kept).
+  The CoA sits
   directly on the cloth, no empty shield filled first, no
   invented emblem [LOCKED 2026-12-26]; fan-source +
   Paradox credit attached wherever the banner is used.
-- Cloth is plain, one flat colour, no fold/bend lines and
-  no shading, CoA directly on the plain colouring
-  [LOCKED Skipper 2026-12-26 11:12 WIB]; any fold stripe
-  on the cloth fails review.
+- Code banner cloth is plain flat colour, no fold stripes
+  [LOCKED Skipper 2026-12-26 11:12 WIB]; gonfalon cloth is
+  generative satin with soft vertical folds, CoA stacked
+  in the centre.
 - Cloth colour never collides with its CoA [LOCKED
   2026-12-26]: `banner_coa.cloth_colour` check passes
   against every significant CoA colour (>= 15% interior

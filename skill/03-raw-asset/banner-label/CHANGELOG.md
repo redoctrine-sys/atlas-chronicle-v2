@@ -1,5 +1,28 @@
 # Changelog — banner-label
 
+## [1.5.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's order 2026-12-26 11:21 WIB
+  (Pinterest pin 1147925392571646656, "buat seperti itu
+  aja").
+- What: gonfalon banner form locked, replacing variant 3
+  as the banner model (variant-3 assets kept, not
+  deleted): tall narrow hanging banner, pointed V tip,
+  horizontal brass/gold bar with diamond finials, three
+  sleeve tabs, satin cloth with soft vertical folds, thin
+  gold border, gold diamond accents, bead + tassel at the
+  tip. Only the base is generative (media.image_gen,
+  1 generate, plain crimson cloth no emblem, base webp +
+  prompt/model/log-usage in MANIFEST); set of 10
+  cloth-colour bases recoloured by code keeping satin
+  shading, plus 8 examples with the real CoA stacked in
+  the centre, cloth colour passing the anti-collision
+  rule. Rendered by `creator/scripts/banner_pinterest.py`;
+  white background lifted by flood-fill, banner not
+  patched.
+- Why: Skipper named the Pinterest gonfalon as the model
+  to make.
+
 ## [1.4.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's orders 2026-12-26 11:17 and

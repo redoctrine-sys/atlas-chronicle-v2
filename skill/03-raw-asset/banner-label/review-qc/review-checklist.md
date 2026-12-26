@@ -20,6 +20,11 @@ Rules in `../creator/banner-label-rules.md`.
   the dominant colour (darkened lightness 0.11, then
   lightened 0.82, then neutral companion), and the
   dominant/cloth values are in `result/MANIFEST.json`.
+- Banner base is generative, CoA is the real locked asset
+  stacked on top [LOCKED Skipper 2026-12-26 11:17-11:18
+  WIB]; a generator-drawn emblem fails review. Base cloth
+  colour comes from the 10-colour base set and passes the
+  anti-collision check against its CoA.
 - Legend = drawn parties only; labels uncovered.
 - Ownership checker PASS with `banner-label` registered; code only
   in `creator/scripts/`, images only in `result/`.

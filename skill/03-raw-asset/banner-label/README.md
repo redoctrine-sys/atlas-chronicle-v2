@@ -25,4 +25,8 @@ its CoA: the dominant colour is changed (darkened, then
 lightened, then neutral companion) under the machine check
 in `banner_coa.py` [LOCKED Skipper 2026-12-26 11:08 WIB].
 Example alpha PNGs for 8 parties in `result/`, rendered by
-`creator/scripts/banner_coa.py`.
+`creator/scripts/banner_coa.py`. The banner base is made
+generatively and the real CoA stacked on top [LOCKED
+Skipper 2026-12-26 11:17-11:18 WIB]: 10 cloth-colour
+generative bases plus 8 stacked examples in `result/`,
+rendered by `creator/scripts/banner_generatif.py`.

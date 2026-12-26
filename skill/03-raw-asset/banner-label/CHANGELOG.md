@@ -1,5 +1,27 @@
 # Changelog — banner-label
 
+## [1.4.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's orders 2026-12-26 11:17 and
+  11:18 WIB ("buat dengan generatif aja", "base bannernya,
+  lalu ditumpuk dengan COA", "buat beberapa banner dengan
+  colour berbeda, sehingga mudah menumpuknya nanti").
+- What: generative banner base locked — only the base
+  (variant-3 plain cloth, pole + crossbar, gold finial,
+  no emblem) is generated (media.image_gen, 1 generate,
+  base webp + prompt/model/log-usage in MANIFEST); the
+  real CoA from the locked coa set is stacked on top by
+  `creator/scripts/banner_generatif.py`, never drawn by
+  the generator. Set of 10 cloth-colour bases (merah,
+  biru, hijau, hitam, krem, emas, ungu, cokelat, abu,
+  turkuois) as alpha PNGs in `result/` plus 8 stacked
+  party examples; cloth colour still passes the
+  anti-collision rule. White background lifted by
+  flood-fill, banner not patched.
+- Why: code-drawn banner read plain; generative base with
+  real CoA stacked keeps the emblem honest and stacking
+  easy per cloth colour.
+
 ## [1.3.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's correction 2026-12-26 11:12

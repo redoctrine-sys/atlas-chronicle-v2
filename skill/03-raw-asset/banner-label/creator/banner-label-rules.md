@@ -43,6 +43,28 @@ live in `../flag/` and `../coa/`, shield tokens in
   attach the fan web source and the Paradox mention.
   Render: `creator/scripts/banner_coa.py --alpha-dir result`
   (example alpha PNGs for 8 parties in `result/`).
+- Generative base [LOCKED Skipper 2026-12-26 11:17 and
+  11:18 WIB]: "buat dengan generatif aja", "base
+  bannernya, lalu ditumpuk dengan COA", "buat beberapa
+  banner dengan colour berbeda, sehingga mudah
+  menumpuknya nanti". Only the banner base is generative
+  (variant-3 plain cloth, pole + crossbar, gold finial,
+  no emblem; base in `result/20261226-umum-banner-label-
+  banner-base-generatif.webp`, media.image_gen, prompt in
+  MANIFEST); the real CoA from the locked `../coa/` set
+  (shield token, Mamluk/Teutonic EU4 flag) is stacked on
+  top, never drawn by the generator, so no invented
+  emblem. A set of 10 cloth-colour bases (merah, biru,
+  hijau, hitam, krem, emas, ungu, cokelat, abu, turkuois)
+  lives in `result/` as alpha PNGs: pick the base whose
+  cloth does not collide with the CoA under the
+  anti-collision rule below, then stack the CoA. Cloth
+  colour of a stacked example still follows
+  `banner_coa.cloth_colour`. Generator emits no alpha;
+  the white background is lifted by flood-fill from the
+  edge in `creator/scripts/banner_generatif.py`, the
+  banner itself is not patched. Render:
+  `creator/scripts/banner_generatif.py --alpha-dir result`.
 - Banner cloth colour [LOCKED Skipper 2026-12-26 11:08 WIB]:
   "buat aturan banner agar warna bendera di modifikasi agar
   tidak bertabrakan dengan COA nya, mungkin dominan

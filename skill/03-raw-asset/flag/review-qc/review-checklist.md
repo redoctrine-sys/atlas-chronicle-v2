@@ -23,5 +23,13 @@ Skipper verdicts the set.
 - A copied game coat/flag is never used as proof of a
   period charge; icons-tokens verified-charge rule decides
   shield tokens.
+- Credit rule [LOCKED Skipper 2026-12-26]: any video using
+  a flag/coat from this folder carries both credits in its
+  description — the fan web source actually used
+  (ck3db.com and/or eu4db.com) and a mention of Paradox
+  Interactive as art owner plus CK3/EU4 as inspiration;
+  the channel About carries the same two mentions in short
+  form. Template in `../creator/flag-rules.md`. Missing
+  either credit fails review.
 - Ownership checker PASS with `flag` registered; code only
   in `creator/scripts/`, images only in `result/`.

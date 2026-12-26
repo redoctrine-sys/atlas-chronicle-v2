@@ -46,6 +46,43 @@ CK3/EU4 flag and coat images.
   asset in a game is reported as missing, never invented
   or substituted silently.
 
+## Credit rule [LOCKED Skipper 2026-12-26]
+
+Skipper's decision 2026-12-26 10:52 WIB on the CK3/EU4
+flag licence: "gapapa lampirkan keduanya, web source fan
+itu lalu juga mentioning" — attach both. Every use of a
+CK3/EU4 flag or coat from this folder must carry both
+credits, in the video description and in the channel
+About:
+
+1. The fan web source it was copied from — ck3db.com for
+   CK3 coats, eu4db.com for EU4 flags (only the source(s)
+   actually used in that video).
+2. A mention of Paradox Interactive as the owner of the
+   game art, and of Crusader Kings III / Europa
+   Universalis IV as inspiration.
+
+Ready-to-paste description template (drop the line for a
+game not used in that video):
+
+```
+Flag and coat-of-arms artwork: Paradox Interactive
+(Crusader Kings III / Europa Universalis IV), which also
+inspired this series' map presentation.
+CK3 coats sourced via ck3db.com (unofficial fan reference):
+https://ck3db.com/coat-of-arms
+EU4 flags sourced via eu4db.com (unofficial fan reference):
+https://eu4db.com/country-tags/
+```
+
+The About page carries the same two mentions in short
+form: Paradox Interactive (CK3/EU4 art and inspiration)
+plus ck3db.com and eu4db.com as the fan sources. A video
+that uses a flag from this folder without both credits in
+its description fails review; the per-file source URL and
+licence note in `result/MANIFEST.json` are the record
+behind the credit, not a substitute for it.
+
 ## How to refresh
 
 Run `python3 creator/scripts/ambil_flag.py --sheet <path>`

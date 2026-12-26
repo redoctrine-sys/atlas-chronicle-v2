@@ -16,3 +16,12 @@ changed what and why; `VERSION` matches the top entry.
 
 Folder rule (code in `creator/`, images in `result/`):
 canonical home is `../README.md` (Skipper 2026-12-26).
+
+Credit rule [LOCKED Skipper 2026-12-26 10:52 WIB, "gapapa
+lampirkan keduanya, web source fan itu lalu juga
+mentioning"]: every use of a flag/coat from this folder
+carries both credits in the video description and the
+channel About — the fan web source (ck3db.com for CK3,
+eu4db.com for EU4) and a mention of Paradox Interactive
+as art owner plus CK3/EU4 as inspiration. Template and
+full rule in `creator/flag-rules.md`.

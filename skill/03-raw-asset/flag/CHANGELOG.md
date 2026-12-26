@@ -1,5 +1,29 @@
 # Changelog — flag
 
+## [1.1.0] - 2026-12-26
+
+- Who: Kowalski, on Skipper's decision 2026-12-26 10:52 WIB
+  on the CK3/EU4 flag licence ("gapapa lampirkan keduanya,
+  web source fan itu lalu juga mentioning").
+- What: locked credit rule recorded in
+  `creator/flag-rules.md`, `review-qc/review-checklist.md`
+  and `README.md`: every use of a flag/coat from this
+  folder attaches both credits in the video description
+  and the channel About — (a) the fan web source
+  (ck3db.com for CK3, eu4db.com for EU4) and (b) a mention
+  of Paradox Interactive as owner of the game art plus
+  Crusader Kings III / Europa Universalis IV as
+  inspiration. Ready-to-paste description template added
+  to the rules. Per-file source URL and licence note
+  already recorded in `result/MANIFEST.json` stay the
+  record behind the credit.
+- Why: the art is Paradox Interactive's and the copies came
+  via unofficial fan references; Skipper decided both are
+  credited wherever the flags are used.
+- Status: credit rule [LOCKED Skipper 2026-12-26]; the flag
+  set itself remains candidate [UNSELECTED] awaiting
+  Skipper's lock verdict.
+
 ## [1.0.0] - 2026-12-26
 
 - Who: Kowalski, on Skipper's orders 2026-12-26 10:10 WIB

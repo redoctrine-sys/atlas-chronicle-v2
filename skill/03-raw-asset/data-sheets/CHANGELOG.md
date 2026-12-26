@@ -1,5 +1,19 @@
 # Changelog — data-sheets
 
+## [4.4.2] - 2026-12-26
+
+- Who: Kowalski, on Skipper's correction 2026-12-26 19:54 WIB
+  ("Beda" — the 4.4.1 example was the wrong image; attach a crop
+  to the city image only).
+- What: §8 example image replaced — now cropped to the city image
+  only (panel A, box 88,118,602,482, 514x364) from the placement
+  sheet A-F Skipper sent, same file
+  `result/scroll/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png`;
+  rules caption and MANIFEST entry (size/sha256/status/source)
+  updated. Production alpha specimen unchanged.
+- Why: the example in the rule must be the image Skipper actually
+  pointed at, city only, no border/panel/scroll.
+
 ## [4.4.1] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 19:52 WIB

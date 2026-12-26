@@ -343,11 +343,11 @@
  },
  {
   "name": "scroll/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png",
-  "size": 1141406,
-  "sha256": "d13eb78f0afcd6fd92014db89750dd3eac9962b8678c0e84c198ac8ef2dfb1e8",
+  "size": 277248,
+  "sha256": "c08905d69e78439ead1c4854a16f6ad2380ed008e0fe05aa2297a4d83b5db0ed",
   "licence": "Project-proprietary (generative artwork made for Atlas)",
-  "status": "locked — example image attached to rules §8 [LOCKED Skipper 2026-12-26 19:51 WIB; attach order 19:52 WIB]",
-  "source": "presentation crop of scroll/20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png alpha bbox (71,283,1279,1009) composited on parchment cream (246,236,212); production alpha specimen unchanged"
+  "status": "locked — example image attached to rules §8 [LOCKED Skipper 2026-12-26 19:51 WIB; corrected example 19:54 WIB]",
+  "source": "crop to the city image only (panel A, box 88,118,602,482) from the placement sheet A-F sent by Skipper 2026-12-26 19:54 WIB; replaces the wrong example attached at 19:52 WIB"
  },
  {
   "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r1c1-alpha.png",

@@ -640,6 +640,24 @@ sebelumnya):
     antar panel DEM, label/pin/jalan tetap segar.
     Deklarasi `warp_panel_dem:"langkah-blend-cakupan-
     furniture-segar"`.
+    Bug mask warp DILARANG [vonis Skipper 2026-12-27
+    19:59 WIB "Oh. Tanpa bingkai"]: coverage di luar
+    panel hasil warp wajib tepat 0. Penyebab bug 30s:
+    panel + mask putih di-warp ke kanvas RGB pucat
+    (238,226,198) sehingga coverage luar ~0,89-0,93,
+    blend menarik tepi ke warna kanvas = bingkai pucat
+    persegi tengah zoom. Perbaikan wajib: kanvas warp
+    transparan RGBA, coverage dari alpha panel itu
+    sendiri (`creator/scripts/warp_cakupan.py`:
+    warp_panel/coverage_dari_panel/blend_langkah +
+    gate piksel cek_coverage_luar_nol, toleransi nol).
+    Menurunkan coverage dari kecerahan kanvas berwarna
+    dilarang. Deklarasi `mask_coverage_luar_panel:0` +
+    `bingkai_pucat:false` +
+    `warp_kanvas:"transparan-coverage-nol"`, gate
+    model_30s FAIL nilai lain/hilang. Klip 30s lama
+    tetap artefak uji ber-bug; render berikutnya wajib
+    tanpa bingkai.
   * 9 "Compass pakai generatif": kompas = aset generatif
     alpha (bukan rose code-drawn manual, bukan sketch
     lama); fade/posisi mengikuti 30s (world saja, fade
@@ -688,8 +706,8 @@ sebelumnya):
     §1L, tidak ada lompatan warna laut/darat; (b) garis
     pantai/anchor kota selaras saat serah ke panel DEM
     menengah, blend cakupan pertanyaan 8, bug mask
-    kanvas luar (coverage !=0, bingkai pucat) diperbaiki
-    dulu; (c) TIDAK untuk flash (tetap DEM vonis 4) dan
+    kanvas luar diperbaiki dulu (sudah: vonis 19:59
+    "Tanpa bingkai", coverage luar=0 di atas); (c) TIDAK untuk flash (tetap DEM vonis 4) dan
     tidak untuk panel menengah/dekat (DEM); (d) deklarasi
     base_zoom_leg:"ne-sr-grade-v4-world-ke-menengah-
     syarat-1o" terpisah dari base_sumber:"dem" flash/

@@ -5,6 +5,10 @@
 
 - Bug mask: coverage luar panel wajib 0, kanvas warp tidak berwarna, tanpa bingkai pucat; gate model_30s field baru + negatif test.
 - Catatan vonis 1-15 satu rumah kanonik §1O/§1M; penunjuk di 04/05/06/07/08. Vonis 12 tetap belum divonis. Duplikat pertanyaan 5 dibersihkan.
+## [2026-12-27] Bug mask warp tanpa bingkai (Skipper 19:59)
+- Vonis "Oh. Tanpa bingkai": coverage luar panel warp wajib tepat 0; kanvas warp transparan RGBA, coverage dari alpha panel (warp_cakupan.py + gate piksel cek_coverage_luar_nol toleransi nol).
+- Bug 30s: mask putih di-warp ke kanvas pucat (238,226,198) -> coverage luar ~0,89-0,93 -> bingkai pucat tengah zoom. Menurunkan coverage dari kecerahan kanvas dilarang.
+- Gate model_30s: mask_coverage_luar_panel=0 + bingkai_pucat=false + warp_kanvas transparan; negatif test PASS. Aturan §1O.
 
 ## [2026-12-27] Vonis pertanyaan 12-15 model 30s (Skipper 19:58)
 

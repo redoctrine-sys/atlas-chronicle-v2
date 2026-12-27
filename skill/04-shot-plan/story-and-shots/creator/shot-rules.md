@@ -752,6 +752,12 @@ regeneration.
 - Wash model selesai [Skipper 2026-12-27 19:41 "Opsi C"]:
   opsi C border+tint, dunia tint saja, reveal sesudah kamera
   settle; deklarasi wash wajib reveal itu (§1M, gate 04+08).
+- Bug mask warp selesai [Skipper 2026-12-27 19:59 "Oh.
+  Tanpa bingkai"]: beat warp panel menyatakan
+  `mask_coverage_luar_panel:0` + `bingkai_pucat:false` +
+  `warp_kanvas:"transparan-coverage-nol"` di
+  deklarasi_model_30s; coverage luar panel bukan 0 /
+  bingkai pucat = FAIL gate 08 `model_30s` (§1O).
 - Blend ujung zoom selesai [Skipper 2026-12-27 19:43
   "Sesuai dengan yang 30s"]: blend 7/8 frame = grammar,
   dinyatakan di deklarasi_model_30s (§1O).

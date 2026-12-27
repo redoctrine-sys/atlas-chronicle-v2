@@ -56,6 +56,9 @@ rumah kanonik environment §1O/§1M; shot-plan 04, renderer
 05, audio 06, assembly 07, QC 08 hanya menunjuk ke sana
 (Skipper 2026-12-27 19:59 "Catat ini sebagai catatan ke
 shot plan, renderer, qc dll ya").
+Bug mask divonis Skipper 2026-12-27 19:59 "Oh. Tanpa
+bingkai": coverage luar panel warp wajib tepat 0, kanvas
+warp transparan (warp_cakupan.py), bingkai pucat dilarang.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -109,6 +112,7 @@ WAJIB = {
  "set_morph_span_deg": "19-ke-13.5",
  "kepadatan_label": "kaya-30s",
  "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+ "warp_kanvas": "transparan-coverage-nol",
  "kompas": "generatif-alpha",
  "graticule": "alpha0.30-fade-e0-ke-0.55",
  "grain_kertas": "screen-space-sigma2.2-seed-tetap",

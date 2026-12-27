@@ -730,7 +730,7 @@ def main():
         m["beats"][1]["negara_vo"] = ["ayyubid", "france"]
         m["beats"][1]["mask"] = ["ayyubid"]
         m["beats"][1]["deklarasi_warna"]["wash"] = [
-            {"negara": "ayyubid", "rgb": [170, 60, 50], "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle"}]
+            {"negara": "ayyubid", "rgb": [170, 60, 50], "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3}]
         for u in v["unit"]:
             if u["id_baris"] == "B1-01": u["teks_kanon"] = teks
         rc, out = probe(manifest=m, vo_m=v)
@@ -1152,7 +1152,7 @@ def main():
         # 15:55] — deklarasi pigmen wajib, ΔE CIE76 >= 35.
         m = copy.deepcopy(good)
         m["beats"][1]["deklarasi_warna"]["wash"] = [
-            {"negara": "abbasid", "rgb": [196, 64, 38], "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle"}]
+            {"negara": "abbasid", "rgb": [196, 64, 38], "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3}]
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-L wash Abbasid (196,64,38) vermilion UJI PASS, biru laut FAIL §1M",
                rc == 0 and "deklarasi_warna.wash" not in out, out)
@@ -1162,7 +1162,7 @@ def main():
                 ("inti sungai", [194, 184, 157], "inti sungai v4")):
             m = copy.deepcopy(good)
             m["beats"][1]["deklarasi_warna"]["wash"] = [
-                {"negara": "abbasid", "rgb": rgb, "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle"}]
+                {"negara": "abbasid", "rgb": rgb, "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3}]
             rc, out = probe(manifest=m, sync_inv=False)
             expect(f"04-L wash dekat {nama} {rgb} FAIL ΔE §1M",
                    rc == 1 and "terlalu dekat" in out

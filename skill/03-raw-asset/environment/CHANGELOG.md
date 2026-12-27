@@ -19,6 +19,15 @@
 - Gate model_30s.py: deklarasi label_transisi + ramp per
   kelas + alpha_min + prioritas tabrakan wajib; negatif
   pop/fade-waktu di test_model_30s.py.
+## [2026-12-27] Area wash flash bergantian sesuai VO (Skipper 19:45)
+
+- Pertanyaan 7 §1O selesai: area yang disebutkan VO
+  bergantian, hilang beberapa detik setelahnya; bukan
+  semua menetap, bukan hanya event utama.
+- Gate wash_warna.py: giliran bergantian-sesuai-vo +
+  hilang_setelah_detik 2-5 wajib per entri (04+08,
+  rentang checker); renderer deklarasi ikut; negatif
+  menetap/terlalu lama/hilang FAIL di fixture gate 08.
 
 ## [2026-12-27] Base flash wajib DEM (Skipper 19:43)
 

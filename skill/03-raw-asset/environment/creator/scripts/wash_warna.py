@@ -62,6 +62,15 @@ WASH_REVEAL_TERKUNCI = "sesudah-kamera-settle"
 # antar pigmen wash satu beat = operasionalisasi checker,
 # bukan angka Skipper.
 WASH_DELTA_E_TETANGGA_MIN = 20.0
+# [LOCKED Skipper 2026-12-27 19:45, vonis pertanyaan 7]
+# Area wash flash = area yang disebutkan VO, bergantian
+# mengikuti sebutan VO, lalu hilang beberapa detik
+# setelahnya; tidak semua area di-wash menetap sepanjang
+# beat/blok. Rentang 2-5 detik = operasionalisasi checker
+# untuk "beberapa detik", bukan angka Skipper.
+WASH_GILIRAN_TERKUNCI = "bergantian-sesuai-vo"
+WASH_HILANG_SETELAH_DETIK_MIN = 2.0
+WASH_HILANG_SETELAH_DETIK_MAKS = 5.0
 
 
 def wash_level_dunia(frame_km):
@@ -214,6 +223,29 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
                 "Skipper 2026-12-27 19:41 \"Opsi C\"])"
                 % (negara, entri.get("reveal"),
                    WASH_REVEAL_TERKUNCI))
+        if entri.get("giliran") != WASH_GILIRAN_TERKUNCI:
+            galat.append(
+                "wash %r giliran %r bukan %r: area wash flash "
+                "adalah area yang disebutkan VO, bergantian "
+                "mengikuti sebutan VO, bukan semua area "
+                "di-wash menetap (environment §1M/§1O "
+                "[LOCKED Skipper 2026-12-27 19:45])"
+                % (negara, entri.get("giliran"),
+                   WASH_GILIRAN_TERKUNCI))
+        hilang = entri.get("hilang_setelah_detik")
+        if not (isinstance(hilang, (int, float))
+                and not isinstance(hilang, bool)
+                and WASH_HILANG_SETELAH_DETIK_MIN <= hilang
+                <= WASH_HILANG_SETELAH_DETIK_MAKS):
+            galat.append(
+                "wash %r hilang_setelah_detik %r bukan "
+                "2-5 detik: wash hilang beberapa detik "
+                "sesudah area disebut VO, tidak menetap "
+                "sepanjang beat/blok (environment §1M/§1O "
+                "[LOCKED Skipper 2026-12-27 19:45]; rentang "
+                "2-5 operasionalisasi checker untuk "
+                "'beberapa detik', bukan angka Skipper)"
+                % (negara, hilang))
         border_wajib = border_untuk_frame_km(frame_km)
         if entri.get("border") != border_wajib:
             galat.append(

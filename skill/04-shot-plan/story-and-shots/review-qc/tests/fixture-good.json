@@ -350,7 +350,9 @@
       "tint": 0.2,
       "border": "tebal-tinta-warna-area",
       "garis_temu": "satu-border-bersama-tinta-gelap-netral",
-      "reveal": "sesudah-kamera-settle"
+      "reveal": "sesudah-kamera-settle",
+      "giliran": "bergantian-sesuai-vo",
+      "hilang_setelah_detik": 3
      }
     ]
    }

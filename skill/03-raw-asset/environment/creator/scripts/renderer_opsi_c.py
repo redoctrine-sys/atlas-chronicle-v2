@@ -27,7 +27,8 @@ Dipakai fixture environment + gate 08-qc (gate_aturan
 """
 import numpy as np
 
-from wash_warna import (WASH_DELTA_E_MIN, WASH_MODEL_TERKUNCI,
+from wash_warna import (WASH_DELTA_E_MIN, WASH_GILIRAN_TERKUNCI,
+                        WASH_MODEL_TERKUNCI,
                         WASH_REVEAL_TERKUNCI, WASH_TINT_TERKUNCI,
                         border_untuk_frame_km,
                         garis_temu_untuk_frame_km, rgb_sah,
@@ -107,7 +108,10 @@ def deklarasi_dari_areas(areas, frame_km=None):
              "tint": WASH_TINT_TERKUNCI,
              "border": border_untuk_frame_km(frame_km),
              "garis_temu": garis_temu_untuk_frame_km(frame_km),
-             "reveal": WASH_REVEAL_TERKUNCI}
+             "reveal": WASH_REVEAL_TERKUNCI,
+             "giliran": WASH_GILIRAN_TERKUNCI,
+             "hilang_setelah_detik": a.get(
+                 "hilang_setelah_detik", 3)}
             for a in _validasi_area(areas)]
 
 

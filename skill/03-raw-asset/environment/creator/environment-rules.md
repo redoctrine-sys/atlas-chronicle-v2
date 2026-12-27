@@ -333,6 +333,22 @@ here and do not restate the numbers.
   menyatakan graf ketetanggaan; lebih ketat, tidak pernah
   lebih longgar), wajib >= 20 — ambang 20 operasionalisasi
   checker, bukan angka Skipper.
+- [LOCKED Skipper 2026-12-27 19:45 WIB, vonis pertanyaan 7
+  §1O: "Area yang disebutkan oleh VO bergantian dan beberapa
+  S setelahnya hilang"] **Area wash flash = area yang
+  disebutkan VO, bergantian mengikuti sebutan VO, lalu hilang
+  beberapa detik setelahnya.** Bukan semua area VO di-wash
+  menetap sepanjang beat/blok (full), bukan hanya area event
+  utama (manual hanya Abbasid): tiap area disebut VO dapat
+  giliran wash-nya, area berikutnya menggantikan, wash area
+  sebelumnya hilang beberapa detik sesudah disebut. Area
+  berdampingan yang disebut bersama boleh tampil bersama
+  (garis temu bersama di atas), masing-masing tetap hilang
+  beberapa detik sesudah sebutannya. Gate: tiap entri wash
+  wajib `giliran:"bergantian-sesuai-vo"` +
+  `hilang_setelah_detik` 2-5 di `wash_warna.py` (gate 04+08);
+  rentang 2-5 detik operasionalisasi checker untuk "beberapa
+  detik", bukan angka Skipper; hilang/menetap = FAIL.
 - Link renderer ke produksi [Skipper 18:41 "Gimana cara
   link ini ke renderer?"]: jalur sah =
   `05-video-creator/motion/creator/scripts/render_frame_peta.py`
@@ -349,12 +365,16 @@ here and do not restate the numbers.
   "tanpa-border-tint-saja"),
   garis_temu:"satu-border-bersama-tinta-gelap-netral"
   (dunia: "tanpa-border-tint-saja"),
-  reveal:"sesudah-kamera-settle"}]`,
+  reveal:"sesudah-kamera-settle",
+  giliran:"bergantian-sesuai-vo",
+  hilang_setelah_detik:2-5}]`,
   satu entri per negara mask/wash (`garis_temu` wajib bila
   >=2 area wash berdampingan). Kosong/hilang, entri bukan
   bentuk itu, model bukan opsi-c (motif D FAIL), tint bukan
   0,20, border bukan tebal-tinta-warna-area, reveal bukan
-  sesudah-kamera-settle, garis temu
+  sesudah-kamera-settle, giliran bukan
+  bergantian-sesuai-vo, hilang_setelah_detik bukan 2-5,
+  garis temu
   bukan satu border bersama, rgb bukan [r,g,b] bilangan
   bulat 0–255, negara mask tanpa entri, atau ΔE < 35 =
   FAIL. Ditegakkan di
@@ -569,8 +589,9 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
    subtitle = detik tetap ala 30s manual yang dinyatakan
    shot-plan, bukan bobot panjang teks full. Aturan + gate
    di atas (§1O).
-7. Area wash flash: tiap area VO disebut di-wash (full)
-   vs hanya area event utama (manual hanya Abbasid)?
+7. [SELESAI Skipper 2026-12-27 19:45] Area wash flash =
+   area yang disebutkan VO bergantian, hilang beberapa
+   detik setelahnya. Aturan + gate di §1M.
 
 ## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
 

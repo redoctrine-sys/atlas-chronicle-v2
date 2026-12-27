@@ -774,6 +774,11 @@ regeneration.
   pin/jalan ramp alpha linear span derajat per kelas ala
   30s, dinyatakan di deklarasi_model_30s (§1O); plan tidak
   menulis pop/fade waktu tetap untuk label peta.
-- Pertanyaan terbuka §1O (kepadatan label, timing
-  subtitle, area wash flash) menunggu vonis
-  Skipper; plan tidak mengarang jawabannya.
+- Area wash flash selesai [Skipper 2026-12-27 19:45]: area
+  yang disebutkan VO bergantian, hilang beberapa detik
+  setelahnya; deklarasi wash wajib giliran bergantian-
+  sesuai-vo + hilang_setelah_detik 2-5 (§1M, gate 04+08).
+  Shot-plan menulis urutan sebutan VO + momen hilang tiap
+  area; wash menetap sepanjang beat/blok = menyimpang.
+- Pertanyaan terbuka §1O (kepadatan label) menunggu
+  vonis Skipper; plan tidak mengarang jawabannya.

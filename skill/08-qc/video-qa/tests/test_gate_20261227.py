@@ -136,7 +136,7 @@ def main():
             negara_vo=['Abbasid'], mask=['Abbasid'],
             highlight_lokasi=highlight_poligon(),
             deklarasi_warna={'wash': [
-                {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'}]}))
+                {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}))
         == set())
     cek('POSITIF wash area event PASS',
         gates_beat(beat_sah(
@@ -145,8 +145,8 @@ def main():
             highlight_lokasi=highlight_poligon(
                 ['Abbasid', 'Mosul']),
             deklarasi_warna={'wash': [
-                {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'},
-                {'negara': 'Mosul', 'rgb': [110, 50, 110], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'}]}))
+                {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3},
+                {'negara': 'Mosul', 'rgb': [110, 50, 110], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}))
         == set())
     # Label power/city/river boleh tampil tanpa wash (§1M:
     # highlight di wash, label bukan highlight).
@@ -194,7 +194,7 @@ def main():
         negara_vo=['Abbasid'], mask=['Abbasid'],
         highlight_lokasi=highlight_poligon(),
         deklarasi_warna={'wash': [
-            {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'}]},
+            {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]},
         transisi={'jenis': 'match-zoom', 'dari_km': 12000,
                   'ke_km': 1500, 'mulai_detik': 10.2,
                   'selesai_detik': 12.0, 'vo_mulai_detik': 10.0,
@@ -244,7 +244,7 @@ def main():
     _w = {'negara': 'Abbasid', 'rgb': [196, 64, 38],
           'model': 'opsi-c', 'tint': 0.20,
           'border': 'tebal-tinta-warna-area',
-          'reveal': 'sesudah-kamera-settle'}
+          'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}
     cek('NEGATIF wash motif D FAIL wash_warna opsi C 18:24',
         'wash_warna' in gates_beat(beat_sah(
             negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -262,6 +262,25 @@ def main():
             highlight_lokasi=highlight_poligon(),
             deklarasi_warna={'wash': [
                 {k: v for k, v in _w.items() if k != 'reveal'}]})))
+    cek('NEGATIF wash menetap bukan bergantian FAIL 19:45',
+        'wash_warna' in gates_beat(beat_sah(
+            negara_vo=['Abbasid'], mask=['Abbasid'],
+            highlight_lokasi=highlight_poligon(),
+            deklarasi_warna={'wash': [dict(
+                _w, giliran='semua-area-menetap')]})))
+    cek('NEGATIF wash hilang terlalu lama FAIL 19:45',
+        'wash_warna' in gates_beat(beat_sah(
+            negara_vo=['Abbasid'], mask=['Abbasid'],
+            highlight_lokasi=highlight_poligon(),
+            deklarasi_warna={'wash': [dict(
+                _w, hilang_setelah_detik=30)]})))
+    cek('NEGATIF wash tanpa hilang_setelah_detik FAIL 19:45',
+        'wash_warna' in gates_beat(beat_sah(
+            negara_vo=['Abbasid'], mask=['Abbasid'],
+            highlight_lokasi=highlight_poligon(),
+            deklarasi_warna={'wash': [
+                {k: v for k, v in _w.items()
+                 if k != 'hilang_setelah_detik'}]})))
     cek('NEGATIF wash field dosis/peak lama FAIL wash_warna',
         'wash_warna' in gates_beat(beat_sah(
             negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -341,8 +360,8 @@ def main():
                   highlight_lokasi=highlight_poligon(
                       ['Abbasid', 'Mosul']),
                   deklarasi_warna={'wash': [
-                      {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'},
-                      {'negara': 'Mosul', 'rgb': [170, 60, 50], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'}]}),
+                      {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3},
+                      {'negara': 'Mosul', 'rgb': [170, 60, 50], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_warna'),
         ('wash tanpa deklarasi warna FAIL wash_warna §1M',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid']),
@@ -392,7 +411,7 @@ def main():
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('wash elips FAIL wash_bentuk walau lengkap',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -400,7 +419,7 @@ def main():
                       highlight_poligon(), bentuk_wash='elips'),
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('wash skematik FAIL wash_bentuk',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -408,7 +427,7 @@ def main():
                       highlight_poligon(), bentuk_wash='skematik'),
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('wash lingkaran FAIL wash_bentuk',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -416,7 +435,7 @@ def main():
                       highlight_poligon(), bentuk_wash='lingkaran'),
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('wash poligon tanpa sumber FAIL wash_bentuk',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -424,7 +443,7 @@ def main():
                       highlight_poligon(), sumber=''),
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('wash poligon sumber bukan Cliopatria FAIL wash_bentuk',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -432,7 +451,7 @@ def main():
                       highlight_poligon(), sumber='gambar tangan'),
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('wash poligon tanpa polity FAIL wash_bentuk',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -440,7 +459,7 @@ def main():
                       highlight_poligon(), polity=''),
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('wash poligon polity hilang FAIL wash_bentuk',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -449,7 +468,7 @@ def main():
                                     if k != 'polity'},
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('ber-wash jenis tanpa-wash FAIL wash_bentuk',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
@@ -458,7 +477,7 @@ def main():
                       'alasan': 'tidak ada poligon'},
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
-                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle'}]}),
+                       'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral', 'reveal': 'sesudah-kamera-settle', 'giliran': 'bergantian-sesuai-vo', 'hilang_setelah_detik': 3}]}),
          'wash_bentuk'),
         ('tanpa wash poligon tidak ada tanpa alasan '
          'FAIL wash_bentuk',

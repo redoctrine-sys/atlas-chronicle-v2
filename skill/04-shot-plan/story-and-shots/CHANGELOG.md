@@ -11,6 +11,13 @@
 - Label/pin/jalan ramp alpha linear span derajat per kelas
   (environment §1O), dinyatakan di deklarasi_model_30s;
   plan tidak menulis pop/fade waktu tetap.
+## [2.15.0] - 2026-12-27
+
+- Area wash flash vonis Skipper 19:45 (environment
+  §1M/§1O): area disebut VO bergantian, hilang beberapa
+  detik setelahnya; deklarasi wash wajib giliran +
+  hilang_setelah_detik, dicek shotplan_check dari
+  wash_warna.py bersama gate 08.
 
 ## [2026-12-27] Base flash wajib DEM (Skipper 19:43)
 

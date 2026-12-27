@@ -172,12 +172,14 @@ and `...-collage-gabungan-v1.2.0.png`.
 
 ### Not part of the lock
 
-- Placeholder stills are not locked with the model: Baghdad
-  PROLOG still borrows the right side of the Blok 5 still
-  (caption written from prologue line P01), and the Blok 22
+- Placeholder stills are not locked with the model: the Blok 22
   still is the old Jerez/Mudejar image under a Montaperti
-  caption. Both need real stills before production use; swapping
-  them does not change the locked model.
+  caption and still needs a real still before production use.
+  Baghdad PROLOG got its real still 2026-12-27 (Skipper:
+  "prolog still di timeline ga ada"): P02, the ruined Baghdad
+  street, in `result/still-card/*-prolog.png`, replacing the
+  Blok 5 borrow; swapping stills does not change the locked
+  model.
 - Arc grouping for Baghdad (which block belongs to which arc
   rail) is the arrangement in `rel_timeline_per_arc.py`, made
   because the script has no official arc list; it is data for
@@ -211,4 +213,4 @@ and `...-collage-gabungan-v1.2.0.png`.
 - Still-card Baghdad [TEST pending Skipper] gambarnya
   belum divonis kunci; yang LOCKED model collage v7.
   Blok 7 dan 9 dihapus dari naskah v2.9, still-nya tidak
-  dipakai. Placeholder PROLOG dan Blok 22 belum produksi.
+  dipakai. Placeholder Blok 22 belum produksi; still PROLOG asli (P02) terpasang 2026-12-27.

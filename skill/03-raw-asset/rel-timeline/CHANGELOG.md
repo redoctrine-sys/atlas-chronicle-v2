@@ -1,5 +1,16 @@
 # Changelog — rel-timeline
 
+## [1.4.1] - 2026-12-27
+
+- Who: Kowalski, atas kata Skipper 2026-12-27 14:16 WIB
+  ("Oh iya prolog still di timeline ga ada").
+- What: still PROLOG asli P02 (jalan Baghdad runtuh) masuk
+  result/still-card/*-prolog.png; collage script tidak lagi
+  meminjam still Blok 5; render collage v1.4.1 alpha+gabungan.
+  Model terkunci v7 tidak berubah (24 still, lebar 124, celah 5).
+- Why: placeholder prolog bukan bagian kunci dan membingungkan;
+  still prolog asli sudah ada di scene-still, tidak perlu generate.
+
 ## [1.4.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

@@ -51,8 +51,9 @@ tidak ada file ditulis dan exit code 1.
 
 CATATAN DATA
 - Blok 25 di naskah berjudul "Epilog", jadi berlabel EPILOG, bukan BLOK 25.
-- PLACEHOLDER PROLOG: belum ada still khusus; memakai sisi kanan still Blok 5
-  (kubah Baghdad yang runtuh), bagian yang tidak tampil di ubin Blok 5.
+- Still PROLOG asli: P02 (jalan Baghdad yang runtuh, penanda jatuhnya kota),
+  dipasang 2026-12-27 atas kata Skipper "prolog still di timeline ga ada";
+  sebelumnya placeholder meminjam still Blok 5.
 - PLACEHOLDER Blok 22: still masih versi lama (Jerez/Mudejar), naskah Montaperti.
 - Jarak antartahun TIDAK proporsional; kejadian yang hanya bertahun diurutkan
   demi tata letak, bukan klaim tanggal.
@@ -86,10 +87,9 @@ LEAD, PAD = 14, 7
 FS_YEAR, FS_LABEL = 17, 14
 
 DATA = {c.blok: c for c in arc.CARDS}
-DATA[P] = arc.C(P, 'bawah', 0, 0, 0, 0, 0, (.80, .4), '1251–1264',
+DATA[P] = arc.C(P, 'bawah', 0, 0, 0, 0, 0, (.55, .45), '1251–1264',
                 'The years around the fall of Baghdad', 'P01', '1251–1264')
 ARC = {**arc.ARC, P: arc.ARC[E]}          # prolog dan epilog di rel THE WORLD
-STILL = {P: 5}                            # bagian yang meminjam still blok lain
 
 # ACUAN KERAPIAN: dua angka ini berlaku untuk semua still, tidak ada pengecualian.
 LEBAR = 124                               # lebar seragam; jangan diatur per still
@@ -358,7 +358,7 @@ def render_alpha(ubin, stills):
         d.text((x, YEAR_Y + 14), str(y), font=fy, fill=INK, anchor='ms')
     for k, u in ubin.items():
         c, rgb, (x0, y0, x1, y1) = DATA[k], ARCS[ARC[k]][2], u['still']
-        hits = sorted(pathlib.Path(stills).glob(f'*blok{STILL.get(k, k):02d}.png'))
+        hits = sorted(pathlib.Path(stills).glob('*prolog.png' if k == P else f'*blok{k:02d}.png'))
         if len(hits) != 1:
             sys.exit(f'Still {nama(k)}: ketemu {len(hits)} file di {stills}')
         with Image.open(hits[0]) as im:

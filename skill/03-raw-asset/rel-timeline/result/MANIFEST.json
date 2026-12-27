@@ -309,5 +309,29 @@
   "status": "SUPERSEDED 2026-12-26 oleh collage v7 + layer Rel Thumbnail; arsip riwayat, jangan acuan render. T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
   "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/rel-model-terkunci-20261223.webp | moved from textures-frames/result/rel-background/20261223-umum-textures-frames-rel-background-rel-model-terkunci.webp 2026-12-26, textures-frames deleted on Skipper order",
   "old_name": "rel-background/20261223-umum-textures-frames-rel-background-rel-model-terkunci.webp"
+ },
+ {
+  "name": "still-card/20261227-baghdad-rel-timeline-still-card-prolog.png",
+  "size": 4074903,
+  "sha256": "1ef459f67d4b544e95c241aa56f292952f7e5fb47d21d8cacb22792263518418",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "test — [TEST pending Skipper] still PROLOG asli P02 terpasang 2026-12-27 menggantikan placeholder pinjam Blok 5; model collage v7 LOCKED, gambar still belum divonis kunci",
+  "source": "still/result/scene-still P02 (produksi-1258 still-v27/P02.webp, sha256 a4d7f5a6), dikonversi PNG"
+ },
+ {
+  "name": "collage/20261227-baghdad-rel-timeline-collage-alpha-v1.4.1.png",
+  "size": 1187260,
+  "sha256": "af100296cbcb978297fc0c77ed06b3896072d70a7c72724372360ebf448146e0",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "test — render collage v7 dengan still PROLOG asli, menunggu vonis Skipper",
+  "source": "rel_timeline_collage.py, layer terkunci result/"
+ },
+ {
+  "name": "collage/20261227-baghdad-rel-timeline-collage-gabungan-v1.4.1.png",
+  "size": 4941354,
+  "sha256": "ea2d40afbe4fe522080f302b1605603f0f453099a580e5f5397a92eca6872fbe",
+  "licence": "Project-proprietary (own generated artwork)",
+  "status": "test — render collage v7 dengan still PROLOG asli, menunggu vonis Skipper",
+  "source": "rel_timeline_collage.py, layer terkunci result/"
  }
 ]

@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.22.0] - 2026-12-27
+
+- Motif wash D (tepi tinta gradasi + parch) arah terkunci
+  Skipper 17:18; wash biru laut dilarang walau ΔE jauh
+  (terbaca sea), contoh vermilion 196,64,38 [UJI]. §1M +
+  wash_warna.py gate biru-dominan FAIL.
+
 ## [6.21.0] - 2026-12-27
 
 - Who: Kowalski, atas aturan Skipper 2026-12-27 15:55 WIB

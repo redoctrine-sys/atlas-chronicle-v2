@@ -32,6 +32,11 @@ konsekuensi gate-nya di 08-qc:
   terbaca tiap zoom.
 - kompas world saja; inset/legend kondisional war/micro saja
   (sementara lalu fade), bukan permanen, bukan di kontinu.
+- label_font [Skipper 2026-12-27 17:19]: beat peta zoom
+  dekat/label tampil wajib deklarasi_label per kelas §1H
+  (font Cormorant SC/Italianno + ukuran px dynamic, kota
+  kecil ref daftar 87/koordinat+peran, sungai "Nama R.");
+  chip sans kecil = FAIL.
 - empat gate prolog cacat [LOCKED Skipper 2026-12-27 16:31
   WIB] ("Perbaiki dong. Buat aturan qc juga tentang ini.
   Jangan sampai lolos qc"): wash_bentuk (highlight lokasi
@@ -413,6 +418,82 @@ def cek_beat_aturan(beat, shot=None):
                 else None
         for pesan in _cek_deklarasi_wash(deklarasi_wash, wash):
             add('wash_warna', '%s: %s' % (bid, pesan))
+        # --- label/font/kota kecil §1H [Skipper 17:19] -------
+        _LABEL = {
+            'negara': ('cormorant sc', 34, 44),
+            'kota-penting': ('cormorant sc', 40, 48),
+            'kota-cerita': ('italianno', 52, 60),
+            'kota-tambahan': ('italianno', 46, 50),
+            'geografi': ('cormorant sc', 26, 30),
+            'pegunungan': ('cormorant sc', 26, 30),
+            'sungai': ('italianno', 40, 46),
+            'laut': ('cormorant sc', 32, 36),
+            'danau': ('cormorant sc', 26, 36)}
+        dl, ada_dl = _ambil(beat, shot, 'deklarasi_label')
+        furn_nama = {j for j, _s in _furniture(beat, shot)}
+        perlu_label = bool(furn_nama & {'label-wilayah',
+            'label-kota', 'label-sungai', 'label-negara'}) or (
+            visual in ('world', 'kontinu', 'peta', 'map')
+            and frame_km and frame_km < 3000)
+        if perlu_label and not ada_dl:
+            add('label_font', '%s: deklarasi_label tidak '
+                'dinyatakan; label/font/kota kecil wajib '
+                'dideklarasikan per kelas environment §1H '
+                '(Cormorant SC+Italianno, ukuran dynamic, '
+                'kota ref daftar 87) [Skipper 2026-12-27 '
+                '17:19]' % bid)
+        elif ada_dl:
+            if not isinstance(dl, list) or not dl:
+                add('label_font', '%s: deklarasi_label %r '
+                    'bukan daftar entri label §1H' % (bid, dl))
+            else:
+                for e in dl:
+                    if not isinstance(e, dict):
+                        add('label_font', '%s: entri label %r '
+                            'bukan objek {kelas,teks,font,'
+                            'ukuran_px}' % (bid, e)); continue
+                    kelas = str(e.get('kelas') or '').lower()
+                    teks = str(e.get('teks') or '')
+                    font = str(e.get('font') or '').lower()
+                    uk = e.get('ukuran_px') if _angka(e.get('ukuran_px')) else None
+                    if str(e.get('bentuk') or '').lower() in (
+                            'chip', 'kotak', 'boxed'):
+                        add('label_font', '%s: label %r bentuk '
+                            'chip/kotak dilarang; label map §1H '
+                            'teks di atas parchment, bukan chip '
+                            'sans kecil' % (bid, teks))
+                    if kelas not in _LABEL:
+                        add('label_font', '%s: kelas label %r '
+                            'tidak dikenal §1H %s'
+                            % (bid, kelas, sorted(_LABEL)))
+                        continue
+                    f_wajib, uk_min, uk_max = _LABEL[kelas]
+                    if f_wajib not in font:
+                        add('label_font', '%s: label %s %r font '
+                            '%r, wajib %s (§1H terkunci '
+                            'Cormorant SC+Italianno)'
+                            % (bid, kelas, teks, e.get('font'),
+                               f_wajib.title()))
+                    if uk is None or not (uk_min <= uk <= uk_max):
+                        add('label_font', '%s: label %s %r '
+                            'ukuran_px %r di luar %d-%d px '
+                            'dynamic §1H @1080p'
+                            % (bid, kelas, teks,
+                               e.get('ukuran_px'), uk_min, uk_max))
+                    if kelas.startswith('kota-') and not (
+                            e.get('ref_daftar87') is True or
+                            (isinstance(e.get('koordinat'), list)
+                             and len(e['koordinat']) == 2
+                             and e.get('peran'))):
+                        add('label_font', '%s: kota kecil %r '
+                            'tanpa ref_daftar87 atau '
+                            'koordinat+peran; kota tampil dari '
+                            'daftar 87 terkunci (§1G/§1H)'
+                            % (bid, teks))
+                    if kelas == 'sungai' and not teks.endswith(' R.'):
+                        add('label_font', '%s: label sungai %r '
+                            'wajib format "Nama R." (§1H)'
+                            % (bid, teks))
         # --- bentuk wash: poligon polity, bukan elips skematik --
         # [LOCKED Skipper 2026-12-27 16:31] kilasan prolog
         # P08-P17 wash elips skematik belum zoom per lokasi.

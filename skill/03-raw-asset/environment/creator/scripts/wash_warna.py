@@ -33,7 +33,8 @@ ACUAN_LAND_SEA_V4 = tuple(
        ("inti sungai v4 %s" % (list(INTI_SUNGAI_V4),), INTI_SUNGAI_V4)])
 # Operasionalisasi checker (bukan angka Skipper): ΔE CIE76 minimum.
 WASH_DELTA_E_MIN = 35.0
-WASH_ABBASID_TERKUNCI = (45, 105, 185)
+WASH_ABBASID_BIRU_SUPERSEDED = (45, 105, 185)  # dilarang 17:18
+WASH_CONTOH_VERMILION_UJI = (196, 64, 38)
 
 
 def _lab(rgb):
@@ -144,6 +145,14 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
                          "(environment §1M)"
                          % (negara, entri.get("rgb")))
             continue
+        if rgb[2] > rgb[0] + 20 and rgb[2] >= rgb[1]:
+            galat.append(
+                "wash %r pigmen %s biru laut dilarang: terbaca "
+                "sea walau ΔE jauh dari land/sea v4 "
+                "(environment §1M [LOCKED Skipper 2026-12-27 "
+                "17:18]; motif D tepi tinta gradasi + parch, "
+                "warna jauh land/sea dan bukan biru laut)"
+                % (negara, list(rgb)))
         de_min, acuan = wash_delta_e_min(rgb)
         if de_min < WASH_DELTA_E_MIN:
             galat.append(

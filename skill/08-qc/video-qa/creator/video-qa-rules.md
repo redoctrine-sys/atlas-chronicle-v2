@@ -24,7 +24,17 @@ nothing was installed.
 Visual rules are pointed to, never copied: map furniture, wash, zoom
 grammar, furniture geometry, subtitle plaque form and still style
 live in their owner stages (`04-shot-plan`, `05-video-creator`,
-`07-assembly`) and the episode's locked format file. Wash-pigment
+`07-assembly`) and the episode's locked format file. Label/font/kota gate `label_font` [Skipper 2026-12-27 17:19
+"Aturan kota kota kecil, aturan jenis label yang digunakan,
+font di video ini kok tidak ditaati?"]: beat peta zoom
+dekat (<3000 km) atau ber-label wajib `deklarasi_label`
+[{kelas,teks,font,ukuran_px}] per environment §1H —
+negara/kota-penting/geografi/laut Cormorant SC, kota
+cerita/tambahan + sungai Italianno, ukuran px dynamic
+§1H, kota ref daftar 87 atau koordinat+peran, sungai
+"Nama R.", label bentuk chip/kotak sans FAIL. Wash biru
+laut juga FAIL gate wash_warna [LOCKED 17:18, motif D].
+Wash-pigment
 consequence gated here: wash adalah highlight wilayah, pigmen
 wash jangan mendekati land/sea palet v4 — beat ber-wash/mask
 wajib deklarasi_warna.wash=[{negara,rgb}], kosong/bukan

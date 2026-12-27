@@ -44,7 +44,7 @@ Probes 04-L cover wash highlight vs land/sea [LOCKED Skipper
 deklarasi_warna.wash=[{negara, rgb}] per negara mask, pigmen
 ΔE CIE76 < 35 terhadap ramp darat/sea/inti sungai palet v4
 FAIL (dekat sea + dekat land), Abbasid biru terkunci
-(45,105,185) PASS, tanpa deklarasi/kosong/bukan rgb FAIL;
+(196,64,38) vermilion UJI PASS, biru laut FAIL, tanpa deklarasi/kosong/bukan rgb FAIL;
 label power/city/river tanpa wash PASS (highlight di wash).
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
@@ -1145,9 +1145,9 @@ def main():
         # 15:55] — deklarasi pigmen wajib, ΔE CIE76 >= 35.
         m = copy.deepcopy(good)
         m["beats"][1]["deklarasi_warna"]["wash"] = [
-            {"negara": "abbasid", "rgb": [45, 105, 185]}]
+            {"negara": "abbasid", "rgb": [196, 64, 38]}]
         rc, out = probe(manifest=m, sync_inv=False)
-        expect("04-L wash Abbasid (45,105,185) PASS §1M",
+        expect("04-L wash Abbasid (196,64,38) vermilion UJI PASS, biru laut FAIL §1M",
                rc == 0 and "deklarasi_warna.wash" not in out, out)
         for nama, rgb, acuan in (
                 ("sea", [204, 195, 169], "sea v4"),

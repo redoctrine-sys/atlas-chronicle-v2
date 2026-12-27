@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.14.0] - 2026-12-27
+
+- Gate label_font §1H (font/ukuran/kelas label/kota 87,
+  chip sans FAIL) atas audit prolog v2 Skipper 17:19;
+  wash biru laut FAIL wash_warna [17:18 motif D].
+
 ## [1.13.0] - 2026-12-27
 
 - Who: Kowalski (lane QC), atas perintah Skipper 2026-12-27

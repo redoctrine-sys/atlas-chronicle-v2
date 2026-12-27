@@ -277,9 +277,19 @@ here and do not restate the numbers.
   operasionalisasi checker, **bukan angka Skipper**; yang
   diukur pigmen deklarasi, bukan hasil blend fill 0,20 di atas
   darat (§1F) — blend di atas darat memang mendekati darat,
-  pigmennya yang tidak boleh. Abbasid biru terkunci
-  (45,105,185) terukur ΔE min 70,5 (terdekat inti sungai) —
-  PASS; pigmen sama/nyaris sea atau stop darat FAIL.
+  pigmennya yang tidak boleh. Pigmen sama/nyaris sea atau
+  stop darat FAIL.
+- [LOCKED Skipper 2026-12-27 17:18 WIB "Pakai D. Tapi kok
+  masih pakai wash biru? Kan aku dah bilang jangan pakai
+  yang mendekati warna seperti laut dan land"] Motif wash
+  area aktif = **D: tepi tinta gradasi + motif parch**.
+  Wash **biru laut dilarang** walau ΔE-nya jauh (Abbasid
+  biru 45,105,185 superseded sebagai wash; shield/troop
+  bukan wash, tidak ikut berubah): biru terbaca sea.
+  Contoh warna area aktif vermilion (196,64,38) status
+  [UJI menunggu vonis Skipper], mask poligon sumber supaya
+  sungai tidak ikut menggelap. Gate: pigmen biru-dominan
+  (B>R+20 dan B>=G) FAIL di wash_warna.py.
 - Deklarasi beat: beat peta yang punya wash/mask wajib
   `deklarasi_warna.wash = [{negara, rgb:[r,g,b]}]`, satu entri
   per negara mask/wash. Kosong/hilang, entri bukan

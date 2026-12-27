@@ -20,7 +20,12 @@ the cloth; cloth colour is modified so it never collides with
 its CoA (dominant colour changed, machine check in
 `banner_coa.py` [LOCKED 11:08 WIB]).
 
-Final banner model [LOCKED Skipper 2026-12-26 12:02-12:04 WIB]:
+Banner kain set 20261226 SUPERSEDED 2026-12-27 oleh set troop
+generatif fill dua layer 20261227 di result/ (layer1 base alpha +
+layer2 CoA aset centered margin >=8px, status UJI); jangan pakai
+set lama untuk render baru. Banner-nama tetap terkunci.
+
+Final banner model lama [SUPERSEDED 2026-12-27, dulu LOCKED 2026-12-26]:
 alpha-clean five forms with twist (swallowtail, shield, rounded,
 V-point, Hravenian), bearer white fill clean alpha, banner
 untouched; generative bases + colour/texture bases + real CoA

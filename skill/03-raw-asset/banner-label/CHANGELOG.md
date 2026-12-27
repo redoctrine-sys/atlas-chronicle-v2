@@ -1,6 +1,17 @@
 # Changelog — banner-label
 
 
+## [1.17.0] - 2026-12-27
+
+- Who: Kowalski, atas perintah Skipper 2026-12-27 19:35 WIB.
+- What: Aset layer1/layer2 troop generatif di-upload ke result/
+  (87 file: 65 base variasi + 10 contoh pihak + 4 pihak x
+  layer1/layer2/composite, status UJI v0.1.0, MANIFEST lengkap).
+  Set banner kain 20261226 (80 file) ditandai SUPERSEDED di
+  README + MANIFEST; banner-nama 9 file tetap terkunci.
+- Why: Menghilangkan rancu versi lama vs baru di result/.
+
+
 ## [1.16.0] - 2026-12-27
 
 - Who: Kowalski, atas perintah Skipper 2026-12-27 19:24 WIB.

@@ -458,13 +458,29 @@ def cek_beat_aturan(beat, shot=None):
     if peta:
         _ma, _ada_ma = _ambil(beat, shot, 'model_acuan')
         _dm, _ada_dm = _ambil(beat, shot, 'deklarasi_model_30s')
-        if _ada_ma and str(_ma).strip() == 'prolog-30s-manual':
-            for pesan in _cek_model_30s(_dm if _ada_dm else None,
-                                        frame_km):
-                add('model_30s', '%s: %s' % (bid, pesan))
-        elif _ada_dm:
-            for pesan in _cek_model_30s(_dm, frame_km):
-                add('model_30s', '%s: %s' % (bid, pesan))
+        # Model 30s acuan wajib beat peta [Skipper 19:38]:
+        # menghilangkan deklarasi tidak boleh lolos gate.
+        if not _ada_ma or str(_ma).strip() != 'prolog-30s-manual':
+            add('model_30s', '%s: model_acuan wajib '
+                'prolog-30s-manual (environment §1O)' % bid)
+        for pesan in _cek_model_30s(_dm if _ada_dm else None,
+                                    frame_km):
+            add('model_30s', '%s: %s' % (bid, pesan))
+        # Banner dua layer: deklarasi wajib bila banner tampil
+        _bn, _ada_bn = _ambil(beat, shot, 'banner')
+        if _ada_bn and _bn:
+            for _e in (_bn if isinstance(_bn, list) else [_bn]):
+                if not isinstance(_e, dict) or not _e.get('layer1') \
+                        or not _e.get('layer2'):
+                    add('banner_layer', '%s: banner wajib layer1 '
+                        'base alpha + layer2 CoA aset terpisah '
+                        '(banner-label terkunci 19:24)' % bid)
+                elif _e.get('coa_centered') is not True or \
+                        not isinstance(_e.get('margin_px'), (int, float)) \
+                        or _e['margin_px'] < 8:
+                    add('banner_layer', '%s: CoA banner wajib '
+                        'centered margin>=8px dari border '
+                        'bendera (terkunci 19:23)' % bid)
 
     # --- wash hanya negara VO / area event; non-wash sah ------------
     if peta:

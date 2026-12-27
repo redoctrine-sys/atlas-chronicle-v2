@@ -790,8 +790,9 @@ regeneration.
 - Analisa deep 30s [Skipper 2026-12-27 19:48]: shot-plan
   menulis deklarasi deep §1O per beat (ease cubic/log-
   skala/anchor/proyeksi morph/settle 6+7/match-zoom 3,2
-  smoothstep/reveal 1,5 + hold/chip pop 0,6/marker
-  handoff span 125/sungai masuk e/tabrak label/pin ring/
+  smoothstep/reveal 1,5 + hold/chip pop 0,6/marker pin
+  terkunci sejak world tanpa handoff bentuk (vonis 14)/
+  sungai masuk e/tabrak label/pin ring/
   jalan dash-glow-lengkung/ken-burns 4%/SFX offset/font
   dinamis/set morph); angka canonical di §1O, gate 08
   model_30s. Vonis §1O 8-11 selesai 19:53; 13-15 selesai
@@ -810,3 +811,10 @@ regeneration.
   deklarasinya kurang = belum siap render, gate 08 FAIL.
   Vonis 12 selesai 20:03: plan menulis chip tahun code
   merah blip putih §1O; C3c/ribbon dilarang.
+
+- Banner pasukan [Skipper 19:23/19:24]: plan menyatakan
+  `banner:[{pihak,layer1,layer2,xy,tinggi,coa_centered:true,
+  margin_px>=8}]` dari result banner-label dua layer;
+  renderer 05 memuatnya, gate 08 `banner_layer` FAIL
+  layer tunggal/margin<8. Pin kota sama: `pin:[{aset,xy,
+  tinggi}]` dari city-pin terkunci.

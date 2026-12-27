@@ -198,3 +198,11 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   dengan chip tahun code §1O.
 - Teks lengkap OFL 1.1 Alegreya wajib ada di samping font
   sebelum font didistribusikan (kini baru short notice).
+
+- [LOCKED Skipper 2026-12-27 19:53 vonis 11 + 19:45
+  vonis 6, canonical environment §1O] Plakat subtitle
+  satu baris ala 30s BOLEH (plakat terkunci dua baris
+  tetap boleh); timing ganti kartu = detik tetap yang
+  dinyatakan shot-plan, bukan bobot panjang teks.
+  Chip tahun = code 30s merah blip putih (vonis 12
+  20:03, C3c dihapus), geometri/warna canonical §1O.

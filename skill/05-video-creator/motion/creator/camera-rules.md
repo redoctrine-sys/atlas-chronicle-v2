@@ -133,9 +133,9 @@ to Skipper. Superseded/rejected items live in
   cubic-in-out ease, log-linear scale, city-anchor lerp,
   Robinson->Mercator projection morph linear in e, settle
   6 frames at zoom start + 7 at zoom end, match-zoom 3.2s
-  smoothstep; declaration gate 08 model_30s. Open §1O
-  Q8/Q15 (DEM step-panel warp, NE+SR zoom leg) not decided
-  here.
+  smoothstep; declaration gate 08 model_30s. §1O Q8/Q15
+  decided Skipper 2026-12-27 19:53/19:58: DEM step-panel
+  warp grammar sah, NE+SR only world->mid zoom leg.
 - [SUPERSEDED 2026-12-27 19:46 by model 30s, environment
   §1O] Pins/labels enter after the camera settles — replaced:
   label/pin/road alpha ramps linearly with frame span degrees

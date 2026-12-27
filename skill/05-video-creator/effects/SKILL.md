@@ -1,6 +1,6 @@
 ---
 name: effects
-description: "Shot effects and state for Atlas Chronicle: VFX look (fire, flood, wash edge, dimming) and beat/Rel state sequence. Runs parallel with scene and motion per shot after shot plan."
+description: "Shot effects and state for Atlas Chronicle: VFX look (flood, wash edge, dimming; fire dihapus semua 2026-12-27) and beat/Rel state sequence. Runs parallel with scene and motion per shot after shot plan."
 ---
 
 # effects

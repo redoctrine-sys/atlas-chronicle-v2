@@ -1,5 +1,10 @@
 # Changelog — motion
 
+## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
+
+- render_frame_peta memuat banner layer1+layer2 (CoA centered margin>=8) + pin city-pin dari result repo; test_render_frame_banner PASS. Camera-rules Q8/Q15 basi diperbarui.
+
+
 
 ## [2026-12-27] Catatan vonis 1-15 + bug mask renderer (Skipper 19:59)
 

@@ -1,5 +1,10 @@
 # Changelog — story-and-shots
 
+## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
+
+- Deklarasi banner dua layer + pin terkunci di shot-rules; marker handoff span 125 basi diganti pin sejak world vonis 14.
+
+
 
 ## [2026-12-27] Catatan vonis 1-15 + bug mask (Skipper 19:59)
 

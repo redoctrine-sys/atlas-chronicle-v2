@@ -1,5 +1,10 @@
 # Changelog — environment
 
+## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
+
+- Environment overlay <=5% penunjuk canonical 04/08 masuk environment-rules; celah propagasi keputusan ditutup (city-pin/typography/shot-plan/renderer/QC).
+
+
 ## [2026-12-27] C3c dihapus, chip code merah blip putih (Skipper 20:03)
 
 - Vonis 12: "C3c ini ga pernah aku kunci. Hapus aja itu. Ganti yang code merah blip putih tadi dari 30s itu." C3c dihapus aset/katalog/model/gate; chip tahun code 30s (AlegreyaSans-Bold 38 x96 y84 h60 r6, blip fill 179,38,30 teks 255,243,214 0,6 dtk tahun berganti, biasa parchment tinta) satu-satunya model §1O + gate model_30s field chip_* + negatif PASS.

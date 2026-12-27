@@ -13,6 +13,13 @@ Beat JSON:
             "mask": "path/mask.png"}],
  "labels": [{"kelas": "negara", "teks": "...", "xy": [x, y]}],
  "sungai_mask": "path/sungai.png" (opsional),
+ "banner": [{"pihak": "mongol", "layer1": "skill/03-raw-asset/"
+   "banner-label/result/...layer1....png", "layer2": "...layer2...",
+   "xy": [x, y], "tinggi": 180, "coa_centered": true,
+   "margin_px": 29}] (opsional, dua layer terkunci 19:24,
+   CoA centered margin>=8px 19:23; layer1 alpha bersih),
+ "pin": [{"aset": "skill/03-raw-asset/city-pin/result/...png",
+   "xy": [x, y], "tinggi": 40}] (opsional, pin terkunci),
  "transisi": "zoom-kontinu"}
 Path relatif terhadap file beat JSON. Level dunia
 (frame_km >= 8000) wash tint saja tanpa border [LOCKED
@@ -60,10 +67,58 @@ def render_beat_peta(beat, akar="."):
     sungai = None
     if beat.get("sungai_mask"):
         sungai = mask(beat["sungai_mask"])
+    # Banner dua layer + pin terkunci dimuat dari aset repo,
+    # bukan RGBA bebas caller [Skipper 19:23/19:24/19:58].
+    _root = os.path.normpath(os.path.join(_HERE, "..", "..",
+                                          "..", "..", ".."))
+    def aset(pth):
+        if os.path.isabs(pth):
+            return pth
+        if pth.startswith("skill/"):
+            return os.path.join(_root, pth)
+        return path(pth)
+    def kanvas(items, jenis):
+        if not items:
+            return None
+        cv = Image.new("RGBA", (base.shape[1], base.shape[0]))
+        for it in items:
+            if jenis == "banner":
+                if it.get("coa_centered") is not True or \
+                        not isinstance(it.get("margin_px"),
+                                       (int, float)) or \
+                        it["margin_px"] < 8:
+                    raise ValueError(
+                        "banner %r CoA wajib centered "
+                        "margin>=8px [LOCKED 19:23]"
+                        % it.get("pihak"))
+                l1 = Image.open(aset(it["layer1"])).convert("RGBA")
+                l2 = Image.open(aset(it["layer2"])).convert("RGBA")
+                if l1.size != l2.size:
+                    raise ValueError("banner layer1/layer2 "
+                                     "kanvas beda [19:24]")
+                sudut = [l1.getpixel(c)[3] for c in
+                         [(0, 0), (l1.width - 1, 0),
+                          (0, l1.height - 1),
+                          (l1.width - 1, l1.height - 1)]]
+                if any(sudut):
+                    raise ValueError("banner layer1 alpha "
+                                     "tidak bersih %r" % sudut)
+                im = l1.copy(); im.alpha_composite(l2)
+            else:
+                im = Image.open(aset(it["aset"])).convert("RGBA")
+            t = int(it.get("tinggi", im.height))
+            im = im.resize((max(1, round(im.width * t / im.height)),
+                            t), Image.LANCZOS)
+            x, y = it["xy"]
+            cv.alpha_composite(im, (int(x), int(y)))
+        return np.asarray(cv)
+    troop_rgba = kanvas(beat.get("banner"), "banner")
+    pin_rgba = kanvas(beat.get("pin"), "pin")
     hasil = render_opsi_c(
         base, areas, frame_km=beat["frame_km"],
         transisi=beat.get("transisi", "zoom-kontinu"),
-        sungai_mask=sungai, labels=beat.get("labels"))
+        sungai_mask=sungai, labels=beat.get("labels"),
+        pin_rgba=pin_rgba, troop_rgba=troop_rgba)
     label_rgba = None
     if beat.get("labels"):
         label_rgba, _ = buat_label_layer(
@@ -86,6 +141,8 @@ def render_beat_peta(beat, akar="."):
             "frame": None, "base": beat["base"],
             "mask": {a["negara"]: a["mask"]
                      for a in beat["areas"]}},
+        "banner": beat.get("banner") or [],
+        "pin": beat.get("pin") or [],
         "provenance": hasil["provenance"],
         "jalur_render": "05-video-creator/motion/creator/"
                         "scripts/render_frame_peta.py -> "

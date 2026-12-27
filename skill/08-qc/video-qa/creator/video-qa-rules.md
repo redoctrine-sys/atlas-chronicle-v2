@@ -409,3 +409,9 @@ FAIL, bukan "tidak terukur lalu lolos".
   piksel dari deklarasi saja. Vonis 12 selesai 20:03:
   chip tahun code merah blip putih §1O, C3c dihapus;
   deklarasi chip_c3c:true / model lain FAIL model_30s.
+
+- Gate `banner_layer` + model_30s wajib beat peta
+  [audit keputusan Skipper 2026-12-27 20:00]: beat peta
+  tanpa model_acuan/deklarasi_model_30s FAIL; banner
+  tanpa layer1+layer2 atau CoA tidak centered
+  margin<8px FAIL.

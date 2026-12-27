@@ -62,3 +62,12 @@ live in `../flag/` and `../coa/`, shield tokens in
   renderer lama saja (disetujui Skipper 2026-12-26 21:48 WIB),
   bukan rumah pin — base-render legacy di shield dipisah dari
   pin (rescan P0-6).
+
+- [LOCKED Skipper 2026-12-27 19:58 vonis 14, canonical
+  environment §1O] Marker kota = pin city-pin terkunci
+  sejak level dunia, konsisten antar pita zoom; titik
+  code dilarang, tidak ada handoff bentuk marker di span
+  tertentu. Pin+labelnya satu alpha ramp §1O, label di
+  layer atas pin (§1N). "Hanya kota disebut VO" di atas
+  dibaca: pin yang tampil mengikuti daftar 87 + fungsi
+  beat, bentuknya selalu pin terkunci ini.

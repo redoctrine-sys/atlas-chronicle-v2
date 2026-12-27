@@ -87,6 +87,23 @@ def inventaris(peta=True):
     return inv
 
 
+def deklarasi_30s(frame_km=12000):
+    import importlib.util as _ilu
+    _p = os.path.normpath(os.path.join(
+        HERE, '..', '..', '..', '03-raw-asset', 'environment',
+        'creator', 'scripts', 'model_30s.py'))
+    _s = _ilu.spec_from_file_location('model_30s_fix', _p)
+    _m = _ilu.module_from_spec(_s); _s.loader.exec_module(_m)
+    d = dict(_m.WAJIB)
+    d.update(base_sumber='dem', plakat_subtitle='satu-baris-30s',
+             hold_nonwash_sebelum_reveal_detik=0.445,
+             hold_wash_sesudah_reveal_detik=0.5,
+             jalan_tampil=bool(frame_km and frame_km < 8000))
+    if frame_km and frame_km < 8000:
+        d['jumlah_label'] = 23
+    return d
+
+
 def beat_sah(**kw):
     b = dict(
         id='P01a', kode='P01a', visual='world', level='world',
@@ -112,7 +129,9 @@ def beat_sah(**kw):
                          'wash-area-aktif', 'sungai-jalan',
                          'pin-kota', 'troop-banner', 'label',
                          'furniture', 'chip-tahun', 'subtitle'],
-        inventaris_aset=inventaris())
+        inventaris_aset=inventaris(),
+        model_acuan='prolog-30s-manual',
+        deklarasi_model_30s=deklarasi_30s(kw.get('frame_km', 12000)))
     b.update(kw)
     return b
 

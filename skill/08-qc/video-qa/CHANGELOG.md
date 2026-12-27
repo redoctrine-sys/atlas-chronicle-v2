@@ -1,5 +1,10 @@
 # Changelog — video-qa
 
+## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
+
+- Gate model_30s wajib beat peta (tanpa deklarasi FAIL) + gate banner_layer; fixture beat_sah deklarasi kanonik, FAILURES none.
+
+
 
 ## [2026-12-27] Catatan vonis 1-15 + bug mask QC (Skipper 19:59)
 

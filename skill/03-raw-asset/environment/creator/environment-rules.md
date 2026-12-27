@@ -797,6 +797,14 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
     leg world->menengah syarat anti-rusak/rancu di atas;
     flash/panel tetap DEM.
 
+## Environment overlay <=5% [LOCKED Skipper 2026-12-27]
+
+Overlay environment (inset/legend/kompas/plakat/chip di
+luar peta) maks 5% frame pada frame terburuk; definisi
+ukur + gate canonical di 04 shot-rules + 08 QC
+(`environment_persen`), renderer tidak mengarang angka
+lain. Angka ini batas Skipper, bukan usulan checker.
+
 ## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
 
 [SUPERSEDED 2026-12-27 15:03 WIB oleh §1L palet v4 terkunci —

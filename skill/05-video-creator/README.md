@@ -18,7 +18,7 @@ map-code-animation pointer in `effects/creator/support/`.
 |---|---|
 | [`scene/`](scene/README.md) | What the frame looks like: layout geometry, lighting direction, colour pipeline. |
 | [`motion/`](motion/README.md) | How things move: camera continuous zoom, keyframe curves/effect declarations, troop/ship rigging, hard constraints. |
-| [`effects/`](effects/README.md) | Effects and state: VFX look (fire, flood, wash edge, dimming), beat/Rel state sequence. |
+| [`effects/`](effects/README.md) | Effects and state: VFX look (flood, wash edge, dimming; fire dihapus semua 2026-12-27), beat/Rel state sequence. |
 | [`sync/`](sync/README.md) | Audio-visual sync: beats bound to VO trigger words, subtitle cue timing. |
 
 Each skill folder carries `SKILL.md`, `VERSION`, `CHANGELOG.md`,

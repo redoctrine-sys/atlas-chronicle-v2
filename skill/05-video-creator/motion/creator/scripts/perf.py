@@ -307,7 +307,7 @@ class VectorMask:
 
 # Urutan disamakan dengan engine lama (block_engine): base+wash selesai di
 # RR['finish'], lalu glyph landscape lewat terrain_fn di atas wash, lalu
-# nama/label di-alpha_composite, pasukan/pin sesudahnya, efek paling atas.
+# urutan §1N: pin -> troop/banner -> label di atasnya, efek paling atas.
 # Glyph TIDAK di bawah wash: wash tidak menimpa gunung/pohon.
 LAYER_ORDER = ('base', 'wilayah', 'glyph', 'label', 'pasukan', 'efek')
 

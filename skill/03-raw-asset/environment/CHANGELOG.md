@@ -1,5 +1,10 @@
 # Changelog — environment
 
+## [2026-12-27] Analisa deep model 30s (Skipper 19:48)
+
+- Grammar terukur script klip 30s jadi aturan §1O: kamera cubic/log/anchor/proyeksi morph/settle 6+7, match-zoom 3,2 smoothstep, reveal 1,5+hold, chip pop 0,6, marker handoff span 125, sungai masuk e, tabrak label, pin ring, jalan dash/glow/lengkung, ken-burns 4%, SFX offset, font dinamis, set morph.
+- Gate model_30s.py field deep wajib + negatif test. Pertanyaan terbuka 8-15 (konflik keputusan lama) dicatat §1O, tidak diputuskan.
+
 ## [2026-12-27] Kepadatan label kaya ala 30s (Skipper 19:45)
 
 - Pertanyaan 3 §1O selesai: "Seperti 30s" — label kaya

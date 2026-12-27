@@ -1,7 +1,7 @@
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(__file__),"..","..","creator","scripts"))
 from model_30s import cek_deklarasi_model_30s,WAJIB
-baik=dict(WAJIB,jalan_tampil=True,base_sumber="dem",jumlah_label=23)
+baik=dict(WAJIB,jalan_tampil=True,base_sumber="dem",jumlah_label=23,hold_nonwash_sebelum_reveal_detik=0.445,hold_wash_sesudah_reveal_detik=0.5)
 assert cek_deklarasi_model_30s(baik,2000)==[]
 assert cek_deklarasi_model_30s(None,2000)
 assert cek_deklarasi_model_30s(dict(baik,warp=True),2000)
@@ -25,4 +25,13 @@ assert cek_deklarasi_model_30s(dict(baik,jumlah_label=25),2000)
 assert cek_deklarasi_model_30s({k:v for k,v in baik.items() if k!="jumlah_label"},2000)
 assert cek_deklarasi_model_30s(dict(baik,kepadatan_label="renggang"),2000)
 assert cek_deklarasi_model_30s(dict(baik,jumlah_label=None,jalan_tampil=False),12000)==[]
+assert cek_deklarasi_model_30s(dict(baik,kamera_ease="linear"),2000)
+assert cek_deklarasi_model_30s(dict(baik,skala_zoom="linear"),2000)
+assert cek_deklarasi_model_30s(dict(baik,match_zoom_durasi_detik=1.0),2000)
+assert cek_deklarasi_model_30s(dict(baik,wash_reveal_durasi_detik=0.2),2000)
+assert cek_deklarasi_model_30s(dict(baik,chip_merah_pop_detik=2.0),2000)
+assert cek_deklarasi_model_30s(dict(baik,still_kenburns_persen=12),2000)
+assert cek_deklarasi_model_30s(dict(baik,sfx_offset_event_detik=0.5),2000)
+assert cek_deklarasi_model_30s({k:v for k,v in baik.items() if k!="hold_nonwash_sebelum_reveal_detik"},2000)
+assert cek_deklarasi_model_30s(dict(baik,hold_wash_sesudah_reveal_detik=3.0),2000)
 print("test_model_30s PASS")

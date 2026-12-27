@@ -781,3 +781,14 @@ regeneration.
   sesuai-vo + hilang_setelah_detik 2-5 (§1M, gate 04+08).
   Shot-plan menulis urutan sebutan VO + momen hilang tiap
   area; wash menetap sepanjang beat/blok = menyimpang.
+- Analisa deep 30s [Skipper 2026-12-27 19:48]: shot-plan
+  menulis deklarasi deep §1O per beat (ease cubic/log-
+  skala/anchor/proyeksi morph/settle 6+7/match-zoom 3,2
+  smoothstep/reveal 1,5 + hold/chip pop 0,6/marker
+  handoff span 125/sungai masuk e/tabrak label/pin ring/
+  jalan dash-glow-lengkung/ken-burns 4%/SFX offset/font
+  dinamis/set morph); angka canonical di §1O, gate 08
+  model_30s. Pertanyaan terbuka §1O 8-15 (warp panel DEM,
+  kompas code, graticule/grain/vignette, plakat subtitle,
+  chip, audio, marker titik, base zoom NE+SR) menunggu
+  vonis Skipper; plan tidak mengarang jawabannya.

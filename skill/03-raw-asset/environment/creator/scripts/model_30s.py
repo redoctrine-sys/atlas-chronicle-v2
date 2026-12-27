@@ -24,6 +24,16 @@ Transisi label diputuskan Skipper 2026-12-27 19:46
 jalan muncul-hilang ramp alpha linear terhadap span derajat
 frame (bukan pop, bukan fade waktu tetap), ambang per kelas
 terukur dari script klip 30s — ditegakkan di sini.
+Analisa deep 2026-12-27 19:48 "Analisa deep lagi yang 30s
+itu yang bisa dijadikan aturan": grammar kamera/reveal/
+match-zoom/chip/marker/sungai/tabrak-label/pin-ring/jalan/
+ken-burns/SFX-offset/font-dinamis/set-morph terukur dari
+script klip 30s (720 frame) — ditegakkan di sini. Yang
+bertentangan keputusan lama (warp panel DEM, kompas code,
+graticule/grain/vignette, plakat subtitle satu baris, chip
+geometri, audio satu-pass/BGM tetap, marker titik code,
+base zoom NE+SR) TIDAK dikunci di sini: pertanyaan terbuka
+8-15 environment §1O menunggu vonis Skipper.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -46,6 +56,33 @@ WAJIB = {
  "label_kota_tambahan_ramp_deg": "35-ke-27-fadeout-17.5-ke-13.5",
  "label_alpha_min": 0.02,
  "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+ "kamera_ease": "cubic-in-out",
+ "skala_zoom": "log-linear",
+ "anchor_zoom": "lerp-anchor-kota",
+ "proyeksi_morph": "robinson-ke-mercator-linear-e",
+ "settle_awal_zoom_frame": 6,
+ "settle_akhir_zoom_frame": 7,
+ "match_zoom_durasi_detik": 3.2,
+ "match_zoom_ease": "smoothstep",
+ "tile_border_fade_skala": "2.5-ke-6",
+ "wash_reveal_durasi_detik": 1.5,
+ "wash_reveal_ease": "cubic-in-out",
+ "chip_merah_pop_detik": 0.6,
+ "marker_handoff_span_deg": 125,
+ "marker_ukuran_zoom_px": "30-ke-40",
+ "sungai_masuk_e": "0.55-ke-1",
+ "label_tabrakan_pad_px": 4,
+ "label_kotak_tabrakan": "0.94w-x-0.58h",
+ "pin_ring": "dia/2+3-outline2-alpha200",
+ "jalan_dash_main": "17-11-w5-glow22-blur8",
+ "jalan_dash_sekunder": "14-11-w4",
+ "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+ "still_kenburns_persen": 4,
+ "still_kenburns_arah": "linear-centre-crop",
+ "sfx_offset_event_detik": 0.05,
+ "sfx_marker_setelah_wash_detik": 0.3,
+ "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+ "set_morph_span_deg": "19-ke-13.5",
  "kepadatan_label": "kaya-30s",
 }
 def cek_deklarasi_model_30s(deklarasi, frame_km=None):
@@ -66,6 +103,11 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
         n=deklarasi.get("jumlah_label")
         if not isinstance(n,int) or not 23<=n<=24:
             out.append(f"jumlah_label={n!r}, wajib 23-24 di zoom menengah/dekat (label kaya ala 30s, bukan renggang 4-7 full; Skipper 2026-12-27 19:45 'Seperti 30s', §1O)")
+    for k,lo,hi in (("hold_nonwash_sebelum_reveal_detik",0.4,0.5),
+                    ("hold_wash_sesudah_reveal_detik",0.4,0.6)):
+        v=deklarasi.get(k)
+        if not isinstance(v,(int,float)) or not lo<=v<=hi:
+            out.append(f"{k}={v!r}, wajib {lo}-{hi} detik (hold model 30s: non-wash 0,445 / wash 0,5; rentang checker, §1O)")
     if deklarasi.get("base_sumber") != "dem":
         out.append("base_sumber wajib 'dem' (base flash wajib DEM, NE+SR grade v4 ditolak walau terlabel UJI; Skipper 2026-12-27 19:43 'DEM dong', §1O)")
     return out

@@ -566,6 +566,65 @@ sebelumnya):
   pop/fade-waktu/hilang/berbeda. Gate menegakkan
   deklarasi; alpha piksel per frame belum diukur gate
   temporal.
+- Analisa deep model 30s [Skipper 2026-12-27 19:48 WIB
+  "Analisa deep lagi yang 30s itu yang bisa dijadikan
+  aturan"; terukur script klip 30s 720 frame 24fps +
+  manifest, bukan ingatan]: grammar berikut jadi aturan
+  model acuan, deklarasi wajib di gate model_30s.
+  * Kamera zoom: ease cubic-in-out (4t^3 / 1-(-2t+2)^3/2),
+    skala interpolasi LOG-linear antar span, anchor kota
+    tujuan lerp linear mengikuti e, proyeksi morph
+    Robinson->Mercator linear terhadap e yang sama (bukan
+    dua tween terpisah); settle diam 6 frame di awal zoom
+    + 7 frame di akhir zoom sebelum blend ujung 7/8 frame.
+  * Match-zoom Rel Timeline: durasi 3,2 detik, ease
+    smoothstep t^2(3-2t), skala log, pusat tile -> pusat
+    frame, tile hi-res ditempel di atas layer Rel (bukan
+    crop-zoom tile), border tile fade skala 2,5->6.
+    Hold Rel sebelum match-zoom 0,4 detik.
+  * Wash reveal: durasi 1,5 detik ease cubic-in-out,
+    hold non-wash 0,445 detik sebelum reveal (gate rentang
+    checker 0,4-0,5), hold wash penuh 0,5 detik sesudah
+    reveal sebelum gerak berikut (gate 0,4-0,6); label/
+    pin/jalan tetap segar per frame selama reveal.
+  * Chip tahun: merah pop tepat 0,6 detik saat tahun
+    muncul/berganti lalu parchment; bukan merah menetap.
+  * Marker kota tujuan di world/zoom awal: label membesar
+    30->40px mengikuti e zoom, marker serah-terima ke pin
+    kota daftar 87 pada span <=125 derajat (marker overlay
+    hilang, pin+label furniture mengambil alih).
+  * Sungai masuk zoom: alpha sungai 0 pada e<=0,55 ->
+    penuh e=1 (lebar garis 1->4px), bukan pop di stop frame.
+  * Tabrakan label: pad 4px, kotak tabrakan rapat glyph
+    0,94 lebar x 0,58 tinggi layer, yang kalah gugur frame
+    itu (prioritas di atas); pin diberi ring lingkaran
+    r=dia/2+3 outline 2px alpha 200 se-alpha pin-nya.
+  * Font dinamis persis script: ukuran =
+    base x (2000/frame_km)^0,18, clamp 0,72xbase s.d.
+    1,02xmaks kelas; frame_km = span_deg x 93.
+  * Set region->tactical morph span 19->13,5 derajat:
+    posisi/sudut label bersama + diameter pin lerp antar
+    set, bukan ganti set mendadak.
+  * Jalan: lengkung kuadratik antar kota bend +0,09 /
+    -0,07 selang-seling (skematik §1G, bukan jalur persis);
+    rute utama dash 17/gap 11/lebar 5 + glow 22px blur 8
+    di bawah dash, sekunder dash 14/gap 11/lebar 4 tanpa
+    glow.
+  * Still: ken-burns 4% linear centre-crop selama beat
+    penuh (bukan pan, bukan zoom besar).
+  * SFX terikat momen visual: cue gerak/panel +0,05 detik
+    sesudah momen mulai, cue marker +0,30 detik sesudah
+    cue wash reveal, cue tick tepat saat chip merah pop
+    selesai (0,6 detik); satu momen satu cue.
+  Deklarasi field deep ini wajib persis di
+  deklarasi_model_30s (kamera_ease/skala_zoom/anchor_zoom/
+  proyeksi_morph/settle_*/match_zoom_*/tile_border_fade_
+  skala/wash_reveal_durasi_detik/wash_reveal_ease/hold_*/
+  chip_merah_pop_detik/marker_*/sungai_masuk_e/label_
+  tabrakan_*/pin_ring/jalan_*/still_kenburns_*/sfx_*/
+  font_dinamis/set_morph_span_deg), gate model_30s FAIL
+  hilang/berbeda. Gate menegakkan deklarasi; piksel/frame
+  aktual belum diukur gate temporal.
 - Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
   + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
   base_sumber/furniture_segar_per_frame/warp/border_frame/
@@ -605,6 +664,43 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 7. [SELESAI Skipper 2026-12-27 19:45] Area wash flash =
    area yang disebutkan VO bergantian, hilang beberapa
    detik setelahnya. Aturan + gate di §1M.
+8. Warp panel DEM langkah (P04 manual: base warp + blend
+   cakupan antar panel render-sumber span 24->12, furniture
+   segar) vs aturan §1O "warp dilarang, render sumber per
+   frame": warp antar panel DEM langkah rasio kecil ini
+   grammar sah, atau wajib render DEM per frame penuh?
+9. Kompas manual digambar code (rose 8 arah R52,5px di
+   (-125,-38), fade e 0->0,30, + label samudra Alegreya
+   18px tracking 5,25 + kredit data 10px kanan bawah) vs
+   kompas sketch alpha terkunci §1A: pakai aset terkunci,
+   atau code-drawn 30s yang jadi model? Kredit data di
+   frame ikut atau tidak?
+10. Graticule (alpha 0,30 fade e 0->0,55) + grain kertas
+    screen-space sigma 2,2 seed tetap + vignette tepi 9%
+    90px di frame zoom manual: grammar model, atau
+    dressing yang harus hilang (§1C terrain base saja)?
+11. Plakat subtitle manual satu baris (Alegreya 24,
+    tinggi 48, radius 10, lebar teks+52, y981) vs plakat
+    terkunci maks 2 baris x 42 karakter 515x71 radius 8
+    double-rule: yang mana model final?
+12. Chip tahun manual (AlegreyaSans-Bold 38, x96 y84
+    tinggi 60 radius 6 shadow offset 4/5) vs furniture
+    typography terkunci: geometri chip ini dikunci, atau
+    ikut plakat typography?
+13. Audio manual satu-pass loudnorm I=-16 TP=-1 LRA=11,
+    BGM volume tetap 0,08 tanpa ducking, SFX 0,45, VO 1,0
+    vs assembly dua-pass + aturan loudness §07: angka
+    BGM/SFX tetap ini aturan, atau hanya uji 30s?
+14. Marker kota tujuan manual titik code (lingkaran r7
+    cream + pusat merah r3 + label halo offset) vs pin
+    aset city-pin terkunci: titik code sah khusus
+    world/zoom awal sebelum handoff span 125, atau ganti
+    aset pin sejak world?
+15. Base zoom kontinu world->menengah manual dari NE 10m
+    coast + SR_50M relief grade v4 (DEM baru di panel
+    menengah) vs vonis "DEM dong" pertanyaan 4: DEM wajib
+    juga sepanjang zoom kontinu, atau NE+SR sah khusus
+    leg world->menengah ini?
 
 ## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
 

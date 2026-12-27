@@ -1,5 +1,9 @@
 # Changelog — story-and-shots
 
+## [2026-12-27] Analisa deep model 30s (Skipper 19:48)
+
+- Shot-rules menunjuk deklarasi deep §1O per beat; pertanyaan terbuka 8-15 menunggu vonis.
+
 ## [2026-12-27] Timing subtitle detik tetap ala 30s (Skipper 19:45)
 
 - Pertanyaan 6 environment §1O selesai: "Ikuti 30s" —

@@ -1,5 +1,9 @@
 # Changelog — motion
 
+## [2026-12-27] Analisa deep model 30s (Skipper 19:48)
+
+- Camera grammar model 30s dicatat, canonical environment §1O.
+
 ## [2026-12-27] Jalur render frame peta (Skipper 18:41)
 
 - creator/scripts/render_frame_peta.py: beat JSON shot-plan

@@ -160,3 +160,7 @@ to Skipper. Superseded/rejected items live in
   city-pin berhierarki, jalan tampil zoom menengah/dekat,
   wash reveal sesudah kamera settle. Warp keyframe full =
   UJI terlabel saja sampai render-from-source per frame ada.
+  Base flash wajib DEM [Skipper 2026-12-27 19:43 "DEM
+  dong", §1O]: renderer menolak/fallback tidak ke NE+SR
+  grade v4; tile DEM lokasi flash belum ada = render
+  berhenti BELUM ADA, bukan base pengganti.

@@ -12,6 +12,8 @@ pihak bebas, tetangga beda (§1M). Blend ujung zoom
 diputuskan Skipper 2026-12-27 19:43 "Sesuai dengan yang
 30s": blend 7 frame awal zoom + 8 frame akhir zoom (24fps)
 adalah grammar, bukan cacat manual — ditegakkan di sini.
+Base flash diputuskan Skipper 2026-12-27 19:43 "DEM dong":
+base wajib DEM, NE+SR grade v4 ditolak walau terlabel UJI.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -40,6 +42,6 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
             out.append("jalan_tampil wajib true di zoom menengah/dekat (model 30s: road dashed tampil, §1G/§1O)")
         if frame_km>=8000 and jalan not in (False,None):
             out.append("jalan_tampil di level dunia wajib false/kosong (§1N sungai-jalan world road kosong)")
-    if deklarasi.get("base_sumber") not in ("dem","ne-sr-grade-v4-uji"):
-        out.append("base_sumber wajib 'dem' atau 'ne-sr-grade-v4-uji' terlabel UJI (flash tanpa DEM belum divonis, §1O)")
+    if deklarasi.get("base_sumber") != "dem":
+        out.append("base_sumber wajib 'dem' (base flash wajib DEM, NE+SR grade v4 ditolak walau terlabel UJI; Skipper 2026-12-27 19:43 'DEM dong', §1O)")
     return out

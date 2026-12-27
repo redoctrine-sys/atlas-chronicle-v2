@@ -486,6 +486,16 @@ sebelumnya):
   model_30s FAIL bila 0/hilang/berbeda.
 - Warna/relief mengikuti base palet v4 lembut manual; frame
   full lebih terang/keras = penyimpangan resep, cek §1L.
+- [LOCKED Skipper 2026-12-27 19:43 WIB "DEM dong", vonis
+  pertanyaan 4 §1O] **Base flash wajib DEM** (Terrarium,
+  render dari sumber §1I) di tiap lokasi flash, sama seperti
+  base zoom lain. NE 10m+SR_50M grade palet v4 prolog full
+  DITOLAK sebagai base flash, termasuk bila terlabel UJI —
+  label UJI tidak menghidupkan jalur non-DEM. Tile DEM lokasi
+  flash belum ada di cache = BELUM ADA: ambil/render tile-nya
+  dulu atau beat tidak dirender; jangan fallback diam-diam ke
+  NE+SR. Deklarasi `base_sumber` wajib `"dem"`, gate
+  `model_30s.py` FAIL nilai lain.
 - Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
   + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
   base_sumber/furniture_segar_per_frame/warp/border_frame/
@@ -507,8 +517,11 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 3. Kepadatan label: kaya 23-24 label manual vs furniture
    renggang §1A (maks 2-3 wilayah zoom dekat). Angka/target
    kepadatan per pita frame_km?
-4. Base flash tanpa DEM: NE 10m+SR_50M grade v4 diterima
-   terlabel, atau wajib tile DEM tiap lokasi flash?
+4. [SELESAI Skipper 2026-12-27 19:43 "DEM dong"] Base
+   flash wajib DEM tiap lokasi; NE+SR grade v4 ditolak.
+   Aturan + gate di atas, bukan pertanyaan terbuka lagi.
+5. Blend 7/8 frame di ujung zoom manual vs cut/zoom bersih:
+   dipertahankan sebagai grammar atau cacat manual?
 5. [SELESAI Skipper 2026-12-27 19:43 "Sesuai dengan yang
    30s"] Blend 7 frame awal + 8 frame akhir zoom = grammar
    model acuan, bukan cacat. Aturan + gate di atas (§1O).

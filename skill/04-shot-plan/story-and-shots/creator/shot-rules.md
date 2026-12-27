@@ -755,6 +755,11 @@ regeneration.
 - Blend ujung zoom selesai [Skipper 2026-12-27 19:43
   "Sesuai dengan yang 30s"]: blend 7/8 frame = grammar,
   dinyatakan di deklarasi_model_30s (§1O).
-- Pertanyaan terbuka §1O (kepadatan label, base flash,
-  timing subtitle, area wash flash) menunggu vonis
+- Base flash selesai [Skipper 2026-12-27 19:43 "DEM
+  dong"]: base tiap lokasi flash wajib DEM, deklarasi
+  `base_sumber:"dem"`; NE+SR grade v4 ditolak walau
+  terlabel UJI, tile DEM belum ada = BELUM ADA di plan,
+  bukan fallback (§1O).
+- Pertanyaan terbuka §1O (kepadatan label, timing
+  subtitle, area wash flash) menunggu vonis
   Skipper; plan tidak mengarang jawabannya.

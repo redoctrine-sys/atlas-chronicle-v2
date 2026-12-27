@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2026-12-27] Base flash wajib DEM (Skipper 19:43)
+
+- Pertanyaan 4 environment §1O selesai: "DEM dong" —
+  deklarasi base_sumber wajib "dem" tiap lokasi flash,
+  NE+SR grade v4 ditolak walau terlabel UJI; tile DEM
+  belum ada dinyatakan BELUM ADA, bukan fallback.
+
 ## [2.14.0] - 2026-12-27
 
 - Wash model vonis Skipper 19:41 "Opsi C" (environment

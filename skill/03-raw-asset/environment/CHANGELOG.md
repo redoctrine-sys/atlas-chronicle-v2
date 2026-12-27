@@ -1,5 +1,14 @@
 # Changelog — environment
 
+## [2026-12-27] Base flash wajib DEM (Skipper 19:43)
+
+- Pertanyaan 4 §1O selesai: "DEM dong" — base tiap lokasi
+  flash wajib DEM Terrarium render dari sumber; NE 10m+
+  SR_50M grade v4 ditolak walau terlabel UJI.
+- Gate model_30s.py: base_sumber wajib "dem", nilai lain
+  FAIL; negatif NE+SR di test_model_30s.py. Tile DEM belum
+  ada = BELUM ADA, tanpa fallback.
+
 ## [2026-12-27] Blend ujung zoom grammar ala 30s (Skipper 19:43)
 
 - Pertanyaan 5 §1O selesai: "Sesuai dengan yang 30s" —

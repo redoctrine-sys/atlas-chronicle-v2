@@ -77,6 +77,25 @@ to Skipper. Superseded/rejected items live in
   Crossfade as a default join is superseded. Zoom-through /
   inverse zoom-through (cut-the-curve donor) are test vocabulary
   only, never the default grammar.
+- [LOCKED Skipper 2026-12-27 13:49 WIB] Prologue world ->
+  mid-zoom join is a continuous zoom, not a dissolve:
+  "Dissolve diganti zoom kontinu, wash dan sea oke". Each zoom
+  frame is rendered from source (vector coast + relief) with the
+  projection morphing Robinson (world renderer) -> Mercator
+  (mid framing), log-linear scale, city anchor; crop-zoom of a
+  1920 export and dissolve between different scales (continent
+  ghost) are defects. Wash fade-in and sea colour after the zoom
+  were verdicted ok and stay unchanged. City/name/road layers
+  (environment §1G/§1H) ride the zoom: they fade in by zoom band,
+  they are not absent until the stop frame (Skipper
+  2026-12-27 14:01 WIB).
+- [TEST 2026-12-27, review Opus prologue clip] End blends only
+  while the camera is held still at the end framing, same scale/
+  anchor; land-mask IoU is measured at BOTH ends (world coast
+  dataset vs zoom coast dataset, zoom end vs DEM mid frame).
+  Furniture sizes copied from a supersampled renderer are divided
+  by its SS factor. Contact sheet must include mid-blend frames
+  at both ends and a mid-step frame of the following zoom.
 - [TEST 2026-12-25] Push-through level transition exists as data
   + validation in v1 but is not connected to the render path;
   shot plans mark it [NOT IN ENGINE] until connected and

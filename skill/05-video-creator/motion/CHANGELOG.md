@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [1.10.0] - 2026-12-27
+
+- Who: Kowalski, atas pilihan Skipper 2026-12-27 13:49 + 14:01 WIB, review Opus klip prolog. Tidak ada file dihapus; dua jpg plain-tier modified tidak disentuh.
+- What: camera-rules Transitions — join prolog world->zoom menengah terkunci zoom kontinu render sumber (bukan dissolve/crop-zoom PNG ekspor), wash+sea sesudah zoom tidak diubah, layer kota/penamaan/jalan environment §1G/§1H ikut zoom memudar masuk per pita. [TEST] blend ujung hanya kamera diam + IoU mask darat kedua ujung + ukuran furniture renderer supersampled dibagi SS + contact sheet memuat frame tengah blend.
+- Why: dissolve antar skala beda meninggalkan bayangan benua; Skipper menggantinya zoom kontinu dan menanyakan kota/penamaan/jalan yang belum tampil saat zoom.
+
 ## [1.9.0] - 2026-12-27
 
 - Who: Kowalski (lane perbaikan P0 review ulang Opus 20261227-opus-review-ulang-preventif-prolog), atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.

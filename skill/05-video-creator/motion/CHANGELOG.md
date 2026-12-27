@@ -5,6 +5,9 @@
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
 - What: Sisa fire KEY/CAM/CON: fire-pulse superseded keyframe-rules, content alternates camera-rules tanpa fire, enum legend_symbols constraint tanpa fire/shield + fixture fire-legend-rejected; wash-reveal §1M reveal/giliran/hilang + dunia tint.
 - Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+## [2026-12-27] Grammar temporal 30s diterapkan (Skipper 20:10)
+
+- creator/scripts/grammar_temporal_30s.py + render_frame_peta --sekuens: reveal wash sesudah settle, label ramp span, jalan+pin+kepadatan, settle kamera, chip/SFX menempel momen, wash area VO bergantian hilang. Test test_grammar_temporal_30s PASS.
 
 ## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
 

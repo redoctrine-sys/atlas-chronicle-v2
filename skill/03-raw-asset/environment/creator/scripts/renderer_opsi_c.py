@@ -40,6 +40,7 @@ SUNGAI_RGB_V4 = (150, 138, 108)   # garis sungai di atas wash
 RESEP_TERKUNCI = "palet-v4"
 TRANSISI_SAH = ("zoom-kontinu", "cut", "cut-ke-gerak",
                 "match-zoom")
+_GEO_CACHE = {}
 
 
 def _geser(m, dy, dx):
@@ -97,7 +98,16 @@ def _validasi_area(areas):
                              "%s ΔE %.1f < %.0f (§1M)"
                              % (nama, list(rgb), acuan, de,
                                 WASH_DELTA_E_MIN))
-        bersih.append({"negara": nama, "rgb": rgb, "mask": mask})
+        alpha = a.get("alpha", 1.0)
+        if not isinstance(alpha, (int, float)) or \
+                isinstance(alpha, bool) or not 0.0 <= alpha <= 1.0:
+            raise ValueError("wash %r alpha %r wajib 0..1 "
+                             "(envelope temporal reveal/hilang "
+                             "grammar 30s §1O)" % (nama, alpha))
+        bersih.append({"negara": nama, "rgb": rgb, "mask": mask,
+                       "alpha": float(alpha),
+                       "hilang_setelah_detik": a.get(
+                           "hilang_setelah_detik", 3)})
     return bersih
 
 
@@ -160,45 +170,64 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
                              "dari sumber, bukan crop-zoom"
                              % (a["negara"], a["mask"].shape,
                                 (h, w)))
-    # Label wilayah: piksel tumpang tindih milik area pertama
-    # (urutan areas = prioritas deklarasi), celah tidak dikarang.
-    lab = np.zeros((h, w), np.int16)
-    for i, a in enumerate(areas, 1):
-        lab[(lab == 0) & a["mask"]] = i
-    r_border = max(2, round(3.5 * w / 1920))  # border tebal ~7px@1080p
+    # Geometri mask (lab/band/temu/interior) di-cache: sekuens
+    # temporal merender ratusan frame mask sama, alpha saja
+    # yang berubah per frame (grammar 30s §1O).
+    import hashlib as _hl
+    kunci = (_hl.sha256(b"".join(
+        a["mask"].tobytes() for a in areas)).hexdigest(),
+        h, w, wash_level_dunia(frame_km))
+    geo = _GEO_CACHE.get(kunci)
+    r_border = max(2, round(3.5 * w / 1920))
+    if geo is None:
+        lab = np.zeros((h, w), np.int16)
+        for i, a in enumerate(areas, 1):
+            lab[(lab == 0) & a["mask"]] = i
+        border_masks, interior_masks = {}, {}
+        for i, a in enumerate(areas, 1):
+            m = lab == i
+            interior_masks[a["negara"]] = _erosi(m, r_border + 2)
+            band = _dilasi(m, r_border) & ~_erosi(m, r_border)
+            border_masks[a["negara"]] = band & \
+                ((lab == 0) | (lab == i))
+        temu = np.zeros((h, w), bool)
+        beda = (lab[:, :-1] > 0) & (lab[:, 1:] > 0) \
+            & (lab[:, :-1] != lab[:, 1:])
+        temu[:, :-1] |= beda
+        temu[:, 1:] |= beda
+        beda = (lab[:-1, :] > 0) & (lab[1:, :] > 0) \
+            & (lab[:-1, :] != lab[1:, :])
+        temu[:-1, :] |= beda
+        temu[1:, :] |= beda
+        temu_band = _dilasi(temu, r_border) if temu.any() \
+            else temu
+        if wash_level_dunia(frame_km):
+            temu_band = np.zeros((h, w), bool)
+        geo = (lab, border_masks, interior_masks, temu_band)
+        if len(_GEO_CACHE) > 8:
+            _GEO_CACHE.clear()
+        _GEO_CACHE[kunci] = geo
+    lab, border_masks, interior_masks, temu_band = geo
     frame = base.copy()
-    border_masks, interior_masks = {}, {}
-    # Layer 3 wash-area-aktif: tint 0,20 rata, lalu border.
-    for i, a in enumerate(areas, 1):
-        m = lab == i
-        tint = np.array(a["rgb"], np.float32)
-        frame[m] = frame[m] * (1 - WASH_TINT_TERKUNCI) \
-            + tint * WASH_TINT_TERKUNCI
-        interior_masks[a["negara"]] = _erosi(m, r_border + 2)
     dunia = wash_level_dunia(frame_km)
     for i, a in enumerate(areas, 1):
         m = lab == i
-        band = _dilasi(m, r_border) & ~_erosi(m, r_border)
-        band &= (lab == 0) | (lab == i)
-        border_masks[a["negara"]] = band
-        if not dunia:  # dunia: tint saja, border mengganggu
-            frame[band] = np.array(_tinta_area(a["rgb"]),
-                                   np.float32)
-    # Garis temu: satu border bersama tinta gelap netral.
-    temu = np.zeros((h, w), bool)
-    beda = (lab[:, :-1] > 0) & (lab[:, 1:] > 0) \
-        & (lab[:, :-1] != lab[:, 1:])
-    temu[:, :-1] |= beda
-    temu[:, 1:] |= beda
-    beda = (lab[:-1, :] > 0) & (lab[1:, :] > 0) \
-        & (lab[:-1, :] != lab[1:, :])
-    temu[:-1, :] |= beda
-    temu[1:, :] |= beda
-    temu_band = _dilasi(temu, r_border) if temu.any() else temu
-    if dunia:
-        temu_band = np.zeros((h, w), bool)
+        tint = np.array(a["rgb"], np.float32)
+        k = WASH_TINT_TERKUNCI * a["alpha"]
+        if k:
+            frame[m] = frame[m] * (1 - k) + tint * k
+        if not dunia and a["alpha"] > 0:
+            band = border_masks[a["negara"]]
+            tinta = np.array(_tinta_area(a["rgb"]), np.float32)
+            frame[band] = frame[band] * (1 - a["alpha"]) \
+                + tinta * a["alpha"]
     if temu_band.any():
-        frame[temu_band] = np.array(TINTA_GARIS_TEMU, np.float32)
+        # garis temu ikut envelope area paling redup yang
+        # menyentuhnya; alpha 0 = tidak ada border hantu
+        k_temu = min(a["alpha"] for a in areas)
+        if k_temu > 0:
+            frame[temu_band] = frame[temu_band] * (1 - k_temu) \
+                + np.array(TINTA_GARIS_TEMU, np.float32) * k_temu
     # Layer 4 sungai-jalan di atas wash.
     if sungai_mask is not None:
         sm = np.asarray(sungai_mask, dtype=bool)

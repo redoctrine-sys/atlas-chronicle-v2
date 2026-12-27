@@ -27,6 +27,12 @@ Skipper 2026-12-27 18:41]; zoom dekat border opsi C.
 
 Pakai:
   python3 render_frame_peta.py --beat beat.json --out frame.png
+  python3 render_frame_peta.py --beat beat.json --out seg.mp4
+    (beat berisi "sekuens": grammar temporal model 30s
+    §1O dijalankan per frame — reveal wash sesudah settle,
+    label ramp span, jalan+pin+kepadatan, settle kamera,
+    chip/SFX menempel momen, wash VO bergantian hilang;
+    deklarasi memuat cue SFX untuk assembly 07)
 Menulis frame.png + frame.deklarasi.json (deklarasi_wash,
 deklarasi_layer, bukti_piksel, provenance) dan menolak
 (exit 1) bila gate piksel/deklarasi FAIL.
@@ -152,6 +158,40 @@ def render_beat_peta(beat, akar="."):
     return hasil["frame"], deklarasi
 
 
+def render_sekuens_mp4(beat, akar, out_mp4):
+    """Segmen grammar temporal 30s -> mp4 preset medium."""
+    import subprocess
+    from grammar_temporal_30s import FPS, cue_sfx, render_sekuens
+    sek = beat["sekuens"]
+    settle = sek["zoom"]["mulai_detik"] + sek["zoom"]["durasi_detik"]
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+         "-s", "1920x1080", "-framerate", str(FPS), "-i", "-",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
+         "-preset", "medium", out_mp4],
+        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE)
+    info = []
+    for t, frame, inf in render_sekuens(sek, akar):
+        proc.stdin.write(frame.tobytes())
+        if len(info) == 0 or inf != info[-1][1]:
+            info.append((round(t, 3), inf))
+    proc.stdin.close()
+    err = proc.stderr.read().decode()
+    if proc.wait() != 0:
+        raise ValueError("ffmpeg sekuens FAIL: " + err[-1500:])
+    deklarasi = {
+        "kode": beat.get("kode"),
+        "grammar_temporal": "model-30s-1o",
+        "cue_sfx": cue_sfx(sek, settle),
+        "info_perubahan": info,
+        "jalur_render": "render_frame_peta.py --sekuens -> "
+                        "grammar_temporal_30s.py -> "
+                        "renderer_opsi_c.py",
+    }
+    return deklarasi
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--beat", required=True)
@@ -160,6 +200,19 @@ def main():
     with open(a.beat, encoding="utf8") as f:
         beat = json.load(f)
     akar = os.path.dirname(os.path.abspath(a.beat))
+    if beat.get("sekuens"):
+        try:
+            deklarasi = render_sekuens_mp4(beat, akar, a.out)
+        except (ValueError, KeyError, OSError) as e:
+            print("FAIL render_frame_peta sekuens:", e,
+                  file=sys.stderr)
+            return 1
+        out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
+        with open(out_json, "w", encoding="utf8") as f:
+            json.dump(deklarasi, f, indent=1, ensure_ascii=False)
+        print("PASS", a.out, out_json,
+              len(deklarasi["cue_sfx"]), "cue SFX")
+        return 0
     try:
         frame, deklarasi = render_beat_peta(beat, akar)
     except (ValueError, KeyError, OSError) as e:

@@ -462,6 +462,20 @@ Urutan kanonik terbawah -> teratas, sama di semua beat peta
 
 ## §1O Model acuan prolog 30s manual — canonical home [Skipper 2026-12-27 19:38 WIB]
 
+**Implementasi temporal [Skipper 2026-12-27 20:10 WIB "Lah
+kenapa ga diterapkan?"]:** grammar §1O dijalankan per frame
+oleh `05-video-creator/motion/creator/scripts/
+grammar_temporal_30s.py` lewat `render_frame_peta.py
+--sekuens` (beat JSON berisi `sekuens` -> mp4 preset medium
++ deklarasi cue SFX untuk assembly 07): settle kamera
+6/7 frame, blend ujung zoom 7/8, wash alpha envelope
+reveal sesudah settle + area VO bergantian hilang, label/
+pin/jalan ramp span + kepadatan kaya, chip merah blip
+0,6 dtk, subtitle detik tetap, SFX menempel momen.
+Renderer opsi C menerima `alpha` per area wash untuk
+envelope itu. Deklarasi saja tanpa jalur ini bukan bukti
+grammar diterapkan.
+
 [Skipper 19:38 "Aku cocok dengan model 30s tadi. Yang full
 kurang"; 19:38 "Rekap. Lalu buat aturan shot plan dan
 renderer mengenai temuan ini. Kalau ada yang bertentangan

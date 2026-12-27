@@ -524,6 +524,18 @@ sebelumnya):
   dulu atau beat tidak dirender; jangan fallback diam-diam ke
   NE+SR. Deklarasi `base_sumber` wajib `"dem"`, gate
   `model_30s.py` FAIL nilai lain.
+- Kepadatan label kaya ala 30s [SELESAI Skipper
+  2026-12-27 19:45 WIB "Seperti 30s", vonis pertanyaan 3
+  §1O]: zoom menengah/dekat **23-24 label** (terukur manual
+  23 menengah, 24 dekat: wilayah + kota daftar 87 + sungai
+  "Nama R." + geografi §1H, di atas wash §1N), bukan
+  renggang 4-7 label full. Level dunia tetap renggang §1A.
+  Batas maks 2-3 label wilayah zoom dekat (§1M) tetap untuk
+  kelas wilayah saja, bukan total label. Deklarasi wajib
+  kepadatan_label:"kaya-30s" + jumlah_label 23-24
+  (frame_km<8000), gate model_30s FAIL di luar rentang/
+  hilang. Rentang = operasionalisasi checker dari angka
+  terukur 30s.
 - Transisi label muncul/hilang ala 30s = acuan [LOCKED
   Skipper 2026-12-27 19:46 WIB "Transisi label muncul dll
   juga 30s itu ciamik"]. Terukur dari script klip 30s
@@ -560,7 +572,8 @@ sebelumnya):
   wash_reveal/chip_merah_hanya_tahun_berubah/
   sfx_terikat_reveal/encode_preset/blend_awal_zoom_frame/
   blend_akhir_zoom_frame/subtitle_timing/label_transisi/
-  ramp per kelas/label_alpha_min/label_prioritas_tabrakan),
+  ramp per kelas/label_alpha_min/label_prioritas_tabrakan/
+  kepadatan_label/jumlah_label),
   satu definisi gate
   `creator/scripts/model_30s.py`, ditegakkan gate 08
   `model_30s`. Shot-rules 04 + camera-rules 05 menunjuk sini.
@@ -574,9 +587,9 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 2. [SELESAI Skipper 2026-12-27 19:43] Wash colour per
    pihak bebas, tidak ada daftar pigmen wajib; bersebelahan
    tidak boleh warna sama/mirip. Aturan + gate di §1M.
-3. Kepadatan label: kaya 23-24 label manual vs furniture
-   renggang §1A (maks 2-3 wilayah zoom dekat). Angka/target
-   kepadatan per pita frame_km?
+3. [SELESAI Skipper 2026-12-27 19:45 "Seperti 30s"]
+   Kepadatan label kaya 23-24 zoom menengah/dekat ala 30s,
+   dunia renggang. Aturan + gate di atas (§1O).
 4. [SELESAI Skipper 2026-12-27 19:43 "DEM dong"] Base
    flash wajib DEM tiap lokasi; NE+SR grade v4 ditolak.
    Aturan + gate di atas, bukan pertanyaan terbuka lagi.

@@ -1,5 +1,14 @@
 # Changelog — environment
 
+## [2026-12-27] Kepadatan label kaya ala 30s (Skipper 19:45)
+
+- Pertanyaan 3 §1O selesai: "Seperti 30s" — label kaya
+  23-24 zoom menengah/dekat, bukan renggang 4-7 full;
+  level dunia tetap renggang §1A.
+- Gate model_30s.py: kepadatan_label wajib "kaya-30s" +
+  jumlah_label 23-24 (frame_km<8000); negatif renggang/
+  berlebih/hilang di test_model_30s.py.
+
 ## [2026-12-27] Timing subtitle detik tetap ala 30s (Skipper 19:45)
 
 - Pertanyaan 6 §1O selesai: "Ikuti 30s" — ganti kartu

@@ -766,9 +766,10 @@ regeneration.
   `subtitle_timing:"detik-tetap"`; bobot panjang teks ala
   prolog full ditolak gate 08 `model_30s`, renderer/
   assembly tidak menghitung ulang (§1O).
-- Pertanyaan terbuka §1O (kepadatan label, area wash
-  flash) menunggu vonis Skipper; plan tidak mengarang
-  jawabannya.
+- Kepadatan label selesai [Skipper 2026-12-27 19:45
+  "Seperti 30s"]: kaya 23-24 label zoom menengah/dekat,
+  dinyatakan kepadatan_label+jumlah_label di
+  deklarasi_model_30s (§1O); dunia renggang.
 - Transisi label selesai [Skipper 2026-12-27 19:46
   "Transisi label muncul dll juga 30s itu ciamik"]: label/
   pin/jalan ramp alpha linear span derajat per kelas ala
@@ -780,5 +781,3 @@ regeneration.
   sesuai-vo + hilang_setelah_detik 2-5 (§1M, gate 04+08).
   Shot-plan menulis urutan sebutan VO + momen hilang tiap
   area; wash menetap sepanjang beat/blok = menyimpang.
-- Pertanyaan terbuka §1O (kepadatan label) menunggu
-  vonis Skipper; plan tidak mengarang jawabannya.

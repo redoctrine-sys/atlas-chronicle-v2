@@ -1,9 +1,10 @@
 """Gate model acuan prolog 30s manual (Skipper 2026-12-27 19:38
 "Aku cocok dengan model 30s tadi. Yang full kurang").
 
-Satu definisi deklarasi model 30s; dipakai gate 08. Angka
-kepadatan label TIDAK dikunci di sini (pertanyaan terbuka
-Skipper: label kaya 23-24 manual vs furniture renggang §1A).
+Satu definisi deklarasi model 30s; dipakai gate 08. Kepadatan label diputuskan Skipper 2026-12-27 19:45
+"Seperti 30s": label kaya 23-24 zoom menengah/dekat
+(terukur manual 23/24), bukan renggang 4-7 full; dunia
+tetap renggang §1A — ditegakkan di sini.
 Wash model diputuskan Skipper 2026-12-27 19:41 "Opsi C":
 opsi C border+tint, dunia tint saja, reveal sesudah kamera
 settle ala 30s — ditegakkan wash_warna.py §1M (field
@@ -45,6 +46,7 @@ WAJIB = {
  "label_kota_tambahan_ramp_deg": "35-ke-27-fadeout-17.5-ke-13.5",
  "label_alpha_min": 0.02,
  "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+ "kepadatan_label": "kaya-30s",
 }
 def cek_deklarasi_model_30s(deklarasi, frame_km=None):
     if not isinstance(deklarasi, dict) or not deklarasi:
@@ -60,6 +62,10 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
             out.append("jalan_tampil wajib true di zoom menengah/dekat (model 30s: road dashed tampil, §1G/§1O)")
         if frame_km>=8000 and jalan not in (False,None):
             out.append("jalan_tampil di level dunia wajib false/kosong (§1N sungai-jalan world road kosong)")
+    if frame_km is not None and frame_km<8000:
+        n=deklarasi.get("jumlah_label")
+        if not isinstance(n,int) or not 23<=n<=24:
+            out.append(f"jumlah_label={n!r}, wajib 23-24 di zoom menengah/dekat (label kaya ala 30s, bukan renggang 4-7 full; Skipper 2026-12-27 19:45 'Seperti 30s', §1O)")
     if deklarasi.get("base_sumber") != "dem":
         out.append("base_sumber wajib 'dem' (base flash wajib DEM, NE+SR grade v4 ditolak walau terlabel UJI; Skipper 2026-12-27 19:43 'DEM dong', §1O)")
     return out

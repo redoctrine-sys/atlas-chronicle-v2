@@ -237,8 +237,6 @@ class TestDispatchSemuaJenis(unittest.TestCase):
             'leader-line': {'kata_pemicu': 1, 'durasi_detik': 0.6,
                             'dari_px': [400, 300], 'ke_px': [960, 540],
                             'kartu': {'teks': 'KARTU'}},
-            'api-berdenyut': {'kata_pemicu': 1, 'durasi_detik': 2.0,
-                              'titik_px': [960, 540], 'label': 'API'},
             'kamera-drift': {'kata_pemicu': 1, 'durasi_detik': 2.0,
                              'bingkai': [960, 540, 1.0]},
             'momentum-handoff': {'kata_pemicu': 1, 'durasi_detik': 2.0,
@@ -460,6 +458,25 @@ class TestPreflightBeats(unittest.TestCase):
         b['efek'][0]['tujuan'] = b['efek'][0].pop('kelas_tujuan')
         b['alasan_diam'] = b.pop('alasan_latar_diam')
         self.assertEqual(eb.preflight_beats([b]), [])
+
+
+class TestApiDihapus(unittest.TestCase):
+    """Api dihapus semua [LOCKED Skipper 2026-12-27, Opus P1-10]."""
+
+    def test_api_berdenyut_ditolak_validasi_dan_dispatcher(self):
+        b = {'id': 'PX', 'kata': [0, 9], 'visual': {'jenis': 'peta'},
+             'gerak_latar': 'api-redup',
+             'efek': [{'jenis': 'api-berdenyut', 'kata_pemicu': 1,
+                       'durasi_detik': 2.0, 'titik_px': [960, 540],
+                       'kelas_tujuan': 'feedback',
+                       'kaitan_tesis': 'pin'}]}
+        err = eb.validasi_efek(b)
+        self.assertTrue(any('api dihapus' in e for e in err), err)
+        self.assertNotIn('api-berdenyut', eb.JENIS)
+        self.assertFalse(eb.ada_api_berdenyut(b))
+        with self.assertRaises(eb.GalatEfek):
+            eb.terapkan(Image.new('RGB', (1920, 1080)), b, [0.5], {},
+                        detik_dalam_beat=1.0)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Inset anchor 272x154 (L7): world polos + satu pin + satu nama, tanpa
-legend, untuk ditempel di still/data sheet. Panel = draw_inset_panel
+"""Inset anchor 272x154 (L7): world polos + satu titik kota netral
++ satu nama, tanpa legend, untuk ditempel di still/data sheet.
+Titiknya penanda kota, BUKAN api: api dihapus semua termasuk
+Baghdad [LOCKED Skipper 2026-12-27]; keadaan api yang diminta
+pemanggil ditolak ValueError (review Opus ulang P0-2).
+Panel = draw_inset_panel
 (plakat + border yang sama dengan inset ep2); ep2_frame.py tidak dipakai
 dan tidak diubah.
 
@@ -27,8 +31,16 @@ R_INSET = 6
 INK, HALO = (62, 44, 28), (244, 236, 216)
 
 
-def inset_anchor(lat, lon, nama, base=None):
-    """Gambar RGBA 272x154. base = world polos 1920x1080 tanpa border."""
+def inset_anchor(lat, lon, nama, base=None, keadaan=None):
+    """Gambar RGBA 272x154. base = world polos 1920x1080 tanpa border.
+
+    keadaan warisan jalur api lama: hanya None/"kota" yang sah;
+    "nyala"/"redup"/api ditolak, tidak digambar.
+    """
+    if keadaan not in (None, "kota"):
+        raise ValueError(
+            "inset keadaan %r ditolak: api dihapus semua termasuk "
+            "Baghdad [LOCKED Skipper 2026-12-27]" % (keadaan,))
     if base is None:
         base = Image.open(world.OUT_POLOS_DASAR)
     assert base.size == (1920, 1080), base.size
@@ -37,7 +49,12 @@ def inset_anchor(lat, lon, nama, base=None):
     mw, mh = W - 2 * PAD, H - 2 * PAD
     px, py = api_world.posisi_ll(lat, lon)
     x, y = PAD + px / 1920 * mw, PAD + py / 1080 * mh
-    api_world.tempel_pin(im, (x, y), api_world.pin("nyala", R_INSET))
+    # Titik kota netral (krem + outline tinta + inti merah kecil),
+    # bukan pin api nyala.
+    d0 = ImageDraw.Draw(im)
+    d0.ellipse([x - R_INSET, y - R_INSET, x + R_INSET, y + R_INSET],
+               fill=HALO, outline=INK, width=2)
+    d0.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(179, 38, 30))
     d = ImageDraw.Draw(im)
     ukuran = 16
     font = furniture_font(ukuran, weight="Bold")

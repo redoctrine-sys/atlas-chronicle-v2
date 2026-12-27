@@ -1,5 +1,17 @@
 # Changelog — video-qa
 
+## [1.9.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan P0 review ulang Opus 20261227-opus-review-ulang-preventif-prolog), atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: preflight.py aturan beat_api dibalik: world tanpa api adalah keadaan benar (bukan WARN), api menyala di beat/visual/inset mana pun tanpa pengecualian P01a/P12 = WARN beat_api terlarang; kewajiban label api (beat_api_label) dicabut. ukur_ms_frame_efek.py kasus api-berdenyut dicabut, kasus ukur = efek_beat.JENIS persis (16/16). Fixture test_gate_ep2 disesuaikan (beat sah tanpa api, beat rusak api menyala).
+- Why: preflight lama mewajibkan api menyala, kebalikan aturan api dihapus semua [LOCKED Skipper 2026-12-27] (P0-2 ulang + P1 ukur).
+
+## [1.8.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: preflight --asal-aset-manifest memanggil cek_asal_aset.py (environment §1J) sebagai gate asal_aset ERROR (review Opus 2026-12-27 P1-4); checker asal-aset bukan lagi yatim. Fixture integrasi di environment run_fixtures_asal_aset.py.
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
 ## [1.7.0] - 2026-12-26
 
 - Integrasi lane G: lane C dan lane D sama-sama 1.6.0;

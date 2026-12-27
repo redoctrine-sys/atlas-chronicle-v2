@@ -17,7 +17,11 @@ Visual 'peta' = base peta aset (region/tactical) dipotong proyeksi
 data, tempat efek wilayah menempel.
 
 Aset/data yang belum ada = AsetBeatBelumAda eksplisit; tidak pernah ada
-gambar karangan/placeholder diam-diam. Kata VO tidak masuk modul ini:
+gambar karangan/placeholder diam-diam. Api tidak digambar di
+jalur mana pun (api dihapus semua termasuk Baghdad [LOCKED
+Skipper 2026-12-27], review Opus ulang P0-2): beat yang
+mendeklarasikan api_nyala/api.nyala ditolak, gambar_api tidak
+dipanggil lagi; penanda event = wash/non-wash + city-pin/label. Kata VO tidak masuk modul ini:
 beat hanya membawa nomor kata [awal, akhir].
 
 Konteks (dict, semua opsional kecuali yang dibutuhkan jenis visual):
@@ -172,23 +176,15 @@ def _tempel_inset_beat(frame, beat, konteks):
     return frame
 
 
-def _prolog_ep2(konteks):
-    """(data beat, {id: entri api}); bawaan data prolog episode 2."""
-    if 'data_prolog' not in konteks:
-        ep = os.path.dirname(PETA_EP2)
-        baca = lambda *p: json.load(open(os.path.join(ep, *p),
-                                         encoding='utf-8'))
-        konteks['data_prolog'] = baca('data-shot', 'prolog.json')
-        konteks['api_prolog'] = {
-            a['id']: a for a in baca('data', 'api-prolog.json')['api']}
-    return konteks['data_prolog'], konteks['api_prolog']
-
-
-def _status_api(beat, konteks):
-    if HERE not in sys.path:
-        sys.path.insert(0, HERE)
-    from mapstyle.beat import status_api
-    return status_api(_prolog_ep2(konteks)[0])[beat['id']]
+def _tolak_api_beat(beat):
+    """AsetBeatBelumAda bila beat mendeklarasikan api menyala."""
+    api = beat.get('api') if isinstance(beat.get('api'), dict) else {}
+    nyala = beat.get('api_nyala') or api.get('nyala')
+    if nyala:
+        raise AsetBeatBelumAda(
+            'beat %s: api_nyala %r ditolak: api dihapus semua '
+            'termasuk Baghdad [LOCKED Skipper 2026-12-27]'
+            % (beat.get('id', '?'), nyala))
 
 
 def _ber_kamera(beat):
@@ -218,6 +214,7 @@ def _base_zoom(path):
 
 def _render_world(beat, konteks):
     from PIL import Image
+    _tolak_api_beat(beat)
     api_world, _ = _impor_peta_ep2()
     if _ber_kamera(beat):       # aturan uji prolog: kamera dari data beat
         import kamera_world
@@ -228,9 +225,9 @@ def _render_world(beat, konteks):
                                        '(base_zoom_1258.py dulu)'
                                        % (beat.get('id'), base))
             base = _base_zoom(base)
+        # status/api kosong: jalur kamera tidak menggambar api.
         return kamera_world.frame_beat_world(
-            beat, _status_api(beat, konteks), _prolog_ep2(konteks)[1],
-            base, fraksi=konteks.get('fraksi_gerak'))
+            beat, {}, {}, base, fraksi=konteks.get('fraksi_gerak'))
     base = konteks.get('base_world')
     if base is None:
         base = api_world.world.OUT_POLOS
@@ -241,7 +238,15 @@ def _render_world(beat, konteks):
                 '(render_peta_dunia_1258.py --polos dulu)'
                 % (beat.get('id'), base))
         base = Image.open(base)
-    frame = api_world.gambar_api(base, beat['id'])
+    # Tanpa gambar_api: base world apa adanya, api tidak digambar
+    # (dihapus semua [LOCKED Skipper 2026-12-27]).
+    if not isinstance(base, Image.Image):
+        base = Image.open(base)
+    if base.size != (W, H):
+        raise AsetBeatBelumAda(
+            'beat %s: base world ukuran %s, wajib %dx%d'
+            % (beat.get('id', '?'), base.size, W, H))
+    frame = base.convert('RGB')
     kam = beat.get('kamera') or {}
     if kam.get('target') and str(kam.get('gerak','')).startswith(('zoom-in','zoom-out')):
         # frame diam = keadaan akhir gerak lambat (aturan uji 12:01)
@@ -309,9 +314,9 @@ def _render_data_sheet(beat, konteks):
                                    % (beat.get('id'), path))
         with open(path, encoding='utf-8') as f:
             isi = json.load(f)
+        _tolak_api_beat(beat)
         inset = kamera_world.inset_wilayah(
-            beat['inset'], _status_api(beat, konteks),
-            _prolog_ep2(konteks)[1]) if beat.get('inset') else None
+            beat['inset'], {}, {}) if beat.get('inset') else None
         return lembar_klaim.gambar(isi, beat['kolom'], akar, inset)
     data = beat.get('panel') or beat.get('data_sheet')
     if not data:
@@ -493,12 +498,11 @@ def sidik_keadaan(beat, konteks=None):
     status = None
     if (jenis == 'world' and _ber_kamera(beat)) or (
             jenis == 'data_sheet' and _lembar_klaim(beat)):
-        # base zoom, titik api, dan status api ikut menentukan gambar
-        status = _status_api(beat, konteks)
+        # base zoom ikut menentukan gambar; status api tidak lagi
+        # (api tidak digambar, dihapus semua 2026-12-27).
         peta = os.path.join(os.path.expanduser('~'), 'workspace',
                             'produksi-1258', 'assets-ep2-20261223', 'peta')
-        kode += [os.path.join(PETA_EP2, 'kamera_world.py'),
-                 os.path.join(PETA_EP2, '..', 'data', 'api-prolog.json')]
+        kode += [os.path.join(PETA_EP2, 'kamera_world.py')]
         if jenis == 'world':
             base_zoom = konteks.get('base_zoom')
             if base_zoom is None or isinstance(
@@ -506,9 +510,8 @@ def sidik_keadaan(beat, konteks=None):
                 kode.append(base_zoom or os.path.join(
                     peta, 'world-1258-polos-3840.png'))
             else:   # suntikan PIL (tes): identitas objek + ukuran
-                status = {'api': status, 'base_zoom_pil':
-                          [id(base_zoom), base_zoom.size,
-                           base_zoom.mode]}
+                status = [id(base_zoom), base_zoom.size,
+                          base_zoom.mode]
         else:
             kode += [os.path.join(HERE, 'mapstyle', 'lembar_klaim.py'),
                      os.path.join(peta, 'world-1258-polos-dasar-3840.png')]
@@ -518,7 +521,7 @@ def sidik_keadaan(beat, konteks=None):
                  for p in kode}
     return _hash_objek({'beat': beat, 'aset_hash': aset_hash,
                         'config_hash': config_hash, 'kode': kode_hash,
-                        **({'status_api': status} if status else {})})
+                        **({'base_zoom_pil': status} if status else {})})
 
 
 _CACHE_DIAM = {}
@@ -551,10 +554,10 @@ def ambil_bergerak(beat, konteks, detik_dalam_beat, durasi_beat_dtk=None):
     Beat ber-kamera world dan/atau ber-efek animasi digambar pada
     fraksi geraknya (kamera: bingkai_dari->ke; efek: berjalan mulai
     kata_pemicu selama durasi_detik) dan TIDAK masuk cache diam
-    sebelum semua gerak selesai; selebihnya persis ambil_diam. Api
-    berdenyut yang disebut terus berdenyut selama beat, jadi frame-nya
-    tidak pernah diam. Sidik frame gerak = sidik keadaan + fraksi,
-    jadi frame berbeda tidak tertukar.
+    sebelum semua gerak selesai; selebihnya persis ambil_diam.
+    Efek api-berdenyut ditolak efek_beat (api dihapus semua
+    2026-12-27), tidak ada frame denyut. Sidik frame gerak =
+    sidik keadaan + fraksi, jadi frame berbeda tidak tertukar.
     """
     kamera_gerak = (pilih_visual(beat) == 'world' and _ber_kamera(beat)
                     and (beat.get('kamera') or {}).get('bingkai_dari'))
@@ -563,7 +566,6 @@ def ambil_bergerak(beat, konteks, detik_dalam_beat, durasi_beat_dtk=None):
     fraksi = fraksi_gerak(beat, detik_dalam_beat, durasi_beat_dtk)
     konteks = dict(konteks or {}, fraksi_gerak=fraksi)
     fraksi_efek = []
-    denyut = False
     if beat.get('efek'):
         if HERE not in sys.path:
             sys.path.insert(0, HERE)
@@ -573,25 +575,19 @@ def ambil_bergerak(beat, konteks, detik_dalam_beat, durasi_beat_dtk=None):
                 beat, detik_dalam_beat, durasi_beat_dtk)
         except efek_beat.GalatEfek as e:
             raise AsetBeatBelumAda('beat %s: %s' % (beat.get('id'), e))
-        denyut = efek_beat.ada_api_berdenyut(beat) and any(
-            f > 0.0 for f, e in zip(fraksi_efek, beat['efek'])
-            if e['jenis'] == 'api-berdenyut')
         konteks['fraksi_efek'] = fraksi_efek
         konteks['detik_efek'] = detik_dalam_beat
     # Beat bergerak selalu lewat lintasan gerak, termasuk tahan di
     # akhir: bingkai_contoh sampel sheet tidak boleh muncul di render.
-    selesai = (fraksi >= 1.0 and all(f >= 1.0 for f in fraksi_efek)
-               and not denyut)
+    selesai = fraksi >= 1.0 and all(f >= 1.0 for f in fraksi_efek)
     # sebelum kata pemicu semua fraksi 0 = keadaan diam yang sama;
     # dulu digambar ulang tiap frame (378-430 ms, P1-12)
     belum_mulai = (not kamera_gerak and bool(fraksi_efek)
-                   and all(f <= 0.0 for f in fraksi_efek) and not denyut)
+                   and all(f <= 0.0 for f in fraksi_efek))
     sidik = _hash_objek({
         'keadaan': sidik_keadaan(beat, konteks),
         'fraksi_gerak': round(fraksi, 4),
-        'fraksi_efek': [round(f, 4) for f in fraksi_efek],
-        **({'detik_denyut': round(float(detik_dalam_beat), 3)}
-           if denyut else {})})
+        'fraksi_efek': [round(f, 4) for f in fraksi_efek]})
     if (selesai or belum_mulai) and sidik in _CACHE_DIAM:
         frame = _CACHE_DIAM.pop(sidik)
         _CACHE_DIAM[sidik] = frame

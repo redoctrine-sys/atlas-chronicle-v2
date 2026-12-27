@@ -30,12 +30,13 @@ KATA_PER_DETIK = 2.24   # laju taksiran balasan Opus 2026-12-24 §4
 JUMLAH_API = 11
 VISUAL = ('world', 'still', 'data-sheet', 'peta', 'region', 'tactical')
 # Jenis efek animasi code peta; cermin efek_beat.JENIS (tes menjaga
-# keduanya sama). Beat menyebut efek + kata_pemicu + durasi_detik;
+# keduanya sama). api-berdenyut dihapus [LOCKED Skipper 2026-12-27].
+# Beat menyebut efek + kata_pemicu + durasi_detik;
 # dispatcher mapstyle/efek_beat yang menggambarnya.
 EFEK = ('belah-wilayah', 'gabung-wilayah', 'wash-menyebar',
         'arsir-tumbuh', 'dim-wilayah', 'border-chase', 'border-morph',
         'rute-draw-on', 'panah-lengkung', 'jejak-memudar',
-        'pin-spring', 'label-stagger', 'leader-line', 'api-berdenyut',
+        'pin-spring', 'label-stagger', 'leader-line',
         'kamera-drift', 'momentum-handoff', 'data-sheet')
 TRANSISI = ('awal', 'tanpa', 'cut', 'cut-ke-gerak', 'geser', 'zoom-0,8',
             'crossfade')

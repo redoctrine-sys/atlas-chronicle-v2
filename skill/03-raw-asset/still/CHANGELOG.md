@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.4.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: Aturan api lama dibersihkan (review Opus 2026-12-27 P1-10): still-rules.md kapan-pakai tidak lagi mengarahkan kota terbakar ke pin-api; api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27].
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
 ## [4.3.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

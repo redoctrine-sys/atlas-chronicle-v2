@@ -1,5 +1,25 @@
 # Changelog — pin-api
 
+## [1.5.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: result/MANIFEST.json enam frame status [LOCKED] -> [SUPERSEDED Skipper 2026-12-27] (review Opus P1-10) supaya classify_status membacanya superseded, bukan sah; teks kunci lama dipertahankan sesudahnya untuk history. File tidak dihapus.
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
+## [1.4.0] - 2026-12-27
+
+- Who: Kowalski (lane aturan+checker), atas aturan prolog
+  Skipper 2026-12-27. Tidak ada file dihapus.
+- What: folder ditandai [SUPERSEDED] di README.md dan
+  creator/pin-api-rules.md — api dihapus semua termasuk
+  Baghdad, menggantikan kunci api generatif 2026-12-26
+  (1.1.0). Rumah kanonik aturan penghapusan:
+  04-shot-plan/story-and-shots creator/shot-rules.md seksi
+  Prolog. Frame result/ tetap disimpan untuk
+  history/revert, bukan material produksi.
+- Why: api membingungkan sebagai penanda kota terbakar/era;
+  kunci lama tidak boleh menghidupkannya kembali diam-diam.
+
 ## [1.3.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

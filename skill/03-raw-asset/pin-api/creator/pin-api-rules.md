@@ -1,5 +1,13 @@
 # pin-api rules
 
+> **[SUPERSEDED Skipper 2026-12-27] Api dihapus semua,
+> termasuk Baghdad** — canonical home
+> `../../../04-shot-plan/story-and-shots/creator/shot-rules.md`
+> (Prolog section). Every [LOCKED] fire rule below is history
+> from 2026-12-26, kept for changelog/revert, not active
+> production rules. Frames in `../result/` are not deleted
+> and not used.
+
 One rule, one home: neighbouring asset folders are pointed
 at, not copied. This folder owns pin-api only; flag/coa assets
 live in `../flag/` and `../coa/`, shield tokens in

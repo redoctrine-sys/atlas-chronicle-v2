@@ -26,7 +26,7 @@ stays readable.
 | `vo` | exact locked-script text of the beat |
 | `peran` | `peta\|still\|data\|rel` |
 | `aset_ref` | raw-asset manifest reference(s) this beat depends on: a string or list of strings, no duplicates; wrong type FAILs readably (lane D2); `null` only with `celah_aset` naming the gap |
-| `efek[]` | `{jenis, kata_pemicu, durasi_detik, data, mulai, target, redup[], keadaan_akhir}`; `kata_pemicu` exact substring of `vo`; uninstalled effect `jenis` carries `[BELUM ADA DI ENGINE]`. Internal-beat fields [TEST 2026-12-26 Opus A1/A5, WARN item 22]: `mulai` seconds from beat start in [0, `durasi_detik`), entries ordered by `mulai`; `target` what it acts on; `redup[]` names dimmed (`[]` = none, explicit); `keadaan_akhir` state left behind. Motion mode is derived from `jenis` by the checker (stepped: route-draw/arrow-grow/leader-grow/highlight/dim/container-fill/label-stagger/pin-drop/contact-pop/hatch-grow/counter + engine arsir-tumbuh/dim-wilayah/border-chase/rute-draw-on/panah-lengkung/pin-spring/leader-line/api-berdenyut/data-sheet; kontinu: wash-reveal/border-morph/merge/trail-fade + engine belah-wilayah/gabung-wilayah/wash-menyebar/jejak-memudar/kamera-drift/momentum-handoff — the 17 `efek_beat.JENIS` names are the same vocabulary, sync-probed lane D2), never typed — a typed `mode_gerak` disagreeing with the derived mode WARNs, an unlisted `jenis` is NOT MEASURED |
+| `efek[]` | `{jenis, kata_pemicu, durasi_detik, data, mulai, target, redup[], keadaan_akhir}`; `kata_pemicu` exact substring of `vo`; uninstalled effect `jenis` carries `[BELUM ADA DI ENGINE]`. Internal-beat fields [TEST 2026-12-26 Opus A1/A5, WARN item 22]: `mulai` seconds from beat start in [0, `durasi_detik`), entries ordered by `mulai`; `target` what it acts on; `redup[]` names dimmed (`[]` = none, explicit); `keadaan_akhir` state left behind. Motion mode is derived from `jenis` by the checker (stepped: route-draw/arrow-grow/leader-grow/highlight/dim/container-fill/label-stagger/pin-drop/contact-pop/hatch-grow/counter + engine arsir-tumbuh/dim-wilayah/border-chase/rute-draw-on/panah-lengkung/pin-spring/leader-line/data-sheet; kontinu: wash-reveal/border-morph/merge/trail-fade + engine belah-wilayah/gabung-wilayah/wash-menyebar/jejak-memudar/kamera-drift/momentum-handoff — the 16 `efek_beat.JENIS` names are the same vocabulary, sync-probed lane D2), never typed — a typed `mode_gerak` disagreeing with the derived mode WARNs, an unlisted `jenis` is NOT MEASURED |
 | `teks_layar[]` | English viewer text only; no codes/status |
 | `catatan` | production notes, codes, verification status |
 
@@ -59,7 +59,7 @@ Map beats also carry, checked by G-SHOT item 23:
 - `furniture[]` [behaviour LOCKED environment §1A 2026-12-26 13:46;
   gate tightened 2026-12-26 Opus pre-render review, Skipper
   approved]: entries are names from
-  `banner|banner-nama|pasukan|shield|inset|legend|kompas|label-wilayah|label-kota|label-sungai|label-laut|label-danau|label-pegunungan|tahun|kartu-tanggal|subtitle|border|contact|city-pin|pin-api`,
+  `banner|banner-nama|pasukan|shield|inset|legend|kompas|label-wilayah|label-kota|label-sungai|label-laut|label-danau|label-pegunungan|tahun|kartu-tanggal|subtitle|border|contact|city-pin`,
   or `{jenis, sifat: sementara|permanen}` (inset/legend must use
   this form). Undeclared on a map beat HELDs at render (WARN at
   sheet); non-list/bad entry and unknown names FAIL; `scale-bar`
@@ -179,8 +179,11 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
 - `simbol[]{jenis, pihak, di, kata_pemicu, mulai, selesai,
   skematik}` — `jenis: panah-serang|panah-flank|panah-mundur|
   panah-rout|panah-tembakan|kapal|ponton|tanggul|mesin-kepung|
-  ford|contact|api|pin-besar|pin-sedang|pin-kecil`. Unknown jenis
-  FAILs; `api` without a city pin for the same `di` FAILs;
+  ford|contact|pin-besar|pin-sedang|pin-kecil`. Unknown jenis
+  FAILs. Api dihapus semua termasuk Baghdad [LOCKED Skipper
+  2026-12-27]: furniture `pin-api`, simbol `api`, and efek
+  `api-berdenyut` FAIL unconditionally — a city pin beside them
+  does not save them; they are not contract vocabulary.
   kepung/ford without `kata_pemicu` in the VO FAILs (used when
   narrated); panah on prolog/rel FAILs, on kontinu WARNs [TEST];
   contact on kontinu WARNs [TEST pending Skipper: cut to war or

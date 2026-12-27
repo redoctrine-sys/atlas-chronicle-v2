@@ -1,5 +1,38 @@
 # Changelog — environment
 
+## [6.18.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan P0 review ulang Opus 20261227-opus-review-ulang-preventif-prolog), atas aturan Skipper 2026-12-27. Tidak ada file dihapus, dua jpg plain-tier modified tidak disentuh, tidak push.
+- What: cek_asal_aset.py — setiap status terkunci wajib bukti yang bisa dicek: entri MANIFEST locked cocok nama+sha256 dinyatakan, atau acuan_terkunci {berkas, kutipan} terverifikasi (berkas ada, kutipan persis di dalamnya, berpenanda LOCKED/terkunci, kata bermakna nama aset muncul di kutipan); nama samaran tanpa bukti FAIL di base/wash/aset, plain tier terkunci tetap hanya bukti MANIFEST locked. Manifest sheet banyak frame `frames[]` divalidasi per frame. §1J diselaraskan (termasuk beda izin tampil sebagai uji vs vonis final). Fixture GOOD disesuaikan bukti MANIFEST nyata + fixture negatif nama samaran/acuan karangan/frames; 64/64 lolos. api_world.py: kewajiban 6 frame pin-api dicabut, gambar_api/pin keadaan api menolak ValueError, tinggal registri TEMPAT/posisi_ll. JSON asal-aset sheet prolog 5 frame dibuat di your_files dan lolos checker.
+- Why: status terkunci tidak boleh sekadar pengakuan (P0-1 ulang) dan jalur api lama tidak boleh meminta/menggambar api (P0-2 ulang).
+
+## [6.17.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: Perbaikan gate review Opus 2026-12-27 P0-1/P1-4/P1-5/P1-6: cek_asal_aset.py status hanya persis terkunci/uji (selain itu FAIL), nama+sha256 dicocokkan ke result/MANIFEST.json lewat classify_status bila ada/dinyatakan, plain tier diklaim terkunci tanpa bukti MANIFEST locked FAIL; izin uji per aset afirmatif ya/tercatat (izin tingkat atas tidak menutupi), cek acuan afirmatif cocok/sesuai, perbedaan string wajib di caption, berkas frame wajib ada + frame_sha256 cocok bila dinyatakan; pola api dua arah (kota-terbakar/flame tertolak, 'tanpa api' lolos). §1J diselaraskan; checker dipanggil preflight 08-qc --asal-aset-manifest. Fixture negatif tiap celah + integrasi preflight di run_fixtures_asal_aset.py, semua lolos. Dua jpg plain-tier modified tidak disentuh, tidak ada file dihapus.
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
+## [6.16.0] - 2026-12-27
+
+- Who: Kowalski (lane aturan+checker), atas aturan preventif
+  plain-tier + prolog Skipper 2026-12-27. Tidak ada file
+  dihapus; dua jpg plain-tier modified tidak disentuh.
+- What: §1J baru di creator/environment-rules.md (rumah
+  kanonik daftar asal aset untuk frame/bukti ke Skipper:
+  base/wash/aset + status terkunci/uji wajib tercatat; aset
+  uji/[TEST] hanya dengan label uji terlihat + izin Skipper;
+  cek lawan acuan terkunci warna base/wash/font sebelum
+  ditunjukkan; perbedaan ditulis di caption termasuk
+  "tidak ada"). Checker baru
+  review-qc/scripts/cek_asal_aset.py memvalidasi manifest
+  asal-aset JSON (gagal: field kosong, uji tanpa label/izin,
+  api dipakai — api dihapus semua termasuk Baghdad, rumah
+  aturan shot-plan shot-rules.md) + fixture
+  review-qc/tests/run_fixtures_asal_aset.py (18/18 lolos).
+- Why: frame plain-tier [TEST] sempat tampil tanpa asal-usul
+  aset yang bisa diaudit Skipper; bukti harus bisa dicek
+  lawan acuan terkunci sebelum divonis, bukan sesudah.
+
 ## [6.15.0] - 2026-12-26
 
 - Who: Kowalski (lane G2), integrasi paket E atas otorisasi

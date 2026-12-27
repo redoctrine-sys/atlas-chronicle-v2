@@ -1,5 +1,11 @@
 # Changelog — effects
 
+## [1.6.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: efek_beat api-berdenyut dinonaktifkan/ditolak (review Opus 2026-12-27 P1-10): keluar dari JENIS/WAJIB (16 jenis), validasi_efek menolak bernama, dispatcher raise GalatEfek, ada_api_berdenyut selalu False. Test negatif TestApiDihapus; kasus api di test_semua_jenis dicabut.
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
 ## [1.5.0] - 2026-12-26
 
 - Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).

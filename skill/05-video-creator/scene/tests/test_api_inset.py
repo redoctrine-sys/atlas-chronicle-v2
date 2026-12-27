@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tes L7: mode lama identik, 11 api di darat, pin sama besar, inset 272x154.
+"""Tes L7: mode lama identik, 11 tempat di darat, api ditolak, inset 272x154.
 
     L7_BASELINE=<folder berisi world.png + asset.png dari renderer SEBELUM
     diubah> TMPDIR=<folder kerja> python test_api_inset.py
@@ -64,27 +64,24 @@ def tes_b_api_di_darat():
     assert len(hasil) == 11 and lolos == 11
 
 
-def tes_c_pin_sama_besar():
-    """Pin sekeadaan sama besar (Baghdad tidak lebih besar); api yang
-    menyala lebih besar daripada yang redup ([UP-API], aturan uji prolog)."""
+def tes_c_api_ditolak():
+    """gambar_api/pin api menolak: api dihapus semua termasuk
+    Baghdad [LOCKED Skipper 2026-12-27], kewajiban 6 frame
+    pin-api dicabut."""
     from PIL import Image
     dasar = Image.open(api_world.world.OUT_POLOS).convert("RGB")
-    a = np.asarray(dasar).astype(int)
-    sisi = {}
-    for beat in ("P01a", "P12"):
-        b = np.asarray(api_world.gambar_api(dasar, beat)).astype(int)
-        beda = np.abs(a - b).sum(axis=2) > 0
-        ukuran = {}
-        for t in api_world.IDS:
-            x, y = (round(v) for v in api_world.posisi(t))
-            ys, xs = np.nonzero(beda[y - 12:y + 13, x - 12:x + 13])
-            ukuran[t] = (int(np.ptp(xs)) + 1, int(np.ptp(ys)) + 1)
-        print(f"  {beat}: {sorted(set(ukuran.values()))} "
-              f"baghdad={ukuran['baghdad']}")
-        assert len(set(ukuran.values())) == 1, ukuran
-        sisi[beat] = ukuran["baghdad"][0]
-    # P01a semua redup, P12 semua menyala
-    assert sisi["P12"] > sisi["P01a"], sisi
+    for fn in (lambda: api_world.gambar_api(dasar, "P12"),
+               lambda: api_world.pin("nyala"),
+               lambda: api_world.pin("redup"),
+               lambda: inset_anchor.inset_anchor(
+                   33.31, 44.37, "Baghdad", keadaan="nyala")):
+        try:
+            fn()
+        except ValueError as e:
+            assert "api dihapus semua" in str(e), e
+        else:
+            raise AssertionError("jalur api tidak ditolak")
+    print("  gambar_api/pin/inset-nyala semua ditolak")
 
 
 def tes_d_inset_272x154():
@@ -109,7 +106,7 @@ def tes_e_urutan_beat():
 
 if __name__ == "__main__":
     gagal = []
-    tes_lain = [tes_b_api_di_darat, tes_c_pin_sama_besar,
+    tes_lain = [tes_b_api_di_darat, tes_c_api_ditolak,
                 tes_d_inset_272x154, tes_e_urutan_beat]
     for tes in [tes_a_mode_lama_identik, lambda: render("--polos"), *tes_lain]:
         nama = getattr(tes, "__name__", "")

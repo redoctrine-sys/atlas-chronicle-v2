@@ -48,11 +48,12 @@ Gate:
   castle_micro ERROR ep2+: castle/building micro = DENAH datar tampak atas TERKUNCI bentuk (Skipper 2026-12-22 23:33 'Micro denah castle', meneruskan 20:38 building seperti denah); footprint dinding keliling+menara persegi+gerbang+blok atap/footprint bangunan+jalan+jembatan datar, BUKAN kastel piktorial 3D/menara berdiri; berlaku di zoom micro berapa pun, kunci zoom micro 20 km (Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30%); config style.castle_micro_terkunci wajib model denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 20, deklarasi castle_style/building_style micro menyimpang/piktorial = ERROR
   font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
   camp_region     ERROR ep2+: camp/event kecil hanya war/micro, bukan di zoom kontinu (city-pin besar ring emas kota penting tetap); banner cloth world-theatre/zoom kontinu saja, troop+shield war/micro (environment §1A terkunci 2026-12-26); shield pasukan di micro diperingatkan gate banner_region
+  asal_aset       ERROR bila --asal-aset-manifest diberikan: manifest asal-aset frame/bukti ke Skipper divalidasi cek_asal_aset.py (environment §1J; status hanya terkunci/uji cocok MANIFEST, tanpa api) — checker bukan lagi yatim (review Opus 2026-12-27 P1-4)
   gshot_bukti     ERROR ep2+ --final: bukti PASS G-SHOT terikat hash manifest+checker wajib (--gshot-manifest + --gshot-bukti, diverifikasi shotplan_check --cek-bukti); pasangan eksplisit diverifikasi di mode apa pun (lane D2 2026-12-26)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
   cut_scene_uji   WARN saja (aturan UJI cut/scene vonis Skipper 2026-12-23 11:48 'Ikuti saran opus', bukan kunci final, bukan FAIL keras selama ASR belum jalan): beat_jarak_still_panel >5 dtk/bingkai (hold intim beralasan maks 7), shot_panjang_beat shot >9 dtk <3 beat, beat_pertama >1,5 dtk, panel_durasi_min T3 3,5/P3 3/A3 4/chip 1,5/still 2,5 dtk, panel_lintas_zoom (melintasi cut bersih boleh), transisi_tactical_war bukan cut-bersih, caption_kilas_balik hilang, peta_diam_peringatan >3 dtk, peta_diam_tanpa_alasan >6 dtk tanpa alasan_peta_diam (batas lama 8 dtk dicabut; timpaan config yang lebih longgar dari 3/6 diabaikan); angka cermin blok aturan_uji_cut_scene config episode, timpa via style.aturan_uji_cut_scene config blok
   prolog          blok 0 = kode P01..P13 (sub-beat P01a dst): baris P tanpa configs/blok00.json = ERROR; data beat dari data_shot config bila berisi beats, lalu <assets>/data-shot/prolog.json, lalu <episode>/data-shot/prolog.json; temuan prolog dilaporkan di bagian sendiri
-  beat*           WARN saja (kontrak beat 2026-12-24): beat, beat_peran_peta, beat_inset (P01b boleh tanpa inset), beat_transisi, beat_peta_sama (peta sama dua beat berturut, aturan uji 2026-12-24 12:01), beat_still_tanpa_zoom_lokasi (still penanda tempat tanpa zoom-in lokasi sebelumnya, aturan uji 2026-12-24 12:05), beat_data_sheet_kecil (data sheet detail banyak dipaksa panel kecil, aturan uji 2026-12-24 12:10), beat_kamera_ganda / beat_kamera_lompat / beat_base_zoom / beat_inset_kecil / beat_api_label (ATURAN UJI PROLOG 2026-12-24), beat_api (P01a dan P12 dikecualikan dari aturan satu titik), beat_b1 (pertanyaan dengan dijawab_rencana "Blok N" + alasan_terbuka = info), beat_aset; shot blok bernomor tanpa beats berbentuk kontrak = jalur lama
+  beat*           WARN saja (kontrak beat 2026-12-24): beat, beat_peran_peta, beat_inset (P01b boleh tanpa inset), beat_transisi, beat_peta_sama (peta sama dua beat berturut, aturan uji 2026-12-24 12:01), beat_still_tanpa_zoom_lokasi (still penanda tempat tanpa zoom-in lokasi sebelumnya, aturan uji 2026-12-24 12:05), beat_data_sheet_kecil (data sheet detail banyak dipaksa panel kecil, aturan uji 2026-12-24 12:10), beat_kamera_ganda / beat_kamera_lompat / beat_base_zoom / beat_inset_kecil (ATURAN UJI PROLOG 2026-12-24), beat_api (api menyala di beat mana pun = WARN terlarang: api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27]; aturan lama satu titik menyala + pengecualian P01a/P12 + label api dicabut, review Opus 2026-12-27 ulang P0-2), beat_b1 (pertanyaan dengan dijawab_rencana "Blok N" + alasan_terbuka = info), beat_aset; shot blok bernomor tanpa beats berbentuk kontrak = jalur lama
   qc_pixel        log gate piksel per blok (mapstyle.pixel_qc.nama_log_qc: qc-pixel-blokNN.json, prolog qc-pixel-prolog.json): --final wajib log ada untuk tiap blok yang diperiksa (<assets>/..., atau satu file --qc-pixel <path> yang menang), temuan tingkat error = ERROR, warn = warn, log mode longgar/tanpa penanda ketat (elemen wajib tidak dinyatakan) = ERROR --final; tanpa --final log hanya dibaca bila --qc-pixel diberikan eksplisit (preflight biasa berjalan sebelum render)
 
 Gate keras ep2+ (2026-12-21, sesudah rakit final ep1; ep1 legacy = warn/info
@@ -211,9 +212,9 @@ def _shot_level(s, cfg):
 RE_PROLOG = re.compile(r'^P\d{1,2}[a-z]?$')
 BEAT_VISUAL = ('world', 'still', 'data_sheet', 'pohon')
 BEAT_TRANSISI = ('cut', 'cut-ke-gerak', 'zoom-0.8', 'crossfade')
-# V3 satu titik menyala: pengecualian eksplisit dari checklist/tabel
-# beat final (P01a sebelas titik redup, P12 semua menyala).
-API_KECUALI = ('P01a', 'P12')
+# Api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27]:
+# tidak ada pengecualian beat; aturan lama V3 satu titik menyala
+# (P01a redup/P12 semua menyala) dicabut (review Opus ulang P0-2).
 # tabel beat final: P01b (beat pertanyaan pembuka) tanpa inset.
 INSET_KECUALI = ('P01b',)
 ASET_SAH = ('terkunci', 'terverifikasi', 'verified')
@@ -464,21 +465,20 @@ def cek_beat(shots, pertanyaan=None, basis=1, prolog=True):
                  tuple(_daftar(b.get('api_nyala')))) if vis == 'world' else None
         if tanda and tanda == tanda_sebelum:
             add(kode, 'beat_peta_sama',
-                '%s: peta sama dua beat berturut (isi/kamera/api identik); '
-                'ganti isi bergantian api/still/zoom' % bid)
+                '%s: peta sama dua beat berturut (isi/kamera identik); '
+                'ganti isi bergantian still/zoom/wash' % bid)
         tanda_sebelum = tanda
-        # api satu titik menyala
-        api = b.get('api') if isinstance(b.get('api'), dict) else {}
-        ada_api = 'nyala' in api or 'api_nyala' in b
-        nyala = _daftar(api.get('nyala') if 'nyala' in api else b.get('api_nyala'))
-        if vis == 'world':
-            if bid not in API_KECUALI and (prolog or ada_api):
-                if not nyala:
-                    add(kode, 'beat_api', '%s: world tanpa api menyala (satu titik menyala)' % bid)
-                elif len(nyala) > 1 or nyala == ['semua']:
-                    add(kode, 'beat_api', '%s: lebih dari satu titik menyala %s' % (bid, nyala))
-        elif nyala and not inset:
-            add(kode, 'beat_api', '%s: api.nyala terisi pada %s tanpa inset' % (bid, vis))
+        # Api dilarang di semua beat/visual/inset, tanpa
+        # pengecualian (api dihapus semua termasuk Baghdad
+        # [LOCKED Skipper 2026-12-27], review Opus ulang P0-2).
+        # World tanpa api adalah keadaan yang benar, bukan WARN.
+        nyala = _nyala(b)
+        if nyala:
+            add(kode, 'beat_api',
+                '%s: api menyala %s dilarang: api dihapus semua '
+                'termasuk Baghdad [LOCKED Skipper 2026-12-27]; '
+                'pakai transisi wash/non-wash area event'
+                % (bid, nyala))
         # aset
         if vis in ('still', 'data_sheet'):
             aset = b.get('aset')
@@ -594,17 +594,8 @@ def run_prolog(assets, deny, over, plan):
         for s in shots for b in (s.get('beats') or []) if isinstance(b, dict))
     for t in cek_beat(shots, doc.get('pertanyaan'), basis=0 if l4 else 1):
         add(t['shot'], t['gate'], t['severity'], t['msg'])
-    # aturan uji prolog: api yang menyala wajib punya label nama tempat
-    p_api = os.path.join(_episode_dir(), 'data', 'api-prolog.json')
-    if l4 and os.path.exists(p_api):
-        label = {a.get('id'): str(a.get('label_layar') or '').strip()
-                 for a in jload(p_api).get('api') or []}
-        for i in sorted({i for s in shots for b in (s.get('beats') or [])
-                         if isinstance(b, dict)
-                         for i in _nyala(b)} - {'semua'}):
-            if not label.get(i):
-                add('*', 'beat_api_label', 'warn',
-                    'api %s menyala tanpa label_layar' % i)
+    # Label api lama dicabut: api menyala sudah WARN beat_api di
+    # cek_beat tanpa syarat label (api dihapus semua 2026-12-27).
     return [dict(f, bagian='prolog') for f in out]
 
 
@@ -1707,6 +1698,10 @@ def main():
                          'pada --final')
     ap.add_argument('--gshot-blok', default='',
                     help='blok yang bukti G-SHOT-nya diverifikasi')
+    ap.add_argument('--asal-aset-manifest', default='',
+                    help='manifest asal-aset frame/bukti ke Skipper '
+                         '(environment §1J); divalidasi '
+                         'cek_asal_aset.py, FAIL = ERROR asal_aset')
     a = ap.parse_args()
     plan = jload(os.path.join(a.assets, 'shot_plan.json'))
     EPISODE[0] = a.episode or (1 if re.search(r'1204|Constantinople|1198', str(plan.get('proyek', ''))) else 2)
@@ -1958,6 +1953,23 @@ def main():
         allf.append(dict(block=0, shot='*', gate='gshot_bukti',
                          severity='error',
                          msg='--final ep2+ tanpa --gshot-manifest/--gshot-bukti: bukti PASS G-SHOT terikat hash manifest wajib sebelum render (shotplan_check --tulis-bukti)'))
+    # Asal-aset gate (environment §1J, review Opus 2026-12-27 P1-4):
+    # frame/bukti ke Skipper yang manifest asal-asetnya diberikan ke
+    # preflight divalidasi checker-nya di sini; FAIL = ERROR.
+    if a.asal_aset_manifest:
+        import subprocess as _sp
+        _cek_asal = os.path.normpath(os.path.join(
+            HERE, '..', '..', '..', '..', '03-raw-asset',
+            'environment', 'review-qc', 'scripts',
+            'cek_asal_aset.py'))
+        _r = _sp.run([sys.executable, '-I', _cek_asal,
+                      a.asal_aset_manifest],
+                     capture_output=True, text=True)
+        if _r.returncode != 0:
+            allf.append(dict(block=0, shot='*', gate='asal_aset',
+                             severity='error',
+                             msg='manifest asal-aset tidak sah: %s'
+                                 % ((_r.stdout + _r.stderr).strip(),)))
     for f in allf:
         if RE_PROLOG.match(str(f['shot'])):
             f['bagian'] = 'prolog'

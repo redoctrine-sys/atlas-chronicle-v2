@@ -1,6 +1,35 @@
 # Changelog — story-and-shots
 
 
+## [2.5.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: G-SHOT menolak api tanpa syarat (review Opus 2026-12-27 P0-2): furniture pin-api, simbol api, efek api-berdenyut FAIL walau ada city-pin; ketiganya keluar dari kosakata shotplan_check.py dan creator/support/manifest-contract.md (efek_beat.JENIS kini 16). Fixture negatif ketiganya di run_fixtures.py (132/132 probe lolos); contoh api di test_audit diganti pin.
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
+## [2.4.0] - 2026-12-27
+
+- Who: Kowalski (lane aturan+checker), atas aturan prolog
+  Skipper 2026-12-27 (vonis blok bukti malam jelek, arah
+  prolog dulu frame diam untuk divonis). Tidak ada file
+  dihapus.
+- What: seksi "Prolog: urutan, wash, api" baru di
+  creator/shot-rules.md (rumah kanonik): Rel Thumbnail →
+  Rel Timeline → world map non-wash → zoom dynamic
+  (region/tactical basi, zoom kontinu terkunci 2026-12-25);
+  wash hanya area event lewat transisi wash/non-wash, area
+  tanpa event tidak di-wash dulu; environment ≤5%
+  screen/map; tahun pop-up merah bukan fill hitam; subtitle
+  box light/subtle bukan hitam (subtitle tetap wajib); api
+  dihapus semua termasuk Baghdad, menggantikan kunci
+  pin-api 2026-12-26 (folder pin-api ditandai superseded,
+  tidak dihapus). Baris fill "fire/still/zoom" diperbaiki
+  jadi still/zoom; support/superseded.md +1 baris pin-api.
+- Why: prolog sederhana yang dibayangkan Skipper harus jadi
+  aturan tertulis satu rumah sebelum frame prolog berikutnya
+  dibuat/divonis, dan api yang membingungkan tidak boleh
+  kembali lewat kunci lama.
+
 ## [2.3.0] - 2026-12-26
 
 - Who: Kowalski (lane D2), Opus gate review 612bd25 + lane A

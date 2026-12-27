@@ -116,7 +116,8 @@ nothing below decides a pending verdict.
   a 9 s tail and WARN, however many effects the beat lists. Acting
   troops / pop-up are untimed actions: the gap is then an upper
   bound and does not WARN. The same map frame does not run two
-  beats in a row; fill alternates (fire/still/zoom).
+  beats in a row; fill alternates (still/zoom; fire removed
+  [LOCKED Skipper 2026-12-27], see Prolog section below).
 - [TEST 2026-12-21, Skipper-approved trial] Hybrid still/keymap
   ratios per mode (region 55–70% keymap, ordinary life 80–95%,
   world 25–35%, tactical 35–45%, war 20–30%) are test targets, not
@@ -395,6 +396,56 @@ no stage restates another's rule.
   judged by Skipper's eye/ear.
 - [LOCKED Skipper 2026-12-11] A stale fact card is emptied in
   montage/rotation beats.
+
+## Prolog: urutan, wash, api — canonical home
+
+[LOCKED Skipper 2026-12-27] This section is the one canonical
+home for the prologue sequence and its display rules;
+environment, pin-api, and neighbouring folders point here and
+do not restate them. It is the simple prologue Skipper
+described after verdicting the overnight proof blocks bad
+(2026-12-27 pagi); frames for his verdict come before any
+regeneration.
+
+- Urutan prolog: **Rel Thumbnail → Rel Timeline → world map
+  non-wash → zoom dynamic**. The world map first appears
+  without political wash; the zoom play is the continuous
+  Vox zoom already locked 2026-12-25 (Zoom section above) —
+  region/tactical as frame categories are basi/superseded
+  and are not revived by this sequence. War/micro remain
+  their own categories where the story needs them.
+- Wash hanya area event: an area with no event is not washed
+  yet. Wash appears by a wash/non-wash transition on the
+  event area when its beat arrives, and only there; the rest
+  of the map stays non-wash plain. This sits on top of the
+  mask gate (wash only for VO-named polities, environment
+  §1D, pointed to above): named in the VO is necessary, and
+  the event beat arriving is what turns the wash on.
+- Environment ≤5% of screen/map: environment furniture and
+  dressing stay within five percent of the frame; the map
+  and its event carry the frame (measured reference sheets
+  1.7–2.8%). Environment creeping past that share fails
+  review.
+- Tahun tampil sebagai pop-up merah, bukan fill hitam: the
+  year marker pops up in red; a black fill/box for the year
+  is not used.
+- Subtitle box light/subtle, bukan hitam: the subtitle fill
+  box is light and subtle, never a black box. Subtitles
+  themselves stay mandatory (VO trigger and timing above);
+  only the black fill is removed.
+- **Api dihapus semua, termasuk Baghdad.** No fire marker on
+  any city pin, in the prologue or elsewhere, Baghdad
+  included — fire confused more than it marked. This
+  supersedes the pin-api lock [LOCKED Skipper 2026-12-26,
+  generative stop-motion fire at 70% opacity over the
+  important-city pin] and the earlier Baghdad-only fire
+  exception; newer wins. The pin-api folder and its frames
+  are kept and marked superseded there, not deleted, and no
+  replacement fire marker is invented without a new Skipper
+  verdict. A burning/sacked city is told by the VO, still,
+  and map state the beat already carries — not by flame.
+  Enforcement for frames shown to Skipper: the provenance
+  checker fails any api use (environment §1J).
 
 ## Non-Rel joins [TEST]
 

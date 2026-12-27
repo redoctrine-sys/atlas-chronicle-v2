@@ -1,6 +1,12 @@
 # Changelog — city-pin (formerly castle)
 
 
+## [1.4.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: Aturan api lama dibersihkan (review Opus 2026-12-27 P1-10): creator/city-pin-rules.md, README.md, review-checklist.md — tidak ada api/flame di atas pin; api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27].
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
 ## [1.3.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

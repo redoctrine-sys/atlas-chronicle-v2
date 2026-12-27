@@ -366,6 +366,114 @@ region native hanya ~260×138px, pecah). Berlaku untuk sheet
   adalah base map itu sendiri, tidak ada glyph
   pohon/gunung yang kembali.
 
+## §1J Bukti ke Skipper: daftar asal aset — canonical home
+
+[LOCKED Skipper 2026-12-27, preventif sesudah plain-tier] This
+section is the one canonical home for the asset-provenance rule
+for frames/proofs shown to Skipper; shot-plan and neighbouring
+folders point here and do not restate it. Checker:
+`../review-qc/scripts/cek_asal_aset.py`, fixtures
+`../review-qc/tests/run_fixtures_asal_aset.py`; called by
+08-qc preflight (`--asal-aset-manifest`, gate `asal_aset`)
+so the checker is a gate, not an orphan (review Opus
+2026-12-27 P1-4).
+
+- Every frame/proof shown to Skipper carries a written asset
+  provenance list (manifest JSON) naming: the base, the wash
+  (or the explicit declaration `tidak-ada` for a non-wash
+  frame), every asset in frame, and each one's status —
+  exactly `terkunci` or `uji`, nothing else (`[TEST]`,
+  `uji pending Skipper`, `[UNSELECTED]`, `superseded`,
+  `candidate` all FAIL; allowlist, not denylist). Where the
+  asset name matches a `result/MANIFEST.json` entry (declared
+  via the entry's `manifest` field, or found in
+  `03-raw-asset/*/result/MANIFEST.json`), the declared status
+  must equal that entry's `classify_status` (locked=terkunci,
+  test/unselected=uji, superseded/unclassified FAIL); a
+  declared `manifest` also binds `sha256`. Every `terkunci`
+  claim needs checkable proof (review Opus 2026-12-27 ulang
+  P0-1), never the maker's word alone: either (a) a locked
+  MANIFEST entry matching name AND declared `sha256`, or
+  (b) `acuan_terkunci` {berkas, kutipan} — the file exists,
+  the quote is verbatim in it, the quote carries a
+  LOCKED/terkunci marker, and every meaningful word (>=4
+  letters) of the asset name appears in the quote, so an
+  alias name ("world map polos") cannot borrow an unrelated
+  lock. A plain tier claimed terkunci without locked
+  MANIFEST proof (a) FAILs even with an acuan (plain tier
+  §1D BELUM ADA). A frame without that list is not
+  shown; provenance is never reconstructed from the filename
+  or from memory after the fact.
+- An asset berstatus uji (plain tier included) may not
+  enter a frame shown to Skipper unless both hold: a visible
+  uji label on the frame itself, and Skipper's recorded
+  permission for that asset itself (`izin_skipper` on the
+  entry — a top-level permission does not cover uji assets —
+  affirmative, containing `ya`/`tercatat` with date, never
+  `belum`/`tidak`). Label without permission, or permission
+  without label, fails. This applies to base and wash as
+  well as to listed assets — a uji base under locked assets
+  is still a uji frame.
+- Before showing, the frame is checked against the locked
+  reference (§4 acuan manifest): base colour, wash, and font.
+  The check result per item is recorded in the manifest
+  (`cek_acuan_terkunci{warna_base, wash, font}`) as an
+  affirmative result (`cocok`/`sesuai`, wash may be
+  `tidak-ada`); `tidak cocok`/unchecked is a failed check,
+  not a silent pass. The frame file must exist, and
+  `frame_sha256`, when declared, must match it.
+- Every difference from the locked reference is written in
+  the caption that accompanies the frame — including the
+  explicit "tidak ada" when there is none. A difference known
+  to the maker but absent from the caption fails review,
+  however small.
+- Api (fire) never appears in a frame: api dihapus semua
+  termasuk Baghdad [LOCKED Skipper 2026-12-27; canonical home
+  of that rule is `04-shot-plan/story-and-shots`
+  creator/shot-rules.md, pointed to here]. The provenance
+  checker therefore fails any manifest with `api_dipakai`
+  other than `false` or a pin-api/api-berdenyut/
+  kota-terbakar/flame/fire asset entry (negations like
+  `tanpa api` pass),
+  whatever its recorded status — the superseded pin-api lock
+  (2026-12-26) is not evidence of permission.
+- Manifest shape (one shape only; the checker fails empty
+  fields, unlabelled/unpermitted uji assets, and api use):
+
+```json
+{
+  "frame": "<file frame/bukti, wajib ada>",
+  "frame_sha256": "<sha256 frame, opsional; wajib cocok bila ada>",
+  "caption": "<caption yang menyertai frame, memuat perbedaan>",
+  "base": {"aset": "<nama/rujukan base>", "status": "terkunci|uji"},
+  "wash": {"aset": "<nama/rujukan wash>", "status": "terkunci|uji"},
+  "aset": [{"aset": "<nama/rujukan>", "status": "terkunci|uji",
+            "manifest": "<path result/MANIFEST.json; terkunci wajib bukti ini+sha256 atau acuan_terkunci>",
+            "sha256": "<wajib bila manifest dinyatakan/terkunci>",
+            "acuan_terkunci": {"berkas": "<path aturan/acuan>", "kutipan": "<kutipan persis berpenanda LOCKED/terkunci>"},
+            "label_uji_terlihat": true,
+            "izin_skipper": "ya, tercatat Skipper <tanggal>, wajib per aset uji"}],
+  "cek_acuan_terkunci": {"warna_base": "<hasil cek>",
+                         "wash": "<hasil cek>",
+                         "font": "<hasil cek>"},
+  "perbedaan_dari_acuan": "<perbedaan, atau 'tidak ada'>",
+  "api_dipakai": false
+}
+```
+
+  `wash` may be the string `"tidak-ada"` for a non-wash frame;
+  that is an explicit declaration, not an empty field.
+  `label_uji_terlihat` may sit on the entry or once at
+  manifest top level (the label is on the frame);
+  `izin_skipper` is per uji asset only. A multi-frame sheet
+  uses one manifest with `frames`: a list of per-frame
+  {caption, base, wash, aset, cek_acuan_terkunci,
+  perbedaan_dari_acuan} objects, each validated exactly as
+  above, with frame/frame_sha256/api_dipakai at top level.
+  "Izin tampil sebagai uji" (Skipper's recorded order to make
+  and show the test frame for a verdict) is the per-asset
+  `izin_skipper` above; it is not a final verdict/lock.
+
 ## §2 Bases and data (E1–E5, E9, E11)
 
 - [LOCKED Skipper 2026-12-25 22:41] World base episode 2+ =

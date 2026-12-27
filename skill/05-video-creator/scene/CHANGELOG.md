@@ -1,5 +1,17 @@
 # Changelog — scene
 
+## [1.8.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan P0 review ulang Opus 20261227-opus-review-ulang-preventif-prolog), atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: frame_beat.py tidak memanggil gambar_api lagi (base world apa adanya), beat yang mendeklarasikan api_nyala/api.nyala ditolak AsetBeatBelumAda, jalur kamera/inset wilayah menerima status/api kosong, status api keluar dari sidik keadaan, denyut api-berdenyut dicabut dari ambil_bergerak. inset_anchor.py menggambar titik kota netral, keadaan nyala/redup ditolak ValueError. Tes scene disesuaikan (test_api_ditolak_jalur_kamera, tes_c_api_ditolak).
+- Why: renderer jalur prolog lama masih menggambar api padahal api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27] (P0-2 ulang).
+
+## [1.7.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: blok_renderer overlay pin-api ditolak ValueError di gate_manifest dan map_frame (review Opus 2026-12-27 P1-10); api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27].
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
 ## [1.6.0] - 2026-12-26
 
 - Integrasi lane G: lane C dan lane D sama-sama 1.5.0;

@@ -32,8 +32,10 @@ live in `../flag/` and `../coa/`, shield tokens in
   Skipper ordered the round pin, locked the fire over it
   (pin-api, 15:32 WIB), then ordered cleanup + push of what had
   not entered the repo (17:18 WIB) and the folder rename
-  castle -> city-pin (17:19 WIB). For a burning city the locked
-  pin-api fire (6 frames, opacity 70%) sits over this pin.
+  castle -> city-pin (17:19 WIB). [SUPERSEDED Skipper
+  2026-12-27] The pin-api fire over this pin is removed — api
+  dihapus semua termasuk Baghdad (shot-plan shot-rules
+  Prolog); no flame marker on any city pin.
 
 ## Kapan dipakai (lane A + Opus review 2026-12-26)
 

@@ -241,21 +241,23 @@ class TestKameraBeat(unittest.TestCase):
         contoh, _, _ = fb.ambil_diam(p11, konteks)
         self.assertNotEqual(akhir.tobytes(), contoh.tobytes())
 
-    def test_label_di_luar_bingkai_saat_bergerak(self):
+    def test_api_ditolak_jalur_kamera(self):
+        # Api dihapus semua [LOCKED Skipper 2026-12-27]: beat atau
+        # status yang menyebut api nyala/redup ditolak kamera;
+        # tanpa api frame kamera tetap digambar.
         beat = {'id': 'PX', 'api_nyala': ['baghdad'],
                 'kamera': {'bingkai_dari': [300, 300, 3.0],
                            'bingkai_ke': [1160, 360, 3.0]}}
-        api = {'baghdad': {'lonlat': [44.37, 33.31],
-                           'label_layar': 'Baghdad'}}
         base = self._base_sintetis()
-        frame = self.kw.frame_beat_world(
-            beat, {'baghdad': 'nyala'}, api, base, fraksi=0.0)
-        self.assertEqual(frame.size, (1920, 1080))
-        with self.assertRaises(ValueError):     # frame diam tetap galat
+        with self.assertRaises(ValueError):
+            self.kw.frame_beat_world(beat, {}, {}, base, fraksi=0.0)
+        bersih = dict(beat, api_nyala=[])
+        with self.assertRaises(ValueError):
             self.kw.frame_beat_world(
-                dict(beat, kamera={'bingkai_ke': [300, 300, 3.0]}),
-                {'baghdad': 'nyala'}, api, base)
-
+                bersih, {'baghdad': 'nyala'}, {}, base, fraksi=0.0)
+        frame = self.kw.frame_beat_world(
+            bersih, {}, {}, base, fraksi=0.0)
+        self.assertEqual(frame.size, (1920, 1080))
 
 class TestSheet(unittest.TestCase):
     def test_label_dan_sheet_sintetis(self):

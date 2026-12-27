@@ -65,3 +65,7 @@ without a new Skipper verdict.
   re-synthesised in our own words only.
 - Hook→CTA pacing guide — launch/brand structure, not the Atlas
   state-of-the-world long-form premise.
+- Pin-api fire over a burning city's pin [LOCKED Skipper
+  2026-12-26, incl. Baghdad era-marker exception] — superseded
+  2026-12-27: api dihapus semua termasuk Baghdad (shot-rules
+  Prolog section); pin-api folder kept, marked superseded.

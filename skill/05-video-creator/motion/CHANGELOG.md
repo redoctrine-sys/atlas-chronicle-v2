@@ -1,5 +1,17 @@
 # Changelog — motion
 
+## [1.9.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan P0 review ulang Opus 20261227-opus-review-ulang-preventif-prolog), atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: kamera_world.py jalur api ditolak: beat api_nyala/api.nyala atau status nyala/redup ValueError di frame_beat_world/inset_wilayah, titik() keadaan api menolak; kamera + keterangan wash tetap digambar tanpa api.
+- Why: jalur kamera prolog lama masih menggambar api nyala/redup + labelnya padahal api dihapus semua [LOCKED Skipper 2026-12-27] (P0-2 ulang).
+
+## [1.8.0] - 2026-12-27
+
+- Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.
+- What: beat.py EFEK cermin efek_beat.JENIS tanpa api-berdenyut (api dihapus semua [LOCKED Skipper 2026-12-27], review Opus P1-10); contoh api di test_selera_gerak diganti pin-spring.
+- Why: checker/gate tidak boleh meloloskan insiden plain-tier atau api yang sudah dihapus Skipper.
+
 ## [1.7.0] - 2026-12-26
 
 - Integrasi lane G: lane D dan lane C sama-sama 1.6.0;

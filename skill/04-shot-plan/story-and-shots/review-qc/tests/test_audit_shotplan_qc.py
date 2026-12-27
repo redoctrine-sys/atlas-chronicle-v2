@@ -117,11 +117,11 @@ ok('kelas-tujuan-tak-dikenal' in kode(beat_efek(
     {'jenis': 'pin-spring', 'kelas_tujuan': 'keren', 'kata_pemicu': 1,
      'kaitan_tesis': 'x'})), 'kelas asing')
 ok('dekorasi-tanpa-alasan' in kode(beat_efek(
-    {'jenis': 'api-berdenyut', 'kelas_tujuan': 'dekorasi',
+    {'jenis': 'pin-spring', 'kelas_tujuan': 'dekorasi',
      'kata_pemicu': 1, 'kaitan_tesis': 'x'})), 'dekorasi tells')
-ok(beat_efek({'jenis': 'api-berdenyut', 'kelas_tujuan': 'dekorasi',
-              'kata_pemicu': 1, 'kaitan_tesis': 'api = kota terbakar',
-              'alasan_dekorasi': 'penanda api terkunci prolog'}) == [],
+ok(beat_efek({'jenis': 'pin-spring', 'kelas_tujuan': 'dekorasi',
+              'kata_pemicu': 1, 'kaitan_tesis': 'pin = kota',
+              'alasan_dekorasi': 'penanda pin prolog'}) == [],
    'dekorasi beralasan lolos')
 k = kode(beat_efek({'jenis': 'pin-spring',
                     'kelas_tujuan': 'feedback'}))
@@ -323,9 +323,9 @@ ok('panel-manifest-beda' in kode(panel_satu(dict(dasar), manifest=5)),
 
 # alias tujuan/alasan_tujuan/alasan_diam diterima (satu nama kanonik
 # kelas_tujuan, alias lama sah)
-ok(beat_efek({'jenis': 'api-berdenyut', 'tujuan': 'dekorasi',
-              'kata_pemicu': 1, 'kaitan_tesis': 'api',
-              'alasan_tujuan': 'penanda api'}) == [],
+ok(beat_efek({'jenis': 'pin-spring', 'tujuan': 'dekorasi',
+              'kata_pemicu': 1, 'kaitan_tesis': 'pin',
+              'alasan_tujuan': 'penanda pin'}) == [],
    'alias tujuan/alasan_tujuan lolos audit')
 
 # teks internal di medan tampil; catatan internal sah

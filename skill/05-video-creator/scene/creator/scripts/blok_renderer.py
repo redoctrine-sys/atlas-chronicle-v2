@@ -25,10 +25,12 @@ wash/label separate (section 1D). Camera: slow zoom/pan crop of the
 Config JSON: {blok, judul, beats:[{kode, teks, tahun, vo (path|null),
 durasi (s, only when vo null = VO BELUM ADA), visual: "peta"|"still",
 plain_dir, pusat:[lon,lat], zoom:[dari,ke] (crop fraction),
-still (path), overlay:[{jenis: troop|banner|contact|kepung|pin-api|
+still (path), overlay:[{jenis: troop|banner|contact|kepung|
 label, ...}], negara_vo:[], mask:[], furniture:[], jangkar:{...}}]}
 Overlay troop/banner: {jenis, aset (repo-relative), dari:[lon,lat],
-ke:[lon,lat], label}. contact/kepung/pin-api: {jenis, aset, di:[lon,lat]}.
+ke:[lon,lat], label}. contact/kepung: {jenis, aset, di:[lon,lat]}.
+Overlay pin-api ditolak: api dihapus semua termasuk Baghdad
+[LOCKED Skipper 2026-12-27, review Opus P1-10].
 label: {jenis:"label", teks, di:[lon,lat], besar:bool}
 Road layer: {jenis:"road", aset: path to road alpha at panel size}
 drawn under pins when panel size matches plain panel.
@@ -103,6 +105,12 @@ REL_COVER = (f"{SKILL}/03-raw-asset/rel-thumbnail/result/gabungan/"
              "20261226-baghdad-rel-thumbnail-gabungan-cover-terkunci.png")
 
 def gate_manifest(cfg):
+    for b in cfg["beats"]:
+        if any(o.get("jenis") == "pin-api"
+               for o in b.get("overlay", [])):
+            raise ValueError("overlay pin-api ditolak: api dihapus "
+                             "semua termasuk Baghdad [LOCKED Skipper "
+                             "2026-12-27]")
     nxt = next(b for b in cfg["beats"] if not b.get("_rel"))
     beats = [dict(kode="REL", baris=[], vo=cfg.get("judul","Rel"),
                   peran="rel", peta_jenis="peta" if nxt["visual"]=="peta" else "still",
@@ -248,7 +256,11 @@ def map_frame(beat, t):
             if o.get("label"):
                 d.text((x, y+10), o["label"], font=ImageFont.truetype(resolve(FONT_SC), 34),
                        fill=INK, anchor="ma", stroke_width=4, stroke_fill=HALO)
-        elif j in ("contact", "kepung", "pin-api", "shield"):
+        elif j == "pin-api":
+            raise ValueError("overlay pin-api ditolak: api dihapus "
+                             "semua termasuk Baghdad [LOCKED Skipper "
+                             "2026-12-27]")
+        elif j in ("contact", "kepung", "shield"):
             x, y = fp(*o["di"])
             spr = trimmed(o["aset"]); sw = round(o.get("lebar", 170)*sc)
             spr = spr.resize((sw, round(sw*spr.height/spr.width)), Image.LANCZOS)

@@ -95,6 +95,11 @@ proof (render stage only); --cek-bukti verifies it; block_engine
 (full render, ep2+) and preflight (--final / explicit pair) call
 --cek-bukti, so a PASS for another manifest/checker cannot render.
 
+Api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27,
+review Opus P0-2]: furniture pin-api, simbol api, dan efek
+api-berdenyut FAIL tanpa syarat (city-pin di sampingnya tidak
+menyelamatkan); ketiganya keluar dari kosakata kontrak.
+
 Lane A raw-asset kapan-pakai (Opus review 2026-12-26 23:05 WIB,
 applied same night): pasukan[].wujud banner|blok|kapal is the
 representation field — banner cloth + pasukan[] on kontinu is the
@@ -135,17 +140,19 @@ CARA_BACA = {"berlabel", "bentuk"}
 # ("scale ga perlu"); declaring it FAILs by name below. contact =
 # crossed-swords contact mark A [LOCKED 2026-12-26]; banner-nama =
 # name plaque [LOCKED 2026-12-26]; city-pin round pin besar gold
-# ring/sedang/kecil [LOCKED 2026-12-26]; pin-api fire over city pin.
+# ring/sedang/kecil [LOCKED 2026-12-26]. pin-api TIDAK di kosakata:
+# api dihapus semua [LOCKED Skipper 2026-12-27]; mendeklarasikannya
+# FAIL bernama di check_furniture.
 FURNITURE = {"banner", "banner-nama", "pasukan", "shield", "inset",
              "legend", "kompas", "label-wilayah", "label-kota", "tahun",
              "kartu-tanggal", "subtitle", "border", "contact",
-             "city-pin", "pin-api", "label-sungai", "label-laut",
+             "city-pin", "label-sungai", "label-laut",
              "label-danau", "label-pegunungan", "label-pasukan",
              "label-geografi", "road", "kapal", "judul-act",
              "kartu-quote", "label-ai", "shield-kota"}
 # Furniture that exists once per frame; declaring it twice (or with
 # conflicting sifat) is a duplicate-entry FAIL. Multi-instance kinds
-# (label-*, city-pin, pin-api, banner, banner-nama, pasukan) may repeat.
+# (label-*, city-pin, banner, banner-nama, pasukan) may repeat.
 FURNITURE_TUNGGAL = {"inset", "legend", "kompas", "tahun",
                      "kartu-tanggal", "subtitle", "border"}
 # Anchor jenis -> label furniture that evidences cara_baca=berlabel.
@@ -179,8 +186,10 @@ BENTUK_BANNER = {"swallowtail", "shield", "membulat", "lancip-v",
                  "hravenian"}
 SIMBOL_JENIS = {"panah-serang", "panah-flank", "panah-mundur",
                 "panah-rout", "panah-tembakan", "kapal", "ponton",
-                "tanggul", "mesin-kepung", "ford", "contact", "api",
+                "tanggul", "mesin-kepung", "ford", "contact",
                 "pin-besar", "pin-sedang", "pin-kecil"}
+# simbol api keluar dari kosakata [LOCKED Skipper 2026-12-27]:
+# mendeklarasikannya FAIL bernama di check_lane_a, bukan unknown.
 SIMBOL_PANAH = {s for s in SIMBOL_JENIS if s.startswith("panah-")}
 SIMBOL_KEPUNG = {"ponton", "tanggul", "mesin-kepung", "ford"}
 IDENTITAS_CARA = {"label-wilayah", "banner-nama", "label-pasukan",
@@ -224,7 +233,7 @@ MODE_EFEK = {
     "dim-wilayah": "stepped", "border-chase": "stepped",
     "rute-draw-on": "stepped", "panah-lengkung": "stepped",
     "jejak-memudar": "kontinu", "pin-spring": "stepped",
-    "leader-line": "stepped", "api-berdenyut": "stepped",
+    "leader-line": "stepped",  # api-berdenyut dihapus 2026-12-27: FAIL eksplisit di loop efek
     "kamera-drift": "kontinu", "momentum-handoff": "kontinu",
     "data-sheet": "stepped",
 }
@@ -350,7 +359,12 @@ def check_furniture(k, b, fails, warns, held, stage):
                          f"conflicting sifat {sorted(nyata)}; the last "
                          "entry does not silently win (§1A)")
     for j in jenis_list:
-        if j == "scale-bar":
+        if j == "pin-api":
+            fails.append(f"{k}: pin-api furniture declared but api "
+                         "dihapus semua termasuk Baghdad (shot-rules "
+                         "Prolog, Skipper 2026-12-27); a city-pin "
+                         "beside it does not save it — remove it")
+        elif j == "scale-bar":
             fails.append(f"{k}: scale-bar furniture declared but scale bar "
                          "is not used (environment §1A, Skipper 2026-12-26 "
                          "'scale ga perlu'); remove it")
@@ -466,7 +480,7 @@ def check_furniture(k, b, fails, warns, held, stage):
                      "(panah-contact is war/micro; cut to war or "
                      "record alasan_visual) [TEST pending Skipper: "
                      "warns, does not hold gate]")
-    for j in ("banner-nama", "city-pin", "pin-api", "label-sungai",
+    for j in ("banner-nama", "city-pin", "label-sungai",
               "label-laut", "label-danau", "label-pegunungan",
               "label-kota", "label-wilayah"):
         if j in present and b.get("peran") != "peta":
@@ -481,11 +495,6 @@ def check_furniture(k, b, fails, warns, held, stage):
                          "(teks_layar[]/label_baca.teks empty); a name "
                          "plaque carries a name — troop cloth is "
                          "banner, leader CoA is shield")
-    if "pin-api" in present and "city-pin" not in present \
-            and not (simbol_jenis & {"pin-besar", "pin-sedang", "pin-kecil"}):
-        fails.append(f"{k}: pin-api without city-pin; the locked fire "
-                     "sits over the burning city's pin, never as a "
-                     "standalone fire pin (pin-api locked)")
     if "road" in present and war_micro:
         fails.append(f"{k}: road furniture on {zoom_jenis} beat; road "
                      "alpha is region/tactical-equivalent kontinu "
@@ -542,6 +551,12 @@ def check_lane_a(k, b, stage, fails, warns, held):
             fails.append(f"{k}: simbol entry {s!r} must be an object")
             continue
         jenis = s.get("jenis")
+        if jenis == "api":
+            fails.append(f"{k}: simbol api declared but api dihapus "
+                         "semua termasuk Baghdad (shot-rules Prolog, "
+                         "Skipper 2026-12-27); a city pin for the same "
+                         "place does not save it — remove it")
+            continue
         if jenis not in SIMBOL_JENIS:
             fails.append(f"{k}: simbol jenis {jenis!r} not in "
                          f"{sorted(SIMBOL_JENIS)} (unknown symbol "
@@ -581,14 +596,6 @@ def check_lane_a(k, b, stage, fails, warns, held):
         if jenis == "contact" and not war_micro and b.get("peran") == "peta":
             warns.append(f"{k}: simbol contact on kontinu beat "
                          "[TEST pending Skipper: warns, does not hold gate]")
-    for s in simbol:
-        if isinstance(s, dict) and s.get("jenis") == "api" \
-                and (s.get("di") if isinstance(s.get("di"), str)
-                     else repr(s.get("di"))) not in pin_di \
-                and "city-pin" not in furn:
-            fails.append(f"{k}: simbol api at {s.get('di')!r} without "
-                         "a city pin for the same place; fire sits "
-                         "over the city pin (pin-api locked)")
     banner_forms = []
     for p in pasukan:
         pihak = p.get("pihak")
@@ -1045,6 +1052,11 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             if not isinstance(e, dict):
                 warns.append(f"{k}: efek entry not an object [TEST item 22: warns, does not hold gate]")
                 continue
+            if e.get("jenis") == "api-berdenyut":
+                fails.append(f"{k}: efek api-berdenyut declared but "
+                             "api dihapus semua termasuk Baghdad "
+                             "(shot-rules Prolog, Skipper 2026-12-27) "
+                             "— remove it")
             if not word_in(e.get("kata_pemicu", ""), b.get("vo")):
                 warns.append(f"{k}: kata_pemicu {e.get('kata_pemicu')!r} not a word/phrase in vo [TEST: warns, does not hold gate]")
             if "[BELUM ADA DI ENGINE]" in str(e.get("jenis", "")):

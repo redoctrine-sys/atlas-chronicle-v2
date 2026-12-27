@@ -85,8 +85,9 @@ def kasus_semua(dataset):
         'leader-line': {'kata_pemicu': 1, 'durasi_detik': 0.6,
                         'dari_px': [400, 300], 'ke_px': [960, 540],
                         'kartu': {'teks': 'KARTU'}},
-        'api-berdenyut': {'kata_pemicu': 1, 'durasi_detik': 2.0,
-                          'titik_px': [960, 540], 'label': 'API'},
+        # api-berdenyut dicabut dari katalog (api dihapus semua
+        # [LOCKED Skipper 2026-12-27]); kasus ukur mengikuti
+        # efek_beat.JENIS persis, tanpa kasus api.
         'kamera-drift': {'kata_pemicu': 1, 'durasi_detik': 2.0,
                          'bingkai': [960, 540, 1.0]},
         'momentum-handoff': {'kata_pemicu': 1, 'durasi_detik': 2.0,

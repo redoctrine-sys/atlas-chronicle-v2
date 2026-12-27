@@ -54,7 +54,10 @@ assets_root, "fokus": [lon, lat], "zoom": 1.05} — Mercator yang sama
 dengan render panel produksi (Proj), supaya mask menempel persis di
 base peta aset.
 
-Efek tak dikenal / kata pemicu di luar beat / data penggerak hilang =
+Api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27,
+review Opus P1-10]: jenis api-berdenyut ditolak validasi dan
+dispatcher, bukan digambar. Efek tak dikenal / kata pemicu di luar
+beat / data penggerak hilang =
 GalatEfek eksplisit. Tidak ada efek karangan: caption tidak boleh
 mengklaim gerak yang datanya tidak ada (skill animasi-code-peta §8).
 """
@@ -75,7 +78,7 @@ JENIS = (
     'belah-wilayah', 'gabung-wilayah', 'wash-menyebar', 'arsir-tumbuh',
     'dim-wilayah', 'border-chase', 'border-morph',
     'rute-draw-on', 'panah-lengkung', 'jejak-memudar',
-    'pin-spring', 'label-stagger', 'leader-line', 'api-berdenyut',
+    'pin-spring', 'label-stagger', 'leader-line',
     'kamera-drift', 'momentum-handoff', 'data-sheet',
 )
 
@@ -94,7 +97,6 @@ WAJIB = {
     'pin-spring': ('titik',),
     'label-stagger': ('label',),
     'leader-line': ('dari', 'ke'),
-    'api-berdenyut': ('titik',),
     'kamera-drift': ('bingkai',),
     'momentum-handoff': ('bingkai_tujuan',),
     'data-sheet': ('judul', 'baris'),
@@ -121,6 +123,11 @@ def validasi_efek(beat):
     for i, e in enumerate(beat.get('efek') or []):
         nama = 'beat %s efek[%d]' % (beat.get('id', '?'), i)
         jenis = e.get('jenis')
+        if jenis == 'api-berdenyut':
+            err.append('%s: api-berdenyut ditolak — api dihapus semua '
+                       'termasuk Baghdad [LOCKED Skipper 2026-12-27]'
+                       % nama)
+            continue
         if jenis not in JENIS:
             err.append('%s: jenis tak dikenal %r (dikenal: %s)'
                        % (nama, jenis, ', '.join(JENIS)))
@@ -363,8 +370,9 @@ def terapkan_push_through(frame, transisi, fraksi):
 
 
 def ada_api_berdenyut(beat):
-    return any(e.get('jenis') == 'api-berdenyut' and e.get('disebut', True)
-               for e in beat.get('efek') or [])
+    # Api dihapus semua [LOCKED Skipper 2026-12-27]: tidak pernah ada
+    # denyut api yang digambar; validasi_efek menolak jenisnya.
+    return False
 
 
 # ------------------------------------------------------------- proyeksi
@@ -794,15 +802,8 @@ def _terapkan_satu(frame, efek, fraksi, konteks, detik_dalam_beat):
                     proy, konteks, alpha=alpha)
         return out
     if jenis == 'api-berdenyut':
-        # denyut berjalan selama beat sesudah kata pemicu; fraksi hanya
-        # gerbang masuk (sebelum pemicu api belum tampil)
-        if fraksi <= 0.0:
-            return frame
-        return AE.api_berdenyut(
-            frame, _titik(efek, 'titik', proy),
-            float(detik_dalam_beat or 0.0),
-            disebut=bool(efek.get('disebut', True)),
-            label=efek.get('label'))
+        raise GalatEfek('api-berdenyut ditolak — api dihapus semua '
+                        'termasuk Baghdad [LOCKED Skipper 2026-12-27]')
     if jenis == 'kamera-drift':
         bingkai = AE.bingkai_drift(
             efek['bingkai'], fraksi,

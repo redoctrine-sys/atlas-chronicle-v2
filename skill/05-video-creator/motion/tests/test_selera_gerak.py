@@ -190,9 +190,9 @@ ok(len(v) == 2 and v[0]['fraksi'] == [0.0, 0.5, 1.0], 'rencana varian')
 # regresi Opus engine P1-1/P1-5: nama kanonik + alias, visual dict
 beat_kanonik = {'visual': {'jenis': 'still'}, 'inset': True,
                 'alasan_latar_diam': 'napas',
-                'efek': [{'jenis': 'api-berdenyut',
+                'efek': [{'jenis': 'pin-spring',
                           'kelas_tujuan': 'dekorasi',
-                          'alasan_dekorasi': 'penanda api',
+                          'alasan_dekorasi': 'penanda pin',
                           'kata_pemicu': 1}]}
 err = SG.cek_tells(beat_kanonik)
 ok(any('inset-di-atas-still' in e for e in err),
@@ -200,8 +200,8 @@ ok(any('inset-di-atas-still' in e for e in err),
 ok(not any('efek-tanpa-tujuan' in e or 'dekorasi' in e for e in err),
    'kelas_tujuan kanonik diterima engine')
 beat_alias = {'visual': 'peta', 'alasan_diam': 'napas',
-              'efek': [{'jenis': 'api-berdenyut', 'tujuan': 'dekorasi',
-                        'alasan_tujuan': 'penanda api',
+              'efek': [{'jenis': 'pin-spring', 'tujuan': 'dekorasi',
+                        'alasan_tujuan': 'penanda pin',
                         'kata_pemicu': 1}]}
 ok(SG.cek_tells(beat_alias) == [], 'alias tujuan diterima engine')
 ok(SG.cek_gerak_latar(beat_kanonik) == []

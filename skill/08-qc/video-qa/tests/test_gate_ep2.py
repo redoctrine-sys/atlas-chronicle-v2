@@ -1339,7 +1339,7 @@ def main():
             kode='P01', vo_ref='P01', vo_sha='fixture', n_kata=4, beats=[
                 dict(id='P02a', kata=[1, 2], visual='world',
                      peran_peta='orientasi', inset=False,
-                     api=dict(nyala=['baghdad']),
+                     api=dict(nyala=[]),  # tanpa api = sah
                      b1=dict(buka=['janji-1'], jawab=[]), pukulan=False,
                      transisi=dict(jenis='cut', alasan=''),
                      aset=None, status_aset=None),
@@ -1369,7 +1369,7 @@ def main():
         'rc=%s warn=%s' % (rc, gates(t, 'warn')))
     rusak = beat_sah()
     b0, b1 = rusak['baris'][0]['beats']
-    b0.update(peran_peta='', api=dict(nyala=[]),
+    b0.update(peran_peta='', api=dict(nyala=['baghdad']),
               b1=dict(buka=['janji-x'], jawab=[]))
     b1.update(kata=[4, 4], inset=True, aset=None, status_aset='belum-ada',
               transisi=dict(jenis='crossfade', alasan=''),
@@ -1393,7 +1393,7 @@ def main():
                    bingkai_ke=[1200, 400, 2.0], base='3840')
         b0.update(peran_peta='fullscreen', kamera=dict(kam))
         b1.update(visual='world', peran_peta='fullscreen', aset=None,
-                  status_aset=None, api=dict(nyala=['delhi']),
+                  status_aset=None, api=dict(nyala=[]),
                   transisi=dict(jenis='tanpa', alasan='peta menyambung'),
                   kamera=dict(gerak='zoom-out', bingkai_dari=[1200, 400, 2.0],
                               bingkai_ke=[960, 540, 1.0], base='3840'))

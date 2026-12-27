@@ -268,9 +268,11 @@ here; the rest stays in its existing rule above.
   ("starved / wept / begged / prayed"), generate per
   episode, bukan pustaka terkunci. Pop-up: kalimat aktif
   tokoh bernama di beat peta, terikat kata nama/kerja.
-  Orang diperkenalkan = kartu tokoh (`../data-sheets/`);
-  kota terbakar sebagai lokasi = pin-api, gedung/manusia
-  terbakar = still. Still scroll kota watercolour-sepia
+  Orang diperkenalkan = kartu tokoh (`../data-sheets/`).
+  Api dihapus semua termasuk Baghdad [LOCKED Skipper
+  2026-12-27, shot-plan shot-rules Prolog]: kota terbakar
+  tidak ditandai pin-api/flame; gedung/manusia terbakar =
+  still. Still scroll kota watercolour-sepia
   hanya di dalam scroll; di luar scroll gaya episode.
 - Bila lambang pada still memakai aset `../flag/` atau
   `../coa/`, kredit ganda wajib menurut aturan kredit

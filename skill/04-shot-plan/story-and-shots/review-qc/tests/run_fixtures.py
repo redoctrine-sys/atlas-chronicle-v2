@@ -613,7 +613,7 @@ def main():
         _jenis = _re.search(r"JENIS = \((.*?)\)", _efek_src, _re.S).group(1)
         _engine = set(_re.findall(r"'([a-z-]+)'", _jenis))
         expect(f"04-H efek_beat.JENIS {len(_engine)} kinds all in gate MODE_EFEK",
-               len(_engine) == 17 and _engine <= set(_sc.MODE_EFEK),
+               len(_engine) == 16 and _engine <= set(_sc.MODE_EFEK),  # api-berdenyut dihapus 2026-12-27
                str(sorted(_engine - set(_sc.MODE_EFEK))))
         m = copy.deepcopy(good)
         m["beats"][1]["efek"][0]["jenis"] = "belah-wilayah"
@@ -730,17 +730,31 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-I vassal blok with label_asal PASSes",
                rc == 0 and "label_asal" not in out, out)
+        # Api dihapus semua [LOCKED Skipper 2026-12-27, Opus P0-2]:
+        # simbol api / furniture pin-api / efek api-berdenyut FAIL
+        # tanpa syarat, city-pin di sampingnya tidak menyelamatkan.
         m = copy.deepcopy(good)
         m["beats"][1]["simbol"] = [{"jenis": "api", "di": "Baghdad",
-                                    "kata_pemicu": "Baghdad"}]
+                                    "kata_pemicu": "Baghdad"},
+                                   {"jenis": "pin-besar",
+                                    "di": "Baghdad"}]
+        m["beats"][1]["furniture"].append("city-pin")
         rc, out = probe(manifest=m)
-        expect("04-I simbol api without city pin same place FAILs",
-               rc == 1 and "without a city pin" in out, out)
-        m["beats"][1]["simbol"].append({"jenis": "pin-besar",
-                                        "di": "Baghdad"})
+        expect("04-I simbol api FAILs walau ada city pin (P0-2)",
+               rc == 1 and "simbol api declared but api dihapus" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["furniture"] += ["city-pin", "pin-api"]
         rc, out = probe(manifest=m)
-        expect("04-I simbol api over pin-besar same place PASSes",
-               rc == 0 and "simbol api" not in out, out)
+        expect("04-I furniture pin-api FAILs walau ada city-pin (P0-2)",
+               rc == 1 and "pin-api furniture declared but api" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["efek"].append(
+            {"jenis": "api-berdenyut", "kata_pemicu": "Baghdad",
+             "durasi_detik": 1.0, "mulai": 4.5, "target": "Baghdad",
+             "redup": [], "keadaan_akhir": "api berdenyut"})
+        rc, out = probe(manifest=m)
+        expect("04-I efek api-berdenyut FAILs (P0-2)",
+               rc == 1 and "efek api-berdenyut declared but api" in out, out)
         m = copy.deepcopy(good)
         m["beats"][2]["simbol"] = [{"jenis": "ponton"}]
         rc, out = probe(manifest=m)

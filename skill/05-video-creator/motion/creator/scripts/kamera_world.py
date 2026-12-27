@@ -2,8 +2,12 @@
 """Frame world ber-kamera untuk beat prolog (ATURAN UJI PROLOG).
 
 bingkai = [cx, cy, skala] di koordinat world 1920x1080. Peta dipotong dari
-base zoom 3840 (base_zoom_1258.py); api, label, dan keterangan digambar
+base zoom 3840 (base_zoom_1258.py); label dan keterangan digambar
 SESUDAH potong supaya ukurannya sama di semua tingkat zoom.
+Api TIDAK digambar di jalur ini: api dihapus semua termasuk
+Baghdad [LOCKED Skipper 2026-12-27]; beat/status yang menyebut
+api nyala/redup ditolak ValueError (review Opus ulang P0-2).
+Penanda event = wash/non-wash area event + city-pin/label.
 
 Tanpa fraksi: frame diam = keadaan akhir gerak (bingkai_contoh menang
 bila diambil di tengah gerak, perilaku sheet lama). Dengan fraksi
@@ -15,7 +19,7 @@ menyampel gerak kamera per beat; durasi gerak dari data beat
 import math
 import os
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 import api_world
 
@@ -82,14 +86,29 @@ class Kamera:
             (W, H), Image.LANCZOS, tuple(v * k for v in self.kotak))
 
 
+def _tolak_api(beat, status):
+    """ValueError bila beat/status menyebut api nyala/redup."""
+    nyala = (beat or {}).get("api_nyala")
+    api = (beat or {}).get("api") if isinstance(
+        (beat or {}).get("api"), dict) else {}
+    if nyala or api.get("nyala"):
+        raise ValueError(
+            "%s: api_nyala %r ditolak: api dihapus semua termasuk "
+            "Baghdad [LOCKED Skipper 2026-12-27]"
+            % ((beat or {}).get("id", "?"), nyala or api.get("nyala")))
+    hidup = {i: v for i, v in (status or {}).items()
+             if v in ("nyala", "redup")}
+    if hidup:
+        raise ValueError(
+            "status api %r ditolak: api dihapus semua termasuk "
+            "Baghdad [LOCKED Skipper 2026-12-27]" % (hidup,))
+
+
 def titik(frame, xy, keadaan, r):
-    if keadaan == "nyala":          # cahaya lembut di belakang api
-        g = Image.new("L", frame.size, 0)
-        ImageDraw.Draw(g).ellipse([xy[0] - 2 * r, xy[1] - 2 * r,
-                                   xy[0] + 2 * r, xy[1] + 2 * r], fill=150)
-        g = g.filter(ImageFilter.GaussianBlur(r * 0.55))
-        frame.paste((255, 196, 70), (0, 0, *frame.size), g)
-    api_world.tempel_pin(frame, xy, api_world.pin(keadaan, r))
+    """Ditolak: titik keadaan api adalah api (dihapus 2026-12-27)."""
+    raise ValueError(
+        "titik api %r ditolak: api dihapus semua termasuk Baghdad "
+        "[LOCKED Skipper 2026-12-27]" % (keadaan,))
 
 
 def plakat(frame, xy, nama, r, bawah=False, ukuran=56, tepi=40):
@@ -116,32 +135,18 @@ def keterangan(frame, xy, label):
 def frame_beat_world(beat, status, api, base=None, fraksi=None):
     """beat + {id: keadaan} + {id: entri api-prolog} -> PIL 1920x1080.
 
-    fraksi=None: frame diam lama (bingkai_contoh/bingkai_ke, api nyala
-    di luar bingkai = galat). fraksi 0..1: frame gerak pada titik itu;
-    label api yang belum masuk bingkai dilewati, bukan galat, karena
-    kamera memang sedang berjalan menuju tempat itu.
+    fraksi=None: frame diam (bingkai_contoh/bingkai_ke). fraksi
+    0..1: frame gerak pada titik itu. status/api warisan jalur
+    api lama: wajib kosong/mati, selain itu ValueError — api
+    tidak digambar lagi di jalur kamera.
     """
+    _tolak_api(beat, status)
     k = beat["kamera"]
     kam = Kamera(bingkai_pada(beat, fraksi) if fraksi is not None
                  else k.get("bingkai_contoh") or k["bingkai_ke"])
     f = kam.ambil(base if base is not None else Image.open(BASE_ZOOM))
-    pos = {i: kam.layar(api_world.posisi_ll(a["lonlat"][1], a["lonlat"][0]))
-           for i, a in api.items()}
-    semua = beat["api_nyala"] == "semua"
     for ket in beat.get("keterangan", []):
         keterangan(f, kam.layar(ket["xy"]), ket["label"])
-    for keadaan in ("redup", "nyala"):
-        for i, s in status.items():
-            if s == keadaan:
-                titik(f, pos[i], s, R_REDUP if s == "redup"
-                      else R_SEMUA if semua else R_NYALA)
-    for i in [] if semua else beat["api_nyala"]:
-        if not (0 < pos[i][0] < W and 0 < pos[i][1] < H):
-            if fraksi is not None:
-                continue    # label masuk begitu apinya masuk bingkai
-            raise ValueError("%s: api %s di luar bingkai" % (beat["id"], i))
-        plakat(f, pos[i], api[i]["label_layar"], R_NYALA,
-               bawah=bool(beat.get("label_bawah")))
     return f
 
 
@@ -149,7 +154,10 @@ def inset_wilayah(inset, status, api, base=None):
     """Inset data sheet fullscreen: potongan world, bukan seluruh dunia.
 
     inset = {pin, ukuran [w, h], bingkai [cx, cy, lebar world]}.
+    Status api nyala/redup ditolak: api dihapus semua
+    [LOCKED Skipper 2026-12-27], inset tidak menggambar api.
     """
+    _tolak_api(None, status)
     from mapstyle.frame_furniture import draw_inset_panel
     w, h = inset["ukuran"]
     cx, cy, lebar = inset["bingkai"]
@@ -162,16 +170,5 @@ def inset_wilayah(inset, status, api, base=None):
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw_inset_panel(im, (0, 0, w, h), peta)
     muka = im.convert("RGB")
-    for keadaan in ("redup", "nyala"):
-        for i, s in status.items():
-            if s != keadaan:
-                continue
-            x, y = api_world.posisi_ll(*reversed(api[i]["lonlat"]))
-            p = ((x - x0) / lebar * w, (y - y0) / tinggi * h)
-            if 20 < p[0] < w - 20 and 20 < p[1] < h - 20:
-                titik(muka, p, s, 16 if s == "nyala" else 8)
-                if s == "nyala":
-                    plakat(muka, p, api[i]["label_layar"], 16, ukuran=44,
-                           tepi=30)
     muka.putalpha(im.getchannel("A"))
     return muka

@@ -1,5 +1,10 @@
 # Changelog — motion
 
+
+## [2026-12-27] Catatan vonis 1-15 + bug mask renderer (Skipper 19:59)
+
+- Camera-rules penunjuk canonical §1O/§1M; mask coverage luar panel 0, tanpa bingkai pucat.
+
 ## [2026-12-27] Analisa deep model 30s (Skipper 19:48)
 
 - Camera grammar model 30s dicatat, canonical environment §1O.

@@ -176,3 +176,15 @@ to Skipper. Superseded/rejected items live in
   dong", §1O]: renderer menolak/fallback tidak ke NE+SR
   grade v4; tile DEM lokasi flash belum ada = render
   berhenti BELUM ADA, bukan base pengganti.
+
+- [LOCKED Skipper 2026-12-27 19:59, canonical environment
+  §1O/§1M] Renderer catatan vonis 1-15 + bug mask: renderer
+  mengeksekusi deklarasi shot-plan apa adanya (wash opsi C
+  reveal sesudah settle, label kaya+ramp, blend 7/8, warp
+  panel DEM langkah furniture segar, kompas generatif,
+  graticule/grain/vignette, subtitle detik tetap, marker
+  pin terkunci, NE+SR hanya leg world->menengah, flash DEM)
+  dan mask coverage di luar panel wajib 0 — kanvas warp
+  tidak berwarna, tanpa bingkai pucat persegi. Angka di
+  §1O, gate 08 model_30s/wash_warna; renderer tidak
+  mengarang vonis 12 chip code yang belum divonis.

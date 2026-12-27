@@ -1,5 +1,11 @@
 # Changelog — environment
 
+
+## [2026-12-27] Catatan vonis 1-15 + bug mask tanpa bingkai (Skipper 19:59)
+
+- Bug mask: coverage luar panel wajib 0, kanvas warp tidak berwarna, tanpa bingkai pucat; gate model_30s field baru + negatif test.
+- Catatan vonis 1-15 satu rumah kanonik §1O/§1M; penunjuk di 04/05/06/07/08. Vonis 12 tetap belum divonis. Duplikat pertanyaan 5 dibersihkan.
+
 ## [2026-12-27] Vonis pertanyaan 12-15 model 30s (Skipper 19:58)
 
 - 12 chip code: belum divonis; tercatat rancu vs typography terkunci (Alegreya ep2+/Opus Cormorant SC+Italianno/C3c), rekomendasi pakai terkunci.

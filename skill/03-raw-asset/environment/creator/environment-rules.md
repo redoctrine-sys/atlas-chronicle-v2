@@ -698,6 +698,30 @@ sebelumnya):
     kasar, beda DEM vs SR nyaris tak terbaca mata; yang
     merusak justru lompatan warna/anchor dan bingkai
     mask, bukan sumber reliefnya.
+- Bug mask tanpa bingkai [LOCKED Skipper 2026-12-27 19:59
+  WIB "Oh. Tanpa bingkai", sesudah image bug vs seharusnya]:
+  coverage mask/blend di luar panel render-sumber wajib
+  **0 persis**, kanvas warp tidak boleh berwarna (kanvas
+  manual (238,226,198) membuat coverage luar ±0,89, blend
+  menarik tepi frame jadi bingkai pucat persegi tengah
+  zoom P04). Blend cakupan pertanyaan 8 hanya mencampur
+  panel dengan peta langkah sebelumnya, tidak pernah
+  dengan warna kanvas kosong. Bingkai pucat/strip tepi
+  persegi di frame mana pun = cacat render, bukan grammar
+  30s. Deklarasi wajib `mask_coverage_luar_panel:0` +
+  `bingkai_pucat:false`, gate model_30s FAIL selain itu.
+  Gate menegakkan deklarasi; coverage piksel aktual wajib
+  dibuktikan render ulang sesudah mask diperbaiki.
+- Catatan vonis 1-15 + bug mask [Skipper 2026-12-27 19:59
+  WIB "Catat ini sebagai catatan ke shot plan, renderer,
+  qc dll ya"]: satu rumah kanonik = §1O ini (+ §1M wash
+  vonis 1,2,7). Shot-plan 04, renderer/camera 05, audio
+  06 (vonis 13), assembly 07 (encode/subtitle/audio
+  generate ulang), QC 08 (gate model_30s/wash_warna)
+  masing-masing memuat penunjuk + konsekuensi tahapnya
+  saja, angka tidak disalin ke sana. Vonis 12 chip code
+  tetap BELUM divonis di semua tahap; tidak ada tahap
+  yang boleh mengarang jawabannya.
 - Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
   + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
   base_sumber/furniture_segar_per_frame/warp/border_frame/
@@ -725,8 +749,6 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 4. [SELESAI Skipper 2026-12-27 19:43 "DEM dong"] Base
    flash wajib DEM tiap lokasi; NE+SR grade v4 ditolak.
    Aturan + gate di atas, bukan pertanyaan terbuka lagi.
-5. Blend 7/8 frame di ujung zoom manual vs cut/zoom bersih:
-   dipertahankan sebagai grammar atau cacat manual?
 5. [SELESAI Skipper 2026-12-27 19:43 "Sesuai dengan yang
    30s"] Blend 7 frame awal + 8 frame akhir zoom = grammar
    model acuan, bukan cacat. Aturan + gate di atas (§1O).

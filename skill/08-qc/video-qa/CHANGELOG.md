@@ -1,5 +1,10 @@
 # Changelog — video-qa
 
+
+## [2026-12-27] Catatan vonis 1-15 + bug mask QC (Skipper 19:59)
+
+- Video-qa-rules penunjuk gate model_30s/wash_warna canonical §1O/§1M; deklarasi saja bukan PASS piksel temporal.
+
 ## [1.16.0] - 2026-12-27
 
 - Wash opsi C [LOCKED Skipper 18:24, canonical home

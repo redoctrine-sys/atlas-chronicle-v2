@@ -48,6 +48,14 @@ pin city-pin terkunci sejak world, titik code dilarang.
 15 "Gapapa seperti 30s asal tidak rusak dan rancu":
 NE+SR sah khusus leg zoom world->menengah dengan syarat
 §1O; flash/panel tetap DEM.
+Bug mask Skipper 2026-12-27 19:59 "Oh. Tanpa bingkai":
+coverage mask di luar panel wajib 0, kanvas warp tidak
+berwarna, bingkai pucat persegi tengah zoom dilarang —
+ditegakkan di sini. Catatan vonis 1-15 + bug ini satu
+rumah kanonik environment §1O/§1M; shot-plan 04, renderer
+05, audio 06, assembly 07, QC 08 hanya menunjuk ke sana
+(Skipper 2026-12-27 19:59 "Catat ini sebagai catatan ke
+shot plan, renderer, qc dll ya").
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -105,6 +113,8 @@ WAJIB = {
  "graticule": "alpha0.30-fade-e0-ke-0.55",
  "grain_kertas": "screen-space-sigma2.2-seed-tetap",
  "vignette": "tepi-9persen-90px",
+ "mask_coverage_luar_panel": 0,
+ "bingkai_pucat": False,
 }
 PLAKAT_SUBTITLE_BOLEH = ("satu-baris-30s", "terkunci-dua-baris")
 def cek_deklarasi_model_30s(deklarasi, frame_km=None):

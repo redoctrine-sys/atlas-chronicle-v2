@@ -1,5 +1,10 @@
 # Changelog — assembly-and-delivery
 
+
+## [2026-12-27] Catatan vonis 1-15 assembly (Skipper 19:59)
+
+- Encode medium, subtitle detik tetap, audio generate ulang, tanpa bingkai pucat; canonical §1O.
+
 ## [2.7.0] - 2026-12-27
 
 - Who: Kowalski (lane B rescan P0 15-16), atas vonis Skipper

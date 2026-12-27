@@ -396,3 +396,15 @@ FAIL, bukan "tidak terukur lalu lolos".
   chat. Editing-taste numbers stay [TEST] clusters
   (`../review-qc/support/beegnyc-test-review.md`); they never hold
   the technical gate.
+
+- [LOCKED Skipper 2026-12-27 19:59] QC catatan vonis 1-15
+  model 30s + bug mask: canonical environment §1O/§1M,
+  ditegakkan gate `model_30s` + `wash_warna` di
+  gate_aturan.py dari satu definisi environment
+  (model_30s.py/wash_warna.py), termasuk
+  mask_coverage_luar_panel:0 + bingkai_pucat:false.
+  Deklarasi menyimpang/hilang = FAIL; gate menegakkan
+  deklarasi, piksel temporal (reveal/blend/ramp/coverage
+  aktual per frame) belum gate piksel — jangan klaim PASS
+  piksel dari deklarasi saja. Vonis 12 chip code belum
+  divonis, QC tidak mengarangnya.

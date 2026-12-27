@@ -288,3 +288,10 @@ bed-to-VO relations, cue density, licence completeness.
   mapping; equivalents in other productions follow the same rule.
 - L25: map-timeline lock 25 (episode 1 music direction per act,
   slap/motif decisions); episode 1 scope unless a rule says otherwise.
+
+- [LOCKED Skipper 2026-12-27 19:58/19:59, canonical
+  environment §1O vonis 13] Audio satu-pass klip uji 30s
+  hanya uji, angkanya tidak dikunci; render full audio
+  di-generate ulang mengikuti aturan audio/assembly
+  06/07, bukan menyalin mix uji. SFX wash/marker terikat
+  momen reveal §1O.

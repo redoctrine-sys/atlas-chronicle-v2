@@ -1,5 +1,10 @@
 # Changelog — story-and-shots
 
+
+## [2026-12-27] Catatan vonis 1-15 + bug mask (Skipper 19:59)
+
+- Shot-rules penunjuk canonical §1O/§1M + deklarasi mask_coverage_luar_panel:0/bingkai_pucat:false.
+
 ## [2026-12-27] Analisa deep model 30s (Skipper 19:48)
 
 - Shot-rules menunjuk deklarasi deep §1O per beat; pertanyaan terbuka 8-15 menunggu vonis.

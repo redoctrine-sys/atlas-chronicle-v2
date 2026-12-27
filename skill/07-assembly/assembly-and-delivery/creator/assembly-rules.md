@@ -450,3 +450,10 @@ hold, NOT MEASURED is never PASS.
   `support/open-source-synthesis.md`. Beegnyc editing taste enters
   only as [TEST] clusters (`support/beegnyc-test-creator.md`,
   review counterpart in review-qc); tutorial numbers are never gates.
+
+- [LOCKED Skipper 2026-12-27 19:59, canonical environment
+  §1O] Assembly catatan vonis 1-15: encode preset medium,
+  subtitle detik tetap dari shot-plan (tidak dihitung
+  ulang bobot teks), audio full di-generate ulang (vonis
+  13, bukan mix satu-pass uji), frame tanpa bingkai
+  pucat (mask coverage luar panel 0). Angka di §1O.

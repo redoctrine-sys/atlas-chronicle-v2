@@ -1,5 +1,10 @@
 # Changelog — bgm-sfx-creator
 
+
+## [2026-12-27] Catatan vonis 13 audio (Skipper 19:59)
+
+- Audio satu-pass 30s hanya uji, generate ulang saat full; canonical §1O.
+
 ## [2.5.0] - 2026-12-26
 
 - Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).

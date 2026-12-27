@@ -794,3 +794,12 @@ regeneration.
   world->menengah syarat §1O, flash DEM); 12 chip code
   belum divonis (rancu vs terkunci, rekomendasi terkunci)
   — plan tidak mengarang jawabannya.
+
+- Catatan vonis 1-15 + bug mask [Skipper 2026-12-27 19:59]:
+  canonical environment §1O/§1M, konsekuensi plan saja di
+  sini (daftar di atas). Plan menyatakan deklarasi lengkap
+  termasuk `mask_coverage_luar_panel:0` + `bingkai_pucat:false`
+  (tanpa bingkai pucat, coverage luar panel 0); beat yang
+  deklarasinya kurang = belum siap render, gate 08 FAIL.
+  Vonis 12 chip code belum divonis — plan tidak memilih
+  chip code vs terkunci diam-diam.

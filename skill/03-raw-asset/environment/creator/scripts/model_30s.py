@@ -1,0 +1,38 @@
+"""Gate model acuan prolog 30s manual (Skipper 2026-12-27 19:38
+"Aku cocok dengan model 30s tadi. Yang full kurang").
+
+Satu definisi deklarasi model 30s; dipakai gate 08. Angka
+kepadatan label TIDAK dikunci di sini (pertanyaan terbuka
+Skipper: label kaya 23-24 manual vs furniture renggang §1A).
+Wash model/colour juga tidak diputuskan modul ini: motif D
+manual vs opsi C terkunci 18:24 + tint dunia 18:41 menunggu
+vonis Skipper, gate wash tetap wash_warna.py §1M.
+"""
+WAJIB = {
+ "pin_aset": "city-pin-terkunci",
+ "pin_hierarki": True,
+ "furniture_segar_per_frame": True,
+ "warp": False,
+ "border_frame": False,
+ "wash_reveal": "sesudah-kamera-settle",
+ "chip_merah_hanya_tahun_berubah": True,
+ "sfx_terikat_reveal": True,
+ "encode_preset": "medium",
+}
+def cek_deklarasi_model_30s(deklarasi, frame_km=None):
+    if not isinstance(deklarasi, dict) or not deklarasi:
+        return ["deklarasi_model_30s hilang; beat model acuan 30s wajib deklarasi lengkap (environment §1O)"]
+    out=[]
+    for k,v in WAJIB.items():
+        if deklarasi.get(k)!=v:
+            out.append(f"deklarasi_model_30s.{k}={deklarasi.get(k)!r}, wajib {v!r} (model 30s manual, §1O)")
+    # jalan §1G: tampil di zoom menengah/dekat, kosong di dunia
+    if frame_km is not None:
+        jalan=deklarasi.get("jalan_tampil")
+        if frame_km<8000 and jalan is not True:
+            out.append("jalan_tampil wajib true di zoom menengah/dekat (model 30s: road dashed tampil, §1G/§1O)")
+        if frame_km>=8000 and jalan not in (False,None):
+            out.append("jalan_tampil di level dunia wajib false/kosong (§1N sungai-jalan world road kosong)")
+    if deklarasi.get("base_sumber") not in ("dem","ne-sr-grade-v4-uji"):
+        out.append("base_sumber wajib 'dem' atau 'ne-sr-grade-v4-uji' terlabel UJI (flash tanpa DEM belum divonis, §1O)")
+    return out

@@ -734,3 +734,21 @@ regeneration.
   move. Fern/Vox cut rates (19-39 and 21-29 cuts/min measured)
   are rejected for Atlas texture; Atlas measured 4.98 cuts/min,
   median shot 9.37 s, on the locked prologue sample only.
+
+## Model acuan prolog 30s manual [Skipper 2026-12-27 19:38]
+
+- Canonical home environment §1O; di sini konsekuensi
+  shot-plan saja, angka tidak disalin. Beat peta model ini
+  menyatakan `model_acuan:"prolog-30s-manual"` +
+  `deklarasi_model_30s` lengkap (pin aset berhierarki, jalan
+  per pita zoom, base_sumber, furniture segar, tanpa warp/
+  border frame, wash reveal sesudah kamera settle, chip
+  merah hanya tahun berganti, SFX terikat reveal, encode
+  medium); gate 08 `model_30s` FAIL bila menyimpang.
+- Shot-plan menulis momen reveal wash + cue SFX-nya, timing
+  ganti kartu subtitle, dan durasi ken-burns still per beat;
+  renderer tidak menggesernya diam-diam.
+- Pertanyaan terbuka §1O (wash model/colour, kepadatan
+  label, base flash, blend ujung zoom, timing subtitle,
+  area wash flash) menunggu vonis Skipper; plan tidak
+  mengarang jawabannya.

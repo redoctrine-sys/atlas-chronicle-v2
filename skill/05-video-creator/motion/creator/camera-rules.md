@@ -147,3 +147,11 @@ to Skipper. Superseded/rejected items live in
   plan stage by 04 shotplan_check. Execution/QC verify the named
   anchor is actually readable in the rendered frame — a zoom that
   lands on unanchored parchment FAILs, however smooth.
+
+- [Skipper 2026-12-27 19:38] Renderer mengikuti model acuan
+  prolog 30s manual (canonical home environment §1O), bukan
+  prolog full jalur renderer: furniture segar per frame dari
+  sumber, tanpa warp label/strip tepi/border frame, pin
+  city-pin berhierarki, jalan tampil zoom menengah/dekat,
+  wash reveal sesudah kamera settle. Warp keyframe full =
+  UJI terlabel saja sampai render-from-source per frame ada.

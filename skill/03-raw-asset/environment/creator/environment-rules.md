@@ -414,6 +414,74 @@ Urutan kanonik terbawah -> teratas, sama di semua beat peta
   `result/layer/20261227-baghdad-environment-layer-peta-sheet.png`
   (diagram stack + frame zoom Baghdad berlabel layer).
 
+## §1O Model acuan prolog 30s manual — canonical home [Skipper 2026-12-27 19:38 WIB]
+
+[Skipper 19:38 "Aku cocok dengan model 30s tadi. Yang full
+kurang"; 19:38 "Rekap. Lalu buat aturan shot plan dan
+renderer mengenai temuan ini. Kalau ada yang bertentangan
+dengan keputusanku. Tanyakan. Contoh wash model dan colour"]
+Acuan rasa shot-plan + renderer = uji prolog 30s manual
+(`skill/block-result/`, HEAD d70abb7), BUKAN prolog full jalur
+renderer. Rekap temuan: perbedaan wash/label-kota/jalan/
+base/zoom/chip/subtitle/SFX/pin/frame/warna/encode.
+
+Aturan mengikuti model 30s (tidak bertentangan keputusan
+sebelumnya):
+- Pin kota = aset city-pin terkunci berhierarki besar/sedang/
+  kecil daftar 87, marker membesar mengikuti zoom; titik code
+  r=8px full dilarang sebagai pengganti aset.
+- Jalan dashed tampil zoom menengah/dekat (§1G), sungai tipis
+  palet v4 + label sungai; jalan hilang di full = cacat.
+- Furniture/label digambar segar per frame dari sumber;
+  keyframe+warp yang menggeser label, strip tepi warp, dan
+  border tipis mengelilingi frame dilarang; frame full-bleed.
+  Warp hanya UJI terlabel, bukan jalur produksi.
+- Wash reveal sesudah kamera settle (hold non-wash lalu
+  reveal), bukan sudah tampil sejak keyframe zoom pertama;
+  cue SFX wash/marker terikat momen reveal itu, satu reveal
+  satu pasang cue, bukan cue dobel di awal beat.
+- Chip tahun merah hanya bila angka tahun berganti dari beat
+  sebelumnya; tanggal/bulan dalam tahun sama (10 Feb 1258,
+  Feb 1258) chip parchment, flag tahun_berubah JSON lama yang
+  memerahkan keduanya = cacat data, perbaiki di shot-plan.
+- Subtitle light satu kartu; timing ganti kartu dinyatakan di
+  shot-plan per beat (metode satu episode konsisten, lihat
+  pertanyaan terbuka), tidak bergeser diam-diam antar jalur.
+- Still ken-burns dinyatakan durasinya = durasi beat penuh.
+- Encode 1920x1080 24fps CRF17 preset medium (manual
+  10,0 Mbps); veryfast full 4,66 Mbps ditolak untuk hasil
+  yang divonis mata Skipper.
+- Warna/relief mengikuti base palet v4 lembut manual; frame
+  full lebih terang/keras = penyimpangan resep, cek §1L.
+- Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
+  + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
+  base_sumber/furniture_segar_per_frame/warp/border_frame/
+  wash_reveal/chip_merah_hanya_tahun_berubah/
+  sfx_terikat_reveal/encode_preset), satu definisi gate
+  `creator/scripts/model_30s.py`, ditegakkan gate 08
+  `model_30s`. Shot-rules 04 + camera-rules 05 menunjuk sini.
+
+PERTANYAAN TERBUKA untuk Skipper — bertentangan dengan
+keputusan sebelumnya, TIDAK diputuskan aturan ini:
+1. Wash model: motif D fill vermilion manual 30s vs opsi C
+   border+tint terkunci 18:24 + tint dunia 18:41. Model 30s
+   menang utuh, opsi C tetap, atau opsi C dengan rasa reveal
+   30s? Sampai dijawab gate wash tetap §1M opsi C.
+2. Wash colour per pihak: pigmen pengganti biru lama (mis.
+   vermilion Abbasid, plum Mongol) belum divonis; daftar
+   pigmen final per pihak?
+3. Kepadatan label: kaya 23-24 label manual vs furniture
+   renggang §1A (maks 2-3 wilayah zoom dekat). Angka/target
+   kepadatan per pita frame_km?
+4. Base flash tanpa DEM: NE 10m+SR_50M grade v4 diterima
+   terlabel, atau wajib tile DEM tiap lokasi flash?
+5. Blend 7/8 frame di ujung zoom manual vs cut/zoom bersih:
+   dipertahankan sebagai grammar atau cacat manual?
+6. Timing subtitle: detik tetap manual vs bobot panjang teks
+   full, mana yang jadi aturan episode?
+7. Area wash flash: tiap area VO disebut di-wash (full)
+   vs hanya area event utama (manual hanya Abbasid)?
+
 ## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
 
 [SUPERSEDED 2026-12-27 15:03 WIB oleh §1L palet v4 terkunci —

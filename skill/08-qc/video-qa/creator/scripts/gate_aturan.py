@@ -76,6 +76,7 @@ try:
     from wash_warna import cek_deklarasi_wash as _cek_deklarasi_wash
     from layer_peta import cek_deklarasi_layer as _cek_deklarasi_layer
     from renderer_opsi_c import cek_piksel_opsi_c as _cek_piksel_opsi_c
+    from model_30s import cek_deklarasi_model_30s as _cek_model_30s
 except ImportError:  # salinan di luar layout repo: gagal tertutup
     def _cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
                             frame_km=None):
@@ -89,6 +90,9 @@ except ImportError:  # salinan di luar layout repo: gagal tertutup
         return ['renderer_opsi_c.py (environment §1M) tidak '
                 'ditemukan; piksel wash NOT MEASURED']
 
+    def _cek_model_30s(deklarasi, frame_km=None):
+        return ['model_30s.py (environment §1O) tidak tersedia; '
+                'gagal tertutup']
     def _cek_deklarasi_layer(deklarasi):
         return ['layer_peta.py (environment §1N) tidak '
                 'ditemukan; urutan layer NOT MEASURED, beat '
@@ -449,6 +453,18 @@ def cek_beat_aturan(beat, shot=None):
         for pesan in _cek_deklarasi_layer(
                 dl_layer if _ada_layer else None):
             add('layer_peta', '%s: %s' % (bid, pesan))
+
+    # --- model acuan prolog 30s manual §1O --------------------------
+    if peta:
+        _ma, _ada_ma = _ambil(beat, shot, 'model_acuan')
+        _dm, _ada_dm = _ambil(beat, shot, 'deklarasi_model_30s')
+        if _ada_ma and str(_ma).strip() == 'prolog-30s-manual':
+            for pesan in _cek_model_30s(_dm if _ada_dm else None,
+                                        frame_km):
+                add('model_30s', '%s: %s' % (bid, pesan))
+        elif _ada_dm:
+            for pesan in _cek_model_30s(_dm, frame_km):
+                add('model_30s', '%s: %s' % (bid, pesan))
 
     # --- wash hanya negara VO / area event; non-wash sah ------------
     if peta:

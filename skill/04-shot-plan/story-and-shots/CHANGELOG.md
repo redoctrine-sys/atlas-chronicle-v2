@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.13.0] - 2026-12-27
+
+- Model acuan prolog 30s manual (environment §1O): deklarasi
+  beat model_acuan+deklarasi_model_30s, momen reveal/SFX/
+  subtitle/ken-burns ditulis plan; pertanyaan terbuka §1O
+  menunggu Skipper.
+
 ## [2.12.0] - 2026-12-27
 
 - Wash opsi C [LOCKED Skipper 18:24, canonical home

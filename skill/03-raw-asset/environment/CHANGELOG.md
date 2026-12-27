@@ -1,5 +1,13 @@
 # Changelog — environment
 
+## [2026-12-27] Model acuan prolog 30s manual §1O (Skipper 19:38)
+
+- Model 30s manual jadi acuan shot-plan/renderer, full kurang.
+- Aturan pin/jalan/furniture segar/tanpa warp-border/reveal
+  sesudah settle/chip/SFX/encode medium + gate model_30s.py.
+- Wash model/colour dll bertentangan: pertanyaan terbuka
+  §1O, tidak diputuskan; gate wash tetap §1M opsi C.
+
 ## [2026-12-27] Wash dunia tint saja + link renderer (Skipper 18:41)
 
 - Level dunia frame_km>=8000: tint 0,20 tanpa border/garis

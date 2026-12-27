@@ -857,7 +857,8 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
     """Mask gate + composite-base gate (environment §1D [LOCKED]).
 
     negara_vo[] = polities named in this beat's VO; mask[] = polities
-    whose wash/border/label is drawn. Mask outside negara_vo FAILs
+    whose wash/border/label is drawn. Mask outside negara_vo +
+    event_negara (area event §1D/§1N, kanonik alias) FAILs
     (tier_render.check_mask_gate, alias-aware). A negara_vo entry the
     alias table cannot evidence in the VO text FAILs (lane D2).
     jenis_base komposit|polos:
@@ -913,9 +914,32 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
                              f"{NEGARA_ALIAS[canon]}; negara_vo is what "
                              "the VO names, not a planner assertion "
                              "(environment §1D mask gate)")
-        for bad in check_mask_gate(negara_vo, mask):
+        # Area event sah tanpa nama VO (§1D/§1N: wash hanya negara
+        # disebut VO/area event; selaras gate 08 wash_event).
+        # event_negara wajib kanonik alias table, bukan karangan.
+        event = []
+        for kunci_ev in ("event_negara", "area_event", "event_area",
+                         "negara_event"):
+            nilai_ev = b.get(kunci_ev)
+            if nilai_ev is None:
+                continue
+            if not (isinstance(nilai_ev, list)
+                    and all(isinstance(x, str) for x in nilai_ev)):
+                fails.append(f"{k}: {kunci_ev} must be a list of "
+                             "polity names (area event §1D)")
+                continue
+            for nama_ev in nilai_ev:
+                if canonical_negara(nama_ev) is None:
+                    fails.append(f"{k}: {kunci_ev} {nama_ev!r} not in "
+                                 "the party alias table; area event "
+                                 "tak terverifikasi tidak membuka "
+                                 "wash (environment §1D mask gate)")
+                else:
+                    event.append(nama_ev)
+        for bad in check_mask_gate(list(negara_vo) + event, mask):
             fails.append(f"{k}: mask {bad!r} drawn but not named in VO "
-                         f"(negara_vo={negara_vo}); unnamed neighbours stay "
+                         f"or declared area event (negara_vo={negara_vo}, "
+                         f"event_negara={event}); unnamed neighbours stay "
                          "plain parchment (environment §1D mask gate)")
         # Cross-checks (Opus P1-1): negara/mask [] must not silently
         # allow wash/labels/identity for unnamed parties, and a

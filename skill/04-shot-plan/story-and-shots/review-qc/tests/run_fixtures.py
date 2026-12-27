@@ -1202,6 +1202,25 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-L label power/city/river tanpa wash PASS §1M",
                rc == 0 and "PASS" in out, out)
+        # 04-L2: wash area event tanpa nama VO PASS (§1D/§1N),
+        # event karangan FAIL, mask tanpa VO/event FAIL.
+        m = copy.deepcopy(good)
+        m["beats"][1]["negara_vo"] = []
+        m["beats"][1]["event_negara"] = ["abbasid"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-L2 wash area event Abbasid tanpa nama VO PASS §1D",
+               rc == 0 and "PASS" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["negara_vo"] = []
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-L2 mask tanpa VO/event FAIL §1D",
+               rc == 1 and "area event" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["negara_vo"] = []
+        m["beats"][1]["event_negara"] = ["atlantis"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-L2 event_negara karangan FAIL §1D",
+               rc == 1 and "alias table" in out, out)
         # 04-M: urutan layer peta §1N [LOCKED 2026-12-27 17:23]
         m = copy.deepcopy(good)
         lay = m["beats"][1]["deklarasi_layer"]

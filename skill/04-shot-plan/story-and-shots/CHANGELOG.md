@@ -1,5 +1,15 @@
 # Changelog — story-and-shots
 
+## [2.11.0] - 2026-12-27
+
+- Mask gate shotplan_check selaras §1D/§1N + gate 08: wash sah
+  untuk negara disebut VO ATAU area event terdeklarasi
+  (event_negara/area_event, wajib kanonik alias table; event
+  karangan FAIL). Sebelumnya wash area event Abbasid prolog
+  (VO tidak menyebut Abbasid) FAIL di 04 padahal PASS di 08.
+  Probe 04-L2 (event PASS, tanpa VO/event FAIL, karangan FAIL);
+  fixtures 181/181 PASS.
+
 ## [2.10.0] - 2026-12-27
 
 - Urutan layer peta §1N [LOCKED Skipper 17:23]: shot-rules +

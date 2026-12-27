@@ -1,5 +1,18 @@
 # Changelog — environment
 
+## [6.24.0] - 2026-12-27
+
+- Sheet layer §1N diperbaiki sesudah protes Skipper (nama kota
+  tertimpa wash): penyebab sheet lama contoh frame hasil recolor
+  frame jadi — label baked tertimpa wash vermilion, lalu chip
+  kotak ditempel meleset. Contoh baru dirender dari sumber:
+  base palet v4 -> wash motif D vermilion (196,64,38) [UJI] ->
+  sungai-jalan -> pin daftar 87 -> label power/city/river §1H
+  Cormorant SC+Italianno sesudah wash tanpa chip kotak ->
+  chip-tahun -> subtitle light; label terbaca penuh
+  (result/layer/ sheet yang sama). Gate layer_peta fixture
+  label di bawah wash FAIL (04-M + 08, terverifikasi ulang).
+
 ## [6.23.0] - 2026-12-27
 
 - §1N urutan layer peta [LOCKED Skipper 17:23]: base-map ->

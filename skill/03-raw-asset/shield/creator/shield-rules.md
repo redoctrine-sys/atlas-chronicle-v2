@@ -44,8 +44,8 @@ live in `../flag/` and `../coa/`, shield tokens in
 Shield token adalah komponen, tidak menjawab sendiri dan
 tidak berdiri sendiri di zoom jauh sebagai penanda unit.
 Pemakaian: leader shield di samping pasukan war/micro
-(environment §1A), layer CoA banner-nama
-(`../banner-label/`), shield kartu/data, dan shield label
+(environment §1A), layer CoA banner-nama + layer2 banner kain dua layer
+(`../banner-label/`, centered margin>=8px), shield kartu/data, dan shield label
 nama negara/kota penting (typography T-09) — semuanya shield
 CoA terkunci yang sama dari `result/` [lane A rescan
 2026-12-27: shield kartu/label = CoA terkunci, bukan token

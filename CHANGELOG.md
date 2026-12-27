@@ -1,5 +1,10 @@
 # Changelog — repository root
 
+## [2026-12-27] Audit keputusan sesi lanjutan (Skipper 20:00)
+
+- Format aset dua bubble + pengecualian MP4 block-result di README root; classifier UJI=test; schema/gate banner dua layer di 04; guard script banner lama; blok_renderer ditandai bukan jalur model 30s.
+
+
 ## [2026-12-27] skill/block-result/ shelf (Skipper 19:32–19:33)
 
 - Who: Kowalski, on Skipper's order.

@@ -205,7 +205,8 @@ Field mapping to 07/08: `kode`→`id`, `vo`→`teks_kanon`,
 
 Troop beats: `pasukan[]{pihak, pemimpin, unit, aksi, kata_pemicu,
 mulai, selesai, gerak|kontak, wujud, varian, induk, label_asal,
-warna, banner{bentuk, warna_kain, aset_ref}}` — a listed party
+warna, banner{bentuk, warna_kain, tekstur, layer1_ref,
+layer2_ref, coa_centered, margin_px}}` — a listed party
 with neither motion nor contact that beat must not be drawn or
 legended; the gate fails it so the plan removes it.
 Representation follows zoom (§1A): `wujud: banner` cloth marks
@@ -216,6 +217,9 @@ unit; `varian: infanteri|leader|cav|arch|vassal` (vassal blok
 needs `label_asal` and a colour differing from `warna_induk`;
 vassal banner on kontinu is [TEST pending Skipper] WARN).
 `banner.bentuk: swallowtail|shield|membulat|lancip-v|hravenian`;
+banner dua layer [LOCKED 19:23/19:24]: layer1_ref +
+layer2_ref wajib file result banner-label terpisah,
+coa_centered:true, margin_px>=8 — hilang = FAIL gate.
 form+cloth colour stay fixed per party per episode (change
 WARNs [TEST]). Missing `wujud`/`varian`/`banner{}` WARNs NOT
 MEASURED — FAIL only enforces [LOCKED] rules (lane A).

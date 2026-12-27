@@ -416,7 +416,7 @@ def main():
         m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
                                      "wujud": "banner",
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam"}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29}}]
         rc, out = probe(manifest=m)
         expect("04-F/H banner cloth + pasukan[] on kontinu PASSes §1A (reversed)",
                rc == 0 and "banner" not in out, out)
@@ -928,7 +928,7 @@ def main():
         m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
                                      "wujud": "banner",
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam"}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29}}]
         m["beats"][1]["identitas_pihak"] = [
             {"pihak": "mongol", "cara": "banner-nama"}]
         rc, out = probe(manifest=m)
@@ -973,7 +973,7 @@ def main():
         m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
                                      "kontak": True, "wujud": "banner",
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam"}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29}}]
         rc, out = probe(manifest=m)
         expect("04-I contact on kontinu WARNs [TEST pending Skipper], PASS",
                rc == 0 and "contact mark on kontinu" in out, out)

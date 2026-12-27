@@ -93,7 +93,7 @@ def classify_status(status):
         return "episode-material"
     if "unselected" in t:
         return "unselected"
-    if lead.startswith("test") or "[test" in t or t == "candidate":
+    if lead.startswith(("test", "uji")) or "[test" in t or "[uji" in t or t == "candidate":
         return "test"
     if t.startswith("locked") or (
             ("locked" in t or "terkunci" in t)

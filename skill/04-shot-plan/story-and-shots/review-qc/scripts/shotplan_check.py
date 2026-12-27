@@ -723,8 +723,8 @@ def check_lane_a(k, b, stage, fails, warns, held):
                              "vassal zoom-jauh: warns, does not hold gate]")
         banner = p.get("banner")
         if wujud == "banner" and not isinstance(banner, dict):
-            warns.append(f"{k}: pasukan {pihak!r} wujud banner without "
-                         "banner{{bentuk,warna_kain,aset_ref}} [TEST: warns]")
+            fails.append(f"{k}: pasukan {pihak!r} wujud banner without "
+                         "banner{{bentuk,warna_kain,layer1_ref,layer2_ref,coa_centered,margin_px}} [LOCKED 19:24]")
         if isinstance(banner, dict):
             if banner.get("bentuk") is not None \
                     and banner["bentuk"] not in BENTUK_BANNER:
@@ -732,6 +732,11 @@ def check_lane_a(k, b, stage, fails, warns, held):
                              f"{banner['bentuk']!r} not in "
                              f"{sorted(BENTUK_BANNER)} (banner-label "
                              "locked 5 forms)")
+            if wujud == "banner":
+                if not banner.get("layer1_ref") or not banner.get("layer2_ref"):
+                    fails.append(f"{k}: pasukan {pihak!r} banner wajib layer1_ref+layer2_ref terpisah [LOCKED 19:24]")
+                if banner.get("coa_centered") is not True or not isinstance(banner.get("margin_px"), (int, float)) or banner["margin_px"] < 8:
+                    fails.append(f"{k}: pasukan {pihak!r} banner CoA wajib centered margin>=8px [LOCKED 19:23]")
             banner_forms.append((pihak, banner.get("bentuk"),
                                  banner.get("warna_kain")))
         if p.get("kata_pemicu") and not word_in(p["kata_pemicu"],

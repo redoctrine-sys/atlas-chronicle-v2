@@ -296,6 +296,10 @@ def save_entry(entries, alpha_dir, img, name, licence, status, source,
 
 
 def main():
+    raise SystemExit(
+        "SUPERSEDED 2026-12-27 19:50: set gemini-detail "
+        "dihapus Skipper; banner aktif troop generatif dua "
+        "layer (banner_layers.py), script ini provenance saja")
     ap = argparse.ArgumentParser()
     ap.add_argument("--alpha-dir", default="result")
     args = ap.parse_args()

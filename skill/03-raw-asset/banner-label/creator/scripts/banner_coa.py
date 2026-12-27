@@ -255,6 +255,9 @@ def write_alpha(alpha_dir):
 
 
 if __name__ == "__main__":
+    raise SystemExit(
+        "SUPERSEDED 2026-12-27: banner varian lama baked "
+        "dihapus; aktif dua layer banner_layers.py")
     ap = argparse.ArgumentParser()
     ap.add_argument("--alpha-dir", required=True)
     args = ap.parse_args()

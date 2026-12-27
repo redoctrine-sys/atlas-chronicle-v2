@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Block renderer lane E (Skipper 2026-12-26 malam: "jika ada engine
+"""[BUKAN jalur model 30s §1O — wash statis/label bakar/
+subtitle lama; jalur produksi render_frame_peta.py]
+Block renderer lane E (Skipper 2026-12-26 malam: "jika ada engine
 yang bisa dibangun maka bangun... besok pagi udah bisa produksi
 beberapa blok"). Smallest honest path: PIL frame composition at
 1920x1080/24fps piped to ffmpeg, VO per line (real wav, never

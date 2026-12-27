@@ -23,7 +23,8 @@ licence, required vs optional, VM status) live in
 root-level changes are logged in root `CHANGELOG.md`. Episode
 assets enter this repository under their owning skill (Skipper
 2026-12-25 17:05); unreleased episode MP4/VO and credentials
-never enter.
+never enter — kecuali proof clip block-result yang
+Skipper perintahkan upload (prolog 30s UJI 2026-12-27).
 
 ```text
 reference/             BEFORE the skill stages
@@ -82,6 +83,7 @@ fixtures in `scripts/tests/run_fixtures.py`).
 | Joining shots, whole subtitles, loudness master, encode, upload | `skill/07-assembly/assembly-and-delivery/` |
 | Continuity + final video QC gates | `skill/08-qc/continuity-review|video-qa/` |
 | Work results | producing skill's `result/` (naming below) |
+| Rendered block proof clips | `skill/block-result/` (rak root skill, bukan tahap) |
 | Root structure/workflow/versioning rules | this README |
 
 Similar-boundary rulings (the places wrong-foldering happens):
@@ -208,3 +210,14 @@ version and adds a changelog entry in the same commit:
 
 Result files carry their own version in the file name (above),
 bumped by the same rules.
+
+## Format laporan aset terpakai/belum [Skipper 2026-12-27 19:04]
+
+Bila Skipper bertanya aset apa yang sudah dan belum
+dipakai: per kategori urut dari paling atas, dua bubble
+terpisah — bubble 1 image yang sudah terpakai +
+deskripsinya, bubble 2 image yang belum dipakai +
+deskripsinya. Bukan tabel/sheet gabungan. "Sudah
+terpakai" hanya bila masuk shot-plan instance + jalur
+renderer produksi; frame uji manual disebut uji, bukan
+terpakai (koreksi banner 19:07).

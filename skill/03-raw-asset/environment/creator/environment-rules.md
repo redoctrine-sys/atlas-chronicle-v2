@@ -55,8 +55,9 @@ is locked by this section.
   legend are conditional only: shown briefly for
   re-orientation after the clean cut into war/micro, then
   they fade out. A permanent inset/legend column fails review.
-- Labels: territory labels sparse at world zoom, fewer as the
-  zoom closes in, at most 2–3 territory labels at close zoom;
+- Labels: territory labels sparse at world zoom, at most
+  2-3 territory labels at close zoom (kelas wilayah saja;
+  total label kaya 23-24 zoom menengah/dekat §1O vonis 3);
   important-city labels appear at close zoom. Label power
   (wilayah/negara), city, dan river boleh tampil saat zoom
   [LOCKED Skipper 2026-12-27 15:55 WIB, §1M]: highlight wilayah
@@ -659,8 +660,8 @@ sebelumnya):
     tetap artefak uji ber-bug; render berikutnya wajib
     tanpa bingkai.
   * 9 "Compass pakai generatif": kompas = aset generatif
-    alpha (bukan rose code-drawn manual, bukan sketch
-    lama); fade/posisi mengikuti 30s (world saja, fade
+    alpha §1A (sketch compass rose generatif terkunci
+    2026-12-26, bukan rose code-drawn manual); fade/posisi mengikuti 30s (world saja, fade
     e 0->0,30). Deklarasi `kompas:"generatif-alpha"`.
     Label samudra + kredit data frame manual belum
     divonis terpisah.

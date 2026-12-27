@@ -72,6 +72,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from banner_coa import EU4, LIC, PARTIES, SRC_PAGE, cloth_colour, shield_file
+from coa_placement import place_coa
 from banner_generatif import BASE_COLOURS, lift_white
 
 ROOT = Path(__file__).resolve().parents[2]          # banner-label/
@@ -344,17 +345,14 @@ def main():
             shield = Image.open(shield_file(party)).convert("RGBA")
             cloth, info = cloth_colour(party, shield)
             img = recolour(base, hue_range, cloth, shape)
-            cw = bbox[2] - bbox[0]
-            sw = round(cw * 0.62)
-            sh = round(shield.height * sw / shield.width)
-            max_sh = round((bbox[3] - bbox[1]) * 0.38)
-            if sh > max_sh:
-                sw = round(sw * max_sh / sh)
-                sh = max_sh
-            token = shield.resize((sw, sh), Image.LANCZOS)
-            cx = (bbox[0] + bbox[2]) // 2
-            top = bbox[1] + round((bbox[3] - bbox[1]) * 0.36) - sh // 2
-            img.alpha_composite(token, (cx - sw // 2, top))
+            # CoA centered + margin >=8px dari border bendera
+            # [LOCKED Skipper 2026-12-27 19:23, coa_placement.py].
+            # Margin 8px pada resolusi aset akhir (OUT_H);
+            # skala ke resolusi base sebelum finish() resize.
+            info["coa_bbox"] = list(place_coa(
+                img, bbox, shield,
+                min_margin=math.ceil(8 * img.height / OUT_H)))
+            info["cloth_bbox"] = list(bbox)
             game = "eu4" if party in EU4 else "ck3"
             save_entry(
                 entries, alpha_dir, finish(img),

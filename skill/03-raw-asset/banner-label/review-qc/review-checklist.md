@@ -75,3 +75,8 @@ Rules in `../creator/banner-label-rules.md`.
 - Legend = drawn parties only; labels uncovered.
 - Ownership checker PASS with `banner-label` registered; code only
   in `creator/scripts/`, images only in `result/`.
+
+- [ ] CoA di bendera centered (pusat = pusat kain, ±1px)
+  dan margin border CoA ke border bendera >= 8px semua
+  sisi, tidak beririsan [LOCKED Skipper 2026-12-27 19:23;
+  gate `creator/scripts/coa_placement.py`].

@@ -56,6 +56,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from banner_troop import draw_banner
+from coa_placement import place_coa
 
 ROOT = Path(__file__).resolve().parents[2]          # banner-label/
 RAW = ROOT.parent                                    # 03-raw-asset/
@@ -200,19 +201,15 @@ def render_info(party):
     d = ImageDraw.Draw(canvas)
     draw_banner(d, POLE_X, BASE_Y, cloth,
                 BANNER_W, BANNER_H, charge="coa")
-    # Shield CoA di kain: pusat sama dengan shield kertas lama
-    # di draw_banner (cx = x + 3sx + w/2, cy = top + 0.42h).
-    sx = BANNER_W / 38.0
-    cx = POLE_X + 3 * sx + BANNER_W / 2
-    cy = (BASE_Y - BANNER_H) + BANNER_H * 0.42
-    bbox = shield.getchannel("A").getbbox()
-    if bbox:
-        shield = shield.crop(bbox)
-    shield.thumbnail((int(BANNER_W * 0.62), int(BANNER_H * 0.38)),
-                     Image.LANCZOS)
-    canvas.alpha_composite(
-        shield, (round(cx - shield.width / 2),
-                 round(cy - shield.height / 2)))
+    # CoA centered di kain + margin >=8px dari border bendera
+    # [LOCKED Skipper 2026-12-27 19:23, coa_placement.py].
+    sx, sy = BANNER_W / 38.0, BANNER_H / 104.0
+    top = BASE_Y - BANNER_H
+    cloth_bbox = (round(POLE_X + 3 * sx), round(top + 6 * sy),
+                  round(POLE_X + 3 * sx + BANNER_W),
+                  round(top + BANNER_H - 8 * sy))
+    info["coa_bbox"] = list(place_coa(canvas, cloth_bbox, shield))
+    info["cloth_bbox"] = list(cloth_bbox)
     return canvas, info
 
 

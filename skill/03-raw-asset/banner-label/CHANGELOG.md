@@ -1,6 +1,20 @@
 # Changelog — banner-label
 
 
+## [1.15.0] - 2026-12-27
+
+- Who: Kowalski, atas perintah Skipper 2026-12-27 19:23 WIB.
+- What: Aturan penempatan CoA di bendera terkunci — selalu
+  centered (pusat bbox CoA = pusat bbox kain, toleransi 1px),
+  tidak beririsan border bendera, margin minimal 8px semua
+  sisi pada resolusi aset akhir; CoA melanggar diperkecil,
+  tidak digeser. Gate baru `creator/scripts/coa_placement.py`
+  dipakai `banner_coa.py` + `banner_gemini_detail.py`
+  (margin diskala ke OUT_H), test
+  `review-qc/tests/test_coa_placement.py` PASS.
+- Why: CoA contoh sebelumnya bisa dekat/menyentuh border
+  bendera dan tidak persis di tengah kain.
+
 ## [1.14.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

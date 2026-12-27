@@ -368,3 +368,13 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   beda warna dari induk + label asal [TEST pending Skipper].
   Pihak tanpa CoA/flag: laporkan kosong, jangan karang
   emblem; kain polos + label nama [TEST pending Skipper].
+- Penempatan CoA di bendera [LOCKED Skipper 2026-12-27
+  19:23 WIB]: CoA selalu **centered** (pusat bbox CoA =
+  pusat bbox kain, toleransi 1px) dan **tidak beririsan
+  dengan border bendera** — jarak border CoA ke border
+  bendera minimal **8px** di semua sisi pada resolusi aset
+  akhir. CoA yang melanggar diperkecil, tidak digeser dari
+  tengah. Gate: `creator/scripts/coa_placement.py`
+  (`place_coa`/`check_coa_placement`), dipakai
+  `banner_coa.py` dan `banner_gemini_detail.py`; pelanggaran
+  = error, bukan lolos diam-diam.

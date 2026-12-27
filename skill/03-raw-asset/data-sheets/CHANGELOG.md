@@ -1,5 +1,11 @@
 # Changelog — data-sheets
 
+## [4.8.0] - 2026-12-27
+
+- Who: Kowalski atas vonis Skipper 2026-12-27 20:03 WIB.
+- What: C3c date chip deleted (result/c3c 2 PNG + MANIFEST, catalog D-04, panel_datasheet model, checker variant); locked cards now T3/P3/A3 only. Year chip = code red-blip 30s model, environment §1O.
+- Why: Skipper: C3c was never locked by him.
+
 ## [4.7.1] - 2026-12-26
 
 - Who: Kowalski (lane D2), Opus gate review 612bd25, Skipper

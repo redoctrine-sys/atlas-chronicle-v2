@@ -40,8 +40,13 @@ Vonis Skipper 2026-12-27 19:53 WIB pertanyaan 8-11:
 bukan code-drawn; 10 "Sesuaikan dengan 30s" graticule+
 grain+vignette grammar; 11 "Boleh" plakat subtitle satu
 baris ala 30s boleh (plakat terkunci 2 baris tetap boleh).
-12 chip code vs terkunci: Skipper bertanya rancu? (19:58),
-belum divonis. 13 "cuma buat uji, generate lagi ketika
+12 chip code diputuskan Skipper 2026-12-27 20:03 "C3c ini
+ga pernah aku kunci. Hapus aja itu. Ganti yang code merah
+blip putih tadi dari 30s itu": C3c dihapus dari repo
+(aset/katalog/model/gate), chip tahun satu-satunya =
+code model 30s merah blip teks putih-krem 0,6 dtk saat
+tahun berganti, selain itu parchment tinta — ditegakkan
+di sini. 13 "cuma buat uji, generate lagi ketika
 full": audio satu-pass hanya UJI, bukan produksi.
 14 "Pakai yang di lock aja agar konsisten": marker kota
 pin city-pin terkunci sejak world, titik code dilarang.
@@ -68,6 +73,12 @@ WAJIB = {
  "border_frame": False,
  "wash_reveal": "sesudah-kamera-settle",
  "chip_merah_hanya_tahun_berubah": True,
+ "chip_tahun_model": "code-30s-merah-blip-putih",
+ "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+ "chip_tahun_font": "alegreyasans-bold-38",
+ "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+ "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+ "chip_c3c": False,
  "sfx_terikat_reveal": True,
  "encode_preset": "medium",
  "blend_awal_zoom_frame": 7,

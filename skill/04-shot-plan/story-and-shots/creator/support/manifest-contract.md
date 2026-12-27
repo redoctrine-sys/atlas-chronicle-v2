@@ -248,7 +248,7 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   cari-footage|belum-ada` — `belum-ada` without `celah_aset`
   FAILs; missing WARNs.
 - `kartu{varian, border, peletakan}` — `varian: t3|tokoh-a|
-  tokoh-b|p3|a3|c3c|tree|rantai|scroll`; scroll border never the
+  tokoh-b|p3|a3|tree|rantai|scroll`; scroll border never the
   same two in a row (FAIL, data-sheets scroll locked); tokoh-a/b
   must agree with `kartu_tokoh_variasi`. Data beat without
   `kartu{}` WARNs.

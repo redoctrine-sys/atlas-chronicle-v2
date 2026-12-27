@@ -89,7 +89,7 @@ def main(argv):
             test_types={"D-06","D-07","D-08","D-09","D-10","D-11","D-12","D-13","D-14","two-claims","timeline","debt-chain","two-city","map-list","vox-classic"}
             if it.get("card_type") in ("C3-seal","raw-vox"):
                 fails.append(f"{ident} card type rejected")
-            elif it.get("card_type") not in test_types|{"T3","P3","A3","C3c","family-tree","scroll","kartu-tokoh-a","kartu-tokoh-b"}:
+            elif it.get("card_type") not in test_types|{"T3","P3","A3","family-tree","scroll","kartu-tokoh-a","kartu-tokoh-b"}:
                 fails.append(f"{ident} unknown card_type")
             if it.get("card_type") in test_types and classify_status(it.get("status"))=="locked":
                 fails.append(f"{ident} test type presented as LOCKED")

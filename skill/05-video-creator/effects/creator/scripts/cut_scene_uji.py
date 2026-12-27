@@ -133,7 +133,7 @@ def _jenis_panel(s):
         m = re.search(r'\b(T3|P3|A3)\b', v)
         if m:
             return m.group(1)
-        if 'chip' in v.lower() or 'C3c' in v:
+        if 'chip' in v.lower():
             return 'chip'
         if 'still' in v.lower():
             return 'still'

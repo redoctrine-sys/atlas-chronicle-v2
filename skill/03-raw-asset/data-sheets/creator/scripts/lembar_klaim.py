@@ -29,7 +29,7 @@ VIGNETTE = (1230, 152, 1830, 482)
 INSET_XY = (614, 152)
 MODE_KELUARGA = {"klaim": "Klaim & banding (A3/D-06)", "banding": "Klaim & banding (D-09)",
  "before-after": "Klaim & banding (before-after di dalam keluarga)",
- "peristiwa": "Peristiwa (P3/C3c)", "quote": "Peristiwa/Klaim (quote-card di dalam keluarga)"}
+ "peristiwa": "Peristiwa (P3)", "quote": "Peristiwa/Klaim (quote-card di dalam keluarga)"}
 KEADAAN = ("kosong", "terisi", "redup")
 MAKS_KOLOM, MAKS_BARIS = 2, 4
 

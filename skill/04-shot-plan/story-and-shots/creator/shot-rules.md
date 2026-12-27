@@ -798,8 +798,9 @@ regeneration.
   19:58 (audio satu-pass hanya uji generate ulang full;
   marker pin terkunci sejak world; NE+SR khusus leg
   world->menengah syarat §1O, flash DEM); 12 chip code
-  belum divonis (rancu vs terkunci, rekomendasi terkunci)
-  — plan tidak mengarang jawabannya.
+  selesai 20:03: C3c dihapus (tidak pernah dikunci
+  Skipper), chip tahun code merah blip putih 30s
+  satu-satunya model (§1O).
 
 - Catatan vonis 1-15 + bug mask [Skipper 2026-12-27 19:59]:
   canonical environment §1O/§1M, konsekuensi plan saja di
@@ -807,5 +808,5 @@ regeneration.
   termasuk `mask_coverage_luar_panel:0` + `bingkai_pucat:false`
   (tanpa bingkai pucat, coverage luar panel 0); beat yang
   deklarasinya kurang = belum siap render, gate 08 FAIL.
-  Vonis 12 chip code belum divonis — plan tidak memilih
-  chip code vs terkunci diam-diam.
+  Vonis 12 selesai 20:03: plan menulis chip tahun code
+  merah blip putih §1O; C3c/ribbon dilarang.

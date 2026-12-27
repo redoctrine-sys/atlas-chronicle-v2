@@ -676,19 +676,23 @@ sebelumnya):
     "satu-baris-30s"/"terkunci-dua-baris", gate FAIL
     nilai lain/hilang.
 - Vonis pertanyaan 12-15 [Skipper 2026-12-27 19:58 WIB]:
-  * 12 chip code BELUM divonis; Skipper bertanya rancu?
-    Jawaban tercatat: chip manual AlegreyaSans-Bold 38
-    geometri code (x96 y84 h60 r6 shadow) BEDA keluarga
-    dari yang terkunci — furniture ep2+ Alegreya (subtitle/
-    legend/inset, Alegreya Sans superseded 2026-12-22
-    "not Alegreya Sans anymore"), permukaan Opus generatif
-    Cormorant SC+Italianno terkunci 2026-12-26 (plakat
-    judul/legend/subtitle alpha), date chip C3c ribbon
-    terkunci 2026-12-23. Dua-duanya aktif = rancu: agent
-    bisa ambil chip sans code di satu beat dan plakat
-    terkunci di beat lain. Rekomendasi Kowalski: pakai
-    yang terkunci, chip code hanya riwayat uji 30s —
-    menunggu vonis Skipper, belum aturan.
+  * 12 chip code [LOCKED Skipper 2026-12-27 20:03 WIB
+    "C3c ini ga pernah aku kunci. Hapus aja itu. Ganti
+    yang code merah blip putih tadi dari 30s itu"]: C3c
+    DIHAPUS dari repo (aset result/c3c, katalog D-04/T-12,
+    model panel_datasheet, varian gate shot-plan/QC) —
+    tidak pernah dikunci Skipper, klaim terkunci lama
+    gugur. Chip tahun satu-satunya model = code 30s:
+    AlegreyaSans-Bold 38, x96 y84 h60 r6, outline
+    (138,106,59) w2, shadow offset 4/5; blip merah
+    fill (179,38,30) teks putih-krem (255,243,214)
+    tepat 0,6 detik hanya saat angka tahun berganti;
+    selain itu fill parchment (248,235,203,242) teks
+    tinta (62,44,28). Deklarasi wajib
+    chip_tahun_model:"code-30s-merah-blip-putih" +
+    chip_tahun_geometri/font/warna_blip/warna_biasa
+    persis gate + chip_c3c:false; C3c/ribbon/plakat
+    chip lain FAIL gate model_30s.
   * 13 "Oh ini cuma buat uji. Nanti kita generate lagi
     ketika udah full": audio satu-pass manual (loudnorm
     I=-16 TP=-1 LRA=11, BGM tetap 0,08 tanpa ducking,
@@ -737,9 +741,8 @@ sebelumnya):
   06 (vonis 13), assembly 07 (encode/subtitle/audio
   generate ulang), QC 08 (gate model_30s/wash_warna)
   masing-masing memuat penunjuk + konsekuensi tahapnya
-  saja, angka tidak disalin ke sana. Vonis 12 chip code
-  tetap BELUM divonis di semua tahap; tidak ada tahap
-  yang boleh mengarang jawabannya.
+  saja, angka tidak disalin ke sana. Vonis 12 chip code selesai 20:03: C3c dihapus,
+  chip code merah blip putih 30s satu-satunya model.
 - Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
   + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
   base_sumber/furniture_segar_per_frame/warp/border_frame/
@@ -781,10 +784,11 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 9. [SELESAI Skipper 2026-12-27 19:53 "Compass pakai generatif"] Kompas aset generatif alpha. Aturan + gate di atas (§1O).
 10. [SELESAI Skipper 2026-12-27 19:53 "Sesuaikan dengan 30s"] Graticule+grain+vignette grammar 30s. Aturan + gate di atas (§1O).
 11. [SELESAI Skipper 2026-12-27 19:53 "Boleh"] Plakat subtitle satu baris ala 30s boleh. Aturan + gate di atas (§1O).
-12. [BELUM DIVONIS Skipper 2026-12-27 19:58 bertanya
-    rancu?] Chip code AlegreyaSans vs typography
-    terkunci: jawaban+rekomendasi Kowalski di vonis
-    12-15 di atas (rancu bila dua aktif; pakai terkunci).
+12. [SELESAI Skipper 2026-12-27 20:03 "C3c ini ga
+    pernah aku kunci. Hapus aja itu. Ganti yang code
+    merah blip putih tadi dari 30s itu"] C3c dihapus;
+    chip tahun code 30s merah blip putih satu-satunya
+    model. Aturan + gate di atas (§1O).
 13. [SELESAI Skipper 2026-12-27 19:58] Audio satu-pass
     hanya uji, generate ulang saat full. Aturan di atas.
 14. [SELESAI Skipper 2026-12-27 19:58] Marker pin

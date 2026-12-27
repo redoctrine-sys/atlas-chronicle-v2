@@ -97,7 +97,7 @@ stated.
 
 - [LOCKED 2026-12-23] Panel set variation 3: T3 figure (portrait,
   name, shield 50×61 aligned with title), P3 event+consequence,
-  A3 numbers hedge-first, C3c date chip. Vox-classic data-sheet
+  A3 numbers hedge-first. Year chip code red-blip §1O. Vox-classic data-sheet
   model is [TEST 2026-12-24] and does not replace the locked set.
 - [TEST 2026-12-24] Fullscreen vs panel follows amount of
   information: much detail fullscreen, little detail as a panel

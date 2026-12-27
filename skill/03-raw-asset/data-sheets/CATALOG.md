@@ -23,14 +23,13 @@ renderer
 config
 `~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/engine-block/configs/panel-data-sheet.json`.
 
-## Locked variation-3 cards (4)
+## Locked variation-3 cards (3)
 
 | # | Name | v1 source (exact) | Type | v1 status | Licence | Selection |
 |---|---|---|---|---|---|---|
 | D-01 | T3 — figure card | `~/workspace/engine-lanjut-20261218/skills/map-timeline/PANEL-DATA-SHEET.md`; `~/workspace/engine-lanjut-20261218/docs/PANEL-DATA-SHEET-TERKUNCI.md`; `~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1204/engine-block/mapstyle/panel_datasheet.py` | Data-sheet card (figure) | **Locked** (Skipper 2026-12-23 11:01 "Nice. Kunci ini", variation 3): generative outline court-card portrait in plaque-matching cream (symbolic token face, not a claim of the real face), name title in event red, shield 50×61 level with title+subtitle block; portrait box top flush with the name's cap height, bottom flush with the last data row; figure scaled proportionally with headroom, head/turban never cropped (crop only the lower figure). Wired into the production renderer `ep2_frame.compose_ep2` from `shot.panel_data`, with placement gate `cek_peletakan_t3` | Project-proprietary (font OFL 1.1; portrait assets are per-episode generated material, not in this catalog) | [UNSELECTED — awaiting Skipper selection] |
 | D-02 | P3 — event + consequence card | Same three sources as D-01 | Data-sheet card (event) | **Locked** variation 3 (2026-12-23): event title + chronology + consequence, same parchment furniture | Project-proprietary (font OFL 1.1) | [UNSELECTED — awaiting Skipper selection] |
 | D-03 | A3 — numbers, hedge-first card | Same three sources as D-01 | Data-sheet card (figures) | **Locked** variation 3 (2026-12-23): uncertainty is the headline, competing claims side by side with sources, the weaker claim dimmed, never struck through. The empty→filled column behaviour layered on A3 later is a separate test item (D-12) | Project-proprietary (font OFL 1.1) | [UNSELECTED — awaiting Skipper selection] |
-| D-04 | C3c — date chip card | Same three sources as D-01 | Data-sheet card (date chip) | **Locked** variation 3 (2026-12-23): red date ribbon above the plaque + event + day-distance note; C3 seal variant rejected. Typographic entry: `../typography/CATALOG.md` T-12 | Project-proprietary (font OFL 1.1) | [UNSELECTED — awaiting Skipper selection] |
 
 ## Approved additional type (1)
 
@@ -67,7 +66,7 @@ All five: one furniture family (parchment, Alegreya, event red),
 
 ## Explicitly not carried as candidates
 
-- C3 date seal — rejected 2026-12-23 in favour of C3c (D-04).
+- C3/C3c date chip — deleted 2026-12-27 20:03 WIB, Skipper: never locked by him; year chip is the code-drawn red-blip model (environment §1O).
 - Raw Vox look (dark background, large sans, yellow highlight,
   collage/halftone) — comparison example only 2026-12-24; only its
   sequencing technique was borrowed into D-11.

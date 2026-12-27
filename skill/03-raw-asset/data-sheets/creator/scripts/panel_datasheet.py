@@ -1,7 +1,8 @@
 """Panel data sheet variasi 3 — TERKUNCI vonis Skipper 2026-12-23.
 
-Empat model terkunci: T3 tokoh, P3 peristiwa+akibat, A3 angka
-hedge-first, C3c chip tanggal pita merah. Portrait tokoh generatif
+Tiga model terkunci: T3 tokoh, P3 peristiwa+akibat, A3 angka
+hedge-first. (C3c dihapus 2026-12-27 20:03, Skipper: tidak
+pernah dikunci; chip tahun code merah blip putih §1O.) Portrait tokoh generatif
 outline court-card krem (token panel, wajah simbolik — bukan klaim
 wajah asli, pengecualian sadar dari siluet still), judul nama tokoh
 merah peristiwa. Peletakan (koreksi Skipper 10:55 + 10:57): tepi atas kotak
@@ -40,8 +41,6 @@ PANEL_DATA_SHEET = {
     "peristiwa_P3": {"isi": "judul peristiwa + kronologi + akibat"},
     "angka_A3": {"isi": "hedge-first: ketidakpastian jadi judul, "
                         "klaim berdampingan + sumber, redup bukan coret"},
-    "chip_tanggal_C3c": {"isi": "pita tanggal merah di atas plakat + "
-                                "peristiwa + keterangan jarak hari"},
     "gaya": {"isi_plakat": [246, 236, 212], "bingkai_sepia": [122, 90, 52],
              "merah_peristiwa": [154, 44, 36], "tinta": [58, 42, 26],
              "font": "Cormorant SC + Italianno utama; Alegreya opsi kedua terdokumentasi (typography result/font, OFL) 2026-12-26"},
@@ -76,7 +75,7 @@ def cek_peletakan_t3(kotak_portrait, judul_atas, baris_terakhir_bawah,
 # --- Renderer produksi panel data sheet (kunci penuh Skipper
 # 2026-12-23 11:01 "Nice. Kunci ini") -------------------------------
 # Dipanggil ep2_frame.compose_ep2 dari shot["panel_data"]:
-#   {"model": "T3"|"P3"|"A3"|"C3c", ...isi per model...}
+#   {"model": "T3"|"P3"|"A3", ...isi per model...}
 # T3: nama, subjudul, baris [[label, nilai] x4], portrait (path
 #     relatif root aset / absolut), shield_warna [r,g,b] (polos,
 #     tanpa emblem karangan).
@@ -85,7 +84,6 @@ def cek_peletakan_t3(kotak_portrait, judul_atas, baris_terakhir_bawah,
 #     redup (bool: klaim diredupkan, bukan dicoret); keadaan per klaim
 #     lihat A3_KEADAAN.
 # POHON: keadaan (nama keadaan di data/pohon-mongol.json).
-# C3c: tanggal, peristiwa, jarak (keterangan jarak hari).
 # Panel di sisi kiri kosong, tidak menabrak inset/legend kanan
 # atas dan subtitle bawah tengah. Mengembalikan (rect, galat_gate).
 import os as _os
@@ -335,23 +333,6 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         d.text((84, 226), data["hedge"], font=_font(38, sc=True),
                fill=_MERAH, anchor="la")
         return rect, galat + _a3_klaim(d, data)
-    if model == "C3c":
-        rect = (56, 198, 520, 340)
-        _plakat(frame, rect)
-        d = ImageDraw.Draw(frame)
-        galat = []
-        _cek_teks(galat, "C3c tanggal", data["tanggal"], _font(34, sc=True), 496 - 84)
-        _cek_teks(galat, "C3c peristiwa", data.get("peristiwa", ""), _font(30), 496 - 84)
-        _cek_teks(galat, "C3c jarak", data.get("jarak", ""), _font(25), 496 - 84)
-        d.rectangle([56, 198, 520, 252], fill=_MERAH)
-        d.text((84, 208), str(data["tanggal"]), font=_font(34, sc=True),
-               fill=(246, 239, 222), anchor="la")
-        d.text((84, 268), str(data.get("peristiwa", "")),
-               font=_font(30), fill=_TINTA, anchor="la")
-        if data.get("jarak"):
-            d.text((84, 306), str(data["jarak"]), font=_font(25),
-                   fill=_TINTA, anchor="la")
-        return rect, galat
     if model == "POHON":
         # fullscreen; isi dari data/pohon-mongol.json (pohon_keluarga.py)
         try:
@@ -362,4 +343,4 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         frame.paste(gambar, (0, 0))
         return (0, 0, 1920, 1080), galat
     return None, ["model panel data sheet tidak dikenal: %r "
-                  "(terkunci T3/P3/A3/C3c)" % (model,)]
+                  "(terkunci T3/P3/A3; C3c dihapus 2026-12-27)" % (model,)]

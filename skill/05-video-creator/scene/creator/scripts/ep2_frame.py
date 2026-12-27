@@ -579,7 +579,7 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
         out = Image.blend(out, _lapis, _alpha_il)
     rects["inset_legend_alpha"] = _alpha_il
     # Panel data sheet variasi 3 TERKUNCI (Skipper 2026-12-23
-    # 11:01 "Nice. Kunci ini"): T3/P3/A3/C3c dari shot panel_data,
+    # 11:01 "Nice. Kunci ini"): T3/P3/A3 dari shot panel_data,
     # digambar sesudah legend sebelum subtitle; rect + galat gate
     # dinyatakan apa adanya (anti lulus palsu).
     if shot.get("panel_data"):

@@ -131,7 +131,7 @@ def render_lima_keluarga(akar_result, akar_raw):
         (buka("data-sheets/result/t3/20261225-baghdad-data-sheets-t3-qutuz.png"),
          "1 Tokoh · T3 Qutuz (calon; Hulagu BELUM ADA)"),
         (buka("data-sheets/result/p3/20261225-baghdad-data-sheets-p3-baghdad.png"),
-         "2 Peristiwa · P3 Baghdad (+C3c, quote Juwayni)"),
+         "2 Peristiwa · P3 Baghdad (quote Juwayni)"),
         (lk.gambar(A3_KORBAN, ["redup", "terisi"]),
          "3 Klaim & banding · A3 korban, sumber menempel"),
         (pohon, "4 Relasi · pohon retak 1264, warna netral"),

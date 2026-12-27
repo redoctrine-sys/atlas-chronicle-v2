@@ -406,5 +406,6 @@ FAIL, bukan "tidak terukur lalu lolos".
   Deklarasi menyimpang/hilang = FAIL; gate menegakkan
   deklarasi, piksel temporal (reveal/blend/ramp/coverage
   aktual per frame) belum gate piksel — jangan klaim PASS
-  piksel dari deklarasi saja. Vonis 12 chip code belum
-  divonis, QC tidak mengarangnya.
+  piksel dari deklarasi saja. Vonis 12 selesai 20:03:
+  chip tahun code merah blip putih §1O, C3c dihapus;
+  deklarasi chip_c3c:true / model lain FAIL model_30s.

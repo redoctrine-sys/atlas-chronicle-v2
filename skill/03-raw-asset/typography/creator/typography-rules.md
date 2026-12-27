@@ -55,8 +55,9 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   (T-11): Alegreya Bold 15 px; inset parent chain per level is
   superseded; 272×154 size retained as starting value
   [TEST pending Skipper].
-- Date chip C3c (T-12): canonical home is data-sheets D-04;
-  typography only consumes its type sizes.
+- Year chip: code-drawn red-blip 30s model only
+  (environment §1O, Skipper 2026-12-27 20:03); C3c
+  deleted, never locked.
 - [LOCKED Skipper 2026-12-22] Top act title (T-13): centred
   `Act {act}. {Arc}: {Block} ({year})`, prologue/epilogue without
   Act/arc, acanthus above (T-18, generated once as an original,
@@ -194,6 +195,6 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 - Legend hanya simbol tampil yang tidak berlabel sendiri;
   entry Shield tidak masuk legend. Year top-left di zoom
   kontinu, date card menggantikannya di war/micro; dobel
-  dengan C3c data-sheets [TEST pending Skipper].
+  dengan chip tahun code §1O.
 - Teks lengkap OFL 1.1 Alegreya wajib ada di samping font
   sebelum font didistribusikan (kini baru short notice).

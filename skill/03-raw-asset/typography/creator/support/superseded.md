@@ -7,7 +7,7 @@
 - Floral legend/inset border → subtitle-plaque border → 2026-12-22
   (thumbnail floral border is a different asset, still locked).
 - Timeline bar/scroll under ep2+ frame → removed → 2026-12-22.
-- Date-chip C3 seal → C3c ribbon → 2026-12-23.
+- Date-chip C3/C3c → deleted 2026-12-27 20:03 (Skipper: never locked); year chip code red-blip §1O.
 - Reserved 97 px subtitle band ep2+ (T-16) → plaque T-08.
 - Per-level label counts/scales + inset parent chain (T-09/T-11) →
   zoom-band re-derivation [TEST] → continuous zoom 2026-12-25.

@@ -8,7 +8,7 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 
 | Skill | What it does |
 |---|---|
-| [`data-sheets/`](data-sheets/README.md) | Select and prove Atlas data sheets: locked T3/P3/A3/C3c cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in typography. |
+| [`data-sheets/`](data-sheets/README.md) | Select and prove Atlas data sheets: locked T3/P3/A3 cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in typography. |
 | [`environment/`](environment/README.md) | Select and prove Atlas map bases and geographic data (world base, continuous zoom, DEM terrain, Cliopatria borders, Natural Earth, polity masks, war/micro terrain, locked references, palette/overrides) with licence attribution. It does not draw symbols, type, textures, or stills. |
 | [`footage-finder/`](footage-finder/README.md) | Find and prove visual assets (archive photos, stock clips, document images, original artwork) per shot for an Atlas episode: ranked candidate set, licence verification per file on its own page, quality floor, gap ladder, credit-manifest entries. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video. |
 | [`troop/`](troop/README.md) | Troop blocks [LOCKED Skipper 2026-12-26], alpha PNG per variant. |

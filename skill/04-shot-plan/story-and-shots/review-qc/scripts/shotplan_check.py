@@ -263,7 +263,7 @@ IDENTITAS_CARA = {"label-wilayah", "banner-nama", "label-pasukan",
 KREDIT_GAME = {"ck3", "eu4", "keduanya", "tidak"}
 RUTE_ASET = {"pakai-ulang", "tumpuk-kode", "render-data", "generate",
              "cari-footage", "belum-ada"}
-KARTU_VARIAN = {"t3", "tokoh-a", "tokoh-b", "p3", "a3", "c3c",
+KARTU_VARIAN = {"t3", "tokoh-a", "tokoh-b", "p3", "a3",
                 "tree", "rantai", "scroll"}
 MODE_STILL = {"fullscreen", "popup", "rel", "scroll", "artefak"}
 ANCHOR_PLACEHOLDER = {"-", "—", "–", "?", "tbd", "unknown", "belum",

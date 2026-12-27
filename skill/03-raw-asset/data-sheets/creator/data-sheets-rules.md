@@ -30,8 +30,9 @@ geometry of §1 unchanged by the font swap; rendered form stays
 - [LOCKED Skipper 2026-12-23] A3 numbers hedge-first (D-03):
   uncertainty is the headline, competing claims side by side with
   sources, weaker claim dimmed never struck through.
-- [LOCKED Skipper 2026-12-23] C3c date chip (D-04): red ribbon +
-  event + day-distance; C3 seal rejected.
+- [DELETED Skipper 2026-12-27 20:03] C3c date chip: never
+  locked by Skipper, removed; year chip = code red-blip
+  30s model (environment §1O), not a data-sheet card.
 
 ## §2 Family tree (D-05)
 
@@ -78,7 +79,7 @@ geometry of §1 unchanged by the font swap; rendered form stays
   21:28 WIB; priority 1 of 4] Secondary content is pruned first:
   a data sheet carries the claim the VO beat makes plus the minimum
   geographic/contextual anchor needed to place it, and negative
-  space rises around that claim. Locked furniture T3/P3/A3/C3c
+  space rises around that claim. Locked furniture T3/P3/A3
   (§1) is unchanged — density falls inside the furniture, the
   furniture itself is not redesigned by this test.
 - [TEST 2026-12-25] Pruning order: duplicate labels, secondary
@@ -104,7 +105,7 @@ applied. No new type until status/source/renderer are consistent.
   disputed/hedged numbers, kinship, parallel comparison, dense
   dates, cause-effect chains. Geographic movement is the map's;
   atmosphere is the still's.
-- [TEST] Five families: Tokoh T3 (D-01); Peristiwa P3/C3c
+- [TEST] Five families: Tokoh T3 (D-01); Peristiwa P3
   (D-02/D-04, quote-card inside this family, verified Juwayni
   only — quote text BELUM ADA in this folder, renderer refuses a
   quote without its source attached); Klaim & banding A3/D-06/D-09
@@ -435,7 +436,7 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   reference NOT verified. Engine multi-state [TEST].
 - A3 = angka diperselisihkan/hedge; rantai = mekanisme
   sebab/utang [TEST], node Sicily BELUM ADA; P3 =
-  peristiwa+akibat; C3c vs date card typography
+  peristiwa+akibat
   [TEST pending Skipper].
 - Scroll §6–§8: tempat + informasi teks satu sheet;
   border berotasi, tidak sama dua berurutan, dipotong

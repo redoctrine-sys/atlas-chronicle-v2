@@ -1,5 +1,13 @@
 # Changelog — environment
 
+## [2026-12-27] Vonis pertanyaan 12-15 model 30s (Skipper 19:58)
+
+- 12 chip code: belum divonis; tercatat rancu vs typography terkunci (Alegreya ep2+/Opus Cormorant SC+Italianno/C3c), rekomendasi pakai terkunci.
+- 13 audio satu-pass hanya uji, generate ulang saat full; angka BGM/SFX uji tidak dikunci.
+- 14 marker pin city-pin terkunci sejak world, titik code dilarang (handoff span 125 gugur).
+- 15 NE+SR grade v4 sah khusus leg zoom world->menengah syarat palet/anchor/blend/mask; flash/panel tetap DEM.
+- Gate model_30s.py field marker/audio/base_zoom_leg + negatif test PASS.
+
 ## [2026-12-27] Vonis pertanyaan 8-11 model 30s (Skipper 19:53)
 
 - 8 "Ikuti 30s": warp panel DEM langkah grammar sah (base antar panel, furniture segar; warp label tetap dilarang).

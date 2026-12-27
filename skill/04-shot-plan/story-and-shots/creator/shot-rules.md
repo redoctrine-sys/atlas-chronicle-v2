@@ -788,7 +788,9 @@ regeneration.
   handoff span 125/sungai masuk e/tabrak label/pin ring/
   jalan dash-glow-lengkung/ken-burns 4%/SFX offset/font
   dinamis/set morph); angka canonical di §1O, gate 08
-  model_30s. Pertanyaan terbuka §1O 8-15 (warp panel DEM,
-  kompas code, graticule/grain/vignette, plakat subtitle,
-  chip, audio, marker titik, base zoom NE+SR) menunggu
-  vonis Skipper; plan tidak mengarang jawabannya.
+  model_30s. Vonis §1O 8-11 selesai 19:53; 13-15 selesai
+  19:58 (audio satu-pass hanya uji generate ulang full;
+  marker pin terkunci sejak world; NE+SR khusus leg
+  world->menengah syarat §1O, flash DEM); 12 chip code
+  belum divonis (rancu vs terkunci, rekomendasi terkunci)
+  — plan tidak mengarang jawabannya.

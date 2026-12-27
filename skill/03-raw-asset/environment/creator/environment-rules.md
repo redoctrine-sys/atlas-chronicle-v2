@@ -589,10 +589,15 @@ sebelumnya):
     pin/jalan tetap segar per frame selama reveal.
   * Chip tahun: merah pop tepat 0,6 detik saat tahun
     muncul/berganti lalu parchment; bukan merah menetap.
-  * Marker kota tujuan di world/zoom awal: label membesar
-    30->40px mengikuti e zoom, marker serah-terima ke pin
-    kota daftar 87 pada span <=125 derajat (marker overlay
-    hilang, pin+label furniture mengambil alih).
+  * Marker kota tujuan di world/zoom awal [DIGANTIKAN vonis
+    14 Skipper 2026-12-27 19:58 "Pakai yang di lock aja
+    agar konsisten"]: titik code manual (r7 cream + pusat
+    merah r3, label 30->40px, handoff span 125) TIDAK
+    dipakai; sejak world marker = pin city-pin terkunci
+    berhierarki daftar 87 + labelnya, konsisten antar pita
+    zoom, tanpa handoff bentuk. Deklarasi
+    marker_kota:"pin-city-pin-terkunci-sejak-world" +
+    marker_titik_code:false, gate FAIL titik code.
   * Sungai masuk zoom: alpha sungai 0 pada e<=0,55 ->
     penuh e=1 (lebar garis 1->4px), bukan pop di stop frame.
   * Tabrakan label: pad 4px, kotak tabrakan rapat glyph
@@ -652,6 +657,47 @@ sebelumnya):
     tetap boleh. Deklarasi `plakat_subtitle` salah satu
     "satu-baris-30s"/"terkunci-dua-baris", gate FAIL
     nilai lain/hilang.
+- Vonis pertanyaan 12-15 [Skipper 2026-12-27 19:58 WIB]:
+  * 12 chip code BELUM divonis; Skipper bertanya rancu?
+    Jawaban tercatat: chip manual AlegreyaSans-Bold 38
+    geometri code (x96 y84 h60 r6 shadow) BEDA keluarga
+    dari yang terkunci — furniture ep2+ Alegreya (subtitle/
+    legend/inset, Alegreya Sans superseded 2026-12-22
+    "not Alegreya Sans anymore"), permukaan Opus generatif
+    Cormorant SC+Italianno terkunci 2026-12-26 (plakat
+    judul/legend/subtitle alpha), date chip C3c ribbon
+    terkunci 2026-12-23. Dua-duanya aktif = rancu: agent
+    bisa ambil chip sans code di satu beat dan plakat
+    terkunci di beat lain. Rekomendasi Kowalski: pakai
+    yang terkunci, chip code hanya riwayat uji 30s —
+    menunggu vonis Skipper, belum aturan.
+  * 13 "Oh ini cuma buat uji. Nanti kita generate lagi
+    ketika udah full": audio satu-pass manual (loudnorm
+    I=-16 TP=-1 LRA=11, BGM tetap 0,08 tanpa ducking,
+    SFX 0,45, VO 1,0) HANYA uji, BUKAN aturan produksi;
+    angka itu tidak dikunci. Render full: audio di-
+    generate ulang mengikuti aturan audio/assembly
+    (06/07, bed 18-22 LU di bawah VO terukur, mekanisme
+    bebas termasuk ducking), bukan menyalin mix uji.
+    Deklarasi audio_satu_pass:"hanya-uji-regenerate-full".
+  * 14 marker pin terkunci sejak world (di atas).
+  * 15 "Gapapa deh seperti 30s. Asalkan tidak rusak dan
+    rancu?" + pendapat Kowalski: BOLEH, NE+SR grade v4
+    sah KHUSUS leg zoom kontinu world->menengah ala 30s,
+    syarat anti-rusak/rancu: (a) palet v4 sama persis
+    §1L, tidak ada lompatan warna laut/darat; (b) garis
+    pantai/anchor kota selaras saat serah ke panel DEM
+    menengah, blend cakupan pertanyaan 8, bug mask
+    kanvas luar (coverage !=0, bingkai pucat) diperbaiki
+    dulu; (c) TIDAK untuk flash (tetap DEM vonis 4) dan
+    tidak untuk panel menengah/dekat (DEM); (d) deklarasi
+    base_zoom_leg:"ne-sr-grade-v4-world-ke-menengah-
+    syarat-1o" terpisah dari base_sumber:"dem" flash/
+    panel, supaya agent tidak baca NE+SR = bebas semua
+    base. Alasan pendapat: di leg world relief masih
+    kasar, beda DEM vs SR nyaris tak terbaca mata; yang
+    merusak justru lompatan warna/anchor dan bingkai
+    mask, bukan sumber reliefnya.
 - Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
   + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
   base_sumber/furniture_segar_per_frame/warp/border_frame/
@@ -695,24 +741,17 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 9. [SELESAI Skipper 2026-12-27 19:53 "Compass pakai generatif"] Kompas aset generatif alpha. Aturan + gate di atas (§1O).
 10. [SELESAI Skipper 2026-12-27 19:53 "Sesuaikan dengan 30s"] Graticule+grain+vignette grammar 30s. Aturan + gate di atas (§1O).
 11. [SELESAI Skipper 2026-12-27 19:53 "Boleh"] Plakat subtitle satu baris ala 30s boleh. Aturan + gate di atas (§1O).
-12. Chip tahun manual (AlegreyaSans-Bold 38, x96 y84
-    tinggi 60 radius 6 shadow offset 4/5) vs furniture
-    typography terkunci: geometri chip ini dikunci, atau
-    ikut plakat typography?
-13. Audio manual satu-pass loudnorm I=-16 TP=-1 LRA=11,
-    BGM volume tetap 0,08 tanpa ducking, SFX 0,45, VO 1,0
-    vs assembly dua-pass + aturan loudness §07: angka
-    BGM/SFX tetap ini aturan, atau hanya uji 30s?
-14. Marker kota tujuan manual titik code (lingkaran r7
-    cream + pusat merah r3 + label halo offset) vs pin
-    aset city-pin terkunci: titik code sah khusus
-    world/zoom awal sebelum handoff span 125, atau ganti
-    aset pin sejak world?
-15. Base zoom kontinu world->menengah manual dari NE 10m
-    coast + SR_50M relief grade v4 (DEM baru di panel
-    menengah) vs vonis "DEM dong" pertanyaan 4: DEM wajib
-    juga sepanjang zoom kontinu, atau NE+SR sah khusus
-    leg world->menengah ini?
+12. [BELUM DIVONIS Skipper 2026-12-27 19:58 bertanya
+    rancu?] Chip code AlegreyaSans vs typography
+    terkunci: jawaban+rekomendasi Kowalski di vonis
+    12-15 di atas (rancu bila dua aktif; pakai terkunci).
+13. [SELESAI Skipper 2026-12-27 19:58] Audio satu-pass
+    hanya uji, generate ulang saat full. Aturan di atas.
+14. [SELESAI Skipper 2026-12-27 19:58] Marker pin
+    city-pin terkunci sejak world, titik code dilarang.
+15. [SELESAI Skipper 2026-12-27 19:58] NE+SR sah khusus
+    leg world->menengah syarat anti-rusak/rancu di atas;
+    flash/panel tetap DEM.
 
 ## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
 

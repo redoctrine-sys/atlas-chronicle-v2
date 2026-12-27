@@ -40,7 +40,14 @@ Vonis Skipper 2026-12-27 19:53 WIB pertanyaan 8-11:
 bukan code-drawn; 10 "Sesuaikan dengan 30s" graticule+
 grain+vignette grammar; 11 "Boleh" plakat subtitle satu
 baris ala 30s boleh (plakat terkunci 2 baris tetap boleh).
-12-15 belum divonis, menunggu penjelasan image.
+12 chip code vs terkunci: Skipper bertanya rancu? (19:58),
+belum divonis. 13 "cuma buat uji, generate lagi ketika
+full": audio satu-pass hanya UJI, bukan produksi.
+14 "Pakai yang di lock aja agar konsisten": marker kota
+pin city-pin terkunci sejak world, titik code dilarang.
+15 "Gapapa seperti 30s asal tidak rusak dan rancu":
+NE+SR sah khusus leg zoom world->menengah dengan syarat
+§1O; flash/panel tetap DEM.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -75,8 +82,10 @@ WAJIB = {
  "wash_reveal_durasi_detik": 1.5,
  "wash_reveal_ease": "cubic-in-out",
  "chip_merah_pop_detik": 0.6,
- "marker_handoff_span_deg": 125,
- "marker_ukuran_zoom_px": "30-ke-40",
+ "marker_kota": "pin-city-pin-terkunci-sejak-world",
+ "marker_titik_code": False,
+ "audio_satu_pass": "hanya-uji-regenerate-full",
+ "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
  "sungai_masuk_e": "0.55-ke-1",
  "label_tabrakan_pad_px": 4,
  "label_kotak_tabrakan": "0.94w-x-0.58h",

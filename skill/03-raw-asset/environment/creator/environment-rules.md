@@ -504,12 +504,44 @@ sebelumnya):
   dulu atau beat tidak dirender; jangan fallback diam-diam ke
   NE+SR. Deklarasi `base_sumber` wajib `"dem"`, gate
   `model_30s.py` FAIL nilai lain.
+- Transisi label muncul/hilang ala 30s = acuan [LOCKED
+  Skipper 2026-12-27 19:46 WIB "Transisi label muncul dll
+  juga 30s itu ciamik"]. Terukur dari script klip 30s
+  (720 frame 24fps): label/pin/jalan TIDAK pop dan TIDAK
+  fade durasi waktu tetap; alpha ramp LINEAR terhadap span
+  derajat frame saat zoom berjalan, digambar segar per frame
+  mengikuti proyeksi, alpha <=0,02 tidak digambar. Ambang
+  span (derajat, alpha 0->1 saat span mengecil): label
+  wilayah/sungai/laut/geo region 52->37 lalu fade-out
+  17,5->13,5; label tactical 18,5->14; label bersama
+  region/tactical memakai alpha terbesar kedua ramp dan
+  posisi/rotasi bermorfosis antar set; kota penting
+  130->75; kota cerita 56->39 (fade-out 17,5->13,5 bila
+  tidak ada di set tactical); kota tambahan 35->27 lalu
+  fade-out 17,5->13,5; kota tactical 18,5->14; jalan
+  region 42->31 fade-out 17,5->13,5, jalan tactical
+  18,5->14. Pin kota memakai alpha yang sama dengan
+  labelnya (pin+label masuk bersama, bukan pin dulu label
+  menyusul). Prioritas tabrakan saat label masuk: negara >
+  geo > laut/sungai > kota penting > cerita > tambahan;
+  yang kalah tabrakan gugur frame itu, bukan digeser
+  diam-diam. Ukuran font dinamis mengikuti frame_km
+  selama ramp (tidak lompat ukuran saat alpha penuh).
+  Selama wash reveal label tetap di atas wash dan tidak
+  ikut fade wash. Deklarasi wajib label_transisi +
+  ambang ramp per kelas + label_alpha_min +
+  label_prioritas_tabrakan, gate model_30s FAIL bila
+  pop/fade-waktu/hilang/berbeda. Gate menegakkan
+  deklarasi; alpha piksel per frame belum diukur gate
+  temporal.
 - Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
   + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
   base_sumber/furniture_segar_per_frame/warp/border_frame/
   wash_reveal/chip_merah_hanya_tahun_berubah/
   sfx_terikat_reveal/encode_preset/blend_awal_zoom_frame/
-  blend_akhir_zoom_frame/subtitle_timing), satu definisi gate
+  blend_akhir_zoom_frame/subtitle_timing/label_transisi/
+  ramp per kelas/label_alpha_min/label_prioritas_tabrakan),
+  satu definisi gate
   `creator/scripts/model_30s.py`, ditegakkan gate 08
   `model_30s`. Shot-rules 04 + camera-rules 05 menunjuk sini.
 

@@ -769,3 +769,11 @@ regeneration.
 - Pertanyaan terbuka §1O (kepadatan label, area wash
   flash) menunggu vonis Skipper; plan tidak mengarang
   jawabannya.
+- Transisi label selesai [Skipper 2026-12-27 19:46
+  "Transisi label muncul dll juga 30s itu ciamik"]: label/
+  pin/jalan ramp alpha linear span derajat per kelas ala
+  30s, dinyatakan di deklarasi_model_30s (§1O); plan tidak
+  menulis pop/fade waktu tetap untuk label peta.
+- Pertanyaan terbuka §1O (kepadatan label, timing
+  subtitle, area wash flash) menunggu vonis
+  Skipper; plan tidak mengarang jawabannya.

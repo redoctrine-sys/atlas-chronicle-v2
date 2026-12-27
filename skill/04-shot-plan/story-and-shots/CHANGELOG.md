@@ -6,6 +6,11 @@
   shot-plan menulis detik tetap ganti kartu subtitle per
   beat, deklarasi subtitle_timing:"detik-tetap"; bobot
   panjang teks ala prolog full ditolak gate model_30s.
+## [2026-12-27] Transisi label ala 30s (Skipper 19:46)
+
+- Label/pin/jalan ramp alpha linear span derajat per kelas
+  (environment §1O), dinyatakan di deklarasi_model_30s;
+  plan tidak menulis pop/fade waktu tetap.
 
 ## [2026-12-27] Base flash wajib DEM (Skipper 19:43)
 

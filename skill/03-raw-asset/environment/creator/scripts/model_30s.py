@@ -18,6 +18,11 @@ Timing subtitle diputuskan Skipper 2026-12-27 19:45 "Ikuti
 30s": ganti kartu subtitle pada detik tetap yang dinyatakan
 shot-plan ala 30s manual, bukan bobot panjang teks ala
 prolog full — ditegakkan di sini.
+Transisi label diputuskan Skipper 2026-12-27 19:46
+"Transisi label muncul dll juga 30s itu ciamik": label/pin/
+jalan muncul-hilang ramp alpha linear terhadap span derajat
+frame (bukan pop, bukan fade waktu tetap), ambang per kelas
+terukur dari script klip 30s — ditegakkan di sini.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -32,6 +37,14 @@ WAJIB = {
  "blend_awal_zoom_frame": 7,
  "blend_akhir_zoom_frame": 8,
  "subtitle_timing": "detik-tetap",
+ "label_transisi": "ramp-alpha-linear-span-deg",
+ "label_region_ramp_deg": "52-ke-37-fadeout-17.5-ke-13.5",
+ "label_tactical_ramp_deg": "18.5-ke-14",
+ "label_kota_penting_ramp_deg": "130-ke-75",
+ "label_kota_cerita_ramp_deg": "56-ke-39",
+ "label_kota_tambahan_ramp_deg": "35-ke-27-fadeout-17.5-ke-13.5",
+ "label_alpha_min": 0.02,
+ "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
 }
 def cek_deklarasi_model_30s(deklarasi, frame_km=None):
     if not isinstance(deklarasi, dict) or not deklarasi:

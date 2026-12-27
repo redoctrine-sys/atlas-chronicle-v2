@@ -9,6 +9,16 @@
 - Gate model_30s.py: deklarasi wajib
   subtitle_timing:"detik-tetap"; bobot-teks/hilang FAIL,
   negatif di test_model_30s.py. Shot-rules 04 diperbarui.
+## [2026-12-27] Transisi label ala 30s (Skipper 19:46)
+
+- "Transisi label muncul dll juga 30s itu ciamik" — label/
+  pin/jalan ramp alpha linear span derajat per kelas
+  (region 52->37, tactical 18,5->14, kota penting 130->75,
+  cerita 56->39, tambahan 35->27, alpha min 0,02), bukan
+  pop/fade waktu tetap. Aturan §1O.
+- Gate model_30s.py: deklarasi label_transisi + ramp per
+  kelas + alpha_min + prioritas tabrakan wajib; negatif
+  pop/fade-waktu di test_model_30s.py.
 
 ## [2026-12-27] Base flash wajib DEM (Skipper 19:43)
 

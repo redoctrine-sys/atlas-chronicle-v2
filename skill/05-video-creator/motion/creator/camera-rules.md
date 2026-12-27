@@ -128,11 +128,11 @@ to Skipper. Superseded/rejected items live in
   per move, printed beside the beat. No threshold is claimed until
   Skipper verdicts a sounded clip; "slow / not dizzying" stays his
   eye, these numbers only make two candidate clips comparable.
-- [TEST 2026-12-25] Pins/labels enter after the camera settles:
-  label entry is bound to camera velocity near zero at the end of
-  the declared path, not to a fixed delay. A label entering while
-  the map still moves under it is reported (reading while zooming,
-  beegnyc case 05 anti-pattern).
+- [SUPERSEDED 2026-12-27 19:46 by model 30s, environment
+  §1O] Pins/labels enter after the camera settles — replaced:
+  label/pin/road alpha ramps linearly with frame span degrees
+  during the zoom, per-class thresholds in §1O, redrawn fresh
+  per frame. Do not hold labels until settle on model-30s beats.
 
 ## Forbidden
 
@@ -160,6 +160,10 @@ to Skipper. Superseded/rejected items live in
   city-pin berhierarki, jalan tampil zoom menengah/dekat,
   wash reveal sesudah kamera settle. Warp keyframe full =
   UJI terlabel saja sampai render-from-source per frame ada.
+  Label transitions follow the 30s ramp [Skipper 2026-12-27
+  19:46 "Transisi label muncul dll juga 30s itu ciamik", §1O]:
+  alpha linear in span degrees per class, no pop, no fixed-time
+  fade, pin and its label share alpha.
   Base flash wajib DEM [Skipper 2026-12-27 19:43 "DEM
   dong", §1O]: renderer menolak/fallback tidak ke NE+SR
   grade v4; tile DEM lokasi flash belum ada = render

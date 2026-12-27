@@ -1,3 +1,4 @@
+# LEGACY tactical builder wash-semua SUPERSEDED zoom kontinu+§1M opsi C; bukan produksi ep2+.
 """Tactical map drawer = the locked v17 mockup script (build_tactical16.py) turned into a callable function.
 Same calls, same order, same constants as the script. NOT part of the drawer (engine adds them per shot): title, date card, legend, scale, double frame, movement arrow.
 Per-shot inputs: view, clio polities, active set, auto labels, cities. Rivers = every named Natural Earth river crossing the view (mockup: Seine, Marne).

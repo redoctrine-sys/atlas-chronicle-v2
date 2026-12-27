@@ -386,6 +386,7 @@ def date_card(d, x1, y0, month, sub, accent=BLUE, w=190, h=78):
     d.rectangle([x0 + 16, y0 + h - 15, x1 - 16, y0 + h - 11], fill=accent)
 
 def scale_bar(d, x1, y1, view, km, labels, w_card=None):
+    raise ValueError('scale bar dicabut [LOCKED Skipper 2026-12-26]; fungsi legacy superseded')
     L = view.km_to_px(km)
     pad = 26
     cw = L + 2 * pad + 40

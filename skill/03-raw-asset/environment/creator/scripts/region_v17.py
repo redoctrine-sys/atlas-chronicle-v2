@@ -1,3 +1,4 @@
+# LEGACY region builder wash-semua SUPERSEDED zoom kontinu+§1M opsi C; bukan produksi ep2+.
 """Region map drawer = the locked v17 mockup script (build_region16.py) turned into a callable function.
 The drawing logic is NOT re-implemented: every call below is the one in build_region16.py (same order, same constants).
 Only the shot-specific inputs are parameters: view, clio polities, active set, labels, cities, optional route.

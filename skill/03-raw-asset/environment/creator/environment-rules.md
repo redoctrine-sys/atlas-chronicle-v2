@@ -549,14 +549,15 @@ hidup di sini.
   ZAGROS MTS., TAURUS MTS., HAMRIN HILLS, SINJAR MTS.
 - Event di kota besar: nama merah (168,52,38) + tahun kecil
   satu label, tidak dobel.
-- Sungai: Italianno biru (70,110,140) alpha 245 format
-  "Nama R." mengikuti alur, anchor busur (v1 terkunci);
-  tanpa garis sungai = tanpa label. Laut: Cormorant SC
-  Medium track 35% biru (70,105,125) 32 → 36 + dua garis
+- Sungai: Italianno label sungai/laut palet v4 (92,96,82)
+  alpha 245 format "Nama R." mengikuti alur, anchor busur
+  (biru lama 70,110,140 SUPERSEDED §1L); tanpa garis sungai
+  = tanpa label. Laut: Cormorant SC Medium track 35%
+  (92,96,82) 32 → 36 + dua garis
   ombak alpha ≤150, footprint wajib di air (v1 terkunci).
 - Label danau (Skipper 21:53 "Danau juga"): kelas label
   danau sekelas geografi/laut — Cormorant SC Medium
-  letterspaced biru air, di dalam air danau, footprint wajib
+  letterspaced (92,96,82) palet v4, di dalam air danau, footprint wajib
   di air seperti laut. Jujur: label danau BELUM tampil di
   sheet terakhir (panel B hanya memuat CASPIAN SEA/PERSIAN
   GULF sebagai laut); contohnya belum dirender, jangan klaim
@@ -564,7 +565,7 @@ hidup di sini.
 - Pin kota tampil: aset city-pin bulat generatif
   besar/sedang/kecil terkunci sebelumnya (home city-pin);
   ukuran tampil terakhir semua −30% lagi atas perintah
-  Skipper 21:52 — region 53/25/18, tactical 50/22/17
+  Skipper 21:52 — pita zoom menengah 53/25/18, dekat 50/22/17
   (penting/cerita/tambahan). Ukuran tampil lama superseded.
 
 ## §1I Render dari sumber — canonical home

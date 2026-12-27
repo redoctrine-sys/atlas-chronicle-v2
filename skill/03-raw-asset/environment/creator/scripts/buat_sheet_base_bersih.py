@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# PROVENANCE sheet opsi B SUPERSEDED §1L palet v4; jangan rerun produksi.
 """[LOCKED Skipper 2026-12-26 22:01 WIB "Opsi B kunci"] atas sheet
 20261226-environment-base-bersih.png. Aturan kanonik:
 creator/environment-rules.md §1E. Opsi A/C di bawah adalah arah uji

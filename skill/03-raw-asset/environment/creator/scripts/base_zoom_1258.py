@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SUPERSEDED §1L/§1I render-dari-sumber; base komposit crop-zoom bukan produksi.
 """Base world 1258 polos 3840x2160 untuk kamera zoom prolog.
 
 render_peta_dunia_1258.py TIDAK diubah. Renderer itu sudah menggambar di

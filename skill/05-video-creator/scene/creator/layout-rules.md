@@ -71,8 +71,8 @@ stated.
   river/sea ranks); zero label overlap, labels never cover their
   own pin/location, a polity label never sits on another
   polity's wash, one name per place per frame (no duplicate base
-  label + active tag). Label colour follows the wash of the
-  polity it names.
+  label + active tag). Label colour is fixed §1H/§1L,
+  drawn above wash (§1N) — never follows wash colour.
 - [LOCKED 2026-12-22] River labels `Name R.` on a smooth curve,
   shown only where the river line is visible; sea labels sit in
   water, maximising distance from coast, collision-free.

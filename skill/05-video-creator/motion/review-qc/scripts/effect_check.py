@@ -22,7 +22,7 @@ TOKENS = {  # [TEST 2026-12-24] duration tokens, seconds
     "split": 2.0, "merge": 2.0, "border-morph": 2.0,
 }
 KINDS = set(TOKENS) | {
-    "hatch-grow", "dim", "border-chase", "trail-fade", "fire-pulse",
+    "hatch-grow", "dim", "border-chase", "trail-fade",
     "contact-pop", "container-fill", "highlight", "counter",
     "waterfall",
 }

@@ -649,11 +649,11 @@ regeneration.
 - [TEST 2026-12-25, beegnyc 25 trial] Every animated change claims a
   change that exists in the data. A frozen mid-transition frame must
   still read as true data; interpolated values that never existed are
-  labelled as moving or dissolved, not morphed. Rescaling an
+  labelled as moving or cut, not morphed/dissolved. Rescaling an
   axis/frame is a separate stage from changing values. A mark
   (colour, block, icon) is never reused for a different party without
   a visible identity change. Without a shared dimension,
-  cut/dissolve — do not morph. `schematic: true` remains the locked
+  clean cut — do not morph/dissolve. `schematic: true` remains the locked
   exit for approximation; the acting-troops law stays pointed to
   stage 05, not restated here.
 

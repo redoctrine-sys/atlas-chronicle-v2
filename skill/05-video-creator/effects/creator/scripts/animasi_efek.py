@@ -12,7 +12,7 @@ sisanya dari katalog efek 2026-12-24:
              potong_bingkai untuk menerapkan bingkai [cx, cy, skala]
              yang sama dengan kamera_world.py
 - label/pin  pin_spring (jatuh + overshoot), label_stagger,
-             leader_line_tumbuh (+ fase_leader), api_berdenyut
+             leader_line_tumbuh (+ fase_leader); api_berdenyut DITOLAK (api dihapus 2026-12-27)
 - data sheet wadah kosong terisi, highlight satu frasa, counter
              berjalan, waterfall entry (keadaan murni + gambar)
 
@@ -426,6 +426,7 @@ def api_berdenyut(base, xy, t_detik, disebut=True, label=None,
                   ukuran_label=40):
     """Titik api: cahaya lembut + pin api; denyut hanya pada api yang
     sedang disebut, label nama VO hanya untuk api disebut."""
+    raise ValueError('api dihapus semua termasuk Baghdad [LOCKED Skipper 2026-12-27]; api_berdenyut superseded')
     im = base.convert('RGB').copy()
     r = radius_api(t_detik, disebut)
     if disebut:

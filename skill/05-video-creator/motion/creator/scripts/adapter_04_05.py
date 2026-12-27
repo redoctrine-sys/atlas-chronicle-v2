@@ -46,7 +46,7 @@ from asset_manifest import classify_status, entry_path, entry_refs, load_manifes
 EFFECT_KINDS = {"label-stagger", "pin-drop", "leader-grow",
                 "wash-reveal", "route-draw", "arrow-grow", "split",
                 "merge", "border-morph", "hatch-grow", "dim",
-                "border-chase", "trail-fade", "fire-pulse",
+                "border-chase", "trail-fade",
                 "contact-pop", "container-fill", "highlight",
                 "counter", "waterfall"}
 PERAN_KIND = {"peta": "map", "still": "still", "data": "data-sheet",

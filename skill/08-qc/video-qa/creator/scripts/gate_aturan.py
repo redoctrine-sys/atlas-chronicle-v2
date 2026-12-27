@@ -75,6 +75,7 @@ if os.path.isdir(_WASH_DIR) and _WASH_DIR not in sys.path:
 try:
     from wash_warna import cek_deklarasi_wash as _cek_deklarasi_wash
     from layer_peta import cek_deklarasi_layer as _cek_deklarasi_layer
+    from renderer_opsi_c import cek_piksel_opsi_c as _cek_piksel_opsi_c
 except ImportError:  # salinan di luar layout repo: gagal tertutup
     def _cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
         if negara_wash or deklarasi is not None:
@@ -82,6 +83,10 @@ except ImportError:  # salinan di luar layout repo: gagal tertutup
                     'ditemukan; ΔE pigmen wash NOT MEASURED, '
                     'beat ber-wash tidak lolos tanpa ukur']
         return []
+
+    def _cek_piksel_opsi_c(*a, **k):
+        return ['renderer_opsi_c.py (environment §1M) tidak '
+                'ditemukan; piksel wash NOT MEASURED']
 
     def _cek_deklarasi_layer(deklarasi):
         return ['layer_peta.py (environment §1N) tidak '
@@ -128,6 +133,59 @@ def kategori_raw_asset():
             if os.path.isfile(os.path.join(root, nama, 'SKILL.md')))
     _kategori_cache = tuple(kategori) or _KATEGORI_CADANGAN
     return _kategori_cache
+
+
+def _cek_bukti_piksel(bukti, deklarasi_wash):
+    """Gate wash_piksel: deklarasi opsi C diikat piksel render.
+
+    bukti_piksel beat: {frame, base, mask:{negara:path},
+    sungai?, label?} path PNG relatif cwd/repo. Dinyatakan
+    tapi tak terbaca = FAIL tertutup, bukan lolos diam.
+    """
+    if not isinstance(bukti, dict):
+        return ['bukti_piksel %r bukan objek {frame, base, '
+                'mask:{negara:path}} (renderer opsi C §1M)'
+                % (bukti,)]
+    try:
+        import numpy as _np
+        from PIL import Image as _Image
+    except ImportError:
+        return ['numpy/PIL tidak ada; piksel wash NOT MEASURED']
+    akar = [os.getcwd(), os.path.normpath(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        '..', '..', '..', '..', '..'))]
+
+    def muat(path, mode):
+        for a in akar:
+            fp = path if os.path.isabs(path) else os.path.join(a, path)
+            if os.path.isfile(fp):
+                return _np.asarray(_Image.open(fp).convert(mode))
+        raise IOError(path)
+
+    try:
+        frame = muat(str(bukti.get('frame') or ''), 'RGB')
+        base = muat(str(bukti.get('base') or ''), 'RGB')
+        rgb_dari = {str(e.get('negara') or '').lower(): e.get('rgb')
+                    for e in (deklarasi_wash or [])
+                    if isinstance(e, dict)}
+        areas = []
+        for negara, path in (bukti.get('mask') or {}).items():
+            areas.append({'negara': negara,
+                          'rgb': rgb_dari.get(str(negara).lower()),
+                          'mask': muat(str(path), 'L') > 127})
+        sungai = muat(str(bukti['sungai']), 'L') > 127 \
+            if bukti.get('sungai') else None
+        label = muat(str(bukti['label']), 'RGBA') \
+            if bukti.get('label') else None
+    except Exception as e:
+        return ['bukti_piksel tidak terbaca (%s); piksel wash '
+                'NOT MEASURED, tidak lolos diam (§1M)' % e]
+    if not areas:
+        return ['bukti_piksel tanpa mask negara; piksel wash '
+                'NOT MEASURED (§1M)']
+    return _cek_piksel_opsi_c(frame, base, areas,
+                              sungai_mask=sungai,
+                              label_rgba=label)
 
 
 def _daftar(v):
@@ -440,6 +498,11 @@ def cek_beat_aturan(beat, shot=None):
                 else None
         for pesan in _cek_deklarasi_wash(deklarasi_wash, wash):
             add('wash_warna', '%s: %s' % (bid, pesan))
+        # --- deklarasi terikat piksel render (renderer opsi C) --
+        bukti, ada_bukti = _ambil(beat, shot, 'bukti_piksel')
+        if ada_bukti:
+            for pesan in _cek_bukti_piksel(bukti, deklarasi_wash):
+                add('wash_piksel', '%s: %s' % (bid, pesan))
         # --- label/font/kota kecil §1H [Skipper 17:19] -------
         _LABEL = {
             'negara': ('cormorant sc', 34, 44),

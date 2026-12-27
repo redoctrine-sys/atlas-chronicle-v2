@@ -315,6 +315,20 @@ here and do not restate the numbers.
   hanya hidup di sana): 04-shot-plan `shotplan_check.py` dan
   08-qc `gate_aturan.py` (gate `wash_warna`) mengimpor modul
   yang sama — jangan menyalin angka ke gate lain.
+- Renderer sah wash ep2+ = `creator/scripts/renderer_opsi_c.py`
+  [Skipper 2026-12-27 18:34 "Tulis ulang dong"]: render opsi C
+  penuh di atas base palet v4, layer persis §1N (sungai/label
+  di atas wash), zoom kontinu `frame_km`, menolak api/scale
+  bar/crossfade/resep bukan palet-v4/pigmen biru laut di pintu
+  masuk. Renderer legacy (kit dosis +1, plain-tier, region/
+  tactical wash-semua, block_engine inventaris) superseded
+  untuk wash, provenance saja. Deklarasi terikat piksel:
+  `cek_piksel_opsi_c` mengukur interior tint 0,20, border
+  tinta area, garis temu tinta gelap netral bersama, label
+  utuh di atas wash; beat menyatakan `bukti_piksel`
+  {frame, base, mask:{negara:path}} -> gate 08 `wash_piksel`,
+  tak terbaca = FAIL tertutup. Fixture:
+  review-qc/tests/test_renderer_opsi_c.py.
 - Label power (wilayah/negara), city, dan river **boleh
   tampil saat zoom** per hierarki furniture §1A/§1H (renggang
   di world, maks 2–3 wilayah di zoom dekat, kota penting di

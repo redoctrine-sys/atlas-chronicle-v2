@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Fixture renderer opsi C + gate piksel (§1M/§1N).
+
+Positif: dua area berdampingan render -> cek_piksel PASS.
+Negatif terbukti FAIL: fill motif D kuat, garis temu dua
+tinta, label tertimpa wash, pigmen biru laut, crossfade,
+api, scale bar, frame_km hilang, resep bukan palet-v4.
+Jalankan: python3 test_renderer_opsi_c.py (exit 1 bila FAIL)
+"""
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..",
+    "creator", "scripts"))
+from renderer_opsi_c import (buat_label_layer, cek_piksel_opsi_c,
+                             render_opsi_c)
+
+H, W = 540, 960
+base = np.zeros((H, W, 3), np.uint8)
+base[:] = (238, 208, 157)          # ramp darat palet v4
+base[:, :120] = (204, 195, 169)    # sea hangat v4
+yy, xx = np.mgrid[0:H, 0:W]
+mask_a = (xx >= 200) & (xx < 520) & (yy >= 100) & (yy < 440)
+mask_b = (xx >= 520) & (xx < 840) & (yy >= 100) & (yy < 440)
+areas = [{"negara": "abbasid", "rgb": [196, 64, 38],
+          "mask": mask_a},
+         {"negara": "mongol", "rgb": [110, 40, 120],
+          "mask": mask_b}]
+sungai = (np.abs(xx - yy - 180) <= 2) & mask_a
+label = np.zeros((H, W, 4), np.uint8)
+label[250:275, 300:430] = (62, 44, 28, 255)
+
+fails = []
+
+
+def cek(nama, cond, detail=""):
+    print("[%s] %s%s" % ("PASS" if cond else "FAIL", nama,
+                         (" -- " + detail) if detail and not cond
+                         else ""))
+    if not cond:
+        fails.append(nama)
+
+
+hasil = render_opsi_c(base, areas, frame_km=1800,
+                      sungai_mask=sungai, label_rgba=label)
+galat = cek_piksel_opsi_c(hasil["frame"], base, areas,
+                          sungai_mask=sungai, label_rgba=label)
+cek("render opsi C dua area berdampingan lolos gate piksel",
+    galat == [], "; ".join(galat))
+cek("deklarasi renderer = kontrak gate opsi C",
+    all(e["model"] == "opsi-c" and e["tint"] == 0.20
+        and e["garis_temu"].startswith("satu-border")
+        for e in hasil["deklarasi_wash"]))
+cek("garis temu bersama terukur ada",
+    hasil["provenance"]["piksel_garis_temu"] > 100)
+
+# Negatif 1: fill motif D kuat (tint 0,8) bukan opsi C.
+kuat = base.astype(np.float32)
+for a in areas:
+    kuat[a["mask"]] = kuat[a["mask"]] * 0.2 \
+        + np.array(a["rgb"], np.float32) * 0.8
+galat = cek_piksel_opsi_c(kuat.astype(np.uint8), base, areas)
+cek("fill motif D kuat FAIL gate piksel",
+    any("tint 0,20" in g for g in galat), "; ".join(galat))
+
+# Negatif 2: garis temu dua tinta warna area berdampingan.
+dua = hasil["frame"].copy()
+temu = hasil["garis_temu_mask"]
+dua[temu & (xx < 520)] = (108, 35, 21)
+dua[temu & (xx >= 520)] = (61, 22, 66)
+galat = cek_piksel_opsi_c(dua, base, areas, sungai_mask=sungai,
+                          label_rgba=label)
+cek("garis temu dua tinta FAIL gate piksel",
+    any("garis temu" in g for g in galat), "; ".join(galat))
+
+# Negatif 3: label digambar sebelum wash (tertimpa tint).
+bawah = render_opsi_c(base, areas, frame_km=1800,
+                      sungai_mask=sungai)["frame"]
+galat = cek_piksel_opsi_c(bawah, base, areas,
+                          sungai_mask=sungai, label_rgba=label)
+cek("label tertimpa wash FAIL gate piksel",
+    any("label tertimpa" in g for g in galat), "; ".join(galat))
+
+
+def tolak(nama, needle, **kw):
+    try:
+        render_opsi_c(base, kw.pop("areas", areas),
+                      kw.pop("frame_km", 1800), **kw)
+        cek(nama, False, "tidak ditolak")
+    except ValueError as e:
+        cek(nama, needle in str(e), str(e))
+
+
+tolak("pigmen biru laut ditolak renderer", "biru laut",
+      areas=[{"negara": "x", "rgb": [45, 105, 185],
+              "mask": mask_a}])
+tolak("crossfade ditolak renderer", "crossfade",
+      transisi="crossfade")
+tolak("api ditolak renderer", "api dihapus", api=True)
+tolak("scale bar ditolak renderer", "scale bar", scale_bar=True)
+tolak("frame_km hilang ditolak renderer", "frame_km",
+      frame_km=None)
+tolak("resep bukan palet-v4 ditolak renderer", "palet-v4",
+      resep="opsi-b")
+
+# Label terkunci §1H: font typography + kota data terkunci.
+_rgba, audit = buat_label_layer([
+    {"kelas": "negara", "teks": "Abbasid Caliphate", "xy": (480, 120)},
+    {"kelas": "kota-penting", "teks": "Baghdad", "xy": (480, 270)},
+    {"kelas": "kota-cerita", "teks": "Kirkuk", "xy": (650, 200)},
+    {"kelas": "sungai", "teks": "Tigris R.", "xy": (560, 330)}],
+    (H, W), 1800)
+cek("label §1H font terkunci Cormorant SC+Italianno",
+    [a["font"] for a in audit] == ["cormorant-sc", "cormorant-sc",
+                                   "italianno", "italianno"]
+    and all("typography/result/font" in a["sumber_font"]
+            for a in audit), str(audit))
+for nama, lab in (
+        ("kota peran salah ditolak", {"kelas": "kota-penting",
+                                      "teks": "Kirkuk", "xy": (0, 0)}),
+        ("kota karangan ditolak", {"kelas": "kota-cerita",
+                                   "teks": "Kota Karangan",
+                                   "xy": (0, 0)}),
+        ("sungai tanpa R. ditolak", {"kelas": "sungai",
+                                     "teks": "Tigris", "xy": (0, 0)})):
+    try:
+        buat_label_layer([lab], (H, W), 1800)
+        cek(nama, False, "tidak ditolak")
+    except ValueError:
+        cek(nama, True)
+
+print("FAILURES:", fails if fails else "none")
+sys.exit(1 if fails else 0)

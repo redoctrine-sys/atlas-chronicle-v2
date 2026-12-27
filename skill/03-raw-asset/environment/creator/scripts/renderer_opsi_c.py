@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+"""Renderer peta opsi C penuh — pengganti renderer legacy.
+
+Aturan kanonik: environment-rules §1L palet v4, §1M wash
+opsi C [LOCKED Skipper 2026-12-27 18:24] (border tebal tinta
+warna area + tint tipis 0,20 + garis temu dua area satu border
+bersama tinta gelap netral, bukan dua tinta berdampingan,
+pigmen jauh land/sea dan bukan biru laut), §1N urutan layer
+[LOCKED 17:23] (base-map -> base-wash -> wash-area-aktif ->
+sungai-jalan -> pin-kota -> troop-banner -> label ->
+furniture -> chip-tahun -> subtitle).
+
+Renderer legacy (kit gradasi dosis +1, plain-tier, region/
+tactical wash-semua, block_engine inventaris) SUPERSEDED
+untuk wash ep2+; modul ini jalur render wash yang sah.
+Zoom kontinu dinyatakan frame_km (region/tactical bukan
+kategori frame); transisi crossfade/dissolve, api, dan scale
+bar ditolak di pintu masuk, bukan sekadar tidak digambar.
+
+Gate piksel `cek_piksel_opsi_c` mengikat deklarasi ke piksel
+hasil render: interior area wajib blend tint 0,20 dari base,
+border wajib tinta warna area, garis temu wajib tinta gelap
+netral bersama, label/sungai di atas wash tidak tertimpa.
+Dipakai fixture environment + gate 08-qc (gate_aturan
+`wash_piksel` bila beat menyatakan bukti_piksel).
+"""
+import numpy as np
+
+from wash_warna import (WASH_BORDER_TERKUNCI, WASH_DELTA_E_MIN,
+                        WASH_GARIS_TEMU_TERKUNCI,
+                        WASH_MODEL_TERKUNCI, WASH_TINT_TERKUNCI,
+                        rgb_sah, wash_delta_e_min)
+from layer_peta import URUTAN_LAYER
+
+TINTA_GARIS_TEMU = (58, 34, 22)   # tinta gelap netral bersama
+SUNGAI_RGB_V4 = (150, 138, 108)   # garis sungai di atas wash
+RESEP_TERKUNCI = "palet-v4"
+TRANSISI_SAH = ("zoom-kontinu", "cut", "cut-ke-gerak",
+                "match-zoom")
+
+
+def _geser(m, dy, dx):
+    out = np.zeros_like(m)
+    ys = slice(max(dy, 0), m.shape[0] + min(dy, 0))
+    yt = slice(max(-dy, 0), m.shape[0] + min(-dy, 0))
+    xs = slice(max(dx, 0), m.shape[1] + min(dx, 0))
+    xt = slice(max(-dx, 0), m.shape[1] + min(-dx, 0))
+    out[yt, xt] = m[ys, xs]
+    return out
+
+
+def _dilasi(m, r):
+    out = m.copy()
+    for _ in range(r):
+        out = out | _geser(out, 1, 0) | _geser(out, -1, 0) \
+            | _geser(out, 0, 1) | _geser(out, 0, -1)
+    return out
+
+
+def _erosi(m, r):
+    out = m.copy()
+    for _ in range(r):
+        out = out & _geser(out, 1, 0) & _geser(out, -1, 0) \
+            & _geser(out, 0, 1) & _geser(out, 0, -1)
+    return out
+
+
+def _tinta_area(rgb):
+    """Tinta border: pigmen area digelapkan, tetap warna area."""
+    return tuple(int(round(c * 0.55)) for c in rgb)
+
+
+def _validasi_area(areas):
+    if not areas:
+        raise ValueError("areas kosong; beat non-wash tidak "
+                         "memanggil renderer wash")
+    bersih = []
+    for a in areas:
+        nama = str(a.get("negara") or "").strip()
+        rgb = rgb_sah(a.get("rgb"))
+        mask = np.asarray(a.get("mask"), dtype=bool)
+        if not nama or rgb is None or mask.ndim != 2 \
+                or not mask.any():
+            raise ValueError("area wash %r tidak sah: wajib "
+                             "{negara, rgb, mask 2D tak kosong}"
+                             % (a.get("negara"),))
+        if rgb[2] > rgb[0] + 20 and rgb[2] >= rgb[1]:
+            raise ValueError("wash %r pigmen %s biru laut "
+                             "dilarang (§1M [LOCKED 17:18])"
+                             % (nama, list(rgb)))
+        de, acuan = wash_delta_e_min(rgb)
+        if de < WASH_DELTA_E_MIN:
+            raise ValueError("wash %r pigmen %s terlalu dekat "
+                             "%s ΔE %.1f < %.0f (§1M)"
+                             % (nama, list(rgb), acuan, de,
+                                WASH_DELTA_E_MIN))
+        bersih.append({"negara": nama, "rgb": rgb, "mask": mask})
+    return bersih
+
+
+def deklarasi_dari_areas(areas):
+    """Deklarasi_warna.wash persis kontrak gate 04+08."""
+    return [{"negara": a["negara"], "rgb": list(a["rgb"]),
+             "model": WASH_MODEL_TERKUNCI,
+             "tint": WASH_TINT_TERKUNCI,
+             "border": WASH_BORDER_TERKUNCI,
+             "garis_temu": WASH_GARIS_TEMU_TERKUNCI}
+            for a in _validasi_area(areas)]
+
+
+def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
+                  transisi="zoom-kontinu", sungai_mask=None,
+                  sungai_rgb=SUNGAI_RGB_V4, label_rgba=None,
+                  pin_rgba=None, troop_rgba=None,
+                  furniture_rgba=None, chip_rgba=None,
+                  subtitle_rgba=None, api=False, scale_bar=False,
+                  labels=None):
+    """Render satu frame peta opsi C di atas base palet v4.
+
+    base_rgb: ndarray HxWx3 (base-map + base-wash palet v4
+    sudah menyatu di base; renderer tidak menggrade ulang).
+    areas: [{negara, rgb, mask}] mask poligon polity sumber.
+    Layer opsional RGBA HxWx4 digambar persis urutan §1N:
+    sungai-jalan (mask) -> pin-kota -> troop-banner -> label
+    -> furniture -> chip-tahun -> subtitle.
+    Mengembalikan dict frame/layer/deklarasi/provenance.
+    """
+    if api:
+        raise ValueError("api dihapus semua [LOCKED Skipper "
+                         "2026-12-27]; renderer menolak api")
+    if scale_bar:
+        raise ValueError("scale bar dicabut [LOCKED "
+                         "2026-12-26]; renderer menolak")
+    if resep != RESEP_TERKUNCI:
+        raise ValueError("resep base %r bukan palet-v4 §1L "
+                         "[LOCKED 2026-12-27]" % (resep,))
+    if transisi not in TRANSISI_SAH:
+        raise ValueError("transisi %r dilarang; zoom kontinu/"
+                         "cut saja, crossfade/dissolve FAIL "
+                         "(gate_aturan)" % (transisi,))
+    if not (isinstance(frame_km, (int, float))
+            and not isinstance(frame_km, bool) and frame_km > 0):
+        raise ValueError("frame_km wajib angka km zoom kontinu; "
+                         "region/tactical bukan kategori frame")
+    base = np.asarray(base_rgb, dtype=np.float32)
+    if base.ndim != 3 or base.shape[2] != 3:
+        raise ValueError("base_rgb wajib HxWx3 palet v4")
+    h, w = base.shape[:2]
+    areas = _validasi_area(areas)
+    for a in areas:
+        if a["mask"].shape != (h, w):
+            raise ValueError("mask %r %s != frame %s; render "
+                             "dari sumber, bukan crop-zoom"
+                             % (a["negara"], a["mask"].shape,
+                                (h, w)))
+    # Label wilayah: piksel tumpang tindih milik area pertama
+    # (urutan areas = prioritas deklarasi), celah tidak dikarang.
+    lab = np.zeros((h, w), np.int16)
+    for i, a in enumerate(areas, 1):
+        lab[(lab == 0) & a["mask"]] = i
+    r_border = max(2, round(3.5 * w / 1920))  # border tebal ~7px@1080p
+    frame = base.copy()
+    border_masks, interior_masks = {}, {}
+    # Layer 3 wash-area-aktif: tint 0,20 rata, lalu border.
+    for i, a in enumerate(areas, 1):
+        m = lab == i
+        tint = np.array(a["rgb"], np.float32)
+        frame[m] = frame[m] * (1 - WASH_TINT_TERKUNCI) \
+            + tint * WASH_TINT_TERKUNCI
+        interior_masks[a["negara"]] = _erosi(m, r_border + 2)
+    for i, a in enumerate(areas, 1):
+        m = lab == i
+        band = _dilasi(m, r_border) & ~_erosi(m, r_border)
+        # Band di wilayah area lain bukan border luar area ini;
+        # garis temu digambar sesudahnya sebagai satu border.
+        band &= (lab == 0) | (lab == i)
+        border_masks[a["negara"]] = band
+        frame[band] = np.array(_tinta_area(a["rgb"]), np.float32)
+    # Garis temu: satu border bersama tinta gelap netral.
+    temu = np.zeros((h, w), bool)
+    beda = (lab[:, :-1] > 0) & (lab[:, 1:] > 0) \
+        & (lab[:, :-1] != lab[:, 1:])
+    temu[:, :-1] |= beda
+    temu[:, 1:] |= beda
+    beda = (lab[:-1, :] > 0) & (lab[1:, :] > 0) \
+        & (lab[:-1, :] != lab[1:, :])
+    temu[:-1, :] |= beda
+    temu[1:, :] |= beda
+    temu_band = _dilasi(temu, r_border) if temu.any() else temu
+    if temu_band.any():
+        frame[temu_band] = np.array(TINTA_GARIS_TEMU, np.float32)
+    # Layer 4 sungai-jalan di atas wash.
+    if sungai_mask is not None:
+        sm = np.asarray(sungai_mask, dtype=bool)
+        if sm.shape != (h, w):
+            raise ValueError("sungai_mask != frame")
+        frame[sm] = np.array(sungai_rgb, np.float32)
+    audit_label = []
+    if labels is not None:
+        if label_rgba is not None:
+            raise ValueError("labels spesifikasi §1H dan "
+                             "label_rgba bebas tidak bersamaan; "
+                             "label produksi dari font/kota "
+                             "terkunci saja")
+        label_rgba, audit_label = buat_label_layer(
+            labels, (h, w), frame_km)
+    # Layer 5-10 RGBA persis urutan §1N.
+    for nama_layer, layer in (
+            ("pin-kota", pin_rgba), ("troop-banner", troop_rgba),
+            ("label", label_rgba), ("furniture", furniture_rgba),
+            ("chip-tahun", chip_rgba),
+            ("subtitle", subtitle_rgba)):
+        if layer is None:
+            continue
+        rgba = np.asarray(layer, dtype=np.float32)
+        if rgba.shape != (h, w, 4):
+            raise ValueError("layer %s wajib HxWx4" % nama_layer)
+        alpha = (rgba[..., 3:4] / 255.0)
+        frame = frame * (1 - alpha) + rgba[..., :3] * alpha
+    return {
+        "frame": np.clip(np.round(frame), 0, 255).astype(np.uint8),
+        "deklarasi_wash": deklarasi_dari_areas(areas),
+        "deklarasi_layer": list(URUTAN_LAYER),
+        "border_masks": border_masks,
+        "interior_masks": interior_masks,
+        "garis_temu_mask": temu_band,
+        "provenance": {
+            "renderer": "renderer_opsi_c",
+            "resep_base": resep, "frame_km": frame_km,
+            "transisi": transisi, "model_wash": WASH_MODEL_TERKUNCI,
+            "tint": WASH_TINT_TERKUNCI,
+            "garis_temu": WASH_GARIS_TEMU_TERKUNCI,
+            "negara": [a["negara"] for a in areas],
+            "piksel_garis_temu": int(temu_band.sum()),
+            "audit_label": audit_label,
+        },
+    }
+
+
+def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
+                      sungai_mask=None, label_rgba=None):
+    """[pesan FAIL] deklarasi opsi C vs piksel hasil render.
+
+    Interior (erosi melewati border, di luar sungai/label):
+    piksel wajib blend tint 0,20 pigmen deklarasi di atas
+    base. Border luar: median piksel dekat tinta warna area.
+    Garis temu >=2 area berdampingan: wajib ada dan median
+    pikselnya tinta gelap netral bersama. Label alpha penuh
+    wajib utuh di atas wash (tidak tertimpa tint/border).
+    """
+    frame = np.asarray(frame_rgb, dtype=np.float32)
+    base = np.asarray(base_rgb, dtype=np.float32)
+    if frame.shape != base.shape or frame.ndim != 3:
+        return ["frame/base piksel tidak seukuran; bukti piksel "
+                "opsi C NOT MEASURED"]
+    h, w = frame.shape[:2]
+    try:
+        areas = _validasi_area(areas)
+    except ValueError as e:
+        return [str(e)]
+    lab = np.zeros((h, w), np.int16)
+    for i, a in enumerate(areas, 1):
+        if a["mask"].shape != (h, w):
+            return ["mask %r != frame; bukti piksel NOT MEASURED"
+                    % a["negara"]]
+        lab[(lab == 0) & a["mask"]] = i
+    bebas = np.ones((h, w), bool)
+    if sungai_mask is not None:
+        bebas &= ~np.asarray(sungai_mask, dtype=bool)
+    if label_rgba is not None:
+        bebas &= np.asarray(label_rgba)[..., 3] == 0
+    r_border = max(2, round(3.5 * w / 1920))
+    galat = []
+    for i, a in enumerate(areas, 1):
+        m = lab == i
+        interior = _erosi(m, r_border + 2) & bebas
+        if interior.sum() < 50:
+            galat.append("wash %r interior terukur %d px < 50; "
+                         "tint 0,20 NOT MEASURED"
+                         % (a["negara"], int(interior.sum())))
+        else:
+            harap = base[interior] * (1 - WASH_TINT_TERKUNCI) \
+                + np.array(a["rgb"], np.float32) \
+                * WASH_TINT_TERKUNCI
+            selisih = np.abs(frame[interior] - harap)
+            med = float(np.median(selisih))
+            p95 = float(np.percentile(selisih, 95))
+            if med > 2.0 or p95 > 6.0:
+                galat.append(
+                    "wash %r piksel interior bukan tint 0,20 "
+                    "opsi C: median |selisih| %.1f p95 %.1f "
+                    "dari blend deklarasi di atas base (§1M)"
+                    % (a["negara"], med, p95))
+        band = (_dilasi(m, r_border) & ~_erosi(m, r_border)
+                & ((lab == 0) | (lab == i)) & bebas)
+        if band.sum() < 20:
+            galat.append("wash %r border terukur %d px < 20; "
+                         "border tebal NOT MEASURED"
+                         % (a["negara"], int(band.sum())))
+        else:
+            tinta = np.array(_tinta_area(a["rgb"]), np.float32)
+            jarak = np.abs(frame[band] - tinta).mean(axis=1)
+            if float(np.median(jarak)) > 12.0:
+                galat.append(
+                    "wash %r piksel border bukan tinta warna "
+                    "area %s: median jarak %.1f (opsi C "
+                    "border tebal §1M)"
+                    % (a["negara"], list(_tinta_area(a["rgb"])),
+                       float(np.median(jarak))))
+    if len(areas) >= 2:
+        temu = np.zeros((h, w), bool)
+        beda = (lab[:, :-1] > 0) & (lab[:, 1:] > 0) \
+            & (lab[:, :-1] != lab[:, 1:])
+        temu[:, :-1] |= beda
+        temu[:, 1:] |= beda
+        beda = (lab[:-1, :] > 0) & (lab[1:, :] > 0) \
+            & (lab[:-1, :] != lab[1:, :])
+        temu[:-1, :] |= beda
+        temu[1:, :] |= beda
+        if temu.any():
+            band = _dilasi(temu, r_border) & bebas
+            px = frame[band]
+            netral_gelap = (px.max(axis=1) - px.min(axis=1) <= 45) \
+                & (px.mean(axis=1) <= 110)
+            if float(netral_gelap.mean()) < 0.8:
+                galat.append(
+                    "garis temu piksel bukan satu border "
+                    "bersama tinta gelap netral: hanya %.0f%% "
+                    "piksel band gelap-netral, dua tinta "
+                    "berdampingan dilarang (§1M opsi C)"
+                    % (100 * float(netral_gelap.mean()),))
+    if label_rgba is not None:
+        rgba = np.asarray(label_rgba, dtype=np.float32)
+        penuh = rgba[..., 3] >= 250
+        if penuh.any():
+            selisih = np.abs(frame[penuh] - rgba[..., :3][penuh])
+            if float(np.median(selisih)) > 2.0:
+                galat.append("label tertimpa wash: median "
+                             "|selisih| piksel label %.1f; "
+                             "label di atas wash §1N"
+                             % float(np.median(selisih)))
+    return galat
+
+
+# --- Label terkunci §1H: font raw-asset typography, kota data
+# terkunci environment result/kota (87 entri, 78 nama unik).
+import json as _json
+import os as _os
+
+_AKAR_SKILL = _os.path.normpath(_os.path.join(
+    _os.path.dirname(_os.path.abspath(__file__)),
+    "..", "..", "..", ".."))
+FONT_TERKUNCI = {
+    "cormorant-sc": _os.path.join(
+        _AKAR_SKILL, "03-raw-asset", "typography", "result",
+        "font", "cormorant-sc", "CormorantSC-SemiBold.ttf"),
+    "cormorant-sc-medium": _os.path.join(
+        _AKAR_SKILL, "03-raw-asset", "typography", "result",
+        "font", "cormorant-sc", "CormorantSC-Medium.ttf"),
+    "italianno": _os.path.join(
+        _AKAR_SKILL, "03-raw-asset", "typography", "result",
+        "font", "italianno", "Italianno-Regular.ttf"),
+}
+# kelas: (font, ukuran@2000km, min, max, rgb, alpha, track)
+KELAS_LABEL_1H = {
+    "negara": ("cormorant-sc", 40, 34, 44, (74, 58, 40), 235, 0.18),
+    "kota-penting": ("cormorant-sc", 44, 40, 48, (62, 44, 28), 255, 0.0),
+    "kota-cerita": ("italianno", 56, 52, 60, (62, 44, 28), 255, 0.0),
+    "kota-tambahan": ("italianno", 48, 46, 50, (96, 72, 44), 225, 0.0),
+    "geografi": ("cormorant-sc-medium", 28, 26, 30, (120, 95, 60), 185, 0.25),
+    "pegunungan": ("cormorant-sc-medium", 28, 26, 30, (120, 95, 60), 185, 0.25),
+    "sungai": ("italianno", 43, 40, 46, (92, 96, 82), 245, 0.0),
+    "laut": ("cormorant-sc-medium", 34, 32, 36, (92, 96, 82), 255, 0.35),
+    "danau": ("cormorant-sc-medium", 28, 26, 36, (92, 96, 82), 255, 0.25),
+}
+_PERAN_KELAS = {"penting": "kota-penting", "cerita": "kota-cerita",
+                "tambahan": "kota-tambahan"}
+_kota_cache = None
+
+
+def kota_terkunci():
+    """{nama: peran} dari data kota terkunci raw-asset."""
+    global _kota_cache
+    if _kota_cache is None:
+        path = _os.path.join(
+            _AKAR_SKILL, "03-raw-asset", "environment", "result",
+            "kota",
+            "20261226-umum-environment-kota-koordinat-region-tactical.json")
+        data = _json.load(open(path))
+        kota = {}
+        for level in ("region", "tactical"):
+            for wilayah in data[level].values():
+                for nama, _lon, _lat, peran in wilayah["kota"]:
+                    kota.setdefault(nama, peran)
+        _kota_cache = kota
+    return _kota_cache
+
+
+def ukuran_label_1h(kelas, frame_km):
+    """Ukuran dynamic §1H: clamp(min,max,base@(2000/frame_km)^0,18)."""
+    _f, base, lo, hi, _rgb, _a, _t = KELAS_LABEL_1H[kelas]
+    return int(round(max(lo, min(hi, base * (2000.0 / frame_km) ** 0.18))))
+
+
+def buat_label_layer(labels, shape, frame_km):
+    """Layer label RGBA dari spesifikasi terkunci §1H.
+
+    labels: [{kelas, teks, xy:(x,y)}]. Font hanya file terkunci
+    typography result/font (Cormorant SC/Italianno), ukuran
+    dynamic §1H dari frame_km, kelas kota wajib nama ada di
+    data kota terkunci dengan peran cocok kelasnya, sungai
+    wajib "Nama R.". Chip/kotak/sans tidak punya jalur masuk.
+    Mengembalikan (rgba ndarray, audit list per label).
+    """
+    from PIL import Image, ImageDraw, ImageFont
+    h, w = shape
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    kota = kota_terkunci()
+    audit = []
+    for lab in labels or []:
+        kelas = str(lab.get("kelas") or "").lower()
+        teks = str(lab.get("teks") or "").strip()
+        if kelas not in KELAS_LABEL_1H or not teks:
+            raise ValueError("label %r kelas %r tidak dikenal "
+                             "§1H %s" % (teks, kelas,
+                                         sorted(KELAS_LABEL_1H)))
+        if kelas.startswith("kota-"):
+            peran = kota.get(teks)
+            if peran is None:
+                raise ValueError("kota %r tidak ada di data kota "
+                                 "terkunci (87 entri); label kota "
+                                 "dari raw asset terkunci saja"
+                                 % teks)
+            if _PERAN_KELAS[peran] != kelas:
+                raise ValueError("kota %r peran terkunci %r, "
+                                 "kelas label wajib %r (§1H)"
+                                 % (teks, peran, _PERAN_KELAS[peran]))
+        if kelas == "sungai" and not teks.endswith(" R."):
+            raise ValueError("label sungai %r wajib format "
+                             "\"Nama R.\" (§1H)" % teks)
+        font_nama, _b, _lo, _hi, rgb, alpha, track = \
+            KELAS_LABEL_1H[kelas]
+        path = FONT_TERKUNCI[font_nama]
+        if not _os.path.isfile(path):
+            raise ValueError("font terkunci %s tidak ditemukan; "
+                             "label NOT MEASURED" % path)
+        ukuran = ukuran_label_1h(kelas, frame_km)
+        font = ImageFont.truetype(path, ukuran)
+        x, y = lab["xy"]
+        tampil = teks.upper() if kelas in (
+            "negara", "geografi", "pegunungan", "laut",
+            "danau") else teks
+        if track:
+            lebar = sum(draw.textlength(c, font=font)
+                        for c in tampil) \
+                + track * ukuran * max(0, len(tampil) - 1)
+            cx = x - lebar / 2
+            for c in tampil:
+                draw.text((cx, y), c, font=font,
+                          fill=rgb + (alpha,), anchor="lm",
+                          stroke_width=2,
+                          stroke_fill=(248, 235, 203, 200))
+                cx += draw.textlength(c, font=font) \
+                    + track * ukuran
+        else:
+            draw.text((x, y), tampil, font=font,
+                      fill=rgb + (alpha,), anchor="mm",
+                      stroke_width=2,
+                      stroke_fill=(248, 235, 203, 200))
+        audit.append({"kelas": kelas, "teks": teks,
+                      "font": font_nama, "ukuran_px": ukuran,
+                      "sumber_font": _os.path.relpath(path, _AKAR_SKILL)})
+    return np.asarray(layer), audit

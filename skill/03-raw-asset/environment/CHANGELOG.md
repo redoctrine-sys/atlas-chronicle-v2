@@ -1,5 +1,18 @@
 # Changelog — environment
 
+## [2026-12-27] Renderer opsi C penuh (Skipper 18:34 "Tulis ulang dong")
+
+- Renderer legacy ditulis ulang: creator/scripts/
+  renderer_opsi_c.py render wash opsi C §1M penuh (border
+  tebal tinta area + tint 0,20 + garis temu satu border
+  bersama), layer §1N sungai/label di atas wash, palet v4,
+  zoom kontinu frame_km; menolak api/scale bar/crossfade/
+  resep lama/pigmen biru laut.
+- Gate deklarasi terikat piksel: cek_piksel_opsi_c +
+  gate 08 wash_piksel via bukti_piksel beat; fixture
+  test_renderer_opsi_c.py positif + negatif motif D/dua
+  tinta/label tertimpa PASS semua.
+
 ## [2026-12-27] Pembersihan aturan bertentangan (Skipper 18:28)
 
 - Audit semua skill: motif D sudah hanya disebut digantikan,

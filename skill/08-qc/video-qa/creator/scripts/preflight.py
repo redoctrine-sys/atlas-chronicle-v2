@@ -44,7 +44,7 @@ Gate:
   judul_atas_region ERROR ep2+: judul atas region TERKUNCI (Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 23:02 border divider acanthus referensi atas seperti semula bawah hanya garis di CENTER atas, diubah 23:29-23:30 scale lebih kecil 10% dan diletakkan mengikuti border agar tidak bertumbukan dengan border peta); format Act {babak}. {arc}: {blok} ({tahun}), prolog/epilog Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun}), tahun dari data tanggal jujur, skala 0,90 menyeluruh font31 tinggi92 padding81/1080p y62 di bawah tepi dalam border floral atas (~y56) center x960 tepi kanan maks x1528, border divider acanthus simetris sepia-emas di atas seperti semula + bawah hanya garis lurus tanpa border samping/panel persegi, aset sekali generate rakit code, zona judul keep-out label; config style.judul_atas_region_terkunci wajib model act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border skala 0.9 y_1080p 62, deklarasi judul_atas tanpa tahun/teks menyimpang/model skala lama y8 = ERROR
   zoom_kontinu ERROR ep2+: zoom kontinu Vox (Skipper 2026-12-25, region/tactical dihapus) + war 350/micro 20 TERKUNCI; config style.zoom_kontinu_terkunci wajib model zoom-kontinu-war350-micro20 zoom_km war350/micro20; config lama lima_level_terkunci region2000/tactical1000 = ERROR superseded
   regrading_war_micro ERROR ep2+: resep Opus 2026-12-23 grade_base per level target war+micro (Skipper 06:15 "Grading kok beda beda.. Minta opus fix"; acuan war/micro terkunci 2026-12-22 23:19); world/region/tactical digrade SEKALI di layer base sebelum sea wash/wash dosis +1/label/furniture, war/micro acuan TIDAK digrade ulang, inset parent dari output final tergrade, sidecar .grade.json wajib; config style.regrading_war_micro_terkunci wajib model grading-base-dosis1-region-tactical-target-war-20261223 acuan [war, micro] level_digrade [world, region, tactical], model lama grade_frame = ERROR; range coklat RGB terkunci (Skipper 07:10) target median sea_world 242,215,167 land_region 242,215,167 land_tactical 242,215,167 (=war, Skipper 19:48) land_war 242,215,167 land_micro 245,218,170, median diizinkan +-(8,8,10), deklarasi coklat_rgb di luar range = ERROR
-  sea_region ERROR ep2+: sea WASH MASKING SELECTION land mask asli base map opacity 0,75 world+region+tactical TERKUNCI (Skipper 23:50 wash bukan solid + 23:52-23:56 cara fill paksa frame jadi salah, konsul Sonnet: selection ~land di render_base sebelum garis pantai/paper_texture/label; polygon pantai kira-kira/heuristik warna/recolor frame jadi DILARANG) (Skipper 2026-12-22 23:26 "Di tactical juga. Kunci." + 23:29-23:30 "Sea kebiruan.", menggantikan 23:24 sea region = warna sungai war (212,197,164)); sea region+tactical (Mediterania/Persian Gulf/Dead Sea bila tampak) = pigmen wash (172,199,217) opacity rata-rata 0,75 hasil median ~(189,205,209) B>R (23:40 lembut+penuh; 23:43 world ikut; 23:50 wash bukan solid), label sea biru tetap terbaca, tekstur parchment tembus lewat paper_texture sesudah wash; inset REGION di tactical ikut kebiruan bila sea tampak; inset WORLD di region tidak kebiruan (sea world D land micro); label sea/garis pantai/wash pink/furniture tidak berubah; config style.sea_region_terkunci wajib model sea-wash-masking-selection-land-mask-base warna_sea_region [172,199,217] opacity_wash 0.75 level [world, region, tactical], deklarasi sea_region_style/sea_style/sea_tactical_style menyimpang/model sungai-war lama = ERROR; hanya dimensi warna sea, kunci lain tetap
+  sea_region ERROR ep2+: sea palet v4 TERKUNCI (Skipper 2026-12-27 15:03 WIB, environment §1L): satu resep world+semua zoom kontinu, sea hangat (204,195,169), inti sungai (194,184,157), ramp darat 6 stop; sea biru lama (172,199,217 opsi B/region-tactical), sea D cream, §1K TEST semuanya SUPERSEDED dan map lamanya dihapus dari repo; masking selection ~land di render_base sebelum garis pantai/label tetap (fill paksa frame jadi DILARANG); config style.sea_region_terkunci wajib model sea-palet-v4-hangat-terkunci-1L warna_sea_region [204,195,169] warna_sea_world [204,195,169] target_sea_world [204,195,169] opacity_wash 0.98 world_border_oval tidak-ada-laut-menyatu-satu-sampai-tepi-frame, deklarasi sea biru/model lama = ERROR
   castle_micro ERROR ep2+: castle/building micro = DENAH datar tampak atas TERKUNCI bentuk (Skipper 2026-12-22 23:33 'Micro denah castle', meneruskan 20:38 building seperti denah); footprint dinding keliling+menara persegi+gerbang+blok atap/footprint bangunan+jalan+jembatan datar, BUKAN kastel piktorial 3D/menara berdiri; berlaku di zoom micro berapa pun, kunci zoom micro 20 km (Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30%); config style.castle_micro_terkunci wajib model denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 20, deklarasi castle_style/building_style micro menyimpang/piktorial = ERROR
   font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
   camp_region     ERROR ep2+: camp/event kecil hanya war/micro, bukan di zoom kontinu (city-pin besar ring emas kota penting tetap); banner cloth world-theatre/zoom kontinu saja, troop+shield war/micro (environment §1A terkunci 2026-12-26); shield pasukan di micro diperingatkan gate banner_region
@@ -909,30 +909,25 @@ def run_block(assets, n, deny, over, plan, ds=None):
                         if k in ('land_region', 'land_tactical'))):
             add('blok%02d' % n, 'regrading_war_micro', 'error',
                 'style.regrading_war_micro_terkunci %r: wajib grading-base-dosis1-region-tactical-target-war-20261223 acuan [war, micro] level_digrade [world, region, tactical] (TERKUNCI Skipper 2026-12-22 23:19 regrading warna map acuan war map dan micro map; war/micro tidak digrade ulang, model lama tanpa regrading ditolak)' % (_rg,))
-        # sea kebiruan region+tactical (Skipper 23:26 + 23:29-23:30,
-        # menggantikan sea = warna sungai war 23:24)
+        # sea palet v4 satu resep semua zoom [LOCKED Skipper
+        # 2026-12-27 15:03, environment §1L]; sea biru lama ditolak
         _sr = (cfg.get('style', {}).get('sea_region_terkunci')
                or cfg.get('style', {}).get('sea_zoom_kontinu_terkunci')) or {}
         if not (_sr.get('on') is True
-                and _sr.get('model') == 'sea-wash-masking-selection-land-mask-base'
-                and list(_sr.get('warna_sea_region') or []) == [172, 199, 217]
-                and _sr.get('opacity_wash') == 0.75
-                and _sr.get('level') in (['world'], ['region', 'tactical'])
-                and list(_sr.get('warna_sea_world') or []) == [248, 219, 170]
+                and _sr.get('model') == 'sea-palet-v4-hangat-terkunci-1L'
+                and list(_sr.get('warna_sea_region') or []) == [204, 195, 169]
+                and _sr.get('opacity_wash') == 0.98
+                and _sr.get('level') in (['world'], ['region', 'tactical'],
+                                         ['world', 'region', 'tactical'])
+                and list(_sr.get('warna_sea_world') or []) == [204, 195, 169]
                 and _sr.get('level_world') == ['world']
-                and list(_sr.get('target_sea_world') or []) == [242, 215, 167]
+                and list(_sr.get('target_sea_world') or []) == [204, 195, 169]
                 and _sr.get('inset_world_kebiruan') is False
-                and _sr.get('inset_region_kebiruan') in (True, None)
+                and _sr.get('inset_region_kebiruan') in (False, None)
                 and _sr.get('world_border_oval')
-                    == 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame'
-                and (_sr.get('touchup_land_sea_world') or {}).get('model')
-                    == 'touchup-d-land-olive-dalam-pantai-sepia-dosis-naik'
-                and (_sr.get('touchup_land_sea_world') or {}).get('dosis')
-                    == 1.25
-                and (_sr.get('touchup_land_sea_world') or {}).get(
-                    'fill_olive_dosis_tambahan') == 0.35):
+                    == 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame'):
             add('blok%02d' % n, 'sea_region', 'error',
-                'style.sea_region_terkunci %r: wajib sea-wash-masking-selection-land-mask-base warna_sea_region [172, 199, 217] opacity_wash 0.75 level [region, tactical] + world tonality land micro D warna_sea_world [248,219,170] target hasil [242,215,167] acuan land micro [245,217,169] level_world [world] tidak kebiruan + world_border_oval tidak-ada-laut-menyatu-satu-sampai-tepi-frame (TERKUNCI Skipper 2026-12-23 07:04 "D" sea world persis tonality land micro bukan sungai micro + 06:02 border oval world dihilangkan warna laut menyatu satu sampai tepi frame selection ~land seluruh frame bukan OCEAN_ONLY globe + 23:50 wash bukan solid; model fill paksa/solid penuh lama, sungai-war 23:24, krem lama, border oval world ditolak; touchup land-sea world wajib opsi D dosis naik 1.25 pantai sepia tegas sea D utuh 07:17 + fill olive diperkuat dosis tambahan 0.35 hanya gain land outline/label tidak diubah, Skipper 2026-12-23 19:50)' % (_sr,))
+                'style.sea_region_terkunci %r: wajib model sea-palet-v4-hangat-terkunci-1L warna_sea_region+warna_sea_world+target_sea_world [204,195,169] opacity_wash 0.98 level_world [world] tidak kebiruan + world_border_oval tidak-ada-laut-menyatu-satu-sampai-tepi-frame (TERKUNCI Skipper 2026-12-27 15:03 environment §1L palet v4 satu resep semua zoom; sea biru 172,199,217/opsi B/sea D/§1K superseded, map lama dihapus)' % (_sr,))
         # castle micro denah datar (Skipper 23:33), zoom micro 20 (2026-12-23 10:33)
         _cm = cfg.get('style', {}).get('castle_micro_terkunci') or {}
         if not (_cm.get('on') is True

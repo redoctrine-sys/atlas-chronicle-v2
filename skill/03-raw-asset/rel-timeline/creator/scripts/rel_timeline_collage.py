@@ -54,13 +54,15 @@ CATATAN DATA
 - Tile PROLOG = world map, bukan still (Skipper 2026-12-27 14:19 WIB:
   "prolog better di prolog ga pakai still tapi pakai world map. Sehingga
   ketika zoom itu natural"): tile prolog memakai world map terkunci
-  environment (base regional A parchment DEM, LOCKED 2026-12-25 22:41;
+  environment (frame world palet v4, LOCKED 2026-12-27 15:03 §1L;
   composite reference look, bukan plain tier §1D), utuh contain-fit di
   dalam tile 124 px v7 supaya urutan Rel Timeline -> world map -> zoom
-  kontinu terasa natural. Still prolog P02 (dipasang 2026-12-27 pagi
+  kontinu terasa natural. Sejak 2026-12-27 15:03 WIB tile memakai
+  frame world palet v4 terkunci environment §1L
+  (base-map/20261227-...-base-map-palet-v4-world.png); world 3840
+  lama dihapus dari repo. Still prolog P02 (dipasang 2026-12-27 pagi
   menggantikan placeholder Blok 5) tetap aset episode di
-  result/still-card/*-prolog.png, hanya tidak lagi jadi tile prolog;
-  tidak ada file dihapus. Mode zoom-in Rel Timeline penuh TIDAK dibangun
+  result/still-card/*-prolog.png, hanya tidak lagi jadi tile prolog. Mode zoom-in Rel Timeline penuh TIDAK dibangun
   di sini (catatan 14:03 tetap catat saja).
 - PLACEHOLDER Blok 22: still masih versi lama (Jerez/Mudejar), naskah Montaperti.
 - Jarak antartahun TIDAK proporsional; kejadian yang hanya bertahun diurutkan
@@ -343,9 +345,11 @@ def bulat(out, x, y, rgb):
                       fill=(*warna, 255))
     gambar_halus(out, (x - 8, y - 8, x + 9, y + 9), fn)
 
+# Tile prolog = frame world palet v4 terkunci (environment §1L,
+# Skipper 2026-12-27 15:03); world 3840 lama dihapus dari repo.
 WORLD_MAP = (pathlib.Path(__file__).resolve().parents[3] / 'environment'
-             / 'result/world-map'
-             / '20261225-baghdad-environment-world-map-base-3840.png')
+             / 'result/base-map'
+             / '20261227-baghdad-environment-base-map-palet-v4-world.png')
 
 def tile_world_map(path, w, h):
     """World map utuh contain-fit di tile prolog v7 (124 px, tegak):
@@ -386,8 +390,8 @@ def render_alpha(ubin, stills, world_map=WORLD_MAP):
     for k, u in ubin.items():
         c, rgb, (x0, y0, x1, y1) = DATA[k], ARCS[ARC[k]][2], u['still']
         if k == P:
-            # tile prolog = world map terkunci (Skipper 2026-12-27
-            # 14:19), bukan still P02; still tetap aset episode.
+            # tile prolog = frame world palet v4 terkunci (Skipper
+            # 2026-12-27 14:19 + §1L 15:03), bukan still P02.
             if not pathlib.Path(world_map).is_file():
                 sys.exit(f'Tile PROLOG world map tidak ada: {world_map}')
             out.paste(tile_world_map(world_map, x1 - x0, y1 - y0), (x0, y0))

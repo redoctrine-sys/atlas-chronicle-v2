@@ -1,5 +1,39 @@
 # Changelog — environment
 
+## [6.20.0] - 2026-12-27
+
+- Who: Kowalski, atas vonis Skipper 2026-12-27 15:03 WIB "Oke
+  nice. Kunci. Terus map yang lama hapus. Sebagai preventif juga.
+  Tulis pada dokumen yang berkaitan sehingga tidak miss. Contoh
+  shot plan dokumen." soal sheet palet v4 kurang-biru.
+- What: §1L baru di environment-rules = rumah kanonik resep base
+  map palet v4 TERKUNCI (sea hangat 204,195,169; inti sungai
+  194,184,157; ramp darat 6 stop Opus; satu resep world+semua
+  zoom kontinu, keluarga micro/war). §1E opsi B + §1K TEST
+  ditandai SUPERSEDED (tidak dua aktif); §2 world + T6 sea
+  menunjuk §1L. Script creator/scripts/base_map_palet_v4.py +
+  sheet result/base-map/20261227-baghdad-environment-base-map-palet-v4-sheet.png
+  (byte-identik sheet vonis, reproduksi script terverifikasi
+  sha256 a5015f2d…) + frame world v4 1920x1080 + asal-aset JSON;
+  MANIFEST status LOCKED, acuan-terkunci.json level world =
+  frame v4. sea_region.py konstanta PALET_V4/SEA_PALET_V4,
+  default sea_wash_cfg/layer palet v4, warna biru lama ditolak
+  ValueError; plain_tier.py --sea hanya palet-v4 (default),
+  opsi-b/acuan-terkunci ditolak argparse (grade penuh di
+  base_map_palet_v4.py, plain tier resmi tetap BELUM ADA);
+  tier_render proof1500 menolak jujur (basisnya dihapus).
+- Deleted (map lama superseded resep v4, perintah Skipper):
+  result/base-map/20261226-baghdad-environment-base-map-opsi-b-region.png,
+  result/base-map/20261226-baghdad-environment-base-map-opsi-b-tactical.png,
+  result/base-map/20261226-baghdad-environment-base-map-rapat-sheet.png,
+  result/plain-tier/ (2 proof jpg + meta json + README),
+  result/tier-proof/ (png+json 1500km),
+  result/world-map/20261225-baghdad-environment-world-map-base-3840.png,
+  result/world-map/20261225-baghdad-environment-world-map-base-dasar-3840.png.
+  War/micro terkunci, rel, still, mask, road, kota tidak dihapus.
+- Why: satu resep terkunci + map lama hilang dari repo supaya
+  tidak ada lagi yang menunjuk/menghidupkan sea biru opsi B.
+
 ## [6.19.0] - 2026-12-27
 
 - Who: Kowalski, atas pertanyaan Skipper 2026-12-27 14:24 WIB

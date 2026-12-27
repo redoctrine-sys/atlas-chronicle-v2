@@ -1,0 +1,161 @@
+{
+ "status": "terkunci",
+ "kunci_skipper": "Skipper 2026-12-27 15:03 WIB: Oke nice. Kunci. Terus map yang lama hapus.",
+ "izin_skipper": "Skipper 2026-12-27 15:01 WIB: Kurangin birunya",
+ "perbaikan_opus": "20261227-opus-perbaikan-palet-micro-war-v3.md",
+ "resep": {
+  "ramp_lum": [
+   0.5,
+   0.6,
+   0.68,
+   0.78,
+   0.85,
+   0.91
+  ],
+  "ramp_rgb": [
+   [
+    176.0,
+    136.0,
+    78.0
+   ],
+   [
+    194.0,
+    156.0,
+    95.0
+   ],
+   [
+    214.0,
+    180.0,
+    120.0
+   ],
+   [
+    238.0,
+    208.0,
+    157.0
+   ],
+   [
+    247.0,
+    223.0,
+    175.0
+   ],
+   [
+    252.0,
+    229.0,
+    182.0
+   ]
+  ],
+  "sea": [
+   204.0,
+   195.0,
+   169.0
+  ],
+  "inti_sungai": [
+   194.0,
+   184.0,
+   157.0
+  ],
+  "tepi_sungai": [
+   116.0,
+   92.0,
+   58.0
+  ],
+  "tinta_pantai": [
+   124.0,
+   84.0,
+   34.0
+  ],
+  "label_sungai_laut": [
+   92,
+   96,
+   82
+  ]
+ },
+ "kaspia_dilubangi_px": 1168,
+ "acuan": [
+  "/home/hatch/workspace/your_files/20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp",
+  "/home/hatch/workspace/your_files/20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp"
+ ],
+ "panel": [
+  {
+   "panel": "WORLD - non-wash",
+   "sumber": "/tmp/prolog-gerak/world-nonwash-graded.png",
+   "sea_frac": 0.7789,
+   "river_frac": 0.0,
+   "wash_frac": 0.0,
+   "darat_q10_median_q90": [
+    [
+     195,
+     157,
+     96
+    ],
+    [
+     232,
+     201,
+     148
+    ],
+    [
+     246,
+     220,
+     171
+    ]
+   ],
+   "furniture": null
+  },
+  {
+   "panel": "ZOOM MENENGAH - wash Abbasid saja",
+   "sumber": "/tmp/prolog-gerak/menengah-nonwash.png",
+   "sea_frac": 0.1373,
+   "river_frac": 0.0093,
+   "wash_frac": 0.0666,
+   "darat_q10_median_q90": [
+    [
+     208,
+     175,
+     116
+    ],
+    [
+     237,
+     209,
+     158
+    ],
+    [
+     249,
+     223,
+     175
+    ]
+   ],
+   "furniture": {
+    "dropped": [],
+    "label_footprint_pct": 11.5
+   }
+  },
+  {
+   "panel": "ZOOM DEKAT - wash Abbasid saja",
+   "sumber": "/tmp/prolog-gerak/dekat-nonwash.png",
+   "sea_frac": 0.0,
+   "river_frac": 0.0114,
+   "wash_frac": 0.2077,
+   "darat_q10_median_q90": [
+    [
+     213,
+     181,
+     123
+    ],
+    [
+     240,
+     213,
+     163
+    ],
+    [
+     251,
+     226,
+     178
+    ]
+   ],
+   "furniture": {
+    "dropped": [],
+    "label_footprint_pct": 12.34
+   }
+  }
+ ]
+}

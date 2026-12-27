@@ -188,15 +188,25 @@ JANGKAR_LABEL = {"kota-berlabel": "label-kota",
 KARTU_TOKOH_VARIASI = {"panel-lengkung", "sketsa-sepia"}
 FAMILY_TREE_MODEL = {"lima-layer-base-parch"}
 JENIS_BASE = {"komposit", "polos"}
-# Locked world PNGs are composite reference look, never plain base
-# (environment §1D/§2): declaring them polos FAILs.
-BASE_KOMPOSIT_DIKENAL = ("world-map-base-3840.png",
+# Base recipe [LOCKED Skipper 2026-12-27 15:03 WIB, environment
+# §1L]: palet v4 is the only recipe; old recipes FAIL by name
+# when a map beat declares resep_base (prevention: old maps
+# deleted from the repo, do not resurrect them).
+RESEP_BASE_TERKUNCI = "palet-v4"
+RESEP_BASE_LAMA = ("opsi-b", "opsi_b", "plain-tier", "plain_tier",
+                   "acuan-terkunci", "172,199,217", "172, 199, 217",
+                   "sea-biru", "rapat")
+# Sheet/frame palet v4 are composite reference look, never plain
+# base (environment §1D/§1L): declaring them polos FAILs. Deleted
+# old-map names stay listed as a denylist so a resurrected file
+# cannot be declared polos either.
+BASE_KOMPOSIT_DIKENAL = ("base-map-palet-v4-sheet.png",
+                         "base-map-palet-v4-world.png",
+                         "world-map-base-3840.png",
                          "world-map-base-dasar-3840.png",
-                         # §1E opsi-B example panels are composite
-                         # (road/pin/label baked), not plain tiers
-                         # (lane A P0-2); plain tier §1D BELUM ADA.
                          "base-map-opsi-b-region.png",
                          "base-map-opsi-b-tactical.png",
+                         "base-map-rapat-sheet.png",
                          "panel-b-region.png", "panel-b-tactical.png")
 # Lane A contract vocabularies (2026-12-26).
 WUJUD_PASUKAN = {"banner", "blok", "kapal"}
@@ -889,6 +899,18 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
                                  "not in negara_vo; acting party "
                                  "identity/mask unchecked (§1D) "
                                  "[TEST: warns]")
+    # resep_base [LOCKED §1L]: bila dideklarasikan wajib palet-v4;
+    # resep lama (opsi-b/plain-tier/sea biru 172,199,217) FAIL.
+    resep = b.get("resep_base")
+    if resep is not None and resep != RESEP_BASE_TERKUNCI:
+        lama = isinstance(resep, str) and any(
+            s in resep.lower() for s in RESEP_BASE_LAMA)
+        fails.append(f"{k}: resep_base {resep!r} "
+                     + ("is a superseded old recipe (deleted from "
+                        "the repo 2026-12-27); " if lama else
+                        "is not the locked recipe; ")
+                     + f"only {RESEP_BASE_TERKUNCI!r} is locked "
+                       "(environment §1L, Skipper 2026-12-27 15:03)")
     # jenis_base: asset-manifest entry wins over beat declaration.
     zoom_jenis = (b.get("zoom") or {}).get("jenis")
     declared = b.get("jenis_base")

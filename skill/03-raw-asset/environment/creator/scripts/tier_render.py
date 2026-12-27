@@ -8,11 +8,11 @@ masks only for polities named in the VO. Canonical rule:
 
 Modes:
   plan            print the tier table + input inventory (BELUM ADA = gap)
-  proof1500 OUT   crop a 1,500 km-wide frame around Baghdad from the
-                  locked composite base-dasar and upscale to 1920x1080;
-                  writes OUT.png + OUT.json measurements. This proves
-                  what scaling the single locked raster gives today; it
-                  is NOT a tier render and not a plain base.
+  proof1500       SUPERSEDED 2026-12-27 (§1L palet v4): its basis
+                  raster (world base-dasar 3840) was deleted from
+                  the repo on Skipper's order; the mode refuses
+                  honestly instead of cropping a deleted/old map.
+                  Historical measurement stays in §1D/tier plan.
   render          refuses (exit 2) while tier inputs are missing; never
                   fabricates DEM/vector data and never downloads tiles.
 
@@ -28,9 +28,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENV_DIR = os.path.abspath(os.path.join(HERE, "..", ".."))
-LOCKED_DASAR = os.path.join(
-    ENV_DIR, "result", "world-map",
-    "20261225-baghdad-environment-world-map-base-dasar-3840.png")
+# Basis proof1500 lama dihapus 2026-12-27 (§1L); acuan world kini
+# frame palet v4 result/base-map/20261227-...-palet-v4-world.png.
+LOCKED_DASAR = None
 
 # Layers composited over the plain base, in draw order. Nothing in this
 # list may be baked into a base tier (environment-rules section 1D).
@@ -199,56 +199,11 @@ def laplacian_variance(gray):
 
 
 def cmd_proof1500(out_base):
-    import numpy as np
-    from PIL import Image
-    if not os.path.exists(LOCKED_DASAR):
-        print("BELUM ADA: locked base-dasar not found:", LOCKED_DASAR)
-        return 2
-    im = Image.open(LOCKED_DASAR).convert("RGB")
-    lon, lat = BAGHDAD
-    cx, cy, px_deg = robinson_px(lon, lat, *im.size)
-    deg_w = 1500.0 / (KM_PER_DEG_LAT * math.cos(math.radians(lat)))
-    crop_w = deg_w * px_deg
-    crop_h = crop_w * 9.0 / 16.0
-    box = (round(cx - crop_w / 2), round(cy - crop_h / 2),
-           round(cx + crop_w / 2), round(cy + crop_h / 2))
-    crop = im.crop(box)
-    still = crop.resize((1920, 1080), Image.LANCZOS)
-    png = out_base + ".png"
-    still.save(png)
-    sha = hashlib.sha256(open(png, "rb").read()).hexdigest()
-    meta = {
-        "proof": "1500km-wide frame centred on Baghdad, cropped from the "
-                 "locked composite base-dasar and Lanczos-upscaled to "
-                 "1920x1080; proves single-raster scaling, NOT a tier "
-                 "render and NOT a plain base (wash/labels baked in "
-                 "source remain visible)",
-        "source": os.path.relpath(LOCKED_DASAR, ENV_DIR),
-        "source_size_px": list(im.size),
-        "centre_lon_lat": [lon, lat],
-        "centre_px_in_source": [round(cx, 1), round(cy, 1)],
-        "span_km": 1500,
-        "deg_lon_wide": round(deg_w, 2),
-        "native_crop_px": list(crop.size),
-        "native_km_per_px": round(1500.0 / crop.size[0], 2),
-        "upscale_factor_to_1920": round(1920 / crop.size[0], 2),
-        "tier_target_km_per_px_at_3840": round(1500.0 / RENDER_W, 3),
-        "laplacian_variance_native_crop": round(
-            laplacian_variance(np.asarray(crop.convert("L"))), 2),
-        "laplacian_variance_upscaled_still": round(
-            laplacian_variance(np.asarray(still.convert("L"))), 2),
-        "still_png": os.path.basename(png),
-        "still_sha256": sha,
-        "status": "test — proof still awaiting Skipper eye verdict; "
-                  "numeric zoom bands stay [TEST] until verdicted",
-    }
-    with open(out_base + ".json", "w", encoding="utf-8") as fh:
-        json.dump(meta, fh, indent=1, ensure_ascii=False)
-        fh.write("\n")
-    print(json.dumps(meta, indent=1, ensure_ascii=False))
-    return 0
-
-
+    print("SUPERSEDED: proof1500 basis world base-dasar 3840 dihapus "
+          "dari repo 2026-12-27 atas perintah Skipper; acuan world "
+          "kini frame palet v4 (environment-rules \u00a71L). Angka ukur "
+          "historis 156x87 native px / 12,3x upscale tetap di \u00a71D.")
+    return 2
 def cmd_render():
     missing = [n for n, s in input_inventory().items() if s == "BELUM ADA"]
     if missing:

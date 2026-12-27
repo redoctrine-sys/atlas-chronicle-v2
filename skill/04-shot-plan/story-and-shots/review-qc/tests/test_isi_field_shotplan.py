@@ -27,7 +27,7 @@ def cek(nama, kondisi, detail=""):
 m = {"beats": [
     {"kode": "X-01", "peran": "peta", "vo": "The Mamluks held Egypt.",
      "pusat": "Cairo", "zoom": {"jenis": "kontinu"},
-     "aset_ref": "world-map/20261225-baghdad-environment-world-map-base-3840.png",
+     "aset_ref": "base-map/20261227-baghdad-environment-base-map-palet-v4-world.png",
      "efek": [{"jenis": "highlight", "target": "Cairo"}]},
     {"kode": "X-02", "peran": "data", "vo": "Two counts disagree.",
      "fungsi_kalimat": "angka-diperselisihkan"},

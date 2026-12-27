@@ -1,5 +1,17 @@
 # Changelog — rel-timeline
 
+## [1.6.0] - 2026-12-27
+
+- Who: Kowalski, atas kunci palet v4 Skipper 2026-12-27 15:03 WIB.
+- What: tile PROLOG Rel Timeline memakai frame world palet v4
+  terkunci (environment §1L, result/base-map/20261227-...-palet-v4-world.png),
+  bukan world 3840 lama yang dihapus dari repo. Collage v1.5.0
+  alpha+gabungan dirender ulang (sha256/size MANIFEST diperbarui,
+  source/status tile diperbarui); model v7 LOCKED tidak berubah.
+- Why: tile prolog tidak boleh menunjuk map lama yang dihapus.
+- Bookkeeping: sha256/size 2 entri rel-background/*.md di
+  MANIFEST yang basi pra-ada dibetulkan ke file nyata.
+
 ## [1.5.0] - 2026-12-27
 
 - Who: Kowalski, atas arahan Skipper 2026-12-27 14:19 WIB

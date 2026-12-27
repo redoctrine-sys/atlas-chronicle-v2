@@ -1,5 +1,21 @@
 # Changelog — video-qa
 
+## [1.10.0] - 2026-12-27
+
+- Who: Kowalski, atas kunci palet v4 + preventif Skipper
+  2026-12-27 15:03 WIB.
+- What: preflight gate sea_region tidak lagi mewajibkan sea biru
+  (172,199,217 opacity 0,75 + sea D): kini wajib model
+  sea-palet-v4-hangat-terkunci-1L, warna/target sea
+  [204,195,169] world+region, opacity_wash 0.98, border oval
+  tetap tidak ada (environment §1L). Fixture test_gate_ep2
+  config sah + cek sea layer diperbarui palet v4; kasus negatif
+  sea biru lama tetap ERROR. Catatan jujur: harness
+  test_gate_ep2 di layout clone ini gagal pra-ada (mencari
+  preflight.py/mapstyle di tests/, warisan layout engine-block)
+  sebelum sampai cek sea; unit sea_region diverifikasi manual.
+- Why: gate QC tidak boleh memaksa resep yang sudah dicabut.
+
 ## [1.9.0] - 2026-12-27
 
 - Who: Kowalski (lane perbaikan P0 review ulang Opus 20261227-opus-review-ulang-preventif-prolog), atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.

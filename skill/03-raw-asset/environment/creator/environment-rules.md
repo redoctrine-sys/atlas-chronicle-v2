@@ -155,9 +155,8 @@ wording below (episode-1 v4 lock stands for ep1 only).
 - Plain base = parchment + DEM relief + coastline/rivers only.
   Wash, territory/city/sea labels, compass, border, title,
   subtitle and credit are separate layers composited over it,
-  never baked into a base. The locked framed/dasar world PNGs
-  (§2) are composite reference look (wash/labels/border baked),
-  not plain bases; plain base tiers are BELUM ADA. The old
+  never baked into a base. The §1L sheet/frame world v4 are
+  reference look, not plain bases; plain base tiers are BELUM ADA. The old
   `--polos` render mode still bakes wash + sea labels + credit
   and does not satisfy this section.
 - Zoom is rendered in tiers: each tier is a fresh DEM + vector
@@ -165,8 +164,8 @@ wording below (episode-1 v4 lock stands for ep1 only).
   during the zoom; one raster is never scaled through the zoom.
   Measured 2026-12-26: a 1,500 km frame on Baghdad is 156×87
   native px in the locked 3840 base (12.3× upscale to 1920) —
-  proof still `result/tier-proof/20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.png`
-  [TEST pending Skipper eye]. Tier spans/crossfade/motion feel
+  proof still tier-proof-1500km (DIHAPUS dari repo 2026-12-27,
+  §1L; angka ukur di atas tetap catatan). Tier spans/crossfade/motion feel
   stay [TEST pending Skipper]; war 350 km / micro 20 km remain
   locked generative bases (E11), not tiers.
 - Mask gate: wash-mask, border-line and label are drawn **only
@@ -185,13 +184,69 @@ wording below (episode-1 v4 lock stands for ep1 only).
   locked world PNG entries carry `jenis_base: komposit`).
   Composite HELDs a continuous-zoom sheet and FAILs render;
   plain tiers remain BELUM ADA until a tier render exists.
+  `resep_base` bila dideklarasikan wajib `palet-v4` (§1L);
+  resep lama FAIL.
 
-## §1K Sea/base wash acuan world terkunci [TEST pending Skipper]
+## §1L Base map palet v4 — canonical home [LOCKED Skipper 2026-12-27 15:03 WIB]
 
-[TEST pending Skipper, entered 2026-12-27 14:24 WIB atas
-pertanyaan Skipper "Terus gimana?" soal base wash — BELUM
-dikunci, menunggu vonis mata Skipper atas sheet
-sebelum/sesudah di your_files] Usulan: sea/base wash di world
+[LOCKED Skipper 2026-12-27 15:03 WIB "Oke nice. Kunci. Terus map
+yang lama hapus. Sebagai preventif juga. Tulis pada dokumen yang
+berkaitan sehingga tidak miss. Contoh shot plan dokumen."] atas
+sheet v4 kurang-biru. This section is the one canonical home for
+the base-map palette recipe; it **supersedes §1E opsi B and the
+§1K [TEST] sea proposal** — both marked superseded below, never
+two active. Map lama yang digantikan resep ini dihapus dari repo
+pada paket yang sama (daftar di CHANGELOG environment 6.20.0):
+panel opsi-b region/tactical, rapat-sheet, plain-tier proof,
+tier-proof, world-map base 3840 lama. War/micro terkunci, rel,
+still episode, mask, road, kota TIDAK dihapus.
+
+- Satu resep untuk world + semua pita zoom kontinu, satu keluarga
+  warna dengan micro/war terkunci (abu hangat sungai war/micro
+  (206,191,161) acuannya, bukan disalin mentah ke sea seluas
+  frame): sea hangat **(204,195,169)**, inti sungai
+  **(194,184,157)**, tepi sungai (116,92,58), tinta pantai
+  (124,84,34), label sungai/laut (92,96,82). Sea biru lama
+  (172,199,217) opsi B/region-tactical DITOLAK di semua zoom.
+- Ramp darat 6 stop Opus (luminansi sumber -> RGB, np.interp):
+  0,50->(176,136,78), 0,60->(194,156,95), 0,68->(214,180,120),
+  0,78->(238,208,157), 0,85->(247,223,175), 0,91->(252,229,182).
+  Tekstur: relief sumber blur (1,2;0,6) + detail 0,25, serat
+  kertas 4 oktaf seed tetap, noda kertas; pantai garis tinta
+  alpha 0,62 + bayangan gradasi sisi darat/laut; sungai inti +
+  tepi tinta; Kaspia dilubangi dari hole poligon NE 110m land
+  (proyeksi Robinson sama renderer world).
+- Script resmi `creator/scripts/base_map_palet_v4.py` (angka di
+  atas persis konstanta script; dependensi luar repo dicatat di
+  header script). Sheet terkunci
+  `result/base-map/20261227-baghdad-environment-base-map-palet-v4-sheet.png`
+  (byte-identik sheet yang divonis; label UJI di sheet adalah
+  label saat vonis) + frame world v4
+  `result/base-map/20261227-baghdad-environment-base-map-palet-v4-world.png`
+  1920x1080 non-wash + asal-aset JSON di folder yang sama;
+  MANIFEST status LOCKED. Frame world v4 adalah acuan world
+  (§4 acuan manifest) dan tile prolog Rel Timeline; ia frame
+  acuan, **bukan plain tier §1D** (plain tier resmi tetap BELUM
+  ADA; zoom render dari sumber per pita §1I, bukan crop-zoom
+  frame ini).
+- Wash politik tidak diubah resep ini: hanya area event/negara
+  disebut VO (§1D), non-event non-wash, tanpa api, environment
+  \u22645% screen. War 350 km / micro 20 km generatif terkunci
+  tetap (E11), bukan diganti resep ini.
+- Preventif: shot-plan map beat yang mendeklarasikan
+  `resep_base` wajib `palet-v4`; resep lama (opsi-b, plain-tier,
+  sea biru 172,199,217) FAIL di gate shotplan_check (fixture
+  break-one-thing story-and-shots). Dokumen berkaitan yang
+  menunjuk section ini: shot-rules + review-checklist
+  (04-shot-plan), color-rules (05 scene), camera-rules
+  (05 motion), MANIFEST + acuan-terkunci.json (environment),
+  rel-timeline tile prolog.
+
+## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
+
+[SUPERSEDED 2026-12-27 15:03 WIB oleh §1L palet v4 terkunci —
+usulan ini tidak pernah dikunci; jangan dipakai, jangan dua
+aktif. Teks di bawah riwayat usulan 14:24 WIB.] Usulan: sea/base wash di world
 dan **semua pita zoom kontinu** disamakan ke acuan world
 terkunci 2026-12-25 22:41 WIB (regional A parchment tan/sepia
 bertekstur DEM, `result/world-map/20261225-baghdad-environment-world-map-base-3840.png`
@@ -207,15 +262,19 @@ Render dari sumber per pita (§1I), bukan crop-zoom PNG dan
 bukan patch grading di atas frame jadi. Wash politik tetap
 hanya area event (§1D/shot-rules prolog), area non-event
 non-wash, tanpa api, environment ≤5% screen. Jalur uji:
-`scripts/plain_tier.py --sea acuan-terkunci` (default tetap
-`opsi-b` sampai vonis). Asal aset sheet (§1J): base render
+`scripts/plain_tier.py --sea palet-v4` (default sejak §1L;
+`opsi-b`/`acuan-terkunci` ditolak script). Asal aset sheet (§1J): base render
 dari sumber DEM Terrarium + Cliopatria CC BY 4.0 + Natural
 Earth public domain, acuan terkunci di atas; frame uji
 berlabel UJI di sheet, bukan vonis final.
 
-## §1E Base map opsi B rapat — canonical home
+## §1E Base map opsi B rapat [SUPERSEDED oleh §1L 2026-12-27]
 
-[LOCKED Skipper 2026-12-26 22:01 WIB] "Opsi B kunci", atas sheet
+[SUPERSEDED 2026-12-27 15:03 WIB oleh §1L palet v4: kunci opsi B
+di bawah dicabut, panel contohnya dihapus dari repo atas perintah
+Skipper "map yang lama hapus"; angka di bawah riwayat, jangan
+dipakai render. Dulu LOCKED Skipper 2026-12-26 22:01 WIB
+"Opsi B kunci", atas sheet
 `20261226-environment-base-bersih.png` (panel A/B/C region +
 tactical B). Yang dikunci adalah perlakuan wash/tekstur **base
 map** — bukan wash politik penanda wilayah, yang tidak diubah.
@@ -239,13 +298,8 @@ tidak dipilih) and constant `BASE_MAP_OPSI_B` in
   densitas puncak asli basis sheet (T5 dose rules stand).
   mott 0,26 hanya memodulasi alpha wash politik di kit, bukan
   tekstur base map; tekstur base adalah paper_texture/tex.
-- Contoh jadi opsi B (panel komposit region + tactical-equivalent,
-  1840px, render dari sumber DEM+vector pada skala panel, bukan
-  crop-zoom PNG world map):
-
-![Base map opsi B — panel region](../result/base-map/20261226-baghdad-environment-base-map-opsi-b-region.png)
-
-![Base map opsi B — panel tactical](../result/base-map/20261226-baghdad-environment-base-map-opsi-b-tactical.png)
+- Contoh jadi opsi B (panel region + tactical) DIHAPUS dari repo
+  2026-12-27 (§1L); contoh base resmi kini sheet palet v4 §1L.
 
 - Panel contoh di atas memuat overlay basis sheet yang sama —
   road putus-putus sepia region/tactical, pin kota terkunci
@@ -274,13 +328,12 @@ tidak dipilih) and constant `BASE_MAP_OPSI_B` in
 ## §1F Map rapat bertekstur + wash politik basis — canonical home
 
 [Divonis Skipper 2026-12-26 21:38 WIB "Nah iya ini. Bagus."]
-map rapat bertekstur (sheet
-`result/base-map/20261226-baghdad-environment-base-map-rapat-sheet.png`,
-script `scripts/buat_sheet_map_rapat.py`). This section is the
-one canonical home for these numbers; §1E opsi B sits on top of
-them and supersedes two of them (marked below).
-
-![Map rapat bertekstur — sheet region+tactical](../result/base-map/20261226-baghdad-environment-base-map-rapat-sheet.png)
+map rapat bertekstur (sheet-nya DIHAPUS dari repo 2026-12-27
+atas perintah Skipper "map yang lama hapus", §1L; script
+`scripts/buat_sheet_map_rapat.py` tinggal provenance). Angka
+base di section ini superseded oleh §1L palet v4; yang tetap
+berlaku hanya basis wash politik di bawah (gradasi 9px, fill
+0,20, celah 6px), yang tidak diubah §1L.
 
 - Relief gain 0,38 → 0,72; tint tanah 0,55 → 0,85 pada tahap
   ini, lalu wash base world opacity diturunkan 30% (tint
@@ -291,7 +344,7 @@ them and supersedes two of them (marked below).
   0,14 → 0,26; anak sungai scalerank ≤7 (region 10 → 16
   sungai tampil, tactical 7 → 9); label geografis
   letterspaced (§1H).
-- Superseded oleh §1E, jangan dua-duanya aktif: relief sigma
+- Superseded oleh §1E lalu §1L, jangan dua-duanya aktif: relief sigma
   hillshade 1,4 → 0,9 pada tahap ini kini 1,8 (§1E); tekstur
   kertas 1,30 → 2,1× pada tahap ini kini 1,0× (§1E).
 - Wash politik penanda wilayah basis terpakai sheet B:
@@ -503,22 +556,17 @@ so the checker is a gate, not an orphan (review Opus
 
 ## §2 Bases and data (E1–E5, E9, E11)
 
-- [LOCKED Skipper 2026-12-25 22:41] World base episode 2+ =
-  regional A parchment tan/sepia bertekstur (relief DEM + grain
-  kertas), 3840×2160, framed
-  `result/world-map/20261225-baghdad-environment-world-map-base-3840.png`
-  sha256 `d8bb5878…cbe7b1f`, borderless dasar sha256
-  `d6a402f7…a40ce6`; sole locked reference entry in the acuan
-  manifest (§4). Geography/contour is the old world's; only the
-  base texture changed. Both PNGs are composite (wash/labels/
-  border baked) reference look, not the §1D plain base; plain
-  tiers BELUM ADA. **Regional view uses the same world map,
-  different zoom only** — no separate regional base is made or
-  locked. This supersedes the flat Vox base surface question and
-  the pre-Vox B parchment olive / sea D world look as the ep2+
-  world surface (newer wins); motion feel stays [TEST pending
-  Skipper]; furniture behaviour locked §1A, numeric bands
-  [TEST] (§1).
+- [LOCKED Skipper 2026-12-27 15:03 WIB] World base episode 2+ =
+  resep palet v4 §1L (satu resep world + semua zoom kontinu);
+  frame world v4 + sheet terkunci di result/base-map/, sole
+  locked world entry in the acuan manifest (§4). Kunci world
+  2026-12-25 22:41 (regional A 3840 framed/dasar) SUPERSEDED
+  dan kedua PNG-nya dihapus dari repo 2026-12-27 atas perintah
+  Skipper. **Regional view uses the same world map, different
+  zoom only** — no separate regional base. Frame v4 reference
+  look, not the §1D plain base; plain tiers BELUM ADA. Motion
+  feel stays [TEST pending Skipper]; furniture §1A, numeric
+  bands [TEST] (§1).
 - [TEST pending Skipper] (Vox zoom decision: home `04-shot-plan`
   shot-rules [LOCKED 2026-12-25], pointed to here.) Zoom motion
   feel; relief fade-in on deep zoom is [TEST pending Skipper] and
@@ -662,14 +710,12 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   lower opacity. Change by re-rendering base, never patch.
   Locked strong-wash references: `result/wash/20261223-umum-environment-wash-reference-region-wash-kuat-terkunci.png`
   and `...-tactical-wash-kuat-terkunci.png`.
-- [LOCKED Skipper 2026-12-23/24] Sea wash (T6): world sea
-  paper-toned cream (sea D), one tone to frame edge, no Robinson
-  oval border; region/tactical-era sea soft bluish wash
-  (172,199,217 at ~0.75 opacity) — which sea tone at which zoom
-  band is [TEST pending Skipper], except the base-map sea wash
-  parameters locked rapat in §1E (opacity rata-rata 0,525,
-  variasi/pooling 0,02, floor/ceil 0,46/0,59; newer wins for
-  base-map render). Flood wash irregular bluish
+- [SUPERSEDED oleh §1L 2026-12-27] Sea wash (T6) lama: sea D
+  cream world + sea biru region/tactical (172,199,217) + sea
+  opsi B §1E semuanya digantikan sea hangat palet v4
+  (204,195,169) satu resep semua zoom (§1L, canonical home);
+  sea biru ditolak. One tone to frame edge, no Robinson oval
+  border tetap. Flood wash irregular bluish
   following terrain/canals, gradient edge — geometric
   circle/oval flood prohibited.
 - [LOCKED Skipper, date unknown] War/tactical card +
@@ -690,7 +736,7 @@ texture frames"); locked rules below moved unchanged, IDs kept.
 
 - Peta dipakai bila kalimat VO menjawab "di mana/ke mana";
   pilihan peta/still/data-sheet mengikuti 04-shot-plan.
-- Istilah region/tactical di §1E–§1H hanya menunjuk pita
+- Istilah region/tactical di §1E–§1H (riwayat) hanya menunjuk pita
   zoom panel (setara region/tactical), bukan kategori frame
   yang dihapus 2026-12-25 (§1). Angka batas pita zoom
   [TEST pending Skipper].
@@ -707,8 +753,9 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   permanen. Durasi tampil [TEST pending Skipper].
 - Mask/wash hanya negara disebut VO beat itu [TEST
   UNSELECTED]; 12 id/tahun tanpa poligon BELUM ADA, jangan
-  karang mask. Plain tier BELUM ADA: world base komposit
-  acuan tampilan, bukan base render zoom.
+  karang mask. Plain tier BELUM ADA: frame world palet v4 §1L
+  acuan tampilan, bukan base render zoom. Resep base resmi
+  hanya palet-v4 (§1L); opsi-b/plain-tier/sea biru ditolak gate.
 - Celah aset tercatat, belum ada: penanda ford, genangan
   banjir, panah/garis mars netral, raster border-line,
   overlay M1/M2. Jangan generate kecuali beat produksi

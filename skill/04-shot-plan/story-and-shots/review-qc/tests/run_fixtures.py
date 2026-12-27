@@ -226,7 +226,7 @@ def main():
                 / "result" / "MANIFEST.json")
         if real.is_file():
             m = copy.deepcopy(good)
-            m["beats"][1]["aset_ref"] = "world-map/20261225-baghdad-environment-world-map-base-3840.png"
+            m["beats"][1]["aset_ref"] = "base-map/20261227-baghdad-environment-base-map-palet-v4-sheet.png"
             m["beats"][1]["jenis_base"] = "komposit"  # honest: §1D composite
             (td / "m.json").write_text(json.dumps(m), encoding="utf-8")
             (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8")
@@ -242,7 +242,7 @@ def main():
             # Locked world PNG resolves, but it is composite (§1D):
             # a continuous-zoom sheet on it HELDs, never PASSes as a
             # plain render base.
-            expect("04-D real environment MANIFEST.json composite base HELDs sheet",
+            expect("04-D real environment MANIFEST.json palet-v4 sheet composite HELDs sheet",
                    r.returncode == 2 and "composite base" in r.stdout
                    and "HELD" in r.stdout,
                    r.stdout + r.stderr)
@@ -443,6 +443,17 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-G known composite PNG declared polos FAILs",
                rc == 1 and "jenis_base declared 'polos'" in out, out)
+        # resep_base §1L break-one-thing: old recipes FAIL by name,
+        # palet-v4 passes this check (no resep failure).
+        for lama in ("opsi-b", "plain-tier", "sea biru 172,199,217"):
+            m = copy.deepcopy(good); m["beats"][1]["resep_base"] = lama
+            rc, out = probe(manifest=m)
+            expect(f"04-G resep_base lama {lama!r} FAILs §1L",
+                   rc == 1 and "resep_base" in out and "palet-v4" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["resep_base"] = "palet-v4"
+        rc, out = probe(manifest=m)
+        expect("04-G resep_base palet-v4 no resep FAIL §1L",
+               "resep_base" not in out, out)
         m = copy.deepcopy(good); del m["beats"][1]["jenis_base"]
         a = copy.deepcopy(assets)
         for it in a:

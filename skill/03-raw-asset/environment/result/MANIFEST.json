@@ -18,23 +18,21 @@
   "old_name": "war-micro-terrain/20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp"
  },
  {
-  "name": "world-map/20261225-baghdad-environment-world-map-base-3840.png",
-  "size": 13087434,
-  "sha256": "d8bb587865734ba048a3a7cad9e6ddd6b1c746fc7b85556b706a73f99cbe7b1f",
-  "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2); composite reference look (wash/label/border baked), bukan plain base §1D 2026-12-26; plain base tiers BELUM ADA",
-  "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
-  "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-3840.png",
+  "name": "base-map/20261227-baghdad-environment-base-map-palet-v4-world.png",
+  "size": 2248887,
+  "sha256": "b9f43f93dd7e273a22e68e7b877063634d91614d8d8bf4fcc92e57ee745633e1",
+  "licence": "own render (own work) from Natural Earth (public domain) + DEM relief sumber frame prolog; Cliopatria CC BY 4.0 untuk wash Abbasid di sheet; attribution mandatory",
+  "status": "[LOCKED Skipper 2026-12-27 15:03 WIB 'Oke nice. Kunci'] frame world v4 1920x1080 non-wash dari resep yang sama; acuan world §4 + tile prolog Rel Timeline; frame acuan, bukan plain tier §1D; resep kanonik environment-rules §1L, script creator/scripts/base_map_palet_v4.py, asal-aset base-map/20261227-baghdad-environment-base-map-palet-v4-asal-aset.json; menggantikan §1E opsi B + §1K TEST, map lama dihapus paket yang sama",
+  "source": "creator/scripts/base_map_palet_v4.py (sheet byte-identik sheet vonis your_files 20261227-base-map-palet-micro-war-v4-kurang-biru-UJI.png)",
   "jenis_base": "komposit"
  },
  {
-  "name": "world-map/20261225-baghdad-environment-world-map-base-dasar-3840.png",
-  "size": 12989314,
-  "sha256": "d6a402f739e770ff589f85c0e3bf4a7dadf2dd7f6c493bb6e2163040dda40ce6",
-  "licence": "own render (own work) from Cliopatria (CC BY 4.0, Seshat) and Natural Earth (public domain, incl. SR_50M relief); border plate and fonts as in the old world render; attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-25 22:41 WIB] world base = regional A parchment bertekstur DEM; regional view = world map yang sama, beda zoom saja (environment-rules §2); composite reference look (wash/label/border baked), bukan plain base §1D 2026-12-26; plain base tiers BELUM ADA",
-  "source": "re-render of ~/workspace/produksi-1258/assets-ep2-20261223/peta/world-1258 pipeline with calon-world-base-regional/render_calon_world_base_regional.py (TEKSTUR=1)",
-  "old_name": "calon-world-base-regional/20261225-baghdad-environment-calon-world-base-regional-dasar-3840.png",
+  "name": "base-map/20261227-baghdad-environment-base-map-palet-v4-sheet.png",
+  "size": 4755591,
+  "sha256": "a5015f2d146bd7db336b2acbcc1bd4718ceaff4b65ecca8f8831914aaf07020a",
+  "licence": "own render (own work) from Natural Earth (public domain) + DEM relief sumber frame prolog; Cliopatria CC BY 4.0 untuk wash Abbasid di sheet; attribution mandatory",
+  "status": "[LOCKED Skipper 2026-12-27 15:03 WIB 'Oke nice. Kunci'] sheet palet v4 yang divonis (world non-wash + zoom menengah/dekat wash Abbasid + acuan war/micro + swatch resep); label UJI di sheet = label saat vonis; resep kanonik environment-rules §1L, script creator/scripts/base_map_palet_v4.py, asal-aset base-map/20261227-baghdad-environment-base-map-palet-v4-asal-aset.json; menggantikan §1E opsi B + §1K TEST, map lama dihapus paket yang sama",
+  "source": "creator/scripts/base_map_palet_v4.py (sheet byte-identik sheet vonis your_files 20261227-base-map-palet-micro-war-v4-kurang-biru-UJI.png)",
   "jenis_base": "komposit"
  },
  {
@@ -72,46 +70,12 @@
   "source": "generative alpha symbol, general not by-story"
  },
  {
-  "name": "tier-proof/20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.png",
-  "size": 976867,
-  "sha256": "b76e30cf4ea594c18d63495f0ef9af1ddd8c999d99c50e1a0fdd833ab0f18060",
-  "licence": "own render (own work), crop of locked composite base; Cliopatria CC BY 4.0 + Natural Earth public domain attribution mandatory",
-  "status": "test — 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB §1D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
-  "source": "creator/scripts/tier_render.py proof1500"
- },
- {
-  "name": "tier-proof/20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.json",
-  "size": 1020,
-  "sha256": "44357708fa92e6db76b183f34ab758f36ffb97ca0206472db35648c34137179a",
-  "licence": "Project-proprietary (own code/artwork; measurements sidecar, no third-party licence recorded)",
-  "status": "test — 1,500km proof still cropped from locked composite base (156x87 native px, 12.3x upscale to 1920x1080), Skipper decision 2026-12-26 17:59 WIB §1D; UNSELECTED awaiting his eye; not a tier render, not a plain base",
-  "source": "creator/scripts/tier_render.py proof1500"
- },
- {
   "name": "kota/20261226-umum-environment-kota-koordinat-region-tactical.json",
   "size": 7218,
   "sha256": "6c80d5b4c36369b6b33fff77bce0b53a871cc5df921cc581ce35a621ae727988",
   "licence": "factual coordinate data (rounded modern city lon/lat); original source not recorded in v1, spot-checked 2026-12-26",
   "status": "[LOCKED Skipper 2026-12-21 22:13 WIB v1; entered raw-asset 2026-12-26 20:52 WIB] city list + coordinates region/tactical, 87 entries, roles penting/cerita/tambahan",
   "source": "v1 engine-lanjut-20261218 kota-kecil-region.json"
- },
- {
-  "name": "base-map/20261226-baghdad-environment-base-map-opsi-b-region.png",
-  "size": 2456287,
-  "sha256": "c712d83bc62fd382654e5f9c73911b1d860666109d2b95244e0a7e00790ce675",
-  "licence": "own render (own work) from Terrarium DEM (attribution text in environment-rules §2 E3), Cliopatria (CC BY 4.0, Seshat) and Natural Earth rivers (public domain); attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-26 22:01 WIB 'Opsi B kunci'] base map opsi B rapat panel region contoh jadi (environment-rules §1E): tint 0,595, sea opacity 0,525 variasi/pooling 0,02 floor/ceil 0,46/0,59, tekstur kertas 1,0x, relief sigma 1,8 gain 0,72; wash politik tidak diubah; panel komposit memuat road/pin/label basis sheet (bukan bagian kunci §1E); plain base tier §1D BELUM ADA",
-  "source": "~/workspace/your_files/environment-base-bersih/result/panel-b-region.png via creator/scripts/buat_sheet_base_bersih.py; render inputs in production workspace outside repo (DEM Terrarium produksi-1258, Cliopatria 1258, NE rivers produksi-1204)",
-  "jenis_base": "komposit"
- },
- {
-  "name": "base-map/20261226-baghdad-environment-base-map-opsi-b-tactical.png",
-  "size": 2546872,
-  "sha256": "52a476afd77f781b3935eb09eb69cf56cb69aa73f9822865ca039a5731092b0c",
-  "licence": "own render (own work) from Terrarium DEM (attribution text in environment-rules §2 E3), Cliopatria (CC BY 4.0, Seshat) and Natural Earth rivers (public domain); attribution mandatory",
-  "status": "[LOCKED Skipper 2026-12-26 22:01 WIB 'Opsi B kunci'] base map opsi B rapat panel tactical contoh jadi (environment-rules §1E): tint 0,595, sea opacity 0,525 variasi/pooling 0,02 floor/ceil 0,46/0,59, tekstur kertas 1,0x, relief sigma 1,8 gain 0,72; wash politik tidak diubah; panel komposit memuat road/pin/label basis sheet (bukan bagian kunci §1E); plain base tier §1D BELUM ADA",
-  "source": "~/workspace/your_files/environment-base-bersih/result/panel-b-tactical.png via creator/scripts/buat_sheet_base_bersih.py; render inputs in production workspace outside repo (DEM Terrarium produksi-1258, Cliopatria 1258, NE rivers produksi-1204)",
-  "jenis_base": "komposit"
  },
  {
   "name": "road/20261226-baghdad-environment-road-region-alpha.png",
@@ -136,14 +100,6 @@
   "licence": "own render (own work); Cormorant SC + Italianno SIL OFL 1.1 (typography); Cliopatria CC BY 4.0 + Natural Earth public domain in map crop",
   "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Diterapkan Skipper 2026-12-26 21:52 'Boleh terapkan'] font style map dynamic-size specimen sheet (environment-rules §1H); sheet title still says usulan/belum dikunci (made before approval)",
   "source": "~/workspace/your_files/20261226-environment-font-style-map.png via creator/scripts/buat_sheet_font_style_map.py"
- },
- {
-  "name": "base-map/20261226-baghdad-environment-base-map-rapat-sheet.png",
-  "size": 5735604,
-  "sha256": "1c40510db2404e0d381e801deb720d3439bc2775091a2a572bb4e2b02f1c0a8b",
-  "licence": "own render (own work) from Terrarium DEM (attribution §2 E3), Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution mandatory",
-  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Divonis Skipper 2026-12-26 21:38 'Nah iya ini. Bagus.'] map rapat bertekstur sheet region+tactical (environment-rules §1F); sigma 0,9/tex 2,1x in sheet superseded by opsi B §1E (1,8/1,0x)",
-  "source": "~/workspace/your_files/20261226-environment-map-rapat.png via creator/scripts/buat_sheet_map_rapat.py; render inputs outside repo"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-abbasid-1258.png",

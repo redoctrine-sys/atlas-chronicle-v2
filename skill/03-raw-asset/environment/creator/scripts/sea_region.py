@@ -1,4 +1,10 @@
-"""Konstanta sea wash ep2+ — masking selection land mask base map.
+"""Konstanta sea ep2+ — resep aktif palet v4 §1L (LOCKED Skipper
+2026-12-27 15:03 WIB): sea hangat (204,195,169) satu resep
+world+semua zoom, masking selection ~land. Konstanta sea biru
+(172,199,217)/sea D di bawah SUPERSEDED riwayat, jangan dipakai;
+default sea_wash_cfg/layer = SEA_PALET_V4, warna biru ditolak.
+
+Riwayat masking selection — masking selection land mask base map.
 
 Koreksi Skipper 2026-12-22 23:52-23:56: cara lama salah karena
 fill warna laut dipaksa di atas frame contoh jadi memakai polygon
@@ -31,8 +37,29 @@ SEA_WASH_EP2 = dict(
     opacity=0.75, variasi=0.10, variasi_px=90.0,
     pooling=0.10, pooling_px=36.0, floor=0.55, ceil=0.92)
 
-# Base map opsi B rapat [LOCKED Skipper 2026-12-26 22:01 WIB
-# "Opsi B kunci"; aturan kanonik environment-rules.md §1E].
+# Base map palet v4 [LOCKED Skipper 2026-12-27 15:03 WIB;
+# aturan kanonik environment-rules.md §1L]. Satu resep world +
+# semua zoom kontinu, keluarga micro/war. Konstanta di bawah
+# cermin angka §1L untuk jalur sea-wash; grade penuh (ramp darat
+# 6 stop, sungai, pantai) di base_map_palet_v4.py.
+PALET_V4 = dict(
+    sea=(204, 195, 169), inti_sungai=(194, 184, 157),
+    tepi_sungai=(116, 92, 58), tinta_pantai=(124, 84, 34),
+    label_sungai_laut=(92, 96, 82),
+    ramp_lum=(0.50, 0.60, 0.68, 0.78, 0.85, 0.91),
+    ramp_rgb=((176,136,78),(194,156,95),(214,180,120),
+              (238,208,157),(247,223,175),(252,229,182)))
+SEA_PALET_V4 = dict(
+    model='sea-palet-v4-hangat-terkunci-1L',
+    pigmen=PALET_V4['sea'], paper=PALET_V4['sea'],
+    opacity=0.98, variasi=0.02, variasi_px=90.0,
+    pooling=0.02, pooling_px=36.0, floor=0.90, ceil=1.0)
+
+# Base map opsi B rapat [SUPERSEDED oleh §1L 2026-12-27; dulu
+# LOCKED Skipper 2026-12-26 22:01 WIB "Opsi B kunci" §1E.
+# Konstanta dipertahankan hanya agar pemanggil lama tidak pecah
+# diam-diam; jangan dipakai render baru — gate shot-plan menolak
+# resep opsi-b].
 # tint/sea rata-rata tetap dari basis sheet; variasi sea dirapatkan,
 # tekstur kertas diturunkan, relief sigma diperhalus. SEA_WASH_EP2 di
 # atas adalah default era lama dan BELUM diganti global: jalur render
@@ -43,13 +70,14 @@ BASE_MAP_OPSI_B = dict(
     sea=dict(opacity=0.525, variasi=0.02, pooling=0.02,
              floor=0.46, ceil=0.59))
 
-MODEL = SEA_WASH_EP2['model']
+# Default aktif = palet v4 §1L; konstanta lama di atas riwayat superseded.
+MODEL = SEA_PALET_V4['model']
 MODEL_LAMA_FILL_PAKSA = 'sea-kebiruan-lembut-wash-opacity-region-tactical'
-OPACITY_WASH_SEA = SEA_WASH_EP2['opacity']
-WARNA_SEA_KEBIRUAN = SEA_WASH_EP2['pigmen']
-WARNA_SEA_REGION = WARNA_SEA_KEBIRUAN
-WARNA_SEA_TACTICAL = WARNA_SEA_KEBIRUAN
-LEVEL_SEA_KEBIRUAN = ['region', 'tactical']  # world BUKAN kebiruan (00:01)
+OPACITY_WASH_SEA = SEA_PALET_V4['opacity']
+WARNA_SEA_KEBIRUAN = SEA_WASH_EP2['pigmen']  # superseded, jangan dipakai
+WARNA_SEA_REGION = PALET_V4['sea']
+WARNA_SEA_TACTICAL = PALET_V4['sea']
+LEVEL_SEA_KEBIRUAN = []  # sea biru superseded §1L, tidak ada level kebiruan
 # World: tonality LAND micro kandidat D (Skipper 2026-12-23 07:04)
 SEA_WORLD_MICRO = dict(
     model='sea-world-tonality-land-micro-d-tidak-kebiruan',
@@ -88,7 +116,7 @@ TOUCHUP_LAND_SEA_WORLD = dict(
     fill_olive_dosis_tambahan=0.35,
     fill_olive_gain_land=(0.904, 0.936, 0.904))
 
-__all__ = ['BASE_MAP_OPSI_B', 'MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
+__all__ = ['PALET_V4', 'SEA_PALET_V4', 'BASE_MAP_OPSI_B', 'MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
            'WARNA_SEA_KEBIRUAN', 'WARNA_SEA_REGION',
            'WARNA_SEA_TACTICAL', 'LEVEL_SEA_KEBIRUAN',
            'INSET_IKUT_KEBIRUAN', 'SEA_WASH_EP2', 'SEA_WORLD_MICRO',
@@ -98,30 +126,27 @@ __all__ = ['BASE_MAP_OPSI_B', 'MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SE
 
 
 def sea_wash_cfg(cfg, level=None):
-    # level='world' -> grading micro tidak kebiruan (00:01)
-    """style.sea_region_terkunci -> dict sea wash atau None (ep1/lama)."""
+    """style.sea_region_terkunci -> dict sea palet v4 (§1L) atau None.
+
+    Satu resep semua level/zoom: sea hangat (204,195,169).
+    Deklarasi warna sea biru lama (172,199,217) ditolak keras
+    (superseded, map lama dihapus 2026-12-27)."""
     if not cfg:
         return None
-    if level == 'world':
-        out = dict(SEA_WORLD_MICRO)
-        out['world_border_oval'] = WORLD_BORDER_OVAL
-        out['selection'] = WORLD_SEA_SELECTION
-        if isinstance(cfg, dict) and cfg.get('opacity_wash') is not None:
-            out['opacity'] = float(cfg['opacity_wash'])
-        return out
-    if cfg is True:
-        return dict(SEA_WASH_EP2)
+    if isinstance(cfg, dict) and cfg.get('on') is False:
+        return None
+    out = dict(SEA_PALET_V4)
+    out['world_border_oval'] = WORLD_BORDER_OVAL
+    out['selection'] = WORLD_SEA_SELECTION
     if isinstance(cfg, dict):
-        if cfg.get('on') is False:
-            return None
-        out = dict(SEA_WASH_EP2)
-        if cfg.get('warna_sea_region'):
-            out['pigmen'] = tuple(cfg['warna_sea_region'])
+        for key in ('warna_sea_region', 'warna_sea_world'):
+            if cfg.get(key) and tuple(cfg[key]) == (172, 199, 217):
+                raise ValueError(
+                    'warna sea biru (172,199,217) superseded oleh '
+                    'palet v4 (204,195,169) environment \u00a71L')
         if cfg.get('opacity_wash') is not None:
             out['opacity'] = float(cfg['opacity_wash'])
-        return out
-    return None
-
+    return out
 
 def sea_wash_layer(land, cfg=None, scale=1.0):
     """Layer sea wash dari masking selection land mask asli.
@@ -134,7 +159,7 @@ def sea_wash_layer(land, cfg=None, scale=1.0):
     import numpy as np
     from PIL import Image, ImageFilter
     from scipy import ndimage as _ndi
-    cfg = dict(SEA_WASH_EP2, **(cfg or {}))
+    cfg = dict(SEA_PALET_V4, **(cfg or {}))
     land = np.asarray(land, bool)
     sea_mask = ~land
     paper = np.array(cfg['paper'], np.float32)

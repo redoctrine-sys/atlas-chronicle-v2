@@ -21,7 +21,7 @@ if __name__ == "__main__" and _os.environ.get("ATLAS_V2_ENGINE_INVENTORY_OK") !=
 # buat_world_touchup_d_naik.py, buat_grading_tactical_war_micro_20261223.py.
 # Region/tactical: render_region(grade_base_level=level) -> di kit.render_base:
 #   grade_base (paper+terrain saja) -> sea wash masking selection ~land dari
-#   land mask asli (pigmen region (172,199,217) opacity 0,75) -> wash wilayah
+#   land mask asli (sea palet v4 hangat (204,195,169) \u00a71L; pigmen biru lama superseded) -> wash wilayah
 #   wash dosis +1 gradasi/recolor_region_a -> label wilayah/kota/sungai/laut -> finish ->
 #   landscape -> names -> banner pasukan (region/tactical saja,
 #   vonis Skipper 2026-12-23 09:26-09:28; war/micro/world tanpa banner).

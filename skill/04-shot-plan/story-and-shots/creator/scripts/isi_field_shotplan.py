@@ -50,7 +50,14 @@ FURNITURE_BAKU = {
     "war": ["pasukan", "shield", "kartu-tanggal", "subtitle", "border"],
     "micro": ["pasukan", "shield", "kartu-tanggal", "subtitle", "border"],
 }
-BASE_KOMPOSIT = ("world-map-base-3840.png", "world-map-base-dasar-3840.png")
+# palet v4 sheet/frame = composite reference (§1L); deleted old
+# names stay as denylist (prevention, Skipper 2026-12-27).
+BASE_KOMPOSIT = ("base-map-palet-v4-sheet.png",
+                 "base-map-palet-v4-world.png",
+                 "world-map-base-3840.png", "world-map-base-dasar-3840.png",
+                 "base-map-opsi-b-region.png",
+                 "base-map-opsi-b-tactical.png",
+                 "base-map-rapat-sheet.png")
 
 
 def word_in(phrase, text):

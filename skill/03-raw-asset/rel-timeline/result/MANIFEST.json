@@ -249,8 +249,8 @@
  },
  {
   "name": "rel-background/20261225-umum-rel-timeline-rel-background-aturan-background.md",
-  "size": 5807,
-  "sha256": "50ba94bff84f03999302b13409e9dccfe8d36a4e8dfbf50b2aa8ad19fc9dbf9c",
+  "size": 5921,
+  "sha256": "6891a5ff54ef69e8309280181984535d4e6d282cc1727bd8d76ab0598e6299cf",
   "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
   "status": "SUPERSEDED 2026-12-26 oleh collage v7 + layer Rel Thumbnail; arsip riwayat, jangan acuan render. T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
   "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/ATURAN-BACKGROUND.md | moved from textures-frames/result/rel-background/20261225-umum-textures-frames-rel-background-aturan-background.md 2026-12-26, textures-frames deleted on Skipper order",
@@ -258,8 +258,8 @@
  },
  {
   "name": "rel-background/20261225-umum-rel-timeline-rel-background-aturan-rel.md",
-  "size": 4546,
-  "sha256": "42258f5a59f019029decfc892725a7a277eaa5f7ba8829d4f87eb922d803d5b5",
+  "size": 4660,
+  "sha256": "6b44badd5ad70a5c12ceb886db55a5655e9a1b8bc9dd8c060746462859877aef",
   "licence": "Generated imagery (project); per-shot provenance/ledger applies, no third-party licence identified",
   "status": "SUPERSEDED 2026-12-26 oleh collage v7 + layer Rel Thumbnail; arsip riwayat, jangan acuan render. T2 Rel Fullscreen background/rail locked Skipper 2026-12-23; Baghdad example/reference, regenerate whole per episode, never patch",
   "source": "~/workspace/engine-lanjut-20261218/engines/rel-fullscreen-engine/contoh/ATURAN-REL.md | moved from textures-frames/result/rel-background/20261225-umum-textures-frames-rel-background-aturan-rel.md 2026-12-26, textures-frames deleted on Skipper order",
@@ -336,18 +336,18 @@
  },
  {
   "name": "collage/20261227-baghdad-rel-timeline-collage-alpha-v1.5.0.png",
-  "size": 1172392,
-  "sha256": "231bbac48cfe936c8e9f4591bd5a4aa17e956f7871c619092f3dbbc8d09a288d",
+  "size": 1169015,
+  "sha256": "5a8a9ef6b66ca8199fb5ed6b90c44a72e4027eb8ad4c71144f3ea926a6a5d22a",
   "licence": "Project-proprietary (own generated artwork); tile prolog world map own render Cliopatria CC BY 4.0 + Natural Earth public domain, attribution mandatory (environment MANIFEST)",
-  "status": "test — render collage v7 tile PROLOG world map terkunci environment (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
-  "source": "rel_timeline_collage.py --world-map environment/result/world-map/20261225-baghdad-environment-world-map-base-3840.png (LOCKED 2026-12-25 22:41), layer terkunci result/, still-card blok+epilog"
+  "status": "test — render collage v7 tile PROLOG frame world palet v4 terkunci environment §1L (render ulang 2026-12-27 sesudah kunci palet v4, world lama dihapus) (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
+  "source": "rel_timeline_collage.py --world-map environment/result/base-map/20261227-baghdad-environment-base-map-palet-v4-world.png (palet v4 LOCKED 2026-12-27 15:03 §1L; render ulang tile prolog paket yang sama), layer terkunci result/, still-card blok+epilog"
  },
  {
   "name": "collage/20261227-baghdad-rel-timeline-collage-gabungan-v1.5.0.png",
-  "size": 4928839,
-  "sha256": "867547673601138933c600489d4d434e73c5b0b0f1556ac87e2a8d0ba23f983e",
+  "size": 4926115,
+  "sha256": "d1b52bd665f9ff5ac941531d4cda9e1faad1af314629c208f101598c15ddb9f4",
   "licence": "Project-proprietary (own generated artwork); tile prolog world map own render Cliopatria CC BY 4.0 + Natural Earth public domain, attribution mandatory (environment MANIFEST)",
-  "status": "test — render collage v7 tile PROLOG world map terkunci environment (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
-  "source": "rel_timeline_collage.py --world-map environment/result/world-map/20261225-baghdad-environment-world-map-base-3840.png (LOCKED 2026-12-25 22:41), layer terkunci result/, still-card blok+epilog"
+  "status": "test — render collage v7 tile PROLOG frame world palet v4 terkunci environment §1L (render ulang 2026-12-27 sesudah kunci palet v4, world lama dihapus) (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
+  "source": "rel_timeline_collage.py --world-map environment/result/base-map/20261227-baghdad-environment-base-map-palet-v4-world.png (palet v4 LOCKED 2026-12-27 15:03 §1L; render ulang tile prolog paket yang sama), layer terkunci result/, still-card blok+epilog"
  }
 ]

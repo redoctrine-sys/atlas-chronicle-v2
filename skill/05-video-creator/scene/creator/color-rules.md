@@ -17,23 +17,19 @@ to Skipper. Superseded/rejected items live in
   merge into it. No verified pixel threshold exists for
   wash-vs-parchment, so the eye check is mandatory and no
   threshold is invented.
-- [LOCKED 2026-12-23] World base feel: parchment olive land, sea
-  tonality of the locked land reference, not bluish; no oval
-  globe border (2026-12-23), sea unbroken to frame edge. Region/tactical
-  parchment-ivory bases were locked per category; with those
-  categories deleted (2026-12-25, camera), their base feel is
-  history and the Vox world base carries continuous zoom — which
-  parchment the zoom base wears at depth is pending Skipper's
-  verdict, declared per episode, not assumed here.
-- [LOCKED 2026-12-22, region/tactical] Sea on the deleted
-  region/tactical frames was soft bluish wash (pigment
-  172,199,217 at 0.75 opacity), parchment texture showing
-  through; never solid fill, never forced fill over a finished
-  frame. [TEST pending Skipper] Sea tone per continuous-zoom
-  band is not decided (03-raw-asset/environment marks it
-  pending); G-COLOR reports it, never FAILs a zoom frame for
-  choosing otherwise until verdicted. Sea masking comes from
-  the real land mask at base render, before
+- [LOCKED Skipper 2026-12-27 15:03 WIB] Base palette is palet
+  v4, one recipe for world + every continuous-zoom band, same
+  colour family as locked micro/war: canonical home
+  03-raw-asset/environment environment-rules §1L, pointed to
+  here, numbers never restated. Colour consequence only: warm
+  sea at every zoom, blue sea is a defect; no oval globe
+  border, sea unbroken to frame edge. The 2026-12-23 parchment
+  olive world feel, the region/tactical blue sea (172,199,217),
+  opsi B §1E and the §1K sea proposal are SUPERSEDED by §1L
+  and their maps deleted from the repo 2026-12-27; G-COLOR
+  FAILs a frame/beat declaring an old recipe (`resep_base`
+  other than `palet-v4`, gate in 04-shot-plan). Sea masking
+  comes from the real land mask at base render, before
   coast/texture/labels/furniture.
 - [LOCKED, date unknown] Nation colouring is translucent
   watercolour wash, never flat saturated fill; relief stays
@@ -41,12 +37,11 @@ to Skipper. Superseded/rejected items live in
   Vassal wash is the overlord's colour at peak per the dose +1 values above, no
   hatch/texture status unless the land itself is disputed;
   hatching is disputed land only, full and readable.
-- [LOCKED 2026-12-23] Locked median targets (v1): sea world /
-  land region/tactical (history) / land war 242,215,167; land
-  micro 245,218,170, measured on non-wash land only, tolerance
-  ±(8,8,10). A frame outside tolerance is re-rendered at the
-  base, not patched. Zoom-band medians are [TEST pending
-  Skipper] with the sea tone above.
+- [LOCKED 2026-12-23, war/micro only] Locked median targets:
+  land war 242,215,167; land micro 245,218,170, measured on
+  non-wash land only, tolerance ±(8,8,10). World/zoom base
+  colour is palet v4 §1L (above), not a median target; a frame
+  off-recipe is re-rendered at the base, not patched.
 
 ## Palette and readable colours
 

@@ -1,5 +1,14 @@
 # Changelog — scene
 
+## [1.10.0] - 2026-12-27
+
+- Who: Kowalski, atas kunci palet v4 Skipper 2026-12-27 15:03 WIB.
+- What: color-rules: base palette = palet v4 satu resep semua
+  zoom (rumah kanonik environment §1L, angka tidak diulang);
+  sea biru region/tactical, opsi B, sea D, §1K SUPERSEDED, map
+  lamanya dihapus; median target tinggal war/micro.
+- Why: dokumen warna tidak lagi menyatakan sea biru terkunci.
+
 ## [1.9.0] - 2026-12-27
 
 - Who: Kowalski, review Opus 2026-12-27 P1-2 atas aturan

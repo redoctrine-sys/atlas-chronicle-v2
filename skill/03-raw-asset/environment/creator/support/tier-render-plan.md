@@ -9,13 +9,13 @@ polities named in the VO. Canonical rule: `../environment-rules.md`
 
 ## Why tiers (measured, 2026-12-26)
 
-The locked world base is one 3840×2160 composite raster (wash, labels
-and border baked in — see §2 note in the rules). A 1,500 km-wide frame
-centred on Baghdad (44.37, 33.31) is only **156×87 native px**
-(9.62 km/px) in that raster; filling 1920×1080 upscales it **12.3×**
-(Laplacian variance 333.9 native crop → 1.64 upscaled). Proof still:
-`result/tier-proof/20261226-baghdad-environment-tier-proof-1500km-dari-base-terkunci.png`
-(+ `.json` measurements), status [TEST pending Skipper eye]. Scaling
+The then-locked world base was one 3840×2160 composite raster; a
+1,500 km-wide frame centred on Baghdad (44.37, 33.31) was only
+**156×87 native px** (9.62 km/px) in that raster, a **12.3×**
+upscale to 1920×1080 (measured 2026-12-26). That raster and the
+tier-proof still were deleted from the repo 2026-12-27 on
+Skipper's order (§1L palet v4 is the locked recipe now; frame
+world v4 is reference, not a tier). Scaling
 the single raster therefore cannot carry the continuous zoom; each
 zoom tier is rendered fresh from DEM + vector at full frame size.
 

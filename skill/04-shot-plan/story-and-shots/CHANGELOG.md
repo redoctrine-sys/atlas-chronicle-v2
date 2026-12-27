@@ -1,5 +1,20 @@
 # Changelog — story-and-shots
 
+## [2.7.0] - 2026-12-27
+
+- Who: Kowalski, atas kunci palet v4 + preventif Skipper
+  2026-12-27 15:03 WIB ("Tulis pada dokumen yang berkaitan
+  sehingga tidak miss. Contoh shot plan dokumen.").
+- What: shot-rules + review-checklist item 25: resep base hanya
+  palet v4 (rumah kanonik environment §1L); map beat yang
+  mendeklarasikan `resep_base` wajib `palet-v4`, resep lama
+  opsi-b/plain-tier/sea biru 172,199,217 FAIL gate
+  shotplan_check (fixture break-one-thing 04-G: tiga resep lama
+  FAIL bernama, palet-v4 lolos cek resep; fixture MANIFEST nyata
+  kini sheet palet v4). Denylist nama map terhapus dipertahankan
+  di shotplan_check/isi_field_shotplan; aset_ref contoh
+  diperbarui ke frame palet v4.
+- Why: shot plan tidak bisa lagi merencanakan base resep lama.
 
 ## [2.6.0] - 2026-12-27
 

@@ -84,8 +84,12 @@ to Skipper. Superseded/rejected items live in
   projection morphing Robinson (world renderer) -> Mercator
   (mid framing), log-linear scale, city anchor; crop-zoom of a
   1920 export and dissolve between different scales (continent
-  ghost) are defects. Wash fade-in and sea colour after the zoom
-  were verdicted ok and stay unchanged. City/name/road layers
+  ghost) are defects. Wash fade-in stays; sea/base colour at
+  every zoom band is the locked palet v4 recipe (canonical
+  home 03-raw-asset/environment §1L, LOCKED Skipper
+  2026-12-27 15:03 WIB) — one recipe world->deep zoom, so the
+  zoom never crosses a sea-colour jump; old blue sea
+  (172,199,217, opsi B) is superseded and its maps deleted. City/name/road layers
   (environment §1G/§1H) ride the zoom: they fade in by zoom band,
   they are not absent until the stop frame (Skipper
   2026-12-27 14:01 WIB).

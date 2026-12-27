@@ -271,8 +271,15 @@ nothing below decides a pending verdict.
   `jenis_base`; G-SHOT item 25 FAILs mask outside the VO,
   `negara_vo` without alias evidence in the beat VO (a planner
   assertion is not evidence, lane D2), and composite base at
-  render (plain tiers BELUM ADA; opsi-B example panels are
-  composite, lane A). One of `negara_vo[]`/`mask[]` missing HELDs
+  render (plain tiers BELUM ADA; sheet/frame palet v4 §1L are
+  composite reference, lane A). [LOCKED Skipper 2026-12-27
+  15:03 WIB] Base recipe is palet v4 only (canonical home
+  03-raw-asset/environment §1L, pointed to here): a map beat
+  declaring `resep_base` must declare `palet-v4`; old recipes
+  (opsi-b, plain-tier, blue sea 172,199,217) FAIL G-SHOT item
+  25 — old maps were deleted from the repo as prevention, do
+  not resurrect them from history/your_files. One of
+  `negara_vo[]`/`mask[]` missing HELDs
   at render. `jenis_base: polos` is only valid with
   asset-manifest evidence; a beat declaration alone FAILs.
 - [TEST 2026-12-26 lane A, Opus raw-asset kapan-pakai] Asset

@@ -1,5 +1,14 @@
 # Changelog — motion
 
+## [1.11.0] - 2026-12-27
+
+- Who: Kowalski, atas kunci palet v4 Skipper 2026-12-27 15:03 WIB.
+- What: camera-rules zoom kontinu prolog: sea/base colour di
+  semua pita zoom = resep palet v4 terkunci (environment §1L),
+  satu resep world->dekat tanpa lompatan warna laut; sea biru
+  opsi B superseded, map lama dihapus.
+- Why: gerak zoom tidak menyeberangi resep sea lama.
+
 ## [1.10.0] - 2026-12-27
 
 - Who: Kowalski, atas pilihan Skipper 2026-12-27 13:49 + 14:01 WIB, review Opus klip prolog. Tidak ada file dihapus; dua jpg plain-tier modified tidak disentuh.

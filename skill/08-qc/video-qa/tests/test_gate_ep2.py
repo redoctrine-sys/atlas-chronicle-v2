@@ -111,9 +111,9 @@ def config_blok(n, style_extra=None):
                               'land_war': dict(target=[242, 215, 167]),
                               'land_micro': dict(target=[245, 218, 170])})),
                       sea_region_terkunci=dict(
-                          on=True, model='sea-wash-masking-selection-land-mask-base',
-                          warna_sea_region=[172, 199, 217], opacity_wash=0.75,
-                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[248, 219, 170], target_sea_world=[242, 215, 167], inset_world_kebiruan=False, inset_region_kebiruan=True,
+                          on=True, model='sea-palet-v4-hangat-terkunci-1L',
+                          warna_sea_region=[204, 195, 169], opacity_wash=0.98,
+                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[204, 195, 169], target_sea_world=[204, 195, 169], inset_world_kebiruan=False, inset_region_kebiruan=False,
                           world_border_oval='tidak-ada-laut-menyatu-satu-sampai-tepi-frame',
                           touchup_land_sea_world=dict(
                               on=True, dosis=1.25, fill_olive_dosis_tambahan=0.35,
@@ -576,14 +576,13 @@ def main():
     _img, _alpha, _sea_mask = _swl(_land)
     _open = _sea_mask.copy(); _open[:, 400:] = False
     _median = _np.median(_img[_sea_mask], axis=0)
-    cek('sea wash masking selection ~land: darat alpha 0, laut 0,75, pooling, B>R',
-        _srm == 'sea-wash-masking-selection-land-mask-base'
-        and _srw == (172, 199, 217) and _sro == 0.75
+    cek('sea palet v4 masking selection ~land: darat alpha 0, laut hangat 0,98, B<R',
+        _srm == 'sea-palet-v4-hangat-terkunci-1L'
+        and _srw == (204, 195, 169) and _sro == 0.98
         and float(_alpha[_land].max()) == 0.0
-        and abs(float(_alpha[_open].mean()) - 0.75) < 0.01
-        and float(_alpha[:, 470:480].mean()) > float(_alpha[:, :80].mean()) + 0.03
-        and _median[2] > _median[0]
-        and all(abs(float(_median[c]) - (189, 205, 209)[c]) <= 6 for c in range(3))
+        and abs(float(_alpha[_open].mean()) - 0.98) < 0.02
+        and _median[2] < _median[0]
+        and all(abs(float(_median[c]) - (204, 195, 169)[c]) <= 6 for c in range(3))
         and not hasattr(_sr_mod, 'recolor_sea_region')
         and not hasattr(_sr_mod, 'bobot_sea_terang'),
         'model=%s median=%s alpha_open=%.3f' % (_srm, _median, _alpha[_open].mean()))
@@ -604,9 +603,9 @@ def main():
     from mapstyle.sea_region import sea_wash_cfg as _swc, SEA_WORLD_MICRO as _swm
     _wimg, _walpha, _wmask = _swl(_land, _swc(True, level='world'))
     _wmed = _np.median(_wimg[_wmask], axis=0)
-    cek('sea world tonality land micro D tidak kebiruan: median ~(245,217,169) B<R',
-        _swm['pigmen'] == (248, 219, 170) and _wmed[2] < _wmed[0] - 30
-        and all(abs(float(_wmed[c]) - (245, 217, 169)[c]) <= 6 for c in range(3)),
+    cek('sea world palet v4 tidak kebiruan: median ~(204,195,169) B<R',
+        _wmed[2] < _wmed[0] - 20
+        and all(abs(float(_wmed[c]) - (204, 195, 169)[c]) <= 6 for c in range(3)),
         'median=%s' % (_wmed,))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
         judul_atas_prolog_epilog as _jpe,

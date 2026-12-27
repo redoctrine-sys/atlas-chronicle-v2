@@ -9,14 +9,11 @@ to Skipper. Superseded/rejected items live in
 
 ## Wash and bases
 
-- [LOCKED Skipper 2026-12-23 20:55] Wash dose/gradient/peak
-  numbers: home `03-raw-asset/environment`
-  environment-rules §Surfaces (T5), pointed to here, never restated.
-  Colour consequence only: wash never resembles parchment — it
-  must read clearly different from the parchment base, never
-  merge into it. No verified pixel threshold exists for
-  wash-vs-parchment, so the eye check is mandatory and no
-  threshold is invented.
+- [LOCKED Skipper 2026-12-27 18:24] Wash area aktif opsi C:
+  home `03-raw-asset/environment` environment-rules §1M,
+  pointed to here, never restated. Dose/gradient/peak T5
+  (2026-12-23) SUPERSEDED. Colour consequence only: pigment
+  far from land/sea v4 and never sea-blue (§1M gate).
 - [LOCKED Skipper 2026-12-27 15:03 WIB] Base palette is palet
   v4, one recipe for world + every continuous-zoom band, same
   colour family as locked micro/war: canonical home
@@ -31,12 +28,10 @@ to Skipper. Superseded/rejected items live in
   other than `palet-v4`, gate in 04-shot-plan). Sea masking
   comes from the real land mask at base render, before
   coast/texture/labels/furniture.
-- [LOCKED, date unknown] Nation colouring is translucent
-  watercolour wash, never flat saturated fill; relief stays
-  readable under wash (wash under relief shading, lighting).
-  Vassal wash is the overlord's colour at peak per the dose +1 values above, no
-  hatch/texture status unless the land itself is disputed;
-  hatching is disputed land only, full and readable.
+- [SUPERSEDED §1M opsi C] Translucent watercolour nation
+  colouring / vassal peak dose +1. Model aktif opsi C §1M;
+  vassal/disputed treatment under opsi C is undecided —
+  do not invent density/hatch numbers.
 - [LOCKED 2026-12-23, war/micro only] Locked median targets:
   land war 242,215,167; land micro 245,218,170, measured on
   non-wash land only, tolerance ±(8,8,10). World/zoom base
@@ -53,8 +48,8 @@ to Skipper. Superseded/rejected items live in
 - [LOCKED, date unknown] Polity palette entries are data with a
   source; label colour follows the wash of the polity it names
   (layout). Neighbouring polities read different from each
-  other; subject/event wash stronger, background muted (peak
-  values above).
+  other; only VO/event areas wash at all (§1D), no muted
+  background wash.
 - [LOCKED 2026-12-23] Light shield fields carry dark sepia
   outline for contrast; cream-on-cream shield is a gate failure
   (layout owns shield geometry/verification).

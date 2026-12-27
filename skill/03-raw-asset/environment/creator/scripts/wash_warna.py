@@ -12,8 +12,9 @@ modul ini: jarak warna CIE76 ΔE (Lab D65) pigmen wash terhadap
 SETIAP stop ramp darat v4, sea, dan inti sungai wajib >= 35.
 Ambang 35 adalah operasionalisasi checker, BUKAN angka Skipper;
 yang diukur pigmen deklarasi, bukan hasil blend fill 0,20 di
-atas darat (§1F). Abbasid biru terkunci (45,105,185) terukur
-ΔE min 70,5 (terdekat inti sungai) — PASS.
+atas darat. Abbasid biru (45,105,185) DILARANG sebagai wash
+[LOCKED 2026-12-27 17:18] walau ΔE-nya jauh; shield/troop
+bukan wash.
 
 Modul ini satu-satunya rumah konstanta/ambang itu: gate
 04-shot-plan (shotplan_check.py) dan 08-qc (gate_aturan.py)
@@ -144,6 +145,14 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
                          "(satu negara satu pigmen wash, §1M)"
                          % (negara,))
         terdeklarasi[k] = negara
+        for _lama in ("dose", "dosis", "peak", "fill", "gradasi_px",
+                      "celah_px", "dens", "densitas", "opacity"):
+            if _lama in entri:
+                galat.append(
+                    "wash %r field lama %r superseded: model "
+                    "dosis/peak/fill/gradasi/celah/densitas "
+                    "digantikan opsi C §1M [LOCKED 2026-12-27 "
+                    "18:24]" % (negara, _lama))
         if entri.get("model") != WASH_MODEL_TERKUNCI:
             galat.append(
                 "wash %r model %r bukan opsi-c terkunci "

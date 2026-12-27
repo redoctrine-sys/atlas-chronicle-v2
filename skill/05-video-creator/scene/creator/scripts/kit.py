@@ -1,3 +1,4 @@
+# LEGACY kit gradasi dosis +1 SUPERSEDED §1M opsi C; jangan pakai untuk wash ep2+ baru.
 """Base render + paper-UI kit (icons, banners, arrows, cards, frame)."""
 import math
 import numpy as np, cv2

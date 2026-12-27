@@ -1,5 +1,25 @@
 # Changelog — environment
 
+## [2026-12-27] Pembersihan aturan bertentangan (Skipper 18:28)
+
+- Audit semua skill: motif D sudah hanya disebut digantikan,
+  tetapi pendahulunya masih aktif — T5/§1F wash dosis +1/
+  gradasi/peak/fill/celah, color/vfx/keyframe/classification/
+  checklist menunjuk model lama, skema deklarasi wash basi
+  {negara,rgb} + klaim Abbasid biru PASS, tier crossfade,
+  CATALOG konflik zoom belum diputuskan, animasi alpha peak/
+  fill, densitas lord/vassal, sungai di bawah wash di
+  blok_renderer.
+- Bersih: semua ditandai SUPERSEDED oleh §1M opsi C / zoom
+  kontinu, satu rumah kanonik environment §1M+§1N; skema
+  deklarasi lengkap model/tint/border/garis_temu; alpha wash
+  tint rata 0,20; sungai di atas wash; script legacy diberi
+  guard provenance. Biru Abbasid shield/troop tetap sah,
+  bukan wash. Vassal/disputed opsi C belum diputuskan
+  Skipper — tidak dikarang.
+- Gate: field wash lama dosis/peak/fill/gradasi/celah/
+  densitas/opacity FAIL wash_warna + fixture negatif.
+
 ## [6.25.0] - 2026-12-27
 
 - Wash area aktif opsi C [LOCKED Skipper 18:24 "Okedeh boleh

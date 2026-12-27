@@ -17,13 +17,15 @@ konsekuensi gate-nya di 08-qc:
   [LOCKED Skipper 2026-12-27 15:55]): wash adalah highlight
   wilayah, label power/city/river boleh tampil bukan highlight.
   Beat peta ber-wash/mask wajib deklarasi_warna.wash=
-  [{negara, rgb:[r,g,b]}]; kosong/bukan rgb/ΔE CIE76 pigmen
+  [{negara,rgb,model,tint,border,garis_temu}] opsi C;
+  kosong/bukan rgb/model-tint-border-garis_temu salah/
+  biru laut/ΔE CIE76 pigmen
   < 35 terhadap ramp darat/sea/inti sungai v4 FAIL. Ambang +
   konstanta acuan satu definisi di environment
   creator/scripts/wash_warna.py (dipakai gate ini dan 04
   shotplan_check; ambang 35 operasionalisasi checker bukan
   angka Skipper, pigmen deklarasi yang diukur bukan blend
-  fill 0,20).
+  tint 0,20).
 - inventaris_aset per beat menutup semua kategori raw-asset
   (diturunkan dari folder skill/03-raw-asset ber-SKILL.md).
 - tile prolog Rel Timeline = world map, bukan still.

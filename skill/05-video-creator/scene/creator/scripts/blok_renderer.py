@@ -136,9 +136,9 @@ class PlainPanel:
                 "crop-zoom base lama dilarang, render dari sumber")
         self.bbox = self.meta["bbox"]; self.pw, self.ph = self.meta["panel"]
         base = Image.open(f"{d}/plain.png").convert("RGBA")
-        rivers = f"{d}/rivers-alpha.png"
-        if os.path.exists(rivers):
-            base.alpha_composite(Image.open(rivers))
+        # §1N: sungai-jalan DI ATAS wash-area-aktif; jangan
+        # komposit sungai ke base sebelum wash.
+        self.rivers = f"{d}/rivers-alpha.png"
         self.base = base
         self.labels = json.load(open(f"{d}/labels.json"))
     def px(self, lon, lat): return px_of(self.bbox, self.pw, self.ph, lon, lat)
@@ -166,6 +166,8 @@ class PlainPanel:
                     f"{layer} belum ada; wash-alpha monolitik semua "
                     "polity ditolak (wash hanya negara VO)")
             img.alpha_composite(Image.open(layer))
+        if os.path.exists(self.rivers):
+            img.alpha_composite(Image.open(self.rivers))
         return img
 
 REL_COVER = (f"{SKILL}/03-raw-asset/rel-thumbnail/result/gabungan/"

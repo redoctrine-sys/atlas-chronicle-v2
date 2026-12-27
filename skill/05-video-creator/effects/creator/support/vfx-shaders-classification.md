@@ -5,7 +5,7 @@ Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TE
 | Material | Verdict | Home / reason |
 |---|---|---|
 | Map effects: fire, flood wash, territory animation | SELECTED + TEST | vfx look; flood shape locked 2026-12-24 |
-| Wash border gradient, dose +1 | SELECTED | color-pipeline values, vfx edge |
+| Wash opsi C border tebal + tint 0,20 | SELECTED | environment §1M [LOCKED 2026-12-27]; gradient/dose +1 SUPERSEDED |
 | Procedural backgrounds and assets (SVG techniques) | POINTER | 03-raw-asset/environment candidate |
 | Three.js 3D background sets | REJECTED | standing limit kept |
 | Path-traced 3D, frozen clock | REJECTED | flat parchment map |

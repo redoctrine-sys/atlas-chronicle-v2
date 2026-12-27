@@ -21,9 +21,11 @@ Efek terpasang di modul ini:
 - dim_wilayah     wilayah fokus pekat, sisanya turun saturasi (staging)
 - border_chase    garis batas berlari satu putaran mengelilingi wilayah
 
-Angka wash terkunci (config blok04 style.border_gradasi, dosis +1
-BUKAN HARD H3): gradasi tepi 16 px, fill tengah 0,24, peak act 0,80.
-Animasi menggerakkan lapisan itu, tidak menggambar ulang gayanya.
+Wash area aktif opsi C terkunci (environment §1M [LOCKED
+Skipper 2026-12-27 18:24]): tint rata 0,20 + border tebal
+tinta warna area (border digambar lapisan border/garis temu
+satu border bersama). Dosis +1/gradasi 16px/peak 0,80/fill
+0,24 SUPERSEDED — alpha_wash kini tint rata opsi C.
 Durasi/easing apa pun usulan uji sampai frame contoh divonis Skipper
 lalu klip bersuara divonis mata/telinga.
 
@@ -37,11 +39,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as _ndi
 
-# wash terkunci dosis +1 (border_gradasi config blok04)
-GRADASI_PX = 16
-FILL_TENGAH = 0.24
-PEAK_ACT = 0.80
-PEAK_BG = 0.55
+# wash opsi C §1M: tint rata 0,20 (peak/fill lama superseded)
+GRADASI_PX = 16  # hanya lebar front reveal, bukan gaya akhir
+FILL_TENGAH = 0.20
+PEAK_ACT = 0.20
+PEAK_BG = 0.20
 PARCHMENT = (247, 232, 194)
 MERAH = (158, 40, 32)
 
@@ -149,8 +151,8 @@ def jarak_dalam(mask):
 
 
 def alpha_wash(mask, peak=PEAK_ACT, fill=FILL_TENGAH, gradasi_px=GRADASI_PX):
-    """Alpha wash terkunci: peak di garis batas, turun ke fill tengah
-    dalam gradasi_px ke dalam wilayah. Di luar mask 0."""
+    """Alpha tint wash opsi C §1M: rata 0,20 di dalam mask,
+    0 di luar. Border tebal/garis temu lapisan terpisah."""
     d = jarak_dalam(mask)
     t = np.clip(d / float(gradasi_px), 0.0, 1.0)
     a = np.where(d > 0, peak + (fill - peak) * t, 0.0)

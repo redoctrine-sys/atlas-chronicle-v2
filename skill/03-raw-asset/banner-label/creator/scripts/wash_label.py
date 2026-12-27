@@ -31,7 +31,7 @@ def lord_of(p):
     m = p['member'].split(';')[0].strip('() ')
     return m or p['name']
 
-DENS = {'lord': 0.52, 'vassal': 0.30}
+DENS = {'lord': 0.20, 'vassal': 0.20}  # tint opsi C §1M; densitas lama superseded, vassal belum diputuskan
 
 def wash_event_filter(name, lord, event_polities=None,
                       legacy_all=False):

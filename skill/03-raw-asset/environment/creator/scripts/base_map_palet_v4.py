@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# PROVENANCE sheet palet v4: wash biru Abbasid di script ini SUPERSEDED §1M opsi C (bukan biru laut); jangan rerun untuk produksi wash.
 """Base map palet v4 — TERKUNCI Skipper 2026-12-27 15:03 WIB
 ("Oke nice. Kunci. Terus map yang lama hapus.") atas sheet v4.
 Aturan kanonik: environment-rules.md \u00a71L (menggantikan \u00a71E opsi B

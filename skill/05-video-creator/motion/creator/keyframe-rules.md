@@ -16,7 +16,7 @@ not Skipper's numbers, except where marked [LOCKED].
 
 - [TEST 2026-12-24] **Effects are driven by data, not pasted on.**
   Territory split = mask + growing border line + two-sided wash
-  gradient. Labels over plain terrain claiming a split is a
+  opsi C (§1M). Labels over plain terrain claiming a split is a
   pasted label and FAILs (v1 failure B21-02). No driving data,
   no effect; the shot plan may not name it.
 - [TEST 2026-12-24] Every effect answers three things: what
@@ -30,7 +30,7 @@ not Skipper's numbers, except where marked [LOCKED].
   names stays saturated, others dim. Two large effects in one
   beat WARN in the tells check [TEST].
 - [LOCKED, date unknown] Locked assets are moved, not redrawn:
-  wash dose +1, 16 px gradient edge, torn border, Alegreya,
+  wash opsi C §1M, torn border, Alegreya,
   inset/legend geometry (homes: color-pipeline, layout).
   Animation moves the locked layer; it does not restyle it.
 
@@ -42,8 +42,8 @@ not Skipper's numbers, except where marked [LOCKED].
   line grows -> two washes grade apart -> side labels only after
   the split completes. Wash-reveal grows from the narratively
   named origin (capital, entering army, landing port) with the
-  locked 16 px gradient edge, never a hard edge or centre-out
-  decoration. Hatch grows from the claiming side. Dim is staging,
+  opsi C final state (§1M: thick border + tint 0.20); reveal
+  front may grade, final frame may not be peak/fill gradient. Hatch grows from the claiming side. Dim is staging,
   not recolouring: base colour returns whole next beat. Border
   morph resamples point counts first; only real dataset snapshots
   morph as fact, anything else is a correction mask marked

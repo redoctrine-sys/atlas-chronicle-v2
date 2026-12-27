@@ -307,14 +307,13 @@ nothing below decides a pending verdict.
   at render. [LOCKED Skipper 2026-12-27 15:55 WIB, canonical
   home environment §1M] Wash adalah highlight wilayah, pigmen
   wash jangan mendekati warna land/sea palet v4: beat peta
-  ber-wash/mask wajib `deklarasi_warna.wash=[{negara,
-  rgb:[r,g,b]}]` per negara mask; kosong/bukan rgb/ΔE CIE76
+  ber-wash/mask wajib `deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu}]` per negara mask; kosong/bukan rgb/ΔE CIE76
   pigmen < 35 terhadap ramp darat/sea/inti sungai v4 FAIL
   G-SHOT item 25 (ambang 35 + konstanta satu definisi di
   environment `creator/scripts/wash_warna.py`, dipakai gate
   ini dan 08-qc gate_aturan; ambang operasionalisasi checker
   bukan angka Skipper, pigmen deklarasi yang diukur bukan
-  blend fill 0,20; Abbasid 45,105,185 ΔE min 70,5 PASS).
+  tint 0,20 opsi C; biru laut dilarang sebagai wash).
   Label power/city/river boleh tampil saat zoom (§1M/§1A/§1H)
   tanpa membuka wash negara tak disebut VO. Model wash area
   aktif opsi C [LOCKED Skipper 2026-12-27 18:24, canonical

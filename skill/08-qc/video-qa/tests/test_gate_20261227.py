@@ -249,6 +249,11 @@ def main():
             negara_vo=['Abbasid'], mask=['Abbasid'],
             highlight_lokasi=highlight_poligon(),
             deklarasi_warna={'wash': [dict(_w, model='motif-d')]})))
+    cek('NEGATIF wash field dosis/peak lama FAIL wash_warna',
+        'wash_warna' in gates_beat(beat_sah(
+            negara_vo=['Abbasid'], mask=['Abbasid'],
+            highlight_lokasi=highlight_poligon(),
+            deklarasi_warna={'wash': [dict(_w, dosis=1, peak=0.80)]})))
     cek('NEGATIF wash tint bukan 0,20 FAIL wash_warna 18:24',
         'wash_warna' in gates_beat(beat_sah(
             negara_vo=['Abbasid'], mask=['Abbasid'],

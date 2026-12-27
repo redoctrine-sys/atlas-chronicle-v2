@@ -17,9 +17,10 @@ and nothing here is selected for v2 yet. Every entry is
   This folder covers map bases, terrain, borders/masks and the
   geographic data under them.
 
-## Open conflict recorded for selection (not decided here)
+## Zoom model — DECIDED continuous (five levels superseded)
 
-Two zoom models coexist and this catalog does not choose between them:
+[LOCKED Skipper 2026-12-25 + 2026-12-27] Continuous zoom won;
+the five-level model below is history, not an open choice:
 
 1. **Five locked levels (v1, locked 2026-12-22/23):** world / region
    2000 km / tactical 1000 km / war 350 km / micro 20 km, each with its
@@ -38,12 +39,10 @@ Two zoom models coexist and this catalog does not choose between them:
    2026-12-24). An audit the same day found locked assets/furniture for
    only 1 of 152 map units under the continuous model.
 
-Selection consequence, stated neutrally: entries E3, E9, E10 and E12
-below are organised by the five levels; under continuous zoom the
-region/tactical bases, insets and per-level furniture would need
-re-classification, while the world base (E1), data sources (E4, E5)
-and masks (E6–E8) carry over either way. Which model v2 keeps is
-Skipper's selection, not this catalog's.
+Consequence: entries E3, E9, E10 and E12 organised by the
+five levels are provenance only; production uses continuous
+zoom frame_km (environment §1/§1N), region/tactical are not
+frame categories.
 
 ## Entries
 

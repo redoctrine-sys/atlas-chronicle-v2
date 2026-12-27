@@ -4,7 +4,7 @@ Selected 2026-12-25 on Skipper's order. Verdicts: SELECTED (rule home named), TE
 
 | Material | Verdict | Home / reason |
 |---|---|---|
-| Wash dose +1, not HARD H3; wash never resembles parchment | SELECTED | color-pipeline [LOCKED 2026-12-23] |
+| Wash opsi C §1M; pigment far land/sea, never sea-blue | SELECTED | environment §1M [LOCKED 2026-12-27]; dose +1 SUPERSEDED |
 | Parchment olive world / parchment ivory region base feel | SELECTED + pending | world locked; zoom-base parchment pending verdict |
 | Polity palette, Mongol red, Abbasid blue | SELECTED | color-pipeline [LOCKED readable colours] |
 | Grading by re-rendering base, never patching final frame | SELECTED | color-pipeline [LOCKED] |

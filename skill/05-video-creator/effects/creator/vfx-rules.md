@@ -14,10 +14,8 @@ is adopted by this skill.
 
 ## Fire, flood, territory
 
-- [TEST 2026-12-24] Fire points: the fire the VO names is large
-  and labelled with its name; other fires stay dim. Pulse is
-  slow and only on the named fire; continuous pulsing everywhere
-  WARNs in tells [TEST] (keyframe-curve).
+- [SUPERSEDED 2026-12-27] Fire points: api dihapus semua
+  termasuk Baghdad; no fire effect is active.
 - [LOCKED Skipper 2026-12-24 08:02] Flood water is an irregular
   bluish gradient wash following terrain/canal, flowing from the
   breached dike/canal source over the camp, edge graded like sea
@@ -28,10 +26,11 @@ is adopted by this skill.
   readable without covering the subject; legend carries Flood.
   Camp/dike points are schematic [BELUM VERIFIED] where sources
   are silent (constraint).
-- [LOCKED 2026-12-23] Territory wash edge: gradient border, dose
-  +1, 16 px edge, peak/fill values owned by color-pipeline.
-  Effects move this edge; they do not sharpen, saturate, or
-  re-style it. Wash never resembles parchment (color-pipeline).
+- [LOCKED Skipper 2026-12-27 18:24] Territory wash opsi C
+  (environment §1M): thick ink border in area colour + tint
+  0.20, shared border one dark neutral line. Gradient/dose
+  +1/16px/peak-fill SUPERSEDED. Effects reveal/move toward
+  that final state; they do not restyle it.
 - [TEST 2026-12-24] Dimming non-named territories is staging:
   saturation/strength down during the beat, base colour returns
   whole next beat. Dim never recolours a polity into another

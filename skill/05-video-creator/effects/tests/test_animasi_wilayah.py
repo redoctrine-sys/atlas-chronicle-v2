@@ -57,11 +57,11 @@ try:
 except ValueError:
     cek('fraksi_pada rentang kosong ditolak', True)
 
-# --- mask + alpha wash terkunci
+# --- mask + alpha wash opsi C §1M
 a = AW.alpha_wash(MA)
 cek('alpha wash 0 di luar mask', a[10, 10] == 0.0)
-cek('alpha wash peak di tepi > fill tengah',
-    a[270, 202] > a[270, 340] and abs(float(a[270, 340]) - 0.24) < 0.02,
+cek('alpha wash tint rata 0,20 opsi C (bukan peak/fill lama)',
+    abs(float(a[270, 202]) - 0.20) < 0.02 and abs(float(a[270, 340]) - 0.20) < 0.02,
     (float(a[270, 202]), float(a[270, 340])))
 
 # --- belah

@@ -19,8 +19,9 @@
   Wash politik penanda wilayah tidak ikut berubah.
 - Wash politik rapat-opacity (celah 6px/fill 0,12) DITOLAK
   Skipper 21:43 "Washnya revert" dan wash lebar 32px/0,34
-  bukan pilihan akhir → basis terpakai gradasi 9px/fill
-  0,20/celah 6px (§1F) → 2026-12-26. Tint tanah 0,85/sea
+  bukan pilihan akhir → basis gradasi 9px/fill 0,20/celah 6px (§1F) →
+  SUPERSEDED §1M opsi C border tebal+tint 0,20+garis temu
+  bersama [LOCKED Skipper 2026-12-27 18:24]. Tint tanah 0,85/sea
   0,75 tahap map rapat → opacity base world −30% (0,595/
   0,525) lalu opsi B §1E; jangan revert.
 - Ukuran tampil pin lama (region 76/35/25, tactical

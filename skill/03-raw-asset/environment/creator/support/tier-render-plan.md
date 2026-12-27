@@ -28,8 +28,7 @@ zoom tier is rendered fresh from DEM + vector at full frame size.
    the plain base; **only polities named in the VO of that beat**
    (§1D mask gate, `tier_render.check_mask_gate`). Unnamed neighbours
    stay plain parchment: no background wash.
-2. **Border-line layer** — drawn from the mask edge (wash edge is the
-   border, T5), never baked into the base (E8).
+2. **Border-line layer** — opsi C thick border §1M (T5 wash-edge superseded), never baked into the base (E8).
 3. **Label layer** — territory/city/sea labels drawn per zoom band
    (§1A counts), damped dynamic scale; never baked.
 4. **Banner/troop/shield** — per §1A (banner world–theatre, troop +
@@ -51,7 +50,7 @@ by clean cut; they are not tiers of this renderer. Episode-1 v4
 Each tier renders 3840×2160 plain base from Terrarium DEM (tile zoom
 by the locked 1.5× frame-density rule, `terrarium.py`) + vector
 coastline/rivers/borders, then layers 1–7 composite per beat. Zoom
-crossfades/swaps tiers; a tier is never upscaled past its native
+swaps tiers at matched scale (no crossfade/dissolve); a tier is never upscaled past its native
 span. Numbers from `tier_render.py plan` (Baghdad latitude):
 
 | span km | °lon wide | km/px @3840 | Terrarium z min |
@@ -62,7 +61,7 @@ span. Numbers from `tier_render.py plan` (Baghdad latitude):
 | 1500 | 16.12 | 0.391 | 9 |
 | 750 | 8.06 | 0.195 | 10 |
 
-Span set, crossfade width and motion feel stay [TEST pending Skipper]
+Span set and motion feel stay [TEST pending Skipper]
 until he verdicts the 1,500 km proof still and a tier-rendered still
 at the same span. No proposal number here is locked.
 
@@ -94,5 +93,5 @@ missing; nothing is fabricated or downloaded by the script:
    parchment grade, vector stroke widths per tier, mask gate wired
    to the VO list); diff against the locked reference manifest (§4),
    colour included — only the ordered dimension changes.
-4. Remaining tiers + zoom crossfade; numeric bands locked only by
+4. Remaining tiers + continuous zoom; numeric bands locked only by
    Skipper verdict, then §1/§1A [TEST] notes are updated.

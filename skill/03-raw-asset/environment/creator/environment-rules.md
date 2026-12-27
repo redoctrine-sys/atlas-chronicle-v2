@@ -164,12 +164,12 @@ wording below (episode-1 v4 lock stands for ep1 only).
   `--polos` render mode still bakes wash + sea labels + credit
   and does not satisfy this section.
 - Zoom is rendered in tiers: each tier is a fresh DEM + vector
-  render at full frame size for its span, crossfaded/swapped
-  during the zoom; one raster is never scaled through the zoom.
+  render at full frame size for its span, swapped at matched scale
+  during the continuous zoom (no crossfade/dissolve); one raster is never scaled through the zoom.
   Measured 2026-12-26: a 1,500 km frame on Baghdad is 156×87
   native px in the locked 3840 base (12.3× upscale to 1920) —
   proof still tier-proof-1500km (DIHAPUS dari repo 2026-12-27,
-  §1L; angka ukur di atas tetap catatan). Tier spans/crossfade/motion feel
+  §1L; angka ukur di atas tetap catatan). Tier spans/motion feel
   stay [TEST pending Skipper]; war 350 km / micro 20 km remain
   locked generative bases (E11), not tiers.
 - Mask gate: wash-mask and border-line are drawn **only for
@@ -460,18 +460,18 @@ tidak dipilih) and constant `BASE_MAP_OPSI_B` in
   `BASE_MAP_OPSI_B` eksplisit. World sea D (T6) dan war/micro
   generatif tidak diubah oleh kunci ini.
 
-## §1F Map rapat bertekstur + wash politik basis — canonical home
+## §1F Map rapat bertekstur + wash politik basis [SUPERSEDED wash basis oleh §1M opsi C 2026-12-27]
 
 [Divonis Skipper 2026-12-26 21:38 WIB "Nah iya ini. Bagus."]
 map rapat bertekstur (sheet-nya DIHAPUS dari repo 2026-12-27
 atas perintah Skipper "map yang lama hapus", §1L; script
 `scripts/buat_sheet_map_rapat.py` tinggal provenance). Angka
 base di section ini superseded oleh §1L palet v4; yang tetap
-berlaku hanya basis wash politik di bawah (gradasi 9px, fill
-0,20, celah 6px), yang tidak diubah §1L — untuk wash area
-aktif basis itu digantikan §1M opsi C [LOCKED 2026-12-27
-18:24]: border tebal tinta warna area + tint 0,20, garis
-temu satu border bersama tinta gelap netral.
+basis wash politik di bawah (gradasi 9px, fill
+0,20, celah 6px) adalah RIWAYAT, digantikan §1M opsi C
+[LOCKED 2026-12-27 18:24] untuk semua wash area aktif:
+border tebal tinta warna area + tint 0,20, garis temu satu
+border bersama tinta gelap netral. Jangan render basis lama.
 
 - Relief gain 0,38 → 0,72; tint tanah 0,55 → 0,85 pada tahap
   ini, lalu wash base world opacity diturunkan 30% (tint
@@ -485,16 +485,17 @@ temu satu border bersama tinta gelap netral.
 - Superseded oleh §1E lalu §1L, jangan dua-duanya aktif: relief sigma
   hillshade 1,4 → 0,9 pada tahap ini kini 1,8 (§1E); tekstur
   kertas 1,30 → 2,1× pada tahap ini kini 1,0× (§1E).
-- Wash politik penanda wilayah basis terpakai sheet B:
+- [SUPERSEDED §1M opsi C] Wash politik basis sheet B:
   gradasi 9px, fill tengah 0,20, celah antarwilayah 6px,
-  densitas puncak asli. Status jujur: basis ini bagian dari
+  densitas puncak asli — riwayat, bukan model aktif.
+  Status jujur: basis ini bagian dari
   paket map yang divonis bagus 21:38 + sheet base B yang
   dikunci 22:01; tidak ada ucapan kunci terpisah untuk wash
   politik, jadi tidak diklaim [LOCKED] terpisah. Wash
   rapat-opacity (celah 6px/fill 0,12) DITOLAK/revert Skipper
   21:43 "Washnya revert"; wash lebar 32px/0,34 juga bukan
   pilihan akhir — keduanya superseded, see
-  `support/superseded.md`. T5 dose rules (§Surfaces) stand;
+  `support/superseded.md`. T5 dose rules superseded §1M opsi C;
   §1D mask VO-only tetap berlaku.
 
 ## §1G Road region/tactical — canonical home
@@ -839,9 +840,10 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   outline (8 px in + 5 px out, peak alpha 0.52, ink 116,84,50),
   no separate line/wash edge; one furniture language at all
   zooms; no timeline bar ep2+.
-- [LOCKED Skipper 2026-12-23] Watercolour wash dose +1, strong
+- [SUPERSEDED oleh §1M opsi C 2026-12-27 18:24; dulu LOCKED 2026-12-23] Watercolour wash dose +1, strong
   gradient, explicitly not HARD H3 (T5): pigment pooling at wash
-  edge (border is wash edge, not solid line). Peak active
+  edge (border was wash edge, not solid line) — model lama,
+  jangan render; model aktif §1M opsi C. Peak active
   0.80/background 0.55/vassal 0.65/grey 0.44, centre 0.24, 16 px
   gradient are the region/tactical-era locked numbers; under
   continuous zoom their zoom-band application is [TEST pending

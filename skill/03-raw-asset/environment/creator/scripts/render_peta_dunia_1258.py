@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# LEGACY renderer 1258: wash densitas/sea lama SUPERSEDED §1L palet v4 + §1M opsi C; provenance saja.
 """Peta dunia 1258 (Lane D, ep2 Atlas Chronicle) — gambar ulang dari
 pipeline buat_world_touchup_d_naik.py, BUKAN membuka PNG frame contoh.
 

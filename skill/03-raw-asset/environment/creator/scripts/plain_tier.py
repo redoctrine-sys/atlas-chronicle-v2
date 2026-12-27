@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# [TEST] plain tier BELUM ADA; wash dens/celah/gradasi lama SUPERSEDED §1M opsi C — bukan jalur produksi sebelum opsi C.
 """Plain base tier renderer (lane E, Skipper 2026-12-26 malam).
 
 Renders a PLAIN map base from source at panel scale — never a

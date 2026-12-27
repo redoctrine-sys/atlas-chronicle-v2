@@ -744,14 +744,17 @@ regeneration.
   per pita zoom, base_sumber, furniture segar, tanpa warp/
   border frame, wash reveal sesudah kamera settle, chip
   merah hanya tahun berganti, SFX terikat reveal, encode
-  medium); gate 08 `model_30s` FAIL bila menyimpang.
+  medium, blend ujung zoom 7 frame awal + 8 frame akhir
+  ala 30s); gate 08 `model_30s` FAIL bila menyimpang.
 - Shot-plan menulis momen reveal wash + cue SFX-nya, timing
   ganti kartu subtitle, dan durasi ken-burns still per beat;
   renderer tidak menggesernya diam-diam.
 - Wash model selesai [Skipper 2026-12-27 19:41 "Opsi C"]:
   opsi C border+tint, dunia tint saja, reveal sesudah kamera
   settle; deklarasi wash wajib reveal itu (§1M, gate 04+08).
-- Pertanyaan terbuka §1O (wash colour, kepadatan
-  label, base flash, blend ujung zoom, timing subtitle,
-  area wash flash) menunggu vonis Skipper; plan tidak
-  mengarang jawabannya.
+- Blend ujung zoom selesai [Skipper 2026-12-27 19:43
+  "Sesuai dengan yang 30s"]: blend 7/8 frame = grammar,
+  dinyatakan di deklarasi_model_30s (§1O).
+- Pertanyaan terbuka §1O (kepadatan label, base flash,
+  timing subtitle, area wash flash) menunggu vonis
+  Skipper; plan tidak mengarang jawabannya.

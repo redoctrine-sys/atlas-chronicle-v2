@@ -1,5 +1,14 @@
 # Changelog — environment
 
+## [2026-12-27] Blend ujung zoom grammar ala 30s (Skipper 19:43)
+
+- Pertanyaan 5 §1O selesai: "Sesuai dengan yang 30s" —
+  blend 7 frame awal zoom + 8 frame akhir zoom (24fps)
+  adalah grammar model acuan, bukan cacat manual.
+- Gate model_30s.py: deklarasi wajib blend_awal_zoom_
+  frame:7 + blend_akhir_zoom_frame:8; 0/hilang/berbeda
+  FAIL. Shot-rules 04 + camera-rules 05 diperbarui.
+
 ## [2026-12-27] Wash colour bebas, tetangga beda (Skipper 19:43)
 
 - Pertanyaan 2 §1O selesai: warna wash per pihak bebas,

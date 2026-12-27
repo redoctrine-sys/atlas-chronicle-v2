@@ -476,13 +476,22 @@ sebelumnya):
 - Encode 1920x1080 24fps CRF17 preset medium (manual
   10,0 Mbps); veryfast full 4,66 Mbps ditolak untuk hasil
   yang divonis mata Skipper.
+- Blend ujung zoom ala 30s = grammar [SELESAI Skipper
+  2026-12-27 19:43 "Sesuai dengan yang 30s"]: blend 7 frame
+  di awal zoom + 8 frame di akhir zoom (24fps) pada sambungan
+  skala peta (world->zoom->menengah), bukan cacat manual dan
+  bukan dissolve antar skala penuh; zoom bersih tanpa blend
+  ujung menyimpang dari model acuan. Deklarasi wajib
+  blend_awal_zoom_frame:7 + blend_akhir_zoom_frame:8, gate
+  model_30s FAIL bila 0/hilang/berbeda.
 - Warna/relief mengikuti base palet v4 lembut manual; frame
   full lebih terang/keras = penyimpangan resep, cek §1L.
 - Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
   + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
   base_sumber/furniture_segar_per_frame/warp/border_frame/
   wash_reveal/chip_merah_hanya_tahun_berubah/
-  sfx_terikat_reveal/encode_preset), satu definisi gate
+  sfx_terikat_reveal/encode_preset/blend_awal_zoom_frame/
+  blend_akhir_zoom_frame), satu definisi gate
   `creator/scripts/model_30s.py`, ditegakkan gate 08
   `model_30s`. Shot-rules 04 + camera-rules 05 menunjuk sini.
 
@@ -500,8 +509,9 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
    kepadatan per pita frame_km?
 4. Base flash tanpa DEM: NE 10m+SR_50M grade v4 diterima
    terlabel, atau wajib tile DEM tiap lokasi flash?
-5. Blend 7/8 frame di ujung zoom manual vs cut/zoom bersih:
-   dipertahankan sebagai grammar atau cacat manual?
+5. [SELESAI Skipper 2026-12-27 19:43 "Sesuai dengan yang
+   30s"] Blend 7 frame awal + 8 frame akhir zoom = grammar
+   model acuan, bukan cacat. Aturan + gate di atas (§1O).
 6. Timing subtitle: detik tetap manual vs bobot panjang teks
    full, mana yang jadi aturan episode?
 7. Area wash flash: tiap area VO disebut di-wash (full)

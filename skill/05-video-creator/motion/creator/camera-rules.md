@@ -98,7 +98,12 @@ to Skipper. Superseded/rejected items live in
   03-raw-asset/rel-timeline): two layers, one camera,
   log-linear ease in-out, tile centre to frame centre;
   dissolve/crop-zoom of the tile PNG are defects.
-- [TEST 2026-12-27, review Opus prologue clip] End blends only
+- [LOCKED Skipper 2026-12-27 19:43 "Sesuai dengan yang 30s"]
+  End-of-zoom blend is grammar (model acuan 30s manual,
+  environment §1O): 7 frames at zoom start + 8 frames at zoom
+  end (24fps), declared blend_awal_zoom_frame/blend_akhir_
+  zoom_frame, gate 08 model_30s. [TEST 2026-12-27, review
+  Opus prologue clip] End blends only
   while the camera is held still at the end framing, same scale/
   anchor; land-mask IoU is measured at BOTH ends (world coast
   dataset vs zoom coast dataset, zoom end vs DEM mid frame).

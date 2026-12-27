@@ -8,7 +8,10 @@ Wash model diputuskan Skipper 2026-12-27 19:41 "Opsi C":
 opsi C border+tint, dunia tint saja, reveal sesudah kamera
 settle ala 30s — ditegakkan wash_warna.py §1M (field
 reveal per entri wash), bukan modul ini. Wash colour per
-pihak masih pertanyaan terbuka §1O.
+pihak bebas, tetangga beda (§1M). Blend ujung zoom
+diputuskan Skipper 2026-12-27 19:43 "Sesuai dengan yang
+30s": blend 7 frame awal zoom + 8 frame akhir zoom (24fps)
+adalah grammar, bukan cacat manual — ditegakkan di sini.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -20,6 +23,8 @@ WAJIB = {
  "chip_merah_hanya_tahun_berubah": True,
  "sfx_terikat_reveal": True,
  "encode_preset": "medium",
+ "blend_awal_zoom_frame": 7,
+ "blend_akhir_zoom_frame": 8,
 }
 def cek_deklarasi_model_30s(deklarasi, frame_km=None):
     if not isinstance(deklarasi, dict) or not deklarasi:

@@ -625,6 +625,33 @@ sebelumnya):
   font_dinamis/set_morph_span_deg), gate model_30s FAIL
   hilang/berbeda. Gate menegakkan deklarasi; piksel/frame
   aktual belum diukur gate temporal.
+- Vonis pertanyaan 8-11 [Skipper 2026-12-27 19:53 WIB]:
+  * 8 "Ikuti 30s": warp panel DEM langkah ala manual
+    (base warp + blend cakupan antar panel render-sumber
+    span 24->12, furniture/label digambar segar per frame)
+    = grammar sah, bukan wajib render DEM per frame penuh.
+    Ini beda dari warp keyframe yang menggeser label
+    (tetap dilarang, `warp:false`): yang di-warp hanya base
+    antar panel DEM, label/pin/jalan tetap segar.
+    Deklarasi `warp_panel_dem:"langkah-blend-cakupan-
+    furniture-segar"`.
+  * 9 "Compass pakai generatif": kompas = aset generatif
+    alpha (bukan rose code-drawn manual, bukan sketch
+    lama); fade/posisi mengikuti 30s (world saja, fade
+    e 0->0,30). Deklarasi `kompas:"generatif-alpha"`.
+    Label samudra + kredit data frame manual belum
+    divonis terpisah.
+  * 10 "Sesuaikan dengan 30s": graticule alpha 0,30 fade
+    e 0->0,55 + grain kertas screen-space sigma 2,2 seed
+    tetap + vignette tepi 9% 90px = grammar model, bukan
+    dressing yang dihapus. Deklarasi graticule/
+    grain_kertas/vignette wajib persis gate.
+  * 11 "Boleh": plakat subtitle satu baris ala 30s
+    (Alegreya 24, tinggi 48, radius 10, lebar teks+52,
+    y981) BOLEH dipakai; plakat terkunci maks 2 baris
+    tetap boleh. Deklarasi `plakat_subtitle` salah satu
+    "satu-baris-30s"/"terkunci-dua-baris", gate FAIL
+    nilai lain/hilang.
 - Deklarasi beat model ini: `model_acuan:"prolog-30s-manual"`
   + `deklarasi_model_30s` (pin_aset/pin_hierarki/jalan_tampil/
   base_sumber/furniture_segar_per_frame/warp/border_frame/
@@ -664,25 +691,10 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 7. [SELESAI Skipper 2026-12-27 19:45] Area wash flash =
    area yang disebutkan VO bergantian, hilang beberapa
    detik setelahnya. Aturan + gate di §1M.
-8. Warp panel DEM langkah (P04 manual: base warp + blend
-   cakupan antar panel render-sumber span 24->12, furniture
-   segar) vs aturan §1O "warp dilarang, render sumber per
-   frame": warp antar panel DEM langkah rasio kecil ini
-   grammar sah, atau wajib render DEM per frame penuh?
-9. Kompas manual digambar code (rose 8 arah R52,5px di
-   (-125,-38), fade e 0->0,30, + label samudra Alegreya
-   18px tracking 5,25 + kredit data 10px kanan bawah) vs
-   kompas sketch alpha terkunci §1A: pakai aset terkunci,
-   atau code-drawn 30s yang jadi model? Kredit data di
-   frame ikut atau tidak?
-10. Graticule (alpha 0,30 fade e 0->0,55) + grain kertas
-    screen-space sigma 2,2 seed tetap + vignette tepi 9%
-    90px di frame zoom manual: grammar model, atau
-    dressing yang harus hilang (§1C terrain base saja)?
-11. Plakat subtitle manual satu baris (Alegreya 24,
-    tinggi 48, radius 10, lebar teks+52, y981) vs plakat
-    terkunci maks 2 baris x 42 karakter 515x71 radius 8
-    double-rule: yang mana model final?
+8. [SELESAI Skipper 2026-12-27 19:53 "Ikuti 30s"] Warp panel DEM langkah = grammar sah ala 30s. Aturan + gate di atas (§1O).
+9. [SELESAI Skipper 2026-12-27 19:53 "Compass pakai generatif"] Kompas aset generatif alpha. Aturan + gate di atas (§1O).
+10. [SELESAI Skipper 2026-12-27 19:53 "Sesuaikan dengan 30s"] Graticule+grain+vignette grammar 30s. Aturan + gate di atas (§1O).
+11. [SELESAI Skipper 2026-12-27 19:53 "Boleh"] Plakat subtitle satu baris ala 30s boleh. Aturan + gate di atas (§1O).
 12. Chip tahun manual (AlegreyaSans-Bold 38, x96 y84
     tinggi 60 radius 6 shadow offset 4/5) vs furniture
     typography terkunci: geometri chip ini dikunci, atau

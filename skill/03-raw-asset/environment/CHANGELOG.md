@@ -1,5 +1,13 @@
 # Changelog — environment
 
+## [2026-12-27] Vonis pertanyaan 8-11 model 30s (Skipper 19:53)
+
+- 8 "Ikuti 30s": warp panel DEM langkah grammar sah (base antar panel, furniture segar; warp label tetap dilarang).
+- 9 "Compass pakai generatif": kompas aset generatif alpha, bukan code-drawn.
+- 10 "Sesuaikan dengan 30s": graticule+grain+vignette grammar.
+- 11 "Boleh": plakat subtitle satu baris ala 30s boleh, plakat terkunci 2 baris tetap boleh.
+- Gate model_30s.py field baru + negatif test. Pertanyaan 12-15 belum divonis.
+
 ## [2026-12-27] Analisa deep model 30s (Skipper 19:48)
 
 - Grammar terukur script klip 30s jadi aturan §1O: kamera cubic/log/anchor/proyeksi morph/settle 6+7, match-zoom 3,2 smoothstep, reveal 1,5+hold, chip pop 0,6, marker handoff span 125, sungai masuk e, tabrak label, pin ring, jalan dash/glow/lengkung, ken-burns 4%, SFX offset, font dinamis, set morph.

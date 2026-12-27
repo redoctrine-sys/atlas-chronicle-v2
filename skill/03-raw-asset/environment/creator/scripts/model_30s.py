@@ -34,6 +34,13 @@ graticule/grain/vignette, plakat subtitle satu baris, chip
 geometri, audio satu-pass/BGM tetap, marker titik code,
 base zoom NE+SR) TIDAK dikunci di sini: pertanyaan terbuka
 8-15 environment §1O menunggu vonis Skipper.
+Vonis Skipper 2026-12-27 19:53 WIB pertanyaan 8-11:
+8 "Ikuti 30s" warp panel DEM langkah grammar sah;
+9 "Compass pakai generatif" kompas aset generatif alpha,
+bukan code-drawn; 10 "Sesuaikan dengan 30s" graticule+
+grain+vignette grammar; 11 "Boleh" plakat subtitle satu
+baris ala 30s boleh (plakat terkunci 2 baris tetap boleh).
+12-15 belum divonis, menunggu penjelasan image.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -84,7 +91,13 @@ WAJIB = {
  "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
  "set_morph_span_deg": "19-ke-13.5",
  "kepadatan_label": "kaya-30s",
+ "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+ "kompas": "generatif-alpha",
+ "graticule": "alpha0.30-fade-e0-ke-0.55",
+ "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+ "vignette": "tepi-9persen-90px",
 }
+PLAKAT_SUBTITLE_BOLEH = ("satu-baris-30s", "terkunci-dua-baris")
 def cek_deklarasi_model_30s(deklarasi, frame_km=None):
     if not isinstance(deklarasi, dict) or not deklarasi:
         return ["deklarasi_model_30s hilang; beat model acuan 30s wajib deklarasi lengkap (environment §1O)"]
@@ -108,6 +121,8 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
         v=deklarasi.get(k)
         if not isinstance(v,(int,float)) or not lo<=v<=hi:
             out.append(f"{k}={v!r}, wajib {lo}-{hi} detik (hold model 30s: non-wash 0,445 / wash 0,5; rentang checker, §1O)")
+    if deklarasi.get("plakat_subtitle") not in PLAKAT_SUBTITLE_BOLEH:
+        out.append(f"plakat_subtitle={deklarasi.get('plakat_subtitle')!r}, wajib salah satu {PLAKAT_SUBTITLE_BOLEH} (satu baris ala 30s boleh, Skipper 2026-12-27 19:53 'Boleh', §1O pertanyaan 11)")
     if deklarasi.get("base_sumber") != "dem":
         out.append("base_sumber wajib 'dem' (base flash wajib DEM, NE+SR grade v4 ditolak walau terlabel UJI; Skipper 2026-12-27 19:43 'DEM dong', §1O)")
     return out

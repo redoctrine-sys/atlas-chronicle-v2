@@ -6,3 +6,4 @@ __pycache__/
 .env
 *credential*
 review-image/
+!skill/block-result/*.mp4

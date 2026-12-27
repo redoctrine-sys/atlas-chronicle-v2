@@ -1,0 +1,26 @@
+# block-result
+
+Rendered block results (proof clips and their contact sheets),
+kept at the skill root on Skipper's order (2026-12-27 19:32–19:33
+WIB: "buat folder di dalam skill yang namanya block result",
+corrected to the root of `skill/`). This is a result shelf, not a
+production stage and not a skill: it holds no rules. Rules stay in
+their owning skills; a clip here is evidence of a render, never a
+rule home.
+
+Naming follows the repository result convention:
+`YYYYMMDD-<episode>-block-result-<result-type>-v<major.minor.patch>.<ext>`.
+Binary files here are stored with Git LFS.
+
+## Contents
+
+- `20261227-baghdad-block-result-prolog-30s-aturan-baru-uji-v0.1.0.mp4`
+  — 30-second Baghdad prologue proof clip (UJI, not locked),
+  rendered manually on 2026-12-27 before the option-C renderer was
+  linked into the production path. Wash motif D vermilion, labels
+  above wash, city pins from list 87, road shown. It differs from
+  the later full prologue rendered through the linked renderer
+  (wash option C, sparser labels, no road); Skipper ordered this
+  30-second version kept here as the block result.
+- `20261227-baghdad-block-result-prolog-30s-aturan-baru-uji-contact-sheet-v0.1.0.png`
+  — contact sheet of the same clip.

@@ -1,5 +1,18 @@
 # Changelog — repository root
 
+## [2026-12-27] skill/block-result/ shelf (Skipper 19:32–19:33)
+
+- Who: Kowalski, on Skipper's order.
+- What: new `skill/block-result/` folder at the skill root for
+  rendered block proof clips + contact sheets (result shelf, not a
+  stage, holds no rules). First entry: Baghdad prologue 30-second
+  proof clip (UJI) + its contact sheet, Git LFS. Ownership checker
+  and `.gitattributes` updated to allow binaries there; root README
+  structure tree updated.
+- Why: Skipper ordered the 30-second prologue clip uploaded as a
+  block result, in a folder named block-result at the root of
+  `skill/`, not inside a stage skill.
+
 ## [2026-12-27] Pembersihan aturan bertentangan (Skipper 18:28)
 
 - Audit semua skill: motif D sudah hanya disebut digantikan,

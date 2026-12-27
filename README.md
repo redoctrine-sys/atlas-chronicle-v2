@@ -34,6 +34,9 @@ skill/
   00-tools/           README + TOOLS.md only: which tools are used
                       at which stage/skill (setup, before the
                       production stages; not a skill, no result/)
+  block-result/       rendered block proof clips + contact sheets
+                      (result shelf at the skill root, Skipper
+                      2026-12-27 19:33; not a stage, holds no rules)
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,

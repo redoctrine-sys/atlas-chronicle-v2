@@ -209,6 +209,18 @@ and `...-collage-gabungan-v1.2.0.png`.
   because the script has no official arc list; it is data for
   this episode, not a series rule.
 
+- [LOCKED Skipper 2026-12-27 16:24 WIB "Oke. Push"] Transisi
+  Rel Timeline -> world map adalah match-zoom tile prolog:
+  zoom in kontinu dua layer satu kamera dari tile PROLOG
+  (world map) sampai world full palet v4 non-wash memenuhi
+  frame. Layer world hi-res dari sumber tile yang sama
+  ditempatkan persis di rect tile, keduanya diskalakan
+  log-linear ease in-out, pusat tile bergerak ke pusat frame.
+  Bukan dissolve antar skala, bukan crop-zoom PNG tile;
+  perifer Rel keluar frame oleh zoom, bukan fade. Script:
+  `creator/scripts/rel_timeline_zoom_ke_world.py`; bukti
+  contact sheet di `result/collage/20261227-baghdad-rel-timeline-zoom-ke-world-contact-sheet.png`.
+
 ## Rel Fullscreen background (T2, moved from textures-frames 2026-12-26)
 
 - [SUPERSEDED 2026-12-26 oleh layer Rel Thumbnail + collage

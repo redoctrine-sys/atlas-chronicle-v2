@@ -1,5 +1,11 @@
 # Changelog — rel-timeline
 
+## [1.7.0] - 2026-12-27
+
+- Who: Kowalski, atas vonis Skipper 2026-12-27 16:24 WIB ("Oke. Push").
+- What: aturan transisi match-zoom tile prolog Rel Timeline -> world map + script/contact sheet di rel-timeline.
+- Why: zoom dari tile prolog harus natural satu kamera, bukan cut/dissolve.
+
 ## [1.6.0] - 2026-12-27
 
 - Who: Kowalski, atas kunci palet v4 Skipper 2026-12-27 15:03 WIB.

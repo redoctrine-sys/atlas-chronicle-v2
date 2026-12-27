@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [1.13.0] - 2026-12-27
+
+- Who: Kowalski, atas vonis Skipper 2026-12-27 16:24 WIB ("Oke. Push").
+- What: aturan transisi match-zoom tile prolog Rel Timeline -> world map + script/contact sheet di rel-timeline.
+- Why: zoom dari tile prolog harus natural satu kamera, bukan cut/dissolve.
+
 ## [1.12.0] - 2026-12-27
 
 - Who: Kowalski (lane B rescan P0 13), atas vonis Skipper

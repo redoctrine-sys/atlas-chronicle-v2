@@ -518,6 +518,10 @@ regeneration.
   region/tactical as frame categories are basi/superseded
   and are not revived by this sequence. War/micro remain
   their own categories where the story needs them.
+- [LOCKED Skipper 2026-12-27 16:24 WIB] Beat transisi Rel
+  Timeline -> world map wajib match-zoom tile prolog (home:
+  rel-timeline rules): zoom in kontinu dari tile PROLOG world
+  map ke world full non-wash, bukan cut/dissolve.
 - Wash hanya area event: an area with no event is not washed
   yet. Wash appears by a wash/non-wash transition on the
   event area when its beat arrives, and only there; the rest

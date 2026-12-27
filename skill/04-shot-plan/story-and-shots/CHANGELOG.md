@@ -1,5 +1,11 @@
 # Changelog — story-and-shots
 
+## [2.9.0] - 2026-12-27
+
+- Who: Kowalski, atas vonis Skipper 2026-12-27 16:24 WIB ("Oke. Push").
+- What: aturan transisi match-zoom tile prolog Rel Timeline -> world map + script/contact sheet di rel-timeline.
+- Why: zoom dari tile prolog harus natural satu kamera, bukan cut/dissolve.
+
 ## [2.8.0] - 2026-12-27
 
 - Who: Kowalski, atas aturan Skipper 2026-12-27 15:55 WIB

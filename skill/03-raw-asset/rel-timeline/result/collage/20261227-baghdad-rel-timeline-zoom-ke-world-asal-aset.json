@@ -1,0 +1,31 @@
+{
+ "klip": "/home/hatch/workspace/your_files/20261227-prolog-zoom-rel-timeline-ke-world-UJI.mp4",
+ "status": "UJI berlabel, menunggu vonis Skipper",
+ "tanpa_api": true,
+ "prolog_full": false,
+ "transisi": "zoom in kontinu match-zoom dua layer satu kamera, Rel Timeline tile prolog world map -> world full palet v4 non-wash",
+ "tile_rect_collage_2048": [
+  284,
+  665,
+  408,
+  820
+ ],
+ "map_rect_frame_1920": [
+  266.2,
+  662.8,
+  382.5,
+  728.4
+ ],
+ "skala_zoom_maks": 16.52,
+ "aset": [
+  {
+   "aset": "rel-timeline/result/collage/20261227-baghdad-rel-timeline-collage-gabungan-v1.5.0.png",
+   "status": "terkunci v7, tile prolog world map"
+  },
+  {
+   "aset": "environment/result/base-map/20261227-baghdad-environment-base-map-palet-v4-world.png",
+   "status": "terkunci palet v4 §1L Skipper 2026-12-27 15:03 WIB, sumber tile yang sama"
+  }
+ ],
+ "perbedaan_dari_acuan": "subtitle light + label UJI + chip 1258 di atas frame; perifer Rel memudar keluar frame oleh zoom, bukan dissolve"
+}

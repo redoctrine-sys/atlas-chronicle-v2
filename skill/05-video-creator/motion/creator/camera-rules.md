@@ -93,6 +93,11 @@ to Skipper. Superseded/rejected items live in
   (environment §1G/§1H) ride the zoom: they fade in by zoom band,
   they are not absent until the stop frame (Skipper
   2026-12-27 14:01 WIB).
+- [LOCKED Skipper 2026-12-27 16:24 WIB] Rel Timeline ->
+  world join is the prologue-tile match-zoom (home:
+  03-raw-asset/rel-timeline): two layers, one camera,
+  log-linear ease in-out, tile centre to frame centre;
+  dissolve/crop-zoom of the tile PNG are defects.
 - [TEST 2026-12-27, review Opus prologue clip] End blends only
   while the camera is held still at the end framing, same scale/
   anchor; land-mask IoU is measured at BOTH ends (world coast

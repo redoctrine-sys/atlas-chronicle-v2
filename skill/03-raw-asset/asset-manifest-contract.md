@@ -46,7 +46,10 @@ record) and an enum on selection entries. `classify_status()` in
   `locked` either: citing it at sheet stage warns (QC per asset
   still required), render requires locked/QC-pass recorded in the
   entry status. A leading test/locked verdict still wins over the
-  material note. Selection entries keep the LOCKED/TEST enum;
+  material note ("test/locked — ...; UNSELECTED — materi/bukti
+  episode" classifies test/locked, never unselected/HELD; the
+  178 still entries so written were the audit 2026-12-27
+  misclassification). Selection entries keep the LOCKED/TEST enum;
   episode-material is an inventory class.
 - `superseded` — withdrawn/superseded entry (leading verdict,
   bracketed or not: `[SUPERSEDED … by locked model]` is

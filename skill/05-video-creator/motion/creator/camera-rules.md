@@ -46,9 +46,10 @@ to Skipper. Superseded/rejected items live in
   restated. Camera consequence only: a held framing that the
   plan's written reason does not cover is reported, not filled
   with invented motion.
-- [TEST 2026-12-24] Content alternates (fire / still / zoom in /
-  zoom out); the same map two beats running is rejected at plan
-  check. A place-marking fullscreen still is preceded by a zoom
+- [TEST 2026-12-24] Content alternates (wash reveal / still /
+  zoom in / zoom out; fire/api dihapus semua [LOCKED Skipper
+  2026-12-27], never a content beat); the same map two beats
+  running is rejected at plan check. A place-marking fullscreen still is preceded by a zoom
   to its location; the still itself is clean (inset home:
   `../../scene`).
 - [LOCKED, date unknown] Zoom in/out is smooth (eased, full frame

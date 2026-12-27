@@ -1,5 +1,11 @@
 # Changelog — still
 
+## [4.4.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Fixture slot materi-episode: 178 entri test/locked + materi/bukti episode tidak lagi UNSELECTED/HELD (classifier asset_manifest.py); still 204 = 177 test + 1 locked + 26 episode-material.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`

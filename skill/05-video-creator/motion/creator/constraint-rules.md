@@ -28,9 +28,11 @@ to Skipper. Superseded/rejected items live in
 - [LOCKED Skipper 2026-12-24] The legend lists only parties that
   appear in that shot, plus drawn map symbols declared as such
   (e.g. Flood, vfx-shaders). Declared symbols come from the closed
-  `legend_symbols` enum in `constraint_check.py` (flood, fire,
+  `legend_symbols` enum in `constraint_check.py` (flood,
   attack, flank, retreat, rout, route, sea-route, contact, siege,
-  castle, port, capital, pin, ship, banner, shield); a party name
+  castle, port, capital, pin, ship, banner; fire/api dihapus
+  semua [LOCKED Skipper 2026-12-27] and shield carries no legend
+  entry, so neither is in the enum); a party name
   declared as a symbol FAILs, so an absent party cannot enter the
   legend disguised as a symbol. A legend entry for an absent party,
   or an appearing party with no legend entry where the frame

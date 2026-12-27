@@ -1,5 +1,11 @@
 # Changelog — continuity-review
 
+## [1.8.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Deklarasi wash continuity-rules/checklist bentuk lengkap reveal/giliran/hilang + dunia tint saja (§1M).
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`

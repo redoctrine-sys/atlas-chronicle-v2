@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [1.13.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Sisa fire KEY/CAM/CON: fire-pulse superseded keyframe-rules, content alternates camera-rules tanpa fire, enum legend_symbols constraint tanpa fire/shield + fixture fire-legend-rejected; wash-reveal §1M reveal/giliran/hilang + dunia tint.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 ## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
 
 - render_frame_peta memuat banner layer1+layer2 (CoA centered margin>=8) + pin city-pin dari result repo; test_render_frame_banner PASS. Camera-rules Q8/Q15 basi diperbarui.

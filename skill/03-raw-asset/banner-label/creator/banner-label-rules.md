@@ -222,8 +222,9 @@ live in `../flag/` and `../coa/`, shield tokens in
   `banner_coa.cloth_colour`. Generator emits no alpha;
   the white background is lifted by flood-fill from the
   edge in `creator/scripts/banner_generatif.py`, the
-  banner itself is not patched. Render:
-  `creator/scripts/banner_generatif.py --alpha-dir result`.
+  banner itself is not patched. Render: SUPERSEDED set,
+  deleted 2026-12-26 — `banner_generatif.py` is guarded and
+  refuses to revive it (helpers lift_white/BASE_COLOURS only).
 - Banner cloth colour [LOCKED Skipper 2026-12-26 11:08 WIB]:
   "buat aturan banner agar warna bendera di modifikasi agar
   tidak bertabrakan dengan COA nya, mungkin dominan

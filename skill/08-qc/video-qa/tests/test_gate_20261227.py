@@ -208,6 +208,21 @@ def main():
     cek('POSITIF tahun berganti merah PASS',
         gates_beat(beat_sah(tahun=1258, tahun_sebelum=1257,
                             warna_tahun='merah')) == set())
+    # Chip tahun code §1O: tahun tetap parchment sah (gate lama
+    # menolak semua non-merah), merah tetap FAIL, parchment saat
+    # berganti FAIL.
+    cek('POSITIF tahun tetap parchment PASS §1O',
+        gates_beat(beat_sah(warna_tahun=[248, 235, 203])) == set())
+    cek('POSITIF tahun tetap deklarasi bersarang parchment PASS',
+        gates_beat(beat_sah(deklarasi_warna={
+            'tahun_berubah': False,
+            'tahun_fill': [248, 235, 203]})) == set())
+    cek('NEGATIF tahun tetap merah FAIL tahun_merah',
+        'tahun_merah' in gates_beat(beat_sah(warna_tahun='merah')))
+    cek('NEGATIF tahun berganti parchment FAIL tahun_merah',
+        'tahun_merah' in gates_beat(beat_sah(
+            tahun=1258, tahun_sebelum=1257,
+            warna_tahun=[248, 235, 203])))
     # ---- positif empat gate [LOCKED Skipper 2026-12-27 16:31]
     beat_lengkap = beat_sah(
         negara_vo=['Abbasid'], mask=['Abbasid'],

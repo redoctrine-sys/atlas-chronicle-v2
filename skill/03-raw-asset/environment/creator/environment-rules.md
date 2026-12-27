@@ -1219,9 +1219,13 @@ so the checker is a gate, not an orphan (review Opus
   masks + formula, never baked into base (E8) — but only the index
   is present in v1; 134 mask rasters are missing and must be
   regenerated/located before use. Gap recorded, not papered over.
-- [LOCKED Skipper, date unknown] Event colours (E13) locked per
-  polity palette; geometry overrides/straits data are
-  episode data, rebuilt per episode. Small-city list +
+- [SUPERSEDED 2026-12-27 19:43 WIB oleh §1M] Event colours
+  (E13) locked per polity palette: warna wash per pihak bebas,
+  tidak ada daftar pigmen wajib per pihak; syaratnya hanya jauh
+  land/sea + bukan biru laut + pihak bersebelahan tidak boleh
+  warna sama/mirip (§1M, gate wash_warna.py). Palet per pihak
+  lama hanya contoh/riwayat, bukan kunci. Geometry
+  overrides/straits data are episode data, rebuilt per episode. Small-city list +
   coordinates (region/tactical, 87 entries, locked Skipper
   2026-12-21) live in result/kota/20261226-umum-environment-
   kota-koordinat-region-tactical.json (entered 2026-12-26;

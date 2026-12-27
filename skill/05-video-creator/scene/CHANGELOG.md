@@ -1,5 +1,11 @@
 # Changelog — scene
 
+## [1.11.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Label colour fixed §1H/§1L tidak mengikuti wash + warna wash bebas §1M di color-rules/layout-checklist; definisi shield layout = CoA flag/coa terkunci 50x61 kredit ganda, bukan token polos.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 ## [1.11.0] - 2026-12-27
 
 - Who: Kowalski (lane B rescan P0 12-14), atas vonis Skipper

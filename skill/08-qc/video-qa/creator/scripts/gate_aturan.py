@@ -17,8 +17,11 @@ konsekuensi gate-nya di 08-qc:
   [LOCKED Skipper 2026-12-27 15:55]): wash adalah highlight
   wilayah, label power/city/river boleh tampil bukan highlight.
   Beat peta ber-wash/mask wajib deklarasi_warna.wash=
-  [{negara,rgb,model,tint,border,garis_temu}] opsi C;
-  kosong/bukan rgb/model-tint-border-garis_temu salah/
+  [{negara,rgb,model,tint,border,garis_temu,reveal,giliran,
+  hilang_setelah_detik}] opsi C (reveal sesudah-kamera-settle,
+  giliran bergantian-sesuai-vo, hilang 2-5 detik; level dunia
+  tint saja tanpa border); kosong/bukan rgb/model-tint-border-
+  garis_temu-reveal-giliran-hilang salah/
   biru laut/ΔE CIE76 pigmen
   < 35 terhadap ramp darat/sea/inti sungai v4 FAIL. Ambang +
   konstanta acuan satu definisi di environment
@@ -30,7 +33,9 @@ konsekuensi gate-nya di 08-qc:
   (diturunkan dari folder skill/03-raw-asset ber-SKILL.md).
 - tile prolog Rel Timeline = world map, bukan still.
 - environment <=5% layar, subtitle light (bukan fill hitam),
-  tahun pop-up merah saat berganti, landmark/jangkar lokasi
+  chip tahun code §1O: blip merah 0,6 detik hanya saat tahun
+  berganti, tahun tetap parchment (merah tetap FAIL, fill
+  hitam FAIL), landmark/jangkar lokasi
   terbaca tiap zoom.
 - kompas world saja; inset/legend kondisional war/micro saja
   (sementara lalu fade), bukan permanen, bukan di kontinu.
@@ -249,6 +254,16 @@ def _gelap(v):
         return sum(rgb) / 3.0 < 100
     return str(v or '').strip().lower() in (
         'hitam', 'black', 'fill-hitam', 'box-hitam', 'gelap', 'dark')
+
+
+def _parchment(v):
+    """Chip tahun biasa §1O: fill parchment (248,235,203) /
+    krem terang, atau kata parchment/krem/cream."""
+    rgb = _warna(v)
+    if rgb:
+        return sum(rgb) / 3.0 >= 200 and min(rgb) >= 170
+    return str(v or '').strip().lower() in (
+        'parchment', 'krem', 'cream', 'parchment-krem')
 
 
 def _visual(beat, shot):
@@ -886,7 +901,8 @@ def cek_beat_aturan(beat, shot=None):
                 'subtitle light/subtle, subtitle tetap wajib '
                 '(shot-rules prolog)' % (bid, kunci, nilai))
 
-    # --- tahun merah saat berganti ----------------------------------
+    # --- chip tahun code §1O: blip merah saat berganti, -------
+    # --- parchment saat tahun tetap ----------------------------
     tahun, _ = _ambil(beat, shot, 'tahun', 'tahun_layar', 'year')
     sebelum, _ = _ambil(beat, shot, 'tahun_sebelum', 'tahun_prev',
                         'year_prev')
@@ -894,18 +910,40 @@ def cek_beat_aturan(beat, shot=None):
     warna_tahun, ada_warna = _ambil(
         beat, shot, 'warna_tahun', 'tahun_warna', 'chip_tahun_warna',
         'tahun_fill', 'year_color')
-    if ada_warna and warna_tahun and not _merah(warna_tahun):
-        add('tahun_merah',
-            '%s: warna tahun %r bukan merah; tahun pop-up merah, '
-            'bukan fill hitam (shot-rules prolog)'
-            % (bid, warna_tahun))
-    elif (berganti is True or (tahun is not None and sebelum is not None
-                               and str(tahun) != str(sebelum))) \
-            and not _merah(warna_tahun):
-        add('tahun_merah',
-            '%s: tahun berganti %r -> %r tanpa pop-up merah '
-            'dinyatakan (warna_tahun=merah wajib saat berganti)'
-            % (bid, sebelum, tahun))
+    # Bentuk deklarasi kanonik bersarang deklarasi_warna{
+    # tahun_berubah, tahun_fill} (manifest-contract 04).
+    for sumber in (beat, shot):
+        dw = sumber.get('deklarasi_warna') if isinstance(
+            sumber, dict) else None
+        if isinstance(dw, dict):
+            if berganti is None and isinstance(
+                    dw.get('tahun_berubah'), bool):
+                berganti = dw['tahun_berubah']
+            if not ada_warna and dw.get('tahun_fill') is not None:
+                warna_tahun, ada_warna = dw['tahun_fill'], True
+    if berganti is True or (tahun is not None
+                            and sebelum is not None
+                            and str(tahun) != str(sebelum)):
+        if not _merah(warna_tahun):
+            add('tahun_merah',
+                '%s: tahun berganti %r -> %r tanpa blip merah '
+                'dinyatakan (chip tahun code §1O: merah 0,6 '
+                'detik hanya saat tahun berganti)'
+                % (bid, sebelum, tahun))
+    elif ada_warna and warna_tahun:
+        # Tahun tetap: parchment/null sah; merah menetap dan
+        # fill hitam/gelap FAIL.
+        if _merah(warna_tahun):
+            add('tahun_merah',
+                '%s: warna tahun %r merah padahal tahun tetap; '
+                'merah hanya blip 0,6 detik saat tahun berganti, '
+                'tahun tetap parchment (chip tahun code §1O)'
+                % (bid, warna_tahun))
+        elif _gelap(warna_tahun) or not _parchment(warna_tahun):
+            add('tahun_merah',
+                '%s: warna tahun %r bukan parchment; tahun tetap '
+                'chip parchment, bukan fill hitam/gelap '
+                '(chip tahun code §1O)' % (bid, warna_tahun))
 
     # --- landmark / jangkar lokasi ----------------------------------
     if peta:

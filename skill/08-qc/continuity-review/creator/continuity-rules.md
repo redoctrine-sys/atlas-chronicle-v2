@@ -269,7 +269,7 @@ Skipper's eye, never silently upgraded or hidden).
   2026-12-27 15:55 WIB, canonical home environment §1M]:
   pigmen wash jangan mendekati warna land/sea palet v4
   (ΔE CIE76 >= 35 terhadap ramp darat/sea/inti sungai v4;
-  beat ber-wash/mask wajib deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu}],
+  beat ber-wash/mask wajib deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik}] (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)),
   kosong/bukan rgb/ΔE<35 FAIL gate 04 + 08 dari satu modul
   wash_warna.py; ambang operasionalisasi checker, pigmen
   deklarasi bukan tint 0,20 opsi C). Label power/city/river

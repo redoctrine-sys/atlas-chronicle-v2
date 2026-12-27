@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.26.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: E13 palet per pihak superseded §1M warna wash bebas (19:43) di environment-rules §3 + CATALOG; checklist item 22 deklarasi wash lengkap reveal/giliran/hilang + dunia tint saja.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 ## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
 
 - Environment overlay <=5% penunjuk canonical 04/08 masuk environment-rules; celah propagasi keputusan ditutup (city-pin/typography/shot-plan/renderer/QC).

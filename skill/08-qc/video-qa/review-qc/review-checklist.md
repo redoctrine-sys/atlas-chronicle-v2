@@ -74,7 +74,8 @@ failure at an early gate never reaches the full watch.
       gate_aturan): palet v4 sea hangat (204,195,169) rejecting
       blue sea/opsi B; wash only VO-named/event (non-wash
       correct), pigmen wash ΔE>=35 dari land/sea v4 +
-      deklarasi_warna.wash wajib (environment §1M, gate
+      deklarasi_warna.wash wajib lengkap reveal/giliran/
+      hilang + dunia tint saja (environment §1M, gate
       wash_warna), label power/city/river boleh tampil;
       inventaris per beat; tile prolog world map;
       environment <=5%; subtitle light; red year on change;

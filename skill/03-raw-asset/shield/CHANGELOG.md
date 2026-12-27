@@ -1,5 +1,11 @@
 # Changelog — shield
 
+## [1.4.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Guard shield.py: render code ck3eu4 superseded ditolak tanpa menulis output, PARTIES verified-charge record tetap importable; guard fixture.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 
 ## [1.4.0] - 2026-12-26
 

@@ -81,11 +81,19 @@ stated.
   castle disc superseded 2026-12-26, not drawn). Micro city-name
   label sits near its city (anchor at
   the plan edge, rect within 72 px at 1920 width, 2026-12-23).
-- [LOCKED 2026-12-22] Shield token 50×61; charge/emblem only when
-  verified for that entity and date, otherwise a plain shield in
-  the documented dynasty colour. No default cross, no generic
-  crescent. Light shield fields carry a dark sepia outline for
-  contrast (2026-12-23).
+- [LOCKED Skipper 2026-12-26, home 03-raw-asset/shield
+  shield-rules] Shield = the locked flag/CoA CK3-EU4 game asset
+  itself per party (shield-shaped alpha from coa/, EU4 flag
+  where CK3 has no such title), shown 50×61 at 1080p with
+  dynamic damped scale per zoom (§1A); the same locked CoA
+  serves leader shield war/micro, banner-nama CoA layer, card/
+  data shield and country/city name-label shield — not a plain
+  dynasty-colour token (superseded). A party with no flag/coa
+  asset is reported missing, never invented: no plain shield,
+  no default cross, no generic crescent. Dual credit mandatory
+  (fan source ck3db.com/eu4db.com + Paradox Interactive mention,
+  template flag-rules); a game CoA recorded BELUM VERIFIED in
+  shield.py is not claimed as verified period arms.
 - [LOCKED Skipper 2026-12-26 13:46 WIB, environment §1A] Banner
   marks troop units at world-to-theatre zoom only, shown when the
   shot declares acting troops; troop block + leader CoA shield at

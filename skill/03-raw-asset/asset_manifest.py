@@ -84,12 +84,16 @@ def classify_status(status):
     # Episode material beats the UNSELECTED it carries: "[UNSELECTED
     # calon — materi/bukti episode 1258]" is per-episode material,
     # not a model awaiting selection (P0-2). A leading test/locked
-    # verdict still wins ("test — ...; unselected — materi/bukti
-    # episode" stays unselected/test by the rules below, a locked
-    # description is not downgraded by its material note).
+    # verdict still wins over the material note (contract): the
+    # 178 still entries "test/locked — ...; UNSELECTED —
+    # materi/bukti episode" are test/locked, never UNSELECTED/HELD
+    # pending selection (audit mendalam 2026-12-27).
     if ("episode-material" in t or "materi episode" in t
-            or "materi/bukti episode" in t) and not lead.startswith(
-            ("test", "locked")):
+            or "materi/bukti episode" in t):
+        if lead.startswith("test"):
+            return "test"
+        if lead.startswith("locked"):
+            return "locked"
         return "episode-material"
     if "unselected" in t:
         return "unselected"

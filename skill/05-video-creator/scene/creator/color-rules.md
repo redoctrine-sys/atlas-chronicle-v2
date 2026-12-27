@@ -45,11 +45,15 @@ to Skipper. Superseded/rejected items live in
   Abbasid blue (45,105,185). Other sides' data colours are
   lifted to readable saturation/value keeping hue; dark
   achromatic troop colour is rejected by gate.
-- [LOCKED, date unknown] Polity palette entries are data with a
-  source; label colour follows the wash of the polity it names
-  (layout). Neighbouring polities read different from each
-  other; only VO/event areas wash at all (§1D), no muted
-  background wash.
+- [LOCKED Skipper 2026-12-27 19:43 WIB, home environment §1M]
+  Warna wash per pihak bebas — no locked per-polity pigment
+  list (E13 palette superseded); neighbouring polities must
+  not share the same/similar wash colour, pigment far from
+  land/sea and never sea-blue (§1M gate). Label colour is
+  fixed per label class (environment §1H/§1L sepia/ink),
+  drawn above wash (§1N) — it never follows the wash colour
+  of the polity it names. Only VO/event areas wash at all
+  (§1D), no muted background wash.
 - [LOCKED 2026-12-23] Light shield fields carry dark sepia
   outline for contrast; cream-on-cream shield is a gate failure
   (layout owns shield geometry/verification).

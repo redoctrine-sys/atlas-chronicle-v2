@@ -1,5 +1,11 @@
 # Changelog — banner-label
 
+## [1.18.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Guard banner_generatif.py: render set generatif terhapus ditolak tanpa menulis output, helper lift_white/BASE_COLOURS tetap importable; classifier episode-material regression (test/locked + materi episode bukan UNSELECTED) + guard fixture.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 
 ## [1.18.0] - 2026-12-27
 

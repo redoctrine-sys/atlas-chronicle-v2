@@ -1,5 +1,11 @@
 # Changelog — effects
 
+## [1.6.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Sisa fire dibersihkan: vfx-checklist item 1 no-fire, effects README + support classification/pointer; vfx-rules wash reveal/giliran/hilang + dunia tint saja.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 ## [1.6.0] - 2026-12-27
 
 - Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.

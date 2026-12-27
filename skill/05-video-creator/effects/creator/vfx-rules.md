@@ -28,9 +28,12 @@ is adopted by this skill.
   are silent (constraint).
 - [LOCKED Skipper 2026-12-27 18:24] Territory wash opsi C
   (environment §1M): thick ink border in area colour + tint
-  0.20, shared border one dark neutral line. Gradient/dose
-  +1/16px/peak-fill SUPERSEDED. Effects reveal/move toward
-  that final state; they do not restyle it.
+  0.20, shared border one dark neutral line; level dunia tint
+  saja tanpa border/garis temu. Reveal sesudah kamera settle,
+  area bergantian sesuai sebutan VO lalu hilang beberapa detik
+  setelahnya (deklarasi reveal/giliran/hilang §1M). Gradient/
+  dose +1/16px/peak-fill SUPERSEDED. Effects reveal/move
+  toward that final state; they do not restyle it.
 - [TEST 2026-12-24] Dimming non-named territories is staging:
   saturation/strength down during the beat, base colour returns
   whole next beat. Dim never recolours a polity into another

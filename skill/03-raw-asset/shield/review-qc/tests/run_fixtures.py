@@ -142,4 +142,17 @@ inv2["licence"]="Game art (c) Paradox Interactive. No licence beyond that is cla
 rc,out=run([inv2])
 cek("inventory Paradox without fan source/credit fails",
     rc==1 and "both recorded credits" in out,out)
+# Guard: shield.py superseded render refuses, writes nothing;
+# PARTIES verified-charge record stays importable.
+_shield_py=os.path.join(os.path.dirname(os.path.dirname(HERE)),"creator","scripts","shield.py")
+with tempfile.TemporaryDirectory() as _td:
+    _out=os.path.join(_td,"alpha")
+    r=subprocess.run([sys.executable,"-I",_shield_py,"--alpha-dir",_out],capture_output=True,text=True)
+    cek("shield.py guard refuses superseded render, no output",
+        r.returncode!=0 and "SUPERSEDED" in (r.stdout+r.stderr) and not os.path.exists(_out),
+        r.stdout+r.stderr)
+    r=subprocess.run([sys.executable,"-I","-c",
+        "import importlib.util; s=importlib.util.spec_from_file_location('sh',%r); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); assert len(m.PARTIES)==18; print('parties ok')" % _shield_py],
+        capture_output=True,text=True)
+    cek("shield.py PARTIES record importable", r.returncode==0 and "parties ok" in r.stdout, r.stdout+r.stderr)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

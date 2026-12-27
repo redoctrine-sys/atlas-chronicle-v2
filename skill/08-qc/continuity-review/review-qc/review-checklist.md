@@ -85,7 +85,8 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 - [ ] Wash/label/border correct per fact sheet and VO date; estimated
       border dashed + labelled; future state not coloured in.
       Wash = highlight wilayah, pigmen jauh dari land/sea v4
-      (ΔE>=35, deklarasi_warna.wash wajib; environment §1M);
+      (ΔE>=35, deklarasi_warna.wash wajib lengkap reveal/
+      giliran/hilang + dunia tint saja; environment §1M);
       label power/city/river boleh tampil saat zoom, label
       bukan highlight.
 - [ ] Panel does not cover the event location; marker stays after

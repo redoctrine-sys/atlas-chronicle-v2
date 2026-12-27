@@ -92,9 +92,11 @@ CASES = [
     ("flood-symbol-case-ok", variant(lambda s: s.update(
         legend=["Mongols", "Georgian vassals", "Flood"],
         legend_symbols=[" flood "])), 0),
-    ("fire-legend-ok", variant(lambda s: s.update(
+    # fire/api dihapus semua [LOCKED Skipper 2026-12-27]: legend
+    # symbol Fire is outside the closed enum and FAILs.
+    ("fire-legend-rejected", variant(lambda s: s.update(
         legend=["Mongols", "Georgian vassals", "Fire"],
-        legend_symbols=["Fire"])), 0),
+        legend_symbols=["Fire"])), 1),
 ]
 
 

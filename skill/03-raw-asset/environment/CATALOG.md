@@ -273,11 +273,15 @@ frame categories.
   (latin-1206, mosul-1250, nicaea-1206, normandy-1204),
   `engines/atlas-chronicle-1204/engine-block/data/kota-kecil-region.json`,
   `engines/atlas-chronicle-1204/engine-block/mapstyle/straits.json`
-- Type: per-polity wash colours (event colours locked in data-peta §3,
-  e.g. Angevin cobalt, Byzantine Tyrian purple, Southern Song dark
-  forest green), hand geometry overrides and small-city/straits data.
-- Status: event colours **locked** in v1; overrides are episode data,
-  rebuilt per episode.
+- Type: per-polity wash colours (event colours formerly locked in
+  data-peta §3, e.g. Angevin cobalt, Byzantine Tyrian purple,
+  Southern Song dark forest green), hand geometry overrides and
+  small-city/straits data.
+- Status: event colours **superseded 2026-12-27 19:43 WIB** by
+  environment-rules §1M (warna wash per pihak bebas; bersebelahan
+  tidak boleh warna sama/mirip) — the old palette is example/
+  history only, not a lock; overrides are episode data, rebuilt
+  per episode.
 - Licence: own data over Cliopatria (CC BY 4.0) geometry.
 - Files: 8
 

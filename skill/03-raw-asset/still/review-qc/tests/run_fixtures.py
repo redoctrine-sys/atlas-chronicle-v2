@@ -101,7 +101,10 @@ with tempfile.TemporaryDirectory() as _td:
     cek("fictional asset file fails with both inputs",rc==1 and "missing under --assets-dir" in out,out)
 os.unlink(_slots)
 
-# Real repo manifest (plain list) inventory + UNSELECTED slot HELD probe.
+# Real repo manifest (plain list) inventory + episode-material
+# slot probe: materi episode entries are test/locked/episode-
+# material, never UNSELECTED/HELD pending selection (audit
+# mendalam 2026-12-27, 178 entries misclassified before).
 _real=os.path.join(os.path.dirname(os.path.dirname(HERE)),"result","MANIFEST.json")
 if os.path.isfile(_real):
     r=subprocess.run([sys.executable,"-I",CHECK,_real,"--assets-dir",
@@ -117,8 +120,8 @@ if os.path.isfile(_real):
         r=subprocess.run([sys.executable,"-I",CHECK,_real,_sl,"--assets-dir",
                           os.path.dirname(_real)],capture_output=True,text=True)
         os.unlink(_sl)
-        cek("slot citing UNSELECTED entry is HELD pending Skipper",
-            r.returncode==2 and "HELD" in r.stdout and "pending Skipper" in r.stdout,
+        cek("slot citing materi-episode entry is not HELD pending Skipper",
+            r.returncode!=2 and "HELD" not in r.stdout and "pending Skipper" not in r.stdout,
             r.stdout+r.stderr)
 # lane A rescan P0-5: ST-51 selaras non-wash.
 _root=os.path.normpath(os.path.join(HERE,"..",".."))

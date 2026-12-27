@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.16.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Gate chip tahun §1O: tahun tetap parchment PASS (termasuk deklarasi bersarang deklarasi_warna), merah tetap FAIL, berganti wajib blip merah, fill hitam FAIL; deklarasi wash rules/checklist/gate docstring bentuk lengkap reveal/giliran/hilang + dunia tint.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 ## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
 
 - Gate model_30s wajib beat peta (tanpa deklarasi FAIL) + gate banner_layer; fixture beat_sah deklarasi kanonik, FAILURES none.

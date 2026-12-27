@@ -68,7 +68,7 @@ categories. War = 350 km, micro = 20 km frame.
   checker menghitung, >5% FAIL, kosong FAIL render, `[]` = 0%.
 - `tahun_layar` (int, wajib bila furniture `tahun`) +
   `deklarasi_warna{subtitle_fill:[r,g,b], tahun_berubah:bool,
-  tahun_fill:[r,g,b]|null, wash:[{negara,rgb,model,tint,border,garis_temu}]}`:
+  tahun_fill:[r,g,b]|null, wash:[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik}]}` (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)):
   wash wajib bila beat peta punya wash/mask, satu entri per
   negara mask; kosong/bukan rgb/ΔE CIE76 pigmen < 35 terhadap
   ramp darat/sea/inti sungai palet v4 FAIL (environment §1M
@@ -78,8 +78,9 @@ categories. War = 350 km, micro = 20 km frame.
   subtitle_fill wajib light bila
   furniture subtitle tampil (hitam/gelap FAIL); tahun merah
   hanya saat tahun berganti dari beat sebelumnya (tampil
-  pertama = berganti): berganti wajib tahun_fill merah, tetap
-  wajib null; deklarasi berubah salah FAIL. Ambang warna =
+  pertama = berganti): berganti wajib tahun_fill merah (blip
+  0,6 detik §1O), tetap tahun_fill parchment/null (merah tetap
+  FAIL); deklarasi berubah salah FAIL. Ambang warna =
   operasionalisasi checker, bukan angka Skipper (shot-rules
   Prolog section).
 

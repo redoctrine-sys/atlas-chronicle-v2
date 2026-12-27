@@ -50,7 +50,7 @@ definisi environment `creator/scripts/layer_peta.py`).
 Wash-pigment
 consequence gated here: wash adalah highlight wilayah, pigmen
 wash jangan mendekati land/sea palet v4 — beat ber-wash/mask
-wajib deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu}], kosong/bukan
+wajib deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik}] (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)), kosong/bukan
 rgb/ΔE CIE76 < 35 FAIL `gate_aturan.py` gate `wash_warna`
 (canonical home environment §1M [LOCKED Skipper 2026-12-27
 15:55 WIB], satu definisi wash_warna.py bersama gate 04;

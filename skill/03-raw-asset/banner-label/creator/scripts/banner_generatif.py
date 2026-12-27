@@ -19,8 +19,11 @@ dari tepi (bukan patch isi banner).
 Base generatif: result/20261226-umum-banner-label-banner-
 base-generatif.webp (media.image_gen, prompt di MANIFEST).
 
-Usage (from banner-label/):
-  python3 creator/scripts/banner_generatif.py --alpha-dir result
+Usage: SUPERSEDED set render, guarded — running this script
+refuses and writes nothing (generative-base banner set deleted
+2026-12-26; banner-nama locked + banner kain UJI are the live
+sets, banner-label-rules). Helpers lift_white/BASE_COLOURS stay
+importable (banner_gemini_detail.py uses them).
 """
 import argparse
 import hashlib
@@ -93,6 +96,12 @@ def cloth_mask(img):
 
 
 def render(party, base):
+    raise RuntimeError(
+        "banner_generatif.py render superseded: generative-base "
+        "banner set deleted 2026-12-26 and must not be revived; "
+        "live sets are banner-nama (locked) and banner kain UJI "
+        "(banner-label-rules). lift_white/BASE_COLOURS helpers "
+        "stay importable.")
     shield = Image.open(shield_file(party)).convert("RGBA")
     cloth, info = cloth_colour(party, shield)
     img = base.copy()
@@ -117,6 +126,11 @@ def out_name(party):
 
 
 def main():
+    raise SystemExit(
+        "banner_generatif.py: SUPERSEDED set render refused, "
+        "nothing written — generative-base banner set deleted "
+        "2026-12-26; live sets are banner-nama (locked) and "
+        "banner kain UJI (banner-label-rules).")
     ap = argparse.ArgumentParser()
     ap.add_argument("--alpha-dir", default="result")
     args = ap.parse_args()

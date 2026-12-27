@@ -17,7 +17,11 @@ facts cross-checked for 1251-1264, BELUM VERIFIED where unchecked),
 kept as data; its code-redrawn shields are superseded, not
 production (shield-rules).
 
-Render: python3 creator/scripts/shield.py --alpha-dir result/shield
+Render: SUPERSEDED, guarded — running this script refuses and
+writes nothing (code-redrawn ck3eu4 set deleted 2026-12-26;
+production shields are the locked flag/CoA assets rendered by
+shield_flag_coa.py). Importing PARTIES (verified-charge record)
+stays allowed.
 """
 import argparse
 import math
@@ -216,6 +220,12 @@ def draw_charge(d, party, scale):
 
 
 def render_shield(party):
+    raise RuntimeError(
+        "shield.py render superseded 2026-12-26: code-redrawn "
+        "ck3eu4 shields were deleted and must not be revived; "
+        "use the locked flag/CoA assets via shield_flag_coa.py "
+        "(shield-rules). PARTIES stays importable as the "
+        "verified-charge record.")
     scale = 4
     img = Image.new("RGBA", (W * scale, H * scale), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -247,14 +257,11 @@ def render_shield(party):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--alpha-dir", required=True)
-    args = ap.parse_args()
-    os.makedirs(args.alpha_dir, exist_ok=True)
-    for party in PARTIES:
-        name = f"20261226-baghdad-icons-tokens-shield-{party}-ck3eu4-alpha.png"
-        render_shield(party).save(os.path.join(args.alpha_dir, name))
-        print(name, "verified" if PARTIES[party]["verified"] else "BELUM VERIFIED plain")
+    raise SystemExit(
+        "shield.py: SUPERSEDED render refused, nothing written — "
+        "code-redrawn ck3eu4 shield set deleted 2026-12-26; "
+        "production shield = locked flag/CoA asset via "
+        "shield_flag_coa.py (shield-rules).")
 
 
 if __name__ == "__main__":

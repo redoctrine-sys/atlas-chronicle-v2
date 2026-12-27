@@ -42,7 +42,10 @@ not Skipper's numbers, except where marked [LOCKED].
   line grows -> two washes grade apart -> side labels only after
   the split completes. Wash-reveal grows from the narratively
   named origin (capital, entering army, landing port) with the
-  opsi C final state (§1M: thick border + tint 0.20); reveal
+  opsi C final state (§1M: thick border + tint 0.20, level
+  dunia tint saja tanpa border); reveal sesudah kamera settle,
+  giliran bergantian sesuai VO lalu hilang beberapa detik
+  setelahnya (§1M deklarasi reveal/giliran/hilang); reveal
   front may grade, final frame may not be peak/fill gradient. Hatch grows from the claiming side. Dim is staging,
   not recolouring: base colour returns whole next beat. Border
   morph resamples point counts first; only real dataset snapshots
@@ -58,10 +61,11 @@ not Skipper's numbers, except where marked [LOCKED].
 - [TEST 2026-12-24] Marks: `pin-drop` (small overshoot, then
   still; continuous pulse WARNs [TEST]), `label-stagger` (labels in VO
   mention order, zero overlap remains layout's gate),
-  `leader-grow` (line first, card after), `fire-pulse` (only the
-  named fire is large/labelled/pulsing, others dim),
+  `leader-grow` (line first, card after),
   `contact-pop` (overshoot mark at contact; contact truth is
-  constraint's gate).
+  constraint's gate). `fire-pulse`/`api-berdenyut` SUPERSEDED:
+  api dihapus semua termasuk Baghdad [LOCKED Skipper
+  2026-12-27], never declared or rendered.
 - [TEST 2026-12-24] Data sheet: `container-fill` (empty
   container first, content enters on its spoken word; content
   before its word is a visual spoiler and FAILs), `highlight`

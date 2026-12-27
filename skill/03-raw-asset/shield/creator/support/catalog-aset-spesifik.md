@@ -44,6 +44,8 @@ and nothing here is selected for v2 yet. Every entry is
 - Status: rules **locked** in v1 — a charge is drawn only when
   verified for that entity and date (source in the registry);
   otherwise a plain shield in the documented dynastic/wash colour.
+  [v2 SUPERSEDED 2026-12-26: shield = locked flag/CoA game asset
+  per party, shield-rules; plain token is history only.]
   Cross is not a default; generic crescent and Saladin/Zengid eagle
   are prohibited (`skills/map-timeline/ATURAN-AKTIF.md`, row
   "Shield negara"). Light fields need a contrasting outline.

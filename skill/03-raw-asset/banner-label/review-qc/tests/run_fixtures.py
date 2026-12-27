@@ -23,6 +23,10 @@ def main():
     # lane A rescan P0-2/P0-3: episode-material bukan pending
     # selection; wash default hanya event eksplisit.
     assert classify_status("[UNSELECTED calon \u2014 materi/bukti episode 1258]") == "episode-material"
+    # audit mendalam 2026-12-27: leading verdict + materi episode
+    # must not fall into UNSELECTED/HELD (178 still entries).
+    assert classify_status("test \u2014 pop-up still episode 1258; UNSELECTED \u2014 materi/bukti episode 1258") == "test"
+    assert classify_status("locked \u2014 caption Rel; UNSELECTED \u2014 materi/bukti episode 1258") == "locked"
     assert classify_status("locked form; UNSELECTED \u2014 awaiting Skipper selection") == "unselected"
     import ast
     for rel in ("creator/scripts/wash_label.py",):
@@ -50,6 +54,15 @@ def main():
     licence = collections.Counter(licence_state(e)[0] for e in entries)
     assert status["unclassified"] == 0, f"unclassified entries: {status}"
     assert licence["fail"] == 0, f"licence fail entries: {licence}"
+    # Guard: banner_generatif.py superseded set render refuses,
+    # writes nothing; helpers stay importable for the live renderer.
+    import subprocess, tempfile
+    _bg=os.path.normpath(os.path.join(HERE,"..","..","creator","scripts","banner_generatif.py"))
+    with tempfile.TemporaryDirectory() as _td:
+        _out=os.path.join(_td,"alpha")
+        r=subprocess.run([sys.executable,"-I",_bg,"--alpha-dir",_out],capture_output=True,text=True)
+        assert r.returncode!=0 and "SUPERSEDED" in (r.stdout+r.stderr), r.stdout+r.stderr
+        assert not os.path.exists(_out), "guard wrote output"
     print(f"PASS {os.path.basename(os.path.normpath(os.path.join(HERE,'..','..')))} manifest fixture: {len(entries)} entries status={dict(status)} licence={dict(licence)}")
     return 0
 

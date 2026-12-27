@@ -1,5 +1,11 @@
 # Changelog — story-and-shots
 
+## [2.14.1] - 2026-12-27
+
+- Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).
+- What: Deklarasi wash shot-rules/manifest-contract/checklist item 25 bentuk lengkap reveal/giliran/hilang_setelah_detik + dunia tint saja; tahun tetap parchment/null.
+- Why: salinan ringkasan/checklist/gate tertinggal dari aturan kanonik §1M/§1O; satu aturan satu rumah.
+
 ## [2026-12-27] Audit keputusan sesi (Skipper 20:00)
 
 - Deklarasi banner dua layer + pin terkunci di shot-rules; marker handoff span 125 basi diganti pin sejak world vonis 14.

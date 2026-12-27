@@ -307,7 +307,7 @@ nothing below decides a pending verdict.
   at render. [LOCKED Skipper 2026-12-27 15:55 WIB, canonical
   home environment §1M] Wash adalah highlight wilayah, pigmen
   wash jangan mendekati warna land/sea palet v4: beat peta
-  ber-wash/mask wajib `deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu}]` per negara mask; kosong/bukan rgb/ΔE CIE76
+  ber-wash/mask wajib `deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik}]` per negara mask (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)); kosong/bukan rgb/ΔE CIE76
   pigmen < 35 terhadap ramp darat/sea/inti sungai v4 FAIL
   G-SHOT item 25 (ambang 35 + konstanta satu definisi di
   environment `creator/scripts/wash_warna.py`, dipakai gate
@@ -321,7 +321,8 @@ nothing below decides a pending verdict.
   tint 0,20, garis temu dua area satu border bersama tinta
   gelap netral, label di atas wash; motif D fill digantikan.
   Deklarasi wash wajib model/tint/border (+garis_temu bila
-  >=2 area), salah FAIL item 25. `jenis_base: polos` is only valid with
+  >=2 area) + reveal/giliran/hilang_setelah_detik §1M, level
+  dunia tint saja tanpa border; salah/hilang FAIL item 25. `jenis_base: polos` is only valid with
   asset-manifest evidence; a beat declaration alone FAILs.
 - [LOCKED Skipper 2026-12-27 17:23 WIB, canonical home
   environment §1N] Urutan layer peta: base-map (terbawah) ->

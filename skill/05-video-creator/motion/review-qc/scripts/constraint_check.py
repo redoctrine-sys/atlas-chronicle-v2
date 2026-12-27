@@ -24,9 +24,11 @@ or mistyped flag FAILs as NOT MEASURED, never defaults to false.
 Exit 0 pass, 1 FAIL, 2 cannot run.
 
 legend_symbols is a closed enum of drawn map symbols (normalised
-case/space-insensitively): flood, fire, attack, flank, retreat,
+case/space-insensitively): flood, attack, flank, retreat,
 rout, route, sea-route, contact, siege, castle, port, capital,
-pin, ship, banner, shield. Anything else FAILs, and a party name
+pin, ship, banner. Fire/api is deleted everywhere [LOCKED
+Skipper 2026-12-27] and shield carries no legend entry, so
+neither is in the enum. Anything else FAILs, and a party name
 in legend_symbols FAILs even if it matches an enum word: symbols
 declare drawn marks, never parties, so an absent party cannot be
 smuggled into the legend as a "symbol" (e.g. "Franks").
@@ -39,7 +41,7 @@ SHOT_FLAGS = ["has_legend", "siege", "encircled", "contact_shot",
               "contact_visible", "route", "schematic"]
 PARTY_FLAGS = ["drawn", "acting", "contact", "garrison", "vassal",
                "vo_named", "labelled", "exits_castle", "script_exit"]
-LEGEND_SYMBOLS = {"flood", "fire", "attack", "flank", "retreat",
+LEGEND_SYMBOLS = {"flood", "attack", "flank", "retreat",
                   "rout", "route", "sea-route", "contact", "siege",
                   "castle", "port", "capital", "pin", "ship",
                   "banner"}  # no Shield legend entry [LOCKED layout]

@@ -1,9 +1,6 @@
 # result — banner-label
 
-Final banner model only: alpha-clean 5-form twist set
-(gemini-detail bases, colour/texture variants, real CoA examples)
-rendered by `../creator/scripts/banner_gemini_detail.py`, plus
-banner-nama [LOCKED Skipper 2026-12-26 20:48 WIB]: generative
+Banner-nama [LOCKED Skipper 2026-12-26 20:48 WIB]: generative
 base, banner/CoA/font alpha layers, placement example and judged
 contact sheet (`*-banner-nama-*.png`), rendered/checked by
 `../creator/scripts/banner_name.py`; 3 earlier candidate sheets
@@ -22,7 +19,8 @@ CoA saja dari aset CoA terkunci, centered margin >=8px dari
 border bendera, composite = gabungan dua layer. Status UJI
 menunggu vonis kunci Skipper.
 
-Set banner kain `20261226-*gemini-detail*` (80 file) SUPERSEDED
-2026-12-27 oleh set di atas — jangan dipakai render baru, simpan
-sebagai riwayat. Banner-nama `*-banner-nama-*.png` (9 file)
+Set banner kain lama `20261226-*gemini-detail*` (80 file)
+DIHAPUS 2026-12-27 atas perintah Skipper 19:50 WIB ("Hapus aja")
+supaya agent tidak rancu saat produce; riwayatnya di git history.
+Banner-nama `*-banner-nama-*.png` (9 file)
 TIDAK superseded, tetap terkunci 2026-12-26 20:48 WIB.

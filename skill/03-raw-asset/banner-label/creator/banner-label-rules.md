@@ -267,8 +267,11 @@ live in `../flag/` and `../coa/`, shield tokens in
   models above (variant-3 code, Pinterest gonfalon, Pinterest-2
   vintage, Gemini 4-form, generative base) are deleted from
   `result/` (git history 49aa713); the sections above are the
-  lock history, not active assets. The only active banner model
-  is the alpha-clean 5-form twist set (gemini-detail).
+  lock history, not active assets. The gemini-detail set itself
+  was deleted 2026-12-27 on Skipper's order 19:50 WIB ("Hapus
+  aja", 80 files, git history only); the only banner cloth set
+  in result/ is the 20261227 troop generative-fill two-layer
+  set (layer1 base alpha + layer2 CoA, UJI).
 - Banner-nama (name plaque) candidates in `result/` were
   [UNSELECTED — awaiting Skipper verdict] until the locked
   model below superseded them 2026-12-26.

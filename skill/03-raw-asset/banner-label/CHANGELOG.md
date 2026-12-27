@@ -1,6 +1,19 @@
 # Changelog — banner-label
 
 
+## [1.18.0] - 2026-12-27
+
+- Who: Kowalski, atas perintah Skipper 2026-12-27 19:50 WIB
+  ("Hapus aja").
+- What: 80 file banner kain lama 20261226 gemini-detail
+  DIHAPUS dari result/ + entri MANIFEST-nya. Tersisa banner-nama
+  9 file terkunci + set troop generatif dua layer 20261227
+  87 file UJI (MANIFEST 96 entri). README/rules/checklist
+  diperbarui menunjuk set aktif itu saja.
+- Why: File lama superseded di result/ yang sama membingungkan
+  agent saat produce (Skipper 19:50 WIB).
+
+
 ## [1.17.0] - 2026-12-27
 
 - Who: Kowalski, atas perintah Skipper 2026-12-27 19:35 WIB.

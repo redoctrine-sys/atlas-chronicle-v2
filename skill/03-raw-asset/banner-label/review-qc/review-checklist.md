@@ -7,19 +7,17 @@ Rules in `../creator/banner-label-rules.md`.
   troop + leader CoA shield and no banner. Per-zoom
   behaviour/dynamic scale: environment §1A locked
   2026-12-26 (never banner+troop together, no morph).
-- Model banner pasukan aktif hanya set gemini-detail lima
-  bentuk alpha bersih + twist [LOCKED Skipper 2026-12-26
-  12:02-12:04 WIB]. Varian-3, gonfalon Pinterest, Gemini
-  empat bentuk, dan base media.image_gen = SUPERSEDED dan
-  sudah dihapus dari result/ (riwayat git); memakainya
-  gagal review.
+- Model banner pasukan aktif hanya set troop generatif fill
+  dua layer 20261227 (layer1 base alpha + layer2 CoA aset
+  centered margin >=8px, UJI). Set gemini-detail 20261226
+  (80 file) DIHAPUS 2026-12-27 perintah Skipper 19:50 WIB;
+  memakainya gagal review.
   The CoA sits
   directly on the cloth, no empty shield filled first, no
   invented emblem [LOCKED 2026-12-26]; fan-source +
   Paradox credit attached wherever the banner is used.
-- Kain banner aktif: base gemini-detail lima bentuk, CoA
-  nyata ditumpuk di tengah kain; model code/gonfalon lama
-  SUPERSEDED (riwayat di rules).
+- Kain banner aktif: base troop generatif fill 20261227
+  lima bentuk, CoA aset layer 2 centered margin >=8px.
 - Cloth colour never collides with its CoA [LOCKED
   2026-12-26]: `banner_coa.cloth_colour` check passes
   against every significant CoA colour (>= 15% interior
@@ -27,7 +25,7 @@ Rules in `../creator/banner-label-rules.md`.
   the dominant colour (darkened lightness 0.11, then
   lightened 0.82, then neutral companion), and the
   dominant/cloth values are in `result/MANIFEST.json`.
-- Banner base aktif: lima bentuk gemini-detail (swallowtail,
+- Banner base aktif: lima bentuk troop generatif (swallowtail,
   shield, membulat, lancip V, Hravenian) dengan variasi
   warna + tekstur; crest swallowtail/membulat/lancip V belum
   digenerate ulang (twist lewat code, jangan diklaim

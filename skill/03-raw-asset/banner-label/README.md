@@ -20,20 +20,12 @@ the cloth; cloth colour is modified so it never collides with
 its CoA (dominant colour changed, machine check in
 `banner_coa.py` [LOCKED 11:08 WIB]).
 
-Banner kain set 20261226 SUPERSEDED 2026-12-27 oleh set troop
-generatif fill dua layer 20261227 di result/ (layer1 base alpha +
-layer2 CoA aset centered margin >=8px, status UJI); jangan pakai
-set lama untuk render baru. Banner-nama tetap terkunci.
-
-Final banner model lama [SUPERSEDED 2026-12-27, dulu LOCKED 2026-12-26]:
-alpha-clean five forms with twist (swallowtail, shield, rounded,
-V-point, Hravenian), bearer white fill clean alpha, banner
-untouched; generative bases + colour/texture bases + real CoA
-examples in `result/` (gemini-detail set, 80 files), rendered by
-`creator/scripts/banner_gemini_detail.py`. All older banner
-models (variant-3 code, Pinterest gonfalon, Pinterest-2 vintage,
-Gemini 4-form, generative base) were deleted 2026-12-26 cleanup
-(git history 49aa713).
+Banner kain aktif hanya set troop generatif fill dua layer
+20261227 di result/ (87 file UJI: layer1 base alpha + layer2 CoA
+aset centered margin >=8px). Set lama 20261226 gemini-detail
+(80 file) DIHAPUS 2026-12-27 atas perintah Skipper 19:50 WIB
+("Hapus aja") supaya agent tidak rancu saat produce; riwayatnya
+di git history. Banner-nama tetap terkunci.
 
 Banner-nama (name plaque) [LOCKED Skipper 2026-12-26 20:48 WIB]:
 generative Kowalski torn-parchment plaque, three separate alpha

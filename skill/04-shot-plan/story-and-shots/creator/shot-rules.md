@@ -36,6 +36,67 @@ nothing below decides a pending verdict.
   A pop-up asset used fullscreen requires a recorded
   `vonis_fullscreen` [TEST 2026-12-25].
 
+## Inventaris raw asset keseluruhan per beat
+
+- [LOCKED Skipper 2026-12-27 14:19 WIB "Lakukan"] Every beat
+  carries `inventaris_aset` covering **every** raw-asset
+  category — dipakai with a specific ref, or tidak-dipakai with
+  a reason. Kosong/tanpa alasan = FAIL render (gate G-SHOT item
+  26, sheet stage included). No category may silently vanish:
+  the defect this kills is the prologue zoom beats that carried
+  only base+wash while the city list / naming / road layers
+  (environment §1G/§1H) disappeared unrecorded.
+- The category list is **derived, never typed**: the checker
+  reads the real folders under `skill/03-raw-asset` at check
+  time (a directory carrying `SKILL.md`; 18 categories at
+  2026-12-27). A folder added later is required automatically
+  in every beat, a category that no longer exists FAILs as
+  stale/karangan, and the hash-bound G-SHOT bukti binds the
+  category list so adding a folder stales old proofs. There is
+  no second hand-kept list to drift.
+- Burden rule: a category that is clearly irrelevant to the
+  beat still gets its one-line tidak-dipakai reason — short is
+  fine ("tidak ada kapal di beat ini"), absent is not. The
+  reason is the record that the category was considered, which
+  is the whole point; an omitted category and a considered
+  category must never look the same.
+- `dipakai` names the specific asset/ref (file, manifest ref,
+  or layer). On a continuous-zoom map beat the environment
+  entry also carries structured `sublayer{kota, label, jalan}`,
+  each dipakai+ref or tidak-dipakai+alasan (review Opus
+  2026-12-27 P1-1: a zoom beat that never declares `road` must
+  still decide jalan explicitly — free-text regex accepted
+  "road/jalan belum" and is gone). Furniture `road` forces
+  sublayer jalan dipakai (§1G), label furniture forces label
+  dipakai (§1H), city-pin forces kota dipakai —
+  kota/penamaan/jalan ride the zoom (camera-rules, Skipper
+  2026-12-27 14:01) and may not be absent until the stop
+  frame; jalan tidak-dipakai is honest only with its band
+  reason (e.g. world band, road fades in at mid zoom).
+- The inventory must match the beat: content that obviously
+  uses a category (peran peta→environment, still→still,
+  data→data-sheets, pasukan[]→troop, city-pin/shield/banner/
+  kapal/contact furniture or simbol, label/subtitle furniture
+  →typography, a rel beat→rel-timeline or rel-thumbnail) may
+  not declare it tidak-dipakai. `pin-api` dipakai FAILs (api
+  dihapus semua, Prolog section below); its honest entry is
+  tidak-dipakai with that reason.
+- Worked example (labelled CONTOH, not a locked plan):
+  `result/shot-manifest/20261227-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v1.0.0.json`
+  — Rel Thumbnail/Rel Timeline (tile prolog = world map, not
+  still P02, Skipper 2026-12-27 14:19) → world non-wash →
+  zoom menengah → zoom dekat, kota/label/jalan dipakai on the
+  zoom beats. No G-SHOT prologue manifest exists in the repo
+  yet (`siapkan_prolog.py` reads production data outside the
+  repo), so the example is declared an example, never passed
+  off as the locked prologue plan.
+- Enforcement is the existing render path, not a new orphan:
+  `shotplan_check.py` is G-SHOT, called before contact sheets
+  and render; a render-stage PASS writes the hash-bound bukti
+  that `block_engine.py` full render ep2+ and 08-qc preflight
+  `--final` verify (`--cek-bukti`). A beat without a complete
+  inventory cannot produce that bukti, so it cannot render.
+
 ## Beat grammar
 
 - [LOCKED Skipper 2026-12-21] Production tree:

@@ -109,10 +109,11 @@ and `...-collage-gabungan-v1.2.0.png`.
 
 ### Still collage
 
-- [LOCKED 2026-12-26] One still per script part: prologue +
+- [LOCKED 2026-12-26; tile prolog diperbarui Skipper
+  2026-12-27 14:19 WIB] One tile per script part: prologue +
   blocks + epilogue ("sesuai dengan blok+epilog+prolog"), each
   labelled PROLOG / BLOK n / EPILOG; parts deleted from the
-  script get no still. Baghdad v2.9: 1 + 22 + 1 = 24 stills
+  script get no still. Baghdad v2.9: 1 + 22 + 1 = 24 entri (23 still + 1 tile peta prolog)
   (Blok 7 and 9 deleted, numbering jumps 6 to 8 to 10). The
   script reads the parts from the script file and refuses to
   write on a mismatch. Dates and captions come from the script.
@@ -175,11 +176,27 @@ and `...-collage-gabungan-v1.2.0.png`.
 - Placeholder stills are not locked with the model: the Blok 22
   still is the old Jerez/Mudejar image under a Montaperti
   caption and still needs a real still before production use.
-  Baghdad PROLOG got its real still 2026-12-27 (Skipper:
-  "prolog still di timeline ga ada"): P02, the ruined Baghdad
-  street, in `result/still-card/*-prolog.png`, replacing the
-  Blok 5 borrow; swapping stills does not change the locked
-  model.
+  Baghdad PROLOG tile is the **world map, not a still**
+  [Skipper 2026-12-27 14:19 WIB: "prolog better di prolog ga
+  pakai still tapi pakai world map. Sehingga ketika zoom itu
+  natural"]: the locked environment world map (base regional A
+  parchment DEM, LOCKED 2026-12-25 22:41, composite reference
+  look — not a plain tier, not bahan uji) whole contain-fit
+  inside the v7 prologue tile, so Rel Timeline → world map →
+  continuous zoom is meant to read as one natural zoom-in
+  (sequence claim, pending Skipper's verdict on the v1.5.0
+  sheet — no zoom frame proves it yet, review Opus P1-4; the
+  locked reference has political wash baked in, so the tile
+  shows wash while the first map beat after it is non-wash,
+  and the whole-world contain-fit leaves blur bands above/
+  below the 124×70 map strip inside the 124×155 tile). The P02
+  prologue still (installed 2026-12-27 morning replacing the
+  Blok 5 borrow, `result/still-card/*-prolog.png`) stays an
+  episode asset; it is simply no longer the prologue tile, and
+  no file is deleted. Model v7 is unchanged (24 entries, width
+  124 px, gap 5 px, leader dot+ring). A full Rel Timeline
+  zoom-in mode is NOT built by this rule (14:03 note stays a
+  note) — only the tile is zoom-ready.
 - Arc grouping for Baghdad (which block belongs to which arc
   rail) is the arrangement in `rel_timeline_per_arc.py`, made
   because the script has no official arc list; it is data for
@@ -213,4 +230,4 @@ and `...-collage-gabungan-v1.2.0.png`.
 - Still-card Baghdad [TEST pending Skipper] gambarnya
   belum divonis kunci; yang LOCKED model collage v7.
   Blok 7 dan 9 dihapus dari naskah v2.9, still-nya tidak
-  dipakai. Placeholder Blok 22 belum produksi; still PROLOG asli (P02) terpasang 2026-12-27.
+  dipakai. Placeholder Blok 22 belum produksi; tile PROLOG = world map terkunci (Skipper 2026-12-27 14:19), still P02 tetap aset episode bukan tile prolog.

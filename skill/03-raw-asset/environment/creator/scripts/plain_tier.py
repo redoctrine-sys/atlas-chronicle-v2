@@ -24,6 +24,13 @@ City data: environment/result/kota/...region-tactical.json (locked).
 
 Usage (venv with PIL/numpy/shapely):
   plain_tier.py --preset mesopotamia-region --year 1258 --out DIR
+  plain_tier.py --bbox ... --sea acuan-terkunci --out DIR
+    [TEST pending Skipper 2026-12-27 14:24] sea acuan-terkunci =
+    SEA_WORLD_MICRO cream parchment acuan world terkunci
+    2026-12-25 22:41 (regional A), konsisten world+semua zoom;
+    default opsi-b = pigmen biru (172,199,217) opacity 0,525
+    panel opsi B §1E. Belum dikunci: sheet sebelum/sesudah
+    menunggu vonis Skipper.
   plain_tier.py --bbox 33,29.5,42,37.5 --name ain-jalut --year 1260 --out DIR
 Presets: mesopotamia-region, mesopotamia-tactical (locked kota bbox).
 Writes plain.png wash-alpha.png rivers-alpha.png labels.json meta.json
@@ -112,7 +119,7 @@ def read_rivers(bbox):
             if e-s > 1: out.append((name, pts[s:e]))
     return out
 
-def render(bbox, year, out, name):
+def render(bbox, year, out, name, sea='opsi-b'):
     for p in (f"{SKILL}/05-video-creator/scene/creator/scripts",
               f"{SKILL}/03-raw-asset/environment/creator/scripts",
               f"{SKILL}/05-video-creator/effects/creator/scripts"):
@@ -125,7 +132,7 @@ def render(bbox, year, out, name):
     _ksrc = _ksrc.replace("(_d <= 10)", "(_d <= 6)")  # wash rapat celah 6px
     K = types.ModuleType("kit_rapat"); sys.modules["kit_rapat"] = K
     exec(compile(_ksrc, "kit.py", "exec"), K.__dict__)
-    from sea_region import SEA_WASH_EP2
+    from sea_region import SEA_WASH_EP2, SEA_WORLD_MICRO, BASE_MAP_OPSI_B
     lon0, lat0, lon1, lat1 = bbox; h = panel_h(bbox)
     assert (E.W, E.H) == (PANEL_W, h), (E.W, E.H, PANEL_W, h)
     span_deg = lon1-lon0
@@ -174,7 +181,13 @@ def render(bbox, year, out, name):
         contour=250, contour_alpha=0.52, coast_alpha=0.62,
         gradasi=dict(K.GRADASI_EP2, lebar_px=9.0, fill_tengah=0.20),
         feel=dict(feel, mott=0.26, tex=2.1, tint=0.22),
-        sea_wash=dict(SEA_WASH_EP2))
+        sea_wash=(dict(SEA_WORLD_MICRO) if sea == 'acuan-terkunci'
+                  else dict(SEA_WASH_EP2,
+                            opacity=BASE_MAP_OPSI_B['sea']['opacity'],
+                            variasi=BASE_MAP_OPSI_B['sea']['variasi'],
+                            pooling=BASE_MAP_OPSI_B['sea']['pooling'],
+                            floor=BASE_MAP_OPSI_B['sea']['floor'],
+                            ceil=BASE_MAP_OPSI_B['sea']['ceil'])))
     plain = K.to_rgba(img).convert("RGB")
     os.makedirs(out, exist_ok=True)
     plain.save(f"{out}/plain.png")
@@ -223,6 +236,7 @@ def render(bbox, year, out, name):
           borders=f"Cliopatria {CLIO} slice {year} (CC BY 4.0)",
           rivers=f"Natural Earth rivers {RIVERS_ZIP} (public domain)",
           cities=KOTA),
+        sea=sea,
         status="[TEST pending Skipper] plain tier lane E, not locked")
     for fn in ("plain.png","wash-alpha.png","rivers-alpha.png"):
         meta[fn+"_sha256"] = hashlib.sha256(open(f"{out}/{fn}","rb").read()).hexdigest()
@@ -234,6 +248,8 @@ def main():
     ap.add_argument("--preset"); ap.add_argument("--bbox")
     ap.add_argument("--name", default="plain"); ap.add_argument("--year", type=int, default=1258)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--sea", choices=("opsi-b", "acuan-terkunci"),
+                    default="opsi-b")
     a = ap.parse_args()
     if a.preset:
         level = a.preset.split("-")[-1]
@@ -248,7 +264,7 @@ def main():
         r = subprocess.run([sys.executable, os.path.abspath(__file__)]+sys.argv[1:],
                            env=env)
         sys.exit(r.returncode)
-    render(bbox, a.year, a.out, name)
+    render(bbox, a.year, a.out, name, sea=a.sea)
 
 if __name__ == "__main__":
     main()

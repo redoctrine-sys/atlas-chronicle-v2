@@ -29,7 +29,81 @@
    "teks_layar": [],
    "efek": [],
    "fallback": 0,
-   "durasi_detik": 4
+   "durasi_detik": 4,
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pin kota ditampilkan di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan peta/environment"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "dipakai",
+     "ref": "rel/B1 Rel Timeline blok B1"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "label rel + subtitle plakat (typography terkunci)"
+    }
+   }
   },
   {
    "kode": "B1-01",
@@ -92,7 +166,8 @@
     "tahun",
     "subtitle",
     "border",
-    "label-wilayah"
+    "label-wilayah",
+    "road"
    ],
    "negara_vo": [
     "abbasid"
@@ -109,7 +184,95 @@
     }
    ],
    "rute_aset": "render-data",
-   "kredit_game": "tidak"
+   "kredit_game": "tidak",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pin kota ditampilkan di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "env/world-vox base polos + wash abbasid + label penamaan kota/wilayah §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + pin kota Baghdad"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/wilayah §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah §1H + subtitle plakat + tahun"
+    }
+   }
   },
   {
    "kode": "B1-02",
@@ -162,7 +325,81 @@
    "negara_vo": [],
    "mask": [],
    "kredit_game": "ck3",
-   "rute_aset": "pakai-ulang"
+   "rute_aset": "pakai-ulang",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pin kota ditampilkan di beat ini"
+    },
+    "coa": {
+     "status": "dipakai",
+     "ref": "CoA leader shield (kredit ck3)"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "env/war base war 350km + label penamaan sungai §1H"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "dipakai",
+     "ref": "leader shield CoA Kitbuqa"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "dipakai",
+     "ref": "troop blok leader Kitbuqa (troop terkunci)"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label sungai §1H + subtitle + kartu tanggal"
+    }
+   }
   },
   {
    "kode": "B1-03",
@@ -191,7 +428,81 @@
     "label-ai",
     "subtitle",
     "border"
-   ]
+   ],
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pin kota ditampilkan di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan peta/environment"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": "still/library"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "subtitle plakat + label-ai"
+    }
+   }
   }
  ],
  "jn_hening": []

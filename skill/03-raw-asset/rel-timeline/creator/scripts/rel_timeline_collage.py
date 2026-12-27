@@ -51,9 +51,17 @@ tidak ada file ditulis dan exit code 1.
 
 CATATAN DATA
 - Blok 25 di naskah berjudul "Epilog", jadi berlabel EPILOG, bukan BLOK 25.
-- Still PROLOG asli: P02 (jalan Baghdad yang runtuh, penanda jatuhnya kota),
-  dipasang 2026-12-27 atas kata Skipper "prolog still di timeline ga ada";
-  sebelumnya placeholder meminjam still Blok 5.
+- Tile PROLOG = world map, bukan still (Skipper 2026-12-27 14:19 WIB:
+  "prolog better di prolog ga pakai still tapi pakai world map. Sehingga
+  ketika zoom itu natural"): tile prolog memakai world map terkunci
+  environment (base regional A parchment DEM, LOCKED 2026-12-25 22:41;
+  composite reference look, bukan plain tier §1D), utuh contain-fit di
+  dalam tile 124 px v7 supaya urutan Rel Timeline -> world map -> zoom
+  kontinu terasa natural. Still prolog P02 (dipasang 2026-12-27 pagi
+  menggantikan placeholder Blok 5) tetap aset episode di
+  result/still-card/*-prolog.png, hanya tidak lagi jadi tile prolog;
+  tidak ada file dihapus. Mode zoom-in Rel Timeline penuh TIDAK dibangun
+  di sini (catatan 14:03 tetap catat saja).
 - PLACEHOLDER Blok 22: still masih versi lama (Jerez/Mudejar), naskah Montaperti.
 - Jarak antartahun TIDAK proporsional; kejadian yang hanya bertahun diurutkan
   demi tata letak, bukan klaim tanggal.
@@ -335,7 +343,26 @@ def bulat(out, x, y, rgb):
                       fill=(*warna, 255))
     gambar_halus(out, (x - 8, y - 8, x + 9, y + 9), fn)
 
-def render_alpha(ubin, stills):
+WORLD_MAP = (pathlib.Path(__file__).resolve().parents[3] / 'environment'
+             / 'result/world-map'
+             / '20261225-baghdad-environment-world-map-base-3840.png')
+
+def tile_world_map(path, w, h):
+    """World map utuh contain-fit di tile prolog v7 (124 px, tegak):
+    peta tidak di-crop/distorsi, sisa tile parchment dari tepi peta."""
+    with Image.open(path) as im:
+        im = im.convert('RGB')
+        skala = min(w / im.width, h / im.height)
+        kecil = im.resize((round(im.width * skala),
+                           round(im.height * skala)), Image.LANCZOS)
+        # latar tile = peta yang sama cover-crop + blur (tone peta
+        # sendiri, bukan warna karangan/putih); peta utuh di tengah.
+        latar = ref.crop(im, w, h, (.5, .5)).filter(
+            ImageFilter.GaussianBlur(6))
+    latar.paste(kecil, ((w - kecil.width) // 2, (h - kecil.height) // 2))
+    return latar
+
+def render_alpha(ubin, stills, world_map=WORLD_MAP):
     """(alpha jadi, layer leader line saja); yang kedua untuk cek_ujung."""
     out = Image.new('RGBA', (W, H), (*INK[:3], 0))
     d = ImageDraw.Draw(out)
@@ -358,11 +385,18 @@ def render_alpha(ubin, stills):
         d.text((x, YEAR_Y + 14), str(y), font=fy, fill=INK, anchor='ms')
     for k, u in ubin.items():
         c, rgb, (x0, y0, x1, y1) = DATA[k], ARCS[ARC[k]][2], u['still']
-        hits = sorted(pathlib.Path(stills).glob('*prolog.png' if k == P else f'*blok{k:02d}.png'))
-        if len(hits) != 1:
-            sys.exit(f'Still {nama(k)}: ketemu {len(hits)} file di {stills}')
-        with Image.open(hits[0]) as im:
-            out.paste(ref.crop(im.convert('RGB'), x1 - x0, y1 - y0, c.fokus), (x0, y0))
+        if k == P:
+            # tile prolog = world map terkunci (Skipper 2026-12-27
+            # 14:19), bukan still P02; still tetap aset episode.
+            if not pathlib.Path(world_map).is_file():
+                sys.exit(f'Tile PROLOG world map tidak ada: {world_map}')
+            out.paste(tile_world_map(world_map, x1 - x0, y1 - y0), (x0, y0))
+        else:
+            hits = sorted(pathlib.Path(stills).glob(f'*blok{k:02d}.png'))
+            if len(hits) != 1:
+                sys.exit(f'Still {nama(k)}: ketemu {len(hits)} file di {stills}')
+            with Image.open(hits[0]) as im:
+                out.paste(ref.crop(im.convert('RGB'), x1 - x0, y1 - y0, c.fokus), (x0, y0))
         d.rectangle([x0, y0, x1 - 1, y1 - 1], outline=INK, width=1)
         # deskripsi: teks saja, rata ke sisi yang menempel stillnya
         x0, y0, x1, _ = u['desk']
@@ -402,6 +436,7 @@ def main():
     a.add_argument('--bg', default=e('REL_BG', YF / '20261226-umum-textures-frames-rel-background-parchment-polos.webp'))
     a.add_argument('--wash', default=e('REL_WASH', YF / '20261226-umum-textures-frames-wash-rel-thumbnail-map-kuas-kabur-v2.webp'))
     a.add_argument('--judul', default=e('REL_FONT', YF / '20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp'))
+    a.add_argument('--world-map', default=e('REL_WORLD_MAP', WORLD_MAP))
     a.add_argument('--naskah', default=e('REL_NASKAH', YF / 'naskah-kandidat-v2.9-baghdad-20261225.md'))
     a = a.parse_args()
     ubin = susun()
@@ -413,7 +448,7 @@ def main():
         bad.append(f'huruf judul terpotong atau tidak di ({JUDUL_X}, {JUDUL_Y}): {h0} menjadi {h1}')
     if bad:
         sys.exit('GAGAL:\n- ' + '\n- '.join(bad))
-    alpha, garis = render_alpha(ubin, a.stills)
+    alpha, garis = render_alpha(ubin, a.stills, a.world_map)
     bad = cek_ujung(ubin, garis)
     if bad:
         sys.exit('GAGAL:\n- ' + '\n- '.join(bad))
@@ -426,7 +461,7 @@ def main():
     us = list(ubin.values())
     tinggi = [u['still'][3] - u['still'][1] for u in us]
     _, sebelah, tumpuk = cek_rapi(us)
-    print(f'OK 1 prolog + {len(us) - 2} blok + 1 epilog = {len(us)} still; lebar {LEBAR} px, '
+    print(f'OK 1 prolog (tile world map, bukan still) + {len(us) - 2} blok + 1 epilog = {len(us)} entri; lebar {LEBAR} px, '
           f'tinggi {min(tinggi)}-{max(tinggi)} px, celah {CELAH} px di {sebelah + tumpuk} pasangan '
           f'({sebelah} bersebelahan, {tumpuk} bertumpuk)\n'
           f'geser naik {GESER} px = {GESER / arc.RAIL_Y0:.1%} dari y rel teratas v4, '

@@ -112,10 +112,12 @@ def gate_manifest(cfg):
                              "semua termasuk Baghdad [LOCKED Skipper "
                              "2026-12-27]")
     nxt = next(b for b in cfg["beats"] if not b.get("_rel"))
+    # (inventaris_rel None dibuang di bawah sebelum gate)
     beats = [dict(kode="REL", baris=[], vo=cfg.get("judul","Rel"),
                   peran="rel", peta_jenis="peta" if nxt["visual"]=="peta" else "still",
                   durasi_detik=2.2, fallback=0, teks_layar=[cfg.get("judul","")],
-                  efek=[], aset_ref="rel-thumbnail/cover-terkunci")]
+                  efek=[], aset_ref="rel-thumbnail/cover-terkunci",
+                  inventaris_aset=cfg.get("inventaris_rel"))]
     for b in cfg["beats"]:
         if b.get("_rel"): continue
         peran = "peta" if b["visual"] == "peta" else "still"
@@ -147,6 +149,11 @@ def gate_manifest(cfg):
             beat.update(still=dict(file=os.path.basename(b["still"])),
                         lag_detik=0.5, fungsi_kalimat="dampak-manusia",
                         aset_ref="still/"+os.path.basename(b["still"]))
+        # Inventaris diteruskan dari config per beat (Skipper
+        # 2026-12-27, Opus P1-2); tidak diisi otomatis — config
+        # tanpa inventaris ditolak gate dengan jujur.
+        if b.get("inventaris_aset") is not None:
+            beat["inventaris_aset"] = b["inventaris_aset"]
         beats.append(beat)
     return dict(blok=cfg["blok"], naskah_sha256=cfg["naskah_sha256"],
                 baris_wajib=[b["kode"] for b in cfg["beats"] if not b.get("_rel")],

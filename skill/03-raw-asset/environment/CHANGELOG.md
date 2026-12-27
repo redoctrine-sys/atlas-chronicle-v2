@@ -1,5 +1,22 @@
 # Changelog — environment
 
+## [6.19.0] - 2026-12-27
+
+- Who: Kowalski, atas pertanyaan Skipper 2026-12-27 14:24 WIB
+  soal base wash. Tidak ada file dihapus, dua jpg plain-tier
+  tidak disentuh, TIDAK dikunci sebelum vonis Skipper.
+- What: §1K [TEST pending Skipper] di environment-rules:
+  usulan sea/base wash world + semua zoom kontinu disamakan
+  acuan world terkunci 2026-12-25 22:41 (regional A parchment
+  tan/sepia DEM, sea cream SEA_WORLD_MICRO), bukan sea opsi B
+  biru (172,199,217) opacity 0,525 di klip zoom; §1E panel
+  opsi B tetap terkunci untuk panelnya. plain_tier.py --sea
+  acuan-terkunci|opsi-b (default opsi-b sampai vonis), meta
+  mencatat sea. Sheet frame world sebelum/sesudah berdampingan
+  berlabel UJI di your_files untuk vonis Skipper.
+- Why: warna laut tidak boleh lompat antar pita zoom dan tidak
+  boleh menyimpang dari acuan terkunci tanpa vonis.
+
 ## [6.18.0] - 2026-12-27
 
 - Who: Kowalski (lane perbaikan P0 review ulang Opus 20261227-opus-review-ulang-preventif-prolog), atas aturan Skipper 2026-12-27. Tidak ada file dihapus, dua jpg plain-tier modified tidak disentuh, tidak push.

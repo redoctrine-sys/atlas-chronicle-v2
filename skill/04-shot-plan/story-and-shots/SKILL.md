@@ -44,7 +44,11 @@ the rules file wins.
 2. Tag every VO line (MANUSIA/MASSAL/WILAYAH/TITIK/GERAK/TEMPUR/
    GLOBAL/ANGKA/KEMBALI/NAPAS) and build one beat per line; merges
    are explicit in `baris[]`, no orphan lines.
-3. Per beat choose the visual role `peta|still|data|rel` by the
+3. Per beat write `inventaris_aset` over every raw-asset
+   category folder really in `03-raw-asset` (checker derives
+   the list from disk): dipakai+ref or tidak-dipakai+alasan,
+   kosong tanpa alasan = FAIL (G-SHOT item 26, Skipper
+   2026-12-27). Then choose the visual role `peta|still|data|rel` by the
    information the VO beat carries, bind effects/panels to an exact
    `kata_pemicu` substring of that beat's VO, and write continuous
    Vox zoom (or war/micro category) — never region/tactical levels.

@@ -25,6 +25,13 @@ tree vocabulary, hash-bound G-SHOT bukti, Paradox two credits.
 Two 04-F/04-G probes that ratified the old holes are reversed
 in place (banner+pasukan[] kontinu PASSes; Mamluks declared
 without VO evidence FAILs).
+Probes 04-J cover inventaris raw asset keseluruhan per beat
+[LOCKED Skipper 2026-12-27 14:19]: category list read from the
+real 03-raw-asset folders (SKILL.md dirs) at check time, every
+beat dipakai+ref or tidak-dipakai+alasan per category, missing/
+empty/reasonless/unknown/contradicting FAIL, road/label layer
+must be named in the ref (§1G/§1H), pin-api dipakai FAIL, and a
+new folder stales the hash-bound bukti.
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -66,8 +73,68 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         td = pathlib.Path(td)
         (td / "script.md").write_bytes(script)
-        def probe(manifest=None, vo_m=None, asset_m=None, stage="render"):
-            (td / "m.json").write_text(json.dumps(manifest or good), encoding="utf-8")
+        def probe(manifest=None, vo_m=None, asset_m=None, stage="render",
+                  sync_inv=True):
+            manifest = copy.deepcopy(manifest or good)
+            if sync_inv:
+                # A probe that changes beat content (peran/pasukan/
+                # furniture) for another rule also updates the
+                # inventory, as a planner would; 04-J probes pass
+                # sync_inv=False to break the inventory itself.
+                for b in manifest.get("beats", []) if isinstance(manifest.get("beats"), list) else []:
+                    if not isinstance(b, dict):
+                        continue
+                    inv = b.get("inventaris_aset")
+                    if not isinstance(inv, dict):
+                        continue
+                    furn = {e if isinstance(e, str) else e.get("jenis")
+                            for e in b.get("furniture") or []
+                            if isinstance(e, (str, dict))}
+                    need = set()
+                    if b.get("peran") == "peta": need.add("environment")
+                    if b.get("peran") == "still": need.add("still")
+                    if b.get("peran") == "data": need.add("data-sheets")
+                    if b.get("pasukan"): need.add("troop")
+                    if furn & {"banner", "banner-nama", "label-pasukan"}:
+                        need.add("banner-label")
+                    if furn & {"shield", "shield-kota"}: need.add("shield")
+                    if "city-pin" in furn: need.add("city-pin")
+                    if "kapal" in furn: need.add("ship")
+                    if "contact" in furn: need.add("panah-contact")
+                    simbol = {e.get("jenis") for e in b.get("simbol") or []
+                              if isinstance(e, dict)} if isinstance(
+                                  b.get("simbol"), list) else set()
+                    if any(str(x).startswith("panah-") for x in simbol):
+                        need.add("panah-gerak")
+                    if simbol & {"ponton", "tanggul", "mesin-kepung", "ford"}:
+                        need.add("kepung")
+                    if "kapal" in simbol: need.add("ship")
+                    if "contact" in simbol: need.add("panah-contact")
+                    if simbol & {"pin-besar", "pin-sedang", "pin-kecil"}:
+                        need.add("city-pin")
+                    if furn & {"subtitle", "label-kota", "label-wilayah",
+                               "label-sungai", "label-laut", "label-danau",
+                               "label-pegunungan", "label-geografi",
+                               "label-ai", "tahun", "kartu-tanggal",
+                               "judul-act", "kartu-quote", "legend",
+                               "inset"}:
+                        need.add("typography")
+                    if (b.get("peran") == "peta" and isinstance(
+                            b.get("zoom"), dict)
+                            and b["zoom"].get("jenis") == "kontinu"
+                            and isinstance(inv.get("environment"), dict)):
+                        inv["environment"].setdefault("sublayer", {
+                            "kota": {"status": "dipakai",
+                                     "ref": "probe sync daftar kota"},
+                            "label": {"status": "dipakai",
+                                      "ref": "probe sync label penamaan"},
+                            "jalan": {"status": "dipakai",
+                                      "ref": "probe sync road jalan layer"}})
+                    for cat in need:
+                        if (inv.get(cat) or {}).get("status") != "dipakai":
+                            inv[cat] = {"status": "dipakai",
+                                        "ref": f"probe sync {cat} label penamaan"}
+            (td / "m.json").write_text(json.dumps(manifest), encoding="utf-8")
             (td / "vo.json").write_text(json.dumps(vo_m or vo), encoding="utf-8")
             (td / "aset.json").write_text(json.dumps(asset_m or assets), encoding="utf-8")
             r = subprocess.run([sys.executable, "-I", str(CHECK), "--manifest", str(td / "m.json"),
@@ -229,6 +296,13 @@ def main():
             # polos only with manifest evidence (lane D2)
             b["aset_ref"] = "env/world-vox"; b["jenis_base"] = "polos"
             b["fungsi_kalimat"] = "di-mana-ke-mana"
+            # peran berubah -> inventaris ikut berubah (04-J)
+            b["inventaris_aset"]["environment"] = {
+                "status": "dipakai",
+                "ref": "env/world-vox + label penamaan kota §1H"}
+            b["inventaris_aset"]["still"] = {
+                "status": "tidak-dipakai",
+                "alasan": "beat diubah jadi peta di probe pacing"}
         rc, out = probe(manifest=m)
         expect("04-E pacing monotony + >45s no-new-info WARN item 18, PASS",
                rc == 0 and "monotony candidate" in out
@@ -820,6 +894,93 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-I panah on kontinu WARNs [TEST], PASS",
                rc == 0 and "panah-serang on kontinu" in out, out)
+
+        # 04-J: inventaris raw asset keseluruhan per beat
+        # [LOCKED Skipper 2026-12-27 14:19 "Lakukan"]
+        m = copy.deepcopy(good); del m["beats"][1]["inventaris_aset"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J beat tanpa inventaris FAILs",
+               rc == 1 and "inventaris_aset missing/empty" in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["inventaris_aset"]["ship"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J satu kategori hilang FAILs",
+               rc == 1 and "kategori 'ship' hilang" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["inventaris_aset"]["ship"] = {
+            "status": "tidak-dipakai", "alasan": ""}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J tidak-dipakai tanpa alasan FAILs",
+               rc == 1 and "tidak-dipakai tanpa alasan" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["inventaris_aset"]["environment"] = {
+            "status": "dipakai", "ref": ""}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J dipakai tanpa ref FAILs",
+               rc == 1 and "dipakai tanpa ref" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["inventaris_aset"]["kategori-karangan"] = {
+            "status": "tidak-dipakai", "alasan": "uji"}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J kategori karangan FAILs",
+               rc == 1 and "tidak ada di 03-raw-asset" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["inventaris_aset"]["pin-api"] = {
+            "status": "dipakai", "ref": "pin-api api Baghdad"}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J pin-api dipakai FAILs (api dihapus)",
+               rc == 1 and "pin-api" in out and "api dihapus" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["inventaris_aset"]["environment"] = {
+            "status": "tidak-dipakai", "alasan": "cuma base+wash"}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J environment tidak-dipakai di beat peta FAILs",
+               rc == 1 and "contradicts beat content" in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["inventaris_aset"]["environment"]["sublayer"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J zoom kontinu tanpa sublayer kota/label/jalan FAILs",
+               rc == 1 and "sublayer" in out and "missing" in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["inventaris_aset"]["environment"]["sublayer"]["jalan"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J sublayer jalan hilang FAILs (tidak diam-diam)",
+               rc == 1 and "sublayer 'jalan' hilang" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["inventaris_aset"]["environment"]["sublayer"]["jalan"] = {
+            "status": "tidak-dipakai", "alasan": ""}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J sublayer jalan tanpa alasan FAILs",
+               rc == 1 and "sublayer 'jalan' tidak-dipakai tanpa alasan" in out, out)
+        m["beats"][1]["inventaris_aset"]["environment"]["sublayer"]["jalan"] = {
+            "status": "tidak-dipakai",
+            "alasan": "pita world, road fade-in di zoom menengah"}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J road furniture vs sublayer jalan tidak-dipakai FAILs",
+               rc == 1 and "contradicts furniture road" in out, out)
+        m["beats"][1]["furniture"].remove("road")
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J jalan tidak-dipakai beralasan tanpa road PASSes",
+               rc == 0 and "PASS" in out, out)
+        # folder baru tertangkap: kategori dibaca dari disk, bukan
+        # daftar ketik — simulasikan folder bertambah satu.
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("shotplan_check_inv", CHECK)
+        _mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+        _cats = _mod.kategori_raw_asset()
+        _real = sorted(d.name for d in (HERE.parents[3] / "03-raw-asset").iterdir()
+                       if d.is_dir() and d.name != "__pycache__"
+                       and not d.name.startswith("."))
+        expect("04-J kategori = folder nyata 03-raw-asset",
+               _cats == _real and len(_cats) >= 18, str(_cats))
+        _orig = _mod.kategori_raw_asset
+        _mod.kategori_raw_asset = lambda: _cats + ["kategori-baru-uji"]
+        _fails = []
+        _mod.check_inventaris_aset("X", good["beats"][1], _fails)
+        _mod.kategori_raw_asset = _orig
+        expect("04-J folder baru otomatis wajib di inventaris",
+               any("kategori-baru-uji" in f and "hilang" in f
+                   for f in _fails), str(_fails))
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

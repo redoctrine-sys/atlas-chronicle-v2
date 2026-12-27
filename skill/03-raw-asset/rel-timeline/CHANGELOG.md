@@ -1,5 +1,25 @@
 # Changelog — rel-timeline
 
+## [1.5.0] - 2026-12-27
+
+- Who: Kowalski, atas arahan Skipper 2026-12-27 14:19 WIB
+  ("prolog better di prolog ga pakai still tapi pakai world
+  map. Sehingga ketika zoom itu natural"). Tidak ada file
+  dihapus.
+- What: tile PROLOG Rel Timeline = world map terkunci
+  environment (20261225-...-world-map-base-3840.png, LOCKED
+  2026-12-25 22:41, composite reference look bukan plain
+  tier/bahan uji) utuh contain-fit di tile v7, latar blur dari
+  peta yang sama; builder `rel_timeline_collage.py`
+  --world-map (default path repo itu), render collage v1.5.0
+  alpha+gabungan, sheet vonis di your_files. Still P02 tetap
+  aset episode di still-card, hanya bukan tile prolog lagi.
+  Model v7 utuh: 24 entri, lebar 124 px, celah 5 px, leader
+  dot+ring (cek builder lolos). Mode zoom-in Rel Timeline
+  penuh tidak dibangun (catatan 14:03 tetap catat saja).
+- Why: urutan Rel Timeline -> world map -> zoom kontinu harus
+  terasa satu zoom-in natural, bukan still lalu lompat peta.
+
 ## [1.4.1] - 2026-12-27
 
 - Who: Kowalski, atas kata Skipper 2026-12-27 14:16 WIB

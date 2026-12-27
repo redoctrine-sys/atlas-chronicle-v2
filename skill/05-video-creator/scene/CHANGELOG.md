@@ -1,5 +1,17 @@
 # Changelog — scene
 
+## [1.9.0] - 2026-12-27
+
+- Who: Kowalski, review Opus 2026-12-27 P1-2 atas aturan
+  inventaris Skipper 2026-12-27 14:19. Tidak ada file dihapus.
+- What: blok_renderer gate_manifest meneruskan
+  `inventaris_aset` dari config per beat (+ `inventaris_rel`
+  untuk beat REL) ke manifest gate; tidak diisi otomatis
+  alasan generik — config tanpa inventaris ditolak G-SHOT
+  item 26 dengan jujur, perencana wajib mengisinya.
+- Why: renderer tidak boleh jadi jalan pintas melewati gate
+  inventaris, dan tidak boleh mengarang inventaris sendiri.
+
 ## [1.8.0] - 2026-12-27
 
 - Who: Kowalski (lane perbaikan P0 review ulang Opus 20261227-opus-review-ulang-preventif-prolog), atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.

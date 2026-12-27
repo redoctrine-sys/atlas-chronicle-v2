@@ -186,6 +186,33 @@ wording below (episode-1 v4 lock stands for ep1 only).
   Composite HELDs a continuous-zoom sheet and FAILs render;
   plain tiers remain BELUM ADA until a tier render exists.
 
+## §1K Sea/base wash acuan world terkunci [TEST pending Skipper]
+
+[TEST pending Skipper, entered 2026-12-27 14:24 WIB atas
+pertanyaan Skipper "Terus gimana?" soal base wash — BELUM
+dikunci, menunggu vonis mata Skipper atas sheet
+sebelum/sesudah di your_files] Usulan: sea/base wash di world
+dan **semua pita zoom kontinu** disamakan ke acuan world
+terkunci 2026-12-25 22:41 WIB (regional A parchment tan/sepia
+bertekstur DEM, `result/world-map/20261225-baghdad-environment-world-map-base-3840.png`
+sha256 `d8bb5878…cbe7b1f`, MANIFEST status LOCKED; sea cream
+parchment `SEA_WORLD_MICRO` pigmen (248,219,170) opacity 0,75
+target hasil (242,215,167), wash politik versi lama saat itu),
+**bukan** sea opsi B §1E (pigmen biru (172,199,217) opacity
+rata-rata 0,525) yang menyimpang di klip zoom kontinu. §1E
+tetap terkunci untuk panel base-map region/tactical contohnya;
+yang diusulkan berubah hanya sea pada jalur zoom kontinu
+world→dekat supaya tidak ada lompatan warna laut antar pita.
+Render dari sumber per pita (§1I), bukan crop-zoom PNG dan
+bukan patch grading di atas frame jadi. Wash politik tetap
+hanya area event (§1D/shot-rules prolog), area non-event
+non-wash, tanpa api, environment ≤5% screen. Jalur uji:
+`scripts/plain_tier.py --sea acuan-terkunci` (default tetap
+`opsi-b` sampai vonis). Asal aset sheet (§1J): base render
+dari sumber DEM Terrarium + Cliopatria CC BY 4.0 + Natural
+Earth public domain, acuan terkunci di atas; frame uji
+berlabel UJI di sheet, bukan vonis final.
+
 ## §1E Base map opsi B rapat — canonical home
 
 [LOCKED Skipper 2026-12-26 22:01 WIB] "Opsi B kunci", atas sheet

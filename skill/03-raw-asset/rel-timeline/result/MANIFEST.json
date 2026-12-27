@@ -333,5 +333,21 @@
   "licence": "Project-proprietary (own generated artwork)",
   "status": "test — render collage v7 dengan still PROLOG asli, menunggu vonis Skipper",
   "source": "rel_timeline_collage.py, layer terkunci result/"
+ },
+ {
+  "name": "collage/20261227-baghdad-rel-timeline-collage-alpha-v1.5.0.png",
+  "size": 1172392,
+  "sha256": "231bbac48cfe936c8e9f4591bd5a4aa17e956f7871c619092f3dbbc8d09a288d",
+  "licence": "Project-proprietary (own generated artwork); tile prolog world map own render Cliopatria CC BY 4.0 + Natural Earth public domain, attribution mandatory (environment MANIFEST)",
+  "status": "test — render collage v7 tile PROLOG world map terkunci environment (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
+  "source": "rel_timeline_collage.py --world-map environment/result/world-map/20261225-baghdad-environment-world-map-base-3840.png (LOCKED 2026-12-25 22:41), layer terkunci result/, still-card blok+epilog"
+ },
+ {
+  "name": "collage/20261227-baghdad-rel-timeline-collage-gabungan-v1.5.0.png",
+  "size": 4928839,
+  "sha256": "867547673601138933c600489d4d434e73c5b0b0f1556ac87e2a8d0ba23f983e",
+  "licence": "Project-proprietary (own generated artwork); tile prolog world map own render Cliopatria CC BY 4.0 + Natural Earth public domain, attribution mandatory (environment MANIFEST)",
+  "status": "test — render collage v7 tile PROLOG world map terkunci environment (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
+  "source": "rel_timeline_collage.py --world-map environment/result/world-map/20261225-baghdad-environment-world-map-base-3840.png (LOCKED 2026-12-25 22:41), layer terkunci result/, still-card blok+epilog"
  }
 ]

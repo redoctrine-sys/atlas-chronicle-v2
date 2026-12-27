@@ -1,6 +1,33 @@
 # Changelog — story-and-shots
 
 
+## [2.6.0] - 2026-12-27
+
+- Who: Kowalski, atas perintah Skipper 2026-12-27 14:19 WIB
+  ("Lakukan"). Tidak ada file dihapus, JPG plain-tier tidak
+  disentuh.
+- What: inventaris raw asset keseluruhan per beat [LOCKED]:
+  aturan di creator/shot-rules.md (rumah kanonik), kontrak
+  `inventaris_aset` di manifest-contract, G-SHOT item 26 di
+  review-checklist. Checker shotplan_check.py membaca kategori
+  dari folder nyata skill/03-raw-asset (SKILL.md dirs, 18 saat
+  ini) saat jalan — folder baru otomatis wajib, kategori
+  karangan/basi FAIL; tiap beat dipakai+ref spesifik atau
+  tidak-dipakai+alasan, kosong/tanpa alasan FAIL sheet+render;
+  kontradiksi isi beat FAIL; furniture road wajib layer
+  road/jalan disebut di ref environment (§1G), label wajib
+  layer penamaan (§1H); pin-api dipakai FAIL; bukti G-SHOT
+  mengikat daftar kategori. Fixture-good diberi inventaris
+  lengkap, probe 04-J break-one-thing ditambah (146/146); review Opus P1 diperbaiki: sublayer kota/label/jalan terstruktur di beat kontinu, folder tanpa SKILL.md FAIL bernama, contoh prolog base regional A komposit HELD jujur (plain tier BELUM ADA).
+  Contoh prolog nyata berlabel CONTOH di
+  result/shot-manifest/20261227-...-prolog-contoh-inventaris-
+  v1.0.0.json (Rel Thumbnail/Timeline tile world map -> world
+  non-wash -> zoom menengah -> dekat, kota/label/jalan
+  dipakai); shot plan prolog G-SHOT nyata belum ada di repo.
+- Why: beat zoom prolog kemarin cuma base+wash, daftar
+  kota/penamaan/jalan hilang diam-diam karena shot plan tidak
+  mengecek raw asset keseluruhan.
+
 ## [2.5.0] - 2026-12-27
 
 - Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.

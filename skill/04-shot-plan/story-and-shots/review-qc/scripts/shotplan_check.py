@@ -100,6 +100,25 @@ review Opus P0-2]: furniture pin-api, simbol api, dan efek
 api-berdenyut FAIL tanpa syarat (city-pin di sampingnya tidak
 menyelamatkan); ketiganya keluar dari kosakata kontrak.
 
+Inventaris raw asset keseluruhan per beat [LOCKED Skipper
+2026-12-27 14:19 WIB "Lakukan"]: every beat carries
+inventaris_aset covering EVERY category folder that really
+exists in skill/03-raw-asset at check time (a directory with a
+SKILL.md; the list is read from disk, never typed here, so a new
+folder is caught automatically and a stale/unknown category
+FAILs). Each category is dipakai with a specific ref, or
+tidak-dipakai with a reason; missing/empty/reasonless FAILs at
+every stage, sheet included — a category may not silently
+vanish the way city/name/road layers vanished from the prologue
+zoom beats (base+wash only). Cross-checks: beat content that
+obviously uses a category (peran, furniture, pasukan, simbol)
+may not declare it tidak-dipakai; furniture road requires the
+environment ref to name the road/jalan layer (§1G) and label
+furniture requires typography/environment ref to name the label
+layer (§1H); pin-api dipakai FAILs (api dihapus semua). The
+G-SHOT bukti binds the category list, so adding a raw-asset
+folder stales old proofs.
+
 Lane A raw-asset kapan-pakai (Opus review 2026-12-26 23:05 WIB,
 applied same night): pasukan[].wujud banner|blok|kapal is the
 representation field — banner cloth + pasukan[] on kontinu is the
@@ -940,6 +959,226 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
                             "HELD for zoom sheet (environment §1D: plain "
                             "base tiers BELUM ADA)")
 
+# --- Inventaris raw asset keseluruhan [LOCKED Skipper 2026-12-27] ---
+def kategori_raw_asset():
+    """Category list read from the real folders at check time.
+
+    A category is every directory directly under
+    skill/03-raw-asset except __pycache__/dot-dirs (18 at
+    2026-12-27, each carrying SKILL.md). Nothing is typed here:
+    a folder added later is required automatically even before
+    its SKILL.md exists — and then FAILs by name for the missing
+    SKILL.md (review Opus 2026-12-27 P1-3), so a new folder can
+    never slip past by being unfinished."""
+    root = (pathlib.Path(__file__).resolve().parents[4]
+            / "03-raw-asset")
+    if not root.is_dir():
+        return []
+    return sorted(d.name for d in root.iterdir()
+                  if d.is_dir() and d.name != "__pycache__"
+                  and not d.name.startswith("."))
+
+def _teks_sah(v):
+    if not isinstance(v, str):
+        return False
+    t = v.strip()
+    return (len(t) >= 8 and any(c.isalpha() for c in t)
+            and t.lower() not in ANCHOR_PLACEHOLDER
+            and t.lower() not in ("tidak", "tidak dipakai",
+                                  "tidak ada", "n/a -", "uji"))
+
+def check_inventaris_aset(k, b, fails):
+    """inventaris_aset: every raw-asset category, dipakai+ref or
+    tidak-dipakai+alasan. Kosong/tanpa alasan = FAIL (Skipper
+    2026-12-27). Returns {kategori: status} for cross-checks."""
+    cats = kategori_raw_asset()
+    if not cats:
+        fails.append(f"{k}: inventaris_aset NOT MEASURED: no "
+                     "03-raw-asset category folders found on disk")
+        return {}
+    inv = b.get("inventaris_aset")
+    if not isinstance(inv, dict) or not inv:
+        fails.append(
+            f"{k}: inventaris_aset missing/empty: every beat wajib "
+            f"inventaris raw asset keseluruhan ({len(cats)} kategori: "
+            f"{', '.join(cats)}), dipakai+ref atau "
+            "tidak-dipakai+alasan; kosong tanpa alasan = FAIL render "
+            "(Skipper 2026-12-27)")
+        return {}
+    root = (pathlib.Path(__file__).resolve().parents[4]
+            / "03-raw-asset")
+    for cat in cats:
+        if not (root / cat / "SKILL.md").is_file():
+            fails.append(f"{k}: kategori raw-asset {cat!r} tanpa "
+                         "SKILL.md: folder baru belum jadi skill, "
+                         "inventaris tetap wajib dan foldernya "
+                         "wajib dilengkapi (Opus P1-3)")
+    status = {}
+    for cat in cats:
+        if cat not in inv:
+            fails.append(f"{k}: inventaris_aset kategori {cat!r} "
+                         "hilang: wajib dipakai+ref atau "
+                         "tidak-dipakai+alasan, tidak boleh hilang "
+                         "diam-diam (Skipper 2026-12-27)")
+            continue
+        e = inv[cat]
+        if not isinstance(e, dict):
+            fails.append(f"{k}: inventaris_aset[{cat!r}] must be "
+                         "{status: dipakai|tidak-dipakai, ref|alasan}, "
+                         f"got {type(e).__name__} {e!r}")
+            continue
+        st = e.get("status")
+        if st not in ("dipakai", "tidak-dipakai"):
+            fails.append(f"{k}: inventaris_aset[{cat!r}].status "
+                         f"{st!r} invalid: dipakai|tidak-dipakai")
+            continue
+        status[cat] = st
+        if st == "dipakai":
+            refs = e.get("ref")
+            ok = _teks_sah(refs) or (
+                isinstance(refs, list) and refs
+                and all(_teks_sah(r) for r in refs))
+            if not ok:
+                fails.append(f"{k}: inventaris_aset[{cat!r}] dipakai "
+                             "tanpa ref spesifik (aset/ref wajib "
+                             "disebut, bukan kosong)")
+            if cat == "pin-api":
+                fails.append(f"{k}: inventaris_aset['pin-api'] "
+                             "dipakai but api dihapus semua termasuk "
+                             "Baghdad (Skipper 2026-12-27) — "
+                             "tidak-dipakai dengan alasan itu")
+        else:
+            if not _teks_sah(e.get("alasan")):
+                fails.append(f"{k}: inventaris_aset[{cat!r}] "
+                             "tidak-dipakai tanpa alasan: kosong "
+                             "tanpa alasan = FAIL render "
+                             "(Skipper 2026-12-27)")
+    for cat in inv:
+        if cat not in cats:
+            fails.append(f"{k}: inventaris_aset kategori {cat!r} "
+                         "tidak ada di 03-raw-asset (folder nyata: "
+                         f"{', '.join(cats)}): kategori karangan/"
+                         "basi FAIL")
+    # Cross-checks: declared beat content may not contradict the
+    # inventory (the inventory is a decision record, not a form
+    # to fill blind). Only obvious, locked mappings are enforced.
+    furn = set(furniture_jenis(b))
+    simbol = {e.get("jenis") for e in b.get("simbol") or []
+              if isinstance(e, dict)} if isinstance(
+                  b.get("simbol"), list) else set()
+    wajib = {}
+    if b.get("peran") == "peta":
+        wajib["environment"] = "peran peta"
+    if b.get("peran") == "still":
+        wajib["still"] = "peran still"
+    if b.get("peran") == "data":
+        wajib["data-sheets"] = "peran data"
+    pasukan = b.get("pasukan") if isinstance(
+        b.get("pasukan"), list) else []
+    if any(not isinstance(x, dict) or x.get("wujud") in (None, "blok")
+           for x in pasukan):
+        wajib["troop"] = "pasukan[] wujud blok"
+    if any(isinstance(x, dict) and x.get("wujud") == "kapal"
+           for x in pasukan):
+        wajib["ship"] = "pasukan wujud kapal"
+    if isinstance(b.get("popup"), dict) and b["popup"].get("aset_ref"):
+        wajib["still"] = "popup still"
+    if "city-pin" in furn or simbol & {"pin-besar", "pin-sedang",
+                                       "pin-kecil"}:
+        wajib["city-pin"] = "city-pin furniture/simbol pin"
+    if furn & {"shield", "shield-kota"}:
+        wajib["shield"] = "shield/shield-kota furniture"
+    if furn & {"banner", "banner-nama", "label-pasukan"}:
+        wajib["banner-label"] = "banner/banner-nama furniture"
+    if "kapal" in furn or "kapal" in simbol:
+        wajib["ship"] = "kapal furniture/simbol"
+    if simbol & SIMBOL_KEPUNG:
+        wajib["kepung"] = "simbol kepung"
+    if simbol & SIMBOL_PANAH:
+        wajib["panah-gerak"] = "simbol panah"
+    if "contact" in furn or "contact" in simbol:
+        wajib["panah-contact"] = "contact furniture/simbol"
+    if furn & {"subtitle", "label-kota", "label-wilayah",
+               "label-sungai", "label-laut", "label-danau",
+               "label-pegunungan", "label-geografi", "label-ai",
+               "tahun", "kartu-tanggal", "judul-act",
+               "kartu-quote", "legend", "inset"}:
+        wajib["typography"] = "label/subtitle/legend furniture"
+    for cat, why in sorted(wajib.items()):
+        if status.get(cat) == "tidak-dipakai":
+            fails.append(f"{k}: inventaris_aset[{cat!r}] "
+                         f"tidak-dipakai contradicts beat content "
+                         f"({why} declared): inventory must match "
+                         "what the beat actually uses")
+    if b.get("peran") == "rel" and status.get(
+            "rel-timeline") == "tidak-dipakai" and status.get(
+            "rel-thumbnail") == "tidak-dipakai":
+        fails.append(f"{k}: peran rel but inventaris_aset "
+                     "rel-timeline and rel-thumbnail both "
+                     "tidak-dipakai: a rel beat uses one of them")
+    # The 2026-12-27 prologue defect, gated structurally (review
+    # Opus P1-1): on a continuous-zoom map beat the environment
+    # entry carries sublayer {kota, label, jalan}, each
+    # dipakai+ref or tidak-dipakai+alasan. A zoom beat that
+    # simply never declares road can no longer pass silent —
+    # jalan must be decided, and furniture road/label/city-pin
+    # force the matching sublayer dipakai. Regex on free text
+    # (which accepted "road/jalan belum") is gone.
+    zoom = b.get("zoom") if isinstance(b.get("zoom"), dict) else {}
+    if b.get("peran") == "peta" and zoom.get("jenis") == "kontinu":
+        env = inv.get("environment") if isinstance(inv, dict) else None
+        sub = env.get("sublayer") if isinstance(env, dict) else None
+        if not isinstance(sub, dict) or not sub:
+            fails.append(
+                f"{k}: inventaris_aset['environment'].sublayer "
+                "missing on kontinu map beat: kota/label/jalan "
+                "wajib diputuskan satu-satu (dipakai+ref atau "
+                "tidak-dipakai+alasan); kota/penamaan/jalan tidak "
+                "boleh hilang diam-diam dari beat zoom "
+                "(Skipper 2026-12-27, Opus P1-1)")
+            sub = {}
+        paksa = {}
+        if "road" in furn:
+            paksa["jalan"] = "furniture road (§1G)"
+        if furn & {"label-kota", "label-wilayah", "label-sungai",
+                   "label-laut", "label-danau", "label-pegunungan",
+                   "label-geografi"}:
+            paksa["label"] = "label furniture (§1H)"
+        if "city-pin" in furn or simbol & {"pin-besar",
+                                           "pin-sedang",
+                                           "pin-kecil"}:
+            paksa["kota"] = "city-pin furniture/simbol pin"
+        for nama_sub in ("kota", "label", "jalan"):
+            e = sub.get(nama_sub)
+            if not isinstance(e, dict):
+                fails.append(
+                    f"{k}: sublayer {nama_sub!r} hilang di beat "
+                    "zoom kontinu: wajib dipakai+ref atau "
+                    "tidak-dipakai+alasan (Opus P1-1)")
+                continue
+            st = e.get("status")
+            if st == "dipakai" and not _teks_sah(e.get("ref")):
+                fails.append(f"{k}: sublayer {nama_sub!r} dipakai "
+                             "tanpa ref spesifik")
+            elif st == "tidak-dipakai" and not _teks_sah(
+                    e.get("alasan")):
+                fails.append(f"{k}: sublayer {nama_sub!r} "
+                             "tidak-dipakai tanpa alasan: kosong "
+                             "tanpa alasan = FAIL")
+            elif st not in ("dipakai", "tidak-dipakai"):
+                fails.append(f"{k}: sublayer {nama_sub!r}.status "
+                             f"{st!r} invalid")
+            if nama_sub in paksa and st == "tidak-dipakai":
+                fails.append(
+                    f"{k}: sublayer {nama_sub!r} tidak-dipakai "
+                    f"contradicts {paksa[nama_sub]} declared")
+        for nama_sub in sub:
+            if nama_sub not in ("kota", "label", "jalan"):
+                fails.append(f"{k}: sublayer {nama_sub!r} tidak "
+                             "dikenal (kota|label|jalan)")
+    return status
+
+
 def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     fails, warns, held, infos = [], [], [], []
     if not isinstance(m, dict):
@@ -1023,6 +1262,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                                              "gambar.aset_ref")
             for ref in extra_refs:
                 check_asset_status(k, ref, assets, stage, fails, warns, held)
+        check_inventaris_aset(k, b, fails)
         fb = b.get("fallback")
         if not isinstance(fb, int) or isinstance(fb, bool) or fb != 0:
             fails.append(f"{k}: fallback must be integer 0, got {fb!r}")
@@ -1597,6 +1837,10 @@ def cek_bukti(manifest_path, bukti_path, blok=None):
     if bukti.get("checker_sha256") != _sha256_file(__file__):
         return False, ("G-SHOT bukti was issued by a different "
                        "shotplan_check.py; re-run the gate")
+    if bukti.get("kategori_raw_asset") != kategori_raw_asset():
+        return False, ("G-SHOT bukti stale: daftar kategori "
+                       "03-raw-asset berubah sejak PASS (folder "
+                       "bertambah/berkurang); re-run the gate")
     for dep, path in _bukti_deps().items():
         if (bukti.get("deps_sha256") or {}).get(dep) != _sha256_file(path):
             return False, (f"G-SHOT bukti stale: {dep} changed since "
@@ -1731,6 +1975,7 @@ def main():
                                       for x in a.asset_manifest],
             "beats": len(beats),
             "blok": m.get("blok") if isinstance(m, dict) else None,
+            "kategori_raw_asset": kategori_raw_asset(),
             "deps_sha256": {k2: _sha256_file(v2)
                             for k2, v2 in _bukti_deps().items()},
             "manual_items": "open",

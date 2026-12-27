@@ -1,0 +1,600 @@
+{
+ "blok": "PROLOG-CONTOH",
+ "naskah_sha256": "contoh-bukan-naskah-terkunci",
+ "vo_manifest": "contoh",
+ "aset_manifest": "contoh",
+ "baris_wajib": [
+  "P00",
+  "P01",
+  "P02",
+  "P03"
+ ],
+ "rel_checklist": {
+  "background": "pass",
+  "rel": "pass",
+  "script": "pass",
+  "still": "pass",
+  "map": "pass"
+ },
+ "jn_hening": [],
+ "beats": [
+  {
+   "kode": "P-R",
+   "baris": [
+    "P00"
+   ],
+   "vo": "The world, in the years around Baghdad's fall.",
+   "peran": "rel",
+   "aset_ref": "rel-thumbnail+rel-timeline prolog (tile prolog = world map, bukan still P02)",
+   "peta_jenis": "peta",
+   "teks_layar": [],
+   "efek": [],
+   "fallback": 0,
+   "durasi_detik": 4,
+   "catatan": "CONTOH inventaris prolog 2026-12-27, bukan naskah terkunci. Tile prolog Rel Timeline = world map supaya zoom in natural (Skipper 2026-12-27 14:19); still P02 tetap aset episode, bukan tile prolog.",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pin kota ditampilkan di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "world map tile prolog Rel Timeline (base regional A komposit terkunci 2026-12-25 22:41, wash terbakar di acuan) siap zoom in natural"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "dipakai",
+     "ref": "Rel Thumbnail terkunci (parchment+wash+font) layar pertama prolog"
+    },
+    "rel-timeline": {
+     "status": "dipakai",
+     "ref": "Rel Timeline collage v7 terkunci, tile prolog = world map (bukan still P02)"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": "still kolase blok Rel Timeline v7 (tile prolog sendiri world map, bukan still P02)"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font Rel Thumbnail/Timeline terkunci + subtitle plakat"
+    }
+   }
+  },
+  {
+   "kode": "P-01",
+   "baris": [
+    "P01"
+   ],
+   "vo": "This is the world before the zoom.",
+   "peran": "peta",
+   "aset_ref": "environment world map non-wash",
+   "durasi_detik": 5,
+   "frame_km": 12000,
+   "kanvas": {
+    "id": "world",
+    "frame_km": 12000
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 1,
+    "ke": 1,
+    "gerak": "tahan"
+   },
+   "efek": [
+    {
+     "jenis": "highlight",
+     "kata_pemicu": "world",
+     "durasi_detik": 1.0,
+     "mulai": 1.0,
+     "target": "Baghdad",
+     "redup": [],
+     "keadaan_akhir": "Baghdad terang"
+    },
+    {
+     "jenis": "label-stagger",
+     "kata_pemicu": "world",
+     "durasi_detik": 0.8,
+     "mulai": 3.0,
+     "target": "label kota",
+     "redup": [],
+     "keadaan_akhir": "label kota terbaca"
+    }
+   ],
+   "teks_layar": [],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "world map non-wash dulu, zoom sesudahnya (prolog terkunci)",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "kompas",
+    "subtitle",
+    "border",
+    "city-pin"
+   ],
+   "negara_vo": [],
+   "mask": [],
+   "jenis_base": "komposit",
+   "rute_aset": "render-data",
+   "kredit_game": "tidak",
+   "catatan": "CONTOH: world non-wash, wash belum menyala (area event belum tiba); kota/label ikut dari awal zoom band world. Base sebenarnya regional A komposit acuan terkunci 2026-12-25 22:41 (bukan opsi B, bukan plain tier: plain tier §1D BELUM ADA, celah dicatat di sini; contoh ini HELD di sheet karena komposit, bukan PASS render).",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin kota penting (besar/sedang/kecil terkunci) di world map"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "world map base regional A komposit acuan terkunci non-wash dituju (plain tier BELUM ADA) + daftar kota 87 entri + label penamaan kota §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri, pin kota penting world"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota §1H pita world"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "pita world: road hanya pita region/tactical-equivalent (§1G), fade-in saat zoom menengah"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah §1H dynamic + subtitle plakat light/subtle"
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   }
+  },
+  {
+   "kode": "P-02",
+   "baris": [
+    "P02"
+   ],
+   "vo": "Zoom toward Baghdad, the Abbasid capital.",
+   "peran": "peta",
+   "aset_ref": "environment zoom kontinu menengah",
+   "durasi_detik": 6,
+   "frame_km": 2000,
+   "kanvas": {
+    "id": "world",
+    "frame_km": 2000
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 1,
+    "ke": 3,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Baghdad"
+   },
+   "efek": [
+    {
+     "jenis": "wash-reveal",
+     "kata_pemicu": "Baghdad",
+     "durasi_detik": 1.5,
+     "mulai": 2.0,
+     "target": "wash abbasid area event",
+     "redup": [],
+     "keadaan_akhir": "wash hanya area event menyala"
+    }
+   ],
+   "teks_layar": [
+    "Baghdad"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "zoom kontinu world ke menengah, mendarat di kata Baghdad",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "road",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "negara_vo": [
+    "abbasid"
+   ],
+   "mask": [
+    "abbasid"
+   ],
+   "jenis_base": "komposit",
+   "rute_aset": "render-data",
+   "kredit_game": "tidak",
+   "identitas_pihak": [
+    {
+     "pihak": "abbasid",
+     "cara": "label-wilayah",
+     "alasan": "wilayah disebut VO, satu nama peta"
+    }
+   ],
+   "catatan": "CONTOH: kota/penamaan/jalan ride the zoom fade-in per pita (camera-rules 2026-12-27 14:01), bukan absen sampai stop frame. Base sebenarnya regional A komposit acuan terkunci 2026-12-25 22:41 (bukan opsi B, bukan plain tier: plain tier §1D BELUM ADA, celah dicatat di sini; contoh ini HELD di sheet karena komposit, bukan PASS render).",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin kota penting Baghdad + kota sekitar (terkunci)"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "render-dari-sumber mengikuti acuan base regional A terkunci (plain tier BELUM ADA) zoom menengah + wash abbasid area event + daftar kota 87 entri + road/jalan layer alpha §1G pita region-equivalent + label penamaan kota/wilayah/sungai §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + city-pin Baghdad"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/wilayah/sungai §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita region-equivalent"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah/sungai §1H dynamic + tahun pop-up merah + subtitle plakat"
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   }
+  },
+  {
+   "kode": "P-03",
+   "baris": [
+    "P03"
+   ],
+   "vo": "Baghdad, centre of learning and wealth.",
+   "peran": "peta",
+   "aset_ref": "environment zoom kontinu dekat",
+   "durasi_detik": 5,
+   "frame_km": 800,
+   "kanvas": {
+    "id": "world",
+    "frame_km": 800
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 3,
+    "ke": 5,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Baghdad"
+   },
+   "efek": [
+    {
+     "jenis": "highlight",
+     "kata_pemicu": "Baghdad",
+     "durasi_detik": 1.0,
+     "mulai": 1.0,
+     "target": "Baghdad",
+     "redup": [],
+     "keadaan_akhir": "Baghdad terang"
+    },
+    {
+     "jenis": "label-stagger",
+     "kata_pemicu": "Baghdad",
+     "durasi_detik": 0.8,
+     "mulai": 3.0,
+     "target": "label kota",
+     "redup": [],
+     "keadaan_akhir": "label kota terbaca"
+    }
+   ],
+   "teks_layar": [
+    "Baghdad"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "zoom kontinu menengah ke dekat, mendarat di kata Baghdad",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "label-sungai",
+    "label-pegunungan",
+    "road",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "negara_vo": [],
+   "mask": [],
+   "jenis_base": "komposit",
+   "rute_aset": "render-data",
+   "kredit_game": "tidak",
+   "catatan": "CONTOH: frame dekat tetap kota/label/jalan dipakai; tanpa api. Base sebenarnya regional A komposit acuan terkunci 2026-12-25 22:41 (bukan opsi B, bukan plain tier: plain tier §1D BELUM ADA, celah dicatat di sini; contoh ini HELD di sheet karena komposit, bukan PASS render).",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin Baghdad besar + kota sekitar sedang/kecil (terkunci)"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "render-dari-sumber mengikuti acuan base regional A terkunci (plain tier BELUM ADA) zoom dekat + daftar kota 87 entri + road/jalan layer alpha §1G pita tactical-equivalent + label penamaan kota/wilayah/sungai/pegunungan §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + city-pin Baghdad besar"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/sungai/pegunungan §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
+      }
+     }
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah/sungai/pegunungan §1H dynamic + tahun pop-up merah + subtitle plakat"
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   }
+  }
+ ],
+ "catatan": "CONTOH penerapan inventaris raw asset keseluruhan per beat (Skipper 2026-12-27 14:19) pada beat prolog Rel Thumbnail/Rel Timeline -> world non-wash -> zoom menengah -> zoom dekat. Bukan shot plan prolog terkunci: VO contoh, aset_ref contoh; shot plan prolog nyata tidak ada sebagai manifest G-SHOT di repo (siapkan_prolog.py membaca data di luar repo). Tile prolog Rel Timeline = world map, bukan still P02."
+}

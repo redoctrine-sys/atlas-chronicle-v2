@@ -2,7 +2,8 @@
 """Renderer peta opsi C penuh — pengganti renderer legacy.
 
 Aturan kanonik: environment-rules §1L palet v4, §1M wash
-opsi C [LOCKED Skipper 2026-12-27 18:24] (border tebal tinta
+opsi C [LOCKED Skipper 2026-12-27 18:24, ditegaskan 19:41
+"Opsi C"] (border tebal tinta
 warna area + tint tipis 0,20 + garis temu dua area satu border
 bersama tinta gelap netral, bukan dua tinta berdampingan,
 pigmen jauh land/sea dan bukan biru laut), §1N urutan layer
@@ -27,7 +28,7 @@ Dipakai fixture environment + gate 08-qc (gate_aturan
 import numpy as np
 
 from wash_warna import (WASH_DELTA_E_MIN, WASH_MODEL_TERKUNCI,
-                        WASH_TINT_TERKUNCI,
+                        WASH_REVEAL_TERKUNCI, WASH_TINT_TERKUNCI,
                         border_untuk_frame_km,
                         garis_temu_untuk_frame_km, rgb_sah,
                         wash_delta_e_min, wash_level_dunia)
@@ -105,7 +106,8 @@ def deklarasi_dari_areas(areas, frame_km=None):
              "model": WASH_MODEL_TERKUNCI,
              "tint": WASH_TINT_TERKUNCI,
              "border": border_untuk_frame_km(frame_km),
-             "garis_temu": garis_temu_untuk_frame_km(frame_km)}
+             "garis_temu": garis_temu_untuk_frame_km(frame_km),
+             "reveal": WASH_REVEAL_TERKUNCI}
             for a in _validasi_area(areas)]
 
 

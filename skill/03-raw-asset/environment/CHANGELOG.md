@@ -1,5 +1,13 @@
 # Changelog — environment
 
+## [2026-12-27] Wash model vonis opsi C + reveal 30s (Skipper 19:41)
+
+- Pertanyaan 1 §1O selesai: "Opsi C" — border+tint, dunia
+  tint saja, reveal sesudah kamera settle; motif D kalah.
+- Gate wash_warna.py: field reveal wajib per entri wash
+  (04+08), renderer deklarasi ikut; negatif reveal salah/
+  hilang FAIL di fixture gate 08.
+
 ## [2026-12-27] Model acuan prolog 30s manual §1O (Skipper 19:38)
 
 - Model 30s manual jadi acuan shot-plan/renderer, full kurang.

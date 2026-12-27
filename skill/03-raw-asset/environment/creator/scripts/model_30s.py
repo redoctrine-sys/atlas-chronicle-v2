@@ -4,9 +4,11 @@
 Satu definisi deklarasi model 30s; dipakai gate 08. Angka
 kepadatan label TIDAK dikunci di sini (pertanyaan terbuka
 Skipper: label kaya 23-24 manual vs furniture renggang §1A).
-Wash model/colour juga tidak diputuskan modul ini: motif D
-manual vs opsi C terkunci 18:24 + tint dunia 18:41 menunggu
-vonis Skipper, gate wash tetap wash_warna.py §1M.
+Wash model diputuskan Skipper 2026-12-27 19:41 "Opsi C":
+opsi C border+tint, dunia tint saja, reveal sesudah kamera
+settle ala 30s — ditegakkan wash_warna.py §1M (field
+reveal per entri wash), bukan modul ini. Wash colour per
+pihak masih pertanyaan terbuka §1O.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",

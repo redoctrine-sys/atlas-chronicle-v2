@@ -49,6 +49,11 @@ WASH_GARIS_TEMU_TERKUNCI = "satu-border-bersama-tinta-gelap-netral"
 WASH_FRAME_KM_DUNIA_MIN = 8000
 WASH_BORDER_DUNIA = "tanpa-border-tint-saja"
 WASH_GARIS_TEMU_DUNIA = "tanpa-border-tint-saja"
+# [LOCKED Skipper 2026-12-27 19:41 "Opsi C"] model opsi C
+# dengan rasa reveal model 30s: wash baru reveal sesudah
+# kamera settle (hold non-wash dulu), bukan tampil sejak
+# keyframe zoom pertama. Motif D manual tidak menang.
+WASH_REVEAL_TERKUNCI = "sesudah-kamera-settle"
 
 
 def wash_level_dunia(frame_km):
@@ -192,6 +197,15 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
                 "wash %r tint %r bukan 0,20 terkunci opsi C "
                 "(environment §1M [LOCKED Skipper 2026-12-27 "
                 "18:24])" % (negara, tint))
+        if entri.get("reveal") != WASH_REVEAL_TERKUNCI:
+            galat.append(
+                "wash %r reveal %r bukan %r: opsi C dengan "
+                "rasa reveal model 30s, wash baru muncul "
+                "sesudah kamera settle, bukan sejak keyframe "
+                "zoom pertama (environment §1M/§1O [LOCKED "
+                "Skipper 2026-12-27 19:41 \"Opsi C\"])"
+                % (negara, entri.get("reveal"),
+                   WASH_REVEAL_TERKUNCI))
         border_wajib = border_untuk_frame_km(frame_km)
         if entri.get("border") != border_wajib:
             galat.append(

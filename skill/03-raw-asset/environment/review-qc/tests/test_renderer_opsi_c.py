@@ -53,6 +53,7 @@ cek("render opsi C dua area berdampingan lolos gate piksel",
 cek("deklarasi renderer = kontrak gate opsi C",
     all(e["model"] == "opsi-c" and e["tint"] == 0.20
         and e["garis_temu"].startswith("satu-border")
+        and e["reveal"] == "sesudah-kamera-settle"
         for e in hasil["deklarasi_wash"]))
 cek("garis temu bersama terukur ada",
     hasil["provenance"]["piksel_garis_temu"] > 100)

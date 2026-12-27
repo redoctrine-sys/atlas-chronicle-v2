@@ -748,7 +748,10 @@ regeneration.
 - Shot-plan menulis momen reveal wash + cue SFX-nya, timing
   ganti kartu subtitle, dan durasi ken-burns still per beat;
   renderer tidak menggesernya diam-diam.
-- Pertanyaan terbuka §1O (wash model/colour, kepadatan
+- Wash model selesai [Skipper 2026-12-27 19:41 "Opsi C"]:
+  opsi C border+tint, dunia tint saja, reveal sesudah kamera
+  settle; deklarasi wash wajib reveal itu (§1M, gate 04+08).
+- Pertanyaan terbuka §1O (wash colour, kepadatan
   label, base flash, blend ujung zoom, timing subtitle,
   area wash flash) menunggu vonis Skipper; plan tidak
   mengarang jawabannya.

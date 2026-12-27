@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.14.0] - 2026-12-27
+
+- Wash model vonis Skipper 19:41 "Opsi C" (environment
+  §1M/§1O): deklarasi wash wajib reveal sesudah kamera
+  settle, dicek shotplan_check dari wash_warna.py bersama
+  gate 08; pertanyaan terbuka tinggal wash colour dll.
+
 ## [2.13.0] - 2026-12-27
 
 - Model acuan prolog 30s manual (environment §1O): deklarasi

@@ -310,6 +310,16 @@ here and do not restate the numbers.
   `garis_temu:"tanpa-border-tint-saja"`; gate 04+08
   menerima/menolak menurut `frame_km` beat dari satu modul
   `wash_warna.py`, gate piksel menolak border di frame dunia.
+- [LOCKED Skipper 2026-12-27 19:41 WIB "Opsi C", vonis
+  pertanyaan 1 §1O] Wash model final = **opsi C border+tint
+  di atas, dunia tint saja, dengan rasa reveal model 30s**:
+  wash baru reveal sesudah kamera settle (hold non-wash
+  lalu reveal, cue SFX terikat momen itu §1O), bukan sudah
+  tampil sejak keyframe zoom pertama seperti prolog full.
+  Motif D fill manual 30s TIDAK menang; yang diambil dari
+  30s hanya rasa reveal-nya. Gate: tiap entri wash wajib
+  `reveal:"sesudah-kamera-settle"` di `wash_warna.py`
+  (gate 04+08), hilang/salah = FAIL.
 - Link renderer ke produksi [Skipper 18:41 "Gimana cara
   link ini ke renderer?"]: jalur sah =
   `05-video-creator/motion/creator/scripts/render_frame_peta.py`
@@ -325,11 +335,13 @@ here and do not restate the numbers.
   border:"tebal-tinta-warna-area" (dunia:
   "tanpa-border-tint-saja"),
   garis_temu:"satu-border-bersama-tinta-gelap-netral"
-  (dunia: "tanpa-border-tint-saja")}]`,
+  (dunia: "tanpa-border-tint-saja"),
+  reveal:"sesudah-kamera-settle"}]`,
   satu entri per negara mask/wash (`garis_temu` wajib bila
   >=2 area wash berdampingan). Kosong/hilang, entri bukan
   bentuk itu, model bukan opsi-c (motif D FAIL), tint bukan
-  0,20, border bukan tebal-tinta-warna-area, garis temu
+  0,20, border bukan tebal-tinta-warna-area, reveal bukan
+  sesudah-kamera-settle, garis temu
   bukan satu border bersama, rgb bukan [r,g,b] bilangan
   bulat 0–255, negara mask tanpa entri, atau ΔE < 35 =
   FAIL. Ditegakkan di
@@ -463,10 +475,10 @@ sebelumnya):
 
 PERTANYAAN TERBUKA untuk Skipper — bertentangan dengan
 keputusan sebelumnya, TIDAK diputuskan aturan ini:
-1. Wash model: motif D fill vermilion manual 30s vs opsi C
-   border+tint terkunci 18:24 + tint dunia 18:41. Model 30s
-   menang utuh, opsi C tetap, atau opsi C dengan rasa reveal
-   30s? Sampai dijawab gate wash tetap §1M opsi C.
+1. [SELESAI Skipper 2026-12-27 19:41 "Opsi C"] Wash model =
+   opsi C border+tint, dunia tint saja, rasa reveal 30s
+   (reveal sesudah kamera settle); motif D tidak menang.
+   Aturan + gate di §1M, bukan pertanyaan terbuka lagi.
 2. Wash colour per pihak: pigmen pengganti biru lama (mis.
    vermilion Abbasid, plum Mongol) belum divonis; daftar
    pigmen final per pihak?

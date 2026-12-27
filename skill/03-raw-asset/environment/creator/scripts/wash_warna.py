@@ -54,6 +54,14 @@ WASH_GARIS_TEMU_DUNIA = "tanpa-border-tint-saja"
 # kamera settle (hold non-wash dulu), bukan tampil sejak
 # keyframe zoom pertama. Motif D manual tidak menang.
 WASH_REVEAL_TERKUNCI = "sesudah-kamera-settle"
+# [LOCKED Skipper 2026-12-27 19:43, vonis pertanyaan 2]
+# Warna wash per pihak BEBAS, tidak ada daftar pigmen wajib
+# per pihak; satu-satunya syarat antar-pihak: yang
+# bersebelahan tidak boleh warna sama/mirip. Tetap jauh
+# land/sea + bukan biru laut di atas. Ambang mirip ΔE>=20
+# antar pigmen wash satu beat = operasionalisasi checker,
+# bukan angka Skipper.
+WASH_DELTA_E_TETANGGA_MIN = 20.0
 
 
 def wash_level_dunia(frame_km):
@@ -242,6 +250,33 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
                 "blend fill 0,20)"
                 % (negara, list(rgb), acuan, de_min,
                    WASH_DELTA_E_MIN, WASH_DELTA_E_MIN))
+    # Tetangga: pigmen wash pihak bersebelahan tidak boleh
+    # sama/mirip [LOCKED Skipper 2026-12-27 19:43]. Beat tidak
+    # menyatakan graf ketetanggaan, jadi semua pasangan pigmen
+    # wash yang tampil bersama di beat diukur (lebih ketat dari
+    # tetangga saja, tidak pernah lebih longgar).
+    _pigmen = []
+    for entri in deklarasi:
+        if isinstance(entri, dict):
+            _rgb = rgb_sah(entri.get("rgb"))
+            if _rgb is not None and isinstance(
+                    entri.get("negara"), str):
+                _pigmen.append((entri["negara"], _rgb))
+    for _i in range(len(_pigmen)):
+        for _j in range(_i + 1, len(_pigmen)):
+            _de = delta_e_cie76(_pigmen[_i][1], _pigmen[_j][1])
+            if _de < WASH_DELTA_E_TETANGGA_MIN:
+                galat.append(
+                    "wash %r %s dan %r %s warna sama/mirip: "
+                    "ΔE CIE76 %.1f < %.0f; warna wash per pihak "
+                    "bebas, tapi pihak bersebelahan tidak boleh "
+                    "warna yang sama (environment §1M [LOCKED "
+                    "Skipper 2026-12-27 19:43]; ambang %.0f "
+                    "operasionalisasi checker)"
+                    % (_pigmen[_i][0], list(_pigmen[_i][1]),
+                       _pigmen[_j][0], list(_pigmen[_j][1]), _de,
+                       WASH_DELTA_E_TETANGGA_MIN,
+                       WASH_DELTA_E_TETANGGA_MIN))
     # Garis temu: >=2 area wash berdampingan wajib satu border
     # bersama tinta gelap netral, bukan dua tinta berdampingan.
     if len(wajib) >= 2 or len(deklarasi) >= 2:

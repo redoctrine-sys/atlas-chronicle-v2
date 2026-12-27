@@ -320,6 +320,19 @@ here and do not restate the numbers.
   30s hanya rasa reveal-nya. Gate: tiap entri wash wajib
   `reveal:"sesudah-kamera-settle"` di `wash_warna.py`
   (gate 04+08), hilang/salah = FAIL.
+- [LOCKED Skipper 2026-12-27 19:43 WIB, vonis pertanyaan 2
+  §1O: "Wash colour per pihak tidak ada aturan harus warna
+  gimana. Cuma emang perlu disepakati jika bersebalahan ga
+  boleh warna yang sama. Itu aja"] **Warna wash per pihak
+  bebas** — tidak ada daftar pigmen wajib per pihak (vermilion
+  Abbasid/plum Mongol hanya contoh, bukan kunci). Syaratnya
+  hanya: tetap jauh land/sea + bukan biru laut (di atas), dan
+  **pihak bersebelahan tidak boleh warna sama/mirip**. Gate:
+  `wash_warna.py` mengukur ΔE CIE76 antar semua pasangan
+  pigmen wash yang tampil bersama satu beat (beat tidak
+  menyatakan graf ketetanggaan; lebih ketat, tidak pernah
+  lebih longgar), wajib >= 20 — ambang 20 operasionalisasi
+  checker, bukan angka Skipper.
 - Link renderer ke produksi [Skipper 18:41 "Gimana cara
   link ini ke renderer?"]: jalur sah =
   `05-video-creator/motion/creator/scripts/render_frame_peta.py`
@@ -479,9 +492,9 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
    opsi C border+tint, dunia tint saja, rasa reveal 30s
    (reveal sesudah kamera settle); motif D tidak menang.
    Aturan + gate di §1M, bukan pertanyaan terbuka lagi.
-2. Wash colour per pihak: pigmen pengganti biru lama (mis.
-   vermilion Abbasid, plum Mongol) belum divonis; daftar
-   pigmen final per pihak?
+2. [SELESAI Skipper 2026-12-27 19:43] Wash colour per
+   pihak bebas, tidak ada daftar pigmen wajib; bersebelahan
+   tidak boleh warna sama/mirip. Aturan + gate di §1M.
 3. Kepadatan label: kaya 23-24 label manual vs furniture
    renggang §1A (maks 2-3 wilayah zoom dekat). Angka/target
    kepadatan per pita frame_km?

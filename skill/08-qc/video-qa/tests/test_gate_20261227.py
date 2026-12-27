@@ -146,7 +146,7 @@ def main():
                 ['Abbasid', 'Mosul']),
             deklarasi_warna={'wash': [
                 {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'},
-                {'negara': 'Mosul', 'rgb': [170, 60, 50], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'}]}))
+                {'negara': 'Mosul', 'rgb': [110, 50, 110], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'}]}))
         == set())
     # Label power/city/river boleh tampil tanpa wash (§1M:
     # highlight di wash, label bukan highlight).
@@ -335,6 +335,15 @@ def main():
                   deklarasi_warna={'wash': [
                       {'negara': 'Abbasid',
                        'rgb': [214, 180, 120]}]}), 'wash_warna'),
+        ('wash tetangga warna mirip FAIL wash_warna §1M 19:43',
+         beat_sah(negara_vo=['Abbasid'], area_event=['Mosul'],
+                  mask=['Abbasid', 'Mosul'],
+                  highlight_lokasi=highlight_poligon(
+                      ['Abbasid', 'Mosul']),
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'},
+                      {'negara': 'Mosul', 'rgb': [170, 60, 50], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja', 'reveal': 'sesudah-kamera-settle'}]}),
+         'wash_warna'),
         ('wash tanpa deklarasi warna FAIL wash_warna §1M',
          beat_sah(negara_vo=['Abbasid'], mask=['Abbasid']),
          'wash_warna'),

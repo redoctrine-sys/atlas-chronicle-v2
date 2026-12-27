@@ -1,5 +1,13 @@
 # Changelog — environment
 
+## [2026-12-27] Wash colour bebas, tetangga beda (Skipper 19:43)
+
+- Pertanyaan 2 §1O selesai: warna wash per pihak bebas,
+  tidak ada daftar pigmen wajib; bersebelahan tidak boleh
+  sama/mirip. Tetap jauh land/sea, bukan biru laut.
+- Gate wash_warna.py: ΔE antar pigmen wash satu beat >= 20
+  (operasionalisasi checker); fixture Mosul diganti plum.
+
 ## [2026-12-27] Wash model vonis opsi C + reveal 30s (Skipper 19:41)
 
 - Pertanyaan 1 §1O selesai: "Opsi C" — border+tint, dunia

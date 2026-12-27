@@ -14,7 +14,7 @@ Binary files here are stored with Git LFS.
 
 ## Contents
 
-- `20261227-baghdad-block-result-prolog-30s-aturan-baru-uji-v0.1.0.mp4`
+- `20261227-baghdad-block-result-prolog-30s-aturan-baru-uji-v0.1.1.mp4`
   — 30-second Baghdad prologue proof clip (UJI, not locked),
   rendered manually on 2026-12-27 before the option-C renderer was
   linked into the production path. Wash motif D vermilion, labels
@@ -22,5 +22,9 @@ Binary files here are stored with Git LFS.
   the later full prologue rendered through the linked renderer
   (wash option C, sparser labels, no road); Skipper ordered this
   30-second version kept here as the block result.
-- `20261227-baghdad-block-result-prolog-30s-aturan-baru-uji-contact-sheet-v0.1.0.png`
+- `20261227-baghdad-block-result-prolog-30s-aturan-baru-uji-contact-sheet-v0.1.1.png`
   — contact sheet of the same clip.
+
+Restored 2026-12-27 20:13 WIB on Skipper's order: the edited
+v0.1.0 entry (red label removed) was deleted and the pre-edit
+original re-uploaded as v0.1.1, red label intact.

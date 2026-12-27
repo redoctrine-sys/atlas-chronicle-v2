@@ -16,8 +16,15 @@ Status: ATURAN UJI 2026-12-24, belum kunci final — angka ambang di
 sini (60% through-line, zoom 1,08, teks ponsel 30 px, >2 level teks)
 adalah ambang operasional audit dari peruntukan repo, bukan angka
 Skipper; vonis mata Skipper pada sheet/klip yang mengunci. Butir yang
-sudah terkunci di tempat lain (garnisun diam tidak digambar, inset
-hanya data sheet, panel kosong/sheet basi = sheet GAGAL) tetap ERROR.
+sudah terkunci di tempat lain tetap ERROR, termasuk aturan
+2026-12-27 (gate_aturan.py, sama dengan preflight): palet v4
+sea hangat (204,195,169) tolak sea biru/opsi B, api/crossfade
+FAIL, zoom kontinu frame_km bukan region->tactical, wash hanya
+negara VO/area event (non-wash sah, panel tanpa wash bukan
+cacat), inventaris_aset per beat, tile prolog world map,
+environment <=5%, subtitle light, tahun merah saat berganti,
+landmark, kompas world saja, inset/legend kondisional
+war/micro.
 
 Masukan: JSON plan. Bentuk yang diterima (field opsional kecuali yang
 dicek; nama field mengikuti skill story-and-shots §"Tesis gerak,
@@ -43,7 +50,7 @@ konsep blok, dan kelas tujuan efek"):
                                    "kaitan_tesis": "banjir menutup jalan"}],
                          "transisi_masuk": {"jenis": "shared-axis",
                                             "hubungan": "ruang",
-                                            "alasan": "region ke tactical"}}]}],
+                                            "alasan": "zoom kontinu frame_km"}}]}],
    "panel": [{"id": "P03", "beat": "B4-09", "isi_jenis": "peta",
               "label_jenis": "peta", "lebar_px": 640}]}
 
@@ -55,7 +62,7 @@ elemen `el[]` (t: blok/panah/kontak), `jenis`/`peran`/`chip`.
 Plan dengan 0 beat diperiksa = ERROR `tidak-ada-beat` (SP-1);
 crash audit atas satu blok/beat/panel menjadi temuan ERROR
 `audit-crash`, bukan traceback; field panel kosong
-(lebar_px/label_jenis/isi_jenis, wash_terbaca untuk region,
+(lebar_px/label_jenis/isi_jenis,
 jumlah_panel_manifest bila ada panel) = ERROR.
 
 Keluaran: satu baris per temuan
@@ -66,8 +73,12 @@ Exit 1 bila ada ERROR (atau WARN dengan --ketat), 0 bila bersih.
 (panel fraksi 0/0,5/1 per efek) sebagai JSON untuk sheet vonis.
 """
 import json
+import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gate_aturan import cek_beat_aturan as _cek_beat_aturan
 
 # ------------------------------------------------------------ kosakata
 # Menu konsep blok (bang-motion 19 konsep opener dipadatkan ke yang
@@ -94,7 +105,7 @@ ANGGARAN_GERAK = ('spektakel', 'standar', 'restraint')
 POHON_TRANSISI = {
     'wadah-sama': ('container-transform', 'rel-still-ke-peta'),
     'ruang': ('shared-axis', 'zoom-level', 'push-through'),
-    'tanpa-hubungan': ('fade-through', 'rel-fullscreen', 'hardcut'),
+    'tanpa-hubungan': ('rel-fullscreen', 'hardcut'),  # crossfade/dissolve FAIL
     'di-tempat': ('fade', 'hardcut', 'cut-ke-gerak'),
     'awal': ('awal',),
 }
@@ -346,7 +357,14 @@ KODE_LOCKED = {'garnisun-diam-digambar', 'inset-di-atas-still',
                'wash-lingkaran', 'panel-kosong', 'sheet-basi-label',
                'sheet-basi-aset', 'sheet-basi-hash', 'tidak-ada-beat',
                'audit-crash', 'level-superseded', 'jn-bukan-rel',
-               'warna-pihak'}
+               'warna-pihak',
+               # aturan terkunci 2026-12-27 (gate_aturan)
+               'beat_api', 'beat_transisi', 'zoom_kontinu',
+               'wash_event', 'inventaris_aset', 'tile_prolog',
+               'environment_persen', 'subtitle_light',
+               'tahun_merah', 'landmark', 'furniture_zoom',
+               'palet_v4', 'panel-region-superseded',
+               'wash-tidak-terbaca'}
 WARNA_PIHAK = {'mongol': (168, 52, 42), 'abbasid': (45, 105, 185)}
 
 
@@ -390,6 +408,14 @@ def _teks_tampil_beat(beat):
 
 def _cek_beat(beat, blok_id, temuan):
     bid = beat.get('id') or beat.get('kode') or blok_id
+    # Gate aturan terkunci 2026-12-27: ERROR, bukan WARN [TEST].
+    _beat_gate = dict(beat)
+    _beat_gate.setdefault('kode', bid)
+    if str(blok_id or '').upper().startswith('PROLOG'):
+        _beat_gate.setdefault('peran', 'rel-prolog')
+    for _gate, _msg in _cek_beat_aturan(_beat_gate):
+        _temuan(temuan, 'ERROR', _gate, None, bid, _msg,
+                'Aturan terkunci mana yang dilanggar beat ini?')
     visual = beat.get('visual') or beat.get('jenis_visual')
     if isinstance(visual, dict):
         visual = visual.get('jenis') or visual.get('type')
@@ -580,9 +606,9 @@ def _cek_beat(beat, blok_id, temuan):
     if isinstance(transisi, str):
         transisi = {'jenis': transisi}
     jenis_t = transisi.get('jenis')
-    # Alias kosakata data beat lama: 'tanpa' = tanpa transisi,
-    # 'crossfade' = fade (dinilai aturan fade yang sama).
-    jenis_t = {'tanpa': 'awal', 'crossfade': 'fade'}.get(jenis_t, jenis_t)
+    # 'tanpa' = tanpa transisi. Crossfade/dissolve BUKAN alias
+    # fade: keduanya FAIL gate_aturan (beat_transisi).
+    jenis_t = {'tanpa': 'awal'}.get(jenis_t, jenis_t)
     if jenis_t:
         hubungan = transisi.get('hubungan')
         if jenis_t not in TRANSISI_SAH:
@@ -598,7 +624,7 @@ def _cek_beat(beat, blok_id, temuan):
                        '/'.join(POHON_TRANSISI[hubungan])),
                     'Kenapa hubungan %s dijawab transisi %s?'
                     % (hubungan, jenis_t))
-        if jenis_t in ('fade', 'fade-through') \
+        if jenis_t == 'fade' \
                 and not (transisi.get('alasan') or '').strip():
             _temuan(temuan, 'WARN', 'section-fade-tanpa-alasan', None,
                     bid,
@@ -683,18 +709,24 @@ def _cek_panel(panel, temuan):
                     'panel %s px < %d px; anakronisme/glif/wajah tak '
                     'bisa dinilai' % (lebar, AMBANG_PANEL_SHEET_PX),
                     'Cacat apa yang bisa terlihat pada ukuran ini?')
-        if (label == 'region' or isi == 'region') \
-                and p.get('wash_terbaca') is None:
-            _temuan(temuan, 'ERROR', 'region-wash-tidak-dinyatakan',
+        if label in ('region', 'tactical') or isi in ('region',
+                                                      'tactical'):
+            _temuan(temuan, 'ERROR', 'panel-region-superseded',
                     pid, bid,
-                    'panel region tanpa wash_terbaca; pengakuan wash '
-                    'wajib dinyatakan, bukan dikosongkan',
-                    'Wash wilayah panel ini terbaca atau tidak?')
-        if label == 'region' and p.get('wash_terbaca') is False:
-            _temuan(temuan, 'ERROR', 'region-tanpa-wash', pid, bid,
-                    'panel berlabel region tanpa wash wilayah terbaca '
-                    '(base polos seperti world kosong)',
-                    'Wilayah mana yang sedang dibahas panel ini?')
+                    'panel berlabel %r/%r: region/tactical bukan '
+                    'kategori frame, zoom kontinu dinyatakan '
+                    'frame_km [LOCKED 2026-12-25]' % (label, isi),
+                    'Frame_km berapa panel ini sebenarnya?')
+        # Non-wash sah: panel tanpa wash bukan cacat. Wash yang
+        # dinyatakan (negara VO/event) tetapi tidak terbaca baru
+        # cacat; wash_terbaca kosong tidak dituntut.
+        _wash_panel = p.get('wash') or p.get('mask') or []
+        if _wash_panel and p.get('wash_terbaca') is False:
+            _temuan(temuan, 'ERROR', 'wash-tidak-terbaca', pid, bid,
+                    'panel menyatakan wash %r tetapi wash tidak '
+                    'terbaca; wash hanya negara VO/area event dan '
+                    'wajib terbaca bila dinyatakan' % (_wash_panel,),
+                    'Negara VO/event mana yang wash-nya harus terbaca?')
         teks_px = p.get('teks_px') or p.get('ukuran_teks_px')
         if isinstance(teks_px, (int, float)) \
                 and teks_px < AMBANG_TEKS_PONSEL_PX:

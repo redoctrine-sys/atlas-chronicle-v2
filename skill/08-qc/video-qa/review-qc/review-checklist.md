@@ -67,7 +67,16 @@ failure at an early gate never reaches the full watch.
       from frames, not memory. No black frames at joins [LOCKED].
 - [ ] Map joins: facing = movement, heading to narration destination,
       marker stays after panel fade, marker colour = legend, legend
-      honest.
+      honest. No api, no crossfade/dissolve [LOCKED 2026-12-27]:
+      continuous-zoom `frame_km` / clean cut only, never
+      region->tactical.
+- [ ] Gate aturan 2026-12-27 PASS (preflight/pixel_qc/
+      gate_aturan): palet v4 sea hangat (204,195,169) rejecting
+      blue sea/opsi B; wash only VO-named/event (non-wash
+      correct); inventaris per beat; tile prolog world map;
+      environment <=5%; subtitle light; red year on change;
+      landmark anchor; compass world-only; inset/legend
+      conditional war/micro.
 - [ ] Every block transition is Rel Fullscreen per its five inputs;
       no black/ghost frames at joins outside the whitelist.
 

@@ -55,10 +55,10 @@ LEGEND_BORDER = dict(warna=(116, 84, 50), tebal_px=2, sudut="membulat",
 # region berikan inset map world. Bordernya sama dengan border
 # legend dan subtitle"): satu bahasa furniture legend/subtitle/inset.
 INSET_BORDER = dict(LEGEND_BORDER)
-# Parent inset per level: region=world (22:24), tactical=region,
-# war=tactical asli, micro=war. World tanpa inset/legend.
-INSET_PARENT = {"region": "world", "tactical": "region",
-                "war": "tactical", "micro": "war"}
+# Parent inset zoom kontinu [LOCKED 2026-12-25/26]: region/tactical
+# BUKAN kategori; war parent = world (zoom kontinu), micro parent =
+# war. World tanpa inset/legend.
+INSET_PARENT = {"war": "world", "micro": "war"}
 REGION_LEGEND_TINGGI_ACUAN = 112  # 100->112 ke bawah (koreksi Skipper
 # 22:34 bukan sampingnya); stack inset+legend region y80..366,
 # shield di bawahnya (atas y372) tidak tertutup
@@ -86,8 +86,16 @@ def furniture_font(size_px, skala=1.0, weight="Regular"):
     (22:53). weight: Regular|Medium|Bold|ExtraBold|Black (VF)."""
     import os
     from PIL import ImageFont
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                        "fonts", FURNITURE_FONT_FILE)
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, "fonts", FURNITURE_FONT_FILE)
+    if not os.path.exists(path):
+        path = os.path.abspath(os.path.join(
+            here, "..", "..", "..", "..", "03-raw-asset", "typography",
+            "result", "font", "alegreya", FURNITURE_FONT_FILE))
+    if not os.path.exists(path) or os.path.getsize(path) < 1024:
+        raise FileNotFoundError(
+            f"font furniture {path} belum ada/pointer LFS; tarik LFS "
+            "atau sediakan berkas nyata, font tidak diganti diam-diam")
     font = ImageFont.truetype(path, max(1, round(size_px * skala)))
     try:
         font.set_variation_by_name(weight)
@@ -488,9 +496,8 @@ def draw_judul_atas_prolog_epilog(img, jenis, blok, tahun, skala=1.0):
 # tactical apply semua paket region; world/war/micro paket furniture sama.
 LIMA_LEVEL_TERKUNCI = {
     "model": "lima-level-terkunci-region-final-tactical-apply-region",
-    "zoom_km": {"region": 2000, "tactical": 1000, "war": 350, "micro": 20},
-    "inset_parent": {"region": "world", "tactical": "region",
-                     "war": "tactical", "micro": "war"},
+    "zoom_km": {"war": 350, "micro": 20},  # selain itu frame_km kontinu
+    "inset_parent": {"war": "world", "micro": "war"},
     "world_legend_inset": False,
     "micro_20_denah_terkunci": True,
     "blok_pasukan_micro_skala": 0.7,

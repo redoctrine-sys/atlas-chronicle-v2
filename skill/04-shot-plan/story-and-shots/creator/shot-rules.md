@@ -236,7 +236,23 @@ nothing below decides a pending verdict.
 [TEST 2026-12-25, active in v1, lock untraced] Zoom is economical: change zoom on arc/area
   change, not up-down every line; choose the scale at which the
   event is readable and record canvas + reason per map beat.
-  `frame_km` must equal `kanvas.frame_km` where a canvas is named.
+- [LOCKED Skipper 2026-12-27, lane A rescan P0-10] `frame_km`
+  wajib numerik satuan km tiap beat peta: lebar frame akhir
+  (ke) dalam km. `zoom.dari_km`/`zoom.ke_km` wajib numerik km
+  (dari/ke rasio saja tanpa satuan tidak cukup),
+  `frame_km == zoom.ke_km == kanvas.frame_km` bila kanvas
+  disebut, zoom-in `ke_km < dari_km`, zoom-out sebaliknya,
+  tahan `dari_km == ke_km`, war 350 km, micro 20 km. Kosong/
+  bukan angka FAIL render (WARN sheet NOT MEASURED), beda angka
+  FAIL. Checker: `shotplan_check.py` `check_frame_km_dan_landmark`.
+- [LOCKED Skipper 2026-12-27, lane A rescan] Landmark terrain
+  terdeklarasi tiap level zoom: tiap beat peta wajib
+  `landmark_terrain[]` ≥1 entri `{jenis:
+  pegunungan|laut|sungai|danau|pantai, nama, cara_baca}` bernama
+  geografi nyata di level zoom beat itu sendiri — jangkar kota
+  saja tidak cukup. Jangkar terrain harus ada di daftar ini;
+  `cara_baca: berlabel` butuh label furniture-nya. Kosong FAIL
+  render.
 - [LOCKED Skipper 2026-12-26 13:46 WIB] Furniture per zoom is
   locked (canonical home 03-raw-asset/environment §1A, pointed to
   here, not restated): no permanent inset/legend under continuous
@@ -492,15 +508,36 @@ regeneration.
 - Environment ≤5% of screen/map: environment furniture and
   dressing stay within five percent of the frame; the map
   and its event carry the frame (measured reference sheets
-  1.7–2.8%). Environment creeping past that share fails
-  review.
-- Tahun tampil sebagai pop-up merah, bukan fill hitam: the
-  year marker pops up in red; a black fill/box for the year
-  is not used.
+  1.7–2.8%). Definisi ukur [lane A rescan P0-11, 2026-12-27]:
+  pembilang = jumlah luas bbox overlay environment
+  (inset/legend/kompas/terrain-dressing di atas peta; base
+  map/wash/label/pasukan/banner/shield/subtitle/tahun bukan
+  overlay environment, border tepi frame dikecualikan),
+  penyebut = luas frame, diukur di frame terburuk beat itu
+  (overlay terbesar), tumpang-tindih bbox dihitung dobel
+  (konservatif). Deklarasi `environment_overlay{frame_px,
+  bbox_terburuk[{jenis,bbox_px}]}` per beat peta; checker
+  `shotplan_check.py` menghitung rasio dan FAIL >5%, kosong
+  FAIL render.
+- Tahun tampil sebagai pop-up merah, bukan fill hitam, dan
+  merah hanya saat tahun berganti: the year marker pops up in
+  red when the year changes (first appearance counts as
+  changing); a black fill/box for the year is not used, and a
+  red year fill while the year stays the same FAILs. Deklarasi
+  `tahun_layar` + `deklarasi_warna{tahun_berubah, tahun_fill}`:
+  berganti wajib `tahun_fill` merah terbaca (checker: R≥120,
+  R−G≥60, R−B≥60; event red 154,44,36 lolos, INK/hitam gagal),
+  tetap wajib `tahun_fill: null`. Checker melacak tahun beat
+  sebelumnya; deklarasi berubah yang salah FAIL.
 - Subtitle box light/subtle, bukan hitam: the subtitle fill
   box is light and subtle, never a black box. Subtitles
   themselves stay mandatory (VO trigger and timing above);
-  only the black fill is removed.
+  only the black fill is removed. Deklarasi
+  `deklarasi_warna.subtitle_fill` [r,g,b] wajib bila furniture
+  subtitle tampil; checker FAIL fill gelap/hitam (ambang
+  operasional checker: rata-rata kanal ≥180 dan kanal minimum
+  ≥140; plakat krem 250,242,222 lolos, 38,28,18 gagal — ambang
+  ini operasionalisasi checker, bukan angka Skipper).
 - **Api dihapus semua, termasuk Baghdad.** No fire marker on
   any city pin, in the prologue or elsewhere, Baghdad
   included — fire confused more than it marked. This

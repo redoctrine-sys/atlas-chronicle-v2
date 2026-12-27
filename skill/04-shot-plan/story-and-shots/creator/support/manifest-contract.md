@@ -29,18 +29,52 @@ stays readable.
 | `efek[]` | `{jenis, kata_pemicu, durasi_detik, data, mulai, target, redup[], keadaan_akhir}`; `kata_pemicu` exact substring of `vo`; uninstalled effect `jenis` carries `[BELUM ADA DI ENGINE]`. Internal-beat fields [TEST 2026-12-26 Opus A1/A5, WARN item 22]: `mulai` seconds from beat start in [0, `durasi_detik`), entries ordered by `mulai`; `target` what it acts on; `redup[]` names dimmed (`[]` = none, explicit); `keadaan_akhir` state left behind. Motion mode is derived from `jenis` by the checker (stepped: route-draw/arrow-grow/leader-grow/highlight/dim/container-fill/label-stagger/pin-drop/contact-pop/hatch-grow/counter + engine arsir-tumbuh/dim-wilayah/border-chase/rute-draw-on/panah-lengkung/pin-spring/leader-line/data-sheet; kontinu: wash-reveal/border-morph/merge/trail-fade + engine belah-wilayah/gabung-wilayah/wash-menyebar/jejak-memudar/kamera-drift/momentum-handoff — the 16 `efek_beat.JENIS` names are the same vocabulary, sync-probed lane D2), never typed — a typed `mode_gerak` disagreeing with the derived mode WARNs, an unlisted `jenis` is NOT MEASURED |
 | `teks_layar[]` | English viewer text only; no codes/status |
 | `catatan` | production notes, codes, verification status |
-| `inventaris_aset` | [LOCKED Skipper 2026-12-27 14:19] per-beat inventory of **every** raw-asset category: object keyed by category folder name under `03-raw-asset` (checker reads the real `SKILL.md` folders at check time — 18 at 2026-12-27, new folder auto-required, unknown/stale category FAILs), each `{status: dipakai, ref}` with a specific asset/ref (string or list) or `{status: tidak-dipakai, alasan}` with a non-empty reason (short is fine, absent is not). Missing/empty inventory, a missing category, dipakai without ref, or tidak-dipakai without alasan FAILs at every stage. Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261227-...-prolog-contoh-inventaris-v1.0.0.json` |
+| `inventaris_aset` | [LOCKED Skipper 2026-12-27 14:19] per-beat inventory of **every** raw-asset category: object keyed by category folder name under `03-raw-asset` (checker reads the real `SKILL.md` folders at check time — 18 at 2026-12-27, new folder auto-required, unknown/stale category FAILs), each `{status: dipakai, ref}` with a specific asset/ref (string or list) or `{status: tidak-dipakai, alasan}` with a non-empty reason (short is fine, absent is not). Missing/empty inventory, a missing category, dipakai without ref, or tidak-dipakai without alasan FAILs at every stage. Dipakai entries also carry the machine fields of the raw-asset
+inventory schema (canonical home `03-raw-asset/asset-manifest-contract.md`
+"Skema inventaris per beat"): `trigger`, `ukuran` ([w,h] px or
+text), `wash_state: wash|non-wash|tidak-relevan`, `palet`, and on
+map beats `zoom_frame_km` numerik km equal to beat `frame_km`
+(missing FAIL render, WARN sheet). `environment` dipakai must
+declare `palet: palet-v4` and `wash_state` matching `mask[]`.
+Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261227-...-prolog-contoh-inventaris-v1.0.0.json` |
 
 Map beats (`peran: peta`) additionally: `zoom{jenis: kontinu|war|micro, dari, ke,
-gerak: zoom-in|zoom-out|pan|tahan, kata_pemicu}` (`kata_pemicu`
-mandatory except `gerak: tahan` — camera holds, no landing word
-[2026-12-26 Opus A2], and requires `dari == ke` (a hold does not
-move); a declared trigger must be a word/phrase in
-the beat VO), `pusat`, `alasan_zoom`,
-`kanvas{id, frame_km}` + `frame_km` (must be equal) when a canvas is
-named, `alasan_zoom`, `durasi_detik`, and `alasan_peta_lama` when the
-longest empty gap (below) runs over 6 s. `zoom.jenis: region|tactical` is invalid —
-superseded categories. War = 350 km, micro = 20 km frame.
+dari_km, ke_km, gerak: zoom-in|zoom-out|pan|tahan, kata_pemicu}`
+(`kata_pemicu` mandatory except `gerak: tahan` — camera holds, no
+landing word [2026-12-26 Opus A2], and requires `dari == ke` (a
+hold does not move); a declared trigger must be a word/phrase in
+the beat VO), `pusat`, `alasan_zoom`, `durasi_detik`, and
+`alasan_peta_lama` when the longest empty gap (below) runs over
+6 s. `zoom.jenis: region|tactical` is invalid — superseded
+categories. War = 350 km, micro = 20 km frame.
+
+- `frame_km` [LOCKED Skipper 2026-12-27, lane A rescan P0-10]:
+  wajib numerik satuan km tiap beat peta = lebar frame akhir
+  (ke). `zoom.dari_km`/`zoom.ke_km` wajib numerik km (dari/ke
+  rasio tanpa satuan tidak menggantikan), `frame_km == ke_km`,
+  `kanvas{id, frame_km}` bila disebut wajib sama, zoom-in
+  `ke_km < dari_km`, zoom-out `ke_km > dari_km`, tahan sama.
+  Kosong/bukan angka FAIL render (WARN sheet), beda FAIL.
+- `landmark_terrain[]` [LOCKED Skipper 2026-12-27]: ≥1 entri
+  `{jenis: pegunungan|laut|sungai|danau|pantai, nama, cara_baca}`
+  per beat peta/level zoom, nama geografi nyata; jangkar terrain
+  wajib ada di daftar; berlabel butuh label furniture. Kosong
+  FAIL render.
+- `environment_overlay{frame_px:[W,H], bbox_terburuk:[{jenis,
+  bbox_px:[x0,y0,x1,y1]}]}` [environment ≤5%, definisi ukur lane
+  A rescan P0-11]: pembilang jumlah luas bbox overlay
+  environment (inset/legend/kompas/terrain-dressing) di frame
+  terburuk, penyebut luas frame, overlap dihitung dobel;
+  checker menghitung, >5% FAIL, kosong FAIL render, `[]` = 0%.
+- `tahun_layar` (int, wajib bila furniture `tahun`) +
+  `deklarasi_warna{subtitle_fill:[r,g,b], tahun_berubah:bool,
+  tahun_fill:[r,g,b]|null}`: subtitle_fill wajib light bila
+  furniture subtitle tampil (hitam/gelap FAIL); tahun merah
+  hanya saat tahun berganti dari beat sebelumnya (tampil
+  pertama = berganti): berganti wajib tahun_fill merah, tetap
+  wajib null; deklarasi berubah salah FAIL. Ambang warna =
+  operasionalisasi checker, bukan angka Skipper (shot-rules
+  Prolog section).
 
 Map beats also carry, checked by G-SHOT item 23:
 
@@ -144,7 +178,10 @@ from the stage-03 asset manifest list for the beat's `aset_ref`,
 never from a status typed into the beat: render requires `locked`;
 `withdrawn`/`superseded` fail at any stage, `candidate`/`TEST` fail
 at render, `UNSELECTED` is HELD at sheet stage (selection pending
-Skipper) and fails at render, unclassified fails NOT MEASURED. `vonis_fullscreen` when a pop-up-origin asset is used
+Skipper) and fails at render; `episode-material` (materi per
+episode, 03 contract) warns at sheet — not HELD — and fails at
+render without locked/QC-pass recorded; unclassified fails NOT
+MEASURED. `vonis_fullscreen` when a pop-up-origin asset is used
 fullscreen [TEST: missing verdict WARNs, does not hold the gate].
 Pop-ups live on map beats only [TEST: WARN]: `popup{aset_ref, kata_pemicu}`.
 Every beat: `durasi_detik` > 0, `fallback` integer 0, optional

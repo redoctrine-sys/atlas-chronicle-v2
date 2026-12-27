@@ -32,6 +32,21 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 - [LOCKED Skipper 2026-12-22] Subtitle plaque text (T-08): Alegreya
   24 px/1080p, max 2 lines × 42 chars, bottom-centre, hidden only
   during quote cards. Plaque shape: T8 below.
+- [LOCKED Skipper 2026-12-27] Subtitle fill light/subtle, bukan
+  hitam: subtitle box fill is light (cream plaque family), never
+  a black/dark fill box. Declared per beat as
+  `deklarasi_warna.subtitle_fill` and colour-checked by 04
+  shotplan_check (dark/black fill FAILs; threshold is checker
+  operationalisation, shot-rules Prolog). Subtitles stay
+  mandatory; only the black fill is removed.
+- [LOCKED Skipper 2026-12-27] Tahun pop-up merah hanya saat
+  tahun berganti: year marker pops up in red when the year
+  changes (first appearance counts), never a black/INK fill,
+  and not red while the year stays the same. Declared as
+  `tahun_layar` + `deklarasi_warna{tahun_berubah, tahun_fill}`,
+  checked against the previous beat's year by 04
+  shotplan_check (non-red on change FAILs, red without change
+  FAILs). Date card still replaces the year at war/micro.
 - [LOCKED Skipper 2026-12-22] Legend B text (T-10): only symbols
   actually drawn; width 272 px, Alegreya Bold 19/Medium 18, no
   Shield entry, world frame has no legend (2026-12-22 lock).
@@ -58,7 +73,10 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 
 - [LOCKED Skipper 2026-12-21] Label hierarchy content: spaced sepia
   territory labels along territory axis; important city large serif
-  + faction shield above country name; ordinary city italic; troop/
+  + faction shield above country name (shield label = shield CoA
+  terkunci dari `../shield/`, lane A rescan 2026-12-27 — bukan
+  token polos, bukan status ganda; kredit ganda wajib); ordinary
+  city italic; troop/
   route labels small in faction colour; sea italic spaced parallel
   to wave lines; river italic blue following course "Name R."; event
   label at event point with paper halo, registered hard keep-out.
@@ -164,7 +182,13 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   [TEST pending Skipper], termasuk angka batas pita zoom.
   T-02/T-03 LOCKED lama untuk label peta: resmi gugur atau
   tidak [TEST pending Skipper].
-- Subtitle selalu tampil, hilang hanya di quote card.
+- Subtitle selalu tampil, hilang hanya di quote card; fill
+  light/subtle bukan hitam dan tahun merah hanya saat berganti
+  (§2, deklarasi_warna dicek 04). `creator/scripts/label_hierarki.py`
+  adalah legacy regional/tactical (kategori frame basi sejak
+  zoom kontinu 2026-12-25): angka skala per level di sana bukan
+  aturan produksi; Abbasid di registry-nya biru terkunci
+  (45,105,185), bukan hitam.
   Plakat judul act di awal blok lalu fade; timing
   [TEST pending Skipper]. Label AI di tiap still AI.
 - Legend hanya simbol tampil yang tidak berlabel sendiri;

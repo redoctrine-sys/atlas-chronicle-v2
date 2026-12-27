@@ -73,7 +73,7 @@ import subprocess, sys, tempfile, wave
 HERE = pathlib.Path(__file__).resolve()
 SKILL_ROOT = HERE.parents[4]  # skill/
 sys.path.insert(0, str(HERE.parents[2] / "creator" / "scripts"))
-from cue_rules import norm_text
+from cue_rules import masalah_warna_subtitle, norm_text
 
 REQUIRED_GATES = ("shotplan_check", "constraint_check", "state_check",
                   "sync_check", "layout_check", "effect_check",
@@ -393,7 +393,9 @@ def main():
             missing = [k for k in STYLE_KEYS if k not in style]
             if missing:
                 fail(f"format subtitles style missing {missing}")
-            elif want_final and (style.get("font") != "Alegreya"
+            for masalah in masalah_warna_subtitle(style):
+                fail(f"subtitle {masalah}")
+            if not missing and want_final and (style.get("font") != "Alegreya"
                                  or style.get("font_size") != 24):
                 fail(f"subtitle style {style.get('font')!r} "
                      f"{style.get('font_size')!r}px != Alegreya 24px "

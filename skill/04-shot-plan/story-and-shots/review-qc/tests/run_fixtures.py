@@ -25,6 +25,13 @@ tree vocabulary, hash-bound G-SHOT bukti, Paradox two credits.
 Two 04-F/04-G probes that ratified the old holes are reversed
 in place (banner+pasukan[] kontinu PASSes; Mamluks declared
 without VO evidence FAILs).
+Probes 04-K cover lane A rescan P0 1-11 (2026-12-27):
+frame_km/zoom km wajib numerik (kosong FAIL render), environment
+<=5% terukur dari bbox frame terburuk, deklarasi_warna subtitle
+light + tahun merah hanya saat berganti, landmark_terrain tiap
+beat peta, field mesin inventaris dipakai, episode-material
+bukan pending selection. The old 04-C kanvas-mismatch WARN probe
+is reversed in place: mismatch FAILs now.
 Probes 04-J cover inventaris raw asset keseluruhan per beat
 [LOCKED Skipper 2026-12-27 14:19]: category list read from the
 real 03-raw-asset folders (SKILL.md dirs) at check time, every
@@ -87,6 +94,20 @@ def main():
                     inv = b.get("inventaris_aset")
                     if not isinstance(inv, dict):
                         continue
+                    jl = b.get("jangkar_lokasi")
+                    if isinstance(jl, dict) and jl.get("jenis") in (
+                            "pegunungan", "laut", "sungai", "danau",
+                            "pantai", "garis-pantai"):
+                        jenis = ("pantai" if jl["jenis"] == "garis-pantai"
+                                 else jl["jenis"])
+                        lm = b.setdefault("landmark_terrain", [])
+                        if not any(isinstance(e, dict)
+                                   and e.get("nama") == jl.get("nama")
+                                   for e in lm):
+                            lm.append({"jenis": jenis,
+                                       "nama": jl.get("nama"),
+                                       "cara_baca": jl.get(
+                                           "cara_baca", "bentuk")})
                     furn = {e if isinstance(e, str) else e.get("jenis")
                             for e in b.get("furniture") or []
                             if isinstance(e, (str, dict))}
@@ -130,10 +151,32 @@ def main():
                                       "ref": "probe sync label penamaan"},
                             "jalan": {"status": "dipakai",
                                       "ref": "probe sync road jalan layer"}})
+                    for cat, e in inv.items():
+                        if isinstance(e, dict) and e.get("status") == "dipakai":
+                            e.setdefault("trigger", f"probe sync {cat}")
+                            e.setdefault("ukuran", [200, 200])
+                            e.setdefault("wash_state", "tidak-relevan")
+                            e.setdefault("palet", "palet-v4")
+                            if b.get("peran") == "peta" and b.get("frame_km"):
+                                e["zoom_frame_km"] = b["frame_km"]
+                            if cat == "environment" and isinstance(
+                                    b.get("mask"), list):
+                                e["wash_state"] = ("wash" if b["mask"]
+                                                   else "non-wash")
                     for cat in need:
                         if (inv.get(cat) or {}).get("status") != "dipakai":
                             inv[cat] = {"status": "dipakai",
-                                        "ref": f"probe sync {cat} label penamaan"}
+                                        "ref": f"probe sync {cat} label penamaan",
+                                        "trigger": f"probe sync {cat}",
+                                        "ukuran": [200, 200],
+                                        "wash_state": "tidak-relevan",
+                                        "palet": "palet-v4"}
+                            if b.get("peran") == "peta":
+                                inv[cat]["zoom_frame_km"] = b.get("frame_km")
+                                if cat == "environment":
+                                    inv[cat]["wash_state"] = (
+                                        "wash" if b.get("mask")
+                                        else "non-wash")
             (td / "m.json").write_text(json.dumps(manifest), encoding="utf-8")
             (td / "vo.json").write_text(json.dumps(vo_m or vo), encoding="utf-8")
             (td / "aset.json").write_text(json.dumps(asset_m or assets), encoding="utf-8")
@@ -195,8 +238,8 @@ def main():
                                             rc == 0 and "WARN" in out and "teks_layar" in out, out)
         m = copy.deepcopy(good)
         m["beats"][1]["kanvas"]["frame_km"] = 900
-        rc, out = probe(manifest=m); expect("04-C frame_km != kanvas.frame_km WARNs, PASS",
-                                            rc == 0 and "WARN" in out and "frame_km" in out, out)
+        rc, out = probe(manifest=m); expect("04-K frame_km != kanvas.frame_km FAILs (reversed 04-C)",
+                                            rc == 1 and "frame_km 800 != kanvas.frame_km 900" in out, out)
         # but a withdrawn popup asset is a locked-rule FAIL, not [TEST]
         m = copy.deepcopy(good)
         m["beats"][1]["popup"] = {"aset_ref": "still/library", "kata_pemicu": "Baghdad"}
@@ -287,7 +330,18 @@ def main():
             b["peran"] = "peta"; b["durasi_detik"] = 25; b["efek"] = []
             b.pop("pasukan", None)
             b["zoom"] = {"jenis": "kontinu", "dari": 3, "ke": 3,
-                         "gerak": "tahan"}
+                         "gerak": "tahan", "dari_km": 800, "ke_km": 800}
+            b["frame_km"] = 800
+            b["landmark_terrain"] = [{"jenis": "sungai",
+                                      "nama": "Tigris",
+                                      "cara_baca": "bentuk"}]
+            b["environment_overlay"] = {"frame_px": [1920, 1080],
+                                        "bbox_terburuk": []}
+            b["tahun_layar"] = 1258
+            b["deklarasi_warna"] = {
+                "subtitle_fill": [250, 242, 222],
+                "tahun_berubah": b is m["beats"][1],
+                "tahun_fill": [154, 44, 36] if b is m["beats"][1] else None}
             b["pusat"] = "Baghdad"; b["alasan_zoom"] = "hold"
             b["jangkar_lokasi"] = {"nama": "Baghdad", "jenis": "kota-berlabel",
                                    "cara_baca": "berlabel"}
@@ -299,7 +353,15 @@ def main():
             # peran berubah -> inventaris ikut berubah (04-J)
             b["inventaris_aset"]["environment"] = {
                 "status": "dipakai",
-                "ref": "env/world-vox + label penamaan kota §1H"}
+                "ref": "env/world-vox + label penamaan kota §1H",
+                "trigger": "probe pacing", "ukuran": "fullscreen",
+                "wash_state": "non-wash", "palet": "palet-v4",
+                "zoom_frame_km": 800,
+                "sublayer": {
+                    "kota": {"status": "dipakai", "ref": "daftar kota"},
+                    "label": {"status": "dipakai", "ref": "label penamaan"},
+                    "jalan": {"status": "tidak-dipakai",
+                              "alasan": "pita world probe pacing"}}}
             b["inventaris_aset"]["still"] = {
                 "status": "tidak-dipakai",
                 "alasan": "beat diubah jadi peta di probe pacing"}
@@ -973,6 +1035,83 @@ def main():
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-J jalan tidak-dipakai beralasan tanpa road PASSes",
                rc == 0 and "PASS" in out, out)
+
+        # 04-K: lane A rescan P0 1-11 definisi terukur
+        m = copy.deepcopy(good); del m["beats"][1]["frame_km"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K frame_km kosong FAIL render",
+               rc == 1 and "frame_km" in out and "FAIL render" in out, out)
+        rc, out = probe(manifest=m, stage="sheet", sync_inv=False)
+        expect("04-K frame_km kosong sheet WARN NOT MEASURED, PASS",
+               rc == 0 and "frame_km" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["frame_km"] = "800km"
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K frame_km string satuan FAILs",
+               rc == 1 and "bukan numerik km" in out, out)
+        m = copy.deepcopy(good); del m["beats"][1]["zoom"]["ke_km"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K zoom.ke_km kosong FAIL render",
+               rc == 1 and "zoom.ke_km" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["environment_overlay"]["bbox_terburuk"] = [
+            {"jenis": "inset", "bbox_px": [0, 0, 960, 270]}]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K environment overlay >5% frame terburuk FAILs",
+               rc == 1 and "environment overlay" in out and "> 5%" in out, out)
+        m = copy.deepcopy(good); del m["beats"][1]["environment_overlay"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K environment_overlay kosong FAIL render",
+               rc == 1 and "environment_overlay kosong" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["deklarasi_warna"]["subtitle_fill"] = [38, 28, 18]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K subtitle fill hitam FAILs",
+               rc == 1 and "bukan light/subtle" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["deklarasi_warna"]["tahun_fill"] = [74, 58, 40]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K tahun berganti fill INK bukan merah FAILs",
+               rc == 1 and "bukan merah" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][3]["furniture"].append("tahun")
+        m["beats"][3]["tahun_layar"] = m["beats"][1]["tahun_layar"]
+        m["beats"][3]["deklarasi_warna"] = {
+            "subtitle_fill": [250, 242, 222], "tahun_berubah": False,
+            "tahun_fill": [154, 44, 36]}
+        rc, out = probe(manifest=m)
+        expect("04-K tahun merah padahal tidak berganti FAILs",
+               rc == 1 and "hanya saat tahun berganti" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["landmark_terrain"] = []
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K landmark_terrain kosong FAIL render",
+               rc == 1 and "landmark_terrain kosong" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["landmark_terrain"] = [
+            {"jenis": "kota", "nama": "Baghdad", "cara_baca": "berlabel"}]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K landmark bukan terrain FAILs",
+               rc == 1 and "landmark_terrain.jenis" in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["inventaris_aset"]["environment"]["trigger"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K inventaris dipakai tanpa trigger FAIL render",
+               rc == 1 and "tanpa trigger" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["inventaris_aset"]["environment"]["wash_state"] = "non-wash"
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-K wash_state vs mask[] mismatch FAILs",
+               rc == 1 and "wash_state" in out and "mask[]" in out, out)
+        a = copy.deepcopy(assets)
+        for it in a:
+            if it["id"] == "still/library":
+                it["status"] = "[UNSELECTED calon \u2014 materi/bukti episode 1258]"
+        rc, out = probe(asset_m=a, stage="sheet")
+        expect("04-K episode-material sheet tidak HELD pending selection",
+               rc == 0 and "episode-material" in out, out)
+        rc, out = probe(asset_m=a, stage="render")
+        expect("04-K episode-material render FAIL bukan UNSELECTED",
+               rc == 1 and "episode-material" in out
+               and "UNSELECTED pending" not in out, out)
         # folder baru tertangkap: kategori dibaca dari disk, bukan
         # daftar ketik — simulasikan folder bertambah satu.
         import importlib.util as _ilu

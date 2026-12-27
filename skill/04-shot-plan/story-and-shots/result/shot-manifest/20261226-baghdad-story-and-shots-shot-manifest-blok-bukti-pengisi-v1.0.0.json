@@ -54,7 +54,9 @@
     "dari": 1,
     "ke": 3,
     "gerak": "zoom-in",
-    "kata_pemicu": "Baghdad"
+    "kata_pemicu": "Baghdad",
+    "ke_km": 800,
+    "dari_km": 2400
    },
    "efek": [
     {
@@ -96,7 +98,35 @@
    },
    "negara_vo": [],
    "mask": [],
-   "jenis_base": "komposit"
+   "jenis_base": "komposit",
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": true,
+    "tahun_fill": [
+     154,
+     44,
+     36
+    ]
+   }
   },
   {
    "kode": "B1-02",
@@ -113,7 +143,9 @@
     "dari": 1,
     "ke": 1,
     "gerak": "tahan",
-    "kata_pemicu": "Kitbuqa"
+    "kata_pemicu": "Kitbuqa",
+    "dari_km": 350,
+    "ke_km": 350
    },
    "pasukan": [
     {
@@ -141,6 +173,27 @@
     "nama": "Euphrates",
     "jenis": "sungai",
     "cara_baca": "berlabel"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Euphrates",
+     "cara_baca": "berlabel"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
    }
   },
   {

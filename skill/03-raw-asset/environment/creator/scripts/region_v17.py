@@ -24,7 +24,7 @@ GAIN = 0.34
 def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=(), base_feel=None, sea_wash=None, maks_label_wilayah=3, level_sungai='region', event_kota=None, level='region', grade_base_level=None):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
-    wash = build_washes(v, clio)
+    wash = build_washes(v, clio, legacy_all=True)  # LEGACY wash-semua builder lama; produksi default event-only
     if tidy: from partition import tidy_washes; wash = tidy_washes(wash, smooth=SMOOTH_DEG)
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
     _pk = gradasi['peak'] if gradasi else None   # gradasi ep2+: dens = PEAK di garis batas, bukan wash interior

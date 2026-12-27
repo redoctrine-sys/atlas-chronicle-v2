@@ -7,8 +7,9 @@ Input JSON: {"frame": [w, h], "safe_margin": px (optional),
 "x": n, "y": n, "w": n, "h": n}, ...]}
 Exit 0 pass (WARN allowed), 1 FAIL, 2 cannot run, 3 NOT MEASURED
 (level tidak dideklarasikan). Furniture [LOCKED 2026-12-26]:
-scale-bar terlarang; compass world saja; banner bukan war/micro
-& tidak bersama troop; date-card war/micro saja.
+scale-bar terlarang; compass world saja + alpha fade wajib
+terdeklarasi; banner bukan war/micro & tidak bersama troop;
+date-card (chip tahun merah) semua level, maks satu (tidak dobel).
 [TEST] safe-area violations WARN only; overlap/out-of-frame FAIL.
 """
 import argparse
@@ -73,13 +74,22 @@ def main() -> int:
             fails.append(f"{rid}: scale-bar DICABUT [LOCKED 2026-12-26]")
         if kind == "compass" and level != "world":
             fails.append(f"{rid}: compass di {level} [LOCKED: world saja]")
+        if kind == "compass":
+            alpha = r.get("alpha")
+            if not isinstance(alpha, (int, float)) or \
+                    isinstance(alpha, bool) or not 0 < alpha <= 1:
+                fails.append(f"{rid}: compass tanpa alpha fade "
+                             "terdeklarasi 0<alpha<=1 [LOCKED: world "
+                             "saja lalu fade]")
         if kind == "banner" and level in ("war", "micro"):
             fails.append(f"{rid}: banner di {level} [LOCKED: world-theatre saja]")
-        if kind == "date-card" and level not in ("war", "micro"):
-            fails.append(f"{rid}: date-card di {level} [LOCKED: war/micro saja]")
+        # date-card = chip tahun merah pop-up: sah di world juga
+        # (tahun berganti), bukan hanya war/micro.
         clean.append((rid, kind, x, y, w, h))
 
     kinds = {r[1] for r in clean}
+    if sum(1 for r in clean if r[1] == "date-card") > 1:
+        fails.append("date-card dobel: chip tahun hanya satu pemilik")
     if "banner" in kinds and "troop" in kinds:
         fails.append("banner bersama troop [LOCKED 2026-12-26]")
     labels = [r for r in clean if r[1] == "label"]

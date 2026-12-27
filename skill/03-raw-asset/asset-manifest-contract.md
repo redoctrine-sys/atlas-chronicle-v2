@@ -37,6 +37,17 @@ record) and an enum on selection entries. `classify_status()` in
   Skipper**. Reported as pending/HELD; never treated as locked,
   never decided by a checker. (256 of 370 repo entries at
   2026-12-25.)
+- `episode-material` — materi per episode (still/data-sheets/rel
+  hasil generate/cari per episode; text carries `episode-material`
+  or `materi episode`/`materi/bukti episode`, lane A rescan P0-2
+  2026-12-27). The model/rules are what gets locked; the material
+  is not awaiting a selection verdict, so it is **not** HELD as
+  pending selection and not counted `unselected`. It is not
+  `locked` either: citing it at sheet stage warns (QC per asset
+  still required), render requires locked/QC-pass recorded in the
+  entry status. A leading test/locked verdict still wins over the
+  material note. Selection entries keep the LOCKED/TEST enum;
+  episode-material is an inventory class.
 - `superseded` — withdrawn/superseded entry (leading verdict,
   bracketed or not: `[SUPERSEDED … by locked model]` is
   superseded, never locked).
@@ -46,7 +57,39 @@ record) and an enum on selection entries. `classify_status()` in
 
 Usage rules: render requires `locked`; `test` warns at sheet stage
 and fails at render; `unselected` is HELD at sheet stage (pending
-Skipper) and fails at render; `superseded` fails at any stage.
+Skipper) and fails at render; `episode-material` warns at sheet
+(not HELD) and fails at render without locked/QC-pass recorded;
+`superseded` fails at any stage.
+
+## Skema inventaris per beat (03 ↔ 04)
+
+Canonical home for the per-beat raw-asset inventory field schema
+(lane A rescan P0-1, 2026-12-27). The beat field itself is
+`inventaris_aset` in the shot manifest (04 manifest-contract);
+this section owns what each category entry must carry so the
+inventory is machine-readable, not prose. Enforced by 04
+`shotplan_check.py` (missing fields FAIL render, WARN sheet).
+
+Every category folder under `03-raw-asset` (read from disk at
+check time) gets exactly one entry per beat:
+
+| Field | `dipakai` | `tidak-dipakai` |
+|---|---|---|
+| `status` | `dipakai` | `tidak-dipakai` |
+| `ref` / `alasan` | `ref`: specific asset/ref (string or list) | `alasan`: non-empty reason |
+| `trigger` | wajib: kata/beat pemicu pemakaian kategori ini | — |
+| `ukuran` | wajib: `[w,h]` px at 1080p, or text (`fullscreen`, `50x61`, …) | — |
+| `wash_state` | wajib: `wash` \| `non-wash` \| `tidak-relevan` | — |
+| `palet` | wajib: palette/recipe the asset is rendered in (`palet-v4` for environment/map material; Rel categories declare `rel-terkunci-dikecualikan-palet-v4`, Rel is exempt from palet v4 — see rel-thumbnail/rel-timeline rules) | — |
+| `zoom_frame_km` | wajib numerik km on map beats, equal to beat `frame_km`; absent/null off map beats | — |
+
+Cross-checks: `environment` dipakai on a map beat must declare
+`palet: palet-v4` (environment §1L) and `wash_state` matching the
+beat `mask[]` (`wash` iff mask non-empty — wash only event/VO
+area, never wash-all); beat content (peran/pasukan/furniture/
+simbol) may not contradict `tidak-dipakai`; `pin-api` dipakai
+FAILs (api dihapus semua, Skipper 2026-12-27). Sublayer
+kota/label/jalan on kontinu beats: 04 manifest-contract.
 
 ## Licence
 

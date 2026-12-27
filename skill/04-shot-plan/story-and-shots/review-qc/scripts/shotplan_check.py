@@ -134,6 +134,20 @@ and never sits beside that party's banner cloth (CoA doubled).
 Contact on kontinu WARNs [TEST pending Skipper: cut to war or no
 mark], it is not a new FAIL. Opsi-B composite panels are known
 composite bases (§1E example, plain tier §1D BELUM ADA).
+
+Lane A rescan P0 1-11 (2026-12-27): frame_km wajib numerik km
+tiap beat peta (zoom.dari_km/ke_km, frame_km == ke_km; kosong/
+bukan angka FAIL render, WARN sheet NOT MEASURED; war 350 /
+micro 20 tetap); environment <=5% terukur (pembilang jumlah
+luas bbox overlay environment di frame terburuk / luas frame,
+checker ini yang menghitung dari environment_overlay);
+deklarasi_warna subtitle light + tahun merah hanya saat tahun
+berganti (hitam/bukan merah FAIL); landmark_terrain wajib
+>=1 tiap beat peta/level zoom (pegunungan/laut/sungai/danau/
+pantai, kosong FAIL render); inventaris_aset dipakai wajib
+field mesin trigger/ukuran/wash_state/palet (+zoom_frame_km
+di beat peta, skema rumahnya 03 asset-manifest-contract);
+kelas episode-material bukan pending selection.
 """
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -290,6 +304,15 @@ def check_asset_status(k, ref, assets, stage, fails, warns, held=None):
             fails.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: render requires locked")
         else:
             warns.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: not locked yet (sheet stage)")
+    elif status == "episode-material":
+        # Materi per episode (still/data/rel hasil generate/cari):
+        # bukan pending selection Skipper, jadi tidak HELD di
+        # sheet; render tetap butuh locked/QC-pass tercatat di
+        # status aset, kelas ini sendiri tidak meloloskan render.
+        if stage == "render":
+            fails.append(f"{k}: aset_ref {ref!r} episode-material in asset manifest: materi episode, render requires locked/QC-pass recorded (bukan pending selection)")
+        else:
+            warns.append(f"{k}: aset_ref {ref!r} episode-material in asset manifest: materi per episode, bukan pending selection; QC per aset tetap wajib (sheet stage)")
     elif status == "unselected":
         if stage == "render":
             fails.append(f"{k}: aset_ref {ref!r} UNSELECTED in asset manifest: selection pending Skipper, render requires locked")
@@ -1009,7 +1032,259 @@ def _teks_sah(v):
             and t.lower() not in ("tidak", "tidak dipakai",
                                   "tidak ada", "n/a -", "uji"))
 
-def check_inventaris_aset(k, b, fails):
+
+# --- Lane A rescan P0 1-11 (2026-12-27): definisi terukur ---
+LANDMARK_JENIS = {"pegunungan", "laut", "sungai", "danau", "pantai"}
+LANDMARK_LABEL = {"sungai": "label-sungai", "laut": "label-laut",
+                  "danau": "label-danau",
+                  "pegunungan": "label-pegunungan"}
+# Overlay environment yang dihitung ke anggaran <=5%: dressing/
+# furniture environment di atas peta. Base map/wash/label/
+# pasukan/banner/shield/subtitle/tahun BUKAN overlay environment
+# (mereka isi/event/typography); border tepi frame dikecualikan
+# (bbox-nya seluruh frame, bukan overlay di atas peta).
+ENV_OVERLAY_JENIS = {"inset", "legend", "kompas", "terrain-dressing",
+                     "environment-dressing", "furniture-environment"}
+ENV_MAKS = 0.05
+WASH_STATE = {"wash", "non-wash", "tidak-relevan"}
+
+def _rgb(v):
+    """[r,g,b] 0-255 -> tuple, else None."""
+    if (isinstance(v, list) and len(v) == 3
+            and all(is_num(x) and 0 <= x <= 255 for x in v)):
+        return tuple(float(x) for x in v)
+    return None
+
+def _subtitle_light(rgb):
+    # Ambang operasional checker (bukan angka Skipper): fill
+    # light/subtle = terang di semua kanal; plakat krem terkunci
+    # (250,242,222)-(232,214,178) lolos, fill hitam (38,28,18)
+    # dan tinta gelap gagal.
+    return sum(rgb) / 3 >= 180 and min(rgb) >= 140
+
+def _merah(rgb):
+    # Merah event terbaca: kanal R dominan jelas. Event red
+    # (154,44,36) lolos; INK (74,58,40)/hitam gagal.
+    r, g, b = rgb
+    return r >= 120 and r - g >= 60 and r - b >= 60
+
+def _kurang(stage, fails, warns, msg):
+    """Deklarasi wajib kosong: FAIL render, WARN sheet."""
+    (fails if stage == "render" else warns).append(msg)
+
+def check_frame_km_dan_landmark(k, b, stage, fails, warns):
+    """Beat peta: frame_km km + landmark terrain tiap level zoom."""
+    z = b.get("zoom") if isinstance(b.get("zoom"), dict) else {}
+    fk = b.get("frame_km")
+    if not is_num(fk) or fk <= 0:
+        _kurang(stage, fails, warns,
+                f"{k}: frame_km {fk!r} kosong/bukan numerik km: "
+                "tiap beat peta wajib frame_km numerik satuan km "
+                "(lebar frame akhir/ke; FAIL render)")
+    for f in ("dari_km", "ke_km"):
+        v = z.get(f)
+        if not is_num(v) or v <= 0:
+            _kurang(stage, fails, warns,
+                    f"{k}: zoom.{f} {v!r} kosong/bukan numerik km: "
+                    "dari/ke wajib satuan km (dari/ke rasio saja "
+                    "tidak cukup; FAIL render)")
+    if is_num(fk) and is_num(z.get("ke_km")) and fk != z["ke_km"]:
+        fails.append(f"{k}: frame_km {fk} != zoom.ke_km "
+                     f"{z['ke_km']} (frame_km = lebar frame akhir km)")
+    if z.get("gerak") == "tahan" and is_num(z.get("dari_km")) \
+            and is_num(z.get("ke_km")) and z["dari_km"] != z["ke_km"]:
+        fails.append(f"{k}: gerak=tahan but zoom.dari_km "
+                     f"{z['dari_km']} != ke_km {z['ke_km']}")
+    if z.get("gerak") == "zoom-in" and is_num(z.get("dari_km")) \
+            and is_num(z.get("ke_km")) and z["ke_km"] >= z["dari_km"]:
+        fails.append(f"{k}: zoom-in but ke_km {z['ke_km']} >= "
+                     f"dari_km {z['dari_km']} (zoom-in mengecilkan "
+                     "lebar frame km)")
+    if z.get("gerak") == "zoom-out" and is_num(z.get("dari_km")) \
+            and is_num(z.get("ke_km")) and z["ke_km"] <= z["dari_km"]:
+        fails.append(f"{k}: zoom-out but ke_km {z['ke_km']} <= "
+                     f"dari_km {z['dari_km']} (zoom-out membesarkan "
+                     "lebar frame km)")
+    kan = b.get("kanvas") if isinstance(b.get("kanvas"), dict) else {}
+    if kan:
+        if not is_num(kan.get("frame_km")) or kan["frame_km"] <= 0:
+            _kurang(stage, fails, warns,
+                    f"{k}: kanvas.frame_km {kan.get('frame_km')!r} "
+                    "kosong/bukan numerik km (FAIL render)")
+        elif is_num(fk) and fk != kan["frame_km"]:
+            fails.append(f"{k}: frame_km {fk} != kanvas.frame_km "
+                         f"{kan['frame_km']} (satu beat satu lebar "
+                         "frame km)")
+    # Landmark terrain terdeklarasi tiap level zoom: >=1 entri
+    # pegunungan/laut/sungai/danau/pantai bernama nyata di beat
+    # peta ini (level zoom-nya sendiri), bukan hanya jangkar kota.
+    lm = b.get("landmark_terrain")
+    if not isinstance(lm, list) or not lm:
+        _kurang(stage, fails, warns,
+                f"{k}: landmark_terrain kosong: tiap beat peta/"
+                "level zoom wajib >=1 landmark terrain "
+                "terdeklarasi {jenis: pegunungan|laut|sungai|"
+                "danau|pantai, nama, cara_baca} (FAIL render)")
+        return
+    furn = set(furniture_jenis(b))
+    nama_terrain = set()
+    for e in lm:
+        if not isinstance(e, dict):
+            fails.append(f"{k}: landmark_terrain entry {e!r} must "
+                         "be {jenis, nama, cara_baca}")
+            continue
+        jenis, nama, cara = e.get("jenis"), e.get("nama"), e.get("cara_baca")
+        if jenis not in LANDMARK_JENIS:
+            fails.append(f"{k}: landmark_terrain.jenis {jenis!r} "
+                         f"not in {sorted(LANDMARK_JENIS)}")
+            continue
+        if not (isinstance(nama, str) and nama.strip()
+                and nama.strip().lower() not in ANCHOR_PLACEHOLDER
+                and any(c.isalpha() for c in nama)):
+            fails.append(f"{k}: landmark_terrain {jenis} nama "
+                         f"{nama!r} bukan nama geografi nyata")
+            continue
+        nama_terrain.add(nama.strip().lower())
+        if cara not in CARA_BACA:
+            fails.append(f"{k}: landmark_terrain {jenis} {nama!r} "
+                         f"cara_baca {cara!r} not in {sorted(CARA_BACA)}")
+        elif cara == "berlabel" and jenis in LANDMARK_LABEL \
+                and LANDMARK_LABEL[jenis] not in furn:
+            label_teks = (b.get("label_baca") or {}).get("teks") \
+                if isinstance(b.get("label_baca"), dict) else None
+            teks = b.get("teks_layar") if isinstance(
+                b.get("teks_layar"), list) else []
+            if label_teks != nama and not any(
+                    isinstance(t, str) and nama in t for t in teks):
+                fails.append(f"{k}: landmark_terrain {jenis} "
+                             f"{nama!r} cara_baca=berlabel but no "
+                             f"{LANDMARK_LABEL[jenis]} declared")
+    jl = b.get("jangkar_lokasi") if isinstance(
+        b.get("jangkar_lokasi"), dict) else {}
+    if jl.get("jenis") in LANDMARK_JENIS | {"garis-pantai"} \
+            and isinstance(jl.get("nama"), str) \
+            and jl["nama"].strip().lower() not in nama_terrain:
+        fails.append(f"{k}: jangkar_lokasi terrain "
+                     f"{jl['nama']!r} tidak ada di "
+                     "landmark_terrain beat ini")
+
+def check_environment_overlay(k, b, stage, fails, warns, infos):
+    """Environment <=5%: sum luas bbox overlay environment di
+    frame terburuk / luas frame <= 0.05. Checker menghitung dari
+    deklarasi environment_overlay{frame_px, bbox_terburuk[]};
+    tumpang-tindih bbox dihitung dobel (konservatif)."""
+    eo = b.get("environment_overlay")
+    if not isinstance(eo, dict) or not eo:
+        _kurang(stage, fails, warns,
+                f"{k}: environment_overlay kosong: environment "
+                "<=5% wajib terukur {frame_px:[W,H], "
+                "bbox_terburuk:[{jenis,bbox_px:[x0,y0,x1,y1]}]} "
+                "di frame terburuk (FAIL render)")
+        return
+    fp = eo.get("frame_px")
+    if not (isinstance(fp, list) and len(fp) == 2
+            and all(is_num(x) and x > 0 for x in fp)):
+        fails.append(f"{k}: environment_overlay.frame_px {fp!r} "
+                     "must be [W,H] numerik > 0")
+        return
+    bb = eo.get("bbox_terburuk")
+    if not isinstance(bb, list):
+        fails.append(f"{k}: environment_overlay.bbox_terburuk "
+                     "must be a list ([] = tanpa overlay, 0%)")
+        return
+    luas = 0.0
+    for e in bb:
+        if not isinstance(e, dict) or e.get("jenis") not in ENV_OVERLAY_JENIS:
+            fails.append(f"{k}: environment_overlay bbox jenis "
+                         f"{(e.get('jenis') if isinstance(e, dict) else e)!r} "
+                         f"not in {sorted(ENV_OVERLAY_JENIS)} "
+                         "(subtitle/tahun/label/pasukan bukan "
+                         "overlay environment)")
+            continue
+        box = e.get("bbox_px")
+        if not (isinstance(box, list) and len(box) == 4
+                and all(is_num(x) for x in box)
+                and 0 <= box[0] < box[2] <= fp[0]
+                and 0 <= box[1] < box[3] <= fp[1]):
+            fails.append(f"{k}: environment_overlay {e['jenis']} "
+                         f"bbox_px {box!r} invalid di frame {fp}")
+            continue
+        luas += (box[2] - box[0]) * (box[3] - box[1])
+    rasio = luas / (fp[0] * fp[1])
+    infos.append(f"{k}: environment overlay frame terburuk "
+                 f"{rasio * 100:.2f}% (bbox {luas:.0f}px / frame "
+                 f"{fp[0] * fp[1]:.0f}px, maks 5%)")
+    if rasio > ENV_MAKS:
+        fails.append(f"{k}: environment overlay {rasio * 100:.2f}% "
+                     "> 5% frame terburuk (pembilang jumlah luas "
+                     "bbox overlay environment / luas frame)")
+
+def check_deklarasi_warna(k, b, stage, fails, warns, tahun_terakhir):
+    """Subtitle light + tahun merah hanya saat tahun berganti.
+    Returns tahun_layar beat ini (untuk beat berikutnya)."""
+    furn = set(furniture_jenis(b))
+    dw = b.get("deklarasi_warna") if isinstance(
+        b.get("deklarasi_warna"), dict) else {}
+    if "subtitle" in furn:
+        rgb = _rgb(dw.get("subtitle_fill"))
+        if rgb is None:
+            _kurang(stage, fails, warns,
+                    f"{k}: deklarasi_warna.subtitle_fill "
+                    f"{dw.get('subtitle_fill')!r} kosong/bukan "
+                    "[r,g,b]: subtitle light wajib dideklarasikan "
+                    "(FAIL render)")
+        elif not _subtitle_light(rgb):
+            fails.append(f"{k}: subtitle_fill {list(rgb)} bukan "
+                         "light/subtle (fill hitam/gelap dilarang; "
+                         "subtitle box light, Skipper 2026-12-27)")
+    tahun = b.get("tahun_layar")
+    if "tahun" in furn:
+        if not isinstance(tahun, int) or isinstance(tahun, bool):
+            _kurang(stage, fails, warns,
+                    f"{k}: tahun_layar {tahun!r} kosong/bukan "
+                    "int: furniture tahun wajib tahun_layar "
+                    "(FAIL render)")
+            return tahun_terakhir
+        berubah = dw.get("tahun_berubah")
+        want = tahun_terakhir is None or tahun != tahun_terakhir
+        if not isinstance(berubah, bool):
+            _kurang(stage, fails, warns,
+                    f"{k}: deklarasi_warna.tahun_berubah "
+                    f"{berubah!r} kosong/bukan bool (FAIL render)")
+        elif berubah != want:
+            fails.append(f"{k}: tahun_berubah {berubah} but "
+                         f"tahun {tahun_terakhir} -> {tahun} "
+                         f"({'berganti' if want else 'tetap'}); "
+                         "tahun merah hanya saat tahun berganti")
+        rgb = _rgb(dw.get("tahun_fill"))
+        if want:
+            if rgb is None:
+                _kurang(stage, fails, warns,
+                        f"{k}: deklarasi_warna.tahun_fill "
+                        f"{dw.get('tahun_fill')!r} kosong/bukan "
+                        "[r,g,b]: tahun berganti wajib pop-up "
+                        "merah terdeklarasi (FAIL render)")
+            elif not _merah(rgb):
+                fails.append(f"{k}: tahun_fill {list(rgb)} bukan "
+                             "merah: tahun berganti wajib pop-up "
+                             "merah, bukan fill hitam/INK "
+                             "(Skipper 2026-12-27)")
+        elif rgb is not None and _merah(rgb):
+            fails.append(f"{k}: tahun_fill {list(rgb)} merah "
+                         "padahal tahun tidak berganti: tahun "
+                         "merah hanya saat tahun berganti "
+                         "(deklarasikan tahun_fill null)")
+        return tahun
+    if isinstance(b.get("furniture"), list) \
+            and dw.get("tahun_fill") is not None:
+        rgb = _rgb(dw.get("tahun_fill"))
+        if rgb is not None and _merah(rgb):
+            fails.append(f"{k}: tahun_fill merah terdeklarasi "
+                         "tanpa furniture tahun: tahun merah "
+                         "hanya pop-up saat tahun berganti")
+    return tahun_terakhir
+
+def check_inventaris_aset(k, b, fails, stage="render", warns=None):
     """inventaris_aset: every raw-asset category, dipakai+ref or
     tidak-dipakai+alasan. Kosong/tanpa alasan = FAIL (Skipper
     2026-12-27). Returns {kategori: status} for cross-checks."""
@@ -1069,6 +1344,53 @@ def check_inventaris_aset(k, b, fails):
                              "dipakai but api dihapus semua termasuk "
                              "Baghdad (Skipper 2026-12-27) — "
                              "tidak-dipakai dengan alasan itu")
+            # Skema field mesin (rumah: 03 asset-manifest-
+            # contract): dipakai wajib trigger/ukuran/wash_state/
+            # palet; beat peta juga zoom_frame_km == frame_km.
+            for f in ("trigger", "palet"):
+                if not _teks_sah(e.get(f)):
+                    _kurang(stage, fails, warns if warns is not None else fails,
+                            f"{k}: inventaris_aset[{cat!r}] dipakai "
+                            f"tanpa {f}: field mesin wajib "
+                            "(skema inventaris raw-asset, FAIL render)")
+            uk = e.get("ukuran")
+            if not (_teks_sah(uk) or (isinstance(uk, list)
+                    and len(uk) == 2 and all(is_num(x) and x > 0
+                                             for x in uk))):
+                _kurang(stage, fails, warns if warns is not None else fails,
+                        f"{k}: inventaris_aset[{cat!r}] dipakai "
+                        f"tanpa ukuran sah {uk!r} (teks atau "
+                        "[w,h] px; FAIL render)")
+            if e.get("wash_state") not in WASH_STATE:
+                _kurang(stage, fails, warns if warns is not None else fails,
+                        f"{k}: inventaris_aset[{cat!r}] "
+                        f"wash_state {e.get('wash_state')!r} not "
+                        f"in {sorted(WASH_STATE)} (FAIL render)")
+            if b.get("peran") == "peta":
+                zfk = e.get("zoom_frame_km")
+                if not is_num(zfk) or zfk <= 0:
+                    _kurang(stage, fails, warns if warns is not None else fails,
+                            f"{k}: inventaris_aset[{cat!r}] "
+                            f"zoom_frame_km {zfk!r} kosong/bukan "
+                            "numerik km di beat peta (FAIL render)")
+                elif is_num(b.get("frame_km")) and zfk != b["frame_km"]:
+                    fails.append(f"{k}: inventaris_aset[{cat!r}] "
+                                 f"zoom_frame_km {zfk} != beat "
+                                 f"frame_km {b['frame_km']}")
+            if cat == "environment" and b.get("peran") == "peta":
+                if _teks_sah(e.get("palet")) and e["palet"] != "palet-v4":
+                    fails.append(f"{k}: inventaris_aset['environment'] "
+                                 f"palet {e['palet']!r} != palet-v4 "
+                                 "(environment §1L terkunci; Rel "
+                                 "dikecualikan, environment tidak)")
+                mask = b.get("mask") if isinstance(b.get("mask"), list) else None
+                if mask is not None and e.get("wash_state") in WASH_STATE:
+                    want = "wash" if mask else "non-wash"
+                    if e["wash_state"] != want:
+                        fails.append(f"{k}: inventaris_aset['environment'] "
+                                     f"wash_state {e['wash_state']!r} "
+                                     f"!= {want!r} dari mask[] {mask} "
+                                     "(wash hanya area event/negara VO)")
         else:
             if not _teks_sah(e.get("alasan")):
                 fails.append(f"{k}: inventaris_aset[{cat!r}] "
@@ -1237,6 +1559,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     if beats[0].get("peran") != "rel":
         fails.append("first beat must be the opening rel beat")
     seen, covered, prev_frame, img_hash = set(), [], None, {}
+    tahun_terakhir = None  # tahun merah hanya saat berganti
     banner_tetap, prev_scroll_border = {}, None  # lane A episode checks
     nm_mode = nm_fungsi = nm_cut_lag = 0
     gap_records = []  # (longest empty gap s, kode) per measured map beat
@@ -1284,7 +1607,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                                              "gambar.aset_ref")
             for ref in extra_refs:
                 check_asset_status(k, ref, assets, stage, fails, warns, held)
-        check_inventaris_aset(k, b, fails)
+        check_inventaris_aset(k, b, fails, stage, warns)
         fb = b.get("fallback")
         if not isinstance(fb, int) or isinstance(fb, bool) or fb != 0:
             fails.append(f"{k}: fallback must be integer 0, got {fb!r}")
@@ -1468,10 +1791,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 fails.append(f"{k}: war frame_km must be 350")
             if z.get("jenis") == "micro" and b.get("frame_km") not in (20, 20.0):
                 fails.append(f"{k}: micro frame_km must be 20")
-            kan = b.get("kanvas") or {}
-            if kan and (b.get("frame_km") is None or kan.get("frame_km") is None
-                        or b["frame_km"] != kan["frame_km"]):
-                warns.append(f"{k}: frame_km != kanvas.frame_km (both required) [TEST: warns, does not hold gate]")
+            check_frame_km_dan_landmark(k, b, stage, fails, warns)
+            check_environment_overlay(k, b, stage, fails, warns, infos)
             check_furniture(k, b, fails, warns, held, stage)
             check_mask_dan_base(k, b, assets, stage, fails, warns, held,
                                 refs_valid)
@@ -1538,6 +1859,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                         warns.append(f"{k}: beat-declared still.status {declared!r} ignored; asset manifest says {actual!r} for {_ref!r}")
             if b.get("fullscreen") and st.get("asal_popup") and not b.get("vonis_fullscreen"):
                 warns.append(f"{k}: pop-up-origin asset fullscreen without vonis_fullscreen [TEST: warns, does not hold gate]")
+        tahun_terakhir = check_deklarasi_warna(
+            k, b, stage, fails, warns, tahun_terakhir)
         # Kartu tokoh / family-tree form vocabulary (data-sheets
         # §9/§10 locked forms; lane D2 contract entry).
         ktv = b.get("kartu_tokoh_variasi")

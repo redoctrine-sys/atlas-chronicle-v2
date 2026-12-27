@@ -1,5 +1,18 @@
 # Changelog — assembly-and-delivery
 
+## [2.7.0] - 2026-12-27
+
+- Who: Kowalski (lane B rescan P0 15-16), atas vonis Skipper
+  2026-12-27. Tidak commit/push.
+- What: rel_fullscreen_engine zoom kontinu frame_km
+  (region/tactical ditolak), tile prolog world map wajib, collage
+  24 tile seragam 124px@1920 leader stop 10px dot+cincin,
+  background Rel Thumbnail berlayer multiply dikecualikan palet
+  v4; cue_rules masalah_warna_subtitle dipakai build_subtitles +
+  manifest_check menolak plaque hitam/gelap (subtitle light).
+  Fixture tests/test_p0_lane_b.py.
+- Why: P0 rescan 15-16 menolak zoom kontinu dan meloloskan
+  subtitle hitam.
 ## [2.6.0] - 2026-12-26
 
 - Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).

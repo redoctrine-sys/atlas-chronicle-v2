@@ -15,11 +15,18 @@ acuan terpisah). Aturan terkunci:
 - Angka tahun TIDAK di dalam/di rel (aturan lama angka tahun di rel
   sewarna arc DIGANTIKAN 14:41-14:55); tahun hanya di caption kecil
   bawah still bersama small description dari script.
-- Still kecil (contoh +-30, semua kelihatan satu fullscreen), ukuran
-  beragam besar-kecil acak, tegak tidak dirotate, tersebar acak
-  atas-bawah rel sebaran vertikal sedang, jarak antar-still
-  rapat-sedang, leader line tipis ke node kecil di rel arc-nya;
-  tidak ada still terpotong/memotong rel.
+- Model collage v7 TERKUNCI Skipper 2026-12-26: 24 tile
+  (1 prolog TILE WORLD MAP + 22 blok + 1 epilog), lebar seragam
+  124px@1920 (248px kanvas 3840), tinggi ikut rasio, mosaik
+  naik-turun, negative space antar tile 5px@1920, leader line
+  berhenti 10px@1920 dari border still, ujung dot+cincin di rel.
+  Tata acak +-30 lama superseded untuk config collage_24.
+- Peta tujuan zoom kontinu frame_km (world/zoom-kontinu/war/micro);
+  region/tactical BUKAN kategori [LOCKED 2026-12-25].
+- Rel DIKECUALIKAN palet v4: parchment/wash/font Rel Thumbnail
+  terkunci tidak diregrade palet v4; background berlayer
+  (parchment polos + wash multiply + font multiply), ganti episode
+  hanya layer font.
 - Rel tetap terlihat di atas fullscreen still.
 - Background parchment satu lembar utuh (bukan buku terbelah, bukan
   putih bersih), judul episode + peta/kompas samar.
@@ -168,6 +175,12 @@ MODEL_REL = {
     "font_deskripsi": 22,
 }
 CARD_W, CARD_H = MODEL_REL["kartu_w"], MODEL_REL["kartu_h"]
+# Collage v7 terkunci 2026-12-26 (skala kanvas PAGE 2x 1920x1080)
+COLLAGE_JUMLAH_TILE = 24
+COLLAGE_TILE_W = 124 * 2        # 124px@1920
+COLLAGE_GAP = 5 * 2             # negative space 5px@1920
+COLLAGE_LEADER_STOP = 10 * 2    # leader berhenti 10px@1920 dari border
+REL_DIKECUALIKAN_PALET_V4 = True
 CARD_GAP = MODEL_REL["gap_min"]
 
 
@@ -222,7 +235,10 @@ def urai_path(cfg):
     tidak perlu memuat path pribadi. Return cfg yang sama."""
     wadah = [(cfg, ("background", "audio_transisi", "shot_plan")),
              (cfg.get("script"), ("path", "deskripsi_terkunci")),
-             (cfg.get("prolog"), ("still",))]
+             (cfg.get("prolog"), ("still", "tile_world_map")),
+             (cfg.get("epilog"), ("still", "tile")),
+             (cfg.get("background_layers"),
+              ("parchment", "wash", "font"))]
     wadah += [(b, ("still", "peta")) for b in cfg.get("blok") or []]
     wadah += [(t, ("audio_jn",))
               for t in (cfg.get("transisi") or {}).values()]
@@ -236,12 +252,22 @@ def urai_path(cfg):
 
 def muat_config(path):
     cfg = urai_path(json.loads(pathlib.Path(path).read_text(encoding="utf-8")))
-    for kunci in ("judul_episode", "background", "arc", "blok"):
+    for kunci in ("judul_episode", "arc", "blok"):
         if not cfg.get(kunci):
             gagal(f"config tanpa '{kunci}' — wajib ada")
-    if not pathlib.Path(cfg["background"]).exists():
-        gagal(f"aset background tidak ada: {cfg['background']} — engine "
-              "mengharuskan aset background, tidak mengarang pengganti")
+    layers = cfg.get("background_layers")
+    if layers:
+        for kunci in ("parchment", "wash", "font"):
+            if not layers.get(kunci) or not pathlib.Path(
+                    layers[kunci]).exists():
+                gagal(f"background_layers.{kunci} tidak ada: "
+                      f"{layers.get(kunci)} — Rel Thumbnail berlayer "
+                      "wajib parchment+wash+font, tidak dikarang")
+    elif not cfg.get("background") or not pathlib.Path(
+            cfg["background"]).exists():
+        gagal(f"aset background tidak ada: {cfg.get('background')} — "
+              "engine mengharuskan aset background/background_layers, "
+              "tidak mengarang pengganti")
     if not cfg["arc"]:
         gagal("data arc kosong — rel image tidak bisa digambar")
     nama_arc = {a["nama"] for a in cfg["arc"]}
@@ -334,7 +360,7 @@ def cek_quote(isi_naskah, quote):
     return []
 
 
-LEVEL_PETA = ("world", "region", "tactical", "war", "micro")
+LEVEL_PETA = ("world", "zoom-kontinu", "war", "micro")
 
 
 def masalah_peta(gate, blok_tujuan):
@@ -349,12 +375,21 @@ def masalah_peta(gate, blok_tujuan):
     """
     peta = blok_tujuan.get("peta", "")
     level = blok_tujuan.get("peta_level", "")
+    if level in ("region", "tactical"):
+        return [f"peta_level {level!r} superseded: region/tactical "
+                "bukan kategori frame, pakai zoom-kontinu + frame_km "
+                "[LOCKED Skipper 2026-12-25]"]
     if level not in LEVEL_PETA:
         return [f"peta_level {level!r} tidak dinyatakan/tidak dikenal "
-                f"di config blok tujuan (wajib satu dari {LEVEL_PETA}); "
-                "gate warna acuan terkunci tidak bisa jalan"]
+                f"di config blok tujuan (wajib satu dari {LEVEL_PETA})"]
+    if level == "zoom-kontinu":
+        fk = blok_tujuan.get("frame_km")
+        if not isinstance(fk, (int, float)) or isinstance(fk, bool) \
+                or fk <= 0:
+            return ["peta zoom-kontinu wajib frame_km angka > 0"]
     masalah = gate.periksa(peta)
-    masalah += gate.masalah_acuan(pathlib.Path(peta), level)
+    if level != "zoom-kontinu":
+        masalah += gate.masalah_acuan(pathlib.Path(peta), level)
     # periksa() sudah memuat masalah_acuan dari level manifest;
     # dedup jaga bukti checklist tetap terbaca.
     return list(dict.fromkeys(masalah))
@@ -367,7 +402,12 @@ def gate_aset(cfg, blok_tujuan, kembalikan_masalah=False):
     return (aset, masalah) tanpa raise; masalah WAJIB dicatat pemanggil
     di manifest/metadata, hasil bukan final."""
     gate = _gate()
-    aset = [cfg["background"]]
+    layers = cfg.get("background_layers") or {}
+    aset = [layers[k] for k in ("parchment", "wash", "font")
+            if layers.get(k)] or [cfg["background"]]
+    tile = (cfg.get("prolog") or {}).get("tile_world_map")
+    if tile:
+        aset.append(tile)
     for b in cfg["blok"]:
         if b.get("still"):
             aset.append(b["still"])
@@ -404,10 +444,23 @@ def checklist(cfg, dari, ke):
         hasil.append({"no": no, "nama": nama, "lolos": bool(lolos),
                       "bukti": bukti})
 
-    # 1. Background
+    # 1. Background — Rel Thumbnail berlayer (parchment+wash+font
+    # multiply) ATAU background utuh lama. Rel DIKECUALIKAN palet
+    # v4: tidak diregrade/dicek sea v4. Layer font saja yang
+    # digenerate ulang per episode; prompt generate-ulang utuh
+    # tidak lagi wajib untuk model berlayer.
     bg = cfg.get("background", "")
+    layers = cfg.get("background_layers") or {}
     if not cfg.get("judul_episode"):
         butir(1, "Background", False, "judul_episode kosong di config")
+    elif layers:
+        hilang = [k for k in ("parchment", "wash", "font")
+                  if not layers.get(k)
+                  or not pathlib.Path(layers[k]).exists()]
+        butir(1, "Background", not hilang,
+              f"background_layers hilang: {hilang}" if hilang else
+              "Rel Thumbnail berlayer parchment+wash+font multiply, "
+              "dikecualikan palet v4")
     elif not cfg.get("kicker_background"):
         butir(1, "Background", False,
               "kicker_background kosong: hierarki judul acuan wajib "
@@ -419,9 +472,7 @@ def checklist(cfg, dari, ke):
         butir(1, "Background", False,
               "background bukan hasil generate ulang dengan judul "
               f"episode ini: background_judul={cfg.get('background_judul')!r} "
-              f"!= judul_episode={cfg.get('judul_episode')!r} (sistem "
-              "generate ulang, bukan tumpuk/patch judul code — Skipper "
-              "2026-12-23 14:27)")
+              f"!= judul_episode={cfg.get('judul_episode')!r}")
     elif not cfg.get("background_prompt"):
         butir(1, "Background", False,
               "config tanpa background_prompt: prompt acuan generate "
@@ -430,8 +481,8 @@ def checklist(cfg, dari, ke):
         masalah = gate.periksa(bg)
         butir(1, "Background", not masalah,
               masalah[0] if masalah else
-              f"{bg} hasil generate ulang utuh, judul di dalam "
-              f"generate: {cfg['judul_episode']}")
+              f"{bg} background utuh, dikecualikan palet v4: "
+              f"{cfg['judul_episode']}")
 
     # 2. Rel timeline
     arc = cfg.get("arc") or []
@@ -549,6 +600,19 @@ def checklist(cfg, dari, ke):
             if kurang:
                 masalah_still.append(f"blok shot plan tidak ada di config: "
                                      f"{kurang}")
+    # Tile prolog = world map (bukan still pinjam blok lain).
+    prolog = cfg.get("prolog") or {}
+    tile_prolog = prolog.get("tile_world_map")
+    if not tile_prolog or not pathlib.Path(tile_prolog).exists():
+        masalah_still.append(
+            "tile prolog world map belum ada (prolog.tile_world_map); "
+            "still pinjam blok lain bukan tile prolog")
+    elif prolog.get("jenis_tile", "world-map") != "world-map":
+        masalah_still.append(
+            f"tile prolog jenis {prolog.get('jenis_tile')!r} != "
+            "'world-map'")
+    if cfg.get("collage_24"):
+        masalah_still += masalah_collage_24(cfg)
     sha_dipakai = {}
     for b in cfg.get("blok", []):
         if not b.get("still"):
@@ -607,12 +671,20 @@ def cetak_checklist(hasil):
 
 # ------------------------------------------------------------- background
 def siapkan_background(cfg):
-    """Background hasil generate ulang utuh, dipakai apa adanya.
-
-    Sistem generate ulang (Skipper 2026-12-23 14:27): judul episode
-    sudah benar di dalam generate; engine DILARANG menumpuk/patch
-    judul code di atasnya.
-    """
+    """Background Rel: berlayer parchment+wash+font multiply
+    (Rel Thumbnail terkunci; dikecualikan palet v4, tidak diregrade)
+    atau background utuh lama apa adanya. Patch judul code dilarang;
+    layer font generatif latar putih dikomposit multiply."""
+    layers = cfg.get("background_layers") or {}
+    if layers:
+        from PIL import ImageChops
+        hasil = None
+        for kunci in ("parchment", "wash", "font"):
+            im = Image.open(layers[kunci]).convert("RGB").resize(
+                (PAGE_W, PAGE_H), Image.LANCZOS)
+            hasil = im if hasil is None else ImageChops.multiply(
+                hasil, im)
+        return hasil
     bg = Image.open(cfg["background"]).convert("RGB")
     return bg.resize((PAGE_W, PAGE_H), Image.LANCZOS)
 
@@ -674,15 +746,90 @@ def _dua_baris(baris):
     return baris[:1] + [baris[1] + " …"], True
 
 
+
+def daftar_tile_collage(cfg):
+    """24 tile collage v7: prolog tile world map + blok + epilog."""
+    prolog = cfg.get("prolog") or {}
+    epilog = cfg.get("epilog") or {}
+    arc0 = cfg["arc"][0]["nama"] if cfg.get("arc") else None
+    arc1 = cfg["arc"][-1]["nama"] if cfg.get("arc") else None
+    tiles = [dict(kode="prolog", arc=prolog.get("arc", arc0),
+                  tahun=prolog.get("tahun", ""),
+                  deskripsi=prolog.get("deskripsi", ""),
+                  still=prolog.get("tile_world_map"),
+                  jenis_tile="world-map")]
+    tiles += [dict(b, jenis_tile="blok") for b in cfg.get("blok") or []]
+    tiles.append(dict(kode="epilog", arc=epilog.get("arc", arc1),
+                      tahun=epilog.get("tahun", ""),
+                      deskripsi=epilog.get("deskripsi", ""),
+                      still=epilog.get("tile") or epilog.get("still"),
+                      jenis_tile="epilog"))
+    return tiles
+
+
+def masalah_collage_24(cfg):
+    """Gate collage v7: tepat 24 tile, tile prolog world map ada."""
+    masalah = []
+    tiles = daftar_tile_collage(cfg)
+    if len(tiles) != COLLAGE_JUMLAH_TILE:
+        masalah.append(
+            f"collage wajib {COLLAGE_JUMLAH_TILE} tile "
+            f"(1 prolog + 22 blok + 1 epilog), ada {len(tiles)}")
+    tile = tiles[0]["still"]
+    if not tile or not pathlib.Path(tile).exists():
+        masalah.append("tile prolog world map belum ada")
+    return masalah
+
+
+def tata_letak_collage(cfg):
+    """Collage v7: lebar seragam 124px@1920, tinggi ikut rasio,
+    mosaik naik-turun, gap antar tile sesisi >=5px@1920."""
+    m = model_rel(cfg)
+    tiles = daftar_tile_collage(cfg)
+    n = len(tiles)
+    setengah = (len(cfg["arc"]) - 1) / 2 * m["jarak_rel"]
+    rel_atas, rel_bawah = RAIL_Y - setengah, RAIL_Y + setengah
+    x0, x1 = 420, PAGE_W - 420
+    xs = [int(x0 + i * (x1 - x0) / max(1, n - 1)) for i in range(n)]
+    hasil = []
+    for i, (b, x) in enumerate(zip(tiles, xs)):
+        w = COLLAGE_TILE_W
+        rasio = 0.75
+        if b.get("still") and pathlib.Path(b["still"]).exists():
+            with Image.open(b["still"]) as im:
+                rasio = im.height / im.width
+        h = int(w * min(max(rasio, 0.4), 1.6))
+        atas = i % 2 == 0
+        cap_h = 64
+        if atas:
+            y = int(rel_atas - COLLAGE_GAP - cap_h - h)
+        else:
+            y = int(rel_bawah + COLLAGE_GAP)
+        rect = (x - w / 2, y, x + w / 2, y + h + cap_h)
+        baris1, baris2 = (str(b.get("tahun", "")),
+                          b.get("deskripsi") or "")
+        hasil.append({"blok": b, "x": x, "x_kartu": x, "y_kartu": y,
+                      "w": w, "h": h, "atas": atas, "skala": 1.0,
+                      "slot": w, "cap_h": cap_h,
+                      "cap1": [baris1] if baris1 else [],
+                      "cap2": [baris2] if baris2 else [],
+                      "f_cap": 24, "f_des": 20,
+                      "terpotong": False, "rect": rect,
+                      "collage": True})
+    return hasil
+
+
 def tata_letak_blok(cfg):
     """Tata letak model terkunci 14:55 + koreksi Skipper 15:11.
 
     Still jauh lebih kecil, beragam, tegak, acak atas-bawah; rect
     kartu+caption TIDAK boleh saling menimpa (dicari posisi vertikal
     bebas tabrakan), tidak memotong klaster rel, caption terbungkus
-    selebar slotnya. Leader line berakhir persis di node rel arc-nya
-    (lihat validasi_tata_letak).
+    selebar slotnya. Config collage_24 memakai collage v7 terkunci
+    (24 tile seragam), bukan tata acak lama.
     """
+    if cfg.get("collage_24"):
+        return tata_letak_collage(cfg)
     m = model_rel(cfg)
     xs = posisi_blok(cfg)
     n = len(cfg["blok"])
@@ -774,6 +921,10 @@ def ujung_leader(cfg, letak):
         awal = (letak["x"], letak["y_kartu"] + letak["h"] + letak["cap_h"])
     else:
         awal = (letak["x"], letak["y_kartu"])
+    if letak.get("collage"):
+        # Leader berhenti 10px@1920 dari border still menghadap rel.
+        arah = 1 if y_node > awal[1] else -1
+        awal = (awal[0], awal[1] + arah * COLLAGE_LEADER_STOP)
     return awal, (letak["x"], y_node)
 
 
@@ -781,6 +932,20 @@ def validasi_tata_letak(cfg):
     """Gate geometri koreksi Skipper 15:11. Return daftar masalah."""
     m = model_rel(cfg)
     masalah = []
+    if cfg.get("collage_24"):
+        masalah += masalah_collage_24(cfg)
+        letak = tata_letak_collage(cfg)
+        if len({x["w"] for x in letak}) != 1 or \
+                letak[0]["w"] != COLLAGE_TILE_W:
+            masalah.append("collage tile wajib lebar seragam "
+                           "124px@1920")
+        for a, b in zip(letak, letak[2:]):
+            if a["atas"] == b["atas"] and _tumpang(
+                    a["rect"], b["rect"], pad=COLLAGE_GAP - 1):
+                masalah.append(
+                    f"collage tile sesisi tumpang/gap <5px@1920: "
+                    f"{a['blok']['kode']} x {b['blok']['kode']}")
+        return masalah
     if m["font_arc"] >= m["jarak_rel"]:
         masalah.append("font arc >= jarak rel: label arc bertumpuk")
     setengah = (len(cfg["arc"]) - 1) / 2 * m["jarak_rel"]
@@ -817,7 +982,7 @@ def gambar_rel_image(cfg):
     m = model_rel(cfg)
     rel = Image.new("RGBA", (PAGE_W, PAGE_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(rel)
-    xs = posisi_blok(cfg)
+    xs = [x["x"] for x in tata_letak_collage(cfg)] if cfg.get("collage_24") else posisi_blok(cfg)
     y_arc = y_rel_arc(cfg)
     f_arc = font(m["font_arc"])
     label_arc = _label_arc(cfg)
@@ -836,6 +1001,11 @@ def gambar_rel_image(cfg):
         awal, node = ujung_leader(cfg, letak)
         d.line([awal, node], fill=warna, width=m["tebal_leader"])
         r = m["radius_node_tujuan"] if b.get("tujuan") else m["radius_node"]
+        if letak.get("collage"):
+            # Ujung leader: dot bulat + cincin bulat di rel (v7).
+            d.ellipse([node[0] - r - 7, node[1] - r - 7,
+                       node[0] + r + 7, node[1] + r + 7],
+                      outline=warna, width=4)
         d.ellipse([node[0] - r, node[1] - r, node[0] + r, node[1] + r],
                   fill=warna, outline=(243, 226, 188, 255), width=3)
     return rel, xs, y_arc
@@ -877,7 +1047,8 @@ _CACHE_TATA = {}
 
 def _sidik_cfg(cfg):
     bahan = json.dumps(
-        {"bg": cfg.get("background"), "arc": cfg.get("arc"),
+        {"bg": cfg.get("background"), "layers": cfg.get("background_layers"),
+         "collage_24": cfg.get("collage_24"), "arc": cfg.get("arc"),
          "model_rel": cfg.get("model_rel"),
          "blok": [{k: b.get(k) for k in
                    ("kode", "arc", "tahun", "deskripsi", "posisi",

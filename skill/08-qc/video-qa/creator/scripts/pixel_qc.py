@@ -23,12 +23,13 @@ polyline + jenis ujung).
 
 ELEMEN WAJIB (vonis Opus 2026-12-23: war/micro PASS lulus palsu
 karena gate hanya mencari cacat, tidak mengecek yang hilang):
-cek_elemen_wajib memeriksa per level label wajib (region: MONGOL
-EMPIRE/ABBASID/MOSUL/Baghdad; tactical: MOSUL/ABBASID/Baghdad;
-war/micro: Baghdad), judul, inset tidak hitam/kosong, legend,
-kompas + scale bar war/micro, dan larangan banner di
-world/war/micro (keputusan Skipper 2026-12-23: banner hanya
-region+tactical; world juga tanpa inset/legend). Mode ketat
+cek_elemen_wajib memeriksa label wajib war/micro (Baghdad),
+judul, inset/legend kondisional war/micro saja (sementara lalu
+fade), kompas world saja lalu fade, scale bar dicabut, banner
+world-theatre/zoom kontinu saja, subtitle light (fill hitam
+FAIL), tahun pop-up merah saat berganti, dan sea palet v4
+§1L hangat (204,195,169) menolak sea biru (172,199,217)/opsi B.
+Region/tactical bukan kategori frame (zoom kontinu frame_km). Mode ketat
 (default qc_frame + CLI) = elemen wajib yang tidak dinyatakan
 renderer adalah ERROR *_TIDAK_TERPERIKSA, bukan PASS diam-diam;
 mode longgar (ketat=False) menurunkannya jadi warn untuk diagnosis.
@@ -37,7 +38,7 @@ menolak log yang ditulis longgar.
 
 METADATA RENDERER (antarmuka Lane C; lane renderer mengisi):
 dict, atau file sidecar JSON "<frame>.qc.json" untuk CLI:
-  {"level": "tactical",
+  {"level": "kontinu", "frame_km": 1500,
    "label_rects": [{"nama": "Najaf", "rect": [x0,y0,x1,y1],
                     "jenis": "kota|sungai|laut|wilayah",
                     "boleh_tumpuk": false}, ...],   # SEMUA label
@@ -50,7 +51,12 @@ dict, atau file sidecar JSON "<frame>.qc.json" untuk CLI:
                "ujung_awal": "border|sumber|laut|muara|danau|sambung",
                "ujung_akhir": "border|...", "lebar_px": 3}, ...],
    "elemen": {"judul": [x0,y0,x1,y1], "inset": [...], "legend": [...],
-              "subtitle": [...], "kompas": [...], "scale_bar": [...]},
+              "subtitle": [...], "kompas": [...], "tahun_pojok": [...]},
+   "tahun": 1258, "tahun_sebelum": 1257,  # berganti -> tahun merah wajib
+   "resep_base": "palet-v4", "negara_vo": [], "mask": [],
+   "environment_persen": 2.8,
+   "jangkar_lokasi": {"nama": "Tigris", "jenis": "sungai",
+                      "cara_baca": "berlabel"},
                     # nilai null/false = dinyatakan TIDAK digambar;
                     # kunci hilang = tidak dinyatakan (ketat: ERROR)
    "banner_rects": [[x0,y0,x1,y1], ...],  # [] = dinyatakan tidak
@@ -79,7 +85,7 @@ menyentuh block_engine.py): satu panggilan di run_gates
         furniture={'judul': ..., 'inset': ..., 'legend': ...,
                    'subtitle': ...},        # rect persis renderer,
                                             # None = tidak digambar
-        elemen={'kompas': ..., 'scale_bar': ...},  # war/micro wajib
+        elemen={'kompas': ...},  # world saja; inset/legend war/micro kondisional
         label_rects=RENDERED_LABELS,        # semua label digambar,
                                             # termasuk label sungai/sea
         label_nama=NAMA_LABEL_TERGAMBAR,    # untuk cek label wajib
@@ -154,7 +160,7 @@ KUNCI_NON_RECT = ('judul_alpha', 'panel_data_gate', 'banner_rects')
 NAMA_ELEMEN_RECT = ('judul', 'inset', 'legend', 'subtitle', 'kompas',
                     'scale_bar', 'panel_data', 'tahun_pojok')
 # Elemen wajib per level (vonis Opus 2026-12-23 + keputusan Skipper
-# banner hanya region+tactical). Subtitle tidak wajib: jeda napas
+# banner world-theatre/kontinu saja). Subtitle tidak wajib: jeda napas
 # hening memang tanpa plakat; rect subtitle yang dinyatakan tetap
 # dicek tidak kosong. Label wajib default Blok 4 Baghdad; shot lain
 # menimpa lewat label_wajib/metadata/config label_wajib_gate.
@@ -166,17 +172,24 @@ NAMA_ELEMEN_RECT = ('judul', 'inset', 'legend', 'subtitle', 'kompas',
 # Integrasi lane G: struktur lane C2 + catatan fade lane D2.
 ELEMEN_WAJIB_LEVEL = {
     'world': ('judul',),
+    'kontinu': ('judul',),
     'war': ('judul',),
     'micro': ('judul',),
 }
+# Kompas world saja lalu fade; inset/legend kondisional
+# war/micro saja sebentar lalu fade; scale bar dicabut (§1A).
 ELEMEN_TERLARANG_LEVEL = {
     'world': ('inset', 'legend', 'scale_bar'),
+    'kontinu': ('inset', 'legend', 'scale_bar', 'kompas'),
     'war': ('scale_bar', 'kompas'),
     'micro': ('scale_bar', 'kompas'),
 }
-BANNER_LEVEL_BOLEH = ('world',)
+BANNER_LEVEL_BOLEH = ('world', 'kontinu')
+SEA_PALET_V4 = (204, 195, 169)       # environment §1L [LOCKED 2026-12-27]
+SEA_BIRU_SUPERSEDED = (172, 199, 217)  # opsi B/region-tactical, ditolak
 LABEL_WAJIB_LEVEL = {
     'world': (),
+    'kontinu': (),
     'war': ('Baghdad',),
     'micro': ('Baghdad',),
 }
@@ -289,17 +302,19 @@ def _irisan(a, b):
     return (x0, y0, x1, y1) if x1 > x0 and y1 > y0 else None
 
 
-def furniture_rects(furniture=None, level='region'):
+def furniture_rects(furniture=None, level='kontinu'):
     """Rect furniture efektif: default terkunci ditimpa deklarasi
     renderer per nama (nilai None = panel tidak ada, rect dibuang).
-    level selain region: legend tinggi 173; world tanpa legend
-    (terkunci) kecuali renderer menyatakan rect-nya sendiri."""
+    Inset/legend kondisional war/micro saja (§1A): di world/
+    zoom kontinu keduanya bukan furniture default; renderer
+    yang menyatakannya di sana kena ELEMEN_TERLARANG."""
     out = dict(FURNITURE_DEFAULT)
-    if level != 'region':
+    if level in ('war', 'micro'):
         x0, y0, x1, _ = out['legend']
         out['legend'] = (x0, y0, x1, y0 + 173)
-    if level == 'world':
-        del out['legend']
+    else:
+        out.pop('legend', None)
+        out.pop('inset', None)
     for nama, r in pisah_furniture(furniture)[0].items():
         if r is None or r is False:
             out.pop(nama, None)
@@ -311,7 +326,7 @@ def furniture_rects(furniture=None, level='region'):
 # ---- 1. diff dengan vs tanpa furniture -----------------------------
 def cek_diff_furniture(frame, frame_tanpa, furniture=None,
                        margin=MARGIN_FURNITURE, toleransi=0,
-                       pakai_numpy=None, level='region'):
+                       pakai_numpy=None, level='kontinu'):
     """Piksel berubah di luar rect furniture+margin harus 0.
 
     Menangkap patch/harmonisasi yang dilukis SESUDAH furniture
@@ -363,7 +378,7 @@ def cek_diff_furniture(frame, frame_tanpa, furniture=None,
 
 # ---- 2. rect label vs furniture + area aman border -----------------
 def cek_label_rects(label_rects, furniture=None, aman=AMAN_DEFAULT,
-                    level='region'):
+                    level='kontinu'):
     """Rect label yang dinyatakan renderer tidak boleh beririsan
     inset/legend/judul/subtitle (label tertutup) dan tidak boleh
     keluar area aman border (label terpotong).
@@ -449,7 +464,7 @@ def cek_overlap_label(label_rects, ambang_px=4, ambang_fraksi=0.04):
 
 
 # ---- 2c. jarak label kota micro ke anchor kotanya -------------------
-def cek_jarak_label_kota(label_rects, level='region'):
+def cek_jarak_label_kota(label_rects, level='kontinu'):
     """Label micro ber-anchor_kota tidak boleh melayang jauh dari kota.
 
     Renderer menyatakan anchor_kota=[x,y] (tepi denah/kota terdekat,
@@ -578,35 +593,27 @@ def cek_shield_polos(frame, shields_polos):
 
 
 
-# ---- 4b. land parchment dosis+1 / range coklat terkunci ----------
-# Target median land region+tactical = war (242,215,167)
-# (Skipper 2026-12-23 19:48, menggantikan region 241,220,163 /
-# tactical 241,221,162 yang kurang coklat),
-# range coklat RGB aturan (Skipper 2026-12-23 07:10, RANGE_COKLAT
-# mapstyle/regrading_war_micro.py). Median seluruh frame TIDAK sah
-# sesudah wash dosis +1 (bukan HARD H3) (vonis 09:26): wash fill pekat menutupi
-# sebagian besar daratan, median sat<0,45 frame produksi Blok 4
-# (231,213,157)/(224,216,163) mengukur wash, bukan land. Yang
-# diukur di sini = parchment daratan non-wash: crop body di luar
-# inset/legend/subtitle, piksel tan R>G>B, R-G 8..45, G-B 30..85,
-# rerata kanal >175 (membuang sea biru B>R, wash jenuh teal/
-# hijau/pink, tinta gelap, titik merah). Metode sama mereproduksi
-# frame terkunci (242,220,162)/(242,221,162) dan produksi lane A
-# (243,213,155)/(247,216,160) di dalam range: grade dosis+1
-# memang terpasang di layer base, wash dosis +1 yang menutupi median.
-# Semua level (preventif acuan tunggal Skipper 2026-12-23 19:25):
-# target = tools/acuan-terkunci.json, toleransi +-(8,8,10).
+# ---- 4b. palet v4 §1L: sea hangat + ramp darat -------------------
+# [LOCKED Skipper 2026-12-27 15:03, environment §1L] Satu resep
+# world + semua zoom kontinu: sea hangat (204,195,169), inti
+# sungai (194,184,157), ramp darat 6 stop (176,136,78) ..
+# (252,229,182). Sea biru lama (172,199,217) opsi B/region-
+# tactical DITOLAK; target land lama (242,215,167) untuk
+# region/tactical superseded dan tidak lagi menolak frame v4.
+# War/micro generatif sepia terkunci tetap keluarga yang sama.
+# Median yang diukur = daratan non-wash: crop body di luar
+# furniture, piksel tan R>G>B, R-G 8..45, G-B 30..85 (sea v4
+# G-B=26 terbuang), rerata kanal >150 (ramp v4 tengah masuk).
 RANGE_COKLAT_LAND = {
-    'world': ((242, 215, 167), (234, 207, 157), (250, 223, 177)),
-    'region': ((242, 215, 167), (234, 207, 157), (250, 223, 177)),
-    'tactical': ((242, 215, 167), (234, 207, 157), (250, 223, 177)),
+    'world': ((238, 208, 157), (205, 175, 115), (253, 232, 185)),
+    'kontinu': ((238, 208, 157), (205, 175, 115), (253, 232, 185)),
     'war': ((242, 215, 167), (234, 207, 157), (250, 223, 177)),
     'micro': ((245, 218, 170), (237, 210, 160), (253, 226, 180)),
 }
 
 
 def median_land_parchment(frame, crop=(80, 120, 1540, 940)):
-    """(median RGB, n) parchment daratan non-wash; lihat catatan
+    """(median RGB, n) daratan non-wash palet v4; lihat catatan
     RANGE_COKLAT_LAND. Tanpa numpy: sampling langkah 2px."""
     img = frame.convert('RGB').crop(crop)
     if _np is None:   # fallback Pillow murni, sampling 2px
@@ -614,7 +621,7 @@ def median_land_parchment(frame, crop=(80, 120, 1540, 940)):
               for x in range(0, img.width, 2)]
         sel = [q for q in px if q[0] > q[1] > q[2]
                and 8 <= q[0] - q[1] <= 45 and 30 <= q[1] - q[2] <= 85
-               and sum(q) / 3.0 > 175]
+               and sum(q) / 3.0 > 150]
         if len(sel) < 1250:
             return None, len(sel)
         return tuple(sorted(q[c] for q in sel)[len(sel) // 2]
@@ -623,38 +630,78 @@ def median_land_parchment(frame, crop=(80, 120, 1540, 940)):
     sel = a[(a[:, 0] > a[:, 1]) & (a[:, 1] > a[:, 2])
             & ((a[:, 0] - a[:, 1]) >= 8) & ((a[:, 0] - a[:, 1]) <= 45)
             & ((a[:, 1] - a[:, 2]) >= 30) & ((a[:, 1] - a[:, 2]) <= 85)
-            & (a.mean(axis=1) > 175)]
+            & (a.mean(axis=1) > 150)]
     if len(sel) < 5000:
         return None, int(len(sel))
     return tuple(int(round(v)) for v in _np.median(sel, axis=0)), int(len(sel))
 
 
-def cek_coklat_land(frame, level='region'):
-    """Median tan parchment wajib di range coklat acuan terkunci
-    semua level (manifest tools/acuan-terkunci.json, preventif
-    Skipper 2026-12-23 19:25)."""
+def cek_coklat_land(frame, level='kontinu'):
+    """Median daratan non-wash wajib di envelope ramp palet v4
+    §1L (world/kontinu) atau sepia war/micro terkunci.
+    Level region/tactical = LEVEL_SUPERSEDED, bukan PASS."""
+    if level in ('region', 'tactical'):
+        return [_temuan(
+            'LEVEL_SUPERSEDED',
+            'level %s superseded: zoom kontinu frame_km '
+            '[LOCKED 2026-12-25], bukan kategori frame' % level,
+            None)]
     if level not in RANGE_COKLAT_LAND:
-        return []
+        return [_temuan(
+            'LEVEL_SUPERSEDED',
+            'level %r tidak dikenal; pakai world/kontinu '
+            'frame_km, war 350, atau micro 20' % (level,), None)]
     target, lo, hi = RANGE_COKLAT_LAND[level]
     med, n = median_land_parchment(frame)
     if med is None:
         return [_temuan(
             'COKLAT_LAND_TIDAK_TERUKUR',
-            'parchment daratan non-wash %s hanya %d piksel; median '
-            'land dosis+1 tidak terbukti (wash menutupi semua?)'
+            'daratan non-wash %s hanya %d piksel; median land '
+            'palet v4 tidak terbukti (wash menutupi semua?)'
             % (level, n), None)]
     if not all(lo[i] <= med[i] <= hi[i] for i in range(3)):
         return [_temuan(
             'COKLAT_LAND_DI_LUAR_RANGE',
-            'median land parchment non-wash %s %s (n=%d) di luar '
-            'range coklat terkunci %s..%s target dosis+1 %s; '
-            'grading base dosis+1 tidak terpasang/berbeda?'
-            % (level, med, n, lo, hi, target), None)]
+            'median land non-wash %s %s (n=%d) di luar envelope '
+            'ramp palet v4 §1L %s..%s target %s; base bukan '
+            'palet v4?' % (level, med, n, lo, hi, target), None)]
+    return []
+
+
+def cek_sea_palet_v4(frame, level='kontinu', crop=(80, 120, 1540, 940)):
+    """Sea biru opsi B ditolak di piksel: fraksi piksel biru
+    laut (B>R+10, G>R, B>=150; pigmen lama 172,199,217) di body
+    frame >1% = SEA_BIRU_SUPERSEDED. Sea sah palet v4 hangat
+    (204,195,169) R>G>B tidak pernah kena. Sungai inti v4
+    (194,184,157) juga hangat. Frame tanpa laut lolos cek ini;
+    keberadaan sea hangat dibuktikan deklarasi resep_base +
+    median land, bukan dikarang dari frame darat penuh."""
+    if level in ('micro',):
+        return []  # sungai Cannae pale blue-grey khusus micro terkunci
+    img = frame.convert('RGB').crop(crop)
+    if _np is not None:
+        a = _np.asarray(img).astype(int)
+        biru = (a[:, :, 2] > a[:, :, 0] + 10) & (a[:, :, 1] > a[:, :, 0]) \
+            & (a[:, :, 2] >= 150)
+        fraksi = float(biru.mean()) if biru.size else 0.0
+    else:
+        px = [img.getpixel((x, y)) for y in range(0, img.height, 2)
+              for x in range(0, img.width, 2)]
+        fraksi = (sum(1 for q in px if q[2] > q[0] + 10
+                      and q[1] > q[0] and q[2] >= 150)
+                  / float(len(px) or 1))
+    if fraksi > 0.01:
+        return [_temuan(
+            'SEA_BIRU_SUPERSEDED',
+            'sea biru %.1f%% body frame (pigmen lama '
+            '172,199,217 opsi B/region-tactical); sea wajib '
+            'hangat palet v4 (204,195,169) §1L di semua zoom'
+            % (100 * fraksi), crop)]
     return []
 
 
 # ---- 5. bercak patch persegi keputihan dekat subtitle/legend -------
-def _zona_patch(furniture, level='region'):
+def _zona_patch(furniture, level='kontinu'):
     rects = furniture_rects(furniture, level=level)
     zona = []
     for nama, (dx, dy0, dy1) in (('subtitle', (280, 100, 40)),
@@ -687,7 +734,7 @@ def _komponen_pucat(mask, w, h):
 
 
 def cek_patch_keputihan(frame, furniture=None, pakai_numpy=None,
-                        level='region'):
+                        level='kontinu'):
     """Heuristik konservatif bercak patch persegi keputihan di zona
     dekat subtitle/legend: komponen piksel nyaris putih tak jenuh
     (min kanal >=238, rentang kanal <=16) berbentuk persegi panjang
@@ -862,7 +909,7 @@ def _piksel_sungai(p):
 
 def cek_sungai_putus(frame, sungai, furniture=None, aman=AMAN_DEFAULT,
                      label_rects=(), tol_border=24, celah_maks_px=28,
-                     pakai_numpy=None, level='region'):
+                     pakai_numpy=None, level='kontinu'):
     """Sungai yang dinyatakan renderer tidak boleh putus.
 
     sungai: iterable dict {nama, titik:[(x,y),...] polyline piksel
@@ -1017,9 +1064,27 @@ def _statistik_rect(frame, rect, inset_px=0):
     return gelap, tinta, sd, unik
 
 
-def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
+def _fraksi_merah(frame, rect):
+    img = frame.convert('RGB')
+    x0, y0 = max(0, int(rect[0])), max(0, int(rect[1]))
+    x1, y1 = min(img.width, int(rect[2])), min(img.height, int(rect[3]))
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    crop = img.crop((x0, y0, x1, y1))
+    if _np is not None:
+        a = _np.asarray(crop).astype(int)
+        merah = (a[:, :, 0] >= 120) & (a[:, :, 0] - a[:, :, 1] >= 50) \
+            & (a[:, :, 0] - a[:, :, 2] >= 50)
+        return float(merah.mean()) if merah.size else 0.0
+    px = list(crop.getdata())
+    return sum(1 for q in px if q[0] >= 120 and q[0] - q[1] >= 50
+               and q[0] - q[2] >= 50) / float(len(px) or 1)
+
+
+def cek_elemen_wajib(frame, level='kontinu', furniture=None, elemen=None,
                      label_rects=None, label_nama=None, label_wajib=None,
-                     banner_rects=None, ketat=True, judul_alpha=None):
+                     banner_rects=None, ketat=True, judul_alpha=None,
+                     tahun=None, tahun_sebelum=None):
     """Elemen wajib level ini harus ADA dan tidak kosong/hitam.
 
     elemen: dict nama->rect|True|False|None deklarasi renderer
@@ -1162,7 +1227,55 @@ def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
                 'ELEMEN_KOSONG',
                 'plakat subtitle dinyatakan ada tapi nyaris kosong',
                 _rect(r)))
-    # banner hanya region+tactical (Skipper 2026-12-23)
+    # inset/legend war/micro kondisional: sifat sementara/fade
+    # wajib dinyatakan di deklarasi mentah {rect, sifat}; tanpa
+    # sifat = permanen terselubung (§1A).
+    if level in ('war', 'micro'):
+        for _sumber in (furniture, elemen):
+            for _nama in ('inset', 'legend'):
+                _nilai = (_sumber or {}).get(_nama)
+                if isinstance(_nilai, dict) and _nilai.get('rect'):
+                    _sifat = str(_nilai.get('sifat') or '').lower()
+                    if not any(w in _sifat for w in
+                               ('sementara', 'fade', 'sebentar')):
+                        out.append(_temuan(
+                            'INSET_LEGEND_PERMANEN',
+                            '%s war/micro tanpa sifat '
+                            'sementara/fade; inset/legend '
+                            'kondisional sebentar sesudah cut '
+                            'lalu fade, bukan permanen (§1A)'
+                            % _nama, _rect(_nilai)))
+    # subtitle light: fill hitam FAIL di piksel (box gelap
+    # mendominasi rect), plakat perkamen light lolos.
+    r = deklarasi.get('subtitle')
+    if r and r is not True:
+        gelap, tinta, sd, unik = _statistik_rect(frame, _rect(r))
+        if tinta > 0.35:
+            out.append(_temuan(
+                'SUBTITLE_HITAM',
+                'fill subtitle gelap/hitam %.0f%% rect; box '
+                'subtitle wajib light/subtle, bukan hitam '
+                '(shot-rules prolog 2026-12-27)' % (100 * tinta),
+                _rect(r)))
+    # tahun pop-up merah saat berganti: rect tahun wajib ada
+    # dan memuat piksel merah nyata; tahun hitam/INK FAIL.
+    if tahun is not None and tahun_sebelum is not None \
+            and str(tahun) != str(tahun_sebelum):
+        r_tahun = deklarasi.get('tahun_pojok') or deklarasi.get('tahun')
+        if not r_tahun or r_tahun is True:
+            out.append(_temuan(
+                'TAHUN_MERAH_HILANG',
+                'tahun berganti %r -> %r tanpa rect tahun '
+                'pop-up merah dinyatakan' % (tahun_sebelum, tahun),
+                None))
+        elif _fraksi_merah(frame, _rect(r_tahun)) < 0.003:
+            out.append(_temuan(
+                'TAHUN_BUKAN_MERAH',
+                'tahun berganti %r -> %r tetapi rect tahun '
+                'nyaris tanpa piksel merah; tahun wajib pop-up '
+                'merah, bukan fill hitam/INK'
+                % (tahun_sebelum, tahun), _rect(r_tahun)))
+    # banner world-theatre/zoom kontinu saja (§1A)
     if level not in BANNER_LEVEL_BOLEH:
         if banner_rects is None:
             out.append(_temuan(
@@ -1289,7 +1402,7 @@ def cek_cut_scene_uji_metadata(shots, cfg=None):
 
 def qc_frame(frame, frame_tanpa_furniture=None, furniture=None,
              label_rects=None, castle_discs=(), shields_polos=(),
-             sungai=None, aman=AMAN_DEFAULT, level='region',
+             sungai=None, aman=AMAN_DEFAULT, level='kontinu',
              margin=MARGIN_FURNITURE, toleransi_diff=0,
              ukuran_harap=UKURAN_FRAME, pakai_numpy=None,
              log_path=None, frame_id=None, elemen=None, label_nama=None,
@@ -1365,16 +1478,39 @@ def qc_frame(frame, frame_tanpa_furniture=None, furniture=None,
     out += cek_ring_castle(frame, castle_discs, pakai_numpy=pakai_numpy)
     out += cek_shield_polos(frame, shields_polos)
     out += cek_coklat_land(frame, level=level)
+    out += cek_sea_palet_v4(frame, level=level)
     out += cek_patch_keputihan(frame, furniture, pakai_numpy=pakai_numpy,
                                level=level)
     out += cek_sudut_putih(frame)
     out += cek_sungai_putus(frame, sungai, furniture, aman=aman,
                             label_rects=label_rects,
                             pakai_numpy=pakai_numpy, level=level)
-    out += cek_elemen_wajib(frame, level=level, furniture=furniture,
-                            elemen=elemen, label_rects=label_rects,
-                            label_nama=label_nama, label_wajib=label_wajib,
-                            banner_rects=banner_rects, ketat=ketat)
+    _md = metadata or {}
+    out += cek_elemen_wajib(
+        frame, level=level, furniture=furniture, elemen=elemen,
+        label_rects=label_rects, label_nama=label_nama,
+        label_wajib=label_wajib, banner_rects=banner_rects,
+        ketat=ketat, tahun=_md.get('tahun'),
+        tahun_sebelum=_md.get('tahun_sebelum'))
+    if metadata:
+        # Deklarasi beat sidecar dinilai gate aturan terkunci
+        # yang sama dengan preflight/audit: inventaris per beat,
+        # wash hanya negara VO/event (non-wash sah), frame_km
+        # kontinu, api/crossfade FAIL, tile prolog world map,
+        # environment <=5%, subtitle light, tahun merah,
+        # landmark, kompas/inset/legend per zoom, palet v4.
+        try:
+            from gate_aturan import cek_beat_aturan as _cek_aturan
+        except ImportError:  # diimpor sebagai paket mapstyle lama
+            from mapstyle.gate_aturan import cek_beat_aturan as _cek_aturan
+        _beat = dict(metadata.get('beat') or metadata)
+        _beat.setdefault('id', frame_id)
+        _beat.setdefault('visual', level)
+        _beat.setdefault('level', level)
+        if metadata.get('frame_km') is not None:
+            _beat.setdefault('frame_km', metadata['frame_km'])
+        for _gate, _msg in _cek_aturan(_beat):
+            out.append(_temuan(_gate.upper(), _msg, None))
     out = [t for i, t in enumerate(out) if t not in out[:i]]  # dedup
     if metadata and metadata.get('cut_scene_shots'):
         out += cek_cut_scene_uji_metadata(
@@ -1437,7 +1573,8 @@ if __name__ == '__main__':   # uji manual PNG final + sidecar metadata
     ap.add_argument('frame', nargs='+')
     ap.add_argument('--level', default='auto',
                     help='auto = tebak dari nama file '
-                         '(world/region/tactical/war/micro)')
+                         '(world/kontinu/war/micro; region/'
+                         'tactical ditolak superseded)')
     ap.add_argument('--longgar', action='store_true',
                     help='yang tidak dinyatakan jadi warn (diagnosis '
                          'saja; log ditandai ketat=False)')

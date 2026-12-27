@@ -23,10 +23,13 @@ uncommitted working files, incl. the code-animation modules).
 2026-12-25 (sha256 verified), compile-checked; no behaviour
 changed in the split itself. Since then some copies have
 diverged from v1 (`region_v17.py`, `tactical_v17.py` edited
-for city-pin; `sea_region.py` carries base-map option B;
+for city-pin; `sea_region.py` carried base-map option B, since
+SUPERSEDED by palet v4 §1L [LOCKED Skipper 2026-12-27 15:03
+WIB, sea hangat (204,195,169) one recipe all zoom; option B /
+blue sea (172,199,217) rejected, old maps deleted];
 `block_engine.py`, `war_v18.py`, `kit.py`, `label_hierarki.py`,
 `pixel_qc.py`, `preflight.py` also differ — origins BELUM
-VERIFIED except option B). The Files column below sums to
+VERIFIED except that palette history). The Files column below sums to
 119, not 106: most rows are the 2026-12-25 split (98 files
 recorded in skill CHANGELOGs; the other 8 copied files are
 inferred to be the since-deleted ship/thumbnail/symbol modules
@@ -42,7 +45,7 @@ specific-asset folders 14.
 |---|---|---|
 | 01-script/script-forge | 0 | no engine code; script gate already in v2 |
 | 02-voice-over/vo-production | 0 | no engine code; VO manifest/gate already in v2 |
-| 03-raw-asset/environment | 18 | map base builders: world/region/tactical/war, DEM terrarium, terrain, parchment, sea/river, masks, zoom base |
+| 03-raw-asset/environment | 18 | map base builders: world/continuous-zoom/war/micro (region/tactical builders superseded, must not be called as frame levels), DEM terrarium, terrain, palet v4 base §1L, sea/river, masks, zoom base |
 | 03-raw-asset/{troop,panah-gerak,shield,banner-label,flag,coa} | 14 | specific asset code per folder (Skipper 2026-12-26): troop, panah_gerak, shield+shield_flag_coa+shield_castle_banner, banner_* (7); ship code deleted with ship v4 Skipper 2026-12-26, single generative ship alpha only, ambil_flag, ambil_coa; terrain folder deleted Skipper 2026-12-26, its glyph/frame/region code is git history at a8933f5 |
 | 03-raw-asset/data-sheets | 5 | data-sheet panel, info, family tree (pohon_keluarga), claim sheet + test |
 | 03-raw-asset/typography | 2 | label hierarchy, subtitle plaque |
@@ -89,8 +92,9 @@ Superseded experiments:
    `region_v17.py`/`tactical_v17.py` likewise must not be
    called as separate frame levels (their fate is open:
    `war_v18.py` still imports `load_rivers_all` from
-   `tactical_v17`); shot plan writes a zoom level, not a level
-   name. War 350 km and micro 20 km remain.
+   `tactical_v17`); shot plan writes continuous zoom as
+   `frame_km`, not a level name and not region->tactical.
+   War 350 km and micro 20 km remain.
 2. **Import wiring**: v1 modules import each other by bare name
    (`from sym16 import *`) assuming one folder. After the split
    those names live in different skills, so running the engine
@@ -108,13 +112,17 @@ Superseded experiments:
 3. Tree/pohon: there is no tree image asset; trees were drawn
    by code. `pohon_keluarga.py` (family tree) is in data-sheets.
 4. **Furniture locks not yet in the copies** [LOCKED Skipper
-   2026-12-26]: scale bar removed, compass world-zoom only.
-   `scene/creator/scripts/ep2_frame.py` `draw_kompas_scale`
-   still draws compass + scale bar on war/micro; disable that
-   path before any v2 engine proof. Base map option B and
-   per-zoom furniture are locked in environment §1A/§1E; the
-   most copies predate them (`sea_region.py` already carries
-   option B).
+   2026-12-26]: scale bar removed, compass world-zoom only
+   then fade, inset/legend conditional war/micro only briefly
+   after the cut then fade. `scene/creator/scripts/ep2_frame.py`
+   `draw_kompas_scale` still draws compass + scale bar on
+   war/micro; disable that path before any v2 engine proof.
+   Base map is palet v4 §1L [LOCKED 2026-12-27, sea hangat
+   (204,195,169)]; option B §1E is SUPERSEDED (blue sea
+   rejected, old maps deleted) and per-zoom furniture is
+   locked in environment §1A. Most copies predate both;
+   `sea_region.py` and the 08-qc gates (preflight/pixel_qc/
+   gate_aturan) already carry palet v4 and reject option B.
 5. **Duplicate script pairs** (one home each, undecided):
    `label_kota_negara.py`≈`label_hierarki.py`,
    `shield_castle_banner.py`≈scene `kit.py`,

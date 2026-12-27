@@ -1,5 +1,22 @@
 # Changelog — repository root
 
+## 2026-12-27 — Paket P0 rescan semua skill (Skipper 15:18 WIB)
+
+- Who: Kowalski, Skipper approved Kowalski recommendation +
+  P1 decisions: red year only when year changes; Rel exempt
+  from palette v4 (own locked parchment); card/label shield
+  uses locked CoA, never redrawn.
+- What: measurable gates (frame_km mandatory, environment
+  overlay <=5% measured worst frame, light subtitle / red
+  year-on-change colour checks, declared terrain landmark
+  per zoom level, raw-asset inventory schema +
+  episode-material class); engine cleaned of fire, black
+  subtitle, crop-zoom, region/tactical categories, wash-all;
+  preflight/pixel_qc reversed to locked palette v4 and
+  wash-only-event. Fixtures prove FAIL/PASS per lane.
+- Review: Opus quota exhausted until 18:50 WIB; independent
+  audit only, Opus review owed.
+
 ## 2026-12-26 — 00-tools Opus fix-review corrections (lane B loop round 2)
 
 - Who: Kowalski, applying Opus fix-review findings, on

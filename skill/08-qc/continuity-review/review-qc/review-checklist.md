@@ -56,10 +56,11 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 - [ ] Maximum 4 columns; measured panel width reported, under
       480 px WARN [TEST threshold], or phone-readable version;
       full-size still check also done.
-- [ ] [TEST pending Skipper] Zoomed map base / data-sheet inset
-      carries a readable territory wash. WARN/report only, does
-      not hold the gate. (Region/tactical categories deleted
-      [LOCKED 2026-12-25], home `04-shot-plan`.)
+- [ ] Wash only VO-named/event area [LOCKED 2026-12-27]:
+      non-wash panel/frame is correct, never a finding; wash
+      for an unnamed polity or declared-but-unreadable wash
+      FAILs. (Region/tactical deleted [LOCKED 2026-12-25],
+      zoom continuous `frame_km`.)
 - [ ] Rel transition sheet: 2 panels per transition, no empty slot.
 - [ ] Sheet gate result recorded per sheet (file, panels, width,
       failed items); failed sheet not shown as pass evidence.
@@ -93,18 +94,24 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
       written reason. No per-level gate on continuous-zoom frames.
 
 - [ ] Furniture per zoom [LOCKED 2026-12-26, home environment §1A]:
-      scale bar tidak ada; kompas world saja; banner world-theatre
-      saja, tidak bersama troop, bukan war/micro; inset/legend
-      kondisional sesudah cut war/micro lalu fade; date card
+      scale bar tidak ada; kompas world saja lalu fade; banner
+      world-theatre/kontinu saja, tidak bersama troop, bukan
+      war/micro; inset/legend kondisional war/micro saja
+      sesudah cut lalu fade (bukan permanen/kontinu); date card
       war/micro. Jangkar zoom `jangkar_lokasi` (§1B) terbaca di
       frame berhenti.
+- [ ] Aturan 2026-12-27 [LOCKED, gate video-qa gate_aturan]:
+      palet v4 sea hangat (204,195,169), sea biru/opsi B FAIL;
+      api/crossfade FAIL; inventaris_aset per beat lengkap;
+      tile prolog world map (bukan still); environment <=5%;
+      subtitle light; tahun merah saat berganti.
 
 ## E. Mechanical tells
 
 - [ ] Audit findings addressed `panel:beat`, evidence + thesis
       question; [TEST] tells WARN for the eye (incl.
       `popup-menutup-legend`,
-      `vignette-berulang`, `label-tempelan`, `region-tanpa-wash`
+      `vignette-berulang`, `label-tempelan` (`region-tanpa-wash` superseded 2026-12-27: non-wash is correct)
       — no [LOCKED] tag, so no FAIL; `wash-lingkaran` is [LOCKED]
       FAIL, home effects vfx-rules), [LOCKED] tells and
       evidence-integrity items FAIL (`support/tells-anti-ppt.md`).

@@ -18,9 +18,14 @@ war_micro_20261223):
      atas map fullscreen, lembar dipotong siluet sobekan, fill
      luar putih murni, gradasi edge 8px dalam/5px luar peak
      alpha 0,52 tinta (116,84,50); TANPA border oval di world)
-  -> inset parent asli 272x154 kanan atas (region=WORLD,
-     tactical=REGION, war=TACTICAL, micro=WAR; world tanpa
-     inset) + kotak wilayah merah + tab label parent
+  -> inset parent asli 272x154 kanan atas (war=WORLD zoom kontinu,
+     micro=WAR; world tanpa inset) + kotak wilayah merah + tab
+  -> kompas HANYA world, alpha fade shot["kompas_alpha"] (zoom
+     masuk = fade out; war/micro kompas ditolak)
+  -> chip tahun MERAH hanya saat tahun berganti
+     (shot["tahun_sebelumnya"]) dan hanya satu pemilik: bila
+     shot["chip_tahun"] (efek_beat) ada, ep2 tidak menggambar
+     tahun kedua (tidak dobel)
   -> legend B ringkas lebar 272 di bawah inset gap 20 (world
      TANPA legend; tanpa entri Shield)
   -> subtitle plakat Alegreya 24 dasar y1029 maks 2x42
@@ -63,11 +68,15 @@ except ImportError:  # dipanggil dari dalam mapstyle/
         draw_subtitle_style_panel, draw_judul_atas_region,
         draw_judul_atas_prolog_epilog, draw_judul_atas_teks,
         furniture_font)
-    from subtitle_plakat import draw_subtitle_plakat
+    try:
+        from subtitle_plakat import draw_subtitle_plakat
+    except ImportError:
+        draw_subtitle_plakat = None  # fallback light di bawah
 
 W, H = 1920, 1080
 IX, IY = 1560, 80            # inset 272x154 kanan atas (sampel terkunci)
 INK = (62, 44, 28)
+SUBTITLE_FILL = (246, 236, 212)  # light, bukan hitam [2026-12-27]
 RED = (168, 52, 42)
 WHITE = (255, 255, 255)
 EDGE_INK = (116, 84, 50)
@@ -76,12 +85,6 @@ PEAK, BAND = 0.52, 8         # gradasi sobekan terkunci-uji sampel
 # Legend bawaan per level = entri frame sampel terkunci; data-shot
 # boleh menimpa lewat shot['legend_ep2'] {title, entries}.
 LEGEND_BAWAAN = {
-    "region": ("IN THIS REGION",
-               [("wash", "Territory"), ("city", "City"),
-                ("event", "Event city"), ("river", "River")]),
-    "tactical": ("IN THIS MARCH",
-                 [("banner", "Army"), ("city", "City"),
-                  ("event", "Event city"), ("river", "River")]),
     "war": ("IN THIS BATTLE",
             [("mongol", "Mongols"), ("abbasid", "Abbasids"),
              ("cav", "Cavalry"), ("arch", "Archers"),
@@ -408,27 +411,61 @@ def _tahun_judul(shot, cfg):
     return None
 
 
-def draw_tahun_pojok(frame, tahun, level=None):
-    """Tahun pojok kiri atas, tetap tampil sesudah judul fade
-    (Skipper 2026-12-23 21:06). War/micro digeser ke kanan kompas
-    supaya tidak menumpuk kompas kiri atas. Kembalikan rect."""
-    if not tahun:
+CHIP_TAHUN_FILL = (158, 40, 32)
+CHIP_TAHUN_TEXT = (250, 238, 205)
+
+
+def draw_tahun_pojok(frame, tahun, level=None, tahun_sebelumnya=None,
+                     chip_sudah_ada=False):
+    """Chip tahun MERAH pojok kiri atas HANYA saat tahun berganti
+    [LOCKED 2026-12-27]. Tahun sama dengan beat sebelumnya, atau
+    chip tahun sudah digambar efek_beat (chip_sudah_ada), = tidak
+    digambar lagi (tahun tidak dobel). Kembalikan rect/None."""
+    if not tahun or chip_sudah_ada:
+        return None
+    if tahun_sebelumnya is not None and str(tahun) == str(tahun_sebelumnya):
         return None
     d = ImageDraw.Draw(frame, "RGBA")
     font = furniture_font(34, weight="Bold")
     teks = str(tahun)
     tw = d.textlength(teks, font=font)
-    x = 64
-    ks = KOMPAS_SCALE.get(level or "")
-    if ks:
-        x = ks["cx"] + ks["r"] + 18
-    y = 64
-    # halo krem tipis supaya terbaca di atas parchment/terrain
-    for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
-        d.text((x + dx, y + dy), teks, font=font,
-               fill=(246, 239, 222, 200))
-    d.text((x, y), teks, font=font, fill=INK + (255,))
-    return (x, y, x + tw, y + 42)
+    x, y = 64, 64
+    rect = (x - 14, y - 8, x + tw + 14, y + 42)
+    d.rounded_rectangle(rect, radius=8, fill=CHIP_TAHUN_FILL + (255,),
+                        outline=(120, 92, 58, 255), width=2)
+    d.text((x, y), teks, font=font, fill=CHIP_TAHUN_TEXT + (255,))
+    return rect
+
+
+def draw_kompas(frame, level, alpha=1.0):
+    """Kompas sketsa vertikal N-S HANYA world, dengan fade alpha
+    [LOCKED 2026-12-26]. Level lain / alpha<=0 = tidak digambar.
+    Kembalikan rect/None."""
+    if level != "world":
+        return None
+    try:
+        alpha = min(1.0, max(0.0, float(alpha)))
+    except (TypeError, ValueError):
+        raise ValueError("kompas_alpha wajib angka 0..1 (fade kompas)")
+    if alpha <= 0:
+        return None
+    a8 = round(255 * alpha)
+    lay = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    cx, cy, r = 96, 110, 40
+    d.ellipse([cx - r, cy - r, cx + r, cy + r],
+              fill=(246, 236, 212, a8), outline=INK + (a8,), width=3)
+    d.polygon([(cx, cy - r + 8), (cx - 9, cy + 4), (cx + 9, cy + 4)],
+              fill=RED + (a8,))
+    d.polygon([(cx, cy + r - 8), (cx - 9, cy - 4), (cx + 9, cy - 4)],
+              fill=INK + (a8,))
+    d.text((cx, cy - r - 22), "N", font=furniture_font(22, weight="Bold"),
+           fill=INK + (a8,), anchor="mm")
+    d.text((cx, cy + r + 22), "S", font=furniture_font(22, weight="Bold"),
+           fill=INK + (a8,), anchor="mm")
+    frame.paste(Image.alpha_composite(frame.convert("RGBA"), lay)
+                .convert(frame.mode), (0, 0))
+    return (cx - r, cy - r - 34, cx + r, cy + r + 34)
 
 
 def _judul(frame, shot, cfg):
@@ -445,6 +482,25 @@ def _judul(frame, shot, cfg):
     if j.get("teks"):
         return draw_judul_atas_teks(frame, j["teks"])
     return None  # judul belum di data: tidak dikarang
+
+
+def _draw_subtitle_light(frame, lines, font_path):
+    """Fallback plakat subtitle LIGHT bila subtitle_plakat absen:
+    plaque krem terang, teks tinta (fill hitam dilarang)."""
+    from PIL import ImageFont
+    d = ImageDraw.Draw(frame, "RGBA")
+    font = ImageFont.truetype(font_path, 24)
+    lh, pad = 42, 18
+    bh = lh * len(lines) + pad
+    rect = (W // 2 - 760, H - bh - 51, W // 2 + 760, H - 51)
+    d.rounded_rectangle(rect, radius=8, fill=SUBTITLE_FILL + (238,),
+                        outline=(116, 84, 50, 255), width=2)
+    y = rect[1] + pad // 2
+    for ln in lines:
+        d.text((W // 2, y), ln, font=font, fill=INK + (255,),
+               anchor="ma")
+        y += lh
+    return frame, rect
 
 
 def compose_ep2(frame, level, shot, cfg, parent_img=None,
@@ -481,10 +537,18 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
              # banner hanya world/zoom-kontinu [LOCKED 2026-12-26]:
              # war/micro dinyatakan [] = tidak ada; world None = belum diukur
              "banner_rects": [] if level in ("war", "micro") else None}
-    # Kompas + scale bar TIDAK digambar di war/micro (environment
-    # §1A [LOCKED Skipper 2026-12-26]: kompas world zoom only then
-    # fade, scale bar not used; lane D2 + lane C2 no-op). compose
-    # never calls draw_kompas_scale (integrasi lane G).
+    # Kompas HANYA world dengan fade alpha (environment §1A
+    # [LOCKED Skipper 2026-12-26]); scale bar dicabut. Furniture
+    # kompas di war/micro ditolak, bukan diam-diam digambar.
+    if "kompas" in _furn_jenis or "compass" in _furn_jenis:
+        if level != "world":
+            raise ValueError(f"kompas di {level} ditolak: kompas "
+                             "world saja lalu fade [LOCKED 2026-12-26]")
+        if "kompas_alpha" not in shot:
+            raise ValueError("kompas world wajib kompas_alpha "
+                             "terdeklarasi (fade), tidak dikarang")
+        rects["kompas"] = draw_kompas(out, level, shot["kompas_alpha"])
+        rects["kompas_alpha"] = shot["kompas_alpha"]
     # Inset+legend kondisional: hanya bila dideklarasikan di
     # furniture[] (lane C2), sebentar sesudah cut war/micro lalu
     # fade lewat shot["inset_legend_alpha"] 0..1 (lane D2,
@@ -531,8 +595,8 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
             raise ValueError(
                 "subtitle ep2 butuh subtitle_font (Alegreya dari "
                 "pohon aset); font tidak dikarang")
-        out, rects["subtitle"] = draw_subtitle_plakat(
-            out, list(lines), subtitle_font)
+        fn = draw_subtitle_plakat or _draw_subtitle_light
+        out, rects["subtitle"] = fn(out, list(lines), subtitle_font)
     # Judul hanya awal blok lalu fade (Skipper 21:06); tahun pojok
     # digambar selalu (juga selama judul tampil, supaya tidak muncul
     # mendadak saat fade selesai).
@@ -543,6 +607,13 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
         _sebelum = out.copy()
         rects["judul"] = _judul(out, shot, cfg)
         out = Image.blend(_sebelum, out, _ja)
-    rects["tahun_pojok"] = draw_tahun_pojok(
-        out, _tahun_judul(shot, cfg), level)
+    # Tahun satu pemilik, tidak dobel: judul tampil (alpha>0) sudah
+    # memuat tahun; chip merah hanya sesudah judul fade, saat tahun
+    # berganti, dan bila efek_beat belum menggambar chip-nya.
+    rects["tahun_pojok"] = None
+    if _ja <= 0.0:
+        rects["tahun_pojok"] = draw_tahun_pojok(
+            out, _tahun_judul(shot, cfg), level,
+            tahun_sebelumnya=shot.get("tahun_sebelumnya"),
+            chip_sudah_ada=bool(shot.get("chip_tahun")))
     return out, rects

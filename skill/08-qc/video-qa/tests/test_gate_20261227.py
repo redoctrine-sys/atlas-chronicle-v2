@@ -1,0 +1,515 @@
+#!/usr/bin/env python3
+"""Fixture FAIL/PASS gate aturan terkunci 2026-12-27 (lane C).
+
+Membuktikan P0 rescan 17-21 tertutup di 08-qc:
+- palet v4 §1L sea hangat (204,195,169); sea biru/opsi B FAIL
+  di preflight beat, pixel, dan deklarasi resep.
+- api/crossfade FAIL (ERROR), bukan WARN.
+- zoom kontinu frame_km; region->tactical FAIL.
+- wash hanya negara VO/area event; non-wash SAH (PASS).
+- inventaris_aset per beat, tile prolog world map,
+  environment <=5%, subtitle light, tahun merah saat berganti,
+  landmark/jangkar lokasi.
+- kompas world saja; inset/legend kondisional war/micro.
+- manifest_audit: tile prolog world map sah duplikat hash,
+  tile still FAIL, duplikat tanpa deklarasi FAIL.
+
+Jalankan: python3 skill/08-qc/video-qa/tests/test_gate_20261227.py
+"""
+import copy
+import hashlib
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = os.path.normpath(os.path.join(HERE, '..', 'creator', 'scripts'))
+sys.path.insert(0, SCRIPTS)
+
+from PIL import Image, ImageDraw  # noqa: E402
+
+import gate_aturan  # noqa: E402
+import pixel_qc  # noqa: E402
+import visual_gate  # noqa: E402
+from audit_shotplan_qc import audit  # noqa: E402
+
+
+def _muat_preflight():
+    spec = importlib.util.spec_from_file_location(
+        'preflight_08', os.path.join(SCRIPTS, 'preflight.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+preflight = _muat_preflight()
+GAGAL = []
+
+
+def cek(nama, kond, info=''):
+    print(('PASS' if kond else 'FAIL'), nama, info if not kond else '')
+    if not kond:
+        GAGAL.append(nama)
+
+
+def inventaris(peta=True):
+    inv = {}
+    for kat in gate_aturan.kategori_raw_asset():
+        inv[kat] = {'status': 'tidak-dipakai',
+                    'alasan': 'tidak dipakai di beat fixture ini'}
+    inv['environment'] = {
+        'status': 'dipakai',
+        'ref': 'base map palet v4 §1L sea hangat (204,195,169)',
+        'sublayer': {
+            'kota': {'status': 'dipakai', 'ref': 'daftar kota 87'},
+            'label': {'status': 'dipakai', 'ref': 'label §1H'},
+            'jalan': {'status': 'tidak-dipakai',
+                      'alasan': 'pita world, road fade-in zoom menengah'}}}
+    inv['typography'] = {'status': 'dipakai',
+                         'ref': 'subtitle plakat light + label'}
+    inv['pin-api'] = {'status': 'tidak-dipakai',
+                      'alasan': 'api dihapus semua termasuk Baghdad'}
+    return inv
+
+
+def beat_sah(**kw):
+    b = dict(
+        id='P01a', kode='P01a', visual='world', level='world',
+        frame_km=12000, resep_base='palet-v4',
+        warna_sea=[204, 195, 169],
+        negara_vo=[], mask=[],  # non-wash: keadaan SAH
+        environment_persen=2.8,
+        jangkar_lokasi={'nama': 'Tigris', 'jenis': 'sungai',
+                        'cara_baca': 'berlabel'},
+        furniture=['kompas', 'subtitle', 'border'],
+        subtitle_fill=[246, 238, 218],
+        tahun=1258, tahun_sebelum=1258,
+        transisi={'jenis': 'cut'},
+        inventaris_aset=inventaris())
+    b.update(kw)
+    return b
+
+
+def gates_beat(b):
+    return {g for g, _ in gate_aturan.cek_beat_aturan(b)}
+
+
+def main():
+    # ---- kontrol positif: non-wash + palet v4 + kompas world
+    cek('POSITIF beat world non-wash palet v4 PASS',
+        gates_beat(beat_sah()) == set(), str(gates_beat(beat_sah())))
+    cek('POSITIF wash negara VO PASS',
+        gates_beat(beat_sah(negara_vo=['Abbasid'],
+                            mask=['Abbasid'])) == set())
+    cek('POSITIF wash area event PASS',
+        gates_beat(beat_sah(negara_vo=['Abbasid'],
+                            area_event=['Mosul'],
+                            mask=['Abbasid', 'Mosul'])) == set())
+    cek('POSITIF inset/legend kondisional war PASS',
+        gates_beat(beat_sah(
+            visual='war', level='war', frame_km=350,
+            furniture=[{'jenis': 'inset', 'sifat': 'sementara-fade'},
+                       {'jenis': 'legend', 'sifat': 'sementara-fade'},
+                       'subtitle'])) == set(),
+        str(gates_beat(beat_sah(
+            visual='war', level='war', frame_km=350,
+            furniture=[{'jenis': 'inset', 'sifat': 'sementara-fade'},
+                       {'jenis': 'legend', 'sifat': 'sementara-fade'},
+                       'subtitle']))))
+    cek('POSITIF tile prolog world-map PASS',
+        gates_beat(beat_sah(
+            id='P00', kode='P00', visual='rel', peran='rel-prolog',
+            tile_prolog='world-map')) == set(),
+        str(gates_beat(beat_sah(
+            id='P00', kode='P00', visual='rel', peran='rel-prolog',
+            tile_prolog='world-map'))))
+    cek('POSITIF tahun berganti merah PASS',
+        gates_beat(beat_sah(tahun=1258, tahun_sebelum=1257,
+                            warna_tahun='merah')) == set())
+
+    # ---- negatif satu-satu (break one thing)
+    kasus = [
+        ('sea biru FAIL palet_v4',
+         beat_sah(warna_sea=[172, 199, 217]), 'palet_v4'),
+        ('resep opsi-b FAIL palet_v4',
+         beat_sah(resep_base='opsi-b'), 'palet_v4'),
+        ('api menyala FAIL beat_api',
+         beat_sah(api_nyala=['Baghdad']), 'beat_api'),
+        ('crossfade FAIL beat_transisi',
+         beat_sah(transisi={'jenis': 'crossfade', 'alasan': 'halus'}),
+         'beat_transisi'),
+        ('dissolve FAIL beat_transisi',
+         beat_sah(transisi={'jenis': 'dissolve'}), 'beat_transisi'),
+        ('zoom region->tactical FAIL zoom_kontinu',
+         beat_sah(transisi={'jenis': 'zoom-0.8',
+                            'alasan': 'region ke tactical'}),
+         'zoom_kontinu'),
+        ('beat peta tanpa frame_km FAIL zoom_kontinu',
+         beat_sah(frame_km=None), 'zoom_kontinu'),
+        ('level region FAIL zoom_kontinu',
+         beat_sah(level='region'), 'zoom_kontinu'),
+        ('wash negara bukan VO FAIL wash_event',
+         beat_sah(mask=['Mongol Empire']), 'wash_event'),
+        ('tanpa deklarasi negara_vo/mask FAIL wash_event',
+         {k: v for k, v in beat_sah().items()
+          if k not in ('negara_vo', 'mask')}, 'wash_event'),
+        ('tanpa inventaris FAIL inventaris_aset',
+         {k: v for k, v in beat_sah().items()
+          if k != 'inventaris_aset'}, 'inventaris_aset'),
+        ('environment 7% FAIL environment_persen',
+         beat_sah(environment_persen=7.0), 'environment_persen'),
+        ('subtitle fill hitam FAIL subtitle_light',
+         beat_sah(subtitle_fill=[20, 18, 16]), 'subtitle_light'),
+        ('tahun berganti tanpa merah FAIL tahun_merah',
+         beat_sah(tahun=1258, tahun_sebelum=1257), 'tahun_merah'),
+        ('tahun hitam FAIL tahun_merah',
+         beat_sah(warna_tahun='hitam'), 'tahun_merah'),
+        ('tanpa landmark FAIL landmark',
+         {k: v for k, v in beat_sah().items()
+          if k != 'jangkar_lokasi'}, 'landmark'),
+        ('kompas di kontinu dekat FAIL furniture_zoom',
+         beat_sah(level='kontinu', frame_km=1500), 'furniture_zoom'),
+        ('inset di kontinu FAIL furniture_zoom',
+         beat_sah(level='kontinu', frame_km=1500,
+                  furniture=[{'jenis': 'inset',
+                              'sifat': 'sementara-fade'}]),
+         'furniture_zoom'),
+        ('legend permanen war FAIL furniture_zoom',
+         beat_sah(visual='war', level='war', frame_km=350,
+                  furniture=[{'jenis': 'legend', 'sifat': 'permanen'}]),
+         'furniture_zoom'),
+        ('tile prolog still P02 FAIL tile_prolog',
+         beat_sah(id='P00', kode='P00', visual='rel',
+                  peran='rel-prolog', tile_prolog='still-P02'),
+         'tile_prolog'),
+    ]
+    inv_hilang = inventaris()
+    del inv_hilang['ship']
+    kasus.append(('inventaris kategori hilang FAIL',
+                  beat_sah(inventaris_aset=inv_hilang),
+                  'inventaris_aset'))
+    inv_api = inventaris()
+    inv_api['pin-api'] = {'status': 'dipakai', 'ref': 'api Baghdad'}
+    kasus.append(('inventaris pin-api dipakai FAIL beat_api',
+                  beat_sah(inventaris_aset=inv_api), 'beat_api'))
+    for nama, b, gate in kasus:
+        cek(nama, gate in gates_beat(b), str(gates_beat(b)))
+
+    # ---- preflight cek_beat: severity ERROR, bukan WARN
+    shot = dict(kode='P01', vo_ref='P01', vo_sha='x', n_kata=4,
+                beats=[dict(beat_sah(), kata=[1, 4],
+                            peran_peta='world non-wash',
+                            api_nyala=['Baghdad'],
+                            transisi={'jenis': 'crossfade'})])
+    temuan = preflight.cek_beat([shot])
+    sev = {(t['gate'], t['severity']) for t in temuan}
+    cek('preflight api+crossfade ERROR bukan WARN',
+        ('beat_api', 'error') in sev
+        and ('beat_transisi', 'error') in sev, str(sev))
+    shot_sah = dict(kode='P01', vo_ref='P01', vo_sha='x', n_kata=4,
+                    beats=[dict(beat_sah(), kata=[1, 4],
+                                peran_peta='world non-wash')])
+    temuan_sah = preflight.cek_beat([shot_sah])
+    cek('POSITIF preflight beat sah tanpa ERROR aturan',
+        not [t for t in temuan_sah if t['severity'] == 'error'],
+        str(temuan_sah))
+
+    # ---- audit_shotplan: LOCKED ERROR + panel non-wash sah
+    plan_sah = {'blok': [{'id': 'B1', 'beats': [
+        dict(beat_sah(id='B1-01', kode='B1-01', visual='peta',
+                      level='kontinu', frame_km=1500,
+                      furniture=['subtitle', 'border']))]}],
+        'panel': [{'id': 'P01', 'beat': 'B1-01', 'isi_jenis': 'peta',
+                   'label_jenis': 'peta', 'lebar_px': 640,
+                   'wash_terbaca': False}]}  # non-wash sah
+    t_audit = audit(copy.deepcopy(plan_sah))
+    cek('POSITIF audit beat+panel non-wash tanpa ERROR',
+        not [t for t in t_audit if t['level'] == 'ERROR'],
+        str(t_audit))
+    plan_rusak = copy.deepcopy(plan_sah)
+    plan_rusak['blok'][0]['beats'][0]['api_nyala'] = ['Baghdad']
+    plan_rusak['blok'][0]['beats'][0]['transisi_masuk'] = \
+        {'jenis': 'crossfade'}
+    plan_rusak['panel'][0]['label_jenis'] = 'region'
+    plan_rusak['panel'][0]['isi_jenis'] = 'region'
+    t_rusak = audit(plan_rusak)
+    kode_rusak = {t['kode'] for t in t_rusak if t['level'] == 'ERROR'}
+    cek('audit api/crossfade/panel-region ERROR',
+        {'beat_api', 'beat_transisi', 'panel-region-superseded'}
+        <= kode_rusak, str(kode_rusak))
+
+    # ---- visual_gate legend wash
+    cek('POSITIF legend wash negara VO war digambar',
+        visual_gate.leg_drawn(
+            {'negara_vo': ['Abbasid'], 'mask': ['Abbasid']},
+            'wash', 'war'))
+    cek('legend wash non-wash = stale (tidak digambar)',
+        not visual_gate.leg_drawn(
+            {'negara_vo': [], 'mask': []}, 'wash', 'war'))
+    cek('legend di kontinu = stale',
+        not visual_gate.leg_drawn(
+            {'negara_vo': ['Abbasid'], 'mask': ['Abbasid']},
+            'wash', 'kontinu'))
+
+    # ---- pixel_qc: sea v4 vs biru, subtitle, tahun, level
+    frame_v4 = Image.new('RGB', (1920, 1080), (204, 195, 169))
+    d = ImageDraw.Draw(frame_v4)
+    d.rectangle([200, 200, 1200, 800], fill=(238, 208, 157))
+    cek('POSITIF pixel sea hangat v4 + land ramp PASS',
+        pixel_qc.cek_sea_palet_v4(frame_v4, 'kontinu') == []
+        and pixel_qc.cek_coklat_land(frame_v4, 'kontinu') == [],
+        str(pixel_qc.cek_coklat_land(frame_v4, 'kontinu')))
+    frame_biru = Image.new('RGB', (1920, 1080), (172, 199, 217))
+    d = ImageDraw.Draw(frame_biru)
+    d.rectangle([200, 200, 1200, 800], fill=(238, 208, 157))
+    cek('pixel sea biru opsi B FAIL SEA_BIRU_SUPERSEDED',
+        [t['kode'] for t in pixel_qc.cek_sea_palet_v4(
+            frame_biru, 'kontinu')] == ['SEA_BIRU_SUPERSEDED'])
+    cek('pixel level region FAIL LEVEL_SUPERSEDED',
+        pixel_qc.cek_coklat_land(frame_v4, 'region')[0]['kode']
+        == 'LEVEL_SUPERSEDED')
+    cek('pixel default level kontinu',
+        pixel_qc.qc_frame.__defaults__ is not None
+        and 'kontinu' in str(pixel_qc.qc_frame.__defaults__))
+
+    def frame_furniture(subtitle_fill, tahun_fill):
+        img = Image.new('RGB', (1920, 1080), (204, 195, 169))
+        d = ImageDraw.Draw(img)
+        d.rectangle([200, 200, 1200, 800], fill=(238, 208, 157))
+        d.rectangle([392, 62, 1527, 169], fill=(246, 238, 218))
+        d.rectangle([422, 90, 900, 110], fill=(62, 44, 28))
+        d.rectangle([702, 958, 1217, 1028], fill=subtitle_fill)
+        if subtitle_fill != (20, 18, 16):
+            d.rectangle([732, 980, 1100, 1000], fill=(62, 44, 28))
+        d.rectangle([70, 80, 220, 140], fill=(246, 238, 218))
+        d.rectangle([85, 95, 205, 125], fill=tahun_fill)
+        return img
+
+    furn = {'judul': (392, 62, 1528, 170),
+            'subtitle': (702, 958, 1218, 1029),
+            'tahun_pojok': (70, 80, 220, 140)}
+    t = pixel_qc.cek_elemen_wajib(
+        frame_furniture((246, 238, 218), (168, 52, 42)),
+        level='world', furniture=furn, banner_rects=[],
+        tahun=1258, tahun_sebelum=1257)
+    cek('POSITIF pixel subtitle light + tahun merah PASS',
+        t == [], str(t))
+    t = pixel_qc.cek_elemen_wajib(
+        frame_furniture((20, 18, 16), (30, 28, 26)),
+        level='world', furniture=furn, banner_rects=[],
+        tahun=1258, tahun_sebelum=1257)
+    kode = {x['kode'] for x in t}
+    cek('pixel subtitle hitam + tahun bukan merah FAIL',
+        {'SUBTITLE_HITAM', 'TAHUN_BUKAN_MERAH'} <= kode, str(kode))
+    t = pixel_qc.cek_elemen_wajib(
+        frame_furniture((246, 238, 218), (168, 52, 42)),
+        level='kontinu', furniture=furn,
+        elemen={'kompas': (70, 830, 170, 930),
+                'inset': (1560, 80, 1832, 234)},
+        banner_rects=[])
+    kode = {x['kode'] for x in t}
+    cek('pixel kompas+inset di kontinu FAIL ELEMEN_TERLARANG',
+        'ELEMEN_TERLARANG' in kode, str(kode))
+
+    # ---- preflight penuh: config palet v4 SAH, opsi B FAIL
+    def config_v4(**style_extra):
+        style = dict(
+            short={}, cities=[], landscape=dict(on=True),
+            resep_base='palet-v4',
+            subtitle_terkunci=dict(
+                on=True, model='A-plakat-perkamen-bawah-tengah',
+                font='Alegreya', font_px_1080p=24,
+                lebar_box_faktor=1.3, dasar_y_1080p=1029,
+                maks_baris=2, maks_karakter_per_baris=42,
+                fill=[246, 238, 218]),
+            frame_furniture_terkunci=dict(
+                on=True,
+                model='sobekan-plat-buku-A-inset272-legend-sama-tanpa-timeline',
+                inset=dict(lebar_px_1080p=272, tinggi_px_1080p=154),
+                sifat_inset_legend='kondisional-war-micro-fade',
+                timeline_bar='tidak ada'),
+            shield_river_plakat_terkunci=dict(
+                on=True,
+                model='shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-ring-emas-city-pin',
+                border_pattern='plakat-subtitle-radius8-garis-ganda-sepia',
+                inset_border_pattern='plakat-subtitle-radius8-garis-ganda-sepia'),
+            label_sea_presisi_terkunci=dict(
+                on=True,
+                model='presisi-footprint-di-air-river-anchor-tengah-busur'),
+            judul_atas_terkunci=dict(
+                on=True,
+                model='act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border',
+                format_nama='Act {babak}. {arc}: {blok} ({tahun})',
+                format_prolog_epilog='Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})',
+                skala=0.9, y_1080p=62, tinggi_1080p=108,
+                tinggi_px_1080p=108, ornamen_tinggi_1080p=58,
+                tampil_awal_dtk_uji=3.0, fade_dtk_uji=0.5,
+                tahun_pojok='kiri atas'),
+            font_legend_inset_terkunci=dict(
+                on=True, model='alegreya-sama-subtitle-size-disesuaikan',
+                font_family='Alegreya'),
+            sea_palet_v4_terkunci=dict(
+                on=True, model='sea-palet-v4-hangat-terkunci-1L',
+                warna_sea_kontinu=[204, 195, 169],
+                warna_sea_world=[204, 195, 169], opacity_wash=0.98,
+                level=['world', 'kontinu'],
+                world_border_oval='tidak-ada-laut-menyatu-satu-sampai-tepi-frame'),
+            castle_micro_terkunci=dict(
+                on=True,
+                model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan',
+                zoom_micro_km=20),
+            war_micro_terkunci=dict(on=True, zoom_micro_km=20,
+                                    blok_pasukan_micro_skala=0.7),
+            zoom_kontinu_terkunci=dict(
+                on=True, model='zoom-kontinu-war350-micro20',
+                zoom_km=dict(war=350, micro=20)))
+        style.update(style_extra)
+        return dict(
+            block=dict(number=1, expected_shots=0,
+                       snapshot_year=1258, tail_s=1.2),
+            inputs=dict(data_shot='data-shot/blok01.json',
+                        cliopatria='peta/cliopatria.geojson',
+                        still_dir='still'),
+            style=style, rail=dict(title='1251-1264'),
+            legend=dict(max_rows=3))
+
+    def jalan_preflight(cfg):
+        with tempfile.TemporaryDirectory() as td:
+            assets = os.path.join(td, 'assets')
+            epdir = os.path.join(td, 'episode')
+            for sub in ('data-shot', 'peta', 'still'):
+                os.makedirs(os.path.join(assets, sub))
+            os.makedirs(os.path.join(epdir, 'engine-block', 'configs'))
+            os.makedirs(os.path.join(epdir, 'engine-block', 'data'))
+            shot = dict(kode='B1-01', cam=[30.0, 40.0, 20.0],
+                        level='kontinu', frame_km=1500, pins=[],
+                        shields=[], caption='', year_dec=1258.0,
+                        fullscreen_dur=3.5, fullscreen_start=0,
+                        fullscreen_still='still/B1-01.jpg',
+                        resep_base='palet-v4')
+            json.dump(dict(shots=[shot]), open(os.path.join(
+                assets, 'data-shot', 'blok01.json'), 'w'))
+            json.dump(dict(type='FeatureCollection', features=[]),
+                      open(os.path.join(
+                          assets, 'peta', 'cliopatria.geojson'), 'w'))
+            open(os.path.join(assets, 'still', 'B1-01.jpg'),
+                 'wb').write(b'\xff\xd8\xff\xd9')
+            json.dump(cfg, open(os.path.join(
+                epdir, 'engine-block', 'configs', 'blok01.json'), 'w'))
+            json.dump(dict(entries=[]), open(os.path.join(
+                epdir, 'engine-block', 'data',
+                'label-deny-list.json'), 'w'))
+            json.dump(dict(negara={}, pasukan_nama=[]), open(
+                os.path.join(epdir, 'engine-block', 'data',
+                             'shield-kinds.json'), 'w'))
+            baris = dict(kode='B1-01', teks='Baghdad falls.',
+                         tahun_layar='1258', offset_global_dtk=0.0,
+                         vo=dict(durasi_dtk=10.0), episode=2,
+                         babak='BABAK I 1251-1257', blok=1,
+                         still=dict(jenis='selingan',
+                                    file='still/B1-01.jpg'),
+                         teks_selingan='Baghdad, 1258',
+                         quote='We came from the east.',
+                         sumber_quote='fixture terverifikasi',
+                         judul_babak='BABAK I — 1251-1257',
+                         jeda_napas_dtk=3.0)
+            json.dump(dict(proyek='Baghdad (1251-1264)',
+                           blok=[dict(blok_nomor=1, babak='BABAK I')],
+                           baris=[baris]),
+                      open(os.path.join(assets, 'shot_plan.json'), 'w'))
+            out_json = os.path.join(td, 'out.json')
+            r = subprocess.run(
+                [sys.executable, os.path.join(SCRIPTS, 'preflight.py'),
+                 '--assets', assets, '--episode', '2',
+                 '--episode-dir', epdir, '--blocks', '1',
+                 '--json', out_json],
+                capture_output=True, text=True)
+            temuan = json.load(open(out_json)) \
+                if os.path.exists(out_json) else []
+            return r.returncode, temuan, r.stdout + r.stderr
+
+    rc, t, out = jalan_preflight(config_v4())
+    cek('POSITIF preflight config palet v4 tanpa parchment/'
+        'regrading lama exit 0',
+        rc == 0 and not [x for x in t if x['severity'] == 'error'],
+        'rc=%s %s %s' % (rc, [x for x in t
+                              if x['severity'] == 'error'], out[-400:]))
+    rc, t, out = jalan_preflight(config_v4(
+        resep_base='opsi-b',
+        sea_palet_v4_terkunci=dict(
+            on=True, model='sea-opsi-b',
+            warna_sea_kontinu=[172, 199, 217], opacity_wash=0.525,
+            level=['region', 'tactical'])))
+    gates_cfg = {x['gate'] for x in t if x['severity'] == 'error'}
+    cek('preflight config opsi B/sea biru FAIL palet_v4+sea_region',
+        rc == 2 and {'palet_v4', 'sea_region'} <= gates_cfg,
+        'rc=%s %s' % (rc, gates_cfg))
+    rc, t, out = jalan_preflight(config_v4(
+        world_parchment_terkunci=dict(
+            on=True, model='B-parchment-olive-tanpa-legend',
+            legend='tidak ada')))
+    cek('preflight config parchment lama FAIL palet_v4 superseded',
+        rc == 2 and 'palet_v4' in {x['gate'] for x in t
+                                   if x['severity'] == 'error'},
+        'rc=%s' % rc)
+
+    # ---- manifest_audit tile prolog
+    manifest = os.path.normpath(os.path.join(
+        HERE, '..', '..', 'continuity-review', 'review-qc',
+        'scripts', 'manifest_audit.py'))
+    with tempfile.TemporaryDirectory() as td:
+        img = Image.new('RGB', (960, 540), (204, 195, 169))
+        for nama in ('world.png', 'tile.png', 'sheet.png'):
+            img.save(os.path.join(td, nama))
+        sha = hashlib.sha256(
+            open(os.path.join(td, 'world.png'), 'rb').read()).hexdigest()
+
+        def unit(uid, berkas, **kw):
+            u = dict(id=uid, teks_kanon='Baghdad falls in 1258.',
+                     claim='x', fact_refs=['f'], fingerprint='fp',
+                     labels=[], important_names=[],
+                     images=[dict(file=berkas, kind='map',
+                                  display='fullscreen', owner='qc',
+                                  fallback_tier=0, sha256=sha, **kw)])
+            return u
+
+        def jalan(units):
+            man = dict(schema='frame-manifest/1', complete=True,
+                       units=units,
+                       sheets=[dict(
+                           file='sheet.png', columns=2, panels=len(units),
+                           filled=len(units),
+                           panels_detail=[
+                               dict(unit_id=u['id'], label=u['id'])
+                               for u in units])])
+            path = os.path.join(td, 'manifest.json')
+            json.dump(man, open(path, 'w'))
+            r = subprocess.run([sys.executable, manifest, '--manifest', path],
+                               capture_output=True, text=True)
+            return r.returncode, r.stdout + r.stderr
+
+        rc, out = jalan([unit('P01', 'world.png'),
+                         unit('P02', 'tile.png',
+                              tile_prolog='world-map')])
+        cek('POSITIF manifest tile prolog world-map duplikat sah',
+            'duplicate content' not in out, out[-500:])
+        rc, out = jalan([unit('P01', 'world.png'),
+                         unit('P02', 'tile.png')])
+        cek('manifest duplikat tanpa tile_prolog FAIL',
+            rc == 1 and 'duplicate content' in out, out[-500:])
+        u_still = unit('P02', 'tile.png', tile_prolog='still-P02')
+        u_still['images'][0]['kind'] = 'still'
+        rc, out = jalan([unit('P01', 'world.png'), u_still])
+        cek('manifest tile prolog still FAIL',
+            rc == 1 and 'tile_prolog' in out and 'still' in out,
+            out[-500:])
+
+    print('FAILURES:', GAGAL or 'none')
+    return 1 if GAGAL else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,5 +1,20 @@
 # Changelog — scene
 
+## [1.11.0] - 2026-12-27
+
+- Who: Kowalski (lane B rescan P0 12-14), atas vonis Skipper
+  2026-12-27. Tidak commit/push.
+- What: blok_renderer subtitle light + chip tahun merah hanya saat
+  tahun berganti, zoom kontinu frame_km tanpa crop-zoom upscale,
+  wash hanya mask subset negara_vo per-polity (monolitik ditolak),
+  deklarasi gate tidak dikarang (rel_checklist/aset_manifest/
+  resep_base palet-v4/frame_km dari config, sha berkas nyata);
+  frame_beat region/tactical ditolak; ep2_frame kompas world saja
+  fade + tahun satu pemilik tidak dobel, INSET_PARENT war=world;
+  layout_check date-card world sah, kompas alpha wajib, dobel FAIL.
+  Fixture tests/test_p0_lane_b.py.
+- Why: P0 rescan 12-14 meloloskan subtitle hitam/crop-zoom/wash
+  semua/gate karangan dan menolak date-card world.
 ## [1.10.0] - 2026-12-27
 
 - Who: Kowalski, atas kunci palet v4 Skipper 2026-12-27 15:03 WIB.

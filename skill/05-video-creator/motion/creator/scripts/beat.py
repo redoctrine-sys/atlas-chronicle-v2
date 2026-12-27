@@ -7,18 +7,16 @@ Kata VO tidak disimpan di data. Baris hanya membawa vo_ref, vo_sha
 (sha256 teks baris), n_kata, dan beat membawa rentang kata [mulai,
 selesai] (inklusif, mulai dari 0, per baris).
 
-validasi() hanya memeriksa STRUKTUR (celah kata, rujukan, jumlah api,
-hash lewat verifikasi_vo). laporan() adalah ALAT BACA, BUKAN KUOTA:
-detik, rentetan, dan kemunculan tidak punya ambang dan tidak pernah
-menggagalkan apa pun.
-
-Status api (mati/redup/nyala) DIHITUNG dari urutan beat:
-  nyala  disebut di beat ini (api_nyala berisi id, atau "semua")
-  redup  sudah pernah nyala, atau beat ber-api_redup_semua
-  mati   belum terkumpul
+validasi() hanya memeriksa STRUKTUR (celah kata, rujukan, hash lewat
+verifikasi_vo) + larangan terkunci: api dihapus semua termasuk
+Baghdad [LOCKED Skipper 2026-12-27] (tidak ada wajib api/JUMLAH_API;
+beat yang mendeklarasikan api_nyala/api_redup_semua ditolak),
+region/tactical BUKAN kategori frame (zoom kontinu frame_km
+[LOCKED 2026-12-25]), crossfade/dissolve antar skala dilarang.
+laporan() adalah ALAT BACA, BUKAN KUOTA.
 
 CLI:
-  python3 beat.py prolog.json --api api-prolog.json [--json]
+  python3 beat.py prolog.json [--json]
 """
 import argparse
 import hashlib
@@ -27,8 +25,8 @@ import re
 import sys
 
 KATA_PER_DETIK = 2.24   # laju taksiran balasan Opus 2026-12-24 §4
-JUMLAH_API = 11
-VISUAL = ('world', 'still', 'data-sheet', 'peta', 'region', 'tactical')
+VISUAL = ('world', 'still', 'data-sheet', 'peta', 'war', 'micro')
+VISUAL_PETA = ('world', 'peta', 'war', 'micro')  # wajib frame_km
 # Jenis efek animasi code peta; cermin efek_beat.JENIS (tes menjaga
 # keduanya sama). api-berdenyut dihapus [LOCKED Skipper 2026-12-27].
 # Beat menyebut efek + kata_pemicu + durasi_detik;
@@ -39,7 +37,8 @@ EFEK = ('belah-wilayah', 'gabung-wilayah', 'wash-menyebar',
         'pin-spring', 'label-stagger', 'leader-line',
         'kamera-drift', 'momentum-handoff', 'data-sheet')
 TRANSISI = ('awal', 'tanpa', 'cut', 'cut-ke-gerak', 'geser', 'zoom-0,8',
-            'crossfade')
+            'zoom-kontinu', 'push-through')
+TRANSISI_TERLARANG = ('crossfade', 'dissolve', 'fade')  # antar skala
 STATUS_ASET = ('terkunci', 'uji', 'kandidat', 'belum-ada', 'kosong')
 KUNCI_TERLARANG = ('teks', 'vo_teks', 'vo_teks_terkunci', 'kata_vo',
                    'naskah')
@@ -60,34 +59,6 @@ def semua_beat(data):
             for t in b.get('beats', [])]
 
 
-def urutan_api(data):
-    """Id api menurut kemunculan pertama ("semua" tidak mengumpulkan)."""
-    urut = []
-    for _, t in semua_beat(data):
-        nyala = t.get('api_nyala', [])
-        if nyala == 'semua':
-            continue
-        for a in nyala:
-            if a not in urut:
-                urut.append(a)
-    return urut
-
-
-def status_api(data):
-    """{beat_id: {api_id: 'mati'|'redup'|'nyala'}}, dihitung."""
-    semua = urutan_api(data)
-    pernah, hasil = set(), {}
-    for _, t in semua_beat(data):
-        nyala = t.get('api_nyala', [])
-        aktif = set(semua) if nyala == 'semua' else set(nyala)
-        redup_semua = bool(t.get('api_redup_semua'))
-        hasil[t['id']] = {
-            a: 'nyala' if a in aktif else
-               'redup' if redup_semua or a in pernah else 'mati'
-            for a in semua}
-        pernah |= aktif
-    return hasil
-
 
 def rentang(data, kata_per_detik=None):
     """Rentang detik PERKIRAAN + visual aktif per beat."""
@@ -95,7 +66,6 @@ def rentang(data, kata_per_detik=None):
         'kata_per_detik', KATA_PER_DETIK)
     if not isinstance(kps, (int, float)) or kps <= 0:
         raise ValueError('kata_per_detik harus angka > 0')
-    status = status_api(data)
     kata, hasil = 0, []
     for b, t in semua_beat(data):
         a, z = t['kata']
@@ -110,7 +80,6 @@ def rentang(data, kata_per_detik=None):
             'perkiraan': True,
             'visual': t['visual']['jenis'],
             'inset': bool(t.get('inset')),
-            'api': status[t['id']],
         })
         kata += n
     return hasil
@@ -161,10 +130,33 @@ def _cek_beat(data, ids, err):
     kosong = set()
     for _, t in semua_beat(data):
         bid = t.get('id')
-        if (t.get('visual') or {}).get('jenis') not in VISUAL:
+        jenis_visual = (t.get('visual') or {}).get('jenis')
+        if jenis_visual in ('region', 'tactical'):
+            err.append('%s: visual %s superseded: region/tactical bukan '
+                       'kategori frame, pakai zoom kontinu frame_km '
+                       '[LOCKED Skipper 2026-12-25]' % (bid, jenis_visual))
+        elif jenis_visual not in VISUAL:
             err.append('%s: visual tidak dikenal' % bid)
+        if jenis_visual in VISUAL_PETA:
+            fk = (t.get('visual') or {}).get('frame_km', t.get('frame_km'))
+            if not isinstance(fk, (int, float)) or isinstance(fk, bool) \
+                    or fk <= 0:
+                err.append('%s: visual peta wajib frame_km angka > 0 '
+                           '(zoom kontinu, bukan kategori level)' % bid)
+            elif jenis_visual == 'war' and fk > 350:
+                err.append('%s: war frame_km %s > 350 terkunci' % (bid, fk))
+            elif jenis_visual == 'micro' and fk > 20:
+                err.append('%s: micro frame_km %s > 20 terkunci' % (bid, fk))
+        if t.get('api_nyala') or t.get('api_redup_semua') or \
+                (isinstance(t.get('api'), dict) and t['api'].get('nyala')):
+            err.append('%s: api ditolak: api dihapus semua termasuk '
+                       'Baghdad [LOCKED Skipper 2026-12-27]' % bid)
         tr = t.get('transisi_masuk') or {}
-        if tr.get('jenis') not in TRANSISI:
+        if tr.get('jenis') in TRANSISI_TERLARANG:
+            err.append('%s: transisi %s antar skala dilarang: zoom '
+                       'kontinu/cut bersih, bukan crossfade/dissolve'
+                       % (bid, tr.get('jenis')))
+        elif tr.get('jenis') not in TRANSISI:
             err.append('%s: jenis transisi tidak dikenal' % bid)
         if not str(tr.get('alasan', '')).strip():
             err.append('%s: alasan transisi kosong' % bid)
@@ -211,31 +203,6 @@ def _cek_beat(data, ids, err):
                        % q.get('id'))
 
 
-def _cek_api(data, api, err):
-    daftar = api.get('api', [])
-    ids = [a.get('id') for a in daftar]
-    if len(ids) != JUMLAH_API or len(set(ids)) != JUMLAH_API:
-        err.append('api harus tepat %d dan unik, ada %d'
-                   % (JUMLAH_API, len(ids)))
-    urut = urutan_api(data)
-    if len(urut) != JUMLAH_API:
-        err.append('api terkumpul di beat harus %d, ada %d'
-                   % (JUMLAH_API, len(urut)))
-    if ids != urut:
-        err.append('urutan/id api-prolog tidak sama dengan urutan beat')
-    if [a.get('urutan') for a in daftar] != list(range(1, len(daftar) + 1)):
-        err.append('nomor urutan api tidak berurut')
-    pertama = {}
-    for _, t in semua_beat(data):
-        if t.get('api_nyala') != 'semua':
-            for a in t.get('api_nyala', []):
-                pertama.setdefault(a, t['id'])
-    for a in daftar:
-        if a.get('beat_pertama') != pertama.get(a.get('id')):
-            err.append('%s: beat_pertama tidak cocok' % a.get('id'))
-    if len({a.get('ukuran') for a in daftar}) > 1:
-        err.append('ukuran api tidak sama')
-
 
 def _cari_kunci(obj, err):
     if isinstance(obj, dict):
@@ -254,8 +221,10 @@ def validasi(data, api=None):
     ids = _cek_baris(data, err)
     _cek_beat(data, ids, err)
     _cari_kunci(data, err)
-    if api is not None:
-        _cek_api(data, api, err)
+    if api is not None and (api.get('api') or api.get('api_nyala')):
+        err.append('daftar api ditolak: api dihapus semua termasuk '
+                   'Baghdad [LOCKED Skipper 2026-12-27]; tidak ada '
+                   'wajib api')
     return err
 
 
@@ -299,18 +268,13 @@ def laporan(data, kata_per_detik=None):
         v['beat'] += 1
     for run in rentetan:
         visual[run['visual']]['rentetan'] += 1
-    api = {a: 0 for a in urutan_api(data)}
-    for r in baris:
-        for a, s in r['api'].items():
-            api[a] += s == 'nyala'
     return {
         'catatan': 'PERKIRAAN, bukan timing final; alat baca, bukan kuota',
         'total_dtk': baris[-1]['selesai_dtk'] if baris else 0,
         'beat': baris,
         'rentetan': rentetan,
         'kemunculan': {'visual': visual,
-                       'inset': sum(r['inset'] for r in baris),
-                       'api_nyala': api},
+                       'inset': sum(r['inset'] for r in baris)},
     }
 
 
@@ -329,15 +293,14 @@ def teks_laporan(lap):
     out += ['', 'KEMUNCULAN']
     out += ['  %-10s %d beat, %d rentetan' % (n, v['beat'], v['rentetan'])
             for n, v in k['visual'].items()]
-    out += ['  inset      %d beat' % k['inset'], '  api nyala: ' + ', '.join(
-        '%s %d' % x for x in k['api_nyala'].items())]
+    out += ['  inset      %d beat' % k['inset']]
     return '\n'.join(out)
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description='Laporan beat (alat baca).')
     p.add_argument('data')
-    p.add_argument('--api')
+    p.add_argument('--api', help='warisan: daftar api tidak kosong ditolak')
     p.add_argument('--json', action='store_true')
     a = p.parse_args(argv)
     data = muat(a.data)

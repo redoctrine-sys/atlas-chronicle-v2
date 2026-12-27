@@ -30,6 +30,13 @@ copied.
   (25 cards, Blok 1-25, copied from still/result/rel-still);
   which of them appear follows the current script, see below.
 
+- [LOCKED Skipper 2026-12-27, lane A rescan] Rel dikecualikan
+  palet v4: layer parchment/wash/font Rel terkunci 2026-12-26
+  tidak di-regenerate/di-regrade ke resep base map palet v4
+  (environment §1L berlaku untuk base map world/zoom kontinu,
+  bukan permukaan Rel). Inventaris per beat mendeklarasikan
+  palet Rel sebagai `rel-terkunci-dikecualikan-palet-v4`.
+
 ## Locked model: collage v7 [LOCKED Skipper 2026-12-26 09:29 WIB]
 
 Skipper's verdict on the v7 render: "Nice. Kunci. Cara membuat,

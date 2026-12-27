@@ -23,7 +23,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     """labels: [(text, lon, lat, size, track)] fixed; auto_labels: [(text, geom, two_line)] placed by pole of inaccessibility (info.label_fit);
     cities: [(name, lon, lat, kind)] kind 'star' (capital) / 'dot'; hatch_geom: disputed land (shapely) drawn with the mockup hatch."""
     CAL = _calib()
-    wash = build_washes(v, clio)
+    wash = build_washes(v, clio, legacy_all=True)  # LEGACY wash-semua builder lama; produksi default event-only
     if tidy: from partition import tidy_washes; wash = tidy_washes(wash, smooth=SMOOTH_DEG)
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
     _pk = gradasi['peak'] if gradasi else None   # gradasi ep2+: dens = PEAK di garis batas

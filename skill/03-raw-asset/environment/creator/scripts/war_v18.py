@@ -188,7 +188,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     for yy, xx in sorted(trees): tree_group(sdT, xx, yy, rng, S, r=float(rng.uniform(4.0, 6.0)))
     # ---- borders: every Cliopatria edge once, dashed sepia (war = no wash)
     from partition import tidy_washes, edge_lines
-    wash = build_washes(v, clio); wash = tidy_washes(wash, smooth=0.15)
+    wash = build_washes(v, clio, legacy_all=True)  # LEGACY wash-semua builder lama; produksi default event-only; wash = tidy_washes(wash, smooth=0.15)
     for w in wash: w['dens'] = 0.0
     _, ina = edge_lines(v, wash, set())
     bl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bl)

@@ -31,7 +31,12 @@ floor), and `fallback_tier` must be the integer 0 (`false`
 refuses).
 Duplicate content is judged by that real hash; `echo_of`
 is valid only when it names an earlier unit that really contains
-the same hash. Sheet panel width is measured from the sheet image
+the same hash. One declared exception: the Rel Timeline
+prologue tile IS the world map [Skipper 2026-12-27 14:19], so an
+image/unit declaring `tile_prolog: "world-map"` may duplicate
+the world-map unit's hash without `echo_of`; a tile declared as
+a still (or still P02) FAILs, and an undeclared duplicate still
+FAILs exactly as before. Sheet panel width is measured from the sheet image
 width / columns, and every panel is matched to a manifest unit via
 `panels_detail` (unit_id + displayed label); every unit must appear
 on a sheet. `panels_detail` matching proves the manifest agrees
@@ -486,6 +491,8 @@ def main():
         fail("units empty or missing")
         units = units if isinstance(units, list) else []
     seen_ids, seen_sha, unit_hashes = set(), {}, {}
+    tile_prolog_hashes = set()  # hash world map tile prolog sah
+    tile_dup_excused = set()  # satu duplikat tile saja yang dimaafkan
     images_opened = 0
     for u in units:
         if not isinstance(u, dict):
@@ -633,6 +640,22 @@ def main():
                     fail(f"{where}: declared sha256 != real file sha256 "
                          f"({declared[:12]}… != {real_sha[:12]}…)")
                 unit_hashes[uid].add(real_sha)
+            tile = img.get("tile_prolog", u.get("tile_prolog"))
+            if tile is not None:
+                tile_jenis = tile.get("jenis") if isinstance(tile, dict) else tile
+                tile_teks = str(tile_jenis or "").lower()
+                if "still" in tile_teks or "p02" in tile_teks \
+                        or img.get("kind") == "still":
+                    fail(f"{where}: tile_prolog {tile!r} is a still; "
+                         "tile prolog Rel Timeline = world map "
+                         "palet v4, bukan still P02 "
+                         "[Skipper 2026-12-27 14:19]")
+                elif tile_teks not in ("world-map", "world_map",
+                                       "world map", "peta-dunia"):
+                    fail(f"{where}: tile_prolog {tile!r} != "
+                         "'world-map'; tile prolog wajib world map")
+                elif real_sha is not None:
+                    tile_prolog_hashes.add(real_sha)
             if real_sha is not None:
                 echo = img.get("echo_of")
                 if echo is not None:
@@ -644,10 +667,15 @@ def main():
                     elif seen_sha.get(real_sha) in (None, uid):
                         warn(f"{where}: echo_of declared but no duplicate "
                              "content to excuse")
-                elif real_sha in seen_sha and seen_sha[real_sha] != uid:
+                elif real_sha in seen_sha and seen_sha[real_sha] != uid \
+                        and not (real_sha in tile_prolog_hashes
+                                 and real_sha not in tile_dup_excused
+                                 and not tile_dup_excused.add(real_sha)):
                     fail(f"{where}: duplicate content of unit "
                          f"{seen_sha[real_sha]} (real hash, not path); "
-                         "declare echo_of if prolog echo")
+                         "declare echo_of if prolog echo, or "
+                         "tile_prolog='world-map' if this is the "
+                         "Rel Timeline prologue tile")
                 seen_sha.setdefault(real_sha, uid)
             if i >= 1:
                 pk = img.get("potong_kata")

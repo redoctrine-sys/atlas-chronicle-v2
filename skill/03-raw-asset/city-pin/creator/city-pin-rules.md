@@ -18,12 +18,13 @@ live in `../flag/` and `../coa/`, shield tokens in
   star faction-blue disc capitals, bridge/island-fort where
   narrated stay as narrated marks. Zoom-band thresholds
   [TEST pending Skipper].
-- Code lives in `../shield/creator/scripts/shield_castle_banner.py`
-  (`city_pin_icon`, shared symbol module; scene kit copy in
-  05-video-creator) and label modules (`draw_city_pin` in
-  typography/banner-label). The four legacy renderers
-  (region_v17/tactical_v17/war_v18/build_war16) draw this pin since
-  2026-12-26; old `castle_icon`/`draw_kastil_lingkaran_merah` names
+- Pin home is this folder: locked generative alpha in
+  `result/` + these rules. `../shield/creator/scripts/shield_castle_banner.py`
+  is a LEGACY base-render kit (region/tactical wash/palette per
+  level, rescan P0-6) — not the pin home and not a production
+  base; its `city_pin_icon`/`draw_city_pin` code serves the four
+  legacy renderers (region_v17/tactical_v17/war_v18/build_war16)
+  only. Old `castle_icon`/`draw_kastil_lingkaran_merah` names
   delegate to the pin and draw no castle.
 
 - [LOCKED Skipper 2026-12-26] Round city pin: simple round pin,
@@ -54,10 +55,10 @@ live in `../flag/` and `../coa/`, shield tokens in
   lain yang tetap berlaku: pelabuhan = jangkar dalam
   cakram; ibu kota = bintang emas di cakram biru faksi;
   jembatan/benteng pulau hanya bila dinarasikan. Shield
-  faksi di label kota penting (typography T-09)
-  [TEST pending Skipper, lihat ../shield/].
-- PNG di `result/` acuan bentuk terkunci; `city_pin_icon`/
-  `draw_city_pin` gambar kode untuk renderer lama
-  (disetujui Skipper 2026-12-26 21:48 WIB). Tidak ada
-  skrip di folder ini; kode pin di
-  `../shield/creator/scripts/shield_castle_banner.py`.
+  faksi di label kota penting = shield CoA terkunci
+  (typography T-09, ../shield/ shield-rules).
+- PNG di `result/` acuan bentuk terkunci dan rumah pin;
+  `city_pin_icon`/`draw_city_pin` gambar kode legacy untuk
+  renderer lama saja (disetujui Skipper 2026-12-26 21:48 WIB),
+  bukan rumah pin — base-render legacy di shield dipisah dari
+  pin (rescan P0-6).

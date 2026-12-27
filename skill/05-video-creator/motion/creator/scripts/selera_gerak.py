@@ -137,11 +137,11 @@ TUJUAN_USULAN = {
 }
 
 # -------------------------------------- bang-motion: push-through level
-# Kamera menembus ke level peta berikut (region->tactical 0,8 dtk
-# terkunci, tanpa blend/pan). Jenis TRANSISI data, bukan jenis efek:
-# disebut di transisi_masuk beat, digambar efek_beat.
-LEVEL_PETA = ('world', 'region', 'tactical', 'war', 'micro')
-DURASI_PUSH_THROUGH = 0.8   # detik, terkunci region->tactical
+# Kamera zoom kontinu menembus skala (frame_km mengecil, tanpa
+# blend/crossfade antar skala). region/tactical BUKAN kategori
+# [LOCKED Skipper 2026-12-25]. Jenis TRANSISI data, bukan efek.
+LEVEL_PETA = ('world', 'zoom-kontinu', 'war', 'micro')
+DURASI_PUSH_THROUGH = 0.8   # detik, zoom kontinu antar skala
 TRANSISI_DATA = ('push-through',)
 
 # Durasi token per jenis efek (detik). Satu clock, satu sistem: semua
@@ -247,8 +247,8 @@ def cek_anti_slide(beats):
     err = []
     for i in range(1, len(beats)):
         a, b = beats[i - 1], beats[i]
-        if _jenis_visual(a) in ('peta', 'region', 'tactical') \
-                and _jenis_visual(b) in ('peta', 'region', 'tactical') \
+        if _jenis_visual(a) in ('peta', 'world', 'war', 'micro') \
+                and _jenis_visual(b) in ('peta', 'world', 'war', 'micro') \
                 and not b.get('efek'):
             err.append('beat %d: peta sama dua beat berurutan tanpa '
                        'efek/gerak (slide)' % i)

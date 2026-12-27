@@ -120,4 +120,11 @@ if os.path.isfile(_real):
         cek("slot citing UNSELECTED entry is HELD pending Skipper",
             r.returncode==2 and "HELD" in r.stdout and "pending Skipper" in r.stdout,
             r.stdout+r.stderr)
+# lane A rescan P0-5: ST-51 selaras non-wash.
+_root=os.path.normpath(os.path.join(HERE,"..",".."))
+_rules=open(os.path.join(_root,"creator","still-rules.md"),encoding="utf-8").read()
+cek("ST-51 non-wash beat tanpa wash lolos, bukan FAIL",
+    "non-wash beat" in _rules and "without wash PASSES" in _rules
+    and "map\n  panel without readable wash = sheet FAIL" not in _rules,
+    _rules[:200])
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

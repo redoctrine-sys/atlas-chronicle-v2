@@ -13,8 +13,10 @@ Efek animasi code peta (beat['efek'], integrasi 2026-12-24 23:38 WIB):
 tiap efek menyebut jenis + kata_pemicu + durasi_detik + data penggerak;
 mapstyle/efek_beat menerapkannya di atas visual beat pada fraksi yang
 berjalan mulai kata pemicu itu (animasi_wilayah + animasi_efek).
-Visual 'peta' = base peta aset (region/tactical) dipotong proyeksi
-data, tempat efek wilayah menempel.
+Visual 'peta' = base peta render-sumber zoom kontinu frame_km;
+region/tactical BUKAN kategori (ditolak, bukan dipetakan diam-diam
+ke 'peta') [LOCKED Skipper 2026-12-25]. Crop-zoom base lama
+dilarang: jendela sumber <1920px ditolak kamera_world.
 
 Aset/data yang belum ada = AsetBeatBelumAda eksplisit; tidak pernah ada
 gambar karangan/placeholder diam-diam. Api tidak digambar di
@@ -67,7 +69,11 @@ def pilih_visual(beat):
         return 'pohon'
     jenis = ((beat.get('visual') or {}).get('jenis') or '').replace('-', '_')
     if jenis in ('region', 'tactical'):
-        jenis = 'peta'
+        raise AsetBeatBelumAda(
+            'beat %s: visual %s superseded: region/tactical bukan '
+            'kategori frame, pakai zoom kontinu frame_km '
+            '[LOCKED Skipper 2026-12-25]'
+            % (beat.get('id', '?'), jenis))
     if jenis == 'data_sheet' or beat.get('panel') or beat.get('data_sheet'):
         return 'data_sheet'
     if jenis in JENIS:
@@ -218,7 +224,11 @@ def _render_world(beat, konteks):
     api_world, _ = _impor_peta_ep2()
     if _ber_kamera(beat):       # aturan uji prolog: kamera dari data beat
         import kamera_world
-        base = konteks.get('base_zoom') or kamera_world.BASE_ZOOM
+        base = konteks.get('base_zoom')
+        if base is None:
+            raise AsetBeatBelumAda(
+                'beat %s: base_zoom render-sumber wajib diserahkan '
+                'konteks; base lama tidak dicrop-zoom' % beat.get('id'))
         if isinstance(base, (str, os.PathLike)):
             if not os.path.exists(base):
                 raise AsetBeatBelumAda('beat %s: base zoom belum ada: %s '
@@ -248,14 +258,12 @@ def _render_world(beat, konteks):
             % (beat.get('id', '?'), base.size, W, H))
     frame = base.convert('RGB')
     kam = beat.get('kamera') or {}
-    if kam.get('target') and str(kam.get('gerak','')).startswith(('zoom-in','zoom-out')):
-        # frame diam = keadaan akhir gerak lambat (aturan uji 12:01)
-        skala = 2.2 if kam['gerak'].startswith('zoom-in') else (1.6 if beat['id']=='P11a' else 1.25)
-        tid, nama, lat, lon = _tempat(kam['target'])
-        cx, cy = api_world.posisi(tid)
-        w, h = W/skala, H/skala
-        x0 = min(max(cx-w/2, 0), W-w); y0 = min(max(cy-h/2, 0), H-h)
-        frame = frame.crop((round(x0), round(y0), round(x0+w), round(y0+h))).resize((W,H))
+    if kam.get('target') and str(kam.get('gerak', '')).startswith(
+            ('zoom-in', 'zoom-out')):
+        raise AsetBeatBelumAda(
+            'beat %s: kamera target zoom crop base lama dilarang; '
+            'pakai bingkai_dari/ke + base_zoom render-sumber zoom '
+            'kontinu frame_km' % beat.get('id', '?'))
     return frame
 
 
@@ -352,7 +360,7 @@ def _render_pohon(beat, konteks):
 
 
 def _render_peta(beat, konteks):
-    """Base peta aset (region/tactical) dipotong proyeksi data beat.
+    """Base peta render-sumber zoom kontinu (frame_km wajib).
 
     aset.berkas = PNG base terkunci; visual.proyeksi {meta_berkas,
     fokus, zoom} menentukan jendela 1920x1080 yang sama dengan tempat
@@ -370,10 +378,20 @@ def _render_peta(beat, konteks):
     if not os.path.exists(path):
         raise AsetBeatBelumAda('beat %s: berkas base peta tidak ada: %s'
                                % (beat.get('id'), path))
+    visual = beat.get('visual') or {}
+    if not isinstance(visual.get('frame_km', beat.get('frame_km')),
+                      (int, float)):
+        raise AsetBeatBelumAda(
+            'beat %s: visual peta wajib frame_km (zoom kontinu); '
+            'region/tactical bukan kategori' % beat.get('id'))
+    if aset.get('render_dari_sumber') is not True:
+        raise AsetBeatBelumAda(
+            'beat %s: aset peta wajib deklarasi render_dari_sumber='
+            'true; crop-zoom base lama dilarang' % beat.get('id'))
     if HERE not in sys.path:
         sys.path.insert(0, HERE)
     from mapstyle import efek_beat
-    proy = efek_beat.proyeksi_dari(beat.get('visual') or {}, konteks)
+    proy = efek_beat.proyeksi_dari(visual, konteks)
     frame = _base_tercache(path, proy=proy, konteks=konteks).copy()
     chip = (beat.get('visual') or {}).get('chip')
     if chip:

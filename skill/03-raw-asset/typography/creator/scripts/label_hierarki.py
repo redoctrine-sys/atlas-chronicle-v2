@@ -1,4 +1,13 @@
-"""Hierarki label ep2+ TERKUNCI (vonis Skipper 2026-12-21 18:04
+"""[LEGACY regional/tactical — kategori frame BASI sejak zoom
+kontinu 2026-12-25; lane A rescan P0-7, 2026-12-27] Hierarki
+label ep2+ vonis Skipper 2026-12-21 18:04. Skala/aturan per
+level region/tactical di file ini BUKAN aturan produksi zoom
+kontinu (environment §1A/§1H yang berlaku); file dipertahankan
+sebagai kit renderer legacy + sejarah vonis. Abbasid = biru
+terkunci (45,105,185), bukan hitam. Shield label/kartu = shield
+CoA terkunci ../shield/, bukan registry polos di bawah.
+
+Hierarki label ep2+ TERKUNCI (vonis Skipper 2026-12-21 18:04
 "1. A 2. Aku suka A. Tapi logo kastilmu carikan opsi lain 3. B 4. B
 5. C tapi dengan garis garis seperti D 6. A 7. Opsi lain. Aku suka
 saranmu, namun aku takut dia rentan tertutup still"; 18:08 kastil logo
@@ -83,7 +92,7 @@ EVENT_KOTA_PENTING = 'font-event-tahun-kecil'  # nomor 3 TERKUNCI 20:20: nama ko
 # Skala elemen label/ikon per level (vonis Skipper 2026-12-21 18:18
 # "Region map dulu. War map nanti. Region map opsi A"): region opsi
 # A = 0,75x lebih kecil; tactical/war tetap 1,0x, war ditunda.
-SKALA_LEVEL = {'region': 0.75, 'tactical': 1.0, 'war': 1.0, 'micro': 1.0}   # micro resmi ep2+ 30 km (B 16:05); skala label micro belum divonis terpisah, ikut war 1,0x
+SKALA_LEVEL = {'region': 0.75, 'tactical': 1.0, 'war': 1.0, 'micro': 1.0}   # LEGACY regional/tactical basi (zoom kontinu 2026-12-25); micro resmi 20 km, bukan 30 km
 
 # Skala simbol region nomor 3 TERKUNCI (Skipper 2026-12-21 19:06
 # banner lebih kecil, logo kota utama/event/kecil lebih besar;
@@ -266,8 +275,8 @@ def draw_titik_kota_merah(d, cx, cy, r, alpha=255):
 # Badr al-Din Lu'lu' (1234-1259), bukan Zengid.
 SHIELD_NEGARA = {
     # nama: dict(field=warna polos, charge=None|terverifikasi, sumber=...)
-    "abbasid": dict(field=(24, 22, 20), charge=None,
-                    sumber="hitam warna dinasti/banner Abbasiyah; polos, tanpa salib/sabit/teks"),
+    "abbasid": dict(field=(45, 105, 185), charge=None,
+                    sumber="biru Abbasid terkunci (45,105,185) terbaca, bukan hitam/nyaris hitam (Skipper 2026-12-24); polos, tanpa salib/sabit/teks"),
     "mongol": dict(field=(252, 248, 238), charge=None,
                    sumber="putih polos kontras (Skipper 2026-12-23 'Aku ingin kontras': isi putih lebih terang dari krem panel (246,239,222) + outline sepia gelap tebal di draw_shield_kecil; ukuran caller tidak berubah); tamga Hulagu teratestasi koin tetapi bentuk belum diverifikasi dari gambar koin, jangan dikarang"),
     "mosul": dict(field=None, charge=None,
@@ -294,7 +303,7 @@ def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255, charge=None):
     # wash dosis +1 nyaris hilang dengan outline emas tipis dan tertangkap
     # gate BLOK_KREM_PANEL sebagai blok krem panel nyasar. Field
     # terang -> outline sepia gelap lebih tebal; field gelap/jenuh
-    # (Abbasid hitam, Mosul wash) tetap outline emas lama. Ukuran
+    # (Abbasid biru terkunci, Mosul wash) tetap outline emas lama. Ukuran
     # w/h caller TIDAK berubah, tanpa garis dalam/emblem baru.
     if min(field) >= 200:
         _outline, _ow = (92, 64, 32), max(2, int(w * 0.14))

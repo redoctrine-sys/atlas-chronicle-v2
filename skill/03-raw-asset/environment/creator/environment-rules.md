@@ -229,6 +229,9 @@ still episode, mask, road, kota TIDAK dihapus.
   acuan, **bukan plain tier §1D** (plain tier resmi tetap BELUM
   ADA; zoom render dari sumber per pita §1I, bukan crop-zoom
   frame ini).
+- Rel dikecualikan palet v4 [2026-12-27]: layer parchment/wash/
+  font Rel Thumbnail + Rel Timeline terkunci 2026-12-26 tidak
+  di-regenerate/di-regrade ke resep ini; §1L hanya base map.
 - Wash politik tidak diubah resep ini: hanya area event/negara
   disebut VO (§1D), non-event non-wash, tanpa api, environment
   \u22645% screen. War 350 km / micro 20 km generatif terkunci

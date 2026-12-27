@@ -174,10 +174,14 @@ def leg_kind(text):
 
 
 def leg_drawn(shot, kind, level):
-    """Is this legend symbol actually drawn on the shot? (region city
-    shields count as shields; level = engine shot_level result.)"""
+    """Is this legend symbol actually drawn on the shot?
+    Level = world/kontinu (frame_km)/war/micro; region/tactical
+    superseded. Legend itself is conditional war/micro only
+    (environment §1A): a legend row elsewhere is stale."""
+    if level not in ('war', 'micro'):
+        return False
     if kind == 'shield':
-        return bool(shot.get('shields')) or level == 'region'
+        return bool(shot.get('shields'))
     if kind == 'hatch':
         return bool(shot.get('hatch') or shot.get('zara'))
     if kind == 'route':
@@ -190,12 +194,25 @@ def leg_drawn(shot, kind, level):
         return bool(shot.get('cogs'))
     if kind == 'siege':
         return bool(shot.get('siege') or shot.get('contact_x'))
-    # wash kinds: only region/tactical draw a realm wash. War maps are
-    # beige terrain with NO wash (war_v18 dens=0) and world shots draw
-    # none either -- a wash row there explained a colour that is not on
-    # the map (B8-05..10 "Realm colour" purple swatch, review v2 G8).
-    return ((level in ('region', 'tactical') or (level == 'micro' and not shot.get('war'))) and not shot.get('world')
-            and bool(shot.get('act')))
+    # Wash kinds: wash hanya negara disebut VO / area event
+    # beat itu [LOCKED 2026-12-27]; non-wash (negara_vo=[] +
+    # mask=[]) adalah keadaan sah dan legend wash di sana
+    # menjelaskan warna yang tidak digambar = stale FAIL.
+    # Panel tanpa wash BUKAN cacat.
+    negara_vo = {str(v).lower() for v in shot.get('negara_vo') or []}
+    wash = []
+    for kunci in ('wash', 'wash_negara', 'mask'):
+        nilai = shot.get(kunci)
+        if isinstance(nilai, str) and nilai.lower() in (
+                'tidak-ada', 'non-wash', 'none', ''):
+            continue
+        wash += [str(v.get('nama') or v.get('negara') or v).lower()
+                 if isinstance(v, dict) else str(v).lower()
+                 for v in (nilai or [])]
+    event = {str(v).lower() for kunci in
+             ('event_negara', 'area_event', 'event_area')
+             for v in shot.get(kunci) or []}
+    return bool(wash) and all(w in negara_vo | event for w in wash)
 
 
 def legend_violations(shot, max_rows, level):

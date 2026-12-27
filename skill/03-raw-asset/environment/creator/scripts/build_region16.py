@@ -2,7 +2,7 @@ import sys, json, os; sys.path.insert(0,'.')
 from info import *; from sym16 import *; import views
 v=views.region(); clio=load_clio()
 ACTIVE={'Byzantine Empire','Republic of Venice','Kingdom of Hungary','County of Champagne','County of Blois','County of Flanders'}
-wash=build_washes(v,clio)
+wash=build_washes(v,clio,legacy_all=True)  # LEGACY wash-semua builder lama; produksi default event-only
 for w in wash: w['dens']=0.55 if w['name'] in ACTIVE else 0.20   # user: inactive was too faint, active a bit stronger
 STRAIT=[([(25.95,39.95),(26.2,40.06),(26.45,40.2),(26.7,40.35),(27.0,40.43),(27.3,40.5)],4)]
 G=0.34

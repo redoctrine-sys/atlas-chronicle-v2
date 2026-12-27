@@ -30,8 +30,9 @@ Beat ber-efek juga wajib menyebut gerak_latar atau
 alasan_latar_diam
 tertulis (selera_gerak.cek_gerak_latar). Transisi push-through level
 disebut di transisi_masuk beat (jenis transisi data, bukan efek):
-{"jenis": "push-through", "level_dari": "region",
- "level_ke": "tactical", "bingkai_dari": [cx, cy, skala],
+{"jenis": "push-through", "level_dari": "world",
+ "level_ke": "zoom-kontinu", "frame_km_dari": 4000,
+ "frame_km_ke": 900, "bingkai_dari": [cx, cy, skala],
  "bingkai_ke": [cx, cy, skala], "durasi_detik": 0.8, "alasan": "..."}
 
 Satu clock/progress (Fluke): detik_dalam_beat yang sama menggerakkan
@@ -267,11 +268,16 @@ def validasi_transisi(beat):
         if level not in SG.LEVEL_PETA:
             err.append('%s: %s wajib salah satu %s, ada %r'
                        % (nama, label, '/'.join(SG.LEVEL_PETA), level))
-    if dari in SG.LEVEL_PETA and ke in SG.LEVEL_PETA \
-            and SG.LEVEL_PETA.index(ke) <= SG.LEVEL_PETA.index(dari):
-        err.append('%s: level_ke %r harus lebih dalam dari level_dari '
-                   '%r (push-through menembus turun level)' % (nama, ke,
-                                                               dari))
+    if dari in ('region', 'tactical') or ke in ('region', 'tactical'):
+        err.append('%s: region/tactical bukan kategori frame; '
+                   'push-through zoom kontinu frame_km' % nama)
+    fk_dari, fk_ke = tr.get('frame_km_dari'), tr.get('frame_km_ke')
+    if not (isinstance(fk_dari, (int, float))
+            and isinstance(fk_ke, (int, float))
+            and fk_dari > fk_ke > 0):
+        err.append('%s: push-through wajib frame_km_dari > '
+                   'frame_km_ke > 0 (zoom kontinu, bukan crossfade '
+                   'antar skala)' % nama)
     for f in ('bingkai_dari', 'bingkai_ke'):
         b = tr.get(f)
         if not (isinstance(b, (list, tuple)) and len(b) == 3
@@ -363,7 +369,7 @@ def bingkai_push_through(bingkai_dari, bingkai_ke, fraksi):
 def terapkan_push_through(frame, transisi, fraksi):
     """Gambar push-through di atas base level tujuan: jendela lebar
     bingkai_dari menembus ke bingkai_ke, tanpa blend/pan (terkunci
-    region->tactical). Base level asal tidak dicampur."""
+    zoom kontinu frame_km). Base asal tidak dicampur/crossfade."""
     bingkai = bingkai_push_through(transisi['bingkai_dari'],
                                    transisi['bingkai_ke'], fraksi)
     return AE.potong_bingkai(frame, bingkai, frame.size)

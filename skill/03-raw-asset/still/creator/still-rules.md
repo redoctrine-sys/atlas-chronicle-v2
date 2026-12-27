@@ -187,10 +187,17 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   FAIL regenerated. Batch QC all stills, not a sample (ST-50);
   labelled contact sheet for Skipper + full-size period check;
   monetisation audit checks ALL stills for empty/grey frames.
-- [LOCKED Skipper 2026-12-24] Combined contact-sheet gate (ST-51):
+- [LOCKED Skipper 2026-12-24; wash clause aligned 2026-12-27,
+  lane A rescan P0-5] Combined contact-sheet gate (ST-51):
   empty/placeholder panel, label≠content/manifest, panel <480 px on
-  a 1920 sheet (operational threshold, not a Skipper number), map
-  panel without readable wash = sheet FAIL.
+  a 1920 sheet (operational threshold, not a Skipper number) =
+  sheet FAIL. Wash: a map panel is judged against its declared
+  wash_state — a non-wash beat (world map first appearance, area
+  without event) without wash PASSES; FAIL is wash present where
+  non-wash is declared, wash missing/unreadable where the event
+  beat declares wash, or wash on a polity the VO does not name.
+  "Panel without readable wash" alone is no longer a FAIL:
+  wash hanya area event (Skipper 2026-12-27).
 - [LOCKED Skipper, date unknown] Credits manifest `credits-manifest/1`
   (ST-52) is the single licence record; unclear = `belum-jelas`,
   never guessed, blocks final render/publication; attribution on end
@@ -277,6 +284,8 @@ here; the rest stays in its existing rule above.
 - Bila lambang pada still memakai aset `../flag/` atau
   `../coa/`, kredit ganda wajib menurut aturan kredit
   folder asal; tanpa keduanya still gagal review.
-- Set still Baghdad di result/ UNSELECTED materi/bukti
-  episode, bukan pustaka terkunci dan tidak menunggu
-  pemilihan sebagai set (Skipper 2026-12-26 12:49 WIB).
+- Set still Baghdad di result/ episode-material (materi/bukti
+  episode), bukan pustaka terkunci dan tidak menunggu
+  pemilihan sebagai set (Skipper 2026-12-26 12:49 WIB; kelas
+  `episode-material` di asset-manifest-contract, bukan
+  UNSELECTED pending selection).

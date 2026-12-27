@@ -16,6 +16,8 @@ actually overlaps a quote fase in its block; a quote fase elsewhere
 on the timeline hides nothing (manifest_check additionally requires
 the quote text to match a script [QUOTE] entry).
 
+Subtitle wajib LIGHT (plaque krem terang, teks tinta; plaque
+hitam/gelap ditolak cue_rules.masalah_warna_subtitle).
 Plaque style is read from the manifest's locked `format_file`
 (`subtitles` object: font, font_size, text_color, plaque_color as
 #RRGGBB, outline_px, margin_lr_px, margin_v_px, alignment). No
@@ -29,7 +31,8 @@ Stdlib only. Exit 0 ok, 1 cue-rule violation, 2 cannot run.
 import argparse, json, math, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from cue_rules import (MAX_CHARS, MAX_LINES, MAX_CPS, MIN_DUR, MAX_DUR,
-                       GAP_FRAMES, MIN_WORDS_LINE)
+                       GAP_FRAMES, MIN_WORDS_LINE,
+                       masalah_warna_subtitle)
 
 PREP = {"of", "to", "in", "on", "at", "for", "with", "from", "by",
         "the", "a", "an", "and", "or", "but"}
@@ -183,6 +186,9 @@ def load_style(man, manifest_path):
     missing = [k for k in STYLE_KEYS if k not in style]
     if missing:
         raise ValueError(f"{fmt_path}: subtitles style missing {missing}")
+    warna = masalah_warna_subtitle(style)
+    if warna:
+        raise ValueError(f"{fmt_path}: " + "; ".join(warna))
     return style, fmt_path
 
 

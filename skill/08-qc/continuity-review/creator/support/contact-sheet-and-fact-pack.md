@@ -31,10 +31,9 @@ passed.
   plain/blank sheet never passes silently.
 - [TEST 2026-12-25, pending Skipper] Rel transition sheet: 2 panels
   per transition (rail phase + still-fullscreen phase), no empty
-  slot; the zoomed-base wash sheet item ([TEST pending Skipper],
-  WARN/report; region/tactical categories deleted [LOCKED
-  2026-12-25], home `04-shot-plan`) does not apply to Rel
-  transition panels.
+  slot; wash on a panel is judged only against VO-named/event
+  scope [LOCKED 2026-12-27] — a non-wash panel is correct,
+  never a finding.
 - [TEST 2026-12-25, pending Skipper] Effect specimen sheet: one row per candidate, panels at fractions
   0 / 0.5 / 1 side by side, labelled kind + purpose class + trigger
   word, pinned note, blank verdict column for Skipper. Key seconds

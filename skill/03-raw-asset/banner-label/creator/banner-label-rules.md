@@ -254,7 +254,11 @@ live in `../flag/` and `../coa/`, shield tokens in
 - Legend shows drawn symbols/parties only, cross-checked
   with typography. Labels never cover the location they
   name. Code: `creator/scripts/banner_troop.py`,
-  `banner_coa.py`, `label_kota_negara.py`, `wash_label.py`.
+  `banner_coa.py`, `label_kota_negara.py`, `wash_label.py`
+  (wash_label default hanya event eksplisit sejak 2026-12-27:
+  `build_washes(..., event_polities=[...])`; wash-semua-polity
+  legacy wajib `legacy_all=True` eksplisit, bukan default —
+  wash hanya area event/negara VO).
 
 
 ## Cleanup 2026-12-26 — one banner model

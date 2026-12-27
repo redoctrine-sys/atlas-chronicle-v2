@@ -81,7 +81,11 @@
     },
     "rel-timeline": {
      "status": "dipakai",
-     "ref": "rel/B1 Rel Timeline blok B1"
+     "ref": "rel/B1 Rel Timeline blok B1",
+     "trigger": "beat ini memakai rel-timeline",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "rel-terkunci-dikecualikan-palet-v4"
     },
     "shield": {
      "status": "tidak-dipakai",
@@ -101,7 +105,14 @@
     },
     "typography": {
      "status": "dipakai",
-     "ref": "label rel + subtitle plakat (typography terkunci)"
+     "ref": "label rel + subtitle plakat (typography terkunci)",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
     }
    }
   },
@@ -124,7 +135,9 @@
     "dari": 1,
     "ke": 3,
     "gerak": "zoom-in",
-    "kata_pemicu": "Baghdad"
+    "kata_pemicu": "Baghdad",
+    "ke_km": 800,
+    "dari_km": 2400
    },
    "efek": [
     {
@@ -218,7 +231,12 @@
        "status": "dipakai",
        "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
       }
-     }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     },
     "flag": {
      "status": "tidak-dipakai",
@@ -270,8 +288,44 @@
     },
     "typography": {
      "status": "dipakai",
-     "ref": "font label kota/wilayah §1H + subtitle plakat + tahun"
+     "ref": "font label kota/wilayah §1H + subtitle plakat + tahun",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     }
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": true,
+    "tahun_fill": [
+     154,
+     44,
+     36
+    ]
    }
   },
   {
@@ -289,7 +343,9 @@
     "dari": 1,
     "ke": 1,
     "gerak": "tahan",
-    "kata_pemicu": "Kitbuqa"
+    "kata_pemicu": "Kitbuqa",
+    "dari_km": 350,
+    "ke_km": 350
    },
    "pasukan": [
     {
@@ -337,7 +393,15 @@
     },
     "coa": {
      "status": "dipakai",
-     "ref": "CoA leader shield (kredit ck3)"
+     "ref": "CoA leader shield (kredit ck3)",
+     "trigger": "beat ini memakai coa",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 350
     },
     "data-sheets": {
      "status": "tidak-dipakai",
@@ -345,7 +409,12 @@
     },
     "environment": {
      "status": "dipakai",
-     "ref": "env/war base war 350km + label penamaan sungai §1H"
+     "ref": "env/war base war 350km + label penamaan sungai §1H",
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 350
     },
     "flag": {
      "status": "tidak-dipakai",
@@ -381,7 +450,15 @@
     },
     "shield": {
      "status": "dipakai",
-     "ref": "leader shield CoA Kitbuqa"
+     "ref": "leader shield CoA Kitbuqa",
+     "trigger": "beat ini memakai shield",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 350
     },
     "ship": {
      "status": "tidak-dipakai",
@@ -393,12 +470,49 @@
     },
     "troop": {
      "status": "dipakai",
-     "ref": "troop blok leader Kitbuqa (troop terkunci)"
+     "ref": "troop blok leader Kitbuqa (troop terkunci)",
+     "trigger": "beat ini memakai troop",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 350
     },
     "typography": {
      "status": "dipakai",
-     "ref": "font label sungai §1H + subtitle + kartu tanggal"
+     "ref": "font label sungai §1H + subtitle + kartu tanggal",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 350
     }
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Euphrates",
+     "cara_baca": "berlabel"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
    }
   },
   {
@@ -492,7 +606,11 @@
     },
     "still": {
      "status": "dipakai",
-     "ref": "still/library"
+     "ref": "still/library",
+     "trigger": "beat ini memakai still",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
     },
     "troop": {
      "status": "tidak-dipakai",
@@ -500,8 +618,22 @@
     },
     "typography": {
      "status": "dipakai",
-     "ref": "subtitle plakat + label-ai"
+     "ref": "subtitle plakat + label-ai",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
     }
+   },
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
    }
   }
  ],

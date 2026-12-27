@@ -5,10 +5,9 @@ Real caught cases; each one already birthed its rule in
 the same defect is recognised, not re-argued.
 
 1. **Sheet claimed complete with empty slots.** 74 panels at 320 px,
-   4 empty; a block sheet with a stale placeholder and a region
-   without wash (zoomed-base wash now [TEST pending Skipper],
-   WARN/report; region/tactical categories deleted [LOCKED
-   2026-12-25]). Birth of the combined sheet gate [LOCKED
+   4 empty; a block sheet with a stale placeholder (the
+   then-called region-without-wash panel is, since 2026-12-27,
+   correct non-wash unless its beat declares VO/event wash). Birth of the combined sheet gate [LOCKED
    2026-12-24]: per-asset QC is not enough; the matching
    mechanics are [TEST] except sheet completeness/coverage,
    which FAIL under the locked sheet gate.

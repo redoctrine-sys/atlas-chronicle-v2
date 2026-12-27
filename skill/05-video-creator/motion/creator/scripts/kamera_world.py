@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Frame world ber-kamera untuk beat prolog (ATURAN UJI PROLOG).
 
-bingkai = [cx, cy, skala] di koordinat world 1920x1080. Peta dipotong dari
-base zoom 3840 (base_zoom_1258.py); label dan keterangan digambar
+bingkai = [cx, cy, skala] di koordinat world 1920x1080. Base wajib
+render-sumber yang diserahkan pemanggil (base lama yang dihapus
+tidak dicrop); jendela sumber <1920px = crop-zoom upscale ditolak.
+Label dan keterangan digambar
 SESUDAH potong supaya ukurannya sama di semua tingkat zoom.
 Api TIDAK digambar di jalur ini: api dihapus semua termasuk
 Baghdad [LOCKED Skipper 2026-12-27]; beat/status yang menyebut
@@ -21,14 +23,22 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-import api_world
+try:
+    import api_world  # warisan; base lama tidak lagi dipakai
+except ImportError:
+    api_world = None
 
 W, H = 1920, 1080
-BASE_ZOOM = os.path.join(api_world.world.PETA_ASSET,
-                         "world-1258-polos-3840.png")
-DASAR_ZOOM = os.path.join(api_world.world.PETA_ASSET,
-                          "world-1258-polos-dasar-3840.png")
-FONTS = os.path.join(api_world.world.ENGINE_BLOCK, "mapstyle", "fonts")
+# Base lama world-1258-polos-3840/dasar-3840 DIHAPUS: tidak ada
+# default path; pemanggil wajib menyerahkan base render-sumber
+# palet v4. Konstanta lama dipertahankan sebagai None penanda.
+BASE_ZOOM = None
+DASAR_ZOOM = None
+FONTS = os.environ.get(
+    "ATLAS_FONTS",
+    os.path.abspath(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
+        "03-raw-asset", "typography", "result", "font", "alegreya")))
 INK, KREM = (60, 30, 12), (244, 236, 216)
 R_NYALA, R_REDUP, R_SEMUA = 26, 10, 17      # usulan uji, sama semua tempat
 
@@ -81,7 +91,16 @@ class Kamera:
         return (xy[0] - self.x) * self.s, (xy[1] - self.y) * self.s
 
     def ambil(self, base):
+        if base is None:
+            raise ValueError("base render-sumber wajib diserahkan; "
+                             "base lama tidak dicrop-zoom")
         k = base.width / W
+        lebar_sumber = (self.kotak[2] - self.kotak[0]) * k
+        if lebar_sumber < W:
+            raise ValueError(
+                "jendela sumber %.0fpx < %dpx: crop-zoom upscale "
+                "dilarang, render ulang dari sumber pada frame_km "
+                "ini (zoom kontinu)" % (lebar_sumber, W))
         return base.convert("RGB").resize(
             (W, H), Image.LANCZOS, tuple(v * k for v in self.kotak))
 
@@ -144,7 +163,10 @@ def frame_beat_world(beat, status, api, base=None, fraksi=None):
     k = beat["kamera"]
     kam = Kamera(bingkai_pada(beat, fraksi) if fraksi is not None
                  else k.get("bingkai_contoh") or k["bingkai_ke"])
-    f = kam.ambil(base if base is not None else Image.open(BASE_ZOOM))
+    if base is None:
+        raise ValueError("frame_beat_world: base render-sumber wajib "
+                         "diserahkan; base lama tidak dicrop-zoom")
+    f = kam.ambil(base)
     for ket in beat.get("keterangan", []):
         keterangan(f, kam.layar(ket["xy"]), ket["label"])
     return f
@@ -163,8 +185,14 @@ def inset_wilayah(inset, status, api, base=None):
     cx, cy, lebar = inset["bingkai"]
     tinggi = lebar * h / w
     x0, y0 = cx - lebar / 2, cy - tinggi / 2
-    base = base if base is not None else Image.open(DASAR_ZOOM)
+    if base is None:
+        raise ValueError("inset_wilayah: base render-sumber wajib "
+                         "diserahkan; base lama tidak dicrop-zoom")
     k = base.width / W
+    if lebar * k < w:
+        raise ValueError(
+            "inset: jendela sumber %.0fpx < %dpx: crop-zoom upscale "
+            "dilarang, render ulang dari sumber" % (lebar * k, w))
     peta = base.convert("RGB").crop(tuple(
         round(v * k) for v in (x0, y0, x0 + lebar, y0 + tinggi)))
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))

@@ -17,14 +17,25 @@ Thumbnail cover (locked), 2.2 s, no VO. No scale bar, no castle
 disc (city-pin round pin), banner only on continuous zoom, troop+
 shield on war beats (environment section 1A).
 
-Map beats composite plain-tier layers (plain_tier.py output:
-plain + wash-alpha + rivers-alpha + labels.json) — plain base,
-wash/label separate (section 1D). Camera: slow zoom/pan crop of the
-2560px panel (rendered from source, not a world-PNG crop-zoom).
+Map beats composite plain-tier layers rendered FROM SOURCE
+(plain_tier.py output: plain + per-polity wash layers + rivers-alpha
++ labels.json; meta wajib resep_base="palet-v4" +
+render_dari_sumber=true). Wash hanya event/negara disebut VO:
+mask[] wajib subset negara_vo[] dan hanya layer wash per-polity
+itu yang dikomposit; wash-alpha monolitik semua polity DITOLAK,
+mask kosong = tanpa wash. Zoom kontinu frame_km dari/ke; jendela
+yang lebih sempit dari 1920px sumber = crop-zoom upscale DITOLAK
+(render ulang dari sumber pada frame_km itu). Subtitle light
+(plaque krem, teks tinta; fill hitam dilarang), chip tahun MERAH
+hanya saat tahun berganti dari beat sebelumnya. Deklarasi gate
+tidak dikarang: rel_checklist, aset_manifest (status/lisensi),
+frame_km, pusat_nama, jangkar, furniture, resep_base wajib dari
+config/meta; sha256 dihitung dari berkas nyata (sha nol ditolak).
 
 Config JSON: {blok, judul, beats:[{kode, teks, tahun, vo (path|null),
 durasi (s, only when vo null = VO BELUM ADA), visual: "peta"|"still",
-plain_dir, pusat:[lon,lat], zoom:[dari,ke] (crop fraction),
+plain_dir, pusat:[lon,lat], pusat_nama, frame_km,
+zoom_frame_km:[dari,ke], jangkar, furniture, negara_vo, mask,
 still (path), overlay:[{jenis: troop|banner|contact|kepung|
 label, ...}], negara_vo:[], mask:[], furniture:[], jangkar:{...}}]}
 Overlay troop/banner: {jenis, aset (repo-relative), dari:[lon,lat],
@@ -46,7 +57,7 @@ Outputs DIR/<blok>.mp4, <blok>.srt, <blok>-contact-sheet.png,
 <blok>-gate.txt, <blok>-render-log.json
 Status: [TEST pending Skipper] bukti engine, not locked.
 """
-import argparse, json, math, os, subprocess, sys, textwrap
+import argparse, hashlib, json, math, os, re, subprocess, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 HOME = os.path.expanduser("~")
@@ -59,6 +70,10 @@ FONT_IT = os.environ.get("ATLAS_FONT_IT", f"{SKILL}/03-raw-asset/typography/resu
 PIN = f"{SKILL}/03-raw-asset/city-pin/result/20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png"
 W, H, FPS = 1920, 1080, 24
 INK = (62, 44, 28, 255); HALO = (246, 236, 212, 220)
+SUBTITLE_FILL = (246, 236, 212, 232)   # light, bukan hitam [2026-12-27]
+SUBTITLE_TEXT = INK
+CHIP_TAHUN_FILL = (158, 40, 32, 255)   # merah pop-up tahun
+CHIP_TAHUN_TEXT = (250, 238, 205, 255)
 
 def merc(lat): return math.asinh(math.tan(math.radians(lat)))
 def px_of(bbox, pw, ph, lon, lat):
@@ -90,19 +105,79 @@ def trimmed(path):
     im = load_img(path); bb = im.getchannel("A").getbbox()
     return im.crop(bb) if bb else im
 
+def _slug(nama):
+    return re.sub(r"[^a-z0-9]+", "-", str(nama).lower()).strip("-")
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(resolve(path), "rb") as f:
+        for potong in iter(lambda: f.read(1 << 20), b""):
+            h.update(potong)
+    return h.hexdigest()
+
 class PlainPanel:
+    """Panel render-sumber; wash TIDAK dikomposit di sini.
+
+    meta wajib: resep_base="palet-v4", render_dari_sumber=true.
+    Layer wash per polity: wash-<slug>.png di plain_dir (slug nama
+    mask/negara_vo). wash-alpha.png monolitik tidak pernah dipakai.
+    """
     def __init__(self, d):
+        self.dir = d
         self.meta = json.load(open(f"{d}/meta.json"))
+        if self.meta.get("resep_base") != "palet-v4":
+            raise ValueError(
+                f"plain_dir {d}: meta resep_base "
+                f"{self.meta.get('resep_base')!r} != 'palet-v4' "
+                "[LOCKED environment §1L]; render ulang dari sumber")
+        if self.meta.get("render_dari_sumber") is not True:
+            raise ValueError(
+                f"plain_dir {d}: meta render_dari_sumber bukan true; "
+                "crop-zoom base lama dilarang, render dari sumber")
         self.bbox = self.meta["bbox"]; self.pw, self.ph = self.meta["panel"]
         base = Image.open(f"{d}/plain.png").convert("RGBA")
-        base.alpha_composite(Image.open(f"{d}/wash-alpha.png"))
-        base.alpha_composite(Image.open(f"{d}/rivers-alpha.png"))
+        rivers = f"{d}/rivers-alpha.png"
+        if os.path.exists(rivers):
+            base.alpha_composite(Image.open(rivers))
         self.base = base
         self.labels = json.load(open(f"{d}/labels.json"))
     def px(self, lon, lat): return px_of(self.bbox, self.pw, self.ph, lon, lat)
+    def base_untuk_beat(self, beat):
+        """Base + wash HANYA mask subset negara_vo beat ini."""
+        negara = {_slug(n) for n in beat.get("negara_vo") or []}
+        mask = [_slug(n) for n in beat.get("mask") or []]
+        if beat.get("negara_vo") is None or beat.get("mask") is None:
+            raise ValueError(
+                f"beat {beat.get('kode')}: negara_vo[]/mask[] wajib "
+                "dideklarasikan (wash hanya negara disebut VO); "
+                "tidak dikarang renderer")
+        luar = [m for m in mask if m not in negara]
+        if luar:
+            raise ValueError(
+                f"beat {beat.get('kode')}: mask {luar} di luar "
+                f"negara_vo {sorted(negara)}; wash hanya event/negara "
+                "disebut VO")
+        img = self.base.copy()
+        for m in mask:
+            layer = f"{self.dir}/wash-{m}.png"
+            if not os.path.exists(layer):
+                raise ValueError(
+                    f"beat {beat.get('kode')}: layer wash per-polity "
+                    f"{layer} belum ada; wash-alpha monolitik semua "
+                    "polity ditolak (wash hanya negara VO)")
+            img.alpha_composite(Image.open(layer))
+        return img
 
 REL_COVER = (f"{SKILL}/03-raw-asset/rel-thumbnail/result/gabungan/"
              "20261226-baghdad-rel-thumbnail-gabungan-cover-terkunci.png")
+
+
+def _wajib(obj, kunci, konteks):
+    v = obj.get(kunci)
+    if v is None or v == "" or v == []:
+        raise ValueError(f"{konteks}: {kunci} wajib dideklarasikan "
+                         "config; deklarasi gate tidak dikarang renderer")
+    return v
 
 def gate_manifest(cfg):
     for b in cfg["beats"]:
@@ -111,54 +186,109 @@ def gate_manifest(cfg):
             raise ValueError("overlay pin-api ditolak: api dihapus "
                              "semua termasuk Baghdad [LOCKED Skipper "
                              "2026-12-27]")
+        if b.get("zoom_jenis") in ("crossfade", "dissolve", "region",
+                                   "tactical"):
+            raise ValueError(f"beat {b.get('kode')}: zoom_jenis "
+                             f"{b['zoom_jenis']!r} dilarang; zoom kontinu "
+                             "frame_km, bukan crossfade/kategori level")
+    rel_checklist = _wajib(cfg, "rel_checklist", "config")
+    if not isinstance(rel_checklist, dict):
+        raise ValueError("config: rel_checklist wajib dict dari "
+                         "checklist nyata, bukan pass karangan renderer")
+    naskah_sha = _wajib(cfg, "naskah_sha256", "config")
+    if not re.fullmatch(r"[0-9a-f]{64}", str(naskah_sha)) or \
+            set(str(naskah_sha)) == {"0"}:
+        raise ValueError("config: naskah_sha256 bukan sha256 nyata")
     nxt = next(b for b in cfg["beats"] if not b.get("_rel"))
-    # (inventaris_rel None dibuang di bawah sebelum gate)
-    beats = [dict(kode="REL", baris=[], vo=cfg.get("judul","Rel"),
+    beats = [dict(kode="REL", baris=[], vo=cfg.get("judul", "Rel"),
                   peran="rel", peta_jenis="peta" if nxt["visual"]=="peta" else "still",
                   durasi_detik=2.2, fallback=0, teks_layar=[cfg.get("judul","")],
-                  efek=[], aset_ref="rel-thumbnail/cover-terkunci",
+                  efek=[], aset_ref=_wajib(cfg, "rel_aset_ref", "config"),
                   inventaris_aset=cfg.get("inventaris_rel"))]
+    if beats[0]["inventaris_aset"] is None:
+        del beats[0]["inventaris_aset"]
     for b in cfg["beats"]:
         if b.get("_rel"): continue
         peran = "peta" if b["visual"] == "peta" else "still"
         beat = dict(kode=b["kode"], baris=[b["kode"]], vo=b["teks"],
                     peran=peran, durasi_detik=round(b["_dur"], 2),
                     fallback=0, teks_layar=[b.get("tahun","")],
-                    efek=[dict(jenis="highlight", kata_pemicu=b["teks"].split()[0],
-                               durasi_detik=1.0, mulai=0.5, target=b["kode"],
-                               redup=[], keadaan_akhir="tampil penuh")])
+                    efek=b.get("efek") or [])
         if peran == "peta":
-            beat.update(frame_km=b.get("frame_km", 1500),
-                kanvas=dict(id="plain-tier", frame_km=b.get("frame_km", 1500)),
-                zoom=dict(jenis=b.get("zoom_jenis","kontinu"), dari=1, ke=2,
-                          gerak="zoom-in", kata_pemicu=b["teks"].split()[0]),
-                pusat=b.get("pusat_nama","Baghdad"),
-                alasan_zoom="kata tempat pada baris VO",
-                fungsi_kalimat="di-mana-ke-mana",
-                furniture=b.get("furniture",
-                    ["label-kota","tahun","subtitle","border","city-pin"]),
-                jangkar_lokasi=b.get("jangkar",
-                    dict(nama="Baghdad", jenis="kota-berlabel", cara_baca="berlabel")),
-                negara_vo=b.get("negara_vo", []), mask=b.get("mask", []),
+            panel = b.get("_panel")
+            resep = b.get("resep_base") or (panel.meta.get("resep_base")
+                                            if panel else None)
+            if resep != "palet-v4":
+                raise ValueError(f"beat {b['kode']}: resep_base "
+                                 f"{resep!r} wajib 'palet-v4' dari "
+                                 "config/meta panel, tidak dikarang")
+            frame_km = _wajib(b, "frame_km", f"beat {b['kode']}")
+            zoom_km = b.get("zoom_frame_km") or [frame_km, frame_km]
+            if len(zoom_km) != 2 or not all(
+                    isinstance(x, (int, float)) and x > 0 for x in zoom_km):
+                raise ValueError(f"beat {b['kode']}: zoom_frame_km "
+                                 "wajib [dari,ke] angka > 0")
+            beat.update(frame_km=frame_km, resep_base=resep,
+                kanvas=dict(id=_wajib(b, "kanvas_id", f"beat {b['kode']}"),
+                            frame_km=frame_km),
+                zoom=dict(jenis="kontinu", dari_km=zoom_km[0],
+                          ke_km=zoom_km[1],
+                          gerak=("zoom-in" if zoom_km[1] < zoom_km[0]
+                                 else "zoom-out" if zoom_km[1] > zoom_km[0]
+                                 else "diam"),
+                          kata_pemicu=_wajib(b, "kata_pemicu_zoom",
+                                             f"beat {b['kode']}")),
+                pusat=_wajib(b, "pusat_nama", f"beat {b['kode']}"),
+                alasan_zoom=_wajib(b, "alasan_zoom", f"beat {b['kode']}"),
+                fungsi_kalimat=_wajib(b, "fungsi_kalimat",
+                                      f"beat {b['kode']}"),
+                furniture=_wajib(b, "furniture", f"beat {b['kode']}"),
+                jangkar_lokasi=_wajib(b, "jangkar", f"beat {b['kode']}"),
+                negara_vo=b.get("negara_vo"), mask=b.get("mask"),
                 jenis_base="polos",
-                aset_ref="environment/plain-tier (plain_tier.py, lane E)")
+                aset_ref=_wajib(b, "aset_ref", f"beat {b['kode']}"))
+            if beat["negara_vo"] is None or beat["mask"] is None:
+                raise ValueError(f"beat {b['kode']}: negara_vo[]/mask[] "
+                                 "wajib dideklarasikan (wash hanya "
+                                 "negara VO)")
             pasukan = [dict(pihak=o.get("label","pasukan"), gerak=True, mulai=0.5)
                        for o in b.get("overlay", []) if o["jenis"] == "troop"]
             if pasukan: beat["pasukan"] = pasukan
         else:
             beat.update(still=dict(file=os.path.basename(b["still"])),
-                        lag_detik=0.5, fungsi_kalimat="dampak-manusia",
-                        aset_ref="still/"+os.path.basename(b["still"]))
-        # Inventaris diteruskan dari config per beat (Skipper
-        # 2026-12-27, Opus P1-2); tidak diisi otomatis — config
-        # tanpa inventaris ditolak gate dengan jujur.
+                        lag_detik=_wajib(b, "lag_detik", f"beat {b['kode']}"),
+                        fungsi_kalimat=_wajib(b, "fungsi_kalimat",
+                                              f"beat {b['kode']}"),
+                        aset_ref=_wajib(b, "aset_ref", f"beat {b['kode']}"))
         if b.get("inventaris_aset") is not None:
             beat["inventaris_aset"] = b["inventaris_aset"]
         beats.append(beat)
-    return dict(blok=cfg["blok"], naskah_sha256=cfg["naskah_sha256"],
+    return dict(blok=cfg["blok"], naskah_sha256=naskah_sha,
                 baris_wajib=[b["kode"] for b in cfg["beats"] if not b.get("_rel")],
-                rel_checklist=dict(background="pass", rel="pass", script="pass",
-                                   still="pass", map="pass"), beats=beats)
+                rel_checklist=rel_checklist, beats=beats)
+
+def asset_manifest(cfg):
+    """Aset dari config aset_manifest[]; sha dihitung berkas nyata.
+
+    Status/lisensi tidak dikarang: entri tanpa status/licence_status/
+    path yang ada = ValueError. Sha nol di config ditolak.
+    """
+    entri = _wajib(cfg, "aset_manifest", "config")
+    out = []
+    for e in entri:
+        for k in ("id", "status", "licence_status", "path"):
+            _wajib(e, k, f"aset_manifest {e.get('id', '?')}")
+        if e.get("sha256") and set(str(e["sha256"])) == {"0"}:
+            raise ValueError(f"aset {e['id']}: sha256 nol dikarang ditolak")
+        path = resolve(e["path"])
+        if not os.path.exists(path):
+            raise ValueError(f"aset {e['id']}: berkas tidak ada {path}; "
+                             "sha tidak dikarang")
+        nyata = sha256_file(path)
+        if e.get("sha256") and e["sha256"] != nyata:
+            raise ValueError(f"aset {e['id']}: sha256 config != berkas nyata")
+        out.append(dict(e, sha256=nyata))
+    return out
 
 def run_gate(cfg, out, allow_held, stage):
     man = gate_manifest(cfg)
@@ -168,23 +298,15 @@ def run_gate(cfg, out, allow_held, stage):
                         for b in cfg["beats"] if not b.get("_rel")])
     vp = f"{out}/{cfg['blok']}-vo-manifest.json"
     json.dump(vo_man, open(vp, "w"), indent=1, ensure_ascii=False)
-    assets = [dict(id="rel-thumbnail/cover-terkunci", status="LOCKED",
-                   licence_status="own-generated", path=REL_COVER, sha256="0"*64),
-              dict(id="environment/plain-tier (plain_tier.py, lane E)",
-                   status="[TEST pending Skipper]", licence_status="cc-by-4.0",
-                   path="plain-tier", sha256="0"*64, jenis_base="polos")]
-    for b in cfg["beats"]:
-        if b["visual"] == "still":
-            assets.append(dict(id="still/"+os.path.basename(b["still"]),
-                status="UNSELECTED calon, vonis Skipper pending",
-                licence_status="generated-ledger", path=b["still"], sha256="0"*64))
+    assets = asset_manifest(cfg)
     ap_ = f"{out}/{cfg['blok']}-asset-manifest.json"
     json.dump(assets, open(ap_, "w"), indent=1)
     r = subprocess.run([sys.executable, GATE, "--manifest", mp, "--stage", stage,
                         "--vo-manifest", vp, "--asset-manifest", ap_],
                        capture_output=True, text=True)
     open(f"{out}/{cfg['blok']}-gate.txt", "w").write(
-        f"cmd: shotplan_check.py --manifest {mp} --stage {stage} --vo-manifest {vp} --asset-manifest {ap_}\n"
+        f"cmd: shotplan_check.py --manifest {mp} --stage {stage} "
+        f"--vo-manifest {vp} --asset-manifest {ap_}\n"
         f"exit: {r.returncode}\n{r.stdout}\n{r.stderr}")
     print(r.stdout[-2000:])
     if r.returncode == 1:
@@ -193,22 +315,33 @@ def run_gate(cfg, out, allow_held, stage):
         print("GATE HELD — renderer menolak (pakai --allow-held eksplisit)."); sys.exit(3)
     return r.returncode
 
-def draw_subtitle(frame, teks, tahun, kode):
+
+def tahun_berganti(tahun, tahun_sebelumnya):
+    return bool(tahun) and str(tahun) != str(tahun_sebelumnya or "")
+
+def draw_subtitle(frame, teks, tahun, kode, tahun_sebelumnya=None):
+    """Subtitle light (plaque krem, teks tinta) + chip tahun merah
+    HANYA saat tahun berganti dari beat sebelumnya [2026-12-27].
+    Fill hitam (38,28,18) lama dilarang."""
     d = ImageDraw.Draw(frame, "RGBA")
     f = ImageFont.truetype(resolve(FONT_SC), 40)
     lines = textwrap.wrap(teks, 58)[:4]
     lh, pad = 50, 22
     bh = lh*len(lines)+pad*2
     d.rounded_rectangle([W//2-760, H-bh-36, W//2+760, H-36], 18,
-                        fill=(38,28,18,205), outline=(201,162,90,255), width=2)
+                        fill=SUBTITLE_FILL, outline=(120,92,58,255), width=2)
     y = H-bh-36+pad
     for ln in lines:
-        d.text((W//2, y), ln, font=f, fill=(250,240,220,255), anchor="ma")
+        d.text((W//2, y), ln, font=f, fill=SUBTITLE_TEXT, anchor="ma")
         y += lh
-    if tahun:
-        d.rounded_rectangle([44, 40, 44+30+len(tahun)*24, 108], 12,
-                            fill=(246,236,212,225), outline=(120,92,58,255), width=2)
-        d.text((60, 52), tahun, font=ImageFont.truetype(resolve(FONT_SC), 42), fill=INK)
+    if tahun_berganti(tahun, tahun_sebelumnya):
+        teks_tahun = str(tahun)
+        d.rounded_rectangle([44, 40, 44+30+len(teks_tahun)*24, 108], 12,
+                            fill=CHIP_TAHUN_FILL,
+                            outline=(120,92,58,255), width=2)
+        d.text((60, 52), teks_tahun,
+               font=ImageFont.truetype(resolve(FONT_SC), 42),
+               fill=CHIP_TAHUN_TEXT)
     d.text((W-44, 52), kode, font=ImageFont.truetype(resolve(FONT_SC), 34),
            fill=(246,236,212,200), anchor="ra", stroke_width=3,
            stroke_fill=(62,44,28,200))
@@ -216,7 +349,7 @@ def draw_subtitle(frame, teks, tahun, kode):
 def map_frame(beat, t):
     panel = beat["_panel"]
     if "_static" not in beat:
-        img = panel.base.copy(); d = ImageDraw.Draw(img, "RGBA")
+        img = panel.base_untuk_beat(beat); d = ImageDraw.Draw(img, "RGBA")
         for o in beat.get("overlay", []):
             if o["jenis"] == "road":
                 road = load_img(o["aset"])
@@ -235,9 +368,28 @@ def map_frame(beat, t):
                 d.text((x, y), txt, font=f, fill=(96,72,44,215), anchor="mm",
                        stroke_width=4, stroke_fill=(246,236,212,170))
         beat["_static"] = img
-    z0, z1 = beat.get("zoom", [1.0, 0.82])
-    frac = lerp(z0, z1, ease(t))
-    cw = min(panel.pw, round(panel.pw*frac)); ch = round(cw*H/W)
+    # Zoom kontinu frame_km: lebar jendela dari frame_km terhadap
+    # lebar panel sumber (meta frame_km_panel wajib). Jendela < W px
+    # sumber = crop-zoom upscale, ditolak: render ulang dari sumber.
+    frame_km_panel = panel.meta.get("frame_km_panel")
+    if not frame_km_panel:
+        raise ValueError("meta panel tanpa frame_km_panel; zoom "
+                         "kontinu frame_km tidak bisa dihitung, "
+                         "crop fraction lama dilarang")
+    zoom_km = beat.get("zoom_frame_km") or [beat.get("frame_km"),
+                                            beat.get("frame_km")]
+    if not all(isinstance(x, (int, float)) and x > 0 for x in zoom_km):
+        raise ValueError(f"beat {beat.get('kode')}: frame_km/"
+                         "zoom_frame_km wajib angka > 0")
+    km = lerp(zoom_km[0], zoom_km[1], ease(t))
+    cw = round(panel.pw * km / float(frame_km_panel))
+    if cw < W:
+        raise ValueError(
+            f"beat {beat.get('kode')}: frame_km {km:.0f} pada panel "
+            f"sumber {panel.pw}px = jendela {cw}px < {W}px; itu "
+            "crop-zoom upscale, render ulang dari sumber pada "
+            "frame_km ini")
+    cw = min(panel.pw, cw); ch = round(cw*H/W)
     if ch > panel.ph: ch = panel.ph; cw = round(ch*W/H)
     cx, cy = panel.px(*beat["pusat"])
     x0 = max(0, min(panel.pw-cw, round(cx-cw/2)))
@@ -334,6 +486,7 @@ def main():
          "-c:v","libx264","-pix_fmt","yuv420p","-crf","18","-preset","medium",
          "-c:a","aac","-b:a","160k","-shortest",mp4], stdin=subprocess.PIPE)
     sheet_frames, srt, clock = [], [], 0.0
+    tahun_sebelumnya = None
     for bi, b in enumerate(cfg["beats"]):
         dur = b["_dur"]+0.30; n = round(dur*FPS)
         srt.append(f"{bi+1}\n{srt_time(clock)} --> {srt_time(clock+b['_dur'])}\n"
@@ -341,9 +494,11 @@ def main():
         for i in range(n):
             t = i/max(1, n-1)
             frame = map_frame(b, t) if b["visual"] == "peta" else still_frame(b, t)
-            draw_subtitle(frame, b["teks"], b.get("tahun",""), b["kode"])
+            draw_subtitle(frame, b["teks"], b.get("tahun",""), b["kode"],
+                          tahun_sebelumnya=tahun_sebelumnya)
             if i == n//2: sheet_frames.append(frame.convert("RGB").resize((640,360)))
             proc.stdin.write(frame.convert("RGB").tobytes())
+        if b.get("tahun"): tahun_sebelumnya = b["tahun"]
         clock += dur
         print(b["kode"], round(dur,2), "s", "VO" if b.get("vo") else "VO BELUM ADA")
     proc.stdin.close(); proc.wait()

@@ -18,11 +18,20 @@ Two entry kinds share the one list shape:
 ``status`` is free text in inventory entries (it carries the verdict
 record) and an enum in selection entries. classify_status() derives
 the one machine class both kinds are judged by:
-  locked | test | unselected | superseded | unclassified
+  locked | test | unselected | superseded | episode-material |
+  unclassified
 UNSELECTED means selection is pending Skipper: it is reported as
 pending/HELD, never silently treated as locked and never decided
-here. Unclassified means the text carries no verdict class: usage
-fails NOT MEASURED until a human classifies it.
+here. EPISODE-MATERIAL (lane A rescan P0-2, 2026-12-27) is episode
+material generated/found per episode (still/data-sheets/rel): the
+model/rules are what gets locked, the material itself is not
+awaiting a selection verdict, so it is not HELD as pending
+selection -- but it is not locked either; render still requires
+locked/QC-pass recorded. Unclassified means the text carries no
+verdict class: usage fails NOT MEASURED until a human classifies it.
+
+Per-beat raw-asset inventory schema (03 home, 04 checker enforces):
+see asset-manifest-contract.md "Skema inventaris per beat".
 """
 import hashlib
 import os
@@ -62,17 +71,28 @@ _LICENCE_OK_OVERRIDE = ("no third-party licence recorded",
 
 
 def classify_status(status):
-    """-> locked|test|unselected|superseded|unclassified."""
+    """-> locked|test|unselected|superseded|episode-material|
+    unclassified."""
     t = " ".join(str(status or "").strip().lower().split())
     if not t:
         return "unclassified"
-    if "unselected" in t:
-        return "unselected"
     # Leading verdict, bracketed or not: "[SUPERSEDED ... by locked
     # model]" is superseded, never locked (lane F P0, 2026-12-26).
     lead = t.lstrip("[ ").strip()
     if lead.startswith(("superseded", "withdrawn")):
         return "superseded"
+    # Episode material beats the UNSELECTED it carries: "[UNSELECTED
+    # calon — materi/bukti episode 1258]" is per-episode material,
+    # not a model awaiting selection (P0-2). A leading test/locked
+    # verdict still wins ("test — ...; unselected — materi/bukti
+    # episode" stays unselected/test by the rules below, a locked
+    # description is not downgraded by its material note).
+    if ("episode-material" in t or "materi episode" in t
+            or "materi/bukti episode" in t) and not lead.startswith(
+            ("test", "locked")):
+        return "episode-material"
+    if "unselected" in t:
+        return "unselected"
     if lead.startswith("test") or "[test" in t or t == "candidate":
         return "test"
     if t.startswith("locked") or (

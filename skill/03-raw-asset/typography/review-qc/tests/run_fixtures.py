@@ -128,4 +128,17 @@ if os.path.isfile(_real):
         cek("slot citing UNSELECTED entry is HELD pending Skipper",
             r.returncode==2 and "HELD" in r.stdout and "pending Skipper" in r.stdout,
             r.stdout+r.stderr)
+# lane A rescan P0-7: Abbasid biru bukan hitam, label_hierarki
+# legacy regional/tactical, aturan subtitle light/tahun merah.
+_root=os.path.normpath(os.path.join(HERE,"..",".."))
+_lh=open(os.path.join(_root,"creator","scripts","label_hierarki.py"),encoding="utf-8").read()
+cek("label_hierarki Abbasid biru terkunci bukan hitam",
+    '"abbasid": dict(field=(45, 105, 185)' in _lh and "(24, 22, 20)" not in _lh,_lh[:200])
+cek("label_hierarki ditandai legacy regional/tactical basi",
+    "LEGACY regional/tactical" in _lh and "BASI" in _lh,_lh[:200])
+_rules=open(os.path.join(_root,"creator","typography-rules.md"),encoding="utf-8").read()
+cek("typography rules subtitle light + tahun merah hanya berganti",
+    "Subtitle fill light/subtle, bukan" in _rules
+    and "merah hanya saat" in _rules
+    and "shield CoA" in _rules,_rules[:200])
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

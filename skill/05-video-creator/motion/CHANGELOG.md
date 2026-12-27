@@ -1,5 +1,15 @@
 # Changelog — motion
 
+## [1.12.0] - 2026-12-27
+
+- Who: Kowalski (lane B rescan P0 13), atas vonis Skipper
+  2026-12-27. Tidak commit/push.
+- What: beat.py hapus wajib api/JUMLAH_API (api ditolak),
+  crossfade/dissolve antar skala dilarang, region/tactical bukan
+  kategori, visual peta wajib frame_km; kamera_world base lama
+  tidak dicrop (base render-sumber wajib, upscale ditolak).
+  Tes test_beat.py sintetis.
+- Why: P0 rescan 13 mewajibkan 11 api dan mengesahkan crossfade.
 ## [1.11.0] - 2026-12-27
 
 - Who: Kowalski, atas kunci palet v4 Skipper 2026-12-27 15:03 WIB.

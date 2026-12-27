@@ -1,5 +1,32 @@
 # Changelog — video-qa
 
+## [1.11.0] - 2026-12-27
+
+- Who: Kowalski (lane C rescan P0 17-21), atas aturan terkunci
+  Skipper 2026-12-27. Tidak commit/push dari lane ini.
+- What: gate_aturan.py baru dipakai preflight.cek_beat +
+  audit_shotplan_qc + pixel_qc metadata: palet v4 §1L sea
+  hangat (204,195,169) menolak sea biru (172,199,217)/opsi B;
+  api/crossfade/dissolve ERROR bukan WARN; zoom kontinu
+  frame_km bukan region->tactical; wash hanya negara VO/area
+  event, non-wash sah; inventaris_aset per beat semua kategori
+  raw-asset; tile prolog world map; environment <=5%; subtitle
+  light; tahun merah saat berganti; landmark/jangkar lokasi;
+  kompas world saja; inset/legend kondisional war/micro.
+  preflight config parchment/regrading lama tidak dituntut
+  lagi (deklarasi lama = ERROR superseded), sea config menerima
+  field kontinu/world asal v4. pixel_qc default level kontinu,
+  envelope land ramp v4, SEA_BIRU_SUPERSEDED piksel,
+  SUBTITLE_HITAM + TAHUN_BUKAN_MERAH piksel, kompas/inset/
+  legend terlarang di kontinu. visual_gate legend wash hanya
+  bila wash VO/event digambar, legend kondisional war/micro.
+  Fixture baru tests/test_gate_20261227.py (FAIL/PASS) dijalankan
+  run_fixtures; test_pixel_qc/test_gate_ep2 lama tetap NOT RUN
+  (butuh mapstyle/engine v1, bukan PASS).
+- Why: gate lama menolak config palet v4 yang benar dan
+  meloloskan api/crossfade/wash-semua sebagai WARN (rescan
+  2026-12-27 P0 17-21).
+
 ## [1.10.0] - 2026-12-27
 
 - Who: Kowalski, atas kunci palet v4 + preventif Skipper

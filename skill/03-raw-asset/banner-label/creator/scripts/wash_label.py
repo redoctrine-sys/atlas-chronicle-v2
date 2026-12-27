@@ -1,4 +1,9 @@
-"""Shared information helpers: ONE wash style (palette + density rule), ONE font family (Alegreya)."""
+"""Shared information helpers: ONE wash style (palette + density rule), ONE font family (Alegreya).
+
+Wash default HANYA event eksplisit (Skipper 2026-12-27, rescan
+P0-3): build_washes tanpa event_polities = non-wash; wash semua
+polity adalah legacy dan wajib legacy_all=True eksplisit.
+"""
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
                                   "..", "..", "..", "shield", "creator", "scripts"))
@@ -28,12 +33,35 @@ def lord_of(p):
 
 DENS = {'lord': 0.52, 'vassal': 0.30}
 
-def build_washes(view, clio, hide=(), dens_scale=1.0):
+def wash_event_filter(name, lord, event_polities=None,
+                      legacy_all=False):
+    """Wash hanya area event/negara disebut VO [LOCKED Skipper
+    2026-12-27; lane A rescan P0-3]. Default: hanya polity yang
+    dideklarasikan eksplisit di event_polities (nama/lord,
+    case-insensitive) yang di-wash; tanpa deklarasi = non-wash.
+    legacy_all=True adalah jalur lama wash-semua-polity, hanya
+    untuk builder legacy region/tactical/war yang menyebutnya
+    eksplisit — bukan default produksi."""
+    if legacy_all:
+        return True
+    if not event_polities:
+        return False
+    want = {str(x).strip().lower() for x in event_polities}
+    return name.strip().lower() in want or lord.strip().lower() in want
+
+def build_washes(view, clio, hide=(), dens_scale=1.0,
+                 event_polities=None, legacy_all=False):
+    """Default event-only (wash_event_filter); wash semua polity
+    kecuali hide adalah perilaku legacy terlarang sebagai
+    default — pemanggil lama wajib legacy_all=True eksplisit."""
     bb = box(*view.bbox)
     out = []
     for p in clio:
         if p['name'].startswith('('): continue
         if p['name'] in hide: continue
+        if not wash_event_filter(p['name'], lord_of(p),
+                                 event_polities, legacy_all):
+            continue
         g = p['geom'].intersection(bb)
         if g.is_empty or g.area < 1e-4: continue
         lord = lord_of(p)

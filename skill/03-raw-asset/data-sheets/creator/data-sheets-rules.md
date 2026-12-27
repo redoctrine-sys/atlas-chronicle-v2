@@ -6,8 +6,8 @@ IDs are cited per rule so every classified item has a disposition.
 One rule, one home: neighbouring folders are pointed at, not copied.
 
 [LOCKED Skipper 2026-12-23] Shared furniture: parchment plaque (246,236,212), sepia frame
-(122,90,52), event red (154,44,36), shield token 50×61 plain no
-invented emblem (shield). Sheet font [LOCKED Skipper 2026-12-26
+(122,90,52), event red (154,44,36), shield CoA terkunci 50×61 dari `../shield/result/`
+(no invented emblem; shield kartu = CoA terkunci, rescan 2026-12-27). Sheet font [LOCKED Skipper 2026-12-26
 17:49 WIB]: Cormorant SC + Italianno primary (OFL files in
 typography/result/font), Alegreya documented additional option
 (font_opsi="alegreya" in every renderer), never deleted. Card
@@ -38,7 +38,7 @@ geometry of §1 unchanged by the font swap; rendered form stays
 - [LOCKED Skipper 2026-12-24] Approved type, "lower" style:
   house-coloured relation/house labels, dashed coloured lines for
   indirect/broken relations, red only conflict, grey only dead/
-  departed, plain shield token per house (UI token, not arms).
+  departed, shield CoA terkunci per house (`../shield/`, UI token, not a period-arms claim).
   Main visual of its beat only, kinship beats only, state changes
   between appearances and follows shot story year, verified
   relations only, allies outside tree on dashed lines. Known v1
@@ -348,7 +348,7 @@ the base-parch sheet
 contact sheet
 `result/contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-layer.png`.
 This locks the family-tree VISUAL MODEL (form). It supersedes the
-visual form of the §2 "lower" style example (plain shield token per
+visual form of the §2 "lower" style example (shield CoA terkunci per
 house, house-coloured label form) where the two conflict — newer
 [LOCKED] beats older — while §2's content rules stay in force:
 kinship beats only, verified relations only, state follows the shot
@@ -444,9 +444,10 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   pemakaian di video terbit menunggu keputusan lisensi
   Skipper [TEST pending Skipper]. Kapan scroll dipilih
   dibanding kartu biasa [TEST pending Skipper].
-- Shield pada kartu: token polos tetap; bila memakai aset
-  `../shield/`, kredit ganda ck3db/eu4db + Paradox
-  Interactive wajib (`../flag/creator/flag-rules.md`);
-  penggantian token polos [TEST pending Skipper].
+- Shield pada kartu: shield CoA terkunci dari `../shield/`
+  (token polos superseded untuk kartu, lane A rescan
+  2026-12-27); kredit ganda ck3db/eu4db + Paradox Interactive
+  wajib (`../flag/creator/flag-rules.md`); CoA game bukan
+  bukti lambang periode untuk pihak BELUM VERIFIED.
 - Quote card: hanya kutipan terverifikasi; teks Juwayni
   belum ada di folder ini, jangan karang.

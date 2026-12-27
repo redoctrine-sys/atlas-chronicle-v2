@@ -147,8 +147,10 @@ the gate can judge from proof, not from claims. Formats:
 Each item failing is FAIL, not a note, unless marked [TEST] (WARN for
 Skipper's eye, never silently upgraded or hidden).
 
-- [LOCKED, date unknown] Map plausibility against the fact sheet:
-  wash covers the territory that is correct per the fact sheet;
+- [LOCKED, date unknown; wash scope 2026-12-27] Map plausibility
+  against the fact sheet: wash, where the beat declares it,
+  covers only the VO-named/event territory correct per the
+  fact sheet (non-wash elsewhere is correct);
   city/faction labels in the correct position; an estimated border
   is dashed and labelled, a firm border without a source is FAIL;
   territory state follows the VO date (a future state coloured in is
@@ -189,8 +191,10 @@ Skipper's eye, never silently upgraded or hidden).
   preceded by a zoom to its location; inset anchor only on a data
   sheet, pin + name per beat, readable at phone width, content a
   territory cut-out not the whole world. Still content matches its
-  event words: who acts in the VO reads as acting in the image; a
-  fire label is the name the VO speaks. Findings are WARN for
+  event words: who acts in the VO reads as acting in the image.
+  Fire/api is deleted everywhere incl. Baghdad [LOCKED
+  2026-12-27, home shot-rules prolog]: any fire marker FAILs,
+  it is not a label form. Other findings here are WARN for
   Skipper's eye; the period/face/glyph checks above stay full FAIL.
   Inset on a map surface and inset on a still/data sheet are
   different surfaces; do not flatten the distinction.
@@ -255,15 +259,20 @@ Skipper's eye, never silently upgraded or hidden).
   the in-image panel/label check is MANUAL and mandatory
   (checklist B), and the audit WARNs it on every sheet so a
   plain/blank sheet never passes silently.
-- [TEST 2026-12-25, pending Skipper] A zoomed map base
-  (including a data-sheet inset crop) without a readable
-  territory wash distinct from plain parchment/terrain
-  (`region-tanpa-wash` tell) is reported WARN. It does not hold
-  the gate: the wash-readability threshold is undecided. The
-  frame-category question is closed — region/tactical are
-  deleted [LOCKED Skipper 2026-12-25 10:28-10:29, home
-  `04-shot-plan`]; no per-level verdict is given because there
-  are no such levels.
+- [LOCKED 2026-12-27, homes environment §1D + shot-rules
+  prolog] Wash only for VO-named polities / the event area of
+  that beat; a non-wash frame/panel (`negara_vo=[]` +
+  `mask=[]`) is CORRECT, never a finding — the old
+  `region-tanpa-wash` tell is superseded. Wash/mask for a
+  polity the VO does not name, or wash declared but unreadable,
+  FAILs. Region/tactical are deleted as frame categories
+  [LOCKED 2026-12-25]; zoom is continuous `frame_km`. The
+  same locked set is gated mechanically in video-qa
+  `gate_aturan.py` (palet v4 sea hangat (204,195,169) rejecting
+  blue sea/opsi B, api/crossfade FAIL, inventaris per beat,
+  tile prolog world map, environment <=5%, subtitle light,
+  red year pop-up on change, landmark anchor, compass
+  world-only, inset/legend conditional war/micro).
 - Integration items, proven by real draft defects. FAIL under
   their [LOCKED] homes / evidence integrity, never under a
   [TEST] label alone: fallback tier 0 everywhere before render

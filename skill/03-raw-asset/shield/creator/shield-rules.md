@@ -45,15 +45,14 @@ Shield token adalah komponen, tidak menjawab sendiri dan
 tidak berdiri sendiri di zoom jauh sebagai penanda unit.
 Pemakaian: leader shield di samping pasukan war/micro
 (environment §1A), layer CoA banner-nama
-(`../banner-label/`), dan kartu/data bila memakai aset ini
-(kredit ganda wajib, template di `../flag/`). Tidak
-menggantikan banner pasukan di zoom jauh, tidak masuk
-legend. Shield faksi di atas nama negara/kota penting di
-label zoom jauh (typography T-09) vs gate leader shield
-war/micro: bentrok lama, mana yang berlaku
-[TEST pending Skipper] — jangan putuskan diam-diam.
-Bentrok yang sama: layout lama meminta shield polos bila
-charge belum terverifikasi, sedangkan token 18 pihak
-[LOCKED Skipper 2026-12-26] memakai CoA game termasuk 10
-pihak BELUM VERIFIED; jangan sebut CoA itu lambang historis
-sampai Skipper memvonis [TEST pending Skipper].
+(`../banner-label/`), shield kartu/data, dan shield label
+nama negara/kota penting (typography T-09) — semuanya shield
+CoA terkunci yang sama dari `result/` [lane A rescan
+2026-12-27: shield kartu/label = CoA terkunci, bukan token
+polos dan bukan status ganda]. Token polos layout lama
+superseded untuk kartu/label. Kredit ganda wajib di semua
+pemakaian (template di `../flag/`). Tidak menggantikan banner
+pasukan di zoom jauh, tidak masuk legend. Caveat tetap: CoA
+game 10 pihak BELUM VERIFIED bukan bukti lambang historis
+periode — jangan diklaim sebagai lambang asli; itu soal klaim,
+bukan soal aset mana yang dipakai.

@@ -5,6 +5,22 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.5.0] - 2026-12-27
+
+- Who: Kowalski (lane C rescan P0 20-21), atas aturan terkunci
+  Skipper 2026-12-27. Tidak commit/push dari lane ini.
+- What: wash gate dibalik ke benar — wash hanya negara disebut
+  VO/area event, non-wash sah, tell region-tanpa-wash
+  superseded; api FAIL bukan label; checklist aturan
+  2026-12-27 (palet v4, inventaris, tile prolog world map,
+  environment <=5%, subtitle light, tahun merah, kompas
+  world saja, inset/legend kondisional war/micro).
+  manifest_audit: tile_prolog="world-map" sah menduplikat hash
+  world map satu kali tanpa echo_of; tile still/P02 FAIL;
+  duplikat tanpa deklarasi tetap FAIL.
+- Why: panel tanpa wash dulu terbaca cacat padahal non-wash
+  adalah keadaan benar prolog (rescan P0 20-21).
+
 ## [1.4.0] - 2026-12-26
 
 - Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).

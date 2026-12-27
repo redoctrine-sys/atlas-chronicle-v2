@@ -27,6 +27,16 @@ def main():
     licence = collections.Counter(licence_state(e)[0] for e in entries)
     assert status["unclassified"] == 0, f"unclassified entries: {status}"
     assert licence["fail"] == 0, f"licence fail entries: {licence}"
+    # lane A rescan P0-4: checklist menolak api, SKILL superseded
+    root = os.path.normpath(os.path.join(HERE, "..", ".."))
+    checklist = open(os.path.join(root, "review-qc",
+                                  "review-checklist.md"),
+                     encoding="utf-8").read()
+    assert "MENOLAK api" in checklist and "FAIL: api" in checklist
+    assert "70% opacity" not in checklist
+    skill = open(os.path.join(root, "SKILL.md"), encoding="utf-8").read()
+    assert skill.startswith("---") and "SUPERSEDED Skipper 2026-12-27" in skill.split("---")[1]
+    assert status["superseded"] == len(entries)
     print(f"PASS {os.path.basename(os.path.normpath(os.path.join(HERE,'..','..')))} manifest fixture: {len(entries)} entries status={dict(status)} licence={dict(licence)}")
     return 0
 

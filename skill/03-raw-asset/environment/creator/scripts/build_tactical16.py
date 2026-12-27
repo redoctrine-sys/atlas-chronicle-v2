@@ -2,7 +2,7 @@ import sys, json, os; sys.path.insert(0,'.')
 from info import *; from sym16 import *; import views
 CAL=json.load(open(os.path.join(HERE,'calib.json')))['tactical']
 v=views.tactical(); clio=load_clio(); nm=normandy_geom()
-wash=build_washes(v,clio,dens_scale=0.55); wash.append(dict(name='Normandy',lord='Angevin',geom=nm,color=pal('Angevin'),dens=0.17))   # user: land wash opacity lowered
+wash=build_washes(v,clio,dens_scale=0.55,legacy_all=True)  # LEGACY wash-semua builder lama; produksi default event-only; wash.append(dict(name='Normandy',lord='Angevin',geom=nm,color=pal('Angevin'),dens=0.17))   # user: land wash opacity lowered
 img,land,rel,fac=render_base(v,views.SEEDS_TAC,wash,gain=CAL['gain'],palette='beige',dL=CAL['dL'],cs=CAL['cs'],tint=0.4,sea=(241,236,225))
 print('relief',round(rel,2))
 img=border_lines(v,[w for w in wash if w['name']!='Normandy'],land,img,col=(112,72,58),width=1.2,alpha=0.4)   # user: borders too bold

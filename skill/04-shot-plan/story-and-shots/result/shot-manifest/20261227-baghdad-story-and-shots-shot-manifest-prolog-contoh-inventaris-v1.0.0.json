@@ -51,7 +51,11 @@
     },
     "environment": {
      "status": "dipakai",
-     "ref": "world map tile prolog Rel Timeline (base regional A komposit terkunci 2026-12-25 22:41, wash terbakar di acuan) siap zoom in natural"
+     "ref": "world map tile prolog Rel Timeline (base regional A komposit terkunci 2026-12-25 22:41, wash terbakar di acuan) siap zoom in natural",
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
     },
     "flag": {
      "status": "tidak-dipakai",
@@ -79,11 +83,19 @@
     },
     "rel-thumbnail": {
      "status": "dipakai",
-     "ref": "Rel Thumbnail terkunci (parchment+wash+font) layar pertama prolog"
+     "ref": "Rel Thumbnail terkunci (parchment+wash+font) layar pertama prolog",
+     "trigger": "beat ini memakai rel-thumbnail",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "rel-terkunci-dikecualikan-palet-v4"
     },
     "rel-timeline": {
      "status": "dipakai",
-     "ref": "Rel Timeline collage v7 terkunci, tile prolog = world map (bukan still P02)"
+     "ref": "Rel Timeline collage v7 terkunci, tile prolog = world map (bukan still P02)",
+     "trigger": "beat ini memakai rel-timeline",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "rel-terkunci-dikecualikan-palet-v4"
     },
     "shield": {
      "status": "tidak-dipakai",
@@ -95,7 +107,11 @@
     },
     "still": {
      "status": "dipakai",
-     "ref": "still kolase blok Rel Timeline v7 (tile prolog sendiri world map, bukan still P02)"
+     "ref": "still kolase blok Rel Timeline v7 (tile prolog sendiri world map, bukan still P02)",
+     "trigger": "beat ini memakai still",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
     },
     "troop": {
      "status": "tidak-dipakai",
@@ -103,7 +119,14 @@
     },
     "typography": {
      "status": "dipakai",
-     "ref": "font Rel Thumbnail/Timeline terkunci + subtitle plakat"
+     "ref": "font Rel Thumbnail/Timeline terkunci + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
     }
    }
   },
@@ -125,7 +148,9 @@
     "jenis": "kontinu",
     "dari": 1,
     "ke": 1,
-    "gerak": "tahan"
+    "gerak": "tahan",
+    "ke_km": 12000,
+    "dari_km": 12000
    },
    "efek": [
     {
@@ -178,7 +203,15 @@
     },
     "city-pin": {
      "status": "dipakai",
-     "ref": "city-pin kota penting (besar/sedang/kecil terkunci) di world map"
+     "ref": "city-pin kota penting (besar/sedang/kecil terkunci) di world map",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 12000
     },
     "coa": {
      "status": "tidak-dipakai",
@@ -204,7 +237,12 @@
        "status": "tidak-dipakai",
        "alasan": "pita world: road hanya pita region/tactical-equivalent (§1G), fade-in saat zoom menengah"
       }
-     }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 12000
     },
     "flag": {
      "status": "tidak-dipakai",
@@ -256,13 +294,42 @@
     },
     "typography": {
      "status": "dipakai",
-     "ref": "font label kota/wilayah §1H dynamic + subtitle plakat light/subtle"
+     "ref": "font label kota/wilayah §1H dynamic + subtitle plakat light/subtle",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 12000
     }
    },
    "transisi_masuk": {
     "jenis": "zoom-kontinu",
     "hubungan": "ikut-gerak",
     "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
    }
   },
   {
@@ -284,7 +351,9 @@
     "dari": 1,
     "ke": 3,
     "gerak": "zoom-in",
-    "kata_pemicu": "Baghdad"
+    "kata_pemicu": "Baghdad",
+    "ke_km": 2000,
+    "dari_km": 6000
    },
    "efek": [
     {
@@ -344,7 +413,15 @@
     },
     "city-pin": {
      "status": "dipakai",
-     "ref": "city-pin kota penting Baghdad + kota sekitar (terkunci)"
+     "ref": "city-pin kota penting Baghdad + kota sekitar (terkunci)",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
     },
     "coa": {
      "status": "tidak-dipakai",
@@ -370,7 +447,12 @@
        "status": "dipakai",
        "ref": "road/jalan layer alpha §1G pita region-equivalent"
       }
-     }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
     },
     "flag": {
      "status": "tidak-dipakai",
@@ -422,13 +504,49 @@
     },
     "typography": {
      "status": "dipakai",
-     "ref": "font label kota/wilayah/sungai §1H dynamic + tahun pop-up merah + subtitle plakat"
+     "ref": "font label kota/wilayah/sungai §1H dynamic + tahun pop-up merah + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
     }
    },
    "transisi_masuk": {
     "jenis": "zoom-kontinu",
     "hubungan": "ikut-gerak",
     "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": true,
+    "tahun_fill": [
+     154,
+     44,
+     36
+    ]
    }
   },
   {
@@ -450,7 +568,9 @@
     "dari": 3,
     "ke": 5,
     "gerak": "zoom-in",
-    "kata_pemicu": "Baghdad"
+    "kata_pemicu": "Baghdad",
+    "ke_km": 800,
+    "dari_km": 2400
    },
    "efek": [
     {
@@ -508,7 +628,15 @@
     },
     "city-pin": {
      "status": "dipakai",
-     "ref": "city-pin Baghdad besar + kota sekitar sedang/kecil (terkunci)"
+     "ref": "city-pin Baghdad besar + kota sekitar sedang/kecil (terkunci)",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     },
     "coa": {
      "status": "tidak-dipakai",
@@ -534,7 +662,12 @@
        "status": "dipakai",
        "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
       }
-     }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     },
     "flag": {
      "status": "tidak-dipakai",
@@ -586,13 +719,45 @@
     },
     "typography": {
      "status": "dipakai",
-     "ref": "font label kota/wilayah/sungai/pegunungan §1H dynamic + tahun pop-up merah + subtitle plakat"
+     "ref": "font label kota/wilayah/sungai/pegunungan §1H dynamic + tahun pop-up merah + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     }
    },
    "transisi_masuk": {
     "jenis": "zoom-kontinu",
     "hubungan": "ikut-gerak",
     "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "tahun_fill": null
    }
   }
  ],

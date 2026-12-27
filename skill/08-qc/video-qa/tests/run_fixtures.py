@@ -548,14 +548,35 @@ def main():
     # Inventory tests needing absent mapstyle: NOT RUN, never PASS
     for _t in ("test_pixel_qc.py", "test_gate_ep2.py"):
         print(_t, "NOT RUN (butuh mapstyle/engine v1; bukan PASS)")
-    # audit_shotplan_qc: [TEST] tidak menahan, level superseded ERROR
+    # Gate aturan terkunci 2026-12-27: fixture FAIL/PASS mandiri
+    code, out = run("tests/test_gate_20261227.py")
+    check("gate 2026-12-27 fixture FAIL/PASS", code == 0
+          and "FAILURES: none" in out, out[-2000:])
+    # audit_shotplan_qc: beat lengkap aturan 2026-12-27 lolos,
+    # level superseded ERROR
+    sys.path.insert(0, str(ROOT / "creator" / "scripts"))
+    import gate_aturan as _ga
+    _inv = {k: {"status": "tidak-dipakai", "alasan": "fixture"}
+            for k in _ga.kategori_raw_asset()}
+    _inv["environment"] = {
+        "status": "dipakai", "ref": "palet v4 §1L",
+        "sublayer": {n: {"status": "dipakai", "ref": "fixture"}
+                     for n in ("kota", "label", "jalan")}}
+    _beat = {"id": "B1-01", "visual": "peta", "level": "war",
+             "frame_km": 350, "resep_base": "palet-v4",
+             "negara_vo": [], "mask": [],
+             "environment_persen": 2.8,
+             "jangkar_lokasi": {"nama": "Tigris", "jenis": "sungai",
+                                "cara_baca": "berlabel"},
+             "furniture": ["subtitle", "border"],
+             "inventaris_aset": _inv}
     with tempfile.TemporaryDirectory() as td_s:
         td = pathlib.Path(td_s)
         plan = td / "plan.json"
         plan.write_text(json.dumps({"blok": [{"id": "B1", "beats": [
-            {"id": "B1-01", "visual": "peta", "level": "war", "km": 350}]}]}))
+            _beat]}]}))
         code, out = run("creator/scripts/audit_shotplan_qc.py", str(plan))
-        check("audit TEST-only findings exit 0 WARN", code == 0, out)
+        check("audit beat sah non-wash exit 0", code == 0, out)
         plan.write_text(json.dumps({"blok": [{"id": "B1", "beats": [
             {"id": "B1-01", "visual": "peta", "level": "tactical",
              "km": 1000}]}]}))

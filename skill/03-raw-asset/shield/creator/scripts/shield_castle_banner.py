@@ -1,4 +1,15 @@
-"""Base render + paper-UI kit (icons, banners, arrows, cards, frame)."""
+"""LEGACY base render + paper-UI kit (icons, banners, arrows, cards, frame).
+
+[LEGACY, lane A rescan P0-6, 2026-12-27] render_base di file ini
+adalah base-render lama per level region/tactical/war dengan wash
+kuat + palet per level — BUKAN base produksi (palet v4 +
+zoom kontinu, environment §1L) dan BUKAN rumah pin/shield:
+pin kota terkunci = aset alpha ../city-pin/result/, shield
+terkunci = aset CoA ../shield/result/ via shield_flag_coa.py.
+File ini dipertahankan sebagai kit legacy renderer lama
+(region_v17/tactical_v17/war_v18); jangan jadikan acuan base,
+pin, atau shield produksi baru.
+"""
 import math
 import numpy as np, cv2
 from PIL import Image, ImageDraw

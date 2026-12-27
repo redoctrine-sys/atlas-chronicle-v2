@@ -3,7 +3,7 @@
 
 Real shapes only: 01 stage-format script (templates.md section 5),
 02 vo_manifest.py writing the VO manifest from real WAV files, the
-seven real 03 result/MANIFEST.json inventories (plain list), a 04
+the real 03 result/MANIFEST.json inventories (plain list), a 04
 shot plan citing real locked inventory entries by name, the
 04->05 adapter feeding every 05 checker, 06 credits ledger, the
 combined per-unit manifest + assembly extras feeding the 07
@@ -45,8 +45,8 @@ STATUS: LOCKED BY SKIPPER 2026-12-25
 """
 REL_REF = ("rel-background/20261225-baghdad-rel-timeline-"
            "rel-background-background-baghdad.png")
-WORLD_REF = ("world-map/20261225-baghdad-environment-"
-             "world-map-base-3840.png")
+WORLD_REF = ("base-map/20261227-baghdad-environment-"
+             "base-map-palet-v4-world.png")
 WAR_REF = ("war-map/20261225-baghdad-environment-"
            "war-map-base-350-baghdad.webp")
 MANIFESTS = sorted(SKILL.glob("03-raw-asset/*/result/MANIFEST.json"))
@@ -171,8 +171,9 @@ def main():
             [u["id_baris"] for u in vo["unit"]]
             == ["P01", "B1-01", "B1-02"], json.dumps(vo)[:300])
 
-        # 03 seven real inventories
-        cek("03 seven real manifests present", len(MANIFESTS) == 7,
+        # 03 real inventories (17 at 2026-12-28; count follows
+        # the folders, a new raw-asset category updates this)
+        cek("03 real manifests present", len(MANIFESTS) == 17,
             str(MANIFESTS))
         for man in MANIFESTS:
             checker = next(man.parents[1].glob(

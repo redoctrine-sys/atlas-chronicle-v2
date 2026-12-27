@@ -75,9 +75,11 @@ def _tinta_area(rgb):
 
 
 def _validasi_area(areas):
+    # areas kosong sah: beat non-wash memakai jalur komposit
+    # yang sama (§1N satu stack; P1-4 review Opus 2026-12-27)
+    # supaya urutan layer tidak berubah saat wash menyala.
     if not areas:
-        raise ValueError("areas kosong; beat non-wash tidak "
-                         "memanggil renderer wash")
+        return []
     bersih = []
     for a in areas:
         nama = str(a.get("negara") or "").strip()
@@ -127,7 +129,8 @@ def deklarasi_dari_areas(areas, frame_km=None):
 
 def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
                   transisi="zoom-kontinu", sungai_mask=None,
-                  sungai_rgb=SUNGAI_RGB_V4, label_rgba=None,
+                  sungai_rgb=SUNGAI_RGB_V4, jalan_rgba=None,
+                  label_rgba=None,
                   pin_rgba=None, troop_rgba=None,
                   furniture_rgba=None, chip_rgba=None,
                   subtitle_rgba=None, api=False, scale_bar=False,
@@ -136,10 +139,14 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
 
     base_rgb: ndarray HxWx3 (base-map + base-wash palet v4
     sudah menyatu di base; renderer tidak menggrade ulang).
-    areas: [{negara, rgb, mask}] mask poligon polity sumber.
+    areas: [{negara, rgb, mask}] mask poligon polity sumber;
+    boleh kosong (non-wash) — jalur kompositnya sama persis.
     Layer opsional RGBA HxWx4 digambar persis urutan §1N:
-    sungai-jalan (mask) -> pin-kota -> troop-banner -> label
-    -> furniture -> chip-tahun -> subtitle.
+    sungai-jalan (sungai_mask lalu jalan_rgba, layer 4) ->
+    pin-kota -> troop-banner -> label -> furniture ->
+    chip-tahun -> subtitle. Jalan TIDAK lewat troop_rgba:
+    di atas pin saat wash dan di bawah pin saat non-wash
+    melanggar §1N (P1-4 review Opus 2026-12-27).
     Mengembalikan dict frame/layer/deklarasi/provenance.
     """
     if api:
@@ -228,12 +235,23 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
         if k_temu > 0:
             frame[temu_band] = frame[temu_band] * (1 - k_temu) \
                 + np.array(TINTA_GARIS_TEMU, np.float32) * k_temu
-    # Layer 4 sungai-jalan di atas wash.
+    # Layer 4 sungai-jalan di atas wash, di bawah pin (§1N).
     if sungai_mask is not None:
         sm = np.asarray(sungai_mask, dtype=bool)
         if sm.shape != (h, w):
             raise ValueError("sungai_mask != frame")
         frame[sm] = np.array(sungai_rgb, np.float32)
+
+    def komposit(frame, nama_layer, layer):
+        if layer is None:
+            return frame
+        rgba = np.asarray(layer, dtype=np.float32)
+        if rgba.shape != (h, w, 4):
+            raise ValueError("layer %s wajib HxWx4" % nama_layer)
+        alpha = (rgba[..., 3:4] / 255.0)
+        return frame * (1 - alpha) + rgba[..., :3] * alpha
+
+    frame = komposit(frame, "sungai-jalan", jalan_rgba)
     audit_label = []
     if labels is not None:
         if label_rgba is not None:
@@ -249,13 +267,7 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
             ("label", label_rgba), ("furniture", furniture_rgba),
             ("chip-tahun", chip_rgba),
             ("subtitle", subtitle_rgba)):
-        if layer is None:
-            continue
-        rgba = np.asarray(layer, dtype=np.float32)
-        if rgba.shape != (h, w, 4):
-            raise ValueError("layer %s wajib HxWx4" % nama_layer)
-        alpha = (rgba[..., 3:4] / 255.0)
-        frame = frame * (1 - alpha) + rgba[..., :3] * alpha
+        frame = komposit(frame, nama_layer, layer)
     return {
         "frame": np.clip(np.round(frame), 0, 255).astype(np.uint8),
         "deklarasi_wash": deklarasi_dari_areas(areas, frame_km),
@@ -272,15 +284,56 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
             "garis_temu": garis_temu_untuk_frame_km(frame_km),
             "level_dunia_tint_saja": dunia,
             "negara": [a["negara"] for a in areas],
+            "jalan_layer": "sungai-jalan" if jalan_rgba
+                           is not None else None,
             "piksel_garis_temu": int(temu_band.sum()),
             "audit_label": audit_label,
         },
     }
 
 
+def cek_cakupan_tint_mask(mask, nama="wash",
+                          maks_lubang_frac=0.002):
+    """[pesan FAIL] tint wajib penuh di interior border.
+
+    Tint opsi C 0,20 merata seluruh area (§1M terkunci);
+    lubang tertutup di dalam mask = interior tanpa tint
+    (temuan Skipper 2026-12-28 "tint wash kok ga penuh":
+    mask turunan selisih panel P04 berlubang 9.959px =
+    1,87% interior terisi, 16 lubang, terbesar 2.392px).
+    Mask dari poligon sumber (Cliopatria TEST) tidak
+    berlubang. Ambang 0,2% = angka checker untuk derau
+    raster tepi, bukan aturan Skipper. Mask yang memang
+    ber-enklave sah wajib dinyatakan, bukan dilonggarkan
+    diam-diam.
+    """
+    m = np.asarray(mask, dtype=bool)
+    if m.ndim != 2 or not m.any():
+        return ["mask %r kosong/bukan 2D; cakupan tint "
+                "NOT MEASURED" % nama]
+    from scipy import ndimage
+    lab, k = ndimage.label(~m)
+    tepi = set(np.unique(np.concatenate(
+        [lab[0], lab[-1], lab[:, 0], lab[:, -1]])).tolist())
+    lubang = [int((lab == i).sum()) for i in range(1, k + 1)
+              if i not in tepi]
+    total = sum(lubang)
+    interior = int(m.sum()) + total
+    frac = total / interior if interior else 0.0
+    if frac > maks_lubang_frac:
+        return ["wash %r tint tidak penuh: lubang interior "
+                "%dpx (%.2f%% interior, %d lubang, terbesar "
+                "%dpx) tanpa tint 0,20; pakai mask poligon "
+                "sumber, bukan mask turunan selisih panel "
+                "(§1M tint merata)"
+                % (nama, total, 100 * frac, len(lubang),
+                   max(lubang) if lubang else 0)]
+    return []
+
+
 def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
                       sungai_mask=None, label_rgba=None,
-                      frame_km=None):
+                      frame_km=None, jalan_rgba=None):
     """[pesan FAIL] deklarasi opsi C vs piksel hasil render.
 
     Interior (erosi melewati border, di luar sungai/label):
@@ -309,12 +362,15 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
     bebas = np.ones((h, w), bool)
     if sungai_mask is not None:
         bebas &= ~np.asarray(sungai_mask, dtype=bool)
+    if jalan_rgba is not None:
+        bebas &= np.asarray(jalan_rgba)[..., 3] == 0
     if label_rgba is not None:
         bebas &= np.asarray(label_rgba)[..., 3] == 0
     r_border = max(2, round(3.5 * w / 1920))
     galat = []
     for i, a in enumerate(areas, 1):
         m = lab == i
+        galat += cek_cakupan_tint_mask(m, a["negara"])
         interior = _erosi(m, r_border + 2) & bebas
         if interior.sum() < 50:
             galat.append("wash %r interior terukur %d px < 50; "

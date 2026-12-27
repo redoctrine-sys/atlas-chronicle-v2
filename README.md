@@ -5,7 +5,7 @@ old repository had too much overlap. The old repository is not deleted
 and not modified.
 
 The folder structure follows the stages of making a video: stage folders (`skill/01-script/` … `skill/08-qc/`), each with
-its own `README.md`, holding 19 skills in total. Before those
+its own `README.md`, holding 29 skills in total. Before those
 stages sits root `reference/`: `reference/skill/` holds the
 reference-deconstructor skill, `reference/episode/` the shelves
 (episode, then `raw/` cards and `result/` findings, each grouped
@@ -32,8 +32,9 @@ reference/             BEFORE the skill stages
   episode/             shelves: <episode>/raw + <episode>/result,
                       each grouped by target skill
 skill/
-  00-tools/           README + TOOLS.md only: which tools are used
-                      at which stage/skill (setup, before the
+  00-tools/           README + TOOLS.md + ENGINE-MAP.md: which
+                      tools are used at which stage/skill and
+                      the engine map (setup, before the
                       production stages; not a skill, no result/)
   block-result/       rendered block proof clips + contact sheets
                       (result shelf at the skill root, Skipper
@@ -76,7 +77,7 @@ fixtures in `scripts/tests/run_fixtures.py`).
 | Tool install list | `skill/00-tools/TOOLS.md` (list only) |
 | Script rules, templates, lint | `skill/01-script/script-forge/` |
 | VO rules, manifest contract, pace | `skill/02-voice-over/vo-production/` |
-| Asset files + asset rules (still, footage, environment, typography, icons/tokens, textures/frames, data sheets, rel thumbnail, rel timeline) | `skill/03-raw-asset/<skill>/` (`result/` for migrated asset files) |
+| Asset files + asset rules (still, footage, environment, typography, data sheets, rel thumbnail, rel timeline, flag, coa, troop, panah, shield, ship, city-pin, banner-label, kepung) | `skill/03-raw-asset/<skill>/` (`result/` for migrated asset files) |
 | Shot choice, beat grammar, zoom levels, Rel plan | `skill/04-shot-plan/story-and-shots/` |
 | Frame building: layout/lighting/colour, camera/motion/rigging, effects/state, VO sync | `skill/05-video-creator/scene|motion|effects|sync/` |
 | BGM/SFX choice, licence ledger | `skill/06-audio/bgm-sfx-creator/` |
@@ -221,3 +222,63 @@ deskripsinya. Bukan tabel/sheet gabungan. "Sudah
 terpakai" hanya bila masuk shot-plan instance + jalur
 renderer produksi; frame uji manual disebut uji, bukan
 terpakai (koreksi banner 19:07).
+
+## Entry point: persiapan, perintah yang ada, urutan QC
+
+Bagian ini hanya menunjuk perintah yang benar-benar ada di
+repo; aturan tetap di rumah skill masing-masing. **Jalur
+renderer yang sah/kanonik untuk episode 2+ masih vonis
+tertunda Skipper** (review Opus 2026-12-27 P0-2) — daftar
+perintah di bawah tidak menyatakan jalur mana pun kanonik,
+dan render full episode tetap ditahan sampai perintah baru
+Skipper. Lima vonis tertunda (FPS, jalur renderer sah,
+pemilik burn-in subtitle, titik hitung wash hilang, status
+kunci mask+banner) tidak diputuskan di sini.
+
+Persiapan clone baru:
+
+```text
+git lfs install
+git lfs pull        # binary raw-asset/block-result adalah objek LFS;
+                    # tanpa ini font/peta terbaca pointer, bukan file
+```
+
+Baca berurutan: README ini -> README tahap -> README skill
+-> `SKILL.md` skill itu -> file aturan yang ditunjuknya.
+Contoh plan prolog yang berlaku:
+`skill/04-shot-plan/story-and-shots/result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v2.0.0.json`
+(v1.0.0 di folder yang sama SUPERSEDED, jangan ditiru).
+
+Perintah yang ada (dari root repo):
+
+```text
+# kepemilikan satu-aturan-satu-rumah
+python3 scripts/check_ownership.py
+
+# gate 04 shot-plan (sheet = sebelum render; render menulis bukti G-SHOT)
+python3 skill/04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py \
+  --manifest <plan.json> --stage sheet
+python3 skill/04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py \
+  --manifest <plan.json> --stage render --script <naskah.md> \
+  --vo-manifest <vo-manifest.json> --asset-manifest <MANIFEST.json> \
+  --tulis-bukti <bukti-gshot.json>
+
+# segmen peta dari beat JSON (beat berisi sekuens -> mp4);
+# status jalur ini sebagai jalur sah = vonis tertunda, lihat atas
+python3 skill/05-video-creator/motion/creator/scripts/render_frame_peta.py \
+  --beat beat.json --out segmen.mp4
+
+# gate 08: preflight menjalankan gate aturan + piksel;
+# video_qc memeriksa file hasil assembly
+python3 skill/08-qc/video-qa/creator/scripts/preflight.py --assets <assets> --help
+python3 skill/08-qc/video-qa/review-qc/scripts/video_qc.py --help
+```
+
+Urutan QC (satu urutan, murah dulu): `check_ownership.py`
+-> gate 04 `shotplan_check.py --stage sheet` -> contact
+sheet divonis mata Skipper -> gate 04 `--stage render` +
+bukti G-SHOT terikat hash -> render segmen -> preflight 08
+(gate aturan `gate_aturan.py` + gate piksel, bukti G-SHOT
+diverifikasi `--cek-bukti`) -> continuity-review -> assembly
+07 -> `video_qc.py` + checklist 08 -> mata/telinga Skipper.
+NOT MEASURED bukan PASS di tahap mana pun.

@@ -91,14 +91,22 @@ FAIL, bukan "tidak terukur lalu lolos".
   Non-wash biasa tetap sah seperti sebelumnya
   (`negara_vo=[]` + `mask=[]`, label bukan highlight §1M).
 - [LOCKED Skipper 2026-12-27 16:31] `furniture_tunggal`:
-  chip tahun dan subtitle masing-masing tepat 1 per beat.
-  Beat ber-subtitle/tahun wajib deklarasi jumlah
+  chip tahun dan subtitle masing-masing tepat 1 **pada satu
+  waktu** per beat (skema kanonik 04-08, rumah tertulis
+  `04-shot-plan` manifest-contract). Beat ber-subtitle/
+  tahun wajib deklarasi jumlah
   `furniture_tunggal{chip_tahun:1, subtitle:1}` (alias
   `chip_tahun_jumlah`/`subtitle_jumlah` diterima, di dalam
   objek itu atau field beat); tanpa deklarasi FAIL, jumlah
   ≠1 (dobel maupun nol) FAIL, dan entri subtitle/chip-tahun
   dobel di daftar `furniture[]` FAIL walau deklarasi
-  menyatakan 1.
+  menyatakan 1. Daftar kartu detik tetap
+  `subtitle_kartu[]{teks,mulai_detik,selesai_detik}` boleh
+  banyak asal intervalnya tidak tumpang tindih — kartu
+  berganti di dalam beat sah, dua tampil bersamaan FAIL;
+  daftar string >1 tanpa waktu FAIL. Pemilik burn-in
+  subtitle (05/07) vonis tertunda; gate ini hanya menilai
+  jadwal tampilnya.
 - [LOCKED Skipper 2026-12-27 16:31] `sfx_terpasang`: tiap
   beat wajib `sfx{direncanakan:[{cue, detik, file}],
   terpasang:true}` atau `sfx_alasan_tanpa` eksplisit.
@@ -410,8 +418,22 @@ FAIL, bukan "tidak terukur lalu lolos".
   chip tahun code merah blip putih §1O, C3c dihapus;
   deklarasi chip_c3c:true / model lain FAIL model_30s.
 
-- Gate `banner_layer` + model_30s wajib beat peta
-  [audit keputusan Skipper 2026-12-27 20:00]: beat peta
-  tanpa model_acuan/deklarasi_model_30s FAIL; banner
-  tanpa layer1+layer2 atau CoA tidak centered
-  margin<8px FAIL.
+- Gate `banner_layer` + model_30s, skema kanonik 04-08
+  [audit keputusan Skipper 2026-12-27 20:00; skema
+  disatukan review Opus P0-5/P0-7 2026-12-28, rumah
+  tertulis `04-shot-plan` manifest-contract, satu definisi
+  cek environment `model_30s.py` dipakai gate 04+08]:
+  gate model 30s **hanya beat zoom kontinu** — beat
+  kontinu tanpa `model_acuan:"prolog-30s-manual"` +
+  deklarasi_model_30s lengkap FAIL di 04 dan 08; beat
+  war/micro tanpa deklarasi 30s lolos gate ini. Banner
+  kanonik `pasukan[].banner{layer1_ref,layer2_ref,
+  coa_centered,margin_px>=8}`; banner tampil tanpa
+  deklarasi dua layer FAIL (field atas `banner[].layer1`/
+  `layer2` alias deprecated yang masih diterima di 08,
+  isinya tetap dicek; set file banner UJI belum dikunci,
+  vonis status kunci tertunda). Environment ≤5% kanonik
+  `environment_overlay{frame_px,bbox_terburuk[]}` dihitung
+  checker; `environment_persen` angka jadi alias
+  deprecated cadangan. Ambang merah chip satu konstanta
+  bersama `model_30s.AMBANG_MERAH_*` gate 04+08.

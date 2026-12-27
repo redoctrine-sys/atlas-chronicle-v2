@@ -15,7 +15,9 @@ import numpy as np
 sys.path.insert(0, os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..", "..",
     "creator", "scripts"))
-from renderer_opsi_c import (buat_label_layer, cek_piksel_opsi_c,
+from renderer_opsi_c import (buat_label_layer,
+                             cek_cakupan_tint_mask,
+                             cek_piksel_opsi_c,
                              render_opsi_c)
 
 H, W = 540, 960
@@ -145,6 +147,48 @@ cek("deklarasi dunia tanpa border",
 cek("frame dunia berborder FAIL gate piksel",
     any("level dunia" in g for g in cek_piksel_opsi_c(
         hasil["frame"], base, areas, frame_km=12000)))
+
+# P1-4: jalan di layer sungai-jalan (§1N #4), di atas wash,
+# di bawah pin; urutan sama ada/tidak ada wash (satu komposit).
+jalan = np.zeros((H, W, 4), np.uint8)
+jalan[260:270, 200:700] = (30, 90, 160, 255)   # garis jalan
+jalan[288:298, 200:700] = (30, 90, 160, 255)
+pin = np.zeros((H, W, 4), np.uint8)
+pin[250:300, 350:385] = (200, 30, 30, 255)     # pin menimpa jalan
+for nama, ar in (("wash", areas), ("non-wash", [])):
+    fr = render_opsi_c(base, ar, frame_km=1800,
+                       jalan_rgba=jalan, pin_rgba=pin,
+                       label_rgba=label)["frame"]
+    cek("jalan di atas base/wash, %s" % nama,
+        tuple(fr[265, 600]) == (30, 90, 160),
+        str(tuple(fr[265, 600])))
+    cek("pin di atas jalan (bukan sebaliknya), %s" % nama,
+        tuple(fr[293, 365]) == (200, 30, 30),
+        str(tuple(fr[293, 365])))
+    cek("label di atas pin+jalan, %s" % nama,
+        tuple(fr[262, 365]) == (62, 44, 28),
+        str(tuple(fr[262, 365])))
+cek("gate piksel non-wash areas=[] lolos, jalan dikecualikan",
+    cek_piksel_opsi_c(
+        render_opsi_c(base, [], frame_km=1800,
+                      jalan_rgba=jalan)["frame"],
+        base, [], jalan_rgba=jalan) == [])
+
+# Tint penuh interior (Skipper 2026-12-28): mask berlubang
+# tertutup FAIL cakupan tint + gate piksel; mask utuh lolos.
+mask_lubang = mask_a.copy()
+mask_lubang[220:280, 320:400] = False
+cek("mask berlubang FAIL cakupan tint",
+    any("tint tidak penuh" in g for g in
+        cek_cakupan_tint_mask(mask_lubang, "abbasid")))
+cek("mask utuh lolos cakupan tint",
+    cek_cakupan_tint_mask(mask_a, "abbasid") == [])
+areas_lubang = [dict(areas[0], mask=mask_lubang), areas[1]]
+cek("gate piksel mask berlubang FAIL tint tidak penuh",
+    any("tint tidak penuh" in g for g in cek_piksel_opsi_c(
+        render_opsi_c(base, areas_lubang,
+                      frame_km=1800)["frame"],
+        base, areas_lubang, frame_km=1800)))
 
 print("FAILURES:", fails if fails else "none")
 sys.exit(1 if fails else 0)

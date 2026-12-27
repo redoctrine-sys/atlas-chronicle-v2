@@ -1,5 +1,10 @@
 # Changelog — sync
 
+## [1.4.1] - 2026-12-28
+
+- Who: Kowalski Lane C, paket perbaikan tanpa-vonis review Opus repo keseluruhan, persetujuan Skipper 2026-12-28 05:49 WIB. Tanpa commit/push/hapus/unduh; lima vonis tertunda tidak dikunci.
+- What: pengecualian onset wash menunggu kamera settle (§1O/§1M) dari batas onset maksimal 1 detik.
+- Why: review Opus P2.
 ## [1.4.0] - 2026-12-26
 
 - Who: Kowalski (lane C2) + Opus review, Skipper order 2026-12-26 23:05-23:06 WIB (loop review-perbaiki).

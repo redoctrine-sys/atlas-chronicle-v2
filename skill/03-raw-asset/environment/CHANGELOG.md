@@ -1,5 +1,23 @@
 # Changelog — environment
 
+## [6.26.4] - 2026-12-28
+
+- Who: Kowalski, temuan Skipper 2026-12-28 06:36 WIB tint wash tidak penuh + pin/label/jalan kegeser pada klip bukti UJI. Tanpa commit/push/hapus/render full; lima vonis tertunda.
+- What: cek_cakupan_tint_mask di renderer_opsi_c (lubang interior >0,2% FAIL, dipanggil cek_piksel_opsi_c) + aturan QC §1M mask turunan selisih panel dilarang; bukti render ulang memakai mask poligon Cliopatria Abbasid TEST. Tes mask berlubang/utuh.
+- Why: mask turunan P04 berlubang 1,87% interior sehingga tint 0,20 tidak penuh di dalam border.
+
+## [6.26.3] - 2026-12-28
+
+- Who: Kowalski lane C (teks/contoh), paket tanpa-vonis review Opus; Skipper 05:49 WIB "Boleh, lanjutkan proses repo itu".
+- What: P1-7 teks perintah sekuens dibetulkan (--beat beat.json --out segmen.mp4, beat berisi sekuens); §1O judul PERTANYAAN TERBUKA menjadi SELESAI + gate model-30s hanya zoom kontinu di 04+08 + field environment_overlay (alias deprecated dicatat); CATALOG judul Riwayat v1, bukan status aset.
+- Why: teks/contoh basi mengajarkan hal yang sudah digantikan; lima vonis tertunda tidak dikunci.
+
+## [6.26.2] - 2026-12-28
+
+- Who: Kowalski lane A (Gate+Skema) + lane B (renderer), paket tanpa-vonis review Opus disetujui Skipper 2026-12-28 05:37 WIB.
+- What: model_30s.py jadi modul cek bersama gate 04+08 (P0-5/P0-7): cek_model_30s_beat hanya zoom kontinu (war/micro bebas deklarasi 30s), cek_kartu_subtitle satu pada satu waktu, persen_environment_overlay, cek_banner_dua_layer, ambang merah satu konstanta (P2 GA 50 lawan SC 60 disatukan; angka checker). Docstring "pertanyaan terbuka 8-15" diganti SELESAI (vonis 19:53-20:03 sudah tercatat). Tes war/micro/kontinu + kartu/overlay/banner/merah.
+- What (lane B): P1-4 renderer_opsi_c parameter jalan_rgba di layer sungai-jalan §1N #4 (di atas wash, di bawah pin), areas=[] non-wash jalur komposit sama; cek_piksel_opsi_c mengecualikan piksel jalan dari ukur tint/border.
+- Why: satu definisi deklarasi, gate 04 dan 08 tidak lagi beda skema/ambang; jalan sebelumnya troop_rgba melanggar §1N. Status kunci mask+banner tidak diputuskan (UJI/TEST tertunda).
 ## [6.26.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

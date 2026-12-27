@@ -55,12 +55,23 @@ konsekuensi gate-nya di 08-qc:
   WIB] ("Perbaiki dong. Buat aturan qc juga tentang ini.
   Jangan sampai lolos qc"): wash_bentuk (highlight lokasi
   wash wajib poligon polity Cliopatria, elips/skematik/
-  lingkaran FAIL), furniture_tunggal (chip tahun + subtitle
-  masing-masing tepat 1 per beat), sfx_terpasang (cue SFX
+  lingkaran FAIL), furniture_tunggal (chip tahun tepat 1;
+  subtitle satu pada satu waktu — daftar kartu detik tetap
+  subtitle_kartu[] boleh berganti di dalam beat, dua tampil
+  bersamaan FAIL), sfx_terpasang (cue SFX
   direncanakan wajib terpasang, atau alasan tanpa SFX
   eksplisit), transisi_timing_vo (zoom/match-zoom menyatu
   jendela VO beat; cut bersih bebas timing). Skema beat
   persisnya di creator/video-qa-rules.md.
+- skema kanonik 04-08 (review Opus P0-5/P0-7, 2026-12-28;
+  rumah tertulis manifest-contract.md 04): gate model 30s
+  hanya zoom kontinu (war/micro tanpa deklarasi 30s lolos);
+  environment dibaca dari environment_overlay kanonik
+  (environment_persen alias deprecated), banner dari
+  pasukan[].banner.layer1_ref/layer2_ref (banner[].layer1/
+  layer2 deprecated). Cek deklarasi 30s, kartu subtitle,
+  persen overlay, banner dua layer, dan ambang merah satu
+  definisi bersama gate 04 di environment model_30s.py.
 
 Semua temuan di sini tingkat ERROR/FAIL: aturan di atas
 [LOCKED], bukan [TEST]. Fungsi murni, tanpa I/O selain membaca
@@ -81,7 +92,12 @@ try:
     from wash_warna import cek_deklarasi_wash as _cek_deklarasi_wash
     from layer_peta import cek_deklarasi_layer as _cek_deklarasi_layer
     from renderer_opsi_c import cek_piksel_opsi_c as _cek_piksel_opsi_c
-    from model_30s import cek_deklarasi_model_30s as _cek_model_30s
+    from model_30s import (cek_model_30s_beat as _cek_model_30s_beat,
+        cek_kartu_subtitle as _cek_kartu_subtitle,
+        merah_rgb as _merah_rgb,
+        persen_environment_overlay as _persen_overlay,
+        ENV_OVERLAY_MAKS_PERSEN as _ENV_MAKS_PERSEN,
+        cek_banner_dua_layer as _cek_banner)
 except ImportError:  # salinan di luar layout repo: gagal tertutup
     def _cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
                             frame_km=None):
@@ -95,9 +111,30 @@ except ImportError:  # salinan di luar layout repo: gagal tertutup
         return ['renderer_opsi_c.py (environment §1M) tidak '
                 'ditemukan; piksel wash NOT MEASURED']
 
-    def _cek_model_30s(deklarasi, frame_km=None):
+    def _cek_model_30s_beat(zoom_jenis, model_acuan, deklarasi,
+                            frame_km=None):
+        if str(zoom_jenis or '').strip().lower() in ('war', 'micro'):
+            return []
         return ['model_30s.py (environment §1O) tidak tersedia; '
                 'gagal tertutup']
+
+    def _cek_kartu_subtitle(kartu):
+        return ['model_30s.py tidak tersedia; kartu subtitle '
+                'satu-pada-satu-waktu NOT MEASURED']
+
+    def _merah_rgb(rgb):
+        return False
+
+    def _persen_overlay(overlay):
+        return None, ['model_30s.py tidak tersedia; '
+                      'environment_overlay NOT MEASURED']
+
+    _ENV_MAKS_PERSEN = 5.0
+
+    def _cek_banner(pasukan=None, banner_lama=None,
+                    banner_tampil=False):
+        return ['model_30s.py tidak tersedia; banner dua '
+                'layer NOT MEASURED'] if banner_tampil else []
     def _cek_deklarasi_layer(deklarasi):
         return ['layer_peta.py (environment §1N) tidak '
                 'ditemukan; urutan layer NOT MEASURED, beat '
@@ -242,8 +279,8 @@ def _warna(v):
 def _merah(v):
     rgb = _warna(v)
     if rgb:
-        return rgb[0] >= 120 and rgb[0] - rgb[1] >= 50 \
-            and rgb[0] - rgb[2] >= 50
+        # Ambang satu konstanta bersama gate 04 (model_30s).
+        return _merah_rgb(rgb)
     return str(v or '').strip().lower() in ('merah', 'red', 'pop-up-merah',
                                             'popup-merah', 'tahun-merah')
 
@@ -470,32 +507,33 @@ def cek_beat_aturan(beat, shot=None):
             add('layer_peta', '%s: %s' % (bid, pesan))
 
     # --- model acuan prolog 30s manual §1O --------------------------
+    # P0-5: hanya zoom kontinu yang kena gate model 30s;
+    # war/micro tanpa deklarasi 30s lolos (cek bersama gate
+    # 04 di model_30s.cek_model_30s_beat; level world = ujung
+    # zoom kontinu). Kontinu tanpa deklarasi lengkap FAIL.
     if peta:
         _ma, _ada_ma = _ambil(beat, shot, 'model_acuan')
         _dm, _ada_dm = _ambil(beat, shot, 'deklarasi_model_30s')
-        # Model 30s acuan wajib beat peta [Skipper 19:38]:
-        # menghilangkan deklarasi tidak boleh lolos gate.
-        if not _ada_ma or str(_ma).strip() != 'prolog-30s-manual':
-            add('model_30s', '%s: model_acuan wajib '
-                'prolog-30s-manual (environment §1O)' % bid)
-        for pesan in _cek_model_30s(_dm if _ada_dm else None,
-                                    frame_km):
+        for pesan in _cek_model_30s_beat(
+                level, _ma if _ada_ma else None,
+                _dm if _ada_dm else None, frame_km):
             add('model_30s', '%s: %s' % (bid, pesan))
-        # Banner dua layer: deklarasi wajib bila banner tampil
+        # Banner dua layer skema kanonik 04:
+        # pasukan[].banner.layer1_ref/layer2_ref; field atas
+        # banner[].layer1/layer2 alias deprecated. Deklarasi
+        # wajib bila banner tampil (furniture/wujud banner).
+        _pasukan, _ada_pasukan = _ambil(beat, shot, 'pasukan')
         _bn, _ada_bn = _ambil(beat, shot, 'banner')
-        if _ada_bn and _bn:
-            for _e in (_bn if isinstance(_bn, list) else [_bn]):
-                if not isinstance(_e, dict) or not _e.get('layer1') \
-                        or not _e.get('layer2'):
-                    add('banner_layer', '%s: banner wajib layer1 '
-                        'base alpha + layer2 CoA aset terpisah '
-                        '(banner-label terkunci 19:24)' % bid)
-                elif _e.get('coa_centered') is not True or \
-                        not isinstance(_e.get('margin_px'), (int, float)) \
-                        or _e['margin_px'] < 8:
-                    add('banner_layer', '%s: CoA banner wajib '
-                        'centered margin>=8px dari border '
-                        'bendera (terkunci 19:23)' % bid)
+        _furn_nama = {j for j, _s in _furniture(beat, shot)}
+        _banner_tampil = 'banner' in _furn_nama or bool(_bn) or (
+            isinstance(_pasukan, list) and any(
+                isinstance(p, dict) and p.get('wujud') == 'banner'
+                for p in _pasukan))
+        for pesan in _cek_banner(
+                pasukan=_pasukan if _ada_pasukan else None,
+                banner_lama=_bn if _ada_bn else None,
+                banner_tampil=_banner_tampil):
+            add('banner_layer', '%s: %s' % (bid, pesan))
 
     # --- wash hanya negara VO / area event; non-wash sah ------------
     if peta:
@@ -871,7 +909,15 @@ def cek_beat_aturan(beat, shot=None):
             'wajib dinyatakan world-map (bukan still)' % bid)
 
     # --- environment <=5% -------------------------------------------
+    # Skema kanonik 04: environment_overlay{frame_px,
+    # bbox_terburuk[]} dihitung checker (satu definisi
+    # model_30s.persen_environment_overlay, sama dengan gate
+    # 04). environment_persen angka jadi = alias deprecated,
+    # diterima hanya sebagai cadangan; keduanya dinyatakan
+    # tetapi beda = FAIL (bukan dua skema diam-diam).
     if peta:
+        overlay, ada_overlay = _ambil(beat, shot,
+                                      'environment_overlay')
         persen, ada_persen = _ambil(
             beat, shot, 'environment_persen', 'environment_pct',
             'persen_environment', 'environment_screen_pct')
@@ -879,23 +925,53 @@ def cek_beat_aturan(beat, shot=None):
                                          dict):
             persen = inventaris['environment'].get('persen')
             ada_persen = persen is not None
+        persen_terukur = None
+        if ada_overlay:
+            persen_terukur, pesan_overlay = _persen_overlay(overlay)
+            for pesan in pesan_overlay:
+                add('environment_persen', '%s: %s' % (bid, pesan))
+        if persen_terukur is not None:
+            if ada_persen and _angka(persen) and abs(
+                    float(persen) - persen_terukur) > 0.1:
+                add('environment_persen',
+                    '%s: environment_persen %g (deprecated) beda '
+                    'dari environment_overlay terukur %.2f%%; '
+                    'satu skema kanonik environment_overlay '
+                    '(manifest-contract 04)'
+                    % (bid, persen, persen_terukur))
+            persen, ada_persen = persen_terukur, True
         if not ada_persen or not _angka(persen):
             add('environment_persen',
-                '%s: beat peta tanpa environment_persen terukur; '
-                'environment <=5%% layar wajib dinyatakan angka '
-                '(shot-rules prolog)' % bid)
-        elif float(persen) > 5.0:
+                '%s: beat peta tanpa environment_overlay '
+                'terukur; environment <=5%% layar wajib '
+                'dinyatakan environment_overlay{frame_px, '
+                'bbox_terburuk[]} (skema kanonik 04; '
+                'environment_persen deprecated)' % bid)
+        elif float(persen) > _ENV_MAKS_PERSEN:
             add('environment_persen',
                 '%s: environment %.2f%% layar > 5%%; environment '
                 'furniture/dressing maks 5%% frame' % (bid, persen))
 
     # --- subtitle light ---------------------------------------------
+    # Bentuk kanonik 04 bersarang deklarasi_warna.subtitle_fill
+    # dibaca juga; field lepas subtitle_fill dkk alias lama.
+    _fill_subtitle = []
     for kunci in ('subtitle_fill', 'subtitle_box_color',
                   'plaque_color', 'fill_subtitle', 'subtitle_style'):
         nilai, ada = _ambil(beat, shot, kunci)
-        if ada and (_gelap(nilai)
-                    or 'hitam' in str(nilai).lower()
-                    or 'black' in str(nilai).lower()):
+        if ada:
+            _fill_subtitle.append((kunci, nilai))
+    for sumber in (beat, shot):
+        dw = sumber.get('deklarasi_warna') if isinstance(
+            sumber, dict) else None
+        if isinstance(dw, dict) and dw.get('subtitle_fill') is not None:
+            _fill_subtitle.append(
+                ('deklarasi_warna.subtitle_fill',
+                 dw['subtitle_fill']))
+            break
+    for kunci, nilai in _fill_subtitle:
+        if _gelap(nilai) or 'hitam' in str(nilai).lower() \
+                or 'black' in str(nilai).lower():
             add('subtitle_light',
                 '%s: %s %r fill subtitle hitam dilarang; box '
                 'subtitle light/subtle, subtitle tetap wajib '
@@ -1009,9 +1085,13 @@ def cek_beat_aturan(beat, shot=None):
                 'war/micro saja, world/kontinu tanpa legend (§1A)'
                 % (bid, level))
 
-    # --- furniture tunggal: chip tahun + subtitle tepat 1 -------
+    # --- furniture tunggal: chip tahun tepat 1, subtitle -------
+    # --- satu pada satu waktu -----------------------------------
     # [LOCKED Skipper 2026-12-27 16:31] chip/subtitle prolog
-    # P03-P04 dobel.
+    # P03-P04 dobel. P0-7: yang dilarang dua subtitle tampil
+    # bersamaan; daftar kartu detik tetap subtitle_kartu[]
+    # berganti di dalam beat sah (cek bersama model_30s).
+    # Pemilik burn-in subtitle vonis tertunda, netral di sini.
     furn_mentah, _ = _ambil(beat, shot, 'furniture')
     jenis_furn = []
     for item in _daftar(furn_mentah):
@@ -1026,26 +1106,30 @@ def cek_beat_aturan(beat, shot=None):
     if n_sub_furn > 1:
         add('furniture_tunggal',
             '%s: furniture subtitle %d entri (dobel); subtitle '
-            'tepat 1 per beat [LOCKED Skipper 2026-12-27 16:31]'
-            % (bid, n_sub_furn))
+            'satu pada satu waktu per beat [LOCKED Skipper '
+            '2026-12-27 16:31]' % (bid, n_sub_furn))
     if n_chip_furn > 1:
         add('furniture_tunggal',
             '%s: furniture chip tahun %d entri (dobel); chip '
             'tahun tepat 1 per beat [LOCKED Skipper 2026-12-27 '
             '16:31]' % (bid, n_chip_furn))
     ber_subtitle = n_sub_furn > 0
-    for kunci in ('subtitle', 'subtitle_teks', 'teks_subtitle',
-                  'subtitle_fill', 'subtitle_box_color',
-                  'fill_subtitle', 'subtitle_style'):
+    for kunci in ('subtitle_kartu', 'subtitle', 'subtitle_teks',
+                  'teks_subtitle', 'subtitle_fill',
+                  'subtitle_box_color', 'fill_subtitle',
+                  'subtitle_style'):
         nilai, ada = _ambil(beat, shot, kunci)
         if ada and nilai:
             ber_subtitle = True
-            if isinstance(nilai, (list, tuple)) and len(nilai) > 1 \
-                    and kunci in ('subtitle', 'subtitle_teks',
-                                  'teks_subtitle'):
-                add('furniture_tunggal',
-                    '%s: %s %d entri (dobel); subtitle tepat 1 '
-                    'per beat' % (bid, kunci, len(nilai)))
+            if kunci in ('subtitle_kartu', 'subtitle',
+                         'subtitle_teks', 'teks_subtitle') \
+                    and isinstance(nilai, (list, tuple)):
+                # Daftar kartu detik tetap boleh banyak asal
+                # tidak tumpang tindih; daftar string dobel
+                # tanpa waktu tetap FAIL (cek bersama 04/08).
+                for pesan in _cek_kartu_subtitle(list(nilai)):
+                    add('furniture_tunggal',
+                        '%s: %s: %s' % (bid, kunci, pesan))
     ber_chip = n_chip_furn > 0
     for kunci in ('tahun', 'tahun_layar', 'year', 'chip_tahun'):
         nilai, ada = _ambil(beat, shot, kunci)
@@ -1086,10 +1170,16 @@ def cek_beat_aturan(beat, shot=None):
                 '(atau %s) [LOCKED Skipper 2026-12-27 16:31]'
                 % (bid, nama, kunci_jumlah))
         elif ada_jumlah and not (_angka(jumlah) and jumlah == 1):
+            # subtitle:1 = satu tampil pada satu waktu (kartu
+            # detik tetap boleh berganti); chip tahun:1 tepat
+            # satu chip. Keduanya dobel/nol FAIL.
             add('furniture_tunggal',
-                '%s: jumlah %s %r, wajib tepat 1 per beat '
+                '%s: jumlah %s %r, wajib 1 (%s) per beat '
                 '(dobel/nol FAIL) [LOCKED Skipper 2026-12-27 '
-                '16:31]' % (bid, nama, jumlah))
+                '16:31]' % (bid, nama, jumlah,
+                            'satu pada satu waktu'
+                            if nama == 'subtitle'
+                            else 'tepat satu'))
 
     # --- SFX terpasang -------------------------------------------
     # [LOCKED Skipper 2026-12-27 16:31] SFX prolog belum dipasang.

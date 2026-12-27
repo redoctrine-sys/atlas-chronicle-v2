@@ -1,5 +1,16 @@
 # Changelog — video-qa
 
+## [1.16.3] - 2026-12-28
+
+- Who: Kowalski lane C (teks/contoh), paket tanpa-vonis review Opus; Skipper 05:49 WIB "Boleh, lanjutkan proses repo itu".
+- What: video-qa-rules skema kanonik 04-08 + furniture_tunggal satu subtitle pada satu waktu; checklist gate aturan diselaraskan.
+- Why: teks/contoh basi mengajarkan hal yang sudah digantikan; lima vonis tertunda tidak dikunci.
+
+## [1.16.2] - 2026-12-28
+
+- Who: Kowalski lane A (Gate+Skema), paket tanpa-vonis review Opus disetujui Skipper 2026-12-28 05:37 WIB.
+- What: gate_aturan membaca skema kanonik 04 (P0-5/P0-7): gate model 30s hanya zoom kontinu (war/micro tanpa deklarasi 30s lolos, kontinu tanpa deklarasi lengkap FAIL), environment dari environment_overlay terhitung checker (environment_persen deprecated cadangan, beda dari overlay FAIL), banner dari pasukan[].banner.layer1_ref/layer2_ref (banner[].layer1/layer2 deprecated; set banner UJI belum dikunci), subtitle_kartu[] detik tetap satu pada satu waktu (berganti boleh, tumpang tindih FAIL; pemilik burn-in tertunda, netral), deklarasi_warna.subtitle_fill bersarang dibaca, ambang merah satu konstanta bersama gate 04. Semua cek bersama model_30s.py, bukan salinan.
+- Why: gate 08 menolak war/micro jujur dan plan sah 04; satu skema kanonik 04-08 di manifest-contract 04.
 ## [1.16.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

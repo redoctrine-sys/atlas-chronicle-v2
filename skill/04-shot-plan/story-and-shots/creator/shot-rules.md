@@ -82,7 +82,12 @@ nothing below decides a pending verdict.
   dihapus semua, Prolog section below); its honest entry is
   tidak-dipakai with that reason.
 - Worked example (labelled CONTOH, not a locked plan):
-  `result/shot-manifest/20261227-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v1.0.0.json`
+  `result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v2.0.0.json`
+  (zoom kontinu tanpa loncat, deklarasi_layer/model 30s/
+  environment_overlay/subtitle_kartu lengkap, base palet
+  v4; v1.0.0 di folder yang sama SUPERSEDED 2026-12-28 —
+  zoom loncat + regional A komposit + tanpa deklarasi
+  model 30s, jangan ditiru, file dipertahankan riwayat)
   — Rel Thumbnail/Rel Timeline (tile prolog = world map, not
   still P02, Skipper 2026-12-27 14:19) → world non-wash →
   zoom menengah → zoom dekat, kota/label/jalan dipakai on the
@@ -575,9 +580,12 @@ regeneration.
   changing); a black fill/box for the year is not used, and a
   red year fill while the year stays the same FAILs. Deklarasi
   `tahun_layar` + `deklarasi_warna{tahun_berubah, tahun_fill}`:
-  berganti wajib `tahun_fill` merah terbaca (checker: R≥120,
-  R−G≥60, R−B≥60; event red 154,44,36 lolos, INK/hitam gagal),
-  tetap wajib `tahun_fill: null`. Checker melacak tahun beat
+  berganti wajib `tahun_fill` merah terbaca (satu konstanta
+  ambang merah checker bersama gate 04+08 di environment
+  `model_30s.AMBANG_MERAH_*`; event red 154,44,36 dan blip
+  179,38,30 lolos, INK/hitam/parchment gagal), tetap wajib
+  `tahun_fill: null` atau parchment chip §1O
+  (248,235,203) — merah menetap FAIL. Checker melacak tahun beat
   sebelumnya; deklarasi berubah yang salah FAIL.
 - Subtitle box light/subtle, bukan hitam: the subtitle fill
   box is light and subtle, never a black box. Subtitles
@@ -739,14 +747,21 @@ regeneration.
 ## Model acuan prolog 30s manual [Skipper 2026-12-27 19:38]
 
 - Canonical home environment §1O; di sini konsekuensi
-  shot-plan saja, angka tidak disalin. Beat peta model ini
-  menyatakan `model_acuan:"prolog-30s-manual"` +
+  shot-plan saja, angka tidak disalin. **Gate model 30s
+  hanya mengenai beat zoom kontinu** (gate 04
+  `shotplan_check.py` + gate 08 `gate_aturan.py`, satu
+  definisi environment `model_30s.py`, skema kanonik 04-08
+  di manifest-contract): beat kontinu menyatakan
+  `model_acuan:"prolog-30s-manual"` +
   `deklarasi_model_30s` lengkap (pin aset berhierarki, jalan
   per pita zoom, base_sumber, furniture segar, tanpa warp/
   border frame, wash reveal sesudah kamera settle, chip
   merah hanya tahun berganti, SFX terikat reveal, encode
   medium, blend ujung zoom 7 frame awal + 8 frame akhir
-  ala 30s); gate 08 `model_30s` FAIL bila menyimpang.
+  ala 30s); hilang/menyimpang FAIL gate 04 dan 08.
+  Beat war/micro tanpa deklarasi model 30s lolos gate
+  ini (road dilarang §1G, base generatif); aturan
+  war/micro lain tetap berlaku.
 - Shot-plan menulis momen reveal wash + cue SFX-nya, timing
   ganti kartu subtitle, dan durasi ken-burns still per beat;
   renderer tidak menggesernya diam-diam.
@@ -758,7 +773,7 @@ regeneration.
   `mask_coverage_luar_panel:0` + `bingkai_pucat:false` +
   `warp_kanvas:"transparan-coverage-nol"` di
   deklarasi_model_30s; coverage luar panel bukan 0 /
-  bingkai pucat = FAIL gate 08 `model_30s` (§1O).
+  bingkai pucat = FAIL gate 04+08 `model_30s` (§1O).
 - Blend ujung zoom selesai [Skipper 2026-12-27 19:43
   "Sesuai dengan yang 30s"]: blend 7/8 frame = grammar,
   dinyatakan di deklarasi_model_30s (§1O).
@@ -771,8 +786,12 @@ regeneration.
   "Ikuti 30s"]: ganti kartu subtitle pada detik tetap yang
   ditulis shot-plan per beat ala 30s manual, deklarasi
   `subtitle_timing:"detik-tetap"`; bobot panjang teks ala
-  prolog full ditolak gate 08 `model_30s`, renderer/
-  assembly tidak menghitung ulang (§1O).
+  prolog full ditolak gate 04+08 `model_30s`, renderer/
+  assembly tidak menghitung ulang (§1O). Kartu dinyatakan
+  `subtitle_kartu[]{teks,mulai_detik,selesai_detik}`:
+  boleh banyak asal satu tampil pada satu waktu (interval
+  tidak tumpang tindih); pemilik burn-in subtitle vonis
+  tertunda, skema ini hanya jadwal tampil.
 - Kepadatan label selesai [Skipper 2026-12-27 19:45
   "Seperti 30s"]: kaya 23-24 label zoom menengah/dekat,
   dinyatakan kepadatan_label+jumlah_label di
@@ -795,8 +814,8 @@ regeneration.
   terkunci sejak world tanpa handoff bentuk (vonis 14)/
   sungai masuk e/tabrak label/pin ring/
   jalan dash-glow-lengkung/ken-burns 4%/SFX offset/font
-  dinamis/set morph); angka canonical di §1O, gate 08
-  model_30s. Vonis §1O 8-11 selesai 19:53; 13-15 selesai
+  dinamis/set morph); angka canonical di §1O, gate 04+08
+  model_30s (zoom kontinu saja). Vonis §1O 8-11 selesai 19:53; 13-15 selesai
   19:58 (audio satu-pass hanya uji generate ulang full;
   marker pin terkunci sejak world; NE+SR khusus leg
   world->menengah syarat §1O, flash DEM); 12 chip code
@@ -809,13 +828,20 @@ regeneration.
   sini (daftar di atas). Plan menyatakan deklarasi lengkap
   termasuk `mask_coverage_luar_panel:0` + `bingkai_pucat:false`
   (tanpa bingkai pucat, coverage luar panel 0); beat yang
-  deklarasinya kurang = belum siap render, gate 08 FAIL.
+  deklarasinya kurang = belum siap render, gate 04+08 FAIL.
   Vonis 12 selesai 20:03: plan menulis chip tahun code
   merah blip putih §1O; C3c/ribbon dilarang.
 
 - Banner pasukan [Skipper 19:23/19:24]: plan menyatakan
-  `banner:[{pihak,layer1,layer2,xy,tinggi,coa_centered:true,
-  margin_px>=8}]` dari result banner-label dua layer;
-  renderer 05 memuatnya, gate 08 `banner_layer` FAIL
-  layer tunggal/margin<8. Pin kota sama: `pin:[{aset,xy,
+  deklarasi dua layer skema kanonik 04-08
+  `pasukan[].banner{bentuk,warna_kain,tekstur,layer1_ref,
+  layer2_ref,coa_centered:true,margin_px>=8}` — layer1_ref
+  + layer2_ref file result banner-label terpisah; banner
+  tampil (furniture `banner` / `wujud:"banner"`) tanpa
+  deklarasi ini FAIL gate 04 dan 08. Field atas
+  `banner[].layer1`/`layer2` = alias deprecated (08
+  menerima, 04 WARN), bukan bentuk yang ditulis plan baru.
+  Struktur deklarasinya yang wajib; set file banner masih
+  **UJI belum dikunci**, status kuncinya vonis tertunda —
+  jangan tulis terkunci. Pin kota sama: `pin:[{aset,xy,
   tinggi}]` dari city-pin terkunci.

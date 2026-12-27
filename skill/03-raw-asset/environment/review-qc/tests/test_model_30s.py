@@ -1,6 +1,8 @@
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(__file__),"..","..","creator","scripts"))
-from model_30s import cek_deklarasi_model_30s,WAJIB
+from model_30s import (cek_deklarasi_model_30s,WAJIB,
+    cek_model_30s_beat,cek_kartu_subtitle,merah_rgb,
+    persen_environment_overlay,cek_banner_dua_layer)
 baik=dict(WAJIB,jalan_tampil=True,base_sumber="dem",jumlah_label=23,hold_nonwash_sebelum_reveal_detik=0.445,hold_wash_sesudah_reveal_detik=0.5,plakat_subtitle="satu-baris-30s")
 assert cek_deklarasi_model_30s(baik,2000)==[]
 assert cek_deklarasi_model_30s(None,2000)
@@ -53,4 +55,59 @@ assert cek_deklarasi_model_30s(dict(baik,chip_tahun_model="c3c-ribbon"),2000)
 assert cek_deklarasi_model_30s(dict(baik,chip_c3c=True),2000)
 assert cek_deklarasi_model_30s({k:v for k,v in baik.items() if k!="chip_tahun_model"},2000)
 assert cek_deklarasi_model_30s(dict(baik,chip_tahun_warna_blip="parchment"),2000)
+# P0-5: gate model 30s hanya zoom kontinu. War/micro tanpa
+# deklarasi LOLOS; kontinu tanpa deklarasi lengkap GAGAL.
+assert cek_model_30s_beat("war",None,None,350)==[]
+assert cek_model_30s_beat("micro",None,None,20)==[]
+assert cek_model_30s_beat("kontinu",None,None,2000)
+assert cek_model_30s_beat("kontinu","prolog-30s-manual",None,2000)
+assert cek_model_30s_beat("kontinu",None,baik,2000)
+assert cek_model_30s_beat("kontinu","prolog-30s-manual",
+    {k:v for k,v in baik.items() if k!="jumlah_label"},2000)
+assert cek_model_30s_beat("kontinu","prolog-30s-manual",baik,2000)==[]
+assert cek_model_30s_beat("world","prolog-30s-manual",
+    dict(baik,jumlah_label=None,jalan_tampil=False),12000)==[]
+assert cek_model_30s_beat("world",None,None,12000)
+assert cek_model_30s_beat("region","prolog-30s-manual",baik,2000)
+# frame_km salah tipe tidak meledak (gate frame_km yang FAIL)
+assert cek_model_30s_beat("kontinu","prolog-30s-manual",baik,"800km")==[]
+# P0-7 subtitle satu pada satu waktu: kartu detik tetap
+# berganti boleh, tumpang tindih / daftar string dobel gagal.
+assert cek_kartu_subtitle([{"teks":"a","mulai_detik":0,"selesai_detik":2},
+    {"teks":"b","mulai_detik":2,"selesai_detik":4}])==[]
+assert cek_kartu_subtitle([{"teks":"a","mulai_detik":0,"selesai_detik":3},
+    {"teks":"b","mulai_detik":2,"selesai_detik":4}])
+assert cek_kartu_subtitle(["a","b"])
+assert cek_kartu_subtitle(["a"])==[]
+assert cek_kartu_subtitle([{"teks":"a","mulai_detik":2,"selesai_detik":2}])
+# P2 ambang merah satu konstanta bersama GA/SC.
+assert merah_rgb([179,38,30]) and merah_rgb([154,44,36])
+assert not merah_rgb([248,235,203]) and not merah_rgb([74,58,40])
+assert merah_rgb([170,120,120])  # selisih tepat 50: merah
+assert not merah_rgb([169,120,120])
+# Skema kanonik environment_overlay dihitung satu definisi.
+_p,_e=persen_environment_overlay({"frame_px":[1000,1000],
+    "bbox_terburuk":[{"jenis":"kompas","bbox_px":[0,0,100,100]}]})
+assert _e==[] and abs(_p-1.0)<1e-9
+_p,_e=persen_environment_overlay({"frame_px":[1000,1000],"bbox_terburuk":[]})
+assert _e==[] and _p==0.0
+assert persen_environment_overlay(None)[0] is None
+assert persen_environment_overlay({"frame_px":[1000,1000],
+    "bbox_terburuk":[{"jenis":"subtitle","bbox_px":[0,0,10,10]}]})[1]
+# Skema kanonik banner pasukan[].banner.layer*_ref; alias
+# deprecated banner[].layer1/layer2 masih diterima.
+assert cek_banner_dua_layer(
+    pasukan=[{"pihak":"mongol","wujud":"banner","banner":{
+        "layer1_ref":"l1.png","layer2_ref":"l2.png",
+        "coa_centered":True,"margin_px":29}}],
+    banner_tampil=True)==[]
+assert cek_banner_dua_layer(
+    pasukan=[{"pihak":"mongol","wujud":"banner","banner":{
+        "layer1_ref":"l1.png"}}],banner_tampil=True)
+assert cek_banner_dua_layer(banner_lama=[{"layer1":"l1.png",
+    "layer2":"l2.png","coa_centered":True,"margin_px":8}],
+    banner_tampil=True)==[]
+assert cek_banner_dua_layer(banner_tampil=True)
+assert cek_banner_dua_layer(
+    pasukan=[{"pihak":"mongol","wujud":"blok"}])==[]
 print("test_model_30s PASS")

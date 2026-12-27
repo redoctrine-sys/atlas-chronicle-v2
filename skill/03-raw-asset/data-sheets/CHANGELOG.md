@@ -1,5 +1,10 @@
 # Changelog — data-sheets
 
+## [4.8.1] - 2026-12-28
+
+- Who: Kowalski Lane C, paket perbaikan tanpa-vonis review Opus repo keseluruhan, persetujuan Skipper 2026-12-28 05:49 WIB. Tanpa commit/push/hapus/unduh; lima vonis tertunda tidak dikunci.
+- What: status 6 entri result/MANIFEST.json tidak lagi menyebut C3c terkunci (C3c tidak pernah dikunci, dihapus 2026-12-27 20:03 §1O); VERSION disamakan ke changelog teratas 4.8.0 lalu patch ini.
+- Why: review Opus P2.
 ## [4.8.0] - 2026-12-27
 
 - Who: Kowalski atas vonis Skipper 2026-12-27 20:03 WIB.

@@ -299,6 +299,19 @@ here and do not restate the numbers.
   power/city/river di atas wash (§1N layer label), terbaca
   penuh di dalam area. Mask poligon sumber supaya sungai
   tidak ikut menggelap.
+- [QC, temuan Skipper 2026-12-28 06:36 WIB "tint wash
+  area kok ga penuh ya?"] Tint 0,20 wajib merata di
+  seluruh interior border; lubang tertutup di dalam mask
+  = interior tanpa tint = cacat. Mask turunan selisih
+  panel wash/non-wash dilarang sebagai mask produksi
+  (terukur P04: 16 lubang, 9.959px = 1,87% interior,
+  terbesar 2.392px; cakupan tint interior 98,13%).
+  Mask dari poligon sumber (Cliopatria, status TEST
+  belum dikunci) tidak berlubang. Gate:
+  `cek_cakupan_tint_mask` di renderer_opsi_c (dipanggil
+  cek_piksel_opsi_c), lubang >0,2% interior FAIL
+  (ambang angka checker). Enklave sah wajib dinyatakan
+  eksplisit, bukan dilonggarkan diam-diam.
 - [LOCKED Skipper 2026-12-27 18:41 WIB "wash level dunia
   bordernya malah mengganggu. Kalau level dunia pakai tint
   aja gaudah border"] **Level dunia: tint saja 0,20, tanpa
@@ -466,7 +479,8 @@ Urutan kanonik terbawah -> teratas, sama di semua beat peta
 kenapa ga diterapkan?"]:** grammar §1O dijalankan per frame
 oleh `05-video-creator/motion/creator/scripts/
 grammar_temporal_30s.py` lewat `render_frame_peta.py
---sekuens` (beat JSON berisi `sekuens` -> mp4 preset medium
+--beat beat.json --out segmen.mp4` (beat JSON berisi
+`sekuens` -> mp4 preset medium
 + deklarasi cue SFX untuk assembly 07): settle kamera
 6/7 frame, blend ujung zoom 7/8, wash alpha envelope
 reveal sesudah settle + area VO bergantian hilang, label/
@@ -767,11 +781,19 @@ sebelumnya):
   ramp per kelas/label_alpha_min/label_prioritas_tabrakan/
   kepadatan_label/jumlah_label),
   satu definisi gate
-  `creator/scripts/model_30s.py`, ditegakkan gate 08
-  `model_30s`. Shot-rules 04 + camera-rules 05 menunjuk sini.
+  `creator/scripts/model_30s.py`, ditegakkan gate 04
+  (`shotplan_check.py`) dan gate 08 (`gate_aturan.py`)
+  dari definisi bersama itu — **hanya beat zoom kontinu**
+  yang kena gate model 30s; beat war/micro tanpa deklarasi
+  model 30s lolos gate ini (road dilarang §1G dan base
+  generatif di sana, deklarasi 30s hanya bisa palsu;
+  aturan war/micro lain tetap berlaku; skema kanonik
+  04-08 rumahnya `04-shot-plan` manifest-contract).
+  Shot-rules 04 + camera-rules 05 menunjuk sini.
 
-PERTANYAAN TERBUKA untuk Skipper — bertentangan dengan
-keputusan sebelumnya, TIDAK diputuskan aturan ini:
+SELESAI — pertanyaan 1-15 di bawah sudah divonis Skipper
+2026-12-27 (jam per butir); bukan pertanyaan terbuka lagi
+dan tidak menunggu vonis baru:
 1. [SELESAI Skipper 2026-12-27 19:41 "Opsi C"] Wash model =
    opsi C border+tint, dunia tint saja, rasa reveal 30s
    (reveal sesudah kamera settle); motif D tidak menang.
@@ -814,11 +836,18 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 
 ## Environment overlay <=5% [LOCKED Skipper 2026-12-27]
 
-Overlay environment (inset/legend/kompas/plakat/chip di
-luar peta) maks 5% frame pada frame terburuk; definisi
-ukur + gate canonical di 04 shot-rules + 08 QC
-(`environment_persen`), renderer tidak mengarang angka
-lain. Angka ini batas Skipper, bukan usulan checker.
+Overlay environment (inset/legend/kompas/terrain-dressing
+di atas peta; base map/wash/label/pasukan/banner/shield/
+subtitle/tahun bukan overlay environment) maks 5% frame
+pada frame terburuk; deklarasi kanonik skema 04-08
+`environment_overlay{frame_px:[W,H],
+bbox_terburuk:[{jenis,bbox_px:[x0,y0,x1,y1]}]}`, checker
+04+08 menghitung persennya dari satu definisi bersama
+(`model_30s.persen_environment_overlay`; rumah tertulis
+skema `04-shot-plan` manifest-contract). `environment_
+persen` angka jadi = alias deprecated. Renderer tidak
+mengarang angka lain. Angka 5% ini batas Skipper, bukan
+usulan checker.
 
 ## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
 

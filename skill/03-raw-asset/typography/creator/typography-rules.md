@@ -23,9 +23,21 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   superseded for ep2+ legend/inset (2026-12-22 "not Alegreya Sans
   anymore"); font files deleted from result/ 2026-12-26 17:14 WIB
   ("Bersihkan dari typography"), in git history a0413af; see
-  superseded. Licence OFL 1.1 for all seven; fonts
-  may be used/modified/redistributed under OFL, never sold alone;
-  licence file travels beside bundled fonts.
+  superseded. **Satu pengecualian ep2+:** AlegreyaSans-Bold
+  khusus chip tahun code §1O (environment-rules, Skipper
+  2026-12-27 20:03) — bukan untuk legend/inset/label lain.
+  File font chip itu **sudah dikembalikan** 2026-12-28 atas
+  perintah Skipper "Unduh font chip dari LFS, render ulang
+  buktinya": objek LFS dari history (oid sha256 a3055a18…,
+  266.856 byte, sha256 file = oid, TrueType "Alegreya Sans
+  Bold") di `result/font/alegreya-sans/AlegreyaSans-Bold.ttf`
+  beserta `LICENSE-Alegreya.txt` di folder yang sama; Regular
+  dan Medium tetap tidak dikembalikan. Chip tetap gagal jelas
+  bila font ini hilang; jangan fallback diam-diam ke font lain.
+  Licence OFL 1.1
+  for all seven; fonts may be used/modified/redistributed
+  under OFL, never sold alone; licence file travels beside
+  bundled fonts.
 
 ## §2 Furniture text (T-08, T-10–T-15, T-18)
 
@@ -78,9 +90,12 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   terkunci dari `../shield/`, lane A rescan 2026-12-27 — bukan
   token polos, bukan status ganda; kredit ganda wajib); ordinary
   city italic; troop/
-  route labels small in faction colour; sea italic spaced parallel
-  to wave lines; river italic blue following course "Name R."; event
-  label at event point with paper halo, registered hard keep-out.
+  route labels small in faction colour; sea/river label
+  style, colour and course-following "Name R." are canonical
+  in environment §1H (palet v4 (92,96,82), Italianno sungai /
+  Cormorant SC laut; biru sungai lama SUPERSEDED §1L) —
+  pointed to here, not restated; event label at event point
+  with paper halo, registered hard keep-out.
   River/sea names from episode data, never invented by engine.
 - Label counts per zoom and dynamic damped label scale:
   environment §1A [LOCKED Skipper 2026-12-26]. The old

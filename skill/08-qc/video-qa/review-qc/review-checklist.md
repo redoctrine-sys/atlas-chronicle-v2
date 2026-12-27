@@ -80,7 +80,12 @@ failure at an early gate never reaches the full watch.
       inventaris per beat; tile prolog world map;
       environment <=5%; subtitle light; red year on change;
       landmark anchor; compass world-only; inset/legend
-      conditional war/micro.
+      conditional war/micro. Skema kanonik 04-08 (satu
+      definisi model_30s.py gate 04+08): model 30s hanya
+      zoom kontinu (war/micro tanpa deklarasi lolos),
+      environment_overlay dihitung checker, banner
+      pasukan[].banner layer1_ref/layer2_ref (set UJI
+      belum dikunci), subtitle_kartu satu pada satu waktu.
 - [ ] Every block transition is Rel Fullscreen per its five inputs;
       no black/ghost frames at joins outside the whitelist.
 

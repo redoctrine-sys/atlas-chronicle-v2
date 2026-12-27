@@ -28,3 +28,20 @@ Binary files here are stored with Git LFS.
 Restored 2026-12-27 20:13 WIB on Skipper's order: the edited
 v0.1.0 entry (red label removed) was deleted and the pre-edit
 original re-uploaded as v0.1.1, red label intact.
+
+## Tiru / jangan tiru (klip 30s di atas)
+
+Klip ini acuan rasa, bukan aturan: yang kanonik adalah
+environment §1O (`skill/03-raw-asset/environment/creator/
+environment-rules.md`), dan script + beat JSON pembuat klip
+ini belum ada di repo — jangan mengarang resepnya dari klip.
+
+- **Tiru:** gerak (zoom kontinu, settle, blend ujung 7/8),
+  kepadatan label kaya zoom menengah/dekat, transisi label
+  ramp span, chip tahun code merah blip putih 0,6 detik.
+- **Jangan tiru:** wash motif D vermilion (sudah diganti
+  opsi C border+tint §1M), marker titik code (pin city-pin
+  terkunci sejak world), bingkai pucat persegi tengah zoom
+  (bug mask coverage, wajib 0), kompas code-drawn (kompas
+  aset generatif alpha), mix audio satu-pass (hanya uji,
+  generate ulang saat full mengikuti 06/07).

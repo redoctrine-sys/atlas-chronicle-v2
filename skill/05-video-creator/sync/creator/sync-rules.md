@@ -21,6 +21,12 @@ plaque geometry or assembly numbers.
   rout on the break word (homes: camera, keyframe-curve,
   rigging; measurement here). A pin/label that arrives after its
   word has passed is a sync defect, recorded as such.
+  Exception: wash reveal waits for the camera to settle
+  (environment §1O/§1M — hold non-wash, then reveal), so a
+  wash onset later than 1 s after its VO word is correct
+  grammar when the settle + hold accounts for the gap, not
+  a sync defect; the SFX cue binds to the reveal moment,
+  not to the word onset.
 - [TEST 2026-12-25, beegnyc trial proposal] Temporal contiguity
   audit: sample lines and check the visual change fires within
   one word after the key word; label sits near its object

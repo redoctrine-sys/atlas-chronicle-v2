@@ -1,6 +1,10 @@
 # Changelog — assembly-and-delivery
 
+## [2.7.1] - 2026-12-28
 
+- Who: Kowalski Lane C, paket perbaikan tanpa-vonis review Opus repo keseluruhan, persetujuan Skipper 2026-12-28 05:49 WIB. Tanpa commit/push/hapus/unduh; lima vonis tertunda tidak dikunci.
+- What: kewajiban font menunjuk typography-rules + pengecualian chip §1O, bukan Alegreya Sans umum. FPS tidak diubah (vonis tertunda).
+- Why: review Opus P2.
 ## [2026-12-27] Catatan vonis 1-15 assembly (Skipper 19:59)
 
 - Encode medium, subtitle detik tetap, audio generate ulang, tanpa bingkai pucat; canonical §1O.

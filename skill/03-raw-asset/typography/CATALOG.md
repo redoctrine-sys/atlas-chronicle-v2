@@ -1,5 +1,13 @@
 # Typography — Raw Asset Catalog (Atlas Chronicle v2)
 
+**Riwayat v1, bukan status aset.** Status [UNSELECTED] di
+katalog ini adalah klasifikasi v1 saat katalog dibuat;
+sebagian isinya sudah terkunci/digantikan sesudahnya (mis.
+Alegreya furniture, Cormorant SC + Italianno label peta §1H,
+chip tahun code §1O, C3c dihapus). Status aset yang berlaku
+dibaca dari `result/MANIFEST.json` + `creator/
+typography-rules.md`, bukan dari katalog ini.
+
 Classification only, compiled 2026-12-25 from the v1 sources named in
 each row. No asset files are copied into v2 by this catalog. A
 "locked" or "test" status below is the item's **v1** status; it does

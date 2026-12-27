@@ -1,5 +1,13 @@
 # Environment — raw-asset catalog (Atlas Chronicle v2)
 
+**Riwayat v1, bukan status aset.** Judul status di katalog
+ini ([UNSELECTED] dsb.) adalah klasifikasi v1 saat katalog
+dibuat; sebagian isinya sudah terkunci/digantikan sesudahnya
+(mis. base palet v4 §1L, wash opsi C §1M, model 30s §1O).
+Status aset yang berlaku dibaca dari `result/MANIFEST.json`
++ aturan kanonik `creator/environment-rules.md`, bukan dari
+katalog ini.
+
 Classification only. No asset files are copied into v2 by this catalog,
 and nothing here is selected for v2 yet. Every entry is
 **[UNSELECTED — awaiting Skipper selection]**.

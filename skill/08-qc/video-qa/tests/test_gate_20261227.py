@@ -198,6 +198,112 @@ def main():
             furniture=[{'jenis': 'inset', 'sifat': 'sementara-fade'},
                        {'jenis': 'legend', 'sifat': 'sementara-fade'},
                        'subtitle']))))
+    # ---- P0-5/P0-7 (2026-12-28): gate model 30s hanya zoom
+    # kontinu; skema kanonik 04-08 satu definisi bersama.
+    def _tanpa_30s(b):
+        return {k: v for k, v in b.items()
+                if k not in ('model_acuan', 'deklarasi_model_30s')}
+    cek('POSITIF war tanpa deklarasi model 30s PASS semua gate P0-5',
+        gates_beat(_tanpa_30s(beat_sah(
+            visual='war', level='war', frame_km=350,
+            furniture=[{'jenis': 'inset', 'sifat': 'sementara-fade'},
+                       {'jenis': 'legend', 'sifat': 'sementara-fade'},
+                       'subtitle']))) == set(),
+        str(gate_aturan.cek_beat_aturan(_tanpa_30s(beat_sah(
+            visual='war', level='war', frame_km=350,
+            furniture=[{'jenis': 'inset', 'sifat': 'sementara-fade'},
+                       {'jenis': 'legend', 'sifat': 'sementara-fade'},
+                       'subtitle'])))))
+    cek('POSITIF micro tanpa deklarasi model 30s PASS semua gate P0-5',
+        gates_beat(_tanpa_30s(beat_sah(
+            visual='micro', level='micro', frame_km=20,
+            furniture=['subtitle', 'border']))) == set(),
+        str(gate_aturan.cek_beat_aturan(_tanpa_30s(beat_sah(
+            visual='micro', level='micro', frame_km=20,
+            furniture=['subtitle', 'border'])))))
+    cek('NEGATIF kontinu tanpa deklarasi model 30s FAIL model_30s P0-5',
+        'model_30s' in gates_beat(_tanpa_30s(beat_sah(
+            level='kontinu', frame_km=2000,
+            furniture=['subtitle', 'border']))))
+    _d30 = deklarasi_30s(2000); del _d30['jumlah_label']
+    cek('NEGATIF kontinu deklarasi 30s tidak lengkap FAIL model_30s',
+        'model_30s' in gates_beat(beat_sah(
+            level='kontinu', frame_km=2000,
+            furniture=['subtitle', 'border'],
+            deklarasi_model_30s=_d30)))
+    # Environment kanonik environment_overlay (04), persen
+    # deprecated hanya cadangan; beda keduanya FAIL.
+    _b = beat_sah(environment_overlay={
+        'frame_px': [1920, 1080],
+        'bbox_terburuk': [{'jenis': 'kompas',
+                           'bbox_px': [0, 0, 192, 108]}]})
+    del _b['environment_persen']
+    cek('POSITIF environment_overlay kanonik 1% PASS P0-7',
+        gates_beat(_b) == set(), str(gates_beat(_b)))
+    cek('NEGATIF environment_overlay >5% FAIL environment_persen',
+        'environment_persen' in gates_beat(beat_sah(
+            environment_overlay={
+                'frame_px': [1000, 1000],
+                'bbox_terburuk': [{'jenis': 'kompas',
+                                   'bbox_px': [0, 0, 300, 300]}]},
+            environment_persen=9.0)))
+    cek('NEGATIF environment_persen deprecated beda overlay FAIL',
+        'environment_persen' in gates_beat(beat_sah(
+            environment_overlay={'frame_px': [1920, 1080],
+                                 'bbox_terburuk': []},
+            environment_persen=2.8)))
+    # Banner kanonik pasukan[].banner.layer*_ref; alias
+    # deprecated banner[].layer1/layer2 diterima; hilang FAIL.
+    cek('POSITIF banner kanonik pasukan[].banner PASS P0-7',
+        gates_beat(beat_sah(
+            furniture=['banner', 'subtitle', 'border'],
+            pasukan=[{'pihak': 'mongol', 'wujud': 'banner',
+                      'banner': {'layer1_ref': 'l1.png',
+                                 'layer2_ref': 'l2.png',
+                                 'coa_centered': True,
+                                 'margin_px': 29}}])) == set(),
+        str(gates_beat(beat_sah(
+            furniture=['banner', 'subtitle', 'border'],
+            pasukan=[{'pihak': 'mongol', 'wujud': 'banner',
+                      'banner': {'layer1_ref': 'l1.png',
+                                 'layer2_ref': 'l2.png',
+                                 'coa_centered': True,
+                                 'margin_px': 29}}]))))
+    cek('POSITIF banner deprecated banner[].layer1/layer2 PASS',
+        'banner_layer' not in gates_beat(beat_sah(
+            furniture=['banner', 'subtitle', 'border'],
+            banner=[{'layer1': 'l1.png', 'layer2': 'l2.png',
+                     'coa_centered': True, 'margin_px': 8}])))
+    cek('NEGATIF banner tampil tanpa deklarasi dua layer FAIL',
+        'banner_layer' in gates_beat(beat_sah(
+            furniture=['banner', 'subtitle', 'border'])))
+    cek('NEGATIF banner kanonik layer2 hilang FAIL banner_layer',
+        'banner_layer' in gates_beat(beat_sah(
+            furniture=['banner', 'subtitle', 'border'],
+            pasukan=[{'pihak': 'mongol', 'wujud': 'banner',
+                      'banner': {'layer1_ref': 'l1.png',
+                                 'coa_centered': True,
+                                 'margin_px': 29}}])))
+    # Subtitle satu pada satu waktu: kartu detik tetap
+    # berganti PASS, tumpang tindih / string dobel FAIL.
+    cek('POSITIF subtitle_kartu detik tetap berganti PASS P0-7',
+        gates_beat(beat_sah(subtitle_kartu=[
+            {'teks': 'satu', 'mulai_detik': 0, 'selesai_detik': 2},
+            {'teks': 'dua', 'mulai_detik': 2, 'selesai_detik': 4},
+            {'teks': 'tiga', 'mulai_detik': 4,
+             'selesai_detik': 6}])) == set())
+    cek('NEGATIF subtitle_kartu tumpang tindih FAIL furniture_tunggal',
+        'furniture_tunggal' in gates_beat(beat_sah(subtitle_kartu=[
+            {'teks': 'satu', 'mulai_detik': 0, 'selesai_detik': 3},
+            {'teks': 'dua', 'mulai_detik': 2,
+             'selesai_detik': 4}])))
+    cek('NEGATIF daftar subtitle string dobel tanpa waktu FAIL',
+        'furniture_tunggal' in gates_beat(
+            beat_sah(subtitle=['satu', 'dua'])))
+    cek('NEGATIF deklarasi_warna.subtitle_fill hitam FAIL subtitle_light',
+        'subtitle_light' in gates_beat(beat_sah(
+            subtitle_fill=[246, 238, 218],
+            deklarasi_warna={'subtitle_fill': [20, 18, 16]})))
     cek('POSITIF tile prolog world-map PASS',
         gates_beat(beat_sah(
             id='P00', kode='P00', visual='rel', peran='rel-prolog',

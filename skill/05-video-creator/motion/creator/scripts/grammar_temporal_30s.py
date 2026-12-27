@@ -4,7 +4,8 @@
 Skipper 2026-12-27 20:10 WIB "Lah kenapa ga diterapkan?":
 aturan §1O sebelumnya hanya deklarasi+gate; modul ini yang
 menjalankannya per frame di jalur produksi
-(render_frame_peta --sekuens), bukan script manual lepas.
+(render_frame_peta --beat beat.json --out segmen.mp4,
+beat berisi "sekuens"), bukan script manual lepas.
 
 Yang dijalankan (vonis 1-15 + analisa deep §1O):
 - kamera zoom: ease cubic-in-out, skala log-linear, settle
@@ -42,7 +43,19 @@ Beat sekuens JSON (di render_frame_peta):
  "pin": [{"aset": "skill/.../pin-besar.png", "tinggi": 40,
           "kelas": "kota-penting",
           "xy_panel": [[x0,y0],[x1,y1]]}],
- "jalan": {"aset": "skill/.../road-region-alpha.png"},
+ "jalan": {"aset": "skill/.../road-tactical-alpha.png",
+           "bbox": [38.0, 30.0, 50.0, 36.5]},
+Panel boleh membawa "bbox": [lon0, lat0, lon1, lat1]
+georeferensi panel; pin/label boleh membawa "lonlat":
+[lon, lat] + "offset_xy": [dx, dy] (label saja).
+QC georeferensi (cek_georeferensi_beat, temuan Skipper
+2026-12-28 pin/label/jalan kegeser): jalan WAJIB bbox
+aset + bbox tiap panel dan di-warp per frame mengikuti
+bbox frame — aset jalan tidak pernah ditempel statis
+full-frame; xy_panel pin/label ber-lonlat wajib cocok
+proyeksi Mercator bbox panel + offset_xy (pin <=12px,
+label <=24px pada 1920x1080); label kota-penting
+offset anchor maks 240px.
  "chip": [{"detik": 0, "teks": "1258", "tahun_berubah": true}],
  "subtitle": [{"detik": 0, "teks": "..."}],
  "zoom": {"mulai_detik": 0.6, "durasi_detik": 3.0},
@@ -75,32 +88,62 @@ HOLD_NONWASH, REVEAL_DURASI, HOLD_WASH = 0.445, 1.5, 0.5
 FADE_HILANG = 0.5
 CHIP_POP = 0.6
 ALPHA_MIN = 0.02
-# ramp span derajat (masuk_dari, masuk_penuh, keluar_mulai,
-# keluar_habis); None = tidak fade-out. Terukur klip 30s §1O.
+# Ramp span derajat §1O persis (masuk_dari, masuk_penuh,
+# keluar_mulai, keluar_habis); None = tidak fade-out.
+# Wilayah/sungai/laut/geo region 52->37 fade-out 17,5->13,5;
+# kota penting 130->75; cerita 56->39; tambahan 35->27;
+# jalan region 42->31 fade-out 17,5->13,5. Set tactical
+# (label/kota/jalan) 18,5->14; label bersama region/tactical
+# alpha = terbesar kedua ramp, posisi/rotasi/diameter pin
+# bermorfosis span 19->13,5 (P1-1 review Opus 2026-12-27).
 RAMP = {
     "negara": (52.0, 37.0, 17.5, 13.5),
     "geografi": (52.0, 37.0, 17.5, 13.5),
     "pegunungan": (52.0, 37.0, 17.5, 13.5),
-    "laut": (130.0, 75.0, None, None),
-    "danau": (52.0, 37.0, None, None),
-    "sungai": (42.0, 31.0, None, None),
+    "laut": (52.0, 37.0, 17.5, 13.5),
+    "danau": (52.0, 37.0, 17.5, 13.5),
+    "sungai": (52.0, 37.0, 17.5, 13.5),
     "kota-penting": (130.0, 75.0, None, None),
     "kota-cerita": (56.0, 39.0, 17.5, 13.5),
     "kota-tambahan": (35.0, 27.0, 17.5, 13.5),
-    "jalan": (42.0, 31.0, None, None),
+    "jalan": (42.0, 31.0, 17.5, 13.5),
 }
+RAMP_TACTICAL = (18.5, 14.0, None, None)
+MORPH_SPAN = (19.0, 13.5)      # region -> tactical §1O
+LABEL_KAYA_MIN = 23            # kaya-30s zoom menengah/dekat
+FRAME_KM_KAYA = 8000           # di bawah ini kaya wajib §1O
 PRIORITAS = {"negara": 0, "geografi": 1, "pegunungan": 1,
              "laut": 2, "danau": 2, "sungai": 2,
              "kota-penting": 3, "kota-cerita": 4,
              "kota-tambahan": 5, "jalan": 6}
 INK = (62, 44, 28)
+# Chip code 30s §1O vonis 12: AlegreyaSans-Bold 38, x96 y84
+# h60 r6, outline (138,106,59) w2, shadow offset 4/5.
 CHIP_MERAH, CHIP_TEKS_MERAH = (179, 38, 30), (255, 243, 214)
-CHIP_PARCH, CHIP_TEKS = (248, 235, 203), INK
+CHIP_PARCH, CHIP_TEKS = (248, 235, 203, 242), INK
+CHIP_OUTLINE = (138, 106, 59)
+CHIP_GEOMETRI = {"x": 96, "y": 84, "h": 60, "r": 6,
+                 "font_px": 38, "outline_w": 2,
+                 "shadow_offset": (4, 5)}
+# Plakat subtitle satu baris §1O vonis 11: Alegreya 24,
+# tinggi 48, radius 10, lebar teks+52, y981 (pada 1920x1080).
+SUBTITLE_GEOMETRI = {"font_px": 24, "h": 48, "r": 10,
+                     "lebar_tambah": 52, "y": 981}
 _ROOT = os.path.normpath(os.path.join(_HERE, "..", "..", "..",
                                       "..", ".."))
+# Font chip dikembalikan 2026-12-28 atas perintah Skipper
+# "Unduh font chip dari LFS, render ulang buktinya": objek
+# LFS dari history (dihapus 00310cb, oid a3055a18...,
+# 266856 byte, sha256 file = oid) + LICENSE-Alegreya.txt
+# OFL 1.1 di folder yang sama. Chip tetap GAGAL JELAS bila
+# font ini tidak ada; tidak fallback diam-diam ke font lain
+# sambil mengklaim sesuai §1O (P1-2 review Opus).
 FONT_CHIP = os.path.join(
+    _ROOT, "skill/03-raw-asset/typography/result/font",
+    "alegreya-sans", "AlegreyaSans-Bold.ttf")
+FONT_SUBTITLE = os.path.join(
     _ROOT, "skill/03-raw-asset/typography/result/font/alegreya",
-    "AlegreyaSC-Bold.ttf")
+    "Alegreya.ttf")
 
 
 def ease_cubic(t):
@@ -108,9 +151,8 @@ def ease_cubic(t):
     return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
 
 
-def alpha_ramp(kelas, span_deg):
-    """Alpha label/pin/jalan dari span derajat frame (§1O)."""
-    dari, penuh, keluar, habis = RAMP[kelas]
+def _alpha_satu_ramp(ramp, span_deg):
+    dari, penuh, keluar, habis = ramp
     if span_deg >= dari:
         a = 0.0
     elif span_deg <= penuh:
@@ -120,7 +162,34 @@ def alpha_ramp(kelas, span_deg):
     if keluar is not None and span_deg < keluar:
         a *= max(0.0, (span_deg - habis) / (keluar - habis)) \
             if span_deg > habis else 0.0
+    return a
+
+
+def alpha_ramp(kelas, span_deg, set_label="region"):
+    """Alpha label/pin/jalan dari span derajat frame (§1O).
+
+    set_label: "region" (ramp kelas), "tactical" (18,5->14),
+    atau "bersama" (terbesar kedua ramp; kota cerita bersama
+    tidak fade-out karena ramp tactical menahannya).
+    """
+    if set_label == "tactical":
+        a = _alpha_satu_ramp(RAMP_TACTICAL, span_deg)
+    elif set_label == "bersama":
+        a = max(_alpha_satu_ramp(RAMP[kelas], span_deg),
+                _alpha_satu_ramp(RAMP_TACTICAL, span_deg))
+    elif set_label == "region":
+        a = _alpha_satu_ramp(RAMP[kelas], span_deg)
+    else:
+        raise ValueError("set label %r tidak dikenal; wajib "
+                         "region/tactical/bersama (§1O)"
+                         % (set_label,))
     return a if a > ALPHA_MIN else 0.0
+
+
+def faktor_morph(span_deg):
+    """0 di span>=19 (set region), 1 di span<=13,5 (tactical)."""
+    dari, ke = MORPH_SPAN
+    return min(1.0, max(0.0, (dari - span_deg) / (dari - ke)))
 
 
 def kamera_zoom(zoom, t):
@@ -144,6 +213,24 @@ def kamera_zoom(zoom, t):
     return ease_cubic((i - SETTLE_AWAL) / (n - SETTLE_AWAL
                                            - SETTLE_AKHIR)), \
         True, settle
+
+
+def jendela_blend(zn):
+    """(awal_mulai, awal_n, akhir_mulai, akhir_n) indeks frame.
+
+    Blend 7/8 §1O dijalankan SESUDAH settle awal dan SEBELUM
+    settle akhir (P1-5): jendela lama di dalam settle mencampur
+    gambar yang sama (e=0/e=1) sehingga hampir tidak berefek.
+    Zoom terlalu pendek untuk settle+blend penuh: panjang
+    blend menyusut sama rata, settle tidak digeser.
+    """
+    ruang = zn - SETTLE_AWAL - SETTLE_AKHIR
+    awal_n, akhir_n = BLEND_AWAL, BLEND_AKHIR
+    if ruang < awal_n + akhir_n:
+        awal_n = max(0, ruang // 2)
+        akhir_n = max(0, ruang - awal_n)
+    return (SETTLE_AWAL, awal_n,
+            zn - SETTLE_AKHIR - akhir_n, akhir_n)
 
 
 def span_frame(panel, e):
@@ -233,11 +320,141 @@ def _lerp_xy(xy_panel, e):
                               - xy_panel[i][1]) * f)
 
 
+def _xy_morph(item, e, span_deg):
+    """Posisi item; xy_panel_tactical bermorfosis 19->13,5."""
+    xy = _lerp_xy(item["xy_panel"], e)
+    if item.get("xy_panel_tactical"):
+        xt = _lerp_xy(item["xy_panel_tactical"], e)
+        m = faktor_morph(span_deg)
+        xy = (xy[0] + (xt[0] - xy[0]) * m,
+              xy[1] + (xt[1] - xy[1]) * m)
+    return xy
+
+
+def _merc(lat):
+    return math.log(math.tan(math.pi / 4
+                             + math.radians(lat) / 2))
+
+
+def xy_dari_lonlat(lon, lat, bbox, ukuran=(1920, 1080)):
+    """Proyeksi panel: lon linear, lat Mercator (terbukti
+    baghdad_px panel P03/P04 cocok <1px, audit 2026-12-28).
+    Proyeksi lat linear menggeser pin 10-17px ke utara."""
+    w, h = ukuran
+    return ((lon - bbox[0]) / (bbox[2] - bbox[0]) * w,
+            (_merc(bbox[3]) - _merc(lat))
+            / (_merc(bbox[3]) - _merc(bbox[1])) * h)
+
+
+def _bbox_sah(b):
+    return (isinstance(b, (list, tuple)) and len(b) == 4
+            and b[2] > b[0] and b[3] > b[1]
+            and -180 <= b[0] < b[2] <= 180
+            and -85 < b[1] < b[3] < 85)
+
+
+def cek_georeferensi_beat(beat, ukuran=(1920, 1080)):
+    """[pesan FAIL] pin/label/jalan vs georeferensi panel.
+
+    Angka toleransi = angka checker, bukan aturan Skipper.
+    Jalan tanpa bbox = aset ditempel statis full-frame
+    sementara base zoom: node jalan bergeser terhadap
+    kota (audit 2026-12-28: +80px timur di settle akhir,
+    +116/-170px di settle awal) — FAIL, bukan peringatan.
+    """
+    gagal = []
+    panel = beat.get("panel", [])
+    jalan = beat.get("jalan")
+    if jalan:
+        if not _bbox_sah(jalan.get("bbox")):
+            gagal.append(
+                "jalan tanpa bbox georeferensi aset; aset "
+                "jalan wajib bbox [lon0,lat0,lon1,lat1] "
+                "supaya di-warp mengikuti panel, bukan "
+                "ditempel statis full-frame")
+        for i, p in enumerate(panel):
+            if not _bbox_sah(p.get("bbox")):
+                gagal.append(
+                    "panel %d tanpa bbox georeferensi; "
+                    "jalan ber-bbox tidak bisa dijajarkan"
+                    % i)
+    skala = ukuran[0] / 1920.0
+    for jenis, items, tol in (("pin", beat.get("pin", []), 12),
+                              ("label", beat.get("labels", []),
+                               24)):
+        for it in items:
+            if not it.get("lonlat"):
+                continue
+            lon, lat = it["lonlat"]
+            off = it.get("offset_xy", [0, 0])
+            if jenis == "label" and it.get("kelas") == \
+                    "kota-penting" and math.hypot(
+                        off[0], off[1]) > 240:
+                gagal.append(
+                    "label kota-penting %r offset anchor "
+                    "%.0fpx > 240px dari pin/kotanya"
+                    % (it.get("teks"), math.hypot(*off)))
+            for i, p in enumerate(panel):
+                if not _bbox_sah(p.get("bbox")):
+                    gagal.append(
+                        "%s %r ber-lonlat tapi panel %d "
+                        "tanpa bbox" % (jenis,
+                                        it.get("teks", ""),
+                                        i))
+                    continue
+                ex, ey = xy_dari_lonlat(lon, lat, p["bbox"],
+                                        ukuran)
+                ex, ey = ex + off[0] * skala, ey + off[1] * skala
+                gx, gy = it["xy_panel"][i]
+                geser = math.hypot(gx - ex, gy - ey)
+                if geser > tol * skala:
+                    gagal.append(
+                        "%s %r panel %d kegeser %.0fpx dari "
+                        "proyeksi Mercator lonlat+offset "
+                        "(%.0f,%.0f) vs xy_panel (%.0f,%.0f); "
+                        "pin/label wajib dari koordinat "
+                        "daftar kota, bukan aproksimasi"
+                        % (jenis, it.get("teks", ""), i,
+                           geser, ex, ey, gx, gy))
+    return gagal
+
+
+def _bbox_frame(panel, e):
+    """Bbox frame pada posisi zoom e (lerp tepi antar panel;
+    persis bbox panel pada settle e=0/1)."""
+    pos = e * (len(panel) - 1)
+    i = min(int(pos), len(panel) - 2)
+    f = pos - i
+    a, b = panel[i]["bbox"], panel[i + 1]["bbox"]
+    return [a[j] + (b[j] - a[j]) * f for j in range(4)]
+
+
+def _warp_jalan(jalan_im, bbox_aset, bbox_frame, ukuran):
+    """Aset jalan ber-bbox -> layer frame sejajar panel.
+
+    Aset digambar pada kanvas bbox-nya sendiri (lon linear,
+    lat Mercator); pemetaan ke frame affine dari kedua
+    bbox. Node jalan yang di aset menempel kota tetap
+    menempel kota itu di semua frame zoom."""
+    w, h = ukuran
+    x0, y0 = xy_dari_lonlat(bbox_aset[0], bbox_aset[3],
+                            bbox_frame, ukuran)
+    x1, y1 = xy_dari_lonlat(bbox_aset[2], bbox_aset[1],
+                            bbox_frame, ukuran)
+    lebar, tinggi = max(1, round(x1 - x0)), max(1, round(y1 - y0))
+    lapisan = Image.new("RGBA", ukuran)
+    lapisan.alpha_composite(
+        jalan_im.resize((lebar, tinggi), Image.LANCZOS),
+        (round(x0), round(y0)))
+    return lapisan
+
+
 def _pilih_label(labels, span_deg, frame_km):
     """Ramp + prioritas tabrakan pad 4px + kepadatan kaya."""
     calon = []
     for lab in labels or []:
-        a = alpha_ramp(lab["kelas"], span_deg)
+        a = alpha_ramp(lab["kelas"], span_deg,
+                       lab.get("set", "region"))
         if a > 0:
             calon.append((PRIORITAS[lab["kelas"]], a, lab))
     calon.sort(key=lambda c: c[0])
@@ -276,35 +493,61 @@ def _sprite_label(kelas, teks, frame_km):
     return _SPRITE_CACHE[kunci]
 
 
+def _font_wajib(path, nama):
+    """Font §1O atau gagal jelas; tidak ada fallback diam-diam."""
+    if not os.path.isfile(path):
+        raise ValueError(
+            "[BELUM ADA] font %s tidak ada di repo: %s; "
+            "render chip/subtitle §1O ditolak, bukan diganti "
+            "font lain sambil mengklaim sesuai §1O"
+            % (nama, os.path.relpath(path, _ROOT)))
+    with open(path, "rb") as fh:
+        if fh.read(20).startswith(b"version https://git-lfs"):
+            raise ValueError(
+                "[BELUM ADA] font %s masih pointer Git LFS: %s; "
+                "objek font belum ada lokal" % (nama, path))
+    return path
+
+
 def _gambar_chip_subtitle(frame, beat, t):
     im = Image.fromarray(frame).convert("RGB")
     d = ImageDraw.Draw(im, "RGBA")
+    s = im.height / 1080.0      # geometri §1O pada 1920x1080
     teks, merah = chip_pada(beat.get("chip"), t)
     if teks:
-        with open(FONT_CHIP, "rb") as fh:
-            if fh.read(20).startswith(b"version https://git-lfs"):
-                raise ValueError(
-                    "font chip masih pointer Git LFS; pull dulu "
-                    "skill/03-raw-asset/typography/result/font/"
-                    "alegreya/AlegreyaSC-Bold.ttf")
-        font = ImageFont.truetype(FONT_CHIP, 38)
-        lebar = d.textlength(teks, font=font) + 44
-        fill = CHIP_MERAH if merah else CHIP_PARCH + (242,)
-        d.rounded_rectangle([96, 84, 96 + lebar, 84 + 60], 6,
-                            fill=fill, outline=INK, width=2)
-        d.text((96 + lebar / 2, 84 + 30), teks, font=font,
+        font = ImageFont.truetype(
+            _font_wajib(FONT_CHIP, "chip AlegreyaSans-Bold"),
+            round(CHIP_GEOMETRI["font_px"] * s))
+        x, y = CHIP_GEOMETRI["x"] * s, CHIP_GEOMETRI["y"] * s
+        h, r = CHIP_GEOMETRI["h"] * s, CHIP_GEOMETRI["r"] * s
+        lebar = d.textlength(teks, font=font) + 44 * s
+        dx, dy = CHIP_GEOMETRI["shadow_offset"]
+        d.rounded_rectangle(
+            [x + dx * s, y + dy * s, x + dx * s + lebar,
+             y + dy * s + h], r, fill=(62, 44, 28, 80))
+        fill = CHIP_MERAH if merah else CHIP_PARCH
+        d.rounded_rectangle(
+            [x, y, x + lebar, y + h], r, fill=fill,
+            outline=CHIP_OUTLINE,
+            width=max(1, round(CHIP_GEOMETRI["outline_w"] * s)))
+        d.text((x + lebar / 2, y + h / 2), teks, font=font,
                fill=CHIP_TEKS_MERAH if merah else CHIP_TEKS,
                anchor="mm")
     sub = subtitle_pada(beat.get("subtitle"), t)
     if sub:
-        font = ImageFont.truetype(FONT_CHIP, 34)
-        lebar = d.textlength(sub, font=font) + 56
+        g = SUBTITLE_GEOMETRI
+        font = ImageFont.truetype(
+            _font_wajib(FONT_SUBTITLE, "subtitle Alegreya"),
+            round(g["font_px"] * s))
+        lebar = d.textlength(sub, font=font) \
+            + g["lebar_tambah"] * s
         x0 = (im.width - lebar) / 2
-        y0 = im.height - 48 - 36
-        d.rounded_rectangle([x0, y0, x0 + lebar, y0 + 48], 8,
+        y0 = g["y"] * s
+        d.rounded_rectangle([x0, y0, x0 + lebar, y0 + g["h"] * s],
+                            g["r"] * s,
                             fill=(248, 235, 203, 225))
-        d.text((im.width / 2, y0 + 24), sub, font=font,
-               fill=INK, anchor="mm")
+        d.text((im.width / 2, y0 + g["h"] * s / 2), sub,
+               font=font, fill=INK, anchor="mm")
     return np.asarray(im)
 
 
@@ -327,6 +570,61 @@ def _warp_membesar(im, anchor, scale, target, ukuran):
     return crop.resize(ukuran, Image.LANCZOS)
 
 
+def _frame_km_panel(panel, e):
+    pos = e * (len(panel) - 1)
+    i = min(int(pos), len(panel) - 2)
+    frac = pos - i
+    return math.exp(math.log(panel[i]["frame_km"]) + frac * (
+        math.log(panel[i + 1]["frame_km"])
+        - math.log(panel[i]["frame_km"])))
+
+
+def jumlah_label_tergambar(beat, e):
+    """Label benar-benar tergambar pada posisi zoom e.
+
+    Dihitung dari ramp+tabrakan+cap yang sama dengan jalur
+    render, bukan dari deklarasi jumlah_label shot-plan.
+    """
+    panel = beat["panel"]
+    span = span_frame(panel, e)
+    labels = []
+    for lab in beat.get("labels", []):
+        lab = dict(lab)
+        lab["_xy"] = _xy_morph(lab, e, span)
+        labels.append(lab)
+    return len(_pilih_label(labels, span,
+                            _frame_km_panel(panel, e)))
+
+
+def cek_kepadatan_label(beat):
+    """FAIL bila frame settle kaya-30s labelnya <23 (§1O).
+
+    Kaya wajib pada zoom menengah/dekat (frame_km<8000) saat
+    kamera diam (sebelum/settle awal e=0, settle akhir/
+    sesudah e=1); frame transit ramp masuk tidak dihakimi.
+    Ujung e=1 hanya dicek bila benar-benar tercapai settle
+    di dalam durasi beat.
+    """
+    panel, zoom = beat["panel"], beat["zoom"]
+    ujung = [(0.0, "awal")]
+    t_terakhir = (round(beat["durasi_detik"] * FPS) - 1) / FPS
+    if t_terakhir >= zoom["mulai_detik"] + zoom["durasi_detik"] \
+            - SETTLE_AKHIR / FPS:
+        ujung.append((1.0, "akhir"))
+    for e, nama in ujung:
+        frame_km = _frame_km_panel(panel, e)
+        if frame_km >= FRAME_KM_KAYA:
+            continue
+        n = jumlah_label_tergambar(beat, e)
+        if n < LABEL_KAYA_MIN:
+            raise ValueError(
+                "kepadatan label kaya-30s FAIL §1O: frame "
+                "settle %s frame_km %.0f label tergambar %d "
+                "< %d; tambah label wilayah/kota/sungai/"
+                "geografi set region/tactical, bukan deklarasi"
+                % (nama, frame_km, n, LABEL_KAYA_MIN))
+
+
 def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
     """Generator (t, frame_rgb, info) grammar temporal 30s.
 
@@ -342,6 +640,11 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
             return os.path.join(_ROOT, p)
         return os.path.join(akar, p)
 
+    cek_kepadatan_label(beat)
+    gagal_geo = cek_georeferensi_beat(beat, ukuran)
+    if gagal_geo:
+        raise ValueError("QC georeferensi FAIL: "
+                         + "; ".join(gagal_geo))
     panel = beat["panel"]
     bases = [Image.open(path(p["base"])).convert("RGB")
              .resize(ukuran, Image.LANCZOS) for p in panel]
@@ -356,8 +659,12 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
                       for m in per])
     jalan_im = None
     if beat.get("jalan"):
+        # aset jalan apa adanya; penjajaran per frame dari
+        # bbox aset vs bbox frame (_warp_jalan), bukan
+        # resize statis full-frame (kegeser, audit
+        # 2026-12-28).
         jalan_im = Image.open(path(beat["jalan"]["aset"])) \
-            .convert("RGBA").resize(ukuran, Image.LANCZOS)
+            .convert("RGBA")
     pin_ims = [(Image.open(path(p["aset"])).convert("RGBA"), p)
                for p in beat.get("pin", [])]
     zoom = beat["zoom"]
@@ -389,15 +696,21 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
             warped = warp_panel(bases[i + 1], anch_j, skala_b,
                                 anch, ukuran)
             base_im = blend_langkah(base_im, warped, frac)
-        # blend ujung zoom 7/8 frame ke panel tetangga utuh
+        # Blend ujung zoom 7/8 frame ke panel tetangga utuh,
+        # sesudah settle awal + sebelum settle akhir (P1-5);
+        # di dalam settle e=0/1 gambarnya sama, blend sia-sia.
         zi = round((t - zoom["mulai_detik"]) * FPS)
         zn = round(zoom["durasi_detik"] * FPS)
-        if 0 <= zi < BLEND_AWAL:
+        b_awal, b_awal_n, b_akhir, b_akhir_n = jendela_blend(zn)
+        blend_faktor = None
+        if b_awal_n and b_awal <= zi < b_awal + b_awal_n:
+            blend_faktor = (zi - b_awal + 1) / (b_awal_n + 1)
             base_im = Image.blend(bases[0], base_im,
-                                  (zi + 1) / (BLEND_AWAL + 1))
-        elif zn - BLEND_AKHIR <= zi < zn:
-            k = (zi - (zn - BLEND_AKHIR) + 1) / (BLEND_AKHIR + 1)
-            base_im = Image.blend(base_im, bases[-1], k)
+                                  blend_faktor)
+        elif b_akhir_n and b_akhir <= zi < b_akhir + b_akhir_n:
+            blend_faktor = (zi - b_akhir + 1) / (b_akhir_n + 1)
+            base_im = Image.blend(base_im, bases[-1],
+                                  blend_faktor)
         # wash envelope per area (bergantian sesuai VO)
         areas, alpha_wash = [], {}
         for ai, a in enumerate(beat.get("areas", [])):
@@ -415,13 +728,26 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
         labels = []
         for lab in beat.get("labels", []):
             lab = dict(lab)
-            lab["_xy"] = _lerp_xy(lab["xy_panel"], e)
+            lab["_xy"] = _xy_morph(lab, e, span)
             labels.append(lab)
         terpilih = _pilih_label(labels, span, frame_km)
+        if not bergerak and frame_km < FRAME_KM_KAYA \
+                and len(terpilih) < LABEL_KAYA_MIN:
+            raise ValueError(
+                "kepadatan label kaya-30s FAIL §1O: t=%.3f "
+                "frame_km %.0f label tergambar %d < %d"
+                % (t, frame_km, len(terpilih), LABEL_KAYA_MIN))
         label_im = Image.new("RGBA", ukuran)
         for al, lab in terpilih:
             sprite = _sprite_label(lab["kelas"], lab["teks"],
                                    frame_km)
+            sudut = lab.get("sudut", 0) + (
+                lab.get("sudut_tactical", lab.get("sudut", 0))
+                - lab.get("sudut", 0)) * faktor_morph(span)
+            if sudut:
+                sprite = sprite.rotate(
+                    -sudut, expand=True,
+                    resample=Image.BICUBIC)
             if al < 1:
                 sprite = sprite.copy()
                 sprite.putalpha(sprite.split()[3].point(
@@ -435,12 +761,20 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
         n_pin = 0
         for im, p in pin_ims:
             # pin penting sejak world (vonis 14); ramp untuk
-            # labelnya, marker tidak hilang di level dunia
-            al = 1.0 if p.get("kelas", "kota-penting") == \
-                "kota-penting" else alpha_ramp(p["kelas"], span)
+            # labelnya, marker tidak hilang di level dunia.
+            # Pin set tactical/bersama ikut ramp set-nya.
+            set_pin = p.get("set", "region")
+            al = 1.0 if set_pin == "region" and \
+                p.get("kelas", "kota-penting") == \
+                "kota-penting" else alpha_ramp(
+                    p.get("kelas", "kota-penting"), span, set_pin)
             if al <= 0:
                 continue
-            tinggi = int(p.get("tinggi", 40))
+            # diameter pin bermorfosis region->tactical §1O
+            tinggi = p.get("tinggi", 40) + (
+                p.get("tinggi_tactical", p.get("tinggi", 40))
+                - p.get("tinggi", 40)) * faktor_morph(span)
+            tinggi = max(1, int(round(tinggi)))
             pin = im.resize((max(1, round(
                 im.width * tinggi / im.height)), tinggi),
                 Image.LANCZOS)
@@ -448,34 +782,31 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
                 a_ch = pin.split()[3].point(
                     lambda v: int(v * al))
                 pin.putalpha(a_ch)
-            x, y = _lerp_xy(p["xy_panel"], e)
+            x, y = _xy_morph(p, e, span)
             pin_layer.alpha_composite(
                 pin, (round(x - pin.width / 2),
                       round(y - pin.height / 2)))
             n_pin += 1
-        jalan_alpha = alpha_ramp("jalan", span) \
-            if jalan_im is not None and frame_km < 8000 else 0.0
-        troop = None
+        # Jalan: ramp region fade-out 17,5->13,5, set tactical/
+        # bersama 18,5->14 menahannya di zoom dekat (§1O).
+        jalan_alpha = alpha_ramp(
+            "jalan", span,
+            (beat.get("jalan") or {}).get("set", "region")) \
+            if jalan_im is not None else 0.0
+        jalan_layer = None
         if jalan_alpha > 0:
-            jl = jalan_im.copy()
+            jl = _warp_jalan(jalan_im, beat["jalan"]["bbox"],
+                             _bbox_frame(panel, e), ukuran)
             jl.putalpha(jl.split()[3].point(
                 lambda v: int(v * jalan_alpha)))
-            troop = np.asarray(jl)
-        if areas and any(a["alpha"] > 0 for a in areas):
-            hasil = render_opsi_c(
-                np.asarray(base_im), areas, frame_km=frame_km,
-                label_rgba=label_layer,
-                pin_rgba=np.asarray(pin_layer),
-                troop_rgba=troop)
-            frame = hasil["frame"]
-        else:
-            # non-wash: layer §1N tetap, tanpa renderer wash
-            im = base_im.convert("RGBA")
-            if troop is not None:
-                im.alpha_composite(Image.fromarray(troop))
-            im.alpha_composite(pin_layer)
-            im.alpha_composite(Image.fromarray(label_layer))
-            frame = np.asarray(im.convert("RGB"))
+            jalan_layer = np.asarray(jl)
+        # Satu jalur komposit §1N ada/tidak ada wash (P1-4):
+        # jalan di layer sungai-jalan, bukan troop-banner.
+        hasil = render_opsi_c(
+            np.asarray(base_im), areas, frame_km=frame_km,
+            jalan_rgba=jalan_layer, label_rgba=label_layer,
+            pin_rgba=np.asarray(pin_layer))
+        frame = hasil["frame"]
         frame = _gambar_chip_subtitle(frame, beat, t)
         yield t, frame, {
             "e": round(e, 4), "bergerak": bergerak,
@@ -485,5 +816,7 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
             "jumlah_label": len(terpilih),
             "jumlah_pin": n_pin,
             "alpha_jalan": round(jalan_alpha, 3),
+            "blend_faktor": None if blend_faktor is None
+                            else round(blend_faktor, 3),
             "chip": chip_pada(beat.get("chip"), t),
         }

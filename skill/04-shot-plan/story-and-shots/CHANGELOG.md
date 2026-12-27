@@ -1,5 +1,16 @@
 # Changelog — story-and-shots
 
+## [2.14.3] - 2026-12-28
+
+- Who: Kowalski lane C (teks/contoh), paket tanpa-vonis review Opus; Skipper 05:49 WIB "Boleh, lanjutkan proses repo itu".
+- What: Contoh plan prolog v2.0.0 kontinu+lengkap (lolos shotplan_check stage sheet; stage render HELD panel polos BELUM ADA, jujur di catatan), v1 SUPERSEDED tanpa dihapus; shot-rules banner pasukan[].banner layer1_ref/layer2_ref + subtitle_kartu + tahun null/parchment; checklist item 28.
+- Why: teks/contoh basi mengajarkan hal yang sudah digantikan; lima vonis tertunda tidak dikunci.
+
+## [2.14.2] - 2026-12-28
+
+- Who: Kowalski lane A (Gate+Skema), paket tanpa-vonis review Opus disetujui Skipper 2026-12-28 05:37 WIB.
+- What: Skema kanonik 04-08 tertulis di manifest-contract (P0-5/P0-7): gate model 30s hanya zoom kontinu (kontinu tanpa deklarasi lengkap FAIL di 04, war/micro tanpa deklarasi lolos), environment_overlay kanonik (environment_persen deprecated WARN), banner pasukan[].banner.layer1_ref/layer2_ref kanonik (banner[] atas deprecated WARN; set banner UJI belum dikunci), subtitle_kartu[] detik tetap satu pada satu waktu. shotplan_check memanggil cek bersama model_30s.py yang sama dengan gate 08; ambang merah satu konstanta bersama. Fixture-good beat kontinu berdeklarasi 30s + kartu subtitle; probe 04-N.
+- Why: plan bisa lolos 04 lalu gagal 08 karena tiga skema berbeda; satu aturan satu rumah kanonik. Lima vonis tertunda (FPS, jalur renderer, pemilik burn-in subtitle, titik hitung wash, status kunci mask+banner) tidak diputuskan.
 ## [2.14.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

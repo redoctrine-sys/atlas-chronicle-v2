@@ -1,5 +1,29 @@
 # Changelog — motion
 
+## [1.13.5] - 2026-12-28
+
+- Who: Kowalski, temuan Skipper 2026-12-28 06:36 WIB pin/label/jalan kegeser pada klip bukti UJI. Tanpa commit/push/hapus/render full; lima vonis tertunda.
+- What: cek_georeferensi_beat + xy_dari_lonlat Mercator + _warp_jalan bbox per frame di grammar_temporal_30s; jalan tanpa bbox FAIL, pin/label ber-lonlat kegeser >12/24px FAIL; aturan QC camera-rules. Tes pin linear lama FAIL, Mercator lolos, node jalan mendarat di kota.
+- Why: jalan tactical ditempel statis full-frame di atas panel bbox lain (+80px timur settle akhir), pin/label proyeksi lat linear (10-17px utara).
+
+## [1.13.4] - 2026-12-28
+
+- Who: Kowalski, perintah Skipper 2026-12-28 06:23 WIB "Unduh font chip dari LFS, render ulang buktinya". Tanpa commit/push/hapus/render full; lima vonis tertunda tidak dikunci.
+- What: font chip AlegreyaSans-Bold kini ada di repo (objek LFS history, sha256 = oid a3055a18…, OFL 1.1 menyertai); komentar BELUM ADA di grammar_temporal_30s diperbarui, perilaku gagal-jelas bila font hilang tetap. Klip bukti UJI dirender ulang lengkap chip+subtitle.
+- Why: bukti paket tanpa-vonis sebelumnya parsial tanpa chip/subtitle.
+## [1.13.3] - 2026-12-28
+
+- Who: Kowalski lane C (teks/contoh), paket tanpa-vonis review Opus; Skipper 05:49 WIB "Boleh, lanjutkan proses repo itu".
+- What: camera-rules P2: klausul label masuk sesudah zoom berhenti dihapus (superseded ramp §1O), chip tahun selesai 20:03 lihat §1O.
+- Why: teks/contoh basi mengajarkan hal yang sudah digantikan; lima vonis tertunda tidak dikunci.
+
+## [1.13.2] - 2026-12-28
+
+- Who: Kowalski lane B (renderer), paket tanpa-vonis review Opus repo keseluruhan disetujui Skipper 2026-12-28 05:37 WIB. Lima vonis tertunda tidak dikunci (FPS/jalur sah/pemilik subtitle/titik hitung wash/status mask+banner tetap).
+- What: P1-1 ramp label persis §1O (sungai/laut/geo 52->37 fade-out 17,5->13,5; set tactical 18,5->14; bersama alpha maks; morph posisi/rotasi/diameter pin span 19->13,5; jalan region fade-out + tactical) + renderer FAIL label tergambar <23 pada frame settle frame_km<8000. P1-2 konstanta chip AlegreyaSans-Bold 38 outline (138,106,59) shadow 4/5 + subtitle Alegreya 24 y981 h48 r10 lebar+52; font chip BELUM ADA di repo (pointer LFS history saja) sehingga chip gagal jelas, tanpa fallback diam-diam. P1-4 jalan lewat jalan_rgba layer sungai-jalan, satu komposit wash/non-wash. P1-5 blend 7/8 sesudah settle awal + sebelum settle akhir. Teks jalur sekuens dibetulkan (--beat ... beat berisi sekuens).
+- Why: renderer menyimpang dari §1O/§1N (label hilang di zoom dekat, jalan di layer troop, blend di dalam settle mencampur gambar sama, chip/subtitle salah font).
+- Tests: test_grammar_temporal_30s PASS (label settle 24/24, beda piksel blend 8,31/13,49, gate miskin + font chip FAIL jelas), test_render_frame_banner PASS, CLI sekuens label miskin/chip exit 1 tanpa mp4.
+
 ## [1.13.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

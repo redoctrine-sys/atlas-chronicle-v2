@@ -1,6 +1,15 @@
 # Changelog — typography
 
+## [4.9.2] - 2026-12-28
 
+- Who: Kowalski, perintah Skipper 2026-12-28 06:23 WIB "Unduh font chip dari LFS, render ulang buktinya". Tanpa commit/push/hapus; lima vonis tertunda tidak dikunci.
+- What: AlegreyaSans-Bold dikembalikan dari objek LFS history (oid sha256 a3055a18…, 266.856 byte, sha256 file = oid, TrueType "Alegreya Sans Bold") ke result/font/alegreya-sans/ beserta LICENSE-Alegreya.txt OFL 1.1; catatan BELUM ADA di typography-rules diperbarui. Regular/Medium tidak dikembalikan.
+- Why: chip tahun §1O gagal render karena font hanya pointer LFS di history.
+## [4.9.1] - 2026-12-28
+
+- Who: Kowalski Lane C, paket perbaikan tanpa-vonis review Opus repo keseluruhan, persetujuan Skipper 2026-12-28 05:49 WIB. Tanpa commit/push/hapus/unduh; lima vonis tertunda tidak dikunci.
+- What: label sungai/laut menunjuk environment §1H (biru lama superseded); pengecualian AlegreyaSans-Bold khusus chip tahun §1O, file font BELUM ADA di repo dicatat jujur. CATALOG diberi judul riwayat v1, bukan status aset.
+- Why: teks basi bertentangan aturan kanonik (review Opus P2/P1-2 teks).
 ## [4.9.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

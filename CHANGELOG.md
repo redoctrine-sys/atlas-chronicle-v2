@@ -1,5 +1,10 @@
 # Changelog — repository root
 
+## [2026-12-28] Entry point + bersih-bersih teks Lane C (paket tanpa-vonis)
+
+- Who: Kowalski Lane C, persetujuan Skipper 2026-12-28 05:49 WIB; tanpa commit/push/hapus/unduh.
+- What: README root entry point netral (git lfs pull, perintah yang ada, urutan QC; jalur renderer sah tetap vonis tertunda), angka 29 skills + 00-tools ENGINE-MAP, ownership tanpa icons/tokens+textures/frames; block-result daftar tiru/jangan tiru kanonik §1O; run_e2e_fixture 17 manifest + base world palet v4.
+- Why: review Opus §3/P2 — agent baru tidak menemukan pintu masuk dan perintah.
 ## [2026-12-27] Audit keputusan sesi lanjutan (Skipper 20:00)
 
 - Format aset dua bubble + pengecualian MP4 block-result di README root; classifier UJI=test; schema/gate banner dua layer di 04; guard script banner lama; blok_renderer ditandai bukan jalur model 30s.

@@ -169,6 +169,21 @@ opsi C -> sungai-jalan -> pin-kota -> troop-banner ->
 label -> furniture -> chip-tahun -> subtitle (boleh kosong
 isi); hilang FAIL render/WARN sheet, duplikat/asing/tertukar
 FAIL semua stage. Satu definisi layer_peta.py.
+
+Skema kanonik 04-08 (review Opus P0-5/P0-7, 2026-12-28;
+rumah tertulis creator/support/manifest-contract.md
+"Skema kanonik 04-08"): gate model 30s hanya zoom kontinu
+— beat kontinu wajib model_acuan prolog-30s-manual +
+deklarasi_model_30s lengkap FAIL semua stage (sama dengan
+gate 08, satu fungsi bersama model_30s.cek_model_30s_beat),
+war/micro tanpa deklarasi 30s lolos. environment_overlay
+kanonik (environment_persen deprecated, WARN + wajib
+overlay), banner pasukan[].banner.layer1_ref/layer2_ref
+kanonik (banner[] atas deprecated, WARN), subtitle_kartu[]
+detik tetap satu pada satu waktu (berganti boleh, tumpang
+tindih FAIL; pemilik burn-in vonis tertunda, netral).
+Ambang merah, persen overlay, kartu subtitle, banner dua
+layer: satu definisi model_30s.py bersama gate 08.
 """
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -180,6 +195,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
 from tier_render import NEGARA_ALIAS, canonical_negara, check_mask_gate
 from wash_warna import cek_deklarasi_wash
 from layer_peta import cek_deklarasi_layer
+from model_30s import (cek_model_30s_beat, cek_kartu_subtitle,
+                       merah_rgb, persen_environment_overlay,
+                       ENV_OVERLAY_JENIS, ENV_OVERLAY_MAKS_PERSEN,
+                       cek_banner_dua_layer)
 
 PERAN = {"peta", "still", "data", "rel"}
 ZOOM_OK = {"kontinu", "war", "micro"}
@@ -724,7 +743,7 @@ def check_lane_a(k, b, stage, fails, warns, held):
         banner = p.get("banner")
         if wujud == "banner" and not isinstance(banner, dict):
             fails.append(f"{k}: pasukan {pihak!r} wujud banner without "
-                         "banner{{bentuk,warna_kain,layer1_ref,layer2_ref,coa_centered,margin_px}} [LOCKED 19:24]")
+                         "banner{{bentuk,warna_kain,layer1_ref,layer2_ref,coa_centered,margin_px}} (struktur dua layer; set banner UJI belum dikunci)")
         if isinstance(banner, dict):
             if banner.get("bentuk") is not None \
                     and banner["bentuk"] not in BENTUK_BANNER:
@@ -734,9 +753,9 @@ def check_lane_a(k, b, stage, fails, warns, held):
                              "locked 5 forms)")
             if wujud == "banner":
                 if not banner.get("layer1_ref") or not banner.get("layer2_ref"):
-                    fails.append(f"{k}: pasukan {pihak!r} banner wajib layer1_ref+layer2_ref terpisah [LOCKED 19:24]")
+                    fails.append(f"{k}: pasukan {pihak!r} banner wajib layer1_ref+layer2_ref terpisah (struktur dua layer; set banner UJI belum dikunci)")
                 if banner.get("coa_centered") is not True or not isinstance(banner.get("margin_px"), (int, float)) or banner["margin_px"] < 8:
-                    fails.append(f"{k}: pasukan {pihak!r} banner CoA wajib centered margin>=8px [LOCKED 19:23]")
+                    fails.append(f"{k}: pasukan {pihak!r} banner CoA wajib centered margin>=8px (struktur dua layer; set banner UJI belum dikunci)")
             banner_forms.append((pihak, banner.get("bentuk"),
                                  banner.get("warna_kain")))
         if p.get("kata_pemicu") and not word_in(p["kata_pemicu"],
@@ -1092,14 +1111,12 @@ LANDMARK_JENIS = {"pegunungan", "laut", "sungai", "danau", "pantai"}
 LANDMARK_LABEL = {"sungai": "label-sungai", "laut": "label-laut",
                   "danau": "label-danau",
                   "pegunungan": "label-pegunungan"}
-# Overlay environment yang dihitung ke anggaran <=5%: dressing/
-# furniture environment di atas peta. Base map/wash/label/
-# pasukan/banner/shield/subtitle/tahun BUKAN overlay environment
-# (mereka isi/event/typography); border tepi frame dikecualikan
-# (bbox-nya seluruh frame, bukan overlay di atas peta).
-ENV_OVERLAY_JENIS = {"inset", "legend", "kompas", "terrain-dressing",
-                     "environment-dressing", "furniture-environment"}
-ENV_MAKS = 0.05
+# Jenis bbox overlay environment + maks 5%: satu definisi
+# bersama gate 08 di model_30s.py (ENV_OVERLAY_JENIS /
+# ENV_OVERLAY_MAKS_PERSEN, diimpor di atas). Base map/wash/
+# label/pasukan/banner/shield/subtitle/tahun bukan overlay
+# environment; border tepi frame dikecualikan.
+ENV_MAKS = ENV_OVERLAY_MAKS_PERSEN / 100.0
 WASH_STATE = {"wash", "non-wash", "tidak-relevan"}
 
 def _rgb(v):
@@ -1117,10 +1134,10 @@ def _subtitle_light(rgb):
     return sum(rgb) / 3 >= 180 and min(rgb) >= 140
 
 def _merah(rgb):
-    # Merah event terbaca: kanal R dominan jelas. Event red
-    # (154,44,36) lolos; INK (74,58,40)/hitam gagal.
-    r, g, b = rgb
-    return r >= 120 and r - g >= 60 and r - b >= 60
+    # Ambang merah satu konstanta bersama gate 08
+    # (model_30s.merah_rgb; P2 selisih 50 lawan 60 disatukan).
+    # Event red (154,44,36) lolos; INK (74,58,40) gagal.
+    return merah_rgb(rgb)
 
 def _kurang(stage, fails, warns, msg):
     """Deklarasi wajib kosong: FAIL render, WARN sheet."""
@@ -1223,10 +1240,20 @@ def check_frame_km_dan_landmark(k, b, stage, fails, warns):
                      "landmark_terrain beat ini")
 
 def check_environment_overlay(k, b, stage, fails, warns, infos):
-    """Environment <=5%: sum luas bbox overlay environment di
-    frame terburuk / luas frame <= 0.05. Checker menghitung dari
-    deklarasi environment_overlay{frame_px, bbox_terburuk[]};
-    tumpang-tindih bbox dihitung dobel (konservatif)."""
+    """Environment <=5% skema kanonik 04-08: checker menghitung
+    dari environment_overlay{frame_px, bbox_terburuk[]} satu
+    definisi bersama gate 08 (model_30s.
+    persen_environment_overlay; tumpang-tindih bbox dihitung
+    dobel). environment_persen angka jadi alias deprecated:
+    WARN, tidak menggantikan overlay di 04, dan beda dari
+    hasil ukur overlay FAIL."""
+    persen_lama = b.get("environment_persen")
+    if persen_lama is not None:
+        warns.append(f"{k}: environment_persen {persen_lama!r} "
+                     "deprecated; skema kanonik 04-08 "
+                     "environment_overlay{frame_px, "
+                     "bbox_terburuk[]} dihitung checker "
+                     "(manifest-contract)")
     eo = b.get("environment_overlay")
     if not isinstance(eo, dict) or not eo:
         _kurang(stage, fails, warns,
@@ -1235,41 +1262,22 @@ def check_environment_overlay(k, b, stage, fails, warns, infos):
                 "bbox_terburuk:[{jenis,bbox_px:[x0,y0,x1,y1]}]} "
                 "di frame terburuk (FAIL render)")
         return
-    fp = eo.get("frame_px")
-    if not (isinstance(fp, list) and len(fp) == 2
-            and all(is_num(x) and x > 0 for x in fp)):
-        fails.append(f"{k}: environment_overlay.frame_px {fp!r} "
-                     "must be [W,H] numerik > 0")
+    persen, pesan = persen_environment_overlay(eo)
+    for p in pesan:
+        fails.append(f"{k}: {p}")
+    if persen is None:
         return
-    bb = eo.get("bbox_terburuk")
-    if not isinstance(bb, list):
-        fails.append(f"{k}: environment_overlay.bbox_terburuk "
-                     "must be a list ([] = tanpa overlay, 0%)")
-        return
-    luas = 0.0
-    for e in bb:
-        if not isinstance(e, dict) or e.get("jenis") not in ENV_OVERLAY_JENIS:
-            fails.append(f"{k}: environment_overlay bbox jenis "
-                         f"{(e.get('jenis') if isinstance(e, dict) else e)!r} "
-                         f"not in {sorted(ENV_OVERLAY_JENIS)} "
-                         "(subtitle/tahun/label/pasukan bukan "
-                         "overlay environment)")
-            continue
-        box = e.get("bbox_px")
-        if not (isinstance(box, list) and len(box) == 4
-                and all(is_num(x) for x in box)
-                and 0 <= box[0] < box[2] <= fp[0]
-                and 0 <= box[1] < box[3] <= fp[1]):
-            fails.append(f"{k}: environment_overlay {e['jenis']} "
-                         f"bbox_px {box!r} invalid di frame {fp}")
-            continue
-        luas += (box[2] - box[0]) * (box[3] - box[1])
-    rasio = luas / (fp[0] * fp[1])
+    fp = eo["frame_px"]
     infos.append(f"{k}: environment overlay frame terburuk "
-                 f"{rasio * 100:.2f}% (bbox {luas:.0f}px / frame "
-                 f"{fp[0] * fp[1]:.0f}px, maks 5%)")
-    if rasio > ENV_MAKS:
-        fails.append(f"{k}: environment overlay {rasio * 100:.2f}% "
+                 f"{persen:.2f}% (frame {fp[0]}x{fp[1]}px, "
+                 "maks 5%)")
+    if is_num(persen_lama) and abs(persen_lama - persen) > 0.1:
+        fails.append(f"{k}: environment_persen {persen_lama} "
+                     f"(deprecated) beda dari environment_overlay "
+                     f"terukur {persen:.2f}%; satu skema kanonik "
+                     "environment_overlay")
+    if persen > ENV_OVERLAY_MAKS_PERSEN:
+        fails.append(f"{k}: environment overlay {persen:.2f}% "
                      "> 5% frame terburuk (pembilang jumlah luas "
                      "bbox overlay environment / luas frame)")
 
@@ -1369,6 +1377,37 @@ def check_deklarasi_layer(k, b, stage, fails, warns):
         return
     for pesan in cek_deklarasi_layer(b.get("deklarasi_layer")):
         fails.append(f"{k}: {pesan}")
+
+def check_model_30s_dan_subtitle(k, b, stage, fails, warns):
+    """Skema kanonik 04-08 (P0-5/P0-7), satu fungsi bersama
+    gate 08 di model_30s.py. Beat peta zoom kontinu wajib
+    model_acuan + deklarasi_model_30s lengkap (FAIL semua
+    stage, sama dengan gate 08 — plan tidak lagi lolos 04
+    lalu gagal 08); war/micro tanpa deklarasi 30s lolos.
+    subtitle_kartu[] detik tetap satu pada satu waktu di
+    semua peran. Field atas banner[] deprecated: WARN +
+    deklarasi dua layernya tetap dicek."""
+    if b.get("peran") == "peta":
+        z = b.get("zoom") if isinstance(b.get("zoom"), dict) else {}
+        for pesan in cek_model_30s_beat(
+                z.get("jenis"), b.get("model_acuan"),
+                b.get("deklarasi_model_30s"), b.get("frame_km")):
+            fails.append(f"{k}: {pesan}")
+        if b.get("banner"):
+            warns.append(f"{k}: banner[] field atas deprecated; "
+                         "skema kanonik 04-08 pasukan[].banner"
+                         "{layer1_ref,layer2_ref,coa_centered,"
+                         "margin_px} (manifest-contract)")
+            for pesan in cek_banner_dua_layer(
+                    banner_lama=b.get("banner"),
+                    banner_tampil=True):
+                fails.append(f"{k}: {pesan}")
+    for kunci in ("subtitle_kartu", "subtitle", "subtitle_teks",
+                  "teks_subtitle"):
+        nilai = b.get(kunci)
+        if isinstance(nilai, list) and nilai:
+            for pesan in cek_kartu_subtitle(nilai):
+                fails.append(f"{k}: {kunci}: {pesan}")
 
 
 def check_inventaris_aset(k, b, fails, stage="render", warns=None):
@@ -1949,6 +1988,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         tahun_terakhir = check_deklarasi_warna(
             k, b, stage, fails, warns, tahun_terakhir)
         check_deklarasi_layer(k, b, stage, fails, warns)
+        check_model_30s_dan_subtitle(k, b, stage, fails, warns)
         # Kartu tokoh / family-tree form vocabulary (data-sheets
         # §9/§10 locked forms; lane D2 contract entry).
         ktv = b.get("kartu_tokoh_variasi")

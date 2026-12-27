@@ -68,8 +68,11 @@ def render_beat_peta(beat, akar="."):
                            Image.LANCZOS)
         return np.asarray(im) > 127
 
+    # areas boleh []/hilang: prolog mulai world non-wash,
+    # jalur komposit §1N yang sama (P1-4/P1-8).
     areas = [{"negara": a["negara"], "rgb": a["rgb"],
-              "mask": mask(a["mask"])} for a in beat["areas"]]
+              "mask": mask(a["mask"])}
+             for a in beat.get("areas") or []]
     sungai = None
     if beat.get("sungai_mask"):
         sungai = mask(beat["sungai_mask"])
@@ -120,10 +123,29 @@ def render_beat_peta(beat, akar="."):
         return np.asarray(cv)
     troop_rgba = kanvas(beat.get("banner"), "banner")
     pin_rgba = kanvas(beat.get("pin"), "pin")
+    jalan_rgba = None
+    if beat.get("jalan"):
+        j = beat["jalan"]
+        jim = Image.open(aset(j["aset"] if isinstance(j, dict)
+                              else j)).convert("RGBA")
+        if jim.size != (base.shape[1], base.shape[0]):
+            jim = jim.resize((base.shape[1], base.shape[0]),
+                             Image.LANCZOS)
+        jalan_rgba = np.asarray(jim)
+    # Kaya-30s dinyatakan eksplisit di beat still: label
+    # tergambar wajib >=23 pada frame_km<8000 (§1O, P1-1).
+    if beat.get("kepadatan_label") == "kaya-30s" \
+            and beat["frame_km"] < 8000 \
+            and len(beat.get("labels") or []) < 23:
+        raise ValueError(
+            "kepadatan label kaya-30s FAIL §1O: frame_km %s "
+            "label %d < 23" % (beat["frame_km"],
+                               len(beat.get("labels") or [])))
     hasil = render_opsi_c(
         base, areas, frame_km=beat["frame_km"],
         transisi=beat.get("transisi", "zoom-kontinu"),
-        sungai_mask=sungai, labels=beat.get("labels"),
+        sungai_mask=sungai, jalan_rgba=jalan_rgba,
+        labels=beat.get("labels"),
         pin_rgba=pin_rgba, troop_rgba=troop_rgba)
     label_rgba = None
     if beat.get("labels"):
@@ -131,7 +153,8 @@ def render_beat_peta(beat, akar="."):
             beat["labels"], base.shape[:2], beat["frame_km"])
     galat = cek_piksel_opsi_c(
         hasil["frame"], base, areas, sungai_mask=sungai,
-        label_rgba=label_rgba, frame_km=beat["frame_km"])
+        label_rgba=label_rgba, frame_km=beat["frame_km"],
+        jalan_rgba=jalan_rgba)
     galat += cek_deklarasi_wash(
         hasil["deklarasi_wash"],
         [a["negara"] for a in areas],
@@ -146,7 +169,7 @@ def render_beat_peta(beat, akar="."):
         "bukti_piksel": {
             "frame": None, "base": beat["base"],
             "mask": {a["negara"]: a["mask"]
-                     for a in beat["areas"]}},
+                     for a in beat.get("areas") or []}},
         "banner": beat.get("banner") or [],
         "pin": beat.get("pin") or [],
         "provenance": hasil["provenance"],
@@ -161,8 +184,17 @@ def render_beat_peta(beat, akar="."):
 def render_sekuens_mp4(beat, akar, out_mp4):
     """Segmen grammar temporal 30s -> mp4 preset medium."""
     import subprocess
-    from grammar_temporal_30s import FPS, cue_sfx, render_sekuens
+    from grammar_temporal_30s import (FPS, _font_wajib,
+                                      cek_kepadatan_label,
+                                      chip_pada, cue_sfx,
+                                      render_sekuens, FONT_CHIP)
     sek = beat["sekuens"]
+    # Gate sebelum ffmpeg dibuka: kepadatan label kaya-30s
+    # dan font chip §1O gagal jelas, bukan mp4 setengah jadi.
+    cek_kepadatan_label(sek)
+    if any(chip_pada(sek.get("chip"), t)[0] for t in
+           (0, sek["durasi_detik"])):
+        _font_wajib(FONT_CHIP, "chip AlegreyaSans-Bold")
     settle = sek["zoom"]["mulai_detik"] + sek["zoom"]["durasi_detik"]
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -172,10 +204,15 @@ def render_sekuens_mp4(beat, akar, out_mp4):
         stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE)
     info = []
-    for t, frame, inf in render_sekuens(sek, akar):
-        proc.stdin.write(frame.tobytes())
-        if len(info) == 0 or inf != info[-1][1]:
-            info.append((round(t, 3), inf))
+    try:
+        for t, frame, inf in render_sekuens(sek, akar):
+            proc.stdin.write(frame.tobytes())
+            if len(info) == 0 or inf != info[-1][1]:
+                info.append((round(t, 3), inf))
+    except BaseException:
+        proc.stdin.close()
+        proc.wait()
+        raise
     proc.stdin.close()
     err = proc.stderr.read().decode()
     if proc.wait() != 0:
@@ -185,8 +222,9 @@ def render_sekuens_mp4(beat, akar, out_mp4):
         "grammar_temporal": "model-30s-1o",
         "cue_sfx": cue_sfx(sek, settle),
         "info_perubahan": info,
-        "jalur_render": "render_frame_peta.py --sekuens -> "
-                        "grammar_temporal_30s.py -> "
+        "jalur_render": "render_frame_peta.py --beat beat.json "
+                        "--out segmen.mp4 (beat berisi sekuens) "
+                        "-> grammar_temporal_30s.py -> "
                         "renderer_opsi_c.py",
     }
     return deklarasi

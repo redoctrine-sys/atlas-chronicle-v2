@@ -1,0 +1,1260 @@
+{
+ "blok": "PROLOG-CONTOH",
+ "naskah_sha256": "contoh-bukan-naskah-terkunci",
+ "vo_manifest": "contoh",
+ "aset_manifest": "contoh",
+ "baris_wajib": [
+  "P00",
+  "P01",
+  "P02",
+  "P03"
+ ],
+ "rel_checklist": {
+  "background": "pass",
+  "rel": "pass",
+  "script": "pass",
+  "still": "pass",
+  "map": "pass"
+ },
+ "jn_hening": [],
+ "beats": [
+  {
+   "kode": "P-R",
+   "baris": [
+    "P00"
+   ],
+   "vo": "The world, in the years around Baghdad's fall.",
+   "peran": "rel",
+   "aset_ref": "rel-thumbnail+rel-timeline prolog (tile prolog = world map, bukan still P02)",
+   "peta_jenis": "peta",
+   "teks_layar": [],
+   "efek": [],
+   "fallback": 0,
+   "durasi_detik": 4,
+   "catatan": "CONTOH inventaris prolog v2.0.0, bukan naskah terkunci. Tile prolog Rel Timeline = world map palet v4 supaya zoom in natural (Skipper 2026-12-27 14:19); still P02 tetap aset episode, bukan tile prolog.",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pin kota ditampilkan di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "world map tile prolog Rel Timeline (base palet v4 §1L non-wash) siap zoom in natural",
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "dipakai",
+     "ref": "Rel Thumbnail terkunci (parchment+wash+font) layar pertama prolog",
+     "trigger": "beat ini memakai rel-thumbnail",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "rel-terkunci-dikecualikan-palet-v4"
+    },
+    "rel-timeline": {
+     "status": "dipakai",
+     "ref": "Rel Timeline collage v7 terkunci, tile prolog = world map (bukan still P02)",
+     "trigger": "beat ini memakai rel-timeline",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "rel-terkunci-dikecualikan-palet-v4"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": "still kolase blok Rel Timeline v7 (tile prolog sendiri world map, bukan still P02)",
+     "trigger": "beat ini memakai still",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font Rel Thumbnail/Timeline terkunci + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
+    }
+   },
+   "subtitle_kartu": [
+    {
+     "teks": "The world, in the years around Baghdad's fall.",
+     "mulai_detik": 0,
+     "selesai_detik": 4
+    }
+   ]
+  },
+  {
+   "kode": "P-01",
+   "baris": [
+    "P01"
+   ],
+   "vo": "This is the world before the zoom.",
+   "peran": "peta",
+   "aset_ref": "environment world map non-wash base palet v4 (contoh)",
+   "durasi_detik": 5,
+   "frame_km": 12000,
+   "kanvas": {
+    "id": "world",
+    "frame_km": 12000
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 1,
+    "ke": 1,
+    "gerak": "tahan",
+    "ke_km": 12000,
+    "dari_km": 12000
+   },
+   "efek": [
+    {
+     "jenis": "highlight",
+     "kata_pemicu": "world",
+     "durasi_detik": 1.0,
+     "mulai": 1.0,
+     "target": "Baghdad",
+     "redup": [],
+     "keadaan_akhir": "Baghdad terang"
+    },
+    {
+     "jenis": "label-stagger",
+     "kata_pemicu": "world",
+     "durasi_detik": 0.8,
+     "mulai": 3.0,
+     "target": "label kota",
+     "redup": [],
+     "keadaan_akhir": "label kota terbaca"
+    }
+   ],
+   "teks_layar": [],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "world map non-wash dulu, zoom sesudahnya (prolog terkunci)",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "kompas",
+    "subtitle",
+    "border",
+    "city-pin"
+   ],
+   "negara_vo": [],
+   "mask": [],
+   "jenis_base": "polos",
+   "rute_aset": "render-data",
+   "kredit_game": "tidak",
+   "catatan": "CONTOH v2: world non-wash, wash belum menyala (area event belum tiba); label dunia renggang §1A, jalan kosong di world (§1N). Base resep palet-v4, bukan regional A komposit v1.",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin kota penting (besar/sedang/kecil terkunci) di world map",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 12000
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "world map base palet v4 §1L non-wash (frame acuan terkunci 2026-12-27; panel polos per lokasi BELUM ADA di manifest, lihat catatan atas) + daftar kota 87 entri + label penamaan kota §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri, pin kota penting world"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota §1H pita world"
+      },
+      "jalan": {
+       "status": "tidak-dipakai",
+       "alasan": "pita world: road hanya pita region/tactical-equivalent (§1G), fade-in saat zoom menengah"
+      }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 12000
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah §1H dynamic + subtitle plakat light/subtle",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 12000
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ]
+   },
+   "resep_base": "palet-v4",
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "52-ke-37-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "130-ke-75",
+    "label_kota_cerita_ramp_deg": "56-ke-39",
+    "label_kota_tambahan_ramp_deg": "35-ke-27-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": false,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "subtitle_kartu": [
+    {
+     "teks": "This is the world before the zoom.",
+     "mulai_detik": 0,
+     "selesai_detik": 5
+    }
+   ]
+  },
+  {
+   "kode": "P-02",
+   "baris": [
+    "P02"
+   ],
+   "vo": "Zoom toward Baghdad, the Abbasid capital.",
+   "peran": "peta",
+   "aset_ref": "environment zoom kontinu menengah base palet v4 (contoh)",
+   "durasi_detik": 6,
+   "frame_km": 2000,
+   "kanvas": {
+    "id": "world",
+    "frame_km": 2000
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 1,
+    "ke": 3,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Baghdad",
+    "ke_km": 2000,
+    "dari_km": 12000
+   },
+   "efek": [
+    {
+     "jenis": "wash-reveal",
+     "kata_pemicu": "Baghdad",
+     "durasi_detik": 1.5,
+     "mulai": 2.0,
+     "target": "wash abbasid area event",
+     "redup": [],
+     "keadaan_akhir": "wash hanya area event menyala"
+    }
+   ],
+   "teks_layar": [
+    "Baghdad"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "zoom kontinu world ke menengah, mendarat di kata Baghdad",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "road",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "negara_vo": [
+    "abbasid"
+   ],
+   "mask": [
+    "abbasid"
+   ],
+   "jenis_base": "polos",
+   "rute_aset": "render-data",
+   "kredit_game": "tidak",
+   "identitas_pihak": [
+    {
+     "pihak": "abbasid",
+     "cara": "label-wilayah",
+     "alasan": "wilayah disebut VO, satu nama peta"
+    }
+   ],
+   "catatan": "CONTOH v2: zoom kontinu 12000->2000 km meneruskan P-01 tanpa loncat; kota/penamaan/jalan ramp alpha span §1O, wash reveal sesudah kamera settle. Base resep palet-v4.",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin kota penting Baghdad + kota sekitar (terkunci)",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "render-dari-sumber base palet v4 §1L zoom menengah (dari_km 12000 = ke_km P-01, kontinu tanpa loncat) + wash abbasid area event opsi C (mask [TEST] belum dikunci) + daftar kota 87 entri + road/jalan layer alpha §1G + label penamaan kota/wilayah/sungai §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + city-pin Baghdad"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/wilayah/sungai §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita region-equivalent"
+      }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah/sungai §1H dynamic + tahun pop-up merah + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": true,
+    "tahun_fill": [
+     154,
+     44,
+     36
+    ],
+    "wash": [
+     {
+      "negara": "abbasid",
+      "rgb": [
+       196,
+       64,
+       38
+      ],
+      "model": "opsi-c",
+      "tint": 0.2,
+      "border": "tebal-tinta-warna-area",
+      "garis_temu": "satu-border-bersama-tinta-gelap-netral",
+      "reveal": "sesudah-kamera-settle",
+      "giliran": "bergantian-sesuai-vo",
+      "hilang_setelah_detik": 3
+     }
+    ]
+   },
+   "resep_base": "palet-v4",
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "52-ke-37-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "130-ke-75",
+    "label_kota_cerita_ramp_deg": "56-ke-39",
+    "label_kota_tambahan_ramp_deg": "35-ke-27-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "subtitle_kartu": [
+    {
+     "teks": "Zoom toward Baghdad,",
+     "mulai_detik": 0,
+     "selesai_detik": 3
+    },
+    {
+     "teks": "the Abbasid capital.",
+     "mulai_detik": 3,
+     "selesai_detik": 6
+    }
+   ],
+   "label_renderer_contoh": {
+    "catatan": "contoh bentuk field label/pin renderer 05 grammar_temporal_30s (Lane B), bukan skema gate 04; xy contoh, bukan data produksi",
+    "labels": [
+     {
+      "teks": "ABBASID",
+      "kelas": "wilayah",
+      "set": "bersama",
+      "xy_panel": [
+       [
+        700,
+        420
+       ],
+       [
+        760,
+        430
+       ]
+      ],
+      "xy_panel_tactical": [
+       [
+        640,
+        400
+       ],
+       [
+        700,
+        412
+       ]
+      ],
+      "sudut": 0,
+      "sudut_tactical": 0
+     },
+     {
+      "teks": "Tigris R.",
+      "kelas": "sungai",
+      "set": "bersama",
+      "xy_panel": [
+       [
+        980,
+        560
+       ],
+       [
+        1040,
+        600
+       ]
+      ],
+      "xy_panel_tactical": [
+       [
+        960,
+        540
+       ],
+       [
+        1030,
+        590
+       ]
+      ],
+      "sudut": 35,
+      "sudut_tactical": 42
+     },
+     {
+      "teks": "Baghdad",
+      "kelas": "kota-penting",
+      "set": "region",
+      "xy_panel": [
+       [
+        960,
+        540
+       ],
+       [
+        960,
+        540
+       ]
+      ],
+      "sudut": 0
+     }
+    ],
+    "pin": [
+     {
+      "aset": "city-pin kota penting terkunci",
+      "xy": [
+       960,
+       540
+      ],
+      "tinggi": 53,
+      "set": "bersama",
+      "xy_panel_tactical": [
+       [
+        960,
+        540
+       ],
+       [
+        960,
+        540
+       ]
+      ],
+      "tinggi_tactical": 50
+     }
+    ],
+    "jalan": {
+     "set": "region"
+    }
+   }
+  },
+  {
+   "kode": "P-03",
+   "baris": [
+    "P03"
+   ],
+   "vo": "Baghdad, centre of learning and wealth.",
+   "peran": "peta",
+   "aset_ref": "environment zoom kontinu dekat base palet v4 (contoh)",
+   "durasi_detik": 5,
+   "frame_km": 800,
+   "kanvas": {
+    "id": "world",
+    "frame_km": 800
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 3,
+    "ke": 5,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Baghdad",
+    "ke_km": 800,
+    "dari_km": 2000
+   },
+   "efek": [
+    {
+     "jenis": "highlight",
+     "kata_pemicu": "Baghdad",
+     "durasi_detik": 1.0,
+     "mulai": 1.0,
+     "target": "Baghdad",
+     "redup": [],
+     "keadaan_akhir": "Baghdad terang"
+    },
+    {
+     "jenis": "label-stagger",
+     "kata_pemicu": "Baghdad",
+     "durasi_detik": 0.8,
+     "mulai": 3.0,
+     "target": "label kota",
+     "redup": [],
+     "keadaan_akhir": "label kota terbaca"
+    }
+   ],
+   "teks_layar": [
+    "Baghdad"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "zoom kontinu menengah ke dekat, mendarat di kata Baghdad",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "label-sungai",
+    "label-pegunungan",
+    "road",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border"
+   ],
+   "negara_vo": [],
+   "mask": [],
+   "jenis_base": "polos",
+   "rute_aset": "render-data",
+   "kredit_game": "tidak",
+   "catatan": "CONTOH v2: zoom kontinu 2000->800 km meneruskan P-02; frame dekat kota/label/jalan kaya 24 label, tanpa api, tahun tetap parchment. Base resep palet-v4.",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin Baghdad besar + kota sekitar sedang/kecil (terkunci)",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "render-dari-sumber base palet v4 §1L zoom dekat (dari_km 2000 = ke_km P-02, kontinu tanpa loncat) + daftar kota 87 entri + road/jalan layer alpha §1G + label penamaan kota/sungai/pegunungan §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + city-pin Baghdad besar"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/sungai/pegunungan §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
+      }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah/sungai/pegunungan §1H dynamic + tahun pop-up merah + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "tahun_fill": [
+     248,
+     235,
+     203
+    ]
+   },
+   "resep_base": "palet-v4",
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "52-ke-37-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "130-ke-75",
+    "label_kota_cerita_ramp_deg": "56-ke-39",
+    "label_kota_tambahan_ramp_deg": "35-ke-27-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 24,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "subtitle_kartu": [
+    {
+     "teks": "Baghdad, centre of learning and wealth.",
+     "mulai_detik": 0,
+     "selesai_detik": 5
+    }
+   ],
+   "label_renderer_contoh": {
+    "catatan": "contoh bentuk field label/pin renderer 05 grammar_temporal_30s (Lane B), bukan skema gate 04; xy contoh, bukan data produksi",
+    "labels": [
+     {
+      "teks": "Tigris R.",
+      "kelas": "sungai",
+      "set": "tactical",
+      "xy_panel": [
+       [
+        900,
+        500
+       ],
+       [
+        980,
+        560
+       ]
+      ],
+      "xy_panel_tactical": [
+       [
+        880,
+        480
+       ],
+       [
+        970,
+        550
+       ]
+      ],
+      "sudut": 35,
+      "sudut_tactical": 42
+     },
+     {
+      "teks": "ZAGROS MTS.",
+      "kelas": "geografi",
+      "set": "tactical",
+      "xy_panel": [
+       [
+        1300,
+        380
+       ],
+       [
+        1420,
+        360
+       ]
+      ],
+      "xy_panel_tactical": [
+       [
+        1280,
+        370
+       ],
+       [
+        1410,
+        348
+       ]
+      ],
+      "sudut": -8,
+      "sudut_tactical": -10
+     }
+    ],
+    "pin": [
+     {
+      "aset": "city-pin kota penting terkunci",
+      "xy": [
+       960,
+       540
+      ],
+      "tinggi": 53,
+      "set": "tactical",
+      "xy_panel_tactical": [
+       [
+        960,
+        540
+       ],
+       [
+        960,
+        540
+       ]
+      ],
+      "tinggi_tactical": 50
+     }
+    ],
+    "jalan": {
+     "set": "tactical"
+    }
+   }
+  }
+ ],
+ "catatan": "CONTOH v2.0.0 (2026-12-28, review Opus P1-9) menggantikan v1.0.0 SUPERSEDED: zoom kontinu tanpa loncat (dari_km beat = ke_km beat sebelumnya), deklarasi_layer §1N, model_acuan+deklarasi_model_30s §1O, environment_overlay kanonik 04-08, subtitle_kartu detik tetap, base resep palet-v4 (bukan regional A komposit). Bukan shot plan prolog terkunci: VO/aset_ref contoh. jenis_base polos di sini bentuk deklarasi contoh: panel polos palet v4 per lokasi BELUM ADA terdaftar di manifest environment (frame world palet v4 yang ada = komposit acuan, plain tier bukan permintaan Skipper), mask wilayah [TEST] belum dikunci — contoh ini lolos shotplan_check --stage sheet tanpa --asset-manifest; stage render / klaim polos dengan manifest nyata FAIL sampai panel polos terdaftar jenis_base polos+sha256 dan divonis Skipper. Tidak ada pasukan di beat prolog ini, jadi tidak ada deklarasi banner pasukan[].banner{layer1_ref,layer2_ref} (wajib bila banner tampil, set banner UJI belum dikunci). Field label_renderer_contoh = contoh bentuk field renderer 05 Lane B (set/xy_panel_tactical/sudut_tactical/tinggi_tactical), bukan skema gate 04. Tile prolog Rel Timeline = world map, bukan still P02."
+}

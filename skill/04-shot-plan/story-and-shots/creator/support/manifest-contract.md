@@ -36,7 +36,35 @@ text), `wash_state: wash|non-wash|tidak-relevan`, `palet`, and on
 map beats `zoom_frame_km` numerik km equal to beat `frame_km`
 (missing FAIL render, WARN sheet). `environment` dipakai must
 declare `palet: palet-v4` and `wash_state` matching `mask[]`.
-Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261227-...-prolog-contoh-inventaris-v1.0.0.json` |
+Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v2.0.0.json` (v1.0.0 SUPERSEDED) |
+
+## Skema kanonik 04–08 (review Opus P0-5/P0-7, 2026-12-28)
+
+Satu skema untuk shot-plan 04 dan QC 08; bagian ini rumah
+tertulisnya, definisi ceknya satu modul bersama
+`03-raw-asset/environment/creator/scripts/model_30s.py`
+(`cek_model_30s_beat`, `cek_kartu_subtitle`,
+`persen_environment_overlay`, `cek_banner_dua_layer`,
+`merah_rgb`) yang dipanggil `shotplan_check.py` (04) dan
+`gate_aturan.py` (08) — bukan salinan per gate. Plan yang
+lolos 04 tidak boleh gagal 08 hanya karena nama field.
+
+| Hal | Kanonik | Deprecated (diterima, ditandai) |
+|---|---|---|
+| Penanda zoom | `zoom.jenis: kontinu\|war\|micro` (08 membaca `level` setara; `world` = ujung zoom kontinu, bukan kategori frame) | `level: region\|tactical` superseded, FAIL |
+| Model 30s §1O | Beat **kontinu** wajib `model_acuan: "prolog-30s-manual"` + `deklarasi_model_30s{...}` lengkap; hilang/tidak lengkap FAIL di 04 dan 08. Beat **war/micro tanpa deklarasi 30s lolos** gate model 30s (road dilarang §1G, base generatif — deklarasi 30s di sana hanya bisa palsu); aturan war/micro lain tetap berlaku | — |
+| Environment ≤5% | `environment_overlay{frame_px:[W,H], bbox_terburuk:[{jenis,bbox_px:[x0,y0,x1,y1]}]}`; checker menghitung persennya (jumlah luas bbox frame terburuk / luas frame, tumpang-tindih dobel) | `environment_persen` (dan `environment_pct`/`persen_environment`/`environment_screen_pct`, `inventaris_aset.environment.persen`) angka jadi: 08 menerimanya sebagai cadangan, 04 WARN dan tetap mewajibkan overlay; dinyatakan bersama overlay tetapi beda >0,1 poin FAIL |
+| Banner dua layer | `pasukan[].banner{bentuk, warna_kain, tekstur, layer1_ref, layer2_ref, coa_centered, margin_px}`; banner tampil (furniture `banner` / `wujud: banner`) tanpa deklarasi ini FAIL di 04 dan 08 | Field atas `banner[].layer1`/`layer2` (+`coa_centered`, `margin_px`): 08 menerimanya, 04 WARN; isinya tetap dicek |
+| Subtitle | `subtitle_kartu[]{teks, mulai_detik, selesai_detik}` kartu detik tetap: **boleh banyak asal satu pada satu waktu** (interval tidak tumpang tindih, kartu berganti di dalam beat sah); `furniture_tunggal{subtitle:1}` berarti satu tampil pada satu waktu, bukan satu kartu per beat. Fill kanonik bersarang `deklarasi_warna.subtitle_fill` | `subtitle`/`subtitle_teks`/`teks_subtitle` daftar kartu berwaktu sama diceknya; daftar string >1 tanpa waktu FAIL (tidak membuktikan satu-pada-satu-waktu); `subtitle_fill` lepas alias lama. **Pemilik burn-in subtitle (05/07) vonis tertunda** — skema ini hanya jadwal tampil, netral soal siapa membakar |
+| Ambang merah chip | Satu konstanta checker `model_30s.AMBANG_MERAH_*` (R≥120, selisih ≥50) dipakai 04 dan 08; angka checker, bukan angka Skipper | — |
+
+Status yang **tidak** dikunci skema ini: set file banner
+dua layer masih **UJI belum divonis Skipper** (struktur
+deklarasinya yang wajib, bukan kunci asetnya), mask
+wilayah [TEST] belum dikunci, plain tier bukan permintaan
+Skipper. Lima vonis tertunda (FPS, jalur renderer sah,
+pemilik burn-in subtitle, titik hitung wash hilang, status
+kunci mask+banner) tidak diputuskan di sini.
 
 Map beats (`peran: peta`) additionally: `zoom{jenis: kontinu|war|micro, dari, ke,
 dari_km, ke_km, gerak: zoom-in|zoom-out|pan|tahan, kata_pemicu}`
@@ -65,7 +93,10 @@ categories. War = 350 km, micro = 20 km frame.
   A rescan P0-11]: pembilang jumlah luas bbox overlay
   environment (inset/legend/kompas/terrain-dressing) di frame
   terburuk, penyebut luas frame, overlap dihitung dobel;
-  checker menghitung, >5% FAIL, kosong FAIL render, `[]` = 0%.
+  checker menghitung (satu definisi bersama gate 08, skema
+  kanonik 04–08 di atas), >5% FAIL, kosong FAIL render,
+  `[]` = 0%. `environment_persen` deprecated, lihat tabel
+  kanonik.
 - `tahun_layar` (int, wajib bila furniture `tahun`) +
   `deklarasi_warna{subtitle_fill:[r,g,b], tahun_berubah:bool,
   tahun_fill:[r,g,b]|null, wash:[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik}]}` (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)):
@@ -218,9 +249,11 @@ unit; `varian: infanteri|leader|cav|arch|vassal` (vassal blok
 needs `label_asal` and a colour differing from `warna_induk`;
 vassal banner on kontinu is [TEST pending Skipper] WARN).
 `banner.bentuk: swallowtail|shield|membulat|lancip-v|hravenian`;
-banner dua layer [LOCKED 19:23/19:24]: layer1_ref +
-layer2_ref wajib file result banner-label terpisah,
-coa_centered:true, margin_px>=8 — hilang = FAIL gate.
+banner dua layer (struktur deklarasi wajib, skema kanonik
+04–08 di atas; set file banner UJI belum dikunci, vonis
+status kunci tertunda): layer1_ref + layer2_ref wajib file
+result banner-label terpisah, coa_centered:true,
+margin_px>=8 — hilang = FAIL gate 04 dan 08.
 form+cloth colour stay fixed per party per episode (change
 WARNs [TEST]). Missing `wujud`/`varian`/`banner{}` WARNs NOT
 MEASURED — FAIL only enforces [LOCKED] rules (lane A).

@@ -21,7 +21,7 @@ to Skipper. Superseded/rejected items live in
   5–8x local only when the base is large enough); continuous
   zoom-in lands on the place word; zoom-out for flashes of other
   areas; pan traces a route/region; hold still on the punch;
-  pins/labels enter after the zoom stops; the move differs per
+  the move differs per
   beat and is never a uniform zoom-pan, and never the same map
   framing two beats running.
 - [TEST 2026-12-25] Base resolution vs zoom depth: a 1920×1080
@@ -169,6 +169,22 @@ to Skipper. Superseded/rejected items live in
   city-pin berhierarki, jalan tampil zoom menengah/dekat,
   wash reveal sesudah kamera settle. Warp keyframe full =
   UJI terlabel saja sampai render-from-source per frame ada.
+- [QC, temuan Skipper 2026-12-28 06:36 WIB "pin kota,
+  kota baghdad dan jalur jalan kegeser ya ini?"]
+  Georeferensi furniture wajib satu sistem: panel
+  membawa bbox [lon0,lat0,lon1,lat1]; pin/label kota
+  dari lonlat daftar kota terkunci diproyeksi Mercator
+  (lat linear menggeser pin Baghdad 10-17px ke utara;
+  baghdad_px panel membuktikan Mercator cocok <1px),
+  label boleh offset_xy terdeklarasi dari anchor kota
+  (label kota-penting maks 240px, angka checker).
+  Aset jalan wajib bbox georeferensinya sendiri dan
+  di-warp per frame mengikuti bbox frame — ditempel
+  statis full-frame membuat node jalan bergeser +80px
+  timur di settle akhir dan +116/-170px di settle awal
+  terhadap kota yang seharusnya dilewati. Gate:
+  `cek_georeferensi_beat` grammar_temporal_30s, jalan
+  tanpa bbox / pin-label kegeser >12/24px FAIL render.
   Label transitions follow the 30s ramp [Skipper 2026-12-27
   19:46 "Transisi label muncul dll juga 30s itu ciamik", §1O]:
   alpha linear in span degrees per class, no pop, no fixed-time
@@ -187,5 +203,6 @@ to Skipper. Superseded/rejected items live in
   pin terkunci, NE+SR hanya leg world->menengah, flash DEM)
   dan mask coverage di luar panel wajib 0 — kanvas warp
   tidak berwarna, tanpa bingkai pucat persegi. Angka di
-  §1O, gate 08 model_30s/wash_warna; renderer tidak
-  mengarang vonis 12 chip code yang belum divonis.
+  §1O, gate 04+08 model_30s/wash_warna; vonis 12 chip
+  code selesai Skipper 2026-12-27 20:03, lihat §1O
+  (chip code merah blip putih, C3c dihapus).

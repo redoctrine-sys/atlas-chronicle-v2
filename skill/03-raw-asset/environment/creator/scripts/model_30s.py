@@ -1,7 +1,9 @@
 """Gate model acuan prolog 30s manual (Skipper 2026-12-27 19:38
 "Aku cocok dengan model 30s tadi. Yang full kurang").
 
-Satu definisi deklarasi model 30s; dipakai gate 08. Kepadatan label diputuskan Skipper 2026-12-27 19:45
+Satu definisi deklarasi model 30s; dipakai gate 04 dan 08
+(cek_model_30s_beat, hanya zoom kontinu — war/micro bebas
+deklarasi 30s, review Opus P0-5). Kepadatan label diputuskan Skipper 2026-12-27 19:45
 "Seperti 30s": label kaya 23-24 zoom menengah/dekat
 (terukur manual 23/24), bukan renggang 4-7 full; dunia
 tetap renggang §1A — ditegakkan di sini.
@@ -32,8 +34,10 @@ script klip 30s (720 frame) — ditegakkan di sini. Yang
 bertentangan keputusan lama (warp panel DEM, kompas code,
 graticule/grain/vignette, plakat subtitle satu baris, chip
 geometri, audio satu-pass/BGM tetap, marker titik code,
-base zoom NE+SR) TIDAK dikunci di sini: pertanyaan terbuka
-8-15 environment §1O menunggu vonis Skipper.
+base zoom NE+SR) TIDAK dikunci di sini dari analisa saja:
+pertanyaan 8-15 environment §1O SELESAI divonis Skipper
+2026-12-27 19:53-20:03 (catatan vonisnya di paragraf
+berikut), bukan lagi pertanyaan terbuka.
 Vonis Skipper 2026-12-27 19:53 WIB pertanyaan 8-11:
 8 "Ikuti 30s" warp panel DEM langkah grammar sah;
 9 "Compass pakai generatif" kompas aset generatif alpha,
@@ -132,6 +136,229 @@ WAJIB = {
  "bingkai_pucat": False,
 }
 PLAKAT_SUBTITLE_BOLEH = ("satu-baris-30s", "terkunci-dua-baris")
+
+# --- Skema kanonik 04-08 bersama (review Opus P0-5/P0-7,
+# 2026-12-28): satu definisi di modul ini, dipanggil gate 04
+# shotplan_check dan gate 08 gate_aturan — jangan salin.
+# Rumah tertulisnya manifest-contract.md 04 ("Skema kanonik
+# 04-08"). Angka ambang di bawah operasionalisasi checker,
+# bukan angka Skipper.
+#
+# Ambang merah chip tahun §1O (P2: GA selisih>=50 lawan SC
+# >=60 disatukan ke satu konstanta ini). Blip terkunci
+# (179,38,30) dan event red (154,44,36) lolos; parchment
+# (248,235,203) dan tinta gelap gagal.
+AMBANG_MERAH_R_MIN = 120
+AMBANG_MERAH_SELISIH_MIN = 50
+
+# Jenis bbox overlay environment yang dihitung ke anggaran
+# <=5% layar. Base map/wash/label/pasukan/banner/shield/
+# subtitle/tahun bukan overlay environment.
+ENV_OVERLAY_JENIS = frozenset({
+    "inset", "legend", "kompas", "terrain-dressing",
+    "environment-dressing", "furniture-environment"})
+ENV_OVERLAY_MAKS_PERSEN = 5.0
+
+
+def _angka(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def merah_rgb(rgb):
+    """True bila rgb [r,g,b] merah terbaca (ambang bersama)."""
+    if not (isinstance(rgb, (list, tuple)) and len(rgb) == 3
+            and all(_angka(c) for c in rgb)):
+        return False
+    r, g, b = (float(c) for c in rgb)
+    return (r >= AMBANG_MERAH_R_MIN
+            and r - g >= AMBANG_MERAH_SELISIH_MIN
+            and r - b >= AMBANG_MERAH_SELISIH_MIN)
+
+
+def persen_environment_overlay(overlay):
+    """(persen|None, [pesan]) dari deklarasi kanonik
+    environment_overlay{frame_px:[W,H], bbox_terburuk:
+    [{jenis, bbox_px:[x0,y0,x1,y1]}]}: jumlah luas bbox
+    (tumpang-tindih dihitung dobel, konservatif) / luas
+    frame * 100. [] = 0%. Definisi ukur satu-satunya untuk
+    gate 04 dan 08; environment_persen angka jadi adalah
+    alias deprecated (manifest-contract 04)."""
+    if not isinstance(overlay, dict) or not overlay:
+        return None, ["environment_overlay kosong: environment "
+                      "<=5% wajib terukur {frame_px:[W,H], "
+                      "bbox_terburuk:[{jenis,bbox_px:"
+                      "[x0,y0,x1,y1]}]} di frame terburuk"]
+    fp = overlay.get("frame_px")
+    if not (isinstance(fp, (list, tuple)) and len(fp) == 2
+            and all(_angka(x) and x > 0 for x in fp)):
+        return None, [f"environment_overlay.frame_px {fp!r} "
+                      "must be [W,H] numerik > 0"]
+    bb = overlay.get("bbox_terburuk")
+    if not isinstance(bb, list):
+        return None, ["environment_overlay.bbox_terburuk must "
+                      "be a list ([] = tanpa overlay, 0%)"]
+    luas = 0.0
+    pesan = []
+    for e in bb:
+        if not isinstance(e, dict) \
+                or e.get("jenis") not in ENV_OVERLAY_JENIS:
+            pesan.append(
+                "environment_overlay bbox jenis "
+                f"{(e.get('jenis') if isinstance(e, dict) else e)!r} "
+                f"not in {sorted(ENV_OVERLAY_JENIS)} "
+                "(subtitle/tahun/label/pasukan bukan overlay "
+                "environment)")
+            continue
+        box = e.get("bbox_px")
+        if not (isinstance(box, (list, tuple)) and len(box) == 4
+                and all(_angka(x) for x in box)
+                and 0 <= box[0] < box[2] <= fp[0]
+                and 0 <= box[1] < box[3] <= fp[1]):
+            pesan.append(
+                f"environment_overlay {e['jenis']} bbox_px "
+                f"{box!r} invalid di frame {list(fp)}")
+            continue
+        luas += (box[2] - box[0]) * (box[3] - box[1])
+    return luas / (fp[0] * fp[1]) * 100.0, pesan
+
+
+def cek_banner_dua_layer(pasukan=None, banner_lama=None,
+                         banner_tampil=False):
+    """Deklarasi banner dua layer skema kanonik 04-08:
+    pasukan[].banner{layer1_ref, layer2_ref, coa_centered,
+    margin_px}. banner_lama = field atas banner[].layer1/
+    layer2, alias deprecated yang masih diterima gate 08
+    (manifest-contract 04); banner_tampil True (furniture
+    banner / wujud banner) tanpa deklarasi apa pun FAIL.
+    Struktur dua layer saja yang dicek di sini; status kunci
+    set file banner UJI belum divonis Skipper (tertunda),
+    fungsi ini tidak mengunci asetnya."""
+    pesan = []
+    ada_deklarasi = False
+    for p in pasukan if isinstance(pasukan, list) else []:
+        if not isinstance(p, dict):
+            continue
+        banner = p.get("banner")
+        if p.get("wujud") != "banner" \
+                and not isinstance(banner, dict):
+            continue
+        ada_deklarasi = True
+        pihak = p.get("pihak")
+        if not isinstance(banner, dict) \
+                or not banner.get("layer1_ref") \
+                or not banner.get("layer2_ref"):
+            pesan.append(
+                f"pasukan {pihak!r} banner wajib layer1_ref+"
+                "layer2_ref file terpisah (skema kanonik 04-08 "
+                "pasukan[].banner; set banner UJI belum "
+                "dikunci)")
+        elif banner.get("coa_centered") is not True \
+                or not _angka(banner.get("margin_px")) \
+                or banner["margin_px"] < 8:
+            pesan.append(
+                f"pasukan {pihak!r} banner CoA wajib centered "
+                "margin_px>=8 dari border bendera (skema "
+                "kanonik 04-08)")
+    if banner_lama:
+        ada_deklarasi = True
+        for e in banner_lama if isinstance(banner_lama, list) \
+                else [banner_lama]:
+            if not isinstance(e, dict) or not e.get("layer1") \
+                    or not e.get("layer2"):
+                pesan.append(
+                    "banner[] (deprecated, skema kanonik "
+                    "pasukan[].banner.layer1_ref/layer2_ref) "
+                    "wajib layer1 base alpha + layer2 CoA aset "
+                    "terpisah")
+            elif e.get("coa_centered") is not True \
+                    or not _angka(e.get("margin_px")) \
+                    or e["margin_px"] < 8:
+                pesan.append(
+                    "banner[] (deprecated) CoA wajib centered "
+                    "margin_px>=8 dari border bendera")
+    if banner_tampil and not ada_deklarasi:
+        pesan.append(
+            "banner tampil tanpa deklarasi dua layer "
+            "pasukan[].banner{layer1_ref,layer2_ref,"
+            "coa_centered,margin_px} (skema kanonik 04-08; "
+            "set banner UJI belum dikunci)")
+    return pesan
+
+
+def cek_kartu_subtitle(kartu):
+    """Subtitle satu pada satu waktu (P0-7): daftar kartu
+    detik tetap subtitle_kartu[] {teks, mulai_detik,
+    selesai_detik} boleh banyak asal intervalnya tidak
+    tumpang tindih — kartu berganti di dalam beat sah, dua
+    tampil bersamaan dilarang. Entri string tanpa waktu
+    hanya sah tunggal (daftar string >1 tidak bisa
+    membuktikan satu-pada-satu-waktu). Siapa membakar
+    subtitle (05/07) vonis tertunda; cek ini netral soal
+    itu, hanya jadwal tampilnya."""
+    if kartu is None:
+        return []
+    if not isinstance(kartu, (list, tuple)):
+        return [f"subtitle_kartu {kartu!r} bukan daftar kartu "
+                "{teks, mulai_detik, selesai_detik}"]
+    if len(kartu) <= 1 and not any(
+            isinstance(e, dict) for e in kartu):
+        return []
+    interval = []
+    for e in kartu:
+        if not isinstance(e, dict):
+            return ["daftar subtitle >1 entri tanpa waktu "
+                    "tidak membuktikan satu pada satu waktu; "
+                    "nyatakan subtitle_kartu[] {teks, "
+                    "mulai_detik, selesai_detik} detik tetap, "
+                    "kartu berganti boleh, dua tampil "
+                    "bersamaan dilarang"]
+        mulai = e.get("mulai_detik", e.get("mulai"))
+        selesai = e.get("selesai_detik", e.get("selesai"))
+        if not (_angka(mulai) and _angka(selesai)
+                and 0 <= mulai < selesai):
+            return [f"kartu subtitle {e!r} wajib mulai_detik<"
+                    "selesai_detik numerik >=0 (detik tetap "
+                    "§1O)"]
+        interval.append((float(mulai), float(selesai)))
+    interval.sort()
+    for (m1, s1), (m2, s2) in zip(interval, interval[1:]):
+        if m2 < s1:
+            return [f"kartu subtitle tumpang tindih "
+                    f"{m1:g}-{s1:g} dtk dengan {m2:g}-{s2:g} "
+                    "dtk: subtitle satu pada satu waktu, "
+                    "daftar kartu detik tetap boleh berganti "
+                    "tetapi tidak tampil bersamaan"]
+    return []
+
+
+def cek_model_30s_beat(zoom_jenis, model_acuan, deklarasi,
+                       frame_km=None):
+    """Gate model 30s satu beat, dipakai gate 04 dan 08
+    (P0-5/P0-7). Hanya zoom kontinu yang kena: war/micro
+    tanpa deklarasi model 30s lolos (road dilarang §1G dan
+    base generatif di sana, deklarasi 30s hanya bisa palsu).
+    "world" adalah ujung zoom kontinu, bukan kategori frame
+    sendiri, jadi ikut kontinu. Zoom kontinu tanpa
+    model_acuan/deklarasi lengkap FAIL."""
+    jenis = str(zoom_jenis or "").strip().lower()
+    if jenis in ("war", "micro"):
+        return []
+    if jenis == "world":
+        jenis = "kontinu"
+    if jenis != "kontinu":
+        return [f"zoom.jenis {zoom_jenis!r} bukan "
+                "kontinu|war|micro; gate model 30s hanya "
+                "menilai zoom kontinu (war/micro bebas "
+                "deklarasi 30s)"]
+    pesan = []
+    if str(model_acuan or "").strip() != "prolog-30s-manual":
+        pesan.append("model_acuan wajib prolog-30s-manual "
+                     "di beat zoom kontinu (environment §1O)")
+    # frame_km bukan numerik digagalkan gate frame_km sendiri;
+    # di sini jangan sampai meledak membandingkan string.
+    pesan += cek_deklarasi_model_30s(
+        deklarasi, frame_km if _angka(frame_km) else None)
+    return pesan
 def cek_deklarasi_model_30s(deklarasi, frame_km=None):
     if not isinstance(deklarasi, dict) or not deklarasi:
         return ["deklarasi_model_30s hilang; beat model acuan 30s wajib deklarasi lengkap (environment §1O)"]

@@ -62,9 +62,12 @@ hold, NOT MEASURED is never PASS.
   own categories).
 - [LOCKED 2026-12-14, geometry updated 2026-12-22] Any builder,
   including sample/test scripts, reads the episode's locked format
-  file and the Alegreya / Alegreya Sans fonts from the episode font
-  folder explicitly; no new style/layout/font, no silent system-font
-  fallback, missing font = stop. The gate reads whatever format
+  file and the fonts named by typography rules (Alegreya family;
+  AlegreyaSans-Bold only as the §1O year-chip exception in
+  environment-rules, its font file not yet back in the repo —
+  typography-rules §1) from the episode font folder explicitly;
+  no new style/layout/font, no silent system-font fallback,
+  missing font = stop. The gate reads whatever format
   version the active episode locks; assembly does not freeze episode
   geometry numbers (resolves K6: ep1 720p geometry vs ep2+ 1080p
   furniture).

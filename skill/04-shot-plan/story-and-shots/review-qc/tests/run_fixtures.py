@@ -46,6 +46,10 @@ deklarasi_warna.wash=[{negara, rgb}] per negara mask, pigmen
 FAIL (dekat sea + dekat land), Abbasid biru terkunci
 (196,64,38) vermilion UJI PASS, biru laut FAIL, tanpa deklarasi/kosong/bukan rgb FAIL;
 label power/city/river tanpa wash PASS (highlight di wash).
+Probes 04-N cover skema kanonik 04-08 (review Opus P0-5/P0-7,
+2026-12-28): kontinu tanpa deklarasi model 30s FAIL di 04,
+war tanpa deklarasi PASS, subtitle_kartu satu pada satu
+waktu, alias deprecated environment_persen/banner[] WARN.
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -351,6 +355,11 @@ def main():
                                       "cara_baca": "bentuk"}]
             b["environment_overlay"] = {"frame_px": [1920, 1080],
                                         "bbox_terburuk": []}
+            # beat diubah jadi kontinu: deklarasi model 30s
+            # wajib (P0-5), salin deklarasi beat kontinu good
+            b["model_acuan"] = "prolog-30s-manual"
+            b["deklarasi_model_30s"] = copy.deepcopy(
+                good["beats"][1]["deklarasi_model_30s"])
             b["tahun_layar"] = 1258
             b["deklarasi_warna"] = {
                 "subtitle_fill": [250, 242, 222],
@@ -1246,6 +1255,54 @@ def main():
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-M layer terbalik subtitle terbawah FAIL §1N",
                rc == 1 and "urutan salah" in out, out)
+        # 04-N: skema kanonik 04-08 (review Opus P0-5/P0-7).
+        # Kontinu tanpa deklarasi 30s FAIL di 04 (tidak lolos
+        # lalu gagal 08); war tanpa deklarasi PASS; subtitle
+        # kartu berganti PASS, tumpang tindih FAIL; alias
+        # deprecated WARN, beda angka FAIL.
+        m = copy.deepcopy(good)
+        del m["beats"][1]["model_acuan"]
+        del m["beats"][1]["deklarasi_model_30s"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-N kontinu tanpa deklarasi model 30s FAIL P0-5",
+               rc == 1 and "deklarasi_model_30s hilang" in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["deklarasi_model_30s"]["jumlah_label"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-N kontinu deklarasi 30s tidak lengkap FAIL",
+               rc == 1 and "jumlah_label" in out, out)
+        rc, out = probe(sync_inv=False)
+        expect("04-N war tanpa deklarasi model 30s PASS P0-5",
+               rc == 0 and "deklarasi_model_30s" not in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["subtitle_kartu"][1]["mulai_detik"] = 1
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-N subtitle_kartu tumpang tindih FAIL P0-7",
+               rc == 1 and "satu pada satu waktu" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["environment_persen"] = 0.0
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-N environment_persen deprecated WARN, PASS",
+               rc == 0 and "environment_persen" in out
+               and "deprecated" in out, out)
+        m["beats"][1]["environment_persen"] = 2.8
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-N environment_persen beda overlay FAIL",
+               rc == 1 and "beda dari environment_overlay" in out,
+               out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["banner"] = [{"layer1": "l1.png",
+                                   "layer2": "l2.png",
+                                   "coa_centered": True,
+                                   "margin_px": 8}]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-N banner[] atas deprecated WARN, PASS",
+               rc == 0 and "banner[] field atas deprecated" in out,
+               out)
+        m["beats"][1]["banner"] = [{"layer1": "l1.png"}]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-N banner deprecated layer2 hilang FAIL",
+               rc == 1 and "banner[]" in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

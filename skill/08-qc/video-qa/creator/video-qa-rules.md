@@ -38,6 +38,61 @@ names the violated item and gives the verdict. Episode-1 rules
 (layout v6.5, right rail, 720p) never judge an episode-2+ frame, and
 episode-2+ rules never re-judge the published episode 1.
 
+## Empat gate beat prolog cacat [LOCKED Skipper 2026-12-27 16:31 WIB]
+
+Skipper, soal prolog full cacat (kilasan P08–P17 wash elips
+skematik belum zoom per lokasi, chip/subtitle P03–P04 dobel,
+SFX belum dipasang, match-zoom belum menyatu timing VO):
+"Perbaiki dong. Buat aturan qc juga tentang ini. Jangan
+sampai lolos qc." Keempatnya FAIL (ERROR) terukur di
+`creator/scripts/gate_aturan.py` `cek_beat_aturan` (dipakai
+preflight + audit_shotplan_qc + pixel metadata), bukan WARN;
+fixture FAIL/PASS tiap gate di
+`../tests/test_gate_20261227.py`. Deklarasi beat yang dinilai
+persis skema di bawah — deklarasi hilang/bukan bentuk itu
+FAIL, bukan "tidak terukur lalu lolos".
+
+- [LOCKED Skipper 2026-12-27 16:31] `wash_bentuk`: highlight
+  lokasi wash wajib poligon polity dari Cliopatria; bentuk
+  elips/skematik/lingkaran FAIL walau deklarasi lain lengkap
+  (termasuk bila dinyatakan di field lepas `bentuk_wash`).
+  Beat peta ber-wash/mask wajib
+  `highlight_lokasi{jenis:"poligon-polity",
+  bentuk_wash:"poligon", sumber:"Cliopatria …", polity}`;
+  tanpa highlight itu, tanpa sumber Cliopatria, atau tanpa
+  polity FAIL. Tanpa wash karena poligon tidak ada sah hanya
+  `highlight_lokasi{jenis:"tanpa-wash-poligon-tidak-ada",
+  alasan}` dengan alasan eksplisit; jenis itu pada beat yang
+  tetap ber-wash FAIL, dan deklarasi poligon-polity dengan
+  wash/mask kosong FAIL (deklarasi dan wash harus sama).
+  Non-wash biasa tetap sah seperti sebelumnya
+  (`negara_vo=[]` + `mask=[]`, label bukan highlight §1M).
+- [LOCKED Skipper 2026-12-27 16:31] `furniture_tunggal`:
+  chip tahun dan subtitle masing-masing tepat 1 per beat.
+  Beat ber-subtitle/tahun wajib deklarasi jumlah
+  `furniture_tunggal{chip_tahun:1, subtitle:1}` (alias
+  `chip_tahun_jumlah`/`subtitle_jumlah` diterima, di dalam
+  objek itu atau field beat); tanpa deklarasi FAIL, jumlah
+  ≠1 (dobel maupun nol) FAIL, dan entri subtitle/chip-tahun
+  dobel di daftar `furniture[]` FAIL walau deklarasi
+  menyatakan 1.
+- [LOCKED Skipper 2026-12-27 16:31] `sfx_terpasang`: tiap
+  beat wajib `sfx{direncanakan:[{cue, detik, file}],
+  terpasang:true}` atau `sfx_alasan_tanpa` eksplisit.
+  Direncanakan kosong tanpa alasan FAIL; `terpasang` bukan
+  `true` FAIL (rencana belum dipasang tidak lolos); cue
+  tanpa nama cue, tanpa `detik` numerik ≥0, atau tanpa
+  `file` FAIL.
+- [LOCKED Skipper 2026-12-27 16:31] `transisi_timing_vo`:
+  transisi zoom/match-zoom (di `transisi` maupun
+  `transisi_masuk`) wajib
+  `transisi{mulai_detik, selesai_detik, vo_mulai_detik,
+  vo_selesai_detik}` numerik, `mulai < selesai`, jendela
+  transisi tumpang tindih jendela VO beat, mulai dalam
+  `[vo_mulai−0,5, vo_selesai]`, dan
+  `selesai ≤ vo_selesai+0,5`; di luar itu FAIL. Cut bersih
+  bebas timing.
+
 ## Identity and boundary with continuity-review
 
 - [LOCKED 2026-12-21, Skipper verdict] One check, one owner.

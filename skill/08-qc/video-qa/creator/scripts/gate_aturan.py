@@ -32,6 +32,16 @@ konsekuensi gate-nya di 08-qc:
   terbaca tiap zoom.
 - kompas world saja; inset/legend kondisional war/micro saja
   (sementara lalu fade), bukan permanen, bukan di kontinu.
+- empat gate prolog cacat [LOCKED Skipper 2026-12-27 16:31
+  WIB] ("Perbaiki dong. Buat aturan qc juga tentang ini.
+  Jangan sampai lolos qc"): wash_bentuk (highlight lokasi
+  wash wajib poligon polity Cliopatria, elips/skematik/
+  lingkaran FAIL), furniture_tunggal (chip tahun + subtitle
+  masing-masing tepat 1 per beat), sfx_terpasang (cue SFX
+  direncanakan wajib terpasang, atau alasan tanpa SFX
+  eksplisit), transisi_timing_vo (zoom/match-zoom menyatu
+  jendela VO beat; cut bersih bebas timing). Skema beat
+  persisnya di creator/video-qa-rules.md.
 
 Semua temuan di sini tingkat ERROR/FAIL: aturan di atas
 [LOCKED], bukan [TEST]. Fungsi murni, tanpa I/O selain membaca
@@ -66,6 +76,11 @@ JENIS_JANGKAR = ('laut', 'sungai', 'pegunungan', 'danau',
                  'garis-pantai', 'kota-berlabel',
                  'wilayah-berlabel', 'inset')
 VISUAL_PETA = ('world', 'kontinu', 'peta', 'map', 'war', 'micro')
+# [LOCKED Skipper 2026-12-27 16:31] bentuk highlight wash yang
+# bukan poligon polity: FAIL walau deklarasi lain lengkap.
+BENTUK_WASH_TERLARANG = ('elips', 'ellipse', 'elliptical',
+                         'skematik', 'schematic', 'lingkaran',
+                         'circle', 'circular', 'oval')
 _KATEGORI_CADANGAN = (
     'banner-label', 'city-pin', 'coa', 'data-sheets', 'environment',
     'flag', 'footage-finder', 'kepung', 'panah-contact',
@@ -398,6 +413,134 @@ def cek_beat_aturan(beat, shot=None):
                 else None
         for pesan in _cek_deklarasi_wash(deklarasi_wash, wash):
             add('wash_warna', '%s: %s' % (bid, pesan))
+        # --- bentuk wash: poligon polity, bukan elips skematik --
+        # [LOCKED Skipper 2026-12-27 16:31] kilasan prolog
+        # P08-P17 wash elips skematik belum zoom per lokasi.
+        hl, ada_hl = _ambil(beat, shot, 'highlight_lokasi')
+        if ada_hl and not isinstance(hl, dict):
+            add('wash_bentuk',
+                '%s: highlight_lokasi %r bukan objek '
+                '{jenis, bentuk_wash, sumber, polity} '
+                '[LOCKED Skipper 2026-12-27 16:31]' % (bid, hl))
+            hl = {}
+        hl = hl if isinstance(hl, dict) else {}
+        jenis_hl = str(hl.get('jenis') or '').strip().lower() \
+            .replace('_', '-').replace(' ', '-')
+        bentuk_hl = str(hl.get('bentuk_wash') or hl.get('bentuk')
+                        or '').strip().lower() \
+            .replace('_', '-').replace(' ', '-')
+        if bentuk_hl in BENTUK_WASH_TERLARANG:
+            add('wash_bentuk',
+                '%s: bentuk_wash %r dilarang; highlight lokasi '
+                'wash wajib poligon polity dari Cliopatria, '
+                'bukan elips/skematik/lingkaran '
+                '[LOCKED Skipper 2026-12-27 16:31]'
+                % (bid, bentuk_hl))
+        if wash:
+            if not ada_hl:
+                add('wash_bentuk',
+                    '%s: beat peta ber-wash %s tanpa '
+                    'highlight_lokasi; wajib '
+                    'highlight_lokasi{jenis:"poligon-polity", '
+                    'bentuk_wash:"poligon", sumber:"Cliopatria '
+                    '...", polity} [LOCKED 2026-12-27 16:31]'
+                    % (bid, wash))
+            elif jenis_hl != 'poligon-polity':
+                add('wash_bentuk',
+                    '%s: ber-wash %s tetapi highlight_lokasi.jenis '
+                    '%r bukan "poligon-polity" (tanpa-wash hanya '
+                    'sah bila memang tanpa wash)'
+                    % (bid, wash, jenis_hl or None))
+            else:
+                if bentuk_hl != 'poligon' \
+                        and bentuk_hl not in BENTUK_WASH_TERLARANG:
+                    add('wash_bentuk',
+                        '%s: highlight_lokasi.bentuk_wash %r bukan '
+                        '"poligon"' % (bid, bentuk_hl or None))
+                sumber_hl = str(hl.get('sumber') or '').strip()
+                if not sumber_hl:
+                    add('wash_bentuk',
+                        '%s: highlight_lokasi poligon tanpa sumber; '
+                        'sumber poligon polity wajib dinyatakan '
+                        '(Cliopatria)' % bid)
+                elif 'cliopatria' not in sumber_hl.lower():
+                    add('wash_bentuk',
+                        '%s: highlight_lokasi.sumber %r bukan '
+                        'Cliopatria; poligon polity wash dari '
+                        'Cliopatria [LOCKED 2026-12-27 16:31]'
+                        % (bid, sumber_hl))
+                polity = hl.get('polity')
+                if isinstance(polity, (list, tuple)):
+                    polity_ada = any(str(p).strip() for p in polity)
+                else:
+                    polity_ada = bool(
+                        polity is not None
+                        and str(polity).strip())
+                if not polity_ada:
+                    add('wash_bentuk',
+                        '%s: highlight_lokasi poligon tanpa polity; '
+                        'polity pemilik poligon wajib dinyatakan'
+                        % bid)
+        elif ada_hl:
+            if jenis_hl == 'tanpa-wash-poligon-tidak-ada':
+                if not str(hl.get('alasan') or '').strip():
+                    add('wash_bentuk',
+                        '%s: tanpa wash karena poligon tidak ada '
+                        'tanpa alasan; sah hanya '
+                        'jenis="tanpa-wash-poligon-tidak-ada" + '
+                        'alasan eksplisit' % bid)
+            elif jenis_hl == 'poligon-polity':
+                add('wash_bentuk',
+                    '%s: highlight_lokasi poligon-polity dinyatakan '
+                    'tetapi wash/mask kosong; deklarasi highlight '
+                    'dan wash harus sama (isi mask negara VO/event '
+                    'atau jenis tanpa-wash-poligon-tidak-ada+alasan)'
+                    % bid)
+            else:
+                add('wash_bentuk',
+                    '%s: highlight_lokasi.jenis %r tidak sah; '
+                    '"poligon-polity" (ber-wash) atau '
+                    '"tanpa-wash-poligon-tidak-ada"+alasan '
+                    '(tanpa wash)' % (bid, jenis_hl or None))
+        else:
+            # Klaim tanpa wash karena poligon tidak ada lewat
+            # field lepas tetap wajib bentuk deklarasi di atas.
+            for kunci in ('tanpa_wash_alasan', 'alasan_tanpa_wash',
+                          'wash_tidak_ada_alasan'):
+                nilai, ada = _ambil(beat, shot, kunci)
+                if ada and str(nilai or '').strip():
+                    add('wash_bentuk',
+                        '%s: %s dinyatakan tanpa highlight_lokasi '
+                        '{jenis:"tanpa-wash-poligon-tidak-ada", '
+                        'alasan}; tanpa wash karena poligon tidak '
+                        'ada sah hanya deklarasi itu' % (bid, kunci))
+
+    # Bentuk wash terlarang juga bila dinyatakan di field lepas
+    # beat/shot atau highlight beat non-peta: elips tidak boleh
+    # bersembunyi di luar highlight_lokasi beat peta.
+    for kunci in ('bentuk_wash', 'wash_bentuk'):
+        nilai, ada = _ambil(beat, shot, kunci)
+        if ada and str(nilai or '').strip().lower() \
+                .replace('_', '-').replace(' ', '-') \
+                in BENTUK_WASH_TERLARANG:
+            add('wash_bentuk',
+                '%s: %s %r dilarang; highlight lokasi wash wajib '
+                'poligon polity Cliopatria, bukan elips/'
+                'skematik/lingkaran [LOCKED Skipper 2026-12-27 '
+                '16:31]' % (bid, kunci, nilai))
+    if not peta:
+        hl_np, ada_hl_np = _ambil(beat, shot, 'highlight_lokasi')
+        if ada_hl_np and isinstance(hl_np, dict):
+            bentuk_np = str(hl_np.get('bentuk_wash')
+                            or hl_np.get('bentuk') or '') \
+                .strip().lower().replace('_', '-') \
+                .replace(' ', '-')
+            if bentuk_np in BENTUK_WASH_TERLARANG:
+                add('wash_bentuk',
+                    '%s: highlight_lokasi.bentuk_wash %r dilarang; '
+                    'wash wajib poligon polity Cliopatria '
+                    '[LOCKED Skipper 2026-12-27 16:31]'
+                    % (bid, bentuk_np))
 
     # --- inventaris raw asset per beat ------------------------------
     inventaris, ada_inv = _ambil(beat, shot, 'inventaris_aset')
@@ -625,4 +768,200 @@ def cek_beat_aturan(beat, shot=None):
                 '%s: baris legend di level %s; legend kondisional '
                 'war/micro saja, world/kontinu tanpa legend (§1A)'
                 % (bid, level))
+
+    # --- furniture tunggal: chip tahun + subtitle tepat 1 -------
+    # [LOCKED Skipper 2026-12-27 16:31] chip/subtitle prolog
+    # P03-P04 dobel.
+    furn_mentah, _ = _ambil(beat, shot, 'furniture')
+    jenis_furn = []
+    for item in _daftar(furn_mentah):
+        j = item.get('jenis') or item.get('nama') \
+            if isinstance(item, dict) else item
+        jenis_furn.append(str(j or '').strip().lower()
+                          .replace('_', '-').replace(' ', '-'))
+    n_sub_furn = sum(1 for j in jenis_furn
+                     if j == 'subtitle' or j.startswith('subtitle-'))
+    n_chip_furn = sum(1 for j in jenis_furn if j in (
+        'chip-tahun', 'tahun', 'year-chip', 'chip-year'))
+    if n_sub_furn > 1:
+        add('furniture_tunggal',
+            '%s: furniture subtitle %d entri (dobel); subtitle '
+            'tepat 1 per beat [LOCKED Skipper 2026-12-27 16:31]'
+            % (bid, n_sub_furn))
+    if n_chip_furn > 1:
+        add('furniture_tunggal',
+            '%s: furniture chip tahun %d entri (dobel); chip '
+            'tahun tepat 1 per beat [LOCKED Skipper 2026-12-27 '
+            '16:31]' % (bid, n_chip_furn))
+    ber_subtitle = n_sub_furn > 0
+    for kunci in ('subtitle', 'subtitle_teks', 'teks_subtitle',
+                  'subtitle_fill', 'subtitle_box_color',
+                  'fill_subtitle', 'subtitle_style'):
+        nilai, ada = _ambil(beat, shot, kunci)
+        if ada and nilai:
+            ber_subtitle = True
+            if isinstance(nilai, (list, tuple)) and len(nilai) > 1 \
+                    and kunci in ('subtitle', 'subtitle_teks',
+                                  'teks_subtitle'):
+                add('furniture_tunggal',
+                    '%s: %s %d entri (dobel); subtitle tepat 1 '
+                    'per beat' % (bid, kunci, len(nilai)))
+    ber_chip = n_chip_furn > 0
+    for kunci in ('tahun', 'tahun_layar', 'year', 'chip_tahun'):
+        nilai, ada = _ambil(beat, shot, kunci)
+        if ada and nilai is not None and nilai != '':
+            ber_chip = True
+            if kunci == 'chip_tahun' \
+                    and isinstance(nilai, (list, tuple)) \
+                    and len(nilai) > 1:
+                add('furniture_tunggal',
+                    '%s: chip_tahun %d entri (dobel); chip tahun '
+                    'tepat 1 per beat' % (bid, len(nilai)))
+    ft, ada_ft = _ambil(beat, shot, 'furniture_tunggal')
+    if ada_ft and not isinstance(ft, dict):
+        add('furniture_tunggal',
+            '%s: furniture_tunggal %r bukan objek '
+            '{chip_tahun:1, subtitle:1}' % (bid, ft))
+        ft = {}
+    ft = ft if isinstance(ft, dict) else {}
+
+    def _jumlah_furniture(nama, kunci_ft, kunci_jumlah):
+        if kunci_ft in ft:
+            return ft[kunci_ft], True
+        if kunci_jumlah in ft:
+            return ft[kunci_jumlah], True
+        return _ambil(beat, shot, kunci_jumlah)
+
+    for nama, ber, kunci_ft, kunci_jumlah in (
+            ('chip tahun', ber_chip, 'chip_tahun',
+             'chip_tahun_jumlah'),
+            ('subtitle', ber_subtitle, 'subtitle',
+             'subtitle_jumlah')):
+        jumlah, ada_jumlah = _jumlah_furniture(
+            nama, kunci_ft, kunci_jumlah)
+        if ber and not ada_jumlah:
+            add('furniture_tunggal',
+                '%s: beat ber-%s tanpa deklarasi jumlah; wajib '
+                'furniture_tunggal{chip_tahun:1, subtitle:1} '
+                '(atau %s) [LOCKED Skipper 2026-12-27 16:31]'
+                % (bid, nama, kunci_jumlah))
+        elif ada_jumlah and not (_angka(jumlah) and jumlah == 1):
+            add('furniture_tunggal',
+                '%s: jumlah %s %r, wajib tepat 1 per beat '
+                '(dobel/nol FAIL) [LOCKED Skipper 2026-12-27 '
+                '16:31]' % (bid, nama, jumlah))
+
+    # --- SFX terpasang -------------------------------------------
+    # [LOCKED Skipper 2026-12-27 16:31] SFX prolog belum dipasang.
+    sfx, ada_sfx = _ambil(beat, shot, 'sfx')
+    alasan_sfx, ada_alasan_sfx = _ambil(beat, shot,
+                                        'sfx_alasan_tanpa')
+    alasan_sfx = str(alasan_sfx or '').strip() \
+        if ada_alasan_sfx else ''
+    if not ada_sfx and not alasan_sfx:
+        add('sfx_terpasang',
+            '%s: beat tanpa sfx dan tanpa sfx_alasan_tanpa; '
+            'wajib sfx{direncanakan:[{cue,detik,file}], '
+            'terpasang:true} atau alasan tanpa SFX eksplisit '
+            '[LOCKED Skipper 2026-12-27 16:31]' % bid)
+    elif ada_sfx:
+        if not isinstance(sfx, dict):
+            add('sfx_terpasang',
+                '%s: sfx %r bukan objek {direncanakan:[{cue,'
+                'detik,file}], terpasang:true}' % (bid, sfx))
+        else:
+            direncanakan = sfx.get('direncanakan')
+            if not isinstance(direncanakan, (list, tuple)):
+                add('sfx_terpasang',
+                    '%s: sfx.direncanakan %r bukan daftar cue '
+                    '[{cue,detik,file}]' % (bid, direncanakan))
+            elif not direncanakan:
+                if not alasan_sfx:
+                    add('sfx_terpasang',
+                        '%s: sfx.direncanakan kosong tanpa '
+                        'sfx_alasan_tanpa; SFX kosong diam-diam '
+                        'FAIL [LOCKED Skipper 2026-12-27 16:31]'
+                        % bid)
+            else:
+                if sfx.get('terpasang') is not True:
+                    add('sfx_terpasang',
+                        '%s: sfx direncanakan %d cue tetapi '
+                        'terpasang %r bukan true; SFX rencana '
+                        'wajib terpasang [LOCKED Skipper '
+                        '2026-12-27 16:31]'
+                        % (bid, len(direncanakan),
+                           sfx.get('terpasang')))
+                for i, cue in enumerate(direncanakan):
+                    if not isinstance(cue, dict):
+                        add('sfx_terpasang',
+                            '%s: sfx.direncanakan[%d] %r bukan '
+                            'objek {cue,detik,file}'
+                            % (bid, i, cue))
+                        continue
+                    if not str(cue.get('cue') or '').strip():
+                        add('sfx_terpasang',
+                            '%s: sfx.direncanakan[%d] tanpa nama '
+                            'cue' % (bid, i))
+                    if not _angka(cue.get('detik')) \
+                            or float(cue['detik']) < 0:
+                        add('sfx_terpasang',
+                            '%s: sfx cue %r tanpa detik numerik '
+                            '>=0 (%r); cue SFX wajib berwaktu'
+                            % (bid, cue.get('cue'),
+                               cue.get('detik')))
+                    if not str(cue.get('file') or '').strip():
+                        add('sfx_terpasang',
+                            '%s: sfx cue %r tanpa file; cue SFX '
+                            'wajib menunjuk file terpasang'
+                            % (bid, cue.get('cue')))
+
+    # --- timing transisi zoom menyatu jendela VO -----------------
+    # [LOCKED Skipper 2026-12-27 16:31] match-zoom prolog belum
+    # menyatu timing VO. Cut bersih bebas timing.
+    for _tr in tr_list:
+        _jenis = str(_tr.get('jenis') or '').strip().lower() \
+            .replace('_', '-').replace(' ', '-')
+        if 'zoom' not in _jenis:
+            continue
+        kunci_timing = ('mulai_detik', 'selesai_detik',
+                        'vo_mulai_detik', 'vo_selesai_detik')
+        nilai_timing = {k: _tr.get(k) for k in kunci_timing}
+        if not all(_angka(v) for v in nilai_timing.values()):
+            add('transisi_timing_vo',
+                '%s: transisi %s tanpa timing VO lengkap '
+                'transisi{mulai_detik,selesai_detik,'
+                'vo_mulai_detik,vo_selesai_detik} numerik '
+                '(dinyatakan %s); zoom/match-zoom wajib menyatu '
+                'timing VO beat [LOCKED Skipper 2026-12-27 '
+                '16:31]' % (bid, _jenis, nilai_timing))
+            continue
+        mulai = float(nilai_timing['mulai_detik'])
+        selesai = float(nilai_timing['selesai_detik'])
+        vo_mulai = float(nilai_timing['vo_mulai_detik'])
+        vo_selesai = float(nilai_timing['vo_selesai_detik'])
+        eps = 1e-9
+        masalah = []
+        if not mulai < selesai:
+            masalah.append('mulai_detik %g tidak < selesai_detik '
+                           '%g' % (mulai, selesai))
+        if not vo_mulai < vo_selesai:
+            masalah.append('jendela VO %g-%g tidak sah'
+                           % (vo_mulai, vo_selesai))
+        if not (mulai < vo_selesai - eps
+                and selesai > vo_mulai + eps):
+            masalah.append('jendela transisi %g-%g tidak tumpang '
+                           'tindih jendela VO %g-%g'
+                           % (mulai, selesai, vo_mulai, vo_selesai))
+        if mulai < vo_mulai - 0.5 - eps or mulai > vo_selesai + eps:
+            masalah.append('mulai_detik %g di luar '
+                           '[vo_mulai-0,5, vo_selesai] = [%g, %g]'
+                           % (mulai, vo_mulai - 0.5, vo_selesai))
+        if selesai > vo_selesai + 0.5 + eps:
+            masalah.append('selesai_detik %g > vo_selesai+0,5 '
+                           '= %g' % (selesai, vo_selesai + 0.5))
+        for m in masalah:
+            add('transisi_timing_vo',
+                '%s: transisi %s %s; zoom/match-zoom wajib '
+                'menyatu timing VO beat [LOCKED Skipper '
+                '2026-12-27 16:31]' % (bid, _jenis, m))
     return out

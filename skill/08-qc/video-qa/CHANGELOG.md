@@ -1,5 +1,39 @@
 # Changelog — video-qa
 
+## [1.13.0] - 2026-12-27
+
+- Who: Kowalski (lane QC), atas perintah Skipper 2026-12-27
+  16:31 WIB soal prolog full cacat: "Perbaiki dong. Buat
+  aturan qc juga tentang ini. Jangan sampai lolos qc."
+  Tidak push dari lane ini (push digabung koordinator).
+- What: empat gate FAIL terukur baru di gate_aturan
+  cek_beat_aturan [LOCKED Skipper 2026-12-27 16:31], aturan
+  tertulis + skema beat di creator/video-qa-rules.md:
+  wash_bentuk (highlight lokasi wash wajib
+  highlight_lokasi{jenis:"poligon-polity",
+  bentuk_wash:"poligon", sumber Cliopatria, polity};
+  elips/skematik/lingkaran FAIL walau lengkap, termasuk
+  field lepas bentuk_wash; tanpa wash karena poligon tidak
+  ada sah hanya jenis:"tanpa-wash-poligon-tidak-ada"+alasan);
+  furniture_tunggal (chip tahun + subtitle tepat 1 per beat,
+  furniture_tunggal{chip_tahun:1,subtitle:1} alias
+  *_jumlah, tanpa deklarasi/jumlah≠1/entri furniture dobel
+  FAIL); sfx_terpasang (sfx{direncanakan:[{cue,detik,file}],
+  terpasang:true} atau sfx_alasan_tanpa; kosong tanpa
+  alasan/terpasang bukan true/cue tanpa detik/file FAIL);
+  transisi_timing_vo (zoom/match-zoom wajib
+  {mulai_detik,selesai_detik,vo_mulai_detik,
+  vo_selesai_detik} numerik, mulai<selesai, tumpang tindih
+  VO, mulai dalam [vo_mulai-0,5, vo_selesai],
+  selesai<=vo_selesai+0,5; cut bebas). Fixture
+  test_gate_20261227: beat lengkap lolos semua gate, tiap
+  gate FAIL+PASS terbukti; run_fixtures beat audit sah
+  dilengkapi deklarasi baru.
+- Why: cacat prolog P03-P04/P08-P17 (wash elips, furniture
+  dobel, SFX belum terpasang, match-zoom lepas timing VO)
+  lolos QC karena belum ada gate-nya; kini tidak bisa lolos
+  tanpa deklarasi terukur yang benar.
+
 ## [1.12.0] - 2026-12-27
 
 - Who: Kowalski, atas aturan Skipper 2026-12-27 15:55 WIB

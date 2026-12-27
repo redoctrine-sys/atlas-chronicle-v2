@@ -569,6 +569,14 @@ def main():
              "jangkar_lokasi": {"nama": "Tigris", "jenis": "sungai",
                                 "cara_baca": "berlabel"},
              "furniture": ["subtitle", "border"],
+             # [LOCKED Skipper 2026-12-27 16:31] furniture
+             # tunggal + SFX terpasang wajib per beat.
+             "furniture_tunggal": {"chip_tahun": 1,
+                                   "subtitle": 1},
+             "sfx": {"direncanakan": [
+                 {"cue": "whoosh-zoom", "detik": 1.2,
+                  "file": "sfx/whoosh-zoom.wav"}],
+                 "terpasang": True},
              "inventaris_aset": _inv}
     with tempfile.TemporaryDirectory() as td_s:
         td = pathlib.Path(td_s)

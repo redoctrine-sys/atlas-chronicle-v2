@@ -18,6 +18,13 @@ Membuktikan P0 rescan 17-21 tertutup di 08-qc:
   FAIL; label power/city/river tanpa wash PASS.
 - manifest_audit: tile prolog world map sah duplikat hash,
   tile still FAIL, duplikat tanpa deklarasi FAIL.
+- empat gate prolog cacat [LOCKED Skipper 2026-12-27 16:31]:
+  wash_bentuk (poligon polity Cliopatria; elips/skematik/
+  lingkaran FAIL, tanpa-wash poligon-tidak-ada+alasan PASS),
+  furniture_tunggal (chip tahun + subtitle tepat 1),
+  sfx_terpasang (cue {cue,detik,file} terpasang:true atau
+  sfx_alasan_tanpa), transisi_timing_vo (zoom/match-zoom
+  menyatu jendela VO, cut bebas). Tiap gate FAIL dan PASS.
 
 Jalankan: python3 skill/08-qc/video-qa/tests/test_gate_20261227.py
 """
@@ -92,10 +99,23 @@ def beat_sah(**kw):
         furniture=['kompas', 'subtitle', 'border'],
         subtitle_fill=[246, 238, 218],
         tahun=1258, tahun_sebelum=1258,
+        # [LOCKED Skipper 2026-12-27 16:31] beat lengkap:
+        # chip/subtitle tunggal + SFX terpasang.
+        furniture_tunggal={'chip_tahun': 1, 'subtitle': 1},
+        sfx={'direncanakan': [
+            {'cue': 'whoosh-zoom', 'detik': 1.2,
+             'file': 'sfx/whoosh-zoom.wav'}],
+            'terpasang': True},
         transisi={'jenis': 'cut'},
         inventaris_aset=inventaris())
     b.update(kw)
     return b
+
+
+def highlight_poligon(polity='Abbasid'):
+    """highlight_lokasi sah [LOCKED 2026-12-27 16:31]."""
+    return {'jenis': 'poligon-polity', 'bentuk_wash': 'poligon',
+            'sumber': 'Cliopatria irisan 1258', 'polity': polity}
 
 
 def gates_beat(b):
@@ -109,6 +129,7 @@ def main():
     cek('POSITIF wash negara VO PASS',
         gates_beat(beat_sah(
             negara_vo=['Abbasid'], mask=['Abbasid'],
+            highlight_lokasi=highlight_poligon(),
             deklarasi_warna={'wash': [
                 {'negara': 'Abbasid', 'rgb': [45, 105, 185]}]}))
         == set())
@@ -116,6 +137,8 @@ def main():
         gates_beat(beat_sah(
             negara_vo=['Abbasid'], area_event=['Mosul'],
             mask=['Abbasid', 'Mosul'],
+            highlight_lokasi=highlight_poligon(
+                ['Abbasid', 'Mosul']),
             deklarasi_warna={'wash': [
                 {'negara': 'Abbasid', 'rgb': [45, 105, 185]},
                 {'negara': 'Mosul', 'rgb': [170, 60, 50]}]}))
@@ -148,6 +171,50 @@ def main():
     cek('POSITIF tahun berganti merah PASS',
         gates_beat(beat_sah(tahun=1258, tahun_sebelum=1257,
                             warna_tahun='merah')) == set())
+    # ---- positif empat gate [LOCKED Skipper 2026-12-27 16:31]
+    beat_lengkap = beat_sah(
+        negara_vo=['Abbasid'], mask=['Abbasid'],
+        highlight_lokasi=highlight_poligon(),
+        deklarasi_warna={'wash': [
+            {'negara': 'Abbasid', 'rgb': [45, 105, 185]}]},
+        transisi={'jenis': 'match-zoom', 'dari_km': 12000,
+                  'ke_km': 1500, 'mulai_detik': 10.2,
+                  'selesai_detik': 12.0, 'vo_mulai_detik': 10.0,
+                  'vo_selesai_detik': 14.0})
+    cek('POSITIF beat lengkap wash poligon+furniture tunggal+'
+        'SFX terpasang+match-zoom timing VO PASS semua gate',
+        gates_beat(beat_lengkap) == set(),
+        str(gate_aturan.cek_beat_aturan(beat_lengkap)))
+    cek('POSITIF tanpa wash poligon tidak ada + alasan PASS',
+        gates_beat(beat_sah(
+            negara_vo=['Abbasid'], mask=[],
+            highlight_lokasi={
+                'jenis': 'tanpa-wash-poligon-tidak-ada',
+                'alasan': 'poligon polity tidak ada di Cliopatria '
+                          'irisan ini'})) == set())
+    _b = beat_sah()
+    del _b['furniture_tunggal']
+    cek('POSITIF furniture alias chip_tahun_jumlah/'
+        'subtitle_jumlah PASS',
+        gates_beat(dict(_b, chip_tahun_jumlah=1,
+                        subtitle_jumlah=1)) == set())
+    _b = beat_sah()
+    del _b['sfx']
+    cek('POSITIF sfx_alasan_tanpa eksplisit PASS',
+        gates_beat(dict(_b, sfx_alasan_tanpa='beat hening '
+                        'disengaja, jeda napas')) == set())
+    cek('POSITIF sfx direncanakan kosong + alasan PASS',
+        gates_beat(beat_sah(
+            sfx={'direncanakan': [], 'terpasang': False},
+            sfx_alasan_tanpa='beat hening disengaja')) == set())
+    cek('POSITIF match-zoom batas timing persis PASS '
+        '(mulai vo-0,5, selesai vo+0,5)',
+        gates_beat(beat_sah(transisi={
+            'jenis': 'match-zoom', 'mulai_detik': 9.5,
+            'selesai_detik': 14.5, 'vo_mulai_detik': 10.0,
+            'vo_selesai_detik': 14.0})) == set())
+    cek('POSITIF cut bersih bebas timing PASS',
+        gates_beat(beat_sah(transisi={'jenis': 'cut'})) == set())
 
     # ---- negatif satu-satu (break one thing)
     kasus = [
@@ -225,6 +292,178 @@ def main():
          beat_sah(id='P00', kode='P00', visual='rel',
                   peran='rel-prolog', tile_prolog='still-P02'),
          'tile_prolog'),
+        # ---- empat gate [LOCKED Skipper 2026-12-27 16:31]
+        ('wash tanpa highlight_lokasi FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('wash elips FAIL wash_bentuk walau lengkap',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  highlight_lokasi=dict(
+                      highlight_poligon(), bentuk_wash='elips'),
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('wash skematik FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  highlight_lokasi=dict(
+                      highlight_poligon(), bentuk_wash='skematik'),
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('wash lingkaran FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  highlight_lokasi=dict(
+                      highlight_poligon(), bentuk_wash='lingkaran'),
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('wash poligon tanpa sumber FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  highlight_lokasi=dict(
+                      highlight_poligon(), sumber=''),
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('wash poligon sumber bukan Cliopatria FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  highlight_lokasi=dict(
+                      highlight_poligon(), sumber='gambar tangan'),
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('wash poligon tanpa polity FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  highlight_lokasi=dict(
+                      highlight_poligon(), polity=''),
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('wash poligon polity hilang FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  highlight_lokasi={k: v for k, v in
+                                    highlight_poligon().items()
+                                    if k != 'polity'},
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('ber-wash jenis tanpa-wash FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  highlight_lokasi={
+                      'jenis': 'tanpa-wash-poligon-tidak-ada',
+                      'alasan': 'tidak ada poligon'},
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [45, 105, 185]}]}),
+         'wash_bentuk'),
+        ('tanpa wash poligon tidak ada tanpa alasan '
+         'FAIL wash_bentuk',
+         beat_sah(negara_vo=['Abbasid'], mask=[],
+                  highlight_lokasi={
+                      'jenis': 'tanpa-wash-poligon-tidak-ada'}),
+         'wash_bentuk'),
+        ('bentuk_wash elips field lepas FAIL wash_bentuk',
+         beat_sah(bentuk_wash='elips'), 'wash_bentuk'),
+        ('tanpa deklarasi furniture_tunggal '
+         'FAIL furniture_tunggal',
+         {k: v for k, v in beat_sah().items()
+          if k != 'furniture_tunggal'}, 'furniture_tunggal'),
+        ('chip tahun dobel jumlah 2 FAIL furniture_tunggal',
+         beat_sah(furniture_tunggal={'chip_tahun': 2,
+                                     'subtitle': 1}),
+         'furniture_tunggal'),
+        ('subtitle dobel jumlah 2 FAIL furniture_tunggal',
+         beat_sah(furniture_tunggal={'chip_tahun': 1,
+                                     'subtitle': 2}),
+         'furniture_tunggal'),
+        ('subtitle jumlah 0 FAIL furniture_tunggal',
+         beat_sah(furniture_tunggal={'chip_tahun': 1,
+                                     'subtitle': 0}),
+         'furniture_tunggal'),
+        ('furniture subtitle dobel entri FAIL walau deklarasi 1',
+         beat_sah(furniture=['kompas', 'subtitle', 'subtitle',
+                             'border']),
+         'furniture_tunggal'),
+        ('tanpa sfx dan tanpa alasan FAIL sfx_terpasang',
+         {k: v for k, v in beat_sah().items() if k != 'sfx'},
+         'sfx_terpasang'),
+        ('sfx direncanakan kosong tanpa alasan '
+         'FAIL sfx_terpasang',
+         beat_sah(sfx={'direncanakan': [], 'terpasang': True}),
+         'sfx_terpasang'),
+        ('sfx terpasang false FAIL sfx_terpasang',
+         beat_sah(sfx={'direncanakan': [
+             {'cue': 'whoosh', 'detik': 1.0,
+              'file': 'sfx/whoosh.wav'}], 'terpasang': False}),
+         'sfx_terpasang'),
+        ('sfx tanpa terpasang FAIL sfx_terpasang',
+         beat_sah(sfx={'direncanakan': [
+             {'cue': 'whoosh', 'detik': 1.0,
+              'file': 'sfx/whoosh.wav'}]}),
+         'sfx_terpasang'),
+        ('sfx cue tanpa detik FAIL sfx_terpasang',
+         beat_sah(sfx={'direncanakan': [
+             {'cue': 'whoosh', 'file': 'sfx/whoosh.wav'}],
+             'terpasang': True}),
+         'sfx_terpasang'),
+        ('sfx cue tanpa file FAIL sfx_terpasang',
+         beat_sah(sfx={'direncanakan': [
+             {'cue': 'whoosh', 'detik': 1.0}],
+             'terpasang': True}),
+         'sfx_terpasang'),
+        ('match-zoom tanpa timing VO FAIL transisi_timing_vo',
+         beat_sah(transisi={'jenis': 'match-zoom',
+                            'dari_km': 12000, 'ke_km': 1500}),
+         'transisi_timing_vo'),
+        ('zoom tanpa jendela VO FAIL transisi_timing_vo',
+         beat_sah(transisi={'jenis': 'zoom',
+                            'mulai_detik': 10.0,
+                            'selesai_detik': 12.0}),
+         'transisi_timing_vo'),
+        ('match-zoom mulai>=selesai FAIL transisi_timing_vo',
+         beat_sah(transisi={'jenis': 'match-zoom',
+                            'mulai_detik': 12.0,
+                            'selesai_detik': 12.0,
+                            'vo_mulai_detik': 10.0,
+                            'vo_selesai_detik': 14.0}),
+         'transisi_timing_vo'),
+        ('match-zoom mulai sebelum vo-0,5 '
+         'FAIL transisi_timing_vo',
+         beat_sah(transisi={'jenis': 'match-zoom',
+                            'mulai_detik': 8.0,
+                            'selesai_detik': 11.0,
+                            'vo_mulai_detik': 10.0,
+                            'vo_selesai_detik': 14.0}),
+         'transisi_timing_vo'),
+        ('match-zoom selesai sesudah vo+0,5 '
+         'FAIL transisi_timing_vo',
+         beat_sah(transisi={'jenis': 'match-zoom',
+                            'mulai_detik': 12.0,
+                            'selesai_detik': 15.0,
+                            'vo_mulai_detik': 10.0,
+                            'vo_selesai_detik': 14.0}),
+         'transisi_timing_vo'),
+        ('match-zoom tidak tumpang tindih VO '
+         'FAIL transisi_timing_vo',
+         beat_sah(transisi={'jenis': 'match-zoom',
+                            'mulai_detik': 9.6,
+                            'selesai_detik': 9.9,
+                            'vo_mulai_detik': 10.0,
+                            'vo_selesai_detik': 14.0}),
+         'transisi_timing_vo'),
+        ('transisi_masuk match-zoom tanpa timing '
+         'FAIL transisi_timing_vo',
+         beat_sah(transisi_masuk={'jenis': 'match-zoom'}),
+         'transisi_timing_vo'),
     ]
     inv_hilang = inventaris()
     del inv_hilang['ship']

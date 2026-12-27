@@ -26,7 +26,12 @@ wajib (environment §1M [LOCKED 2026-12-27 15:55]), label
 power/city/river boleh tampil, inventaris_aset per beat, tile prolog world map,
 environment <=5%, subtitle light, tahun merah saat berganti,
 landmark, kompas world saja, inset/legend kondisional
-war/micro.
+war/micro; empat gate prolog cacat [LOCKED Skipper
+2026-12-27 16:31]: wash_bentuk poligon polity Cliopatria
+(elips/skematik/lingkaran FAIL), furniture_tunggal
+chip/subtitle tepat 1, sfx_terpasang, transisi_timing_vo
+zoom/match-zoom menyatu jendela VO (skema di
+video-qa-rules.md).
 
 Masukan: JSON plan. Bentuk yang diterima (field opsional kecuali yang
 dicek; nama field mengikuti skill story-and-shots §"Tesis gerak,

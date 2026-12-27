@@ -136,7 +136,7 @@ def main():
             negara_vo=['Abbasid'], mask=['Abbasid'],
             highlight_lokasi=highlight_poligon(),
             deklarasi_warna={'wash': [
-                {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral'}]}))
+                {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja'}]}))
         == set())
     cek('POSITIF wash area event PASS',
         gates_beat(beat_sah(
@@ -145,8 +145,8 @@ def main():
             highlight_lokasi=highlight_poligon(
                 ['Abbasid', 'Mosul']),
             deklarasi_warna={'wash': [
-                {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral'},
-                {'negara': 'Mosul', 'rgb': [170, 60, 50], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral'}]}))
+                {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja'},
+                {'negara': 'Mosul', 'rgb': [170, 60, 50], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja'}]}))
         == set())
     # Label power/city/river boleh tampil tanpa wash (§1M:
     # highlight di wash, label bukan highlight).
@@ -194,7 +194,7 @@ def main():
         negara_vo=['Abbasid'], mask=['Abbasid'],
         highlight_lokasi=highlight_poligon(),
         deklarasi_warna={'wash': [
-            {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tebal-tinta-warna-area', 'garis_temu': 'satu-border-bersama-tinta-gelap-netral'}]},
+            {'negara': 'Abbasid', 'rgb': [196, 64, 38], 'model': 'opsi-c', 'tint': 0.20, 'border': 'tanpa-border-tint-saja', 'garis_temu': 'tanpa-border-tint-saja'}]},
         transisi={'jenis': 'match-zoom', 'dari_km': 12000,
                   'ke_km': 1500, 'mulai_detik': 10.2,
                   'selesai_detik': 12.0, 'vo_mulai_detik': 10.0,

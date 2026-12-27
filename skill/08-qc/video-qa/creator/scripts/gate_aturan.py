@@ -77,7 +77,8 @@ try:
     from layer_peta import cek_deklarasi_layer as _cek_deklarasi_layer
     from renderer_opsi_c import cek_piksel_opsi_c as _cek_piksel_opsi_c
 except ImportError:  # salinan di luar layout repo: gagal tertutup
-    def _cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
+    def _cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
+                            frame_km=None):
         if negara_wash or deklarasi is not None:
             return ['wash_warna.py (environment §1M) tidak '
                     'ditemukan; ΔE pigmen wash NOT MEASURED, '
@@ -135,7 +136,7 @@ def kategori_raw_asset():
     return _kategori_cache
 
 
-def _cek_bukti_piksel(bukti, deklarasi_wash):
+def _cek_bukti_piksel(bukti, deklarasi_wash, frame_km=None):
     """Gate wash_piksel: deklarasi opsi C diikat piksel render.
 
     bukti_piksel beat: {frame, base, mask:{negara:path},
@@ -185,7 +186,8 @@ def _cek_bukti_piksel(bukti, deklarasi_wash):
                 'NOT MEASURED (§1M)']
     return _cek_piksel_opsi_c(frame, base, areas,
                               sungai_mask=sungai,
-                              label_rgba=label)
+                              label_rgba=label,
+                              frame_km=frame_km)
 
 
 def _daftar(v):
@@ -496,12 +498,14 @@ def cek_beat_aturan(beat, shot=None):
         else:
             deklarasi_wash = dw.get('wash') if isinstance(dw, dict) \
                 else None
-        for pesan in _cek_deklarasi_wash(deklarasi_wash, wash):
+        for pesan in _cek_deklarasi_wash(deklarasi_wash, wash,
+                                        frame_km=frame_km):
             add('wash_warna', '%s: %s' % (bid, pesan))
         # --- deklarasi terikat piksel render (renderer opsi C) --
         bukti, ada_bukti = _ambil(beat, shot, 'bukti_piksel')
         if ada_bukti:
-            for pesan in _cek_bukti_piksel(bukti, deklarasi_wash):
+            for pesan in _cek_bukti_piksel(bukti, deklarasi_wash,
+                                          frame_km):
                 add('wash_piksel', '%s: %s' % (bid, pesan))
         # --- label/font/kota kecil §1H [Skipper 17:19] -------
         _LABEL = {

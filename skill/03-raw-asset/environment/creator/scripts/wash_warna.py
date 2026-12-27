@@ -42,6 +42,29 @@ WASH_MODEL_TERKUNCI = "opsi-c"
 WASH_TINT_TERKUNCI = 0.20
 WASH_BORDER_TERKUNCI = "tebal-tinta-warna-area"
 WASH_GARIS_TEMU_TERKUNCI = "satu-border-bersama-tinta-gelap-netral"
+# [LOCKED Skipper 2026-12-27 18:41] level dunia tint saja,
+# border mengganggu; border opsi C hanya zoom lebih dekat.
+# Ambang 8000 km = WORLD_FRAME_KM_MIN gate 08 yang sudah ada
+# (operasionalisasi checker, bukan angka Skipper).
+WASH_FRAME_KM_DUNIA_MIN = 8000
+WASH_BORDER_DUNIA = "tanpa-border-tint-saja"
+WASH_GARIS_TEMU_DUNIA = "tanpa-border-tint-saja"
+
+
+def wash_level_dunia(frame_km):
+    return (isinstance(frame_km, (int, float))
+            and not isinstance(frame_km, bool)
+            and frame_km >= WASH_FRAME_KM_DUNIA_MIN)
+
+
+def border_untuk_frame_km(frame_km):
+    return (WASH_BORDER_DUNIA if wash_level_dunia(frame_km)
+            else WASH_BORDER_TERKUNCI)
+
+
+def garis_temu_untuk_frame_km(frame_km):
+    return (WASH_GARIS_TEMU_DUNIA if wash_level_dunia(frame_km)
+            else WASH_GARIS_TEMU_TERKUNCI)
 
 
 def _lab(rgb):
@@ -86,7 +109,8 @@ def _normal_baku(nama):
                     .split())
 
 
-def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
+def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
+                       frame_km=None):
     """Nilai deklarasi_warna.wash terhadap negara yang di-wash.
 
     deklarasi: nilai deklarasi_warna.wash beat (None bila tidak
@@ -168,12 +192,15 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
                 "wash %r tint %r bukan 0,20 terkunci opsi C "
                 "(environment §1M [LOCKED Skipper 2026-12-27 "
                 "18:24])" % (negara, tint))
-        if entri.get("border") != WASH_BORDER_TERKUNCI:
+        border_wajib = border_untuk_frame_km(frame_km)
+        if entri.get("border") != border_wajib:
             galat.append(
-                "wash %r border %r bukan "
-                "tebal-tinta-warna-area terkunci opsi C "
+                "wash %r border %r bukan %r untuk frame_km %r: "
+                "level dunia (>=8000 km) tint saja tanpa border, "
+                "zoom lebih dekat border tebal opsi C "
                 "(environment §1M [LOCKED Skipper 2026-12-27 "
-                "18:24])" % (negara, entri.get("border")))
+                "18:24+18:41])" % (negara, entri.get("border"),
+                                    border_wajib, frame_km))
         rgb = rgb_sah(entri.get("rgb"))
         if rgb is None:
             galat.append("deklarasi_warna.wash %r rgb %r bukan "
@@ -205,16 +232,19 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
     # bersama tinta gelap netral, bukan dua tinta berdampingan.
     if len(wajib) >= 2 or len(deklarasi) >= 2:
         for entri in deklarasi:
+            temu_wajib = garis_temu_untuk_frame_km(frame_km)
             if isinstance(entri, dict) and entri.get(
-                    "garis_temu") != WASH_GARIS_TEMU_TERKUNCI:
+                    "garis_temu") != temu_wajib:
                 galat.append(
-                    "wash %r garis_temu %r bukan "
-                    "satu-border-bersama-tinta-gelap-netral: "
-                    "dua area bertemu wajib satu border bersama, "
-                    "bukan dua tinta berdampingan (environment "
-                    "§1M [LOCKED Skipper 2026-12-27 18:24])"
+                    "wash %r garis_temu %r bukan %r untuk "
+                    "frame_km %r: level dunia tint saja tanpa "
+                    "border; zoom dekat dua area bertemu satu "
+                    "border bersama, bukan dua tinta "
+                    "berdampingan (environment §1M [LOCKED "
+                    "Skipper 2026-12-27 18:24+18:41])"
                     % (entri.get("negara"),
-                       entri.get("garis_temu")))
+                       entri.get("garis_temu"), temu_wajib,
+                       frame_km))
     for k, nama in wajib.items():
         if k not in terdeklarasi:
             galat.append("wash/mask %r tanpa entri "

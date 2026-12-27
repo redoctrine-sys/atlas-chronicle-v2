@@ -26,10 +26,11 @@ Dipakai fixture environment + gate 08-qc (gate_aturan
 """
 import numpy as np
 
-from wash_warna import (WASH_BORDER_TERKUNCI, WASH_DELTA_E_MIN,
-                        WASH_GARIS_TEMU_TERKUNCI,
-                        WASH_MODEL_TERKUNCI, WASH_TINT_TERKUNCI,
-                        rgb_sah, wash_delta_e_min)
+from wash_warna import (WASH_DELTA_E_MIN, WASH_MODEL_TERKUNCI,
+                        WASH_TINT_TERKUNCI,
+                        border_untuk_frame_km,
+                        garis_temu_untuk_frame_km, rgb_sah,
+                        wash_delta_e_min, wash_level_dunia)
 from layer_peta import URUTAN_LAYER
 
 TINTA_GARIS_TEMU = (58, 34, 22)   # tinta gelap netral bersama
@@ -98,13 +99,13 @@ def _validasi_area(areas):
     return bersih
 
 
-def deklarasi_dari_areas(areas):
+def deklarasi_dari_areas(areas, frame_km=None):
     """Deklarasi_warna.wash persis kontrak gate 04+08."""
     return [{"negara": a["negara"], "rgb": list(a["rgb"]),
              "model": WASH_MODEL_TERKUNCI,
              "tint": WASH_TINT_TERKUNCI,
-             "border": WASH_BORDER_TERKUNCI,
-             "garis_temu": WASH_GARIS_TEMU_TERKUNCI}
+             "border": border_untuk_frame_km(frame_km),
+             "garis_temu": garis_temu_untuk_frame_km(frame_km)}
             for a in _validasi_area(areas)]
 
 
@@ -168,14 +169,15 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
         frame[m] = frame[m] * (1 - WASH_TINT_TERKUNCI) \
             + tint * WASH_TINT_TERKUNCI
         interior_masks[a["negara"]] = _erosi(m, r_border + 2)
+    dunia = wash_level_dunia(frame_km)
     for i, a in enumerate(areas, 1):
         m = lab == i
         band = _dilasi(m, r_border) & ~_erosi(m, r_border)
-        # Band di wilayah area lain bukan border luar area ini;
-        # garis temu digambar sesudahnya sebagai satu border.
         band &= (lab == 0) | (lab == i)
         border_masks[a["negara"]] = band
-        frame[band] = np.array(_tinta_area(a["rgb"]), np.float32)
+        if not dunia:  # dunia: tint saja, border mengganggu
+            frame[band] = np.array(_tinta_area(a["rgb"]),
+                                   np.float32)
     # Garis temu: satu border bersama tinta gelap netral.
     temu = np.zeros((h, w), bool)
     beda = (lab[:, :-1] > 0) & (lab[:, 1:] > 0) \
@@ -187,6 +189,8 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
     temu[:-1, :] |= beda
     temu[1:, :] |= beda
     temu_band = _dilasi(temu, r_border) if temu.any() else temu
+    if dunia:
+        temu_band = np.zeros((h, w), bool)
     if temu_band.any():
         frame[temu_band] = np.array(TINTA_GARIS_TEMU, np.float32)
     # Layer 4 sungai-jalan di atas wash.
@@ -219,7 +223,7 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
         frame = frame * (1 - alpha) + rgba[..., :3] * alpha
     return {
         "frame": np.clip(np.round(frame), 0, 255).astype(np.uint8),
-        "deklarasi_wash": deklarasi_dari_areas(areas),
+        "deklarasi_wash": deklarasi_dari_areas(areas, frame_km),
         "deklarasi_layer": list(URUTAN_LAYER),
         "border_masks": border_masks,
         "interior_masks": interior_masks,
@@ -229,7 +233,9 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
             "resep_base": resep, "frame_km": frame_km,
             "transisi": transisi, "model_wash": WASH_MODEL_TERKUNCI,
             "tint": WASH_TINT_TERKUNCI,
-            "garis_temu": WASH_GARIS_TEMU_TERKUNCI,
+            "border": border_untuk_frame_km(frame_km),
+            "garis_temu": garis_temu_untuk_frame_km(frame_km),
+            "level_dunia_tint_saja": dunia,
             "negara": [a["negara"] for a in areas],
             "piksel_garis_temu": int(temu_band.sum()),
             "audit_label": audit_label,
@@ -238,7 +244,8 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
 
 
 def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
-                      sungai_mask=None, label_rgba=None):
+                      sungai_mask=None, label_rgba=None,
+                      frame_km=None):
     """[pesan FAIL] deklarasi opsi C vs piksel hasil render.
 
     Interior (erosi melewati border, di luar sungai/label):
@@ -293,6 +300,22 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
                     % (a["negara"], med, p95))
         band = (_dilasi(m, r_border) & ~_erosi(m, r_border)
                 & ((lab == 0) | (lab == i)) & bebas)
+        if wash_level_dunia(frame_km):
+            dalam = band & m
+            if dalam.sum() >= 20:
+                harap = base[dalam] * (1 - WASH_TINT_TERKUNCI) \
+                    + np.array(a["rgb"], np.float32) \
+                    * WASH_TINT_TERKUNCI
+                med = float(np.median(
+                    np.abs(frame[dalam] - harap)))
+                if med > 2.0:
+                    galat.append(
+                        "wash %r level dunia frame_km %r ada "
+                        "border: piksel tepi bukan tint 0,20 "
+                        "saja, median |selisih| %.1f; dunia "
+                        "tanpa border (§1M [LOCKED 18:41])"
+                        % (a["negara"], frame_km, med))
+            continue
         if band.sum() < 20:
             galat.append("wash %r border terukur %d px < 20; "
                          "border tebal NOT MEASURED"
@@ -307,7 +330,7 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
                     "border tebal §1M)"
                     % (a["negara"], list(_tinta_area(a["rgb"])),
                        float(np.median(jarak))))
-    if len(areas) >= 2:
+    if len(areas) >= 2 and not wash_level_dunia(frame_km):
         temu = np.zeros((h, w), bool)
         beda = (lab[:, :-1] > 0) & (lab[:, 1:] > 0) \
             & (lab[:, :-1] != lab[:, 1:])

@@ -132,5 +132,18 @@ for nama, lab in (
     except ValueError:
         cek(nama, True)
 
+# Level dunia tint saja tanpa border [LOCKED 18:41].
+dunia = render_opsi_c(base, areas, frame_km=12000)
+cek("dunia tint saja lolos gate piksel",
+    cek_piksel_opsi_c(dunia["frame"], base, areas,
+                      frame_km=12000) == [])
+cek("deklarasi dunia tanpa border",
+    all(e["border"] == "tanpa-border-tint-saja"
+        and e["garis_temu"] == "tanpa-border-tint-saja"
+        for e in dunia["deklarasi_wash"]))
+cek("frame dunia berborder FAIL gate piksel",
+    any("level dunia" in g for g in cek_piksel_opsi_c(
+        hasil["frame"], base, areas, frame_km=12000)))
+
 print("FAILURES:", fails if fails else "none")
 sys.exit(1 if fails else 0)

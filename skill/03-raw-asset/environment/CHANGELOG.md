@@ -1,5 +1,13 @@
 # Changelog — environment
 
+## [2026-12-27] Wash dunia tint saja + link renderer (Skipper 18:41)
+
+- Level dunia frame_km>=8000: tint 0,20 tanpa border/garis
+  temu; border opsi C hanya zoom dekat. Gate 04+08 +
+  gate piksel menurut frame_km, satu modul wash_warna.py.
+- Link produksi: 05 motion render_frame_peta.py memanggil
+  renderer_opsi_c, menulis frame + deklarasi/bukti_piksel.
+
 ## [2026-12-27] Renderer opsi C penuh (Skipper 18:34 "Tulis ulang dong")
 
 - Renderer legacy ditulis ulang: creator/scripts/

@@ -298,11 +298,34 @@ here and do not restate the numbers.
   power/city/river di atas wash (§1N layer label), terbaca
   penuh di dalam area. Mask poligon sumber supaya sungai
   tidak ikut menggelap.
+- [LOCKED Skipper 2026-12-27 18:41 WIB "wash level dunia
+  bordernya malah mengganggu. Kalau level dunia pakai tint
+  aja gaudah border"] **Level dunia: tint saja 0,20, tanpa
+  border dan tanpa garis temu.** Border tebal opsi C hanya
+  zoom lebih dekat. Ambang dunia `frame_km >= 8000` adalah
+  operasionalisasi checker (sama `WORLD_FRAME_KM_MIN` gate
+  08 yang sudah ada), bukan angka Skipper; di bawah 8000
+  border opsi C + garis temu bersama berlaku. Deklarasi
+  dunia: `border:"tanpa-border-tint-saja"`,
+  `garis_temu:"tanpa-border-tint-saja"`; gate 04+08
+  menerima/menolak menurut `frame_km` beat dari satu modul
+  `wash_warna.py`, gate piksel menolak border di frame dunia.
+- Link renderer ke produksi [Skipper 18:41 "Gimana cara
+  link ini ke renderer?"]: jalur sah =
+  `05-video-creator/motion/creator/scripts/render_frame_peta.py`
+  (beat JSON shot-plan -> `renderer_opsi_c.py` -> frame +
+  `.deklarasi.json` berisi deklarasi_wash/layer,
+  bukti_piksel, provenance; gate piksel+deklarasi FAIL =
+  exit 1, frame tidak ditulis). Assembly (07) mengonsumsi
+  frame/segmen silent + deklarasi itu; renderer tidak
+  dipanggil sebagai script lepas di produksi.
 - Deklarasi beat: beat peta yang punya wash/mask wajib
   `deklarasi_warna.wash = [{negara, rgb:[r,g,b],
   model:"opsi-c", tint:0.20,
-  border:"tebal-tinta-warna-area",
-  garis_temu:"satu-border-bersama-tinta-gelap-netral"}]`,
+  border:"tebal-tinta-warna-area" (dunia:
+  "tanpa-border-tint-saja"),
+  garis_temu:"satu-border-bersama-tinta-gelap-netral"
+  (dunia: "tanpa-border-tint-saja")}]`,
   satu entri per negara mask/wash (`garis_temu` wajib bila
   >=2 area wash berdampingan). Kosong/hilang, entri bukan
   bentuk itu, model bukan opsi-c (motif D FAIL), tint bukan

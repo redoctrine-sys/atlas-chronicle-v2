@@ -1288,7 +1288,8 @@ def check_deklarasi_warna(k, b, stage, fails, warns, tahun_terakhir):
         negara_wash = mask if isinstance(mask, list) else []
         for pesan in cek_deklarasi_wash(
                 dw.get("wash"), negara_wash,
-                normalisasi=canonical_negara):
+                normalisasi=canonical_negara,
+                frame_km=b.get("frame_km")):
             fails.append(f"{k}: {pesan}")
     if "subtitle" in furn:
         rgb = _rgb(dw.get("subtitle_fill"))

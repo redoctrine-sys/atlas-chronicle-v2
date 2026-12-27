@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [2026-12-27] Jalur render frame peta (Skipper 18:41)
+
+- creator/scripts/render_frame_peta.py: beat JSON shot-plan
+  -> renderer_opsi_c (environment §1M/§1N) -> frame +
+  .deklarasi.json; gate FAIL exit 1. Dunia tint saja.
+
 ## [1.13.0] - 2026-12-27
 
 - Who: Kowalski, atas vonis Skipper 2026-12-27 16:24 WIB ("Oke. Push").

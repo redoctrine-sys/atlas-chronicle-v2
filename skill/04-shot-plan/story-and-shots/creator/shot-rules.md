@@ -318,6 +318,17 @@ nothing below decides a pending verdict.
   Label power/city/river boleh tampil saat zoom (§1M/§1A/§1H)
   tanpa membuka wash negara tak disebut VO. `jenis_base: polos` is only valid with
   asset-manifest evidence; a beat declaration alone FAILs.
+- [LOCKED Skipper 2026-12-27 17:23 WIB, canonical home
+  environment §1N] Urutan layer peta: base-map (terbawah) ->
+  base-wash -> wash-area-aktif motif D -> sungai-jalan ->
+  pin-kota -> troop-banner -> label -> furniture ->
+  chip-tahun -> subtitle (paling atas). Shot-plan consequence
+  only: tiap beat peta wajib `deklarasi_layer` daftar 10 nama
+  layer persis urutan kanonik §1N (layer boleh kosong isinya,
+  tidak boleh hilang/duplikat/asing/tertukar); hilang FAIL
+  render (WARN sheet NOT MEASURED), urutan salah FAIL semua
+  stage di `shotplan_check.py` dari satu definisi environment
+  `creator/scripts/layer_peta.py`.
 - [TEST 2026-12-26 lane A, Opus raw-asset kapan-pakai] Asset
   trigger fields are contract, severity FAIL only for [LOCKED]:
   `pasukan[].wujud banner|blok|kapal` (+ `varian`, `banner{}`),

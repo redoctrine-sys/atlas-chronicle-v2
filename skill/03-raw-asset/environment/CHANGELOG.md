@@ -1,5 +1,14 @@
 # Changelog — environment
 
+## [6.23.0] - 2026-12-27
+
+- §1N urutan layer peta [LOCKED Skipper 17:23]: base-map ->
+  base-wash -> wash-area-aktif motif D -> sungai-jalan ->
+  pin-kota -> troop-banner -> label -> furniture ->
+  chip-tahun -> subtitle, alasan tiap posisi; deklarasi_layer
+  wajib beat peta, satu definisi layer_peta.py gate 04+08;
+  sheet diagram result/layer/.
+
 ## [6.22.0] - 2026-12-27
 
 - Motif wash D (tepi tinta gradasi + parch) arah terkunci

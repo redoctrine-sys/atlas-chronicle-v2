@@ -98,6 +98,13 @@ def main():
                 for b in manifest.get("beats", []) if isinstance(manifest.get("beats"), list) else []:
                     if not isinstance(b, dict):
                         continue
+                    if b.get("peran") == "peta":
+                        b.setdefault("deklarasi_layer", [
+                            "base-map", "base-wash",
+                            "wash-area-aktif", "sungai-jalan",
+                            "pin-kota", "troop-banner", "label",
+                            "furniture", "chip-tahun",
+                            "subtitle"])
                     inv = b.get("inventaris_aset")
                     if not isinstance(inv, dict):
                         continue
@@ -1195,6 +1202,31 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-L label power/city/river tanpa wash PASS §1M",
                rc == 0 and "PASS" in out, out)
+        # 04-M: urutan layer peta §1N [LOCKED 2026-12-27 17:23]
+        m = copy.deepcopy(good)
+        lay = m["beats"][1]["deklarasi_layer"]
+        lay[2], lay[6] = lay[6], lay[2]  # label di bawah wash
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-M layer label di bawah wash FAIL §1N",
+               rc == 1 and "urutan salah" in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["deklarasi_layer"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-M deklarasi_layer hilang FAIL render §1N",
+               rc == 1 and "deklarasi_layer tidak dinyatakan"
+               in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["deklarasi_layer"] = \
+            m["beats"][1]["deklarasi_layer"][:-1]  # subtitle hilang
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-M layer subtitle hilang FAIL §1N",
+               rc == 1 and "deklarasi_layer hilang" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["deklarasi_layer"] = \
+            list(reversed(m["beats"][1]["deklarasi_layer"]))
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-M layer terbalik subtitle terbawah FAIL §1N",
+               rc == 1 and "urutan salah" in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

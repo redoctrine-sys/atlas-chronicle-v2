@@ -313,6 +313,55 @@ here and do not restate the numbers.
   tidak konflik. Subjek/vassal disebut VO tetap wajib
   mask + colour + label (§3).
 
+## §1N Urutan layer peta — canonical home [LOCKED Skipper 2026-12-27 17:23 WIB]
+
+[LOCKED Skipper 2026-12-27 17:23 WIB "Nah buat aturan layer
+pada peta. Layer terbawah adalah base map, layer atasnya
+adalah base wash, diatasnya lagi wash area aktif, lalu label
+dll kamu tata deh"] This section is the one canonical home
+for map layer order; shot-rules (04), video-qa-rules +
+continuity-rules (08) point here and do not restate the stack.
+
+Urutan kanonik terbawah -> teratas, sama di semua beat peta
+(world, zoom kontinu, war, micro):
+
+| # | Layer | Isi | Alasan posisi |
+|---|---|---|---|
+| 1 | `base-map` | terrain, daratan, garis pantai, relief (§1L/§1C; war/micro generatif terkunci) | fondasi geografi; semua yang lain menempel di atasnya, tidak ada yang boleh tertimpa terrain |
+| 2 | `base-wash` | tint parchment/sea palet v4 (§1L) | menyatukan warna base jadi satu keluarga micro/war; di atas base supaya tint-nya merata, di bawah wash aktif supaya highlight tidak diredam tint |
+| 3 | `wash-area-aktif` | highlight wilayah event motif D tepi tinta gradasi + parch (§1M), hanya negara VO/area event | highlight harus terbaca di atas base+base wash; di bawah garis/label supaya sungai, jalan, dan teks di dalam wilayah tetap terbaca |
+| 4 | `sungai-jalan` | garis sungai + road (§1G, road hanya pita zoom menengah/dekat) | garis hidrografi/route tidak boleh ikut menggelap wash (mask poligon sumber, §1M) dan jadi jangkar baca sebelum pin |
+| 5 | `pin-kota` | pin kota hierarki besar/sedang/kecil terkunci, daftar kota 87 | penanda titik di atas garis yang dilewatinya; di bawah pasukan supaya unit beraksi tidak tertutup pin |
+| 6 | `troop-banner` | pasukan/banner/kapal/kepung/panah-gerak/contact (§1A: banner kontinu, troop+shield war/micro, tidak bersamaan) | objek beraksi adalah subjek beat; di atas pin/garis, di bawah label supaya nama pihak/kota tidak tertutup blok pasukan |
+| 7 | `label` | label power/city/river/geografi/pegunungan/laut/danau (§1H font dynamic; power/city/river boleh tampil §1M) | teks tidak pernah di bawah wash/objek; label di atas pasukan/pin supaya selalu terbaca |
+| 8 | `furniture` | inset/legend kondisional war/micro, kompas world, plakat, border (§1A) | furniture frame, bukan isi peta; di atas label peta supaya panelnya utuh, kondisional lalu fade |
+| 9 | `chip-tahun` | chip tahun pop-up (merah hanya saat tahun berganti) | penanda waktu di atas furniture; tepat satu per beat |
+| 10 | `subtitle` | subtitle light | paling atas, tidak pernah tertutup apa pun; tepat satu per beat |
+
+- Deklarasi beat: beat peta wajib `deklarasi_layer` = daftar
+  10 nama layer di atas persis urutan kanonik terbawah ->
+  teratas. Layer boleh **kosong isinya** di beat itu (beat
+  non-wash: `wash-area-aktif` kosong; beat tanpa pasukan:
+  `troop-banner` kosong; world: `sungai-jalan` road kosong)
+  tetapi tidak boleh hilang dari daftar, duplikat, asing,
+  atau tertukar — stack yang sama di semua beat supaya tidak
+  ada layer yang diam-diam tertimpa/hilang antar beat.
+- Gate: satu definisi urutan di
+  `creator/scripts/layer_peta.py` (`URUTAN_LAYER` +
+  `cek_deklarasi_layer`), dipakai 04 `shotplan_check.py`
+  (FAIL render, WARN sheet NOT MEASURED untuk deklarasi
+  hilang) dan 08 `gate_aturan.py` (gate `layer_peta`, FAIL).
+  Jangan menyalin daftar urutan ke gate/dokumen lain.
+- Still/data-sheet/Rel bukan layer peta: still fullscreen
+  atau panel data-sheet menggantikan frame peta beat itu
+  (pop-up tokoh di atas peta duduk di layer `furniture`),
+  Rel Thumbnail/Timeline terkunci sendiri (§1L pengecualian).
+  Api tidak punya layer: api dihapus semua [LOCKED
+  2026-12-27], pin-api tidak digambar di layer mana pun.
+- Sheet diagram + contoh frame:
+  `result/layer/20261227-baghdad-environment-layer-peta-sheet.png`
+  (diagram stack + frame zoom Baghdad berlabel layer).
+
 ## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
 
 [SUPERSEDED 2026-12-27 15:03 WIB oleh §1L palet v4 terkunci —

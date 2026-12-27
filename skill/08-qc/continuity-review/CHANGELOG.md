@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.7.0] - 2026-12-27
+
+- Urutan layer peta §1N [LOCKED Skipper 17:23] di
+  continuity-rules: label tertimpa wash/pasukan atau subtitle
+  tertutup furniture = pelanggaran urutan layer, FAIL.
+
 ## [1.6.0] - 2026-12-27
 
 - Who: Kowalski, atas aturan Skipper 2026-12-27 15:55 WIB

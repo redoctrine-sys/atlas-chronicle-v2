@@ -284,6 +284,16 @@ Skipper's eye, never silently upgraded or hidden).
   tile prolog world map, environment <=5%, subtitle light,
   red year pop-up on change, landmark anchor, compass
   world-only, inset/legend conditional war/micro).
+  Urutan layer peta [LOCKED Skipper 2026-12-27 17:23,
+  canonical home environment §1N]: base-map terbawah ->
+  base-wash -> wash-area-aktif motif D -> sungai-jalan ->
+  pin-kota -> troop-banner -> label -> furniture ->
+  chip-tahun -> subtitle paling atas; beat peta tanpa
+  `deklarasi_layer` urutan kanonik itu, atau layer
+  hilang/tertukar, FAIL (gate `layer_peta` video-qa +
+  shotplan_check, satu modul layer_peta.py). Frame yang
+  labelnya tertimpa wash/pasukan atau subtitlenya tertutup
+  furniture adalah pelanggaran urutan ini, bukan selera.
 - Integration items, proven by real draft defects. FAIL under
   their [LOCKED] homes / evidence integrity, never under a
   [TEST] label alone: fallback tier 0 everywhere before render

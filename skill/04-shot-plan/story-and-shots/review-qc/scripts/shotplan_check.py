@@ -161,6 +161,14 @@ checker bukan angka Skipper, pigmen deklarasi yang diukur bukan
 blend fill 0,20). Label power/city/river boleh tampil saat zoom
 (highlight tetap wash, label bukan highlight; §1M/§1A/§1H) —
 label-wilayah tanpa mask bukan lagi temuan.
+
+Urutan layer peta [LOCKED Skipper 2026-12-27 17:23,
+environment §1N]: beat peta wajib deklarasi_layer 10 layer
+urutan kanonik base-map -> base-wash -> wash-area-aktif
+motif D -> sungai-jalan -> pin-kota -> troop-banner ->
+label -> furniture -> chip-tahun -> subtitle (boleh kosong
+isi); hilang FAIL render/WARN sheet, duplikat/asing/tertukar
+FAIL semua stage. Satu definisi layer_peta.py.
 """
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -171,6 +179,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "scripts"))
 from tier_render import NEGARA_ALIAS, canonical_negara, check_mask_gate
 from wash_warna import cek_deklarasi_wash
+from layer_peta import cek_deklarasi_layer
 
 PERAN = {"peta", "still", "data", "rel"}
 ZOOM_OK = {"kontinu", "war", "micro"}
@@ -1316,6 +1325,22 @@ def check_deklarasi_warna(k, b, stage, fails, warns, tahun_terakhir):
                          "hanya pop-up saat tahun berganti")
     return tahun_terakhir
 
+def check_deklarasi_layer(k, b, stage, fails, warns):
+    """Urutan layer peta §1N: beat peta wajib deklarasi_layer
+    kanonik; hilang = _kurang (FAIL render/WARN sheet),
+    urutan salah/duplikat/asing FAIL semua stage."""
+    if b.get("peran") != "peta":
+        return
+    if "deklarasi_layer" not in b:
+        _kurang(stage, fails, warns,
+                f"{k}: deklarasi_layer tidak dinyatakan; beat "
+                "peta wajib urutan layer kanonik §1N "
+                "(FAIL render)")
+        return
+    for pesan in cek_deklarasi_layer(b.get("deklarasi_layer")):
+        fails.append(f"{k}: {pesan}")
+
+
 def check_inventaris_aset(k, b, fails, stage="render", warns=None):
     """inventaris_aset: every raw-asset category, dipakai+ref or
     tidak-dipakai+alasan. Kosong/tanpa alasan = FAIL (Skipper
@@ -1893,6 +1918,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 warns.append(f"{k}: pop-up-origin asset fullscreen without vonis_fullscreen [TEST: warns, does not hold gate]")
         tahun_terakhir = check_deklarasi_warna(
             k, b, stage, fails, warns, tahun_terakhir)
+        check_deklarasi_layer(k, b, stage, fails, warns)
         # Kartu tokoh / family-tree form vocabulary (data-sheets
         # §9/§10 locked forms; lane D2 contract entry).
         ktv = b.get("kartu_tokoh_variasi")

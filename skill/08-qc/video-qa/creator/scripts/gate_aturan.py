@@ -32,6 +32,13 @@ konsekuensi gate-nya di 08-qc:
   terbaca tiap zoom.
 - kompas world saja; inset/legend kondisional war/micro saja
   (sementara lalu fade), bukan permanen, bukan di kontinu.
+- layer_peta [LOCKED Skipper 2026-12-27 17:23, environment
+  §1N]: beat peta wajib deklarasi_layer urutan kanonik
+  base-map -> base-wash -> wash-area-aktif motif D ->
+  sungai-jalan -> pin-kota -> troop-banner -> label ->
+  furniture -> chip-tahun -> subtitle; hilang/duplikat/
+  asing/tertukar FAIL. Satu definisi environment
+  creator/scripts/layer_peta.py.
 - label_font [Skipper 2026-12-27 17:19]: beat peta zoom
   dekat/label tampil wajib deklarasi_label per kelas §1H
   (font Cormorant SC/Italianno + ukuran px dynamic, kota
@@ -65,6 +72,7 @@ if os.path.isdir(_WASH_DIR) and _WASH_DIR not in sys.path:
     sys.path.insert(0, _WASH_DIR)
 try:
     from wash_warna import cek_deklarasi_wash as _cek_deklarasi_wash
+    from layer_peta import cek_deklarasi_layer as _cek_deklarasi_layer
 except ImportError:  # salinan di luar layout repo: gagal tertutup
     def _cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
         if negara_wash or deklarasi is not None:
@@ -72,6 +80,11 @@ except ImportError:  # salinan di luar layout repo: gagal tertutup
                     'ditemukan; ΔE pigmen wash NOT MEASURED, '
                     'beat ber-wash tidak lolos tanpa ukur']
         return []
+
+    def _cek_deklarasi_layer(deklarasi):
+        return ['layer_peta.py (environment §1N) tidak '
+                'ditemukan; urutan layer NOT MEASURED, beat '
+                'peta tidak lolos tanpa ukur']
 
 SEA_PALET_V4 = (204, 195, 169)
 SEA_BIRU_SUPERSEDED = (172, 199, 217)
@@ -367,6 +380,13 @@ def cek_beat_aturan(beat, shot=None):
         elif level == 'micro' and frame_km != 20:
             add('zoom_kontinu',
                 '%s: micro frame_km %g, terkunci 20' % (bid, frame_km))
+
+    # --- urutan layer peta §1N --------------------------------------
+    if peta:
+        dl_layer, _ada_layer = _ambil(beat, shot, 'deklarasi_layer')
+        for pesan in _cek_deklarasi_layer(
+                dl_layer if _ada_layer else None):
+            add('layer_peta', '%s: %s' % (bid, pesan))
 
     # --- wash hanya negara VO / area event; non-wash sah ------------
     if peta:

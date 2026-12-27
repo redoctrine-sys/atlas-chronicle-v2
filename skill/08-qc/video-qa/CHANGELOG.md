@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.15.0] - 2026-12-27
+
+- Gate layer_peta §1N [LOCKED Skipper 17:23]: deklarasi_layer
+  urutan kanonik base-map..subtitle wajib beat peta, hilang/
+  duplikat/asing/tertukar FAIL gate_aturan (satu modul
+  layer_peta.py); fixture FAIL/PASS.
+
 ## [1.14.0] - 2026-12-27
 
 - Gate label_font §1H (font/ukuran/kelas label/kota 87,

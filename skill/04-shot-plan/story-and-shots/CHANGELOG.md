@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.10.0] - 2026-12-27
+
+- Urutan layer peta §1N [LOCKED Skipper 17:23]: shot-rules +
+  checklist item 27 menunjuk environment §1N; beat peta wajib
+  deklarasi_layer kanonik, shotplan_check FAIL urutan salah/
+  hilang render (probe 04-M).
+
 ## [2.9.0] - 2026-12-27
 
 - Who: Kowalski, atas vonis Skipper 2026-12-27 16:24 WIB ("Oke. Push").

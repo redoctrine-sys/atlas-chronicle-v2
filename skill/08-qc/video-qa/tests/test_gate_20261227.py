@@ -107,6 +107,11 @@ def beat_sah(**kw):
              'file': 'sfx/whoosh-zoom.wav'}],
             'terpasang': True},
         transisi={'jenis': 'cut'},
+        # [LOCKED Skipper 2026-12-27 17:23 §1N] stack layer
+        deklarasi_layer=['base-map', 'base-wash',
+                         'wash-area-aktif', 'sungai-jalan',
+                         'pin-kota', 'troop-banner', 'label',
+                         'furniture', 'chip-tahun', 'subtitle'],
         inventaris_aset=inventaris())
     b.update(kw)
     return b
@@ -242,6 +247,20 @@ def main():
             deklarasi_label=[{'kelas': 'kota-penting',
                 'teks': 'Baghdad', 'font': 'DejaVu Sans',
                 'ukuran_px': 14, 'bentuk': 'chip'}])))
+    _lay = list(beat_sah()['deklarasi_layer'])
+    _lay[2], _lay[6] = _lay[6], _lay[2]
+    cek('NEGATIF layer label di bawah wash FAIL layer_peta §1N',
+        'layer_peta' in gates_beat(beat_sah(deklarasi_layer=_lay)))
+    _b = beat_sah(); del _b['deklarasi_layer']
+    cek('NEGATIF deklarasi_layer hilang FAIL layer_peta §1N',
+        'layer_peta' in gates_beat(_b))
+    cek('NEGATIF layer subtitle hilang FAIL layer_peta §1N',
+        'layer_peta' in gates_beat(beat_sah(
+            deklarasi_layer=beat_sah()['deklarasi_layer'][:-1])))
+    cek('NEGATIF layer asing pin-api FAIL layer_peta §1N',
+        'layer_peta' in gates_beat(beat_sah(
+            deklarasi_layer=beat_sah()['deklarasi_layer']
+            + ['pin-api'])))
     cek('NEGATIF zoom dekat tanpa deklarasi_label FAIL',
         'label_font' in gates_beat(beat_sah(frame_km=1112)))
     # ---- negatif satu-satu (break one thing)

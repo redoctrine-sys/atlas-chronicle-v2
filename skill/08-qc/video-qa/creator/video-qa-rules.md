@@ -34,6 +34,13 @@ cerita/tambahan + sungai Italianno, ukuran px dynamic
 §1H, kota ref daftar 87 atau koordinat+peran, sungai
 "Nama R.", label bentuk chip/kotak sans FAIL. Wash biru
 laut juga FAIL gate wash_warna [LOCKED 17:18, motif D].
+Layer peta [LOCKED Skipper 2026-12-27 17:23, canonical home
+environment §1N]: beat peta wajib `deklarasi_layer` urutan
+kanonik base-map -> base-wash -> wash-area-aktif motif D ->
+sungai-jalan -> pin-kota -> troop-banner -> label ->
+furniture -> chip-tahun -> subtitle; hilang/duplikat/asing/
+tertukar FAIL gate `layer_peta` di `gate_aturan.py` (satu
+definisi environment `creator/scripts/layer_peta.py`).
 Wash-pigment
 consequence gated here: wash adalah highlight wilayah, pigmen
 wash jangan mendekati land/sea palet v4 — beat ber-wash/mask

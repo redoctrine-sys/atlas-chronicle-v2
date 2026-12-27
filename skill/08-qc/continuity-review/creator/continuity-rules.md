@@ -275,7 +275,12 @@ Skipper's eye, never silently upgraded or hidden).
   deklarasi bukan blend fill 0,20). Label power/city/river
   boleh tampil saat zoom per §1A/§1H — highlight tetap wash,
   label bukan highlight, label tampil di area non-wash bukan
-  temuan. Region/tactical are deleted as frame categories
+  temuan. Model wash area aktif opsi C [LOCKED Skipper
+  2026-12-27 18:24, canonical home environment §1M]: border
+  tebal tinta warna area + tint 0,20, garis temu satu border
+  bersama tinta gelap netral, label di atas wash; motif D
+  fill / dua tinta berdampingan di garis temu = FAIL.
+  Region/tactical are deleted as frame categories
   [LOCKED 2026-12-25]; zoom is continuous `frame_km`. The
   same locked set is gated mechanically in video-qa
   `gate_aturan.py` (palet v4 sea hangat (204,195,169) rejecting
@@ -286,7 +291,7 @@ Skipper's eye, never silently upgraded or hidden).
   world-only, inset/legend conditional war/micro).
   Urutan layer peta [LOCKED Skipper 2026-12-27 17:23,
   canonical home environment §1N]: base-map terbawah ->
-  base-wash -> wash-area-aktif motif D -> sungai-jalan ->
+  base-wash -> wash-area-aktif opsi C -> sungai-jalan ->
   pin-kota -> troop-banner -> label -> furniture ->
   chip-tahun -> subtitle paling atas; beat peta tanpa
   `deklarasi_layer` urutan kanonik itu, atau layer

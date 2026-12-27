@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.8.0] - 2026-12-27
+
+- Wash opsi C [LOCKED Skipper 18:24, canonical home
+  environment §1M] di continuity-rules: motif D fill / dua
+  tinta berdampingan di garis temu = FAIL.
+
 ## [1.7.0] - 2026-12-27
 
 - Urutan layer peta §1N [LOCKED Skipper 17:23] di

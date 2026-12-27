@@ -316,11 +316,17 @@ nothing below decides a pending verdict.
   bukan angka Skipper, pigmen deklarasi yang diukur bukan
   blend fill 0,20; Abbasid 45,105,185 ΔE min 70,5 PASS).
   Label power/city/river boleh tampil saat zoom (§1M/§1A/§1H)
-  tanpa membuka wash negara tak disebut VO. `jenis_base: polos` is only valid with
+  tanpa membuka wash negara tak disebut VO. Model wash area
+  aktif opsi C [LOCKED Skipper 2026-12-27 18:24, canonical
+  home environment §1M]: border tebal tinta warna area +
+  tint 0,20, garis temu dua area satu border bersama tinta
+  gelap netral, label di atas wash; motif D fill digantikan.
+  Deklarasi wash wajib model/tint/border (+garis_temu bila
+  >=2 area), salah FAIL item 25. `jenis_base: polos` is only valid with
   asset-manifest evidence; a beat declaration alone FAILs.
 - [LOCKED Skipper 2026-12-27 17:23 WIB, canonical home
   environment §1N] Urutan layer peta: base-map (terbawah) ->
-  base-wash -> wash-area-aktif motif D -> sungai-jalan ->
+  base-wash -> wash-area-aktif opsi C -> sungai-jalan ->
   pin-kota -> troop-banner -> label -> furniture ->
   chip-tahun -> subtitle (paling atas). Shot-plan consequence
   only: tiap beat peta wajib `deklarasi_layer` daftar 10 nama

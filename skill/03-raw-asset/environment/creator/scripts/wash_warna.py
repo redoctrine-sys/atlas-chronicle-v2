@@ -34,7 +34,13 @@ ACUAN_LAND_SEA_V4 = tuple(
 # Operasionalisasi checker (bukan angka Skipper): ΔE CIE76 minimum.
 WASH_DELTA_E_MIN = 35.0
 WASH_ABBASID_BIRU_SUPERSEDED = (45, 105, 185)  # dilarang 17:18
-WASH_CONTOH_VERMILION_UJI = (196, 64, 38)
+WASH_CONTOH_VERMILION = (196, 64, 38)
+# Opsi C terkunci Skipper 2026-12-27 18:24 WIB, menggantikan
+# motif D fill gradasi+parch (font tenggelam di fill).
+WASH_MODEL_TERKUNCI = "opsi-c"
+WASH_TINT_TERKUNCI = 0.20
+WASH_BORDER_TERKUNCI = "tebal-tinta-warna-area"
+WASH_GARIS_TEMU_TERKUNCI = "satu-border-bersama-tinta-gelap-netral"
 
 
 def _lab(rgb):
@@ -138,6 +144,27 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
                          "(satu negara satu pigmen wash, §1M)"
                          % (negara,))
         terdeklarasi[k] = negara
+        if entri.get("model") != WASH_MODEL_TERKUNCI:
+            galat.append(
+                "wash %r model %r bukan opsi-c terkunci "
+                "(border tebal tinta warna area + tint tipis "
+                "0,20; motif D fill gradasi+parch digantikan, "
+                "environment §1M [LOCKED Skipper 2026-12-27 "
+                "18:24])" % (negara, entri.get("model")))
+        tint = entri.get("tint")
+        if not (isinstance(tint, (int, float))
+                and not isinstance(tint, bool)
+                and abs(tint - WASH_TINT_TERKUNCI) < 1e-9):
+            galat.append(
+                "wash %r tint %r bukan 0,20 terkunci opsi C "
+                "(environment §1M [LOCKED Skipper 2026-12-27 "
+                "18:24])" % (negara, tint))
+        if entri.get("border") != WASH_BORDER_TERKUNCI:
+            galat.append(
+                "wash %r border %r bukan "
+                "tebal-tinta-warna-area terkunci opsi C "
+                "(environment §1M [LOCKED Skipper 2026-12-27 "
+                "18:24])" % (negara, entri.get("border")))
         rgb = rgb_sah(entri.get("rgb"))
         if rgb is None:
             galat.append("deklarasi_warna.wash %r rgb %r bukan "
@@ -150,7 +177,7 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
                 "wash %r pigmen %s biru laut dilarang: terbaca "
                 "sea walau ΔE jauh dari land/sea v4 "
                 "(environment §1M [LOCKED Skipper 2026-12-27 "
-                "17:18]; motif D tepi tinta gradasi + parch, "
+                "17:18]; opsi C border tebal + tint 0,20, "
                 "warna jauh land/sea dan bukan biru laut)"
                 % (negara, list(rgb)))
         de_min, acuan = wash_delta_e_min(rgb)
@@ -165,6 +192,20 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
                 "blend fill 0,20)"
                 % (negara, list(rgb), acuan, de_min,
                    WASH_DELTA_E_MIN, WASH_DELTA_E_MIN))
+    # Garis temu: >=2 area wash berdampingan wajib satu border
+    # bersama tinta gelap netral, bukan dua tinta berdampingan.
+    if len(wajib) >= 2 or len(deklarasi) >= 2:
+        for entri in deklarasi:
+            if isinstance(entri, dict) and entri.get(
+                    "garis_temu") != WASH_GARIS_TEMU_TERKUNCI:
+                galat.append(
+                    "wash %r garis_temu %r bukan "
+                    "satu-border-bersama-tinta-gelap-netral: "
+                    "dua area bertemu wajib satu border bersama, "
+                    "bukan dua tinta berdampingan (environment "
+                    "§1M [LOCKED Skipper 2026-12-27 18:24])"
+                    % (entri.get("negara"),
+                       entri.get("garis_temu")))
     for k, nama in wajib.items():
         if k not in terdeklarasi:
             galat.append("wash/mask %r tanpa entri "

@@ -123,7 +123,18 @@
    ],
    "vo": "In Baghdad, the Abbasid caliph waited.",
    "peran": "peta",
-   "deklarasi_layer": ["base-map", "base-wash", "wash-area-aktif", "sungai-jalan", "pin-kota", "troop-banner", "label", "furniture", "chip-tahun", "subtitle"],
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
    "aset_ref": "env/world-vox",
    "durasi_detik": 5,
    "frame_km": 800,
@@ -334,7 +345,11 @@
        196,
        64,
        38
-      ]
+      ],
+      "model": "opsi-c",
+      "tint": 0.2,
+      "border": "tebal-tinta-warna-area",
+      "garis_temu": "satu-border-bersama-tinta-gelap-netral"
      }
     ]
    }
@@ -346,7 +361,18 @@
    ],
    "vo": "Kitbuqa crossed the river.",
    "peran": "peta",
-   "deklarasi_layer": ["base-map", "base-wash", "wash-area-aktif", "sungai-jalan", "pin-kota", "troop-banner", "label", "furniture", "chip-tahun", "subtitle"],
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
    "aset_ref": "env/war",
    "durasi_detik": 6,
    "frame_km": 350,

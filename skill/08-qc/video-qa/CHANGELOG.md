@@ -1,5 +1,13 @@
 # Changelog — video-qa
 
+## [1.16.0] - 2026-12-27
+
+- Wash opsi C [LOCKED Skipper 18:24, canonical home
+  environment §1M]: gate wash_warna menolak motif D, tint
+  bukan 0,20, border bukan tebal tinta warna area, dan dua
+  area tanpa garis temu satu border bersama tinta gelap
+  netral; fixture negatif baru test_gate_20261227.
+
 ## [1.15.0] - 2026-12-27
 
 - Gate layer_peta §1N [LOCKED Skipper 17:23]: deklarasi_layer

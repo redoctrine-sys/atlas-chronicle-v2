@@ -22,7 +22,7 @@ supaya tidak ada layer yang diam-diam tertimpa/hilang.
 URUTAN_LAYER = (
     'base-map',        # 1 terrain/darat/pantai/relief
     'base-wash',       # 2 tint parchment/sea palet v4
-    'wash-area-aktif',  # 3 highlight event motif D §1M
+    'wash-area-aktif',  # 3 highlight event opsi C §1M
     'sungai-jalan',    # 4 garis sungai + road
     'pin-kota',        # 5 pin kota hierarki terkunci
     'troop-banner',    # 6 pasukan/banner/kapal/kepung/panah/contact

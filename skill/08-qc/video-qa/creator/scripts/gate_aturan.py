@@ -34,7 +34,7 @@ konsekuensi gate-nya di 08-qc:
   (sementara lalu fade), bukan permanen, bukan di kontinu.
 - layer_peta [LOCKED Skipper 2026-12-27 17:23, environment
   §1N]: beat peta wajib deklarasi_layer urutan kanonik
-  base-map -> base-wash -> wash-area-aktif motif D ->
+  base-map -> base-wash -> wash-area-aktif opsi C ->
   sungai-jalan -> pin-kota -> troop-banner -> label ->
   furniture -> chip-tahun -> subtitle; hilang/duplikat/
   asing/tertukar FAIL. Satu definisi environment

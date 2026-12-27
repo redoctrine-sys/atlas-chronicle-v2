@@ -1,5 +1,17 @@
 # Changelog — environment
 
+## [6.25.0] - 2026-12-27
+
+- Wash area aktif opsi C [LOCKED Skipper 18:24 "Okedeh boleh
+  pakai opsi c dengan aturan temu tadi"]: border tebal tinta
+  warna area + tint tipis 0,20, garis temu dua area satu
+  border bersama tinta gelap netral bukan dua tinta
+  berdampingan, warna jauh land/sea bukan biru laut, label
+  di atas wash. Motif D fill gradasi+parch digantikan (font
+  tenggelam di fill). §1M rumah kanonik + §1N layer + §1F
+  basis ditandai digantikan; wash_warna.py gate model/tint/
+  border/garis_temu FAIL.
+
 ## [6.24.0] - 2026-12-27
 
 - Sheet layer §1N diperbaiki sesudah protes Skipper (nama kota

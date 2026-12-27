@@ -554,7 +554,11 @@
        196,
        64,
        38
-      ]
+      ],
+      "model": "opsi-c",
+      "tint": 0.2,
+      "border": "tebal-tinta-warna-area",
+      "garis_temu": "satu-border-bersama-tinta-gelap-netral"
      }
     ]
    }

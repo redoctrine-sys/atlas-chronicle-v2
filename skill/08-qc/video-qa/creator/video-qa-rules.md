@@ -33,10 +33,16 @@ negara/kota-penting/geografi/laut Cormorant SC, kota
 cerita/tambahan + sungai Italianno, ukuran px dynamic
 §1H, kota ref daftar 87 atau koordinat+peran, sungai
 "Nama R.", label bentuk chip/kotak sans FAIL. Wash biru
-laut juga FAIL gate wash_warna [LOCKED 17:18, motif D].
+laut juga FAIL gate wash_warna [LOCKED 17:18]. Model wash
+area aktif opsi C [LOCKED Skipper 2026-12-27 18:24,
+canonical home environment §1M]: border tebal tinta warna
+area + tint 0,20, garis temu dua area satu border bersama
+tinta gelap netral bukan dua tinta berdampingan, label di
+atas wash; motif D fill digantikan, deklarasi model/tint/
+border/garis_temu salah FAIL gate wash_warna.
 Layer peta [LOCKED Skipper 2026-12-27 17:23, canonical home
 environment §1N]: beat peta wajib `deklarasi_layer` urutan
-kanonik base-map -> base-wash -> wash-area-aktif motif D ->
+kanonik base-map -> base-wash -> wash-area-aktif opsi C ->
 sungai-jalan -> pin-kota -> troop-banner -> label ->
 furniture -> chip-tahun -> subtitle; hilang/duplikat/asing/
 tertukar FAIL gate `layer_peta` di `gate_aturan.py` (satu

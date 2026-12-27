@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.12.0] - 2026-12-27
+
+- Wash opsi C [LOCKED Skipper 18:24, canonical home
+  environment §1M]: shot-rules + checklist item 25/27 menunjuk
+  opsi C; deklarasi wash model/tint/border/garis_temu dicek
+  shotplan_check dari wash_warna.py bersama gate 08.
+
 ## [2.11.0] - 2026-12-27
 
 - Mask gate shotplan_check selaras §1D/§1N + gate 08: wash sah

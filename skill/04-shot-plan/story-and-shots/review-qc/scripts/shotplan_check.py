@@ -165,7 +165,7 @@ label-wilayah tanpa mask bukan lagi temuan.
 Urutan layer peta [LOCKED Skipper 2026-12-27 17:23,
 environment §1N]: beat peta wajib deklarasi_layer 10 layer
 urutan kanonik base-map -> base-wash -> wash-area-aktif
-motif D -> sungai-jalan -> pin-kota -> troop-banner ->
+opsi C -> sungai-jalan -> pin-kota -> troop-banner ->
 label -> furniture -> chip-tahun -> subtitle (boleh kosong
 isi); hilang FAIL render/WARN sheet, duplikat/asing/tertukar
 FAIL semua stage. Satu definisi layer_peta.py.

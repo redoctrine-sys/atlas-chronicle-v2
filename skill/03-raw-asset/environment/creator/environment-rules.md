@@ -279,22 +279,37 @@ here and do not restate the numbers.
   darat (§1F) — blend di atas darat memang mendekati darat,
   pigmennya yang tidak boleh. Pigmen sama/nyaris sea atau
   stop darat FAIL.
-- [LOCKED Skipper 2026-12-27 17:18 WIB "Pakai D. Tapi kok
-  masih pakai wash biru? Kan aku dah bilang jangan pakai
-  yang mendekati warna seperti laut dan land"] Motif wash
-  area aktif = **D: tepi tinta gradasi + motif parch**.
-  Wash **biru laut dilarang** walau ΔE-nya jauh (Abbasid
-  biru 45,105,185 superseded sebagai wash; shield/troop
-  bukan wash, tidak ikut berubah): biru terbaca sea.
-  Contoh warna area aktif vermilion (196,64,38) status
-  [UJI menunggu vonis Skipper], mask poligon sumber supaya
-  sungai tidak ikut menggelap. Gate: pigmen biru-dominan
-  (B>R+20 dan B>=G) FAIL di wash_warna.py.
+- Wash **biru laut dilarang** walau ΔE-nya jauh [LOCKED
+  Skipper 2026-12-27 17:18 WIB] (Abbasid biru 45,105,185
+  superseded sebagai wash; shield/troop bukan wash, tidak
+  ikut berubah): biru terbaca sea. Gate: pigmen
+  biru-dominan (B>R+20 dan B>=G) FAIL di wash_warna.py.
+- [LOCKED Skipper 2026-12-27 18:24 WIB "Okedeh boleh pakai
+  opsi c dengan aturan temu tadi"] Model wash area aktif =
+  **opsi C: border tebal tinta warna area + tint tipis
+  0,20**, menggantikan motif D fill tepi tinta gradasi +
+  parch (fill membuat font di dalam area tidak terlihat,
+  keluhan Skipper 18:01). Border luar = tinta warna area;
+  **garis temu dua area berdampingan = satu border bersama
+  tinta gelap netral**, bukan dua tinta warna berdampingan
+  (solusi disetujui sesudah uji 2 area bertemu + 4 area
+  berdampingan). Warna area jauh dari land/sea dan bukan
+  biru laut (di atas); contoh vermilion (196,64,38). Label
+  power/city/river di atas wash (§1N layer label), terbaca
+  penuh di dalam area. Mask poligon sumber supaya sungai
+  tidak ikut menggelap.
 - Deklarasi beat: beat peta yang punya wash/mask wajib
-  `deklarasi_warna.wash = [{negara, rgb:[r,g,b]}]`, satu entri
-  per negara mask/wash. Kosong/hilang, entri bukan
-  `{negara, rgb}`, rgb bukan [r,g,b] bilangan bulat 0–255,
-  negara mask tanpa entri, atau ΔE < 35 = FAIL. Ditegakkan di
+  `deklarasi_warna.wash = [{negara, rgb:[r,g,b],
+  model:"opsi-c", tint:0.20,
+  border:"tebal-tinta-warna-area",
+  garis_temu:"satu-border-bersama-tinta-gelap-netral"}]`,
+  satu entri per negara mask/wash (`garis_temu` wajib bila
+  >=2 area wash berdampingan). Kosong/hilang, entri bukan
+  bentuk itu, model bukan opsi-c (motif D FAIL), tint bukan
+  0,20, border bukan tebal-tinta-warna-area, garis temu
+  bukan satu border bersama, rgb bukan [r,g,b] bilangan
+  bulat 0–255, negara mask tanpa entri, atau ΔE < 35 =
+  FAIL. Ditegakkan di
   kedua gate dari satu definisi bersama
   `creator/scripts/wash_warna.py` (konstanta acuan + ambang
   hanya hidup di sana): 04-shot-plan `shotplan_check.py` dan
@@ -329,7 +344,7 @@ Urutan kanonik terbawah -> teratas, sama di semua beat peta
 |---|---|---|---|
 | 1 | `base-map` | terrain, daratan, garis pantai, relief (§1L/§1C; war/micro generatif terkunci) | fondasi geografi; semua yang lain menempel di atasnya, tidak ada yang boleh tertimpa terrain |
 | 2 | `base-wash` | tint parchment/sea palet v4 (§1L) | menyatukan warna base jadi satu keluarga micro/war; di atas base supaya tint-nya merata, di bawah wash aktif supaya highlight tidak diredam tint |
-| 3 | `wash-area-aktif` | highlight wilayah event motif D tepi tinta gradasi + parch (§1M), hanya negara VO/area event | highlight harus terbaca di atas base+base wash; di bawah garis/label supaya sungai, jalan, dan teks di dalam wilayah tetap terbaca |
+| 3 | `wash-area-aktif` | highlight wilayah event opsi C border tebal tinta warna area + tint 0,20, garis temu satu border bersama tinta gelap netral (§1M), hanya negara VO/area event | highlight harus terbaca di atas base+base wash; di bawah garis/label supaya sungai, jalan, dan teks di dalam wilayah tetap terbaca |
 | 4 | `sungai-jalan` | garis sungai + road (§1G, road hanya pita zoom menengah/dekat) | garis hidrografi/route tidak boleh ikut menggelap wash (mask poligon sumber, §1M) dan jadi jangkar baca sebelum pin |
 | 5 | `pin-kota` | pin kota hierarki besar/sedang/kecil terkunci, daftar kota 87 | penanda titik di atas garis yang dilewatinya; di bawah pasukan supaya unit beraksi tidak tertutup pin |
 | 6 | `troop-banner` | pasukan/banner/kapal/kepung/panah-gerak/contact (§1A: banner kontinu, troop+shield war/micro, tidak bersamaan) | objek beraksi adalah subjek beat; di atas pin/garis, di bawah label supaya nama pihak/kota tidak tertutup blok pasukan |
@@ -453,7 +468,10 @@ atas perintah Skipper "map yang lama hapus", §1L; script
 `scripts/buat_sheet_map_rapat.py` tinggal provenance). Angka
 base di section ini superseded oleh §1L palet v4; yang tetap
 berlaku hanya basis wash politik di bawah (gradasi 9px, fill
-0,20, celah 6px), yang tidak diubah §1L.
+0,20, celah 6px), yang tidak diubah §1L — untuk wash area
+aktif basis itu digantikan §1M opsi C [LOCKED 2026-12-27
+18:24]: border tebal tinta warna area + tint 0,20, garis
+temu satu border bersama tinta gelap netral.
 
 - Relief gain 0,38 → 0,72; tint tanah 0,55 → 0,85 pada tahap
   ini, lalu wash base world opacity diturunkan 30% (tint

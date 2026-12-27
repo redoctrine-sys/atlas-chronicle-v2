@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2026-12-27] Timing subtitle detik tetap ala 30s (Skipper 19:45)
+
+- Pertanyaan 6 environment §1O selesai: "Ikuti 30s" —
+  shot-plan menulis detik tetap ganti kartu subtitle per
+  beat, deklarasi subtitle_timing:"detik-tetap"; bobot
+  panjang teks ala prolog full ditolak gate model_30s.
+
 ## [2026-12-27] Base flash wajib DEM (Skipper 19:43)
 
 - Pertanyaan 4 environment §1O selesai: "DEM dong" —

@@ -760,6 +760,12 @@ regeneration.
   `base_sumber:"dem"`; NE+SR grade v4 ditolak walau
   terlabel UJI, tile DEM belum ada = BELUM ADA di plan,
   bukan fallback (§1O).
-- Pertanyaan terbuka §1O (kepadatan label, timing
-  subtitle, area wash flash) menunggu vonis
-  Skipper; plan tidak mengarang jawabannya.
+- Timing subtitle selesai [Skipper 2026-12-27 19:45
+  "Ikuti 30s"]: ganti kartu subtitle pada detik tetap yang
+  ditulis shot-plan per beat ala 30s manual, deklarasi
+  `subtitle_timing:"detik-tetap"`; bobot panjang teks ala
+  prolog full ditolak gate 08 `model_30s`, renderer/
+  assembly tidak menghitung ulang (§1O).
+- Pertanyaan terbuka §1O (kepadatan label, area wash
+  flash) menunggu vonis Skipper; plan tidak mengarang
+  jawabannya.

@@ -1,5 +1,15 @@
 # Changelog — environment
 
+## [2026-12-27] Timing subtitle detik tetap ala 30s (Skipper 19:45)
+
+- Pertanyaan 6 §1O selesai: "Ikuti 30s" — ganti kartu
+  subtitle pada detik tetap yang dinyatakan shot-plan per
+  beat ala 30s manual, bukan bobot panjang teks ala prolog
+  full; renderer/assembly tidak menghitung ulang.
+- Gate model_30s.py: deklarasi wajib
+  subtitle_timing:"detik-tetap"; bobot-teks/hilang FAIL,
+  negatif di test_model_30s.py. Shot-rules 04 diperbarui.
+
 ## [2026-12-27] Base flash wajib DEM (Skipper 19:43)
 
 - Pertanyaan 4 §1O selesai: "DEM dong" — base tiap lokasi

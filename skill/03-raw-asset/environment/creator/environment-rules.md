@@ -469,9 +469,17 @@ sebelumnya):
   sebelumnya; tanggal/bulan dalam tahun sama (10 Feb 1258,
   Feb 1258) chip parchment, flag tahun_berubah JSON lama yang
   memerahkan keduanya = cacat data, perbaiki di shot-plan.
-- Subtitle light satu kartu; timing ganti kartu dinyatakan di
-  shot-plan per beat (metode satu episode konsisten, lihat
-  pertanyaan terbuka), tidak bergeser diam-diam antar jalur.
+- Subtitle light satu kartu; [LOCKED Skipper 2026-12-27
+  19:45 WIB "Ikuti 30s", vonis pertanyaan 6 §1O] timing
+  ganti kartu = detik tetap ala 30s manual: momen ganti
+  kartu dinyatakan sebagai detik tetap di shot-plan per beat
+  (manual P04 berganti di 19,3; P05 satu kartu sampai akhir
+  beat), BUKAN dihitung bobot panjang teks ala prolog full
+  (P05 full berganti 28,757). Renderer/assembly memakai
+  detik shot-plan apa adanya, tidak menghitung ulang dari
+  panjang teks dan tidak menggesernya diam-diam antar jalur.
+  Deklarasi wajib `subtitle_timing:"detik-tetap"`, gate
+  model_30s FAIL bila bobot-teks/hilang/berbeda.
 - Still ken-burns dinyatakan durasinya = durasi beat penuh.
 - Encode 1920x1080 24fps CRF17 preset medium (manual
   10,0 Mbps); veryfast full 4,66 Mbps ditolak untuk hasil
@@ -501,7 +509,7 @@ sebelumnya):
   base_sumber/furniture_segar_per_frame/warp/border_frame/
   wash_reveal/chip_merah_hanya_tahun_berubah/
   sfx_terikat_reveal/encode_preset/blend_awal_zoom_frame/
-  blend_akhir_zoom_frame), satu definisi gate
+  blend_akhir_zoom_frame/subtitle_timing), satu definisi gate
   `creator/scripts/model_30s.py`, ditegakkan gate 08
   `model_30s`. Shot-rules 04 + camera-rules 05 menunjuk sini.
 
@@ -525,8 +533,10 @@ keputusan sebelumnya, TIDAK diputuskan aturan ini:
 5. [SELESAI Skipper 2026-12-27 19:43 "Sesuai dengan yang
    30s"] Blend 7 frame awal + 8 frame akhir zoom = grammar
    model acuan, bukan cacat. Aturan + gate di atas (§1O).
-6. Timing subtitle: detik tetap manual vs bobot panjang teks
-   full, mana yang jadi aturan episode?
+6. [SELESAI Skipper 2026-12-27 19:45 "Ikuti 30s"] Timing
+   subtitle = detik tetap ala 30s manual yang dinyatakan
+   shot-plan, bukan bobot panjang teks full. Aturan + gate
+   di atas (§1O).
 7. Area wash flash: tiap area VO disebut di-wash (full)
    vs hanya area event utama (manual hanya Abbasid)?
 

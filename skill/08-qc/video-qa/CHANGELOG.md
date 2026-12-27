@@ -1,5 +1,25 @@
 # Changelog — video-qa
 
+## [1.12.0] - 2026-12-27
+
+- Who: Kowalski, atas aturan Skipper 2026-12-27 15:55 WIB
+  (label power/city/river boleh tampil, highlight di wash,
+  wash jangan mendekati land/sea). Audit mandiri; Opus kuota
+  habis sampai 18:50 WIB — utang review Opus dicatat.
+- What: gate_aturan gate baru wash_warna (preflight/audit/
+  pixel metadata): beat peta ber-wash/mask wajib
+  deklarasi_warna.wash=[{negara,rgb}] per negara wash;
+  kosong/bukan rgb/ΔE CIE76 pigmen < 35 terhadap ramp
+  darat/sea/inti sungai palet v4 FAIL (environment §1M
+  [LOCKED], satu definisi wash_warna.py diimpor bersama gate
+  04, salinan di luar repo gagal tertutup NOT MEASURED).
+  video-qa-rules + review-checklist + docstring
+  preflight/audit menunjuk §1M. Fixture test_gate_20261227:
+  Abbasid PASS, dekat sea/land FAIL, tanpa deklarasi/kosong/
+  bukan rgb FAIL, label power/city/river tanpa wash PASS.
+- Why: pintu QC 08 tidak boleh meloloskan wash menyatu
+  land/sea yang gate 04 tolak, dan sebaliknya.
+
 ## [1.11.0] - 2026-12-27
 
 - Who: Kowalski (lane C rescan P0 17-21), atas aturan terkunci

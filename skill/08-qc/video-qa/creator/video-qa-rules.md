@@ -24,7 +24,15 @@ nothing was installed.
 Visual rules are pointed to, never copied: map furniture, wash, zoom
 grammar, furniture geometry, subtitle plaque form and still style
 live in their owner stages (`04-shot-plan`, `05-video-creator`,
-`07-assembly`) and the episode's locked format file. The long v1
+`07-assembly`) and the episode's locked format file. Wash-pigment
+consequence gated here: wash adalah highlight wilayah, pigmen
+wash jangan mendekati land/sea palet v4 — beat ber-wash/mask
+wajib deklarasi_warna.wash=[{negara,rgb}], kosong/bukan
+rgb/ΔE CIE76 < 35 FAIL `gate_aturan.py` gate `wash_warna`
+(canonical home environment §1M [LOCKED Skipper 2026-12-27
+15:55 WIB], satu definisi wash_warna.py bersama gate 04;
+label power/city/river boleh tampil saat zoom, label bukan
+highlight). The long v1
 copies of pilot/furniture gates are not revived here; this skill
 names the violated item and gives the verdict. Episode-1 rules
 (layout v6.5, right rail, 720p) never judge an episode-2+ frame, and

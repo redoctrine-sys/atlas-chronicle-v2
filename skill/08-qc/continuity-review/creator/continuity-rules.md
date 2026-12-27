@@ -265,11 +265,22 @@ Skipper's eye, never silently upgraded or hidden).
   `mask=[]`) is CORRECT, never a finding — the old
   `region-tanpa-wash` tell is superseded. Wash/mask for a
   polity the VO does not name, or wash declared but unreadable,
-  FAILs. Region/tactical are deleted as frame categories
+  FAILs. Wash adalah highlight wilayah [LOCKED Skipper
+  2026-12-27 15:55 WIB, canonical home environment §1M]:
+  pigmen wash jangan mendekati warna land/sea palet v4
+  (ΔE CIE76 >= 35 terhadap ramp darat/sea/inti sungai v4;
+  beat ber-wash/mask wajib deklarasi_warna.wash=[{negara,rgb}],
+  kosong/bukan rgb/ΔE<35 FAIL gate 04 + 08 dari satu modul
+  wash_warna.py; ambang operasionalisasi checker, pigmen
+  deklarasi bukan blend fill 0,20). Label power/city/river
+  boleh tampil saat zoom per §1A/§1H — highlight tetap wash,
+  label bukan highlight, label tampil di area non-wash bukan
+  temuan. Region/tactical are deleted as frame categories
   [LOCKED 2026-12-25]; zoom is continuous `frame_km`. The
   same locked set is gated mechanically in video-qa
   `gate_aturan.py` (palet v4 sea hangat (204,195,169) rejecting
-  blue sea/opsi B, api/crossfade FAIL, inventaris per beat,
+  blue sea/opsi B, pigmen wash ΔE>=35 dari land/sea v4 §1M,
+  api/crossfade FAIL, inventaris per beat,
   tile prolog world map, environment <=5%, subtitle light,
   red year pop-up on change, landmark anchor, compass
   world-only, inset/legend conditional war/micro).

@@ -39,6 +39,13 @@ beat dipakai+ref or tidak-dipakai+alasan per category, missing/
 empty/reasonless/unknown/contradicting FAIL, road/label layer
 must be named in the ref (§1G/§1H), pin-api dipakai FAIL, and a
 new folder stales the hash-bound bukti.
+Probes 04-L cover wash highlight vs land/sea [LOCKED Skipper
+2026-12-27 15:55, environment §1M]: beat ber-mask wajib
+deklarasi_warna.wash=[{negara, rgb}] per negara mask, pigmen
+ΔE CIE76 < 35 terhadap ramp darat/sea/inti sungai palet v4
+FAIL (dekat sea + dekat land), Abbasid biru terkunci
+(45,105,185) PASS, tanpa deklarasi/kosong/bukan rgb FAIL;
+label power/city/river tanpa wash PASS (highlight di wash).
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -715,6 +722,8 @@ def main():
         m["beats"][1]["zoom"]["kata_pemicu"] = "Damascus"
         m["beats"][1]["negara_vo"] = ["ayyubid", "france"]
         m["beats"][1]["mask"] = ["ayyubid"]
+        m["beats"][1]["deklarasi_warna"]["wash"] = [
+            {"negara": "ayyubid", "rgb": [170, 60, 50]}]
         for u in v["unit"]:
             if u["id_baris"] == "B1-01": u["teks_kanon"] = teks
         rc, out = probe(manifest=m, vo_m=v)
@@ -1131,6 +1140,61 @@ def main():
         expect("04-J folder baru otomatis wajib di inventaris",
                any("kategori-baru-uji" in f and "hilang" in f
                    for f in _fails), str(_fails))
+
+        # 04-L: wash highlight vs land/sea §1M [LOCKED 2026-12-27
+        # 15:55] — deklarasi pigmen wajib, ΔE CIE76 >= 35.
+        m = copy.deepcopy(good)
+        m["beats"][1]["deklarasi_warna"]["wash"] = [
+            {"negara": "abbasid", "rgb": [45, 105, 185]}]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-L wash Abbasid (45,105,185) PASS §1M",
+               rc == 0 and "deklarasi_warna.wash" not in out, out)
+        for nama, rgb, acuan in (
+                ("sea", [204, 195, 169], "sea v4"),
+                ("land", [214, 180, 120], "ramp darat v4"),
+                ("inti sungai", [194, 184, 157], "inti sungai v4")):
+            m = copy.deepcopy(good)
+            m["beats"][1]["deklarasi_warna"]["wash"] = [
+                {"negara": "abbasid", "rgb": rgb}]
+            rc, out = probe(manifest=m, sync_inv=False)
+            expect(f"04-L wash dekat {nama} {rgb} FAIL ΔE §1M",
+                   rc == 1 and "terlalu dekat" in out
+                   and acuan in out and "ΔE" in out, out)
+        m = copy.deepcopy(good)
+        del m["beats"][1]["deklarasi_warna"]["wash"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-L wash tanpa deklarasi warna FAIL §1M",
+               rc == 1 and "deklarasi_warna.wash tidak dinyatakan"
+               in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["deklarasi_warna"]["wash"] = []
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-L deklarasi_warna.wash kosong FAIL §1M",
+               rc == 1 and "deklarasi_warna.wash kosong" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["deklarasi_warna"]["wash"] = [
+            {"negara": "abbasid", "rgb": "biru"}]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-L wash rgb bukan [r,g,b] FAIL §1M",
+               rc == 1 and "bukan [r,g,b]" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["deklarasi_warna"]["wash"] = [
+            {"negara": "mongol", "rgb": [60, 60, 60]}]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-L negara mask tanpa entri wash FAIL §1M",
+               rc == 1 and "tanpa entri deklarasi_warna.wash"
+               in out, out)
+        # Label power/city/river boleh tampil tanpa wash:
+        # highlight di wash, label bukan highlight (§1M).
+        m = copy.deepcopy(good)
+        m["beats"][1]["negara_vo"] = []; m["beats"][1]["mask"] = []
+        del m["beats"][1]["deklarasi_warna"]["wash"]
+        for lab in ("label-wilayah", "label-kota", "label-sungai"):
+            if lab not in m["beats"][1]["furniture"]:
+                m["beats"][1]["furniture"].append(lab)
+        rc, out = probe(manifest=m)
+        expect("04-L label power/city/river tanpa wash PASS §1M",
+               rc == 0 and "PASS" in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

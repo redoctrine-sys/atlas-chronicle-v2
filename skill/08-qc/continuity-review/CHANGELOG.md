@@ -5,6 +5,21 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [1.6.0] - 2026-12-27
+
+- Who: Kowalski, atas aturan Skipper 2026-12-27 15:55 WIB
+  (label power/city/river boleh tampil, highlight di wash,
+  wash jangan mendekati land/sea). Audit mandiri; Opus kuota
+  habis sampai 18:50 WIB — utang review Opus dicatat.
+- What: continuity-rules wash bullet + review-checklist D
+  menunjuk environment §1M [LOCKED]: wash highlight wilayah,
+  pigmen ΔE CIE76 >= 35 dari land/sea v4 + deklarasi_warna.wash
+  wajib (gate 04 + 08 satu modul wash_warna.py); label
+  power/city/river boleh tampil saat zoom, label di area
+  non-wash bukan temuan.
+- Why: panel berlabel tanpa wash tidak lagi dibaca cacat, dan
+  wash dekat land/sea terbaca cacat highlight.
+
 ## [1.5.0] - 2026-12-27
 
 - Who: Kowalski (lane C rescan P0 20-21), atas aturan terkunci

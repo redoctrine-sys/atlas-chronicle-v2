@@ -203,10 +203,18 @@ nothing below decides a pending verdict.
   A second question starts a new segment or a still/data beat — it is
   not stacked on the same frame. Diagnostic only; the map/still/data
   equality rule above still decides each beat.
-- [TEST 2026-12-25, beegnyc 32 trial + Mayer signaling/spatial
-  contiguity, lab medians] A place label appears only if its name is
-  spoken in this beat or the next; additional place labels never
-  spoken stay hidden. This never hides the locked label hierarchy
+- [LOCKED Skipper 2026-12-27 15:55 WIB, canonical home
+  03-raw-asset/environment §1M] Label power (wilayah/negara),
+  city, dan river boleh tampil saat zoom per hierarki furniture
+  §1A/§1H: highlight wilayah adalah wash, label bukan
+  highlight — label tampil tidak berarti wilayahnya
+  di-highlight, dan wash tetap hanya negara disebut VO/area
+  event. [TEST 2026-12-25, beegnyc 32 trial + Mayer signaling/
+  spatial contiguity, lab medians, dilonggarkan §1M untuk tiga
+  kelas label di atas] Label tempat tambahan di luar
+  power/city/river hanya tampil bila namanya disebut di beat
+  ini/berikutnya; yang tidak pernah disebut tetap tersembunyi.
+  This never hides the locked label hierarchy
   (region/city/river/sea) owned by 05 scene layout-rules.
   The label sits next to its object (leader line if needed), not in a
   far legend the eye must search. Signaling marks the next target
@@ -296,7 +304,19 @@ nothing below decides a pending verdict.
   25 — old maps were deleted from the repo as prevention, do
   not resurrect them from history/your_files. One of
   `negara_vo[]`/`mask[]` missing HELDs
-  at render. `jenis_base: polos` is only valid with
+  at render. [LOCKED Skipper 2026-12-27 15:55 WIB, canonical
+  home environment §1M] Wash adalah highlight wilayah, pigmen
+  wash jangan mendekati warna land/sea palet v4: beat peta
+  ber-wash/mask wajib `deklarasi_warna.wash=[{negara,
+  rgb:[r,g,b]}]` per negara mask; kosong/bukan rgb/ΔE CIE76
+  pigmen < 35 terhadap ramp darat/sea/inti sungai v4 FAIL
+  G-SHOT item 25 (ambang 35 + konstanta satu definisi di
+  environment `creator/scripts/wash_warna.py`, dipakai gate
+  ini dan 08-qc gate_aturan; ambang operasionalisasi checker
+  bukan angka Skipper, pigmen deklarasi yang diukur bukan
+  blend fill 0,20; Abbasid 45,105,185 ΔE min 70,5 PASS).
+  Label power/city/river boleh tampil saat zoom (§1M/§1A/§1H)
+  tanpa membuka wash negara tak disebut VO. `jenis_base: polos` is only valid with
   asset-manifest evidence; a beat declaration alone FAILs.
 - [TEST 2026-12-26 lane A, Opus raw-asset kapan-pakai] Asset
   trigger fields are contract, severity FAIL only for [LOCKED]:
@@ -505,6 +525,15 @@ regeneration.
   mask gate (wash only for VO-named polities, environment
   §1D, pointed to above): named in the VO is necessary, and
   the event beat arriving is what turns the wash on.
+  Wash adalah highlight wilayah [LOCKED Skipper 2026-12-27
+  15:55 WIB, canonical home environment §1M]: pigmen wash
+  jangan mendekati warna land/sea palet v4 (ΔE CIE76 >= 35,
+  deklarasi `deklarasi_warna.wash` wajib per negara mask,
+  kosong/bukan rgb/ΔE<35 FAIL gate 04 + 08 dari satu modul
+  wash_warna.py). Label power/city/river boleh tampil saat
+  zoom per §1A/§1H — highlight tetap wash, label bukan
+  highlight, label tampil di area non-wash bukan pelanggaran
+  wash-hanya-event.
 - Environment ≤5% of screen/map: environment furniture and
   dressing stay within five percent of the frame; the map
   and its event carry the frame (measured reference sheets

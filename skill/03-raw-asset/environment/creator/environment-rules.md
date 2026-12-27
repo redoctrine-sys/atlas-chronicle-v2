@@ -57,7 +57,11 @@ is locked by this section.
   they fade out. A permanent inset/legend column fails review.
 - Labels: territory labels sparse at world zoom, fewer as the
   zoom closes in, at most 2–3 territory labels at close zoom;
-  important-city labels appear at close zoom. Legend only for
+  important-city labels appear at close zoom. Label power
+  (wilayah/negara), city, dan river boleh tampil saat zoom
+  [LOCKED Skipper 2026-12-27 15:55 WIB, §1M]: highlight wilayah
+  adalah wash, label bukan highlight — hierarki/kerenggangan
+  label §1A/§1H ini tetap mengatur berapa yang tampil. Legend only for
   drawn symbols that carry no label of their own, never
   permanent. Year stays top-left; the date card replaces the
   year at war/micro. Subtitle always present (hidden only on
@@ -168,9 +172,13 @@ wording below (episode-1 v4 lock stands for ep1 only).
   §1L; angka ukur di atas tetap catatan). Tier spans/crossfade/motion feel
   stay [TEST pending Skipper]; war 350 km / micro 20 km remain
   locked generative bases (E11), not tiers.
-- Mask gate: wash-mask, border-line and label are drawn **only
-  for polities named in the VO of that beat**. Unnamed neighbours
-  stay plain parchment — no background wash, no label. A mask
+- Mask gate: wash-mask and border-line are drawn **only for
+  polities named in the VO of that beat** (wash adalah highlight
+  wilayah, §1M). Label power/city/river boleh tampil saat zoom
+  per hierarki §1A/§1H — label bukan highlight dan tidak
+  membuka wash untuk negara yang tidak disebut VO (§1M
+  [LOCKED Skipper 2026-12-27 15:55 WIB]). Unnamed neighbours
+  stay plain parchment — no background wash. A mask
   for a polity the VO does not name fails review
   (`tier_render.check_mask_gate`, alias table of the 18 locked
   Baghdad parties in the same script; wired into the shot-plan
@@ -234,7 +242,9 @@ still episode, mask, road, kota TIDAK dihapus.
   di-regenerate/di-regrade ke resep ini; §1L hanya base map.
 - Wash politik tidak diubah resep ini: hanya area event/negara
   disebut VO (§1D), non-event non-wash, tanpa api, environment
-  \u22645% screen. War 350 km / micro 20 km generatif terkunci
+  \u22645% screen. Pigmen wash jangan mendekati warna land/sea
+  resep ini (§1M [LOCKED Skipper 2026-12-27 15:55 WIB]).
+  War 350 km / micro 20 km generatif terkunci
   tetap (E11), bukan diganti resep ini.
 - Preventif: shot-plan map beat yang mendeklarasikan
   `resep_base` wajib `palet-v4`; resep lama (opsi-b, plain-tier,
@@ -244,6 +254,54 @@ still episode, mask, road, kota TIDAK dihapus.
   (04-shot-plan), color-rules (05 scene), camera-rules
   (05 motion), MANIFEST + acuan-terkunci.json (environment),
   rel-timeline tile prolog.
+
+## §1M Wash highlight vs land/sea + label power/city/river — canonical home [LOCKED Skipper 2026-12-27 15:55 WIB]
+
+[LOCKED Skipper 2026-12-27 15:55 WIB "Label power, city, river
+boleh tampil. Kan highlightnya di wash itu. Aku ingin buat
+aturan wash yaitu jangan mendekati warna land dan sea"] This
+section is the one canonical home for the wash-pigment rule and
+the power/city/river label permission; shot-rules (04),
+review-checklist (04), continuity-rules + video-qa (08) point
+here and do not restate the numbers.
+
+- Wash politik adalah **highlight wilayah**. Pigmen wash tidak
+  boleh mendekati warna land/sea palet v4 (§1L): wash yang
+  menyatu dengan darat/laut gagal jadi highlight, seberapa pun
+  benar mask-nya.
+- Ambang terukur: jarak warna CIE76 ΔE (Lab D65) pigmen wash
+  terhadap **setiap** stop ramp darat v4 (176,136,78),
+  (194,156,95), (214,180,120), (238,208,157), (247,223,175),
+  (252,229,182), sea (204,195,169), dan inti sungai
+  (194,184,157) wajib **>= 35**. Jujur: ambang 35 adalah
+  operasionalisasi checker, **bukan angka Skipper**; yang
+  diukur pigmen deklarasi, bukan hasil blend fill 0,20 di atas
+  darat (§1F) — blend di atas darat memang mendekati darat,
+  pigmennya yang tidak boleh. Abbasid biru terkunci
+  (45,105,185) terukur ΔE min 70,5 (terdekat inti sungai) —
+  PASS; pigmen sama/nyaris sea atau stop darat FAIL.
+- Deklarasi beat: beat peta yang punya wash/mask wajib
+  `deklarasi_warna.wash = [{negara, rgb:[r,g,b]}]`, satu entri
+  per negara mask/wash. Kosong/hilang, entri bukan
+  `{negara, rgb}`, rgb bukan [r,g,b] bilangan bulat 0–255,
+  negara mask tanpa entri, atau ΔE < 35 = FAIL. Ditegakkan di
+  kedua gate dari satu definisi bersama
+  `creator/scripts/wash_warna.py` (konstanta acuan + ambang
+  hanya hidup di sana): 04-shot-plan `shotplan_check.py` dan
+  08-qc `gate_aturan.py` (gate `wash_warna`) mengimpor modul
+  yang sama — jangan menyalin angka ke gate lain.
+- Label power (wilayah/negara), city, dan river **boleh
+  tampil saat zoom** per hierarki furniture §1A/§1H (renggang
+  di world, maks 2–3 wilayah di zoom dekat, kota penting di
+  zoom dekat, sungai "Nama R." mengikuti alur): highlight
+  tetap wash, label bukan highlight, jadi label tampil tidak
+  berarti wilayahnya di-highlight. Ini melonggarkan bacaan
+  lama "label hanya negara disebut VO / label tempat hanya
+  bila disebut VO" khusus tiga kelas label itu; wash/mask
+  tetap hanya negara disebut VO/area event (§1D, shot-rules
+  prolog), dan label tambahan lain tetap aturan lamanya bila
+  tidak konflik. Subjek/vassal disebut VO tetap wajib
+  mask + colour + label (§3).
 
 ## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
 
@@ -615,9 +673,12 @@ so the checker is a gate, not an orphan (review Opus
 - [LOCKED Skipper, date unknown] Polity wash masks (E6/E7) are
   factual claims (direct rule/vassal/disputed): source + status
   before render; subject polity must have mask + colour + label.
-  [LOCKED Skipper 2026-12-26 17:59 WIB] Mask/wash/label only for
+  [LOCKED Skipper 2026-12-26 17:59 WIB] Mask/wash only for
   polities named in the VO of that beat (§1D mask gate); unnamed
-  polities get no mask, wash or label, however factual.
+  polities get no mask or wash, however factual. Label
+  power/city/river boleh tampil saat zoom (§1M [LOCKED Skipper
+  2026-12-27 15:55 WIB]: highlight di wash, label bukan
+  highlight), pigmen wash jangan mendekati land/sea v4 (§1M).
   Successor masks dated after the beat year are not exact-year
   borders and must be declared as such. Prolog opening stays plain
   (no wash); prolog masks serve event beats.
@@ -635,7 +696,8 @@ so the checker is a gate, not an orphan (review Opus
   are not exact-year borders. Attribution required wherever the
   masks are used: "Map data: Cliopatria (Seshat Global History
   Databank), CC BY 4.0 — borders approximate". A BELUM ADA polity
-  gets no invented mask, wash or label; the gap is declared, not
+  gets no invented mask or wash (label power tidak mengarang
+  batas, §1M); the gap is declared, not
   papered over. Contoh hasil (sheet bukti builder, grid mask
   irisan 1258) dilampirkan atas perintah Skipper 2026-12-26
   22:16–22:17 WIB ("Ini lampirkan juga" / "Iya push"):
@@ -755,7 +817,9 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   fade, atau inset sebagai jangkar lokasi §1B; tidak
   permanen. Durasi tampil [TEST pending Skipper].
 - Mask/wash hanya negara disebut VO beat itu [TEST
-  UNSELECTED]; 12 id/tahun tanpa poligon BELUM ADA, jangan
+  UNSELECTED]; label power/city/river boleh tampil saat zoom,
+  pigmen wash ΔE >= 35 dari land/sea v4 + deklarasi
+  deklarasi_warna.wash wajib (§1M [LOCKED 2026-12-27 15:55]); 12 id/tahun tanpa poligon BELUM ADA, jangan
   karang mask. Plain tier BELUM ADA: frame world palet v4 §1L
   acuan tampilan, bukan base render zoom. Resep base resmi
   hanya palet-v4 (§1L); opsi-b/plain-tier/sea biru ditolak gate.

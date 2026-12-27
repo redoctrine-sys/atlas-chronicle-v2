@@ -148,6 +148,19 @@ pantai, kosong FAIL render); inventaris_aset dipakai wajib
 field mesin trigger/ukuran/wash_state/palet (+zoom_frame_km
 di beat peta, skema rumahnya 03 asset-manifest-contract);
 kelas episode-material bukan pending selection.
+
+Wash highlight vs land/sea [LOCKED Skipper 2026-12-27 15:55 WIB,
+environment §1M]: wash politik adalah highlight wilayah, pigmen
+wash jangan mendekati warna land/sea palet v4. Beat peta
+ber-wash/mask wajib deklarasi_warna.wash=[{negara, rgb:[r,g,b]}]
+per negara mask; kosong/bukan rgb/ΔE CIE76 pigmen < 35 terhadap
+ramp darat/sea/inti sungai v4 FAIL (ambang 35 + konstanta acuan
+satu definisi di environment creator/scripts/wash_warna.py,
+dipakai gate ini dan 08-qc gate_aturan; ambang operasionalisasi
+checker bukan angka Skipper, pigmen deklarasi yang diukur bukan
+blend fill 0,20). Label power/city/river boleh tampil saat zoom
+(highlight tetap wash, label bukan highlight; §1M/§1A/§1H) —
+label-wilayah tanpa mask bukan lagi temuan.
 """
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -157,6 +170,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "environment" / "creator"
                        / "scripts"))
 from tier_render import NEGARA_ALIAS, canonical_negara, check_mask_gate
+from wash_warna import cek_deklarasi_wash
 
 PERAN = {"peta", "still", "data", "rel"}
 ZOOM_OK = {"kontinu", "war", "micro"}
@@ -903,11 +917,13 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
                       if isinstance(e, dict)} \
             if isinstance(b.get("efek"), list) else set()
         if not negara_vo and not mask and (
-                "label-wilayah" in furn or efek_jenis & {"wash-reveal",
-                                                         "wash-menyebar"}):
-            warns.append(f"{k}: negara_vo/mask [] but wash/label-"
-                         "wilayah declared; wash+label only for "
-                         "VO-named polities (§1D) [TEST: warns]")
+                efek_jenis & {"wash-reveal", "wash-menyebar"}):
+            # Label power/city/river boleh tampil tanpa wash
+            # (§1M: highlight di wash, label bukan highlight);
+            # yang diperingatkan hanya efek wash tanpa mask.
+            warns.append(f"{k}: negara_vo/mask [] but wash effect "
+                         "declared; wash only for VO-named "
+                         "polities/event area (§1D) [TEST: warns]")
         for canon, names in NEGARA_ALIAS.items():
             if canon not in canon_vo and any(
                     word_in(a, b.get("vo")) for a in names):
@@ -1220,11 +1236,27 @@ def check_environment_overlay(k, b, stage, fails, warns, infos):
                      "bbox overlay environment / luas frame)")
 
 def check_deklarasi_warna(k, b, stage, fails, warns, tahun_terakhir):
-    """Subtitle light + tahun merah hanya saat tahun berganti.
+    """Subtitle light + tahun merah hanya saat tahun berganti +
+    pigmen wash jauh dari land/sea v4 (§1M).
     Returns tahun_layar beat ini (untuk beat berikutnya)."""
     furn = set(furniture_jenis(b))
     dw = b.get("deklarasi_warna") if isinstance(
         b.get("deklarasi_warna"), dict) else {}
+    if b.get("peran") == "peta":
+        # §1M [LOCKED Skipper 2026-12-27 15:55]: beat ber-wash/
+        # mask wajib deklarasi_warna.wash per negara mask;
+        # kosong/bukan rgb/ΔE<35 FAIL di semua stage (bukan
+        # _kurang sheet-WARN: pigmen dekat land/sea adalah
+        # pelanggaran aturan terkunci, bukan deklarasi belum
+        # lengkap). Mask belum terdeklarasi: cakupan tidak
+        # dinilai (mask gate HELD/FAIL sendiri), pigmen yang
+        # terdeklarasi tetap diukur.
+        mask = b.get("mask")
+        negara_wash = mask if isinstance(mask, list) else []
+        for pesan in cek_deklarasi_wash(
+                dw.get("wash"), negara_wash,
+                normalisasi=canonical_negara):
+            fails.append(f"{k}: {pesan}")
     if "subtitle" in furn:
         rgb = _rgb(dw.get("subtitle_fill"))
         if rgb is None:

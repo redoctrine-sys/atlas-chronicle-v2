@@ -1,5 +1,27 @@
 # Changelog — environment
 
+## [6.21.0] - 2026-12-27
+
+- Who: Kowalski, atas aturan Skipper 2026-12-27 15:55 WIB
+  "Label power, city, river boleh tampil. Kan highlightnya di
+  wash itu. Aku ingin buat aturan wash yaitu jangan mendekati
+  warna land dan sea". Audit mandiri; Opus kuota habis sampai
+  18:50 WIB — utang review Opus dicatat, belum direview.
+- What: §1M baru di environment-rules = rumah kanonik wash
+  highlight vs land/sea [LOCKED]: wash politik highlight
+  wilayah, pigmen jangan mendekati land/sea palet v4 §1L;
+  ΔE CIE76 >= 35 terhadap tiap stop ramp darat/sea/inti sungai
+  v4 (ambang 35 operasionalisasi checker bukan angka Skipper,
+  pigmen deklarasi bukan blend fill 0,20; Abbasid 45,105,185
+  ΔE min 70,5 PASS). Label power/city/river boleh tampil saat
+  zoom per §1A/§1H, label bukan highlight; §1A/§1D/§1L/§3 +
+  checklist item 16/22 diselaraskan (mask gate tetap wash
+  hanya negara VO). Modul baru creator/scripts/wash_warna.py =
+  satu definisi konstanta acuan + ambang + cek deklarasi,
+  diimpor gate 04 shotplan_check dan 08 gate_aturan.
+- Why: wash dekat land/sea menyatu dengan base dan gagal jadi
+  highlight; label yang tampil tidak boleh dibaca highlight.
+
 ## [6.20.0] - 2026-12-27
 
 - Who: Kowalski, atas vonis Skipper 2026-12-27 15:03 WIB "Oke

@@ -68,7 +68,14 @@ categories. War = 350 km, micro = 20 km frame.
   checker menghitung, >5% FAIL, kosong FAIL render, `[]` = 0%.
 - `tahun_layar` (int, wajib bila furniture `tahun`) +
   `deklarasi_warna{subtitle_fill:[r,g,b], tahun_berubah:bool,
-  tahun_fill:[r,g,b]|null}`: subtitle_fill wajib light bila
+  tahun_fill:[r,g,b]|null, wash:[{negara, rgb:[r,g,b]}]}`:
+  wash wajib bila beat peta punya wash/mask, satu entri per
+  negara mask; kosong/bukan rgb/ΔE CIE76 pigmen < 35 terhadap
+  ramp darat/sea/inti sungai palet v4 FAIL (environment §1M
+  [LOCKED Skipper 2026-12-27 15:55], satu definisi di
+  wash_warna.py dipakai gate 04 + 08; ambang operasionalisasi
+  checker, pigmen deklarasi bukan blend fill 0,20).
+  subtitle_fill wajib light bila
   furniture subtitle tampil (hitam/gelap FAIL); tahun merah
   hanya saat tahun berganti dari beat sebelumnya (tampil
   pertama = berganti): berganti wajib tahun_fill merah, tetap

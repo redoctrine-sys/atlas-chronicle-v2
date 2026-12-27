@@ -1,5 +1,29 @@
 # Changelog — story-and-shots
 
+## [2.8.0] - 2026-12-27
+
+- Who: Kowalski, atas aturan Skipper 2026-12-27 15:55 WIB
+  (label power/city/river boleh tampil, highlight di wash,
+  wash jangan mendekati land/sea). Audit mandiri; Opus kuota
+  habis sampai 18:50 WIB — utang review Opus dicatat.
+- What: shot-rules label + mask + prolog wash, manifest-contract
+  deklarasi_warna.wash, review-checklist item 16/25 menunjuk
+  environment §1M [LOCKED]: beat peta ber-wash/mask wajib
+  deklarasi_warna.wash=[{negara,rgb}] per negara mask;
+  kosong/bukan rgb/ΔE CIE76 pigmen < 35 terhadap ramp
+  darat/sea/inti sungai v4 FAIL shotplan_check (satu definisi
+  wash_warna.py bersama gate 08; ambang operasionalisasi
+  checker). Aturan label lama dilonggarkan khusus
+  power/city/river; label tambahan lain tetap aturan lama.
+  WARN label-wilayah tanpa mask dicabut (label bukan
+  highlight). Fixture 04-L baru: Abbasid 45,105,185 PASS,
+  dekat sea/land/inti sungai FAIL, tanpa deklarasi/kosong/
+  bukan rgb/negara mask tanpa entri FAIL, label
+  power/city/river tanpa wash PASS; fixture-good + contoh
+  manifest prolog diberi deklarasi wash Abbasid.
+- Why: shot plan tidak bisa lagi merencanakan wash yang
+  menyatu land/sea atau menyembunyikan label power/city/river.
+
 ## [2.7.0] - 2026-12-27
 
 - Who: Kowalski, atas kunci palet v4 + preventif Skipper

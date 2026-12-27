@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Wash politik vs warna land/sea palet v4 — satu definisi bersama.
+
+Aturan kanonik: environment-rules.md §1M [LOCKED Skipper
+2026-12-27 15:55 WIB] "Label power, city, river boleh tampil.
+Kan highlightnya di wash itu. Aku ingin buat aturan wash yaitu
+jangan mendekati warna land dan sea".
+
+Wash politik adalah highlight wilayah; pigmen wash tidak boleh
+mendekati warna land/sea palet v4 (§1L). Ambang terukur di
+modul ini: jarak warna CIE76 ΔE (Lab D65) pigmen wash terhadap
+SETIAP stop ramp darat v4, sea, dan inti sungai wajib >= 35.
+Ambang 35 adalah operasionalisasi checker, BUKAN angka Skipper;
+yang diukur pigmen deklarasi, bukan hasil blend fill 0,20 di
+atas darat (§1F). Abbasid biru terkunci (45,105,185) terukur
+ΔE min 70,5 (terdekat inti sungai) — PASS.
+
+Modul ini satu-satunya rumah konstanta/ambang itu: gate
+04-shot-plan (shotplan_check.py) dan 08-qc (gate_aturan.py)
+mengimpor dari sini, jangan menyalin angka ke gate lain.
+"""
+import math
+
+# Ramp darat palet v4 §1L (6 stop Opus), sea, inti sungai.
+RAMP_DARAT_V4 = ((176, 136, 78), (194, 156, 95), (214, 180, 120),
+                 (238, 208, 157), (247, 223, 175), (252, 229, 182))
+SEA_V4 = (204, 195, 169)
+INTI_SUNGAI_V4 = (194, 184, 157)
+# (nama, rgb) semua warna acuan yang tidak boleh didekati wash.
+ACUAN_LAND_SEA_V4 = tuple(
+    [("ramp darat v4 %s" % (list(rgb),), rgb) for rgb in RAMP_DARAT_V4]
+    + [("sea v4 %s" % (list(SEA_V4),), SEA_V4),
+       ("inti sungai v4 %s" % (list(INTI_SUNGAI_V4),), INTI_SUNGAI_V4)])
+# Operasionalisasi checker (bukan angka Skipper): ΔE CIE76 minimum.
+WASH_DELTA_E_MIN = 35.0
+WASH_ABBASID_TERKUNCI = (45, 105, 185)
+
+
+def _lab(rgb):
+    """sRGB 0-255 -> CIE Lab D65."""
+    def lin(c):
+        c = c / 255.0
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(c) for c in rgb)
+    x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047
+    y = r * 0.2126 + g * 0.7152 + b * 0.0722
+    z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883
+
+    def f(t):
+        return t ** (1.0 / 3.0) if t > 0.008856 else 7.787 * t + 16.0 / 116.0
+    fx, fy, fz = f(x), f(y), f(z)
+    return (116.0 * fy - 16.0, 500.0 * (fx - fy), 200.0 * (fy - fz))
+
+
+def delta_e_cie76(rgb_a, rgb_b):
+    """Jarak warna CIE76 ΔE antara dua RGB sRGB."""
+    return math.dist(_lab(rgb_a), _lab(rgb_b))
+
+
+def wash_delta_e_min(rgb):
+    """(ΔE minimum, nama acuan terdekat) pigmen wash vs land/sea v4."""
+    hasil = [(delta_e_cie76(rgb, acuan), nama)
+             for nama, acuan in ACUAN_LAND_SEA_V4]
+    return min(hasil)
+
+
+def rgb_sah(v):
+    """[r,g,b] bilangan bulat 0-255 -> tuple, selain itu None."""
+    if (isinstance(v, (list, tuple)) and len(v) == 3 and all(
+            isinstance(c, int) and not isinstance(c, bool)
+            and 0 <= c <= 255 for c in v)):
+        return tuple(v)
+    return None
+
+
+def _normal_baku(nama):
+    return " ".join(str(nama or "").strip().lower().replace("-", " ")
+                    .split())
+
+
+def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
+    """Nilai deklarasi_warna.wash terhadap negara yang di-wash.
+
+    deklarasi: nilai deklarasi_warna.wash beat (None bila tidak
+    dinyatakan). negara_wash: nama negara yang wash/mask-nya
+    digambar di beat itu ([] = non-wash). normalisasi: fungsi
+    nama -> kunci banding (mis. canonical_negara di 04); bawaan
+    huruf kecil/renggang. Mengembalikan daftar pesan FAIL
+    (kosong = PASS): deklarasi kosong/hilang padahal ada wash,
+    entri bukan {negara, rgb:[r,g,b]}, negara wash tanpa entri,
+    atau ΔE pigmen < WASH_DELTA_E_MIN terhadap acuan land/sea
+    v4 mana pun. Entri negara di luar negara_wash tetap diukur
+    ΔE-nya (pigmen terdeklarasi tidak boleh dekat land/sea),
+    tapi bukan FAIL tersendiri.
+    """
+    norm = normalisasi or _normal_baku
+
+    def kunci(nama):
+        return norm(nama) or _normal_baku(nama)
+
+    wajib = {}
+    for nama in negara_wash or []:
+        if str(nama or "").strip():
+            wajib.setdefault(kunci(nama), nama)
+    if deklarasi is None:
+        if wajib:
+            return ["deklarasi_warna.wash tidak dinyatakan padahal "
+                    "beat punya wash/mask %s; wajib "
+                    "[{negara, rgb:[r,g,b]}] per negara wash "
+                    "(environment §1M)" % sorted(wajib.values())]
+        return []
+    if not isinstance(deklarasi, list):
+        return ["deklarasi_warna.wash %r bukan daftar "
+                "[{negara, rgb:[r,g,b]}] (environment §1M)"
+                % (deklarasi,)]
+    if wajib and not deklarasi:
+        return ["deklarasi_warna.wash kosong padahal beat punya "
+                "wash/mask %s; wajib [{negara, rgb:[r,g,b]}] per "
+                "negara wash (environment §1M)"
+                % sorted(wajib.values())]
+    galat = []
+    terdeklarasi = {}
+    for entri in deklarasi:
+        if not isinstance(entri, dict):
+            galat.append("deklarasi_warna.wash entri %r bukan objek "
+                         "{negara, rgb:[r,g,b]} (environment §1M)"
+                         % (entri,))
+            continue
+        negara = entri.get("negara")
+        if not (isinstance(negara, str) and negara.strip()):
+            galat.append("deklarasi_warna.wash entri %r tanpa negara "
+                         "bernama (environment §1M)" % (entri,))
+            continue
+        k = kunci(negara)
+        if k in terdeklarasi:
+            galat.append("deklarasi_warna.wash negara %r dobel "
+                         "(satu negara satu pigmen wash, §1M)"
+                         % (negara,))
+        terdeklarasi[k] = negara
+        rgb = rgb_sah(entri.get("rgb"))
+        if rgb is None:
+            galat.append("deklarasi_warna.wash %r rgb %r bukan "
+                         "[r,g,b] bilangan bulat 0-255 "
+                         "(environment §1M)"
+                         % (negara, entri.get("rgb")))
+            continue
+        de_min, acuan = wash_delta_e_min(rgb)
+        if de_min < WASH_DELTA_E_MIN:
+            galat.append(
+                "wash %r pigmen %s terlalu dekat %s: ΔE CIE76 "
+                "%.1f < %.0f; wash adalah highlight wilayah, "
+                "pigmennya jangan mendekati warna land/sea "
+                "palet v4 (environment §1M [LOCKED Skipper "
+                "2026-12-27 15:55]; ambang %.0f operasionalisasi "
+                "checker, yang diukur pigmen deklarasi bukan "
+                "blend fill 0,20)"
+                % (negara, list(rgb), acuan, de_min,
+                   WASH_DELTA_E_MIN, WASH_DELTA_E_MIN))
+    for k, nama in wajib.items():
+        if k not in terdeklarasi:
+            galat.append("wash/mask %r tanpa entri "
+                         "deklarasi_warna.wash; pigmen wash tiap "
+                         "negara wajib dideklarasikan "
+                         "[{negara, rgb:[r,g,b]}] (environment §1M)"
+                         % (nama,))
+    return galat

@@ -21,7 +21,9 @@ sudah terkunci di tempat lain tetap ERROR, termasuk aturan
 sea hangat (204,195,169) tolak sea biru/opsi B, api/crossfade
 FAIL, zoom kontinu frame_km bukan region->tactical, wash hanya
 negara VO/area event (non-wash sah, panel tanpa wash bukan
-cacat), inventaris_aset per beat, tile prolog world map,
+cacat), pigmen wash ΔE>=35 dari land/sea v4 + deklarasi_warna.wash
+wajib (environment §1M [LOCKED 2026-12-27 15:55]), label
+power/city/river boleh tampil, inventaris_aset per beat, tile prolog world map,
 environment <=5%, subtitle light, tahun merah saat berganti,
 landmark, kompas world saja, inset/legend kondisional
 war/micro.

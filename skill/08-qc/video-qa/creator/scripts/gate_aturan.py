@@ -13,6 +13,17 @@ konsekuensi gate-nya di 08-qc:
   kategori frame dan bukan konteks zoom yang sah.
 - wash hanya negara disebut VO / area event beat itu;
   non-wash (negara_vo=[] + mask=[]) adalah keadaan SAH.
+- pigmen wash jauh dari land/sea palet v4 (environment §1M
+  [LOCKED Skipper 2026-12-27 15:55]): wash adalah highlight
+  wilayah, label power/city/river boleh tampil bukan highlight.
+  Beat peta ber-wash/mask wajib deklarasi_warna.wash=
+  [{negara, rgb:[r,g,b]}]; kosong/bukan rgb/ΔE CIE76 pigmen
+  < 35 terhadap ramp darat/sea/inti sungai v4 FAIL. Ambang +
+  konstanta acuan satu definisi di environment
+  creator/scripts/wash_warna.py (dipakai gate ini dan 04
+  shotplan_check; ambang 35 operasionalisasi checker bukan
+  angka Skipper, pigmen deklarasi yang diukur bukan blend
+  fill 0,20).
 - inventaris_aset per beat menutup semua kategori raw-asset
   (diturunkan dari folder skill/03-raw-asset ber-SKILL.md).
 - tile prolog Rel Timeline = world map, bukan still.
@@ -28,6 +39,24 @@ daftar folder kategori sekali.
 """
 import os
 import re
+import sys
+
+# Satu definisi ambang/konstanta wash §1M: modul environment,
+# diimpor gate ini dan 04 shotplan_check — jangan salin angka.
+_WASH_DIR = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..',
+    '03-raw-asset', 'environment', 'creator', 'scripts'))
+if os.path.isdir(_WASH_DIR) and _WASH_DIR not in sys.path:
+    sys.path.insert(0, _WASH_DIR)
+try:
+    from wash_warna import cek_deklarasi_wash as _cek_deklarasi_wash
+except ImportError:  # salinan di luar layout repo: gagal tertutup
+    def _cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None):
+        if negara_wash or deklarasi is not None:
+            return ['wash_warna.py (environment §1M) tidak '
+                    'ditemukan; ΔE pigmen wash NOT MEASURED, '
+                    'beat ber-wash tidak lolos tanpa ukur']
+        return []
 
 SEA_PALET_V4 = (204, 195, 169)
 SEA_BIRU_SUPERSEDED = (172, 199, 217)
@@ -356,6 +385,19 @@ def cek_beat_aturan(beat, shot=None):
             add('wash_event',
                 '%s: wash_state=wash tanpa wash negara VO/event '
                 'yang dinyatakan' % bid)
+        # --- pigmen wash vs land/sea v4 (§1M) -------------------
+        dw, ada_dw = _ambil(beat, shot, 'deklarasi_warna')
+        if ada_dw and not isinstance(dw, dict):
+            add('wash_warna',
+                '%s: deklarasi_warna %r bukan objek; wash wajib '
+                'deklarasi_warna.wash=[{negara, rgb:[r,g,b]}] '
+                '(environment §1M)' % (bid, dw))
+            deklarasi_wash = None
+        else:
+            deklarasi_wash = dw.get('wash') if isinstance(dw, dict) \
+                else None
+        for pesan in _cek_deklarasi_wash(deklarasi_wash, wash):
+            add('wash_warna', '%s: %s' % (bid, pesan))
 
     # --- inventaris raw asset per beat ------------------------------
     inventaris, ada_inv = _ambil(beat, shot, 'inventaris_aset')

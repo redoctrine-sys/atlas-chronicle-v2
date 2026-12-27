@@ -11,6 +11,11 @@ Membuktikan P0 rescan 17-21 tertutup di 08-qc:
   environment <=5%, subtitle light, tahun merah saat berganti,
   landmark/jangkar lokasi.
 - kompas world saja; inset/legend kondisional war/micro.
+- pigmen wash jauh dari land/sea palet v4 (environment §1M
+  [LOCKED Skipper 2026-12-27 15:55]): beat ber-wash/mask wajib
+  deklarasi_warna.wash=[{negara, rgb}], ΔE CIE76 < 35 FAIL
+  (dekat sea/land), Abbasid (45,105,185) PASS, tanpa deklarasi
+  FAIL; label power/city/river tanpa wash PASS.
 - manifest_audit: tile prolog world map sah duplikat hash,
   tile still FAIL, duplikat tanpa deklarasi FAIL.
 
@@ -102,12 +107,26 @@ def main():
     cek('POSITIF beat world non-wash palet v4 PASS',
         gates_beat(beat_sah()) == set(), str(gates_beat(beat_sah())))
     cek('POSITIF wash negara VO PASS',
-        gates_beat(beat_sah(negara_vo=['Abbasid'],
-                            mask=['Abbasid'])) == set())
+        gates_beat(beat_sah(
+            negara_vo=['Abbasid'], mask=['Abbasid'],
+            deklarasi_warna={'wash': [
+                {'negara': 'Abbasid', 'rgb': [45, 105, 185]}]}))
+        == set())
     cek('POSITIF wash area event PASS',
-        gates_beat(beat_sah(negara_vo=['Abbasid'],
-                            area_event=['Mosul'],
-                            mask=['Abbasid', 'Mosul'])) == set())
+        gates_beat(beat_sah(
+            negara_vo=['Abbasid'], area_event=['Mosul'],
+            mask=['Abbasid', 'Mosul'],
+            deklarasi_warna={'wash': [
+                {'negara': 'Abbasid', 'rgb': [45, 105, 185]},
+                {'negara': 'Mosul', 'rgb': [170, 60, 50]}]}))
+        == set())
+    # Label power/city/river boleh tampil tanpa wash (§1M:
+    # highlight di wash, label bukan highlight).
+    cek('POSITIF label power/city/river tanpa wash PASS §1M',
+        gates_beat(beat_sah(
+            furniture=['kompas', 'subtitle', 'border',
+                       'label-wilayah', 'label-kota',
+                       'label-sungai'])) == set())
     cek('POSITIF inset/legend kondisional war PASS',
         gates_beat(beat_sah(
             visual='war', level='war', frame_km=350,
@@ -153,6 +172,27 @@ def main():
          beat_sah(level='region'), 'zoom_kontinu'),
         ('wash negara bukan VO FAIL wash_event',
          beat_sah(mask=['Mongol Empire']), 'wash_event'),
+        ('wash dekat sea FAIL wash_warna §1M',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [204, 195, 169]}]}), 'wash_warna'),
+        ('wash dekat land FAIL wash_warna §1M',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid',
+                       'rgb': [214, 180, 120]}]}), 'wash_warna'),
+        ('wash tanpa deklarasi warna FAIL wash_warna §1M',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid']),
+         'wash_warna'),
+        ('deklarasi_warna.wash kosong FAIL wash_warna §1M',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  deklarasi_warna={'wash': []}), 'wash_warna'),
+        ('wash rgb bukan [r,g,b] FAIL wash_warna §1M',
+         beat_sah(negara_vo=['Abbasid'], mask=['Abbasid'],
+                  deklarasi_warna={'wash': [
+                      {'negara': 'Abbasid', 'rgb': 'biru'}]}),
+         'wash_warna'),
         ('tanpa deklarasi negara_vo/mask FAIL wash_event',
          {k: v for k, v in beat_sah().items()
           if k not in ('negara_vo', 'mask')}, 'wash_event'),

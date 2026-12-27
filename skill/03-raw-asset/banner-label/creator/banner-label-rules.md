@@ -378,3 +378,21 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   (`place_coa`/`check_coa_placement`), dipakai
   `banner_coa.py` dan `banner_gemini_detail.py`; pelanggaran
   = error, bukan lolos diam-diam.
+- Struktur banner dua layer [LOCKED Skipper 2026-12-27
+  19:24 WIB]: "Buat ini layer 1 lalu COA adalah layer dua
+  berasal dari asset COA. Lalu buat pemegang bendera ini
+  alpha". **Layer 1** = base pasukan pemegang bendera +
+  bendera (troop generatif fill, warna bendera hanya aksen
+  kecil di sabuk/trim/tameng, kain kosong tanpa emblem),
+  pemegang bendera di atas **alpha transparan bersih**
+  (sudut alpha 0, tanpa sisa putih opak, sisa alpha tipis
+  <=24 dibersihkan). **Layer 2** = CoA saja di kanvas yang
+  sama persis, berasal dari aset CoA terkunci (shield token
+  `../shield/`, sumber `../coa/`/flag EU4), tidak pernah
+  digambar generator, centered + margin >=8px di atas.
+  Composite = `alpha_composite(layer1, layer2)`; aset
+  banner tidak pernah satu gambar flattened ber-CoA baked;
+  ganti pihak = ganti layer 2 saja. Build/gate:
+  `creator/scripts/banner_layers.py`
+  (`build_layers`/`check_layers`), test
+  `review-qc/tests/test_banner_layers.py`.

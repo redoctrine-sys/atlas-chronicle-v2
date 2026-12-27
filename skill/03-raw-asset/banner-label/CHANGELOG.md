@@ -1,6 +1,22 @@
 # Changelog — banner-label
 
 
+## [1.16.0] - 2026-12-27
+
+- Who: Kowalski, atas perintah Skipper 2026-12-27 19:24 WIB.
+- What: Struktur banner dua layer terkunci — layer 1 base
+  pasukan pemegang bendera + bendera troop generatif fill
+  di atas alpha transparan bersih, layer 2 CoA saja dari
+  aset CoA terkunci (shield token), centered + margin
+  >=8px, composite = alpha_composite(layer1, layer2),
+  tidak ada CoA baked. Build/gate baru
+  `creator/scripts/banner_layers.py`, test
+  `review-qc/tests/test_banner_layers.py` PASS. Sheet bukti
+  CoA aset lama dihapus atas perintah Skipper 19:25 WIB,
+  diganti bukti variasi troop generatif layer1+layer2.
+- Why: CoA harus bisa diganti per pihak tanpa regenerate
+  base, dan pemegang bendera harus alpha bersih.
+
 ## [1.15.0] - 2026-12-27
 
 - Who: Kowalski, atas perintah Skipper 2026-12-27 19:23 WIB.

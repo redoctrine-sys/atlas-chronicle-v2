@@ -252,9 +252,16 @@ def cmd_cek(a):
     if a.silences is not None and hen != a.silences:
         lihat.append(f"silences {hen}, expected {a.silences}")
     numeric_blk = [b for b in blk if b and b.isdigit()]
+    # Declared punch-close exception (Skipper verdict 2026-12-29, block 24
+    # Baghdad v2.10): script header declares "> PENGECUALIAN JN: Blok N — ...";
+    # that block's missing JN is READ, not FAIL. Undeclared stays FAIL.
+    jn_except = set(re.findall(r"PENGECUALIAN JN:\s*Blok\s+(\d+)", "\n".join(isi)))
     for b in numeric_blk:
         if not any(x["blok"] == b and str(x["kode"]).startswith("JN") for x in v):
-            if b == numeric_blk[-1]:
+            if b in jn_except:
+                lihat.append(f"block {b}: no JN summary line — declared "
+                             "PENGECUALIAN JN in script header (Skipper verdict; READ, not FAIL)")
+            elif b == numeric_blk[-1]:
                 lihat.append(f"block {b} (last): no JN summary line — epilogue exception?"
                              " (no line after the final punch; READ, not FAIL)")
             else:

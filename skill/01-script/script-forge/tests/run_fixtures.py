@@ -78,6 +78,10 @@ case("missing JN in non-last block fails", ["check", "s.md"],
 case("last block without JN is READ not FAIL", ["check", "s.md"],
      {"s.md": GOOD.replace("- **JN1** [TAHUN: 1251] — So the army marched, and the city waited.\n", "")
                    .replace("B1-01 JN1", "B1-01")}, 0, "epilogue exception")
+case("declared PENGECUALIAN JN is READ not FAIL", ["check", "s.md"],
+     {"s.md": two_blocks.replace("STATUS: DRAFT",
+               "STATUS: DRAFT\n> PENGECUALIAN JN: Blok 1 — vonis Skipper 2026-12-29, penutup pukulan.").replace("- **[Layar gelap]**\n", "").replace("- **JN1** [TAHUN: 1251] — So the army marched, and the city waited.\n", "")
+                           .replace("B1-01 JN1", "B1-01")}, 0, "PENGECUALIAN JN")
 case("unreadable title range fails, never skipped", ["check", "s.md"],
      {"s.md": GOOD.replace("# Script: The World When Test Fell (1251–1264)", "# NASKAH KANDIDAT")},
      1, "title year range unreadable")

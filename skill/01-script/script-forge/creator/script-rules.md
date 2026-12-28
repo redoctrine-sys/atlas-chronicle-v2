@@ -176,7 +176,12 @@
   script carries its own VO line (code JNn): one short summary of
   the block or act just finished plus the bridge to the next. The
   first block has only its entry bridge. Breathing-pause (JN)
-  summaries are written in the script and spoken in the VO. A
+  summaries are written in the script and spoken in the VO.
+  [LOCKED Skipper 2026-12-29] Exception: a block closing on the
+  heaviest punch may carry no JN when Skipper so verdicts; the
+  script header then declares "> PENGECUALIAN JN: Blok N — vonis
+  Skipper <date>" and the gate reports READ, not FAIL (first case:
+  Baghdad block 24, v2.10). Undeclared missing JN still FAILs. A
   verified quote appears only at an act boundary or the
   heaviest punch, held 7 seconds;
   3 seconds of silence only at act boundaries and the heaviest

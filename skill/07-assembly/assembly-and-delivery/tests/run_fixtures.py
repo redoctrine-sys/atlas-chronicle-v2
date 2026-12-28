@@ -222,9 +222,17 @@ def write_tree(td):
     (td / "script.md").write_text(SCRIPT)
     sha = hashlib.sha256(SCRIPT.encode()).hexdigest()
     (td / "format.json").write_text(json.dumps({"subtitles": {
-        "font": "Alegreya", "font_size": 24, "text_color": "#262626",
+        "font": "Alegreya", "font_size": 41, "text_color": "#262626",
         "plaque_color": "#E8DCC0", "outline_px": 6, "margin_lr_px": 40,
-        "margin_v_px": 51, "alignment": 2}}))
+        "margin_v_px": 51, "alignment": 2,
+        "card": {"font_file": "Alegreya.ttf", "font_px": 28,
+                 "height_px": 56, "line_gap_px": 6, "radius_px": 12,
+                 "pad_total_px": 60, "bottom_px": 51, "outline_px": 2,
+                 "shadow_offset_px": [4, 5]},
+        "border_color": "#8A6A3B", "shadow_color": "#3E2C1C"}}))
+    (td / "fonts").mkdir(exist_ok=True)
+    shutil.copy(ROOT.parents[1] / "03-raw-asset/typography/result/font/"
+                "alegreya/Alegreya.ttf", td / "fonts/Alegreya.ttf")
     for rel in ("fonts/x.ttf", "rel/bg.png", "rel/rail.png",
                 "rel/still.png", "rel/still2.png", "rel/map.png",
                 "img/a.png", "img/b.png", "img/c.png", "img/d.png",

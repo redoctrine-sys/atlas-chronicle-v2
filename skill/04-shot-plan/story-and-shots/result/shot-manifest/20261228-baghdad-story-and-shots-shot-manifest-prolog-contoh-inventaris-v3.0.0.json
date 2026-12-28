@@ -992,8 +992,8 @@
      "kelas": "negara",
      "teks": "MONGOL EMPIRE",
      "lonlat": [
-      52.0,
-      38.3
+      53.0,
+      34.6
      ],
      "set": "bersama"
     },
@@ -1046,8 +1046,8 @@
      "kelas": "geografi",
      "teks": "Anatolia",
      "lonlat": [
-      34.0,
-      38.8
+      42.0,
+      37.8
      ],
      "set": "region"
     },
@@ -1055,8 +1055,8 @@
      "kelas": "laut",
      "teks": "Caspian Sea",
      "lonlat": [
-      51.0,
-      39.2
+      51.2,
+      37.9
      ],
      "set": "region"
     },
@@ -1214,7 +1214,7 @@
      ],
      "set": "bersama",
      "gelombang": "regional",
-     "sisi_label": "kanan"
+     "sisi_label": "kiri"
     },
     {
      "kelas": "kota-tambahan",
@@ -1247,7 +1247,7 @@
      ],
      "set": "bersama",
      "gelombang": "regional",
-     "sisi_label": "kanan"
+     "sisi_label": "kiri"
     },
     {
      "kelas": "kota-tambahan",
@@ -1534,49 +1534,49 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "fixture/city-pin-kecil-dummy",
      "teks": "Jerusalem",
      "lonlat": [
       35.21,
       31.77
      ],
-     "tinggi": 30,
+     "tinggi": 22,
      "kelas": "kota-tambahan",
      "set": "bersama",
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "fixture/city-pin-kecil-dummy",
      "teks": "Maragheh",
      "lonlat": [
       46.24,
       37.39
      ],
-     "tinggi": 30,
+     "tinggi": 22,
      "kelas": "kota-tambahan",
      "set": "bersama",
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "fixture/city-pin-kecil-dummy",
      "teks": "Kermanshah",
      "lonlat": [
       47.07,
       34.31
      ],
-     "tinggi": 30,
+     "tinggi": 22,
      "kelas": "kota-tambahan",
      "set": "bersama",
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "fixture/city-pin-kecil-dummy",
      "teks": "Shiraz",
      "lonlat": [
       52.53,
       29.59
      ],
-     "tinggi": 30,
+     "tinggi": 22,
      "kelas": "kota-tambahan",
      "set": "bersama",
      "gelombang": "regional"
@@ -1594,193 +1594,193 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "fixture/city-pin-kecil-dummy",
      "teks": "Aleppo",
      "lonlat": [
       37.16,
       36.2
      ],
-     "tinggi": 30,
+     "tinggi": 22,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Edessa",
+     "lonlat": [
+      38.79,
+      37.16
+     ],
+     "tinggi": 22,
      "kelas": "kota-tambahan",
      "set": "bersama",
      "gelombang": "regional"
     },
     {
      "aset_ref": "fixture/city-pin-sedang-dummy",
-     "teks": "Edessa",
-     "lonlat": [
-      38.79,
-      37.16
-     ],
-     "tinggi": 30,
-     "kelas": "kota-tambahan",
-     "set": "bersama",
-     "gelombang": "regional"
-    },
-    {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
      "teks": "Kirkuk",
      "lonlat": [
       44.39,
       35.47
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Tikrit",
      "lonlat": [
       43.68,
       34.6
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Samarra",
      "lonlat": [
       43.87,
       34.2
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Ilam",
      "lonlat": [
       46.42,
       33.64
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Karbala",
      "lonlat": [
       44.02,
       32.62
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Hillah",
      "lonlat": [
       44.43,
       32.47
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Kut",
      "lonlat": [
       45.82,
       32.51
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Kufa",
      "lonlat": [
       44.4,
       32.03
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Dezful",
      "lonlat": [
       48.42,
       32.38
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Shushtar",
      "lonlat": [
       48.86,
       32.05
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Amarah",
      "lonlat": [
       47.14,
       31.84
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Ahvaz",
      "lonlat": [
       48.67,
       31.32
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Najaf",
      "lonlat": [
       44.34,
       31.99
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "fixture/city-pin-sedang-dummy",
      "teks": "Wasit",
      "lonlat": [
       46.3,
       32.19
      ],
-     "tinggi": 22,
+     "tinggi": 28,
      "kelas": "kota-cerita",
      "set": "bersama",
      "gelombang": "lokal"
@@ -1848,7 +1848,80 @@
      ]
     ]
    },
-   "chip_tanggal_wajib": true
+   "chip_tanggal_wajib": true,
+   "data_blok": {
+    "subjek_kota": "Baghdad",
+    "kota_regional": [
+     "Damascus",
+     "Basra",
+     "Isfahan",
+     "Angora",
+     "Iconium",
+     "Antioch",
+     "Jerusalem",
+     "Maragheh",
+     "Kermanshah",
+     "Shiraz",
+     "Mosul",
+     "Aleppo",
+     "Edessa"
+    ],
+    "kota_lokal": [
+     "Kirkuk",
+     "Tikrit",
+     "Samarra",
+     "Ilam",
+     "Karbala",
+     "Hillah",
+     "Kut",
+     "Kufa",
+     "Dezful",
+     "Shushtar",
+     "Amarah",
+     "Ahvaz",
+     "Najaf",
+     "Wasit"
+    ],
+    "label_wilayah_wajib": [
+     "MONGOL EMPIRE",
+     "ABBASID CALIPHATE",
+     "MAMLUK SULTANATE",
+     "Syria",
+     "Arabia",
+     "Persia",
+     "Anatolia",
+     "Caspian Sea"
+    ],
+    "label_wilayah_koordinat": {
+     "Anatolia": [
+      42.0,
+      37.8
+     ],
+     "Caspian Sea": [
+      51.2,
+      37.9
+     ],
+     "MONGOL EMPIRE": [
+      53.0,
+      34.6
+     ]
+    },
+    "sungai_wajib": [
+     "Tigris",
+     "Euphrates",
+     "Karun"
+    ],
+    "chip_tanggal": "10 Feb 1258",
+    "prioritas_label": {
+     "Tigris R.": 3.5,
+     "Euphrates R.": 3.5,
+     "Mesopotamia": 6.5,
+     "Diyala R.": 6.5,
+     "Lesser Zab R.": 6.5
+    },
+    "lingkup": "L",
+    "catatan": "data blok prolog Baghdad (lingkup L preventif U/P/L 2026-12-28 15:17); jangan disalin jadi templat blok lain"
+   }
   },
   {
    "kode": "P-03",
@@ -2228,6 +2301,79 @@
       72
      ]
     ]
+   },
+   "data_blok": {
+    "subjek_kota": "Baghdad",
+    "kota_regional": [
+     "Damascus",
+     "Basra",
+     "Isfahan",
+     "Angora",
+     "Iconium",
+     "Antioch",
+     "Jerusalem",
+     "Maragheh",
+     "Kermanshah",
+     "Shiraz",
+     "Mosul",
+     "Aleppo",
+     "Edessa"
+    ],
+    "kota_lokal": [
+     "Kirkuk",
+     "Tikrit",
+     "Samarra",
+     "Ilam",
+     "Karbala",
+     "Hillah",
+     "Kut",
+     "Kufa",
+     "Dezful",
+     "Shushtar",
+     "Amarah",
+     "Ahvaz",
+     "Najaf",
+     "Wasit"
+    ],
+    "label_wilayah_wajib": [
+     "MONGOL EMPIRE",
+     "ABBASID CALIPHATE",
+     "MAMLUK SULTANATE",
+     "Syria",
+     "Arabia",
+     "Persia",
+     "Anatolia",
+     "Caspian Sea"
+    ],
+    "label_wilayah_koordinat": {
+     "Anatolia": [
+      42.0,
+      37.8
+     ],
+     "Caspian Sea": [
+      51.2,
+      37.9
+     ],
+     "MONGOL EMPIRE": [
+      53.0,
+      34.6
+     ]
+    },
+    "sungai_wajib": [
+     "Tigris",
+     "Euphrates",
+     "Karun"
+    ],
+    "chip_tanggal": "10 Feb 1258",
+    "prioritas_label": {
+     "Tigris R.": 3.5,
+     "Euphrates R.": 3.5,
+     "Mesopotamia": 6.5,
+     "Diyala R.": 6.5,
+     "Lesser Zab R.": 6.5
+    },
+    "lingkup": "L",
+    "catatan": "data blok prolog Baghdad (lingkup L preventif U/P/L 2026-12-28 15:17); jangan disalin jadi templat blok lain"
    }
   }
  ],

@@ -43,7 +43,9 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model_30s import (AMBANG_GRADIEN_COVERAGE_TEPI_PANEL,  # noqa: E402
-                       FEATHER_TEPI_PANEL_PX_1920)
+                       FEATHER_TEPI_PANEL_PX_1920,
+                       TAPER_PANEL_MAKS_PX_1920,
+                       TAPER_PANEL_MIN_PX)
 
 
 def warp_panel(im, anchor, scale, target_anchor, size):
@@ -241,6 +243,39 @@ def blend_langkah(a_rgb, b_rgba, frac, feather_px=None):
     """
     return blend_langkah_terukur(a_rgb, b_rgba, frac,
                                  feather_px)[0]
+
+
+def rect_panel(anchor, scale, target, ukuran):
+    """Rect (x0,y0,x1,y1) panel sesudah warp, koordinat frame."""
+    x0 = target[0] - anchor[0] * scale
+    y0 = target[1] - anchor[1] * scale
+    return (x0, y0, x0 + ukuran[0] * scale,
+            y0 + ukuran[1] * scale)
+
+
+def coverage_taper_dalam(ukuran, rect, lebar_maks=TAPER_PANEL_MAKS_PX_1920):
+    """Coverage panel dengan taper HANYA ke dalam rect.
+
+    Sisi rect yang jatuh di dalam frame di-ramp smoothstep
+    selebar clamp(jarak sisi ke tepi frame, MIN, lebar_maks);
+    sisi di luar frame tidak di-ramp. Tidak ada pelebaran
+    warna keluar rect (smear) dan tidak ada kotak keras
+    (cacat bingkai detik 24-25, Skipper 2026-12-28).
+    """
+    w, h = ukuran
+    def sumbu(n, a, b, gap_a, gap_b):
+        c = np.arange(n, dtype=np.float32) + 0.5
+        cov = ((c >= a) & (c <= b)).astype(np.float32)
+        for gap, jarak in ((gap_a, c - a), (gap_b, b - c)):
+            if gap > 0.5:
+                lebar = min(float(lebar_maks),
+                            max(TAPER_PANEL_MIN_PX, gap))
+                t = np.clip(jarak / lebar, 0.0, 1.0)
+                cov = cov * (t * t * (3 - 2 * t))
+        return cov
+    cx = sumbu(w, rect[0], rect[2], rect[0], w - rect[2])
+    cy = sumbu(h, rect[1], rect[3], rect[1], h - rect[3])
+    return cy[:, None] * cx[None, :]
 
 
 def cek_coverage_luar_nol(panel_rgba, bbox_panel):

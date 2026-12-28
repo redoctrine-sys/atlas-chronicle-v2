@@ -75,4 +75,13 @@ live in `../flag/` and `../coa/`, shield tokens in
 
 ## Sonnet 1-9 (2026-12-28)
 
-hierarki Sonnet 7 memakai tier terkunci: Baghdad besar 58px, penting sedang merah 30px, sekunder kecil cokelat 22px; target world merah-putih code tidak dikarang karena marker code dilarang.
+hierarki Sonnet 7 memakai tier terkunci; tier per peran dan tinggi satu rumah di environment-rules "Cacat visual prolog 2026-12-28" (`model_30s.peran_pin`); target world merah-putih code tidak dikarang karena marker code dilarang.
+
+## Highlighter nama kota besar (2026-12-28)
+
+[Vonis Skipper 2026-12-28 13:27 WIB, persis: "Lalu aku merasa border kota besar lebih baik diberi highlighter seperti tahun itu. Lalu subtitle bagian bawah lebih besar sedikit"] — nama Baghdad dan kota regional penting diberi highlighter
+gaya chip tahun; sekunder/lokal tidak. Canonical: environment
+"Highlighter kota besar dan ukuran subtitle". Aset pin tidak
+berubah.
+
+Model prolog terkunci 2026-12-28 15:13 WIB ("Kunci ini. Perbaiki reponya juga jika ada", sha 18b48f32): highlighter kota besar di atas terkunci; Aleppo/Jerusalem sekunder tanpa highlighter menunggu vonis terpisah. Canonical: environment-rules.

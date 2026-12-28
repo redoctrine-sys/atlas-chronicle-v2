@@ -645,7 +645,7 @@ class Adapter:
                         else "kanan"),
                     "xy_panel": xy, "xy_panel_tactical": xy_t}
             for f in ("sudut", "sudut_tactical", "tinggi",
-                      "tinggi_tactical"):
+                      "tinggi_tactical", "bertahan"):
                 if lab.get(f) is not None:
                     item[f] = lab[f]
             labels.append(item)
@@ -678,6 +678,8 @@ class Adapter:
                     "xy_panel": xy, "xy_panel_tactical": xy}
             if p.get("tinggi_tactical") is not None:
                 item["tinggi_tactical"] = p["tinggi_tactical"]
+            if p.get("bertahan") is not None:
+                item["bertahan"] = p["bertahan"]
             pin.append(item)
         jalan = None
         if geo.get("jalan"):
@@ -694,6 +696,22 @@ class Adapter:
             jalan = {"aset": path, "aset_ref": j["aset_ref"],
                      "bbox": list(j["bbox"]),
                      "set": j.get("set", "region")}
+            lama = j.get("sebelumnya")
+            if lama:
+                # Jalan region yang padam saat jalan tactical
+                # + nama lokal masuk (simpul tanpa nama).
+                if not _bbox_sah(lama.get("bbox")):
+                    raise TolakBeat(
+                        f"{kode}: jalan.sebelumnya tanpa bbox "
+                        "georeferensi")
+                p_l, _e, st_l = self.resolve(
+                    kode, "jalan.sebelumnya aset_ref",
+                    lama.get("aset_ref"))
+                self._asal(asal, lama["aset_ref"], p_l, st_l,
+                           "jalan")
+                jalan["sebelumnya"] = {
+                    "aset": p_l, "aset_ref": lama["aset_ref"],
+                    "bbox": list(lama["bbox"])}
         furn = beat.get("furniture") or []
         if "road" in furn and jalan is None:
             raise TolakBeat(f"{kode}: furniture road tampil "
@@ -948,7 +966,8 @@ class Adapter:
                     wash=(beat.get("deklarasi_warna") or {}).get("wash"),
                     subtitle_kartu=beat.get("subtitle_kartu"),
                     chip=chip, world_furniture=wf,
-                    wajib_tanggal=bool(beat.get("chip_tanggal_wajib")))
+                    wajib_tanggal=bool(beat.get("chip_tanggal_wajib")),
+                    data_blok=beat.get("data_blok"))
                 if gagal:
                     raise TolakBeat(
                         f"{kode}: Sonnet 1-9 FAIL: "
@@ -964,6 +983,7 @@ class Adapter:
                 "durasi_detik": float(beat["durasi_detik"]),
                 "world_furniture": wf,
                 "cek_sonnet_1_9": bool(beat.get("cek_sonnet_1_9")),
+                "data_blok": beat.get("data_blok"),
                 "chip_tanggal_wajib": bool(
                     beat.get("chip_tanggal_wajib")),
                 "subtitle_kartu": beat.get("subtitle_kartu"),
@@ -1026,6 +1046,13 @@ class Adapter:
                 self.report["ditolak"].append(str(e))
                 continue
             if hasil is not None:
+                # deklarasi inventaris/SFX 04 ikut ke beat apa
+                # adanya: gate 08 menilainya di beat (tanpa ini
+                # 6 temuan 2026-12-28); tidak dikarang adapter.
+                for k in ("inventaris_aset", "sfx",
+                          "sfx_alasan_tanpa"):
+                    if beat.get(k) is not None:
+                        hasil[k] = beat[k]
                 out.append(hasil)
         return out
 

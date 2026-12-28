@@ -9,21 +9,34 @@ yang melahirkan tiap butir: creator/support/registri-cacat.md.
 
 Format butir di asal-aset (.md), satu baris per butir:
 
-    - [x] <kunci-butir>: <hasil>
+    sha256-klip: <hex sha256 klip bukti>
+    - [x] <kunci-butir>: PASS [skrip] <angka> <sumber>
+    - [x] <kunci-butir>: PASS [manual] <catatan mata/asal>
 
-Hasil wajib memuat PASS, FAIL, atau angka terukur (mis. "PASS,
-gradien maks 0,0078" / "rasio maks 1,0"). Butir hilang, belum
-dicentang, tanpa hasil, atau ber-hasil FAIL = exit 1 dengan daftar
-butirnya; 22 butir lengkap ber-hasil lulus = exit 0.
+Preventif U/P/L (vonis Skipper 2026-12-28 15:17 "Oke
+terapkan", usul Sonnet): hasil butir terukur ditulis SKRIP
+dari berkas hasil pengukuran (--tulis-hasil), terikat sha256
+klip; agent tidak mengetik PASS sendiri (PASS tanpa penanda
+[skrip]/[manual] ditolak). Status sah: PASS, FAIL,
+TIDAK DIUKUR, WARISAN (dari klip sebelumnya). TIDAK DIUKUR
+dan WARISAN bukan lulus: exit 1 menyebut butirnya, supaya
+"28/28" tidak lagi berarti butir tertulis saja. Butir
+manual (claim test, asal aset, status, urutan) berpenanda
+[manual]; sisanya wajib [skrip].
 
 Pakai:
-    checklist_pra_tampil.py <asal-aset.md>
-    checklist_pra_tampil.py --template   # templat kosong 22 butir
+    checklist_pra_tampil.py <asal-aset.md> [--klip klip.mp4]
+    checklist_pra_tampil.py --tulis-hasil hasil.json \
+        --klip klip.mp4 --keluar asal-aset.md \
+        [--manual manual.json]
+    checklist_pra_tampil.py --template
 """
+import hashlib
+import json
 import re
 import sys
 
-# 22 kunci butir persis; definisi yang sama di registri-cacat.md.
+# Butir wajib; definisi yang sama di registri-cacat.md.
 BUTIR_WAJIB = (
     ("claim-test-frame",
      "claim test per frame contact sheet: tiap frame membuktikan "
@@ -42,7 +55,8 @@ BUTIR_WAJIB = (
      "anchor_lonlat panel, jalur kamera monoton ke anchor akhir)"),
     ("rasio-upscale",
      "rasio upscale panel kini terukur (lebar tampil / lebar "
-     "sumber crop); tengah zoom tidak blur karena upscale"),
+     "sumber crop); tengah zoom DAN tiap sisi frame tidak "
+     "blur karena upscale"),
     ("georeferensi-pin-road",
      "georeferensi pin/road: pin/label/jalan cocok bbox panel, "
      "tidak kegeser dari lon/lat-nya"),
@@ -64,19 +78,28 @@ BUTIR_WAJIB = (
      "bawah ambang checker; yang berubah hanya labeling"),
     ("transisi-kota-30s",
      "transisi kota/font persis visual klip 30s: hanya "
-     "kota-penting/Baghdad pin+label sejak world, kota "
+     "kota subjek data_blok pin+label sejak world, kota "
      "lain/road/negara/sungai masuk akhir zoom span "
      "32->25, label kota di samping pin baseline sejajar "
      "pusat pin, font Italianno/Cormorant SC halo kota 1px"),
-    ("pasangan-label-pin", "Sonnet 1: tiap kota satu pin satu nama menempel kiri/kanan sejajar tengah, muncul/hilang bersama, Baghdad tidak tertimpa; angka pasangan per detik + hash bukti"),
-    ("sungai-garis", "Sonnet 2: garis Tigris/Euphrates/Karun tampil layer sungai-jalan, bukan hanya tulisan; alpha/piksel sungai terukur"),
+    ("pasangan-label-pin", "Sonnet 1: tiap kota satu pin satu nama menempel kiri/kanan sejajar tengah, muncul/hilang bersama, subjek tidak tertimpa; angka pasangan per detik + hash bukti"),
+    ("sungai-garis", "Sonnet 2: garis sungai data_blok tampil layer sungai-jalan, bukan hanya tulisan; alpha/piksel sungai terukur"),
     ("gelombang-kota", "Sonnet 3: gelombang regional zoom pertama, lokal zoom kedua dengan fade; kota lokal alpha 0 di settle regional"),
-    ("label-wilayah", "Sonnet 4: MONGOL EMPIRE/ABBASID CALIPHATE/MAMLUK SULTANATE/Syria/Arabia/Persia/Anatolia/Caspian Sea tampil"),
+    ("label-wilayah", "Sonnet 4: label wilayah wajib data_blok TERGAMBAR di settle regional di koordinat data_blok"),
     ("wash-temporal", "Sonnet 5: wash masuk sesudah settle, border tebal opsi C tint 0,20, bertahan dalam vonis 4; konflik bertahan 30s dicatat eksplisit"),
     ("artefak-sambungan", "Sonnet 6: frame penuh per detik tanpa kotak tambalan/strip buram/bingkai; gradien tepi per detik terukur"),
-    ("pin-hierarki", "Sonnet 7: Baghdad world kecil ke medali 58px, penting merah sedang 30px, sekunder cokelat kecil 22px, tier aset terkunci"),
-    ("subtitle-chip", "Sonnet 8: kartu subtitle krem besar berbatas/bayang + chip 10 Feb 1258 blip 0,6 dtk; konflik font Alegreya 24 terkunci dicatat"),
-    ("world-furniture-atribusi", "Sonnet 9: label samudra+graticule+kompas+atribusi Cliopatria CC BY 4.0 tampil; tekstur DEM Mercator palet v4, konflik Robinson dicatat"),
+    ("pin-hierarki", "Sonnet 7: subjek world kecil ke medali 58px, penting merah 30px, lokal merah 28px, sekunder cokelat 22px, tier aset terkunci"),
+    ("subtitle-chip", "Sonnet 8: kartu subtitle krem berbingkai berbayang Alegreya 28 px (ASS 41), dua baris tetap satu kartu utuh + chip tanggal data_blok"),
+    ("world-furniture-atribusi", "Sonnet 9: label samudra+graticule+kompas+atribusi sumber data tampil; tekstur DEM Mercator palet v4, konflik Robinson dicatat"),
+    ("lapisan-sungai", "garis sungai tetap garis di semua frame zoom; fraksi piksel layer terukur, tanpa frame abu-biru"),
+    ("jalan-pin-sejajar", "jalan dan pin kamera sama; simpang px terukur, tanpa titik dobel"),
+    ("tata-nama-pin", "tanpa nama menimpa pin/nama, tanpa pin yatim, tanpa kota hilang di settle"),
+    ("gate08-beat-lengkap",
+     "gate_beat_gabungan.py atas plan+sekuens+deklarasi render "
+     "tiap beat: TOTAL 0; SFX fixture berlabel, inventaris 18 "
+     "kategori jujur"),
+    ("sorot-kota", "vonis 13:27: kota besar (subjek + regional penting data_blok) ber-highlighter gaya chip tahun, sekunder/lokal tidak; gate per frame"),
+    ("subtitle-ukuran", "vonis 13:27: subtitle bawah 28 px (ASS 41) kartu h56, dua baris satu kartu utuh; ukuran sebelum-sesudah + detik bukti"),
     ("layer-label-wash",
      "layer label di atas wash (urutan layer terkunci; label "
      "power/city/river tidak tertutup wash)"),
@@ -84,29 +107,36 @@ BUTIR_WAJIB = (
 
 _BARIS = re.compile(r"^\s*-\s*\[(?P<centang>[ xX])\]\s*"
                     r"(?P<kunci>[a-z0-9-]+)\s*:\s*(?P<hasil>.*)$")
-_LULUS = re.compile(r"\bPASS\b", re.IGNORECASE)
-_GAGAL = re.compile(r"\bFAIL\b", re.IGNORECASE)
-_ANGKA = re.compile(r"\d")
+_SHA = re.compile(r"^sha256-klip:\s*([0-9a-f]{64})\s*$", re.M)
+BUTIR_MANUAL = frozenset((
+    "claim-test-frame", "asal-aset-frame",
+    "status-uji-terkunci", "urutan-terkunci"))
+STATUS_SAH = ("PASS", "FAIL", "TIDAK DIUKUR", "WARISAN")
 
 
 def templat():
     baris = ["## Checklist pra-tampil (wajib lulus sebelum bukti "
              "ditunjukkan ke Skipper)",
              "",
-             "<!-- Isi hasil tiap butir: PASS/FAIL dan/atau angka "
-             "terukur. Periksa: checklist_pra_tampil.py "
-             "<file-ini.md> -->", ""]
+             "sha256-klip: <!-- hex sha256 klip bukti -->",
+             "",
+             "<!-- Hasil ditulis skrip: checklist_pra_tampil.py "
+             "--tulis-hasil hasil.json --klip klip.mp4 "
+             "--keluar file-ini.md. Status PASS/FAIL/"
+             "TIDAK DIUKUR/WARISAN; PASS wajib [skrip] "
+             "(butir manual [manual]). -->", ""]
     for kunci, arti in BUTIR_WAJIB:
         baris.append("- [ ] %s: <!-- %s -->" % (kunci, arti))
     return "\n".join(baris) + "\n"
 
 
-def periksa(teks):
-    """(butir_kurang, butir_fail) dari isi asal-aset.
+def periksa(teks, sha_klip=None):
+    """(kurang, fail, belum_diukur) dari isi asal-aset.
 
-    butir_kurang: hilang / belum dicentang / tanpa hasil
-    (PASS/FAIL/angka). butir_fail: tertulis FAIL. Kemunculan
-    terakhir satu kunci yang dinilai.
+    kurang: hilang/belum dicentang/tanpa status sah/PASS
+    tanpa penanda [skrip]|[manual]/sha klip tidak cocok.
+    fail: tertulis FAIL. belum_diukur: TIDAK DIUKUR atau
+    WARISAN (bukan lulus). Kemunculan terakhir dinilai.
     """
     hasil_per_kunci = {}
     for baris in teks.splitlines():
@@ -115,44 +145,117 @@ def periksa(teks):
             hasil = re.sub(r"<!--.*?-->", "", m.group("hasil")).strip()
             hasil_per_kunci[m.group("kunci")] = (
                 m.group("centang").lower() == "x", hasil)
-    kurang, fail = [], []
+    kurang, fail, belum = [], [], []
+    m_sha = _SHA.search(teks)
+    if not m_sha:
+        kurang.append("sha256-klip")
+    elif sha_klip and m_sha.group(1) != sha_klip:
+        kurang.append("sha256-klip-tidak-cocok")
     for kunci, _arti in BUTIR_WAJIB:
         centang, hasil = hasil_per_kunci.get(kunci, (False, ""))
-        if not centang or not (_LULUS.search(hasil)
-                                or _GAGAL.search(hasil)
-                                or _ANGKA.search(hasil)):
+        status = next((s for s in STATUS_SAH
+                       if hasil.upper().startswith(s)), None)
+        if not centang or status is None:
             kurang.append(kunci)
-        elif _GAGAL.search(hasil):  # FAIL anywhere fails, PASS tidak menutupi
+        elif status == "FAIL" or " FAIL" in hasil.upper():
             fail.append(kunci)
-    return kurang, fail
+        elif status in ("TIDAK DIUKUR", "WARISAN"):
+            belum.append(kunci)
+        elif kunci in BUTIR_MANUAL:
+            if "[manual]" not in hasil:
+                kurang.append(kunci)
+        elif "[skrip]" not in hasil:
+            kurang.append(kunci)
+    return kurang, fail, belum
+
+
+def sha256_berkas(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for potong in iter(lambda: f.read(1 << 20), b""):
+            h.update(potong)
+    return h.hexdigest()
+
+
+def tulis_hasil(hasil, manual, sha_klip):
+    """Asal-aset checklist ditulis skrip dari hasil ukur.
+
+    hasil/manual: {kunci: {status, angka, sumber}}; butir
+    tanpa hasil ditulis TIDAK DIUKUR, bukan PASS karangan.
+    """
+    baris = ["## Checklist pra-tampil (hasil ditulis skrip, "
+             "terikat sha klip)", "",
+             "sha256-klip: %s" % sha_klip, ""]
+    for kunci, _arti in BUTIR_WAJIB:
+        sumber_data = manual if kunci in BUTIR_MANUAL else hasil
+        penanda = "manual" if kunci in BUTIR_MANUAL else "skrip"
+        entri = (sumber_data or {}).get(kunci) or {}
+        status = str(entri.get("status") or "TIDAK DIUKUR").upper()
+        if status not in STATUS_SAH:
+            status = "TIDAK DIUKUR"
+        rincian = " ".join(str(entri.get(k) or "") for k in
+                           ("angka", "sumber")).strip()
+        centang = "x"  # status tercatat, termasuk TIDAK DIUKUR
+        baris.append("- [%s] %s: %s [%s]%s" % (
+            centang, kunci, status, penanda,
+            (" " + rincian) if rincian else ""))
+    return "\n".join(baris) + "\n"
 
 
 def main(argv):
     if argv == ["--template"]:
         sys.stdout.write(templat())
         return 0
-    if len(argv) != 1:
-        print("pakai: checklist_pra_tampil.py <asal-aset.md> | "
-              "--template", file=sys.stderr)
+    if "--tulis-hasil" in argv:
+        try:
+            hasil = json.load(open(
+                argv[argv.index("--tulis-hasil") + 1],
+                encoding="utf-8"))
+            klip = argv[argv.index("--klip") + 1]
+            keluar = argv[argv.index("--keluar") + 1]
+            manual = (json.load(open(
+                argv[argv.index("--manual") + 1],
+                encoding="utf-8")) if "--manual" in argv else {})
+        except (ValueError, IndexError, OSError) as e:
+            print("FAIL tulis-hasil: %s" % e)
+            return 1
+        teks = tulis_hasil(hasil, manual, sha256_berkas(klip))
+        with open(keluar, "w", encoding="utf-8") as f:
+            f.write(teks)
+        print("checklist ditulis skrip ke %s (sha256-klip %s)"
+              % (keluar, sha256_berkas(klip)))
+        argv = [keluar, "--klip", klip]
+    if not argv or len(argv) not in (1, 3):
+        print("pakai: checklist_pra_tampil.py <asal-aset.md> "
+              "[--klip klip.mp4] | --tulis-hasil hasil.json "
+              "--klip klip.mp4 --keluar asal-aset.md "
+              "[--manual manual.json] | --template",
+              file=sys.stderr)
         return 2
     try:
         with open(argv[0], encoding="utf-8") as f:
             teks = f.read()
+        sha_klip = (sha256_berkas(argv[2])
+                    if len(argv) == 3 and argv[1] == "--klip"
+                    else None)
     except OSError as e:
-        print("FAIL checklist pra-tampil: asal-aset tidak terbaca: "
-              "%s" % e)
+        print("FAIL checklist pra-tampil: tidak terbaca: %s" % e)
         return 1
-    kurang, fail = periksa(teks)
-    if kurang or fail:
+    kurang, fail, belum = periksa(teks, sha_klip)
+    if kurang or fail or belum:
         print("FAIL checklist pra-tampil: bukti belum boleh "
               "diklaim selesai/ditunjukkan")
         for kunci in kurang:
-            print("- butir kurang/tanpa hasil: %s" % kunci)
+            print("- butir kurang/tanpa hasil sah: %s" % kunci)
         for kunci in fail:
             print("- butir ber-hasil FAIL: %s" % kunci)
+        for kunci in belum:
+            print("- butir TIDAK DIUKUR/WARISAN (bukan "
+                  "lulus): %s" % kunci)
         return 1
-    print("PASS checklist pra-tampil: 22/22 butir tertulis ber-hasil "
-          "di %s" % argv[0])
+    print("PASS checklist pra-tampil: %d/%d butir PASS "
+          "berpenanda skrip/manual terikat sha klip di %s"
+          % (len(BUTIR_WAJIB), len(BUTIR_WAJIB), argv[0]))
     return 0
 
 

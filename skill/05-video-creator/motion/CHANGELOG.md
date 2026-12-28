@@ -1,5 +1,40 @@
 # Changelog — motion
 
+## [1.17.2] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 15:17 WIB persis: "Oke terapkan" (preventif Sonnet tidak terlalu spesifik + pendapat Kowalski). Tanpa commit/push.
+- What: renderer/adapter subjek+label wajib+prioritas dari data_blok; nama kota blok keluar dari logika renderer.
+- Why: uji blok asing membuktikan overfit (13 FAIL gate meminta Baghdad, nol cacat sungguhan); kualitas sama tanpa mengikat blok lain; profil/ belum dibangun, tile tidak diunduh, konflik wash/tekstur/subtitle tidak diputuskan diam-diam.
+- Tests: test_blok_asing_overfit, test_checklist_pra_tampil, test_sorot_kota, test_cacat_visual, test_model_30s + render bukti ulang (laporan paket).
+
+## [1.17.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 15:13 WIB persis: "Kunci ini. Perbaiki reponya juga jika ada". Tanpa commit/push, paket siap push menunggu perintah Skipper.
+- What: fixture koordinat/sisi label terkunci; renderer/adapter gate koordinat; tepi lunak tercatat.
+- Why: kunci model prolog bukti sha 18b48f32e45ddee4610bf5346fe9c1a34693f4cec610da8933f7f617c89ae7cd (checklist 28/28, gate 08 nol); propagasi + recheck 3x acuan terkunci.
+- Tests: gate/tes terkait + recheck tertulis di laporan paket; aset UJI/TEST tidak ikut terkunci.
+
+## [1.17.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 13:27 WIB persis: "Lalu aku merasa border kota besar lebih baik diberi highlighter seperti tahun itu. Lalu subtitle bagian bawah lebih besar sedikit". Tanpa commit/push.
+- What: renderer menggambar highlighter satu sprite dengan nama + gate per frame + deklarasi label_sorot; cadangan kotak subtitle diperbesar; test_sorot_kota.
+- Why: vonis mata Skipper atas bukti 4956d023.
+- Tests: tes terkait dan gate; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
+## [1.16.0] - 2026-12-28
+
+- Who: Claude Sonnet, perintah Skipper 13:26 "Minta sonnet perbaiki sekalian". Tanpa commit/push.
+- What: Renderer: gate upscale wilayah, label wajib didahulukan dalam cap 24 dan gagal bila hilang; adapter membawa inventaris_aset/sfx.
+- Why: checklist pra-tampil FAIL 4 butir dan gate 08 6 temuan pada bukti c5a837b3.
+- Tests: tes negatif cacat + tes terkait; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
+## [1.15.0] - 2026-12-28
+
+- Who: Claude Sonnet, tugas perbaikan cacat visual prolog. Tanpa commit/push.
+- What: Renderer: alpha sungai dipertahankan, komposit_panel, bbox_kamera, tata_furniture, jalan.sebelumnya/bertahan di adapter, hanya_frame, tes cacat visual.
+- Why: review ulang bukti 3a49451c vs klip 30s.
+- Tests: test_cacat_visual_20261228 + tes terkait; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
 ## [1.14.10] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.

@@ -393,8 +393,8 @@ def main():
                              "font_px": 38, "outline_w": 2,
                              "shadow_offset": (4, 5)}
     assert CHIP_OUTLINE == (138, 106, 59)
-    assert SUBTITLE_GEOMETRI["font_px"] == 40  # Sonnet 8 kartu besar
-    assert SUBTITLE_GEOMETRI["h"] == 76 and SUBTITLE_GEOMETRI["y"] == 950
+    assert SUBTITLE_GEOMETRI["font_px"] == 28  # vonis 2026-12-28 13:27
+    assert SUBTITLE_GEOMETRI["h"] == 56 and SUBTITLE_GEOMETRI["y"] == 973
     kosong = np.zeros((1080, 1920, 3), "uint8")
     # Vonis 3: default subtitle TIDAK dibakar (milik 07);
     # hanya pratinjau mode_uji yang membakar plakat.

@@ -913,3 +913,15 @@ Beat P-R `rel_prolog` wajib `world_proyeksi: mercator`, `world_resep: palet-v4`,
 ## Sonnet 1-9 (2026-12-28)
 
 shotplan_check gate Sonnet 1-9 untuk beat cek_sonnet_1_9; contoh prolog v3 labels/pin berpasangan gelombang+sisi, panel sungai_ref, world_furniture, chip 10 Feb 1258.
+
+Model prolog terkunci 2026-12-28 15:13 WIB ("Kunci ini. Perbaiki reponya juga jika ada", sha 18b48f32): contoh manifest prolog v3 memakai koordinat label wilayah terkunci Anatolia (42.0,37.8), Caspian Sea (51.2,37.9), MONGOL EMPIRE (53.0,34.6), sisi Antioch/Kermanshah kiri; gate 04 menolak koordinat lama via cek_sonnet_1_9. Canonical: environment-rules.
+
+## Preventif U/P/L (2026-12-28 15:17 WIB)
+
+Vonis Skipper persis: "Oke terapkan". Beat peta ber-flag
+cek_sonnet_1_9 wajib `data_blok` (subjek_kota, kota
+regional/lokal, label_wilayah_wajib + koordinat,
+sungai_wajib, chip_tanggal, prioritas_label, lingkup L);
+nama/daftar/koordinat blok tidak ditulis di engine/gate dan
+manifest prolog tidak disalin jadi templat blok lain.
+Canonical: environment-rules + registri cacat U/P/L.

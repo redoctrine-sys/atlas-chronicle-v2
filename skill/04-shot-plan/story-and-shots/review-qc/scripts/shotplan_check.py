@@ -2067,7 +2067,8 @@ def check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets=None):
                     subtitle_kartu=b.get("subtitle_kartu"),
                     chip=b.get("chip_tengah"),
                     world_furniture=b.get("world_furniture"),
-                    wajib_tanggal=bool(b.get("chip_tanggal_wajib"))):
+                    wajib_tanggal=bool(b.get("chip_tanggal_wajib")),
+                    data_blok=b.get("data_blok")):
                 fails.append(f"{k}: Sonnet 1-9: {pesan}")
         if b.get("banner"):
             warns.append(f"{k}: banner[] field atas deprecated; "

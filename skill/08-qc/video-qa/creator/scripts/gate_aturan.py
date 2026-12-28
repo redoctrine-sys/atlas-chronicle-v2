@@ -712,7 +712,8 @@ def cek_beat_aturan(beat, shot=None):
                     chip=_v('chip_tengah') or _v('chip'),
                     world_furniture=_v('world_furniture'),
                     artefak=_v('artefak_sambungan'),
-                    wajib_tanggal=bool(_v('chip_tanggal_wajib'))):
+                    wajib_tanggal=bool(_v('chip_tanggal_wajib')),
+                    data_blok=_v('data_blok')):
                 add('sonnet_1_9', '%s: %s' % (bid, pesan))
         # Banner dua layer skema kanonik 04:
         # pasukan[].banner.layer1_ref/layer2_ref; field atas

@@ -797,7 +797,7 @@ sebelumnya):
     tetap + vignette tepi 9% 90px = grammar model, bukan
     dressing yang dihapus. Deklarasi graticule/
     grain_kertas/vignette wajib persis gate.
-  * 11 "Boleh": plakat subtitle satu baris ala 30s
+  * 11 "Boleh" (UKURAN diganti vonis 2026-12-28 13:27, lihat "Highlighter kota besar dan ukuran subtitle"): plakat subtitle satu baris ala 30s
     (Alegreya 24, tinggi 48, radius 10, lebar teks+52,
     y981) BOLEH dipakai; plakat terkunci maks 2 baris
     tetap boleh. Deklarasi `plakat_subtitle` salah satu
@@ -1511,3 +1511,116 @@ Tangga panel zoom wajib lulus cek_rasio_upscale_zoom model_30s.
 ## Sonnet 1-9 (2026-12-28)
 
 model_30s cek_sonnet_1_9 satu rumah: pasangan label-pin, sungai_ref panel, gelombang regional/lokal, label wilayah, wash opsi C border r6, pin hierarki, subtitle/chip, world furniture/atribusi; renderer sungai_rgba + label sekunder pudar. Konflik wash bertahan 30s vs vonis 4 dan tekstur Robinson vs DEM Mercator dicatat, kunci lama tidak dilanggar diam.
+
+## Cacat visual prolog 2026-12-28 (review ulang bukti 3a49451c) — canonical home
+
+Angka di `model_30s.py` (angka pemeriksa, bukan angka Skipper);
+ditegakkan per frame oleh grammar renderer 05.
+
+- Crop/warp lapisan ber-alpha (sungai) mempertahankan alpha
+  sumber. Menimpanya dengan cakupan = layer penuh, frame
+  abu-biru. Gate `cek_lapisan_sungai`.
+- Panel dikomposit kasar->halus dengan taper hanya ke dalam
+  rect (`coverage_taper_dalam`); panel world diulang horizontal.
+  Tanpa pengisi buram dan tanpa feather yang meluber keluar.
+- Jalan, graticule, pin, dan nama memakai kamera yang sama
+  (`bbox_kamera`, span log). Gate `cek_jalan_sejajar`.
+- Jalan region padam bersamaan jalan tactical + nama lokal
+  masuk (`jalan.sebelumnya`): tidak ada simpul tanpa nama.
+- Nama+pin satu keputusan tata (`tata_furniture`): jarak dari
+  radius pin, sisi shot-plan lalu alternatif, tanpa menimpa pin/
+  nama/chip/kartu; tanpa tempat = keduanya disembunyikan, FAIL
+  di frame settle. Label wilayah/sungai digeser, bukan ditumpuk.
+  Kota regional simpul jalan tactical ditandai `bertahan`.
+- Hierarki pin 30s: Baghdad medali 58; regional penting merah
+  30 nama gelap; lokal merah 28 nama gelap; regional sekunder
+  (kota-tambahan) cokelat 22 nama pudar. Menggantikan "lokal
+  cokelat 22" daftar Sonnet 7.
+- Mask wash dihaluskan sigma 3 px + anti-gerigi border 1 px.
+  Tint 0,20, warna tinta border, dan vonis 4 TIDAK diubah.
+- Konflik terbuka (vonis Skipper): wash 30s = motif D cat air
+  (superseded opsi C) bertahan sampai zoom kedua; bukti tetap
+  opsi C, hilang 5 dtk sejak penuh.
+
+## Sisi frame tajam dan label wilayah tergambar (2026-12-28) — canonical home
+
+Perintah Skipper 2026-12-28 13:26 "Minta sonnet perbaiki sekalian".
+Angka = angka pemeriksa di `model_30s.py`, ditegakkan renderer 05.
+
+- Tidak ada wilayah frame ter-upscale di atas
+  `RASIO_UPSCALE_EFEKTIF_MAKS` (3,0) sepanjang zoom
+  (`upscale_wilayah_maks`/`cek_upscale_wilayah`). Gate tangga panel
+  saja tidak cukup: ia menganggap panel berikut menutup frame.
+  Panel perantara dipusatkan pada frame kamera saat span panel itu
+  (span120: 18, 30,45), dirender ulang dari sumber, bukan sambungan
+  dilunakkan.
+- Label `SONNET_LABEL_WILAYAH_WAJIB` wajib TERGAMBAR utuh di frame
+  settle regional (span >= `SONNET_WILAYAH_SPAN_MIN`), bukan hanya
+  dideklarasikan. Koordinatnya harus di dalam frame settle. Di dalam
+  cap kepadatan 24 (tidak dinaikkan) label wajib mendahului label
+  tambahan.
+
+## Highlighter kota besar dan ukuran subtitle (2026-12-28) — canonical home
+
+[Vonis Skipper 2026-12-28 13:27 WIB, persis: "Lalu aku merasa border kota besar lebih baik diberi highlighter seperti tahun itu. Lalu subtitle bagian bawah lebih besar sedikit"]
+
+- Highlighter di belakang NAMA kota besar: `kota-penting` Baghdad +
+  kota regional gelombang pertama berperan `penting`
+  (`model_30s.kota_disorot`). Sekunder (`kota-tambahan`) dan kota
+  lokal TIDAK.
+- Bahasa visual chip tahun keadaan diam (tafsir "seperti tahun itu";
+  blip merah 0,6 dtk tidak ditiru): `model_30s.SOROT_KOTA` = isi
+  (248,235,203) alpha 242, garis (138,106,59) 2 px, radius 6,
+  bayangan (62,44,28) alpha 80 geser 4/5, padding 8 px kiri-kanan
+  dan 3 px atas-bawah. Ukuran huruf label tidak berubah.
+- Kotak satu sprite dengan namanya: ikut tata tabrakan dan alpha.
+  `cek_sorot_kota` diperiksa renderer per frame dan
+  `gate_beat_gabungan.py` dari deklarasi render.
+- Subtitle burn-in: Alegreya 28 px (ASS Fontsize 41), tinggi 56,
+  radius 12, lebar teks+60, dua baris jarak 6, dasar y1029
+  (`SONNET_SUBTITLE_KARTU`). Menggantikan 24 px / 35 / h48.
+
+## Model prolog terkunci (2026-12-28 15:13 WIB) — canonical home
+
+[Vonis Skipper persis: "Kunci ini. Perbaiki reponya juga jika ada"]
+atas bukti prolog highlighter kota besar sha256 `18b48f32e45ddee4610bf5346fe9c1a34693f4cec610da8933f7f617c89ae7cd`
+(checklist pra-tampil 28/28 PASS, gate 08 nol temuan).
+Konstanta satu rumah: `model_30s.MODEL_PROLOG_TERKUNCI`.
+
+- Terkunci: grammar/model prolog bukti itu — urutan Rel
+  Thumbnail -> Rel Timeline -> match-zoom -> world non-wash ->
+  zoom kontinu satu sumber DEM Mercator palet v4, dua gelombang
+  kota, nama-pin satu kesatuan, sungai tergambar, label wilayah
+  wajib tergambar, wash opsi C, highlighter Baghdad/Damascus/
+  Basra/Isfahan/Angora/Iconium/Antioch/Mosul, subtitle 28 px
+  satu kartu, chip 10 Feb 1258.
+- Koordinat label wilayah bukti kini data produksi (sebelumnya
+  hanya input bukti di luar repo): Anatolia (42.0, 37.8),
+  Caspian Sea (51.2, 37.9), MONGOL EMPIRE (53.0, 34.6);
+  sisi label Antioch/Kermanshah kiri. Gate:
+  `cek_label_wilayah_koordinat` lewat `cek_sonnet_1_9`
+  (gate 04, adapter/renderer 05, gate 08).
+- Aleppo dan Jerusalem sekunder tanpa highlighter apa adanya,
+  menunggu vonis terpisah — kunci ini tidak mengubahnya.
+- Sisa tercatat: tepi lunak 8,83-8,96 dtk; unduh 608 tile z5
+  TIDAK dilakukan tanpa vonis.
+- Aset UJI/TEST di dalam bukti (panel DEM, mask, road,
+  collage) TIDAK ikut terkunci; statusnya apa adanya.
+
+## Preventif U/P/L — tidak terlalu spesifik (2026-12-28 15:17 WIB)
+
+Vonis Skipper persis: "Oke terapkan", sesudah pendapat Sonnet
+preventif + pendapat Kowalski. Yang dibawa ke blok berikutnya
+adalah yang harus benar di layar, bukan angka/nama prolog:
+**U** universal, **P** profil seri, **L** lokal blok
+(registri cacat kolom Lingkup; kartu per blok
+`08-qc/video-qa/creator/support/catatan-per-blok.md`,
+default L; keterbacaan naik U sesudah 2 blok beda isi).
+Nama/daftar/koordinat/chip/prioritas label tinggal di
+`data_blok` beat (lingkup L), bukan engine/gate; tanpa
+data_blok gate Sonnet 1-9 FAIL tertutup. Uji blok asing:
+sebelum perbaikan 13 FAIL "gate meminta Baghdad", nol cacat
+sungguhan; sesudahnya blok asing lulus datanya sendiri
+(`test_blok_asing_overfit.py`). `profil/` belum dibangun.
+Konflik wash/tekstur/bingkai subtitle tidak diputuskan
+diam-diam oleh label U/P/L.

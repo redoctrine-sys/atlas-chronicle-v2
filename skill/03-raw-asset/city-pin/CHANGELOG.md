@@ -1,5 +1,26 @@
 # Changelog — city-pin (formerly castle)
 
+## [1.5.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 15:13 WIB persis: "Kunci ini. Perbaiki reponya juga jika ada". Tanpa commit/push, paket siap push menunggu perintah Skipper.
+- What: catatan kunci model prolog 15:13; Aleppo/Jerusalem sekunder apa adanya.
+- Why: kunci model prolog bukti sha 18b48f32e45ddee4610bf5346fe9c1a34693f4cec610da8933f7f617c89ae7cd (checklist 28/28, gate 08 nol); propagasi + recheck 3x acuan terkunci.
+- Tests: gate/tes terkait + recheck tertulis di laporan paket; aset UJI/TEST tidak ikut terkunci.
+
+## [1.5.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 13:27 WIB persis: "Lalu aku merasa border kota besar lebih baik diberi highlighter seperti tahun itu. Lalu subtitle bagian bawah lebih besar sedikit". Tanpa commit/push.
+- What: aturan highlighter nama kota besar (rujukan canonical environment); aset pin tidak berubah.
+- Why: vonis mata Skipper atas bukti 4956d023.
+- Tests: tes terkait dan gate; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
+## [1.4.2] - 2026-12-28
+
+- Who: Claude Sonnet, tugas perbaikan cacat visual prolog. Tanpa commit/push.
+- What: Hierarki pin menunjuk rumah canonical environment.
+- Why: review ulang bukti 3a49451c vs klip 30s.
+- Tests: test_cacat_visual_20261228 + tes terkait; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
 ## [1.4.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.

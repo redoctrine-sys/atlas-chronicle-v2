@@ -6,31 +6,31 @@
  "jenis_base": "polos",
  "resep": "palet-v4",
  "bbox": [
-  -55.008544921875,
-  1.6188946576962036,
-  64.984130859375,
-  56.67433841615881
+  -42.000732421875,
+  -1.742437655748074,
+  77.991943359375,
+  54.7816821000196
  ],
  "bbox_aktual": [
-  -55.008544921875,
-  1.6188946576962036,
-  64.984130859375,
-  56.67433841615881
+  -42.000732421875,
+  -1.742437655748074,
+  77.991943359375,
+  54.7816821000196
  ],
  "bbox_diminta": [
-  -55.0,
-  1.6121834191251307,
-  65.0,
-  56.67291323428878
+  -42.0,
+  -1.755999017846072,
+  78.0,
+  54.77623324120174
  ],
  "bbox_untuk_georeferensi": "bbox_aktual",
  "pusat": [
-  5.0,
-  33.31
+  18.0,
+  30.45
  ],
  "span_deg": 120.0,
  "frame_km_panel": 11160.0,
- "lebar_km_geografis": 11163.8,
+ "lebar_km_geografis": 11515.9,
  "panel_px": [
   3840,
   2160
@@ -43,22 +43,23 @@
  },
  "terrarium": {
   "z": 7,
-  "tiles_dir": "/tmp/terrarium-gabung",
+  "tiles_dir": "/home/hatch/workspace/atlas-paket1-20261228/bukti-uji/terrarium-gabung-z7",
   "rentang_tile": {
    "x": [
-    44,
-    87
+    49,
+    91
    ],
    "y": [
-    39,
-    63
+    40,
+    64
    ],
-   "jumlah": 1100
+   "jumlah": 1075
   },
-  "sha256_gabungan": "96a08876e29d6b78228eca9898068be743939916d2627010858588f8d93242c1",
+  "sha256_gabungan": "524c2181184b9d4cb71534013c632ed286dbb61a6466ea72922d3cad0fee296b",
   "sumber": "AWS Terrain Tiles (Terrarium)",
   "atribusi": "Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.",
-  "unduh_diizinkan": false
+  "unduh_diizinkan": false,
+  "jumlah_tile_diunduh": 0
  },
  "parameter_render": {
   "gain": 0.72,
@@ -76,7 +77,7 @@
   "gradasi_lebar_px": 9.0,
   "gradasi_fill_tengah": 0.2,
   "seed": 1258,
-  "relief_metric": 6.3932,
+  "relief_metric": 5.5943,
   "seed_laut_tertutup": [
    [
     50.5,
@@ -87,22 +88,22 @@
  },
  "keluaran": {
   "panel": {
-   "file": "span120.png",
-   "sha256": "428a3a8c8f174927e4e76809f09e5c82a848b6ad25390530062acdb0fc7d6ff0"
+   "file": "20261228-baghdad-environment-base-map-panel-dem-span120-uji.png",
+   "sha256": "8d47aea3a4b8f966290c0e6c3a0cfe268d313ed47f7e44fb8c7b02d46151ea6a"
   },
   "sungai_alpha": {
-   "file": "span120-sungai-alpha.png",
-   "sha256": "7ddf45c8e6283fd695d04e6bb6e00b7da0e6e4d376e3674bd2ae65cca31486db"
+   "file": "20261228-baghdad-environment-base-map-panel-dem-span120-uji-sungai-alpha.png",
+   "sha256": "d0bfacad389779a43607f997fc142e01a6f1c39468860039ca02f820865bd81b"
   }
  },
  "statistik": {
-  "sea_frac": 0.5073,
+  "sea_frac": 0.4429,
   "river_frac_grade": 0.0,
   "darat_q10_median_q90": [
    [
-    208,
-    173,
-    113
+    209,
+    174,
+    114
    ],
    [
     235,
@@ -118,7 +119,7 @@
   "sea_q10_median_q90": [
    [
     198,
-    189,
+    190,
     164
    ],
    [
@@ -137,14 +138,14 @@
  "sungai": {
   "sumber_vektor": "/home/hatch/workspace/produksi-1204/peta/regional/ne_10m_rivers_lake_centerlines.zip",
   "lisensi": "Natural Earth public domain",
-  "jumlah_garis": 377,
+  "jumlah_garis": 463,
   "nama": [
    "Abay",
    "Adige",
    "Akobo",
    "Al Furat",
    "Albert Nile",
-   "Amapari",
+   "Alima",
    "Amu Darya",
    "Aoukalé",
    "Aras",
@@ -161,11 +162,14 @@
    "Bahr el Jebel",
    "Bakoy",
    "Bamingui",
+   "Banas",
    "Bandama",
    "Bandama Blanc",
    "Bani",
    "Baoulé",
+   "Beas",
    "Benue",
+   "Bhima",
    "Bomu",
    "Borcea",
    "Bratul Chillia",
@@ -173,19 +177,20 @@
    "Bratul Sulina",
    "Bug",
    "Bunga",
+   "Busira",
    "Bénoué",
    "Büyük Menderes",
+   "Cauvery",
+   "Chambal",
    "Chari",
+   "Chenab",
    "Chinko",
-   "Chusovaya",
    "Congo",
    "Damietta Branch",
    "Danube",
-   "Daugava",
    "Desna",
    "Dicle",
    "Dja",
-   "Dnepre",
    "Dniester",
    "Dnipro",
    "Don",
@@ -202,15 +207,19 @@
    "El Bahr el Azraq",
    "Elbe",
    "Ems",
+   "Ertis",
+   "Esil",
    "Esla",
    "Euphrates",
    "Evros",
    "Ferenc Csatorna",
    "Firat",
    "Gambia",
+   "Ganges",
    "Garonne",
    "Genale",
    "Gharraf Canal",
+   "Godävari",
    "Gongola",
    "Guadalquivir",
    "Guadiana",
@@ -220,15 +229,20 @@
    "Helmand",
    "Hindiyah Channel",
    "IJssel",
+   "Ile",
+   "Indus",
    "Inn",
+   "Irtysh",
+   "Ishim",
    "Ismailiya Canal",
    "Ituri",
-   "Jari",
+   "Ivindo",
+   "Jhelum",
    "Jordan",
    "Jubba",
    "Kaduna",
    "Kadéï",
-   "Kama",
+   "Kagera",
    "Karkheh",
    "Khopr",
    "Kibali",
@@ -236,20 +250,23 @@
    "Komoé",
    "Kotto",
    "Koukourou",
+   "Krishna",
    "Kuban",
    "Kura",
    "Kızılırmak",
    "Lek",
-   "Litani",
    "Lobaye",
    "Logone",
    "Loire",
+   "Lokoro",
    "Lom",
+   "Lomami",
    "Lua",
+   "Lualaba",
    "Maas",
+   "Mahi",
    "Main",
    "Mariga",
-   "Maroni",
    "Mbam",
    "Mbini",
    "Mincio",
@@ -261,12 +278,16 @@
    "Mur",
    "Mureș",
    "Nakanbé",
+   "Narmada",
+   "Naryn",
    "Nederrijn",
-   "Neman",
    "Neris",
+   "Ngounie",
    "Niger",
    "Nile",
+   "Ob",
    "Oder",
+   "Ogooué",
    "Oka",
    "Olt",
    "Omo",
@@ -274,6 +295,10 @@
    "Oued Sebou",
    "Ouham",
    "Ouémé",
+   "Palar",
+   "Pamir",
+   "Panj",
+   "Penner",
    "Po",
    "Pripyat",
    "Prut",
@@ -282,6 +307,7 @@
    "Rhine",
    "Rhône",
    "Rosetta Branch",
+   "Ruki",
    "Saint Paul",
    "Sakarya",
    "Sanaga",
@@ -306,11 +332,13 @@
    "Southern Bug",
    "Suez Canal",
    "Sura",
-   "Suriname",
+   "Sutlej",
    "Syr Darya",
    "Sénégal",
    "Tajo",
    "Talkeh",
+   "Tana",
+   "Tapi",
    "Tejo",
    "Tekezé",
    "Tevere",
@@ -320,11 +348,13 @@
    "Tisa",
    "Tisza",
    "Tobol",
+   "Toxkan",
    "Trent",
+   "Tshuapa",
+   "Tungabhadra",
    "Ubangi",
    "Uele",
    "Ural",
-   "Velikaya",
    "Victoria Nile",
    "Vina",
    "Vistula",
@@ -334,11 +364,13 @@
    "Waal",
    "Warta",
    "Weser",
+   "Yamuna",
+   "Yarkant",
    "Yonne",
    "Zarafshon",
    "Zncara"
   ]
  },
- "izin": "Panel perantara UJI penajaman tengah zoom (vonis Skipper 2026-12-28 08:36 'Tajamkan tengah zoom dulu sebelum push'); belum vonis mata, bukan aset terkunci, bukan untuk FINAL sebelum dikunci",
- "catatan_cache": "tile dari cache gabungan lokal (produksi-1258+scratch-prolog-v2+contact-sheet-1204, symlink /tmp/terrarium-gabung), nol unduhan; 1 tile z7 50/46 terpotong di cache dibangun ulang dari 4 tile anak z8 cache yang sama (rata-rata elevasi Terrarium); pusat panel digeser barat 5,33.31 supaya tepi timur menghindari tile z7 x88 terpotong"
+ "izin": "Panel UJI paket 1 engine (rencana 2026-12-28 Komponen A); belum vonis mata Skipper, bukan aset terkunci, bukan untuk FINAL sebelum dikunci",
+ "catatan_cache": "tile z7 cache gabungan lokal (produksi-1258+scratch-prolog-v2+contact-sheet-1204), nol unduhan; 3 tile terpotong dibangun ulang: 7/50/46 rata-rata 4 anak z8; 7/88/43 dan 7/88/51 dari induk z4 11/5 dan 11/6 (detail z4, tampak hanya di span >~90, upscale efektif <2x). Pusat 18,30.45 = pusat frame kamera saat span 120 sehingga tepi timur tertutup panel (cacat sisi kanan buram detik 9, 2026-12-28)"
 }

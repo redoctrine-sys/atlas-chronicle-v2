@@ -101,6 +101,10 @@ from cue_rules import masalah_warna_subtitle, norm_text
 REQUIRED_GATES = ("shotplan_check", "constraint_check", "state_check",
                   "sync_check", "layout_check", "effect_check",
                   "cue_check", "manifest_audit")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset/environment/creator/scripts"))
+from model_30s import cek_format_subtitle  # noqa: E402
+
 STYLE_KEYS = ("font", "font_size", "text_color", "plaque_color",
               "outline_px", "margin_lr_px", "margin_v_px", "alignment")
 REL_FILES = ("background", "rel", "still", "map")
@@ -772,11 +776,13 @@ def main():
                 fail(f"format subtitles style missing {missing}")
             for masalah in masalah_warna_subtitle(style):
                 fail(f"subtitle {masalah}")
-            if not missing and want_final and (style.get("font") != "Alegreya"
-                                 or style.get("font_size") != 24):
-                fail(f"subtitle style {style.get('font')!r} "
-                     f"{style.get('font_size')!r}px != Alegreya 24px "
-                     "[LOCKED ep2 plaque]")
+            if not missing and want_final and (
+                    style.get("font") != "Alegreya"
+                    or cek_format_subtitle(style.get("font_size"))):
+                fail(f"subtitle style {style.get('font')!r} Fontsize "
+                     f"{style.get('font_size')!r} != Alegreya 28 px = "
+                     "Fontsize 41 [LOCKED ep2 plaque, ukuran vonis "
+                     "Skipper 2026-12-28 13:27]")
         except Exception as e:
             fail(f"format_file unreadable: {e}")
     if not man.get("font_dir"):

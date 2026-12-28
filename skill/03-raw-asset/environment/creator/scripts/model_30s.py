@@ -385,6 +385,71 @@ BLEND_AKHIR_ZOOM_FRAME = 8
 FEATHER_TEPI_PANEL_PX_1920 = 24.0
 AMBANG_GRADIEN_COVERAGE_TEPI_PANEL = 0.08
 
+# Komposit panel bertingkat (cacat Skipper 2026-12-28: frame
+# abu-biru, bingkai/kotak detik 24-25, strip berpiksel
+# detik 9): tepi panel hanya di-taper ke dalam rect. Angka
+# checker, bukan angka Skipper.
+TAPER_PANEL_MAKS_PX_1920 = 420.0
+TAPER_PANEL_MIN_PX = 24.0
+# Penghalusan gerigi tepi mask wash (sigma px pada 1920).
+MASK_HALUS_SIGMA_PX_1920 = 3.0
+# Lapisan garis sungai hanya garis: piksel ber-alpha di
+# frame di atas fraksi ini = layer penuh (frame abu-biru).
+SUNGAI_FRAKSI_PIKSEL_MAKS = 0.15
+# Jalan vs pin: simpang proyeksi kota yang sama di layer
+# jalan (bbox frame) dan layer pin (kamera) maks (px).
+SIMPANG_JALAN_PIN_MAKS_PX = 4.0
+
+
+def cek_lapisan_sungai(fraksi_piksel):
+    """[FAIL] layer sungai menutup frame (bukan garis)."""
+    if fraksi_piksel > SUNGAI_FRAKSI_PIKSEL_MAKS:
+        return ["layer sungai menutup %.0f%% frame > %.0f%%: "
+                "alpha garis hilang, frame abu-biru (cacat "
+                "Skipper 2026-12-28 detik 23)"
+                % (100 * fraksi_piksel,
+                   100 * SUNGAI_FRAKSI_PIKSEL_MAKS)]
+    return []
+
+
+def cek_jalan_sejajar(simpang_px):
+    """[FAIL] node jalan bergeser dari pin kota yang sama."""
+    if simpang_px > SIMPANG_JALAN_PIN_MAKS_PX:
+        return ["jalan vs pin simpang %.1fpx > %.0fpx: titik "
+                "kota dobel saat zoom (cacat Skipper "
+                "2026-12-28 detik 24)"
+                % (simpang_px, SIMPANG_JALAN_PIN_MAKS_PX)]
+    return []
+
+
+def cek_tata_label(tata, settle=False):
+    """[FAIL] tata nama-pin frame.
+
+    tata: {tabrak_label_pin, tabrak_label_label,
+    pin_tanpa_nama, nama_tanpa_pin, kota_disembunyikan}.
+    Tabrakan dan pasangan putus FAIL di semua frame; kota
+    penuh alpha di frame yang disembunyikan karena tak ada
+    tempat FAIL hanya di frame settle.
+    """
+    out = []
+    for kunci, pesan in (
+            ("tabrak_label_pin", "nama menimpa pin/medali"),
+            ("tabrak_label_label", "nama menimpa nama"),
+            ("pin_tanpa_nama", "pin tanpa nama"),
+            ("nama_tanpa_pin", "nama tanpa pin")):
+        if tata.get(kunci):
+            out.append("%s: %r (Skipper 2026-12-28)"
+                       % (pesan, tata[kunci]))
+    if settle and tata.get("wilayah_hilang"):
+        out.append("label wilayah wajib tidak tergambar di frame "
+                   "settle (di luar frame/kalah cap/tabrakan): %r "
+                   "(2026-12-28)" % tata["wilayah_hilang"])
+    if settle and tata.get("kota_disembunyikan"):
+        out.append("kota hilang di frame settle, tak ada "
+                   "tempat nama: %r" % tata["kota_disembunyikan"])
+    return out
+
+
 # --- Panel DEM palet v4 per lokasi (Lane A paket 1, 2026-12-28):
 # konstanta terpusat di sini, jangan disebar ke script panel.
 # Status panel UJI sampai vonis mata Skipper (keputusan tertunda
@@ -421,7 +486,7 @@ TILE_DENSITAS_MIN = 1.5           # densitas tile >= 1,5x densitas frame
 # 360->120->64->40->24 maks langkah 3,0/upscale 3,0 PASS.
 # Panel world Mercator DEM murni sah (vonis Skipper
 # 2026-12-28 09:32 "Gapapa" + 09:56 unduh tile DEM
-# world): satu proyeksi leg world->Baghdad, yang berubah
+# world): satu proyeksi leg world->subjek, yang berubah
 # hanya labeling. Robinson1920 tetap sah untuk panel
 # world lama asal anchor_xy cocok proyeksi terdeklarasi
 # (gate jalur kamera menolak anchor salah proyeksi =
@@ -431,6 +496,45 @@ TILE_DENSITAS_MIN = 1.5           # densitas tile >= 1,5x densitas frame
 RASIO_LANGKAH_PANEL_MAKS = 3.2
 RASIO_UPSCALE_EFEKTIF_MAKS = 3.0
 SPAN_WORLD_ROBINSON_MIN = 180.0
+
+
+def upscale_wilayah_maks(panel_rect, ukuran=(1920, 1080), sel=10):
+    """Upscale efektif TERBURUK di wilayah frame.
+
+    panel_rect: [(rect(x0,y0,x1,y1) koordinat frame, faktor
+    upscale = piksel frame per piksel sumber, bobot 0..1)].
+    Tiap titik grid memakai panel paling tajam yang menutupnya
+    (bobot >= 0,5); titik di luar semua rect memakai panel
+    dasar (rect pertama, yang tergambar di bawahnya). Celah
+    tanpa piksel bukan cacat upscale dan tidak diukur di sini.
+    cek_rasio_upscale_
+    zoom hanya menilai tangga span dan menganggap panel berikut
+    menutup seluruh frame: panel berpusat geser meninggalkan
+    satu SISI frame memakai panel dunia (sisi kanan buram).
+    """
+    w, h = ukuran
+    xs = [(i + 0.5) * sel for i in range(w // sel)]
+    ys = [(j + 0.5) * sel for j in range(h // sel)]
+    pakai = [(r, f) for r, f, b in panel_rect if b >= 0.5]
+    terburuk = 0.0
+    for y in ys:
+        for x in xs:
+            f = min((f for r, f in pakai
+                     if r[0] <= x <= r[2] and r[1] <= y <= r[3]),
+                    default=panel_rect[0][1])
+            terburuk = max(terburuk, f)
+    return terburuk
+
+
+def cek_upscale_wilayah(faktor):
+    """[FAIL] satu wilayah frame ter-upscale di atas ambang."""
+    if faktor > RASIO_UPSCALE_EFEKTIF_MAKS + 0.01:
+        return ["sebagian frame ter-upscale %.2fx > ambang checker "
+                "%.1fx: sisi frame buram (panel halus tidak "
+                "menutup frame; pusatkan panel pada frame kamera "
+                "dari sumber, 2026-12-28)"
+                % (faktor, RASIO_UPSCALE_EFEKTIF_MAKS)]
+    return []
 
 
 def cek_rasio_upscale_zoom(panel):
@@ -685,7 +789,7 @@ def cek_kontinuitas_zoom(panel, pemetaan=None):
 
 
 # Kurva acuan visual klip 30s block-result (cek frame
-# 2026-12-28): zoom world->Baghdad span24 mulai 9,435s
+# 2026-12-28): zoom world->subjek span24 mulai 9,435s
 # durasi 3,0s, span efektif awal 398,2 (skala Robinson
 # Baghdad 4,82px/deg, bukan bbox 360), label negara/
 # kota/road ramp span yang sama. Bukti paket1 zoom 6,0s:
@@ -734,7 +838,7 @@ def cek_timing_furniture(panel, pemetaan=None,
         if durasi_zoom_detik > hi:
             gagal.append(
                 "timing furniture belakangan: durasi zoom "
-                "world->Baghdad %.1fs vs klip 30s %.1fs "
+                "world->subjek %.1fs vs klip 30s %.1fs "
                 "(ambang checker %.1f-%.1fs): label/font/"
                 "road ramp span sama tapi penuh %.1fx lebih "
                 "lambat dalam waktu zoom (cacat Skipper "
@@ -744,7 +848,7 @@ def cek_timing_furniture(panel, pemetaan=None,
         elif durasi_zoom_detik < lo:
             gagal.append(
                 "timing furniture terlalu awal: durasi zoom "
-                "world->Baghdad %.1fs vs klip 30s %.1fs "
+                "world->subjek %.1fs vs klip 30s %.1fs "
                 "(ambang checker %.1f-%.1fs)"
                 % (durasi_zoom_detik, DURASI_ZOOM_30S, lo, hi))
     for e in (0.0, 0.5, 0.75, 0.9):
@@ -1121,26 +1225,85 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
 # angka/cek bersama gate 04, adapter/renderer 05, gate 08.
 # Angka px = perkiraan mata Sonnet pada 1920x1080, dipakai
 # sebagai target checker, bukan vonis baru Skipper.
-SONNET_KOTA_REGIONAL = (
-    "Damascus", "Basra", "Isfahan", "Angora", "Iconium",
-    "Antioch", "Jerusalem", "Maragheh", "Kermanshah",
-    "Shiraz", "Mosul", "Aleppo", "Edessa")
-SONNET_KOTA_LOKAL = (
-    "Kirkuk", "Tikrit", "Samarra", "Ilam", "Karbala",
-    "Hillah", "Kut", "Kufa", "Dezful", "Shushtar",
-    "Amarah", "Ahvaz", "Najaf", "Wasit")
-SONNET_LABEL_WILAYAH_WAJIB = (
-    "MONGOL EMPIRE", "ABBASID CALIPHATE",
-    "MAMLUK SULTANATE", "Syria", "Arabia", "Persia",
-    "Anatolia", "Caspian Sea")
-SONNET_SUNGAI_WAJIB = ("Tigris", "Euphrates", "Karun")
-SONNET_PIN_TINGGI = {"baghdad": 58, "penting": 30,
-                     "sekunder": 22, "baghdad_world": 14}
+# Nama/daftar/koordinat blok TIDAK di engine (preventif
+# U/P/L, vonis Skipper 2026-12-28 15:17 "Oke terapkan"):
+# subjek kota, kota regional/lokal, label wilayah wajib +
+# koordinatnya, sungai wajib, chip tanggal, prioritas label
+# tinggal di beat["data_blok"] (data blok, lingkup L).
+# Uji blok asing membuktikan daftar lama di engine membuat
+# gate "meminta Baghdad" (13 FAIL, nol cacat sungguhan).
+
+# Model prolog TERKUNCI vonis Skipper 2026-12-28 15:13 WIB
+# persis: "Kunci ini. Perbaiki reponya juga jika ada", atas
+# bukti highlighter kota besar sha256 di bawah (checklist
+# pra-tampil 28/28 PASS, gate 08 nol temuan). Terkunci =
+# model/grammar prolog ini; aset UJI/TEST di dalamnya (panel
+# DEM, mask, road, collage) TIDAK ikut terkunci. Aleppo dan
+# Jerusalem sekunder tanpa highlighter apa adanya, menunggu
+# vonis terpisah. Tepi lunak 8,83-8,96 dtk tercatat; unduh
+# 608 tile z5 TIDAK dilakukan tanpa vonis.
+MODEL_PROLOG_TERKUNCI = {
+    "vonis": "Kunci ini. Perbaiki reponya juga jika ada",
+    "tanggal_wib": "2026-12-28 15:13",
+    "bukti_sha256": "18b48f32e45ddee4610bf5346fe9c1a34693f4cec610da8933f7f617c89ae7cd",
+    "checklist": "28/28 PASS", "gate08_temuan": 0,
+    "kota_highlighter": ("Baghdad", "Damascus", "Basra",
+        "Isfahan", "Angora", "Iconium", "Antioch", "Mosul"),
+    "sekunder_tanpa_highlighter_menunggu_vonis": (
+        "Aleppo", "Jerusalem"),
+    "sisa_tercatat": "tepi lunak 8,83-8,96 dtk; 608 tile "
+                     "z5 tidak diunduh tanpa vonis"}
+# Koordinat label wilayah model terkunci kini di
+# data_blok.label_wilayah_koordinat beat prolog (data
+# produksi shot-manifest), bukan konstanta engine.
+
+
+def cek_label_wilayah_koordinat(labels, koordinat=None):
+    """Label wilayah wajib di koordinat data_blok-nya;
+    koordinat lama di luar frame settle = FAIL. Tanpa
+    koordinat di data blok, tidak ada yang dipaksakan."""
+    out = []
+    for lab in labels or []:
+        nama = _nama_item(lab)
+        wajib = (koordinat or {}).get(nama)
+        if wajib is None or lab.get("lonlat") is None:
+            continue
+        if tuple(lab["lonlat"]) != tuple(wajib):
+            out.append(
+                f"label wilayah {nama!r} lonlat "
+                f"{lab['lonlat']!r} wajib {list(wajib)!r} "
+                "(koordinat data_blok beat ini)")
+    return out
+# Label wajib harus TERGAMBAR (bukan hanya dideklarasi) di
+# frame settle regional (span >= angka checker ini); di zoom
+# lebih dekat label region memang fade/keluar frame.
+SONNET_WILAYAH_SPAN_MIN = 20.0
+SONNET_PIN_TINGGI = {"subjek": 58, "penting": 30, "lokal": 28,
+                     "sekunder": 22, "subjek_world": 14}
 SONNET_LABEL_PIN_GAP_PX = 8
+# Kartu subtitle: bentuk plakat §1O vonis 11, DIPERBESAR vonis
+# Skipper 2026-12-28 13:27 WIB "subtitle bagian bawah lebih
+# besar sedikit": em 24 -> 28 px (+16,7%), tinggi 48 -> 56,
+# radius 10 -> 12, lebar teks+52 -> +60, dasar y1029 tetap.
 SONNET_SUBTITLE_GEOMETRI = {
-    "font_px": 40, "h": 76, "r": 12, "lebar_tambah": 72,
-    "y": 950, "outline_w": 2, "shadow_offset": (5, 6)}
-SONNET_CHIP_TANGGAL = "10 Feb 1258"
+    "font_px": 28, "h": 56, "r": 12, "lebar_tambah": 60,
+    "y": 973, "outline_w": 2, "shadow_offset": (4, 5)}
+# libass Fontsize = tinggi sel (winAscent+winDescent), bukan
+# em: Alegreya (1123+345)/1000 -> 28 px em = Fontsize 41.
+ASS_FONTSIZE_ALEGREYA_28PX = 41
+# Format "subtitles.card" assembly 07 (kartu satu kesatuan).
+SONNET_SUBTITLE_KARTU = {
+    "font_file": "Alegreya.ttf", "font_px": 28, "height_px": 56,
+    "line_gap_px": 6, "radius_px": 12, "pad_total_px": 60,
+    "bottom_px": 51, "outline_px": 2, "shadow_offset_px": [4, 5]}
+# Highlighter nama kota besar (vonis Skipper 2026-12-28 13:27
+# WIB "border kota besar lebih baik diberi highlighter seperti
+# tahun itu"): bahasa visual chip tahun keadaan diam (bukan
+# blip merah): parchment, garis (138,106,59), r6, bayangan 4/5.
+SOROT_KOTA = {
+    "fill": (248, 235, 203, 242), "outline": (138, 106, 59, 255),
+    "bayangan": (62, 44, 28, 80), "shadow_offset": (4, 5),
+    "r": 6, "outline_w": 2, "pad_x": 8, "pad_y": 3}
 SONNET_ATRIBUSI = ("Map data: Cliopatria (Seshat Global "
                    "History Databank), CC BY 4.0")
 SONNET_WORLD_FURNITURE_WAJIB = (
@@ -1214,46 +1377,46 @@ def cek_pasangan_label_pin(labels, pins):
     return out
 
 
-def cek_gelombang_kota(labels):
-    """Sonnet 3: daftar regional/lokal persis gelombang 30s."""
+def cek_gelombang_kota(labels, data_blok=None):
+    """Sonnet 3: gelombang kota persis daftar data_blok."""
+    d = data_blok or {}
     out, per = [], {}
     for lab in labels or []:
         if str(lab.get("kelas", "")).startswith("kota-"):
             per[_nama_item(lab)] = lab.get("gelombang")
-    for nama in SONNET_KOTA_REGIONAL:
+    for nama in d.get("kota_regional") or ():
         if nama in per and per[nama] != "regional":
-            out.append(f"kota regional 30s {nama!r} gelombang "
-                       f"{per[nama]!r} wajib regional zoom "
-                       "pertama (Sonnet 3)")
-    for nama in SONNET_KOTA_LOKAL:
+            out.append(f"kota regional data_blok {nama!r} "
+                       f"gelombang {per[nama]!r} wajib "
+                       "regional zoom pertama (Sonnet 3)")
+    for nama in d.get("kota_lokal") or ():
         if nama in per and per[nama] != "lokal":
-            out.append(f"kota lokal 30s {nama!r} gelombang "
-                       f"{per[nama]!r} wajib lokal zoom kedua, "
-                       "bukan tumpahan regional (Sonnet 3)")
+            out.append(f"kota lokal data_blok {nama!r} "
+                       f"gelombang {per[nama]!r} wajib lokal "
+                       "zoom kedua, bukan tumpahan regional "
+                       "(Sonnet 3)")
     return out
 
 
 def cek_label_wilayah_wajib(labels, wajib=None):
     """Sonnet 4: label negara/wilayah 30s tidak boleh hilang."""
     ada = {_nama_item(l) for l in labels or []}
-    return [f"label wilayah wajib 30s {n!r} hilang "
-            "(Sonnet 4)" for n in (wajib or
-            SONNET_LABEL_WILAYAH_WAJIB) if n not in ada]
+    return [f"label wilayah wajib data_blok {n!r} hilang "
+            "(Sonnet 4)" for n in (wajib or ()) if n not in ada]
 
 
-def cek_sungai_tampil(panel, labels=None):
-    """Sonnet 2: tiap panel wajib sungai_ref + label sungai;
-    tulisan tanpa garis sungai FAIL."""
+def cek_sungai_tampil(panel, labels=None, sungai_wajib=()):
+    """Sonnet 2: tiap panel wajib sungai_ref + label sungai
+    data_blok; tulisan tanpa garis sungai FAIL."""
     out = []
     for i, p in enumerate(panel or []):
         if not (p.get("sungai_ref") or p.get("sungai")):
             out.append(f"panel[{i}] tanpa sungai_ref: garis "
-                       "Tigris/Euphrates/Karun wajib layer "
-                       "sungai-jalan, bukan hanya tulisan "
-                       "(Sonnet 2)")
+                       "sungai wajib layer sungai-jalan, "
+                       "bukan hanya tulisan (Sonnet 2)")
     if labels is not None:
         teks = {_nama_item(l) for l in labels}
-        for n in SONNET_SUNGAI_WAJIB:
+        for n in sungai_wajib or ():
             if f"{n} R." not in teks:
                 out.append(f"label sungai {n} R. hilang "
                            "(Sonnet 2)")
@@ -1296,7 +1459,62 @@ def cek_artefak_sambungan(metrik):
     return out
 
 
-def cek_pin_hierarki(pins):
+def peran_pin(nama, gelombang, kelas, subjek=None):
+    """Tier visual: kota subjek data_blok medali; regional
+    sekunder (kota-tambahan) cokelat kecil; kota lokal
+    merah; regional penting merah. Subjek dari data blok,
+    bukan nama kota di engine."""
+    if subjek and nama == subjek:
+        return "subjek"
+    if gelombang == "lokal":
+        return "lokal"
+    if kelas == "kota-tambahan":
+        return "sekunder"
+    return "penting"
+
+
+def kota_disorot(nama, gelombang, kelas, subjek=None):
+    """Kota besar ber-highlighter: subjek data_blok +
+    regional penting gelombang pertama; sekunder dan
+    lokal tidak."""
+    return str(kelas).startswith("kota-") and peran_pin(
+        nama, gelombang, kelas, subjek) in ("subjek", "penting")
+
+
+def cek_sorot_kota(labels, tergambar, disorot, subjek=None):
+    """Vonis 13:27: nama kota tergambar ber-highlighter persis
+    bila kota besar. labels = daftar label beat; tergambar /
+    disorot = nama kota di satu frame."""
+    if disorot is None:
+        return ["highlighter kota NOT MEASURED (label_sorot "
+                "tidak dideklarasikan)"]
+    info = {_nama_item(l): l for l in labels or []
+            if str(l.get("kelas", "")).startswith("kota-")}
+    out = []
+    for nama in tergambar or []:
+        lab = info.get(nama, {})
+        wajib = kota_disorot(nama, lab.get("gelombang"),
+                             lab.get("kelas"), subjek)
+        if wajib and nama not in disorot:
+            out.append(f"kota besar {nama!r} tanpa highlighter")
+        if not wajib and nama in disorot:
+            out.append(f"kota kecil/sekunder {nama!r} diberi "
+                       "highlighter")
+    out += [f"highlighter tanpa nama tergambar {n!r}"
+            for n in disorot if n not in (tergambar or [])]
+    return out
+
+
+def cek_format_subtitle(font_size):
+    """Ukuran subtitle burn-in ep2+ (vonis 13:27)."""
+    if str(font_size) != str(ASS_FONTSIZE_ALEGREYA_28PX):
+        return [f"subtitle Fontsize {font_size!r} wajib "
+                f"{ASS_FONTSIZE_ALEGREYA_28PX} (Alegreya 28 px, "
+                "vonis Skipper 2026-12-28 13:27)"]
+    return []
+
+
+def cek_pin_hierarki(pins, subjek=None):
     """Sonnet 7: tier aset terkunci besar/sedang/kecil +
     tinggi target; marker code tidak dikarang di sini."""
     out = []
@@ -1311,20 +1529,15 @@ def cek_pin_hierarki(pins):
                        "city-pin terkunci besar|sedang|kecil "
                        "(Sonnet 7)")
             continue
-        wajib = ("besar" if nama == "Baghdad" else
-                 "sedang" if pin.get("gelombang") == "regional"
-                 or pin.get("kelas") == "kota-penting"
-                 else "kecil")
+        peran = peran_pin(nama, pin.get("gelombang"),
+                          pin.get("kelas"), subjek)
+        wajib = {"subjek": "besar", "penting": "sedang",
+                 "lokal": "sedang", "sekunder": "kecil"}[peran]
         if tier != wajib:
             out.append(f"pin {nama!r} tier {tier} wajib "
-                       f"{wajib} hierarki merah/cokelat 30s "
-                       "(Sonnet 7)")
-        target = (SONNET_PIN_TINGGI["baghdad"]
-                  if nama == "Baghdad" else
-                  SONNET_PIN_TINGGI["penting"]
-                  if pin.get("gelombang") == "regional"
-                  or pin.get("kelas") == "kota-penting"
-                  else SONNET_PIN_TINGGI["sekunder"])
+                       f"{wajib} ({peran}) hierarki merah/"
+                       "cokelat 30s (Sonnet 7)")
+        target = SONNET_PIN_TINGGI[peran]
         tinggi = pin.get("tinggi")
         if not _angka(tinggi) or abs(tinggi - target) > 4:
             out.append(f"pin {nama!r} tinggi {tinggi!r} "
@@ -1333,25 +1546,32 @@ def cek_pin_hierarki(pins):
 
 
 def cek_subtitle_chip_30s(subtitle_kartu, chip,
-                          geometri=None, wajib_tanggal=False):
+                          geometri=None, wajib_tanggal=False,
+                          chip_tanggal=None):
     """Sonnet 8: kartu krem besar + chip tanggal 30s."""
     out = []
     g = geometri or SONNET_SUBTITLE_GEOMETRI
-    if g.get("font_px", 0) < 36 or g.get("h", 0) < 64:
-        out.append(f"geometri subtitle {g!r} terlalu kecil; "
-                   "kartu krem besar 30s font>=36 h>=64 "
-                   "(Sonnet 8)")
+    if g.get("font_px") != 28 or g.get("h") != 56 \
+            or not g.get("shadow_offset") or not g.get("outline_w"):
+        out.append(f"geometri subtitle {g!r} bukan kartu 30s "
+                   "berbingkai berbayang Alegreya 28 px h56 "
+                   "(Sonnet 8, vonis 2026-12-28 13:27)")
     for k in subtitle_kartu or []:
         teks = str(k.get("teks") or "")
         if teks.lower().startswith("zoom toward"):
             out.append(f"subtitle {teks!r} terbaca instruksi "
                        "adegan, bukan VO terkunci (Sonnet 8)")
-    if wajib_tanggal and not any(
-            str(c.get("teks")) == SONNET_CHIP_TANGGAL
+    if wajib_tanggal and not chip_tanggal:
+        out.append("chip tanggal wajib tetapi "
+                   "data_blok.chip_tanggal hilang; tanggal "
+                   "blok tinggal di data blok (Sonnet 8)")
+    elif wajib_tanggal and not any(
+            str(c.get("teks")) == chip_tanggal
             and c.get("tahun_berubah") is False
             for c in chip or []):
-        out.append(f"chip tanggal {SONNET_CHIP_TANGGAL!r} "
-                   "tahun_berubah=false hilang; tahun sama, blip merah dilarang (Sonnet 8)")
+        out.append(f"chip tanggal {chip_tanggal!r} "
+                   "tahun_berubah=false hilang; tahun sama, "
+                   "blip merah dilarang (Sonnet 8)")
     return out
 
 
@@ -1373,19 +1593,34 @@ def cek_world_furniture(deklarasi):
 def cek_sonnet_1_9(labels=None, pins=None, panel=None,
                    wash=None, subtitle_kartu=None, chip=None,
                    world_furniture=None, artefak=None,
-                   wajib_wilayah=None, wajib_tanggal=False):
-    """Agregat daftar Sonnet 1-9 satu pintu gate/adapter."""
+                   wajib_wilayah=None, wajib_tanggal=False,
+                   data_blok=None):
+    """Agregat daftar Sonnet 1-9 satu pintu gate/adapter.
+
+    Nama/daftar/koordinat dari data_blok beat (lingkup L);
+    tanpa data_blok = FAIL tertutup, engine tidak lagi
+    memaksakan isi prolog Baghdad ke blok lain."""
+    d = data_blok or {}
     out = []
+    if not data_blok:
+        out.append("data_blok hilang: subjek/daftar kota/"
+                   "label wilayah/sungai/chip wajib di data "
+                   "blok, bukan engine (preventif U/P/L)")
     out += cek_pasangan_label_pin(labels, pins)          # 1
-    out += cek_sungai_tampil(panel, labels)              # 2
-    out += cek_gelombang_kota(labels)                    # 3
-    out += cek_label_wilayah_wajib(labels, wajib_wilayah)  # 4
+    out += cek_sungai_tampil(panel, labels,
+                             d.get("sungai_wajib"))      # 2
+    out += cek_gelombang_kota(labels, d)                 # 3
+    out += cek_label_wilayah_wajib(
+        labels, wajib_wilayah or d.get("label_wilayah_wajib"))  # 4
+    out += cek_label_wilayah_koordinat(
+        labels, d.get("label_wilayah_koordinat"))        # 4b
     out += cek_wash_temporal(wash)                       # 5
     if artefak is not None:
         out += cek_artefak_sambungan(artefak)            # 6
-    out += cek_pin_hierarki(pins)                        # 7
+    out += cek_pin_hierarki(pins, d.get("subjek_kota"))  # 7
     out += cek_subtitle_chip_30s(
-        subtitle_kartu, chip, wajib_tanggal=wajib_tanggal)  # 8
+        subtitle_kartu, chip, wajib_tanggal=wajib_tanggal,
+        chip_tanggal=d.get("chip_tanggal"))              # 8
     if world_furniture is not None:
         out += cek_world_furniture(world_furniture)      # 9
     return out

@@ -202,6 +202,71 @@ def load_style(man, manifest_path):
     return style, fmt_path
 
 
+CARD_KEYS = ("font_file", "font_px", "height_px", "line_gap_px",
+             "radius_px", "pad_total_px", "bottom_px", "outline_px",
+             "shadow_offset_px")
+
+
+def path_kartu(w, h, r):
+    """Perintah gambar ASS kotak bersudut bulat (0,0)-(w,h)."""
+    w, h, r = round(w), round(h), round(min(r, w / 2, h / 2))
+    k = round(r * 0.448)  # titik kontrol bezier seperempat lingkaran
+    return (f"m {r} 0 l {w - r} 0 b {w - k} 0 {w} {k} {w} {r} "
+            f"l {w} {h - r} b {w} {h - k} {w - k} {h} {w - r} {h} "
+            f"l {r} {h} b {k} {h} 0 {h - k} 0 {h - r} "
+            f"l 0 {r} b 0 {k} {k} 0 {r} 0")
+
+
+def _emit_kartu(ass, cues, style, gaya, man, manifest_path,
+                lebar_frame, tinggi_frame):
+    """Satu kartu utuh per cue: bayangan + plakat bulat berbingkai
+    (gambar vektor, style PlaqueBingkai) lalu tiap baris teks
+    di atasnya (style Plaque). Lebar = baris terpanjang + pad."""
+    from PIL import ImageFont
+    missing = [k for k in CARD_KEYS if k not in gaya]
+    if missing:
+        raise ValueError(f"format card tanpa {missing}")
+    font_dir = pathlib.Path(man.get("font_dir") or "")
+    if not font_dir.is_absolute():
+        font_dir = pathlib.Path(manifest_path).resolve().parent / font_dir
+    font = ImageFont.truetype(str(font_dir / gaya["font_file"]),
+                              gaya["font_px"])
+    teks_col = ass_colour(style["text_color"])
+    isi = ass_colour(style["plaque_color"])[4:]
+    bingkai = ass_colour(style["border_color"])[4:]
+    bayang = ass_colour(style["shadow_color"])[4:]
+    i = next(i for i, x in enumerate(ass)
+             if x.startswith("Style: Plaque,"))
+    dasar = (f"{style['font']},{style['font_size']},{teks_col},"
+             f"{ass_colour(style['plaque_color'])},"
+             f"{ass_colour(style['plaque_color'])},0,1,0,0,"
+             f"{style['alignment']},0,0,0")
+    ass[i] = "Style: Plaque," + dasar
+    ass.insert(i + 1, "Style: PlaqueBingkai," + dasar)
+    dx, dy = gaya["shadow_offset_px"]
+    langkah = gaya["font_px"] + gaya["line_gap_px"]
+    for s, e, ls, burn, _id in cues:
+        if not burn:
+            continue
+        w = max(font.getlength(x) for x in ls) + gaya["pad_total_px"]
+        h = gaya["height_px"] + langkah * (len(ls) - 1)
+        x0 = round((lebar_frame - w) / 2)
+        y0 = round(tinggi_frame - gaya["bottom_px"] - h)
+        jalur = path_kartu(w, h, gaya["radius_px"])
+        waktu = f"{ts_ass(s)},{ts_ass(e)}"
+        ass.append(f"Dialogue: 0,{waktu},PlaqueBingkai,,0,0,0,,"
+                   f"{{\\an7\\pos({x0 + dx},{y0 + dy})\\bord0"
+                   f"\\1c&H{bayang}&\\1a&H99&\\p1}}{jalur}")
+        ass.append(f"Dialogue: 1,{waktu},PlaqueBingkai,,0,0,0,,"
+                   f"{{\\an7\\pos({x0},{y0})\\bord{gaya['outline_px']}"
+                   f"\\1c&H{isi}&\\3c&H{bingkai}&\\p1}}{jalur}")
+        atas = y0 + gaya["height_px"] / 2
+        for n, baris in enumerate(ls):
+            ass.append(f"Dialogue: 2,{waktu},Plaque,,0,0,0,,"
+                       f"{{\\an5\\pos({lebar_frame // 2},"
+                       f"{round(atas + langkah * n)})}}{baris}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
@@ -407,8 +472,49 @@ def main():
            "", "[Events]",
            "Format: Layer, Start, End, Style, Name, MarginL, MarginR, "
            "MarginV, Effect, Text"]
-    ass += [f"Dialogue: 0,{ts_ass(s)},{ts_ass(e)},Plaque,,0,0,0,,"
-            + "\\N".join(ls) for s, e, ls, burn, _id in cues if burn]
+    kartu_gaya = style.get("card")
+    if kartu_gaya:
+        try:
+            _emit_kartu(ass, cues, style, kartu_gaya, man, a.manifest,
+                        int(out["width"]), int(out["height"]))
+        except Exception as e:
+            print(f"cannot run: kartu subtitle: {e}")
+            return 2
+    else:
+        for s, e, ls, burn, lid in cues:
+            if burn and len(ls) > 1:
+                problems.append(
+                    f"{lid}: kartu dua baris tanpa format 'card': "
+                    "BorderStyle 3 libass menggambar satu kotak per "
+                    "baris (berundak); wajib satu kartu utuh")
+    tebal_bingkai = 0 if kartu_gaya else style.get("border_px", 0)
+    if tebal_bingkai:
+        # Kartu berbingkai ala 30s (T-08 / §1O vonis 11):
+        # layer 0 kotak warna bingkai + bayangan gelap, layer 1
+        # plakat krem di atasnya menyisakan bingkai.
+        warna = ass_colour(style["border_color"])
+        bayang = ass_colour(style["shadow_color"])
+        idx = next(i for i, x in enumerate(ass)
+                   if x.startswith("Style: Plaque,"))
+        isi = ass[idx].split(",")
+        isi[9] = "0"  # bayangan pindah ke layer bingkai
+        ass[idx] = ",".join(isi)
+        ass.insert(idx + 1, (
+            f"Style: PlaqueBingkai,{style['font']},"
+            f"{style['font_size']},{warna},{warna},{bayang},0,3,"
+            f"{style['outline_px'] + tebal_bingkai},"
+            f"{style.get('shadow_px', 0)},{style['alignment']},"
+            f"{style['margin_lr_px']},{style['margin_lr_px']},"
+            f"{style['margin_v_px']}"))
+    for s, e, ls, burn, _id in ([] if kartu_gaya else cues):
+        if not burn:
+            continue
+        teks = "\\N".join(ls)
+        if tebal_bingkai:
+            ass.append(f"Dialogue: 0,{ts_ass(s)},{ts_ass(e)},"
+                       f"PlaqueBingkai,,0,0,0,,{teks}")
+        ass.append(f"Dialogue: {1 if tebal_bingkai else 0},"
+                   f"{ts_ass(s)},{ts_ass(e)},Plaque,,0,0,0,,{teks}")
     pathlib.Path(a.ass).write_text("\n".join(ass) + "\n")
     if not any(c[3] for c in cues):
         problems.append("ASS has no Dialogue cues (every line "

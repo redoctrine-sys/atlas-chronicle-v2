@@ -1,5 +1,26 @@
 # Changelog — story-and-shots
 
+## [2.15.12] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 15:17 WIB persis: "Oke terapkan" (preventif Sonnet tidak terlalu spesifik + pendapat Kowalski). Tanpa commit/push.
+- What: manifest prolog v3 data_blok lingkup L; gate 04 membaca data_blok.
+- Why: uji blok asing membuktikan overfit (13 FAIL gate meminta Baghdad, nol cacat sungguhan); kualitas sama tanpa mengikat blok lain; profil/ belum dibangun, tile tidak diunduh, konflik wash/tekstur/subtitle tidak diputuskan diam-diam.
+- Tests: test_blok_asing_overfit, test_checklist_pra_tampil, test_sorot_kota, test_cacat_visual, test_model_30s + render bukti ulang (laporan paket).
+
+## [2.15.11] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 15:13 WIB persis: "Kunci ini. Perbaiki reponya juga jika ada". Tanpa commit/push, paket siap push menunggu perintah Skipper.
+- What: manifest prolog v3 koordinat/sisi label terkunci masuk data produksi; gate 04 via cek_sonnet_1_9.
+- Why: kunci model prolog bukti sha 18b48f32e45ddee4610bf5346fe9c1a34693f4cec610da8933f7f617c89ae7cd (checklist 28/28, gate 08 nol); propagasi + recheck 3x acuan terkunci.
+- Tests: gate/tes terkait + recheck tertulis di laporan paket; aset UJI/TEST tidak ikut terkunci.
+
+## [2.15.10] - 2026-12-28
+
+- Who: Claude Sonnet, tugas perbaikan cacat visual prolog. Tanpa commit/push.
+- What: Contoh manifest prolog v3: tier/tinggi pin mengikuti peran 30s.
+- Why: review ulang bukti 3a49451c vs klip 30s.
+- Tests: test_cacat_visual_20261228 + tes terkait; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
 ## [2.15.9] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.

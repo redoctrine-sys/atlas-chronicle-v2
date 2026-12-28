@@ -41,8 +41,11 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 
 ## §2 Furniture text (T-08, T-10–T-15, T-18)
 
-- [LOCKED Skipper 2026-12-22] Subtitle plaque text (T-08): Alegreya
-  24 px/1080p, max 2 lines × 42 chars, bottom-centre, hidden only
+- [LOCKED Skipper 2026-12-22; ukuran diganti Skipper 2026-12-28
+  13:27 "subtitle bagian bawah lebih besar sedikit": 28 px, lihat
+  environment "Highlighter kota besar dan ukuran subtitle"]
+  Subtitle plaque text (T-08): Alegreya
+  28 px/1080p, max 2 lines × 42 chars, bottom-centre, hidden only
   during quote cards. Plaque shape: T8 below.
 - [LOCKED Skipper 2026-12-28 07:03 "Kunci kelimanya sesuai
   saranmu" vonis 3] Subtitle **dibakar di 07-assembly**
@@ -232,4 +235,12 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 
 ## Sonnet 1-9 (2026-12-28)
 
-chip tanggal 10 Feb 1258 + kartu subtitle krem besar dicatat; font subtitle Alegreya 24 terkunci berkonflik visual kartu 30s, menunggu vonis mata Skipper.
+chip tanggal 10 Feb 1258. Kartu 30s memakai Alegreya 24 px yang sama dengan kunci: catatan "konflik font" sebelumnya keliru dan dicabut (2026-12-28). libass `Fontsize` = tinggi sel, bukan em: 24 px em Alegreya = Fontsize 35 (`model_30s.ASS_FONTSIZE_ALEGREYA_24PX`). Geometri kartu satu rumah environment §1O vonis 11.
+
+## Ukuran subtitle burn-in ep2+ (2026-12-28 13:27)
+
+[Vonis Skipper 2026-12-28 13:27 WIB, persis: "Lalu aku merasa border kota besar lebih baik diberi highlighter seperti tahun itu. Lalu subtitle bagian bawah lebih besar sedikit"] — Alegreya 28 px (ASS Fontsize 41), menggantikan 24 px/35.
+Subtitle tetap Alegreya Regular; anggota furniture lain tidak
+ikut berubah. Angka satu rumah `model_30s`.
+
+Model prolog terkunci 2026-12-28 15:13 WIB ("Kunci ini. Perbaiki reponya juga jika ada", sha 18b48f32): subtitle 28 px di atas terkunci. Canonical: environment-rules.

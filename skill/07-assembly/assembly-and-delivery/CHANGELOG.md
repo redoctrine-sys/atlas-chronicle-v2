@@ -1,5 +1,33 @@
 # Changelog — assembly-and-delivery
 
+## [2.11.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 15:13 WIB persis: "Kunci ini. Perbaiki reponya juga jika ada". Tanpa commit/push, paket siap push menunggu perintah Skipper.
+- What: catatan kunci model prolog 15:13; kartu subtitle 28 px terkunci.
+- Why: kunci model prolog bukti sha 18b48f32e45ddee4610bf5346fe9c1a34693f4cec610da8933f7f617c89ae7cd (checklist 28/28, gate 08 nol); propagasi + recheck 3x acuan terkunci.
+- Tests: gate/tes terkait + recheck tertulis di laporan paket; aset UJI/TEST tidak ikut terkunci.
+
+## [2.11.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 13:27 WIB persis: "Lalu aku merasa border kota besar lebih baik diberi highlighter seperti tahun itu. Lalu subtitle bagian bawah lebih besar sedikit". Tanpa commit/push.
+- What: kartu subtitle 28 px; assembly_qc menolak Fontsize lama pada jalur render_frame_peta.py; fixture disesuaikan.
+- Why: vonis mata Skipper atas bukti 4956d023.
+- Tests: tes terkait dan gate; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
+## [2.10.0] - 2026-12-28
+
+- Who: Claude Sonnet, perintah Skipper 13:26 "Minta sonnet perbaiki sekalian". Tanpa commit/push.
+- What: Kartu subtitle vektor satu kesatuan (subtitles.card); BorderStyle 3 dua baris FAIL builder dan QC.
+- Why: checklist pra-tampil FAIL 4 butir dan gate 08 6 temuan pada bukti c5a837b3.
+- Tests: tes negatif cacat + tes terkait; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
+## [2.9.0] - 2026-12-28
+
+- Who: Claude Sonnet, tugas perbaikan cacat visual prolog. Tanpa commit/push.
+- What: build_subtitles: kartu berbingkai berbayang opsional; assembly_qc abaikan layer bingkai.
+- Why: review ulang bukti 3a49451c vs klip 30s.
+- Tests: test_cacat_visual_20261228 + tes terkait; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
 ## [2.8.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.

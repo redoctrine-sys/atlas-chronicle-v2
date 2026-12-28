@@ -1,5 +1,40 @@
 # Changelog — video-qa
 
+## [1.19.2] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 15:17 WIB persis: "Oke terapkan" (preventif Sonnet tidak terlalu spesifik + pendapat Kowalski). Tanpa commit/push.
+- What: registri kolom Lingkup U/P/L + baris nn/oo, kartu catatan-per-blok, checklist hasil skrip terikat sha status PASS/FAIL/TIDAK DIUKUR/WARISAN, tes blok asing.
+- Why: uji blok asing membuktikan overfit (13 FAIL gate meminta Baghdad, nol cacat sungguhan); kualitas sama tanpa mengikat blok lain; profil/ belum dibangun, tile tidak diunduh, konflik wash/tekstur/subtitle tidak diputuskan diam-diam.
+- Tests: test_blok_asing_overfit, test_checklist_pra_tampil, test_sorot_kota, test_cacat_visual, test_model_30s + render bukti ulang (laporan paket).
+
+## [1.19.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 15:13 WIB persis: "Kunci ini. Perbaiki reponya juga jika ada". Tanpa commit/push, paket siap push menunggu perintah Skipper.
+- What: registri mm, checklist label-wilayah/sorot-kota kunci 15:13, gate 08 koordinat terkunci.
+- Why: kunci model prolog bukti sha 18b48f32e45ddee4610bf5346fe9c1a34693f4cec610da8933f7f617c89ae7cd (checklist 28/28, gate 08 nol); propagasi + recheck 3x acuan terkunci.
+- Tests: gate/tes terkait + recheck tertulis di laporan paket; aset UJI/TEST tidak ikut terkunci.
+
+## [1.19.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 13:27 WIB persis: "Lalu aku merasa border kota besar lebih baik diberi highlighter seperti tahun itu. Lalu subtitle bagian bawah lebih besar sedikit". Tanpa commit/push.
+- What: checklist 28 butir (sorot-kota, subtitle-ukuran), gate_beat_gabungan memeriksa highlighter, registri cacat kk/ll.
+- Why: vonis mata Skipper atas bukti 4956d023.
+- Tests: tes terkait dan gate; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
+## [1.18.0] - 2026-12-28
+
+- Who: Claude Sonnet, perintah Skipper 13:26 "Minta sonnet perbaiki sekalian". Tanpa commit/push.
+- What: gate_beat_gabungan.py; checklist 26 butir (+gate08-beat-lengkap); registri gg-jj.
+- Why: checklist pra-tampil FAIL 4 butir dan gate 08 6 temuan pada bukti c5a837b3.
+- Tests: tes negatif cacat + tes terkait; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
+## [1.17.0] - 2026-12-28
+
+- Who: Claude Sonnet, tugas perbaikan cacat visual prolog. Tanpa commit/push.
+- What: Registri cacat y-ff; checklist tambah lapisan-sungai, jalan-pin-sejajar, tata-nama-pin.
+- Why: review ulang bukti 3a49451c vs klip 30s.
+- Tests: test_cacat_visual_20261228 + tes terkait; hasil di asal-aset bukti UJI. Belum lolos mata Skipper.
+
 ## [1.16.13] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.

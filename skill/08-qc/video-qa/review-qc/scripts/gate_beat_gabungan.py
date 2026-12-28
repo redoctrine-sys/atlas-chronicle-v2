@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Gate 08 atas beat LENGKAP: plan 04 + sekuens adapter + deklarasi render.
+
+Beat keluaran adapter saja tidak membawa visual/frame_km, sehingga
+sebagian besar cek_beat_aturan tidak berjalan (lulus kosong). Gate
+dijalankan atas gabungan ketiganya; inventaris_aset/sfx wajib juga
+ada di beat adapter (tidak hilang di jalan).
+
+Pakai: gate_beat_gabungan.py --plan plan.json --beat beat-X.json
+       [--deklarasi segmen-X.deklarasi.json] ... (pasangan per kode)
+"""
+import argparse
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..",
+    "creator", "scripts")))
+from gate_aturan import cek_beat_aturan  # noqa: E402
+sys.path.insert(0, os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
+    "03-raw-asset", "environment", "creator", "scripts")))
+from model_30s import cek_sorot_kota  # noqa: E402
+
+DIBAWA_ADAPTER = ("inventaris_aset", "sfx", "sfx_alasan_tanpa")
+
+
+def gabung(plan_beat, beat_adapter, deklarasi=None):
+    m = dict(plan_beat)
+    sek = beat_adapter.get("sekuens") or {}
+    for k in ("panel", "labels", "pin", "pemetaan_span",
+              "world_furniture", "subtitle_kartu", "data_blok"):
+        if k in sek:
+            m[k] = sek[k]
+    info = (deklarasi or {}).get("info_perubahan") or []
+    tepi = [i[1]["tepi_panel"] for i in info if i[1].get("tepi_panel")]
+    if tepi:
+        buruk = max(tepi, key=lambda t: t["maks_gradien_coverage"])
+        m["tepi_panel"] = {k: buruk[k] for k in (
+            "maks_gradien_coverage", "ambang_gradien_coverage", "status")}
+    return m
+
+
+def periksa(plan_beat, beat_adapter, deklarasi=None):
+    """[(gate, pesan)] temuan; kosong = lulus."""
+    out = []
+    for k in DIBAWA_ADAPTER:
+        if k in plan_beat and plan_beat[k] != beat_adapter.get(k):
+            out.append(("inventaris_aset" if k == "inventaris_aset"
+                        else "sfx_terpasang",
+                        "%s: %s plan tidak dibawa adapter ke beat"
+                        % (plan_beat.get("kode"), k)))
+    # cue plan wajib benar-benar ada di deklarasi render (bila dirender)
+    cue_render = (deklarasi or {}).get("cue_sfx")
+    for cue in ((plan_beat.get("sfx") or {}).get("direncanakan")
+                or []) if cue_render is not None else []:
+        if not any(c["jenis"] == cue.get("cue")
+                   and abs(c["detik"] - cue.get("detik", -9)) <= 0.05
+                   for c in cue_render):
+            out.append(("sfx_terpasang",
+                        "%s: cue %r detik %r tidak ada di deklarasi "
+                        "render" % (plan_beat.get("kode"), cue.get("cue"),
+                                    cue.get("detik"))))
+    # highlighter kota besar diperiksa dari frame yang dirender
+    labels = (beat_adapter.get("sekuens") or {}).get("labels")
+    for t, inf in (deklarasi or {}).get("info_perubahan") or []:
+        _db = (beat_adapter.get("sekuens") or {}).get(
+            "data_blok") or plan_beat.get("data_blok") or {}
+        for pesan in cek_sorot_kota(
+                labels, inf.get("label_kota"),
+                inf.get("label_sorot"), _db.get("subjek_kota")):
+            out.append(("sorot_kota", "%s: %s"
+                        % (plan_beat.get("kode"), pesan)))
+    out += cek_beat_aturan(beat_adapter)
+    out += cek_beat_aturan(gabung(plan_beat, beat_adapter, deklarasi))
+    return list(dict.fromkeys(out))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--plan", required=True)
+    ap.add_argument("--beat", action="append", required=True)
+    ap.add_argument("--deklarasi", action="append", default=[])
+    a = ap.parse_args(argv)
+    plan = {b["kode"]: b for b in json.load(open(a.plan))["beats"]}
+    dek = {}
+    for p in a.deklarasi:
+        d = json.load(open(p))
+        dek[d["kode"]] = d
+    total = 0
+    for p in a.beat:
+        b = json.load(open(p))
+        kode = b.get("kode")
+        if kode not in plan:
+            print("FAIL %s: beat tidak ada di plan" % kode)
+            total += 1
+            continue
+        temuan = periksa(plan[kode], b, dek.get(kode))
+        total += len(temuan)
+        print("%s temuan %d" % (kode, len(temuan)))
+        for g, m in temuan:
+            print("  - %s: %s" % (g, m))
+    print("TOTAL %d" % total)
+    return 1 if total else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

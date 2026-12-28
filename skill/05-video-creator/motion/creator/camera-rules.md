@@ -305,3 +305,20 @@ Match-zoom tile prolog mendarat di world DEM Mercator yang sama dengan panel awa
 ## Sonnet 1-9 (2026-12-28)
 
 adapter mewiring sungai_ref/world_furniture/gelombang/sisi/nama pin; grammar pin hanya bersama label alpha sama, nama samping pin, sungai warp kamera, world furniture, pengisi panel berikut feather 28px anti artefak.
+
+## Cacat visual prolog 2026-12-28
+
+Komposit panel, kamera jalan/pin, dan tata nama-pin renderer:
+aturan di environment-rules "Cacat visual prolog 2026-12-28";
+tes `tests/test_cacat_visual_20261228.py`. Pratinjau frame
+terpilih: `render_sekuens(..., hanya_frame={...})`.
+
+Model prolog terkunci 2026-12-28 15:13 WIB ("Kunci ini. Perbaiki reponya juga jika ada", sha 18b48f32): renderer/adapter menegakkan koordinat label wilayah terkunci + highlighter kota besar; tepi lunak 8,83-8,96 dtk tercatat, 608 tile z5 tidak diunduh tanpa vonis. Canonical: environment-rules.
+
+## Preventif U/P/L (2026-12-28 15:17 WIB)
+
+Vonis Skipper persis: "Oke terapkan". Renderer/adapter
+membaca subjek kota, label wilayah wajib, dan prioritas
+label dari `data_blok` beat; tidak ada nama kota blok di
+logika renderer. Adapter meneruskan data_blok ke sekuens.
+Canonical: environment-rules + registri cacat U/P/L.

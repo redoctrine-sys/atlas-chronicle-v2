@@ -573,3 +573,16 @@ Gate `rel_prolog` juga menjalankan `cek_rel_satu_proyeksi`: deklarasi rel wajib 
 ## Sonnet 1-9 (2026-12-28)
 
 gate_aturan sonnet_1_9 LOCKED audit, checklist pra-tampil 22 butir FAIL-anywhere, registri cacat r-x untuk beda Sonnet 1-9.
+
+## Preventif U/P/L (2026-12-28 15:17 WIB)
+
+Vonis Skipper persis: "Oke terapkan". Registri cacat
+berkolom Lingkup U/P/L (default aturan baru L; keterbacaan
+naik U sesudah 2 blok beda isi); kartu catatan per blok di
+`creator/support/catatan-per-blok.md`. Checklist pra-tampil:
+hasil terukur ditulis skrip `--tulis-hasil` terikat
+sha256-klip, status PASS/FAIL/TIDAK DIUKUR/WARISAN, PASS
+wajib [skrip] (manual [manual]); TIDAK DIUKUR/WARISAN bukan
+lulus. Gate 08 membaca data_blok beat, bukan daftar nama
+prolog di engine. Uji blok asing wajib golongkan FAIL:
+cacat sungguhan vs "gate meminta Baghdad".

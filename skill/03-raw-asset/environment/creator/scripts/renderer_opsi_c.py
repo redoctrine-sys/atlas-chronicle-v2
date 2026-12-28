@@ -265,6 +265,11 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
             tinta = np.array(_tinta_area(a["rgb"]), np.float32)
             frame[band] = frame[band] * (1 - a["alpha"]) \
                 + tinta * a["alpha"]
+            # anti-gerigi: 1px luar band separuh alpha
+            luar = _dilasi(band, 1) & ~band & ~interior_masks[
+                a["negara"]]
+            k_l = 0.5 * a["alpha"]
+            frame[luar] = frame[luar] * (1 - k_l) + tinta * k_l
     if temu_band.any():
         # garis temu ikut envelope area paling redup yang
         # menyentuhnya; alpha 0 = tidak ada border hantu
@@ -606,6 +611,10 @@ def buat_label_layer(labels, shape, frame_km):
         if not _os.path.isfile(path):
             raise ValueError("font terkunci %s tidak ditemukan; "
                              "label NOT MEASURED" % path)
+        if lab.get("tinta") == "gelap":
+            # Nama kota penting/lokal tinta gelap ala 30s;
+            # warna = kelas kota-penting §1H, halo tetap.
+            rgb, alpha = KELAS_LABEL_1H["kota-penting"][4:6]
         ukuran = ukuran_label_1h(kelas, frame_km)
         font = ImageFont.truetype(path, ukuran)
         x, y = lab["xy"]

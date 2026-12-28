@@ -460,17 +460,17 @@
  {
   "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.png",
   "kind": "base-map-panel-dem",
-  "size": 10126773,
-  "sha256": "428a3a8c8f174927e4e76809f09e5c82a848b6ad25390530062acdb0fc7d6ff0",
+  "size": 10349515,
+  "sha256": "8d47aea3a4b8f966290c0e6c3a0cfe268d313ed47f7e44fb8c7b02d46151ea6a",
   "licence": "own render (own work) from AWS Terrain Tiles Terrarium DEM (atribusi di meta) + Natural Earth rivers public domain; attribution mandatory",
-  "status": "[UJI penajaman tengah zoom 2026-12-28; belum vonis mata Skipper] panel perantara DEM palet v4 polos span 120 pusat 5,33.31 (digeser barat, lihat catatan_cache meta) lebar 3840; resep render_panel_dem.py + palet_v4_grade.py, meta panel-dem/1; sungai alpha terpisah",
+  "status": "[UJI penajaman tengah zoom 2026-12-28; belum vonis mata Skipper] panel perantara DEM palet v4 polos span 120 pusat 18,30.45 (pusat frame span120; render ulang cacat sisi buram 2026-12-28, lihat catatan_cache meta) lebar 3840; resep render_panel_dem.py + palet_v4_grade.py, meta panel-dem/1; sungai alpha terpisah",
   "status_kunci": "UJI",
-  "source": "creator/scripts/render_panel_dem.py --pusat 5,33.31 --span-deg 120 --lebar 3840 --nama baghdad-span120-uji --tiles-dir /tmp/terrarium-gabung (cache gabungan lokal, nol unduhan; catatan_cache di meta)",
+  "source": "creator/scripts/render_panel_dem.py --pusat 18,30.45 --span-deg 120 --lebar 3840 --nama baghdad-span120-uji --tiles-dir <cache gabungan lokal z7, nol unduhan; catatan_cache di meta>",
   "bbox": [
-   -55.008544921875,
-   1.6188946576962036,
-   64.984130859375,
-   56.67433841615881
+   -42.000732421875,
+   -1.742437655748074,
+   77.991943359375,
+   54.7816821000196
   ],
   "span_deg": 120.0,
   "panel_px": [
@@ -484,17 +484,17 @@
  {
   "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji-sungai-alpha.png",
   "kind": "base-map-panel-dem-sungai-alpha",
-  "size": 1140047,
-  "sha256": "7ddf45c8e6283fd695d04e6bb6e00b7da0e6e4d376e3674bd2ae65cca31486db",
+  "size": 1327897,
+  "sha256": "d0bfacad389779a43607f997fc142e01a6f1c39468860039ca02f820865bd81b",
   "licence": "own render (own work) from AWS Terrain Tiles Terrarium DEM (atribusi di meta) + Natural Earth rivers public domain; attribution mandatory",
-  "status": "[UJI penajaman tengah zoom 2026-12-28; belum vonis mata Skipper] panel perantara DEM palet v4 polos span 120 pusat 5,33.31 (digeser barat, lihat catatan_cache meta) lebar 3840; resep render_panel_dem.py + palet_v4_grade.py, meta panel-dem/1; sungai alpha terpisah",
+  "status": "[UJI penajaman tengah zoom 2026-12-28; belum vonis mata Skipper] panel perantara DEM palet v4 polos span 120 pusat 18,30.45 (pusat frame span120; render ulang cacat sisi buram 2026-12-28, lihat catatan_cache meta) lebar 3840; resep render_panel_dem.py + palet_v4_grade.py, meta panel-dem/1; sungai alpha terpisah",
   "status_kunci": "UJI",
-  "source": "creator/scripts/render_panel_dem.py --pusat 5,33.31 --span-deg 120 --lebar 3840 --nama baghdad-span120-uji --tiles-dir /tmp/terrarium-gabung (cache gabungan lokal, nol unduhan; catatan_cache di meta)",
+  "source": "creator/scripts/render_panel_dem.py --pusat 18,30.45 --span-deg 120 --lebar 3840 --nama baghdad-span120-uji --tiles-dir <cache gabungan lokal z7, nol unduhan; catatan_cache di meta>",
   "bbox": [
-   -55.008544921875,
-   1.6188946576962036,
-   64.984130859375,
-   56.67433841615881
+   -42.000732421875,
+   -1.742437655748074,
+   77.991943359375,
+   54.7816821000196
   ],
   "span_deg": 120.0,
   "panel_px": [
@@ -508,17 +508,17 @@
  {
   "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.meta.json",
   "kind": "base-map-panel-dem-meta",
-  "size": 6161,
-  "sha256": "6656b57a4e3e210b442b59bacae2359c821d85350f192177dd447fb0f64c94e8",
+  "size": 6745,
+  "sha256": "445fc86d365c0ffddf9b942f80001407d3ded9d9feda3a37f10a6c940686e50c",
   "licence": "own render (own work) from AWS Terrain Tiles Terrarium DEM (atribusi di meta) + Natural Earth rivers public domain; attribution mandatory",
-  "status": "[UJI penajaman tengah zoom 2026-12-28; belum vonis mata Skipper] panel perantara DEM palet v4 polos span 120 pusat 5,33.31 (digeser barat, lihat catatan_cache meta) lebar 3840; resep render_panel_dem.py + palet_v4_grade.py, meta panel-dem/1; sungai alpha terpisah",
+  "status": "[UJI penajaman tengah zoom 2026-12-28; belum vonis mata Skipper] panel perantara DEM palet v4 polos span 120 pusat 18,30.45 (pusat frame span120; render ulang cacat sisi buram 2026-12-28, lihat catatan_cache meta) lebar 3840; resep render_panel_dem.py + palet_v4_grade.py, meta panel-dem/1; sungai alpha terpisah",
   "status_kunci": "UJI",
-  "source": "creator/scripts/render_panel_dem.py --pusat 5,33.31 --span-deg 120 --lebar 3840 --nama baghdad-span120-uji --tiles-dir /tmp/terrarium-gabung (cache gabungan lokal, nol unduhan; catatan_cache di meta)",
+  "source": "creator/scripts/render_panel_dem.py --pusat 18,30.45 --span-deg 120 --lebar 3840 --nama baghdad-span120-uji --tiles-dir <cache gabungan lokal z7, nol unduhan; catatan_cache di meta>",
   "bbox": [
-   -55.008544921875,
-   1.6188946576962036,
-   64.984130859375,
-   56.67433841615881
+   -42.000732421875,
+   -1.742437655748074,
+   77.991943359375,
+   54.7816821000196
   ],
   "span_deg": 120.0,
   "panel_px": [

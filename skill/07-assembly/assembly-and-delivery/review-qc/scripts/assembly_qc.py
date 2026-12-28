@@ -50,6 +50,9 @@ import argparse, contextlib, hashlib, io, json, math, pathlib, re, subprocess, s
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]
                        / "creator" / "scripts"))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset/environment/creator/scripts"))
+from model_30s import cek_format_subtitle
 from cue_rules import (MAX_CHARS, MAX_LINES, MAX_CPS, MIN_DUR, MAX_DUR,
                        GAP_FRAMES, MIN_WORDS_LINE, norm_text)
 from manifest_check import (parse_locked_rows, audio_used,
@@ -260,11 +263,25 @@ def check_ass(ass_path, man):
     if not p.exists():
         return [f"ASS file not found: {ass_path}"]
     dialogues = []
+    berkotak = False
     for line in p.read_text().splitlines():
+        if line.startswith("Style: Plaque,"):
+            isi = line.split(",")
+            if man.get("jalur_renderer") == "render_frame_peta.py":
+                salah = cek_format_subtitle(isi[2])
+                if salah:
+                    return salah
+            berkotak = len(isi) > 7 and isi[7] == "3"
         if line.startswith("Dialogue:"):
             parts = line.split(",", 9)
-            if len(parts) == 10:
-                dialogues.append(parts[9].replace("\\N", " "))
+            # layer bingkai kartu = gambar/salinan, bukan cue baru
+            if len(parts) == 10 and parts[3] != "PlaqueBingkai":
+                if berkotak and "\\N" in parts[9]:
+                    return ["subtitle dua baris pakai kotak per baris "
+                            "(BorderStyle 3): kartu berundak; wajib "
+                            "satu kartu utuh"]
+                teks = re.sub(r"\{[^}]*\}", "", parts[9])
+                dialogues.append(teks.replace("\\N", " "))
     if not dialogues:
         return ["ASS has no Dialogue cues (burn-in empty)"]
     want = " ".join(l["text"] for l in manifest_lines(man)

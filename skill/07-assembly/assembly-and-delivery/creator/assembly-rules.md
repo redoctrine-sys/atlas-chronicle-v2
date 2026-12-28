@@ -519,4 +519,30 @@ hold, NOT MEASURED is never PASS.
 
 ## Sonnet 1-9 (2026-12-28)
 
-subtitle burn-in plaque padding/shadow dari format (shadow_px) mendekati kartu krem 30s; font Alegreya 24 terkunci tetap, konflik ukuran font 30s dicatat eksplisit.
+subtitle burn-in kartu berbingkai berbayang dari format: `border_px` + `border_color` + `shadow_color` + `shadow_px` (opsional; `border_px` > 0 menulis layer `PlaqueBingkai` di bawah `Plaque`, assembly_qc menghitung teks satu kali). Ukuran font: typography-rules "Sonnet 1-9"; geometri: environment §1O vonis 11.
+
+## Kartu subtitle satu kesatuan (2026-12-28) — canonical home
+
+- Satu cue = satu kartu, termasuk dua baris: satu plakat rata, sudut
+  bulat, satu bingkai, satu bayangan. BorderStyle 3 libass menggambar
+  satu kotak per baris (berundak): builder VIOLATION bila cue dua
+  baris tanpa `subtitles.card`, `assembly_qc` `check_ass` FAIL.
+- `subtitles.card` di format: font_file, font_px, height_px (satu
+  baris), line_gap_px, radius_px, pad_total_px, bottom_px,
+  outline_px, shadow_offset_px. Angka ep2+ (vonis
+  Skipper 2026-12-28 13:27 "subtitle bagian bawah lebih besar
+  sedikit"): 28 px, 56, radius 12, lebar teks+60, dasar y1029,
+  jarak baris 6, ASS Fontsize 41 (`model_30s.SONNET_SUBTITLE_KARTU`);
+  `assembly_qc` `check_ass` FAIL bila Fontsize lain pada jalur
+  `render_frame_peta.py`. Gate FINAL `manifest_check.py` juga
+  menuntut Alegreya Fontsize 41 (nilai lama `font_size` 24 adalah
+  satuan ASS ~16 px em, bertabrakan dengan kartu 24 px = 35;
+  diganti vonis ini).
+- [TERTUNDA vonis Skipper] Bentuk plakat dua baris. T8 garis ganda
+  radius 8 (typography) sudah superseded untuk permukaan subtitle
+  oleh model Opus generatif [LOCKED 2026-12-26] (bingkai bertakik,
+  ukuran tetap); vonis 11 mengizinkan plakat 30s garis tunggal untuk
+  SATU baris. Kartu dua baris bergaya 30s mengikuti perintah 13:26
+  "satu kartu utuh rata seperti 30s", bukan kunci yang sudah ada.
+
+Model prolog terkunci 2026-12-28 15:13 WIB ("Kunci ini. Perbaiki reponya juga jika ada", sha 18b48f32): kartu subtitle 28 px satu kesatuan di assembly 07 terkunci. Canonical: environment-rules.

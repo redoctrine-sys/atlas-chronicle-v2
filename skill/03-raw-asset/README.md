@@ -32,6 +32,40 @@ Each skill folder carries `SKILL.md` (the rules), `VERSION`,
 work results. One rule, one home: this stage README points to the
 skills, it does not restate their rules.
 
+## Daftar eksplorasi raw asset (nomor urut)
+
+[LOCKED Skipper 2026-12-28 20:10 WIB: "Skills/block result ini
+jadikan no 9"] Urutan eksplorasi kategori raw asset (terpakai vs
+belum terpakai produksi, dua bubble per kategori) adalah:
+
+1. banner-label
+2. city-pin
+3. coa
+4. data-sheets
+5. environment
+6. flag
+7. footage-finder
+8. kepung
+9. **block-result** (`skill/block-result/`, rak root skill di
+   luar tahap ini)
+10. panah-contact (sudah dieksplorasi 2026-12-28 sebagai nomor
+    9 lama; nomornya kini 10, tidak dieksplorasi ulang)
+11. panah-gerak
+12. pin-api
+13. rel-thumbnail
+14. rel-timeline
+15. shield
+16. ship
+17. still
+18. troop
+19. typography
+
+Nomor ini nomor urut eksplorasi saja. Inventaris raw asset per
+beat di shot-plan tetap 18 kategori folder tahap ini:
+block-result adalah rak klip bukti hasil render (output), bukan
+input beat, jadi tidak masuk inventaris shot-plan dan foldernya
+tidak pindah ke tahap ini.
+
 ## Folder rule: code in creator, images in result
 
 [LOCKED Skipper 2026-12-26 09:34 WIB] For every folder in this

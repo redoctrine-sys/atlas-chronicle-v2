@@ -38,7 +38,10 @@ skill/
                       production stages; not a skill, no result/)
   block-result/       rendered block proof clips + contact sheets
                       (result shelf at the skill root, Skipper
-                      2026-12-27 19:33; not a stage, holds no rules)
+                      2026-12-27 19:33; not a stage, holds no rules;
+                      kategori eksplorasi raw asset no. 9, Skipper
+                      2026-12-28 20:10, daftar di
+                      skill/03-raw-asset/README.md)
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,

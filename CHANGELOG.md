@@ -1,5 +1,11 @@
 # Changelog — repository root
 
+## [2026-12-28] block-result jadi kategori eksplorasi raw asset no. 9
+
+- Who: Kowalski, vonis Skipper 2026-12-28 20:10 WIB persis: "Skills/block result ini jadikan no 9". Tanpa push.
+- What: daftar eksplorasi raw asset bernomor 1–19 dicatat di `skill/03-raw-asset/README.md` (satu rumah daftar): block-result masuk no. 9 sesudah kepung (8), panah-contact geser 9→10 (sudah dieksplorasi sebagai no. 9 lama, tidak diulang), panah-gerak 11, pin-api 12, rel-thumbnail 13, rel-timeline 14, shield 15, ship 16, still 17, troop 18, typography 19. Penunjuk ditambah di `skill/block-result/README.md` dan README root.
+- Why: urutan eksplorasi berikutnya jelas tertulis, bukan hanya di chat. Nomor ini urutan eksplorasi saja: block-result tetap rak root skill (output klip bukti), bukan folder tahap 03 dan tidak masuk inventaris 18 kategori shot-plan.
+
 ## [2026-12-28] Selidik 6 mask beda: versi Pillow, pin reproduce
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:52 WIB persis: "Selidik dan perbaiki dong". Tanpa push.

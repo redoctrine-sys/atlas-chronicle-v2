@@ -8,6 +8,14 @@ production stage and not a skill: it holds no rules. Rules stay in
 their owning skills; a clip here is evidence of a render, never a
 rule home.
 
+In the raw-asset exploration order this shelf is **category
+no. 9** [LOCKED Skipper 2026-12-28 20:10 WIB: "Skills/block
+result ini jadikan no 9"], between kepung (8) and panah-contact
+(now 10); the full numbered list lives in
+`skill/03-raw-asset/README.md`. The number is exploration order
+only: this shelf stays at the skill root and does not enter the
+18-category shot-plan raw-asset inventory.
+
 Naming follows the repository result convention:
 `YYYYMMDD-<episode>-block-result-<result-type>-v<major.minor.patch>.<ext>`.
 Binary files here are stored with Git LFS.

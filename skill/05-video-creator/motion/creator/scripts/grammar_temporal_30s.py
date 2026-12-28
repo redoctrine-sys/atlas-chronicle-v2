@@ -61,7 +61,7 @@ Beat sekuens JSON (di render_frame_peta):
  "pin": [{"aset": "skill/.../pin-besar.png", "tinggi": 40,
           "kelas": "kota-penting",
           "xy_panel": [[x0,y0],[x1,y1]]}],
- "jalan": {"aset": "skill/.../road-tactical-alpha.png",
+ "jalan": {"aset": "skill/.../road-zoom-dekat-alpha.png",
            "bbox": [38.0, 30.0, 50.0, 36.5]},
 Panel boleh membawa "bbox": [lon0, lat0, lon1, lat1]
 georeferensi panel; pin/label boleh membawa "lonlat":

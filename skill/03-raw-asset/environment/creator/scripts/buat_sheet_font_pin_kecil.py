@@ -46,7 +46,7 @@ import json, math, os, sys
 HOME = os.path.expanduser("~")
 CLONE = f"{HOME}/workspace/atlas-v2-clone-bersih"
 SKILL = f"{CLONE}/skill"
-KOTA = f"{SKILL}/03-raw-asset/environment/result/kota/20261226-umum-environment-kota-koordinat-region-tactical.json"
+KOTA = f"{SKILL}/03-raw-asset/environment/result/kota/20261226-umum-environment-kota-koordinat-zoom-kontinu.json"
 PIN = {
     "penting": f"{SKILL}/03-raw-asset/city-pin/result/20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
     "cerita": f"{SKILL}/03-raw-asset/city-pin/result/20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",

@@ -176,7 +176,7 @@ applied. No new type until status/source/renderer are consistent.
   superseded.md); the locked five-layer model is §10.
 - Status aset tetangga dibaca di foldernya: ../environment/
   (§1A furniture: kompas LOCKED, scale bar tidak dipakai,
-  border sobekan [TEST]; §3 mask [TEST UNSELECTED]),
+  border sobekan furniture dihapus 2026-12-28; §3 mask [TEST UNSELECTED]),
   ../kepung/ [LOCKED], ../panah-contact/ [LOCKED].
   Overlay M1/M2 BELUM ADA (no source in repo, not drawn);
   T3 Hulagu portrait BELUM ADA (renderer refuses to invent one);

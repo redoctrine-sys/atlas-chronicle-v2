@@ -1590,6 +1590,44 @@ def cek_world_furniture(deklarasi):
     return out
 
 
+
+def cek_data_wilayah(data_blok=None):
+    """Jalan + daftar kota data per wilayah (Skipper
+    2026-12-28 18:21): aturan tampil tetap (jalan ikut
+    zoom, hierarki kota penting/cerita/tambahan), isi
+    berubah per wilayah. data_blok wajib wilayah +
+    sumber_jalan + sumber_daftar_kota milik wilayah itu;
+    beat wilayah lain memakai data Baghdad FAIL."""
+    d = data_blok or {}
+    out = []
+    wilayah = str(d.get("wilayah") or "").strip().lower()
+    if not wilayah:
+        out.append("data_blok.wilayah hilang: jalan/daftar "
+                   "kota wajib data per wilayah")
+        return out
+    for kunci in ("sumber_jalan", "sumber_daftar_kota"):
+        nilai = d.get(kunci)
+        refs = nilai if isinstance(nilai, list) else [nilai]
+        refs = [str(r) for r in refs if r]
+        if not refs:
+            out.append(f"data_blok.{kunci} hilang: data "
+                       f"wilayah {wilayah} wajib dinyatakan")
+        for r in refs:
+            # Jalan raster khas wilayah: wajib slug wilayah.
+            # Daftar kota: dataset umum semua wilayah sah,
+            # daftar khas wilayah lain (mis. baghdad) FAIL.
+            sah = (wilayah in r.lower() or
+                   (kunci == "sumber_daftar_kota" and
+                    "umum" in r.lower() and
+                    "baghdad" not in r.lower()))
+            if not sah:
+                out.append(
+                    f"data_blok.{kunci} {r!r} bukan data "
+                    f"wilayah {wilayah}: beat wilayah lain "
+                    "tidak boleh memakai data jalan/daftar "
+                    "kota wilayah lain (mis. Baghdad)")
+    return out
+
 def cek_sonnet_1_9(labels=None, pins=None, panel=None,
                    wash=None, subtitle_kartu=None, chip=None,
                    world_furniture=None, artefak=None,
@@ -1606,6 +1644,7 @@ def cek_sonnet_1_9(labels=None, pins=None, panel=None,
         out.append("data_blok hilang: subjek/daftar kota/"
                    "label wilayah/sungai/chip wajib di data "
                    "blok, bukan engine (preventif U/P/L)")
+    out += cek_data_wilayah(d)                           # 0
     out += cek_pasangan_label_pin(labels, pins)          # 1
     out += cek_sungai_tampil(panel, labels,
                              d.get("sungai_wajib"))      # 2

@@ -1,5 +1,10 @@
 # Changelog — video-qa
 
+## [1.19.9] - 2026-12-28
+
+- Who: Kowalski, Skipper 18:21 WIB persis: "Apakah aturan udah tercatat". Tanpa push.
+- What: registri vv + checklist butir 35 data-jalan-kota-per-wilayah; tes blok asing negatif road Baghdad.
+- Why: preventif data wilayah lain tertukar Baghdad.
 ## [1.19.8] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:13 WIB persis: "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga". Tanpa push.

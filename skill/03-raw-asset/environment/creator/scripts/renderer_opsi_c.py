@@ -551,7 +551,7 @@ def kota_terkunci():
         path = _os.path.join(
             _AKAR_SKILL, "03-raw-asset", "environment", "result",
             "kota",
-            "20261226-umum-environment-kota-koordinat-region-tactical.json")
+            "20261226-umum-environment-kota-koordinat-zoom-kontinu.json")
         data = _json.load(open(path))
         kota = {}
         for level in ("region", "tactical"):

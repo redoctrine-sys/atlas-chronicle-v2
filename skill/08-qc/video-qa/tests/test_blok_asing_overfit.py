@@ -26,6 +26,9 @@ DATA_ASING = {
     "sungai_wajib": ["Danube"],
     "chip_tanggal": "13 Apr 1204",
     "lingkup": "L",
+    "wilayah": "konstantinopel",
+    "sumber_jalan": ["konstantinopel-road-zoom-luas-alpha.png"],
+    "sumber_daftar_kota": "20261226-umum-environment-kota-koordinat-zoom-kontinu.json",
 }
 LABELS = [
     {"teks": "Anatolia", "kelas": "geografi",
@@ -82,4 +85,12 @@ for nama in ("SONNET_KOTA_REGIONAL", "SONNET_KOTA_LOKAL",
              "SONNET_CHIP_TANGGAL",
              "LABEL_WILAYAH_KOORDINAT_TERKUNCI"):
     assert not hasattr(m, nama), nama
+# Jalan/daftar kota per wilayah (Skipper 2026-12-28 18:21):
+# blok asing memakai data jalan Baghdad FAIL.
+_salah = dict(DATA_ASING, sumber_jalan=[
+    "20261226-baghdad-environment-road-zoom-luas-alpha.png"])
+assert any("bukan data wilayah" in x for x in
+           m.cek_data_wilayah(_salah)), _salah
+assert m.cek_data_wilayah(DATA_ASING) == []
+assert m.cek_data_wilayah({"subjek_kota": "X"})
 print("PASS test_blok_asing_overfit")

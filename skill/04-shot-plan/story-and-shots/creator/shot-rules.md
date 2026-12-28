@@ -963,3 +963,13 @@ tidak-dipakai.
 TERKUNCI 2026-12-28 17:15 "Oke kunci dan push" atas
 contoh +20% klip sha 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.
 Canonical: banner-label-rules.
+
+## Jalan + daftar kota per wilayah (2026-12-28 18:21 WIB)
+
+Vonis/pertanyaan Skipper persis: "Aturan jalan dan faftat kota
+ketika area lain juga akan berubah juga kan?" / "Apakah aturan
+udah tercatat". Beat cek_sonnet_1_9 wajib
+`data_blok{wilayah, sumber_jalan, sumber_daftar_kota}`;
+beat wilayah lain memakai data jalan/daftar kota Baghdad
+FAIL gate 04 `cek_data_wilayah`. Aturan tampil tetap, isi
+per wilayah. Canonical: environment-rules.

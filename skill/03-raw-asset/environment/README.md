@@ -23,9 +23,9 @@ README only explains the folder and points to them.
   Maps only in `result/`: `base-map/` (palet v4 terkunci §1L:
   sheet + frame world + asal-aset; map lama opsi-b/rapat/
   plain-tier/tier-proof/world-3840 dihapus 2026-12-27),
-  `war-map/`, `micro-map/`, `wash/` (T5 references), `furniture/`
-  (kompas sketsa [LOCKED Skipper 2026-12-26 20:08 WIB]; border sobekan [TEST pending Skipper]),
-  `road/` (region/tactical alpha §1G),
+  `war-map/`, `micro-map/`, `furniture/`
+  (kompas sketsa [LOCKED Skipper 2026-12-26 20:08 WIB]; wash kuat + border sobekan dihapus 2026-12-28 18:17),
+  `road/` (zoom-luas/zoom-dekat alpha §1G),
   `font-style/` (dynamic-size specimen §1H), `mask/` (soft-alpha
   polity masks 1258/1264 for VO-named polities [TEST], §3),
   `contact-sheet/` (mask proof sheet [TEST], embedded in §3), plus

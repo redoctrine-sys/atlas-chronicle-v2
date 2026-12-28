@@ -49,7 +49,7 @@ HOME = os.path.expanduser("~")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 KOTA = os.path.join(SKILL, "03-raw-asset/environment/result/kota/"
-                    "20261226-umum-environment-kota-koordinat-region-tactical.json")
+                    "20261226-umum-environment-kota-koordinat-zoom-kontinu.json")
 TILES = os.environ.get("TERRARIUM_TILES_DIR",
     f"{HOME}/workspace/produksi-1258/assets-ep2-20261223/terrarium")
 CLIO = os.environ.get("CLIOPATRIA_GEOJSON",

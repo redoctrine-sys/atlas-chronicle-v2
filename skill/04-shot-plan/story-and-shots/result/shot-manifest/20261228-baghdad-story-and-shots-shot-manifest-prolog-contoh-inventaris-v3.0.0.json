@@ -1998,7 +1998,13 @@
      "Lesser Zab R.": 6.5
     },
     "lingkup": "L",
-    "catatan": "data blok prolog Baghdad (lingkup L preventif U/P/L 2026-12-28 15:17); jangan disalin jadi templat blok lain"
+    "catatan": "data blok prolog Baghdad (lingkup L preventif U/P/L 2026-12-28 15:17); jangan disalin jadi templat blok lain",
+    "wilayah": "baghdad",
+    "sumber_jalan": [
+     "20261226-baghdad-environment-road-zoom-luas-alpha.png",
+     "20261226-baghdad-environment-road-zoom-dekat-alpha.png"
+    ],
+    "sumber_daftar_kota": "20261226-umum-environment-kota-koordinat-zoom-kontinu.json"
    }
   },
   {
@@ -2487,7 +2493,13 @@
      "Lesser Zab R.": 6.5
     },
     "lingkup": "L",
-    "catatan": "data blok prolog Baghdad (lingkup L preventif U/P/L 2026-12-28 15:17); jangan disalin jadi templat blok lain"
+    "catatan": "data blok prolog Baghdad (lingkup L preventif U/P/L 2026-12-28 15:17); jangan disalin jadi templat blok lain",
+    "wilayah": "baghdad",
+    "sumber_jalan": [
+     "20261226-baghdad-environment-road-zoom-luas-alpha.png",
+     "20261226-baghdad-environment-road-zoom-dekat-alpha.png"
+    ],
+    "sumber_daftar_kota": "20261226-umum-environment-kota-koordinat-zoom-kontinu.json"
    }
   }
  ],

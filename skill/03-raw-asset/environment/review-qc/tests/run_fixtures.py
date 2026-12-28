@@ -63,6 +63,9 @@ badcase("empty file fails","","unreadable")
 _mf_slots=tempfile.NamedTemporaryFile("w",suffix=".json",delete=False); json.dump({"slot_ids":["X"]},_mf_slots); _mf_slots.close()
 r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True)
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
+for _basi in ("wash/20261223-umum-environment-wash-reference-region-wash-kuat-terkunci.png","furniture/20261226-umum-environment-furniture-border-sobekan-alpha.png","road/20261226-baghdad-environment-road-region-alpha.png","road/20261226-baghdad-environment-road-tactical-alpha.png","kota/20261226-umum-environment-kota-koordinat-region-tactical.json"):
+    bad=copy.deepcopy(GOOD); bad["path"]=_basi
+    badcase("aset basi environment FAIL "+_basi.split("/")[-1],[bad],"aset basi environment")
 bad=copy.deepcopy(GOOD); bad["kind"]="Region-2000"
 rc,out=run([bad]); cek("superseded level category fails",rc==1 and "superseded" in out,out)
 # slots coverage + assets-dir hash proof

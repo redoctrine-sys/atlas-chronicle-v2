@@ -1069,13 +1069,15 @@ border bersama tinta gelap netral. Jangan render basis lama.
   `support/superseded.md`. T5 dose rules superseded §1M opsi C;
   §1D mask VO-only tetap berlaku.
 
-## §1G Road region/tactical — canonical home
+## §1G Road zoom kontinu — canonical home
 
 [Divonis Skipper 2026-12-26 21:11 WIB "Oke nice", koreksi
-render-dari-sumber 21:12-21:13 §1I] road hanya di level
-region & tactical — tidak di world/war/micro. Layer alpha
-pisah per level: `result/road/20261226-baghdad-environment-road-region-alpha.png`
-dan `...-road-tactical-alpha.png`; implementasi di
+render-dari-sumber 21:12-21:13 §1I; nama diganti istilah
+zoom kontinu 2026-12-28 18:17 vonis Skipper "Oke hapus
+yang basi"] road hanya di pita zoom kontinu menengah/dekat
+— tidak di world/war/micro. Layer alpha pisah per pita:
+`result/road/20261226-baghdad-environment-road-zoom-luas-alpha.png`
+dan `...-road-zoom-dekat-alpha.png`; implementasi di
 `scripts/buat_sheet_font_pin_kecil.py` (road_layer) +
 `scripts/buat_sheet_map_rapat.py`.
 
@@ -1091,9 +1093,9 @@ dan `...-road-tactical-alpha.png`; implementasi di
 [Diterapkan atas persetujuan Skipper 2026-12-26 21:52 WIB
 "Boleh terapkan"; label bukit/pegunungan + danau diperintah
 21:53 WIB] font style map dynamic size. Bukan usulan lagi;
-statusnya diterapkan/disetujui Skipper 21:52 (sheet spesimen
-di bawah masih berjudul usulan karena dibuat sebelum
-persetujuan itu). Script spesimen
+statusnya diterapkan/disetujui Skipper 21:52 (judul sheet
+spesimen dibetulkan + di-generate ulang 2026-12-28 18:17
+vonis Skipper "Oke hapus yang basi"). Script spesimen
 `scripts/buat_sheet_font_style_map.py`, implementasi panel
 `scripts/buat_sheet_font_pin_kecil.py`. Typeface home tetap
 typography (Cormorant SC + Italianno OFL); angka label map
@@ -1376,7 +1378,7 @@ so the checker is a gate, not an orphan (review Opus
   overrides/straits data are episode data, rebuilt per episode. Small-city list +
   coordinates (region/tactical, 87 entries, locked Skipper
   2026-12-21) live in result/kota/20261226-umum-environment-
-  kota-koordinat-region-tactical.json (entered 2026-12-26;
+  kota-koordinat-zoom-kontinu.json (entered 2026-12-26; nama diganti 2026-12-28 18:17, kunci data internal tidak diubah;
   coordinate source not recorded in v1, spot-checked). Readable faction colour rule
   (no near-black wash/dots) is icons/textures-adjacent; palette
   values live here.
@@ -1434,8 +1436,10 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   wash for unnamed polities. Wash must not resemble/merge into parchment.
   Disputed = diagonal hatching only; vassals overlord colour
   lower opacity. Change by re-rendering base, never patch.
-  Locked strong-wash references: `result/wash/20261223-umum-environment-wash-reference-region-wash-kuat-terkunci.png`
-  and `...-tactical-wash-kuat-terkunci.png`.
+  Reference wash kuat era region/tactical DIHAPUS
+  2026-12-28 18:17 vonis Skipper "Oke hapus yang basi"
+  (bertentangan wash opsi C §1M tint 0,20); jangan
+  dihidupkan, gate environment_check FAIL wash-kuat.
 - [SUPERSEDED oleh §1L 2026-12-27] Sea wash (T6) lama: sea D
   cream world + sea biru region/tactical (172,199,217) + sea
   opsi B §1E semuanya digantikan sea hangat palet v4
@@ -1450,13 +1454,14 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   surface appears per zoom: §1A. Compass form locked
   2026-12-26 (§1A); scale bar not used (Skipper 2026-12-26).
 
-- Furniture alpha set in `result/furniture/`: border sobekan
-  1920x1080 [TEST pending Skipper] drawn deterministically by
-  `creator/scripts/furniture.py` (border only — the script no
-  longer draws compass or scale bar, so it cannot overwrite the
-  locked compass); kompas [LOCKED Skipper 2026-12-26] sketch
-  compass rose generative alpha (§1A). Scale bar deleted, not
-  used. Locked bases untouched, no patching.
+- Furniture alpha set in `result/furniture/`: kompas
+  [LOCKED Skipper 2026-12-26] sketch compass rose generative
+  alpha (§1A) saja. Border sobekan furniture [TEST] +
+  generator `creator/scripts/furniture.py` DIHAPUS
+  2026-12-28 18:17 vonis Skipper "Oke hapus yang basi"
+  (bukan border sobekan plat buku A scene yang terkunci);
+  gate environment_check FAIL border-sobekan. Scale bar
+  deleted, not used. Locked bases untouched, no patching.
 
 ## Kapan dipakai (lane A + Opus review 2026-12-26)
 
@@ -1466,13 +1471,13 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   zoom panel (setara region/tactical), bukan kategori frame
   yang dihapus 2026-12-25 (§1). Angka batas pita zoom
   [TEST pending Skipper].
-- Road: hanya pita setara region/tactical, jaringan
+- Road: hanya pita zoom kontinu menengah/dekat, jaringan
   jalan/rute antar kota yang terbaca; bukan world/war/micro,
   tidak diklaim jalur historis persis. Rentang frame_km
   zoom kontinu [TEST pending Skipper].
 - Kompas: world zoom saja, fade saat zoom mendekat;
   referensi Pinterest, lisensi NOT verified, jangan diklaim
-  bebas lisensi. Border sobekan [TEST pending Skipper].
+  bebas lisensi. Border sobekan furniture dihapus 2026-12-28.
   Scale bar tidak dipakai.
 - Inset/legend: kondisional sesudah cut war/micro lalu
   fade, atau inset sebagai jangkar lokasi §1B; tidak
@@ -1624,3 +1629,21 @@ sungguhan; sesudahnya blok asing lulus datanya sendiri
 (`test_blok_asing_overfit.py`). `profil/` belum dibangun.
 Konflik wash/tekstur/bingkai subtitle tidak diputuskan
 diam-diam oleh label U/P/L.
+
+## Jalan + daftar kota per wilayah (2026-12-28 18:21 WIB)
+
+Skipper bertanya persis: "Aturan jalan dan faftat kota ketika
+area lain juga akan berubah juga kan?" lalu "Apakah aturan udah
+tercatat". Ya: jalan dan daftar kota data per wilayah;
+Baghdad punya datanya sendiri, wilayah lain (mis.
+Konstantinopel) wajib data jalan + daftar kotanya sendiri,
+tidak memakai data Baghdad. Aturan tampil tetap sama: jalan
+tampil mengikuti zoom kontinu, hierarki kota
+penting/cerita/tambahan sama. `data_blok` beat wajib
+`wilayah` + `sumber_jalan` + `sumber_daftar_kota` (lingkup
+L); gate `cek_data_wilayah` di `model_30s.cek_sonnet_1_9`
+(gate 04, adapter/renderer 05, gate 08) FAIL field hilang
+dan FAIL sumber jalan bukan slug wilayah beat / daftar kota
+khas wilayah lain. Dataset kota umum semua wilayah
+(`kota-koordinat-zoom-kontinu`) sah sebagai sumber daftar;
+daftar kota regional/lokal beat tetap milik blok itu.

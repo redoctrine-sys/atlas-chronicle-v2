@@ -1,5 +1,17 @@
 # Changelog — environment
 
+## [6.31.1] - 2026-12-28
+
+- Who: Kowalski, Skipper 18:21 WIB persis: "Aturan jalan dan faftat kota ketika area lain juga akan berubah juga kan?" / "Apakah aturan udah tercatat". Tanpa push.
+- What: aturan jalan+daftar kota per wilayah tercatat environment-rules; cek_data_wilayah di model_30s.cek_sonnet_1_9, data_blok wajib wilayah+sumber_jalan+sumber_daftar_kota.
+- Why: beat wilayah lain tidak diam-diam memakai data Baghdad; aturan tampil tetap.
+## [6.31.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 18:17 WIB persis: "Oke hapus yang basi" (kategori 5 environment). Tanpa commit/push.
+- What: wash reference kuat era region/tactical 2 file + border sobekan furniture [TEST] + generator furniture.py dihapus result/MANIFEST; road-region/tactical -> road-zoom-luas/dekat, kota-koordinat-region-tactical -> kota-koordinat-zoom-kontinu (referensi kode/rules/manifest ikut); judul font sheet usulan/belum dikunci dibetulkan + sheet generate ulang; gate environment_check FAIL nama basi + tes negatif; registri uu + checklist butir 34.
+- Why: sisa migrasi v1 bertentangan wash opsi C §1M dan zoom kontinu; aset terkunci sah world palet v4/war/micro/kompas + mask TEST tetap, border sobekan plat buku A scene terkunci tidak disentuh.
+- Tests: run_fixtures environment (5 nama basi FAIL), gate inventory, recheck 3x di laporan paket.
+
 ## [6.30.2] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 15:17 WIB persis: "Oke terapkan" (preventif Sonnet tidak terlalu spesifik + pendapat Kowalski). Tanpa commit/push.

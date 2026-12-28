@@ -537,3 +537,10 @@ The pilot `shot_plan.json` schema-2 contract (`format:
 (`rencana_cek.py`, `validasi_rencana_episode.py`,
 `bangun_rencana_segmen.py`) are not copied; `review-qc/scripts/
 shotplan_check.py` is the v2 gate for this contract.
+
+## data_blok wilayah (2026-12-28 18:21 WIB)
+
+`data_blok` beat peta wajib `wilayah` (slug),
+`sumber_jalan` (ref road wilayah itu), `sumber_daftar_kota`
+(ref dataset kota umum atau wilayah itu). Beat wilayah lain
+memakai data Baghdad FAIL `cek_data_wilayah` gate 04/08.

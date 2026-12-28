@@ -36,32 +36,6 @@
   "jenis_base": "komposit"
  },
  {
-  "name": "wash/20261223-umum-environment-wash-reference-region-wash-kuat-terkunci.png",
-  "old_name": "wash/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png",
-  "size": 2817581,
-  "sha256": "a6cf18f65f5ef65fe1d9e93d1b7b1979528f06f3c3b528af64fd56f4935f1e2b",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "T5 locked strong wash reference region-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
-  "source": "~/workspace/your_files/region-wash-kuat-terkunci-20261223.png | moved from textures-frames/result/wash/20261223-umum-textures-frames-wash-reference-region-wash-kuat-terkunci.png 2026-12-26, textures-frames deleted on Skipper order"
- },
- {
-  "name": "wash/20261223-umum-environment-wash-reference-tactical-wash-kuat-terkunci.png",
-  "old_name": "wash/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png",
-  "size": 2731935,
-  "sha256": "918fe26b961fd544b6b7ded6e79496113bc3c67a4d3956470a918e75510bea4e",
-  "licence": "Derived from Cliopatria (CC BY 4.0) and Natural Earth (public domain); attribution required",
-  "status": "T5 locked strong wash reference tactical-era (Skipper 2026-12-23 20:55); zoom-band application [TEST]",
-  "source": "~/workspace/your_files/tactical-wash-kuat-terkunci-20261223.png | moved from textures-frames/result/wash/20261223-umum-textures-frames-wash-reference-tactical-wash-kuat-terkunci.png 2026-12-26, textures-frames deleted on Skipper order"
- },
- {
-  "name": "furniture/20261226-umum-environment-furniture-border-sobekan-alpha.png",
-  "size": 136683,
-  "sha256": "fd6bf2bc49e000424fd7ac2695d11248ddc7000f76944966d49c3322b2391630",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/furniture.py"
- },
- {
   "name": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
   "size": 951304,
   "sha256": "a69fa21ae13e58cc6018a6a71382601b669df3da75b9e292c01748b904463454",
@@ -70,35 +44,38 @@
   "source": "generative alpha symbol, general not by-story"
  },
  {
-  "name": "kota/20261226-umum-environment-kota-koordinat-region-tactical.json",
+  "name": "kota/20261226-umum-environment-kota-koordinat-zoom-kontinu.json",
   "size": 7218,
   "sha256": "6c80d5b4c36369b6b33fff77bce0b53a871cc5df921cc581ce35a621ae727988",
   "licence": "factual coordinate data (rounded modern city lon/lat); original source not recorded in v1, spot-checked 2026-12-26",
-  "status": "[LOCKED Skipper 2026-12-21 22:13 WIB v1; entered raw-asset 2026-12-26 20:52 WIB] city list + coordinates region/tactical, 87 entries, roles penting/cerita/tambahan",
-  "source": "v1 engine-lanjut-20261218 kota-kecil-region.json"
+  "status": "[LOCKED Skipper 2026-12-21 22:13 WIB v1; entered raw-asset 2026-12-26 20:52 WIB] city list + coordinates zoom kontinu (nama lama region-tactical diganti 2026-12-28 18:17 vonis Skipper \"Oke hapus yang basi\"; kunci data internal tidak diubah), 87 entries, roles penting/cerita/tambahan",
+  "source": "v1 engine-lanjut-20261218 kota-kecil-region.json",
+  "old_name": "kota/20261226-umum-environment-kota-koordinat-region-tactical.json"
  },
  {
-  "name": "road/20261226-baghdad-environment-road-region-alpha.png",
+  "name": "road/20261226-baghdad-environment-road-zoom-luas-alpha.png",
   "size": 121231,
   "sha256": "d04f22acd11333a2d1ab175a8d502fbbacd1d44602efe701ff301bd9a7be70ca",
   "licence": "own code-drawn alpha layer (project); schematic routes between locked city coordinates, not historical-path claim",
-  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Divonis Skipper 2026-12-26 21:11 'Oke nice'] road alpha layer region (environment-rules §1G): dashed sepia, main pale-yellow glow, secondary no glow, small nodes; region/tactical only",
-  "source": "~/workspace/your_files/environment-font-pin-kecil/result/road-region-alpha.png via creator/scripts/buat_sheet_font_pin_kecil.py"
+  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Divonis Skipper 2026-12-26 21:11 'Oke nice'] road alpha layer zoom-luas (pita zoom kontinu luas, dulu region) (environment-rules §1G): dashed sepia, main pale-yellow glow, secondary no glow, small nodes; pita zoom kontinu saja, bukan world/war/micro",
+  "source": "~/workspace/your_files/environment-font-pin-kecil/result/road-zoom-luas-alpha.png via creator/scripts/buat_sheet_font_pin_kecil.py",
+  "old_name": "road/20261226-baghdad-environment-road-region-alpha.png"
  },
  {
-  "name": "road/20261226-baghdad-environment-road-tactical-alpha.png",
+  "name": "road/20261226-baghdad-environment-road-zoom-dekat-alpha.png",
   "size": 130443,
   "sha256": "03847c69b3f7bf52552e3a96d0fc6f9365a63052c997ee8cbda90bb6a943c273",
   "licence": "own code-drawn alpha layer (project); schematic routes between locked city coordinates, not historical-path claim",
-  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Divonis Skipper 2026-12-26 21:11 'Oke nice'] road alpha layer tactical (environment-rules §1G): dashed sepia, main pale-yellow glow, secondary no glow, small nodes; region/tactical only",
-  "source": "~/workspace/your_files/environment-font-pin-kecil/result/road-tactical-alpha.png via creator/scripts/buat_sheet_font_pin_kecil.py"
+  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Divonis Skipper 2026-12-26 21:11 'Oke nice'] road alpha layer zoom-dekat (pita zoom kontinu dekat, dulu tactical) (environment-rules §1G): dashed sepia, main pale-yellow glow, secondary no glow, small nodes; pita zoom kontinu saja, bukan world/war/micro",
+  "source": "~/workspace/your_files/environment-font-pin-kecil/result/road-zoom-dekat-alpha.png via creator/scripts/buat_sheet_font_pin_kecil.py",
+  "old_name": "road/20261226-baghdad-environment-road-tactical-alpha.png"
  },
  {
   "name": "font-style/20261226-umum-environment-font-style-map-sheet.png",
-  "size": 2801926,
-  "sha256": "805a950b052f25574a1b541b293026ce05a625c048f79d9fa91800f1fb5f508d",
+  "size": 2804412,
+  "sha256": "04334f767413334cb58d4c1bd286dbd6dfb9cdd1c6144f8c93a79c00f642953c",
   "licence": "own render (own work); Cormorant SC + Italianno SIL OFL 1.1 (typography); Cliopatria CC BY 4.0 + Natural Earth public domain in map crop",
-  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Diterapkan Skipper 2026-12-26 21:52 'Boleh terapkan'] font style map dynamic-size specimen sheet (environment-rules §1H); sheet title still says usulan/belum dikunci (made before approval)",
+  "status": "test — bentuk disetujui Skipper 2026-12-26, kunci belum diucapkan terpisah [TEST pending Skipper]; [Diterapkan Skipper 2026-12-26 21:52 'Boleh terapkan'] font style map dynamic-size specimen sheet (environment-rules §1H); judul sheet dibetulkan dari usulan/belum dikunci, di-generate ulang 2026-12-28 18:17 vonis Skipper \"Oke hapus yang basi\"",
   "source": "~/workspace/your_files/20261226-environment-font-style-map.png via creator/scripts/buat_sheet_font_style_map.py"
  },
  {

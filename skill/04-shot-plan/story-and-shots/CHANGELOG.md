@@ -1,5 +1,10 @@
 # Changelog — story-and-shots
 
+## [2.16.8] - 2026-12-28
+
+- Who: Kowalski, Skipper 18:21 WIB persis: "Apakah aturan udah tercatat". Tanpa push.
+- What: shot-rules + manifest-contract data_blok wilayah/sumber_jalan/sumber_daftar_kota; manifest prolog v3 wilayah baghdad.
+- Why: gate 04 FAIL beat wilayah lain memakai data Baghdad.
 ## [2.16.7] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:13 WIB persis: "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga". Tanpa push.

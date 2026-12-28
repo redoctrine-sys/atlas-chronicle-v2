@@ -76,7 +76,7 @@ import importlib.util, json, math, os, struct, subprocess, sys, zipfile
 HOME = os.path.expanduser("~")
 CLONE = f"{HOME}/workspace/atlas-v2-clone-bersih"
 SKILL = f"{CLONE}/skill"
-KOTA = f"{SKILL}/03-raw-asset/environment/result/kota/20261226-umum-environment-kota-koordinat-region-tactical.json"
+KOTA = f"{SKILL}/03-raw-asset/environment/result/kota/20261226-umum-environment-kota-koordinat-zoom-kontinu.json"
 FONT_SC = f"{SKILL}/03-raw-asset/typography/result/font/cormorant-sc/CormorantSC-SemiBold.ttf"
 FONT_IT = f"{SKILL}/03-raw-asset/typography/result/font/italianno/Italianno-Regular.ttf"
 TILES = f"{HOME}/workspace/produksi-1258/assets-ep2-20261223/terrarium"

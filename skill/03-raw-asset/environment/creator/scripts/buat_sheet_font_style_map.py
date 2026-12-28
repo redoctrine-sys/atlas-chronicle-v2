@@ -1,7 +1,6 @@
 """Spesimen font style map; diterapkan atas persetujuan Skipper
 2026-12-26 21:52 WIB "Boleh terapkan" — aturan kanonik
-environment-rules.md §1H (sheet ini masih berjudul usulan/belum
-dikunci karena dibuat sebelum persetujuan itu)."""
+environment-rules.md §1H (judul sheet dibetulkan 2026-12-28 18:17 vonis Skipper "Oke hapus yang basi")."""
 from PIL import Image, ImageDraw, ImageFont
 import os
 H=os.path.expanduser('~'); CL=f'{H}/workspace/atlas-v2-clone-bersih/skill/03-raw-asset/typography/result/font'
@@ -9,7 +8,7 @@ SC=f'{CL}/cormorant-sc/CormorantSC-SemiBold.ttf'; SCM=f'{CL}/cormorant-sc/Cormor
 def F(p,s): return ImageFont.truetype(p,int(s))
 INK=(62,44,28); SEPIA=(120,95,60); PAPER=(246,239,222); RIVER=(70,110,140); SEA=(70,105,125); RED=(168,52,38)
 W=1920; img=Image.new('RGB',(W,2380),(244,236,216)); d=ImageDraw.Draw(img,'RGBA')
-d.text((40,28),'USULAN FONT STYLE MAP — dynamic size (belum dikunci)',font=F(SC,46),fill=INK)
+d.text((40,28),'FONT STYLE MAP — dynamic size (diterapkan Skipper 2026-12-26)',font=F(SC,46),fill=INK)
 d.text((40,88),'Ukuran = px layar @1080p, bukan skala geografis:  px = clamp(min, max, base@2000km × (2000/frame_km)^0,18)',font=F(SCM,30),fill=SEPIA)
 prev=Image.open(f'{H}/workspace/your_files/20261226-environment-wash-world-opacity.png')
 crop=prev.crop((40,205,1880,1185)).resize((1840,980))
@@ -37,5 +36,5 @@ for lab,spec,fp,sz,col,tr,note in rows:
     y+=112; d.line([40,y-14,1880,y-14],fill=(190,168,128),width=1)
 d.text((40,y+6),'Aturan dinamis: tracking & halo ikut faktor ^0,09 · fade in/out pita 15% batas frame.',font=F(SCM,25),fill=INK)
 d.text((40,y+42),'Prioritas tabrakan: negara > kota besar > sungai/laut > kota cerita > tambahan.',font=F(SCM,25),fill=INK)
-d.text((40,y+84),'Sungai/laut dari v1 label_hierarki.py (terkunci 2026-12-21/22); font diganti ke Cormorant SC + Italianno terkunci. Angka = usulan uji, bukan kuncian.',font=F(SCM,25),fill=SEPIA)
+d.text((40,y+84),'Sungai/laut dari v1 label_hierarki.py (terkunci 2026-12-21/22); font diganti ke Cormorant SC + Italianno terkunci. Angka diterapkan Skipper 2026-12-26 21:52 (environment-rules §1H).',font=F(SCM,25),fill=SEPIA)
 out=f'{H}/workspace/your_files/20261226-environment-font-style-map.png'; img.save(out); print(out,img.size)

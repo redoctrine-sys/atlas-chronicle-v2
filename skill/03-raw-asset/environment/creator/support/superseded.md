@@ -1,5 +1,22 @@
 # Superseded — environment
 
+- [DIHAPUS Skipper 2026-12-28 18:17 WIB "Oke hapus yang basi",
+  kategori 5 environment] Reference wash kuat era
+  region/tactical (2 file result/wash/, bertentangan wash
+  opsi C §1M tint 0,20 terkunci 2026-12-27) dan border
+  sobekan furniture [TEST] + generator furniture.py
+  dihapus dari result/MANIFEST; bukan border sobekan plat
+  buku A scene terkunci. Istilah region/tactical di nama
+  file road + data kota diganti zoom kontinu
+  (road-zoom-luas, road-zoom-dekat,
+  kota-koordinat-zoom-kontinu; kunci data internal kota
+  tidak diubah). Judul font sheet usulan/belum dikunci
+  dibetulkan + sheet di-generate ulang. Gate
+  environment_check FAIL wash-kuat/border-sobekan/nama
+  road-region|tactical/koordinat-region-tactical.
+  Aset terkunci sah tetap: world palet v4, war, micro,
+  kompas; mask TEST tetap.
+
 - Region 2000 km and tactical 1000 km frame categories
   (2026-12-22/23) → Vox continuous zoom from one flat world base
   → 2026-12-25. War 350/micro 20 km and troop blocks explicitly

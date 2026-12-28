@@ -1,5 +1,31 @@
 # Changelog — story-and-shots
 
+## [2.18.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.
+- What: gate jujur EFEK-/POPUP-/PERAN-TAK-TERGAMBAR tidak mengisi jeda; hook/janji/aksi_cerita/payoff [TEST] WARN; jangkar_mata sembilan wilayah + kosong WARN; PEMICU-AMBIGU; contoh prolog v2.9 UJI v4.0.0 + contoh hook benar/salah.
+- Why: PASS gate bukan bukti gambar ada (Opus 2026-12-28).
+- Tests: motion/tests/test_kemampuan_renderer.py PASS (uji terkecil 10 dtk highlight).
+
+## [2.17.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: gate 04 pembuka blok Rel Timeline + ikon kapal/shield/panah/blok; shot-rules + manifest-contract; fixture-good ber-pembuka blok.
+- Why: aset terkunci belum punya jalur pakai yang ditegakkan; mencegah tampil salah ukuran/zoom atau hilang diam-diam.
+- Tests: review-qc run_fixtures (banding baseline) + skill/05-video-creator/motion/tests/test_sisa_aset.py (positif + negatif).
+
+## [2.16.16] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.
+- What: gate 04: daftar izin flag, flag mentah, ukuran/skala troop yang dideklarasikan; fixture-good troop B1-02 200x200 (2,60x) menjadi 47x103; penunjuk shot-rules.
+- Why: penegakan fail-closed vonis 20:23.
+
+## [2.16.15] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag". Tanpa commit/push.
+- What: gate 04 memakai contact_pakai (menggantikan tiga cek contact lama); simbol contact wajib berposisi; kontinu FAIL; shot-rules + manifest-contract; probe 04-H/04-I.
+- Why: gate lama hanya WARN di kontinu dan tidak memeriksa posisi/kata/pihak/aset.
+
 ## [2.16.14] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:26 WIB persis: "Aturan pakainya terapkan ke renderer". Tanpa commit/push.

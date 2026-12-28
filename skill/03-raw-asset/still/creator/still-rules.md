@@ -289,3 +289,9 @@ here; the rest stays in its existing rule above.
   pemilihan sebagai set (Skipper 2026-12-26 12:49 WIB; kelas
   `episode-material` di asset-manifest-contract, bukan
   UNSELECTED pending selection).
+
+## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
+
+- Beat `peran: still` ber-`mode_still: fullscreen` kini dirender jalur sah: adapter `beat_still` -> `render_still_mp4` (1920x1080@24, bersih subtitle). Aturan ukuran `scripts/still_pakai.py`: potongan cover-crop 16:9 maks 10%, lebar minimal 1280 [TEST].
+- Leader-line rel ada di pembuka blok (`../../rel-timeline/`). Kontinuitas dinilai `08-qc/continuity-review`; renderer tidak menjalankannya.
+- BELUM ADA jalur render: `mode_still` popup/rel/scroll/artefak dan beat data sheet (tetap dilaporkan unmapped). Gerak kamera pada still belum ada.

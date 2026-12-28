@@ -52,6 +52,16 @@ Beat JSON:
    aksi semantiknya, aset salah jenis, ford belum ada
    asetnya, alpha sudut tidak bersih semua FAIL;
    deklarasi memuat kepung[] apa adanya),
+ "kontak": true (wajib bersama kontak_tanda, dan sebaliknya),
+ "kontak_tanda": [{"aset": "skill/03-raw-asset/panah-contact/"
+   "result/20261226-umum-panah-contact-pedang-silang-alpha.png",
+   "xy": [x, y], "tinggi": 72, "pihak": ["A", "B"],
+   "kata_pemicu": "clashed", "vo": "...",
+   "zoom_jenis": "war|micro", "schematic": false}] (opsional;
+   xy = PUSAT tanda, beda dengan banner/kepung/pin yang pojok
+   kiri atas; war/micro still saja, sha256 cocok MANIFEST, tidak
+   menimpa label, paling atas layer troop-banner; ukuran 72
+   [TEST]; vonis Skipper 2026-12-28 20:07),
  "transisi": "zoom-kontinu"}
 Path relatif terhadap file beat JSON. Level dunia
 (frame_km >= 8000) wash tint saja tanpa border [LOCKED
@@ -85,6 +95,7 @@ deklarasi_layer, bukti_piksel, provenance) dan menolak
 (exit 1) bila gate piksel/deklarasi FAIL.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -122,6 +133,25 @@ _KEPUNG = os.path.normpath(os.path.join(
     "creator", "scripts"))
 sys.path.insert(0, _KEPUNG)
 from kepung_pakai import validasi_kepung  # noqa: E402
+sys.path.insert(0, _HERE)
+import ikon_gambar  # noqa: E402
+_RAW = os.path.normpath(os.path.join(
+    _HERE, "..", "..", "..", "..", "03-raw-asset"))
+for _k in ("rel-timeline", "still"):
+    sys.path.insert(0, os.path.join(_RAW, _k, "creator", "scripts"))
+import rel_blok  # noqa: E402
+import still_pakai  # noqa: E402
+sys.path.insert(0, os.path.normpath(os.path.join(
+    _HERE, "..", "..", "..", "..", "03-raw-asset", "flag",
+    "creator", "scripts")))
+from flag_izin import tolak_flag  # noqa: E402
+_CONTACT = os.path.normpath(os.path.join(
+    _HERE, "..", "..", "..", "..", "03-raw-asset", "panah-contact",
+    "creator", "scripts"))
+sys.path.insert(0, _CONTACT)
+from contact_pakai import (UKURAN_DEFAULT, bertumpuk,  # noqa: E402
+                           entri_manifest, kotak_tanda,
+                           validasi_pasangan, validasi_tanda)
 
 
 def _mode_uji(beat, cli=False):
@@ -265,13 +295,131 @@ def _validasi_kepung_beat(beat):
     return kepung
 
 
+def _validasi_ikon_beat(beat):
+    """ikon[] beat still war/micro, fail-closed sebelum gambar."""
+    ikon = beat.get("ikon") or []
+    zoom = beat.get("zoom_jenis")
+    if zoom is None and isinstance(beat.get("zoom"), dict):
+        zoom = beat["zoom"].get("jenis")
+    galat = ikon_gambar.validasi_ikon(ikon, beat.get("vo"), zoom)
+    for it in ikon if isinstance(ikon, list) else []:
+        xy = it.get("xy_titik") if isinstance(it, dict) else None
+        if not (isinstance(xy, list) and xy and all(
+                isinstance(p, (list, tuple)) and len(p) == 2
+                and all(isinstance(v, (int, float))
+                        and math.isfinite(v) for v in p)
+                for p in xy)):
+            galat.append("ikon %r xy_titik invalid"
+                         % (isinstance(it, dict) and it.get("jenis")))
+    if galat:
+        raise ValueError("ikon FAIL sebelum gambar: "
+                         + "; ".join(galat))
+    return ikon
+
+def _ada_kontak(beat):
+    """(kontak dinyatakan, entri kontak_tanda[]) beat + sekuens."""
+    ada, tanda = False, []
+    for sumber in (beat, beat.get("sekuens") or {}):
+        ada = ada or sumber.get("kontak") is True or any(
+            isinstance(p, dict) and p.get("kontak") is True
+            for p in sumber.get("pasukan") or [])
+        t = sumber.get("kontak_tanda")
+        if t:
+            tanda.extend(t if isinstance(t, list) else [t])
+    return ada, tanda
+
+
+def _tolak_kontak_bukan_still(beat, jalur):
+    ada, tanda = _ada_kontak(beat)
+    if ada or tanda:
+        raise ValueError(
+            "kontak/kontak_tanda[] pada jalur %s ditolak: %s"
+            % (jalur, "; ".join(validasi_pasangan(ada, bool(tanda),
+                                                  "kontinu"))))
+
+
+def _validasi_kontak_beat(beat):
+    """Validasi penuh tanda contact beat still sebelum gambar
+    (contact_pakai sama gate 04/adapter). Fail-closed."""
+    ada, tanda = _ada_kontak(beat)
+    zoom_beat = beat.get("zoom_jenis")
+    if zoom_beat is None and isinstance(beat.get("zoom"), dict):
+        zoom_beat = beat["zoom"].get("jenis")
+    zooms = [it.get("zoom_jenis") or zoom_beat
+             for it in tanda if isinstance(it, dict)]
+    zoom = zoom_beat or (zooms[0] if zooms else None)
+    galat = validasi_pasangan(ada, bool(tanda), zoom) \
+        if (ada or tanda) else []
+    for it in tanda:
+        if not isinstance(it, dict):
+            galat.append("kontak_tanda entri %r bukan objek" % (it,))
+            continue
+        # zoom beat yang bukan war/micro mengalahkan klaim entri.
+        z = it.get("zoom_jenis") or zoom_beat
+        if zoom_beat not in (None, "war", "micro"):
+            z = zoom_beat
+        galat += validasi_tanda(
+            it, it.get("vo") or beat.get("vo"), z,
+            aset_field="aset", posisi="xy")
+    if galat:
+        raise ValueError("contact FAIL sebelum gambar: "
+                         + "; ".join(galat))
+    return tanda
+
+
+def _gambar_kontak(tanda, ukuran, path_aset, labels, frame_km):
+    """Layer tanda contact (pusat di xy). Aset wajib cocok sha256
+    MANIFEST; tidak keluar frame; tidak menimpa label nama."""
+    if not tanda:
+        return None
+    w, h = ukuran
+    entri = entri_manifest()
+    cv = Image.new("RGBA", ukuran)
+    kotak_label = []
+    for lab in labels or []:
+        kotak = buat_label_layer([lab], (h, w), frame_km)[0]
+        kotak = Image.fromarray(kotak).getchannel("A").getbbox()
+        if kotak:
+            kotak_label.append((lab.get("teks"), kotak))
+    for it in tanda:
+        p = path_aset(it["aset"])
+        with open(p, "rb") as f:
+            isi = f.read()
+        if hashlib.sha256(isi).hexdigest() != entri["sha256"]:
+            raise ValueError(
+                "contact aset %r sha256 beda dari MANIFEST panah-contact "
+                "(aset lain/X merah/pointer LFS FAIL)" % it["aset"])
+        im = Image.open(p).convert("RGBA")
+        if any(im.getpixel(c)[3] for c in
+               [(0, 0), (im.width - 1, 0), (0, im.height - 1),
+                (im.width - 1, im.height - 1)]):
+            raise ValueError("contact alpha sudut tidak bersih")
+        t = int(it.get("tinggi", UKURAN_DEFAULT))
+        kotak = kotak_tanda(it["xy"], t)
+        if kotak[0] < 0 or kotak[1] < 0 or kotak[2] > w or kotak[3] > h:
+            raise ValueError("contact keluar frame: kotak %r di %r"
+                             % (kotak, ukuran))
+        for teks, kl in kotak_label:
+            if bertumpuk(kotak, kl):
+                raise ValueError(
+                    "contact menimpa label nama %r (kotak tanda %r, "
+                    "label %r); geser tanda atau label" % (teks, kotak, kl))
+        cv.alpha_composite(im.resize((t, t), Image.LANCZOS), kotak[:2])
+    return np.asarray(cv)
+
+
 def render_beat_peta(beat, akar=".", mode_uji=False):
     """Render satu beat peta; kembalikan (frame, deklarasi)."""
+    # Daftar izin flag + tolak flag mentah, sebelum apa pun dibuka
+    # (flag-rules, vonis 2026-12-28 20:23).
+    tolak_flag(beat, (akar,))
     mode_uji = _mode_uji(beat, mode_uji)
     vonis = _validasi_lima_vonis(beat, mode_uji)
     # Kepung divalidasi penuh sebelum apa pun digambar
     # (fail-closed, vonis 2026-12-28 19:26).
     kepung = _validasi_kepung_beat(beat)
+    ikon = _validasi_ikon_beat(beat)
+    kontak_tanda = _validasi_kontak_beat(beat)
     def path(p):
         return p if os.path.isabs(p) else os.path.join(akar, p)
 
@@ -405,6 +553,27 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
             _gabung.alpha_composite(
                 Image.fromarray(kepung_rgba))
             troop_rgba = np.asarray(_gabung)
+    ikon_info = []
+    if ikon:
+        lapis = Image.new("RGBA", (base.shape[1], base.shape[0]))
+        if troop_rgba is not None:
+            lapis = Image.fromarray(np.array(troop_rgba))
+        ikon_info = ikon_gambar.gambar(
+            lapis, ikon, [it["xy_titik"] for it in ikon],
+            ikon_gambar.muat(ikon))
+        troop_rgba = np.asarray(lapis)
+    # Tanda contact paling atas layer troop-banner §1N (di atas
+    # banner dan kepung), di bawah label.
+    kontak_rgba = _gambar_kontak(
+        kontak_tanda, (base.shape[1], base.shape[0]), aset,
+        beat.get("labels"), beat["frame_km"])
+    if kontak_rgba is not None:
+        if troop_rgba is None:
+            troop_rgba = kontak_rgba
+        else:
+            _gabung = Image.fromarray(troop_rgba)
+            _gabung.alpha_composite(Image.fromarray(kontak_rgba))
+            troop_rgba = np.asarray(_gabung)
     pin_rgba = kanvas(beat.get("pin"), "pin")
     jalan_rgba = None
     if beat.get("jalan"):
@@ -465,6 +634,9 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
         # xy/tinggi/kata_pemicu/vo/zoom_jenis) untuk gate
         # 08/mata Skipper; layer troop-banner §1N.
         "kepung": kepung,
+        "ikon": ikon_info,
+        # Tanda contact apa adanya; xy = PUSAT; ukuran [TEST].
+        "kontak_tanda": kontak_tanda,
         "provenance": hasil["provenance"],
         "jalur_render": "05-video-creator/motion/creator/"
                         "scripts/render_frame_peta.py -> "
@@ -476,6 +648,7 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
 
 def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
     """Segmen grammar temporal 30s -> mp4 preset medium."""
+    tolak_flag(beat, (akar,))
     import subprocess
     from grammar_temporal_30s import (FPS, _font_wajib,
                                       cek_kepadatan_label,
@@ -483,6 +656,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
                                       render_sekuens, timing_wash,
                                       FONT_CHIP)
     _tolak_kepung_bukan_still(beat, "sekuens kontinu")
+    _tolak_kontak_bukan_still(beat, "sekuens kontinu")
     sek = beat["sekuens"]
     bakar = _bakar_subtitle(beat, mode_uji)
     mode_uji = _mode_uji(beat, mode_uji)
@@ -659,6 +833,7 @@ class _RelProlog:
     dari beat, tanpa overlay subtitle/UJI/chip)."""
 
     def __init__(self, beat, akar="."):
+        tolak_flag(beat, (akar,))
         self.rel = _rel_validasi(beat)
         rel = self.rel
         self.thumbnail = Image.open(_path_aset(
@@ -744,32 +919,19 @@ class _RelProlog:
         return self.world.copy()
 
 
-def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
-    """Segmen rel prolog -> mp4 1920x1080@24 bersih.
-
-    Subtitle/label UJI tidak dibakar segmen ini walau
-    mode_uji (status HELD aset): burn-in assembly 07.
-    Deklarasi memuat urutan/fase/aset/cue SFX momen zoom."""
-    _tolak_kepung_bukan_still(beat, "rel prolog")
+def _tulis_mp4(frames, out_mp4, nama):
     import subprocess
-    mode_uji = _mode_uji(beat, mode_uji)
-    vonis = _validasi_lima_vonis(beat, mode_uji)
-    rel = _rel_validasi(beat)
-    mesin = _RelProlog(beat, akar)
-    fps = FPS_KANONIK
-    n_frame = round(float(rel["durasi_detik"]) * fps)
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", "%dx%d" % (LEBAR_FRAME, TINGGI_FRAME),
-         "-framerate", str(fps), "-i", "-",
+         "-framerate", str(FPS_KANONIK), "-i", "-",
          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
          "-preset", "medium", out_mp4],
         stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE)
     try:
-        for i in range(n_frame):
-            frame = mesin.frame_pada(i / fps)
-            proc.stdin.write(np.asarray(frame).tobytes())
+        for frame in frames:
+            proc.stdin.write(frame.tobytes())
     except BaseException:
         proc.stdin.close()
         proc.wait()
@@ -777,7 +939,206 @@ def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
     proc.stdin.close()
     err = proc.stderr.read().decode()
     if proc.wait() != 0:
-        raise ValueError("ffmpeg rel prolog FAIL: " + err[-1500:])
+        raise ValueError("ffmpeg %s FAIL: %s" % (nama, err[-1500:]))
+
+
+class _RelBlok:
+    """Pembuka blok: collage hold -> match-zoom tile (dua layer
+    satu kamera, rumus prolog) -> world non-wash. Rail + node
+    tetap dalam frame di akhir zoom."""
+
+    def __init__(self, beat, akar="."):
+        blok = beat.get("blok")
+        galat = rel_blok.validasi_rel_blok(
+            dict(beat, peran="rel"), blok)
+        rel = beat.get("rel_blok") or {}
+        for k in ("timeline", "tile", "world"):
+            if not (isinstance(rel.get(k), str) and rel[k]):
+                galat.append("rel_blok.%s path kosong" % k)
+        if not galat:
+            n = rel_blok.nomor_blok(blok)
+            galat = rel_blok.validasi_path(n, rel["timeline"],
+                                           rel["tile"])
+        if galat:
+            raise ValueError("pembuka blok FAIL: " + "; ".join(galat))
+        self.rel = rel
+        self.blok_kode = blok
+        self.geo = rel_blok.geometri(n)
+        collage = Image.open(_path_aset(
+            rel["timeline"], akar)).convert("RGB")
+        if list(collage.size) != self.geo["ukuran"]:
+            raise ValueError("collage %r != %r"
+                             % (collage.size, self.geo["ukuran"]))
+        k = LEBAR_FRAME / collage.width
+        self.timeline = collage.resize(
+            (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
+        self.tile = [v * k for v in self.geo["tile"]]
+        self.akhir = [v * k for v in rel_blok.kotak_kamera(self.geo)]
+        self.still = Image.open(_path_aset(
+            rel["tile"], akar)).convert("RGB")
+        self.world = Image.open(_path_aset(
+            rel["world"], akar)).convert("RGB").resize(
+                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
+        self.mulai, t = [], 0.0
+        for f in rel["fase"]:
+            self.mulai.append(t)
+            t += float(f["durasi_detik"])
+
+    def frame_zoom(self, t):
+        if t <= 0:
+            return self.timeline.copy()
+        t = min(t, 1.0)
+        e = t * t * (3 - 2 * t)
+        ax0, ay0, ax1, ay1 = self.akhir
+        maks = LEBAR_FRAME / (ax1 - ax0)
+        s = math.exp(e * math.log(maks))
+        tx, ty = (ax0 + ax1) / 2, (ay0 + ay1) / 2
+        px = tx + (LEBAR_FRAME / 2 - tx) * e
+        py = ty + (TINGGI_FRAME / 2 - ty) * e
+        cx = tx - (px - LEBAR_FRAME / 2) / s
+        cy = ty - (py - TINGGI_FRAME / 2) / s
+        a = 1.0 / s
+        im = self.timeline.transform(
+            (LEBAR_FRAME, TINGGI_FRAME), Image.AFFINE,
+            (a, 0, cx - LEBAR_FRAME / 2 * a,
+             0, a, cy - TINGGI_FRAME / 2 * a),
+            resample=Image.BICUBIC)
+        # Layer hi-res: still-card blok itu, crop sama dengan
+        # collage, ditempel persis di rect tile.
+        x0, y0 = [(self.tile[i] - c) * s + h / 2 for i, c, h in
+                  ((0, cx, LEBAR_FRAME), (1, cy, TINGGI_FRAME))]
+        x1, y1 = [(self.tile[i] - c) * s + h / 2 for i, c, h in
+                  ((2, cx, LEBAR_FRAME), (3, cy, TINGGI_FRAME))]
+        hi = rel_blok._collage().ref.crop(
+            self.still, max(1, round(x1) - round(x0)),
+            max(1, round(y1) - round(y0)), self.geo["fokus"])
+        # leader line + titik ujung collage tetap di atas tile.
+        dasar = im.crop((round(x0), round(y0),
+                         round(x0) + hi.width, round(y0) + hi.height))
+        im.paste(hi, (round(x0), round(y0)))
+        u = rel_blok._collage().susun()[
+            rel_blok.nomor_blok(self.blok_kode)]
+        atas = u["sisi"] == "atas"
+        stem = (u["stem"] * LEBAR_FRAME / self.geo["ukuran"][0]
+                - cx) * s + LEBAR_FRAME / 2
+        lebar = max(2, round(4 * s))
+        kiri = max(0, round(stem - lebar - round(x0)))
+        kanan = min(dasar.width, round(stem + lebar - round(x0)))
+        uy = rel_blok._collage().ujung(u) * LEBAR_FRAME \
+            / self.geo["ukuran"][0]
+        uy = (uy - cy) * s + TINGGI_FRAME / 2 - round(y0)
+        ya, yb = ((uy - lebar, dasar.height) if atas
+                  else (0, uy + lebar))
+        ya, yb = max(0, round(ya)), min(dasar.height, round(yb))
+        if kanan > kiri and yb > ya:
+            im.paste(dasar.crop((kiri, ya, kanan, yb)),
+                     (round(x0) + kiri, round(y0) + ya))
+        return im
+
+    def frame_pada(self, detik):
+        fase = self.rel["fase"]
+        for i, f in enumerate(fase):
+            akhir = self.mulai[i] + float(f["durasi_detik"])
+            if detik < akhir:
+                if f["nama"] == "rel-timeline":
+                    return self.frame_zoom(0.0)
+                if f["nama"] == "match-zoom-tile-blok":
+                    return self.frame_zoom(
+                        (detik - self.mulai[i])
+                        / float(f["durasi_detik"]))
+                break
+        return self.world.copy()
+
+
+def render_rel_blok_mp4(beat, akar, out_mp4, mode_uji=False):
+    """Segmen pembuka blok 1920x1080@24, bersih subtitle."""
+    tolak_flag(beat, (akar,))
+    _tolak_kepung_bukan_still(beat, "rel blok")
+    _tolak_kontak_bukan_still(beat, "rel blok")
+    mode_uji = _mode_uji(beat, mode_uji)
+    vonis = _validasi_lima_vonis(beat, mode_uji)
+    mesin = _RelBlok(beat, akar)
+    rel = mesin.rel
+    n_frame = round(float(beat["durasi_detik"]) * FPS_KANONIK)
+    _tulis_mp4((np.asarray(mesin.frame_pada(i / FPS_KANONIK))
+                for i in range(n_frame)), out_mp4, "rel blok")
+    return {
+        "kode": beat.get("kode"), "blok": beat.get("blok"), **vonis,
+        "urutan_blok": list(rel_blok.URUTAN_BLOK),
+        "fase": [{"nama": f["nama"],
+                  "mulai_detik": round(mesin.mulai[i], 3),
+                  "durasi_detik": float(f["durasi_detik"])}
+                 for i, f in enumerate(rel["fase"])],
+        "tile_rect_collage": mesin.geo["tile"],
+        "kamera_akhir_collage": rel_blok.kotak_kamera(mesin.geo),
+        "aset": {k: rel[k] for k in ("timeline", "tile", "world")},
+        "asal_aset": beat.get("asal_aset") or [],
+        "durasi_detik": float(beat["durasi_detik"]),
+        "subtitle_terbakar": False,
+        "cue_sfx": [{"detik": round(mesin.mulai[1] + 0.05, 3),
+                     "jenis": "zoom-peta",
+                     "momen": "match-zoom-tile-blok-mulai"}],
+        "jalur_render": "render_frame_peta.py --beat beat.json "
+                        "--out segmen.mp4 (beat berisi rel_blok)",
+    }
+
+
+def render_still_mp4(beat, akar, out_mp4, mode_uji=False):
+    """Beat still fullscreen -> mp4 bersih subtitle (burn-in 07).
+    Kontinuitas dinilai 08-qc/continuity-review, bukan di sini."""
+    tolak_flag(beat, (akar,))
+    _tolak_kepung_bukan_still(beat, "still fullscreen")
+    _tolak_kontak_bukan_still(beat, "still fullscreen")
+    mode_uji = _mode_uji(beat, mode_uji)
+    vonis = _validasi_lima_vonis(beat, mode_uji)
+    st = beat["still"]
+    if beat.get("subtitle_terbakar") is True:
+        raise ValueError("segmen still bersih subtitle (burn-in 07)")
+    dur = st.get("durasi_detik")
+    if not isinstance(dur, (int, float)) or isinstance(dur, bool) \
+            or not dur > 0:
+        raise ValueError("still durasi_detik %r invalid" % (dur,))
+    im = Image.open(_path_aset(st["aset"], akar)).convert("RGB")
+    galat = still_pakai.validasi_ukuran_gambar(*im.size)
+    if galat:
+        raise ValueError("; ".join(galat))
+    s = max(LEBAR_FRAME / im.width, TINGGI_FRAME / im.height)
+    im = im.resize((max(LEBAR_FRAME, round(im.width * s)),
+                    max(TINGGI_FRAME, round(im.height * s))),
+                   Image.LANCZOS)
+    x = (im.width - LEBAR_FRAME) // 2
+    y = (im.height - TINGGI_FRAME) // 2
+    frame = np.asarray(im.crop((x, y, x + LEBAR_FRAME,
+                                y + TINGGI_FRAME)))
+    _tulis_mp4((frame for _ in range(round(dur * FPS_KANONIK))),
+               out_mp4, "still")
+    return {"kode": beat.get("kode"), **vonis, "mode_still": "fullscreen",
+            "aset": st["aset"], "aset_ref": st.get("aset_ref"),
+            "asal_aset": beat.get("asal_aset") or [],
+            "durasi_detik": float(dur), "subtitle_terbakar": False,
+            "qc_kontinuitas": "08-qc/continuity-review (belum "
+                              "dijalankan renderer)",
+            "jalur_render": "render_frame_peta.py --beat beat.json "
+                            "--out segmen.mp4 (beat berisi still)"}
+
+
+def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
+    """Segmen rel prolog -> mp4 1920x1080@24 bersih.
+
+    Subtitle/label UJI tidak dibakar segmen ini walau
+    mode_uji (status HELD aset): burn-in assembly 07.
+    Deklarasi memuat urutan/fase/aset/cue SFX momen zoom."""
+    tolak_flag(beat, (akar,))
+    _tolak_kepung_bukan_still(beat, "rel prolog")
+    _tolak_kontak_bukan_still(beat, "rel prolog")
+    mode_uji = _mode_uji(beat, mode_uji)
+    vonis = _validasi_lima_vonis(beat, mode_uji)
+    rel = _rel_validasi(beat)
+    mesin = _RelProlog(beat, akar)
+    fps = FPS_KANONIK
+    n_frame = round(float(rel["durasi_detik"]) * fps)
+    _tulis_mp4((np.asarray(mesin.frame_pada(i / fps))
+                for i in range(n_frame)), out_mp4, "rel prolog")
     fase = [{"nama": f["nama"],
              "mulai_detik": round(mesin.mulai[i], 3),
              "durasi_detik": float(f["durasi_detik"])}
@@ -851,6 +1212,25 @@ def main():
         print("PASS", a.out, out_json,
               "urutan_prolog", ">".join(deklarasi["urutan_prolog"]),
               len(deklarasi["cue_sfx"]), "cue SFX")
+        return 0
+    for _kunci, _fn in (("rel_blok", render_rel_blok_mp4),
+                        ("still", render_still_mp4)):
+        if not beat.get(_kunci):
+            continue
+        if not a.out.lower().endswith(".mp4"):
+            print("FAIL render_frame_peta %s: --out wajib .mp4"
+                  % _kunci, file=sys.stderr)
+            return 1
+        try:
+            deklarasi = _fn(beat, akar, a.out, mode_uji=a.mode_uji)
+        except (ValueError, KeyError, OSError) as e:
+            print("FAIL render_frame_peta %s:" % _kunci, e,
+                  file=sys.stderr)
+            return 1
+        out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
+        with open(out_json, "w", encoding="utf8") as f:
+            json.dump(deklarasi, f, indent=1, ensure_ascii=False)
+        print("PASS", a.out, out_json)
         return 0
     if beat.get("sekuens"):
         try:

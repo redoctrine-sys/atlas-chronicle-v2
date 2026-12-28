@@ -1,5 +1,12 @@
 # Changelog — typography
 
+## [4.11.1] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: tabel satu rumah permukaan->font; ukuran subtitle_plakat.py ditandai superseded.
+- Why: mencegah aturan font/subtitle basi dipakai.
+- Tests: typography run_fixtures.
+
 ## [4.11.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment". Tanpa push.

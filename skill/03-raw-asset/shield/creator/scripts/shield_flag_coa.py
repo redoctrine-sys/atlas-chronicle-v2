@@ -125,7 +125,8 @@ def validasi_coa_party(party, coa_id, sumber_coa,
     PARTIES (vassal/pihak baru belum terpetakan) tidak
     diputuskan di sini: banner-nama wajib party terpetakan
     (shield dipilih dari party), banner kain cukup kategori
-    coa|flag yang sudah dicek pemanggil."""
+    coa yang sudah dicek pemanggil; sumber "flag" untuk party
+    tak terpetakan ditolak (daftar izin flag)."""
     party_norm = str(party or "").strip().lower()
     sumber_sah = sumber_coa_party(party_norm)
     if sumber_sah is None:
@@ -134,6 +135,10 @@ def validasi_coa_party(party, coa_id, sumber_coa,
                     "shield_flag_coa; shield banner-nama "
                     "dipilih dari party, party tak terpetakan "
                     "tidak boleh dikarang")
+        if sumber_coa == "flag":
+            return (f"party {party!r} tidak ada di PARTIES: sumber_coa "
+                    "'flag' hanya sah untuk pihak daftar izin flag "
+                    "(flag-rules, vonis Skipper 2026-12-28 20:23)")
         return None
     if sumber_coa != sumber_sah:
         return (f"sumber_coa {sumber_coa!r} tidak cocok "

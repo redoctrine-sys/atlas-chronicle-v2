@@ -1,5 +1,16 @@
 # Changelog — shield
 
+## [1.6.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: shield_pakai.py leader war/micro + tinggi_frac [TEST] + jalur render.
+- Why: aset terkunci belum punya jalur pakai yang ditegakkan; mencegah tampil salah ukuran/zoom atau hilang diam-diam.
+- Tests: skill/05-video-creator/motion/tests/test_sisa_aset.py (positif + negatif).
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.
+- What: validasi_coa_party menolak sumber_coa "flag" untuk pihak di luar PARTIES. Token aset tidak diubah.
+- Why: daftar izin flag.
+
 ## [1.5.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.

@@ -37,11 +37,47 @@ live in `../flag/` and `../coa/`, shield tokens in
   gagal review. Shot sebelum kontak, pasukan yang hanya
   bergerak, atau pengepungan tanpa bentrokan tidak memakai
   tanda ini. Tidak menutup nama tempat.
-- Kontak yang dinarasikan di zoom kontinu: cut/zoom ke war
-  atau tanpa mark [TEST pending Skipper].
-- Status integrasi (Opus review 2026-12-26): engine di
-  05-video-creator masih menggambar X merah lama di
-  beberapa renderer; frame dengan X merah gagal review
-  sampai memakai PNG pedang silang terkunci ini. Checker
-  folder ini hanya menjaga file di `result/`; X merah di
-  kode renderer dicek terpisah.
+- Kontak yang dinarasikan di zoom kontinu: cut bersih ke war.
+  Kontak sepintas: tetap banner + jejak dotted, tanpa
+  `kontak` dan tanpa tanda, isi `alasan_visual`. Tanda di
+  kontinu/Rel FAIL (dulu WARN; diterapkan dari saran, lihat
+  bagian Penerapan renderer).
+- X merah engine lama [dimatikan 2026-12-28]: `movement.py`,
+  `rigging.py`, `war_anim.py`, `block_engine.py` dan
+  `panah_gerak.py` sekarang gagal dengan pesan jelas pada shot
+  kontak, tidak menggambar X dan tidak diam-diam tanpa tanda.
+  Checker folder ini tetap hanya menjaga file di `result/`.
+
+## Penerapan renderer (vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag")
+
+Menerapkan saran Sonnet 20:04 + pendapat Kowalski. Vonis itu
+memerintahkan penerapan; **rincian bentuknya menunggu vonis
+mata Skipper**. Satu definisi `scripts/contact_pakai.py` untuk
+gate 04, adapter `plan_ke_beat`, renderer `render_frame_peta`.
+
+- Shot-plan: `simbol[]{jenis: contact, lonlat, pihak: [A, B],
+  kata_pemicu, aset_ref, tinggi?, skematik?}`; `kontak: true`
+  wajib punya entri dan sebaliknya; `furniture` contact saja
+  tanpa entri berposisi FAIL.
+- War/micro still saja. Kontinu, Rel, beat non-peta FAIL.
+- `kata_pemicu` ada di VO dan memuat clashed/clashes/met/
+  meets/fought/stormed. marched/approached/besieged saja FAIL.
+- Dua pihak berbeda, keduanya ada di `pasukan[]` (dicek gate 04
+  dan adapter; beat renderer tidak membawa pasukan[] dari
+  adapter).
+- Aset: hanya PNG pedang silang terkunci (renderer mencocokkan
+  sha256 MANIFEST).
+- Posisi = PUSAT tanda (`lonlat` plan, `xy` beat). Banner,
+  kepung, pin memakai `xy` pojok kiri atas.
+- Ukuran default 72 px pada lebar 1920 [TEST], rentang uji
+  56/72/96.
+- Lapisan: paling atas troop-banner, di bawah label.
+- Label nama: renderer FAIL bila kotak tanda menimpa kotak
+  label beat. Gate 04 dan adapter tidak mengukurnya.
+- Tidak dijamin mesin: "met" diplomatik, kalimat negatif,
+  pengepungan tanpa bentrokan sungguhan, label yang sudah
+  terbakar di base.
+- Armada laut: tanda sama (pendapat Kowalski) — **menunggu
+  vonis Skipper**.
+- Belum dibangun: animasi pop/fade, timing kata, troop blok di
+  renderer.

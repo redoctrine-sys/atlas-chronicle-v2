@@ -165,7 +165,8 @@ Map beats also carry, checked by G-SHOT item 23:
   `banner-nama` (name plaque) needs a name text; `shield` (leader
   CoA, war/micro) needs `pasukan[]`; `pasukan[]` kontinu without
   banner cloth, war/micro without pasukan+shield furniture,
-  `kontak` without `contact` furniture (or the reverse), and
+  `kontak` without a positioned `simbol` contact entry (or the
+  reverse; `contact` furniture alone is not enough), and
   `furniture: []` on a map beat (subtitle+border §1A) FAIL.
   Singleton furniture (inset/legend/kompas/tahun/kartu-tanggal/
   subtitle/border) declared twice, or any kind with conflicting
@@ -496,9 +497,19 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   memetakannya ke beat still `kepung[]{jenis,aset,aset_ref,
   xy,tinggi,kata_pemicu,vo,zoom_jenis}` + asal_aset; beat
   kontinu ber-simbol kepung ditolak jelas. Panah on
-  prolog/rel FAILs, on kontinu WARNs [TEST]; contact on
-  kontinu WARNs [TEST pending Skipper: cut to war or no
-  mark]. `ford`/neutral-march/flood assets are BELUM ADA —
+  prolog/rel FAILs, on kontinu WARNs [TEST].
+  Contact [vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag", satu definisi
+  `03-raw-asset/panah-contact/creator/scripts/contact_pakai.py`]:
+  `{jenis: contact, lonlat (PUSAT tanda), pihak: [A, B],
+  kata_pemicu, aset_ref, tinggi? (default 72 [TEST]),
+  skematik?}`; war/micro saja (kontinu/Rel/non-peta FAIL);
+  `kontak: true` <-> entri contact; `kata_pemicu` di VO memuat
+  clashed/clashes/met/meets/fought/stormed; kedua pihak ada di
+  `pasukan[]`; aset hanya
+  `20261226-umum-panah-contact-pedang-silang-alpha.png`.
+  Adapter -> beat still `kontak: true` + `kontak_tanda[]{aset,
+  aset_ref,xy,lonlat,tinggi,pihak,kata_pemicu,vo,schematic,
+  zoom_jenis}`. `ford`/neutral-march/flood assets are BELUM ADA —
   ford schematic + `skematik: true` tercatat belum ada only
   until Skipper verdicts a form; ford claiming a locked
   kepung asset/`status_kunci` terkunci FAILs, and the
@@ -583,3 +594,23 @@ shotplan_check.py` is the v2 gate for this contract.
 `sumber_jalan` (ref road wilayah itu), `sumber_daftar_kota`
 (ref dataset kota umum atau wilayah itu). Beat wilayah lain
 memakai data Baghdad FAIL `cek_data_wilayah` gate 04/08.
+
+## Field sisa aset (2026-12-28 20:27)
+
+| Objek | Field wajib |
+|---|---|
+| header (opsional) | `pengecualian_pembuka_rel{jenis: "blok-pertama-sesudah-prolog", tile_sama: true, alasan, vonis}` |
+| beat pembuka blok | `peran: rel`, `urutan_blok[rel-timeline, match-zoom-tile-blok, world-non-wash]`, `durasi_detik`, `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi, world_resep, fase[]}`; ketiga ref ada di `aset_ref` |
+| simbol `kapal` | `lonlat` atau `armada[]`, `tinggi_frac`, `kata_pemicu`, `aset_ref` |
+| simbol `panah-*` | `pihak`, `rute[]`, `lebar_frac`, `warna_rgb`, `schematic` (+`sumber_rute` bila false), `kata_pemicu`, `aset_ref` |
+| simbol `shield` | `pihak`, `lonlat`, `tinggi_frac`, `sumber_coa`, `kata_pemicu`, `aset_ref` |
+| pasukan `wujud: blok` | `kata_pemicu` |
+| beat still | `mode_still: fullscreen`, `aset_ref` tunggal, `durasi_detik` |
+
+## Field kemampuan/hook [TEST] (Opus 2026-12-28)
+
+| Objek | Field |
+|---|---|
+| header | `hook{beat_akhir, siapa, mau_apa, penghalang, lapis{suara, visual, teks}}`, `janji[]{id, tanam, bayar, motif_visual, beda_saat_bayar}` |
+| beat | `aksi_cerita{pelaku, tindakan, sasaran, akibat}`, `payoff{janji_id, tahan_detik}`, `rusak_bila_dihapus`, `jangkar_mata{dari, ke}` sembilan wilayah layar |
+| beat | `efek[]`/`popup`/peran `data` = tidak-tergambar renderer sah (kemampuan_renderer.py); WARN bernama, tidak mengisi jeda |

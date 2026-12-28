@@ -272,3 +272,13 @@ and `...-collage-gabungan-v1.2.0.png`.
 ## Tile prolog Mercator (Skipper 2026-12-28 10:37)
 
 Tile PROLOG + world sesudah match-zoom = world DEM Mercator murni palet v4 yang sama dengan panel awal zoom kontinu berikutnya (collage v1.6.0, status test/model v7 LOCKED, world UJI). Robinson palet-v4-world superseded untuk P-R; collage v1.5.0 superseded dihapus dari result. Plan wajib `world_proyeksi: mercator`, `world_resep: palet-v4`, `tile_world_ref` = `world_ref`; gate `cek_rel_satu_proyeksi` FAIL seam lama.
+
+## Pembuka blok (vonis Skipper 2026-12-28 20:27 WIB)
+
+Vonis persis: "Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog."
+
+- Tiap blok bukan prolog dibuka beat `peran: rel` ber-`urutan_blok` persis `rel-timeline` -> `match-zoom-tile-blok` -> `world-non-wash`, lalu zoom kontinu di beat berikutnya. Match-zoom memakai rumus prolog (dua layer satu kamera, log-linear ease in-out), rail dan node tetap terlihat di akhir zoom.
+- `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi: mercator, world_resep: palet-v4, fase[{nama, durasi_detik}]}`. Rect tile dari tata collage (`rel_timeline_collage.susun`), bukan diketik bebas; timeline = collage gabungan v1.6.0, tile = still-card blok itu.
+- Pengecualian hanya header `pengecualian_pembuka_rel{jenis: "blok-pertama-sesudah-prolog", tile_sama: true, alasan, vonis}` untuk blok 1.
+- Satu definisi `scripts/rel_blok.py` (gate 04, adapter, renderer `render_rel_blok_mp4`). Model prolog terkunci tidak diubah.
+- Batas: tata tile masih data Baghdad; `world_ref` diperlakukan sebagai gambar jadi (kesamaan piksel dengan panel zoom berikutnya tidak diukur); durasi fase dan margin kamera [TEST].

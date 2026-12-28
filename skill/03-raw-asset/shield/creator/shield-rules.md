@@ -62,3 +62,8 @@ pasukan di zoom jauh, tidak masuk legend. Caveat tetap: CoA
 game 10 pihak BELUM VERIFIED bukan bukti lambang historis
 periode — jangan diklaim sebagai lambang asli; itu soal klaim,
 bukan soal aset mana yang dipakai.
+
+## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
+
+- Satu definisi `scripts/shield_pakai.py` untuk simbol `shield` (leader di samping pasukan): war/micro saja, wajib ada pasukan `wujud: blok` pihak yang sama, `sumber_coa` cocok PARTIES, `kata_pemicu` di VO, `lonlat`, `aset_ref` token pihak persis. Kredit Paradox ikut dalam deklarasi render (teks kredit, belum digambar di frame). Daftar izin flag tidak diurus di sini.
+- Field `tinggi_frac`: war 0.040..0.075 (anjuran 0.056), micro 0.045..0.090 (0.065) — shield; angka [TEST], rumah `../../ikon_proporsi.py`.

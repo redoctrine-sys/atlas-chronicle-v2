@@ -19,6 +19,12 @@ reports, specs and the like).
 
 ## Contoh shot-manifest prolog
 
+- `shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-v29-uji-v4.0.0.json`
+  — **UJI** contoh treatment isi VO kandidat v2.9 (belum dikunci)
+  + hook/janji/aksi_cerita/jangkar_mata (Opus 2026-12-28 rek.5);
+  bukan plan terkunci, bukan bukti PASS. Bentuk inventaris/
+  geometri tetap tiru v3.0.0 di bawah; isi VO v3 bukan v2.9.
+
 - `shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
   — contoh berlaku (CONTOH, bukan plan terkunci): zoom
   kontinu dari_km = ke_km beat sebelumnya, deklarasi_layer,

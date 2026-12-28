@@ -85,6 +85,31 @@ folder. It re-fetches eu4db.com, rewrites `result/` and
 failure by tag. A failed fetch is reported, never filled
 from another party.
 
+## Daftar izin flag + tutup flag mentah [vonis Skipper 2026-12-28 20:23 WIB]
+
+Vonis persis (bagian flag): "Oke minta sonnet terapkan."
+("terapkan" = dua saran: daftar izin flag dan tutup pin flag
+mentah; kalimat lanjutannya soal troop, rumahnya `../troop/`).
+
+1. **Daftar izin.** Ref file flag sah hanya bila file itu sumber
+   flag pihak terpetakan `PARTIES` (`../shield/`, game `eu4`; kini
+   `MAM-mamluks.png` dan `TEU-teutonic-order.png`). Berlaku di slot
+   mana pun termasuk pencatatan sumber, semua tahun dan episode.
+   Pihak di luar `PARTIES` tidak boleh menyatakan `sumber_coa`
+   `flag`. Kategori inventaris `flag` yang dipakai wajib ref file
+   izin. Menambah pihak = satu baris `PARTIES` + vonis Skipper.
+2. **Tutup flag mentah.** PNG `result/` (termasuk pihak sah, salinan
+   ganti nama, symlink) tidak boleh di slot tampil: pin, aset,
+   furniture, banner, simbol, base, jalan, dst. Flag hanya tampil
+   lewat token shield. Field pencatatan sumber (`inventaris_aset`,
+   `asal_aset`, `coa_id`, `coa_ref`, `sumber_coa`) bukan slot
+   tampil dan tetap boleh menyebut file sumber (tunduk butir 1).
+
+Satu definisi `creator/scripts/flag_izin.py`, fail-closed di gate 04,
+adapter `plan_ke_beat`, renderer `render_frame_peta`/grammar, gate 08.
+Daftar tolak anakronistik di bawah tetap berlaku sebagai **lapis
+kedua**: tidak ada di daftar tolak BUKAN izin tampil.
+
 ## Flag anakronistik beat periode [vonis Skipper 2026-12-28 18:42 WIB "Perbaiki"]
 
 Perpustakaan ini memuat flag semua era; set terkunci bukan
@@ -124,7 +149,8 @@ di fixture flag/04/08.
 
 ## Kapan dipakai
 
-Folder ini perpustakaan sumber, bukan simbol siap tayang.
+Folder ini perpustakaan sumber, bukan simbol siap tayang
+(penegakan: seksi daftar izin di atas).
 Flag EU4 dipakai hanya bila CK3 tidak punya CoA pihak itu
 (kini Mamluk dan Teutonic), dan di peta tampil lewat
 `../shield/` atau `../banner-label/`; jangan tempel PNG

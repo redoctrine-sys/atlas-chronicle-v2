@@ -1,5 +1,18 @@
 # Changelog — panah-gerak
 
+## [1.2.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: panah_pakai.py + aturan jalur produksi + lebar_frac [TEST].
+- Why: aset terkunci belum punya jalur pakai yang ditegakkan; mencegah tampil salah ukuran/zoom atau hilang diam-diam.
+- Tests: skill/05-video-creator/motion/tests/test_sisa_aset.py (positif + negatif).
+
+## [1.1.1] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag". Tanpa commit/push.
+- What: panah_gerak.py _tanda_kontak gagal jelas, X merah tidak digambar lagi; alpha panah tidak berubah.
+- Why: X merah SUPERSEDED tidak boleh hidup lagi.
+
 ## [1.1.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

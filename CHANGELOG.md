@@ -1,10 +1,35 @@
 # Changelog — repository root
 
+## [2026-12-28] Gabung panah-contact/flag/troop + sisa aset 11-19 + masukan Opus
+
+- Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.
+- What: dua paket Sonnet digabung manual di atas fc7bc62 (konflik CHANGELOG/VERSION/shotplan/adapter/renderer/checklist/registri diselesaikan, ID registri sisa aad->aag, butir checklist 42-45); Opus rek.1-7+9: gate jujur kemampuan_renderer, field [TEST] hook/janji/aksi_cerita/payoff, jangkar kosong + pemicu ambigu WARN, contoh prolog v2.9 UJI, padanan kode still, MULAI-DI-SINI. Rek.8 (pindah data Baghdad) tidak dikerjakan: paling berisiko mengubah hasil kata Opus.
+- Why: gate tidak lagi meloloskan aksi tak tergambar; hook/payoff masuk tanpa skor/rehook.
+- Tests: test_kemampuan_renderer, test_sisa_aset, test_checklist_pra_tampil PASS; kegagalan lama disebut terbuka.
+
+## [2026-12-28] Sisa aset kategori 11-19 diterapkan ke jalur produksi
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: modul pakai panah-gerak/ship/shield/troop/rel-blok/still + ikon_proporsi.py; gate 04, adapter, renderer; pembuka blok Rel Timeline; still fullscreen; typography satu rumah; pin-api tetap tombstone (tidak diubah).
+- Why: aturan pakai ditegakkan di produksi, bukan hanya tertulis. Angka ukuran [TEST] sampai vonis mata Skipper.
+
 ## [2026-12-28] block-result jadi kategori eksplorasi raw asset no. 9
 
 - Who: Kowalski, vonis Skipper 2026-12-28 20:10 WIB persis: "Skills/block result ini jadikan no 9". Tanpa push.
 - What: daftar eksplorasi raw asset bernomor 1–19 dicatat di `skill/03-raw-asset/README.md` (satu rumah daftar): block-result masuk no. 9 sesudah kepung (8), panah-contact geser 9→10 (sudah dieksplorasi sebagai no. 9 lama, tidak diulang), panah-gerak 11, pin-api 12, rel-thumbnail 13, rel-timeline 14, shield 15, ship 16, still 17, troop 18, typography 19. Penunjuk ditambah di `skill/block-result/README.md` dan README root.
 - Why: urutan eksplorasi berikutnya jelas tertulis, bukan hanya di chat. Nomor ini urutan eksplorasi saja: block-result tetap rak root skill (output klip bukti), bukan folder tahap 03 dan tidak masuk inventaris 18 kategori shot-plan.
+
+## [2026-12-28] Daftar izin flag, tutup flag mentah, batas ukuran troop
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.
+- What: flag_izin di gate 04/adapter/renderer/08; troop war <= 2,0x dan micro <= 0,8x kastil; registri aae/aaf, checklist 43-44.
+- Why: flag anakronistik/mentah bisa masuk frame; ukuran troop belum berbatas.
+
+## [2026-12-28] Tanda contact pedang silang masuk renderer
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag". Tanpa commit/push.
+- What: contact_pakai di gate 04/adapter/renderer; X merah engine lama gagal jelas; registri aad, checklist 42.
+- Why: aset terkunci belum terpakai; ukuran, armada laut, lapisan menunggu vonis Skipper.
 
 ## [2026-12-28] Selidik 6 mask beda: versi Pillow, pin reproduce
 

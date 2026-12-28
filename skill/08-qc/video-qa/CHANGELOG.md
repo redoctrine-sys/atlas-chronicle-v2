@@ -1,5 +1,31 @@
 # Changelog — video-qa
 
+## [1.19.18] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.
+- What: registri aah gate-jujur; checklist butir 46 gate-jujur-kemampuan-renderer (gabungan butir 42 contact, 43 flag, 44 troop, 45 sisa-aset).
+- Why: bukti tidak diklaim selesai dengan efek tak tergambar.
+- Tests: test_checklist_pra_tampil PASS 46 butir.
+
+## [1.19.16] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: registri cacat aad + checklist pra-tampil butir 42; tes checklist 42 butir.
+- Why: preventif.
+- Tests: test_checklist_pra_tampil.
+
+## [1.19.17] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.
+- What: gate_aturan flag_izin; registri aae/aaf; checklist butir 43-44.
+- Why: preventif vonis 20:23.
+
+## [1.19.16] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag". Tanpa commit/push.
+- What: registri cacat aad + checklist pra-tampil butir 42.
+- Why: preventif tanda contact salah/absen dan X merah.
+
 ## [1.19.15] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:26 WIB persis: "Aturan pakainya terapkan ke renderer". Tanpa commit/push.

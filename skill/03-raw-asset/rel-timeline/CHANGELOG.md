@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.8.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: pembuka blok Rel Timeline: rel_blok.py, gate/adapter/renderer.
+- Why: aset terkunci belum punya jalur pakai yang ditegakkan; mencegah tampil salah ukuran/zoom atau hilang diam-diam.
+- Tests: skill/05-video-creator/motion/tests/test_sisa_aset.py (positif + negatif).
+
 ## [1.7.2] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 10:37 "Samakan P-R ke Mercator dulu sebelum push". Push ditahan, tanpa commit/push.

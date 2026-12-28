@@ -194,11 +194,12 @@ def draw(frame, sp, lt, to_px):
                     off = dv * rng.uniform(34, 96) * S / 2 + rng.normal(0, 16 * S / 2, 2); r_ = float(rng.uniform(-1.2, 1.2))
                     px += off[0] * brk; py += off[1] * brk; rot = ang + r_ * brk; al = int(255 * (1 - 0.45 * brk))
                 d.polygon(_poly_sq(px, py, cw - gap, ch - gap, rot), fill=u['fill'] + (al,), outline=u['edge'] + (al,))
-    # contact X (red, no halo)
+    # contact X merah lama dimatikan: gagal jelas.
     if cx_ and t >= 3.0:
-        g = _ease((t - 3.0) / 0.4); r = 17 * g * S / 2 * 1.0
-        x, y = cx_[0] * S, cx_[1] * S
-        d.line([x - r, y - r, x + r, y + r], fill=(200, 25, 35, 255), width=int(7 * S / 2)); d.line([x - r, y + r, x + r, y - r], fill=(200, 25, 35, 255), width=int(7 * S / 2))
+        raise RuntimeError(
+            "X merah kontak SUPERSEDED [LOCKED 2026-12-26]: tanda contact "
+            "hanya PNG pedang silang panah-contact lewat render_frame_peta.py "
+            "(vonis Skipper 2026-12-28 20:07); engine lama tidak menggambarnya")
     lay = lay.resize((W, H), Image.LANCZOS)
     base = frame.convert('RGBA'); base.alpha_composite(lay)
     return base.convert(frame.mode)

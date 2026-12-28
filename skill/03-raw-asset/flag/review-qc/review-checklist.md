@@ -42,3 +42,5 @@ dan 2"], rules in `../creator/flag-rules.md`.
   review.
 - Ownership checker PASS with `flag` registered; code only
   in `creator/scripts/`, images only in `result/`.
+- Daftar izin + flag mentah (vonis 2026-12-28 20:23,
+  `../creator/flag-rules.md`): `tests/test_flag_izin.py` PASS.

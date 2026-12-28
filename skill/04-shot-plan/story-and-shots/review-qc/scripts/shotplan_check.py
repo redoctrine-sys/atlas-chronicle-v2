@@ -248,6 +248,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "flag" / "creator"
                        / "scripts"))
 from flag_periode import cek_flag_anakronistik
+from flag_izin import (KUNCI_CATATAN, cek_flag,  # noqa: E402
+                       cek_ref_sumber_flag)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset" / "troop" / "creator"
+                       / "scripts"))
+import troop as _troop  # noqa: E402  batas ukuran troop vs kastil
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "shield" / "creator"
                        / "scripts"))
@@ -257,7 +263,25 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "scripts"))
 from kepung_pakai import (validasi_ford_skematik,  # noqa: E402
                           validasi_kepung)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset" / "panah-contact" / "creator"
+                       / "scripts"))
+from contact_pakai import (validasi_pasangan,  # noqa: E402
+                           validasi_tanda)
 from wash_warna import cek_deklarasi_wash, WASH_HILANG_SETELAH_DETIK_MIN
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "05-video-creator" / "motion" / "creator"
+                       / "scripts"))
+import kemampuan_renderer as _kemampuan  # noqa: E402  tabel Opus 2026-12-28
+for _k in ("ship", "panah-gerak", "shield", "troop", "rel-timeline"):
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                           / "03-raw-asset" / _k / "creator"
+                           / "scripts"))
+import rel_blok  # noqa: E402
+from panah_pakai import validasi_jumlah, validasi_panah  # noqa: E402
+from shield_pakai import validasi_shield  # noqa: E402
+from ship_pakai import validasi_kapal  # noqa: E402
+from troop_pakai import validasi_blok  # noqa: E402
 # Konstanta fps tunggal milik lane B di model_30s
 # (FPS_KANONIK); gate ini mengimpornya seperti cek bersama
 # lain, tidak menduplikasi angkanya sebagai konstanta baru.
@@ -354,7 +378,7 @@ BENTUK_BANNER = {"swallowtail", "shield", "membulat", "lancip-v",
 SIMBOL_JENIS = {"panah-serang", "panah-flank", "panah-mundur",
                 "panah-rout", "panah-tembakan", "kapal", "ponton",
                 "tanggul", "mesin-kepung", "ford", "contact",
-                "pin-besar", "pin-sedang", "pin-kecil"}
+                "pin-besar", "pin-sedang", "pin-kecil", "shield"}
 # simbol api keluar dari kosakata [LOCKED Skipper 2026-12-27]:
 # mendeklarasikannya FAIL bernama di check_lane_a, bukan unknown.
 SIMBOL_PANAH = {s for s in SIMBOL_JENIS if s.startswith("panah-")}
@@ -411,6 +435,98 @@ CODE_RE = re.compile(r"(SP-\d+|BELUM ADA|vonis_|status\s*:|TODO|UNVERIFIED|\b[A-
 
 def word_in(phrase, text):
     return bool(phrase) and re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text or "", re.IGNORECASE) is not None
+
+def _cek_flag_beat(k, b, assets, fails):
+    """Daftar izin flag + flag mentah atas beat DAN entri manifest
+    aset yang di-ref (aset_ref = id; path aslinya yang tampil)."""
+    pesan = cek_flag(b)
+
+    def teks(v):
+        if isinstance(v, str):
+            yield v
+        elif isinstance(v, dict):
+            for kunci, x in v.items():
+                if kunci not in KUNCI_CATATAN:
+                    yield from teks(x)
+        elif isinstance(v, (list, tuple)):
+            for x in v:
+                yield from teks(x)
+    for ref in sorted(set(teks(b))) if assets else []:
+        entri = assets.get(ref)
+        if isinstance(entri, dict):
+            isi = {"path": entry_path(entri),
+                   "dataset": entri.get("dataset")}
+            pesan += [f"aset_ref {ref!r} {p}" for p in cek_flag(isi)]
+    inv = b.get("inventaris_aset")
+    entri = inv.get("flag") if isinstance(inv, dict) else None
+    if isinstance(entri, dict) and entri.get("status") == "dipakai":
+        refs = entri.get("ref")
+        for ref in refs if isinstance(refs, list) else [refs]:
+            if not (isinstance(ref, str) and ref.strip()):
+                continue  # ref kosong sudah FAIL cek inventaris
+            aset = (assets or {}).get(ref)
+            gagal = cek_ref_sumber_flag(
+                ref, entry_path(aset) if isinstance(aset, dict) else None)
+            if gagal:
+                pesan.append("inventaris_aset['flag'] " + gagal)
+    fails.extend(f"{k}: {p}" for p in dict.fromkeys(pesan))
+
+
+_RE_UKURAN = re.compile(r"(\d+(?:\.\d+)?)\s*[x\u00d7]\s*(\d+(?:\.\d+)?)")
+
+
+def _cek_ukuran_troop_beat(k, b, fails, warns):
+    """Ukuran/skala troop yang DIDEKLARASIKAN beat war/micro:
+    inventaris_aset['troop'].ukuran|skala dan pasukan[] blok
+    .ukuran|skala. Ukuran = dimensi terpanjang px/1920."""
+    level = (b.get("zoom") or {}).get("jenis") \
+        if isinstance(b.get("zoom"), dict) else None
+    if level not in _troop.BATAS_TROOP_KASTIL:
+        return
+    war = b.get("war") if isinstance(b.get("war"), dict) else {}
+    denah = b.get("denah_crop") or war.get("denah_crop") or {}
+    skala_denah = denah.get("skala", 1.0) if isinstance(denah, dict) else 1.0
+    if not is_num(skala_denah):
+        fails.append(f"{k}: denah_crop.skala {skala_denah!r} bukan angka")
+        return
+    kastil = _troop.kastil_px(level, skala_denah)
+    inv = b.get("inventaris_aset")
+    entri = []
+    if isinstance(inv, dict) and isinstance(inv.get("troop"), dict) \
+            and inv["troop"].get("status") == "dipakai":
+        entri.append(("inventaris_aset['troop']", inv["troop"]))
+    for p in b.get("pasukan") or []:
+        if isinstance(p, dict) and p.get("wujud") in (None, "blok"):
+            entri.append((f"pasukan {p.get('pihak')!r}", p))
+    for asal, e in entri:
+        px = []
+        uk = e.get("ukuran")
+        if isinstance(uk, list) and uk and all(is_num(x) for x in uk):
+            px.append(max(uk))
+        elif isinstance(uk, str):
+            cocok = _RE_UKURAN.findall(uk)
+            if cocok:
+                px += [max(float(a), float(c)) for a, c in cocok]
+            else:
+                warns.append(f"{k}: {asal} ukuran {uk!r} tidak terukur: "
+                             "batas troop vs kastil NOT MEASURED di gate 04")
+        skala = e.get("skala")
+        if skala is not None:
+            if not is_num(skala) or skala <= 0:
+                fails.append(f"{k}: {asal} skala troop {skala!r} invalid")
+            else:
+                # skala terhadap blok terkunci level (dengan badge
+                # leader, bentuk terbesar).
+                s = 1.0 if level == "war" else _troop.SKALA_BLOK_MICRO
+                w, h = (36, 88) if level == "war" else (54 * s, 132 * s)
+                px.append(skala * _troop.ukuran_tampil(
+                    w, h, leader=True, skala_logo=1.0 if level == "war"
+                    else _troop.SKALA_LOGO_MICRO))
+        for nilai in px:
+            pesan = _troop.cek_ukuran_troop(level, nilai, kastil)
+            if pesan:
+                fails.append(f"{k}: {asal} {pesan}")
+
 
 def check_asset_status(k, ref, assets, stage, fails, warns, held=None, mode_uji=False):
     """Status class from the stage-03 asset manifest list, not the beat."""
@@ -704,23 +820,26 @@ def check_furniture(k, b, fails, warns, held, stage):
         fails.append(f"{k}: leader shield declared but pasukan[] "
                      "empty; the shield belongs to a troop leader "
                      "(§1A furniture match)")
-    if ada_kontak and not war_micro:
-        # Lane A §6.5: contact narrated on kontinu is Skipper's
-        # decision (cut to war or no mark), not a gate FAIL.
-        warns.append(f"{k}: kontak declared on kontinu beat; contact "
-                     "mark is war/micro (panah-contact) — cut to war "
-                     "or record alasan_visual [TEST pending Skipper: "
-                     "warns, does not hold gate]")
-    if ada_kontak and war_micro and "contact" not in present \
-            and "contact" not in simbol_jenis:
-        fails.append(f"{k}: kontak true but contact furniture not "
-                     "declared; a battle/contact shot without the "
-                     "crossed-swords contact mark fails (panah-contact "
-                     "locked, §1A furniture match)")
-    if "contact" in present and not ada_kontak:
-        fails.append(f"{k}: contact furniture declared but no "
-                     "pasukan kontak / beat kontak; the mark sits "
-                     "where two armies meet (panah-contact locked)")
+    # Tanda contact satu definisi contact_pakai (vonis Skipper
+    # 2026-12-28 20:07 "Oke. Minya sonnet terapkan ini dan saran
+    # penerapan flag"), sama dengan adapter dan renderer.
+    simbol_data = b["simbol"] if isinstance(b.get("simbol"), list) else []
+    tanda = [s for s in simbol_data
+             if isinstance(s, dict) and s.get("jenis") == "contact"]
+    for g in validasi_pasangan(ada_kontak,
+                               bool(tanda) or "contact" in present
+                               or "contact" in simbol_data,
+                               zoom_jenis):
+        fails.append(f"{k}: {g} (panah-contact-rules)")
+    if war_micro and ada_kontak and "contact" in present and not tanda:
+        fails.append(f"{k}: contact furniture tanpa simbol contact "
+                     "berposisi (lonlat pusat tanda, kata_pemicu, dua "
+                     "pihak, aset_ref) (panah-contact-rules)")
+    for s in tanda:
+        for g in validasi_tanda(
+                s, b.get("vo"), zoom_jenis,
+                pihak_pasukan=[p.get("pihak") for p in pasukan_data]):
+            fails.append(f"{k}: {g} (panah-contact-rules)")
     anchor_inset = (isinstance(b.get("jangkar_lokasi"), dict)
                     and b["jangkar_lokasi"].get("jenis") == "inset")
     if "inset" in present and not war_micro and not anchor_inset:
@@ -738,11 +857,6 @@ def check_furniture(k, b, fails, warns, held, stage):
         fails.append(f"{k}: kompas on {zoom_jenis} beat (environment §1A locked: compass world zoom only, then it fades)")
     if "kompas" in present and b.get("peran") != "peta":
         fails.append(f"{k}: kompas on non-map beat (environment §1A locked: compass is map furniture, world zoom only)")
-    if "contact" in present and not war_micro:
-        warns.append(f"{k}: contact mark on kontinu beat "
-                     "(panah-contact is war/micro; cut to war or "
-                     "record alasan_visual) [TEST pending Skipper: "
-                     "warns, does not hold gate]")
     for j in ("banner-nama", "city-pin", "label-sungai",
               "label-laut", "label-danau", "label-pegunungan",
               "label-kota", "label-wilayah"):
@@ -905,26 +1019,31 @@ def check_lane_a(k, b, stage, fails, warns, held,
             elif zoom_jenis == "kontinu":
                 warns.append(f"{k}: simbol {jenis} on kontinu beat "
                              "[TEST: warns, does not hold gate]")
-            if s.get("skematik") is None and s.get("schematic") is None:
-                warns.append(f"{k}: simbol {jenis} without skematik "
-                             "flag; an unverified route is schematic, "
-                             "never claimed exact [TEST: warns]")
+            for g in validasi_panah(
+                    s, b.get("vo"), zoom_jenis,
+                    kontak=b.get("kontak") is True or any(
+                        p.get("kontak") is True for p in pasukan)):
+                fails.append(f"{k}: {g} (panah-gerak-rules)")
+        if jenis == "kapal":
+            for g in validasi_kapal(s, b.get("vo"), zoom_jenis):
+                fails.append(f"{k}: {g} (ship-rules)")
+        if jenis == "shield":
+            for g in validasi_shield(s, b.get("vo"), zoom_jenis,
+                                     pasukan=pasukan):
+                fails.append(f"{k}: {g} (shield-rules)")
         if b.get("peran") != "peta":
             fails.append(f"{k}: simbol {jenis} on non-map beat; "
                          "map symbols belong to map beats")
-        if jenis == "contact" and war_micro and not (
-                b.get("kontak") is True or any(
-                    p.get("kontak") is True for p in pasukan)):
-            fails.append(f"{k}: simbol contact without kontak; the "
-                         "mark sits where two armies meet "
-                         "(panah-contact locked)")
-        if jenis == "contact" and not war_micro and b.get("peran") == "peta":
-            warns.append(f"{k}: simbol contact on kontinu beat "
-                         "[TEST pending Skipper: warns, does not hold gate]")
+    for g in validasi_jumlah(b.get("simbol") if isinstance(
+            b.get("simbol"), list) else []):
+        fails.append(f"{k}: {g} (panah-gerak-rules)")
     banner_forms = []
     for p in pasukan:
         pihak = p.get("pihak")
         wujud = p.get("wujud")
+        if wujud == "blok":
+            for g in validasi_blok(p, b.get("vo")):
+                fails.append(f"{k}: {g} (troop-rules)")
         if wujud is None:
             warns.append(f"{k}: pasukan {pihak!r} without wujud "
                          "banner|blok|kapal (lane A field; form NOT "
@@ -2709,8 +2828,8 @@ def check_inventaris_aset(k, b, fails, stage="render", warns=None):
     if "city-pin" in furn or simbol & {"pin-besar", "pin-sedang",
                                        "pin-kecil"}:
         wajib["city-pin"] = "city-pin furniture/simbol pin"
-    if furn & {"shield", "shield-kota"}:
-        wajib["shield"] = "shield/shield-kota furniture"
+    if furn & {"shield", "shield-kota"} or "shield" in simbol:
+        wajib["shield"] = "shield/shield-kota furniture/simbol"
     # Bahan sumber CoA/flag (vonis Skipper 2026-12-28 17:26
     # "Betulkan"): token shield di banner-nama/banner kain
     # turunan kategori coa (CK3) atau flag (EU4); kategori
@@ -2845,6 +2964,153 @@ def check_inventaris_aset(k, b, fails, stage="render", warns=None):
     return status
 
 
+# --- [TEST Opus 2026-12-28 rek.4+7] hook/janji/aksi_cerita/payoff,
+# jangkar_mata kosong, pemicu ambigu. Semua WARN, tidak menahan
+# gate, bukan skor/rehook (ditolak repo), angka 15/30 dtk dan hold
+# payoff 0,5-1,5 dtk usulan uji, BUKAN terkunci. Contoh benar/salah
+# tiap field: creator/support/hook-janji-aksi-payoff-contoh.json.
+WILAYAH_MATA = {"kiri-atas", "tengah-atas", "kanan-atas",
+                "kiri-tengah", "tengah", "kanan-tengah",
+                "kiri-bawah", "tengah-bawah", "kanan-bawah"}
+# Kata yang pernah salah tangkap arti (Opus 2026-12-28 §3): bentrok
+# semu dari kata generik. WARN saja; aturan terkunci tidak dilonggarkan.
+PEMICU_AMBIGU = ("met", "broke", "opened the dikes", "crossed",
+                 "marching", "pulled back", "ran for the river")
+
+
+def _teks_isi(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def check_hook_janji_aksi(m, beats, warns):
+    """WARN [TEST] hook/janji top-level + aksi_cerita/payoff beat."""
+    hook = m.get("hook")
+    if not isinstance(hook, dict) or not hook:
+        warns.append("hook kosong: manifest tanpa hook{beat_akhir, "
+                     "siapa, mau_apa, penghalang, lapis} [TEST Opus "
+                     "2026-12-28: warns, does not hold gate]")
+    else:
+        for fld in ("beat_akhir", "siapa", "mau_apa", "penghalang"):
+            if not _teks_isi(hook.get(fld)):
+                warns.append(f"hook.{fld} kosong [TEST Opus "
+                             "2026-12-28: warns, does not hold gate]")
+        lapis = hook.get("lapis")
+        if not isinstance(lapis, dict) or not all(
+                _teks_isi(lapis.get(x))
+                for x in ("suara", "visual", "teks")):
+            warns.append("hook.lapis harus {suara, visual, teks} "
+                         "terisi [TEST Opus 2026-12-28: warns, does "
+                         "not hold gate]")
+        kode_beats = [b.get("kode") for b in beats]
+        if _teks_isi(hook.get("beat_akhir")) \
+                and hook["beat_akhir"] not in kode_beats:
+            warns.append(f"hook.beat_akhir {hook['beat_akhir']!r} "
+                         "bukan kode beat di manifest [TEST Opus "
+                         "2026-12-28: warns, does not hold gate]")
+        else:
+            # premis selesai >30 dtk: usulan uji K9, bukan terkunci
+            total = 0.0
+            for b in beats:
+                d = b.get("durasi_detik")
+                total += d if is_num(d) and d > 0 else 0
+                if b.get("kode") == hook.get("beat_akhir"):
+                    break
+            if total > 30:
+                warns.append(f"hook premis selesai {total:.1f}s "
+                             "(>30s usulan uji) [TEST Opus 2026-12-28: "
+                             "warns, does not hold gate]")
+    janji = m.get("janji")
+    janji_ids = set()
+    if janji is not None and not isinstance(janji, list):
+        warns.append("janji harus list {id, tanam, bayar, "
+                     "motif_visual, beda_saat_bayar} [TEST Opus "
+                     "2026-12-28: warns, does not hold gate]")
+        janji = []
+    for j in janji or []:
+        if not isinstance(j, dict):
+            warns.append("janji entri bukan objek [TEST Opus "
+                         "2026-12-28: warns, does not hold gate]")
+            continue
+        jid = j.get("id")
+        if _teks_isi(jid):
+            janji_ids.add(jid)
+        for fld in ("id", "tanam", "bayar", "motif_visual",
+                    "beda_saat_bayar"):
+            if not _teks_isi(j.get(fld)):
+                warns.append(f"janji {jid!r}.{fld} kosong: janji "
+                             "tanpa bayar/motif tidak terbaca [TEST "
+                             "Opus 2026-12-28: warns, does not hold "
+                             "gate]")
+    for b in beats:
+        k = b.get("kode", "?")
+        aksi = b.get("aksi_cerita")
+        if aksi is not None:
+            if not isinstance(aksi, dict) or not all(
+                    _teks_isi(aksi.get(x)) for x in
+                    ("pelaku", "tindakan", "sasaran", "akibat")):
+                warns.append(f"{k}: aksi_cerita harus {{pelaku, "
+                             "tindakan, sasaran, akibat}} terisi "
+                             "[TEST Opus 2026-12-28: warns, does not "
+                             "hold gate]")
+        payoff = b.get("payoff")
+        if payoff is not None:
+            if not isinstance(payoff, dict) \
+                    or not _teks_isi(payoff.get("janji_id")):
+                warns.append(f"{k}: payoff tanpa janji_id: bayar "
+                             "tanpa tanam [TEST Opus 2026-12-28: "
+                             "warns, does not hold gate]")
+            elif payoff["janji_id"] not in janji_ids:
+                warns.append(f"{k}: payoff.janji_id "
+                             f"{payoff['janji_id']!r} tidak ada di "
+                             "janji[] top-level: bayar tanpa tanam "
+                             "[TEST Opus 2026-12-28: warns, does not "
+                             "hold gate]")
+            tahan = payoff.get("tahan_detik") \
+                if isinstance(payoff, dict) else None
+            if tahan is not None and not (is_num(tahan)
+                                          and 0.5 <= tahan <= 1.5):
+                warns.append(f"{k}: payoff.tahan_detik {tahan!r} di "
+                             "luar 0,5-1,5s usulan uji [TEST Opus "
+                             "2026-12-28: warns, does not hold gate]")
+        # jangkar_mata kosong pada sambungan non-Rel (rek.4)
+        if b.get("peran") != "rel":
+            jm = b.get("jangkar_mata")
+            if not isinstance(jm, dict) or not (
+                    _teks_isi(jm.get("dari"))
+                    and _teks_isi(jm.get("ke"))):
+                warns.append(f"{k}: jangkar_mata kosong pada "
+                             "sambungan non-Rel; isi {{dari, ke}} "
+                             "wilayah layar [TEST Opus 2026-12-28: "
+                             "warns, does not hold gate]")
+            else:
+                for fld in ("dari", "ke"):
+                    if jm[fld] not in WILAYAH_MATA:
+                        warns.append(
+                            f"{k}: jangkar_mata.{fld} {jm[fld]!r} "
+                            f"bukan sembilan wilayah layar "
+                            f"{sorted(WILAYAH_MATA)} [TEST Opus "
+                            "2026-12-28: warns, does not hold gate]")
+        # pemicu ambigu + klaim kontak/panah tanpa aksi_cerita (rek.7)
+        simbol_jenis = {s.get("jenis") for s in b.get("simbol") or []
+                        if isinstance(s, dict)}
+        klaim_aksi = bool(simbol_jenis & (
+            {"contact"} | SIMBOL_PANAH)) or b.get("kontak") is True
+        aksi_lengkap = isinstance(aksi, dict) and all(
+            _teks_isi(aksi.get(x)) for x in
+            ("pelaku", "tindakan", "sasaran", "akibat"))
+        if klaim_aksi and not aksi_lengkap:
+            for kata in PEMICU_AMBIGU:
+                if word_in(kata, b.get("vo")):
+                    warns.append(
+                        f"{k}: PEMICU-AMBIGU kata {kata!r} di VO "
+                        "dengan klaim contact/panah tanpa "
+                        "aksi_cerita lengkap; kata pemicu hanya "
+                        "menentukan waktu, siapa-melakukan-apa-"
+                        "kepada-siapa wajib dinyatakan [TEST Opus "
+                        "2026-12-28: warns, does not hold gate]")
+                    break
+
+
 def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     fails, warns, held, infos = [], [], [], []
     if not isinstance(m, dict):
@@ -2880,8 +3146,49 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     wajib = wajib or []
     if not wajib:
         fails.append("baris_wajib missing/empty: coverage check cannot be disabled")
-    if beats[0].get("peran") != "rel":
+    # Pembuka blok Rel Timeline (vonis Skipper 2026-12-28 20:27);
+    # blok prolog tetap diurus check_rel_prolog (model terkunci).
+    blok = m.get("blok")
+    bebas = False
+    if "pengecualian_pembuka_rel" in m:
+        galat = rel_blok.validasi_pengecualian(
+            m["pengecualian_pembuka_rel"], blok)
+        fails.extend(f"header: {g}" for g in galat)
+        bebas = not galat
+    if not bebas and beats[0].get("peran") != "rel":
         fails.append("first beat must be the opening rel beat")
+    if not bebas and not rel_blok.blok_prolog(blok):
+        b0 = beats[0]
+        k0 = b0.get("kode", "?")
+        for g in rel_blok.validasi_rel_blok(b0, blok):
+            fails.append(f"{k0}: {g} (pembuka blok Rel Timeline, "
+                         "rel-timeline-rules)")
+        rel = b0.get("rel_blok")
+        if isinstance(rel, dict):
+            ar = b0.get("aset_ref")
+            ar = [ar] if isinstance(ar, str) else \
+                ar if isinstance(ar, list) else []
+            inv = b0.get("inventaris_aset")
+            inv = inv if isinstance(inv, dict) else {}
+            for f in ("timeline_ref", "tile_ref", "world_ref"):
+                if rel.get(f) and rel[f] not in ar:
+                    fails.append(f"{k0}: aset_ref tidak memuat "
+                                 f"rel_blok.{f}")
+            for cat, f in (("rel-timeline", "timeline_ref"),
+                           ("environment", "world_ref")):
+                e = inv.get(cat)
+                e = e if isinstance(e, dict) else {}
+                r = e.get("ref")
+                r = [r] if isinstance(r, str) else \
+                    r if isinstance(r, list) else []
+                if e.get("status") != "dipakai" or rel.get(f) not in r:
+                    fails.append(f"{k0}: inventaris_aset[{cat!r}] "
+                                 f"wajib dipakai ber-ref rel_blok.{f}")
+            e = inv.get("rel-thumbnail")
+            if isinstance(e, dict) and e.get("status") == "dipakai":
+                fails.append(f"{k0}: rel-thumbnail hanya judul "
+                             "episode, tidak membuka blok "
+                             "(rel-thumbnail-rules)")
     seen, covered, prev_frame, img_hash = set(), [], None, {}
     tahun_terakhir = None  # tahun merah hanya saat berganti
     banner_tetap, prev_scroll_border = {}, None  # lane A episode checks
@@ -2899,6 +3206,12 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             fails.append(f"{k}: baris[] missing/empty (only rel beats may be empty)")
         if b.get("peran") not in PERAN:
             fails.append(f"{k}: peran {b.get('peran')!r} invalid")
+        elif _kemampuan.PERAN.get(b.get("peran")) == "tidak-tergambar":
+            warns.append(f"{k}: PERAN-TAK-TERGAMBAR peran "
+                         f"{b.get('peran')!r} unmapped di adapter "
+                         "plan_ke_beat (kemampuan_renderer); beat ini "
+                         "tidak masuk jalur renderer sah [TEST Opus "
+                         "2026-12-28: warns, does not hold gate]")
         covered += b["baris"] if isinstance(b.get("baris"), list) else []
         if vo_units is not None:
             for code in b["baris"] if isinstance(b.get("baris"), list) else []:
@@ -2938,6 +3251,12 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         # flag_periode.py, aturan flag-rules.md).
         for _pesan in cek_flag_anakronistik(b, m):
             fails.append(f"{k}: {_pesan}")
+        # Daftar izin flag + tolak flag mentah di slot tampil
+        # (flag-rules, vonis Skipper 2026-12-28 20:23), semua tahun.
+        _cek_flag_beat(k, b, assets, fails)
+        # Batas ukuran troop vs kastil war/micro (troop-rules,
+        # vonis Skipper 2026-12-28 20:23).
+        _cek_ukuran_troop_beat(k, b, fails, warns)
         _panel_berikut = next(
             (bb["panel"][0] for bb in beats[idx_beat + 1:]
              if isinstance(bb, dict)
@@ -2968,7 +3287,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         # [TEST 2026-12-26 Opus A1/A5/A6] internal-beat contract per efek:
         # mulai (s from beat start), target, redup[] (dimmed, [] = none,
         # explicit), keadaan_akhir; mode derived from jenis, never typed.
-        mulai_list = []
+        mulai_list = []  # hanya efek TERGAMBAR (kemampuan_renderer)
+        mulai_semua = []  # semua efek ber-mulai sah, cek urutan saja
         if b.get("efek") is not None and not isinstance(b.get("efek"), list):
             fails.append(f"{k}: efek must be a list, got {type(b['efek']).__name__}")
         for e in b["efek"] if isinstance(b.get("efek"), list) else []:
@@ -2993,8 +3313,20 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 warns.append(f"{k}: efek {e.get('jenis')!r} jenis unknown; it "
                              "does not fill the empty gap (item 22: only "
                              "known internal beats count)")
+                mulai_semua.append(float(mulai))
             else:
-                mulai_list.append(float(mulai))
+                mulai_semua.append(float(mulai))
+                if _kemampuan.mengisi_jeda_efek(e.get("jenis")):
+                    mulai_list.append(float(mulai))
+                else:
+                    # Opus 2026-12-28 rek.2: renderer sah tidak
+                    # membaca efek[]; jangan lolos sebagai pengisi.
+                    warns.append(
+                        f"{k}: EFEK-TAK-TERGAMBAR efek "
+                        f"{e.get('jenis')!r} tidak digambar renderer "
+                        "sah (kemampuan_renderer) dan tidak dihitung "
+                        "pengisi jeda kosong [TEST Opus 2026-12-28: "
+                        "warns, does not hold gate]")
             if not (isinstance(e.get("target"), str) and e["target"].strip()):
                 warns.append(f"{k}: efek {e.get('jenis')!r} target missing/empty [TEST item 22: warns, does not hold gate]")
             redup = e.get("redup")
@@ -3009,8 +3341,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             elif e.get("mode_gerak") is not None and e["mode_gerak"] != mode:
                 warns.append(f"{k}: efek {e.get('jenis')!r} mode_gerak {e['mode_gerak']!r} != derived {mode!r} "
                              "(mode is derived from jenis, never typed) [TEST item 22: warns, does not hold gate]")
-        if mulai_list != sorted(mulai_list):
-            warns.append(f"{k}: efek not ordered by mulai {mulai_list} [TEST item 22: warns, does not hold gate]")
+        if mulai_semua != sorted(mulai_semua):
+            warns.append(f"{k}: efek not ordered by mulai {mulai_semua} [TEST item 22: warns, does not hold gate]")
         # [TEST 2026-12-26 Opus A4] visual choice by sentence function
         if b.get("peran") != "rel":
             fungsi = b.get("fungsi_kalimat")
@@ -3141,26 +3473,20 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             check_geometri_renderer(k, b, stage, fails, warns, held,
                                     assets,
                                     mode_uji=m.get("mode_uji") is True)
-            # [TEST 2026-12-26 Opus A6] longest empty gap measured from
-            # efek mulai times (head 0->first, interior, tail last->end),
-            # not effect count: two effects at 0s/1s in a 10s beat leave
-            # a 9s tail. Only timed known internal beats fill the gap:
-            # unknown efek jenis, untimed acting troops and untimed
-            # pop-up do not (2026-12-26 gate review item 13); a troop
-            # party / pop-up with numeric mulai counts as a point.
+            # [TEST item 22] longest empty gap (head/interior/tail).
+            # Hanya titik TERGAMBAR mengisi jeda (kemampuan_renderer,
+            # Opus 2026-12-28 + review Sonnet): efek[]/popup
+            # tidak-tergambar dan pasukan wujud blok (held, belum
+            # digambar renderer sah) tidak jadi titik; pasukan
+            # beraksi ber-mulai selain blok jadi titik.
             if dur:
                 points = sorted(mulai_list)
                 for p_ in b["pasukan"] if isinstance(b.get("pasukan"), list) else []:
                     if (isinstance(p_, dict) and is_num(p_.get("mulai"))
                             and 0 <= p_["mulai"] < dur
+                            and p_.get("wujud") != "blok"
                             and (p_.get("gerak") is True or p_.get("kontak") is True)):
                         points.append(float(p_["mulai"]))
-                pop_ = b.get("popup")
-                if (isinstance(pop_, dict) and is_num(pop_.get("mulai"))
-                        and 0 <= pop_["mulai"] < dur
-                        and pop_.get("aset_ref")
-                        and word_in(pop_.get("kata_pemicu", ""), b.get("vo"))):
-                    points.append(float(pop_["mulai"]))
                 points.sort()
                 gaps = [points[0] if points else dur]
                 gaps += [y - x for x, y in zip(points, points[1:])]
@@ -3182,6 +3508,11 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             prev_frame = frame
             pop = b.get("popup")
             if pop:
+                warns.append(f"{k}: POPUP-TAK-TERGAMBAR popup tidak "
+                             "digambar renderer sah "
+                             "(kemampuan_renderer) dan tidak dihitung "
+                             "pengisi jeda kosong [TEST Opus "
+                             "2026-12-28: warns, does not hold gate]")
                 if not isinstance(pop, dict) or not pop.get("aset_ref") or not word_in(pop.get("kata_pemicu", ""), b.get("vo")):
                     warns.append(f"{k}: popup should be {{aset_ref, kata_pemicu in vo}} on a map beat [TEST: warns, does not hold gate]")
         else:
@@ -3414,9 +3745,10 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     if gap_records:
         longest, lk = max(gap_records)
         infos.append(f"jeda kosong terpanjang [TEST item 22]: {longest:.2f}s on {lk} "
-                     f"(measured on {len(gap_records)} map beat(s) from efek mulai, "
-                     "timed known internal beats only; untimed troops/pop-up "
-                     "and unknown efek do not fill it; "
+                     f"(measured on {len(gap_records)} map beat(s) from "
+                     "TERGAMBAR points only (kemampuan_renderer): efek[] "
+                     "dan popup tidak-tergambar tidak mengisi jeda; "
+                     "timed acting troops do; "
                      "internal-beat spacing 1.5-3s is the [TEST] figure, reported not gated)")
     infos.append(f"items 22/24/17-cut coverage [TEST]: efek mode NOT MEASURED on {nm_mode} effect(s) "
                  f"(jenis outside derived-mode table), fungsi_kalimat missing/invalid on {nm_fungsi} beat(s), "
@@ -3493,6 +3825,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         held.append("rel_checklist item 5 PENDING Skipper verdict — HELD, not decided here")
     elif rel.get("map") != "pass":
         fails.append(f"rel_checklist.map {rel.get('map')!r} without pending_skipper record")
+    check_hook_janji_aksi(m, beats, warns)
     return fails, warns, held, infos
 
 def _sha256_file(path):

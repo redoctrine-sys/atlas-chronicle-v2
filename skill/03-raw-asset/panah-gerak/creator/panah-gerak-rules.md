@@ -43,3 +43,9 @@ live in `../flag/` and `../coa/`, shield tokens in
   diklaim persis. Panah/garis mars netral belum ada
   asetnya; jangan pakai panah serang untuk mars netral
   [TEST pending Skipper].
+
+## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
+
+- Satu definisi `scripts/panah_pakai.py`: gate 04, adapter plan_ke_beat, renderer (beat still war/micro dan sekuens kontinu lewat `05-video-creator/motion/creator/scripts/ikon_gambar.py`).
+- Wajib per simbol: `kata_pemicu` di VO dan semantik geraknya, `pihak`, `rute` >=2 lonlat, `warna_rgb`, `schematic` true|false (false wajib `sumber_rute`), `aset_ref` spesimen terkunci persis tipenya. Rout wajib kontak di beat. Maksimal 2 per pihak.
+- Field `lebar_frac` (lebar badan / tinggi frame): kontinu 0.005..0.016 (anjuran 0.010), war 0.008..0.022 (0.013), micro 0.010..0.028 (0.017) — panah-gerak; angka [TEST], rumah `../../ikon_proporsi.py`.

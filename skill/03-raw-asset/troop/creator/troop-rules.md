@@ -60,3 +60,32 @@ berlaku. Ukuran kembali sebelumnya: banner kain 260px/1920,
 blok micro skala 0,70 logo 0,85, war skala 1,0; shot-plan
 kembali bentuk sebelumnya tanpa kewajiban kepastian/dasar
 titik awal.
+
+## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
+
+- `scripts/troop_pakai.py`: pasukan `wujud: blok` wajib `kata_pemicu` yang ada di VO (gate 04 + adapter). Adapter menolak blok diam tanpa `gerak`/`kontak` (garnisun tidak digambar).
+- Blok troop BELUM digambar renderer sah: mode final menolak beat-nya, mode uji melaporkannya "TIDAK ADA di frame". Ukuran troop war/micro tidak diubah di sini (lane terpisah).
+## Ukuran troop vs kastil [vonis Skipper 2026-12-28 20:23 WIB]
+
+Vonis persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map".
+
+Rumah kanonik aturan ini; skill lain hanya menunjuk ke sini.
+
+- **Batas:** war: troop <= 2,0 x kastil. Micro: troop <= 0,8 x
+  kastil. Tepat di batas = PASS.
+- **Ukuran** [definisi usulan penerap, angka batas dari vonis] =
+  dimensi terpanjang bbox tampil, px pada lebar 1920, pada frame
+  yang sama. Troop = satu blok titik beserta badge-nya (bukan
+  gugus formasi; kapal dan banner bukan troop).
+- **Kastil war** = penanda kota penting di frame war: city-pin besar
+  ring emas (`war_v18`, `F(30)`) = 76,8 px; batas troop 153,6 px.
+- **Kastil micro** = dinding `denah_castle` tanpa jembatan =
+  334 x 350 px pada skala 1 (ikut `denah_crop.skala`); batas troop
+  280 px pada skala 1.
+- Frame tanpa kastil tergambar diukur ke ukuran terkunci level itu.
+- Terukur 2026-12-28, ukuran terkunci TIDAK diubah: war 84-103 px =
+  1,09-1,34x; micro (0,70, logo 0,85) 88-105 px = 0,25-0,30x. Lolos.
+- Penegakan fail-closed, tidak mengecilkan diam-diam:
+  `creator/scripts/troop.py` (`cek_ukuran_troop`), dipanggil
+  `block_engine` + `war_v18` sebelum blok digambar, dan gate 04 atas
+  `ukuran`/`skala` troop yang dideklarasikan.

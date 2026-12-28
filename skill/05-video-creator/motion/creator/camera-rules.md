@@ -71,7 +71,10 @@ to Skipper. Superseded/rejected items live in
 
 - [LOCKED, date unknown] War -> micro is a clean cut. Contact
   shots show contact (home: `../../motion`); the camera does
-  not zoom through a battle to fake it.
+  not zoom through a battle to fake it. Tanda contact
+  [2026-12-28 20:07] hanya sesudah cut ke war/micro lewat
+  `kontak_tanda[]` render_frame_peta.py (still; animasi belum
+  ada); sekuens kontinu/rel ber-kontak ditolak.
 - [TEST 2026-12-24] Default join between beats is a hard cut,
   except Rel Fullscreen block transitions (home:
   `../../effects`) and the declared continuous zoom.

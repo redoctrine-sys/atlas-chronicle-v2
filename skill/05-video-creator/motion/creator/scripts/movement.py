@@ -1007,10 +1007,7 @@ class Gerak:
                            skala=self.skala)
 
     def _tanda_kontak(self, im, t):
-        """X merah kontak war_anim (warna/tebal sama, tanpa halo)."""
-        r = 17 * self.skala * halus((t - self.kontak["t0"]) / 0.4)
-        x, y = self.kontak["titik"]
-        d = ImageDraw.Draw(im)
-        for s in (1, -1):
-            d.line([x - r, y - s * r, x + r, y + s * r],
-                   fill=(200, 25, 35, 255), width=max(1, int(7 * self.skala)))
+        raise RuntimeError(
+            "X merah kontak SUPERSEDED [LOCKED 2026-12-26]: tanda contact "
+            "hanya PNG pedang silang panah-contact lewat render_frame_peta.py "
+            "(vonis Skipper 2026-12-28 20:07); engine lama tidak menggambarnya")

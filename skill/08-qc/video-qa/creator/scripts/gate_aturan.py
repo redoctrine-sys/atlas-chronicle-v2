@@ -230,6 +230,12 @@ _FLAG_DIR = os.path.normpath(os.path.join(
 if os.path.isdir(_FLAG_DIR) and _FLAG_DIR not in sys.path:
     sys.path.insert(0, _FLAG_DIR)
 try:
+    from flag_izin import cek_flag as _cek_flag_izin_mentah
+except ImportError:  # gagal tertutup
+    def _cek_flag_izin_mentah(obj, basis=()):
+        return ['flag_izin.py tidak ditemukan; NOT MEASURED, beat '
+                'tidak lolos tanpa cek bersama']
+try:
     from flag_periode import cek_flag_anakronistik as _cek_flag_anakronistik
 except ImportError:  # salinan di luar layout repo: gagal tertutup
     def _cek_flag_anakronistik(beat, header=None,
@@ -1107,6 +1113,10 @@ def cek_beat_aturan(beat, shot=None):
     for _pesan in _cek_flag_anakronistik(
             beat, anggapan_periode=True):
         add('flag_anakronistik', '%s: %s' % (bid, _pesan))
+
+    # --- daftar izin flag + flag mentah (vonis 2026-12-28 20:23) ----
+    for _pesan in _cek_flag_izin_mentah([beat, shot]):
+        add('flag_izin', '%s: %s' % (bid, _pesan))
 
     # --- tile prolog = world map ------------------------------------
     tile, ada_tile = _ambil(beat, shot, 'tile_prolog', 'rel_tile',

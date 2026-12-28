@@ -1,5 +1,16 @@
 # Changelog — troop
 
+## [1.4.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: troop_pakai.py kata_pemicu blok; blok belum digambar dicatat jujur; ukuran tidak diubah.
+- Why: aset terkunci belum punya jalur pakai yang ditegakkan; mencegah tampil salah ukuran/zoom atau hilang diam-diam.
+- Tests: skill/05-video-creator/motion/tests/test_sisa_aset.py (positif + negatif).
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.
+- What: aturan + gate ukuran troop vs kastil (war 2,0x, micro 0,8x), test_ukuran_troop. Ukuran terkunci tidak diubah.
+- Why: vonis batas ukuran troop.
+
 ## [1.3.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

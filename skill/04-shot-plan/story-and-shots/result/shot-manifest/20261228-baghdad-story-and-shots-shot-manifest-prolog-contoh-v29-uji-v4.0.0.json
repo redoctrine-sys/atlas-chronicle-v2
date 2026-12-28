@@ -1,0 +1,160 @@
+{
+  "status": "UJI - contoh treatment, BUKAN plan terkunci, BUKAN bukti PASS gate",
+  "sumber_vo": "naskah kandidat v2.9 (2026-12-25), BELUM divonis kunci; v1.1 tetap terkunci",
+  "catatan": "Opus 2026-12-28 rek.5: contoh v3.0.0 VO-nya bukan prolog v2.9 (hanya P-03=P02), semua beat peta, jangkar_mata kosong, efek tidak tergambar. File ini contoh isi v2.9; bentuk inventaris/geometri tetap tiru v3.0.0. Status tergambar per kemampuan_renderer.py.",
+  "hook": {
+    "beat_akhir": "P05",
+    "siapa": "khalifah Baghdad",
+    "mau_apa": "menyelamatkan kota dengan menyerah",
+    "penghalang": "tentara Hulagu tetap menjarah dan membunuh",
+    "lapis": {
+      "suara": "P04-P05",
+      "visual": "gerbang lalu kota",
+      "teks": "Feb 1258"
+    }
+  },
+  "janji": [
+    {
+      "id": "pesta",
+      "tanam": "B1-01",
+      "bayar": "B24-14",
+      "motif_visual": "tempat duduk pesta penuh",
+      "beda_saat_bayar": "tempat duduk kosong"
+    },
+    {
+      "id": "sale",
+      "tanam": "B6-15",
+      "bayar": "B18-11",
+      "motif_visual": "rute kapal Castile menuju Sale belum selesai",
+      "beda_saat_bayar": "kapal sudah tiba"
+    }
+  ],
+  "beats": [
+    {
+      "kode": "P01",
+      "vo": "This is the story of the years 1251 to 1264.",
+      "peran": "peta",
+      "visual": "world non-wash, chip tahun",
+      "jangkar_mata": {
+        "dari": "tengah",
+        "ke": "tengah"
+      },
+      "fungsi": "orientasi singkat",
+      "status_renderer": "tergambar"
+    },
+    {
+      "kode": "P02",
+      "vo": "One marker of that age is the fall of Baghdad.",
+      "peran": "peta",
+      "visual": "Baghdad jadi satu titik fokus",
+      "jangkar_mata": {
+        "dari": "tengah",
+        "ke": "kanan-tengah"
+      },
+      "fungsi": "penanda waktu",
+      "status_renderer": "tergambar"
+    },
+    {
+      "kode": "P03",
+      "vo": "Baghdad was the centre of learning and wealth of the Islamic world.",
+      "peran": "peta",
+      "visual": "zoom kontinu ke Baghdad, wash hanya area disebut VO",
+      "jangkar_mata": {
+        "dari": "kanan-tengah",
+        "ke": "tengah"
+      },
+      "fungsi": "yang dipertaruhkan",
+      "status_renderer": "tergambar"
+    },
+    {
+      "kode": "P04",
+      "vo": "In February 1258, its caliph came out of the city, and surrendered it to a Mongol prince named Hulagu.",
+      "peran": "still",
+      "visual": "still khalifah keluar gerbang (BELUM ADA still terkunci)",
+      "jangkar_mata": {
+        "dari": "tengah",
+        "ke": "kiri-tengah"
+      },
+      "fungsi": "hook manusia",
+      "status_renderer": "held: still belum terkunci",
+      "aksi_cerita": {
+        "pelaku": "khalifah Baghdad",
+        "tindakan": "menyerahkan kota",
+        "sasaran": "Hulagu",
+        "akibat": "kota diserahkan tanpa perlawanan"
+      }
+    },
+    {
+      "kode": "P05",
+      "vo": "Did the caliph's surrender save Baghdad's people? No. For about a week, Hulagu's soldiers looted the city and killed its people.",
+      "peran": "still",
+      "visual": "still tahan; kata No jatuh pada perubahan gambar, tanpa api",
+      "jangkar_mata": {
+        "dari": "kiri-tengah",
+        "ke": "tengah"
+      },
+      "fungsi": "harapan dipatahkan",
+      "status_renderer": "held: still belum terkunci"
+    },
+    {
+      "kode": "P05a",
+      "vo": "Hulagu later claimed two hundred thousand dead. Others wrote far more. Nobody had counted the dead.",
+      "peran": "data",
+      "visual": "angka diperselisihkan, TANPA counter pasti",
+      "jangkar_mata": {
+        "dari": "tengah",
+        "ke": "tengah"
+      },
+      "fungsi": "kejujuran sumber",
+      "status_renderer": "tidak-tergambar: peran data unmapped"
+    },
+    {
+      "kode": "P06",
+      "vo": "Ten days after the surrender, Hulagu had the caliph killed.",
+      "peran": "still",
+      "visual": "still sunyi, tahan sebentar (payoff kecil)",
+      "jangkar_mata": {
+        "dari": "tengah",
+        "ke": "tengah"
+      },
+      "fungsi": "payoff kecil",
+      "status_renderer": "held: still belum terkunci",
+      "payoff": {
+        "janji_id": "pesta",
+        "tahan_detik": 1.0
+      },
+      "catatan_payoff": "contoh bentuk saja; janji pesta dibayar B24-14, bukan di sini"
+    },
+    {
+      "kode": "P07",
+      "vo": "Baghdad was one throne falling. Across that world, other thrones were falling, rising, or being fought over at the same time.",
+      "peran": "peta",
+      "visual": "kembali ke world",
+      "jangkar_mata": {
+        "dari": "tengah",
+        "ke": "tengah"
+      },
+      "fungsi": "skala membesar",
+      "status_renderer": "tergambar"
+    },
+    {
+      "kode": "P17",
+      "vo": "To see who sent Hulagu, go back seven years, to a feast.",
+      "peran": "peta",
+      "visual": "mundur ke 1251, masuk pesta B1-01",
+      "jangkar_mata": {
+        "dari": "tengah",
+        "ke": "tengah"
+      },
+      "fungsi": "jembatan ke blok 1, tanam janji pesta",
+      "status_renderer": "tergambar"
+    }
+  ],
+  "catatan_p08_p16": "P08-P16 bergantian peta lokasi dan satu gambar tindakan per baris; tujuan beat jadi titik masuk mata berikutnya; still-nya belum terkunci, jangan diklaim ada.",
+  "daftar_jangan": [
+    "jangan pakai ikon api",
+    "jangan counter pasti korban P05a",
+    "jangan kunci still dari contoh ini",
+    "jangan ubah VO dari contoh ini (keputusan naskah Skipper)"
+  ]
+}

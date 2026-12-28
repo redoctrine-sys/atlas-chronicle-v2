@@ -163,8 +163,13 @@ _SHIELD = os.path.normpath(os.path.join(
     "creator", "scripts"))
 sys.path.insert(0, _SHIELD)
 from shield_flag_coa import validasi_coa_party  # noqa: E402
+sys.path.insert(0, os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
+    "03-raw-asset", "flag", "creator", "scripts")))
+from flag_izin import tolak_flag  # noqa: E402
 sys.path.insert(0, _HERE)
 from jejak_banner import gambar_jejak, validasi_jejak  # noqa: E402
+import ikon_gambar  # noqa: E402
 
 # Hanya Mercator: Robinson superseded, panel robinson1920
 # ditolak apa pun (Skipper 2026-12-28 19:41).
@@ -1829,6 +1834,9 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             return os.path.join(_ROOT, p)
         return os.path.join(akar, p)
 
+    # Daftar izin flag + tolak flag mentah (flag-rules,
+    # vonis 2026-12-28 20:23), sebelum aset dibuka.
+    tolak_flag(beat, (akar,))
     if mode_uji is None:
         mode_uji = beat.get("mode_uji") is True
     if beat.get("fps", FPS) != FPS:
@@ -1915,6 +1923,18 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
     pin_ims = {p.get("teks") or p.get("nama"): (
         Image.open(path(p["aset"])).convert("RGBA"), p)
         for p in beat.get("pin", [])}
+    # Ikon kapal/panah zoom kontinu (vonis 2026-12-28 20:27):
+    # fail-closed sebelum frame pertama; ukuran proporsi frame.
+    ikon = beat.get("ikon") or []
+    galat_ikon = ikon_gambar.validasi_ikon(
+        ikon, beat.get("vo") or "", "kontinu")
+    if galat_ikon:
+        raise ValueError("ikon FAIL sebelum gambar: "
+                         + "; ".join(galat_ikon))
+    sprite_ikon = ikon_gambar.muat(ikon)
+    xy_ikon = [[{"xy_panel": [list(xy_dari_lonlat_panel(
+        ll[0], ll[1], pn, ukuran)) for pn in panel]}
+        for ll in ikon_gambar.titik_ikon(it)] for it in ikon]
     banners = _validasi_banner_sekuens(beat, panel, path,
                                        ukuran)
     ingatan = {}
@@ -2144,6 +2164,15 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         # §1N: di atas pin, di bawah label (B1).
         banner_layer, banner_info = _layer_banner_jejak(
             banners, beat, panel, e, span, t, ukuran)
+        ikon_info = []
+        if ikon:
+            lapis = (Image.new("RGBA", ukuran) if banner_layer is None
+                     else Image.fromarray(np.array(banner_layer)))
+            ikon_info = ikon_gambar.gambar(
+                lapis, ikon,
+                [[_xy_morph(q, e, span, panel) for q in titik]
+                 for titik in xy_ikon], sprite_ikon, t=t)
+            banner_layer = np.asarray(lapis)
         hasil = render_opsi_c(
             np.asarray(base_im), areas, frame_km=frame_km,
             sungai_rgba=sungai_layer,
@@ -2161,6 +2190,7 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             "alpha_wash": alpha_wash,
             "jumlah_label": len(terpilih),
             "jumlah_banner": len(banner_info),
+            "ikon": ikon_info,
             "banner": banner_info,
             "jumlah_pin": n_pin,
             "pasangan_label_pin": pasangan,

@@ -34,7 +34,11 @@
    ],
    "vo": "Summary line.",
    "peran": "rel",
-   "aset_ref": "rel/B1",
+   "aset_ref": [
+    "rel/B1-collage",
+    "rel/B1-tile",
+    "env/world-vox"
+   ],
    "peta_jenis": "peta",
    "teks_layar": [],
    "efek": [],
@@ -58,8 +62,12 @@
      "alasan": "beat ini bukan data sheet"
     },
     "environment": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan peta/environment"
+     "status": "dipakai",
+     "ref": "env/world-vox",
+     "trigger": "world non-wash sesudah match-zoom tile",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
     },
     "flag": {
      "status": "tidak-dipakai",
@@ -91,7 +99,7 @@
     },
     "rel-timeline": {
      "status": "dipakai",
-     "ref": "rel/B1 Rel Timeline blok B1",
+     "ref": "rel/B1-collage",
      "trigger": "beat ini memakai rel-timeline",
      "ukuran": "fullscreen",
      "wash_state": "tidak-relevan",
@@ -124,6 +132,38 @@
      "wash_state": "tidak-relevan",
      "palet": "tidak-relevan"
     }
+   },
+   "urutan_blok": [
+    "rel-timeline",
+    "match-zoom-tile-blok",
+    "world-non-wash"
+   ],
+   "rel_blok": {
+    "timeline_ref": "rel/B1-collage",
+    "tile_ref": "rel/B1-tile",
+    "world_ref": "env/world-vox",
+    "tile_rect_collage": [
+     284,
+     363,
+     408,
+     518
+    ],
+    "world_proyeksi": "mercator",
+    "world_resep": "palet-v4",
+    "fase": [
+     {
+      "nama": "rel-timeline",
+      "durasi_detik": 1
+     },
+     {
+      "nama": "match-zoom-tile-blok",
+      "durasi_detik": 2
+     },
+     {
+      "nama": "world-non-wash",
+      "durasi_detik": 1
+     }
+    ]
    }
   },
   {
@@ -1044,8 +1084,8 @@
      "ref": "troop blok leader Kitbuqa (troop terkunci)",
      "trigger": "beat ini memakai troop",
      "ukuran": [
-      200,
-      200
+      47,
+      103
      ],
      "wash_state": "tidak-relevan",
      "palet": "palet-v4",

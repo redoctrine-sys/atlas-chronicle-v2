@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.33.3] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.
+- What: war_v18 memeriksa ukuran blok troop vs kastil sebelum menggambar.
+- Why: aturan troop-rules.
+
 ## [6.33.2] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:52 WIB persis: "Selidik dan perbaiki dong". Tanpa push.

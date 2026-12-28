@@ -1,5 +1,11 @@
 # Changelog — flag
 
+## [2.4.0] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.
+- What: daftar izin flag = PARTIES eu4 + larangan PNG mentah di slot tampil (flag_izin.py), test_flag_izin; daftar tolak jadi lapis kedua.
+- Why: flag pihak tak terpetakan lolos dan flag mentah bisa jadi pin.
+
 ## [2.3.1] - 2026-12-28
 
 - Who: Kowalski lane B, review Sonnet ulang R4 (+ fixture R3 lisensi GPL di fixture flag). Tanpa commit/push.

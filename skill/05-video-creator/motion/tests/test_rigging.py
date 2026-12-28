@@ -19,6 +19,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
 from mapstyle import micro_dot as MD, movement as M, rigging as R  # noqa: E402
 
+# X merah kontak dimatikan (vonis Skipper 2026-12-28 20:07).
+M.Gerak._tanda_kontak = lambda self, im, t: None
+R.GerakModel._silang = lambda self, im, titik, k: None
+
 W, H, KERTAS = 1920, 1080, (242, 215, 167)
 GAGAL = []
 

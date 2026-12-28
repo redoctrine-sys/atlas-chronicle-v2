@@ -1,5 +1,19 @@
 # Changelog — still
 
+## [4.5.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.
+- What: padanan-kode-still-v29.md: pemetaan isi kalimat, RAGU ditandai, file tidak diganti nama.
+- Why: kode sama v1.1/v2.9 isinya beda; still lama tidak masuk hanya karena kode.
+- Tests: dokumen saja.
+
+## [4.5.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: still fullscreen dirender jalur sah (still_pakai.py); sisa mode dicatat BELUM ADA.
+- Why: aset terkunci belum punya jalur pakai yang ditegakkan; mencegah tampil salah ukuran/zoom atau hilang diam-diam.
+- Tests: skill/05-video-creator/motion/tests/test_sisa_aset.py (positif + negatif).
+
 ## [4.4.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

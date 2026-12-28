@@ -94,13 +94,29 @@ sys.path.insert(0, str(SKILL / "04-shot-plan" / "story-and-shots"
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "shield"
                        / "creator" / "scripts"))
 from shield_flag_coa import validasi_coa_party  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset" / "flag" / "creator" / "scripts"))
+from flag_izin import cek_flag, cek_flag_izin  # noqa: E402
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "kepung"
                        / "creator" / "scripts"))
 from kepung_pakai import (JENIS_KEPUNG, aset_persis_jenis,  # noqa: E402
                           validasi_kepung)
+sys.path.insert(0, str(SKILL / "03-raw-asset" / "panah-contact"
+                       / "creator" / "scripts"))
+from contact_pakai import (UKURAN_DEFAULT, entri_manifest,  # noqa: E402
+                           validasi_pasangan, validasi_tanda)
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "banner-label"
                        / "creator" / "scripts"))
 from tier_render import canonical_negara  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+import ikon_gambar  # noqa: E402
+import kemampuan_renderer as _kemampuan  # noqa: E402  satu sumber gate+adapter
+for _k in ("rel-timeline", "troop"):
+    sys.path.insert(0, str(SKILL / "03-raw-asset" / _k / "creator"
+                           / "scripts"))
+import rel_blok  # noqa: E402
+from troop_pakai import validasi_blok  # noqa: E402
+from asset_manifest import verify_asset_file  # noqa: E402
 from asset_manifest import (classify_status, entry_path,  # noqa: E402
                             entry_refs, load_manifest)
 from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
@@ -845,6 +861,161 @@ class Adapter:
                 "zoom_jenis": zoom_jenis})
         return out
 
+    def ikon(self, kode, beat, asal):
+        """Simbol kapal/shield/panah-gerak shot-plan -> entri
+        ikon[] (vonis 2026-12-28 20:27). Validasi modul *_pakai
+        yang sama dengan gate 04 dan renderer."""
+        simbol = [s for s in beat.get("simbol") or []
+                  if isinstance(s, dict)
+                  and s.get("jenis") in ikon_gambar.JENIS_IKON]
+        if not simbol:
+            return []
+        zoom_jenis = (beat.get("zoom") or {}).get("jenis")
+        pasukan = [p for p in beat.get("pasukan") or []
+                   if isinstance(p, dict)]
+        kontak = beat.get("kontak") is True or any(
+            p.get("kontak") is True for p in pasukan)
+        out = []
+        for s in simbol:
+            path, _e, status = self.resolve(
+                kode, f"{s['jenis']} aset_ref", s.get("aset_ref"),
+                held_test=True)
+            self._asal(asal, s["aset_ref"], path, status, s["jenis"])
+            out.append(dict(
+                s, aset=path, vo=beat.get("vo") or "",
+                kontak=kontak,
+                pasukan=[{"pihak": p.get("pihak"),
+                          "wujud": p.get("wujud")} for p in pasukan]))
+        galat = ikon_gambar.validasi_ikon(
+            out, beat.get("vo"), zoom_jenis)
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        return out
+
+    def beat_rel_blok(self, beat):
+        """Pembuka blok Rel Timeline (bukan prolog)."""
+        kode = beat.get("kode", "?")
+        blok = self.plan.get("blok")
+        galat = rel_blok.validasi_rel_blok(beat, blok)
+        if rel_blok.blok_prolog(blok):
+            galat.append("blok prolog memakai urutan_prolog "
+                         "terkunci, bukan urutan_blok")
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        rel = beat["rel_blok"]
+        asal, path = [], {}
+        for k in ("timeline", "tile", "world"):
+            p, _e, status = self.resolve(
+                kode, f"rel_blok {k}_ref", rel[k + "_ref"],
+                held_test=True)
+            path[k] = p
+            self._asal(asal, rel[k + "_ref"], p, status,
+                       f"rel-blok-{k}")
+        galat = rel_blok.validasi_path(
+            rel_blok.nomor_blok(blok), path["timeline"],
+            path["tile"])
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        kepala = self._kepala(kode)
+        kepala.update({
+            "blok": blok, "urutan_blok": list(beat["urutan_blok"]),
+            "rel_blok": dict(rel, **path),
+            "durasi_detik": float(beat["durasi_detik"]),
+            "asal_aset": asal})
+        if beat.get("tahun_layar") is not None:
+            self.tahun_prev = beat["tahun_layar"]
+        return kepala
+
+    def beat_still(self, beat):
+        """Beat still fullscreen -> beat still renderer."""
+        kode = beat.get("kode", "?")
+        ref = beat.get("aset_ref")
+        if isinstance(ref, list) and len(ref) == 1:
+            ref = ref[0]
+        path, _e, status = self.resolve(
+            kode, "still aset_ref", ref, held_test=True)
+        dur = beat.get("durasi_detik")
+        if not _num(dur) or dur <= 0:
+            raise TolakBeat(f"{kode}: durasi_detik still invalid")
+        asal = []
+        self._asal(asal, ref, path, status, "still")
+        kepala = self._kepala(kode)
+        kepala.update({"still": {"aset": path, "aset_ref": ref,
+                                 "durasi_detik": float(dur)},
+                       "asal_aset": asal})
+        if beat.get("tahun_layar") is not None:
+            self.tahun_prev = beat["tahun_layar"]
+        return kepala
+
+    def _cek_kontak(self, kode, beat):
+        """Aturan beat tanda contact (contact_pakai, sama dengan
+        gate 04/renderer): ditolak jelas, tidak hilang diam-diam.
+        -> (ada_kontak, entri simbol contact)."""
+        simbol = beat.get("simbol")
+        simbol = simbol if isinstance(simbol, list) else []
+        tanda = [s for s in simbol if isinstance(s, dict)
+                 and s.get("jenis") == "contact"]
+        furn = {f if isinstance(f, str) else f.get("jenis")
+                for f in beat.get("furniture") or []
+                if isinstance(f, (str, dict))}
+        ada_kontak = beat.get("kontak") is True or any(
+            isinstance(p, dict) and p.get("kontak") is True
+            for p in beat.get("pasukan") or [])
+        zoom_jenis = (beat.get("zoom") or {}).get("jenis") \
+            if beat.get("peran") == "peta" else None
+        galat = validasi_pasangan(
+            ada_kontak,
+            bool(tanda) or "contact" in furn or "contact" in simbol,
+            zoom_jenis)
+        if ada_kontak and not galat and not tanda:
+            galat = ["contact furniture tanpa simbol contact "
+                     "berposisi; posisi tanda tidak dikarang"]
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        return ada_kontak, tanda
+
+    def kontak_tanda(self, kode, beat, panel, asal):
+        """Simbol contact shot-plan -> beat still kontak_tanda[].
+        xy = PUSAT tanda dari lonlat panel pertama."""
+        _ada, tanda = self._cek_kontak(kode, beat)
+        zoom_jenis = (beat.get("zoom") or {}).get("jenis")
+        out = []
+        for s in tanda:
+            galat = validasi_tanda(
+                s, beat.get("vo"), zoom_jenis,
+                pihak_pasukan=[p.get("pihak")
+                               for p in beat.get("pasukan") or []
+                               if isinstance(p, dict)])
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            path, _e, status = self.resolve(
+                kode, "contact aset_ref", s.get("aset_ref"))
+            berkas = next(
+                (b / path for b in (SKILL.parent, SKILL,
+                                    SKILL / "03-raw-asset")
+                 if (b / path).is_file()), None)
+            salah = ("file tidak ditemukan" if berkas is None else
+                     verify_asset_file(str(berkas), entri_manifest()))
+            if salah:
+                raise TolakBeat(
+                    f"{kode}: contact aset_ref {s.get('aset_ref')!r} "
+                    f"beda dari MANIFEST panah-contact: {salah}")
+            self._asal(asal, s["aset_ref"], path, status,
+                       "panah-contact")
+            out.append({
+                "aset": path, "aset_ref": s["aset_ref"],
+                "xy": xy_dari_lonlat_panel(
+                    s["lonlat"][0], s["lonlat"][1], panel[0]),
+                "lonlat": list(s["lonlat"]),
+                "tinggi": s.get("tinggi", UKURAN_DEFAULT),
+                "pihak": list(s["pihak"]),
+                "kata_pemicu": s["kata_pemicu"],
+                "vo": beat.get("vo") or "",
+                "schematic": bool(s.get("schematic")
+                                  or s.get("skematik")),
+                "zoom_jenis": zoom_jenis})
+        return out
+
     def pasukan(self, kode, beat, panel, asal, sekuens):
         """Banner kain pasukan -> beat renderer.
 
@@ -866,6 +1037,34 @@ class Adapter:
                     (beat.get("deklarasi_warna") or {}).get(
                         "wash") or [] if isinstance(w, dict)}
         for p in beat.get("pasukan") or []:
+            if p.get("wujud") == "kapal":
+                # Kapal = simbol kapal (single ship), bukan
+                # banner kain; tanpa posisi simbol ditolak.
+                if not any(isinstance(s, dict)
+                           and s.get("jenis") == "kapal"
+                           and s.get("pihak") == p.get("pihak")
+                           for s in beat.get("simbol") or []):
+                    raise TolakBeat(
+                        f"{kode}: pasukan {p.get('pihak')!r} wujud "
+                        "kapal tanpa simbol kapal pihak itu; posisi "
+                        "kapal tidak dikarang")
+                continue
+            if p.get("wujud") == "blok":
+                galat = validasi_blok(p, beat.get("vo"))
+                if p.get("gerak") is not True \
+                        and p.get("kontak") is not True:
+                    galat.append(
+                        f"pasukan {p.get('pihak')!r} diam tanpa "
+                        "kontak: garnisun diam tidak digambar")
+                if galat:
+                    raise TolakBeat(f"{kode}: " + "; ".join(galat))
+                msg = (f"{kode}: blok troop {p.get('pihak')!r} belum "
+                       "digambar renderer sah (ukuran troop dipegang "
+                       "lane paralel); TIDAK ADA di frame")
+                if self.mode != "uji":
+                    raise TolakBeat(msg)
+                self.report["unmapped"].append(msg)
+                continue
             pos = p.get("posisi") or {}
             if not _lonlat_sah(pos.get("lonlat")):
                 raise TolakBeat(
@@ -1183,9 +1382,48 @@ class Adapter:
         return kepala
 
     def beat(self, beat):
+        """_beat + daftar izin flag / tolak flag mentah (flag-rules,
+        vonis 2026-12-28 20:23): ref flag di plan beat, lalu slot
+        tampil beat hasil (path aset sudah ter-resolve)."""
         kode = beat.get("kode", "?")
+        gagal = cek_flag_izin(beat)
+        if not gagal:
+            hasil = self._beat(beat)
+            basis = {str(d) for _e, d in self.assets.values()}
+            gagal = cek_flag(hasil, sorted(basis)) if hasil else []
+        if gagal:
+            raise TolakBeat(f"{kode}: " + "; ".join(gagal))
+        return hasil
+
+    def _beat(self, beat):
+        kode = beat.get("kode", "?")
+        # Opus 2026-12-28 rek.2-3: efek[]/popup tidak dibaca
+        # renderer sah (kemampuan_renderer, tabel yang sama dengan
+        # gate 04). Laporkan bernama, jangan hilang diam-diam.
+        for e in beat.get("efek") or []:
+            if isinstance(e, dict) and \
+                    _kemampuan.status_efek(e.get("jenis")) \
+                    != "tergambar":
+                self.report["not_measured"].append(
+                    f"{kode}: EFEK-TAK-TERGAMBAR efek "
+                    f"{e.get('jenis')!r} tidak digambar renderer sah "
+                    "(kemampuan_renderer)")
+        if beat.get("popup"):
+            self.report["not_measured"].append(
+                f"{kode}: POPUP-TAK-TERGAMBAR popup tidak digambar "
+                "renderer sah (kemampuan_renderer)")
+        # Kontak/tanda di rel, kontinu, atau beat non-peta ditolak
+        # sebelum jalur mana pun mengembalikan hasil.
+        self._cek_kontak(kode, beat)
         if beat.get("peran") == "rel":
-            return self.beat_rel(beat)
+            if "urutan_blok" in beat or "rel_blok" in beat:
+                hasil = self.beat_rel_blok(beat)
+            else:
+                return self.beat_rel(beat)
+            return hasil
+        if beat.get("peran") == "still" \
+                and beat.get("mode_still") == "fullscreen":
+            return self.beat_still(beat)
         if beat.get("peran") != "peta":
             self.report["unmapped"].append(
                 f"{kode}: peran {beat.get('peran')!r} bukan "
@@ -1271,7 +1509,9 @@ class Adapter:
                     raise TolakBeat(
                         f"{kode}: Sonnet 1-9 FAIL: "
                         + "; ".join(gagal))
+            ikon = self.ikon(kode, beat, asal)
             kepala["sekuens"] = {
+                "ikon": ikon,
                 "panel": panel, "areas": areas,
                 "labels": labels, "pin": pin, "jalan": jalan,
                 "banner": banner_sekuens,
@@ -1295,6 +1535,12 @@ class Adapter:
             banner = self.pasukan(kode, beat, panel, asal,
                                   sekuens=False)
             kepung = self.kepung(kode, beat, panel, asal)
+            ikon = self.ikon(kode, beat, asal)
+            for it in ikon:
+                it["xy_titik"] = [list(xy_dari_lonlat_panel(
+                    ll[0], ll[1], panel[0]))
+                    for ll in ikon_gambar.titik_ikon(it)]
+            kontak_tanda = self.kontak_tanda(kode, beat, panel, asal)
             kepala.update({
                 "frame_km": beat.get("frame_km"),
                 "base": panel[0]["base"],
@@ -1313,6 +1559,11 @@ class Adapter:
                           if jalan else None),
                 "banner": banner,
                 "kepung": kepung,
+                "ikon": ikon,
+                "zoom_jenis": z.get("jenis"),
+                "vo": beat.get("vo") or "",
+                "kontak": bool(kontak_tanda),
+                "kontak_tanda": kontak_tanda,
                 "transisi": "still"})
             if chip or subtitle:
                 self.report["not_measured"].append(

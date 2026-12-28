@@ -444,6 +444,15 @@ def _render_generatif(s, si, _v, _avoid):
               float(_bj['sumber_frac'][1]) * _img.height),
              1.0, skala=_sk)
     _boxes = []
+    # batas ukuran troop vs kastil (troop-rules, vonis 2026-12-28
+    # 20:23): diperiksa sebelum tiap blok digambar.
+    _kastil = _MD.kastil_px(
+        _lvl, float((_war.get('denah_crop') or {}).get('skala', 1.0)),
+        _img.width)
+    def _cek_blok(bw, bh, unit, leader):
+        _MD.wajib_ukuran_troop(_lvl, _MD.ukuran_tampil(
+            bw, bh, unit, leader,
+            _MD.SKALA_LOGO_MICRO if _lvl == 'micro' else 1.0), _kastil)
     # ukuran blok frame terkunci: war 36x88; micro 54x132 dikecilkan
     # 30% (Skipper 2026-12-23 10:34, bersama micro 20 km 10:33):
     # skala dari config war_micro_terkunci.blok_pasukan_micro_skala
@@ -520,6 +529,7 @@ def _render_generatif(s, si, _v, _avoid):
                     lebar_panah=(1.6 if _lvl == 'war' else 2.1),
                     skala_logo=(_MD.SKALA_LOGO_MICRO
                                 if _lvl == 'micro' else 1.0)))
+                _cek_blok(_bw0 * _sk, _bh0 * _sk, _unit, _leader)
                 _boxes.append(_MD.wash_dot_block(
                     _img, _cx, _cy, _col, unit=_unit, leader=_leader,
                     bw=_bw0 * _sk, bh=_bh0 * _sk, seed=_seed,
@@ -535,6 +545,8 @@ def _render_generatif(s, si, _v, _avoid):
             leader=bool(_b.get('leader')), bw=_bw, bh=_bh, seed=_i + 1,
             pihak=_b.get('side') or _b.get('nama'), blok=_b,
             skala_logo=(_MD.SKALA_LOGO_MICRO if _lvl == 'micro' else 1.0)))
+        _cek_blok(_bw, _bh, _b.get('unit') or _b.get('tipe_unit'),
+                  bool(_b.get('leader')))
         _boxes.append(_MD.wash_dot_block(
             _img, _cx, _cy, tuple(_b.get('color', (168, 52, 42))),
             unit=_b.get('unit') or _b.get('tipe_unit'),
@@ -2417,11 +2429,16 @@ for i in _times:
             if lt>1.8:  # kepungan setengah lingkar dari laut (barat), segmented so it can gap over baked names
                 _pts=[(zx+58*math.cos(math.radians(a)),zy+58*math.sin(math.radians(a))) for a in range(95,266,3)]
                 for _a,_b in zip(_pts,_pts[1:]): _marker_line(_a,_b,(150,20,40,255),7)
-            if lt>3.4:  # X kontak saat fell
-                r=17; _marker_line((zx-r,zy-r),(zx+r,zy+r),(200,25,35,255),8); _marker_line((zx-r,zy+r),(zx+r,zy-r),(200,25,35,255),8)
-        if s.get('contact_x') and lt>3.4:   # same X as the siege contact: tactical battle shot with no animated army (shot plan simbol_x)
-            cx_,cy_=screen_xy(*s['contact_x'],cam,shift); r=17
-            _marker_line((cx_-r,cy_-r),(cx_+r,cy_+r),(200,25,35,255),8); _marker_line((cx_-r,cy_+r),(cx_+r,cy_-r),(200,25,35,255),8)
+            if lt>3.4:  # X merah lama dimatikan
+                raise RuntimeError(
+                    "X merah kontak SUPERSEDED [LOCKED 2026-12-26]: tanda contact "
+                    "hanya PNG pedang silang panah-contact lewat render_frame_peta.py "
+                    "(vonis Skipper 2026-12-28 20:07); engine lama tidak menggambarnya")
+        if s.get('contact_x') and lt>3.4:
+            raise RuntimeError(
+                "X merah kontak SUPERSEDED [LOCKED 2026-12-26]: tanda contact "
+                "hanya PNG pedang silang panah-contact lewat render_frame_peta.py "
+                "(vonis Skipper 2026-12-28 20:07); engine lama tidak menggambarnya")
         if s.get('forbid'):
             rx,ry=screen_xy(*s.get('forbid_at',(12.49,41.89)),cam,shift)
             if lt>5.5:

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Subtitle A terkunci: plakat perkamen di atas timeline scroll.
+"""[SUPERSEDED untuk ukuran ep2+: 28 px, dibakar 07-assembly; lihat
+typography-rules "Satu rumah". Berkas ini riwayat bentuk v1.]
+
+Subtitle A terkunci: plakat perkamen di atas timeline scroll.
 
 Vonis Skipper 2026-12-22 21:17 WIB: "a ini bagus" atas contact sheet
 subtitle A/B/C. A = band parchment semi-opaque, garis ganda sepia,

@@ -16,6 +16,16 @@ from PIL import Image
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from mapstyle import micro_dot as MD, movement as M  # noqa: E402
 
+# X merah kontak dimatikan (vonis Skipper 2026-12-28 20:07): harus
+# gagal jelas. Sesudah dibuktikan, di-stub supaya gerak/morph kontak
+# tetap bisa diuji tanpa tanda.
+try:
+    M.Gerak._tanda_kontak(None, None, 0)
+    raise AssertionError('X merah lama masih hidup')
+except RuntimeError as e:
+    assert 'SUPERSEDED' in str(e), e
+M.Gerak._tanda_kontak = lambda self, im, t: None
+
 W, H = 1920, 1080
 MERAH, BIRU = (168, 52, 42), (45, 105, 185)  # micro_dot.BIRU_ABBASID (Skipper 2026-12-24: biru lama terbaca hitam)
 VO = "Hulagu's army surrounded Baghdad, on both banks of the Tigris."

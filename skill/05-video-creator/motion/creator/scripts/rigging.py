@@ -701,11 +701,10 @@ class GerakModel(M.Gerak):
         return im.convert("RGB"), polos
 
     def _silang(self, im, titik, k):
-        """X merah kontak, resep sama movement/war_anim."""
-        r, (x, y), d = 17 * self.skala * k, titik, ImageDraw.Draw(im)
-        for s in (1, -1):
-            d.line([x - r, y - s * r, x + r, y + s * r],
-                   fill=(200, 25, 35, 255), width=max(1, int(7 * self.skala)))
+        raise RuntimeError(
+            "X merah kontak SUPERSEDED [LOCKED 2026-12-26]: tanda contact "
+            "hanya PNG pedang silang panah-contact lewat render_frame_peta.py "
+            "(vonis Skipper 2026-12-28 20:07); engine lama tidak menggambarnya")
 
 
 # ------------------------------------------------------------ validasi

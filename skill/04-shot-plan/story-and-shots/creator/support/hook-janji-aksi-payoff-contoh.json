@@ -1,0 +1,71 @@
+{
+  "status": "[TEST] contoh benar/salah hook/janji/aksi_cerita/payoff/jangkar_mata (Opus 2026-12-28 rek.4); gate WARN saja",
+  "benar": {
+    "hook": {
+      "beat_akhir": "P05",
+      "siapa": "khalifah Baghdad",
+      "mau_apa": "menyelamatkan kota dengan menyerah",
+      "penghalang": "tentara Hulagu tetap menjarah",
+      "lapis": {
+        "suara": "P04-P05",
+        "visual": "gerbang lalu kota",
+        "teks": "Feb 1258"
+      }
+    },
+    "janji": [
+      {
+        "id": "sale",
+        "tanam": "B6-15",
+        "bayar": "B18-11",
+        "motif_visual": "kapal Castile menuju Sale",
+        "beda_saat_bayar": "kapal sudah tiba"
+      }
+    ],
+    "beat": {
+      "kode": "B18-11",
+      "aksi_cerita": {
+        "pelaku": "armada Castile",
+        "tindakan": "tiba dan menyerang",
+        "sasaran": "Sale",
+        "akibat": "ancaman B6-15 terjadi"
+      },
+      "jangkar_mata": {
+        "dari": "kiri-tengah",
+        "ke": "tengah"
+      },
+      "payoff": {
+        "janji_id": "sale",
+        "tahan_detik": 1.0
+      },
+      "rusak_bila_dihapus": "penonton tidak tahu ancaman Sale terjadi"
+    }
+  },
+  "salah": {
+    "hook": {},
+    "janji": [
+      {
+        "id": "sale",
+        "tanam": "B6-15"
+      }
+    ],
+    "beat": {
+      "kode": "B18-11",
+      "aksi_cerita": {
+        "pelaku": "mereka"
+      },
+      "jangkar_mata": {},
+      "payoff": {
+        "janji_id": "tidak-ada",
+        "tahan_detik": 3
+      }
+    },
+    "warn_yang_diharapkan": [
+      "hook kosong",
+      "janji sale.bayar kosong",
+      "aksi_cerita harus lengkap",
+      "jangkar_mata kosong",
+      "bayar tanpa tanam",
+      "payoff.tahan_detik di luar 0,5-1,5s usulan uji"
+    ]
+  }
+}

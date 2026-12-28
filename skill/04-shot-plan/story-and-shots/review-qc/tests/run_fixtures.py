@@ -236,7 +236,8 @@ def main():
                     for cat, e in inv.items():
                         if isinstance(e, dict) and e.get("status") == "dipakai":
                             e.setdefault("trigger", f"probe sync {cat}")
-                            e.setdefault("ukuran", [200, 200])
+                            e.setdefault("ukuran", [36, 88] if cat == "troop"
+                                         else [200, 200])
                             e.setdefault("wash_state", "tidak-relevan")
                             e.setdefault("palet", "palet-v4")
                             if b.get("peran") == "peta" and b.get("frame_km"):
@@ -250,7 +251,8 @@ def main():
                             inv[cat] = {"status": "dipakai",
                                         "ref": f"probe sync {cat} label penamaan",
                                         "trigger": f"probe sync {cat}",
-                                        "ukuran": [200, 200],
+                                        "ukuran": [36, 88] if cat == "troop"
+                                        else [200, 200],
                                         "wash_state": "tidak-relevan",
                                         "palet": "palet-v4"}
                             if b.get("peran") == "peta":
@@ -772,8 +774,37 @@ def main():
                rc == 1 and "contact furniture not" in out, out)
         m["beats"][2]["furniture"].append("contact")
         rc, out = probe(manifest=m)
-        expect("04-H kontak war with contact furniture PASSes",
-               rc == 0 and "contact" not in out, out)
+        expect("04-H contact furniture tanpa simbol berposisi FAILs",
+               rc == 1 and "tanpa simbol contact" in out, out)
+        # Tanda contact lengkap (vonis Skipper 2026-12-28 20:07).
+        tanda = {"jenis": "contact", "kata_pemicu": "clashed",
+                 "pihak": ["Kitbuqa", "Qutuz"], "lonlat": [44.0, 33.5],
+                 "aset_ref": "skill/03-raw-asset/panah-contact/result/"
+                 "20261226-umum-panah-contact-pedang-silang-alpha.png"}
+        m["beats"][2]["vo"] = "Kitbuqa crossed the river and clashed."
+        m["beats"][2]["simbol"] = [tanda]
+        m["beats"][2]["pasukan"].append(dict(
+            m["beats"][2]["pasukan"][0], pihak="Qutuz"))
+        rc, out = probe(manifest=m)
+        expect("04-H kontak war dengan tanda contact sah",
+               "panah-contact-rules" not in out, out)
+
+        def tolak_tanda(nama, pesan, **ubah):
+            n = copy.deepcopy(m)
+            n["beats"][2]["simbol"][0].update(ubah)
+            rc, out = probe(manifest=n)
+            expect(nama, rc == 1 and pesan in out, out)
+        tolak_tanda("04-H contact kata marched FAILs",
+                    "bukan kata kontak", kata_pemicu="crossed")
+        tolak_tanda("04-H contact kata absen FAILs",
+                    "tidak ada di vo", kata_pemicu="stormed")
+        tolak_tanda("04-H contact satu pihak FAILs",
+                    "dua pihak", pihak=["Kitbuqa"])
+        tolak_tanda("04-H contact aset X merah FAILs",
+                    "bukan PNG pedang silang",
+                    aset_ref="x-lingkaran-alpha.png")
+        tolak_tanda("04-H contact tanpa posisi FAILs",
+                    "posisi pusat", lonlat=None)
         m = copy.deepcopy(good); m["beats"][2]["furniture"].append("contact")
         rc, out = probe(manifest=m)
         expect("04-H contact furniture without kontak FAILs",
@@ -1121,14 +1152,17 @@ def main():
                                      "banner": {"bentuk": "swallowtail",
                                                 "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True, "sumber_coa": "coa"}}]
         rc, out = probe(manifest=m)
-        expect("04-I contact on kontinu WARNs [TEST pending Skipper], PASS",
-               rc == 0 and "contact mark on kontinu" in out, out)
+        expect("04-I contact on kontinu FAILs",
+               rc == 1 and "war/micro saja" in out, out)
         m = copy.deepcopy(good)
         m["beats"][1]["simbol"] = [{"jenis": "panah-serang",
                                     "kata_pemicu": "Baghdad"}]
         rc, out = probe(manifest=m)
-        expect("04-I panah on kontinu WARNs [TEST], PASS",
-               rc == 0 and "panah-serang on kontinu" in out, out)
+        # Vonis 2026-12-28 20:27: entri panah tanpa data wajib kini
+        # fail-closed; penempatan kontinu tetap WARN [TEST].
+        expect("04-I panah tanpa data wajib FAILs, kontinu tetap WARN",
+               rc == 1 and "panah-serang on kontinu" in out
+               and "(panah-gerak-rules)" in out, out)
 
         # 04-J: inventaris raw asset keseluruhan per beat
         # [LOCKED Skipper 2026-12-27 14:19 "Lakukan"]

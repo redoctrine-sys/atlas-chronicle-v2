@@ -332,6 +332,71 @@ def denah_castle(img, crop=(0, 0), skala=1.0):
     return img
 
 
+# --- Batas ukuran troop vs kastil ------------------------------
+# Vonis Skipper 2026-12-28 20:23 WIB persis: "Lalu buat aturan
+# ukuran troop di war and micro ukuran troop maksimal 2 kali
+# ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro
+# map". Rumah aturan + definisi: ../troop-rules.md.
+# Ukuran = dimensi terpanjang bbox tampil (px pada kanvas yang
+# sama). Gate ini menolak, tidak pernah mengecilkan.
+BATAS_TROOP_KASTIL = {"war": 2.0, "micro": 0.8}
+# War: kastil = city-pin besar ring emas di war_v18
+# (city_pin_icon r=F(30), ring 1,28r) pada lebar 1920.
+KASTIL_WAR_PX = 2 * 1.28 * 30
+
+
+def kastil_micro_px(skala=1.0):
+    """Dimensi terpanjang dinding denah_castle (tanpa jembatan)
+    pada lebar 1920."""
+    xs, ys = zip(*_DENAH_WALL)
+    return max(max(xs) - min(xs), max(ys) - min(ys)) * float(skala)
+
+
+def kastil_px(level, skala_denah=1.0, lebar_kanvas=1920):
+    """Ukuran kastil acuan level. Frame tanpa kastil tergambar
+    tetap diukur ke ukuran terkunci level itu."""
+    if level not in BATAS_TROOP_KASTIL:
+        raise ValueError("batas troop hanya war|micro, bukan %r" % level)
+    dasar = (KASTIL_WAR_PX if level == "war"
+             else kastil_micro_px(skala_denah))
+    return dasar * lebar_kanvas / 1920.0
+
+
+def ukuran_tampil(bw, bh, unit=None, leader=False, skala_logo=1.0):
+    """Dimensi terpanjang bbox tampil satu blok troop (titik +
+    badge), diukur dari gambar wash_dot_block sendiri."""
+    sisi = int(max(bw, bh)) + 200
+    im = Image.new("RGBA", (sisi, sisi))
+    wash_dot_block(im, sisi // 2, sisi // 2, MERAH_MONGOL, unit=unit,
+                   leader=leader, bw=bw, bh=bh, skala_logo=skala_logo)
+    kotak = im.getchannel("A").point(lambda a: 255 if a > 40 else 0) \
+        .getbbox()
+    return max(kotak[2] - kotak[0], kotak[3] - kotak[1])
+
+
+def cek_ukuran_troop(level, troop_px, kastil):
+    """None bila troop_px <= batas x kastil, selain itu pesan FAIL."""
+    batas = BATAS_TROOP_KASTIL.get(level)
+    if batas is None:
+        raise ValueError("batas troop hanya war|micro, bukan %r" % level)
+    if not (kastil > 0 and troop_px > 0):
+        return ("ukuran troop/kastil tidak terukur (troop %r, kastil "
+                "%r): FAIL" % (troop_px, kastil))
+    if troop_px <= batas * kastil + 1e-6:
+        return None
+    return ("ukuran troop %.1f px = %.2fx kastil %.1f px di %s, "
+            "maksimal %.1fx (= %.1f px) (troop-rules, vonis Skipper "
+            "2026-12-28 20:23)"
+            % (troop_px, troop_px / kastil, kastil, level, batas,
+               batas * kastil))
+
+
+def wajib_ukuran_troop(level, troop_px, kastil):
+    pesan = cek_ukuran_troop(level, troop_px, kastil)
+    if pesan:
+        raise ValueError(pesan)
+
+
 # --- Alpha PNG aset troop terkunci [LOCKED Skipper 2026-12-26] ---
 # Vonis Skipper 2026-12-26 09:54 WIB menunjuk image troop
 # (blok titik wash + badge): "Aku kunci ini. Jadikan alpha png ya".

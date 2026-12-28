@@ -36,3 +36,10 @@ live in `../flag/` and `../coa/`, shield tokens in
   [TEST pending Skipper untuk bentuk penanda pihak].
 - War/micro [TEST pending Skipper]; pemakaian di zoom
   kontinu world-to-theatre juga [TEST pending Skipper].
+
+## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
+
+- Satu definisi `scripts/ship_pakai.py`: gate 04, adapter, renderer. Hanya file single ship terkunci; `kata_pemicu` di VO dan menyebut armada/pelayaran/aksi laut.
+- Armada = field `armada[]` 1..7 titik lonlat [TEST] yang mengulang satu file. Zoom kontinu dan war saja [TEST]; micro ditolak.
+- Field `tinggi_frac`: kontinu 0.035..0.080 (anjuran 0.055), war 0.050..0.120 (0.080) — ship; angka [TEST], rumah `../../ikon_proporsi.py`.
+- Pasukan `wujud: kapal` wajib punya simbol kapal pihak yang sama; bukan banner kain.

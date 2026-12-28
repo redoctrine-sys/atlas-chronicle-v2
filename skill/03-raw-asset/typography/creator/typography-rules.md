@@ -256,3 +256,16 @@ Subtitle tetap Alegreya Regular; anggota furniture lain tidak
 ikut berubah. Angka satu rumah `model_30s`.
 
 Model prolog terkunci 2026-12-28 15:13 WIB ("Kunci ini. Perbaiki reponya juga jika ada", sha 18b48f32): subtitle 28 px di atas terkunci. Canonical: environment-rules.
+
+## Satu rumah: peta permukaan -> font (2026-12-28, rekomendasi Sonnet atas vonis "sisa asset")
+
+Tabel penunjuk, tidak membuat kunci baru.
+
+| Permukaan | Font berlaku | Rumah |
+|---|---|---|
+| Plakat judul, label peta model Opus, legend | Cormorant SC + Italianno | §3 di atas; aset legend di environment |
+| Subtitle burn-in ep2+ | Alegreya Regular 28 px | §2; dibakar 07-assembly saja |
+| Chip tahun code §1O | AlegreyaSans-Bold | environment §1O |
+| Label peta T-02/T-03 | gugur atau tidak: [TEST pending Skipper] | §1 |
+
+[SUPERSEDED] Alegreya untuk legend (T-10) dan permukaan model Opus; ukuran subtitle 24 px/40 px di `scripts/subtitle_plakat.py` (skrip bentuk plakat v1, bukan jalur burn-in ep2+). Alegreya sendiri TIDAK basi: masih dipakai subtitle dan chip.

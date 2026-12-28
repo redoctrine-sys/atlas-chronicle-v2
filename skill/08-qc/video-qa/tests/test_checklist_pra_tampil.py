@@ -2,7 +2,7 @@
 """Tes checklist pra-tampil (preventif cacat, Skipper 2026-12-28
 08:39 WIB): asal-aset lengkap PASS, hilang satu butir FAIL menyebut
 butirnya, butir tanpa hasil FAIL, hasil FAIL ditolak, template
-memuat 41 butir (butir 29 jejak-banner-dotted 16:42, butir 30 banner-coa-konsistensi 16:44, butir 31 banner-nama-country-label 17:06, butir 32 inventaris-bahan-sumber-coa 17:26, butir 33 data-sheet-folder-baru 18:13, butir 34 environment-basi 18:17, butir 35 data-jalan-kota-per-wilayah 18:21, butir 36 legend-environment 18:31, butir 37 kartu-family-generate-konsisten 18:33, butir 38 flag-anakronistik-periode 18:42, butir 39 perbaiki-review-raw1-5-lane-a 18:42, butir 40 footage-data-saja 19:09, butir 41 kepung-aturan-pakai-renderer 19:26) dan template kosong belum lulus."""
+memuat 46 butir (butir 29 jejak-banner-dotted 16:42, butir 30 banner-coa-konsistensi 16:44, butir 31 banner-nama-country-label 17:06, butir 32 inventaris-bahan-sumber-coa 17:26, butir 33 data-sheet-folder-baru 18:13, butir 34 environment-basi 18:17, butir 35 data-jalan-kota-per-wilayah 18:21, butir 36 legend-environment 18:31, butir 37 kartu-family-generate-konsisten 18:33, butir 38 flag-anakronistik-periode 18:42, butir 39 perbaiki-review-raw1-5-lane-a 18:42, butir 40 footage-data-saja 19:09, butir 41 kepung-aturan-pakai-renderer 19:26, butir 42 contact-aturan-pakai-renderer 20:07, butir 43 flag-daftar-izin-dan-mentah 20:23, butir 44 ukuran-troop-kastil 20:23, butir 45 sisa-aset-ikon-pembuka-blok 20:27, butir 46 gate-jujur-kemampuan-renderer Opus 2026-12-28) dan template kosong belum lulus."""
 import os
 import subprocess
 import sys
@@ -16,7 +16,7 @@ from checklist_pra_tampil import (BUTIR_MANUAL, BUTIR_WAJIB,  # noqa: E402
                                   periksa, templat, tulis_hasil)
 
 KUNCI = [k for k, _ in BUTIR_WAJIB]
-assert len(KUNCI) == 41, KUNCI
+assert len(KUNCI) == 46, KUNCI
 
 
 def jalankan(teks):
@@ -96,7 +96,7 @@ kode, keluar = jalankan(asal_aset(
     hasil={"sungai-garis": "FAIL sungai hilang PASS deklarasi"}))
 assert kode == 1 and "sungai-garis" in keluar, (kode, keluar)
 
-# Template: memuat 41 butir (butir 29 jejak-banner-dotted 16:42, butir 30 banner-coa-konsistensi 16:44, butir 31 banner-nama-country-label 17:06, butir 32 inventaris-bahan-sumber-coa 17:26, butir 33 data-sheet-folder-baru 18:13, butir 34 environment-basi 18:17, butir 35 data-jalan-kota-per-wilayah 18:21, butir 36 legend-environment 18:31, butir 37 kartu-family-generate-konsisten 18:33, butir 38 flag-anakronistik-periode 18:42, butir 39 perbaiki-review-raw1-5-lane-a 18:42, butir 40 footage-data-saja 19:09, butir 41 kepung-aturan-pakai-renderer 19:26) persis; template kosong belum lulus.
+# Template: memuat 46 butir (butir 29 jejak-banner-dotted 16:42, butir 30 banner-coa-konsistensi 16:44, butir 31 banner-nama-country-label 17:06, butir 32 inventaris-bahan-sumber-coa 17:26, butir 33 data-sheet-folder-baru 18:13, butir 34 environment-basi 18:17, butir 35 data-jalan-kota-per-wilayah 18:21, butir 36 legend-environment 18:31, butir 37 kartu-family-generate-konsisten 18:33, butir 38 flag-anakronistik-periode 18:42, butir 39 perbaiki-review-raw1-5-lane-a 18:42, butir 40 footage-data-saja 19:09, butir 41 kepung-aturan-pakai-renderer 19:26, butir 42 contact-aturan-pakai-renderer 20:07, butir 43 flag-daftar-izin-dan-mentah 20:23, butir 44 ukuran-troop-kastil 20:23, butir 45 sisa-aset-ikon-pembuka-blok 20:27, butir 46 gate-jujur-kemampuan-renderer Opus 2026-12-28) persis; template kosong belum lulus.
 r = subprocess.run([sys.executable, SKRIP, "--template"],
                    capture_output=True, text=True)
 assert r.returncode == 0, r.stderr

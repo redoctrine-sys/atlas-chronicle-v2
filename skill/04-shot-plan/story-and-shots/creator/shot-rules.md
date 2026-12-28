@@ -307,8 +307,8 @@ nothing below decides a pending verdict.
   `banner-nama` is a name plaque and needs a name text, `shield`
   is the leader CoA at war/micro and needs `pasukan[]` there.
   `pasukan[]` kontinu without banner cloth, war/micro without
-  pasukan+shield furniture, `kontak` without the `contact` mark
-  (or the mark without kontak), furniture `[]` on a map beat
+  pasukan+shield furniture, `kontak` without a positioned `contact`
+  simbol (or the mark without kontak), furniture `[]` on a map beat
   (subtitle+border §1A), singleton duplicates and conflicting
   `sifat` all FAIL. Banner on war/micro, troop/shield furniture
   outside war/micro, inset outside war/micro, permanent
@@ -374,8 +374,8 @@ nothing below decides a pending verdict.
   `kartu{}`, `mode_still`, wider label vocabulary — see
   manifest-contract. Banner cloth marks the acting unit at
   kontinu; banner-nama introduces/re-anchors a party and never
-  sits beside that party's banner cloth; contact on kontinu is
-  [TEST pending Skipper] WARN (cut to war or no mark);
+  sits beside that party's banner cloth; contact on kontinu/Rel
+  FAILs (see the contact rule below);
   `shield-kota` HELDs pending Skipper (T-09 vs §1A).
 - [Vonis Skipper 2026-12-28 19:26 WIB "Aturan pakainya
   terapkan ke renderer"] Simbol kepung ponton/tanggul/mesin-
@@ -392,6 +392,15 @@ nothing below decides a pending verdict.
   skematik tercatat saja, klaim terkunci FAIL, tidak
   digambar renderer. Simbol kepung tidak menggantikan ring
   pengepung.
+- [vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag"] Tanda contact pedang
+  silang (rumah `03-raw-asset/panah-contact/creator/
+  panah-contact-rules.md`): war/micro saja; `kontak: true` wajib
+  `simbol` contact ber-`lonlat` pusat, `pihak` dua pihak di
+  `pasukan[]`, `kata_pemicu` kata kontak di VO, `aset_ref` PNG
+  terkunci. Kontak dinarasikan saat kontinu = cut ke war;
+  sepintas = banner + jejak tanpa `kontak`, isi `alasan_visual`.
+  Satu definisi `contact_pakai.py` (gate 04, adapter,
+  renderer). Ukuran 72 px [TEST]; armada laut menunggu vonis.
 - [LOCKED Skipper 2026-12-26 13:48] Zoom location anchor: canonical
   home `03-raw-asset/environment` §1B, pointed to here. Shot-plan
   consequence only: every map beat names `jangkar_lokasi{nama,
@@ -674,6 +683,10 @@ regeneration.
   pointed to here, never restated. Shot-plan consequence only:
   a beat declares `pasukan[]` for acting parties alone, so the
   plan never asks the frame to draw a party the law forbids.
+- Ukuran troop vs kastil war/micro (vonis 2026-12-28 20:23): home
+  `03-raw-asset/troop/creator/troop-rules.md`, pointed to here.
+  Ref flag di beat tunduk daftar izin + larangan flag mentah:
+  `03-raw-asset/flag/creator/flag-rules.md`.
 
 ## Motion thesis and effects
 
@@ -1046,3 +1059,52 @@ dicari di beat ini); gate 04 FAIL `footage-finder` dipakai.
 Calon terpilih masuk video sebagai still lewat kategori
 `still` (inventaris `still` dipakai+ref file still-nya).
 Canonical: footage-finder creator/footage-rules.md Position.
+
+## Sisa aset 11-19: pembuka blok + ikon (Skipper 2026-12-28 20:27 WIB)
+
+Vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog."
+
+- Blok bukan prolog: beat pertama pembuka Rel Timeline (rumah aturan `03-raw-asset/rel-timeline/creator/rel-timeline-rules.md` "Pembuka blok"); gate menolak blok tanpa pembuka kecuali pengecualian tertulis blok 1.
+- Simbol `kapal`, `shield`, `panah-*`: fail-closed dengan data wajib dan ukuran proporsi frame (`03-raw-asset/ikon_proporsi.py`, angka [TEST]); aturan di rules tiap kategori. Panah tanpa data wajib kini FAIL, penempatan kontinu tetap WARN.
+- Pasukan `blok` wajib `kata_pemicu` di VO.
+
+## Kemampuan renderer + hook/gerak mata/payoff [TEST] (Opus 2026-12-28)
+
+Vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti
+jika ada masukan opus. Kamu terapkan. Dan minta review sekali
+hasilnya ke sonnet lalu push". Yang diterapkan hanya rekomendasi
+Opus yang tanpa vonis mata; sisanya tertunda (di bawah).
+
+- **Gate jujur:** renderer sah tidak membaca `efek[]`, `popup`,
+  `redup[]`, `keadaan_akhir`, `jangkar_mata`, dan peran `data`
+  unmapped di adapter. Tabel satu sumber gate+adapter:
+  `05-video-creator/motion/creator/scripts/kemampuan_renderer.py`.
+  Efek/popup/peran-data memberi WARN bernama
+  EFEK-/POPUP-/PERAN-TAK-TERGAMBAR dan **tidak dihitung pengisi
+  jeda kosong**. PASS gate bukan bukti gambar ada.
+- **Hook [TEST]:** top-level `hook{beat_akhir, siapa, mau_apa,
+  penghalang, lapis{suara, visual, teks}}`; gambar awal
+  menunjukkan pelaku, keinginan, penghalang. Kosong/premis >30
+  detik (usulan uji) WARN. Tanpa kurva hook/rehook mekanis/skor.
+- **Janji-payoff [TEST]:** top-level `janji[]{id, tanam, bayar,
+  motif_visual, beda_saat_bayar}`; beat bayar membawa
+  `payoff{janji_id, tahan_detik}` (hold 0,5-1,5 detik usulan uji).
+  Motif sama kembali dengan keadaan berubah. Janji tanpa bayar
+  dan bayar tanpa tanam WARN.
+- **Aksi cerita [TEST]:** beat `aksi_cerita{pelaku, tindakan,
+  sasaran, akibat}` + `rusak_bila_dihapus` opsional. Kata pemicu
+  hanya menentukan waktu; siapa-melakukan-apa-kepada-siapa
+  dinyatakan di sini. Kata ambigu (met/broke/crossed/...) dengan
+  klaim contact/panah tanpa aksi_cerita lengkap = WARN
+  PEMICU-AMBIGU; aturan terkunci tidak dilonggarkan.
+- **Gerak mata [TEST]:** `jangkar_mata{dari, ke}` nama lama
+  dipertahankan, nilai sembilan wilayah layar (kiri/tengah/kanan
+  x atas/tengah/bawah). Kosong pada sambungan non-Rel WARN; titik
+  keluar beat A dekat titik masuk beat B.
+- Contoh benar/salah: `creator/support/hook-janji-aksi-payoff-contoh.json`.
+  Contoh prolog isi v2.9 UJI: result shot-manifest v4.0.0.
+- **Tertunda vonis Skipper:** v2.9 vs v1.1, port/pensiun
+  `efek_beat`, kunci still, beat `tahan`, perluasan kata
+  contact/panah, aset baru (peta pecah 1264, banjir/es), tile
+  blok 22, collage 24 tile, ukuran contact/ikon, pembersihan
+  worktree lama.

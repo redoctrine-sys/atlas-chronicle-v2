@@ -66,3 +66,7 @@ lalu tambah 1 folder yaitu gabungan"). The same copies also sit in rel-timeline/
   komposit multiply di atas — render ulang gabungan dari
   layer tetap BELUM TERBUKTI dan episode baru tetap wajib
   script + catatan sha256 itu.
+
+## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
+
+- Rel Thumbnail hanya judul episode. Gate 04 menolak beat pembuka blok yang mendeklarasikan inventaris `rel-thumbnail` dipakai; pembuka blok adalah Rel Timeline (`../../rel-timeline/`).

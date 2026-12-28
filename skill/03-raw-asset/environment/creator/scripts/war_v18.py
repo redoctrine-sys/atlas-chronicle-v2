@@ -16,7 +16,7 @@ shot['war'] schema (lengths in km, angles in degrees, 0 = east, clockwise on scr
   arcs:   [{r_km, from, to, side, dash, gap, w, label}]          siege lines
   labels: [{text, dx_km, dy_km, size, italic, bold, track, side}] relative to the site
 """
-import math, json, os
+import math, json, os, sys
 from info import *
 from sym16 import *
 from symbols import house, church, hachure, tuft, rot_rect, draw_block, draw_banner, banner_size
@@ -90,6 +90,20 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     dropped = []; placed_b = []; leaders = []
     block_boxes = [banner_box(b) if pasukan == 'banner-shield' and not b[10] else
                    (min(p[0] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), min(p[1] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), max(p[0] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), max(p[1] for p in rot_rect(b[0], b[1], b[2], b[3], b[4]))) for b in blocks]
+    # batas ukuran troop vs kastil (troop-rules, vonis 2026-12-28
+    # 20:23): blok platoon digambar dari data km, jadi diukur di
+    # sini sebelum apa pun digambar. Banner pasukan bukan troop.
+    if pasukan != 'banner-shield' and level in ('war', 'micro'):
+        try:
+            from micro_dot import wajib_ukuran_troop, KASTIL_WAR_PX
+        except ImportError:  # layout repo: modul troop bernama troop.py
+            sys.path.insert(0, os.path.normpath(os.path.join(
+                os.path.dirname(os.path.abspath(__file__)), '..', '..', '..',
+                'troop', 'creator', 'scripts')))
+            from troop import wajib_ukuran_troop, KASTIL_WAR_PX
+        for bb in block_boxes:   # termasuk blok beranimasi (war_anim)
+            wajib_ukuran_troop(level, max(bb[2] - bb[0], bb[3] - bb[1]),
+                               F(KASTIL_WAR_PX))
     if site: block_boxes.append((gx - F(36), gy - F(36), gx + F(36), gy + F(36)))
     for lb in war.get('labels', []):
         x, y = (P(lb['lon'], lb['lat']) if 'lon' in lb else (gx, gy)); x += lb.get('dx_km', 0) * kmpx; y += lb.get('dy_km', 0) * kmpx

@@ -8,6 +8,22 @@
   "status": "LOCKED"
  },
  {
+  "id": "rel/B1-collage",
+  "licence_status": "own-code",
+  "path": "rel/B1-collage.png",
+  "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "slot_id": "B1-REL",
+  "status": "LOCKED"
+ },
+ {
+  "id": "rel/B1-tile",
+  "licence_status": "own-code",
+  "path": "rel/B1-tile.png",
+  "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "slot_id": "B1-REL",
+  "status": "LOCKED"
+ },
+ {
   "attribution": "Cliopatria CC BY 4.0; Natural Earth public domain",
   "id": "env/world-vox",
   "kind": "world-base",

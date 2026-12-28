@@ -1,5 +1,11 @@
 # Changelog — panah-contact
 
+## [2.2.0] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag". Tanpa commit/push.
+- What: contact_pakai.py + tes; rules bagian Penerapan renderer; kontak kontinu/Rel menjadi FAIL (menunggu vonis mata, ukuran [TEST], armada laut menunggu vonis).
+- Why: aset terkunci belum punya jalur render yang menegakkan aturan pakainya.
+
 ## [2.1.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

@@ -1,5 +1,31 @@
 # Changelog — motion
 
+## [1.21.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.
+- What: kemampuan_renderer.py tabel satu sumber gate+adapter; adapter melaporkan EFEK-/POPUP-TAK-TERGAMBAR ke not_measured; gabungan ikon sisa-aset + contact/flag panah (contact paling atas troop-banner, guard flag/contact di rel-blok/still/rel-prolog).
+- Why: adapter dan gate tidak bisa berbeda diam-diam soal yang tergambar.
+- Tests: test_kemampuan_renderer + test_sisa_aset PASS; test_kontak_renderer PASS di worktree panah (sparse di sini).
+
+## [1.20.0] - 2026-12-28
+
+- Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.
+- What: adapter ikon[]/rel_blok/still; renderer menggambar ikon (still + sekuens), render_rel_blok_mp4, render_still_mp4; ikon_gambar.py.
+- Why: aset terkunci belum punya jalur pakai yang ditegakkan; mencegah tampil salah ukuran/zoom atau hilang diam-diam.
+- Tests: skill/05-video-creator/motion/tests/test_sisa_aset.py (positif + negatif).
+
+## [1.20.1] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.
+- What: adapter/renderer/grammar memakai flag_izin; block_engine memeriksa ukuran troop vs kastil.
+- Why: penegakan fail-closed vonis 20:23.
+
+## [1.20.0] - 2026-12-28
+
+- Who: Sonnet, vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag". Tanpa commit/push.
+- What: adapter kontak_tanda[] + renderer menggambar pedang silang (sha256, pusat xy, anti-tindih label, fail-closed); sekuens/rel ber-kontak ditolak; X merah movement/rigging/war_anim/block_engine gagal jelas; test_kontak_renderer.
+- Why: tanda contact sebelumnya tidak digambar jalur sah.
+
 ## [1.19.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:26 WIB persis: "Aturan pakainya terapkan ke renderer". Tanpa commit/push.

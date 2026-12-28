@@ -1,5 +1,94 @@
 # Changelog — data-sheets
 
+## [4.11.0] - 2026-12-28
+
+- Who: Kowalski atas vonis Skipper 2026-12-28 18:09 WIB "Oke
+  rapikan folder data sheet sekatanh. Harisnya cuma ada 3 ya?
+  Family tree, scroll fact dan kartu tokoh?" Tanpa push
+  sebelum laporan.
+- What: result/ dirapikan jadi tepat tiga kelompok —
+  family-tree/ (8: lima layer + hasil akhir + 2 contact sheet),
+  scroll-fact/ (38: peletakan 1 + border variatif + contoh kota
+  sepia + 2 contact sheet), kartu-tokoh/ (3: dua variasi +
+  contact sheet). Folder lama scroll/, scroll-variasi/, t3/,
+  contact-sheet/ dilebur ke kelompoknya, nama file tidak
+  berubah. MANIFEST 49 entri diperbarui path-nya; CATALOG,
+  rules, README, SKILL, checklist butir 11, result/README,
+  script pembangun (scroll_peletakan1, scroll_border_variatif,
+  kartu_tokoh_sheet, buat_family_tree_*) diselaraskan. Gate
+  inventory FAIL entri di luar tiga kelompok + tes negatif
+  folder lama scroll/ dan cek hitungan 8/38/3.
+- Why: tiga kelompok yang Skipper sebut adalah struktur
+  result/; folder tipe lama sisa migrasi membingungkan agent
+  berikutnya.
+
+## [4.10.0] - 2026-12-28
+
+- Who: Kowalski atas vonis Skipper 2026-12-28 18:07 WIB "Oke
+  lakukan" (still berwarna tepi magenta) dan 18:08 WIB "Hapus"
+  (panel T3/P3/A3 versi lama). Tanpa push sebelum laporan.
+- What: still kota alpha berwarna yang Skipper kirim
+  (peletakan1-still-kota-alpha, fringe pink 22,1% piksel tepi)
+  + 6 still scroll-variasi A–F (still sama, fringe 22,7–23,0%)
+  dihapus dari result/ + MANIFEST; panel T3/P3/A3 versi lama
+  6 file (panel docs+config, acuan visual, portrait krem,
+  contact sheet) dihapus, digantikan scroll sepia. MANIFEST
+  62 → 49 entri locked. Gate inventory FAIL fringe magenta
+  dan panel lama + tes negatif fixture keduanya. Rules §1/§7/§8,
+  CATALOG, README, SKILL, checklist butir 11, superseded
+  disesuaikan; scroll_peletakan1.py tidak lagi memuat still
+  terhapus. Acuan style tetap contoh kota sepia perkamen §8.
+- Why: still berwarna bukan acuan sepia dan tepinya sisa
+  keying magenta; panel lama superseded scroll sepia. Aset
+  superseded di result/ dihapus, bukan hanya ditandai.
+
+## [4.9.1] - 2026-12-28
+
+- Who: Kowalski atas vonis Skipper 2026-12-28 18:02 WIB "Lah?
+  Yang magenta itu hapus deh. Terus image style yang buat acuan
+  ini ga seperti iti" (sheet 66 terkunci kategori 4). Tanpa push
+  sebelum laporan.
+- What: 4 file generate-raw scroll-variasi solid-magenta
+  (generate-c/d/e/f .webp) dihapus dari result/ + MANIFEST
+  (66 → 62 entri locked); catatan di
+  creator/support/superseded.md; rules §7, CATALOG, README,
+  SKILL, checklist butir 11 disesuaikan. Gate inventory
+  data_sheets_check.py FAIL entri magenta (pola nama
+  generate-raw atau piksel magenta dominan) + tes negatif
+  fixture (nama asli dan rename sama-sama FAIL, manifest asli
+  62 locked, disk == manifest, file magenta absen).
+- Why: magenta itu ground chroma-key langkah regenerate flow
+  potong-jangan-scale, bahan mentah antara, bukan acuan style.
+  Acuan style scroll: still spesimen + contoh image rules §8
+  dan layer base/border sepia §6; layer alpha hasil key yang
+  terkunci. Generate-raw masa depan tinggal di luar result/.
+
+## [4.9.0] - 2026-12-28
+
+- Who: Kowalski atas vonis Skipper 2026-12-28 17:31 WIB
+  "Sisakan yang udah dikunci coba" (eksplorasi kategori 4
+  data-sheets). Tanpa push sebelum laporan.
+- What: 29 file test/UNSELECTED dihapus dari result/ (family-tree
+  lama test 6 termasuk pohon-mongol.json, contoh episode
+  T3/P3/A3 UNSELECTED 10, claim-sheet test 2, vignette test 5,
+  A3 uji 1, contact sheet basi 5); result/ tersisa 66 file
+  terkunci, MANIFEST.json disaring ke 66 entri locked.
+  CATALOG.md ditulis ulang sesuai keadaan sebenarnya (versi lama
+  basi migrasi v1: mengklaim tidak ada aset disalin ke v2 dan
+  semua UNSELECTED). Catatan penghapusan di
+  creator/support/superseded.md. Gate inventory
+  data_sheets_check.py FAIL entri tidak terkunci + tes negatif
+  fixture (test/UNSELECTED FAIL, manifest asli 66 locked,
+  disk == manifest, file terhapus absen). Script bukti test
+  creator/scripts/uji_terkecil.py dihapus; pohon_keluarga.py
+  tidak lagi punya data bawaan (isi per episode eksplisit dari
+  shot-plan, muat tanpa berkas ditolak jelas), tes pohon memakai
+  fixture sintetis kecil. Checklist review butir 11 locked-only.
+- Why: aset superseded/test di folder result yang sama dihapus,
+  bukan hanya ditandai; katalog basi menyesatkan agent berikutnya.
+  Aturan [TEST] D-06–D-14 tetap di rules §3–§5 tanpa file contoh;
+  bukti baru masuk result/ hanya sesudah dikunci Skipper.
+
 ## [4.8.1] - 2026-12-28
 
 - Who: Kowalski Lane C, paket perbaikan tanpa-vonis review Opus repo keseluruhan, persetujuan Skipper 2026-12-28 05:49 WIB. Tanpa commit/push/hapus/unduh; lima vonis tertunda tidak dikunci.

@@ -10,11 +10,11 @@ marked were deleted), sepia ink, scale 80%, opacity 80%, shifted
 Font rule (Skipper 2026-12-26 19:42 WIB): the font/text block is
 centred horizontally on the chosen border's alpha bbox centre.
 centre_font() enforces it for any text layer; the locked specimen
-font layers in result/scroll/ were produced with it, one per border,
+font layers in result/scroll-fact/ were produced with it, one per border,
 so font cx == border cx within 0.5 px. Vertical placement stays as
 approved in the locked sheet.
 
-Usage: python3 scroll_peletakan1.py [result/scroll dir]
+Usage: python3 scroll_peletakan1.py [result/scroll-fact dir]
 Verifies layer separation, alpha corners, and font/border centres;
 prints one line per border and exits non-zero on any failure.
 """
@@ -27,7 +27,9 @@ W, H = 2048, 1152
 BORDERS = ["r1c1", "r1c5", "r2c1", "r2c3", "r2c4", "r2c5", "r3c3", "r3c4"]
 PREFIX = "20261226-umum-data-sheets-scroll-peletakan1"
 BASE = f"{PREFIX}-base-gulungan-alpha.png"
-STILL = "20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png"
+# Still kota alpha berwarna tepi magenta dihapus Skipper
+# 2026-12-28 18:07 "Oke lakukan"; acuan style contoh kota
+# sepia perkamen rules §8, still produksi dibuat per episode.
 
 
 def bbox_cx(layer):
@@ -55,11 +57,10 @@ def composite(base, still, border, font):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-        here, "..", "..", "result", "scroll")
+        here, "..", "..", "result", "scroll-fact")
     base = Image.open(os.path.join(d, BASE)).convert("RGBA")
-    still = Image.open(os.path.join(d, STILL)).convert("RGBA")
     fails = 0
-    for name, layer in (("base", base), ("still", still)):
+    for name, layer in (("base", base),):
         if layer.size != (W, H):
             print(f"FAIL {name} size {layer.size}")
             fails += 1

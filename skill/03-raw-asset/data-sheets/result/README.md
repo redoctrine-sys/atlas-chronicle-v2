@@ -1,6 +1,9 @@
 # result — data-sheets
 
-Work results produced with the `data-sheets` skill live here.
+Work results produced with the `data-sheets` skill live here,
+in exactly three groups (Skipper 2026-12-28 18:09 WIB):
+`family-tree/`, `scroll-fact/`, `kartu-tokoh/` — locked files
+only; contact sheets live with their group.
 
 Naming (canonical rule: repository root `README.md`,
 `../../../../README.md`):

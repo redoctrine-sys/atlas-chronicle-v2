@@ -105,23 +105,125 @@ with tempfile.TemporaryDirectory() as _td:
     cek("fictional asset file fails with both inputs",rc==1 and "missing under --assets-dir" in out,out)
 os.unlink(_slots)
 
-# Real repo manifest (plain list) inventory + UNSELECTED slot HELD probe.
+# Inventory locked-only (Skipper 2026-12-28 17:31 "Sisakan yang udah
+# dikunci coba"): a test/UNSELECTED inventory entry FAILs, never pending.
+with tempfile.TemporaryDirectory() as _td:
+    _data=b"fixture-test-asset"
+    open(os.path.join(_td,"uji.png"),"wb").write(_data)
+    for _st in ("test \u2014 contoh uji; UNSELECTED \u2014 awaiting Skipper selection",
+                "[UNSELECTED calon \u2014 awaiting Skipper selection] contoh"):
+        _inv=[{"name":"uji.png","size":len(_data),
+               "sha256":hashlib.sha256(_data).hexdigest(),
+               "licence":"Project-proprietary","status":_st}]
+        rc,out=_exec(_inv,("--assets-dir",_td,"--inventory"))
+        cek("inventory test/UNSELECTED entry fails locked-only",
+            rc==1 and "not locked" in out,out)
+# Real repo manifest: 49 locked only (62 minus 7 coloured fringe
+# stills 18:07 and 6 old T3/P3/A3 panel files 18:08, Skipper
+# 2026-12-28), deleted test files absent,
+# disk == manifest (no silent extra/missing file).
 _real=os.path.join(os.path.dirname(os.path.dirname(HERE)),"result","MANIFEST.json")
 if os.path.isfile(_real):
     r=subprocess.run([sys.executable,"-I",CHECK,_real,"--assets-dir",
                       os.path.dirname(_real),"--inventory"],
                      capture_output=True,text=True)
-    cek("real MANIFEST.json inventory passes, pending reported",
+    cek("real MANIFEST.json inventory passes locked-only",
         r.returncode==0 and "PASS" in r.stdout,r.stdout+r.stderr)
     _inv=json.load(open(_real))
-    _uns=[x for x in _inv if "UNSELECTED" in str(x.get("status",""))]
-    if _uns:
-        with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
-            json.dump({"slot_ids":[_uns[0]["name"]]},f); _sl=f.name
-        r=subprocess.run([sys.executable,"-I",CHECK,_real,_sl,"--assets-dir",
-                          os.path.dirname(_real)],capture_output=True,text=True)
-        os.unlink(_sl)
-        cek("slot citing UNSELECTED entry is HELD pending Skipper",
-            r.returncode==2 and "HELD" in r.stdout and "pending Skipper" in r.stdout,
-            r.stdout+r.stderr)
+    cek("real MANIFEST 49 entries all locked",
+        len(_inv)==49 and all(str(x.get("status","")).startswith("locked")
+                              for x in _inv),str(len(_inv)))
+    _disk=set()
+    for _root,_dirs,_files in os.walk(os.path.dirname(_real)):
+        for _f in _files:
+            _rel=os.path.relpath(os.path.join(_root,_f),os.path.dirname(_real))
+            if _rel not in ("MANIFEST.json","README.md"): _disk.add(_rel)
+    cek("result disk == manifest, no test file left",
+        _disk=={x["name"] for x in _inv},
+        str(sorted(_disk^{x["name"] for x in _inv})))
+    _gone=["family-tree/20261225-umum-data-sheets-family-tree-pohon-mongol.json",
+           "claim-sheet/20261226-baghdad-data-sheets-claim-sheet-aleppo-damascus.png",
+           "vignette/20261225-umum-data-sheets-test-manifest-asal-usul.json",
+           "t3/20261225-baghdad-data-sheets-t3-qutuz.png"]
+    _mag=[f"scroll-fact/20261226-umum-data-sheets-scroll-variasi-generate-{s}.webp"
+          for s in ("c-r2c1","d-r2c3","e-r2c5","f-r3c3")]
+    _fringe=["scroll-fact/20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png"]+[f"scroll-fact/20261226-umum-data-sheets-scroll-variasi-still-{c}-alpha.png" for c in "abcdef"]
+    _panel=["panel/20261225-umum-data-sheets-locked-panel-data-sheet.md",
+            "t3/20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png",
+            "t3/20261225-umum-data-sheets-locked-portrait-t3-b1-krem.png"]
+    cek("deleted fringe stills absent from result",
+        not any(os.path.exists(os.path.join(os.path.dirname(_real),g))
+                for g in _fringe),str(_fringe))
+    cek("deleted old panel absent from result",
+        not any(os.path.exists(os.path.join(os.path.dirname(_real),g))
+                for g in _panel),str(_panel))
+    cek("deleted magenta generate-raw absent from result",
+        not any(os.path.exists(os.path.join(os.path.dirname(_real),g))
+                for g in _mag),str(_mag))
+    import collections as _c
+    cek("real MANIFEST three groups 8/38/3",
+        _c.Counter(x["name"].split("/")[0] for x in _inv)==
+        {"family-tree":8,"scroll-fact":38,"kartu-tokoh":3},
+        str(_c.Counter(x["name"].split("/")[0] for x in _inv)))
+    cek("old result folders gone",
+        not any(os.path.isdir(os.path.join(os.path.dirname(_real),d))
+                for d in ("scroll","scroll-variasi","t3","contact-sheet")),
+        "scroll/scroll-variasi/t3/contact-sheet")
+    cek("deleted test files absent from result",
+        not any(os.path.exists(os.path.join(os.path.dirname(_real),g))
+                for g in _gone),str(_gone))
+# Magenta generate-raw negative (Skipper 2026-12-28 18:02 "Yang
+# magenta itu hapus deh"): locked status does not save a solid-
+# magenta chroma-key intermediate in the inventory.
+with tempfile.TemporaryDirectory() as _td:
+    from PIL import Image
+    os.makedirs(os.path.join(_td,"scroll-fact"))
+    _p=os.path.join(_td,"scroll-fact","scroll-variasi-generate-c-r2c1.webp")
+    Image.new("RGB",(64,64),(255,0,255)).save(_p)
+    _data=open(_p,"rb").read()
+    _inv=[{"name":"scroll-fact/scroll-variasi-generate-c-r2c1.webp","size":len(_data),
+           "sha256":hashlib.sha256(_data).hexdigest(),
+           "licence":"Project-proprietary","status":"locked — uji"}]
+    rc,out=_exec(_inv,("--assets-dir",_td,"--inventory"))
+    cek("inventory magenta generate-raw fails",rc==1 and "magenta" in out,out)
+    _p2=os.path.join(_td,"scroll-fact","renamed.webp")
+    Image.new("RGB",(64,64),(254,3,249)).save(_p2)
+    _data=open(_p2,"rb").read()
+    _inv[0].update(name="scroll-fact/renamed.webp",size=len(_data),
+                   sha256=hashlib.sha256(_data).hexdigest())
+    rc,out=_exec(_inv,("--assets-dir",_td,"--inventory"))
+    cek("inventory renamed magenta pixels fail",rc==1 and "magenta" in out,out)
+    # Magenta fringe negative (Skipper 2026-12-28 18:07 "Oke
+    # lakukan"): semi-transparent pink edge pixels fail even
+    # under a fresh name and locked status.
+    _im=Image.new("RGBA",(200,200),(210,180,120,255))
+    for _y in range(200):
+        for _x in range(200):
+            if _x<20 or _y<20:
+                _im.putpixel((_x,_y),(225,190,186,128))
+    _p3=os.path.join(_td,"scroll-fact","still-baru-alpha.png"); _im.save(_p3)
+    _data=open(_p3,"rb").read()
+    _inv[0].update(name="scroll-fact/still-baru-alpha.png",size=len(_data),
+                   sha256=hashlib.sha256(_data).hexdigest())
+    rc,out=_exec(_inv,("--assets-dir",_td,"--inventory"))
+    cek("inventory magenta fringe still fails",rc==1 and "fringe" in out,out)
+    # Old panel negative (Skipper 2026-12-28 18:08 "Hapus").
+    _p4=os.path.join(_td,"panel"); os.makedirs(_p4)
+    open(os.path.join(_p4,"lama.md"),"wb").write(b"panel lama")
+    _inv[0].update(name="panel/lama.md",size=10,
+                   sha256=hashlib.sha256(b"panel lama").hexdigest())
+    rc,out=_exec(_inv,("--assets-dir",_td,"--inventory"))
+    cek("inventory old T3/P3/A3 panel fails",rc==1 and "old T3/P3/A3 panel" in out,out)
+    # Three-group negative (Skipper 2026-12-28 18:09 "Oke rapikan
+    # folder data sheet sekatanh. Harisnya cuma ada 3 ya?"): a
+    # clean locked file in an old folder still FAILs.
+    _p5=os.path.join(_td,"scroll"); os.makedirs(_p5)
+    _im2=Image.new("RGBA",(64,64),(210,180,120,255))
+    _im2.save(os.path.join(_p5,"bersih-alpha.png"))
+    _data=open(os.path.join(_p5,"bersih-alpha.png"),"rb").read()
+    _inv[0].update(name="scroll/bersih-alpha.png",size=len(_data),
+                   sha256=hashlib.sha256(_data).hexdigest())
+    rc,out=_exec(_inv,("--assets-dir",_td,"--inventory"))
+    cek("inventory old scroll folder fails three-group gate",
+        rc==1 and "three data-sheets groups" in out,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

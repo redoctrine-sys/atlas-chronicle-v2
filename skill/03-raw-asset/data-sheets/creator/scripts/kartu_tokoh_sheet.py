@@ -3,8 +3,8 @@
 
 Rules: creator/data-sheets-rules.md §9 [LOCKED Skipper 2026-12-26
 20:34 WIB] "Oke kunci keduanya sebagai variasi". The two locked
-specimens (same figure, Qutuz) live in result/t3/; this script
-rebuilds the proof sheet in result/contact-sheet/ from those repo
+specimens (same figure, Qutuz) live in result/kartu-tokoh/; this
+script rebuilds the proof sheet there from those repo
 PNGs only, using the typography fonts (Cormorant SC), and checks
 that both inputs exist at their locked pixel sizes.
 
@@ -28,12 +28,12 @@ FONT_DIR = RAW_ASSET / "typography" / "result" / "font"
 
 # (path relative to data-sheets/, label, locked (width, height))
 VARIATIONS = [
-    ("result/t3/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png",
+    ("result/kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png",
      "A · OUTLINE TIPIS, WARNA SEDIKIT", (740, 2448)),
-    ("result/t3/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png",
+    ("result/kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png",
      "B · AGAK SAMPING, WAJAH LEBIH JELAS", (1216, 1904)),
 ]
-SHEET_REL = ("result/contact-sheet/"
+SHEET_REL = ("result/kartu-tokoh/"
              "20261226-umum-data-sheets-contact-sheet-kartu-tokoh-dua-variasi.png")
 SHEET_SIZE = (1920, 2210)
 TITLE = "KARTU TOKOH — REVISI OUTLINE, WARNA, DAN ARAH WAJAH"

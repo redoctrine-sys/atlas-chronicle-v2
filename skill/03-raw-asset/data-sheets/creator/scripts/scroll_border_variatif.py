@@ -26,9 +26,11 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DS = os.path.normpath(os.path.join(HERE, '..', '..'))
-RES = os.path.join(DS, 'result', 'scroll-variasi')
-SCROLL = os.path.join(DS, 'result', 'scroll')
-SHEET = os.path.join(DS, 'result', 'contact-sheet',
+# Satu kelompok scroll-fact (Skipper 2026-12-28 18:09 WIB):
+# peletakan1 + variasi + contact sheet tinggal bersama.
+RES = os.path.join(DS, 'result', 'scroll-fact')
+SCROLL = RES
+SHEET = os.path.join(DS, 'result', 'scroll-fact',
                      '20261226-umum-data-sheets-contact-sheet-scroll-border-variatif.png')
 FONTDIR = os.path.normpath(os.path.join(
     DS, '..', 'typography', 'result', 'font'))

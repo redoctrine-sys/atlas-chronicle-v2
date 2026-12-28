@@ -16,10 +16,9 @@ PARCH, SEPIA, INK = (246, 236, 212), (122, 90, 52), (62, 44, 26)
 RED, MUT, KREM = (154, 44, 36), (110, 88, 60), (252, 247, 232)
 BINGKAI = (76, 76, W - 76, H - 76)  # garis dalam; semua isi di dalamnya
 _DI_SINI = os.path.dirname(os.path.abspath(__file__))
-# Data bawaan di result/family-tree repo ini (path v1 lama salah).
-DATA_BAWAAN = os.path.normpath(os.path.join(
-    _DI_SINI, "..", "..", "result", "family-tree",
-    "20261225-umum-data-sheets-family-tree-pohon-mongol.json"))
+# Tidak ada data bawaan: isi pohon per episode dari shot-plan
+# (rules §10). JSON contoh Mongol test dihapus 2026-12-28 atas
+# vonis Skipper 17:31 WIB "Sisakan yang udah dikunci coba".
 FONT_DIR = os.path.normpath(os.path.join(
     _DI_SINI, "..", "..", "..", "typography", "result", "font"))
 SUBTITLE_SAFE_BOTTOM = H - 140  # plakat tidak masuk zona subtitle
@@ -93,7 +92,11 @@ def tata_otomatis(data, nama):
 
 
 def muat(berkas=None):
-    with open(berkas or DATA_BAWAAN, encoding="utf-8") as fh:
+    if not berkas:
+        raise ValueError(
+            "data pohon wajib eksplisit per episode dari shot-plan; "
+            "tidak ada data bawaan (contoh test dihapus 2026-12-28)")
+    with open(berkas, encoding="utf-8") as fh:
         return json.load(fh)
 
 

@@ -27,7 +27,7 @@ DATA_SHEETS = REPO / "skill/03-raw-asset/data-sheets"
 PARCH = REPO / "skill/03-raw-asset/rel-thumbnail/result/background/20261226-umum-rel-thumbnail-background-parchment-polos.webp"
 LAYERDIR = DATA_SHEETS / "result/family-tree"
 PREFIX = "20261226-baghdad-data-sheets-family-tree"
-SHEET = DATA_SHEETS / "result/contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-base-parch.png"
+SHEET = DATA_SHEETS / "result/family-tree/20261226-umum-data-sheets-contact-sheet-family-tree-base-parch.png"
 FONTDIR = REPO / "skill/03-raw-asset/typography/result/font"
 OLD_BASE = Path(os.environ.get("ATLAS_FAMILY_TREE_SRC",
                 Path.home() / "workspace/your_files")) / "family-tree-layer/result/base.png"

@@ -5,6 +5,22 @@ order "Langsung aja semua berurutan" (2026-12-25 16:25 WIB). Catalog
 IDs are cited per rule so every classified item has a disposition.
 One rule, one home: neighbouring folders are pointed at, not copied.
 
+[LOCKED-only result, Skipper 2026-12-28 17:31 WIB "Sisakan yang
+udah dikunci coba"] `result/` holds the 49 locked files only; the
+29 test/UNSELECTED example files were deleted (record:
+`creator/support/superseded.md`). The [TEST] rules below (§3–§5)
+remain rules awaiting Skipper's eye, but they have no example
+files in this repo; a proof enters `result/` only once locked.
+Gate inventory FAILs any non-locked entry.
+[LOCKED Skipper 2026-12-28 18:09 WIB "Oke rapikan folder data
+sheet sekatanh. Harisnya cuma ada 3 ya? Family tree, scroll fact
+dan kartu tokoh?"] `result/` has exactly three groups:
+`family-tree/` (8), `scroll-fact/` (38: peletakan 1 + border
+variatif + contoh kota sepia + contact sheets), `kartu-tokoh/`
+(3). The old `scroll/`, `scroll-variasi/`, `t3/` and
+`contact-sheet/` folders were merged into their group; gate
+inventory FAILs any entry outside the three groups.
+
 [LOCKED Skipper 2026-12-23] Shared furniture: parchment plaque (246,236,212), sepia frame
 (122,90,52), event red (154,44,36), shield CoA terkunci 50×61 dari `../shield/result/`
 (no invented emblem; shield kartu = CoA terkunci, rescan 2026-12-27). Sheet font [LOCKED Skipper 2026-12-26
@@ -14,7 +30,15 @@ typography/result/font), Alegreya documented additional option
 geometry of §1 unchanged by the font swap; rendered form stays
 [TEST pending Skipper] until his eye passes it.
 
-## §1 Locked variation-3 cards (D-01–D-04)
+## §1 Variation-3 cards (D-01–D-04) — panel version superseded
+
+[DELETED Skipper 2026-12-28 18:08 WIB "Hapus"] The old
+T3/P3/A3 panel version files (panel docs+config, T3 visual
+reference, cream portrait, before/after sheet) were deleted
+from `result/` + MANIFEST, superseded by the sepia scroll
+(§6–§8). The card content rules below remain as history of
+the information shapes; no panel file is a locked asset or
+style reference any more. Gate inventory FAILs old panel files.
 
 - [LOCKED Skipper 2026-12-23] T3 figure card (D-01): generative
   outline court-card portrait in plaque cream (symbolic token face,
@@ -129,7 +153,8 @@ applied. No new type until status/source/renderer are consistent.
   connects Genghis to the four brothers, red only conflict,
   Ariq/Kublai colouring no longer takes sides, plaque clear of
   the subtitle zone; two Great Khans 1260 shown in retak state.
-  Proof renders in result/family-tree/20261226-* (newer than JSON).
+  Proof renders were deleted 2026-12-28 (test files, see
+  superseded.md); the locked five-layer model is §10.
 - Status aset tetangga dibaca di foldernya: ../environment/
   (§1A furniture: kompas LOCKED, scale bar tidak dipakai,
   border sobekan [TEST]; §3 mask [TEST UNSELECTED]),
@@ -145,7 +170,7 @@ applied. No new type until status/source/renderer are consistent.
   peletakan 1: still left, text panel right, on a parchment scroll.
   Four separate alpha layers, all 2048×1152, stacked base gulungan
   (scroll) -> still -> border text -> font; never flattened into one
-  image for production. Assets in `result/scroll/`, checker and
+  image for production. Assets in `result/scroll-fact/`, checker and
   centring helper in `creator/scripts/scroll_peletakan1.py`.
 - [LOCKED Skipper 2026-12-26 19:42 WIB] Font/text block centred
   horizontally on the chosen border's alpha bbox centre (font cx ==
@@ -189,11 +214,19 @@ applied. No new type until status/source/renderer are consistent.
   (A=R1C1, B=R1C5 as-is; C=R2C1, D=R2C3 regenerated wide
   1248x384; E=R2C5 704x544; F=R3C3 768x640; all cut, none
   resized). R2C4 and R3C4 are next in rotation. Assets in
-  `result/scroll-variasi/` (generate raw, still, border, border
-  potong, font per placement), builder/checker
+  `result/scroll-fact/` (border, border potong, font
+  per placement; the six coloured still layers were deleted
+  2026-12-28 18:07 WIB, magenta fringe, see §8; the solid-magenta generate-raw intermediates
+  were deleted 2026-12-28 18:02 WIB on Skipper's verdict "Yang
+  magenta itu hapus deh. Terus image style yang buat acuan ini ga
+  seperti iti" — magenta is the chroma-key ground of step (3),
+  never the style; the style reference is §8's locked specimen
+  still + example image and the sepia border/base layers of
+  §6, and a future regeneration's magenta raw stays outside
+  `result/`), builder/checker
   `creator/scripts/scroll_border_variatif.py` (6/6 PASS: font-border
   centre offset <=0.5 px, corner alpha 0, alpha max 204), sheet in
-  `result/contact-sheet/`. Four separate alpha layers (§6) still
+  `result/scroll-fact/`. Four separate alpha layers (§6) still
   apply to every placement. Border licence remains NOT verified
   (§6) for the pin-derived types and their regenerations.
 
@@ -204,20 +237,27 @@ scroll data-sheet (§6/§7). It is about the city image itself, not
 the border, base scroll, or font. It does not replace the episode
 still style in `../../still/creator/still-rules.md` (Delacroix
 ST-01–ST-05); a fullscreen/panel episode still keeps that style.
-The locked specimen is the Baghdad city still in `result/scroll/`
-(`20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png`);
-its architecture is Baghdad content, not a template to copy onto
-other cities.
+The former Baghdad city still specimen (formerly `result/scroll/`,
+now deleted; the scroll group lives in `result/scroll-fact/`)
+was deleted 2026-12-28 18:07 WIB on Skipper's verdict "Oke
+lakukan": it was the coloured still with pink/magenta keying
+fringe (22.1% of semi-transparent edge pixels pink; its six
+scroll-variasi placement stills 22.7–23.0%, also deleted).
+The style reference that remains is the sepia parchment
+example image below; its architecture is Baghdad content,
+not a template to copy onto other cities.
 
-![Contoh still kota data-sheet scroll — Baghdad, watercolour sepia di perkamen, tepi alpha feather](../result/scroll/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png)
+![Contoh still kota data-sheet scroll — Baghdad, watercolour sepia di perkamen, tepi alpha feather](../result/scroll-fact/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png)
 
 Example image (attached on Skipper's order 2026-12-26 19:52 WIB,
 "Contoh imagenya lampirkan ya"; corrected 19:54 WIB — the first
 attachment was the wrong image): cropped to the city image only
 from panel A of the placement sheet A-F Skipper sent, so the city
 image and its colouring read in this document without border,
-panel, or scroll. It is a presentation crop only — the production
-layer stays the full-canvas alpha specimen above, unchanged.
+panel, or scroll. Since the coloured alpha specimen was
+deleted 2026-12-28 18:07, this sepia example is the style
+reference; a production still layer is generated per
+episode/place in this style, fringe-free.
 
 - [LOCKED Skipper 2026-12-26 19:51 WIB] Medium: translucent
   watercolour with fine sepia ink linework on aged parchment.
@@ -267,7 +307,7 @@ layer stays the full-canvas alpha specimen above, unchanged.
 ## §9 Kartu tokoh dua variasi [LOCKED Skipper 2026-12-26 20:34 WIB]
 
 Locked on Skipper's verdict 2026-12-26 20:34 WIB over the proof
-sheet `result/contact-sheet/20261226-umum-data-sheets-contact-sheet-kartu-tokoh-dua-variasi.png`:
+sheet `result/kartu-tokoh/20261226-umum-data-sheets-contact-sheet-kartu-tokoh-dua-variasi.png`:
 "Oke kunci keduanya sebagai variasi" — and his 20:35 WIB addition
 that the rules must be written down ("aturan-aturannya juga ditulis
 ya"), which is what this section is. Both variations are locked AS
@@ -288,7 +328,7 @@ reference, not artwork to reuse for another person.
   teal are removed, not merely muted); a pale sun halo behind the
   figure; flowing curved lines cutting across the panel; a city
   skyline along the bottom; a ribbon plaque carrying the name.
-  Specimen: `result/t3/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png`
+  Specimen: `result/kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png`
   (740×2448).
 - [LOCKED Skipper 2026-12-26 20:34 WIB] Variation B — sketsa sepia
   samping: a sepia handbook sketch — fine sepia ink on cream
@@ -296,7 +336,7 @@ reference, not artwork to reuse for another person.
   emblem behind the figure; an ornamented plaque carrying the name;
   the figure turned somewhat to the side (body three-quarter, head
   almost in profile). Specimen:
-  `result/t3/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png`
+  `result/kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png`
   (1216×1904).
 - [LOCKED Skipper 2026-12-26 20:34 WIB] Face rule: on this card the
   face may face the viewer (A) or turn somewhat aside (B) — this is
@@ -334,8 +374,8 @@ reference, not artwork to reuse for another person.
   model (an image Skipper sent, via Pinterest) as own artwork or
   licence-clean — its licence is NOT verified, recorded as such in
   `result/MANIFEST.json`.
-- Locked assets: the two specimens in `result/t3/` above, the proof
-  contact sheet in `result/contact-sheet/` above, and the builder/
+- Locked assets: the two specimens and the proof contact sheet
+  in `result/kartu-tokoh/` above, and the builder/
   checker `creator/scripts/kartu_tokoh_sheet.py`, which rebuilds
   the sheet from the two repo PNGs (repo-relative paths, Cormorant
   SC from typography) and checks both inputs at their locked sizes.
@@ -344,10 +384,10 @@ reference, not artwork to reuse for another person.
 
 Locked on Skipper's verdict 2026-12-26 23:02 WIB ("Oke kunci") over
 the base-parch sheet
-`result/contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-base-parch.png`
+`result/family-tree/20261226-umum-data-sheets-contact-sheet-family-tree-base-parch.png`
 (final composite on top, plain base vs parch base below); layer
 contact sheet
-`result/contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-layer.png`.
+`result/family-tree/20261226-umum-data-sheets-contact-sheet-family-tree-layer.png`.
 This locks the family-tree VISUAL MODEL (form). It supersedes the
 visual form of the §2 "lower" style example (shield CoA terkunci per
 house, house-coloured label form) where the two conflict — newer

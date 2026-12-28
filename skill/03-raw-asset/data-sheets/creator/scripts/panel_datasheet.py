@@ -83,7 +83,8 @@ def cek_peletakan_t3(kotak_portrait, judul_atas, baris_terakhir_bawah,
 # A3: hedge (judul ketidakpastian), klaim [[angka, sumber] x2],
 #     redup (bool: klaim diredupkan, bukan dicoret); keadaan per klaim
 #     lihat A3_KEADAAN.
-# POHON: keadaan (nama keadaan di data/pohon-mongol.json).
+# POHON: keadaan (nama keadaan) + berkas (path JSON data pohon
+#     per episode, wajib eksplisit; contoh test dihapus 2026-12-28).
 # Panel di sisi kiri kosong, tidak menabrak inset/legend kanan
 # atas dan subtitle bawah tengah. Mengembalikan (rect, galat_gate).
 import os as _os
@@ -256,9 +257,10 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         kepala_atas, skala_xy = _portrait_pas(frame, portrait, kotak)
         d = ImageDraw.Draw(frame)
         tx = 292
-        # Geometri card terkunci "Nice. Kunci ini" (acuan
-        # 20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png,
-        # koreksi Skipper 11:10 card lama): judul bbox atas 237
+        # Geometri card lama "Nice. Kunci ini" (file acuan panel
+        # T3 dihapus Skipper 2026-12-28 18:08 "Hapus", digantikan
+        # scroll sepia; angka geometri tinggal sejarah): judul
+        # bbox atas 237
         # rata kotak portrait, font 40; subjudul font 30; garis
         # 322; baris font 28 mulai 348 langkah 50.
         galat_teks = []
@@ -334,7 +336,8 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
                fill=_MERAH, anchor="la")
         return rect, galat + _a3_klaim(d, data)
     if model == "POHON":
-        # fullscreen; isi dari data/pohon-mongol.json (pohon_keluarga.py)
+        # fullscreen; isi data pohon per episode eksplisit di data["berkas"]
+        # (pohon_keluarga.py; contoh test dihapus 2026-12-28)
         try:
             from mapstyle.pohon_keluarga import render_pohon
         except ImportError:

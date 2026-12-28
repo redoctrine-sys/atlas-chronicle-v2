@@ -73,52 +73,75 @@ g = panel(p06("terisi", "samar"))
 cek("keadaan tak dikenal = galat, tidak digambar",
     len(g[1]) == 1 and "Castile" not in g[2], g[1])
 
-data = pk.muat()
-for nama in data["keadaan"]:
-    img, galat, tata = pk.render_pohon(nama, kembalikan_tata=True)
-    cek("pohon %s tata letak bersih" % nama, galat == [], galat)
-    if KELUAR:
-        img.save(os.path.join(KELUAR, "pohon-%s.png" % nama))
-for nama in ("dasar-1257", "SH015", "SH022", "SH026"):
-    _, kartu, relasi = pk.susun(data, nama)
-    cek("%s tanpa Alghu/Orghana" % nama,
-        not {"alghu", "orghana"} & set(kartu), sorted(kartu))
-_, _, r = pk.susun(data, "retak-1264")
-cek("perang 1262 = Berke-Hulagu",
-    r["perang-berke-hulagu"]["kartu"] == ["berke", "hulagu"]
-    and r["perang-berke-hulagu"]["jalur"][0][-1][0] == data["kartu"]["hulagu"]["x"] - 45
-    and "sepupu-mongke" not in r)
-
-
-def ditolak(ubah, pesan):
-    d = copy.deepcopy(data)
-    ubah(d["keadaan"]["dasar-1257"])
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
-        json.dump(d, fh)
+# Data pohon contoh Mongol test dihapus 2026-12-28 (Skipper 17:31
+# "Sisakan yang udah dikunci coba"); mesin diuji dengan fixture
+# sintetis kecil di sini, isi episode asli datang dari shot-plan.
+def _kartu(nama, x, dari=1200):
+    return {"nama": nama, "x": x, "y": 420, "w": 300,
+            "warna": [90, 110, 140], "sub": ["fixture"],
+            "tampil": [{"dari": dari}]}
+data = {
+    "header": {},
+    "kartu": {"a": _kartu("Alpha", 480), "b": _kartu("Beta", 960),
+              "c": _kartu("Gamma", 1440),
+              "d": _kartu("Delta", 960, dari=1300)},
+    "relasi": {
+        "r-ab": {"kartu": ["a", "b"], "dari": 1200, "warna": [90, 110, 140],
+                 "tebal": 3, "putus": False, "jalur": [[[630, 420], [810, 420]]]},
+        "r-bc": {"kartu": ["b", "c"], "dari": 1200, "warna": [90, 110, 140],
+                 "tebal": 3, "putus": True, "jalur": [[[1110, 420], [1290, 420]]]},
+        "r-depan": {"kartu": ["a", "b"], "dari": 1300,
+                    "warna": [154, 44, 36], "konflik": True,
+                    "tebal": 3, "putus": False,
+                    "jalur": [[[630, 460], [810, 460]]]}},
+    "keadaan": {"dasar": {"tahun": 1250, "judul": "Fixture Tree",
+                          "subjudul": "synthetic test data",
+                          "warna_rumah": True, "sorot": [],
+                          "kartu": ["a", "b", "c"],
+                          "relasi": ["r-ab", "r-bc"]}}}
+with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+    json.dump(data, fh); berkas_fixture = fh.name
+try:
     try:
-        pk.render_pohon("dasar-1257", fh.name)
+        pk.muat(); cek("muat tanpa berkas ditolak jelas", False)
     except ValueError as e:
-        return pesan in str(e)
-    finally:
-        os.unlink(fh.name)
-    return False
+        cek("muat tanpa berkas ditolak jelas", "wajib eksplisit" in str(e), e)
+    img, galat, tata = pk.render_pohon("dasar", berkas_fixture,
+                                       kembalikan_tata=True)
+    cek("pohon fixture tata letak bersih", galat == [], galat)
+    if KELUAR:
+        img.save(os.path.join(KELUAR, "pohon-fixture.png"))
+    _, kartu, relasi = pk.susun(data, "dasar")
+    cek("keadaan dasar tanpa kartu masa depan",
+        "d" not in kartu and set(relasi) == {"r-ab", "r-bc"}, sorted(kartu))
 
+    def ditolak(ubah, pesan):
+        d = copy.deepcopy(data)
+        ubah(d["keadaan"]["dasar"])
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump(d, fh)
+        try:
+            pk.render_pohon("dasar", fh.name)
+        except ValueError as e:
+            return pesan in str(e)
+        finally:
+            os.unlink(fh.name)
+        return False
 
-for rel in ("perang-berke-hulagu", "usurper", "pajak", "alghu-orghana", "sekutu-baybars"):
-    cek("1257 menolak relasi masa depan " + rel,
-        ditolak(lambda k: k["relasi"].append(rel), "relasi masa depan"))
-for kartu in ("alghu", "orghana", "baybars"):
-    cek("1257 menolak kartu masa depan " + kartu,
-        ditolak(lambda k: k["kartu"].append(kartu), "belum ada"))
-# pemeriksa tata letak sendiri harus bisa gagal
-_, _, tata = pk.render_pohon("dasar-1257", kembalikan_tata=True)
-x = copy.deepcopy(tata)
-x["kartu"]["berke"] = (1700, 500, 1950, 620)
-x["teks"].append(("uji", x["kartu"]["kublai"], None))
-h = pk.periksa_tata_letak(x)
-cek("pemeriksa menangkap keluar bingkai & teks tertutup",
-    any("keluar bingkai" in s for s in h) and any("tertutup kartu" in s for s in h), h)
-h = panel({"model": "POHON", "keadaan": "SH015"})
-cek("panel_data model POHON jalan", h[1] == [], h[1])
+    cek("menolak relasi masa depan",
+        ditolak(lambda k: k["relasi"].append("r-depan"), "relasi masa depan"))
+    cek("menolak kartu masa depan",
+        ditolak(lambda k: k["kartu"].append("d"), "belum ada"))
+    # pemeriksa tata letak sendiri harus bisa gagal
+    x = copy.deepcopy(tata)
+    x["kartu"]["a"] = (1700, 500, 1950, 620)
+    x["teks"].append(("uji", x["kartu"]["b"], None))
+    h = pk.periksa_tata_letak(x)
+    cek("pemeriksa menangkap keluar bingkai & teks tertutup",
+        any("keluar bingkai" in s for s in h) and any("tertutup kartu" in s for s in h), h)
+    h = panel({"model": "POHON", "keadaan": "dasar", "berkas": berkas_fixture})
+    cek("panel_data model POHON jalan", h[1] == [], h[1])
+finally:
+    os.unlink(berkas_fixture)
 print("\n%d gagal" % len(GAGAL))
 sys.exit(1 if GAGAL else 0)

@@ -7,8 +7,26 @@ without either, the asset files / slot coverage are NOT MEASURED
 slots.json: {"slot_ids":[...]} every slot must be covered.
 Manifest: plain list per ../../asset-manifest-contract.md
 (inventory name/licence entries + selection id/licence_status
-entries); --inventory checks a whole library manifest and
-reports UNSELECTED/unclassified as pending, never selected.
+entries); --inventory checks the result/ library manifest, which
+holds locked files only (Skipper 2026-12-28 17:31 WIB "Sisakan
+yang udah dikunci coba"): any non-locked inventory entry FAILs.
+Magenta generate-raw intermediates also FAIL in inventory
+(Skipper 2026-12-28 18:02 WIB "Yang magenta itu hapus deh"):
+solid-magenta chroma-key input is a production intermediate,
+never a locked result or style reference (rules §7/§8).
+Coloured city stills with pink/magenta keying fringe on the
+feathered alpha edge also FAIL (Skipper 2026-12-28 18:07 WIB
+"Oke lakukan"): measured 22.1% of edge pixels pink on the
+deleted specimen, 22.7-23.0% on its six placement stills,
+0% on border/font layers; style reference is the sepia
+parchment example image (rules §8). Old T3/P3/A3 panel
+version files also FAIL (Skipper 2026-12-28 18:08 WIB
+"Hapus"): superseded by the sepia scroll. Inventory entries
+must live in exactly three groups (Skipper 2026-12-28 18:09 WIB
+"Oke rapikan folder data sheet sekatanh. Harisnya cuma ada 3
+ya? Family tree, scroll fact dan kartu tokoh?"): family-tree/,
+scroll-fact/, kartu-tokoh/; the old scroll/, scroll-variasi/,
+t3/ and contact-sheet/ folders FAIL.
 Exit 1 on any FAIL; missing/empty/unrecognised input FAILs, never skips.
 Licence is an allowlist: anything unlisted (BELUM, unclear, NC-SA...)
 fails. SUPERSEDED items fail: replaced material is not usable."""
@@ -22,6 +40,49 @@ ALLOWED_STATUS={"LOCKED","TEST"}
 ALLOWED_LICENCE={"own-code","own-generated","generated-ledger","ofl-1.1","cc-by-4.0","cc0-1.0","pd","public-domain","eu-dem-copernicus","mit-cmu","isc","bsd-3-clause"}
 def load(path):
     return json.load(open(path,encoding="utf-8"))
+def magenta_raw(fp, name):
+    # Solid-magenta chroma-key generate raw (rules §7 step 3) is an
+    # intermediate: the locked asset is the keyed sepia alpha layer.
+    # Name pattern catches LFS-pointer files; pixel share catches a
+    # renamed copy when the bytes are materialised and decodable.
+    if re.search(r"-generate-[a-z]-r\dc\d\.(webp|png)$", str(name or "")):
+        return True
+    try:
+        from PIL import Image
+        with Image.open(fp) as im:
+            px=list(im.convert("RGB").resize((64,64)).getdata())
+    except Exception:
+        return False
+    mag=sum(1 for r,g,b in px if r>180 and b>180 and g<120)
+    return mag/len(px) > 0.5
+DELETED_STILL=re.compile(
+    r"(still-kota-alpha|scroll-variasi-still-[a-f]-alpha)\.png$")
+OLD_PANEL=re.compile(
+    r"(^panel/|locked-panel-t3|locked-portrait-t3|"
+    r"locked-contact-sheet-panel-t3)")
+def magenta_fringe(fp, name):
+    # Pink keying fringe: semi-transparent edge pixels with
+    # r well above g and b ~= g (sepia edge has b well below g).
+    if DELETED_STILL.search(str(name or "")):
+        return True
+    try:
+        from PIL import Image
+        import numpy as np
+        with Image.open(fp) as im:
+            a=np.array(im.convert("RGBA")).astype(int)
+    except Exception:
+        return False
+    r,g,b,al=a[:,:,0],a[:,:,1],a[:,:,2],a[:,:,3]
+    edge=(al>10)&(al<255)
+    if edge.sum()<1000:
+        return False
+    pink=edge&(r-g>25)&(np.abs(b-g)<=10)
+    return pink.sum()>1000 and pink.sum()/edge.sum()>0.05
+def old_panel(name):
+    return bool(OLD_PANEL.search(str(name or "")))
+GROUPS=("family-tree/","scroll-fact/","kartu-tokoh/")
+def wrong_group(name):
+    return not str(name or "").startswith(GROUPS)
 ASSETS_DIR=None
 def main(argv):
     global ASSETS_DIR
@@ -63,6 +124,10 @@ def main(argv):
         cls=classify_status(it.get("status"))
         if selection and cls not in ("locked","test"):
             fails.append(f"{ident} status not LOCKED/TEST ({cls}; SUPERSEDED/BELUM unusable)")
+        elif not selection and inventory and cls!="locked":
+            fails.append(f"{ident} inventory entry not locked ({cls}); "
+                         "result/ locked-only, test/UNSELECTED files "
+                         "deleted 2026-12-28")
         elif not selection and cls=="superseded":
             fails.append(f"{ident} status superseded (SUPERSEDED unusable)")
         elif not selection and cls in pending:
@@ -82,6 +147,25 @@ def main(argv):
         if str(it.get("licence_status","")).lower() in ("cc-by-4.0","eu-dem-copernicus") and not it.get("attribution"):
             fails.append(f"{ident} attribution required for licence")
         fp=os.path.join(ASSETS_DIR,str(entry_path(it) or ""))
+        if inventory and magenta_raw(fp, entry_path(it)):
+            fails.append(f"{ident} magenta generate-raw intermediate "
+                         "in result/; deleted 2026-12-28, keyed alpha "
+                         "layer is the locked asset (rules §7)")
+        if inventory and magenta_fringe(fp, entry_path(it)):
+            fails.append(f"{ident} magenta fringe coloured still "
+                         "in result/; deleted 2026-12-28 18:07, "
+                         "sepia parchment example is the style "
+                         "reference (rules §8)")
+        if inventory and wrong_group(entry_path(it)):
+            fails.append(f"{ident} outside the three data-sheets "
+                         "groups family-tree/scroll-fact/kartu-tokoh "
+                         "(Skipper 2026-12-28 18:09); old scroll/"
+                         "scroll-variasi/t3/contact-sheet folders "
+                         "were merged away")
+        if inventory and old_panel(entry_path(it)):
+            fails.append(f"{ident} old T3/P3/A3 panel version "
+                         "in result/; deleted 2026-12-28 18:08, "
+                         "superseded by sepia scroll")
         verr=verify_asset_file(fp,it)
         if verr:
             fails.append(f"{ident} {verr}")

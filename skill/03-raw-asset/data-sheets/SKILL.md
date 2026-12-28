@@ -1,6 +1,6 @@
 ---
 name: data-sheets
-description: "Select and prove Atlas data sheets: locked T3/P3/A3 cards, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in typography."
+description: "Select and prove Atlas data sheets: sepia scroll, kartu tokoh, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in typography."
 ---
 
 # data-sheets
@@ -15,8 +15,11 @@ Two lanes (Skipper, 2026-12-25):
   (gate G-DATA-SHEETS), `review-qc/support/recurring-defects.md`, and
   `review-qc/scripts/data_sheets_check.py` with `review-qc/tests/run_fixtures.py`.
 - `creator/support/open-source-synthesis.md` holds cross-lane
-  synthesis notes [TEST]. `CATALOG.md` is the v1 classification this
-  selection was made from; it is evidence, not an active rule.
+  synthesis notes [TEST]. `CATALOG.md` is the current locked-only
+  inventory of `result/` (49 locked files in three groups only:
+  family-tree/, scroll-fact/, kartu-tokoh/, Skipper 2026-12-28
+  18:09 WIB);
+  it is evidence, not an active rule.
 
 This file holds only procedure and gates; rules are not copied here.
 Status words: [LOCKED Skipper <date>] is Skipper's verdict carried

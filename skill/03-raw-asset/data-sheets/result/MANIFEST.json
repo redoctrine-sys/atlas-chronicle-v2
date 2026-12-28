@@ -1,314 +1,6 @@
 [
  {
-  "name": "family-tree/20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-alat.md",
-  "size": 13276,
-  "sha256": "a304591492f91d3662289698a9dec2d436568839a2bffbdba42b8e3e4359a621",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "test — D-05 family tree jenis disetujui Skipper 2026-12-24 gaya bawah, cacat contoh tercatat wajib diperbaiki sebelum produksi; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/your_files/pohon-keluarga-mongol-alat-20261224.md",
-  "old_name": "family-tree/pohon-keluarga-mongol-alat-20261224.md"
- },
- {
-  "name": "family-tree/20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-dasar.png",
-  "size": 174116,
-  "sha256": "9a0ded9afbd92d7c695b6a2df89cb9149a3f0e8b4495f7645234a02a44fb0acb",
-  "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
-  "status": "test — D-05 family tree jenis disetujui Skipper 2026-12-24 gaya bawah, cacat contoh tercatat wajib diperbaiki sebelum produksi; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/your_files/pohon-keluarga-mongol-dasar-20261224.png",
-  "old_name": "family-tree/pohon-keluarga-mongol-dasar-20261224.png"
- },
- {
-  "name": "family-tree/20261224-umum-data-sheets-family-tree-pohon-keluarga-mongol-retak.png",
-  "size": 188433,
-  "sha256": "e7f6326f39ac977d35c219d69dee8212ef1c45e925cf9d98cc311beb4773de8b",
-  "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
-  "status": "test — D-05 family tree jenis disetujui Skipper 2026-12-24 gaya bawah, cacat contoh tercatat wajib diperbaiki sebelum produksi; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/your_files/pohon-keluarga-mongol-retak-20261224.png",
-  "old_name": "family-tree/pohon-keluarga-mongol-retak-20261224.png"
- },
- {
-  "name": "family-tree/20261225-umum-data-sheets-family-tree-pohon-mongol.json",
-  "size": 13967,
-  "sha256": "a126af16a31774bbddbdad1b63a773710663d540a85502ffe5775613d84747ae",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "test — D-05 family tree jenis disetujui Skipper 2026-12-24 gaya bawah, cacat contoh tercatat wajib diperbaiki sebelum produksi; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/data/pohon-mongol.json",
-  "old_name": "family-tree/pohon-mongol.json"
- },
- {
-  "name": "contact-sheet/20261223-umum-data-sheets-locked-contact-sheet-panel-t3-b1-pas-sebelum-sesudah.png",
-  "old_name": "locked/contact-sheet-panel-t3-b1-pas-sebelum-sesudah-20261223.png",
-  "size": 375272,
-  "sha256": "d0239f22f00cff5aa4d5b6f00347bc732b382195aa5fba7280d1d9db5b095cc2",
-  "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3 terkunci (C3c tidak pernah dikunci Skipper, dihapus 2026-12-27 20:03, environment §1O) Skipper 2026-12-23 11:01 (sebelum/sesudah peletakan T3)",
-  "source": "~/workspace/your_files/contact-sheet-panel-t3-b1-pas-sebelum-sesudah-20261223.png"
- },
- {
-  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet-terkunci.md",
-  "old_name": "locked/docs/PANEL-DATA-SHEET-TERKUNCI.md",
-  "size": 1810,
-  "sha256": "f086cfaea7d7638b6cbd0d4ec901a32c579ee9e58de9b629e7ca561ec0852000",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3 terkunci (C3c tidak pernah dikunci Skipper, dihapus 2026-12-27 20:03, environment §1O) Skipper 2026-12-23 11:01 (dokumen keputusan)",
-  "source": "~/workspace/engine-lanjut-20261218/docs/PANEL-DATA-SHEET-TERKUNCI.md"
- },
- {
-  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet.md",
-  "old_name": "locked/docs/PANEL-DATA-SHEET.md",
-  "size": 11347,
-  "sha256": "b5cc3d837802942e657846fd224c676a536ac2dd45d49a52887219e0fb736dab",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3 terkunci (C3c tidak pernah dikunci Skipper, dihapus 2026-12-27 20:03, environment §1O) Skipper 2026-12-23 11:01 (dokumen sumber; juga memuat seksi uji D-05..D-14)",
-  "source": "~/workspace/engine-lanjut-20261218/skills/map-timeline/PANEL-DATA-SHEET.md"
- },
- {
-  "name": "panel/20261225-umum-data-sheets-locked-panel-data-sheet.json",
-  "old_name": "locked/panel-data-sheet.json",
-  "size": 1412,
-  "sha256": "4b2613c6402472af99de3650e776db61fe6ccdcbe397bdcd88812e0e7e1b994b",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3 terkunci (C3c tidak pernah dikunci Skipper, dihapus 2026-12-27 20:03, environment §1O) Skipper 2026-12-23 11:01 (config)",
-  "source": "~/workspace/engine-lanjut-20261218/engines/atlas-chronicle-1258/engine-block/configs/panel-data-sheet.json"
- },
- {
-  "name": "t3/20261223-umum-data-sheets-locked-panel-t3-b1-krem-scale-kepala-utuh-blok4.png",
-  "old_name": "locked/panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png",
-  "size": 2697336,
-  "sha256": "b7925f95e18c1d7c6071dacb0d29430551a13dae51c1e3b1a45de8b45ecdab7d",
-  "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3 terkunci (C3c tidak pernah dikunci Skipper, dihapus 2026-12-27 20:03, environment §1O) Skipper 2026-12-23 11:01 (acuan visual T3)",
-  "source": "~/workspace/your_files/panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png"
- },
- {
-  "name": "t3/20261225-umum-data-sheets-locked-portrait-t3-b1-krem.png",
-  "old_name": "locked/portrait-t3-b1-krem.png",
-  "size": 1790273,
-  "sha256": "e6cd0fa4b0ab829b81e11275b25e9437361dd2c002274a8dfe8aa37674b2917d",
-  "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
-  "status": "locked — D-01..D-04 variasi 3 T3/P3/A3 terkunci (C3c tidak pernah dikunci Skipper, dihapus 2026-12-27 20:03, environment §1O) Skipper 2026-12-23 11:01 (portrait T3 al-Musta'sim B1 krem, aset episode)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/panel/portrait-t3-b1-krem.png"
- },
- {
-  "name": "contact-sheet/20261224-umum-data-sheets-test-contact-sheet-data-sheet-vignette.png",
-  "old_name": "test/contact-sheet-data-sheet-vignette-20261224.png",
-  "size": 822852,
-  "sha256": "d95e377ea349b285e0cfda1e90ed19b1c69fe4d3fc9d4c3d34b5e81c9ef4bd36",
-  "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
-  "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/your_files/contact-sheet-data-sheet-vignette-20261224.png"
- },
- {
-  "name": "contact-sheet/20261224-umum-data-sheets-test-contact-sheet-katalog-data-sheet.png",
-  "old_name": "test/contact-sheet-katalog-data-sheet-20261224.png",
-  "size": 1305129,
-  "sha256": "2b0f88d7f157467c5bf084e67121e7e73e96650795ca9dd6b6d282f23207a78a",
-  "licence": "Project-proprietary (font OFL 1.1 where rendered text appears; no other third-party licence recorded)",
-  "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/your_files/contact-sheet-katalog-data-sheet-20261224.png"
- },
- {
-  "name": "vignette/20261225-umum-data-sheets-test-manifest-asal-usul.json",
-  "old_name": "test/vignette/MANIFEST-ASAL-USUL.json",
-  "size": 556,
-  "sha256": "d5aef65732742dce13ec77a5710c15b216af6dccdf0e9a56addca18d230531fd",
-  "licence": "Project-proprietary (own code/artwork; no third-party licence recorded in v1 source)",
-  "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/MANIFEST-ASAL-USUL.json"
- },
- {
-  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp",
-  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp",
-  "size": 1157164,
-  "sha256": "f228036ccef0e22abb220b47901bf30d37728406cb66b3852130b0ef6a905983",
-  "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
-  "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection (vignette generatif data-sheet)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-04cd4cf5-5bb9-4dae-8246-5cf3164f5510.webp"
- },
- {
-  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp",
-  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp",
-  "size": 1067230,
-  "sha256": "73037bfc44e04458fbcaba0d5cf7852fe67349d6a2a978e58297f46f8cf1ac1f",
-  "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
-  "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection (vignette generatif data-sheet)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-5d0339f7-00fe-458c-8937-9d822d552007.webp"
- },
- {
-  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp",
-  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp",
-  "size": 1120238,
-  "sha256": "3123bad7198afef1640f92b5ec6c9e7f983fef33ef101a0e0648536fcb168316",
-  "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
-  "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection (vignette generatif data-sheet)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-96df9fe1-5427-4f15-8262-9f41239dadbe.webp"
- },
- {
-  "name": "vignette/20261225-umum-data-sheets-test-media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp",
-  "old_name": "test/vignette/media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp",
-  "size": 892994,
-  "sha256": "3edcb769ca07343d8fa5d0cf949762f34312717b1d982dec2d994ee2bdfff94e",
-  "licence": "Project-proprietary (AI-generated for the project; no third-party licence recorded in v1/production source)",
-  "status": "test — D-06..D-14 katalog/vox-klasik uji belum kunci final; UNSELECTED — awaiting Skipper selection (vignette generatif data-sheet)",
-  "source": "~/workspace/produksi-1258/assets-ep2-20261223/data-sheet-vignette/media-generation-small-delacroix-style-oil-pain-0-f3c4bafb-f79f-4a8c-abbd-b44fc4b90b6e.webp"
- },
- {
-  "name": "t3/20261225-baghdad-data-sheets-t3-berke.png",
-  "size": 340725,
-  "sha256": "282ba523f65cf9c4dd085a763049a5029496a35e4d4caad418ed9b585cf90f79",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: T3 Berke",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-t3-berke.png"
- },
- {
-  "name": "t3/20261225-baghdad-data-sheets-t3-qutuz.png",
-  "size": 336544,
-  "sha256": "8fd1e2357b571eeb83fb256616956d2bb14e3fc035ab7ec61c89b80978ff7dc1",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: T3 Qutuz",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-t3-qutuz.png"
- },
- {
-  "name": "t3/20261225-baghdad-data-sheets-t3-henry.png",
-  "size": 335923,
-  "sha256": "3aeca8ab7bd1666d8a8b80997691fb32e8cf866211cd766322aa43f8eb64ab80",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: T3 Henry III",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-t3-henry.png"
- },
- {
-  "name": "t3/20261225-baghdad-data-sheets-t3-nevsky.png",
-  "size": 337347,
-  "sha256": "6cc81de3ac4a1409677ec28fbe8c2cf46d1124760491bde1d007e84c7278d796",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: T3 Alexander Nevsky",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-t3-nevsky.png"
- },
- {
-  "name": "p3/20261225-baghdad-data-sheets-p3-baghdad.png",
-  "size": 336112,
-  "sha256": "3632f1095e38216e709ce6febb2f1be57c73240a1deae1496ab044b5c00e80a0",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: P3 Baghdad 1258",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-p3-baghdad.png"
- },
- {
-  "name": "p3/20261225-baghdad-data-sheets-p3-ain-jalut.png",
-  "size": 339467,
-  "sha256": "d29803f9c42e99c33f9203200381aeae3d00b5fa2937996868ed1c9580d545c9",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: P3 Ain Jalut 1260",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-p3-ain-jalut.png"
- },
- {
-  "name": "p3/20261225-baghdad-data-sheets-p3-diaoyu.png",
-  "size": 339709,
-  "sha256": "c81e0de72dee12042a4b53de2a50ce5366b5a5d26b75f7fa9b97b6c2d1fb787c",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: P3 Diaoyu 1259",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-p3-diaoyu.png"
- },
- {
-  "name": "p3/20261225-baghdad-data-sheets-p3-konstantinopel.png",
-  "size": 335967,
-  "sha256": "e49559d3ac7aa6208e2c3c1645f884c31250b6eb491b0f127bb2f5d2b92686c5",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: P3 Konstantinopel 1261",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-p3-konstantinopel.png"
- },
- {
-  "name": "a3/20261225-baghdad-data-sheets-a3-korban-baghdad.png",
-  "size": 339833,
-  "sha256": "df049d2a4330b4b8f7b2f10776ad773a201b497186bd6a48cb91447d81cf36e3",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: A3 Korban Baghdad",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-a3-korban-baghdad.png"
- },
- {
-  "name": "a3/20261225-baghdad-data-sheets-a3-pesta-1251.png",
-  "size": 342191,
-  "sha256": "c4f8225ad31b128c03363079e9dde2e2e0e98c99898a1897b8464a81d6703864",
-  "licence": "own work — generated by code (PIL), no external assets; schematic candidate, emblems/terrain not verified fact",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] generated 2026-12-25 per Skipper order 21:41 WIB, script v2.9 + map classic style; do not lock before verdict",
-  "source": "generated calon 2026-12-25: A3 Pesta 1251",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-a3-pesta-1251.png"
- },
- {
-  "name": "contact-sheet/20261225-baghdad-data-sheets-contact-sheet.png",
-  "size": 443380,
-  "sha256": "b752807aff875aa4188e1666e234ce0689fe24b3817fbad3821f4031a3829d1e",
-  "licence": "own work — generated by code (PIL), no external assets",
-  "status": "[UNSELECTED calon — awaiting Skipper selection] contact sheet for per-folder verdict 2026-12-25",
-  "source": "generated calon 2026-12-25 contact sheet",
-  "old_name": "calon-20261225/20261225-baghdad-data-sheets-calon-contact-sheet.png"
- },
- {
-  "name": "family-tree/20261226-umum-data-sheets-family-tree-pohon-mongol-dasar.png",
-  "size": 142643,
-  "sha256": "8764eaf5d52c27086a6beb438a3d07cdbe0a4b0b82cf17af162df59ff0d7750c",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/uji_terkecil.py + pohon_keluarga.py"
- },
- {
-  "name": "family-tree/20261226-umum-data-sheets-family-tree-pohon-mongol-retak.png",
-  "size": 173984,
-  "sha256": "0b2561b1f698ea140907ae37d88cdc834b62f4aa80288c6a2c4e766a22bab36b",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/uji_terkecil.py + pohon_keluarga.py"
- },
- {
-  "name": "claim-sheet/20261226-baghdad-data-sheets-claim-sheet-aleppo-damascus.png",
-  "size": 105875,
-  "sha256": "2b5af5f3c51a0fb8d523b4188b2d25d4ca3e587af63cfe173b93f4741db4ef68",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/uji_terkecil.py + lembar_klaim.py"
- },
- {
-  "name": "claim-sheet/20261226-baghdad-data-sheets-claim-sheet-rantai-khalifah.png",
-  "size": 92738,
-  "sha256": "e5bb4108d1f0ec8914e593b3d1e48e522708488af999330a6b804885556e7572",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/uji_terkecil.py + lembar_klaim.gambar_rantai"
- },
- {
-  "name": "a3/20261226-baghdad-data-sheets-a3-korban-baghdad-uji.png",
-  "size": 94205,
-  "sha256": "438db6c9901308b17c7f0f98c1eafcf5f66061a019b27a2884ae013b2a8b4b53",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/uji_terkecil.py + lembar_klaim.py"
- },
- {
-  "name": "contact-sheet/20261226-baghdad-data-sheets-contact-sheet-uji-terkecil.png",
-  "size": 348179,
-  "sha256": "ff34ed92b994a4ddf4cad6fc711d7ab559440f00acf632e6fe6ce80b74de0961",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/uji_terkecil.py"
- },
- {
-  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-lima-keluarga-token.png",
-  "size": 736929,
-  "sha256": "9c5f572a6deada68b303f2b5efd01f59db6077809a33e565772ed13592eb9f32",
-  "licence": "Project-proprietary code-painterly artwork (deterministic PIL renderer in creator/scripts; font OFL 1.1 where rendered text appears); not generative, no prompt/model",
-  "status": "test — applied 2026-12-26 on Skipper order (Opus+Gemini review), form [TEST pending Skipper], UNSELECTED awaiting his eye",
-  "source": "creator/scripts/uji_terkecil.py"
- },
- {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png",
   "size": 3957796,
   "sha256": "bef3a6348f143de01a4fde0d6c20d5ea70e64d4a8ba8faa919bc5b94988b46e1",
   "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
@@ -316,15 +8,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/base-scroll-alpha.png"
  },
  {
-  "name": "scroll/20261226-baghdad-data-sheets-scroll-peletakan1-still-kota-alpha.png",
-  "size": 1407606,
-  "sha256": "8d8caea19a9c6950d853b0c8ce77c9b417d8d5fa4301993d01d71be9426dcea2",
-  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
-  "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
-  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/still-kota-alpha.png"
- },
- {
-  "name": "scroll/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png",
+  "name": "scroll-fact/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png",
   "size": 277248,
   "sha256": "c08905d69e78439ead1c4854a16f6ad2380ed008e0fe05aa2297a4d83b5db0ed",
   "licence": "Project-proprietary (generative artwork made for Atlas)",
@@ -332,7 +16,7 @@
   "source": "crop to the city image only (panel A, box 88,118,602,482) from the placement sheet A-F sent by Skipper 2026-12-26 19:54 WIB; replaces the wrong example attached at 19:52 WIB"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r1c1-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-border-r1c1-alpha.png",
   "size": 171753,
   "sha256": "703a756e7a3759698a84770136e48407b388875a455bff558f4f5c08d6d04b69",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
@@ -340,7 +24,7 @@
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r1c1-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r1c1-alpha.png",
   "size": 43890,
   "sha256": "a13d3048efe930363a9f976e9abe1541dc7fb032f048b339e79e639d54634c31",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -348,7 +32,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r1c1 by creator/scripts/scroll_peletakan1.py"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r1c5-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-border-r1c5-alpha.png",
   "size": 125417,
   "sha256": "26b6ebf1a3a14aaec297140cdb69c5ec460e3424dfdfc873c60ebdde3d01a171",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
@@ -356,7 +40,7 @@
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r1c5-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r1c5-alpha.png",
   "size": 43872,
   "sha256": "5d0ab058e2a8f076e8ef163f8e53f4395838833722a42232f18834a4b75ea1f2",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -364,7 +48,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r1c5 by creator/scripts/scroll_peletakan1.py"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r2c1-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-border-r2c1-alpha.png",
   "size": 101671,
   "sha256": "5c550e9f4023948761b97dfe9ddf2170cdc20a83ce02a42c9d609ea11781aca0",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
@@ -372,7 +56,7 @@
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r2c1-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r2c1-alpha.png",
   "size": 43881,
   "sha256": "8be5e018efc3b5551747ce93e437de13019bcdfe440cdc094748fbd69ecd1bc2",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -380,7 +64,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r2c1 by creator/scripts/scroll_peletakan1.py"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r2c3-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-border-r2c3-alpha.png",
   "size": 89083,
   "sha256": "33f84373b025a710cfa6aecab430d3a2a66998305543ba192ce468e193b5e00d",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
@@ -388,7 +72,7 @@
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r2c3-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r2c3-alpha.png",
   "size": 43894,
   "sha256": "55ecb923d2387a9ed4a1e74927242fbaa7be9413d9b464320cf067958d762e74",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -396,7 +80,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r2c3 by creator/scripts/scroll_peletakan1.py"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r2c4-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-border-r2c4-alpha.png",
   "size": 139280,
   "sha256": "4df7b12c9049d94c1e0fc0b61e58512a61ccbd975114720fd73f1a8415d09c12",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
@@ -404,7 +88,7 @@
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r2c4-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r2c4-alpha.png",
   "size": 43885,
   "sha256": "4964fda24000394a0b35ed7971020beab9d6414461a776b8767a7c5688cf65fd",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -412,7 +96,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r2c4 by creator/scripts/scroll_peletakan1.py"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r2c5-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-border-r2c5-alpha.png",
   "size": 107278,
   "sha256": "190447e436017bf14f8cd56cf993241197851cc6fe9731616151cc41f7d83f5a",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
@@ -420,7 +104,7 @@
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r2c5-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r2c5-alpha.png",
   "size": 43890,
   "sha256": "a13d3048efe930363a9f976e9abe1541dc7fb032f048b339e79e639d54634c31",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -428,7 +112,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r2c5 by creator/scripts/scroll_peletakan1.py"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r3c3-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-border-r3c3-alpha.png",
   "size": 78554,
   "sha256": "9722cd6d14eed11a565b60b30fbadf2420593ab7978b01b6605afa6c85c5b2f5",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
@@ -436,7 +120,7 @@
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r3c3-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r3c3-alpha.png",
   "size": 43886,
   "sha256": "8389863851aed95c0d5f8bb9e3a128552e21eeb0325e8783c218cca4fad699ff",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -444,7 +128,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r3c3 by creator/scripts/scroll_peletakan1.py"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-border-r3c4-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-border-r3c4-alpha.png",
   "size": 87561,
   "sha256": "4bbbc564c16755455a737bbd8e3705640d8562d3525d369bf5cf9aa007703232",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames); licence NOT verified — do not claim as own artwork",
@@ -452,7 +136,7 @@
   "source": "https://pin.it/6JbhbH1O1 recreated from pin pixels, sepia recoloured, scale 80%, opacity 80%, shifted +80px"
  },
  {
-  "name": "scroll/20261226-umum-data-sheets-scroll-peletakan1-font-r3c4-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-font-r3c4-alpha.png",
   "size": 43872,
   "sha256": "5d0ab058e2a8f076e8ef163f8e53f4395838833722a42232f18834a4b75ea1f2",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -460,7 +144,7 @@
   "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/teks-alpha.png centred on border r3c4 by creator/scripts/scroll_peletakan1.py"
  },
  {
-  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-scroll-peletakan1-terkunci.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-contact-sheet-scroll-peletakan1-terkunci.png",
   "size": 1899193,
   "sha256": "d70a41c97585464b9925b4e8dd42d08096003ba7a6abcc363f171f46ab2446b4",
   "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
@@ -468,7 +152,7 @@
   "source": "~/workspace/your_files/20261226-data-sheet-scroll-peletakan1-terkunci.png"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-a-r1c1-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-a-r1c1-alpha.png",
   "size": 171696,
   "sha256": "90c8fabd6245c4779093e20a23936bc31a558d3ccec9a29f2682f260eaf23d9c",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -476,7 +160,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-b-r1c5-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-b-r1c5-alpha.png",
   "size": 125541,
   "sha256": "4cd63f8cc152a9c5e6e2f7abe755adf38e46d4f9cbddb2ca3dcd0bebe11aea5a",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -484,7 +168,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-c-r2c1-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-c-r2c1-alpha.png",
   "size": 125716,
   "sha256": "2c88ace80c0f457e87ef80807aa6dd3c536cc0261a4db4ae49e720aef3378e33",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -492,7 +176,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-d-r2c3-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-d-r2c3-alpha.png",
   "size": 81362,
   "sha256": "81f5bb0b5539c7cd77f058fd21ed3e9f1c54a827fb46c647cad9bb67db28668c",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -500,7 +184,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-e-r2c5-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-e-r2c5-alpha.png",
   "size": 84942,
   "sha256": "596cc9ba2e16ad90650b69e223bf049278a0cefd181c0b03ecb86a6bdccb56c4",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -508,7 +192,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-f-r3c3-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-f-r3c3-alpha.png",
   "size": 115015,
   "sha256": "058ecf69c6a41e583fc812425dd268582d2d7d051ebebf04b7df34945bda9760",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -516,7 +200,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-a-r1c1-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-a-r1c1-alpha.png",
   "size": 148337,
   "sha256": "0f1f310eb8566f149700f2a285e268c6586a7f9437689163e82eea9a5a61b984",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -524,7 +208,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-b-r1c5-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-b-r1c5-alpha.png",
   "size": 105481,
   "sha256": "c747e971cb41b52623f6dc964dd0887d4945bf75187706c15355d509d3b7d33b",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -532,7 +216,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-c-r2c1-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-c-r2c1-alpha.png",
   "size": 111440,
   "sha256": "c664d0179513305826e174a9fb0e3df1be9bf4fe544bbc0f73a9961655eafdbe",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -540,7 +224,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-d-r2c3-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-d-r2c3-alpha.png",
   "size": 69032,
   "sha256": "437d428829af33cb173ae11146b6ad71162d561f12dc091f4f81e3b1342373b9",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -548,7 +232,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-e-r2c5-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-e-r2c5-alpha.png",
   "size": 61312,
   "sha256": "f83a11d28379824a0fc11f348836fe3c8ed28cf162ca6082a2ac682b975970e7",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -556,7 +240,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-border-potong-f-r3c3-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-border-potong-f-r3c3-alpha.png",
   "size": 81176,
   "sha256": "2afc761702851c29f1f1ea4b9291c0d6e00eedebfe2d8e393804c61cf85105db",
   "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
@@ -564,7 +248,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-a-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-font-a-alpha.png",
   "size": 43712,
   "sha256": "456859afe5e01ecf8410ec49fad653cc33b87c7d39b21a45a46aee20a671ce46",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -572,7 +256,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-b-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-font-b-alpha.png",
   "size": 43712,
   "sha256": "9ead0fcc89ead783de111e3fc58de4e7b7cd7032ac81335fffa56d2d90394450",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -580,7 +264,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-c-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-font-c-alpha.png",
   "size": 38820,
   "sha256": "56b412f78466d47e12ba7387ab19a688600a6b5e6323f4537b0a2176fef1ffc0",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -588,7 +272,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-d-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-font-d-alpha.png",
   "size": 38652,
   "sha256": "60f6dd850cf982c3e27daaeb50177763378de751b1885b9330f0bb664b7ec7e7",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -596,7 +280,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-e-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-font-e-alpha.png",
   "size": 40653,
   "sha256": "276767079d2106414ec84dd77ee6ac821c5c0cfce5bc6f3b3099af2cadaa22c0",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -604,7 +288,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-font-f-alpha.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-scroll-variasi-font-f-alpha.png",
   "size": 42412,
   "sha256": "384e6fe359b5560e2ba321f8980758d4ba5c1ef803eeb8771c9a7d1b86b248b5",
   "licence": "Project-proprietary text layer; Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -612,87 +296,7 @@
   "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
  },
  {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-generate-c-r2c1.webp",
-  "size": 56344,
-  "sha256": "0eebc0d81ad833881fc520424d5d25a489411b3118cd9b886878e31a9afb69eb",
-  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-generate-d-r2c3.webp",
-  "size": 46306,
-  "sha256": "42b53413fc330b0b2efc8f64516ac31938ba606d38bf8ab762ed306c32568332",
-  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-generate-e-r2c5.webp",
-  "size": 40782,
-  "sha256": "832bb69a8393eb63d2bee3d03018d853d77dcbe31e977105ba86f0f79bbeef18",
-  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-generate-f-r3c3.webp",
-  "size": 44602,
-  "sha256": "a48c5cb89bd44f07b210002ad65fac4b748d550eda25f6ab264b4590c553184f",
-  "licence": "Third-party clipart via Pinterest pin 665688388649108498 (creativemarket.com vintage frames), regenerated per panel ratio; licence NOT verified — do not claim as own artwork",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-a-alpha.png",
-  "size": 1314274,
-  "sha256": "34b5e40616b28052fb783caa1b9997cbfb1ec04edd6c28056d9d9c6ed3e56911",
-  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-b-alpha.png",
-  "size": 1229641,
-  "sha256": "30de4b27f342c6104ee2fc7eb1a80c090a4afe9087bcde0716d6d5dfdd4062a4",
-  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-c-alpha.png",
-  "size": 889759,
-  "sha256": "7d032c0a5492fd074db29ab89dce47c275a98d812be3753758c1d5b2f9a8493c",
-  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-d-alpha.png",
-  "size": 843156,
-  "sha256": "ea80b8696aa6cdb5178fda70f2bac903cd27720e0c0438ded9dcc51a2ff3fe3c",
-  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-e-alpha.png",
-  "size": 2141891,
-  "sha256": "d10ea52646817e21668fc84aa3f31d9e7472c10a7efd9ea5a6a2114f686ed2d3",
-  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "scroll-variasi/20261226-umum-data-sheets-scroll-variasi-still-f-alpha.png",
-  "size": 1147058,
-  "sha256": "b7fd973d0b4db9f9e95827c4dabca21d36b13a8b4179ee35fea0b366f370a416",
-  "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
-  "status": "locked — border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]",
-  "source": "creator/scripts/scroll_border_variatif.py (flow potong-jangan-scale, rules §7)"
- },
- {
-  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-scroll-border-variatif.png",
+  "name": "scroll-fact/20261226-umum-data-sheets-contact-sheet-scroll-border-variatif.png",
   "size": 3834221,
   "sha256": "fbe9e1042030926164bc0ce2c8aab8f3e0cb1404487db0385ba318d0cba73aa0",
   "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
@@ -700,7 +304,7 @@
   "source": "~/workspace/your_files/20261226-data-sheet-scroll-border-variatif.png"
  },
  {
-  "name": "t3/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png",
+  "name": "kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png",
   "size": 2029747,
   "sha256": "560b696e09933c06557d841cd602dff5c022f931c676294a134a83aec129b2d9",
   "licence": "Generative artwork made for Atlas after a reference model image sent by Skipper (via Pinterest); reference licence NOT verified — do not claim as own artwork or licence-clean; name/title text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -708,7 +312,7 @@
   "source": "~/workspace/your_files/kartu-tokoh-revisi/kartu-tokoh-revisi-versi-a-panel-lengkung.png"
  },
  {
-  "name": "t3/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png",
+  "name": "kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png",
   "size": 3390284,
   "sha256": "fdcedd995facffdae30c91f1584cab3ddde940972bd97fb5e881635f14f0262a",
   "licence": "Generative artwork made for Atlas after a reference model image sent by Skipper (via Pinterest); reference licence NOT verified — do not claim as own artwork or licence-clean; name/title text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -716,7 +320,7 @@
   "source": "~/workspace/your_files/kartu-tokoh-revisi/kartu-tokoh-revisi-versi-b-sketsa-sepia-samping.png"
  },
  {
-  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-kartu-tokoh-dua-variasi.png",
+  "name": "kartu-tokoh/20261226-umum-data-sheets-contact-sheet-kartu-tokoh-dua-variasi.png",
   "size": 5478952,
   "sha256": "7ab03039af43f02917f49e318059b3961623d402fbc526f35567d6c6a6034f92",
   "licence": "Generative artwork made for Atlas after a reference model image sent by Skipper (via Pinterest); reference licence NOT verified — do not claim as own artwork or licence-clean; name/title text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font)",
@@ -772,7 +376,7 @@
   "source": "komposit kelima layer terkunci base-parch>border>tree>portrait>name-border (creator/scripts/buat_family_tree_base_parch.py; recomposite max diff 0/255)"
  },
  {
-  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-base-parch.png",
+  "name": "family-tree/20261226-umum-data-sheets-contact-sheet-family-tree-base-parch.png",
   "size": 5316968,
   "sha256": "3baca96f5264b55b9d4c585efda5f35bc6e3d14abae99433485f372ccc738b4e",
   "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
@@ -780,7 +384,7 @@
   "source": "~/workspace/your_files/20261226-family-tree-base-parch.png (sheet yang divonis Skipper 2026-12-26 23:02 WIB \"Oke kunci\")"
  },
  {
-  "name": "contact-sheet/20261226-umum-data-sheets-contact-sheet-family-tree-layer.png",
+  "name": "family-tree/20261226-umum-data-sheets-contact-sheet-family-tree-layer.png",
   "size": 1246453,
   "sha256": "84e156e4d16fd32516a2bffb4c3e70c699a349498a3ccf840c1104b4c888a39e",
   "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",

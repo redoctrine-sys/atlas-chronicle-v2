@@ -1,5 +1,29 @@
 # Changelog — repository root
 
+## [2026-12-28] Selidik 6 mask beda: versi Pillow, pin reproduce
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:52 WIB persis: "Selidik dan perbaiki dong". Tanpa push.
+- What: 6 mask beda uji HOME kosong = rasterisasi poligon Pillow 13.0.0 venv vs 10.2.0 pembuat mask repo (koordinat/globe/RNG identik, beda 1 px kanvas 2x latin/mongol/teutonic); `buat_mask_wilayah.py` pin numpy 1.26.4 + Pillow 10.2.0 fail-closed, versi tercatat metadata, jalan ulang = 24/24 identik oid LFS; MANIFEST-DATA-LUAR + environment 6.33.2.
+- Why: reproduce mask byte-identik butuh versi library yang sama; selisih tidak lagi misteri.
+
+## [2026-12-28] Fetch data luar sungguhan + uji HOME kosong
+
+- Who: Kowalski, izin Skipper 2026-12-28 19:45 WIB persis: "Aku izinkan". Tanpa push.
+- What: `fetch_data_luar.py --izinkan-unduh --tile 4/0-15/2-11` ke HOME kosong `~/workspace/uji-home-kosong-data-luar-20261228` exit 0 (160 tile sha gabungan sama meta repo, NE land/rivers, Cliopatria; road BELUM ADA); provenance tercatat; panel world + sungai identik sha repo; mask 24 terbangun, 18 identik oid LFS, 6 beda (latin/mongol/teutonic) dicatat jujur di MANIFEST-DATA-LUAR.
+- Why: bukti fetch nyata + panel/mask dari clone bersih, penutup sebagian blocker 2 review Sonnet.
+
+## [2026-12-28] Gate Robinson ditolak + script fetch data luar
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:41 WIB persis: "Lah? Perbaiki dong". Tanpa push.
+- What: panel `robinson1920` ditolak gate 04, adapter, renderer, QC 08 (termasuk semua-Robinson/panel tunggal; Mercator satu-satunya proyeksi panel); `fetch_data_luar.py` + tes (default nol unduhan exit 2, unduh hanya `--izinkan-unduh`, tile DEM set eksplisit, provenance sha256/atribusi, zip traversal ditolak, road BELUM ADA tidak diunduh); MANIFEST-DATA-LUAR diperbarui URL terverifikasi.
+- Why: Robinson superseded world DEM Mercator tetapi gate masih menerimanya terdeklarasi; manifest data luar belum punya script ambil.
+
+## [2026-12-28] Checklist episode baru + manifest data luar (blocker 2+5 review Sonnet episode berbeda)
+
+- Who: Kowalski subagent, tugas blocker 2+5 laporan `20261228-review-sonnet-repo-cukup-detail-agent-episode-berbeda.md`; tanpa commit/push.
+- What: `CHECKLIST-EPISODE-BARU.md` (PARTIES, alias, tahun mask, road, daftar kota, `data_blok`, collage Rel, thumbnail, leksikon, periode flag; contoh celah Venice) dan `MANIFEST-DATA-LUAR.md` (tile DEM Terrarium, NE land/rivers, Cliopatria, road builder BELUM ADA; URL/sha/lisensi hanya yang terbukti dari repo) di root, ditunjuk dari README root (ownership map + entry point). Root dipilih karena `reference/` hanya kartu sumber/temuan, bukan daftar produksi.
+- Why: episode berbeda belum bisa diproduksi agent baru — data pihak/mask/road/gate masih khusus Baghdad dan data luar repo belum terinventaris satu tempat.
+
 ## [2026-12-28] Perbaiki review Sonnet raw1-5 lane A (tanpa push)
 
 - Who: Kowalski lane A, review Sonnet 5 kategori raw asset main 2f541d0, vonis Skipper 2026-12-28 18:42 WIB "Perbaiki".

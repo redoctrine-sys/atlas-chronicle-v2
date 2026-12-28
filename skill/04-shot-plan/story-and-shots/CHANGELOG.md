@@ -1,5 +1,11 @@
 # Changelog — story-and-shots
 
+## [2.16.14] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:26 WIB persis: "Aturan pakainya terapkan ke renderer". Tanpa commit/push.
+- What: gate 04 shotplan_check memakai kepung_pakai untuk simbol ponton/tanggul/mesin-kepung (war/micro, kata_pemicu semantik aksi VO, lonlat sah, tinggi>0, aset_ref file terkunci persis jenisnya); ford skematik tercatat belum ada, klaim aset terkunci FAIL; manifest-contract + shot-rules propagasi; probe 04-I kepung/ford di run_fixtures.
+- Why: kata generik dikepung/crossed dan simbol kepung kontinu sebelumnya lolos gate.
+
 ## [2.16.13] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:09 WIB persis: "Perbaiki yang basi. Sebenarnta footage ini sebagai data aja ga sih? Jadi tidak diterapkan secara langsung ke video?". Tanpa push.

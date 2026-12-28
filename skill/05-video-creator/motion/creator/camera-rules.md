@@ -82,8 +82,11 @@ to Skipper. Superseded/rejected items live in
   mid-zoom join is a continuous zoom, not a dissolve:
   "Dissolve diganti zoom kontinu, wash dan sea oke". Each zoom
   frame is rendered from source (vector coast + relief) with the
-  projection morphing Robinson (world renderer) -> Mercator
-  (mid framing), log-linear scale, city anchor; crop-zoom of a
+  one Mercator projection the whole leg (world DEM Mercator
+  [LOCKED Skipper 2026-12-28 09:32 "Gapapa" + 10:37 seam P-R];
+  the old Robinson (world) -> Mercator (mid) projection morph
+  is SUPERSEDED 2026-12-28), log-linear scale, city anchor;
+  crop-zoom of a
   1920 export and dissolve between different scales (continent
   ghost) are defects. Wash fade-in stays; sea/base colour at
   every zoom band is the locked palet v4 recipe (canonical
@@ -146,7 +149,9 @@ to Skipper. Superseded/rejected items live in
 - [LOCKED model 30s, analisa deep Skipper 2026-12-27
   19:48, canonical environment §1O] Camera grammar:
   cubic-in-out ease, log-linear scale, city-anchor lerp,
-  Robinson->Mercator projection morph linear in e, settle
+  one Mercator projection whole leg (Robinson->Mercator morph
+  SUPERSEDED 2026-12-28, world Mercator locked Skipper
+  2026-12-28), settle
   6 frames at zoom start + 7 at zoom end, match-zoom 3.2s
   smoothstep; declaration gate 08 model_30s. §1O Q8/Q15
   decided Skipper 2026-12-27 19:53/19:58: DEM step-panel
@@ -243,16 +248,24 @@ to Skipper. Superseded/rejected items live in
 ## Proyeksi panel + jalur kamera anchor (cacat Madagaskar, Skipper 2026-12-28)
 
 - Setiap panel sekuens zoom kontinu WAJIB mendeklarasikan `proyeksi`
-  panelnya sendiri: panel world palet v4 = `robinson1920` (tabel
-  RX/RY base_map_palet_v4, kanvas 1920x1080), panel DEM = `mercator`
-  (dari bbox panel). Anchor/label/pin/banner dihitung dengan proyeksi
-  panel itu, BUKAN Mercator untuk semua panel: anchor Baghdad
-  (44.36,33.31) di panel world Robinson = (1173.89,348.32); dihitung
-  Mercator bbox [-180,-58,180,84] = (1196.59,599.84), yang di gambar
-  Robinson jatuh di Madagaskar — zoom berlabuh ke sana lalu berganti
-  lompat ke Baghdad (cacat yang Skipper tangkap 2026-12-28 08:20).
-- Panel span >60 derajat yang bukan robinson1920 DITOLAK renderer,
-  adapter plan_ke_beat, gate 04, dan gate 08. Panel bergeoref tanpa
+  panelnya sendiri: panel world = `mercator` (world DEM Mercator
+  murni palet v4, satu proyeksi sepanjang leg zoom) [LOCKED
+  Skipper 2026-12-28 09:32 "Gapapa" + 10:37 seam P-R Mercator],
+  panel DEM = `mercator` (dari bbox panel). **SUPERSEDED
+  2026-12-28:** aturan lama "panel world palet v4 =
+  `robinson1920`" (tabel RX/RY base_map_palet_v4) — Robinson
+  tidak lagi proyeksi panel world. Anchor/label/pin/banner
+  dihitung dengan proyeksi panel itu; mencampur proyeksi
+  anchor dan gambar panel adalah cacat Madagaskar: anchor
+  Baghdad (44.36,33.31) di panel world Robinson lama =
+  (1173.89,348.32); dihitung Mercator bbox [-180,-58,180,84] =
+  (1196.59,599.84), yang di gambar Robinson jatuh di
+  Madagaskar — zoom berlabuh ke sana lalu berganti lompat ke
+  Baghdad (cacat yang Skipper tangkap 2026-12-28 08:20).
+- **SUPERSEDED 2026-12-28:** "panel span >60 derajat yang bukan
+  robinson1920 DITOLAK" — span besar tidak lagi mewajibkan
+  Robinson; panel world span besar = Mercator terkunci di
+  atas. Panel bergeoref tanpa
   anchor_lonlat ditolak; anchor_xy menyimpang >12px dari proyeksi
   anchor_lonlat ditolak (12px = angka pemeriksa, bukan Skipper).
 - Jalur kamera: posisi layar anchor disampel sepanjang zoom dan wajib
@@ -272,8 +285,10 @@ adapter + gate 04 + gate 08). Zoom world ke region wajib panel
 perantara DEM dari sumber (contoh tangga 360→120→64→40→24), panel
 dipakai resolusi native, bukan sharpen filter/patch dan bukan inset
 detail panel berikut sepanjang zoom (prototipe detail-awal terbukti
-patch/ghost). Panel world span≥180 wajib robinson1920; panel perantara
-Mercator span<180 sah asal anchor_xy cocok proyeksi bbox-nya. Panel
+patch/ghost). Panel world span≥180 = Mercator (world DEM
+Mercator terkunci Skipper 2026-12-28; "wajib robinson1920"
+SUPERSEDED); panel perantara Mercator span<180 sah asal
+anchor_xy cocok proyeksi bbox-nya. Panel
 perantara boleh berpusat geser dari anchor: target anchor layar lerp
 panel awal→akhir dan label/pin relatif anchor per panel, anchor wajib
 monoton mendekati tujuan.

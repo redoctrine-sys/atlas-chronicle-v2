@@ -166,7 +166,9 @@ from shield_flag_coa import validasi_coa_party  # noqa: E402
 sys.path.insert(0, _HERE)
 from jejak_banner import gambar_jejak, validasi_jejak  # noqa: E402
 
-PROYEKSI_PANEL = ("mercator", "robinson1920")
+# Hanya Mercator: Robinson superseded, panel robinson1920
+# ditolak apa pun (Skipper 2026-12-28 19:41).
+PROYEKSI_PANEL = ("mercator",)
 FPS = FPS_KANONIK  # satu rumah model_30s (vonis 1)
 SETTLE_AWAL, SETTLE_AKHIR = 6, 7
 BLEND_AWAL = BLEND_AWAL_ZOOM_FRAME    # 7, satu rumah model_30s
@@ -571,7 +573,8 @@ def _interp_tabel(tabel, lat_abs):
 
 
 def xy_robinson1920(lon, lat, ukuran=(1920, 1080)):
-    """XY panel world Robinson 1920x1080 (base terkunci)."""
+    """XY Robinson 1920x1080 — LEGACY aset lama saja,
+    bukan jalur panel (panel robinson1920 ditolak)."""
     s1 = (2440.0 * 1920 / 2560.0) / (2 * 0.8487 * math.pi)
     xr = 0.8487 * math.radians(lon) * _interp_tabel(
         _ROBINSON_RX, abs(lat))
@@ -591,9 +594,17 @@ def xy_dari_lonlat(lon, lat, bbox, ukuran=(1920, 1080)):
 
 def xy_dari_lonlat_panel(lon, lat, panel,
                          ukuran=(1920, 1080)):
-    """XY lonlat menurut proyeksi panelnya sendiri."""
-    if panel.get("proyeksi") == "robinson1920":
-        return xy_robinson1920(lon, lat, ukuran)
+    """XY lonlat panel Mercator; proyeksi lain ditolak.
+
+    Robinson superseded (Skipper 2026-12-28 19:41):
+    xy_robinson1920 tinggal legacy aset lama, tidak
+    dipakai jalur panel.
+    """
+    proy = panel.get("proyeksi", "mercator")
+    if proy not in PROYEKSI_PANEL:
+        raise ValueError(
+            "proyeksi panel %r ditolak; jalur panel hanya "
+            "%r (Robinson superseded)" % (proy, PROYEKSI_PANEL))
     return xy_dari_lonlat(lon, lat, panel["bbox"], ukuran)
 
 
@@ -628,23 +639,26 @@ def cek_jalur_kamera(beat, ukuran=(1920, 1080)):
 
     Tiap panel wajib anchor_lonlat + anchor_xy cocok
     proyeksi panelnya (<=12px, angka checker): anchor
-    Mercator pada panel Robinson menunjuk Madagaskar
-    (cacat Skipper 2026-12-28). World Mercator sah
-    (vonis "Gapapa" 2026-12-28, supersedes wajib
-    Robinson) asal anchor cocok dan leg satu proyeksi.
+    salah proyeksi menunjuk Madagaskar (cacat Skipper
+    2026-12-28). Hanya panel Mercator sah (world DEM
+    Mercator vonis "Gapapa" 2026-12-28; Robinson
+    superseded, panel robinson1920 FAIL apa pun —
+    Skipper 2026-12-28 19:41).
     Posisi layar anchor wajib monoton mendekati anchor
     panel akhir.
     """
     gagal = []
     panel = beat.get("panel") or []
     if len(panel) < 2:
-        return gagal
+        # Panel tunggal pun: robinson1920 tetap FAIL.
+        return cek_satu_proyeksi_zoom(panel)
     skala = ukuran[0] / 1920.0
     for i, p in enumerate(panel):
         proy = p.get("proyeksi", "mercator")
         if proy not in PROYEKSI_PANEL:
             gagal.append(
-                "panel %d proyeksi %r tidak dikenal; wajib %r"
+                "panel %d proyeksi %r ditolak; jalur panel "
+                "hanya %r (Robinson superseded)"
                 % (i, proy, PROYEKSI_PANEL))
             continue
         anch_ll, anch_xy = p.get("anchor_lonlat"), p.get("anchor_xy")
@@ -746,6 +760,15 @@ def cek_georeferensi_beat(beat, ukuran=(1920, 1080)):
                     "%.0fpx > 240px dari pin/kotanya"
                     % (it.get("teks"), math.hypot(*off)))
             for i, p in enumerate(panel):
+                if p.get("proyeksi", "mercator") \
+                        not in PROYEKSI_PANEL:
+                    gagal.append(
+                        "%s %r panel %d proyeksi %r "
+                        "ditolak; jalur panel hanya %r "
+                        "(Robinson superseded)"
+                        % (jenis, it.get("teks", ""), i,
+                           p.get("proyeksi"), PROYEKSI_PANEL))
+                    continue
                 if not _bbox_sah(p.get("bbox")):
                     gagal.append(
                         "%s %r ber-lonlat tapi panel %d "

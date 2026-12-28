@@ -100,6 +100,15 @@ review Opus P0-2]: furniture pin-api, simbol api, dan efek
 api-berdenyut FAIL tanpa syarat (city-pin di sampingnya tidak
 menyelamatkan); ketiganya keluar dari kosakata kontrak.
 
+Simbol kepung ponton/tanggul/mesin-kepung (terkunci
+2026-12-26) ditegakkan satu definisi kepung_pakai bersama
+adapter+renderer [vonis Skipper 2026-12-28 19:26 WIB "Aturan
+pakainya terapkan ke renderer"]: war/micro saja, kata_pemicu
+semantik aksinya di VO (dikepung/besieged/crossed saja
+FAIL), lonlat sah, tinggi>0, aset_ref file terkunci persis
+jenisnya. Ford belum ada asetnya: skematik tercatat saja,
+klaim aset terkunci FAIL.
+
 Inventaris raw asset keseluruhan per beat [LOCKED Skipper
 2026-12-27 14:19 WIB "Lakukan"]: every beat carries
 inventaris_aset covering EVERY category folder that really
@@ -243,6 +252,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "shield" / "creator"
                        / "scripts"))
 from shield_flag_coa import validasi_coa_party  # B4/C1 PARTIES
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset" / "kepung" / "creator"
+                       / "scripts"))
+from kepung_pakai import (validasi_ford_skematik,  # noqa: E402
+                          validasi_kepung)
 from wash_warna import cek_deklarasi_wash, WASH_HILANG_SETELAH_DETIK_MIN
 # Konstanta fps tunggal milik lane B di model_30s
 # (FPS_KANONIK); gate ini mengimpornya seperti cek bersama
@@ -863,11 +877,25 @@ def check_lane_a(k, b, stage, fails, warns, held,
         if jenis in ("pin-besar", "pin-sedang", "pin-kecil"):
             pin_di.add(s.get("di") if isinstance(s.get("di"), str)
                        else repr(s.get("di")))
-        if jenis in SIMBOL_KEPUNG and not word_in(s.get("kata_pemicu", ""),
-                                                  b.get("vo")):
-            fails.append(f"{k}: simbol {jenis} without kata_pemicu in "
-                         "vo; siege/ford assets are used when the VO "
-                         "narrates them (kepung locked, lane A)")
+        if jenis in SIMBOL_KEPUNG:
+            # Aturan pakai kepung satu definisi kepung_pakai
+            # (vonis Skipper 2026-12-28 19:26 "Aturan
+            # pakainya terapkan ke renderer"; gate/adapter/
+            # renderer sama): ponton/tanggul/mesin-kepung
+            # war/micro saja, kata_pemicu semantik aksinya
+            # di VO (dikepung/besieged/crossed saja FAIL),
+            # lonlat sah, tinggi>0, aset_ref file terkunci
+            # persis jenisnya. Ford belum ada asetnya:
+            # skematik tercatat saja, klaim terkunci FAIL.
+            if jenis == "ford":
+                for g in validasi_ford_skematik(s, b.get("vo")):
+                    fails.append(f"{k}: {g} (kepung-rules "
+                                 "Kapan dipakai)")
+            else:
+                for g in validasi_kepung(s, b.get("vo"),
+                                         zoom_jenis):
+                    fails.append(f"{k}: {g} (kepung-rules "
+                                 "Kapan dipakai)")
         if jenis in SIMBOL_PANAH:
             if b.get("peran") == "rel" or b.get("bagian") == "prolog" \
                     or (isinstance(k, str) and len(k) > 1
@@ -1718,15 +1746,16 @@ def check_geometri_renderer(k, b, stage, fails, warns, held,
                          f"({span * 93 if is_num(span) else '?'}); "
                          "frame_km_panel geografis aset, frame_km "
                          "nominal beat — jangan dicampur")
-        # Proyeksi panel wajib eksplisit. World Mercator DEM
-        # murni sah (vonis Skipper 2026-12-28 Gapapa + unduh
-        # tile); anchor salah proyeksi (detour Madagaskar)
-        # ditolak gate jalur kamera anchor_xy vs proyeksi.
+        # Proyeksi panel wajib eksplisit 'mercator' saja:
+        # world DEM Mercator satu proyeksi terkunci
+        # (vonis Skipper 2026-12-28 Gapapa), Robinson
+        # superseded — panel robinson1920 FAIL apa pun
+        # (2026-12-28 19:41); proyeksi tidak ditebak bbox.
         proy = p.get("proyeksi")
-        if proy not in ("mercator", "robinson1920"):
+        if proy != "mercator":
             fails.append(f"{k}: panel[{i}] proyeksi {proy!r} "
-                         "wajib 'mercator' (panel DEM) atau "
-                         "'robinson1920' (world palet v4); "
+                         "ditolak; wajib 'mercator' saja "
+                         "(Robinson superseded); "
                          "proyeksi tidak ditebak dari bbox")
         anch = p.get("anchor_lonlat")
         if not _lonlat_sah(anch):

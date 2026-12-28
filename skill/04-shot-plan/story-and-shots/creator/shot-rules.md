@@ -82,12 +82,13 @@ nothing below decides a pending verdict.
   dihapus semua, Prolog section below); its honest entry is
   tidak-dipakai with that reason.
 - Worked example (labelled CONTOH, not a locked plan):
-  `result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v2.0.0.json`
+  `result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
   (zoom kontinu tanpa loncat, deklarasi_layer/model 30s/
   environment_overlay/subtitle_kartu lengkap, base palet
-  v4; v1.0.0 di folder yang sama SUPERSEDED 2026-12-28 —
-  zoom loncat + regional A komposit + tanpa deklarasi
-  model 30s, jangan ditiru, file dipertahankan riwayat)
+  v4; v2.0.0/v1.0.0 di folder yang sama SUPERSEDED bentuk
+  lama 2026-12-28 — v1 zoom loncat + regional A komposit +
+  tanpa deklarasi model 30s, v2 bentuk sebelum geometri —
+  jangan ditiru, file dipertahankan riwayat)
   — Rel Thumbnail/Rel Timeline (tile prolog = world map, not
   still P02, Skipper 2026-12-27 14:19) → world non-wash →
   zoom menengah → zoom dekat, kota/label/jalan dipakai on the
@@ -376,6 +377,21 @@ nothing below decides a pending verdict.
   sits beside that party's banner cloth; contact on kontinu is
   [TEST pending Skipper] WARN (cut to war or no mark);
   `shield-kota` HELDs pending Skipper (T-09 vs §1A).
+- [Vonis Skipper 2026-12-28 19:26 WIB "Aturan pakainya
+  terapkan ke renderer"] Simbol kepung ponton/tanggul/mesin-
+  kepung (terkunci 2026-12-26, rumah aturan
+  `03-raw-asset/kepung/creator/kepung-rules.md` Kapan
+  dipakai): shot-plan consequence — war/micro saja, aksi
+  dinarasikan VO (`kata_pemicu` semantik aksinya; dikepung/
+  besieged/crossed saja FAIL), `lonlat`+`tinggi`>0+`aset_ref`
+  file terkunci persis jenisnya wajib di simbol; gate 04,
+  adapter plan_ke_beat (beat still kepung[] + asal_aset,
+  kontinu ditolak jelas) dan renderer render_frame_peta
+  (layer troop-banner §1N, fail-closed) menegakkan satu
+  definisi `kepung_pakai.py`. Ford belum ada asetnya:
+  skematik tercatat saja, klaim terkunci FAIL, tidak
+  digambar renderer. Simbol kepung tidak menggantikan ring
+  pengepung.
 - [LOCKED Skipper 2026-12-26 13:48] Zoom location anchor: canonical
   home `03-raw-asset/environment` §1B, pointed to here. Shot-plan
   consequence only: every map beat names `jangkar_lokasi{nama,
@@ -848,7 +864,10 @@ regeneration.
   area; wash menetap sepanjang beat/blok = menyimpang.
 - Analisa deep 30s [Skipper 2026-12-27 19:48]: shot-plan
   menulis deklarasi deep §1O per beat (ease cubic/log-
-  skala/anchor/proyeksi morph/settle 6+7/match-zoom 3,2
+  skala/anchor/satu proyeksi Mercator sepanjang leg
+  (proyeksi morph Robinson->Mercator SUPERSEDED 2026-12-28,
+  world Mercator terkunci Skipper 2026-12-28)/settle 6+7/
+  match-zoom 3,2
   smoothstep/reveal 1,5 + hold/chip pop 0,6/marker pin
   terkunci sejak world tanpa handoff bentuk (vonis 14)/
   sungai masuk e/tabrak label/pin ring/
@@ -906,18 +925,25 @@ regeneration.
 ## Panel wajib proyeksi (cacat Madagaskar, Skipper 2026-12-28)
 
 - Setiap `panel[]` beat zoom kontinu WAJIB `proyeksi` eksplisit:
-  panel world = `robinson1920`, panel DEM = `mercator`. Panel
-  span >60 derajat bukan robinson1920 = FAIL gate 04 (shotplan_check)
-  dan adapter. Tanpa proyeksi, anchor lonlat tidak bisa ditempatkan
-  di gambar panel: Baghdad Mercator-di-world jatuh di Madagaskar.
-  Contoh prolog v3 + fixture-good sudah berproyeksi.
+  panel world = `mercator` (world DEM Mercator murni, satu
+  proyeksi sepanjang leg zoom) [LOCKED Skipper 2026-12-28
+  09:32 "Gapapa" + 10:37 seam P-R Mercator], panel DEM =
+  `mercator`. **SUPERSEDED 2026-12-28:** aturan lama "panel
+  world = `robinson1920`; panel span >60 derajat bukan
+  robinson1920 = FAIL" — Robinson tidak lagi wajib untuk
+  panel world/span besar. Tanpa proyeksi eksplisit, anchor
+  lonlat tidak bisa ditempatkan di gambar panel (cacat
+  Madagaskar: anchor dihitung proyeksi lain dari gambar
+  panelnya). Contoh prolog v3 + fixture-good sudah berproyeksi.
 
 ## Tangga panel zoom (Skipper 2026-12-28 08:36)
 
 Plan zoom kontinu wajib tangga panel dengan rasio langkah maks 3,2 dan
 upscale efektif maks 3,0 (angka checker, gate 04 cek_rasio_upscale_zoom);
 zoom world langsung ke region tanpa panel perantara FAIL. Panel
-perantara Mercator span<180 sah; panel world span≥180 robinson1920.
+perantara Mercator span<180 sah; panel world span≥180 juga
+Mercator (world DEM Mercator terkunci Skipper 2026-12-28;
+"panel world span≥180 robinson1920" SUPERSEDED).
 mask_panel_ref sejajar jumlah panel.
 
 - [QC 2026-12-28] Beat zoom kontinu >2 panel: pemetaan

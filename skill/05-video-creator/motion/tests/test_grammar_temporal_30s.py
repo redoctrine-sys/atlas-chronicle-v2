@@ -15,6 +15,7 @@ from grammar_temporal_30s import (  # noqa: E402
     cek_satu_proyeksi_zoom, cek_flicker_spike,
     cek_rasio_upscale_zoom, posisi_panel, span_frame,
     cek_kepadatan_label, xy_robinson1920,
+    xy_dari_lonlat_panel, PROYEKSI_PANEL,
     chip_pada, cue_sfx, envelope_wash, faktor_blend_batas_panel,
     faktor_morph, FPS,
     jendela_blend, jumlah_label_tergambar, kamera_zoom,
@@ -54,13 +55,16 @@ def main():
     assert envelope_wash(AREA, mulai + 1.5 + 3.5,
                          SETTLE)[0] == 0.0
     assert FPS == 24
-    # Cacat Skipper 2026-12-28: anchor Baghdad panel world
-    # Robinson (1174,348), bukan Mercator bbox world
-    # (1197,600 = Madagaskar). Gate jalur kamera FAIL
-    # deklarasi lama, PASS deklarasi benar monoton.
+    # Cacat Skipper 2026-12-28: anchor Baghdad Robinson
+    # (1174,348) vs Mercator bbox world (1197,600 =
+    # Madagaskar). Robinson kini superseded (19:41
+    # "Lah? Perbaiki dong"): panel robinson1920 FAIL
+    # apa pun walau anchornya benar Robinson;
+    # xy_robinson1920 tinggal legacy aset lama.
+    assert PROYEKSI_PANEL == ("mercator",)
     assert [round(v) for v in xy_robinson1920(44.36, 33.31)] \
         == [1174, 348]
-    panel_benar = [
+    panel_robinson = [
         {"span_deg": 360, "proyeksi": "robinson1920",
          "bbox": [-180, -58, 180, 84],
          "anchor_lonlat": [44.36, 33.31],
@@ -69,21 +73,42 @@ def main():
          "bbox": [32.36, 26.8, 56.36, 39.8],
          "anchor_lonlat": [44.36, 33.31],
          "anchor_xy": [960.0, 559.38]}]
-    assert cek_jalur_kamera({"panel": panel_benar}) == []
-    panel_salah = [dict(panel_benar[0],
+    gagal = cek_jalur_kamera({"panel": panel_robinson})
+    assert gagal and "robinson1920" in gagal[0], gagal
+    assert cek_satu_proyeksi_zoom(panel_robinson)
+    # Semua panel Robinson + panel tunggal Robinson FAIL.
+    assert cek_satu_proyeksi_zoom(
+        [dict(p, proyeksi="robinson1920")
+         for p in panel_robinson])
+    assert cek_satu_proyeksi_zoom(panel_robinson[:1])
+    assert cek_jalur_kamera({"panel": panel_robinson[:1]})
+    try:
+        xy_dari_lonlat_panel(44.36, 33.31, panel_robinson[0])
+        raise AssertionError("xy panel Robinson lolos")
+    except ValueError as e:
+        assert "robinson1920" in str(e), e
+    panel_salah = [dict(panel_robinson[0],
                         anchor_xy=[1196.59, 599.84]),
-                   panel_benar[1]]
-    gagal = cek_jalur_kamera({"panel": panel_salah})
+                   panel_robinson[1]]
+    assert cek_jalur_kamera({"panel": panel_salah})
+    # Mercator anchor Robinson (1174,348) = Madagaskar FAIL;
+    # Mercator anchor benar (1197,600) PASS monoton.
+    panel_merc = [dict(panel_robinson[0],
+                       proyeksi="mercator"),
+                  panel_robinson[1]]
+    gagal = cek_jalur_kamera({"panel": panel_merc})
     assert gagal and "Madagaskar" in gagal[0], gagal
-    panel_merc = [dict(panel_benar[0], proyeksi="mercator"),
-                  panel_benar[1]]
-    assert cek_jalur_kamera({"panel": panel_merc})
+    panel_merc_benar = [dict(panel_merc[0],
+                             anchor_xy=[1196.59, 599.84]),
+                        panel_merc[1]]
+    assert cek_jalur_kamera(
+        {"panel": panel_merc_benar}) == []
     # Tengah zoom blur (Skipper 2026-12-28 08:36): tangga
     # lama 360->24 rasio 15 FAIL gate upscale; tangga
     # perantara 360->120->64->40->24 PASS. Panel
-    # perantara Mercator span120 sah (world saja wajib
-    # Robinson), anchor monoton tetap dicek jalur kamera.
-    assert cek_rasio_upscale_zoom(panel_benar)
+    # perantara Mercator span120 sah (semua panel
+    # Mercator), anchor monoton tetap dicek jalur kamera.
+    assert cek_rasio_upscale_zoom(panel_robinson)
     tangga = [{"span_deg": s, "lebar_px": w} for s, w in
               [(360, 1920), (120, 3840), (64, 2560),
                (40, 2560), (24, 2560)]]
@@ -116,14 +141,18 @@ def main():
     assert cek_timing_furniture(panel_tangga, "log-utuh",
                                 1.5)
     # Satu proyeksi/sumber + flicker (glip-glip Skipper
-    # 2026-12-28): Robinson->Mercator FAIL, Mercator
-    # semua PASS; spike diff batas panel FAIL.
+    # 2026-12-28): Robinson->Mercator FAIL, semua
+    # Robinson FAIL, Mercator semua PASS; spike diff
+    # batas panel FAIL.
     _merc = [dict(p, proyeksi="mercator", resep="palet-v4")
              for p in panel_tangga]
     assert cek_satu_proyeksi_zoom(_merc) == []
     _campur = [dict(_merc[0], proyeksi="robinson1920")] \
         + _merc[1:]
     assert cek_satu_proyeksi_zoom(_campur)
+    assert cek_satu_proyeksi_zoom(
+        [dict(p, proyeksi="robinson1920") for p in _merc])
+    assert cek_satu_proyeksi_zoom(_campur[:1])
     assert cek_flicker_spike([10, 10, 10, 13, 10, 10, 10,
                               10])
     assert cek_flicker_spike([10, 10.2, 10.4, 10.6, 10.8,

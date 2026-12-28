@@ -19,13 +19,18 @@ reports, specs and the like).
 
 ## Contoh shot-manifest prolog
 
-- `shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v2.0.0.json`
+- `shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
   — contoh berlaku (CONTOH, bukan plan terkunci): zoom
   kontinu dari_km = ke_km beat sebelumnya, deklarasi_layer,
   model_acuan + deklarasi_model_30s, environment_overlay,
-  subtitle_kartu, base resep palet-v4. Lolos
-  `shotplan_check.py --stage sheet` (catatan batasnya di
-  field `catatan` file itu).
+  subtitle_kartu, base resep palet-v4, kontrak geometri
+  panel[]/anchor_lonlat. Divalidasi `shotplan_check.py`
+  (catatan batasnya — fixture dummy, mode_uji, HELD untuk
+  FINAL — di field `catatan` file itu).
+- `shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v2.0.0.json`
+  — **SUPERSEDED** 2026-12-28 bentuk lama (sebelum geometri;
+  manifest-contract menunjuk v3.0.0). Dipertahankan sebagai
+  riwayat, jangan ditiru.
 - `shot-manifest/20261227-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v1.0.0.json`
   — **SUPERSEDED** 2026-12-28 (review Opus P1-9: zoom
   loncat, regional A komposit, tanpa deklarasi model 30s).

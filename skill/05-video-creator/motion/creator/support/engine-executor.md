@@ -1,5 +1,12 @@
 # Atlas Chronicle engine — executor record
 
+**SUPERSEDED as live executor instruction 2026-12-28.** Lawful
+renderer for episode 2+ is `render_frame_peta.py`
+(`skill/05-video-creator/motion/creator/scripts/`) [LOCKED
+Skipper 2026-12-28 07:03 WIB, lima vonis]; engine v1 is
+history/episode 1 only — do not call the pinned v1 below for
+episode 2+. This file is kept as the v1 pin/history record.
+
 The engine is the **executor**, not a discipline and not a rule
 home. It renders what the discipline skills declare; it does not
 decide camera, colour, layout, rigging, effects, state, or sync.
@@ -7,11 +14,12 @@ Engine code copies DO exist in v2 (split per stage 2026-12-25) as
 INVENTORY ONLY: not canonical, not proven runnable in v2 (imports
 such as `mapstyle.*` are absent; region/tactical builders that
 Skipper ordered removed re-entered). Review Opus 2026-12-26:
-inventory, not canonical. The executor remains v1 at the pinned
-version below until a v2 running proof passes Skipper's eye.
-Never claim v2 engine canonical/production-ready without that proof.
+inventory, not canonical. The old text here ("the executor
+remains v1 at the pinned version below until a v2 running proof
+passes Skipper's eye") is SUPERSEDED by the 2026-12-28 lock
+above; the split copies themselves stay inventory, not canonical.
 
-## Pinned call from v2 (2026-12-25)
+## Pinned call from v2 (2026-12-25) — SUPERSEDED for episode 2+, history/episode 1 only
 
 - Pin (single home): `engine-pin.json` beside this file — v1 repo
   path `~/workspace/engine-lanjut-20261218`, full commit

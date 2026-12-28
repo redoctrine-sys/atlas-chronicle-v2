@@ -487,12 +487,13 @@ TILE_DENSITAS_MIN = 1.5           # densitas tile >= 1,5x densitas frame
 # Panel world Mercator DEM murni sah (vonis Skipper
 # 2026-12-28 09:32 "Gapapa" + 09:56 unduh tile DEM
 # world): satu proyeksi leg world->subjek, yang berubah
-# hanya labeling. Robinson1920 tetap sah untuk panel
-# world lama asal anchor_xy cocok proyeksi terdeklarasi
-# (gate jalur kamera menolak anchor salah proyeksi =
-# detour Madagaskar). SPAN_WORLD_ROBINSON_MIN kini hanya
-# ambang panel world untuk wajib anchor, bukan kewajiban
-# Robinson.
+# hanya labeling. Robinson superseded: panel
+# robinson1920 ditolak apa pun — termasuk semua panel
+# Robinson atau panel tunggal terdeklarasi rapi (vonis
+# Skipper 2026-12-28 19:41 "Lah? Perbaiki dong" sesudah
+# gate masih menerima robinson1920 terdeklarasi).
+# SPAN_WORLD_ROBINSON_MIN kini hanya ambang panel world
+# untuk wajib anchor, bukan kewajiban Robinson.
 RASIO_LANGKAH_PANEL_MAKS = 3.2
 RASIO_UPSCALE_EFEKTIF_MAKS = 3.0
 SPAN_WORLD_ROBINSON_MIN = 180.0
@@ -901,13 +902,24 @@ def cek_satu_proyeksi_zoom(panel):
     v4 satu proyeksi Mercator sepanjang leg zoom; yang
     berubah mengikuti zoom hanya labeling. Panel beda
     proyeksi (Robinson->Mercator) atau beda resep
-    terdeklarasi = FAIL.
+    terdeklarasi = FAIL. Panel robinson1920 apa pun
+    FAIL — termasuk semua panel Robinson dan panel
+    tunggal (Robinson superseded, vonis Skipper
+    2026-12-28 19:41 "Lah? Perbaiki dong"); proyeksi
+    terdeklarasi selain mercator tidak sah di jalur
+    panel.
     """
     panel = panel or []
-    if len(panel) < 2:
-        return []
     proy = [p.get("proyeksi") for p in panel]
     gagal = []
+    bukan_merc = [p for p in proy
+                  if p is not None and p != "mercator"]
+    if bukan_merc:
+        gagal.append(
+            "panel proyeksi %r ditolak: jalur panel hanya "
+            "'mercator' (world DEM Mercator satu proyeksi "
+            "terkunci, Robinson superseded; Skipper "
+            "2026-12-28 19:41)" % (bukan_merc,))
     if len(set(proy)) > 1:
         gagal.append(
             "zoom kontinu beda proyeksi panel %r: base "

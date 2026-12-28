@@ -38,6 +38,20 @@ Beat JSON:
    CoA centered margin>=8px 19:23; layer1 alpha bersih),
  "pin": [{"aset": "skill/03-raw-asset/city-pin/result/...png",
    "xy": [x, y], "tinggi": 40}] (opsional, pin terkunci),
+ "kepung": [{"jenis": "ponton|tanggul|mesin-kepung",
+   "aset": "skill/03-raw-asset/kepung/result/"
+   "20261226-umum-kepung-<jenis>-alpha.png",
+   "aset_ref": "...", "xy": [x, y], "tinggi": 120,
+   "kata_pemicu": "bridge of boats", "vo": "...",
+   "zoom_jenis": "war|micro"}] (opsional; simbol kepung
+   terkunci 2026-12-26 digambar di layer troop-banner §1N
+   gabung kanvas banner, di atas pin di bawah label;
+   validasi kepung_pakai penuh sebelum gambar, fail-closed
+   [vonis Skipper 2026-12-28 19:26 WIB "Aturan pakainya
+   terapkan ke renderer"]: kontinu/rel/sekuens, VO tanpa
+   aksi semantiknya, aset salah jenis, ford belum ada
+   asetnya, alpha sudut tidak bersih semua FAIL;
+   deklarasi memuat kepung[] apa adanya),
  "transisi": "zoom-kontinu"}
 Path relatif terhadap file beat JSON. Level dunia
 (frame_km >= 8000) wash tint saja tanpa border [LOCKED
@@ -103,6 +117,11 @@ _SHIELD = os.path.normpath(os.path.join(
     "creator", "scripts"))
 sys.path.insert(0, _SHIELD)
 from shield_flag_coa import validasi_coa_party  # noqa: E402
+_KEPUNG = os.path.normpath(os.path.join(
+    _HERE, "..", "..", "..", "..", "03-raw-asset", "kepung",
+    "creator", "scripts"))
+sys.path.insert(0, _KEPUNG)
+from kepung_pakai import validasi_kepung  # noqa: E402
 
 
 def _mode_uji(beat, cli=False):
@@ -181,10 +200,78 @@ def _validasi_lima_vonis(beat, mode_uji):
             "banner_status_kunci": BANNER_STATUS_KUNCI}
 
 
+def _kepung_entri(beat):
+    """Entri kepung[] beat (beat + sekuens), [] bila tidak ada."""
+    out = []
+    for sumber in (beat, beat.get("sekuens") or {}):
+        k = sumber.get("kepung")
+        if k:
+            out.extend(k if isinstance(k, list) else [k])
+    return out
+
+
+def _tolak_kepung_bukan_still(beat, jalur):
+    """Kepung war/micro still saja: beat kontinu/rel yang
+    membawa kepung[] ditolak jelas, tidak hilang diam-diam
+    (kepung-rules Kapan dipakai, vonis 2026-12-28 19:26)."""
+    if _kepung_entri(beat):
+        raise ValueError(
+            "kepung[] pada jalur %s ditolak: ponton/tanggul/"
+            "mesin-kepung war/micro saja bila aksinya "
+            "dinarasikan VO (kepung-rules Kapan dipakai, "
+            "vonis Skipper 2026-12-28 19:26 \"Aturan "
+            "pakainya terapkan ke renderer\")" % jalur)
+
+
+def _validasi_kepung_beat(beat):
+    """Validasi penuh kepung[] beat still sebelum gambar.
+
+    Satu definisi kepung_pakai sama gate 04/adapter:
+    jenis terkunci (ford FAIL belum ada aset), zoom
+    war/micro (entri zoom_jenis, fallback beat), kata_
+    pemicu semantik aksinya ada di vo entri/beat, aset +
+    aset_ref file terkunci persis jenisnya, tinggi>0, xy
+    sah. Fail-closed: satu galat = ValueError, tidak ada
+    simbol yang digambar sebagian."""
+    kepung = beat.get("kepung")
+    if kepung is None:
+        return []
+    if not isinstance(kepung, list):
+        raise ValueError("kepung bukan list: %r" % (kepung,))
+    zoom_beat = beat.get("zoom_jenis")
+    if zoom_beat is None and isinstance(beat.get("zoom"), dict):
+        zoom_beat = beat["zoom"].get("jenis")
+    galat = []
+    for it in kepung:
+        if not isinstance(it, dict):
+            galat.append("kepung entri %r bukan objek" % (it,))
+            continue
+        galat += validasi_kepung(
+            it, it.get("vo") or beat.get("vo"),
+            it.get("zoom_jenis") or zoom_beat,
+            aset_field="aset", cek_lonlat=False)
+        xy = it.get("xy")
+        if not (isinstance(xy, (list, tuple)) and len(xy) == 2
+                and all(isinstance(v, (int, float))
+                        and not isinstance(v, bool)
+                        and math.isfinite(v) for v in xy)):
+            galat.append(
+                "simbol %s xy %r invalid; xy panel dari "
+                "lonlat adapter wajib sah"
+                % (it.get("jenis"), xy))
+    if galat:
+        raise ValueError("kepung FAIL sebelum gambar: "
+                         + "; ".join(galat))
+    return kepung
+
+
 def render_beat_peta(beat, akar=".", mode_uji=False):
     """Render satu beat peta; kembalikan (frame, deklarasi)."""
     mode_uji = _mode_uji(beat, mode_uji)
     vonis = _validasi_lima_vonis(beat, mode_uji)
+    # Kepung divalidasi penuh sebelum apa pun digambar
+    # (fail-closed, vonis 2026-12-28 19:26).
+    kepung = _validasi_kepung_beat(beat)
     def path(p):
         return p if os.path.isabs(p) else os.path.join(akar, p)
 
@@ -283,6 +370,20 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
                         % (it.get("pihak"),
                            "; ".join(_tabrak)))
                 im = l1.copy(); im.alpha_composite(l2)
+            elif jenis == "kepung":
+                # Simbol kepung terkunci alpha terpisah:
+                # sudut wajib alpha 0 (kepung_check), sisa
+                # latar generatif FAIL sebelum gambar.
+                im = Image.open(aset(it["aset"])).convert("RGBA")
+                sudut = [im.getpixel(c)[3] for c in
+                         [(0, 0), (im.width - 1, 0),
+                          (0, im.height - 1),
+                          (im.width - 1, im.height - 1)]]
+                if any(sudut):
+                    raise ValueError(
+                        "kepung %s alpha sudut tidak bersih "
+                        "%r; aset terkunci alpha terpisah "
+                        "sudut 0" % (it.get("jenis"), sudut))
             else:
                 im = Image.open(aset(it["aset"])).convert("RGBA")
             t = int(it.get("tinggi", im.height))
@@ -292,6 +393,18 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
             cv.alpha_composite(im, (int(x), int(y)))
         return np.asarray(cv)
     troop_rgba = kanvas(beat.get("banner"), "banner")
+    # Kepung satu layer troop-banner §1N dengan banner
+    # (di atas pin-kota, di bawah label): gabung kanvas
+    # banner, kepung digambar sesudah banner.
+    kepung_rgba = kanvas(kepung, "kepung")
+    if kepung_rgba is not None:
+        if troop_rgba is None:
+            troop_rgba = kepung_rgba
+        else:
+            _gabung = Image.fromarray(troop_rgba)
+            _gabung.alpha_composite(
+                Image.fromarray(kepung_rgba))
+            troop_rgba = np.asarray(_gabung)
     pin_rgba = kanvas(beat.get("pin"), "pin")
     jalan_rgba = None
     if beat.get("jalan"):
@@ -348,6 +461,10 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
                    if isinstance(b, dict) else b
                    for b in beat.get("banner") or []],
         "pin": beat.get("pin") or [],
+        # Kepung apa adanya dari beat (jenis/aset/aset_ref/
+        # xy/tinggi/kata_pemicu/vo/zoom_jenis) untuk gate
+        # 08/mata Skipper; layer troop-banner §1N.
+        "kepung": kepung,
         "provenance": hasil["provenance"],
         "jalur_render": "05-video-creator/motion/creator/"
                         "scripts/render_frame_peta.py -> "
@@ -365,6 +482,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
                                       chip_pada, cue_sfx,
                                       render_sekuens, timing_wash,
                                       FONT_CHIP)
+    _tolak_kepung_bukan_still(beat, "sekuens kontinu")
     sek = beat["sekuens"]
     bakar = _bakar_subtitle(beat, mode_uji)
     mode_uji = _mode_uji(beat, mode_uji)
@@ -632,6 +750,7 @@ def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
     Subtitle/label UJI tidak dibakar segmen ini walau
     mode_uji (status HELD aset): burn-in assembly 07.
     Deklarasi memuat urutan/fase/aset/cue SFX momen zoom."""
+    _tolak_kepung_bukan_still(beat, "rel prolog")
     import subprocess
     mode_uji = _mode_uji(beat, mode_uji)
     vonis = _validasi_lima_vonis(beat, mode_uji)

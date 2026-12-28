@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.19.15] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:26 WIB persis: "Aturan pakainya terapkan ke renderer". Tanpa commit/push.
+- What: registri cacat baris aac kepung-renderer + checklist pra-tampil butir 41 kepung-aturan-pakai-renderer; tes checklist 41 butir.
+- Why: preventif simbol kepung tampil tanpa aksi VO/zoom salah/aset salah jenis atau hilang diam-diam tidak terulang.
+
 ## [1.19.14] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:09 WIB persis: "Perbaiki yang basi. Sebenarnta footage ini sebagai data aja ga sih? Jadi tidak diterapkan secara langsung ke video?". Tanpa push.

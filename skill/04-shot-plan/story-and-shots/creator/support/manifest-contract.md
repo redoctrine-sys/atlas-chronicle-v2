@@ -473,19 +473,36 @@ MEASURED — FAIL only enforces [LOCKED] rules (lane A).
 
 Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
 - `simbol[]{jenis, pihak, di, kata_pemicu, mulai, selesai,
-  skematik}` — `jenis: panah-serang|panah-flank|panah-mundur|
-  panah-rout|panah-tembakan|kapal|ponton|tanggul|mesin-kepung|
-  ford|contact|pin-besar|pin-sedang|pin-kecil`. Unknown jenis
+  skematik, lonlat, tinggi, aset_ref}` — `jenis:
+  panah-serang|panah-flank|panah-mundur|panah-rout|
+  panah-tembakan|kapal|ponton|tanggul|mesin-kepung|ford|
+  contact|pin-besar|pin-sedang|pin-kecil`. Unknown jenis
   FAILs. Api dihapus semua termasuk Baghdad [LOCKED Skipper
   2026-12-27]: furniture `pin-api`, simbol `api`, and efek
   `api-berdenyut` FAIL unconditionally — a city pin beside them
   does not save them; they are not contract vocabulary.
-  kepung/ford without `kata_pemicu` in the VO FAILs (used when
-  narrated); panah on prolog/rel FAILs, on kontinu WARNs [TEST];
-  contact on kontinu WARNs [TEST pending Skipper: cut to war or
-  no mark]. `ford`/neutral-march/flood assets are BELUM ADA —
-  schematic code symbol + `skematik: true` only until Skipper
-  verdicts a form.
+  Kepung ponton/tanggul/mesin-kepung [vonis Skipper
+  2026-12-28 19:26 WIB "Aturan pakainya terapkan ke
+  renderer", satu definisi `03-raw-asset/kepung/creator/
+  scripts/kepung_pakai.py` gate 04 + adapter + renderer]:
+  war/micro saja, `kata_pemicu` semantik aksinya wajib di VO
+  (ponton=jembatan perahu/ponton/bridge of boats/boat
+  bridge, tanggul=tanggul/pekerjaan tanah/earthwork/ramp/
+  dike, mesin-kepung=trebuchet/katapel/catapult/mesin
+  kepung/siege engine; kata generik dikepung/besieged/
+  crossed saja FAILs), `lonlat` sah, `tinggi`>0, `aset_ref`
+  file terkunci persis jenisnya
+  (`20261226-umum-kepung-<jenis>-alpha.png`). Adapter
+  memetakannya ke beat still `kepung[]{jenis,aset,aset_ref,
+  xy,tinggi,kata_pemicu,vo,zoom_jenis}` + asal_aset; beat
+  kontinu ber-simbol kepung ditolak jelas. Panah on
+  prolog/rel FAILs, on kontinu WARNs [TEST]; contact on
+  kontinu WARNs [TEST pending Skipper: cut to war or no
+  mark]. `ford`/neutral-march/flood assets are BELUM ADA —
+  ford schematic + `skematik: true` tercatat belum ada only
+  until Skipper verdicts a form; ford claiming a locked
+  kepung asset/`status_kunci` terkunci FAILs, and the
+  renderer never draws ford.
 - `identitas_pihak[]{pihak, cara, alasan}` — `cara:
   label-wilayah|banner-nama|label-pasukan|popup|kartu-tokoh`.
   Banner-nama introduces/re-anchors a party (record `alasan` for

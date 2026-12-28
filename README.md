@@ -86,6 +86,8 @@ fixtures in `scripts/tests/run_fixtures.py`).
 | Work results | producing skill's `result/` (naming below) |
 | Rendered block proof clips | `skill/block-result/` (rak root skill, bukan tahap) |
 | Root structure/workflow/versioning rules | this README |
+| New-episode checklist (what must be made/filled per episode) | `CHECKLIST-EPISODE-BARU.md` (root; pointers only, rules stay in owning skills) |
+| External-data manifest (data production needs but the repo lacks) | `MANIFEST-DATA-LUAR.md` (root) |
 
 Similar-boundary rulings (the places wrong-foldering happens):
 
@@ -244,11 +246,20 @@ git lfs pull        # binary raw-asset/block-result adalah objek LFS;
                     # tanpa ini font/peta terbaca pointer, bukan file
 ```
 
+Episode selain Baghdad: isi `CHECKLIST-EPISODE-BARU.md`
+(PARTIES, alias, tahun mask, road, daftar kota, `data_blok`,
+collage Rel, thumbnail, leksikon, periode flag) sebelum
+produksi; data yang tidak ada di repo (tile DEM, Natural
+Earth, Cliopatria, road) terinventaris di
+`MANIFEST-DATA-LUAR.md` — clone bersih belum bisa membuat
+ulang panel/mask/road tanpanya.
+
 Baca berurutan: README ini -> README tahap -> README skill
 -> `SKILL.md` skill itu -> file aturan yang ditunjuknya.
 Contoh plan prolog yang berlaku:
-`skill/04-shot-plan/story-and-shots/result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v2.0.0.json`
-(v1.0.0 di folder yang sama SUPERSEDED, jangan ditiru).
+`skill/04-shot-plan/story-and-shots/result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
+(v2.0.0/v1.0.0 di folder yang sama SUPERSEDED bentuk lama,
+jangan ditiru).
 
 Perintah yang ada (dari root repo):
 

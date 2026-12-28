@@ -1,5 +1,22 @@
 # Changelog — environment
 
+## [6.33.2] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:52 WIB persis: "Selidik dan perbaiki dong". Tanpa push.
+- What: selisih 6 mask (latin/mongol/teutonic) diselidiki: rasterisasi ImageDraw.polygon Pillow 13.0.0 (venv tools) beda 1 px kanvas 2x dari Pillow 10.2.0 (python sistem, pembuat mask repo); koordinat/globe/RNG identik. `buat_mask_wilayah.py` memin numpy 1.26.4 + Pillow 10.2.0 (VERSI_REPRODUCE), menolak exit 2 bila versi beda kecuali `--izinkan-versi-beda`, mencatat versi di metadata; jalan ulang versi pin dari dataset fetch = 24/24 PNG identik oid LFS repo. MANIFEST-DATA-LUAR dibetulkan.
+- Why: mask reproduce byte-identik hanya dengan versi library pembuatnya; beda versi tidak boleh diam-diam menghasilkan mask beda.
+
+## [6.33.1] - 2026-12-28
+
+- Who: Kowalski, izin Skipper 2026-12-28 19:45 WIB persis: "Aku izinkan". Tanpa push.
+- What: fetch sungguhan HOME kosong + uji panel/mask; sha hasil fetch + bukti di MANIFEST-DATA-LUAR root. Kode tidak berubah.
+- Why: script fetch terbukti jalan terhadap sumber asli, bukan hanya tes dummy.
+
+## [6.33.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:41 WIB persis: "Lah? Perbaiki dong". Tanpa push.
+- What: `model_30s.cek_satu_proyeksi_zoom` menolak panel robinson1920 apa pun; `creator/scripts/fetch_data_luar.py` + `review-qc/tests/test_fetch_data_luar.py` sesuai MANIFEST-DATA-LUAR (nol unduhan tanpa `--izinkan-unduh`).
+- Why: satu proyeksi Mercator terkunci; data luar harus bisa diambil ulang dari clone dengan provenance.
 
 ## [6.32.1] - 2026-12-28
 

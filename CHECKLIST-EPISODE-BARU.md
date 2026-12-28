@@ -1,0 +1,55 @@
+# Checklist episode baru
+
+Satu daftar yang wajib diisi/dibuat baru sebelum episode selain
+Baghdad (1251–1264) diproduksi. Sumber celah: review Sonnet
+2026-12-28 blocker 5 (`20261228-review-sonnet-repo-cukup-detail-
+agent-episode-berbeda.md` §4–§5). File ini daftar periksa, bukan
+rumah aturan: aturan tetap di skill pemiliknya, di sini hanya
+penunjuk + bukti selesai. Data di luar repo: `MANIFEST-DATA-LUAR.md`.
+
+Cara pakai: salin tabel ini ke catatan episode, isi kolom
+"Episode ini" per baris. Baris kosong = belum siap, bukan lolos
+diam-diam. Jangan menyalin data Baghdad (header `episode`,
+`data_blok`, mask, road, panel) ke episode lain.
+
+| # | Wajib dibuat/diisi baru | Rumah / penunjuk | Keadaan sekarang (celah) | Bukti selesai |
+|---|---|---|---|---|
+| 1 | **PARTIES**: registri pihak episode ini (id kanonik → aset coa/flag persisnya) | `skill/03-raw-asset/shield/creator/scripts/shield_flag_coa.py` `PARTIES` | Isinya 18 pihak Baghdad saja; pihak baru tidak dikenal gate/renderer | Setiap pihak yang disebut VO/plan ada di `PARTIES`, aset sumbernya ada di `coa/result/` atau `flag/result/`, token shield ter-render + entri MANIFEST shield |
+| 2 | **Alias**: nama bukti VO per pihak (ejaan yang benar-benar diucapkan) | `skill/03-raw-asset/environment/creator/scripts/tier_render.py` `NEGARA_ALIAS` | 18 pihak Baghdad + `ayyubid`/`france`; kata ambigu ("song", "latin", "china") sengaja bukan bukti | Alias tiap pihak baru tercatat; uji mask-gate lolos untuk nama VO episode ini dan gagal untuk pihak tak disebut |
+| 3 | **Tahun mask**: tahun irisan mask wilayah episode ini + pemetaan id→nama Cliopatria | `skill/03-raw-asset/environment/creator/scripts/buat_mask_wilayah.py` (`TAHUN`, `PETA_NAMA`) | `TAHUN = (1258, 1264)` tertanam di kode; mask yang ada bernama/berisi Baghdad, status TEST | Mask per pihak+tahun episode ini terbuat dari Cliopatria (lihat manifest data luar), metadata mencatat rentang FromYear–ToYear + pihak BELUM ADA beserta alasannya; poligon tak dikarang |
+| 4 | **Road**: layer jalan alpha wilayah episode ini | `skill/03-raw-asset/environment/result/road/` | Hanya dua alpha Baghdad (zoom dekat/luas); **script pembuat road BELUM ADA** di repo (manifest data luar) | Road episode ini ada + asal datanya tercatat, atau dinyatakan BELUM ADA tertulis di plan (bukan road Baghdad dipakai ulang) |
+| 5 | **Daftar kota**: kota label per wilayah/zoom episode ini (nama, lon/lat, kelas penting/cerita/tambahan) | `skill/03-raw-asset/environment/result/kota/20261226-umum-environment-kota-koordinat-zoom-kontinu.json` | Daftar umum terkunci 2026-12-21, sumber koordinat asli tidak tercatat di file itu; cakupan wilayah episode baru belum tentu cukup | Wilayah frame episode ini tercek: kota penting/cerita ada, koordinat terverifikasi, kekurangan dicatat — bukan diasumsikan lengkap |
+| 6 | **`data_blok`** per beat: subjek kota, kota regional/lokal, label wilayah + koordinatnya, sungai wajib, chip tanggal, prioritas label | beat shot-plan 04; cek di `environment/creator/scripts/model_30s.py` (Daftar Sonnet 1–9) | Nama/daftar sudah pindah dari engine ke `data_blok`, tetapi contoh yang ada data Baghdad; gate Sonnet 1–9 hanya jalan bila beat menulis `cek_sonnet_1_9` | Tiap beat zoom episode ini mengisi `data_blok`-nya sendiri + flag ceknya; tidak ada nama Baghdad tersisa di data blok |
+| 7 | **Collage Rel Timeline**: kartu peristiwa episode ini (tahun, caption, still, posisi) | `skill/03-raw-asset/rel-timeline/creator/scripts/rel_timeline_ref.py` (`TICKS`, `PERIODS`, `CARDS`) | Peristiwa Baghdad 1251–1264 ditulis di kode, termasuk placeholder blok lama | Collage episode ini ter-render dari datanya sendiri; still tiap kartu ada; tidak ada kartu/tahun Baghdad tersisa |
+| 8 | **Thumbnail (Rel Thumbnail)**: layer font judul episode ini saja | `skill/03-raw-asset/rel-thumbnail/creator/rel-thumbnail-rules.md` | Terkunci: per episode hanya font digenerate ulang, background+wash tetap; script komposit multiply belum tersimpan, render ulang gabungan BELUM TERBUKTI | Font judul baru terverifikasi huruf per huruf + gabungan ter-render dengan script multiply di `creator/scripts/` + catatan sha256 layer vs MANIFEST |
+| 9 | **Leksikon VO**: daftar kata/nama sulit episode ini + cara bacanya | skill 02 voice-over (di luar salinan sparse ini) | Review Sonnet: file leksikon `.tsv` yang dirujuk SKILL 02 tidak ada; layanan TTS di balik suara terkunci "Helio" tidak disebut di repo | Leksikon episode ini ada di rumahnya dan dirujuk plan VO; nama pihak/kota episode ini tercakup. Layanan/ID suara: catat apa adanya bila sudah diketahui, jangan karang |
+| 10 | **Periode flag**: rentang tahun episode + daftar tolak flag anakronistik untuk periode itu | `skill/03-raw-asset/flag/creator/scripts/flag_periode.py` + `flag-rules.md` | Gate sekarang khusus episode 2: `PERIODE_AWAL, PERIODE_AKHIR = 1251, 1264`, daftar tolak pasca-1264; episode 1 (1204) lolos tanpa dicek, dan header `episode: 2` tersalin membuat batas Baghdad yang dipakai | Periode episode ini dinyatakan di header plan dan gate membacanya; fixture flag anakronistik periode ini FAIL, flag pihak periode lolos |
+
+## Contoh celah: Venice (episode 1204)
+
+Venice membuktikan checklist ini perlu — asetnya sebagian ada,
+registrinya tidak:
+
+- Flag EU4 ada: `skill/03-raw-asset/flag/result/VEN-venice.png`.
+- Kota ada: "Venice" 12.34, 45.44 kelas cerita di daftar kota
+  (`result/kota/…zoom-kontinu.json`, region france).
+- **Tidak ada** di `PARTIES` (`shield_flag_coa.py`, 18 pihak
+  Baghdad) dan **tidak ada** di `NEGARA_ALIAS` (`tier_render.py`).
+  Pembanding: `france` ada sebagai alias tetapi tidak ada di
+  `PARTIES` — dua registri bisa tidak sinkron.
+- Akibatnya beat Venice hari ini: mask-gate menolak/tidak
+  mengenalnya, token shield tidak ter-render, `coa_id` tidak sah
+  di gate 04/renderer — walau flag dan kotanya sudah di repo.
+
+Menutup Venice = baris 1, 2, 3, 9, 10 di atas untuk pihak itu
+(PARTIES + alias + mask tahun 1204 + leksikon + periode flag),
+bukan sekadar menunjuk file flag yang sudah ada.
+
+## Di luar daftar ini
+
+Still, family tree, dan kartu tokoh memang per episode menurut
+repo, tetapi rumah aturannya di skill masing-masing
+(`03-raw-asset/still/` dst) — checklist ini hanya memuat yang
+review Sonnet buktikan tertanam Baghdad atau hilang. Renderer
+still/data/Rel antarblok dan contoh rantai utuh adalah blocker
+lain (3 dan 4), bukan baris checklist ini.

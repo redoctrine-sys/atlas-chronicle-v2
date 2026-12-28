@@ -42,6 +42,27 @@ furniture (kompas) in `../environment/`, labels in
 - Simbol kepung tidak menggantikan ring pengepung; shot
   pengepungan tetap wajib tertutup (acting-troops law,
   home di motion constraint-rules).
+- [Vonis Skipper 2026-12-28 19:26 WIB persis: "Aturan
+  pakainya terapkan ke renderer"] Aturan kapan-pakai di
+  atas kini ditegakkan mesin satu definisi
+  `creator/scripts/kepung_pakai.py` di tiga pintu: gate
+  04 `shotplan_check.py` (simbol ponton/tanggul/mesin-
+  kepung wajib zoom war/micro, kata_pemicu semantik
+  aksinya di VO — "dikepung"/"besieged"/"crossed" saja
+  FAIL — lonlat sah, tinggi>0, aset_ref file terkunci
+  persis jenisnya; ford hanya skematik tercatat belum
+  ada, klaim aset terkunci FAIL), adapter
+  `plan_ke_beat.py` (simbol kepung -> beat still
+  kepung[] xy dari lonlat panel + asal_aset; beat
+  kontinu ber-kepung ditolak jelas, tidak hilang
+  diam-diam), dan renderer sah `render_frame_peta.py`
+  (kepung[] digambar layer troop-banner §1N gabung
+  kanvas banner, di atas pin di bawah label; validasi
+  penuh fail-closed sebelum gambar termasuk alpha sudut
+  bersih; deklarasi memuat kepung[] apa adanya).
+  Ponton [TEST pending Skipper] di atas tetap statusnya:
+  yang diterapkan vonis ini adalah aturan pakainya ke
+  renderer, bukan penguncian baru.
 - Vonis 19:56 hanya mengunci tiga simbol ini. Status
   terkini tetangga: contact terkunci di `../panah-contact/`,
   kompas terkunci di `../environment/` §1A; scale bar

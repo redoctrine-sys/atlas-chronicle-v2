@@ -716,9 +716,11 @@ sebelumnya):
   model acuan, deklarasi wajib di gate model_30s.
   * Kamera zoom: ease cubic-in-out (4t^3 / 1-(-2t+2)^3/2),
     skala interpolasi LOG-linear antar span, anchor kota
-    tujuan lerp linear mengikuti e, proyeksi morph
-    Robinson->Mercator linear terhadap e yang sama (bukan
-    dua tween terpisah); settle diam 6 frame di awal zoom
+    tujuan lerp linear mengikuti e, satu proyeksi Mercator
+    sepanjang leg zoom (world DEM Mercator terkunci Skipper
+    2026-12-28 09:32 "Gapapa" + 10:37 seam P-R; proyeksi
+    morph Robinson->Mercator linear terhadap e SUPERSEDED
+    2026-12-28); settle diam 6 frame di awal zoom
     + 7 frame di akhir zoom sebelum blend ujung 7/8 frame.
   * Match-zoom Rel Timeline: durasi 3,2 detik, ease
     smoothstep t^2(3-2t), skala log, pusat tile -> pusat

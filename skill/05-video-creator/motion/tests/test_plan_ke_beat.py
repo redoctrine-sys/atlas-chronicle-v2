@@ -157,6 +157,12 @@ def main():
 
     # --- span bukan dari bbox / label miskin / overlay ---
     for mutasi, kata in (
+            # Robinson superseded (Skipper 2026-12-28
+            # 19:41): semua panel robinson1920 ditolak
+            # adapter, bukan hanya campuran.
+            (lambda b: [p.update(proyeksi="robinson1920")
+                        for p in b["panel"]],
+             "robinson1920"),
             (lambda b: b["panel"][1].update(span_deg=99),
              "span_deg"),
             (lambda b: b.update(labels=b["labels"][:5]),
@@ -173,6 +179,15 @@ def main():
         bx, rx = pb.konversi(planx, vo, assets, mode="uji")
         assert bx == [] and any(kata in d
                                 for d in rx["ditolak"]), rx
+    assert pb.PROYEKSI_PANEL == ("mercator",)
+    try:
+        pb.xy_dari_lonlat_panel(
+            44.36, 33.31,
+            {"proyeksi": "robinson1920",
+             "bbox": [-180, -58, 180, 84]})
+        raise AssertionError("xy panel Robinson lolos adapter")
+    except pb.TolakBeat as e:
+        assert "robinson1920" in str(e), e
 
     # --- banner kain + jejak sekuens tersambung (B1) ---
     pasukan = [{"pihak": "mongol", "unit_id": "mongol-1",

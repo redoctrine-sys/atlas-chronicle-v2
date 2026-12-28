@@ -12,7 +12,16 @@ JSON yang benar-benar dibaca render_frame_peta.py:
   skema grammar_temporal_30s.
 - beat peta war/micro -> beat still render_frame_peta
   {base, frame_km, areas, labels[xy], pin[xy], jalan,
-  banner[layer1,layer2,xy]} (rename layer*_ref di sini).
+  banner[layer1,layer2,xy], kepung[jenis,aset,aset_ref,xy,
+  tinggi,kata_pemicu,vo,zoom_jenis]} (rename layer*_ref di
+  sini). Simbol kepung ponton/tanggul/mesin-kepung
+  divalidasi kepung_pakai yang sama dengan gate 04 +
+  renderer (vonis Skipper 2026-12-28 19:26 WIB "Aturan
+  pakainya terapkan ke renderer"): war/micro saja, aksi
+  dinarasikan VO, aset file terkunci persis jenisnya
+  ter-resolve manifest; beat kontinu ber-simbol kepung
+  DITOLAK jelas, ford ditolak belum ada asetnya — tidak
+  ada simbol kepung yang hilang diam-diam.
 - beat rel prolog (P-R) -> beat rel_prolog render_frame_peta
   {kode, urutan_prolog, rel_prolog{thumbnail, timeline,
   world, tile_prolog, tile_rect_collage, map_rect_collage,
@@ -85,6 +94,10 @@ sys.path.insert(0, str(SKILL / "04-shot-plan" / "story-and-shots"
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "shield"
                        / "creator" / "scripts"))
 from shield_flag_coa import validasi_coa_party  # noqa: E402
+sys.path.insert(0, str(SKILL / "03-raw-asset" / "kepung"
+                       / "creator" / "scripts"))
+from kepung_pakai import (JENIS_KEPUNG, aset_persis_jenis,  # noqa: E402
+                          validasi_kepung)
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "banner-label"
                        / "creator" / "scripts"))
 from tier_render import canonical_negara  # noqa: E402
@@ -139,7 +152,8 @@ def xy_dari_lonlat(lon, lat, bbox, ukuran=UKURAN_FRAME):
                   / (_merc(bbox[3]) - _merc(bbox[1])) * h, 2)]
 
 
-# Robinson world palet v4: salinan tabel
+# Robinson world palet v4 LEGACY aset lama saja (bukan
+# jalur panel): salinan tabel
 # grammar_temporal_30s.xy_robinson1920 /
 # base_map_palet_v4.robinson1920, kesamaan dites.
 _ROBINSON_RX = (1.0000, 0.9986, 0.9954, 0.9900, 0.9822,
@@ -150,7 +164,9 @@ _ROBINSON_RY = (0.0000, 0.0620, 0.1240, 0.1860, 0.2480,
                 0.3100, 0.3720, 0.4340, 0.4958, 0.5571,
                 0.6176, 0.6769, 0.7346, 0.7903, 0.8435,
                 0.8936, 0.9394, 0.9761, 1.0)
-PROYEKSI_PANEL = ("mercator", "robinson1920")
+# Hanya Mercator: Robinson superseded, panel robinson1920
+# ditolak apa pun (Skipper 2026-12-28 19:41).
+PROYEKSI_PANEL = ("mercator",)
 
 
 def xy_robinson1920(lon, lat, ukuran=UKURAN_FRAME):
@@ -168,15 +184,17 @@ def xy_robinson1920(lon, lat, ukuran=UKURAN_FRAME):
 
 
 def xy_dari_lonlat_panel(lon, lat, panel, ukuran=UKURAN_FRAME):
-    """Lonlat -> xy menurut proyeksi panel terdeklarasi.
-    Panel world Robinson dihitung Mercator menunjuk
-    Madagaskar (cacat Skipper 2026-12-28)."""
+    """Lonlat -> xy panel Mercator; proyeksi lain ditolak.
+
+    Robinson superseded (Skipper 2026-12-28 19:41):
+    xy_robinson1920 tinggal legacy aset lama, tidak
+    dipakai jalur panel.
+    """
     proy = panel.get("proyeksi", "mercator")
-    if proy == "robinson1920":
-        return xy_robinson1920(lon, lat, ukuran)
     if proy == "mercator":
         return xy_dari_lonlat(lon, lat, panel["bbox"], ukuran)
-    raise TolakBeat("proyeksi panel %r tidak dikenal; wajib %r"
+    raise TolakBeat("proyeksi panel %r ditolak; jalur panel "
+                    "hanya %r (Robinson superseded)"
                     % (proy, PROYEKSI_PANEL))
 
 
@@ -448,11 +466,12 @@ class Adapter:
             if proy not in PROYEKSI_PANEL:
                 raise TolakBeat(
                     f"{kode}: panel[{i}] proyeksi {proy!r} "
-                    f"tidak dikenal; wajib {PROYEKSI_PANEL}")
+                    f"ditolak; jalur panel hanya "
+                    f"{PROYEKSI_PANEL} (Robinson superseded)")
             span = round(p["bbox"][2] - p["bbox"][0], 6)
-            # World Mercator sah: vonis Skipper 2026-12-28
-            # "Gapapa" supersedes wajib-Robinson; anchor
-            # tetap diverifikasi cocok proyeksi panel.
+            # Hanya Mercator sah: vonis Skipper 2026-12-28
+            # "Gapapa" + 19:41 Robinson superseded ditolak
+            # apa pun; anchor diverifikasi cocok Mercator.
             if _num(p.get("span_deg")) and abs(
                     p["span_deg"] - span) > 0.01:
                 raise TolakBeat(
@@ -775,6 +794,56 @@ class Adapter:
             raise TolakBeat(f"{kode}: furniture city-pin "
                             "tampil tapi pin[] kosong")
         return labels, pin, jalan
+
+    def kepung(self, kode, beat, panel, asal):
+        """Simbol kepung shot-plan -> beat still kepung[].
+
+        Validasi kepung_pakai sama gate 04/renderer (vonis
+        Skipper 2026-12-28 19:26): war/micro saja, kata_
+        pemicu semantik aksinya di VO, lonlat sah, tinggi>0,
+        aset_ref file terkunci persis jenisnya; ford
+        ditolak belum ada asetnya. Aset di-resolve lewat
+        manifest seperti pin (resolve), path hasil resolve
+        wajib tetap file terkunci jenis itu. xy dari lonlat
+        panel pertama (beat still satu panel)."""
+        simbol = beat.get("simbol") or []
+        if not isinstance(simbol, list):
+            raise TolakBeat(f"{kode}: simbol bukan list; "
+                            "simbol kepung tidak bisa dicek")
+        zoom_jenis = (beat.get("zoom") or {}).get("jenis") \
+            if isinstance(beat.get("zoom"), dict) else None
+        out = []
+        for s in simbol:
+            if not isinstance(s, dict) \
+                    or s.get("jenis") not in JENIS_KEPUNG:
+                continue
+            jenis = s["jenis"]
+            galat = validasi_kepung(s, beat.get("vo"),
+                                    zoom_jenis)
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            path, _e, status = self.resolve(
+                kode, f"kepung {jenis} aset_ref",
+                s.get("aset_ref"))
+            if not aset_persis_jenis(jenis, path):
+                raise TolakBeat(
+                    f"{kode}: kepung {jenis} aset_ref "
+                    f"{s.get('aset_ref')!r} ter-resolve ke "
+                    f"{path!r}, bukan file terkunci persis "
+                    "jenisnya di manifest 03")
+            self._asal(asal, s["aset_ref"], path, status,
+                       "kepung")
+            out.append({
+                "jenis": jenis, "aset": path,
+                "aset_ref": s["aset_ref"],
+                "xy": xy_dari_lonlat_panel(
+                    s["lonlat"][0], s["lonlat"][1], panel[0]),
+                "lonlat": list(s["lonlat"]),
+                "tinggi": s["tinggi"],
+                "kata_pemicu": s["kata_pemicu"],
+                "vo": beat.get("vo") or "",
+                "zoom_jenis": zoom_jenis})
+        return out
 
     def pasukan(self, kode, beat, panel, asal, sekuens):
         """Banner kain pasukan -> beat renderer.
@@ -1128,6 +1197,19 @@ class Adapter:
             return None
         z = beat.get("zoom") or {}
         kontinu = z.get("jenis") == "kontinu"
+        if kontinu and isinstance(beat.get("simbol"), list) \
+                and any(isinstance(s, dict)
+                        and s.get("jenis") in JENIS_KEPUNG
+                        for s in beat["simbol"]):
+            # Kepung war/micro saja (kepung-rules Kapan
+            # dipakai, vonis 2026-12-28 19:26): ditolak
+            # jelas di sini, bukan hilang diam-diam dari
+            # sekuens grammar.
+            raise TolakBeat(
+                f"{kode}: simbol kepung pada beat kontinu "
+                "ditolak: ponton/tanggul/mesin-kepung "
+                "war/micro saja bila aksinya dinarasikan VO "
+                "(kepung-rules; ford belum ada asetnya)")
         if kontinu and z.get("gerak") == "tahan":
             self.report["held"].append(
                 f"{kode}: beat kontinu gerak=tahan HELD: "
@@ -1212,6 +1294,7 @@ class Adapter:
         else:
             banner = self.pasukan(kode, beat, panel, asal,
                                   sekuens=False)
+            kepung = self.kepung(kode, beat, panel, asal)
             kepala.update({
                 "frame_km": beat.get("frame_km"),
                 "base": panel[0]["base"],
@@ -1229,6 +1312,7 @@ class Adapter:
                            "bbox": jalan["bbox"]}
                           if jalan else None),
                 "banner": banner,
+                "kepung": kepung,
                 "transisi": "still"})
             if chip or subtitle:
                 self.report["not_measured"].append(

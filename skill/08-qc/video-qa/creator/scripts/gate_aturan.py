@@ -1850,12 +1850,12 @@ def cek_beat_aturan(beat, shot=None):
                 % (bid, _cov,
                    TEPI_PANEL_MAKS_GRADIEN_COVERAGE))
         # --- jalur kamera anchor monoton ---------------------
-    # Panel world Robinson dihitung Mercator menggeser
-    # anchor Baghdad (1174,348) ke Madagaskar (1197,600):
-    # zoom detour baru berganti Baghdad (cacat Skipper
-    # 2026-12-28). Panel terdeklarasi dinilai: proyeksi
-    # sah (world Mercator DEM vonis Skipper 2026-12-28),
-    # anchor_xy cocok
+    # Anchor salah proyeksi menggeser Baghdad ke
+    # Madagaskar: zoom detour (cacat Skipper 2026-12-28).
+    # Panel terdeklarasi dinilai: hanya 'mercator' sah
+    # (world DEM Mercator vonis Skipper 2026-12-28;
+    # Robinson superseded, panel robinson1920 FAIL apa
+    # pun — 2026-12-28 19:41), anchor_xy cocok
     # proyeksi anchor_lonlat <=12px (checker), posisi
     # layar anchor monoton mendekati anchor panel akhir.
     for _s in _sumber:
@@ -1864,15 +1864,23 @@ def cek_beat_aturan(beat, shot=None):
             if isinstance(_s, dict) else None
         if not (isinstance(_panel, list) and len(_panel) >= 2
                 and all(isinstance(x, dict) for x in _panel)):
+            # Panel tunggal pun: robinson1920 tetap FAIL.
+            if isinstance(_panel, list) and _panel and all(
+                    isinstance(x, dict) for x in _panel):
+                for _g in _cek_satu_proyeksi(_panel):
+                    add('satu_proyeksi_zoom',
+                        '%s: %s' % (bid, _g))
             continue
         _akhir = _panel[-1].get('anchor_xy')
         _jarak_prev = None
         for _i, _p in enumerate(_panel):
             _proy = _p.get('proyeksi', 'mercator')
-            if _proy not in ('mercator', 'robinson1920'):
+            if _proy != 'mercator':
                 add('jalur_kamera',
-                    '%s: panel[%d] proyeksi %r tidak dikenal; '
-                    'wajib mercator/robinson1920' % (bid, _i, _proy))
+                    '%s: panel[%d] proyeksi %r ditolak; '
+                    'jalur panel hanya mercator '
+                    '(Robinson superseded)'
+                    % (bid, _i, _proy))
                 continue
             _ll, _xy = _p.get('anchor_lonlat'), _p.get('anchor_xy')
             if not (isinstance(_ll, (list, tuple)) and len(_ll) == 2
@@ -1949,10 +1957,14 @@ _ROBINSON_RY = (0.0000, 0.0620, 0.1240, 0.1860, 0.2480,
 
 
 def _xy_proyeksi_panel(lon, lat, panel):
-    """Lonlat -> xy frame 1920x1080 proyeksi panel
-    (salinan checker grammar_temporal_30s)."""
+    """Lonlat -> xy frame 1920x1080 panel Mercator
+    (salinan checker grammar_temporal_30s). Panel
+    robinson1920 ditolak gate di atas; tabel Robinson
+    di bawah legacy aset lama, bukan jalur panel."""
     import math as _math
-    if panel.get('proyeksi', 'mercator') == 'robinson1920':
+    if panel.get('proyeksi', 'mercator') != 'mercator':
+        return None, None
+    if False:  # legacy Robinson, tidak dipakai jalur panel
         _a = abs(lat)
         _i = min(int(_a // 5), 17)
         _f = (_a - _i * 5) / 5

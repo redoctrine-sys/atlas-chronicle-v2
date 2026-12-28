@@ -1,5 +1,11 @@
 # Changelog — kepung
 
+## [2.2.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:26 WIB persis: "Aturan pakainya terapkan ke renderer" (kategori 8 kepung). Tanpa commit/push.
+- What: modul validasi bersama creator/scripts/kepung_pakai.py (jenis->file terkunci persis, war/micro saja, kata_pemicu semantik aksi di VO, dikepung/besieged/crossed saja FAIL, lonlat/tinggi, ford ditolak belum ada aset + validasi ford skematik); kepung-rules propagasi renderer kini menggambar; tes test_kepung_pakai positif+negatif.
+- Why: aturan kapan-pakai ditegakkan gate 04 + adapter + renderer satu definisi, bukan catatan saja.
+
 ## [2.1.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

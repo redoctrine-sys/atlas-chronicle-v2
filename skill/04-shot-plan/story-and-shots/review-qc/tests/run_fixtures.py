@@ -1013,6 +1013,61 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-I kepung simbol without kata_pemicu in vo FAILs",
                rc == 1 and "kepung" in out, out)
+        # Kepung aturan pakai satu definisi kepung_pakai
+        # (vonis Skipper 2026-12-28 19:26 "Aturan pakainya
+        # terapkan ke renderer"): war/micro + aksi semantik
+        # VO + lonlat/tinggi + aset terkunci persis jenis.
+        _ponton = {"jenis": "ponton",
+                   "kata_pemicu": "bridge of boats",
+                   "lonlat": [44.3, 33.35], "tinggi": 90,
+                   "aset_ref": "skill/03-raw-asset/kepung/"
+                   "result/20261226-umum-kepung-ponton-"
+                   "alpha.png"}
+        m = copy.deepcopy(good)
+        m["beats"][2]["vo"] = ("Kitbuqa crossed on a bridge "
+                               "of boats.")
+        m["beats"][2]["simbol"] = [dict(_ponton)]
+        rc, out = probe(manifest=m)
+        expect("04-I kepung ponton war aksi VO aset terkunci PASSes",
+               rc == 0 and "simbol ponton" not in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["vo"] = ("In Baghdad, a bridge of boats "
+                               "spanned the river.")
+        m["beats"][1]["simbol"] = [dict(_ponton)]
+        rc, out = probe(manifest=m)
+        expect("04-I kepung ponton kontinu FAILs war/micro saja",
+               rc == 1 and "war/micro saja" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["simbol"] = [dict(_ponton,
+                                        kata_pemicu="crossed")]
+        rc, out = probe(manifest=m)
+        expect("04-I kepung ponton kata generik crossed FAILs",
+               rc == 1 and "bukan aksi" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["vo"] = ("Kitbuqa crossed on a bridge "
+                               "of boats.")
+        m["beats"][2]["simbol"] = [dict(
+            _ponton, aset_ref="skill/03-raw-asset/kepung/"
+            "result/20261226-umum-kepung-tanggul-alpha.png")]
+        rc, out = probe(manifest=m)
+        expect("04-I kepung ponton aset salah jenis FAILs",
+               rc == 1 and "bukan file terkunci persis" in out,
+               out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["simbol"] = [
+            {"jenis": "ford", "kata_pemicu": "crossed",
+             "skematik": True}]
+        rc, out = probe(manifest=m)
+        expect("04-I ford skematik tercatat belum ada PASSes",
+               rc == 0 and "simbol ford" not in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["simbol"] = [
+            {"jenis": "ford", "kata_pemicu": "crossed",
+             "skematik": True,
+             "aset_ref": _ponton["aset_ref"]}]
+        rc, out = probe(manifest=m)
+        expect("04-I ford klaim aset terkunci FAILs belum ada",
+               rc == 1 and "tidak boleh diklaim" in out, out)
         m = copy.deepcopy(good); m["beats"][1]["kredit_game"] = "ck3"
         m["beats"][1]["furniture"] += ["banner", "banner-nama"]
         m["beats"][1]["pasukan"] = [{"pihak": "mongol", "unit_id": "mongol-1", "negara": "mongol", "gerak": True,
@@ -1650,6 +1705,16 @@ def main():
         expect("04-P rel antarblok tanpa deklarasi prolog "
                "tidak dipaksa urutan PASS",
                rc == 0 and "urutan_prolog" not in out, out)
+        # Robinson superseded (Skipper 2026-12-28 19:41):
+        # semua panel robinson1920 FAIL gate 04, bukan
+        # hanya campuran Robinson->Mercator.
+        m = copy.deepcopy(good)
+        for panel in m["beats"][1].get("panel") or []:
+            panel["proyeksi"] = "robinson1920"
+        rc, out = probe(manifest=m)
+        expect("04-P semua panel Robinson FAIL",
+               rc == 1 and "robinson1920" in out
+               and "ditolak" in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

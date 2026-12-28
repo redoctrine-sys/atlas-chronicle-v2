@@ -1,13 +1,19 @@
 # Engine map — v1 split per v2 stage
 
 **STATUS: inventory, NOT canonical [Opus review 2026-12-26].**
-The engine does not run from v2 yet (import wiring not done,
-modules missing — see Adjustments). The executor stays v1,
-pinned in `skill/05-video-creator/motion/creator/support/`
-(`engine-executor.md` + `engine-pin.json`), until a running
-proof from v2 passes AND Skipper explicitly decides the
-migration (a passing proof alone does not move the executor). Nothing in this map may be called as
-the production engine before that proof.
+The v1 split copies below do not run as one engine from v2
+(import wiring not done, modules missing — see Adjustments);
+nothing in this map may be called as the production engine.
+**SUPERSEDED 2026-12-28:** the old text here ("the executor
+stays v1 … until a running proof from v2 passes AND Skipper
+explicitly decides the migration") no longer holds. Lawful
+renderer for episode 2+ is `render_frame_peta.py`
+(`skill/05-video-creator/motion/creator/scripts/`) [LOCKED
+Skipper 2026-12-28 07:03 WIB, lima vonis]; engine v1 is
+history/episode 1 only — do not call v1 for episode 2+. The
+pin record in `skill/05-video-creator/motion/creator/support/`
+(`engine-executor.md` + `engine-pin.json`) is kept as that
+history, not as a live executor instruction.
 
 Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
 23:21 WIB ("Oke coba pecah dulu").
@@ -15,7 +21,9 @@ Why: engine v1 was one block per episode (1204, 1258, Rel,
 ship, thumbnail); v2 is split per stage 01-08. Each module was
 copied into the `creator/scripts/` of the skill that owns its
 rules; its tests live in that skill's `tests/`. Copied for
-inventory — the copies are not called; only pinned v1 runs.
+inventory — the copies are not called. (At split time only
+pinned v1 ran; SUPERSEDED 2026-12-28 — episode 2+ renders
+via `render_frame_peta.py`, v1 is history/episode 1 only.)
 
 Source: v1 working tree `engines/` (HEAD 6268ab1 plus
 uncommitted working files, incl. the code-animation modules).
@@ -131,8 +139,7 @@ Superseded experiments:
    detects duplicate `.md` rules, so these pass silently.
 6. **Open, outside this lane** (recorded 2026-12-26 Opus fix
    review; owners are the named stages, not 00-tools):
-   `engine-executor.md`/`engine-pin.json` still deny inventory
-   copies exist in v2; `scripts/tests/run_e2e_fixture.py`
+   `scripts/tests/run_e2e_fixture.py`
    expects 7 manifests (17 exist) and crashes on a checkerless
    manifest; root README skill count (19 vs 28), stale
    icons/tokens + textures/frames row, and "README + TOOLS.md

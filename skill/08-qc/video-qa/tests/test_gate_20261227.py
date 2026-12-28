@@ -1199,9 +1199,11 @@ def main():
     _bukti_fase_kurang['bukti_segmen'] = {'segmen': 'prolog'}
     cek('NEGATIF bukti prolog fase rel kurang FAIL rel_prolog',
         'rel_prolog' in gates_beat(_bukti_fase_kurang))
-    # Cacat Skipper 2026-12-28: anchor world Mercator
-    # (1197,600 Madagaskar) FAIL jalur_kamera; Robinson
-    # Baghdad (1174,348) PASS.
+    # Cacat Skipper 2026-12-28: anchor salah proyeksi
+    # (1197,600 Madagaskar) FAIL jalur_kamera. Robinson
+    # superseded (19:41): panel robinson1920 FAIL apa
+    # pun walau anchor Baghdad Robinson (1174,348)
+    # benar; Mercator anchor benar PASS.
     _panel_salah = [
         {'span_deg': 360, 'proyeksi': 'robinson1920',
          'bbox': [-180, -58, 180, 84],
@@ -1211,28 +1213,41 @@ def main():
          'bbox': [32.36, 26.8, 56.36, 39.8],
          'anchor_lonlat': [44.36, 33.31],
          'anchor_xy': [960.0, 559.38]}]
-    cek('NEGATIF anchor world Madagaskar FAIL jalur_kamera',
+    cek('NEGATIF panel Robinson anchor Madagaskar FAIL jalur',
         'jalur_kamera' in gates_beat(
             beat_sah(panel=_panel_salah))
-        and 'Madagaskar' in _pesan(
+        and 'robinson1920' in _pesan(
             beat_sah(panel=_panel_salah), 'jalur_kamera'))
-    _panel_benar = [dict(_panel_salah[0],
-                         anchor_xy=[1173.89, 348.32]),
-                    _panel_salah[1]]
-    cek('POSITIF anchor world Robinson Baghdad PASS jalur',
+    _panel_robinson = [dict(_panel_salah[0],
+                            anchor_xy=[1173.89, 348.32]),
+                       _panel_salah[1]]
+    cek('NEGATIF panel Robinson anchor benar tetap FAIL',
+        {'jalur_kamera', 'satu_proyeksi_zoom'}
+        <= gates_beat(beat_sah(panel=_panel_robinson)))
+    cek('NEGATIF semua panel Robinson FAIL satu_proyeksi',
+        'satu_proyeksi_zoom' in gates_beat(beat_sah(panel=[
+            dict(p, proyeksi='robinson1920')
+            for p in _panel_robinson])))
+    cek('NEGATIF panel tunggal Robinson FAIL satu_proyeksi',
+        'satu_proyeksi_zoom' in gates_beat(
+            beat_sah(panel=_panel_robinson[:1])))
+    _panel_merc = [dict(_panel_salah[0],
+                        proyeksi='mercator'),
+                   _panel_salah[1]]
+    cek('POSITIF anchor world Mercator Baghdad PASS jalur',
         'jalur_kamera' not in gates_beat(
-            beat_sah(panel=_panel_benar)))
+            beat_sah(panel=_panel_merc)))
     # Smoothness + timing furniture (Skipper 2026-12-28
     # 08:59): tangga 5 panel tanpa pemetaan log-utuh FAIL
     # kontinuitas_zoom+timing_furniture; log-utuh PASS.
     _tangga = [
         {'span_deg': s, 'lebar_px': w,
-         'proyeksi': 'robinson1920' if s >= 180 else 'mercator',
+         'proyeksi': 'mercator',
          'bbox': [-180, -58, 180, 84] if s >= 180 else
                  [44.36 - s / 2, 33.31 - s * 0.27,
                   44.36 + s / 2, 33.31 + s * 0.27],
          'anchor_lonlat': [44.36, 33.31],
-         'anchor_xy': [1173.89, 348.32] if s >= 180
+         'anchor_xy': [1196.59, 599.84] if s >= 180
                       else [960.0, 540.0]}
         for s, w in [(360, 1920), (120, 3840), (64, 2560),
                      (40, 2560), (24, 2560)]]

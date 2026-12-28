@@ -61,6 +61,19 @@ Jalankan:
   CLIOPATRIA_GEOJSON=/path/cliopatria.geojson \
     python3 buat_mask_wilayah.py [--sheet /path/sheet-bukti.png]
 Butuh numpy + PIL saja.
+
+Reproduce byte-identik (selidik 2026-12-28, vonis Skipper 19:52
+"Selidik dan perbaiki dong"): mask repo dibuat numpy 1.26.4 +
+Pillow 10.2.0 (python sistem mesin ini) dan dengan versi itu
+24/24 PNG identik oid LFS repo. Dengan numpy 2.5.5 + Pillow
+13.0.0 (venv tools) 6 mask beda (latin/mongol/teutonic
+1258/1264): koordinat px_parts, outline globe, dan stream RNG
+identik, tetapi rasterisasi ImageDraw.polygon Pillow beda 1 px
+di kanvas 2x untuk ketiga polity itu. Jadi versi dipin di
+VERSI_REPRODUCE dan skrip menolak jalan (exit 2) bila versi
+berbeda, kecuali --izinkan-versi-beda dinyatakan eksplisit;
+versi yang dipakai selalu dicatat di metadata. Jangan bangun
+mask dengan venv panel (OpenCV) — mask tidak butuh cv2.
 """
 import argparse
 import hashlib
@@ -72,7 +85,11 @@ import unicodedata
 import zlib
 
 import numpy as np
+import PIL
 from PIL import Image, ImageChops, ImageDraw, ImageFont
+
+# Pin reproduce byte-identik mask repo (lihat docstring).
+VERSI_REPRODUCE = {"numpy": "1.26.4", "Pillow": "10.2.0"}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "result", "mask"))
@@ -319,7 +336,21 @@ def main():
     ap.add_argument("--sheet", default=None,
                     help="tulis sheet bukti grid mask 1258 ke path ini "
                          "(di luar repo, untuk mata Skipper)")
+    ap.add_argument("--izinkan-versi-beda", action="store_true",
+                    help="jalan walau numpy/Pillow beda dari pin "
+                         "reproduce; hasil TIDAK byte-identik mask "
+                         "repo (6 mask latin/mongol/teutonic beda "
+                         "rasterisasi poligon Pillow)")
     args = ap.parse_args()
+    versi_dipakai = {"numpy": np.__version__, "Pillow": PIL.__version__}
+    if versi_dipakai != VERSI_REPRODUCE and not args.izinkan_versi_beda:
+        print(f"VERSI BEDA: numpy/Pillow {versi_dipakai} != pin "
+              f"reproduce {VERSI_REPRODUCE}; mask tidak akan "
+              f"byte-identik repo (rasterisasi poligon Pillow "
+              f"beda). Pakai python dengan versi pin, atau "
+              f"nyatakan --izinkan-versi-beda eksplisit.",
+              file=sys.stderr)
+        return 2
     if not args.cliopatria or not os.path.exists(args.cliopatria):
         print("BELUM ADA: cliopatria.geojson tidak ditemukan; beri "
               "--cliopatria / env CLIOPATRIA_GEOJSON", file=sys.stderr)
@@ -349,6 +380,12 @@ def main():
                             "1258 dan 1260-1271 untuk irisan 1264; "
                             "poligon bukan batas persis tahun irisan, "
                             "rentang FromYear-ToYear per mask di bawah",
+        "lingkungan_reproduce": {
+            "pin": VERSI_REPRODUCE,
+            "dipakai": versi_dipakai,
+            "python": sys.version.split()[0],
+            "byte_identik_repo": versi_dipakai == VERSI_REPRODUCE,
+        },
         "pemetaan_id_ke_cliopatria": PETA_NAMA,
         "mask": {},
         "belum_ada": {},

@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [1.19.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:26 WIB persis: "Aturan pakainya terapkan ke renderer". Tanpa commit/push.
+- What: adapter plan_ke_beat simbol kepung -> beat still kepung[]{jenis,aset,aset_ref,xy dari lonlat panel,tinggi,kata_pemicu,vo,zoom_jenis} + asal_aset, aset ter-resolve manifest, beat kontinu ber-kepung ditolak jelas (tidak hilang diam-diam), ford ditolak belum ada aset; renderer render_beat_peta menggambar kepung[] layer troop-banner §1N gabung kanvas banner di atas pin di bawah label, validasi kepung_pakai penuh fail-closed sebelum gambar (kontinu/rel/sekuens, VO tanpa aksi, aset salah jenis, ford, alpha sudut kotor), deklarasi kepung[] apa adanya; tes test_kepung_renderer adapter+renderer sintetis.
+- Why: simbol kepung terkunci 2026-12-26 sebelumnya tidak digambar renderer sah dan hilang diam-diam di adapter.
+
 ## [1.18.9] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:22 WIB persis: "Pernaiki lagi". Tanpa push.

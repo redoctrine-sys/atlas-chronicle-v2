@@ -8,7 +8,11 @@ status, and measured VM status. No `result/`, `VERSION`, or
 repository root `CHANGELOG.md`. [`ENGINE-MAP.md`](ENGINE-MAP.md)
 also lives here for now: it is an inventory of the v1 engine
 copies split per v2 stage, NOT canonical and not runnable
-from v2 — pinned v1 stays the executor (see its STATUS line).
+from v2. **SUPERSEDED 2026-12-28:** "pinned v1 stays the
+executor" is dead text; the lawful episode 2+ renderer is
+`render_frame_peta.py` [LOCKED Skipper 2026-12-28 07:03 WIB,
+lima vonis], engine v1 is history/episode 1 only (see
+ENGINE-MAP STATUS line).
 
 One rule, one home: skill files keep the *why* (synthesis, rules);
 `TOOLS.md` is the only *what to install* list. Setting up a

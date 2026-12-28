@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Buat config Rel Fullscreen Baghdad v2.9 (23 blok, B7/B9 kosong).
+"""[BUKAN PRODUSEN SEGMEN/CONFIG EP2+ — paket 1 Lane C 2026-12-28]
+Config satu-kali Baghdad v2.9 dari path workspace lokal; jalur
+ep2+ tidak memakai config (manifest input render tunggal,
+assemble_ep2.py). Ditandai, tidak dihapus; port vs pensiun =
+keputusan Skipper tertunda.
+
+Buat config Rel Fullscreen Baghdad v2.9 (23 blok, B7/B9 kosong).
 
 Sumber: naskah kandidat v2.9 (kata VO tidak diubah), VO JN terukur
 ffprobe dari vo-v29/*.wav, still-rel per blok, frame pertama tiap blok

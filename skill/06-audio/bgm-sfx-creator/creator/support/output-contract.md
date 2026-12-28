@@ -36,8 +36,11 @@ Status: CANDIDATE / USABLE / BLOCKED
 Anchors are script line IDs + offset; seconds are computed by
 assembly from measured VO onsets into `sfx_cues.json`, never written
 in the cue list. Handover to assembly is decision document +
-`cues.json` + manifest entries; assembly keeps each cue `id`
-unchanged in `sfx_cues.json`. Scope (all cues vs key moments only)
+`cues.json` + manifest entries; assembly keeps each cue id
+asal in `sfx_cues.json` field `cue_id`, row `id` is a unique
+instance id per momen (`<cue_id>@<segment>:<frame>`, jenis
+yang sama sah berulang antar momen/segmen — integrasi paket
+1 2026-12-28). Scope (all cues vs key moments only)
 is [TEST pending Skipper] — 07 assembly rules currently state key
 moments; this contract does not settle it. Either way every
 `sfx_cues.json` row must carry a cue id from `cues.json` and a
@@ -76,6 +79,23 @@ JSON list, one object per cue:
   ±0.15 s rule, status pending Skipper).
 - `family`: optional SFX family (`impact`, `whoosh`, …); impact
   density is counted from this field, never from description text.
+- `jenis_sfx`: optional bridge key (paket 1 Lane C 2026-12-28):
+  the 05 renderer deklarasi `cue_sfx[] {detik lokal, jenis,
+  momen}` jenis this cue answers (e.g. `zoom-peta`, `wash-sapu`,
+  `marker-titik`). Assembly 07 `jembatan_cue_sfx.py` maps
+  segment onset + detik lokal through this field to cue
+  `id`/`asset_id`; a jenis with no cue here is refused, never
+  invented. `gain_db` optional, band -18..-14 dB (default -16).
+
+## 2b. `sfx_cues.json` (assembly output, checked by cue_check)
+
+`{"fps": 24, "cues": [{"id", "cue_id", "frame", "detik", "jenis",
+"momen", "asset_id", "gain_db", "kind": "SFX", "segment"}]}` —
+fps wajib 24 ep2+ (vonis 1; fps30 refused), frame consistent
+with detik at that fps, `id` instance unik per momen, `cue_id`
+id asal cues.json, identical cue_id <3 frame @24 merged by
+the bridge. Validated `cue_check.py --cues
+cues.json --onsets sfx_cues.json`.
 
 ## 3. Bed map
 

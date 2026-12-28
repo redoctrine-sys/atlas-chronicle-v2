@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Tes plan_ke_beat (paket 1 Lane B): plan 04 geometri ->
+beat JSON renderer sekuens/still, HELD mask TEST/banner UJI/
+panel uji/tahan apa adanya, tanpa render."""
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(HERE, "..", "creator", "scripts"))
+sys.path.insert(0, os.path.join(
+    ROOT, "skill", "04-shot-plan", "story-and-shots",
+    "review-qc", "scripts"))
+import plan_ke_beat as pb  # noqa: E402
+import shotplan_check as sc  # noqa: E402
+from grammar_temporal_30s import (  # noqa: E402
+    cek_georeferensi_beat, cek_kepadatan_label,
+    xy_dari_lonlat as xy_grammar)
+
+PLAN = os.path.join(
+    ROOT, "skill/04-shot-plan/story-and-shots/result/"
+    "shot-manifest/20261228-baghdad-story-and-shots-shot-"
+    "manifest-prolog-contoh-inventaris-v3.0.0.json")
+FX = os.path.join(HERE, "fixtures_plan_ke_beat")
+
+
+def muat():
+    plan = json.load(open(PLAN, encoding="utf8"))
+    vo = json.load(open(os.path.join(FX, "vo-manifest.json"),
+                        encoding="utf8"))
+    assets = pb.load_assets([os.path.join(FX,
+                                          "asset-manifest.json")])
+    return plan, vo, assets
+
+
+def assets_locked(assets):
+    out = {}
+    for ref, (entry, d) in assets.items():
+        e = copy.deepcopy(entry)
+        e["status"] = "LOCKED fixture tes"
+        out[ref] = (e, d)
+    return out
+
+
+def main():
+    plan, vo, assets = muat()
+    # --- mapping contoh prolog v3 mode uji ---
+    beats, report = pb.konversi(plan, vo, assets, mode="uji")
+    assert [b["kode"] for b in beats] == ["P-R", "P-02", "P-03"], beats
+    assert any("tahan HELD" in h for h in report["held"])
+    assert any("mask_ref" in h and "HELD" in h
+               for h in report["held"]), report["held"]
+    # P-R rel prolog terpetakan (lane REL), bukan unmapped;
+    # detail urutan/fase/renderer di test_rel_prolog.
+    assert beats[0]["urutan_prolog"] == [
+        "rel-thumbnail", "rel-timeline",
+        "match-zoom-tile-prolog", "world-non-wash"]
+    assert not report["unmapped"], report["unmapped"]
+    p2 = beats[1]["sekuens"]
+    # Tangga panel perantara penajaman tengah zoom
+    # (Skipper 2026-12-28): 360->120->64->40->24.
+    assert [round(p["span_deg"]) for p in p2["panel"]] == \
+        [360, 120, 64, 40, 24]
+    assert p2["panel"][-1]["anchor_xy"] == [960.0, 559.38]
+    # Panel world DEM Mercator (vonis Gapapa + samakan P-R
+    # 2026-12-28): anchor Baghdad Mercator bbox world
+    # [-180,-58,180,78.379] = (1196.59,509.69).
+    assert p2["panel"][0]["proyeksi"] == "mercator"
+    assert p2["panel"][0]["anchor_xy"] == [1196.59, 509.69]
+    assert p2["pin"][0]["xy_panel"][0] == [1196.59, 509.69]
+    assert p2["areas"][0]["negara"] == "abbasid"
+    assert p2["areas"][0]["disebut_vo_detik"] == 2.2
+    assert p2["areas"][0]["disebut_vo_estimated"] is False
+    assert p2["areas"][0]["status_kunci"] == "TEST"
+    assert p2["areas"][0]["mask_panel"][0] is None
+    assert p2["chip"][0] == {"detik": 0, "teks": "1258",
+                             "tahun_berubah": True}
+    assert p2["chip"][1] == {"detik": 4.5, "teks": "10 Feb 1258", "tahun_berubah": False}  # Sonnet 8
+    assert p2["zoom"] == {"mulai_detik": 0.6,
+                          "durasi_detik": 3.0}
+    assert len(p2["labels"]) >= 23 and len(p2["pin"]) == 28
+    assert p2["jalan"]["bbox"] == [38.0, 29.0, 50.0, 37.0]
+    # xy_panel dari lonlat+bbox: cocok grammar + georeferensi
+    for b in beats[1:]:
+        s = b["sekuens"]
+        assert cek_georeferensi_beat(s) == [], b["kode"]
+        cek_kepadatan_label(s)  # label tergambar >=23 settle
+        lab = s["labels"][5]
+        gx, gy = xy_grammar(lab["lonlat"][0], lab["lonlat"][1],
+                            s["panel"][1]["bbox"])
+        assert abs(lab["xy_panel"][1][0]
+                   - (gx + lab["offset_xy"][0])) < 0.01
+        assert abs(lab["xy_panel"][1][1]
+                   - (gy + lab["offset_xy"][1])) < 0.01
+    # gap-fill subtitle P-03 (kartu selesai 3, beat 5 detik)
+    p3 = beats[2]["sekuens"]
+    assert p3["subtitle"][-1] == {"detik": 3.0, "teks": ""}
+    assert any("gap-fill" in c for c in report["catatan"])
+    # dataset_geometri_ref P-03 ter-resolve jadi labels/pin
+    assert len(p3["labels"]) == len(p2["labels"])
+    assert any(a["jenis"] == "dataset-geometri"
+               for a in beats[2]["asal_aset"])
+
+    # --- final: plan mode_uji + mask TEST tidak lolos ---
+    beats_f, report_f = pb.konversi(plan, vo, assets,
+                                    mode="final")
+    assert beats_f == [] and report_f["held"], report_f
+    plan2 = copy.deepcopy(plan)
+    plan2["mode_uji"] = False
+    beats_f, report_f = pb.konversi(plan2, vo, assets,
+                                    mode="final")
+    assert beats_f == [], beats_f  # panel/mask dummy HELD
+    assert report_f["held"] and report_f["ditolak"]
+
+    # --- final bersih: aset locked, tanpa mask/banner ---
+    plan3 = copy.deepcopy(plan)
+    plan3["mode_uji"] = False
+    b = copy.deepcopy(plan3["beats"][2])  # P-02
+    b["mask"] = []
+    b.pop("mask_ref")
+    plan3["beats"] = [b]
+    beats3, report3 = pb.konversi(plan3, vo,
+                                  assets_locked(assets),
+                                  mode="final")
+    assert len(beats3) == 1, report3
+    assert not (report3["held"] or report3["ditolak"]
+                or report3["not_measured"]
+                or report3["unmapped"]), report3
+
+    # --- kata_ts tidak ada: estimated dinyatakan ---
+    beats4, report4 = pb.konversi(plan, None, assets,
+                                  mode="uji")
+    area = beats4[1]["sekuens"]["areas"][0]
+    assert area["disebut_vo_estimated"] is True
+    assert any("estimated" in w for w in report4["warnings"])
+
+    # --- carry-forward chip antar-beat dinyatakan ---
+    ad = pb.Adapter(plan, {}, assets, "uji")
+    ad.tahun_prev = 1258
+    chip = ad.chip("X", {"furniture": ["tahun"],
+                         "chip_tengah": []})
+    assert chip == [{"detik": 0, "teks": "1258",
+                     "tahun_berubah": False}]
+    assert any("carry-forward" in c
+               for c in ad.report["catatan"])
+
+    # --- span bukan dari bbox / label miskin / overlay ---
+    for mutasi, kata in (
+            (lambda b: b["panel"][1].update(span_deg=99),
+             "span_deg"),
+            (lambda b: b.update(labels=b["labels"][:5]),
+             "label 5 < 23"),
+            (lambda b: b.update(environment_overlay={
+                "frame_px": [1920, 1080],
+                "bbox_terburuk": [{"jenis": "inset",
+                                   "bbox_px": [0, 0, 960,
+                                               1080]}]}),
+             "> 5%")):
+        planx = copy.deepcopy(plan)
+        mutasi(planx["beats"][2])
+        planx["beats"] = [planx["beats"][2]]
+        bx, rx = pb.konversi(planx, vo, assets, mode="uji")
+        assert bx == [] and any(kata in d
+                                for d in rx["ditolak"]), rx
+
+    # --- banner: sekuens NOT MEASURED, still rename ---
+    pasukan = [{"pihak": "mongol", "gerak": True,
+                "posisi": {"lonlat": [46.0, 34.0],
+                           "tinggi": 180},
+                "banner": {
+                    "layer1_ref":
+                        "fixture/banner-mongol-layer1-dummy",
+                    "layer2_ref":
+                        "fixture/banner-mongol-layer2-dummy",
+                    "coa_centered": True, "margin_px": 29}}]
+    planb = copy.deepcopy(plan)
+    planb["beats"][2]["pasukan"] = copy.deepcopy(pasukan)
+    planb["beats"] = [planb["beats"][2]]
+    bb, rb = pb.konversi(planb, vo, assets, mode="uji")
+    assert len(bb) == 1
+    assert any("banner" in n and "NOT MEASURED" in n
+               for n in rb["not_measured"]), rb
+    assert "banner" not in bb[0]["sekuens"]
+    still = copy.deepcopy(plan["beats"][2])
+    still["zoom"] = {"jenis": "war", "dari": 1, "ke": 1,
+                     "gerak": "tahan", "dari_km": 350,
+                     "ke_km": 350}
+    still["frame_km"] = 350
+    still["panel"] = [dict(still["panel"][1], frame_km=350)]
+    still["mask"] = []
+    still.pop("mask_ref")
+    still["pasukan"] = copy.deepcopy(pasukan)
+    plans = copy.deepcopy(plan)
+    plans["beats"] = [still]
+    bs, rs = pb.konversi(plans, vo, assets, mode="uji")
+    assert len(bs) == 1, rs
+    banner = bs[0]["banner"][0]
+    assert banner["layer1"].endswith("banner-mongol-layer1.png")
+    assert banner["layer2"].endswith("banner-mongol-layer2.png")
+    assert "layer1_ref" not in banner
+    assert banner["status_kunci"] == "UJI"
+    assert banner["xy"] == pb.xy_dari_lonlat(
+        46.0, 34.0, still["panel"][0]["bbox"])
+
+    # --- checker 04 memvalidasi field baru ---
+    assets_sc = {ref: e for ref, (e, _d) in assets.items()}
+    vo_units = {u["id_baris"]: u["teks_kanon"]
+                for u in vo["unit"]}
+    fails, warns, held, _i = sc.check(
+        plan, "sheet", None, vo_units, assets_sc)
+    assert fails == [], fails
+    fails, _w, held, _i = sc.check(
+        plan, "render", None, vo_units, assets_sc)
+    assert fails == [] and held, (fails, held)  # HELD uji
+    mutasi_checker = [
+        (lambda b: b["labels"][0].update(kelas="wilayah"),
+         "wilayah"),
+        (lambda b: b["panel"][1].update(span_deg=99),
+         "span_deg"),
+        (lambda b: b["mask_ref"][0].pop("tahun"), "tahun"),
+        (lambda b: b.update(chip_tengah=[
+            {"detik": 99, "teks": "1259",
+             "tahun_berubah": True}]), "chip_tengah"),
+        (lambda b: b["zoom"].pop("mulai_detik"),
+         "mulai_detik"),
+        (lambda b: b.update(pasukan=[{"pihak": "mongol",
+                                      "gerak": True}]),
+         "posisi"),
+        (lambda b: b["pin"][0].update(
+            lonlat=None, xy=[960, 540]), "pin"),
+    ]
+    for mutasi, kata in mutasi_checker:
+        planx = copy.deepcopy(plan)
+        mutasi(planx["beats"][2])
+        fails, _w, _h, _i = sc.check(
+            planx, "render", None, vo_units, assets_sc)
+        assert any(kata in f for f in fails), (kata, fails)
+
+    # --- CLI: exit code, bukti G-SHOT, deterministik ---
+    cli = [sys.executable, os.path.join(
+        HERE, "..", "creator", "scripts", "plan_ke_beat.py"),
+        "--shot-plan", PLAN,
+        "--vo-manifest", os.path.join(FX, "vo-manifest.json"),
+        "--asset-manifest",
+        os.path.join(FX, "asset-manifest.json")]
+    with tempfile.TemporaryDirectory() as td:
+        out1, out2 = (os.path.join(td, n)
+                      for n in ("a.json", "b.json"))
+        for out in (out1, out2):
+            r = subprocess.run(cli + ["--mode", "uji",
+                                      "--out", out],
+                               capture_output=True, text=True)
+            assert r.returncode == 2, r.stdout + r.stderr
+        assert open(out1, "rb").read() == \
+            open(out2, "rb").read()  # deterministik
+        r = subprocess.run(cli + ["--mode", "final",
+                                  "--out", out1],
+                           capture_output=True, text=True)
+        assert r.returncode == 1  # final tanpa bukti ditolak
+        bukti = os.path.join(td, "bukti.json")
+        json.dump({"gate": "G-SHOT", "hasil": "PASS",
+                   "stage": "render",
+                   "manifest_sha256": "0" * 64}, open(bukti, "w"))
+        r = subprocess.run(cli + ["--mode", "uji",
+                                  "--gshot-bukti", bukti,
+                                  "--out", out1],
+                           capture_output=True, text=True)
+        assert r.returncode == 1, r.stdout + r.stderr
+        assert "bukti G-SHOT ditolak" in r.stderr
+    print("PASS test_plan_ke_beat")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,72 @@
 # Changelog — story-and-shots
 
+## [2.15.9] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.
+- What: shotplan_check gate Sonnet 1-9 untuk beat cek_sonnet_1_9; contoh prolog v3 labels/pin berpasangan gelombang+sisi, panel sungai_ref, world_furniture, chip 10 Feb 1258.
+- Why: Sonnet membuktikan bukti paket 1 masih beda klip 30s pada nama-pin, sungai, gelombang, label wilayah, wash, artefak, pin, subtitle/chip, world furniture.
+- Tests: lihat asal-aset bukti UJI Sonnet 1-9 (gate/tes/render/contact sheet per waktu).
+
+## [2.15.8] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:08 "transisi munculnya kota kota... font nama kotanya... seperti ini juga" + izin lanjut worktree 11:11. Push ditahan, tanpa commit/push.
+- What: kurva visual furniture 30s (penting alpha1 sejak world, negara/cerita/jalan 32->25, tambahan 30->24), label kota default samping pin, pin penting kecil di world, halo kota 1px, gate timing deklarasi lama FAIL dua arah, checklist 13 butir transisi-kota-30s, registri cacat q.
+- Why: ramp lama salah terhadap visual klip 30s; hanya Baghdad sejak world, kota lain masuk akhir zoom.
+- Tests: test_grammar_temporal_30s PASS; bukti klip/contact sheet crop kota/checklist 13 butir di asal-aset UJI.
+
+## [2.15.7] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 10:37 "Samakan P-R ke Mercator dulu sebelum push". Push ditahan, tanpa commit/push.
+- What: shotplan_check gate seam P-R lintas beat + contoh prolog v3 P-R Mercator collage v1.6.0.
+- Why: seam proyeksi batas P-R->P-02 hilang; satu sumber DEM Mercator dari tile Rel sampai Baghdad, yang berubah hanya labeling kurva 30s.
+- Tests: test_rel_prolog + run_fixtures 04-P seam negatif; bukti klip/contact sheet/checklist 12 butir di asal-aset UJI.
+
+## [2.15.6] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 09:56 "Unduh tile DEM world, Mercator pakai DEM murni". Push ditahan, tanpa commit/push.
+- What: shotplan_check tidak lagi mewajibkan world Robinson; world Mercator DEM sah vonis Skipper Gapapa, anchor salah proyeksi tetap FAIL jalur kamera.
+- Why: satu sumber DEM satu proyeksi leg world->Baghdad, yang berubah hanya labeling persis 30s, tanpa glip-glip.
+- Tests: test_render_panel_dem clamp+kompat PASS; gate04 0 FAIL HELD; adapter held17 ditolak0; render P-02 PASS; assembly qc PASS; gate08 jalur/tepi/kontinuitas/timing/satu-proyeksi/flicker nol temuan; checklist 12/12.
+
+## [2.15.5] - 2026-12-28
+
+- Who: Kowalski, koreksi Skipper 2026-12-28 09:25 label/font belakangan + glip-glip + world DEM Mercator "Gapapa" + "yang berbeda harusnya di labelingnya". Push ditahan, tanpa commit/push.
+- What: shotplan_check gate satu-proyeksi + timing dua arah; contoh prolog v3 P-02 panel world Mercator resep palet-v4.
+- Why: plan beda proyeksi/zoom belakangan ditolak sebelum render.
+- Tests: test_grammar_temporal_30s (negatif dua arah + satu-proyeksi + flicker).
+
+## [2.15.4] - 2026-12-28
+
+- Who: Kowalski, cacat Skipper 2026-12-28 08:59 WIB zoom tidak smooth + line kota muncul sebelum zoom selesai; model 30s acuan. Push paket 1 ditahan, tanpa commit/push.
+- What: shotplan_check menolak deklarasi pemetaan_span langkah-sama (kontinuitas + timing furniture model_30s).
+- Why: plan lama lolos padahal zoom patah di batas panel.
+- Tests: gate 04 bukti prolog + fixture.
+
+
+## [2.15.3] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 08:36 WIB "Tajamkan tengah zoom dulu sebelum push". Push ditahan.
+- What: shotplan_check gate rasio upscale tangga panel (cek_rasio_upscale_zoom model_30s, lebar_px plan opsional) + ambang Robinson world span>=180 (panel perantara Mercator sah); contoh prolog v3 P-02 panel perantara span120/64/40 + mask_panel_ref sejajar 5 panel.
+- Why: plan zoom 360->24 langsung lolos gate lama padahal tengah zoom blur warp 15x.
+- Tests: gate 04 bukti prolog 0 FAIL (HELD UJI apa adanya).
+## [2.15.2] - 2026-12-28
+
+- Who: Kowalski, cacat Skipper zoom ke Madagaskar 2026-12-28; push paket 1 ditahan, tanpa commit/push/render full.
+- What: shotplan_check mewajibkan panel.proyeksi eksplisit dan menolak span>60 non-robinson1920; contoh prolog v3 + fixture-good diberi proyeksi (world robinson1920, DEM mercator); seleksi base komposit fixture opsi-B dibuat deterministik (asersi gagal lama: pilihan bergantung urutan set). Aturan shot-rules.
+- Why: panel world Robinson diperlakukan Mercator -> anchor Baghdad di Madagaskar.
+- Tests: run_fixtures gate 04 PASS fixtures 3/3 probes 210/210 (termasuk opsi-B yang sebelumnya gagal).
+## [2.15.1] - 2026-12-28
+
+- Who: Kowalski lane REL, cacat Skipper bukti prolog mulai langsung world (urutan terkunci hilang). Tanpa commit/push/render full; grammar_temporal_30s/warp_cakupan/gate_aturan tidak disentuh.
+- What: Skema urutan prolog terkunci di manifest-contract + gate shotplan_check check_rel_prolog (beat prolog pertama/peran rel wajib urutan_prolog persis rel-thumbnail -> rel-timeline -> match-zoom-tile-prolog -> world-non-wash + rel_prolog lengkap tile world-map/rect collage/fase urut jumlah = durasi beat + aset_ref ketiga ref + inventaris rel-thumbnail/rel-timeline/environment ref persis; hilang/tertukar FAIL). Contoh plan v3 beat P-R diperbarui skema persis (gabungan thumbnail LOCKED, collage timeline v1.5.0 status test HELD, world palet v4 LOCKED, fase 1.5+1.5+3.2+0.8=7.0). Probe fixture 04-P. Batas: rel antarblok tanpa deklarasi prolog tidak dipaksa urutan prolog di gate (adapter menolaknya, jalurnya assembly 07).
+- Why: urutan Rel Thumbnail -> Rel Timeline tile world map -> match-zoom -> world non-wash sebelumnya hanya aturan tertulis; bukti bisa mulai langsung world tanpa FAIL.
+
+## [2.15.0] - 2026-12-28
+
+- Who: Kowalski Lane B, paket 1 engine komponen B (rencana 2026-12-28); lima vonis terkunci Skipper 07:03 WIB jadi dasar. Tanpa commit/push/render full.
+- What: Kontrak plan ditambah geometri renderer sekuens di manifest-contract (panel[] base_ref/bbox/span_deg/frame_km/anchor_lonlat, zoom.mulai_detik+durasi_detik, labels/pin/jalan ber-lonlat atau dataset_geometri_ref, mask_ref+tahun+kata_pemicu_wash, pasukan[].posisi, chip_tengah) dan shotplan_check memvalidasinya (check_geometri_renderer; kosong FAIL render/WARN sheet, kelas wilayah/xy mentah/span bukan dari bbox FAIL, label <23 frame_km<8000 FAIL render, beat tahan HELD keputusan Skipper terbuka, mask TEST/banner UJI/panel uji HELD apa adanya, mode_uji aset TEST HELD berlabel bukan PASS). Contoh prolog v3.0.0 memakai fixture dummy panel/mask (panel DEM Lane A BELUM ADA, mode_uji, HELD FINAL), v2 bentuk lama.
+- Why: plan 04 tidak punya panel/span/anchor/label bergeometri/mask_ref/timing zoom sehingga adapter 04->05 tidak bisa menghasilkan beat JSON renderer tanpa mengarang; field baru wajib divalidasi checker supaya adapter bukan gate bayangan.
+
 ## [2.14.4] - 2026-12-28
 
 - Who: Kowalski lane A, paket lima vonis; Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu".

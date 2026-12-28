@@ -18,7 +18,18 @@ in `support/superseded.md`.
 - [LOCKED 2026-12-25] No full-episode render without a new Skipper
   order ("Jangan render full dulu"). Skill, manifest, contact-sheet
   and fixture work may proceed; the hold is not lifted by approvals
-  of other work.
+  of other work. Enforced in code (paket 1 Lane C 2026-12-28,
+  `creator/scripts/assemble_ep2.py`, ep2+ satu jalur manifest
+  input render tunggal): output FINAL atau `cakupan:
+  "episode-penuh"` (default bila cakupan tidak dinyatakan) wajib
+  file perintah tertulis Skipper `--skipper-order` JSON
+  `{tanggal: YYYY-MM-DD, kutipan: <kata Skipper>, episode: 2}`;
+  tanggal+kutipan+sha256 file dicatat di assembly report, dan
+  perintah tidak mem-bypass gate mana pun. Klip ANIMATIC/UJI
+  `cakupan: "klip-uji"/"sebagian"` boleh tanpa perintah, output
+  berlabel `_ANIMATIC`/`_UJI` + label terlihat di frame. Bentuk
+  file perintah adalah [keputusan Skipper tertunda] — format
+  sederhana ini dicatat, bukan dikunci.
 - [LOCKED, date unknown] Stage labels are honest: draft / animatic /
   assembly / render / SIAP TINJAU. Never claim "finished" or
   "assembly done" before the file, VO/BGM and QC exist. NOT MEASURED
@@ -45,6 +56,20 @@ hold, NOT MEASURED is never PASS.
   with >1 image without `potong_kata` or a written reason, and
   cross-package conflicts > 0, are reported until Skipper rules
   whether the purely [TEST] integration items hold the gate.
+- [Paket 1 2026-12-28] Ep2+ assembly consumes ONE input: the
+  assembly manifest with `segments[]` {id,file,sha256,width,
+  height,fps,frames/durasi_s,onset_s,subtitle_bersih,deklarasi+
+  deklarasi_sha256,status,status_aset} (schema + procedure:
+  `support/manifest-and-ffmpeg.md`). No shot_plan.json,
+  --assets/--render-dir/--config on the ep2+ path; ep1 legacy
+  stays separate (720p, explicit --config, no repo default).
+  Segment declared clean but deklarasi 05 `subtitle_terbakar:
+  true` is refused; FINAL ep2+ segments assert 1920x1080@24
+  yuv420p by probe, joined duration == manifest. `cue_sfx`
+  deklarasi 05 {detik lokal,jenis,momen} is consumed only by
+  `creator/scripts/jembatan_cue_sfx.py` -> `sfx_cues.json`
+  {fps:24} via cues.json `jenis_sfx` (06 output-contract),
+  validated `cue_check.py --onsets`; unknown jenis refused.
 - [LOCKED, date unknown] Inputs: shot plan JSON carrying the script
   sha256, VO manifest with real WAV durations (estimates replaced
   before frames are built), BGM/SFX decision document, credits
@@ -346,6 +371,16 @@ hold, NOT MEASURED is never PASS.
   3 ANIMATIC with meters passing, 1 FAIL, 2 cannot run;
   `--wajib-final` turns 3 into 1; missing VO refuses (exit 2).
 
+- [Usulan rencana paket 1 2026-12-28, keputusan Skipper
+  tertunda — dicatat, bukan dikunci] Aset/segmen status TEST/UJI
+  (mask TEST, banner UJI, segment status) yang tampil menolak
+  FINAL saja; output ANIMATIC/UJI berlabel boleh. Enforced in
+  `manifest_check.py` segments[] + assembler; status_kunci
+  declaration alone (vonis 5) is not a FINAL claim.
+- [Keputusan tertunda, nilai existing repo dipakai + dicatat di
+  report] AAC final 320k (manifest-and-ffmpeg final sequence;
+  ep1 code 192k — konflik belum divonis) dan crf master 17
+  (renderer 05 + assembler ep1), preset medium [LOCKED §1O].
 - [TEST 2026-12-25, pending Skipper] FINAL additionally requires
   G-AUDIO-B = PASS (USABLE) recorded in the decision document
   (gate owned by `06-audio/bgm-sfx-creator`, pointed to here;
@@ -359,9 +394,11 @@ hold, NOT MEASURED is never PASS.
   is [TEST pending Skipper]; assembly does not decide it and adds
   no code check for it until he rules.
 
-  Status note (not part of the lock above, 2026-12-25): the mix
-  tool carrying this convention and a standalone credits gate
-  (`--final` binary) are not shipped in v2 yet; until they ship,
+  Status note (updated paket 1 2026-12-28): the ep2+ mix tool
+  ships as `creator/scripts/assemble_ep2.py` (exit 0 FINAL /
+  3 ANIMATIC-UJI / 1 FAIL / 2 hold-cannot-run, `--wajib-final`
+  turns 3 into 1); a standalone credits gate (`--final` binary)
+  is not shipped yet; until it ships,
   FINAL evidence is `manifest_check.py --final` plus the checklist
   ledger items, and without that evidence the output cannot be
   called FINAL. The credits gate has ONE licence judge, 06's
@@ -478,3 +515,8 @@ hold, NOT MEASURED is never PASS.
   ulang bobot teks), audio full di-generate ulang (vonis
   13, bukan mix satu-pass uji), frame tanpa bingkai
   pucat (mask coverage luar panel 0). Angka di §1O.
+
+
+## Sonnet 1-9 (2026-12-28)
+
+subtitle burn-in plaque padding/shadow dari format (shadow_px) mendekati kartu krem 30s; font Alegreya 24 terkunci tetap, konflik ukuran font 30s dicatat eksplisit.

@@ -1,0 +1,74 @@
+{
+ "versi_manifest": "1.0",
+ "catatan": [
+  "fixture dummy Lane B: kata_ts contoh, bukan VO produksi"
+ ],
+ "unit": [
+  {
+   "id_baris": "P00",
+   "teks_kanon": "The world, in the years around Baghdad's fall.",
+   "berkas": "P00.wav",
+   "durasi_dtk": 4.0,
+   "jeda_sesudah_rancang": 0.0,
+   "kata_ts": null
+  },
+  {
+   "id_baris": "P01",
+   "teks_kanon": "This is the world before the zoom.",
+   "berkas": "P01.wav",
+   "durasi_dtk": 5.0,
+   "jeda_sesudah_rancang": 0.0,
+   "kata_ts": null
+  },
+  {
+   "id_baris": "P02",
+   "teks_kanon": "Baghdad, the Abbasid capital, was the centre of learning and wealth.",
+   "berkas": "P02.wav",
+   "durasi_dtk": 6.0,
+   "jeda_sesudah_rancang": 0.0,
+   "kata_ts": [
+    {
+     "kata": "Zoom",
+     "mulai_s": 0.0
+    },
+    {
+     "kata": "toward",
+     "mulai_s": 0.5
+    },
+    {
+     "kata": "Baghdad,",
+     "mulai_s": 1.0
+    },
+    {
+     "kata": "the",
+     "mulai_s": 1.8
+    },
+    {
+     "kata": "Abbasid",
+     "mulai_s": 2.2
+    },
+    {
+     "kata": "capital.",
+     "mulai_s": 3.0
+    }
+   ]
+  },
+  {
+   "id_baris": "P03",
+   "teks_kanon": "One marker of that age is the fall of Baghdad.",
+   "berkas": "P03.wav",
+   "durasi_dtk": 5.0,
+   "jeda_sesudah_rancang": 0.0,
+   "kata_ts": [
+    {
+     "kata": "Baghdad,",
+     "mulai_s": 0.0
+    },
+    {
+     "kata": "centre",
+     "mulai_s": 0.8
+    }
+   ]
+  }
+ ]
+}

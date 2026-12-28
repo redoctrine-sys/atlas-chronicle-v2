@@ -57,6 +57,20 @@ inputs, FINAL/ANIMATIC gate):
   non-VO audio file (beds, room_tone, SFX cue files) and every SFX
   cue asset_id (sfx_cues.json id -> cues.json asset_id -> credits
   entry id, the 06 output contract) must have a credits entry;
+- segments[] (jalur ep2+ paket 1 2026-12-28): manifest adalah
+  input render tunggal; tiap segmen {id,file,sha256,width,height,
+  fps,frames/durasi_s,onset_s,subtitle_bersih,deklarasi+
+  deklarasi_sha256,status} divalidasi terhadap file+deklarasi
+  05 (sha, 1920x1080@24 FINAL ep2+, onset berurutan tanpa celah,
+  durasi gabungan = manifest, segmen dinyatakan bersih tapi
+  deklarasi subtitle_terbakar ditolak, status TEST/UJI dan aset
+  TEST/UJI yang tampil menolak FINAL saja — output
+  ANIMATIC/UJI berlabel boleh [usulan rencana paket 1,
+  keputusan Skipper tertunda, dicatat bukan dikunci]);
+  sfx_cues.fps wajib == output.fps (24 ep2+), frame konsisten
+  detik, id ada di cues.json, gain band -18..-14 dB (WARN);
+  beds[] anchor/fade/volume + room_tone + vo_ref_lufs;
+  gates[] FINAL ep2+ terikat input_sha256+perintah+tanggal;
 - credits gate judged by 06's own ledger_check.py in both shapes:
   the real ledger (credits-manifest/1 aset[]) directly, and the 06
   asset catalog (assets[] kind BGM/SFX) by converting the USED
@@ -94,8 +108,9 @@ FASE_JENIS = {"gerak", "jn", "silence", "quote", "zoom", "dip"}
 FASE_DUR = {"silence": 3.0, "quote": 7.0}
 TS_SUMBER = {"asr", "listened", "estimated"}
 AUDIO_KEYS = {"vo_ref_lufs", "bed", "beds", "sfx_cues", "cues",
-              "room_tone", "assets_dir", "credits_manifest",
-              "gate0_decision", "description", "credit_card"}
+              "room_tone", "room_tone_volume_db", "assets_dir",
+              "credits_manifest", "gate0_decision", "description",
+              "credit_card"}
 TOL = 0.05
 
 
@@ -117,9 +132,15 @@ def _muat_model_30s():
 try:
     _MODEL_30S = _muat_model_30s()
     FPS_KANONIK = _MODEL_30S.FPS_KANONIK
+    _SEG_W, _SEG_H = _MODEL_30S.UKURAN_FRAME
+    _SFX_GAIN_BAND_DB = _MODEL_30S.SFX_GAIN_BAND_DB
+    _STATUS_BLOKIR_FINAL = _MODEL_30S.STATUS_BLOKIR_FINAL
     _cek_lima_vonis = _MODEL_30S.cek_lima_vonis
 except Exception:  # gagal tertutup, bukan lolos diam
     FPS_KANONIK = None
+    _SEG_W, _SEG_H = 1920, 1080
+    _SFX_GAIN_BAND_DB = (-18.0, -14.0)
+    _STATUS_BLOKIR_FINAL = {"TEST", "UJI"}
 
     def _cek_lima_vonis(deklarasi, episode=2, mask_tampil=False,
                         banner_tampil=False):
@@ -143,6 +164,9 @@ def masalah_lima_vonis(man):
     out = man.get("output") or {}
     subs = man.get("subtitles") or {}
     episode = man.get("episode")
+    if not (isinstance(episode, int)
+            and not isinstance(episode, bool)):
+        episode = man.get("episode_nomor")
     episode = episode if isinstance(episode, int) and \
         not isinstance(episode, bool) else 2
     base = {
@@ -280,6 +304,198 @@ def sha256_file(p):
     return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 
 
+# --- segments[] jalur ep2+ (paket 1 Lane C 2026-12-28) -------------
+# Konstanta terpusat model_30s.py (UKURAN_FRAME/SFX_GAIN_BAND_DB/
+# STATUS_BLOKIR_FINAL), dimuat di atas (dipindah integrasi paket 1
+# 2026-12-28, TODO Lane C selesai); fallback hanya bila model_30s
+# tidak terbaca, gate fps tetap FAIL di jalur itu.
+SEG_W, SEG_H = _SEG_W, _SEG_H
+SFX_GAIN_BAND_DB = _SFX_GAIN_BAND_DB
+STATUS_BLOKIR_FINAL = _STATUS_BLOKIR_FINAL
+
+
+def episode_nomor(man):
+    """Nomor episode int dari episode/episode_nomor, else None."""
+    for k in ("episode", "episode_nomor"):
+        v = (man or {}).get(k)
+        if isinstance(v, int) and not isinstance(v, bool):
+            return v
+    return None
+
+
+def masalah_segments(man, base, want_final):
+    """Validasi segments[] manifest ep2+ terhadap file+deklarasi.
+
+    Returns (fails, warns, info) — info: {durasi_total_s, ids}.
+    Segmen masuk 05 wajib bersih subtitle (vonis 3); deklarasi
+    05 adalah bukti, klaim subtitle_bersih di manifest yang
+    bertentangan dengan deklarasi FAIL. Status TEST/UJI (segmen
+    atau aset yang tampil) menolak FINAL saja; ANIMATIC/UJI
+    berlabel boleh [usulan rencana paket 1, keputusan Skipper
+    tertunda — dicatat, bukan dikunci]."""
+    fails, warns = [], []
+    segs = man.get("segments")
+    ep = episode_nomor(man)
+    if segs is None:
+        if want_final and ep is not None and ep >= 2:
+            fails.append("segments[] missing (manifest ep2+ FINAL "
+                         "adalah input render tunggal; segmen "
+                         "renderer wajib dideklarasikan)")
+        return fails, warns, {}
+    if not isinstance(segs, list) or not segs:
+        return ["segments[] must be a non-empty list"], warns, {}
+
+    def resolve(rel):
+        q = pathlib.Path(rel)
+        return q if q.is_absolute() else base / q
+
+    out = man.get("output") or {}
+    fps_out = out.get("fps")
+    ids, total, cursor = [], 0.0, None
+    for i, seg in enumerate(segs):
+        tag = f"segments[{i}]"
+        if not isinstance(seg, dict):
+            fails.append(f"{tag}: not an object")
+            continue
+        sid = seg.get("id")
+        if not sid:
+            fails.append(f"{tag}: id missing")
+        elif sid in ids:
+            fails.append(f"{tag}: duplicate segment id {sid!r}")
+        ids.append(sid)
+        tag = f"segment {sid or i}"
+        for k in ("file", "sha256", "width", "height", "fps",
+                  "onset_s", "status"):
+            if seg.get(k) is None:
+                fails.append(f"{tag}: {k} missing (skema segments[] "
+                             "paket 1)")
+        if not finite(seg.get("frames")) and \
+                not finite(seg.get("durasi_s")):
+            fails.append(f"{tag}: frames/durasi_s missing")
+        dur = None
+        if finite(seg.get("frames")) and finite(seg.get("fps")) \
+                and seg["fps"]:
+            dur = float(seg["frames"]) / float(seg["fps"])
+            if finite(seg.get("durasi_s")) and \
+                    abs(dur - float(seg["durasi_s"])) > TOL:
+                fails.append(f"{tag}: frames/fps {dur:.3f}s != "
+                             f"durasi_s {seg['durasi_s']}")
+        elif finite(seg.get("durasi_s")):
+            dur = float(seg["durasi_s"])
+        if dur is not None and dur <= 0:
+            fails.append(f"{tag}: durasi {dur} <= 0")
+            dur = None
+        onset = seg.get("onset_s")
+        if finite(onset):
+            if cursor is None:
+                if abs(float(onset)) > TOL:
+                    fails.append(f"{tag}: onset_s {onset} != 0 "
+                                 "(segmen pertama mulai 0)")
+            elif abs(float(onset) - cursor) > TOL:
+                fails.append(f"{tag}: onset_s {onset} != ujung "
+                             f"segmen sebelumnya {cursor:.3f} "
+                             "(celah/tumpang tindih segmen)")
+            if dur is not None:
+                cursor = float(onset) + dur
+                total += dur
+        # format: FINAL ep2+ 1920x1080@24; ANIMATIC/UJI tetap
+        # dinilai terhadap output manifest (tidak diturunkan diam)
+        if want_final and ep is not None and ep >= 2:
+            if (seg.get("width"), seg.get("height")) != (SEG_W, SEG_H):
+                fails.append(f"{tag}: {seg.get('width')}x"
+                             f"{seg.get('height')} != 1920x1080 "
+                             "FINAL ep2+")
+            if seg.get("fps") != FPS_KANONIK:
+                fails.append(f"{tag}: fps {seg.get('fps')!r} != "
+                             f"{FPS_KANONIK} (fps ep2+ terkunci 24 "
+                             "vonis 1; segmen 30fps ditolak)")
+        elif finite(fps_out) and seg.get("fps") != fps_out:
+            fails.append(f"{tag}: fps {seg.get('fps')!r} != "
+                         f"output.fps {fps_out!r}")
+        if seg.get("file"):
+            f = resolve(seg["file"])
+            if not f.exists():
+                fails.append(f"{tag}: file not found: {seg['file']}")
+            elif seg.get("sha256") and \
+                    sha256_file(f) != str(seg["sha256"]).lower():
+                fails.append(f"{tag}: sha256 != file (segmen "
+                             "diganti/basi)")
+        # subtitle bersih: klaim manifest vs deklarasi 05
+        bersih = seg.get("subtitle_bersih")
+        terbakar = seg.get("subtitle_terbakar")
+        if bersih is None and terbakar is None:
+            fails.append(f"{tag}: subtitle_bersih/subtitle_terbakar "
+                         "missing (segmen 05 wajib dinyatakan "
+                         "bersih, vonis 3)")
+        if bersih is not None and terbakar is not None and \
+                bool(bersih) == bool(terbakar):
+            fails.append(f"{tag}: subtitle_bersih {bersih!r} "
+                         f"bertentangan subtitle_terbakar "
+                         f"{terbakar!r}")
+        klaim_bersih = bersih is True or terbakar is False
+        dek = None
+        if seg.get("deklarasi"):
+            dpath = resolve(seg["deklarasi"])
+            if not dpath.exists():
+                fails.append(f"{tag}: deklarasi not found: "
+                             f"{seg['deklarasi']}")
+            else:
+                if seg.get("deklarasi_sha256") and sha256_file(
+                        dpath) != str(
+                        seg["deklarasi_sha256"]).lower():
+                    fails.append(f"{tag}: deklarasi_sha256 != file")
+                try:
+                    dek = json.loads(dpath.read_text())
+                except Exception as e:
+                    fails.append(f"{tag}: deklarasi unreadable: {e}")
+        elif want_final or klaim_bersih:
+            fails.append(f"{tag}: deklarasi 05 missing (klaim "
+                         "bersih/FINAL tanpa bukti deklarasi)")
+        if isinstance(dek, dict):
+            if klaim_bersih and dek.get("subtitle_terbakar") is True:
+                fails.append(f"{tag}: dinyatakan bersih subtitle "
+                             "tapi deklarasi 05 subtitle_terbakar:"
+                             "true (burn-in pemilik 07, vonis 3)")
+            if dek.get("subtitle_terbakar") is True and \
+                    seg.get("mode_uji") is not True and \
+                    dek.get("mode_uji") is not True:
+                fails.append(f"{tag}: segmen ber-subtitle tanpa "
+                             "mode_uji (hanya pratinjau UJI "
+                             "eksplisit)")
+            for c in dek.get("cue_sfx") or []:
+                if not isinstance(c, dict) or not finite(
+                        c.get("detik")) or not c.get("jenis"):
+                    fails.append(f"{tag}: cue_sfx deklarasi "
+                                 f"{{detik,jenis,momen}} rusak: {c!r}")
+        # status TEST/UJI blokir FINAL saja (usulan, tertunda)
+        status = str(seg.get("status") or "").upper()
+        aset = seg.get("status_aset") or {}
+        tampil = []
+        if status in STATUS_BLOKIR_FINAL:
+            tampil.append(f"status segmen {status}")
+        if isinstance(aset, dict):
+            for nama, nilai in aset.items():
+                if str(nilai).upper() in STATUS_BLOKIR_FINAL:
+                    tampil.append(f"aset {nama} {nilai}")
+        if tampil and want_final:
+            fails.append(f"{tag}: {', '.join(tampil)} di FINAL "
+                         "(aset TEST/UJI blokir FINAL saja; "
+                         "output ANIMATIC/UJI berlabel boleh "
+                         "[usulan paket 1, keputusan Skipper "
+                         "tertunda])")
+        elif tampil:
+            warns.append(f"{tag}: {', '.join(tampil)} — output "
+                         "wajib berlabel ANIMATIC/UJI, bukan FINAL "
+                         "[usulan paket 1, tertunda]")
+    # durasi gabungan = manifest (output.durasi_s bila dinyatakan,
+    # else ujung baris terakhir tidak boleh melewati segmen)
+    if finite(out.get("durasi_s")) and total and \
+            abs(total - float(out["durasi_s"])) > TOL:
+        fails.append(f"segments durasi gabungan {total:.3f}s != "
+                     f"output.durasi_s {out['durasi_s']}")
+    return fails, warns, {"durasi_total_s": total, "ids": ids}
+
+
 def audio_used(man, base):
     """Used non-VO audio from the manifest audio object.
 
@@ -299,6 +515,12 @@ def audio_used(man, base):
         problems.append(f"audio.{k} is not a known audio key "
                         f"{sorted(AUDIO_KEYS)}; unknown keys are "
                         "never silently ignored")
+    if "room_tone_volume_db" in audio and not finite(
+            audio["room_tone_volume_db"]):
+        problems.append("audio.room_tone_volume_db non-finite")
+    if "vo_ref_lufs" in audio and not finite(audio["vo_ref_lufs"]):
+        problems.append("audio.vo_ref_lufs non-finite (gain satu "
+                        "episode = -16 - vo_ref_lufs)")
     gate0 = audio.get("gate0_decision")
     gate0_ok = isinstance(gate0, str) and len(gate0.strip()) >= 10
     if gate0 is not None and not gate0_ok:
@@ -319,6 +541,16 @@ def audio_used(man, base):
                 if not isinstance(b, dict) or not b.get("file"):
                     problems.append(f"audio.beds[{i}] lacks file: {b!r}")
                     continue
+                for k in ("mulai_s", "selesai_s", "fade_in_s",
+                          "fade_out_s", "volume_db"):
+                    if k in b and not finite(b[k]):
+                        problems.append(f"audio.beds[{i}].{k} "
+                                        "non-finite")
+                if finite(b.get("mulai_s")) and finite(
+                        b.get("selesai_s")) and \
+                        b["selesai_s"] <= b["mulai_s"]:
+                    problems.append(f"audio.beds[{i}] selesai_s <= "
+                                    "mulai_s")
                 covered.append(b.get("act"))
                 used_files.append((f"beds[{i}]", b["file"]))
             missing = [a for a in act_ids if a not in covered]
@@ -330,7 +562,11 @@ def audio_used(man, base):
                 problems.append(f"audio.beds[] names unknown act(s) "
                                 f"{extra}")
     elif bed:
-        used_files.append(("bed", bed))
+        bed_file = bed.get("file") if isinstance(bed, dict) else bed
+        if not bed_file:
+            problems.append("audio.bed object lacks file")
+        else:
+            used_files.append(("bed", bed_file))
     elif not gate0_ok:
         problems.append("no audio bed (audio.bed / audio.beds[]) and "
                         "no written Gate 0 decision; bed is required "
@@ -366,15 +602,26 @@ def audio_used(man, base):
             problems.append(f"audio.sfx_cues not found: "
                             f"{audio['sfx_cues']}")
         else:
+            sfx_fps = None
             try:
                 data = json.loads(resolve(audio["sfx_cues"]).read_text())
                 placements = data.get("cues") if isinstance(data, dict) \
                     else data
+                if isinstance(data, dict):
+                    sfx_fps = data.get("fps")
                 if not isinstance(placements, list):
                     raise ValueError("no cues list")
             except Exception as e:
                 problems.append(f"audio.sfx_cues unreadable: {e}")
                 placements = []
+            out_fps = (man.get("output") or {}).get("fps")
+            if sfx_fps is None:
+                problems.append("sfx_cues.fps missing (wajib == "
+                                "manifest fps; ep2+ 24 vonis 1)")
+            elif finite(out_fps) and sfx_fps != out_fps:
+                problems.append(f"sfx_cues.fps {sfx_fps!r} != "
+                                f"manifest fps {out_fps!r} "
+                                "(sfx_cues fps30 ditolak ep2+)")
             seen_cue = set()
             for c in placements:
                 if not isinstance(c, dict) or not c.get("id"):
@@ -386,11 +633,27 @@ def audio_used(man, base):
                 if cid in seen_cue:
                     problems.append(f"sfx_cues cue {cid} duplicated")
                 seen_cue.add(cid)
-                cue = cues_by_id.get(cid)
+                cue = cues_by_id.get(c.get("cue_id") or cid)
                 if audio.get("cues") and cue is None:
-                    final_problems.append(
-                        f"sfx cue {cid} is not in cues.json; its "
-                        "asset link cannot be verified")
+                    problems.append(
+                        f"sfx cue {cid} is not in cues.json (cue "
+                        "asing ditolak; id tidak berubah dari "
+                        "cues.json 06)")
+                if finite(c.get("frame")) and finite(c.get("detik")) \
+                        and finite(sfx_fps) and sfx_fps and abs(
+                        c["frame"] / sfx_fps - c["detik"]) > \
+                        0.5 / sfx_fps + 1e-9:
+                    problems.append(
+                        f"sfx cue {cid}: frame {c['frame']} @{sfx_fps} "
+                        f"!= detik {c['detik']} (frame konsisten "
+                        "detik)")
+                if finite(c.get("gain_db")) and not (
+                        SFX_GAIN_BAND_DB[0] <= c["gain_db"]
+                        <= SFX_GAIN_BAND_DB[1]):
+                    warns.append(
+                        f"sfx cue {cid}: gain_db {c['gain_db']} di "
+                        f"luar band {SFX_GAIN_BAND_DB} "
+                        "(assembly-rules: manifest warning)")
                 asset_id = c.get("asset_id") or \
                     (cue or {}).get("asset_id")
                 if c.get("asset_id") and (cue or {}).get("asset_id") \
@@ -490,6 +753,12 @@ def main():
              "[LOCKED Skipper 2026-12-28 07:03 vonis 1])")
     for masalah in masalah_lima_vonis(man):
         fail(f"lima_vonis: {masalah}")
+    _seg_fails, _seg_warns, _seg_info = masalah_segments(
+        man, base, want_final)
+    for masalah in _seg_fails:
+        fail(masalah)
+    for masalah in _seg_warns:
+        warn(masalah)
     if not man.get("format_file"):
         fail("format_file missing (locked format owns plaque geometry)")
     elif not exists(man["format_file"]):
@@ -1098,6 +1367,20 @@ def main():
             fail(f"gate {g['nama']} laporan {lap!r} missing")
         elif g.get("sha256") != sha256_file(resolve(lap)):
             fail(f"gate {g['nama']} laporan sha256 mismatch")
+        _ep = episode_nomor(man)
+        if want_final and _ep is not None and _ep >= 2:
+            if not re.fullmatch(r"[0-9a-f]{64}",
+                                 str(g.get("input_sha256") or "")):
+                fail(f"gate {g['nama']}: input_sha256 missing/"
+                     "bukan 64hex (bukti gate terikat hash input "
+                     "paket 1)")
+            if not str(g.get("perintah") or "").strip():
+                fail(f"gate {g['nama']}: perintah missing (bukti "
+                     "gate terikat perintah)")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",
+                                 str(g.get("tanggal") or "")):
+                fail(f"gate {g['nama']}: tanggal missing/bukan "
+                     "YYYY-MM-DD (bukti gate terikat tanggal)")
     if want_final:
         for req in REQUIRED_GATES:
             if req not in seen_gates:

@@ -339,7 +339,7 @@
   "size": 1169015,
   "sha256": "5a8a9ef6b66ca8199fb5ed6b90c44a72e4027eb8ad4c71144f3ea926a6a5d22a",
   "licence": "Project-proprietary (own generated artwork); tile prolog world map own render Cliopatria CC BY 4.0 + Natural Earth public domain, attribution mandatory (environment MANIFEST)",
-  "status": "test — render collage v7 tile PROLOG frame world palet v4 terkunci environment §1L (render ulang 2026-12-27 sesudah kunci palet v4, world lama dihapus) (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
+  "status": "SUPERSEDED 2026-12-28 oleh collage v1.6.0 tile prolog panel world DEM Mercator murni palet v4 UJI (vonis Skipper 2026-12-28 10:37 \"Samakan P-R ke Mercator dulu sebelum push\"); file collage v1.5.0 dihapus dari result/collage/ sesuai aturan aset superseded dihapus, hash lama dicatat di entri ini. Robinson palet-v4-world lama superseded khusus tile prolog P-R, aset environment terkunci itu tidak dihapus. test — render collage v7 tile PROLOG frame world palet v4 terkunci environment §1L (render ulang 2026-12-27 sesudah kunci palet v4, world lama dihapus) (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
   "source": "rel_timeline_collage.py --world-map environment/result/base-map/20261227-baghdad-environment-base-map-palet-v4-world.png (palet v4 LOCKED 2026-12-27 15:03 §1L; render ulang tile prolog paket yang sama), layer terkunci result/, still-card blok+epilog"
  },
  {
@@ -347,7 +347,23 @@
   "size": 4926115,
   "sha256": "d1b52bd665f9ff5ac941531d4cda9e1faad1af314629c208f101598c15ddb9f4",
   "licence": "Project-proprietary (own generated artwork); tile prolog world map own render Cliopatria CC BY 4.0 + Natural Earth public domain, attribution mandatory (environment MANIFEST)",
-  "status": "test — render collage v7 tile PROLOG frame world palet v4 terkunci environment §1L (render ulang 2026-12-27 sesudah kunci palet v4, world lama dihapus) (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
+  "status": "SUPERSEDED 2026-12-28 oleh collage v1.6.0 tile prolog panel world DEM Mercator murni palet v4 UJI (vonis Skipper 2026-12-28 10:37 \"Samakan P-R ke Mercator dulu sebelum push\"); file collage v1.5.0 dihapus dari result/collage/ sesuai aturan aset superseded dihapus, hash lama dicatat di entri ini. Robinson palet-v4-world lama superseded khusus tile prolog P-R, aset environment terkunci itu tidak dihapus. test — render collage v7 tile PROLOG frame world palet v4 terkunci environment §1L (render ulang 2026-12-27 sesudah kunci palet v4, world lama dihapus) (bukan still P02, Skipper 2026-12-27 14:19), menunggu vonis Skipper; model v7 LOCKED tidak berubah",
   "source": "rel_timeline_collage.py --world-map environment/result/base-map/20261227-baghdad-environment-base-map-palet-v4-world.png (palet v4 LOCKED 2026-12-27 15:03 §1L; render ulang tile prolog paket yang sama), layer terkunci result/, still-card blok+epilog"
+ },
+ {
+  "name": "collage/20261228-baghdad-rel-timeline-collage-alpha-v1.6.0.png",
+  "size": 1169610,
+  "sha256": "543c14f0a4cb468e4d22f80b4684defcda83ea0dd29dd90af2116c4e49735847",
+  "licence": "Project-proprietary (own generated artwork); tile prolog panel world DEM Mercator murni palet v4 UJI own render from AWS Terrain Tiles Terrarium DEM (atribusi Terrarium: Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration) + Natural Earth rivers public domain, attribution mandatory (environment MANIFEST/meta panel)",
+  "status": "test — render collage v7 tile PROLOG panel world DEM Mercator murni palet v4 UJI yang sama dengan P-02 (bukan still P02, Skipper 2026-12-27 14:19; samakan P-R ke Mercator, Skipper 2026-12-28 10:37), menunggu vonis Skipper; model v7 LOCKED tidak berubah; panel tile UJI belum vonis mata, bukan aset terkunci",
+  "source": "rel_timeline_collage.py --world-map environment/result/base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png (DEM Terrarium murni palet v4 UJI, sha256 a8cb1d9c4c94fe55110f7a3e8236696832ee29a800a61756d8809aedab5f7a69; menggantikan Robinson palet-v4-world lama khusus tile prolog P-R, aset environment terkunci itu tidak dihapus), layer terkunci result/, still-card blok+epilog"
+ },
+ {
+  "name": "collage/20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png",
+  "size": 4926573,
+  "sha256": "f9f9b8f8182fce74c1a852c3e17f6f2ac1e5b01d085a572b2d4e20569e8eb1a7",
+  "licence": "Project-proprietary (own generated artwork); tile prolog panel world DEM Mercator murni palet v4 UJI own render from AWS Terrain Tiles Terrarium DEM (atribusi Terrarium: Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration) + Natural Earth rivers public domain, attribution mandatory (environment MANIFEST/meta panel)",
+  "status": "test — render collage v7 tile PROLOG panel world DEM Mercator murni palet v4 UJI yang sama dengan P-02 (bukan still P02, Skipper 2026-12-27 14:19; samakan P-R ke Mercator, Skipper 2026-12-28 10:37), menunggu vonis Skipper; model v7 LOCKED tidak berubah; panel tile UJI belum vonis mata, bukan aset terkunci",
+  "source": "rel_timeline_collage.py --world-map environment/result/base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png (DEM Terrarium murni palet v4 UJI, sha256 a8cb1d9c4c94fe55110f7a3e8236696832ee29a800a61756d8809aedab5f7a69; menggantikan Robinson palet-v4-world lama khusus tile prolog P-R, aset environment terkunci itu tidak dihapus), layer terkunci result/, still-card blok+epilog"
  }
 ]

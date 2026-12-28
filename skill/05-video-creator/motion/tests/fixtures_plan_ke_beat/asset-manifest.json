@@ -1,0 +1,988 @@
+[
+ {
+  "id": "gabungan/20261226-baghdad-rel-thumbnail-gabungan-cover-terkunci.png",
+  "path": "dummy/rel-thumbnail-gabungan.png",
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "licence_status": "own-generated",
+  "status": "LOCKED fixture dummy Lane REL — cermin status manifest rel-thumbnail gabungan terkunci"
+ },
+ {
+  "id": "collage/20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png",
+  "path": "dummy/rel-timeline-collage-gabungan.png",
+  "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "licence_status": "own-generated",
+  "status": "test fixture dummy Lane REL — cermin status manifest collage gabungan v1.6.0 tile DEM Mercator (model v7 LOCKED, render menunggu vonis)"
+ },
+ {
+  "id": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
+  "path": "dummy/environment-base-map-world-mercator-uji.png",
+  "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane REL — cermin status manifest world DEM Mercator murni palet v4 UJI belum vonis mata"
+ },
+ {
+  "id": "fixture/panel-world-dummy",
+  "path": "dummy/panel-world.png",
+  "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane B — panel DEM Lane A BELUM ADA, bukan panel produksi",
+  "kind": "base-map-panel-dem",
+  "jenis_base": "polos"
+ },
+ {
+  "id": "fixture/panel-baghdad-span24-dummy",
+  "path": "dummy/panel-baghdad-span24.png",
+  "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane B — panel DEM Lane A BELUM ADA, bukan panel produksi",
+  "kind": "base-map-panel-dem",
+  "jenis_base": "polos"
+ },
+ {
+  "id": "fixture/panel-baghdad-span12-dummy",
+  "path": "dummy/panel-baghdad-span12.png",
+  "sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane B — panel DEM Lane A BELUM ADA, bukan panel produksi",
+  "kind": "base-map-panel-dem",
+  "jenis_base": "polos"
+ },
+ {
+  "id": "fixture/mask-abbasid-1258-dummy",
+  "path": "dummy/mask-abbasid-1258.png",
+  "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "licence_status": "own-generated",
+  "status": "TEST fixture dummy Lane B — mask wilayah belum dikunci"
+ },
+ {
+  "id": "fixture/city-pin-besar-dummy",
+  "path": "dummy/city-pin-besar.png",
+  "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane B"
+ },
+ {
+  "id": "fixture/city-pin-sedang-dummy",
+  "path": "dummy/city-pin-sedang.png",
+  "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane B"
+ },
+ {
+  "id": "fixture/jalan-dummy",
+  "path": "dummy/jalan.png",
+  "sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane B"
+ },
+ {
+  "id": "fixture/banner-mongol-layer1-dummy",
+  "path": "dummy/banner-mongol-layer1.png",
+  "sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane B — set banner belum dikunci"
+ },
+ {
+  "id": "fixture/banner-mongol-layer2-dummy",
+  "path": "dummy/banner-mongol-layer2.png",
+  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy Lane B — set banner belum dikunci"
+ },
+ {
+  "id": "fixture/dataset-geometri-baghdad-dummy",
+  "path": "dummy/dataset-geometri-baghdad.json",
+  "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "licence_status": "own-generated",
+  "status": "LOCKED fixture dummy Lane B (isi dataset inline di entri ini)",
+  "dataset": {
+   "labels": [
+    {
+     "kelas": "negara",
+     "teks": "MONGOL EMPIRE",
+     "lonlat": [
+      52.0,
+      38.3
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "negara",
+     "teks": "ABBASID CALIPHATE",
+     "lonlat": [
+      45.8,
+      35.0
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "negara",
+     "teks": "MAMLUK SULTANATE",
+     "lonlat": [
+      36.5,
+      29.8
+     ],
+     "set": "region"
+    },
+    {
+     "kelas": "geografi",
+     "teks": "Syria",
+     "lonlat": [
+      38.0,
+      35.2
+     ],
+     "set": "region"
+    },
+    {
+     "kelas": "geografi",
+     "teks": "Arabia",
+     "lonlat": [
+      42.0,
+      28.7
+     ],
+     "set": "region"
+    },
+    {
+     "kelas": "geografi",
+     "teks": "Persia",
+     "lonlat": [
+      54.0,
+      31.0
+     ],
+     "set": "region"
+    },
+    {
+     "kelas": "geografi",
+     "teks": "Anatolia",
+     "lonlat": [
+      34.0,
+      38.8
+     ],
+     "set": "region"
+    },
+    {
+     "kelas": "laut",
+     "teks": "Caspian Sea",
+     "lonlat": [
+      51.0,
+      39.2
+     ],
+     "set": "region"
+    },
+    {
+     "kelas": "laut",
+     "teks": "PERSIAN GULF",
+     "lonlat": [
+      50.0,
+      28.6
+     ],
+     "set": "bersama",
+     "sudut": -18
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Tigris R.",
+     "lonlat": [
+      45.6,
+      32.7
+     ],
+     "set": "bersama",
+     "sudut": 35
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Euphrates R.",
+     "lonlat": [
+      42.6,
+      33.9
+     ],
+     "set": "bersama",
+     "sudut": -30
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Karun R.",
+     "lonlat": [
+      48.9,
+      31.6
+     ],
+     "set": "bersama",
+     "sudut": 20
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Diyala R.",
+     "lonlat": [
+      45.8,
+      34.0
+     ],
+     "set": "bersama",
+     "sudut": 25
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Lesser Zab R.",
+     "lonlat": [
+      44.8,
+      35.3
+     ],
+     "set": "bersama",
+     "sudut": 20
+    },
+    {
+     "kelas": "geografi",
+     "teks": "Mesopotamia",
+     "lonlat": [
+      44.4,
+      31.4
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "pegunungan",
+     "teks": "ZAGROS MTS.",
+     "lonlat": [
+      47.8,
+      34.8
+     ],
+     "set": "bersama",
+     "sudut": -8
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Damascus",
+     "lonlat": [
+      36.29,
+      33.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Basra",
+     "lonlat": [
+      47.78,
+      30.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Isfahan",
+     "lonlat": [
+      51.68,
+      32.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Antioch",
+     "lonlat": [
+      36.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Jerusalem",
+     "lonlat": [
+      35.21,
+      31.77
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Maragheh",
+     "lonlat": [
+      46.24,
+      37.39
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Kermanshah",
+     "lonlat": [
+      47.07,
+      34.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Shiraz",
+     "lonlat": [
+      52.53,
+      29.59
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mosul",
+     "lonlat": [
+      43.13,
+      36.34
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Aleppo",
+     "lonlat": [
+      37.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Edessa",
+     "lonlat": [
+      38.79,
+      37.16
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Kirkuk",
+     "lonlat": [
+      44.39,
+      35.47
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Tikrit",
+     "lonlat": [
+      43.68,
+      34.6
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kiri"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Samarra",
+     "lonlat": [
+      43.87,
+      34.2
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kiri"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ilam",
+     "lonlat": [
+      46.42,
+      33.64
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kiri"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Karbala",
+     "lonlat": [
+      44.02,
+      32.62
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kiri"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hillah",
+     "lonlat": [
+      44.43,
+      32.47
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Kut",
+     "lonlat": [
+      45.82,
+      32.51
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Kufa",
+     "lonlat": [
+      44.4,
+      32.03
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Dezful",
+     "lonlat": [
+      48.42,
+      32.38
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Shushtar",
+     "lonlat": [
+      48.86,
+      32.05
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Amarah",
+     "lonlat": [
+      47.14,
+      31.84
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kanan"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ahvaz",
+     "lonlat": [
+      48.67,
+      31.32
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kiri"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Najaf",
+     "lonlat": [
+      44.34,
+      31.99
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kiri"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Wasit",
+     "lonlat": [
+      46.3,
+      32.19
+     ],
+     "set": "bersama",
+     "gelombang": "lokal",
+     "sisi_label": "kanan"
+    }
+   ],
+   "pin": [
+    {
+     "aset_ref": "fixture/city-pin-besar-dummy",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "tinggi": 58,
+     "kelas": "kota-penting",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Damascus",
+     "lonlat": [
+      36.29,
+      33.51
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Basra",
+     "lonlat": [
+      47.78,
+      30.51
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Isfahan",
+     "lonlat": [
+      51.68,
+      32.65
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Antioch",
+     "lonlat": [
+      36.16,
+      36.2
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Jerusalem",
+     "lonlat": [
+      35.21,
+      31.77
+     ],
+     "tinggi": 30,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Maragheh",
+     "lonlat": [
+      46.24,
+      37.39
+     ],
+     "tinggi": 30,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Kermanshah",
+     "lonlat": [
+      47.07,
+      34.31
+     ],
+     "tinggi": 30,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Shiraz",
+     "lonlat": [
+      52.53,
+      29.59
+     ],
+     "tinggi": 30,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Mosul",
+     "lonlat": [
+      43.13,
+      36.34
+     ],
+     "tinggi": 30,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Aleppo",
+     "lonlat": [
+      37.16,
+      36.2
+     ],
+     "tinggi": 30,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "teks": "Edessa",
+     "lonlat": [
+      38.79,
+      37.16
+     ],
+     "tinggi": 30,
+     "kelas": "kota-tambahan",
+     "set": "bersama",
+     "gelombang": "regional"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Kirkuk",
+     "lonlat": [
+      44.39,
+      35.47
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Tikrit",
+     "lonlat": [
+      43.68,
+      34.6
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Samarra",
+     "lonlat": [
+      43.87,
+      34.2
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Ilam",
+     "lonlat": [
+      46.42,
+      33.64
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Karbala",
+     "lonlat": [
+      44.02,
+      32.62
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Hillah",
+     "lonlat": [
+      44.43,
+      32.47
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Kut",
+     "lonlat": [
+      45.82,
+      32.51
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Kufa",
+     "lonlat": [
+      44.4,
+      32.03
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Dezful",
+     "lonlat": [
+      48.42,
+      32.38
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Shushtar",
+     "lonlat": [
+      48.86,
+      32.05
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Amarah",
+     "lonlat": [
+      47.14,
+      31.84
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Ahvaz",
+     "lonlat": [
+      48.67,
+      31.32
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Najaf",
+     "lonlat": [
+      44.34,
+      31.99
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    },
+    {
+     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "teks": "Wasit",
+     "lonlat": [
+      46.3,
+      32.19
+     ],
+     "tinggi": 22,
+     "kelas": "kota-cerita",
+     "set": "bersama",
+     "gelombang": "lokal"
+    }
+   ],
+   "jalan": {
+    "aset_ref": "fixture/jalan-dummy",
+    "bbox": [
+     38.0,
+     29.0,
+     50.0,
+     37.0
+    ],
+    "set": "bersama"
+   }
+  }
+ },
+ {
+  "id": "fixture/panel-baghdad-span120-dummy",
+  "path": "dummy/panel-baghdad-span120.png",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy panel perantara penajaman tengah zoom",
+  "kind": "base-map-panel-dem",
+  "jenis_base": "polos",
+  "panel_px": [
+   3840,
+   2160
+  ],
+  "span_deg": 120
+ },
+ {
+  "id": "fixture/panel-baghdad-span64-dummy",
+  "path": "dummy/panel-baghdad-span64.png",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy panel perantara penajaman tengah zoom",
+  "kind": "base-map-panel-dem",
+  "jenis_base": "polos",
+  "panel_px": [
+   2560,
+   1440
+  ],
+  "span_deg": 64
+ },
+ {
+  "id": "fixture/panel-baghdad-span40-dummy",
+  "path": "dummy/panel-baghdad-span40.png",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "licence_status": "own-generated",
+  "status": "UJI fixture dummy panel perantara penajaman tengah zoom",
+  "kind": "base-map-panel-dem",
+  "jenis_base": "polos",
+  "panel_px": [
+   2560,
+   1440
+  ],
+  "span_deg": 40
+ },
+ {
+  "id": "fixture/sungai-panel-0-dummy",
+  "path": "dummy/sungai-panel-0.png",
+  "status": "test — fixture sungai Sonnet 2"
+ },
+ {
+  "id": "fixture/sungai-panel-1-dummy",
+  "path": "dummy/sungai-panel-1.png",
+  "status": "test — fixture sungai Sonnet 2"
+ },
+ {
+  "id": "fixture/sungai-panel-2-dummy",
+  "path": "dummy/sungai-panel-2.png",
+  "status": "test — fixture sungai Sonnet 2"
+ },
+ {
+  "id": "fixture/sungai-panel-3-dummy",
+  "path": "dummy/sungai-panel-3.png",
+  "status": "test — fixture sungai Sonnet 2"
+ },
+ {
+  "id": "fixture/sungai-panel-4-dummy",
+  "path": "dummy/sungai-panel-4.png",
+  "status": "test — fixture sungai Sonnet 2"
+ },
+ {
+  "id": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+  "name": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+  "path": "dummy/kompas.png",
+  "status": "locked fixture kompas"
+ },
+ {
+  "id": "fixture/city-pin-kecil-dummy",
+  "path": "dummy/city-pin-kecil.png",
+  "status": "locked fixture pin kecil"
+ }
+]

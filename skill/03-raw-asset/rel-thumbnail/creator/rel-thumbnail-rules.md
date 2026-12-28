@@ -51,3 +51,18 @@ lalu tambah 1 folder yaitu gabungan"). The same copies also sit in rel-timeline/
   Episode baru wajib menyertakan script multiply di
   `creator/scripts/` dan catatan sha256 layer vs MANIFEST;
   tanpa catatan = NOT MEASURED, bukan PASS.
+- Jalur render prolog kini ada (lane REL, 2026-12-28):
+  gabungan terkunci `result/gabungan/20261226-baghdad-
+  rel-thumbnail-gabungan-cover-terkunci.png` adalah fase
+  pertama `rel-thumbnail` urutan prolog terkunci (Rel
+  Thumbnail -> Rel Timeline tile world map -> match-zoom
+  tile -> world non-wash), dideklarasikan plan 04 sebagai
+  `rel_prolog.thumbnail_ref`, dipetakan adapter
+  `05-video-creator/motion/creator/scripts/
+  plan_ke_beat.py`, dirender segmen bersih subtitle/label
+  UJI oleh `render_frame_peta.py` (burn-in assembly 07).
+  Batas jujur: jalur ini mengonsumsi gabungan terkunci
+  apa adanya (hold fullscreen 1920x1080); ia BUKAN script
+  komposit multiply di atas — render ulang gabungan dari
+  layer tetap BELUM TERBUKTI dan episode baru tetap wajib
+  script + catatan sha256 itu.

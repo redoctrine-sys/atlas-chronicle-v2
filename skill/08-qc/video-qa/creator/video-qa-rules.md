@@ -125,6 +125,57 @@ FAIL, bukan "tidak terukur lalu lolos".
   `selesai ≤ vo_selesai+0,5`; di luar itu FAIL. Cut bersih
   bebas timing.
 
+## Gate rel prolog + tepi panel
+
+Dua gate FAIL (ERROR) di `creator/scripts/gate_aturan.py`
+`cek_beat_aturan`, fixture positif/negatif di
+`../tests/test_gate_20261227.py`; kode keduanya terdaftar
+LOCKED di `audit_shotplan_qc.py` KODE_LOCKED supaya audit
+tidak menurunkannya jadi WARN.
+
+- `rel_prolog` [LOCKED Skipper 2026-12-27 prolog: Rel
+  Thumbnail -> Rel Timeline -> world map non-wash, tile
+  prolog = world map supaya match-zoom natural]: urutan rel
+  prolog wajib persis `["rel-thumbnail", "rel-timeline",
+  "match-zoom-tile-prolog", "world-non-wash"]`. Beat/
+  deklarasi prolog (kode `P<angka>`, babak/bagian/segmen
+  prolog, blok 0) atau rel (rel-thumbnail/rel-timeline/
+  match-zoom; transisi rel-fullscreen antarblok bukan
+  urutan prolog dan tidak memicu gate ini sendiri) tanpa
+  `urutan_prolog`, urutan salah/kurang/bertentangan antar
+  deklarasi, `tile_prolog` bukan `"world-map"` atau tidak
+  dinyatakan, dan bukti segmen prolog yang deklarasinya
+  tidak memuat fase `rel-thumbnail` + `rel-timeline` +
+  `match-zoom` (berurutan) = FAIL — frame bukti tanpa rel
+  FAIL, bukan bukti prolog yang sah. Field dibaca toleran
+  bentuk dari beat maupun deklarasi render bersarang
+  (`deklarasi_render`, `info_sekuens`, `bukti_segmen`, …):
+  `urutan_prolog` daftar fase / daftar objek fase / string
+  berpisah `>`/`,`/`;` (alias `match-zoom` =
+  `match-zoom-tile-prolog`), `rel_prolog{fase, tile_prolog}`
+  dengan `fase` daftar fase segmen atau fase berjalan
+  tunggal dan `tile_prolog` string atau objek `{jenis}`.
+  Deklarasi yang dinyatakan di mana pun tetap dinilai walau
+  beatnya bukan prolog.
+- `tepi_panel` [perintah Skipper: tepi panel terlihat =
+  FAIL]: deklarasi/info sekuens
+  `tepi_panel{maks_gradien_coverage, status}` disediakan
+  lane blend dan dinilai di mana pun dinyatakan (beat,
+  `info_sekuens`, `deklarasi_render`, …). `status` bukan
+  `pass` FAIL; `maks_gradien_coverage` wajib angka fraksi
+  0–1 (persen wajib dibagi 100 oleh lane blend) dan di atas
+  ambang checker bersama model_30s **0,08** FAIL — 0,08 adalah **angka
+  checker, bukan angka Skipper** (konstanta
+  `TEPI_PANEL_MAKS_GRADIEN_COVERAGE` di `gate_aturan.py`;
+  yang ditoleransi hanya sisa anti-alias/noise ukur,
+  kalibrasi ulang dari data lane blend bila terbukti
+  salah). Beat sekuens zoom kontinu (world/kontinu, bukan
+  war/micro, bukan rel/still/data-sheet) tanpa deklarasi
+  `tepi_panel` = FAIL NOT MEASURED sebagai temuan gate,
+  bukan lolos diam-diam — alasannya: tepi terlihat adalah
+  FAIL, dan tanpa ukur lane blend tepi panel tidak terbukti
+  tidak terlihat.
+
 ## Identity and boundary with continuity-review
 
 - [LOCKED 2026-12-21, Skipper verdict] One check, one owner.
@@ -471,3 +522,54 @@ tanpa pengulangan beat dinilai gate 04/manifest 07.
    klaim `"terkunci"`/`"locked"` untuk salah satunya FAIL.
    Struktur deklarasi banner/mask tetap wajib; yang belum
    dikunci asetnya, bukan strukturnya.
+
+## Gate jalur kamera anchor (cacat Madagaskar, Skipper 2026-12-28)
+
+- Gate 08 `jalur_kamera`: panel terdeklarasi wajib proyeksi sah
+  (robinson1920/mercator), span >60 wajib robinson1920, anchor_lonlat
+  wajib ada, anchor_xy dalam 12px proyeksi anchor_lonlat (angka
+  pemeriksa), dan posisi layar anchor monoton mendekati anchor akhir
+  sepanjang zoom. Anchor lama Madagaskar (1196.59,599.84 untuk Baghdad
+  di world Robinson) FAIL; Robinson (1173.89,348.32) PASS.
+
+## Registri cacat + checklist pra-tampil (preventif, Skipper 2026-12-28 08:39 WIB)
+
+Perintah Skipper persis: "Catatan cacat seperti ini tolong
+dipreventif agar tidak cacat lagi". Registri cacat yang pernah
+Skipper tangkap (penyebab akar, gate/cek pencegah yang ada, tes
+negatif kasus lama, status otomatis/manual, BELUM ADA ditulis apa
+adanya) hidup di `support/registri-cacat.md`; cacat baru yang
+Skipper tangkap wajib masuk registri itu beserta gate/cek
+pencegahnya. Bukti (klip/frame/contact sheet) tidak boleh diklaim
+selesai atau ditunjukkan ke Skipper sebelum checklist pra-tampil
+lulus: sembilan butir wajib tertulis ber-hasil (PASS/FAIL/angka)
+di file asal-aset bukti dan
+`../review-qc/scripts/checklist_pra_tampil.py <asal-aset.md>`
+exit 0 (templat: `--template`). Hasil cek dilampirkan di
+asal-aset, bukan hanya disebut di chat.
+
+- [QC 2026-12-28] Gate kontinuitas_zoom + timing_furniture:
+  zoom >2 panel wajib deklarasi pemetaan_span log-utuh;
+  hilang/lama FAIL berangka (lompatan kecepatan zoom
+  antar frame + alpha road/label pada e=0,75). Checklist
+  pra-tampil kini 11 butir (+kontinuitas-zoom,
+  +timing-furniture); registri cacat l/m.
+
+## Transisi kota/font visual 30s (Skipper 2026-12-28 11:08)
+
+Gate timing_furniture menilai kurva visual: hanya
+kota-penting/Baghdad alpha 1 sejak world, kota lain/road/
+negara/sungai masuk akhir zoom span 32->25, tambahan
+30->24; deklarasi ramp lama (52->37/56->39/130->75) FAIL
+dua arah. Checklist pra-tampil 13 butir
+(+transisi-kota-30s: urutan kota, posisi label samping
+pin, Baghdad sejak world); registri cacat q.
+
+## Seam P-R Mercator (Skipper 2026-12-28 10:37)
+
+Gate `rel_prolog` juga menjalankan `cek_rel_satu_proyeksi`: deklarasi rel wajib world DEM Mercator palet v4, tile = world yang sama; seam Robinson lama FAIL. Registri cacat butir p.
+
+
+## Sonnet 1-9 (2026-12-28)
+
+gate_aturan sonnet_1_9 LOCKED audit, checklist pra-tampil 22 butir FAIL-anywhere, registri cacat r-x untuk beda Sonnet 1-9.

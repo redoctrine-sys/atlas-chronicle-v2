@@ -96,6 +96,21 @@ failure at an early gate never reaches the full watch.
       (hilang_mulai_detik >= penuh_detik + tampil minimum),
       mask status_kunci TEST + banner UJI belum dikunci
       (klaim terkunci FAIL).
+- [ ] Urutan rel prolog PASS gate `rel_prolog`: persis
+      rel-thumbnail -> rel-timeline -> match-zoom-tile-prolog
+      -> world-non-wash, tile_prolog world-map (bukan still,
+      wajib dinyatakan); beat/deklarasi prolog atau rel tanpa
+      urutan_prolog / urutan salah FAIL, bukti segmen prolog
+      tanpa fase rel-thumbnail+rel-timeline+match-zoom FAIL
+      (frame bukti tanpa rel FAIL). Field beat/deklarasi
+      render toleran bentuk (rules: gate rel prolog).
+- [ ] Tepi panel PASS gate `tepi_panel`: beat zoom kontinu
+      wajib deklarasi tepi_panel{maks_gradien_coverage,
+      status} lane blend — tanpa deklarasi FAIL NOT MEASURED
+      (bukan lolos diam-diam), status bukan pass FAIL,
+      maks_gradien_coverage fraksi 0-1 di atas ambang checker
+      0,08 FAIL (ambang bersama model_30s, angka checker, bukan Skipper; tepi panel
+      terlihat = FAIL perintah Skipper).
 - [ ] Every block transition is Rel Fullscreen per its five inputs;
       no black/ghost frames at joins outside the whitelist.
 
@@ -145,6 +160,19 @@ failure at an early gate never reaches the full watch.
 - [ ] Mute / audio-only / SFX-only / small-screen / what-breaks /
       pace-curve / hold findings recorded with timestamps
       (`support/beegnyc-test-review.md`); never hold this gate.
+
+## Pra-tampil (sebelum bukti ditunjukkan ke Skipper)
+
+- [ ] Checklist pra-tampil lulus atas file asal-aset bukti:
+      `scripts/checklist_pra_tampil.py <asal-aset.md>` exit 0,
+      sembilan butir (claim-test-frame, asal-aset-frame,
+      status-uji-terkunci, urutan-terkunci, anchor-proyeksi,
+      rasio-upscale, georeferensi-pin-road, cakupan-tint,
+      layer-label-wash) tertulis ber-hasil PASS/angka di
+      asal-aset. Exit 1 / butir hilang / tanpa hasil / FAIL =
+      bukti belum boleh diklaim selesai atau ditunjukkan
+      (preventif cacat, Skipper 2026-12-28 08:39 WIB; registri
+      `../creator/support/registri-cacat.md`).
 
 ## HUMAN
 

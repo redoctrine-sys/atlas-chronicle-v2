@@ -1,0 +1,158 @@
+{
+ "skema": "panel-dem/1",
+ "nama": "baghdad-span24-uji",
+ "status": "UJI",
+ "status_kunci": "UJI",
+ "jenis_base": "polos",
+ "resep": "palet-v4",
+ "bbox": [
+  32.354736328125,
+  27.495785872971293,
+  56.3543701171875,
+  38.76693348394694
+ ],
+ "bbox_aktual": [
+  32.354736328125,
+  27.495785872971293,
+  56.3543701171875,
+  38.76693348394694
+ ],
+ "bbox_diminta": [
+  32.36,
+  27.492327531950927,
+  56.36,
+  38.76405425532262
+ ],
+ "bbox_untuk_georeferensi": "bbox_aktual",
+ "pusat": [
+  44.36,
+  33.31
+ ],
+ "span_deg": 24.0,
+ "lebar_km_geografis": 2232.8,
+ "panel_px": [
+  2560,
+  1440
+ ],
+ "aspek": "16:9",
+ "lebar_panel_keputusan": "UJI usulan rencana paket 1 (2560); keputusan tertunda Skipper 2560 vs 1920/3840",
+ "proyeksi": {
+  "nama": "Web-Mercator",
+  "rumus_px": "x=(lon-lon0)/(lon1-lon0)*lebar; y=(merc(lat1)-merc(lat))/(merc(lat1)-merc(lat0))*tinggi; merc(lat)=asinh(tan(radians(lat)))"
+ },
+ "terrarium": {
+  "z": 8,
+  "tiles_dir": "/home/hatch/workspace/produksi-1258/assets-ep2-20261223/terrarium",
+  "rentang_tile": {
+   "x": [
+    151,
+    168
+   ],
+   "y": [
+    98,
+    107
+   ],
+   "jumlah": 180
+  },
+  "sha256_gabungan": "6238e2531b3aa97b40bcae6f65e63166c789a11aac2865bfe03e639242bbd64a",
+  "sumber": "AWS Terrain Tiles (Terrarium)",
+  "atribusi": "Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.",
+  "unduh_diizinkan": false
+ },
+ "parameter_render": {
+  "gain": 0.72,
+  "palette": "beige",
+  "tint": 0.85,
+  "sigma": 0.9,
+  "contour": null,
+  "contour_alpha": 0.52,
+  "coast_alpha": 0.62,
+  "feel": {
+   "mott": 0.26,
+   "tex": 2.1,
+   "tint": 0.22
+  },
+  "gradasi_lebar_px": 9.0,
+  "gradasi_fill_tengah": 0.2,
+  "seed": 1258,
+  "relief_metric": 7.4274,
+  "seed_laut_tertutup": [],
+  "sungai_inti_lebar_px": 4
+ },
+ "keluaran": {
+  "panel": {
+   "file": "20261228-baghdad-environment-base-map-panel-dem-span24-uji.png",
+   "sha256": "be64b9f6f2aada78533f40195c27526ea7ffd14d445ce8b8cf601d5c131babac"
+  },
+  "sungai_alpha": {
+   "file": "20261228-baghdad-environment-base-map-panel-dem-span24-uji-sungai-alpha.png",
+   "sha256": "0e207269bf8a45ff29cadf72c739609c3a5ced9b23437aceb3380dd992ecba57"
+  }
+ },
+ "statistik": {
+  "sea_frac": 0.1289,
+  "river_frac_grade": 0.0,
+  "darat_q10_median_q90": [
+   [
+    204,
+    167,
+    107
+   ],
+   [
+    230,
+    199,
+    145
+   ],
+   [
+    246,
+    220,
+    172
+   ]
+  ],
+  "sea_q10_median_q90": [
+   [
+    197,
+    188,
+    162
+   ],
+   [
+    203,
+    194,
+    168
+   ],
+   [
+    207,
+    198,
+    172
+   ]
+  ],
+  "biru_dominan_frac": 0.0
+ },
+ "sungai": {
+  "sumber_vektor": "/home/hatch/workspace/produksi-1204/peta/regional/ne_10m_rivers_lake_centerlines.zip",
+  "lisensi": "Natural Earth public domain",
+  "jumlah_garis": 36,
+  "nama": [
+   "Al Furat",
+   "Atrek",
+   "Atshan",
+   "Dicle",
+   "Euphrates",
+   "Firat",
+   "Gharraf Canal",
+   "Hindiyah Channel",
+   "Jordan",
+   "Karkheh",
+   "Kızılırmak",
+   "Nile",
+   "Shatt al Hillah",
+   "Shatt al-Arab",
+   "Suez Canal",
+   "Talkeh",
+   "Tigris"
+  ]
+ },
+ "izin": "Panel UJI paket 1 engine (rencana 2026-12-28 Komponen A); belum vonis mata Skipper, bukan aset terkunci, bukan untuk FINAL sebelum dikunci",
+ "frame_km_panel": 2232.0,
+ "frame_km_definisi": "frame_km_panel = span_deg x 93 lebar geografis panel aset; frame_km beat/panel[] plan = nominal zoom beat (panel[-1].frame_km == ke_km), dua besaran beda (integrasi paket 1 2026-12-28)"
+}

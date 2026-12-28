@@ -1,5 +1,11 @@
 # Changelog — bgm-sfx-creator
 
+## [2.6.0] - 2026-12-28
+
+- Who: Kowalski Lane C, paket 1 engine komponen C. Tanpa commit/push.
+- What: output-contract cues.json `jenis_sfx`+`gain_db` sebagai kunci jembatan cue_sfx 05 {detik,jenis,momen} -> sfx_cues.json {fps:24,...} 07 (jenis asing ditolak, gain band -18..-14, merge <3 frame @24); §2b skema sfx_cues; cue_check docstring bentuk itu. Perilaku cue_check tidak berubah.
+- Why: cue_sfx deklarasi 05 sebelumnya tidak dikonsumsi siapa pun.
+
 
 ## [2026-12-27] Catatan vonis 13 audio (Skipper 19:59)
 

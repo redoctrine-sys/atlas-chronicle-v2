@@ -26,6 +26,16 @@ is exit 2, never a silent default. ASS colours are &HAABBGGRR
 (BGR order); BorderStyle 3 draws the plaque box in OutlineColour,
 so OutlineColour is in the Format and set to the plaque colour.
 
+Kartu detik tetap: line.subtitle_kartu[{teks, mulai_detik,
+selesai_detik}] (dari 04, dibawa manifest line) dipakai verbatim
+sebagai cue ASS+SRT — timing TIDAK dihitung ulang bobot teks
+[LOCKED §1O subtitle detik tetap]. Teks gabungan kartu wajib ==
+teks baris terkunci; kartu tumpang tindih / di luar interval
+baris = violation. Tanpa subtitle_kartu, jalur kata_ts/
+proporsional lama (animatic-grade) apa adanya.
+
+output.fps/width/height wajib di manifest (tanpa default fps/
+ukuran senyap; fps ep2+ 24 vonis 1) — hilang = exit 2.
 Stdlib only. Exit 0 ok, 1 cue-rule violation, 2 cannot run.
 """
 import argparse, json, math, pathlib, re, sys
@@ -210,7 +220,14 @@ def main():
         print(f"cannot run: {e}")
         return 2
     out = man.get("output", {})
-    fps = float(out.get("fps", 24))  # ep2+ terkunci 24 (vonis 1 2026-12-28); manifest fps governs
+    if not all(isinstance(out.get(k), (int, float))
+               and math.isfinite(out[k]) and out[k] > 0
+               for k in ("fps", "width", "height")):
+        print("cannot run: output.fps/width/height wajib di "
+              "manifest (tanpa default senyap; fps ep2+ 24 "
+              "vonis 1)")
+        return 2
+    fps = float(out["fps"])  # manifest governs; ep2+ 24 vonis 1
     gap = GAP_FRAMES / fps
     names = {n.strip() for n in a.names.split(",") if n.strip()}
     names |= set(man.get("subtitle_names", []))
@@ -258,6 +275,65 @@ def main():
                         f"previous line end {prev_end:.3f} "
                         f"(need {GAP_FRAMES}-frame gap)")
                 prev_end = start + dur
+                kartu = line.get("subtitle_kartu")
+                if kartu:
+                    # kartu detik tetap verbatim, tidak dihitung
+                    # ulang bobot teks [LOCKED §1O]
+                    teks_kartu = []
+                    akhir = None
+                    for k in kartu:
+                        try:
+                            ks = float(k.get("mulai_detik",
+                                             k.get("mulai_s")))
+                            ke = float(k.get("selesai_detik",
+                                             k.get("selesai_s")))
+                            kt = str(k["teks"]).strip()
+                        except (KeyError, TypeError, ValueError):
+                            problems.append(
+                                f"{lid}: subtitle_kartu rusak {k!r}")
+                            continue
+                        teks_kartu.append(kt)
+                        if not (math.isfinite(ks)
+                                and math.isfinite(ke)) or ke <= ks:
+                            problems.append(
+                                f"{lid}: kartu {ks}-{ke}s tidak sah")
+                        if ks < start - 1e-9 or \
+                                ke > start + dur + 1e-9:
+                            problems.append(
+                                f"{lid}: kartu {ks}-{ke}s di luar "
+                                f"interval baris {start}-"
+                                f"{start + dur}s")
+                        if akhir is not None and ks < akhir - 1e-9:
+                            problems.append(
+                                f"{lid}: kartu tumpang tindih di "
+                                f"{ks}s (satu subtitle pada satu "
+                                "waktu)")
+                        akhir = ke
+                        klines = wrap(units_of(kt, names))
+                        if len(klines) > MAX_LINES or any(
+                                len(x) > MAX_CHARS for x in klines):
+                            problems.append(
+                                f"{lid}: kartu over limit: {kt!r}")
+                        if ke - ks < MIN_DUR or ke - ks > MAX_DUR:
+                            problems.append(
+                                f"{lid}: kartu durasi {ke - ks:.2f}s "
+                                f"di luar {MIN_DUR}-{MAX_DUR}s")
+                        elif len(kt) / (ke - ks) > MAX_CPS:
+                            problems.append(
+                                f"{lid}: kartu "
+                                f"{len(kt) / (ke - ks):.1f} cps > "
+                                f"{MAX_CPS}")
+                        cues.append((ks, ke, klines,
+                                     line.get("burn_in", True)
+                                     is not False, lid))
+                    gabung = " ".join(teks_kartu)
+                    norm = lambda t: re.sub(
+                        r"\s+", " ", t.replace("—", ", ")).strip()
+                    if norm(gabung) != norm(line["text"]):
+                        problems.append(
+                            f"{lid}: teks gabungan subtitle_kartu "
+                            f"!= teks baris terkunci")
+                    continue
                 cue_units = split_cues(line["text"], names)
                 texts = [" ".join(u) for u in cue_units]
                 # kata_ts anchors: word index of each cue start
@@ -317,15 +393,15 @@ def main():
                     for i, (s, e, ls, _b, _id) in enumerate(cues, 1))
     pathlib.Path(a.srt).write_text(srt)
     ass = ["[Script Info]", "ScriptType: v4.00+",
-           f"PlayResX: {int(out.get('width', 1920))}",
-           f"PlayResY: {int(out.get('height', 1080))}", "",
+           f"PlayResX: {int(out['width'])}",
+           f"PlayResY: {int(out['height'])}", "",
            "[V4+ Styles]",
            "Format: Name, Fontname, Fontsize, PrimaryColour, "
            "OutlineColour, BackColour, Bold, BorderStyle, Outline, "
            "Shadow, Alignment, MarginL, MarginR, MarginV",
            f"Style: Plaque,{style['font']},{style['font_size']},"
            f"{text_col},{plaque_col},{plaque_col},0,3,"
-           f"{style['outline_px']},0,{style['alignment']},"
+           f"{style['outline_px']},{style.get('shadow_px',0)},{style['alignment']},"
            f"{style['margin_lr_px']},{style['margin_lr_px']},"
            f"{style['margin_v_px']}",
            "", "[Events]",

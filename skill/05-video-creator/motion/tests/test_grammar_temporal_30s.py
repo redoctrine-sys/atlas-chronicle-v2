@@ -9,8 +9,14 @@ sys.path.insert(0, os.path.join(
 from grammar_temporal_30s import (  # noqa: E402
     CHIP_GEOMETRI, CHIP_OUTLINE, FONT_CHIP, SUBTITLE_GEOMETRI,
     _gambar_chip_subtitle, _warp_jalan, alpha_ramp,
-    cek_georeferensi_beat, cek_kepadatan_label,
-    chip_pada, cue_sfx, envelope_wash, faktor_morph, FPS,
+    cek_georeferensi_beat, cek_jalur_kamera,
+    cek_kontinuitas_zoom, cek_timing_furniture,
+    RAMP_FURNITURE_LAMA,
+    cek_satu_proyeksi_zoom, cek_flicker_spike,
+    cek_rasio_upscale_zoom, posisi_panel, span_frame,
+    cek_kepadatan_label, xy_robinson1920,
+    chip_pada, cue_sfx, envelope_wash, faktor_blend_batas_panel,
+    faktor_morph, FPS,
     jendela_blend, jumlah_label_tergambar, kamera_zoom,
     render_sekuens, subtitle_pada, timing_wash)
 
@@ -48,19 +54,120 @@ def main():
     assert envelope_wash(AREA, mulai + 1.5 + 3.5,
                          SETTLE)[0] == 0.0
     assert FPS == 24
+    # Cacat Skipper 2026-12-28: anchor Baghdad panel world
+    # Robinson (1174,348), bukan Mercator bbox world
+    # (1197,600 = Madagaskar). Gate jalur kamera FAIL
+    # deklarasi lama, PASS deklarasi benar monoton.
+    assert [round(v) for v in xy_robinson1920(44.36, 33.31)] \
+        == [1174, 348]
+    panel_benar = [
+        {"span_deg": 360, "proyeksi": "robinson1920",
+         "bbox": [-180, -58, 180, 84],
+         "anchor_lonlat": [44.36, 33.31],
+         "anchor_xy": [1173.89, 348.32]},
+        {"span_deg": 24, "proyeksi": "mercator",
+         "bbox": [32.36, 26.8, 56.36, 39.8],
+         "anchor_lonlat": [44.36, 33.31],
+         "anchor_xy": [960.0, 559.38]}]
+    assert cek_jalur_kamera({"panel": panel_benar}) == []
+    panel_salah = [dict(panel_benar[0],
+                        anchor_xy=[1196.59, 599.84]),
+                   panel_benar[1]]
+    gagal = cek_jalur_kamera({"panel": panel_salah})
+    assert gagal and "Madagaskar" in gagal[0], gagal
+    panel_merc = [dict(panel_benar[0], proyeksi="mercator"),
+                  panel_benar[1]]
+    assert cek_jalur_kamera({"panel": panel_merc})
+    # Tengah zoom blur (Skipper 2026-12-28 08:36): tangga
+    # lama 360->24 rasio 15 FAIL gate upscale; tangga
+    # perantara 360->120->64->40->24 PASS. Panel
+    # perantara Mercator span120 sah (world saja wajib
+    # Robinson), anchor monoton tetap dicek jalur kamera.
+    assert cek_rasio_upscale_zoom(panel_benar)
+    tangga = [{"span_deg": s, "lebar_px": w} for s, w in
+              [(360, 1920), (120, 3840), (64, 2560),
+               (40, 2560), (24, 2560)]]
+    assert cek_rasio_upscale_zoom(tangga) == []
+    assert cek_rasio_upscale_zoom(tangga[::-1]) == []
+    # Smoothness + timing furniture (Skipper 2026-12-28
+    # 08:59): pemetaan lama langkah-sama FAIL berangka,
+    # log-utuh PASS; span e=0,5 log-utuh = sqrt(360*24).
+    panel_tangga = [dict(p, anchor_xy=[1174, 348] if i == 0
+                         else [960, 540])
+                    for i, p in enumerate(tangga)]
+    assert cek_kontinuitas_zoom(panel_tangga,
+                                "langkah-sama")
+    assert cek_kontinuitas_zoom(panel_tangga, None)
+    assert cek_kontinuitas_zoom(panel_tangga,
+                                "log-utuh") == []
+    assert cek_timing_furniture(panel_tangga,
+                                "langkah-sama")
+    assert cek_timing_furniture(panel_tangga,
+                                "log-utuh") == []
+    # Dua arah kurva 30s (Skipper 2026-12-28 label/font
+    # belakangan): durasi zoom 6,0s bukti lama FAIL
+    # belakangan, 3,0s persis 30s PASS, terlalu cepat
+    # FAIL, span awal kelewat lebar alpha tertinggal FAIL.
+    assert cek_timing_furniture(panel_tangga, "log-utuh",
+                                3.0) == []
+    _telat = cek_timing_furniture(panel_tangga,
+                                  "log-utuh", 6.0)
+    assert _telat and "belakangan" in _telat[0], _telat
+    assert cek_timing_furniture(panel_tangga, "log-utuh",
+                                1.5)
+    # Satu proyeksi/sumber + flicker (glip-glip Skipper
+    # 2026-12-28): Robinson->Mercator FAIL, Mercator
+    # semua PASS; spike diff batas panel FAIL.
+    _merc = [dict(p, proyeksi="mercator", resep="palet-v4")
+             for p in panel_tangga]
+    assert cek_satu_proyeksi_zoom(_merc) == []
+    _campur = [dict(_merc[0], proyeksi="robinson1920")] \
+        + _merc[1:]
+    assert cek_satu_proyeksi_zoom(_campur)
+    assert cek_flicker_spike([10, 10, 10, 13, 10, 10, 10,
+                              10])
+    assert cek_flicker_spike([10, 10.2, 10.4, 10.6, 10.8,
+                              11, 11.2]) == []
+    _lebar = [dict(p) for p in panel_tangga]
+    _lebar[0] = dict(_lebar[0], span_deg=720)
+    assert any("belakangan" in g for g in
+               cek_timing_furniture(_lebar, "log-utuh",
+                                    3.0))
+    assert abs(span_frame(panel_tangga, 0.5)
+               - (360 * 24) ** 0.5) < 1e-6
+    # Panel kini dari span: e=0,75 span~47 panel span64.
+    _pos, _i, _f, _span = posisi_panel(panel_tangga, 0.75)
+    assert _i == 2 and 40 < _span < 64, (_i, _span)
+    # Transisi kota visual 30s (Skipper 2026-12-28 11:08):
+    # hanya Baghdad sejak world, kota/road/negara masuk
+    # akhir zoom span 32->25. Deklarasi ramp lama FAIL
+    # dua arah (cerita alpha 0,52 span47 terlalu awal,
+    # penting fade-in tengah zoom belakangan).
+    assert cek_timing_furniture(
+        panel_tangga, "log-utuh", 3.0,
+        ramp_deklarasi=RAMP_FURNITURE_LAMA)
+    assert alpha_ramp("kota-penting", 360, "bersama") == 1.0
+    assert alpha_ramp("kota-cerita", 47, "bersama") == 0.0
+    assert alpha_ramp("negara", 47, "bersama") == 0.0
+    assert alpha_ramp("jalan", span_frame(panel_tangga,
+                                          0.75),
+                      "bersama") == 0.0
+    assert alpha_ramp("jalan", 25, "bersama") == 1.0
+    assert alpha_ramp("kota-tambahan", 30, "bersama") == 0.0
+    assert alpha_ramp("kota-tambahan", 24, "bersama") == 1.0
     # label ramp span, bukan pop
     assert alpha_ramp("negara", 60) == 0.0
-    assert 0 < alpha_ramp("negara", 44) < 1
-    assert alpha_ramp("negara", 30) == 1.0
+    assert alpha_ramp("negara", 44) == 0.0
+    assert 0 < alpha_ramp("negara", 30) < 1
+    assert alpha_ramp("negara", 25) == 1.0
     assert alpha_ramp("negara", 13) == 0.0  # fade-out tactical
-    assert alpha_ramp("kota-penting", 100) > 0
     assert alpha_ramp("jalan", 50) == 0.0
     assert alpha_ramp("jalan", 24) == 1.0
-    # P1-1 ramp §1O persis: sungai/laut 52->37 (bukan 42/130),
+    # Ramp visual 30s: sungai/laut/negara 32->25,
     # fade-out 17,5->13,5; tactical 18,5->14; bersama = maks.
     for kelas in ("negara", "geografi", "laut", "sungai",
                   "danau", "pegunungan"):
-        assert abs(alpha_ramp(kelas, 44.5) - 0.5) < 1e-9, kelas
+        assert abs(alpha_ramp(kelas, 28.5) - 0.5) < 1e-9, kelas
         assert abs(alpha_ramp(kelas, 15.5) - 0.5) < 1e-9, kelas
         assert alpha_ramp(kelas, 13.5) == 0.0, kelas
     assert abs(alpha_ramp("kota-tambahan", 16.25,
@@ -124,9 +231,15 @@ def main():
                                   [x + 20, y + 10]]})
     beat_kaya = {
         "panel": [{"base": "panel0.png", "span_deg": 24,
-                   "frame_km": 2600, "anchor_xy": [480, 270]},
+                   "frame_km": 2600, "proyeksi": "mercator",
+                   "bbox": [32.36, 26.8, 56.36, 39.8],
+                   "anchor_lonlat": [44.36, 33.31],
+                   "anchor_xy": [480, 280]},
                   {"base": "panel1.png", "span_deg": 12,
-                   "frame_km": 1300, "anchor_xy": [480, 270]}],
+                   "frame_km": 1300, "proyeksi": "mercator",
+                   "bbox": [38.36, 27.8, 50.36, 38.8],
+                   "anchor_lonlat": [44.36, 33.31],
+                   "anchor_xy": [480, 280]}],
         "areas": [], "labels": labels,
         "zoom": {"mulai_detik": 0.5, "durasi_detik": 2.0},
         "durasi_detik": 3.0}
@@ -154,16 +267,20 @@ def main():
     # Panel checkerboard tajam: warp skala kecil pun menggeser
     # fase pola, beda piksel blend terukur jelas (ease cubic
     # di ujung zoom membuat gradien halus nyaris tak beda).
-    cek = (((xx // 16) + (yy // 16)) % 2 * 255).astype("uint8")
+    cek = (((xx // 4) + (yy // 4)) % 2 * 255).astype("uint8")
     Image.fromarray(np.stack([cek, 255 - cek, cek], -1)) \
         .save(tmp + "/cek0.png")
     Image.fromarray(np.stack([255 - cek, cek, 255 - cek], -1)) \
         .save(tmp + "/cek1.png")
     beat_blend = {
-        "panel": [{"base": "cek0.png", "span_deg": 360,
-                   "frame_km": 12000, "anchor_xy": [480, 270]},
-                  {"base": "cek1.png", "span_deg": 45,
-                   "frame_km": 9000, "anchor_xy": [480, 270]}],
+        "panel": [{"base": "cek0.png", "span_deg": 120,
+                   "frame_km": 12000, "proyeksi": "mercator",
+                   "bbox": [-60, -33.75, 60, 33.75],
+                   "anchor_lonlat": [0, 0], "anchor_xy": [240, 135]},
+                  {"base": "cek1.png", "span_deg": 40,
+                   "frame_km": 9000, "proyeksi": "mercator",
+                   "bbox": [-20, -11.25, 20, 11.25],
+                   "anchor_lonlat": [0, 0], "anchor_xy": [240, 135]}],
         "areas": [], "labels": [],
         "zoom": {"mulai_detik": 0.0, "durasi_detik": 3.0},
         "durasi_detik": 3.2}
@@ -180,16 +297,104 @@ def main():
     print("beda piksel rata-rata blend awal vs ujung awal:"
           " %.2f; blend akhir vs ujung akhir: %.2f"
           % (d_awal, d_akhir))
-    assert d_awal > 1.0 and d_akhir > 1.0, (d_awal, d_akhir)
+    # Tangga landai 120->40: blend awal nyaris identik
+    # ujung awal (smooth, bukan cacat); blend akhir wajib
+    # beda terukur dari kedua ujung.
+    assert d_akhir > 1.0, (d_awal, d_akhir)
     assert bf[3][2]["blend_faktor"] is None   # settle: no blend
     assert bf[70][2]["blend_faktor"] is None
+    # --- Cacat Skipper 2026-12-28 frame 4s: panel berikut
+    # tampil inset kotak sepanjang frac zoom. Sekarang:
+    # di luar jendela blend base = panel kini saja.
+    # Jendela batas panel hanya >2 panel, 8 frame sebelum
+    # batas internal (zn72, 3 panel: batas zi36, jendela
+    # 28..35); 2 panel tidak pernah blend coverage.
+    assert faktor_blend_batas_panel(36, 72, 2) == (None, None)
+    assert faktor_blend_batas_panel(27, 72, 3) == (None, None)
+    assert faktor_blend_batas_panel(28, 72, 3) == (1 / 9, 1)
+    assert faktor_blend_batas_panel(35, 72, 3) == (8 / 9, 1)
+    assert faktor_blend_batas_panel(36, 72, 3) == (None, None)
+    for nama, warna in (("merah", (200, 30, 30)),
+                        ("hijau", (30, 180, 30)),
+                        ("biru", (30, 30, 200))):
+        Image.new("RGB", (480, 270), warna).save(
+            tmp + "/solid-%s.png" % nama)
+    def hijau_dominan(frame):
+        f = frame.astype(int)
+        return int((f[..., 1] > f[..., 0]).sum())
+    # 2 panel, frame tengah zoom frac~0,5 di luar jendela:
+    # tidak ada inset hijau panel berikut di mana pun,
+    # termasuk kanan atas tempat kotak span24 dulu muncul.
+    beat_inset = {
+        "panel": [{"base": "solid-merah.png", "span_deg": 360,
+                   "frame_km": 12000, "proyeksi": "mercator", "resep": "palet-v4",
+                   "bbox": [-60, -33.75, 60, 33.75],
+                   "anchor_lonlat": [0, 0], "anchor_xy": [240, 135]},
+                  {"base": "solid-hijau.png", "span_deg": 120,
+                   "frame_km": 9000, "proyeksi": "mercator",
+                   "bbox": [-60, -33.75, 60, 33.75],
+                   "anchor_lonlat": [27.5, 13.35], "anchor_xy": [350, 84]}],
+        "areas": [], "labels": [],
+        "zoom": {"mulai_detik": 0.0, "durasi_detik": 3.0},
+        "durasi_detik": 3.2}
+    fi_frames = list(render_sekuens(beat_inset, tmp,
+                                    ukuran=(480, 270)))
+    tengah = fi_frames[36]          # zi36, e~0,5, frac~0,5
+    # Blend kontinu satu sumber: panel berikut masuk
+    # sebanding frac full-frame feathered, bukan inset
+    # kotak dan bukan pop 8 frame (glip-glip 2026-12-28).
+    assert tengah[2]["blend_panel_berikut_faktor"] is not None
+    assert tengah[2]["tepi_panel"]["jendela"] == \
+        "kontinu-satu-sumber"
+    assert tengah[2]["tepi_panel"]["status"] == "PASS"
+    # settle akhir: panel terakhir utuh, bukan warp kini
+    akhir = fi_frames[-1]
+    assert hijau_dominan(akhir[1]) > 480 * 270 * 0.9
+    assert all(inf["tepi_panel"]["status"] == "PASS"
+               for _t, _f, inf in fi_frames)
+    # 3 panel: jendela batas panel feathered lolos QC tepi,
+    # di luar jendela tidak ada inset, sesudah batas panel
+    # berikut jadi panel kini.
+    beat_batas = {
+        "panel": [{"base": "solid-merah.png", "span_deg": 360,
+                   "frame_km": 12000, "proyeksi": "mercator", "resep": "palet-v4",
+                   "bbox": [-60, -33.75, 60, 33.75],
+                   "anchor_lonlat": [0, 0], "anchor_xy": [240, 135]},
+                  {"base": "solid-hijau.png", "span_deg": 120,
+                   "frame_km": 9000, "proyeksi": "mercator",
+                   "bbox": [-60, -33.75, 60, 33.75],
+                   "anchor_lonlat": [0, 0], "anchor_xy": [240, 135]},
+                  {"base": "solid-biru.png", "span_deg": 40,
+                   "frame_km": 8500, "proyeksi": "mercator",
+                   "bbox": [-60, -33.75, 60, 33.75],
+                   "bbox": [-6, -3, 6, 3],
+                   "anchor_lonlat": [0, 0], "anchor_xy": [240, 135]}],
+        "areas": [], "labels": [],
+        "zoom": {"mulai_detik": 0.0, "durasi_detik": 3.0},
+        "durasi_detik": 3.2}
+    fb = list(render_sekuens(beat_batas, tmp, ukuran=(480, 270)))
+    assert fb[20][2]["blend_panel_berikut_faktor"] is not None
+    jendela = fb[32]
+    tepi = jendela[2]["tepi_panel"]
+    assert tepi["jendela"] == "kontinu-satu-sumber", tepi
+    assert 0 <= tepi["maks_gradien_coverage"] \
+        <= tepi["ambang_gradien_coverage"], tepi
+    assert tepi["status"] == "PASS", tepi
+    assert hijau_dominan(jendela[1]) > 0   # blend memang jalan
+    assert hijau_dominan(fb[40][1]) > 480 * 270 * 0.9
+    assert all(inf["tepi_panel"]["status"] == "PASS"
+               for _t, _f, inf in fb)
+    print("tepi panel jendela batas: gradien %.4f <= ambang "
+          "%.2f PASS; tengah zoom tanpa inset"
+          % (tepi["maks_gradien_coverage"],
+             tepi["ambang_gradien_coverage"]))
     # --- P1-2 konstanta chip/subtitle §1O
     assert CHIP_GEOMETRI == {"x": 96, "y": 84, "h": 60, "r": 6,
                              "font_px": 38, "outline_w": 2,
                              "shadow_offset": (4, 5)}
     assert CHIP_OUTLINE == (138, 106, 59)
-    assert SUBTITLE_GEOMETRI == {"font_px": 24, "h": 48, "r": 10,
-                                 "lebar_tambah": 52, "y": 981}
+    assert SUBTITLE_GEOMETRI["font_px"] == 40  # Sonnet 8 kartu besar
+    assert SUBTITLE_GEOMETRI["h"] == 76 and SUBTITLE_GEOMETRI["y"] == 950
     kosong = np.zeros((1080, 1920, 3), "uint8")
     # Vonis 3: default subtitle TIDAK dibakar (milik 07);
     # hanya pratinjau mode_uji yang membakar plakat.
@@ -200,8 +405,8 @@ def main():
     sub = _gambar_chip_subtitle(
         kosong, {"subtitle": [{"detik": 0, "teks": "Baghdad"}]},
         0.0, mode_uji=True)
-    assert (sub[985, 850:1070] > 200).any()       # plakat y981
-    assert not (sub[970] > 200).any()
+    assert (sub[985, 850:1070] > 200).any()       # plakat Sonnet y950 h76
+    assert not (sub[940] > 200).any()
     if not os.path.isfile(FONT_CHIP):
         # font chip BELUM ADA: gagal jelas, bukan fallback
         try:

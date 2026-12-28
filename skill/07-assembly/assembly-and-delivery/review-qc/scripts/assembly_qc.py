@@ -145,6 +145,16 @@ def check_srt(srt_path, man, fps):
     cues, problems = parse_srt(pathlib.Path(srt_path).read_text())
     gap = GAP_FRAMES / fps
     frame = 1.0 / fps
+    # kartu detik tetap verbatim boleh kontigu (kartu berganti,
+    # satu pada satu waktu); gap 2-frame untuk cue hasil hitung.
+    kartu_rapat = set()
+    for line in manifest_lines(man):
+        kartu = line.get("subtitle_kartu") or []
+        for k0, k1 in zip(kartu, kartu[1:]):
+            kartu_rapat.add((round(float(k0.get(
+                "selesai_detik", k0.get("selesai_s", -1))), 3),
+                round(float(k1.get(
+                    "mulai_detik", k1.get("mulai_s", -2))), 3)))
     prev_end = None
     for s, e, lines in cues:
         if len(lines) > MAX_LINES or any(len(x) > MAX_CHARS for x in lines):
@@ -159,7 +169,9 @@ def check_srt(srt_path, man, fps):
             problems.append(f"cue at {s:.2f}s duration {e-s:.2f}s > {MAX_DUR}s")
         if e > s and sum(len(x) for x in lines) / (e - s) > MAX_CPS:
             problems.append(f"cue at {s:.2f}s over {MAX_CPS} chars/s")
-        if prev_end is not None and s - prev_end < gap - 0.001:
+        if prev_end is not None and s - prev_end < gap - 0.001 \
+                and (round(prev_end, 3), round(s, 3)) \
+                not in kartu_rapat:
             problems.append(
                 f"cue at {s:.2f}s gap to previous {s-prev_end:.3f}s "
                 f"< {GAP_FRAMES} frames (overlap or too tight)")
@@ -438,13 +450,22 @@ def main():
                 if not isinstance(segs, list) or not segs:
                     bad.append("segments list empty (no segment measured)")
                 elif man:
-                    want_ids = [b.get("id") for act in man.get("acts", [])
-                                for b in act.get("blocks", [])]
+                    # ep2+ manifest segments[] adalah daftar
+                    # segmen sah; legacy tanpa segments[] = blok.
+                    if man.get("segments"):
+                        want_ids = [s2.get("id")
+                                    for s2 in man["segments"]]
+                        want_label = "manifest segments[] ids"
+                    else:
+                        want_ids = [b.get("id")
+                                    for act in man.get("acts", [])
+                                    for b in act.get("blocks", [])]
+                        want_label = "manifest block ids"
                     got_ids = [seg.get("id") for seg in segs
                                if isinstance(seg, dict)]
                     if got_ids != want_ids:
-                        bad.append(f"segment ids {got_ids} != manifest "
-                                   f"block ids {want_ids}")
+                        bad.append(f"segment ids {got_ids} != "
+                                   f"{want_label} {want_ids}")
                 for seg in segs if isinstance(segs, list) else []:
                     if isinstance(seg, dict) and (
                             seg.get("subtitle_terbakar") is True
@@ -462,13 +483,46 @@ def main():
                     ss = si.get("streams", [])
                     sv = next((s for s in ss if s["codec_type"] == "video"), None)
                     sa = next((s for s in ss if s["codec_type"] == "audio"), None)
-                    if not sv or not sa or "duration" not in sv \
-                            or "duration" not in sa:
+                    man_seg = next(
+                        (s2 for s2 in (man or {}).get("segments", [])
+                         if s2.get("id") == seg.get("id")), None) \
+                        if man else None
+                    if man_seg is not None and sv:
+                        # segmen 05 ep2+ senyap: audio dirakit 07,
+                        # yang dinilai format segmen vs manifest
+                        num, den = (sv.get("r_frame_rate", "0/1")
+                                    .split("/") + ["1"])[:2]
+                        sfps = float(num) / float(den or 1)
+                        if (sv["width"], sv["height"]) != \
+                                (man_seg.get("width"),
+                                 man_seg.get("height")) or \
+                                abs(sfps - man_seg.get("fps", -1)) \
+                                > 0.01 or \
+                                sv.get("pix_fmt") != "yuv420p":
+                            bad.append(
+                                f"{seg.get('id','?')}: "
+                                f"{sv['width']}x{sv['height']}@"
+                                f"{sfps:.3f} {sv.get('pix_fmt')} != "
+                                f"manifest {man_seg.get('width')}x"
+                                f"{man_seg.get('height')}@"
+                                f"{man_seg.get('fps')} yuv420p")
+                        if man_out.get("kind") == "FINAL" and \
+                                (sv["width"], sv["height"],
+                                 man_seg.get("fps")) != \
+                                (1920, 1080, FPS_KANONIK):
+                            bad.append(
+                                f"{seg.get('id','?')}: FINAL ep2+ "
+                                "wajib 1920x1080@24")
+                    if not sv or "duration" not in sv:
                         bad.append(f"{seg.get('id','?')}: stream/duration absent")
-                    elif abs(float(sv["duration"]) - float(sa["duration"])) > tol:
+                    elif sa and "duration" in sa and \
+                            abs(float(sv["duration"])
+                                - float(sa["duration"])) > tol:
                         d = abs(float(sv["duration"]) - float(sa["duration"]))
                         (bad if d > 1.0 else seg_warn).append(
                             f"{seg.get('id','?')}: diff {d:.3f}s")
+                    elif not sa and man_seg is None:
+                        bad.append(f"{seg.get('id','?')}: stream/duration absent")
                 if seg_warn:
                     warn_item("av-duration-diff-segments",
                               "; ".join(seg_warn[:5]) + " [TEST WARN]")

@@ -103,7 +103,21 @@ to Skipper. Superseded/rejected items live in
   End-of-zoom blend is grammar (model acuan 30s manual,
   environment §1O): 7 frames at zoom start + 8 frames at zoom
   end (24fps), declared blend_awal_zoom_frame/blend_akhir_
-  zoom_frame, gate 08 model_30s. [TEST 2026-12-27, review
+  zoom_frame, gate 08 model_30s. The following panel must
+  never appear as an inset box through the zoom (Skipper
+  defect 2026-12-28, prologue proof frame 4s: span24 inset
+  top-right from coverage blending along frac with a hard
+  edge): coverage blending of the following panel only in
+  the 7/8-frame end windows (full-frame to the whole
+  neighbour panel) and/or an equivalent 8-frame window
+  before an internal panel-step boundary (>2 panels),
+  feathered coverage (alpha blur, edge colour extended);
+  outside the windows base = warp of the current panel
+  only, end settle = final panel whole. Renderer info/
+  declaration carries tepi_panel{maks_gradien_coverage,
+  status} per frame (warp_cakupan qc_tepi_panel, constants
+  in model_30s); FAIL = hard box edge, gate 08 rejects.
+  [TEST 2026-12-27, review
   Opus prologue clip] End blends only
   while the camera is held still at the end framing, same scale/
   anchor; land-mask IoU is measured at BOTH ends (world coast
@@ -186,9 +200,15 @@ to Skipper. Superseded/rejected items live in
   `cek_georeferensi_beat` grammar_temporal_30s, jalan
   tanpa bbox / pin-label kegeser >12/24px FAIL render.
   Label transitions follow the 30s ramp [Skipper 2026-12-27
-  19:46 "Transisi label muncul dll juga 30s itu ciamik", §1O]:
-  alpha linear in span degrees per class, no pop, no fixed-time
-  fade, pin and its label share alpha.
+  19:46 "Transisi label muncul dll juga 30s itu ciamik", §1O;
+  kurva visual dikoreksi 2026-12-28 11:08]: alpha linear in
+  span degrees per class, no pop, no fixed-time fade, pin
+  and its label share alpha. Only kota-penting (Baghdad)
+  alpha 1 since world, small ring pin + label right of pin
+  growing gradually; other cities/road/country/river enter
+  together late zoom span 32->25 (kota-tambahan 30->24).
+  City label default beside pin, baseline level with pin
+  centre, explicit offset honoured.
   Base flash wajib DEM [Skipper 2026-12-27 19:43 "DEM
   dong", §1O]: renderer menolak/fallback tidak ke NE+SR
   grade v4; tile DEM lokasi flash belum ada = render
@@ -219,3 +239,69 @@ to Skipper. Superseded/rejected items live in
   §1O, gate 04+08 model_30s/wash_warna; vonis 12 chip
   code selesai Skipper 2026-12-27 20:03, lihat §1O
   (chip code merah blip putih, C3c dihapus).
+
+## Proyeksi panel + jalur kamera anchor (cacat Madagaskar, Skipper 2026-12-28)
+
+- Setiap panel sekuens zoom kontinu WAJIB mendeklarasikan `proyeksi`
+  panelnya sendiri: panel world palet v4 = `robinson1920` (tabel
+  RX/RY base_map_palet_v4, kanvas 1920x1080), panel DEM = `mercator`
+  (dari bbox panel). Anchor/label/pin/banner dihitung dengan proyeksi
+  panel itu, BUKAN Mercator untuk semua panel: anchor Baghdad
+  (44.36,33.31) di panel world Robinson = (1173.89,348.32); dihitung
+  Mercator bbox [-180,-58,180,84] = (1196.59,599.84), yang di gambar
+  Robinson jatuh di Madagaskar — zoom berlabuh ke sana lalu berganti
+  lompat ke Baghdad (cacat yang Skipper tangkap 2026-12-28 08:20).
+- Panel span >60 derajat yang bukan robinson1920 DITOLAK renderer,
+  adapter plan_ke_beat, gate 04, dan gate 08. Panel bergeoref tanpa
+  anchor_lonlat ditolak; anchor_xy menyimpang >12px dari proyeksi
+  anchor_lonlat ditolak (12px = angka pemeriksa, bukan Skipper).
+- Jalur kamera: posisi layar anchor disampel sepanjang zoom dan wajib
+  monoton mendekati posisi anchor akhir (jarak tidak boleh membesar
+  >0,5px antar sampel; angka pemeriksa). Menjauh = FAIL
+  `cek_jalur_kamera` di grammar_temporal_30s, render_sekuens menolak
+  render, gate 08 `jalur_kamera` FAIL. Info per frame memuat
+  `anchor_layar` untuk audit tabel pusat sebelum/sesudah.
+
+## Ketajaman tengah zoom — tangga panel (Skipper 2026-12-28 08:36)
+
+Zoom kontinu dilarang menyeberang span jauh dalam satu langkah panel:
+rasio langkah antar panel berurutan maks 3,2 dan upscale efektif panel
+(span panel/span panel berikut × 1920/lebar native) maks 3,0 (angka
+checker, `model_30s.cek_rasio_upscale_zoom`, ditegakkan renderer +
+adapter + gate 04 + gate 08). Zoom world ke region wajib panel
+perantara DEM dari sumber (contoh tangga 360→120→64→40→24), panel
+dipakai resolusi native, bukan sharpen filter/patch dan bukan inset
+detail panel berikut sepanjang zoom (prototipe detail-awal terbukti
+patch/ghost). Panel world span≥180 wajib robinson1920; panel perantara
+Mercator span<180 sah asal anchor_xy cocok proyeksi bbox-nya. Panel
+perantara boleh berpusat geser dari anchor: target anchor layar lerp
+panel awal→akhir dan label/pin relatif anchor per panel, anchor wajib
+monoton mendekati tujuan.
+
+- [QC, cacat Skipper 2026-12-28 08:59 WIB "zoomnya kenapa
+  tidak smooth ya? Apa gara-gara berganti peta?" + "line
+  kota muncul dulu padahal zoom belum selesai"] Zoom
+  kontinu multi-panel wajib pemetaan span `log-utuh`:
+  span log-linear span awal->akhir dalam SATU easing
+  cubic beat (model 30s), panel hanya sumber detail di
+  bawah kamera yang sama, posisi panel diturunkan dari
+  span frame. Pemetaan lama jatah e sama besar per
+  langkah panel dilarang: kecepatan zoom jatuh 40% satu
+  frame di batas span120 dan road/label ramp span penuh
+  jauh sebelum settle. Furniture tetap ramp alpha span
+  30s selama zoom (bukan ditahan sesudah settle), font
+  dinamis frame_km=span x 93, skala pin penting
+  (span_akhir/span)^0,35 lantai 0,28 (kecil di world),
+  sekunder ^0,18 lantai 0,5. Gate
+  cek_kontinuitas_zoom + cek_timing_furniture model_30s
+  di renderer/adapter/gate04/gate08; ambang lompatan
+  kecepatan 15% + alpha e=0,75 angka checker.
+
+## Seam P-R Mercator (Skipper 2026-12-28 10:37)
+
+Match-zoom tile prolog mendarat di world DEM Mercator yang sama dengan panel awal zoom kontinu; adapter plan_ke_beat + renderer rel menolak `world_proyeksi` bukan mercator / tile beda world / panel world berikut beda aset. Yang berubah mengikuti zoom hanya labeling kurva 30s.
+
+
+## Sonnet 1-9 (2026-12-28)
+
+adapter mewiring sungai_ref/world_furniture/gelombang/sisi/nama pin; grammar pin hanya bersama label alpha sama, nama samping pin, sungai warp kamera, world furniture, pengisi panel berikut feather 28px anti artefak.

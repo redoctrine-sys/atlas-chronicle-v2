@@ -368,10 +368,13 @@ KODE_LOCKED = {'garnisun-diam-digambar', 'inset-di-atas-still',
                # aturan terkunci 2026-12-27 (gate_aturan)
                'beat_api', 'beat_transisi', 'zoom_kontinu',
                'wash_event', 'inventaris_aset', 'tile_prolog',
+               # urutan rel prolog persis + tepi panel terlihat
+               # FAIL (gate_aturan rel_prolog/tepi_panel)
+               'rel_prolog', 'tepi_panel',
                'environment_persen', 'subtitle_light',
                'tahun_merah', 'landmark', 'furniture_zoom',
                'palet_v4', 'panel-region-superseded',
-               'wash-tidak-terbaca'}
+               'wash-tidak-terbaca', 'sonnet_1_9'}
 WARNA_PIHAK = {'mongol': (168, 52, 42), 'abbasid': (45, 105, 185)}
 
 

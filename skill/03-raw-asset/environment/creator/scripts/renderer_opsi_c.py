@@ -159,7 +159,7 @@ def deklarasi_dari_areas(areas, frame_km=None):
 
 
 def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
-                  transisi="zoom-kontinu", sungai_mask=None,
+                  transisi="zoom-kontinu", sungai_mask=None, sungai_rgba=None,
                   sungai_rgb=SUNGAI_RGB_V4, jalan_rgba=None,
                   label_rgba=None,
                   pin_rgba=None, troop_rgba=None,
@@ -222,7 +222,7 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
         a["mask"].tobytes() for a in areas)).hexdigest(),
         h, w, wash_level_dunia(frame_km))
     geo = _GEO_CACHE.get(kunci)
-    r_border = max(2, round(3.5 * w / 1920))
+    r_border = max(2, round(6 * w / 1920))  # Sonnet 5 border tebal lembut opsi C
     if geo is None:
         lab = np.zeros((h, w), np.int16)
         for i, a in enumerate(areas, 1):
@@ -273,6 +273,12 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
             frame[temu_band] = frame[temu_band] * (1 - k_temu) \
                 + np.array(TINTA_GARIS_TEMU, np.float32) * k_temu
     # Layer 4 sungai-jalan di atas wash, di bawah pin (§1N).
+    if sungai_rgba is not None:
+        sr = np.asarray(sungai_rgba, dtype=np.float32)
+        if sr.shape != (h, w, 4):
+            raise ValueError("sungai_rgba != frame RGBA")
+        sa = sr[..., 3:4] / 255.0
+        frame = frame * (1 - sa) + sr[..., :3] * sa
     if sungai_mask is not None:
         sm = np.asarray(sungai_mask, dtype=bool)
         if sm.shape != (h, w):
@@ -407,7 +413,7 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
         bebas &= np.asarray(jalan_rgba)[..., 3] == 0
     if label_rgba is not None:
         bebas &= np.asarray(label_rgba)[..., 3] == 0
-    r_border = max(2, round(3.5 * w / 1920))
+    r_border = max(2, round(6 * w / 1920))  # Sonnet 5 border tebal lembut opsi C
     galat = []
     for i, a in enumerate(areas, 1):
         m = lab == i
@@ -520,8 +526,8 @@ FONT_TERKUNCI = {
 KELAS_LABEL_1H = {
     "negara": ("cormorant-sc", 40, 34, 44, (74, 58, 40), 235, 0.18),
     "kota-penting": ("cormorant-sc", 44, 40, 48, (62, 44, 28), 255, 0.0),
-    "kota-cerita": ("italianno", 56, 52, 60, (62, 44, 28), 255, 0.0),
-    "kota-tambahan": ("italianno", 48, 46, 50, (96, 72, 44), 225, 0.0),
+    "kota-cerita": ("italianno", 56, 52, 60, (112, 96, 78), 205, 0.0),  # Sonnet 1/3 sekunder abu pudar
+    "kota-tambahan": ("italianno", 48, 46, 50, (128, 110, 88), 190, 0.0),
     "geografi": ("cormorant-sc-medium", 28, 26, 30, (120, 95, 60), 185, 0.25),
     "pegunungan": ("cormorant-sc-medium", 28, 26, 30, (120, 95, 60), 185, 0.25),
     "sungai": ("italianno", 43, 40, 46, (92, 96, 82), 245, 0.0),
@@ -606,6 +612,10 @@ def buat_label_layer(labels, shape, frame_km):
         tampil = teks.upper() if kelas in (
             "negara", "geografi", "pegunungan", "laut",
             "danau") else teks
+        # Halo label kota 1px: halo krem 2px membuat font
+        # kota terlihat lebih tebal/terang saat fade
+        # dibanding klip 30s (Skipper 2026-12-28 11:08).
+        _halo_w = 1 if kelas.startswith("kota-") else 2
         if track:
             lebar = sum(draw.textlength(c, font=font)
                         for c in tampil) \
@@ -614,14 +624,14 @@ def buat_label_layer(labels, shape, frame_km):
             for c in tampil:
                 draw.text((cx, y), c, font=font,
                           fill=rgb + (alpha,), anchor="lm",
-                          stroke_width=2,
+                          stroke_width=_halo_w,
                           stroke_fill=(248, 235, 203, 200))
                 cx += draw.textlength(c, font=font) \
                     + track * ukuran
         else:
             draw.text((x, y), tampil, font=font,
                       fill=rgb + (alpha,), anchor="mm",
-                      stroke_width=2,
+                      stroke_width=_halo_w,
                       stroke_fill=(248, 235, 203, 200))
         audit.append({"kelas": kelas, "teks": teks,
                       "font": font_nama, "ukuran_px": ukuran,

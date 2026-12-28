@@ -71,3 +71,8 @@ live in `../flag/` and `../coa/`, shield tokens in
   layer atas pin (§1N). "Hanya kota disebut VO" di atas
   dibaca: pin yang tampil mengikuti daftar 87 + fungsi
   beat, bentuknya selalu pin terkunci ini.
+
+
+## Sonnet 1-9 (2026-12-28)
+
+hierarki Sonnet 7 memakai tier terkunci: Baghdad besar 58px, penting sedang merah 30px, sekunder kecil cokelat 22px; target world merah-putih code tidak dikarang karena marker code dilarang.

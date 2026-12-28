@@ -45,9 +45,13 @@ copied here — they live in `creator/assembly-rules.md`.
 
 ## Procedure
 
-0. Check the render hold first (see rules): without a new Skipper
-   order, stop at manifest/contact-sheet/fixture work — no
-   full-episode render, however green the other approvals are.
+0. Check the render hold first (see rules): ep2+ FINAL /
+   episode-penuh only with a written Skipper order file
+   (`--skipper-order {tanggal,kutipan}`); ANIMATIC/UJI clips
+   labelled may proceed. Executor ep2+:
+   `creator/scripts/assemble_ep2.py` (via
+   `assemble_full_episode.py --episode >=2`), manifest single
+   render input with `segments[]`; ep1 legacy separate.
 1. Build the declarative assembly manifest
    (`creator/support/manifest-and-ffmpeg.md`) from the combined
    per-unit manifest + VO manifest; it is the single render input.
@@ -96,12 +100,14 @@ copied here — they live in `creator/assembly-rules.md`.
    upload Unlisted first with the AI label and badge; public
    release is a separate Skipper order.
 
-Not shipped in v2 yet: the mix tool (FINAL/ANIMATIC exit-code
-convention in the rules) and a standalone credits gate (`--final`
-binary). Until they ship, FINAL rests on `manifest_check.py
---final` (06's ledger_check.py judging ledger and catalog alike)
-plus the checklist ledger items; without that evidence the output
-cannot be called FINAL. [Status note, not a Skipper lock.]
+Shipped paket 1 2026-12-28: ep2+ assembler
+`creator/scripts/assemble_ep2.py` + `jembatan_cue_sfx.py`
+(cue_sfx 05 -> sfx_cues 06 fps24), fixture
+`tests/test_assembly_ep2.py`. Not shipped yet: a standalone
+credits gate (`--final` binary); FINAL rests on
+`manifest_check.py --final` (06's ledger_check.py judging ledger
+and catalog alike) plus the checklist ledger items.
+[Status note, not a Skipper lock.]
 
 ## Commands
 
@@ -111,5 +117,7 @@ python3 -I $A/review-qc/scripts/manifest_check.py --manifest assembly-manifest.j
 python3 -I $A/creator/scripts/build_subtitles.py --manifest assembly-manifest.json --ass subs.ass --srt subs.srt
 python3 -I $A/creator/scripts/chapters.py --manifest assembly-manifest.json --file final.mp4
 python3 -I $A/review-qc/scripts/assembly_qc.py --file final.mp4 --detect --srt subs.srt --ass subs.ass --manifest assembly-manifest.json --script locked-script.md --segments segments.json --burnin-evidence evidence/ --description description.txt --credit-card credit-card.txt --report assembly-qc-report.txt
+python3 -I $A/creator/scripts/assemble_full_episode.py --episode 2 --manifest assembly-manifest.json --out out/ [--skipper-order perintah.json]
 python3 -I $A/tests/run_fixtures.py
+python3 -I $A/tests/test_assembly_ep2.py
 ```

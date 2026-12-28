@@ -1,0 +1,211 @@
+{
+ "skema": "panel-dem/1",
+ "nama": "baghdad-span64-uji",
+ "status": "UJI",
+ "status_kunci": "UJI",
+ "jenis_base": "polos",
+ "resep": "palet-v4",
+ "bbox": [
+  3.350830078125,
+  17.113886416282014,
+  67.34619140625,
+  46.99524110694595
+ ],
+ "bbox_aktual": [
+  3.350830078125,
+  17.113886416282014,
+  67.34619140625,
+  46.99524110694595
+ ],
+ "bbox_diminta": [
+  3.3599999999999994,
+  17.10261325683452,
+  67.36,
+  46.98897545991448
+ ],
+ "bbox_untuk_georeferensi": "bbox_aktual",
+ "pusat": [
+  35.36,
+  33.31
+ ],
+ "span_deg": 64.0,
+ "frame_km_panel": 5952.0,
+ "lebar_km_geografis": 5954.0,
+ "panel_px": [
+  2560,
+  1440
+ ],
+ "aspek": "16:9",
+ "lebar_panel_keputusan": "UJI usulan rencana paket 1 (2560); keputusan tertunda Skipper 2560 vs 1920/3840",
+ "proyeksi": {
+  "nama": "Web-Mercator",
+  "rumus_px": "x=(lon-lon0)/(lon1-lon0)*lebar; y=(merc(lat1)-merc(lat))/(merc(lat1)-merc(lat0))*tinggi; merc(lat)=asinh(tan(radians(lat)))"
+ },
+ "terrarium": {
+  "z": 7,
+  "tiles_dir": "/tmp/terrarium-gabung",
+  "rentang_tile": {
+   "x": [
+    65,
+    87
+   ],
+   "y": [
+    45,
+    57
+   ],
+   "jumlah": 299
+  },
+  "sha256_gabungan": "ab663877bc74acc43256174f5dc12c981bec1878b1bbc286284807be796dd545",
+  "sumber": "AWS Terrain Tiles (Terrarium)",
+  "atribusi": "Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.",
+  "unduh_diizinkan": false
+ },
+ "parameter_render": {
+  "gain": 0.72,
+  "palette": "beige",
+  "tint": 0.85,
+  "sigma": 0.9,
+  "contour": null,
+  "contour_alpha": 0.52,
+  "coast_alpha": 0.62,
+  "feel": {
+   "mott": 0.26,
+   "tex": 2.1,
+   "tint": 0.22
+  },
+  "gradasi_lebar_px": 9.0,
+  "gradasi_fill_tengah": 0.2,
+  "seed": 1258,
+  "relief_metric": 5.8119,
+  "seed_laut_tertutup": [
+   [
+    50.5,
+    42.5
+   ]
+  ],
+  "sungai_inti_lebar_px": 4
+ },
+ "keluaran": {
+  "panel": {
+   "file": "span64.png",
+   "sha256": "941eed7198109d85a55fa9e4cbd692e8efeb789c3cb8552d4df60b556623a6d6"
+  },
+  "sungai_alpha": {
+   "file": "span64-sungai-alpha.png",
+   "sha256": "8e077e6cadaed855b6ecd7412060601494e6c4bc90832f9ee0a08fb556e795e4"
+  }
+ },
+ "statistik": {
+  "sea_frac": 0.2546,
+  "river_frac_grade": 0.0,
+  "darat_q10_median_q90": [
+   [
+    204,
+    168,
+    107
+   ],
+   [
+    233,
+    203,
+    150
+   ],
+   [
+    248,
+    222,
+    174
+   ]
+  ],
+  "sea_q10_median_q90": [
+   [
+    194,
+    186,
+    160
+   ],
+   [
+    202,
+    193,
+    167
+   ],
+   [
+    207,
+    198,
+    171
+   ]
+  ],
+  "biru_dominan_frac": 0.0
+ },
+ "sungai": {
+  "sumber_vektor": "/home/hatch/workspace/produksi-1204/peta/regional/ne_10m_rivers_lake_centerlines.zip",
+  "lisensi": "Natural Earth public domain",
+  "jumlah_garis": 134,
+  "nama": [
+   "Adige",
+   "Al Furat",
+   "Amu Darya",
+   "Aras",
+   "Atbara",
+   "Atrek",
+   "Atshan",
+   "Borcea",
+   "Bratul Chillia",
+   "Bratul Sfântu Gheorghe",
+   "Bratul Sulina",
+   "Büyük Menderes",
+   "Damietta Branch",
+   "Danube",
+   "Dicle",
+   "Dniester",
+   "Dnipro",
+   "Doubs",
+   "Drau",
+   "Drina",
+   "Euphrates",
+   "Evros",
+   "Ferenc Csatorna",
+   "Firat",
+   "Gharraf Canal",
+   "Haliacmon",
+   "Harirud",
+   "Helmand",
+   "Hindiyah Channel",
+   "Inn",
+   "Ismailiya Canal",
+   "Jordan",
+   "Karkheh",
+   "Kuban",
+   "Kura",
+   "Kızılırmak",
+   "Loire",
+   "Mincio",
+   "Morava",
+   "Mur",
+   "Mureș",
+   "Nile",
+   "Olt",
+   "Po",
+   "Prut",
+   "Rhein",
+   "Rhône",
+   "Rosetta Branch",
+   "Sakarya",
+   "Sane",
+   "Sava",
+   "Shatt al Hillah",
+   "Shatt al-Arab",
+   "Sió",
+   "Suez Canal",
+   "Syr Darya",
+   "Talkeh",
+   "Tevere",
+   "Ticino",
+   "Tigris",
+   "Tisa",
+   "Tisza",
+   "Ural",
+   "Volga",
+   "Zarafshon"
+  ]
+ },
+ "izin": "Panel perantara UJI penajaman tengah zoom (vonis Skipper 2026-12-28 08:36 'Tajamkan tengah zoom dulu sebelum push'); belum vonis mata, bukan aset terkunci, bukan untuk FINAL sebelum dikunci",
+ "catatan_cache": "tile dari cache gabungan lokal (produksi-1258+scratch-prolog-v2+contact-sheet-1204, symlink /tmp/terrarium-gabung), nol unduhan; pusat digeser barat 35.36,33.31 supaya tepi timur 67.35 menghindari tile z7 x88 terpotong"
+}

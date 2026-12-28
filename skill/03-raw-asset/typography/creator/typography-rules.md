@@ -228,3 +228,8 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   dinyatakan shot-plan, bukan bobot panjang teks.
   Chip tahun = code 30s merah blip putih (vonis 12
   20:03, C3c dihapus), geometri/warna canonical §1O.
+
+
+## Sonnet 1-9 (2026-12-28)
+
+chip tanggal 10 Feb 1258 + kartu subtitle krem besar dicatat; font subtitle Alegreya 24 terkunci berkonflik visual kartu 30s, menunggu vonis mata Skipper.

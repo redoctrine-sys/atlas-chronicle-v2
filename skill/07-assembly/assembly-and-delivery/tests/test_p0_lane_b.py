@@ -118,7 +118,7 @@ class SubtitleLight(unittest.TestCase):
             'margin_lr_px': 80, 'margin_v_px': 40, 'alignment': 2}}
         fmt_path = os.path.join(td, 'format.json')
         json.dump(fmt, open(fmt_path, 'w'))
-        man = {'format_file': fmt_path, 'output': {'fps': 24},
+        man = {'format_file': fmt_path, 'output': {'fps': 24, 'width': 1920, 'height': 1080},  # tanpa default senyap paket 1
                'acts': [{'blocks': [{'lines': [
                    {'id': 'B1-01', 'onset_s': 0.0, 'duration_s': 3.0,
                     'text': 'Baghdad was the centre of learning.'}]}]}]}

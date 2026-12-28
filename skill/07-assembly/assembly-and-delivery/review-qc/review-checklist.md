@@ -10,8 +10,21 @@ never hold this technical gate.
 
 ## Hold and inputs (pre-assembly)
 
-- [ ] Render hold checked: full-episode render only on a new
-      Skipper order; otherwise stop at manifest/contact sheet.
+- [ ] Render hold checked: ep2+ FINAL/episode-penuh only with
+      written Skipper order file {tanggal,kutipan} (hash+quote in
+      assembly report; order bypasses no gate); ANIMATIC/UJI
+      clips labelled in filename + frame.
+- [ ] Manifest single input: `segments[]` sha/deklarasi/onset/
+      durasi gabungan validated, probe 1920x1080@24 yuv420p
+      FINAL, segment clean claim vs deklarasi 05, TEST/UJI
+      status blocks FINAL only [usulan tertunda]; gates[]
+      FINAL ep2+ bound input_sha256+perintah+tanggal.
+- [ ] Jembatan cue_sfx 05 -> sfx_cues fps24 (cue_check
+      --onsets PASS, unknown jenis refused, gain band, merge
+      <3 frame); subtitle kartu detik tetap verbatim ASS+SRT;
+      burn-in 07 sesudah concat preset medium; one gain +
+      premaster stem + SFX retry <=3 recorded; AAC/crf existing
+      values recorded as pending decisions.
 - [ ] `manifest_check.py --manifest ... --script <locked script>
       --vo-manifest ... --description ... --credit-card ...` PASS
       (exit 0; exit 3 NOT MEASURED is not a pass), `--final` added

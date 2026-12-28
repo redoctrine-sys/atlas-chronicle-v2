@@ -102,11 +102,11 @@ WAJIB = {
  "blend_akhir_zoom_frame": 8,
  "subtitle_timing": "detik-tetap",
  "label_transisi": "ramp-alpha-linear-span-deg",
- "label_region_ramp_deg": "52-ke-37-fadeout-17.5-ke-13.5",
+ "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
  "label_tactical_ramp_deg": "18.5-ke-14",
- "label_kota_penting_ramp_deg": "130-ke-75",
- "label_kota_cerita_ramp_deg": "56-ke-39",
- "label_kota_tambahan_ramp_deg": "35-ke-27-fadeout-17.5-ke-13.5",
+ "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+ "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+ "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
  "label_alpha_min": 0.02,
  "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
  "kamera_ease": "cubic-in-out",
@@ -364,6 +364,582 @@ except Exception:  # modul dimuat tanpa folder scripts di path
     _WASH_TAMPIL_MIN = 2.0
 WASH_TAMPIL_PENUH_MIN_DETIK = _WASH_TAMPIL_MIN   # vonis 4
 
+# --- Blend antar panel (cacat Skipper 2026-12-28 frame 4s
+# bukti prolog: kotak inset panel span24 kanan atas): panel
+# berikut DILARANG tampil sebagai inset sepanjang zoom.
+# Blend coverage panel berikut hanya jendela 7 frame awal /
+# 8 frame akhir zoom (model 30s, sama dengan deklarasi
+# blend_awal/akhir_zoom_frame di WAJIB) dan/atau jendela
+# 8 frame setara sebelum batas langkah panel internal
+# (>2 panel); di luar jendela base = warp panel kini saja.
+# Coverage blend wajib feathered (blur alpha) supaya tidak
+# ada tepi kotak keras. Feather + ambang gradien di bawah
+# angka checker (operasionalisasi QC), bukan angka Skipper:
+# feather 24px pada lebar frame 1920 (diskala lebar frame),
+# gradien coverage efektif per piksel maks 0,08 — coverage
+# keras 0->1 bergradien 1,0 FAIL, feathered ~0,017 PASS.
+# Renderer mencatat metriknya di info/deklarasi
+# tepi_panel{maks_gradien_coverage,status} untuk gate 08.
+BLEND_AWAL_ZOOM_FRAME = 7
+BLEND_AKHIR_ZOOM_FRAME = 8
+FEATHER_TEPI_PANEL_PX_1920 = 24.0
+AMBANG_GRADIEN_COVERAGE_TEPI_PANEL = 0.08
+
+# --- Panel DEM palet v4 per lokasi (Lane A paket 1, 2026-12-28):
+# konstanta terpusat di sini, jangan disebar ke script panel.
+# Status panel UJI sampai vonis mata Skipper (keputusan tertunda
+# rencana paket 1 #1); lebar 2560 usulan rencana, BUKAN vonis
+# (keputusan tertunda #3: 2560 vs 1920/3840).
+PANEL_DEM_STATUS = "UJI"
+PANEL_DEM_LEBAR_UJI = 2560
+PANEL_DEM_ASPEK_UJI = (16, 9)
+PANEL_DEM_RESEP = "palet-v4"
+PANEL_DEM_JENIS_BASE = "polos"
+# Definisi frame_km disamakan integrasi paket 1 2026-12-28:
+# frame_km beat/panel[] plan = NOMINAL zoom beat (dari_km/ke_km,
+# panel[-1].frame_km == ke_km == frame_km beat; contoh span24 ->
+# nominal 2000, span12 -> nominal 800). Lebar geografis panel
+# aset adalah besaran lain: frame_km_panel = span_deg x 93,
+# dicatat meta panel + MANIFEST sebagai frame_km_panel (span24
+# -> 2232, span12 -> 1116), TIDAK menggantikan nominal beat dan
+# tidak ada rumus sah nominal -> span (span dari bbox).
+FRAME_KM_PER_SPAN_DEG = 93        # frame_km_panel = span_deg x 93
+TILE_DENSITAS_MIN = 1.5           # densitas tile >= 1,5x densitas frame
+
+# --- Ketajaman tengah zoom (vonis Skipper 2026-12-28 08:36
+# "Tajamkan tengah zoom dulu sebelum push"): zoom world
+# span360 langsung ke span24 = warp panel world membesar
+# 15x, tengah zoom blur (varians Laplacian area tengah
+# frame 10s bukti lama 42,5 vs 1715,9 di 12s). Perbaikan
+# dari sumber: panel perantara DEM span120/64/40 + panel
+# dipakai resolusi native (tidak di-resize turun ke frame
+# sebelum warp). Angka di bawah angka checker, bukan
+# angka Skipper: rasio langkah antar panel berurutan maks
+# 3,2 dan rasio upscale efektif panel (span panel/span
+# panel berikut x 1920/lebar native panel) maks 3,0 —
+# langkah 360->24 lama rasio 15 FAIL, tangga
+# 360->120->64->40->24 maks langkah 3,0/upscale 3,0 PASS.
+# Panel world Mercator DEM murni sah (vonis Skipper
+# 2026-12-28 09:32 "Gapapa" + 09:56 unduh tile DEM
+# world): satu proyeksi leg world->Baghdad, yang berubah
+# hanya labeling. Robinson1920 tetap sah untuk panel
+# world lama asal anchor_xy cocok proyeksi terdeklarasi
+# (gate jalur kamera menolak anchor salah proyeksi =
+# detour Madagaskar). SPAN_WORLD_ROBINSON_MIN kini hanya
+# ambang panel world untuk wajib anchor, bukan kewajiban
+# Robinson.
+RASIO_LANGKAH_PANEL_MAKS = 3.2
+RASIO_UPSCALE_EFEKTIF_MAKS = 3.0
+SPAN_WORLD_ROBINSON_MIN = 180.0
+
+
+def cek_rasio_upscale_zoom(panel):
+    """[pesan FAIL] tangga panel zoom terlalu curam.
+
+    panel: [{span_deg, lebar_px?}] urut zoom-in (span
+    menurun) atau zoom-out (menaik; dinilai terbalik).
+    FAIL bila rasio langkah antar panel berurutan >
+    RASIO_LANGKAH_PANEL_MAKS atau upscale efektif panel
+    pada ujung langkahnya > RASIO_UPSCALE_EFEKTIF_MAKS:
+    zoom menyeberang span jauh tanpa panel perantara =
+    tengah zoom warp membesar blur (cacat Skipper
+    2026-12-28). lebar_px hilang = dianggap 1920 (frame),
+    bukan dikarang lebih tajam.
+    """
+    gagal = []
+    spans = [p.get("span_deg") for p in panel or []]
+    if len(spans) < 2 or not all(
+            isinstance(s, (int, float)) and s > 0
+            for s in spans):
+        return gagal
+    urut = list(panel)
+    if spans[0] < spans[-1]:
+        urut = urut[::-1]
+        spans = spans[::-1]
+    for i in range(len(urut) - 1):
+        rasio = spans[i] / spans[i + 1]
+        lebar = urut[i].get("lebar_px") or 1920
+        efektif = rasio * 1920.0 / lebar
+        if rasio > RASIO_LANGKAH_PANEL_MAKS + 0.01:
+            gagal.append(
+                "langkah panel %d span %.0f->%.0f rasio %.1fx "
+                "> ambang checker %.1fx: zoom menyeberang "
+                "span jauh tanpa panel perantara, tengah "
+                "zoom warp membesar blur (cacat Skipper "
+                "2026-12-28); tambah panel perantara DEM "
+                "dari sumber" % (i, spans[i], spans[i + 1],
+                                  rasio,
+                                  RASIO_LANGKAH_PANEL_MAKS))
+        elif efektif > RASIO_UPSCALE_EFEKTIF_MAKS + 0.01:
+            gagal.append(
+                "panel %d span %.0f lebar native %spx "
+                "upscale efektif %.2fx > ambang checker "
+                "%.1fx pada ujung langkah ke span %.0f: "
+                "tengah zoom blur; panel lebih lebar dari "
+                "sumber atau panel perantara"
+                % (i, spans[i], lebar, efektif,
+                   RASIO_UPSCALE_EFEKTIF_MAKS, spans[i + 1]))
+    return gagal
+
+
+
+
+# --- Smoothness zoom + timing furniture (Skipper 2026-12-28
+# 08:59 "zoomnya kenapa tidak smooth ya? Apa gara-gara
+# berganti peta?" + "line kota muncul dulu padahal zoom
+# belum selesai"; model 30s block-result yang bagus):
+# penyebab terukur BUKAN ganti peta semata: pemetaan lama
+# memberi tiap langkah panel jatah e sama besar
+# (pos=e*(n-1)) padahal rasio span langkah beda jauh
+# (360->120 rasio 3, 120->64 rasio 1,875): kecepatan
+# dln(span)/dt jatuh 40% dalam satu frame di batas panel
+# span120 (klip 10,0 dtk: -1,485 -> -0,888/dtk) dan 16%
+# di batas span64. Span yang jatuh cepat di awal juga
+# membuat road/label ramp span penuh jauh sebelum settle
+# (road penuh e=0,86, label negara penuh e~0,74) padahal
+# model 30s span log-linear SATU easing utuh beat
+# (skala log-linear antar span awal-akhir, analisa deep
+# 2026-12-27): road baru muncul e=0,80, penuh e=0,91.
+# Perbaikan: pemetaan span "log-utuh" — span(e) =
+# span_awal*(span_akhir/span_awal)^e; panel hanya sumber
+# detail di bawah kamera yang sama, posisi panel
+# diturunkan dari span frame. Ramp furniture angka 30s
+# persis di bawah (satu rumah; grammar mengimpor).
+PEMETAAN_SPAN_SAH = "log-utuh"
+PEMETAAN_SPAN_LAMA = "langkah-sama"
+# Ambang checker (bukan angka Skipper): lompatan relatif
+# kecepatan zoom/anchor antar frame maks 15% saat
+# kecepatan berarti (>20% kecepatan maks beat).
+LOMPATAN_KECEPATAN_ZOOM_MAKS = 0.15
+# Kurva VISUAL klip 30s (Skipper 2026-12-28 11:08
+# "transisi munculnya kota kota... font nama kotanya...
+# seperti ini juga"): hanya pin+label kota-penting
+# (Baghdad) sejak world; kota lain/road/label negara/
+# sungai/geografi masuk bersama sangat akhir zoom
+# span 32->25 penuh settle, kota-tambahan 30->24.
+# Ramp lama (negara 52->37, cerita 56->39, penting
+# 130->75) adalah deklarasi yang salah terhadap visual
+# 30s: kota terbaca di tengah zoom, Baghdad fade-in
+# tengah zoom. Disimpan hanya tes negatif gate.
+RAMP_FURNITURE_30S = {
+    "negara": (32.0, 25.0, 17.5, 13.5),
+    "geografi": (32.0, 25.0, 17.5, 13.5),
+    "pegunungan": (32.0, 25.0, 17.5, 13.5),
+    "laut": (32.0, 25.0, 17.5, 13.5),
+    "danau": (32.0, 25.0, 17.5, 13.5),
+    "sungai": (32.0, 25.0, 17.5, 13.5),
+    "kota-penting": (720.0, 360.0, None, None),
+    "kota-cerita": (32.0, 25.0, 17.5, 13.5),
+    "kota-tambahan": (30.0, 24.0, 17.5, 13.5),
+    "jalan": (32.0, 25.0, 17.5, 13.5),
+}
+RAMP_FURNITURE_LAMA = {
+    "negara": (52.0, 37.0, 17.5, 13.5),
+    "geografi": (52.0, 37.0, 17.5, 13.5),
+    "pegunungan": (52.0, 37.0, 17.5, 13.5),
+    "laut": (52.0, 37.0, 17.5, 13.5),
+    "danau": (52.0, 37.0, 17.5, 13.5),
+    "sungai": (52.0, 37.0, 17.5, 13.5),
+    "kota-penting": (130.0, 75.0, None, None),
+    "kota-cerita": (56.0, 39.0, 17.5, 13.5),
+    "kota-tambahan": (35.0, 27.0, 17.5, 13.5),
+    "jalan": (42.0, 31.0, 17.5, 13.5),
+}
+RAMP_TACTICAL_30S = (18.5, 14.0, None, None)
+
+
+def alpha_ramp_span(kelas, span_deg, set_label="bersama",
+                    ramp=None):
+    """Alpha furniture ramp span 30s (0..1, tanpa ALPHA_MIN).
+
+    ramp: dict deklarasi kelas->tuple untuk dinilai gate
+    terhadap kurva visual; None = kurva visual 30s.
+    """
+    def satu(ramp):
+        dari, penuh, keluar, habis = ramp
+        if span_deg >= dari:
+            a = 0.0
+        elif span_deg <= penuh:
+            a = 1.0
+        else:
+            a = (dari - span_deg) / (dari - penuh)
+        if keluar is not None and span_deg < keluar:
+            a *= max(0.0, (span_deg - habis) / (keluar - habis)) \
+                if span_deg > habis else 0.0
+        return a
+    if set_label == "tactical":
+        return satu(RAMP_TACTICAL_30S)
+    a = satu((ramp or RAMP_FURNITURE_30S)[kelas])
+    if set_label == "bersama":
+        a = max(a, satu(RAMP_TACTICAL_30S))
+    return a
+
+
+def span_pada_e(spans, e, pemetaan=PEMETAAN_SPAN_SAH):
+    """Span frame pada posisi easing e menurut pemetaan.
+
+    log-utuh: log-linear span awal->akhir satu easing utuh
+    beat (model 30s). langkah-sama: pemetaan lama tiap
+    langkah panel jatah e sama besar — hanya untuk tes
+    negatif/gate menolak deklarasi lama.
+    """
+    import math as _math
+    e = min(1.0, max(0.0, e))
+    if pemetaan == PEMETAAN_SPAN_LAMA and len(spans) > 2:
+        pos = e * (len(spans) - 1)
+        i = min(int(pos), len(spans) - 2)
+        f = pos - i
+        return _math.exp(_math.log(spans[i]) + f * (
+            _math.log(spans[i + 1]) - _math.log(spans[i])))
+    return _math.exp(_math.log(spans[0]) + e * (
+        _math.log(spans[-1]) - _math.log(spans[0])))
+
+
+def _ease_cubic_30s(t):
+    t = min(1.0, max(0.0, t))
+    return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
+
+
+def cek_kontinuitas_zoom(panel, pemetaan=None):
+    """[pesan FAIL] kecepatan zoom/anchor patah antar frame.
+
+    panel: [{span_deg, anchor_xy?}]. pemetaan wajib
+    "log-utuh" untuk zoom >2 panel; hilang/lama = FAIL
+    (deklarasi klip sebelum perbaikan tidak lolos diam).
+    Kecepatan dinilai per frame ternormalisasi durasi zoom
+    (cubic-in-out model 30s): lompatan relatif |dln span|
+    dan kecepatan anchor antar frame berurutan maks
+    LOMPATAN_KECEPATAN_ZOOM_MAKS saat kecepatan >20% maks.
+    """
+    import math as _math
+    spans = [p.get("span_deg") for p in panel or []]
+    if len(spans) < 3 or not all(
+            isinstance(s, (int, float)) and s > 0
+            for s in spans):
+        return []
+    if pemetaan != PEMETAAN_SPAN_SAH:
+        gagal = []
+        if True:
+            # ukur pemetaan lama untuk pesan berangka
+            n = 240
+            ln = [_math.log(span_pada_e(
+                spans, _ease_cubic_30s(j / n),
+                PEMETAAN_SPAN_LAMA)) for j in range(n + 1)]
+            deret = [abs(ln[j + 1] - ln[j]) for j in range(n)]
+            maks = max(deret)
+            for j in range(n - 1):
+                if deret[j] > 0.2 * maks and deret[j] > 0:
+                    lompat = abs(deret[j + 1] / deret[j] - 1)
+                    if lompat > LOMPATAN_KECEPATAN_ZOOM_MAKS:
+                        gagal = ["kecepatan zoom dln(span) "
+                                 "lompat %.0f%% antar frame "
+                                 "di u=%.3f" % (lompat * 100,
+                                                j / n)]
+                        break
+        ukur = ("; terukur pemetaan lama: " + gagal[0]
+                if gagal else "")
+        return ["pemetaan_span %r bukan %r: zoom >2 panel "
+                "wajib span log-linear satu easing utuh beat "
+                "(model 30s), bukan jatah e sama besar per "
+                "langkah panel — kecepatan zoom patah di "
+                "batas panel (cacat Skipper 2026-12-28 "
+                "08:59)%s" % (pemetaan, PEMETAAN_SPAN_SAH,
+                              ukur)]
+    n = 240
+    ln_span, anch = [], []
+    a0 = (panel[0].get("anchor_xy") or [0, 0])
+    a1 = (panel[-1].get("anchor_xy") or [0, 0])
+    for j in range(n + 1):
+        e = _ease_cubic_30s(j / n)
+        ln_span.append(_math.log(span_pada_e(spans, e,
+                                             pemetaan)))
+        anch.append((a0[0] + (a1[0] - a0[0]) * e,
+                     a0[1] + (a1[1] - a0[1]) * e))
+    gagal = []
+    for nama, deret in (
+            ("zoom dln(span)",
+             [abs(ln_span[j + 1] - ln_span[j])
+              for j in range(n)]),
+            ("anchor layar",
+             [_math.hypot(anch[j + 1][0] - anch[j][0],
+                          anch[j + 1][1] - anch[j][1])
+              for j in range(n)])):
+        maks = max(deret) if deret else 0.0
+        if maks <= 0:
+            continue
+        for j in range(n - 1):
+            if deret[j] > 0.2 * maks and deret[j] > 0:
+                lompat = abs(deret[j + 1] / deret[j] - 1)
+                if lompat > LOMPATAN_KECEPATAN_ZOOM_MAKS:
+                    gagal.append(
+                        "kecepatan %s lompat %.0f%% antar "
+                        "frame di u=%.3f (ambang checker "
+                        "%.0f%%): zoom tidak smooth, "
+                        "pemetaan span wajib log-utuh satu "
+                        "easing beat (cacat Skipper "
+                        "2026-12-28 08:59)"
+                        % (nama, lompat * 100, j / n,
+                           LOMPATAN_KECEPATAN_ZOOM_MAKS * 100))
+                    break
+    return gagal
+
+
+# Kurva acuan visual klip 30s block-result (cek frame
+# 2026-12-28): zoom world->Baghdad span24 mulai 9,435s
+# durasi 3,0s, span efektif awal 398,2 (skala Robinson
+# Baghdad 4,82px/deg, bukan bbox 360), label negara/
+# kota/road ramp span yang sama. Bukti paket1 zoom 6,0s:
+# alpha per span sama, tapi label/font penuh 2x lebih
+# lambat dalam waktu zoom — Skipper: "label dan font
+# munculnya belakangan, aku ingin persis seperti itu".
+DURASI_ZOOM_30S = 3.0
+SPAN_AWAL_EFEKTIF_30S = 398.2
+# Ambang checker (bukan angka Skipper): durasi zoom
+# world->menengah menyimpang >20% dari 3,0s 30s, atau
+# alpha furniture menyimpang >0,15 dari kurva 30s pada
+# e yang sama = FAIL dua arah (awal maupun belakangan).
+TOLERANSI_DURASI_ZOOM_30S = 0.20
+TOLERANSI_ALPHA_FURNITURE_30S = 0.15
+
+
+def cek_timing_furniture(panel, pemetaan=None,
+                         durasi_zoom_detik=None,
+                         ramp_deklarasi=None):
+    """[pesan FAIL] timing furniture menyimpang kurva 30s.
+
+    Dua arah: terlalu AWAL (pemetaan lama span jatuh
+    cepat; deklarasi ramp lama kota-cerita alpha 0,52
+    pada span 47 padahal visual 30s hanya Baghdad sampai
+    span +-35) dan terlalu BELAKANGAN (durasi zoom 6,0s
+    bukti paket1 vs 3,0s klip 30s; kota-penting/Baghdad
+    ramp lama 130->75 fade-in tengah zoom padahal 30s
+    alpha 1 sejak world). Acuan alpha: kurva visual
+    RAMP_FURNITURE_30S pada span log-utuh 398,2->akhir.
+    ramp_deklarasi: dict ramp yang dideklarasikan plan/
+    renderer; None dinilai kurva visual itu sendiri
+    (pemetaan/durasi saja), deklarasi lama wajib FAIL.
+    """
+    spans = [p.get("span_deg") for p in panel or []]
+    if len(spans) < 2 or not all(
+            isinstance(s, (int, float)) and s > 0
+            for s in spans):
+        return []
+    if not (spans[0] >= 180 and spans[-1] <= 31):
+        return []
+    gagal = []
+    if durasi_zoom_detik is not None and isinstance(
+            durasi_zoom_detik, (int, float)):
+        lo = DURASI_ZOOM_30S * (1 - TOLERANSI_DURASI_ZOOM_30S)
+        hi = DURASI_ZOOM_30S * (1 + TOLERANSI_DURASI_ZOOM_30S)
+        if durasi_zoom_detik > hi:
+            gagal.append(
+                "timing furniture belakangan: durasi zoom "
+                "world->Baghdad %.1fs vs klip 30s %.1fs "
+                "(ambang checker %.1f-%.1fs): label/font/"
+                "road ramp span sama tapi penuh %.1fx lebih "
+                "lambat dalam waktu zoom (cacat Skipper "
+                "2026-12-28 label/font belakangan)"
+                % (durasi_zoom_detik, DURASI_ZOOM_30S, lo, hi,
+                   durasi_zoom_detik / DURASI_ZOOM_30S))
+        elif durasi_zoom_detik < lo:
+            gagal.append(
+                "timing furniture terlalu awal: durasi zoom "
+                "world->Baghdad %.1fs vs klip 30s %.1fs "
+                "(ambang checker %.1f-%.1fs)"
+                % (durasi_zoom_detik, DURASI_ZOOM_30S, lo, hi))
+    for e in (0.0, 0.5, 0.75, 0.9):
+        span = span_pada_e(
+            spans, e,
+            pemetaan if pemetaan == PEMETAAN_SPAN_LAMA
+            else PEMETAAN_SPAN_SAH)
+        span30 = span_pada_e(
+            [SPAN_AWAL_EFEKTIF_30S, spans[-1]], e,
+            PEMETAAN_SPAN_SAH)
+        for kelas in ("jalan", "negara", "kota-penting",
+                      "kota-cerita", "kota-tambahan"):
+            a = alpha_ramp_span(kelas, span,
+                                ramp=ramp_deklarasi)
+            a30 = alpha_ramp_span(kelas, span30)
+            if a - a30 > TOLERANSI_ALPHA_FURNITURE_30S:
+                gagal.append(
+                    "timing furniture %s terlalu awal alpha "
+                    "%.2f pada e=%.2f (span %.0f) vs kurva "
+                    "30s %.2f (span %.0f, toleransi checker "
+                    "%.2f): line kota/road/label muncul "
+                    "sebelum zoom selesai (cacat Skipper "
+                    "2026-12-28)"
+                    % (kelas, a, e, span, a30, span30,
+                       TOLERANSI_ALPHA_FURNITURE_30S))
+            elif a30 - a > TOLERANSI_ALPHA_FURNITURE_30S:
+                gagal.append(
+                    "timing furniture %s belakangan alpha "
+                    "%.2f pada e=%.2f (span %.0f) vs kurva "
+                    "30s %.2f (span %.0f, toleransi checker "
+                    "%.2f): label/font muncul belakangan "
+                    "dari klip 30s (cacat Skipper "
+                    "2026-12-28)"
+                    % (kelas, a, e, span, a30, span30,
+                       TOLERANSI_ALPHA_FURNITURE_30S))
+    if pemetaan != PEMETAAN_SPAN_SAH and not gagal:
+        gagal.append(
+            "pemetaan_span %r bukan %r: timing furniture "
+            "ramp span 30s hanya sah dengan span log-utuh"
+            % (pemetaan, PEMETAAN_SPAN_SAH))
+    return gagal
+
+
+def cek_satu_proyeksi_zoom(panel):
+    """[FAIL] zoom kontinu panel beda proyeksi/resep.
+
+    Preventif glip-glip (Skipper 2026-12-28 "peta glip
+    glip", "yang berbeda harusnya di labelingnya", world
+    DEM Mercator "Gapapa"): base satu sumber/resep palet
+    v4 satu proyeksi Mercator sepanjang leg zoom; yang
+    berubah mengikuti zoom hanya labeling. Panel beda
+    proyeksi (Robinson->Mercator) atau beda resep
+    terdeklarasi = FAIL.
+    """
+    panel = panel or []
+    if len(panel) < 2:
+        return []
+    proy = [p.get("proyeksi") for p in panel]
+    gagal = []
+    if len(set(proy)) > 1:
+        gagal.append(
+            "zoom kontinu beda proyeksi panel %r: base "
+            "wajib satu proyeksi Mercator satu sumber/"
+            "resep palet v4 sepanjang leg, yang berubah "
+            "hanya labeling (glip-glip, Skipper "
+            "2026-12-28)" % (proy,))
+    resep = [p.get("resep") for p in panel
+             if p.get("resep")]
+    if len(set(resep)) > 1:
+        gagal.append(
+            "zoom kontinu beda resep panel %r: satu "
+            "sumber/resep sepanjang leg (glip-glip, "
+            "Skipper 2026-12-28)" % (resep,))
+    return gagal
+
+
+def cek_rel_satu_proyeksi(rel, panel_berikut=None):
+    """[FAIL] seam proyeksi batas P-R -> zoom kontinu.
+
+    Vonis Skipper 2026-12-28 10:37 "Samakan P-R ke
+    Mercator dulu sebelum push": tile prolog Rel Timeline
+    + world non-wash sesudah match-zoom = world DEM
+    Mercator murni palet v4 yang SAMA dengan panel awal
+    zoom kontinu berikutnya; Robinson lama superseded
+    untuk P-R. rel: rel_prolog plan (world_ref,
+    tile_world_ref, world_proyeksi, world_resep).
+    panel_berikut: panel[0] beat zoom kontinu pertama
+    sesudah P-R (base_ref/proyeksi/resep) bila ada.
+    """
+    rel = rel or {}
+    gagal = []
+    if rel.get("world_proyeksi") != "mercator":
+        gagal.append(
+            "rel_prolog.world_proyeksi %r != 'mercator': "
+            "P-R wajib world DEM Mercator murni sama "
+            "dengan zoom berikutnya, Robinson seam di "
+            "batas P-R->zoom (Skipper 2026-12-28 10:37)"
+            % (rel.get("world_proyeksi"),))
+    if rel.get("world_resep") not in (None, "palet-v4"):
+        gagal.append(
+            "rel_prolog.world_resep %r != 'palet-v4': "
+            "satu resep sepanjang leg" % (rel.get("world_resep"),))
+    if rel.get("tile_world_ref") != rel.get("world_ref") \
+            or not rel.get("world_ref"):
+        gagal.append(
+            "rel_prolog.tile_world_ref %r != world_ref "
+            "%r: tile prolog Rel Timeline wajib aset world "
+            "DEM Mercator yang sama dengan world sesudah "
+            "match-zoom (Skipper 2026-12-28 10:37)"
+            % (rel.get("tile_world_ref"), rel.get("world_ref")))
+    if panel_berikut and not (
+            isinstance(panel_berikut.get("span_deg"),
+                       (int, float))
+            and panel_berikut["span_deg"] < 180):
+        if panel_berikut.get("proyeksi") != "mercator":
+            gagal.append(
+                "panel awal zoom sesudah P-R proyeksi %r "
+                "!= 'mercator': seam proyeksi batas "
+                "P-R->zoom (Skipper 2026-12-28 10:37)"
+                % (panel_berikut.get("proyeksi"),))
+        if panel_berikut.get("base_ref") \
+                and rel.get("world_ref") \
+                and not str(panel_berikut["base_ref"]) \
+                    .startswith("fixture/") \
+                and not str(rel["world_ref"]) \
+                    .startswith("fixture/") \
+                and panel_berikut.get("base_ref") \
+                != rel.get("world_ref"):
+            gagal.append(
+                "panel awal zoom sesudah P-R base_ref %r "
+                "!= rel_prolog.world_ref %r: world P-R "
+                "wajib aset DEM Mercator yang sama dengan "
+                "panel awal zoom, bukan world lain "
+                "(Skipper 2026-12-28 10:37)"
+                % (panel_berikut.get("base_ref"),
+                   rel.get("world_ref")))
+    return gagal
+
+
+def cek_flicker_spike(deret_diff, ambang_rasio=1.15):
+    """[FAIL] spike diff antar frame (glip-glip).
+
+    deret_diff: mean abs diff piksel antar frame
+    berurutan zoom. Spike = diff > ambang_rasio x median
+    tetangga +-3 frame dan diff berarti (>2,0). Ambang
+    checker; klip lama spike 1,24-1,29 di batas panel,
+    klip 30s maks 1,05 di tengah zoom.
+    """
+    import statistics as _st
+    gagal = []
+    d = list(deret_diff or [])
+    for i in range(3, len(d) - 3):
+        tetangga = d[i - 3:i] + d[i + 1:i + 4]
+        med = _st.median(tetangga)
+        if med > 0 and d[i] > 2.0 and d[i] / med > ambang_rasio:
+            gagal.append(
+                "flicker/glip-glip frame %d diff %.2f "
+                "rasio %.2f vs median tetangga %.2f "
+                "(ambang checker %.2f)"
+                % (i, d[i], d[i] / med, med, ambang_rasio))
+    return gagal
+
+
+def frame_km_panel_dari_span(span_deg):
+    """Lebar geografis panel aset (bukan frame_km nominal beat)."""
+    return span_deg * FRAME_KM_PER_SPAN_DEG
+
+
+# --- Konstanta Lane B/C dipindah integrasi paket 1 2026-12-28
+# (TODO model_30s di plan_ke_beat/shotplan_check/assemble_ep2/
+# jembatan_cue_sfx): satu rumah di sini, konsumen mengimpor.
+LABEL_KAYA_MIN = 23            # kaya-30s zoom menengah/dekat
+FRAME_KM_KAYA = 8000           # frame_km nominal < ini kaya wajib
+KELAS_LABEL = {"negara", "geografi", "pegunungan", "laut",
+               "danau", "sungai", "kota-penting", "kota-cerita",
+               "kota-tambahan", "jalan"}
+SET_LABEL = {"region", "tactical", "bersama"}
+UKURAN_FRAME = (1920, 1080)    # frame ep2+ 1080p
+# Assembly ep2+ (Lane C): nilai existing repo sambil keputusan
+# tertunda Skipper (AAC 192k vs 320k + crf master), bukan kunci
+# baru; preset medium + LUFS/TP assembly-rules terkunci.
+ASSEMBLY_CRF_EXISTING = 17
+ASSEMBLY_AAC_BITRATE_EXISTING = "320k"
+ASSEMBLY_PRESET = "medium"
+ASSEMBLY_TARGET_LUFS = -16.0
+ASSEMBLY_TP_PRE_ENCODE = -1.5
+ASSEMBLY_LIMITER = 0.84
+ASSEMBLY_SFX_RETRY_MAX = 3
+ASSEMBLY_SAMPLE_RATE = 48000
+# Jembatan cue_sfx 05->06 (Lane C).
+SFX_GAIN_BAND_DB = (-18.0, -14.0)
+SFX_GAIN_DEFAULT_DB = -16.0
+SFX_MERGE_FRAME = 3            # cue identik <3 frame @24 digabung
+STATUS_BLOKIR_FINAL = {"TEST", "UJI"}  # blokir FINAL, UJI berlabel boleh [usulan, tertunda]
+
 
 def _entri_status(nilai):
     """Nilai status dari dict/list/None -> daftar status."""
@@ -536,4 +1112,280 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
         out.append(f"plakat_subtitle={deklarasi.get('plakat_subtitle')!r}, wajib salah satu {PLAKAT_SUBTITLE_BOLEH} (satu baris ala 30s boleh, Skipper 2026-12-27 19:53 'Boleh', §1O pertanyaan 11)")
     if deklarasi.get("base_sumber") != "dem":
         out.append("base_sumber wajib 'dem' (base flash wajib DEM, NE+SR grade v4 ditolak walau terlabel UJI; Skipper 2026-12-27 19:43 'DEM dong', §1O)")
+    return out
+
+
+# --- Daftar Sonnet 1-9 (Skipper 2026-12-28 11:31 "Perbaiki
+# mengikuti daftar Sonnet urut nomor 1"; laporan
+# 20261228-sonnet-cek-beda-transisi-kota.md). Satu rumah
+# angka/cek bersama gate 04, adapter/renderer 05, gate 08.
+# Angka px = perkiraan mata Sonnet pada 1920x1080, dipakai
+# sebagai target checker, bukan vonis baru Skipper.
+SONNET_KOTA_REGIONAL = (
+    "Damascus", "Basra", "Isfahan", "Angora", "Iconium",
+    "Antioch", "Jerusalem", "Maragheh", "Kermanshah",
+    "Shiraz", "Mosul", "Aleppo", "Edessa")
+SONNET_KOTA_LOKAL = (
+    "Kirkuk", "Tikrit", "Samarra", "Ilam", "Karbala",
+    "Hillah", "Kut", "Kufa", "Dezful", "Shushtar",
+    "Amarah", "Ahvaz", "Najaf", "Wasit")
+SONNET_LABEL_WILAYAH_WAJIB = (
+    "MONGOL EMPIRE", "ABBASID CALIPHATE",
+    "MAMLUK SULTANATE", "Syria", "Arabia", "Persia",
+    "Anatolia", "Caspian Sea")
+SONNET_SUNGAI_WAJIB = ("Tigris", "Euphrates", "Karun")
+SONNET_PIN_TINGGI = {"baghdad": 58, "penting": 30,
+                     "sekunder": 22, "baghdad_world": 14}
+SONNET_LABEL_PIN_GAP_PX = 8
+SONNET_SUBTITLE_GEOMETRI = {
+    "font_px": 40, "h": 76, "r": 12, "lebar_tambah": 72,
+    "y": 950, "outline_w": 2, "shadow_offset": (5, 6)}
+SONNET_CHIP_TANGGAL = "10 Feb 1258"
+SONNET_ATRIBUSI = ("Map data: Cliopatria (Seshat Global "
+                   "History Databank), CC BY 4.0")
+SONNET_WORLD_FURNITURE_WAJIB = (
+    "label-samudra", "graticule", "kompas", "atribusi")
+# Wash: opsi C terkunci (tint 0,20) tetap; yang disamakan
+# dari 30s hanya masuk sesudah settle + border tebal lembut
+# + bertahan selama zoom dalam batas hilang 2-5 dtk sejak
+# penuh (vonis 4). Bertahan 13->23 dtk persis 30s
+# bertabrakan vonis 4; konflik dicatat, tidak dilanggar diam.
+SONNET_WASH_BORDER_R_PX = 6
+
+
+def _nama_item(it):
+    return str(it.get("teks") or it.get("nama") or "").strip()
+
+
+def cek_pasangan_label_pin(labels, pins):
+    """Sonnet 1+3+7: kota satu label satu pin, sisi+gelombang
+    sama, lonlat sama; pin tanpa nama / nama tanpa pin FAIL."""
+    out, kota, pin_kota = [], {}, {}
+    for lab in labels or []:
+        if str(lab.get("kelas", "")).startswith("kota-"):
+            nama = _nama_item(lab)
+            if nama in kota:
+                out.append(f"label kota {nama!r} dobel; satu "
+                           "kota satu nama (Sonnet 1)")
+            kota[nama] = lab
+            if lab.get("sisi_label") not in ("kiri", "kanan"):
+                out.append(f"label kota {nama!r} sisi_label "
+                           f"{lab.get('sisi_label')!r} wajib "
+                           "kiri|kanan menempel samping pin, "
+                           "sejajar tengah (Sonnet 1)")
+            if lab.get("gelombang") not in ("regional", "lokal"):
+                out.append(f"label kota {nama!r} gelombang "
+                           f"{lab.get('gelombang')!r} wajib "
+                           "regional|lokal (Sonnet 3)")
+    for pin in pins or []:
+        nama = _nama_item(pin)
+        if not nama:
+            out.append("pin kota tanpa nama/teks; pin tak "
+                       "bernama dilarang (Sonnet 1)")
+            continue
+        if nama in pin_kota:
+            out.append(f"pin kota {nama!r} dobel; satu kota "
+                       "satu pin (Sonnet 1)")
+        pin_kota[nama] = pin
+    for nama, lab in kota.items():
+        pin = pin_kota.get(nama)
+        if pin is None:
+            out.append(f"kota {nama!r} berlabel tanpa pin "
+                       "pasangan (Sonnet 1)")
+            continue
+        if list(lab.get("lonlat") or []) != list(
+                pin.get("lonlat") or []):
+            out.append(f"kota {nama!r} lonlat label "
+                       f"{lab.get('lonlat')!r} != pin "
+                       f"{pin.get('lonlat')!r} (Sonnet 1)")
+        if lab.get("gelombang") != pin.get("gelombang"):
+            out.append(f"kota {nama!r} gelombang label "
+                       f"{lab.get('gelombang')!r} != pin "
+                       f"{pin.get('gelombang')!r}; muncul/"
+                       "hilang wajib bersama (Sonnet 1+3)")
+        if lab.get("kelas") != pin.get("kelas"):
+            out.append(f"kota {nama!r} kelas label "
+                       f"{lab.get('kelas')!r} != pin "
+                       f"{pin.get('kelas')!r} (Sonnet 7)")
+    for nama in pin_kota:
+        if nama not in kota:
+            out.append(f"pin {nama!r} tanpa label pasangan "
+                       "(Sonnet 1)")
+    return out
+
+
+def cek_gelombang_kota(labels):
+    """Sonnet 3: daftar regional/lokal persis gelombang 30s."""
+    out, per = [], {}
+    for lab in labels or []:
+        if str(lab.get("kelas", "")).startswith("kota-"):
+            per[_nama_item(lab)] = lab.get("gelombang")
+    for nama in SONNET_KOTA_REGIONAL:
+        if nama in per and per[nama] != "regional":
+            out.append(f"kota regional 30s {nama!r} gelombang "
+                       f"{per[nama]!r} wajib regional zoom "
+                       "pertama (Sonnet 3)")
+    for nama in SONNET_KOTA_LOKAL:
+        if nama in per and per[nama] != "lokal":
+            out.append(f"kota lokal 30s {nama!r} gelombang "
+                       f"{per[nama]!r} wajib lokal zoom kedua, "
+                       "bukan tumpahan regional (Sonnet 3)")
+    return out
+
+
+def cek_label_wilayah_wajib(labels, wajib=None):
+    """Sonnet 4: label negara/wilayah 30s tidak boleh hilang."""
+    ada = {_nama_item(l) for l in labels or []}
+    return [f"label wilayah wajib 30s {n!r} hilang "
+            "(Sonnet 4)" for n in (wajib or
+            SONNET_LABEL_WILAYAH_WAJIB) if n not in ada]
+
+
+def cek_sungai_tampil(panel, labels=None):
+    """Sonnet 2: tiap panel wajib sungai_ref + label sungai;
+    tulisan tanpa garis sungai FAIL."""
+    out = []
+    for i, p in enumerate(panel or []):
+        if not (p.get("sungai_ref") or p.get("sungai")):
+            out.append(f"panel[{i}] tanpa sungai_ref: garis "
+                       "Tigris/Euphrates/Karun wajib layer "
+                       "sungai-jalan, bukan hanya tulisan "
+                       "(Sonnet 2)")
+    if labels is not None:
+        teks = {_nama_item(l) for l in labels}
+        for n in SONNET_SUNGAI_WAJIB:
+            if f"{n} R." not in teks:
+                out.append(f"label sungai {n} R. hilang "
+                           "(Sonnet 2)")
+    return out
+
+
+def cek_wash_temporal(wash):
+    """Sonnet 5 dalam kunci opsi C + vonis 4."""
+    out = []
+    for w in wash or []:
+        if w.get("tint") not in (None, 0.20):
+            out.append(f"wash {w.get('negara')!r} tint "
+                       f"{w.get('tint')!r} != 0,20 opsi C "
+                       "terkunci; pekat 30s tidak mengalahkan "
+                       "opsi C (konflik Sonnet 5)")
+        penuh, hilang = w.get("penuh_detik"), w.get(
+            "hilang_mulai_detik")
+        if _angka(penuh) and _angka(hilang):
+            if not 2.0 <= hilang - penuh <= 5.0:
+                out.append(f"wash {w.get('negara')!r} tampil "
+                           f"penuh {hilang - penuh:g} dtk di "
+                           "luar 2-5 sejak penuh (vonis 4; "
+                           "bertahan persis 30s konflik)")
+    return out
+
+
+def cek_artefak_sambungan(metrik):
+    """Sonnet 6: metrik per detik wajib ada dan lulus;
+    tanpa metrik = NOT MEASURED FAIL, bukan lolos diam."""
+    if not metrik:
+        return ["artefak sambungan NOT MEASURED: metrik "
+                "tepi/gradien per detik wajib (Sonnet 6)"]
+    out = []
+    for m in metrik:
+        if isinstance(m, dict) and m.get("status") == "FAIL":
+            out.append(f"artefak sambungan detik "
+                       f"{m.get('detik')!r} FAIL gradien "
+                       f"{m.get('maks_gradien_coverage')!r} "
+                       "(Sonnet 6)")
+    return out
+
+
+def cek_pin_hierarki(pins):
+    """Sonnet 7: tier aset terkunci besar/sedang/kecil +
+    tinggi target; marker code tidak dikarang di sini."""
+    out = []
+    for pin in pins or []:
+        nama, ref = _nama_item(pin), str(
+            pin.get("aset_ref") or pin.get("aset") or "")
+        tier = ("besar" if "besar" in ref else
+                "sedang" if "sedang" in ref else
+                "kecil" if "kecil" in ref else None)
+        if tier is None:
+            out.append(f"pin {nama!r} aset {ref!r} bukan tier "
+                       "city-pin terkunci besar|sedang|kecil "
+                       "(Sonnet 7)")
+            continue
+        wajib = ("besar" if nama == "Baghdad" else
+                 "sedang" if pin.get("gelombang") == "regional"
+                 or pin.get("kelas") == "kota-penting"
+                 else "kecil")
+        if tier != wajib:
+            out.append(f"pin {nama!r} tier {tier} wajib "
+                       f"{wajib} hierarki merah/cokelat 30s "
+                       "(Sonnet 7)")
+        target = (SONNET_PIN_TINGGI["baghdad"]
+                  if nama == "Baghdad" else
+                  SONNET_PIN_TINGGI["penting"]
+                  if pin.get("gelombang") == "regional"
+                  or pin.get("kelas") == "kota-penting"
+                  else SONNET_PIN_TINGGI["sekunder"])
+        tinggi = pin.get("tinggi")
+        if not _angka(tinggi) or abs(tinggi - target) > 4:
+            out.append(f"pin {nama!r} tinggi {tinggi!r} "
+                       f"target {target}px 30s (Sonnet 7)")
+    return out
+
+
+def cek_subtitle_chip_30s(subtitle_kartu, chip,
+                          geometri=None, wajib_tanggal=False):
+    """Sonnet 8: kartu krem besar + chip tanggal 30s."""
+    out = []
+    g = geometri or SONNET_SUBTITLE_GEOMETRI
+    if g.get("font_px", 0) < 36 or g.get("h", 0) < 64:
+        out.append(f"geometri subtitle {g!r} terlalu kecil; "
+                   "kartu krem besar 30s font>=36 h>=64 "
+                   "(Sonnet 8)")
+    for k in subtitle_kartu or []:
+        teks = str(k.get("teks") or "")
+        if teks.lower().startswith("zoom toward"):
+            out.append(f"subtitle {teks!r} terbaca instruksi "
+                       "adegan, bukan VO terkunci (Sonnet 8)")
+    if wajib_tanggal and not any(
+            str(c.get("teks")) == SONNET_CHIP_TANGGAL
+            and c.get("tahun_berubah") is False
+            for c in chip or []):
+        out.append(f"chip tanggal {SONNET_CHIP_TANGGAL!r} "
+                   "tahun_berubah=false hilang; tahun sama, blip merah dilarang (Sonnet 8)")
+    return out
+
+
+def cek_world_furniture(deklarasi):
+    """Sonnet 9: samudra/graticule/kompas/atribusi wajib."""
+    d = deklarasi if isinstance(deklarasi, dict) else {}
+    out = []
+    for kunci in SONNET_WORLD_FURNITURE_WAJIB:
+        if not d.get(kunci):
+            out.append(f"world furniture {kunci!r} hilang "
+                       "(Sonnet 9)")
+    if d.get("atribusi") and "Cliopatria" not in str(
+            d["atribusi"]):
+        out.append("atribusi world tanpa Cliopatria CC BY "
+                   "4.0 (Sonnet 9, lisensi)")
+    return out
+
+
+def cek_sonnet_1_9(labels=None, pins=None, panel=None,
+                   wash=None, subtitle_kartu=None, chip=None,
+                   world_furniture=None, artefak=None,
+                   wajib_wilayah=None, wajib_tanggal=False):
+    """Agregat daftar Sonnet 1-9 satu pintu gate/adapter."""
+    out = []
+    out += cek_pasangan_label_pin(labels, pins)          # 1
+    out += cek_sungai_tampil(panel, labels)              # 2
+    out += cek_gelombang_kota(labels)                    # 3
+    out += cek_label_wilayah_wajib(labels, wajib_wilayah)  # 4
+    out += cek_wash_temporal(wash)                       # 5
+    if artefak is not None:
+        out += cek_artefak_sambungan(artefak)            # 6
+    out += cek_pin_hierarki(pins)                        # 7
+    out += cek_subtitle_chip_30s(
+        subtitle_kartu, chip, wajib_tanggal=wajib_tanggal)  # 8
+    if world_furniture is not None:
+        out += cek_world_furniture(world_furniture)      # 9
     return out

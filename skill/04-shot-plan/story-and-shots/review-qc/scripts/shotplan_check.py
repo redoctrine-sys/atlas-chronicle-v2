@@ -202,6 +202,23 @@ Header tanpa episode dinilai episode 2+ (kontrak ini
 kontrak episode 2+; episode 1 legacy schema-2). Nilai salah
 FAIL semua stage; deklarasi wajib kosong _kurang (FAIL
 render, WARN sheet).
+
+Urutan prolog terkunci (Skipper 2026-12-27; cacat bukti
+prolog mulai langsung world 2026-12-28): beat prolog
+pertama/peran rel (blok prolog, kode P-R, bagian prolog,
+atau beat rel yang mendeklarasikan urutan_prolog/
+rel_prolog) wajib urutan_prolog persis [rel-thumbnail,
+rel-timeline, match-zoom-tile-prolog, world-non-wash] +
+rel_prolog lengkap {thumbnail_ref, timeline_ref,
+world_ref, tile_prolog world-map, tile_rect_collage,
+map_rect_collage, fase urut persis ber-durasi jumlah =
+durasi beat} + aset_ref ketiga ref + inventaris
+rel-thumbnail/rel-timeline/environment dipakai ber-ref
+persis file itu; hilang/salah urutan FAIL semua stage.
+Rel transisi antarblok (bukan prolog, tanpa deklarasi
+prolog) tidak dipaksa urutan prolog di gate ini; adapter
+plan_ke_beat menolak beat rel tanpa urutan persis karena
+jalurnya hanya rel prolog (rel antarblok assembly 07).
 """
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -219,12 +236,24 @@ from model_30s import (FPS_KANONIK, JALUR_RENDERER_SAH_EP2,
                        SUBTITLE_DIBAKAR_DI, MASK_STATUS_KUNCI,
                        BANNER_STATUS_KUNCI)  # konstanta lima vonis terpusat model_30s (profil de facto)
 from layer_peta import cek_deklarasi_layer
-from model_30s import (cek_model_30s_beat, cek_kartu_subtitle,
+from model_30s import (FRAME_KM_KAYA, KELAS_LABEL, LABEL_KAYA_MIN,
+                       SPAN_WORLD_ROBINSON_MIN,
+                       PEMETAAN_SPAN_SAH, cek_kontinuitas_zoom,
+                       cek_timing_furniture,
+                       cek_satu_proyeksi_zoom,
+                       cek_rel_satu_proyeksi,
+                       cek_rasio_upscale_zoom,
+                       SET_LABEL, cek_model_30s_beat, cek_kartu_subtitle,
                        merah_rgb, persen_environment_overlay,
                        ENV_OVERLAY_JENIS, ENV_OVERLAY_MAKS_PERSEN,
-                       cek_banner_dua_layer)
+                       cek_banner_dua_layer, cek_sonnet_1_9)
 
 PERAN = {"peta", "still", "data", "rel"}
+# Urutan prolog terkunci; definisi adapter
+# plan_ke_beat.URUTAN_PROLOG, salinan persis di sini +
+# renderer, kesamaannya dites (test_rel_prolog).
+URUTAN_PROLOG = ("rel-thumbnail", "rel-timeline",
+                 "match-zoom-tile-prolog", "world-non-wash")
 ZOOM_OK = {"kontinu", "war", "micro"}
 GERAK = {"zoom-in", "zoom-out", "pan", "tahan"}
 ALASAN_SAMBUNGAN = {"info-baru", "ikut-gerak", "orientasi", "napas"}  # [TEST 2026-12-25] item 15
@@ -354,7 +383,7 @@ CODE_RE = re.compile(r"(SP-\d+|BELUM ADA|vonis_|status\s*:|TODO|UNVERIFIED|\b[A-
 def word_in(phrase, text):
     return bool(phrase) and re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text or "", re.IGNORECASE) is not None
 
-def check_asset_status(k, ref, assets, stage, fails, warns, held=None):
+def check_asset_status(k, ref, assets, stage, fails, warns, held=None, mode_uji=False):
     """Status class from the stage-03 asset manifest list, not the beat."""
     if ref not in assets:
         fails.append(f"{k}: aset_ref {ref!r} not in asset manifest")
@@ -366,7 +395,12 @@ def check_asset_status(k, ref, assets, stage, fails, warns, held=None):
     if status == "superseded":
         fails.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: withdrawn asset is unusable")
     elif status == "test":
-        if stage == "render":
+        if stage == "render" and mode_uji and held is not None:
+            # Pratinjau UJI berlabel: aset TEST/UJI HELD apa
+            # adanya, tidak lolos FINAL dan tidak dapat bukti
+            # G-SHOT (bukti hanya PASS tanpa HELD).
+            held.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: HELD UJI (belum dikunci, bukan FINAL)")
+        elif stage == "render":
             fails.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: render requires locked")
         else:
             warns.append(f"{k}: aset_ref {ref!r} status {status} in asset manifest: not locked yet (sheet stage)")
@@ -380,7 +414,11 @@ def check_asset_status(k, ref, assets, stage, fails, warns, held=None):
         else:
             warns.append(f"{k}: aset_ref {ref!r} episode-material in asset manifest: materi per episode, bukan pending selection; QC per aset tetap wajib (sheet stage)")
     elif status == "unselected":
-        if stage == "render":
+        if stage == "render" and mode_uji and held is not None:
+            # Mask TEST/UNSELECTED vonis 5: HELD mode UJI
+            # berlabel, bukan FINAL (integrasi paket 1).
+            held.append(f"{k}: aset_ref {ref!r} UNSELECTED in asset manifest: HELD UJI (selection pending Skipper, bukan FINAL)")
+        elif stage == "render":
             fails.append(f"{k}: aset_ref {ref!r} UNSELECTED in asset manifest: selection pending Skipper, render requires locked")
         elif held is not None:
             held.append(f"{k}: aset_ref {ref!r} UNSELECTED in asset manifest: selection pending Skipper, not decided here")
@@ -901,6 +939,44 @@ def check_lane_a(k, b, stage, fails, warns, held):
                      "(monetisation audit) [TEST: warns]")
     return banner_forms
 
+BASE_ZOOM_LEG_WORLD = "ne-sr-grade-v4-world-ke-menengah-syarat-1o"
+
+def leg_world_ne_sr_ref(b):
+    """Ref panel[0] leg world->menengah NE+SR grade v4 sah
+    khusus §1O vonis 15 [LOCKED Skipper 2026-12-27 19:58]:
+    deklarasi base_zoom_leg persis + panel[0] nominal dunia
+    frame_km>=8000 + panel akhir menengah/dekat DEM polos.
+    Di luar itu komposit tetap ditolak render (§1D); flash
+    dan panel menengah/dekat tidak ikut pengecualian.
+    Diimplementasikan integrasi paket 1 2026-12-28 (gate
+    sebelumnya menolak leg world terkunci apa adanya)."""
+    dek = b.get("deklarasi_model_30s") or {}
+    panel = b.get("panel") or []
+    if dek.get("base_zoom_leg") != BASE_ZOOM_LEG_WORLD:
+        return None
+    if len(panel) < 2 or not all(isinstance(p, dict)
+                                 for p in panel):
+        return None
+    f0, f1 = panel[0].get("frame_km"), panel[-1].get("frame_km")
+    if not (is_num(f0) and f0 >= FRAME_KM_KAYA
+            and is_num(f1) and f1 < FRAME_KM_KAYA):
+        return None
+    return panel[0].get("base_ref")
+
+
+def tahan_world_komposit(b):
+    """Beat tahan world non-wash panel tunggal komposit LOCKED:
+    arah prolog terkunci, grammar sekuens belum mendukung
+    (keputusan 9 terbuka) -> HELD, bukan FAIL komposit §1D
+    dan bukan lolos render (integrasi paket 1 2026-12-28)."""
+    z = b.get("zoom") or {}
+    panel = b.get("panel") or []
+    return (z.get("jenis") == "kontinu" and z.get("gerak") == "tahan"
+            and is_num(b.get("frame_km"))
+            and b["frame_km"] >= FRAME_KM_KAYA
+            and len(panel) == 1 and isinstance(panel[0], dict))
+
+
 def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
     """Mask gate + composite-base gate (environment §1D [LOCKED]).
 
@@ -1038,6 +1114,7 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
         fails.append(f"{k}: jenis_base {declared!r} not in {sorted(JENIS_BASE)}")
         declared = None
     manifest_bases = set()
+    leg_world_ref = leg_world_ne_sr_ref(b)
     for ref in refs:
         entry = (assets or {}).get(ref)
         if isinstance(entry, dict) and entry.get("jenis_base") in JENIS_BASE:
@@ -1058,15 +1135,24 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
                                  "polos without sha256 on record; "
                                  "plain-base evidence incomplete (§1D)")
                     continue
-            manifest_bases.add(entry["jenis_base"])
-        if isinstance(ref, str) and any(ref.endswith(n)
-                                        for n in BASE_KOMPOSIT_DIKENAL):
+            # Leg world NE+SR §1O: panel[0] komposit terkunci
+            # tidak dihitung jenis_base beat (beat = panel DEM
+            # menengah/dekat polos); panel lain tetap dihitung.
+            if not (ref == leg_world_ref
+                    and entry["jenis_base"] == "komposit"):
+                manifest_bases.add(entry["jenis_base"])
+        if isinstance(ref, str) and ref != leg_world_ref and any(
+                ref.endswith(n) for n in BASE_KOMPOSIT_DIKENAL):
             manifest_bases.add("komposit")
     if len(manifest_bases) > 1:
         fails.append(f"{k}: aset_ref entries disagree on jenis_base "
                      f"{sorted(manifest_bases)} in asset manifest; one "
                      "beat, one base kind (environment §1D)")
-    manifest_base = next(iter(manifest_bases), None)
+    # Deterministik: komposit dikenal menang atas polos
+    # (set order membuat pesan declared hilang acak,
+    # fixture opsi-B 2026-12-28).
+    manifest_base = ("komposit" if "komposit" in manifest_bases
+                     else next(iter(manifest_bases), None))
     if manifest_base and declared and manifest_base != declared:
         fails.append(f"{k}: jenis_base declared {declared!r} but asset "
                      f"manifest / known composite base says {manifest_base!r} "
@@ -1091,7 +1177,11 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
                    "plain base tiers BELUM ADA)")
             (held if stage == "render" else warns).append(msg)
         elif jenis_base == "komposit":
-            if stage == "render":
+            if tahan_world_komposit(b):
+                held.append(f"{k}: composite world base beat tahan "
+                            "HELD grammar panel tunggal (keputusan "
+                            "9 terbuka); bukan render, bukan FINAL")
+            elif stage == "render":
                 fails.append(f"{k}: composite base on continuous-zoom beat "
                              "cannot enter render (environment §1D: plain "
                              "base tiers BELUM ADA; the [LOCKED] composite "
@@ -1166,6 +1256,554 @@ def _merah(rgb):
 def _kurang(stage, fails, warns, msg):
     """Deklarasi wajib kosong: FAIL render, WARN sheet."""
     (fails if stage == "render" else warns).append(msg)
+
+# --- Geometri renderer sekuens (paket 1 Lane B, 2026-12-28) ---
+# LABEL_KAYA_MIN/FRAME_KM_KAYA/KELAS_LABEL/SET_LABEL terpusat
+# model_30s.py, diimpor di atas (dipindah integrasi paket 1
+# 2026-12-28, TODO Lane B selesai).
+
+def _lonlat_sah(v):
+    return (isinstance(v, (list, tuple)) and len(v) == 2
+            and all(is_num(x) for x in v)
+            and -180 <= v[0] <= 180 and -85 < v[1] < 85)
+
+def _bbox_sah(v):
+    return (isinstance(v, (list, tuple)) and len(v) == 4
+            and all(is_num(x) for x in v)
+            and -180 <= v[0] < v[2] <= 180
+            and -85 < v[1] < v[3] < 85)
+
+def _status_ref_held(k, label, ref, assets, stage, fails, warns,
+                     held, held_test=True, mode_uji=False):
+    """Ref geometri vs manifest 03: hilang/superseded/
+    unclassified FAIL; TEST/UJI HELD render (mask TEST, banner
+    UJI, panel uji belum dikunci — vonis 5 + keputusan panel),
+    WARN sheet. held_test=False: TEST FAIL render seperti
+    aset_ref biasa."""
+    if assets is None or not isinstance(ref, str):
+        return
+    if ref not in assets:
+        fails.append(f"{k}: {label} {ref!r} not in asset manifest")
+        return
+    entry = assets[ref]
+    status = classify_status(entry.get("status")
+                             if isinstance(entry, dict) else entry)
+    if status == "locked":
+        return
+    if status in ("superseded", "unclassified"):
+        fails.append(f"{k}: {label} {ref!r} status {status} in "
+                     "asset manifest: tidak bisa dipakai render")
+    elif status in ("test", "unselected") and (held_test or mode_uji):
+        msg = (f"{k}: {label} {ref!r} status {status} TEST/UJI/UNSELECTED in asset "
+               "manifest: HELD belum dikunci (bukan FINAL; "
+               "mode UJI berlabel saja)")
+        (held if stage == "render" else warns).append(msg)
+    elif stage == "render":
+        fails.append(f"{k}: {label} {ref!r} status {status} in "
+                     "asset manifest: render requires locked")
+    else:
+        warns.append(f"{k}: {label} {ref!r} status {status} in "
+                     "asset manifest: belum dikunci (sheet)")
+
+def _cek_labels_pin_jalan(k, geo, b, stage, fails, warns, held,
+                          assets, sumber, mode_uji=False):
+    """labels/pin/jalan bergeometri (inline atau dataset)."""
+    furn = set(furniture_jenis(b))
+    labels = geo.get("labels")
+    if labels is None:
+        _kurang(stage, fails, warns,
+                f"{k}: labels[] geometri hilang ({sumber}): beat "
+                "kontinu wajib labels ber-lonlat atau "
+                "dataset_geometri_ref (adapter tidak mengarang "
+                "23 label)")
+        labels = []
+    if not isinstance(labels, list):
+        fails.append(f"{k}: labels must be a list ({sumber})")
+        labels = []
+    for lab in labels:
+        if not isinstance(lab, dict):
+            fails.append(f"{k}: labels entry must be an object")
+            continue
+        if lab.get("kelas") == "wilayah":
+            fails.append(f"{k}: label {lab.get('teks')!r} kelas "
+                         "'wilayah' invalid di renderer sekuens "
+                         "(KeyError ramp); pakai 'negara'")
+        elif lab.get("kelas") not in KELAS_LABEL:
+            fails.append(f"{k}: label {lab.get('teks')!r} kelas "
+                         f"{lab.get('kelas')!r} not in "
+                         f"{sorted(KELAS_LABEL)}")
+        if not (isinstance(lab.get("teks"), str)
+                and lab["teks"].strip()):
+            fails.append(f"{k}: label teks kosong ({sumber})")
+        if not _lonlat_sah(lab.get("lonlat")):
+            fails.append(f"{k}: label {lab.get('teks')!r} "
+                         f"lonlat {lab.get('lonlat')!r} invalid; "
+                         "wajib [lon,lat] data kota/wilayah, "
+                         "bukan xy aproksimasi")
+        off = lab.get("offset_xy")
+        if off is not None and not (
+                isinstance(off, (list, tuple)) and len(off) == 2
+                and all(is_num(x) for x in off)):
+            fails.append(f"{k}: label {lab.get('teks')!r} "
+                         "offset_xy must be [dx,dy] numerik")
+        if lab.get("set", "region") not in SET_LABEL:
+            fails.append(f"{k}: label {lab.get('teks')!r} set "
+                         f"{lab.get('set')!r} not in "
+                         f"{sorted(SET_LABEL)}")
+        for f in ("sudut", "sudut_tactical", "tinggi",
+                  "tinggi_tactical"):
+            if lab.get(f) is not None and not is_num(lab[f]):
+                fails.append(f"{k}: label {lab.get('teks')!r} "
+                             f"{f} must be numerik")
+    fk = b.get("frame_km")
+    if is_num(fk) and fk < FRAME_KM_KAYA \
+            and len(labels) < LABEL_KAYA_MIN:
+        _kurang(stage, fails, warns,
+                f"{k}: labels {len(labels)} < {LABEL_KAYA_MIN} "
+                f"pada frame_km {fk} (<{FRAME_KM_KAYA}): "
+                "kepadatan kaya-30s §1O FAIL sebelum render "
+                "(label tergambar dicek renderer; deklarasi "
+                "saja tidak cukup)")
+    pin = geo.get("pin")
+    if pin is None and "city-pin" in furn:
+        _kurang(stage, fails, warns,
+                f"{k}: pin[] geometri hilang ({sumber}) padahal "
+                "furniture city-pin tampil; wajib pin "
+                "{aset_ref,lonlat,tinggi}")
+        pin = []
+    if pin is not None and not isinstance(pin, list):
+        fails.append(f"{k}: pin must be a list ({sumber})")
+        pin = []
+    for p in pin or []:
+        if not isinstance(p, dict):
+            fails.append(f"{k}: pin entry must be an object")
+            continue
+        if not (isinstance(p.get("aset_ref"), str)
+                and p["aset_ref"].strip()):
+            fails.append(f"{k}: pin aset_ref kosong ({sumber}); "
+                         "id manifest 03, bukan nama prosa")
+        else:
+            _status_ref_held(k, "pin aset_ref", p["aset_ref"],
+                             assets, stage, fails, warns, held,
+                             held_test=False, mode_uji=mode_uji)
+        if not _lonlat_sah(p.get("lonlat")):
+            fails.append(f"{k}: pin lonlat {p.get('lonlat')!r} "
+                         "invalid; wajib [lon,lat] (xy bukan "
+                         "xy_panel, jebakan contoh v2)")
+        if p.get("xy") is not None and p.get("lonlat") is None:
+            fails.append(f"{k}: pin xy tanpa lonlat: posisi "
+                         "renderer dihitung adapter dari lonlat "
+                         "+ bbox panel, xy mentah ditolak")
+        if not is_num(p.get("tinggi")) or p["tinggi"] <= 0:
+            fails.append(f"{k}: pin tinggi {p.get('tinggi')!r} "
+                         "wajib numerik > 0 px")
+        if p.get("kelas", "kota-penting") not in (
+                "kota-penting", "kota-cerita", "kota-tambahan"):
+            fails.append(f"{k}: pin kelas {p.get('kelas')!r} "
+                         "invalid (kota-penting|cerita|tambahan)")
+        if p.get("set", "region") not in SET_LABEL:
+            fails.append(f"{k}: pin set {p.get('set')!r} invalid")
+    jalan = geo.get("jalan")
+    if jalan is None and "road" in furn:
+        _kurang(stage, fails, warns,
+                f"{k}: jalan geometri hilang ({sumber}) padahal "
+                "furniture road tampil; wajib jalan "
+                "{aset_ref,bbox} supaya di-warp per frame, "
+                "bukan ditempel statis")
+    if jalan is not None:
+        if not isinstance(jalan, dict):
+            fails.append(f"{k}: jalan must be an object "
+                         "{aset_ref,bbox} atau null")
+        else:
+            if not (isinstance(jalan.get("aset_ref"), str)
+                    and jalan["aset_ref"].strip()):
+                fails.append(f"{k}: jalan aset_ref kosong "
+                             f"({sumber})")
+            else:
+                _status_ref_held(k, "jalan aset_ref",
+                                 jalan["aset_ref"], assets, stage,
+                                 fails, warns, held,
+                                 held_test=False, mode_uji=mode_uji)
+            if not _bbox_sah(jalan.get("bbox")):
+                fails.append(f"{k}: jalan bbox "
+                             f"{jalan.get('bbox')!r} invalid; "
+                             "wajib [lon0,lat0,lon1,lat1] "
+                             "georeferensi aset")
+            if jalan.get("set", "region") not in SET_LABEL:
+                fails.append(f"{k}: jalan set "
+                             f"{jalan.get('set')!r} invalid")
+
+def check_geometri_renderer(k, b, stage, fails, warns, held,
+                            assets=None, mode_uji=False):
+    """Kontrak geometri plan->beat sekuens (paket 1 Lane B).
+
+    Beat kontinu wajib panel[]/timing zoom/labels-pin-jalan
+    (atau dataset_geometri_ref)/mask_ref/posisi pasukan/
+    chip_tengah yang sah; kosong _kurang (FAIL render, WARN
+    sheet), bentuk salah FAIL semua stage. War/micro: field
+    yang dinyatakan tetap divalidasi, kelengkapan panel still
+    ditolak adapter bila dipakai (di luar kontrak kontinu)."""
+    if b.get("peran") != "peta":
+        return
+    z = b.get("zoom") if isinstance(b.get("zoom"), dict) else {}
+    kontinu = z.get("jenis") == "kontinu"
+    gerak = z.get("gerak")
+    dur = b.get("durasi_detik")
+    dur = float(dur) if is_num(dur) and dur > 0 else 0.0
+    if b.get("label_renderer_contoh") is not None:
+        warns.append(f"{k}: label_renderer_contoh contoh bentuk "
+                     "renderer lama (kelas wilayah/xy mentah); "
+                     "superseded kontrak labels/pin/jalan "
+                     "ber-lonlat paket 1 Lane B")
+    # --- panel[] ---
+    panel = b.get("panel")
+    if panel is None and kontinu:
+        _kurang(stage, fails, warns,
+                f"{k}: panel[] hilang pada beat kontinu: wajib "
+                "panel langkah {base_ref,bbox,span_deg,"
+                "frame_km,anchor_lonlat} (base_ref id manifest "
+                "03; span dari bbox, bukan dari frame_km)")
+        panel = []
+    if panel is not None and not isinstance(panel, list):
+        fails.append(f"{k}: panel must be a list")
+        panel = []
+    panel = panel or []
+    for i, p in enumerate(panel):
+        if not isinstance(p, dict):
+            fails.append(f"{k}: panel[{i}] must be an object")
+            continue
+        ref = p.get("base_ref")
+        if not (isinstance(ref, str) and ref.strip()):
+            fails.append(f"{k}: panel[{i}] base_ref kosong; "
+                         "wajib id manifest 03 (path base tidak "
+                         "dikarang adapter)")
+        else:
+            _status_ref_held(k, f"panel[{i}] base_ref", ref,
+                             assets, stage, fails, warns, held)
+            entry = (assets or {}).get(ref)
+            if isinstance(entry, dict):
+                if entry.get("jenis_base") == "komposit" and i == 0 \
+                        and tahan_world_komposit(b):
+                    held.append(
+                        f"{k}: panel[0] base_ref {ref!r} komposit "
+                        "world LOCKED beat tahan HELD (grammar "
+                        "panel tunggal belum didukung, keputusan "
+                        "9 terbuka)")
+                elif entry.get("jenis_base") == "komposit" and i == 0 \
+                        and ref == leg_world_ne_sr_ref(b):
+                    warns.append(
+                        f"{k}: panel[0] base_ref {ref!r} komposit "
+                        "terkunci leg world->menengah NE+SR grade "
+                        "v4 §1O vonis 15 (deklarasi base_zoom_leg "
+                        "persis); panel menengah/dekat berikutnya "
+                        "wajib DEM polos, flash tidak ikut")
+                elif entry.get("jenis_base") == "komposit":
+                    # §1D sama dengan jenis_base beat:
+                    # komposit HELD sheet, FAIL render.
+                    (fails if stage == "render" else held).append(
+                        f"{k}: panel[{i}] base_ref {ref!r} "
+                        "jenis_base komposit di manifest: "
+                        "komposit tidak masuk zoom kontinu "
+                        "render (§1D)")
+                hay = " ".join(str(entry.get(f) or "") for f in
+                               ("id", "name", "path", "kind"))
+                if "plain" in hay.lower():
+                    fails.append(
+                        f"{k}: panel[{i}] base_ref {ref!r} "
+                        "plain tier: bukan permintaan Skipper, "
+                        "status TEST, ditolak sebagai base "
+                        "kontinu diam-diam")
+        if not _bbox_sah(p.get("bbox")):
+            fails.append(f"{k}: panel[{i}] bbox "
+                         f"{p.get('bbox')!r} invalid; wajib "
+                         "[lon0,lat0,lon1,lat1]")
+        span = p.get("span_deg")
+        if not is_num(span) or span <= 0:
+            fails.append(f"{k}: panel[{i}] span_deg {span!r} "
+                         "wajib numerik > 0 dari bbox")
+        elif _bbox_sah(p.get("bbox")) and abs(
+                span - (p["bbox"][2] - p["bbox"][0])) > 0.01:
+            fails.append(f"{k}: panel[{i}] span_deg {span} != "
+                         "lebar bbox "
+                         f"{p['bbox'][2] - p['bbox'][0]}: span "
+                         "dari bbox, bukan tebakan frame_km")
+        if not is_num(p.get("frame_km")) or p["frame_km"] <= 0:
+            fails.append(f"{k}: panel[{i}] frame_km "
+                         f"{p.get('frame_km')!r} wajib numerik "
+                         "km > 0 (nominal zoom beat)")
+        # frame_km_panel (lebar geografis aset span x 93) beda
+        # besaran dari frame_km nominal beat; bila dinyatakan
+        # wajib cocok span x 93 (integrasi paket 1 2026-12-28).
+        fkp = p.get("frame_km_panel")
+        if fkp is not None and (not is_num(fkp) or not is_num(span)
+                                or abs(fkp - span * 93) > 1.0):
+            fails.append(f"{k}: panel[{i}] frame_km_panel "
+                         f"{fkp!r} != span_deg x 93 "
+                         f"({span * 93 if is_num(span) else '?'}); "
+                         "frame_km_panel geografis aset, frame_km "
+                         "nominal beat — jangan dicampur")
+        # Proyeksi panel wajib eksplisit. World Mercator DEM
+        # murni sah (vonis Skipper 2026-12-28 Gapapa + unduh
+        # tile); anchor salah proyeksi (detour Madagaskar)
+        # ditolak gate jalur kamera anchor_xy vs proyeksi.
+        proy = p.get("proyeksi")
+        if proy not in ("mercator", "robinson1920"):
+            fails.append(f"{k}: panel[{i}] proyeksi {proy!r} "
+                         "wajib 'mercator' (panel DEM) atau "
+                         "'robinson1920' (world palet v4); "
+                         "proyeksi tidak ditebak dari bbox")
+        anch = p.get("anchor_lonlat")
+        if not _lonlat_sah(anch):
+            fails.append(f"{k}: panel[{i}] anchor_lonlat "
+                         f"{anch!r} invalid; wajib [lon,lat] "
+                         "jangkar zoom (bukan nama pusat saja)")
+        elif _bbox_sah(p.get("bbox")) and not (
+                p["bbox"][0] <= anch[0] <= p["bbox"][2]
+                and p["bbox"][1] <= anch[1] <= p["bbox"][3]):
+            fails.append(f"{k}: panel[{i}] anchor_lonlat "
+                         f"{anch} di luar bbox panel")
+    if kontinu and panel:
+        if gerak in ("zoom-in", "zoom-out", "pan") \
+                and len(panel) < 2:
+            fails.append(f"{k}: panel {len(panel)} untuk gerak "
+                         f"{gerak}: grammar sekuens wajib >=2 "
+                         "panel langkah")
+        frames = [p.get("frame_km") for p in panel
+                  if isinstance(p, dict)]
+        if len(frames) == len(panel) and all(
+                is_num(f) for f in frames):
+            if is_num(z.get("dari_km")) and abs(
+                    frames[0] - z["dari_km"]) > 0.001:
+                fails.append(f"{k}: panel[0] frame_km "
+                             f"{frames[0]} != zoom.dari_km "
+                             f"{z['dari_km']}")
+            if is_num(z.get("ke_km")) and abs(
+                    frames[-1] - z["ke_km"]) > 0.001:
+                fails.append(f"{k}: panel[-1] frame_km "
+                             f"{frames[-1]} != zoom.ke_km "
+                             f"{z['ke_km']} (= frame_km beat)")
+            spans = [p.get("span_deg") for p in panel]
+            if all(is_num(s) for s in spans):
+                if gerak == "zoom-in" and not all(
+                        a > c for a, c in zip(spans, spans[1:])):
+                    fails.append(f"{k}: span panel {spans} tidak "
+                                 "mengecil pada zoom-in")
+                if gerak == "zoom-out" and not all(
+                        a < c for a, c in zip(spans, spans[1:])):
+                    fails.append(f"{k}: span panel {spans} tidak "
+                                 "membesar pada zoom-out")
+                # Tangga panel curam = tengah zoom blur
+                # (Skipper 2026-12-28); lebar_px plan
+                # opsional, hilang = 1920 di cek bersama.
+                for _g in cek_rasio_upscale_zoom(panel):
+                    fails.append(f"{k}: {_g}")
+                # Smoothness + timing furniture 30s: plan
+                # boleh tidak mendeklarasikan pemetaan
+                # (adapter menulis log-utuh), deklarasi
+                # lama ditolak (Skipper 2026-12-28 08:59).
+                _pemetaan = b.get("pemetaan_span",
+                                  PEMETAAN_SPAN_SAH)
+                for _g in cek_kontinuitas_zoom(panel,
+                                               _pemetaan) \
+                        + cek_satu_proyeksi_zoom(panel) \
+                        + cek_timing_furniture(panel,
+                                               _pemetaan,
+                                               (b.get("zoom") or {}).get("durasi_detik")):
+                    fails.append(f"{k}: {_g}")
+    # --- timing zoom + tahan HELD ---
+    if kontinu and gerak == "tahan":
+        msg = (f"{k}: beat kontinu gerak=tahan HELD: grammar "
+               "sekuens belum mendukung beat tahan panel "
+               "tunggal; keputusan Skipper terbuka (dukung "
+               "panel tunggal vs plan wajib dua panel sama, "
+               "rencana paket 1 keputusan 9) — dukungan tidak "
+               "dikarang")
+        (held if stage == "render" else warns).append(msg)
+    elif kontinu:
+        mulai, zdur = z.get("mulai_detik"), z.get("durasi_detik")
+        if not is_num(mulai) or not is_num(zdur):
+            _kurang(stage, fails, warns,
+                    f"{k}: zoom.mulai_detik/durasi_detik "
+                    f"hilang ({mulai!r}/{zdur!r}): timing zoom "
+                    "wajib dinyatakan plan, adapter tidak "
+                    "mengarang")
+        elif mulai < 0 or zdur <= 0 or (dur and mulai + zdur
+                                        > dur + 1e-9):
+            fails.append(f"{k}: zoom timing mulai {mulai} + "
+                         f"durasi {zdur} di luar beat "
+                         f"durasi_detik {dur}")
+    # --- labels/pin/jalan atau dataset ---
+    dataset_ref = b.get("dataset_geometri_ref")
+    if dataset_ref is not None and not (
+            isinstance(dataset_ref, str) and dataset_ref.strip()):
+        fails.append(f"{k}: dataset_geometri_ref must be id "
+                     "manifest 03 string")
+        dataset_ref = None
+    inline = any(b.get(f) is not None
+                 for f in ("labels", "pin", "jalan"))
+    if dataset_ref and inline:
+        fails.append(f"{k}: dataset_geometri_ref + labels/pin/"
+                     "jalan inline dobel sumber geometri; "
+                     "pilih satu")
+    elif dataset_ref:
+        _status_ref_held(k, "dataset_geometri_ref", dataset_ref,
+                         assets, stage, fails, warns, held,
+                         held_test=False, mode_uji=mode_uji)
+        entry = (assets or {}).get(dataset_ref)
+        ds = entry.get("dataset") if isinstance(entry, dict) \
+            else None
+        if isinstance(ds, dict):
+            _cek_labels_pin_jalan(k, ds, b, stage, fails, warns,
+                                  held, assets,
+                                  f"dataset {dataset_ref}",
+                                  mode_uji=mode_uji)
+        elif assets is not None and dataset_ref in assets:
+            msg = (f"{k}: dataset_geometri_ref {dataset_ref!r} "
+                   "isi dataset di file aset; gate 04 tidak "
+                   "membaca file dataset (NOT MEASURED di "
+                   "sini, adapter memvalidasi saat resolusi)")
+            (held if stage == "render" else warns).append(msg)
+    elif kontinu or inline:
+        _cek_labels_pin_jalan(k, b, b, stage, fails, warns, held,
+                              assets, "inline", mode_uji=mode_uji)
+    # --- mask_ref + tahun + kata pemicu wash ---
+    mask = b.get("mask") if isinstance(b.get("mask"), list) else []
+    mask_ref = b.get("mask_ref")
+    if mask and mask_ref is None and kontinu:
+        _kurang(stage, fails, warns,
+                f"{k}: mask_ref[] hilang padahal mask {mask}: "
+                "wajib {negara,ref,tahun,kata_pemicu_wash} per "
+                "negara (file mask + tahun snapshot tidak "
+                "dikarang adapter)")
+        mask_ref = []
+    if mask_ref is not None and not isinstance(mask_ref, list):
+        fails.append(f"{k}: mask_ref must be a list")
+        mask_ref = []
+    canon_mask = {canonical_negara(n) or str(n).lower()
+                  for n in mask}
+    seen_mask = set()
+    for mr in mask_ref or []:
+        if not isinstance(mr, dict):
+            fails.append(f"{k}: mask_ref entry must be an object")
+            continue
+        negara = mr.get("negara")
+        canon = canonical_negara(str(negara or "")) \
+            or str(negara or "").lower()
+        if canon in seen_mask:
+            fails.append(f"{k}: mask_ref negara {negara!r} "
+                         "duplikat")
+        seen_mask.add(canon)
+        if canon_mask and canon not in canon_mask:
+            fails.append(f"{k}: mask_ref negara {negara!r} "
+                         f"tidak di mask[] {mask}")
+        if not (isinstance(mr.get("ref"), str)
+                and mr["ref"].strip()):
+            fails.append(f"{k}: mask_ref {negara!r} ref kosong; "
+                         "wajib id manifest 03")
+        else:
+            _status_ref_held(k, f"mask_ref {negara}", mr["ref"],
+                             assets, stage, fails, warns, held)
+        tahun = mr.get("tahun")
+        if not isinstance(tahun, int) or isinstance(tahun, bool) \
+                or not (0 < tahun < 2200):
+            fails.append(f"{k}: mask_ref {negara!r} tahun "
+                         f"{tahun!r} wajib int tahun snapshot "
+                         "mask")
+        kata = mr.get("kata_pemicu_wash")
+        if not kata or not word_in(kata, b.get("vo")):
+            fails.append(f"{k}: mask_ref {negara!r} "
+                         f"kata_pemicu_wash {kata!r} bukan "
+                         "kata/frasa di vo beat (disebut_vo_"
+                         "detik dihitung adapter dari kata ini)")
+        mpr = mr.get("mask_panel_ref")
+        if mpr is not None:
+            if not isinstance(mpr, list) or (
+                    panel and len(mpr) != len(panel)):
+                fails.append(f"{k}: mask_ref {negara!r} "
+                             "mask_panel_ref wajib list "
+                             "sepanjang panel[] (null = panel "
+                             "tanpa mask)")
+            else:
+                for r in mpr:
+                    if r is not None:
+                        _status_ref_held(
+                            k, f"mask_panel_ref {negara}", r,
+                            assets, stage, fails, warns, held)
+    if kontinu and mask and mask_ref:
+        kurang = canon_mask - seen_mask
+        if kurang:
+            fails.append(f"{k}: mask {sorted(kurang)} tanpa "
+                         "mask_ref (file+tahun+kata pemicu)")
+    # --- posisi pasukan/banner ---
+    for p in b["pasukan"] if isinstance(b.get("pasukan"), list) \
+            else []:
+        if not isinstance(p, dict):
+            continue
+        pos = p.get("posisi")
+        if pos is None:
+            _kurang(stage, fails, warns,
+                    f"{k}: pasukan {p.get('pihak')!r} posisi "
+                    "hilang: wajib posisi{lonlat,tinggi?} "
+                    "(posisi banner tidak dikarang adapter)")
+        elif not isinstance(pos, dict) or not _lonlat_sah(
+                pos.get("lonlat")):
+            fails.append(f"{k}: pasukan {p.get('pihak')!r} "
+                         f"posisi {pos!r} invalid; wajib "
+                         "{lonlat:[lon,lat],tinggi?}")
+        elif pos.get("tinggi") is not None and (
+                not is_num(pos["tinggi"]) or pos["tinggi"] <= 0):
+            fails.append(f"{k}: pasukan {p.get('pihak')!r} "
+                         "posisi.tinggi wajib numerik > 0")
+        banner = p.get("banner") if isinstance(
+            p.get("banner"), dict) else {}
+        for f in ("layer1_ref", "layer2_ref"):
+            if banner.get(f):
+                if assets is not None and banner[f] not in assets \
+                        and "/" in str(banner[f]):
+                    # layer*_ref boleh path file result banner-
+                    # label; statusnya tidak terukur dari
+                    # manifest yang diberikan (set banner UJI
+                    # belum dikunci, adapter final menolaknya).
+                    warns.append(
+                        f"{k}: banner {p.get('pihak')} {f} "
+                        f"{banner[f]!r} path di luar manifest "
+                        "aset: status NOT MEASURED di gate 04 "
+                        "(banner UJI belum dikunci)")
+                else:
+                    _status_ref_held(
+                        k, f"banner {p.get('pihak')} {f}",
+                        banner[f], assets, stage, fails, warns,
+                        held)
+    # --- chip tengah beat ---
+    chip = b.get("chip_tengah")
+    if chip is not None:
+        if not isinstance(chip, list):
+            fails.append(f"{k}: chip_tengah must be a list")
+        else:
+            detiks = []
+            for c in chip:
+                if not isinstance(c, dict):
+                    fails.append(f"{k}: chip_tengah entry must "
+                                 "be an object")
+                    continue
+                d = c.get("detik")
+                if not is_num(d) or d < 0 or (dur and d >= dur):
+                    fails.append(f"{k}: chip_tengah detik {d!r} "
+                                 f"di luar [0,{dur}) beat")
+                else:
+                    detiks.append(float(d))
+                if not (isinstance(c.get("teks"), str)
+                        and c["teks"].strip()):
+                    fails.append(f"{k}: chip_tengah teks kosong")
+                if not isinstance(c.get("tahun_berubah"), bool):
+                    fails.append(f"{k}: chip_tengah "
+                                 f"{c.get('teks')!r} "
+                                 "tahun_berubah wajib bool "
+                                 "(blip merah hanya saat berubah)")
+            if detiks != sorted(detiks) or len(set(detiks)) \
+                    != len(detiks):
+                fails.append(f"{k}: chip_tengah detik {detiks} "
+                             "wajib urut naik tanpa duplikat")
 
 def check_frame_km_dan_landmark(k, b, stage, fails, warns):
     """Beat peta: frame_km km + landmark terrain tiap level zoom."""
@@ -1402,7 +2040,7 @@ def check_deklarasi_layer(k, b, stage, fails, warns):
     for pesan in cek_deklarasi_layer(b.get("deklarasi_layer")):
         fails.append(f"{k}: {pesan}")
 
-def check_model_30s_dan_subtitle(k, b, stage, fails, warns):
+def check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets=None):
     """Skema kanonik 04-08 (P0-5/P0-7), satu fungsi bersama
     gate 08 di model_30s.py. Beat peta zoom kontinu wajib
     model_acuan + deklarasi_model_30s lengkap (FAIL semua
@@ -1417,6 +2055,20 @@ def check_model_30s_dan_subtitle(k, b, stage, fails, warns):
                 z.get("jenis"), b.get("model_acuan"),
                 b.get("deklarasi_model_30s"), b.get("frame_km")):
             fails.append(f"{k}: {pesan}")
+        if b.get("cek_sonnet_1_9"):
+            _geo = b
+            if b.get("dataset_geometri_ref"):
+                _entry = (assets or {}).get(b["dataset_geometri_ref"]) or {}
+                _geo = _entry.get("dataset") or {}
+            for pesan in cek_sonnet_1_9(
+                    labels=_geo.get("labels"), pins=_geo.get("pin"),
+                    panel=b.get("panel"),
+                    wash=(b.get("deklarasi_warna") or {}).get("wash"),
+                    subtitle_kartu=b.get("subtitle_kartu"),
+                    chip=b.get("chip_tengah"),
+                    world_furniture=b.get("world_furniture"),
+                    wajib_tanggal=bool(b.get("chip_tanggal_wajib"))):
+                fails.append(f"{k}: Sonnet 1-9: {pesan}")
         if b.get("banner"):
             warns.append(f"{k}: banner[] field atas deprecated; "
                          "skema kanonik 04-08 pasukan[].banner"
@@ -1586,6 +2238,111 @@ def check_lima_vonis_beat(k, b, ep2, stage, fails, warns):
                          "operasionalisasi checker): wash "
                          "hilang dihitung sejak wash penuh "
                          "(Skipper 2026-12-28 07:03 WIB)")
+
+def check_rel_prolog(k, b, m, pertama, fails, panel_berikut=None):
+    """Urutan prolog terkunci pada beat prolog pertama/
+    peran rel; hilang/salah urutan FAIL semua stage.
+
+    Pemicu: peran rel pada blok prolog / kode P-R /
+    bagian prolog / beat pertama blok prolog, atau beat
+    rel mana pun yang mendeklarasikan urutan_prolog/
+    rel_prolog (deklarasi parsial tidak lolos diam-diam).
+    Rel antarblok tanpa deklarasi prolog bukan beat ini."""
+    if b.get("peran") != "rel":
+        return
+    blok = str(m.get("blok") or "").lower()
+    prolog = ("prolog" in blok or b.get("kode") == "P-R"
+              or b.get("bagian") == "prolog"
+              or (pertama and "prolog" in blok))
+    if not prolog and "urutan_prolog" not in b \
+            and "rel_prolog" not in b:
+        return
+    if b.get("urutan_prolog") != list(URUTAN_PROLOG):
+        fails.append(
+            f"{k}: urutan_prolog {b.get('urutan_prolog')!r} "
+            f"!= persis {list(URUTAN_PROLOG)} FAIL: urutan "
+            "terkunci Rel Thumbnail -> Rel Timeline (tile "
+            "prolog world map) -> match-zoom tile -> world "
+            "non-wash tidak boleh hilang/tertukar (prolog "
+            "mulai langsung world = cacat Skipper 2026-12-28)")
+    rel = b.get("rel_prolog")
+    if not isinstance(rel, dict):
+        fails.append(
+            f"{k}: rel_prolog{{thumbnail_ref,timeline_ref,"
+            "world_ref,tile_prolog,tile_rect_collage,"
+            "map_rect_collage,fase} hilang FAIL")
+        return
+    refs = {}
+    for label in ("thumbnail_ref", "timeline_ref", "world_ref"):
+        v = rel.get(label)
+        if not _teks_sah(v):
+            fails.append(f"{k}: rel_prolog.{label} {v!r} "
+                         "kosong FAIL")
+        refs[label] = v
+    if rel.get("tile_prolog") != "world-map":
+        fails.append(
+            f"{k}: tile_prolog {rel.get('tile_prolog')!r} != "
+            "'world-map' FAIL: tile prolog Rel Timeline = "
+            "world map supaya match-zoom natural (Skipper "
+            "2026-12-27 14:19), bukan still")
+    for nama in ("tile_rect_collage", "map_rect_collage"):
+        r = rel.get(nama)
+        if not (isinstance(r, list) and len(r) == 4
+                and all(is_num(x) for x in r)
+                and 0 <= r[0] < r[2] and 0 <= r[1] < r[3]):
+            fails.append(f"{k}: rel_prolog.{nama} {r!r} bukan "
+                         "rect collage [x0,y0,x1,y1] sah FAIL")
+    fase = rel.get("fase")
+    if not (isinstance(fase, list)
+            and [f.get("nama") if isinstance(f, dict) else None
+                 for f in fase] == list(URUTAN_PROLOG)
+            and all(is_num(f.get("durasi_detik"))
+                    and f["durasi_detik"] > 0 for f in fase)):
+        fails.append(
+            f"{k}: rel_prolog.fase wajib urut persis "
+            f"{list(URUTAN_PROLOG)} ber-durasi_detik > 0 "
+            f"(dapat {fase!r}) FAIL")
+    elif is_num(b.get("durasi_detik")) and abs(
+            sum(f["durasi_detik"] for f in fase)
+            - b["durasi_detik"]) > 1e-6:
+        fails.append(
+            f"{k}: jumlah durasi fase "
+            f"{sum(f['durasi_detik'] for f in fase)} != "
+            f"durasi_detik beat {b['durasi_detik']} FAIL")
+    aset_ref = b.get("aset_ref")
+    aset_ref = [aset_ref] if isinstance(aset_ref, str) \
+        else aset_ref if isinstance(aset_ref, list) else []
+    for label, v in refs.items():
+        if _teks_sah(v) and v not in aset_ref:
+            fails.append(f"{k}: aset_ref tidak memuat "
+                         f"rel_prolog.{label} {v!r} FAIL: "
+                         "aset_ref wajib ketiga ref")
+    inv = b.get("inventaris_aset")
+    inv = inv if isinstance(inv, dict) else {}
+    for cat, label in (("rel-thumbnail", "thumbnail_ref"),
+                       ("rel-timeline", "timeline_ref"),
+                       ("environment", "world_ref")):
+        e = inv.get(cat)
+        e = e if isinstance(e, dict) else {}
+        ref_inv = e.get("ref")
+        ref_inv = [ref_inv] if isinstance(ref_inv, str) \
+            else ref_inv if isinstance(ref_inv, list) else []
+        if e.get("status") != "dipakai" \
+                or refs.get(label) not in ref_inv:
+            fails.append(
+                f"{k}: inventaris_aset[{cat!r}] wajib dipakai "
+                f"ber-ref persis {refs.get(label)!r} "
+                f"(rel_prolog.{label}) FAIL")
+    for _g in cek_rel_satu_proyeksi(rel, panel_berikut):
+        fails.append(f"{k}: {_g} FAIL")
+    env = inv.get("environment")
+    if isinstance(env, dict) and env.get("wash_state") \
+            not in (None, "non-wash"):
+        fails.append(
+            f"{k}: inventaris_aset['environment'].wash_state "
+            f"{env.get('wash_state')!r} != 'non-wash' FAIL: "
+            "world sesudah match-zoom non-wash")
+
 
 def check_inventaris_aset(k, b, fails, stage="render", warns=None):
     """inventaris_aset: every raw-asset category, dipakai+ref or
@@ -1868,7 +2625,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     banner_tetap, prev_scroll_border = {}, None  # lane A episode checks
     nm_mode = nm_fungsi = nm_cut_lag = 0
     gap_records = []  # (longest empty gap s, kode) per measured map beat
-    for b in beats:
+    for idx_beat, b in enumerate(beats):
         k = b.get("kode", "?")
         if b.get("_bukan_objek"):
             fails.append(f"{k}: beat must be an object, got {b['_bukan_objek']}")
@@ -1899,7 +2656,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 fails.append(f"{k}: no aset_ref and celah_aset not {{aset,alasan,keputusan_fallback}}")
         elif assets is not None:
             for ref in refs_valid:
-                check_asset_status(k, ref, assets, stage, fails, warns, held)
+                check_asset_status(k, ref, assets, stage, fails, warns, held, mode_uji=m.get("mode_uji") is True)
         if assets is not None:
             extra_refs = []
             pop0 = b.get("popup")
@@ -1911,8 +2668,16 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                     extra_refs += valid_refs(k, im["aset_ref"], fails,
                                              "gambar.aset_ref")
             for ref in extra_refs:
-                check_asset_status(k, ref, assets, stage, fails, warns, held)
+                check_asset_status(k, ref, assets, stage, fails, warns, held, mode_uji=m.get("mode_uji") is True)
         check_inventaris_aset(k, b, fails, stage, warns)
+        _panel_berikut = next(
+            (bb["panel"][0] for bb in beats[idx_beat + 1:]
+             if isinstance(bb, dict)
+             and isinstance(bb.get("panel"), list)
+             and bb["panel"]
+             and isinstance(bb["panel"][0], dict)), None)
+        check_rel_prolog(k, b, m, idx_beat == 0, fails,
+                         panel_berikut=_panel_berikut)
         fb = b.get("fallback")
         if not isinstance(fb, int) or isinstance(fb, bool) or fb != 0:
             fails.append(f"{k}: fallback must be integer 0, got {fb!r}")
@@ -2099,8 +2864,15 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             check_frame_km_dan_landmark(k, b, stage, fails, warns)
             check_environment_overlay(k, b, stage, fails, warns, infos)
             check_furniture(k, b, fails, warns, held, stage)
+            panel_refs = [p["base_ref"] for p in b["panel"]
+                          if isinstance(p, dict)
+                          and isinstance(p.get("base_ref"), str)] \
+                if isinstance(b.get("panel"), list) else []
             check_mask_dan_base(k, b, assets, stage, fails, warns, held,
-                                refs_valid)
+                                list(refs_valid) + panel_refs)
+            check_geometri_renderer(k, b, stage, fails, warns, held,
+                                    assets,
+                                    mode_uji=m.get("mode_uji") is True)
             # [TEST 2026-12-26 Opus A6] longest empty gap measured from
             # efek mulai times (head 0->first, interior, tail last->end),
             # not effect count: two effects at 0s/1s in a 10s beat leave
@@ -2167,7 +2939,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         tahun_terakhir = check_deklarasi_warna(
             k, b, stage, fails, warns, tahun_terakhir)
         check_deklarasi_layer(k, b, stage, fails, warns)
-        check_model_30s_dan_subtitle(k, b, stage, fails, warns)
+        check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets)
         check_lima_vonis_beat(k, b, ep2, stage, fails, warns)
         # Kartu tokoh / family-tree form vocabulary (data-sheets
         # §9/§10 locked forms; lane D2 contract entry).

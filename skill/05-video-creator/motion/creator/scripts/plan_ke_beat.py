@@ -1,0 +1,1119 @@
+#!/usr/bin/env python3
+"""Adapter plan 04 -> beat JSON renderer peta (paket 1 Lane B).
+
+Jembatan yang hilang di audit 2026-12-27: shot-plan 04
+(manifest-contract story-and-shots, field geometri paket 1)
++ vo-manifest 02 (kata_ts) + manifest aset 03 menjadi beat
+JSON yang benar-benar dibaca render_frame_peta.py:
+
+- beat peta kontinu -> {"kode", ..., "sekuens": {panel[],
+  areas[], labels[], pin[], jalan, chip[], subtitle[],
+  zoom{mulai_detik,durasi_detik}, durasi_detik}} persis
+  skema grammar_temporal_30s.
+- beat peta war/micro -> beat still render_frame_peta
+  {base, frame_km, areas, labels[xy], pin[xy], jalan,
+  banner[layer1,layer2,xy]} (rename layer*_ref di sini).
+- beat rel prolog (P-R) -> beat rel_prolog render_frame_peta
+  {kode, urutan_prolog, rel_prolog{thumbnail, timeline,
+  world, tile_prolog, tile_rect_collage, map_rect_collage,
+  fase, subtitle, durasi_detik}}: urutan terkunci Rel
+  Thumbnail -> Rel Timeline (tile prolog = world map,
+  prolog+epilog di rel) -> match-zoom tile -> world
+  non-wash -> zoom kontinu beat berikutnya. Beat rel tanpa
+  urutan_prolog persis ditolak FAIL (bukan unmapped): rel
+  transisi antarblok bukan jalur adapter ini (assembly 07),
+  tidak dikarang di sini. Collage rel-timeline status test
+  di manifest (model v7 LOCKED, render gabungan menunggu
+  vonis) = HELD mode uji berlabel, mode final ditolak.
+
+Yang dihitung adapter (bukan dikarang): xy_panel/anchor_xy
+dari lonlat+bbox panel (lon linear, lat Mercator, rumus sama
+grammar_temporal_30s.xy_dari_lonlat — dites cocok +
+cek_georeferensi_beat), span_deg dari bbox, subtitle dari
+subtitle_kartu + gap-fill kartu kosong, chip dari tahun_layar
++ carry-forward antar-beat (dinyatakan di report) +
+chip_tengah, areas dari mask_ref+deklarasi_warna.wash,
+disebut_vo_detik dari kata_ts VO 02 (tanpa kata_ts:
+proporsional + flag estimated, dinyatakan), resolusi path
+dari manifest 03, persen environment_overlay (model_30s).
+
+Yang ditolak jelas (beat tidak dikeluarkan, report menyebut
+alasan): field geometri wajib hilang, label <23 pada
+frame_km<8000, environment_overlay >5%, base komposit/plain
+tier, aset superseded/unclassified/tidak ada di manifest,
+kata pemicu wash tidak di VO, bukti G-SHOT render tidak
+cocok (exit 1, tanpa output), mode final tanpa bukti G-SHOT.
+
+HELD apa adanya, tidak diam-diam lolos FINAL: mask status
+TEST + banner status UJI + panel uji (vonis 5 Skipper
+2026-12-28 07:03 + panel DEM belum vonis mata) — mode final
+menolak beat yang memakainya (report held), mode uji
+mengeluarkannya berlabel mode_uji + asal_aset per beat.
+Beat kontinu gerak=tahan HELD: grammar sekuens belum
+mendukung panel tunggal, keputusan Skipper terbuka (rencana
+paket 1 keputusan 9); dukungan tidak dikarang di sini.
+Banner di sekuens kontinu NOT MEASURED (di luar paket 1,
+usulan rencana keputusan 8): posisi pasukan divalidasi,
+banner tidak digambar grammar, dinyatakan di report —
+bukan hilang diam-diam. Peran still/data bukan beat
+renderer ini: unmapped di report.
+
+Exit: 0 semua beat peta terpetakan bersih (final), 2 output
+ditulis tetapi held/not_measured/unmapped/ditolak tersisa
+(termasuk mode uji berlabel), 1 input tidak terbaca / bukti
+G-SHOT tidak cocok / final tanpa bukti.
+"""
+import argparse
+import json
+import math
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve()
+SKILL = HERE.parents[4]
+sys.path.insert(0, str(SKILL / "03-raw-asset"))
+sys.path.insert(0, str(SKILL / "03-raw-asset" / "environment"
+                       / "creator" / "scripts"))
+sys.path.insert(0, str(SKILL / "04-shot-plan" / "story-and-shots"
+                       / "review-qc" / "scripts"))
+from asset_manifest import (classify_status, entry_path,  # noqa: E402
+                            entry_refs, load_manifest)
+from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
+                       FRAME_KM_KAYA, JALUR_RENDERER_SAH_EP2,
+                       SPAN_WORLD_ROBINSON_MIN,
+                       PEMETAAN_SPAN_SAH, cek_kontinuitas_zoom,
+                       cek_timing_furniture,
+                       cek_satu_proyeksi_zoom,
+                       cek_rel_satu_proyeksi,
+                       cek_rasio_upscale_zoom,
+                       KELAS_LABEL, LABEL_KAYA_MIN,
+                       MASK_STATUS_KUNCI, SUBTITLE_DIBAKAR_DI,
+                       UKURAN_FRAME, cek_sonnet_1_9,
+                       persen_environment_overlay)
+# Konstanta profil model 30s terpusat model_30s.py (dipindah
+# integrasi paket 1 2026-12-28, TODO Lane B selesai).
+
+# Urutan prolog terkunci (Skipper 2026-12-27): Rel Thumbnail
+# -> Rel Timeline (tile prolog = world map, prolog+epilog di
+# rel) -> match-zoom tile -> world non-wash -> zoom kontinu.
+# Satu definisi di sini; gate 04 + renderer menyalin persis
+# dan kesamaannya dites (test_rel_prolog).
+URUTAN_PROLOG = ("rel-thumbnail", "rel-timeline",
+                 "match-zoom-tile-prolog", "world-non-wash")
+
+
+class TolakBeat(Exception):
+    """Beat ditolak jelas; alasan masuk report ditolak/held."""
+
+
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) \
+        and math.isfinite(x)
+
+
+def _merc(lat):
+    return math.log(math.tan(math.pi / 4
+                             + math.radians(lat) / 2))
+
+
+def xy_dari_lonlat(lon, lat, bbox, ukuran=UKURAN_FRAME):
+    """Panel DEM Mercator — rumus sama
+    grammar_temporal_30s.xy_dari_lonlat (impor grammar
+    menarik numpy/PIL/renderer; adapter murni, kesamaan
+    dites di test_plan_ke_beat)."""
+    w, h = ukuran
+    return [round((lon - bbox[0]) / (bbox[2] - bbox[0]) * w, 2),
+            round((_merc(bbox[3]) - _merc(lat))
+                  / (_merc(bbox[3]) - _merc(bbox[1])) * h, 2)]
+
+
+# Robinson world palet v4: salinan tabel
+# grammar_temporal_30s.xy_robinson1920 /
+# base_map_palet_v4.robinson1920, kesamaan dites.
+_ROBINSON_RX = (1.0000, 0.9986, 0.9954, 0.9900, 0.9822,
+                0.9730, 0.9600, 0.9427, 0.9216, 0.8962,
+                0.8679, 0.8350, 0.7986, 0.7597, 0.7186,
+                0.6732, 0.6213, 0.5722, 0.5322)
+_ROBINSON_RY = (0.0000, 0.0620, 0.1240, 0.1860, 0.2480,
+                0.3100, 0.3720, 0.4340, 0.4958, 0.5571,
+                0.6176, 0.6769, 0.7346, 0.7903, 0.8435,
+                0.8936, 0.9394, 0.9761, 1.0)
+PROYEKSI_PANEL = ("mercator", "robinson1920")
+
+
+def xy_robinson1920(lon, lat, ukuran=UKURAN_FRAME):
+    a = abs(lat)
+    i = min(int(a // 5), 17)
+    f = (a - i * 5) / 5
+    rx = _ROBINSON_RX[i] * (1 - f) + _ROBINSON_RX[i + 1] * f
+    ry = _ROBINSON_RY[i] * (1 - f) + _ROBINSON_RY[i + 1] * f
+    skala = 2440 * 1.5 / (2 * 0.8487 * math.pi) * 2
+    x = (7680 / 2 + 0.8487 * math.radians(lon) * rx * skala) / 4
+    y = (4320 / 2 - 1.3523 * ry
+         * (1 if lat >= 0 else -1) * skala) / 4
+    return [round(x * ukuran[0] / 1920.0, 2),
+            round(y * ukuran[1] / 1080.0, 2)]
+
+
+def xy_dari_lonlat_panel(lon, lat, panel, ukuran=UKURAN_FRAME):
+    """Lonlat -> xy menurut proyeksi panel terdeklarasi.
+    Panel world Robinson dihitung Mercator menunjuk
+    Madagaskar (cacat Skipper 2026-12-28)."""
+    proy = panel.get("proyeksi", "mercator")
+    if proy == "robinson1920":
+        return xy_robinson1920(lon, lat, ukuran)
+    if proy == "mercator":
+        return xy_dari_lonlat(lon, lat, panel["bbox"], ukuran)
+    raise TolakBeat("proyeksi panel %r tidak dikenal; wajib %r"
+                    % (proy, PROYEKSI_PANEL))
+
+
+def _bbox_sah(v):
+    return (isinstance(v, (list, tuple)) and len(v) == 4
+            and all(_num(x) for x in v)
+            and -180 <= v[0] < v[2] <= 180
+            and -85 < v[1] < v[3] < 85)
+
+
+def _lonlat_sah(v):
+    return (isinstance(v, (list, tuple)) and len(v) == 2
+            and all(_num(x) for x in v)
+            and -180 <= v[0] <= 180 and -85 < v[1] < 85)
+
+
+def load_assets(paths):
+    """-> {ref: (entry, manifest_dir)}; manifest plain list 03."""
+    assets = {}
+    for path in paths:
+        data = json.loads(pathlib.Path(path).read_text(
+            encoding="utf-8"))
+        items, err = load_manifest(data)
+        if err:
+            raise ValueError(f"asset manifest {path}: {err}")
+        for it in items:
+            if isinstance(it, dict):
+                for ref in entry_refs(it):
+                    assets.setdefault(
+                        ref, (it, pathlib.Path(path).parent))
+    return assets
+
+
+class Adapter:
+    def __init__(self, plan, vo_units=None, assets=None,
+                 mode="final"):
+        self.plan = plan
+        self.vo_units = vo_units or {}
+        self.assets = assets or {}
+        self.mode = mode
+        self.report = {"mode": mode, "held": [],
+                       "not_measured": [], "unmapped": [],
+                       "warnings": [], "ditolak": [],
+                       "catatan": []}
+        self.tahun_prev = None
+        self.chip_teks_prev = None
+        self.rel_prolog_prev = None  # seam P-R->zoom
+
+    # --- resolusi aset 03 ---
+    def resolve(self, kode, label, ref, held_test=False):
+        """-> (path, entry). TEST/UJI: final = TolakBeat held,
+        uji = path + report held berlabel."""
+        if not (isinstance(ref, str) and ref.strip()):
+            raise TolakBeat(f"{kode}: {label} ref kosong; wajib "
+                            "id manifest 03")
+        if ref not in self.assets:
+            raise TolakBeat(f"{kode}: {label} {ref!r} tidak ada "
+                            "di manifest aset 03 yang diberikan; "
+                            "path tidak dikarang")
+        entry, manifest_dir = self.assets[ref]
+        status = classify_status(entry.get("status"))
+        if status in ("superseded", "unclassified"):
+            raise TolakBeat(f"{kode}: {label} {ref!r} status "
+                            f"{status} di manifest 03: tidak "
+                            "bisa dipakai")
+        if status != "locked":
+            msg = (f"{kode}: {label} {ref!r} status {status} "
+                   f"({entry.get('status')!r}) belum dikunci")
+            if self.mode != "uji":
+                self.report["held"].append(
+                    msg + "; HELD FINAL (mode uji berlabel "
+                    "saja yang boleh jalan)")
+                raise TolakBeat(msg + " — HELD, bukan FINAL")
+            self.report["held"].append(
+                msg + "; HELD belum dikunci, jalan mode UJI berlabel saja, bukan FINAL")
+        path = entry_path(entry)
+        if not path:
+            raise TolakBeat(f"{kode}: {label} {ref!r} tanpa "
+                            "path/name di manifest 03")
+        if "name" in entry and "id" not in entry:
+            path = str(manifest_dir / path)
+        return path, entry, status
+
+    def resolve_banner(self, kode, pihak, field, ref):
+        """layer*_ref id manifest 03 atau path file result;
+        set banner UJI belum dikunci: final ditolak HELD,
+        uji jalan berlabel (path tanpa entri manifest =
+        status tidak terukur, dinyatakan)."""
+        if isinstance(ref, str) and ref in self.assets:
+            path, _e, status = self.resolve(
+                kode, f"banner {pihak} {field}", ref,
+                held_test=True)
+            return path, status
+        if isinstance(ref, str) and "/" in ref:
+            msg = (f"{kode}: banner {pihak} {field} {ref!r} "
+                   "path di luar manifest aset; set banner "
+                   "UJI belum dikunci")
+            if self.mode != "uji":
+                self.report["held"].append(
+                    msg + "; HELD FINAL")
+                raise TolakBeat(msg + " — HELD, bukan FINAL")
+            self.report["held"].append(
+                msg + "; HELD jalan mode UJI berlabel")
+            return ref, "test"
+        raise TolakBeat(f"{kode}: banner {pihak} {field} "
+                        f"{ref!r} bukan id manifest/path file")
+
+    def _asal(self, asal, ref, path, status, jenis):
+        asal.append({"ref": ref, "path": path,
+                     "status": status, "jenis": jenis})
+
+    # --- potongan terhitung ---
+    def subtitle(self, kode, beat):
+        kartu = beat.get("subtitle_kartu")
+        if not kartu:
+            furn = beat.get("furniture") or []
+            if "subtitle" in furn:
+                self.report["not_measured"].append(
+                    f"{kode}: furniture subtitle tampil tapi "
+                    "subtitle_kartu kosong; subtitle tidak "
+                    "dikarang dari vo")
+            return []
+        out, gap = [], 0
+        dur = float(beat["durasi_detik"])
+        prev_selesai = 0.0
+        for i, k in enumerate(sorted(
+                kartu, key=lambda x: x["mulai_detik"])):
+            mulai = float(k["mulai_detik"])
+            selesai = float(k["selesai_detik"])
+            if mulai > prev_selesai + 1e-9:
+                out.append({"detik": round(prev_selesai, 3),
+                            "teks": ""})
+                gap += 1
+            out.append({"detik": round(mulai, 3),
+                        "teks": k["teks"]})
+            prev_selesai = max(prev_selesai, selesai)
+        if prev_selesai < dur - 1e-9:
+            out.append({"detik": round(prev_selesai, 3),
+                        "teks": ""})
+            gap += 1
+        if gap:
+            self.report["catatan"].append(
+                f"{kode}: subtitle gap-fill {gap} kartu kosong "
+                "(jeda antar/sesudah kartu detik tetap)")
+        return out
+
+    def chip(self, kode, beat):
+        furn = beat.get("furniture") or []
+        tahun = beat.get("tahun_layar")
+        deklarasi = beat.get("deklarasi_warna") or {}
+        out = []
+        if tahun is not None:
+            berubah = deklarasi.get("tahun_berubah")
+            if not isinstance(berubah, bool):
+                berubah = tahun != self.tahun_prev
+            teks_chip = str(tahun)
+            if self.chip_teks_prev and str(tahun) in \
+                    self.chip_teks_prev:
+                teks_chip = self.chip_teks_prev  # Sonnet 8 tanggal bertahan antar beat
+            out.append({"detik": 0, "teks": teks_chip,
+                        "tahun_berubah": bool(berubah)})
+            self.tahun_prev = tahun
+        elif "tahun" in furn and self.tahun_prev is not None:
+            out.append({"detik": 0,
+                        "teks": str(self.tahun_prev),
+                        "tahun_berubah": False})
+            self.report["catatan"].append(
+                f"{kode}: chip tahun carry-forward "
+                f"{self.tahun_prev} dari beat sebelumnya "
+                "(tahun_layar tidak dinyatakan beat ini; "
+                "dinyatakan, bukan tebakan diam)")
+        elif "tahun" in furn:
+            raise TolakBeat(
+                f"{kode}: furniture tahun tampil tapi "
+                "tahun_layar kosong dan tidak ada tahun beat "
+                "sebelumnya untuk carry-forward")
+        for c in beat.get("chip_tengah") or []:
+            out.append({"detik": float(c["detik"]),
+                        "teks": str(c["teks"]),
+                        "tahun_berubah":
+                            bool(c["tahun_berubah"])})
+            self.chip_teks_prev = str(c["teks"])
+            if str(c["teks"]).isdigit():
+                self.tahun_prev = int(c["teks"])
+        return sorted(out, key=lambda c: c["detik"])
+
+    def disebut_vo(self, kode, beat, kata):
+        """(detik lokal beat, estimated) dari kata_ts 02."""
+        norm = lambda w: str(w).strip(".,;:!?\"'").lower()  # noqa: E731
+        target = [norm(w) for w in str(kata).split()]
+        offset = 0.0
+        for code in beat.get("baris") or []:
+            unit = self.vo_units.get(code)
+            if unit is None:
+                break
+            kata_ts = unit.get("kata_ts") or []
+            words = [norm(k.get("kata", "")) for k in kata_ts]
+            for i in range(len(words) - len(target) + 1):
+                if words[i:i + len(target)] == target:
+                    est = kata_ts[i].get("ts_sumber") \
+                        == "estimated"
+                    return (round(offset + float(
+                        kata_ts[i]["mulai_s"]), 3), est)
+            offset += float(unit.get("durasi_dtk") or 0) \
+                + float(unit.get("jeda_sesudah_rancang") or 0)
+        # Tanpa kata_ts: proporsional posisi kata di vo beat,
+        # dinyatakan estimated (pola adapter_04_05 bind).
+        vo = beat.get("vo") or ""
+        m = re.search(r"(?<!\w)" + re.escape(str(kata))
+                      + r"(?!\w)", vo, re.I)
+        if m is None:
+            raise TolakBeat(
+                f"{kode}: kata pemicu wash {kata!r} tidak ada "
+                "di vo beat; disebut_vo_detik tidak dikarang")
+        frac = m.start() / max(len(vo), 1)
+        detik = round(frac * float(beat["durasi_detik"]), 3)
+        self.report["warnings"].append(
+            f"{kode}: disebut_vo_detik kata {kata!r} "
+            f"estimated proporsional {detik}s (kata_ts VO 02 "
+            "tidak ada/tidak cocok)")
+        return detik, True
+
+    def geometri(self, kode, beat, asal):
+        """labels/pin/jalan inline atau dataset_geometri_ref."""
+        ref = beat.get("dataset_geometri_ref")
+        if not ref:
+            return beat
+        path, entry, status = self.resolve(
+            kode, "dataset_geometri_ref", ref)
+        self._asal(asal, ref, path, status, "dataset-geometri")
+        ds = entry.get("dataset")
+        if isinstance(ds, dict):
+            return ds
+        p = pathlib.Path(path)
+        if not p.is_absolute():
+            # path selection relatif manifest; resolve() sudah
+            # mengembalikan apa adanya untuk selection entry.
+            manifest_dir = self.assets[ref][1]
+            p = manifest_dir / path
+        if not p.is_file():
+            raise TolakBeat(
+                f"{kode}: dataset_geometri_ref {ref!r} file "
+                f"{p} tidak ada; geometri dataset tidak "
+                "dikarang")
+        ds = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(ds, dict):
+            raise TolakBeat(f"{kode}: dataset {ref!r} bukan "
+                            "objek {{labels,pin,jalan}}")
+        return ds
+
+    def panel(self, kode, beat, asal):
+        panel = beat.get("panel")
+        if not panel or not isinstance(panel, list):
+            raise TolakBeat(
+                f"{kode}: panel[] hilang; base/span/anchor "
+                "tidak bisa dihitung adapter (file base, span "
+                "dari frame_km, anchor dari nama pusat tidak "
+                "dikarang)")
+        out = []
+        for i, p in enumerate(panel):
+            if not _bbox_sah(p.get("bbox")):
+                raise TolakBeat(f"{kode}: panel[{i}] bbox "
+                                f"{p.get('bbox')!r} invalid")
+            if not _lonlat_sah(p.get("anchor_lonlat")):
+                raise TolakBeat(
+                    f"{kode}: panel[{i}] anchor_lonlat "
+                    f"{p.get('anchor_lonlat')!r} invalid")
+            proy = p.get("proyeksi", "mercator")
+            if proy not in PROYEKSI_PANEL:
+                raise TolakBeat(
+                    f"{kode}: panel[{i}] proyeksi {proy!r} "
+                    f"tidak dikenal; wajib {PROYEKSI_PANEL}")
+            span = round(p["bbox"][2] - p["bbox"][0], 6)
+            # World Mercator sah: vonis Skipper 2026-12-28
+            # "Gapapa" supersedes wajib-Robinson; anchor
+            # tetap diverifikasi cocok proyeksi panel.
+            if _num(p.get("span_deg")) and abs(
+                    p["span_deg"] - span) > 0.01:
+                raise TolakBeat(
+                    f"{kode}: panel[{i}] span_deg "
+                    f"{p['span_deg']} != lebar bbox {span}")
+            path, entry, status = self.resolve(
+                kode, f"panel[{i}] base_ref", p.get("base_ref"),
+                held_test=True)
+            if entry.get("jenis_base") == "komposit":
+                # Pengecualian sempit §1O vonis 15: panel[0]
+                # leg world->menengah NE+SR grade v4 dengan
+                # deklarasi base_zoom_leg persis + nominal
+                # dunia >=8000; panel lain/flash tetap ditolak.
+                dek = beat.get("deklarasi_model_30s") or {}
+                leg_world = (
+                    i == 0
+                    and dek.get("base_zoom_leg") ==
+                    "ne-sr-grade-v4-world-ke-menengah-syarat-1o"
+                    and _num(p.get("frame_km"))
+                    and p["frame_km"] >= FRAME_KM_KAYA)
+                if not leg_world:
+                    raise TolakBeat(
+                        f"{kode}: panel[{i}] base komposit "
+                        f"{p['base_ref']!r} ditolak zoom kontinu "
+                        "(§1D; komposit acuan, bukan base render; "
+                        "leg world §1O hanya panel[0] nominal "
+                        ">=8000 + deklarasi base_zoom_leg persis)")
+                self.report["catatan"].append(
+                    f"{kode}: panel[0] {p['base_ref']!r} komposit "
+                    "terkunci leg world NE+SR §1O vonis 15, "
+                    "berlabel apa adanya; panel berikutnya DEM "
+                    "polos")
+            hay = " ".join(str(entry.get(f) or "") for f in
+                           ("id", "name", "path", "kind"))
+            if "plain" in hay.lower():
+                raise TolakBeat(
+                    f"{kode}: panel[{i}] plain tier "
+                    f"{p['base_ref']!r} ditolak: plain tier "
+                    "bukan permintaan Skipper, status TEST")
+            self._asal(asal, p["base_ref"], path, status,
+                       "panel-base")
+            sungai_path = None
+            if p.get("sungai_ref"):
+                sungai_path, _se, sstatus = self.resolve(
+                    kode, f"panel[{i}] sungai_ref",
+                    p["sungai_ref"], held_test=True)
+                self._asal(asal, p["sungai_ref"], sungai_path,
+                           sstatus, "panel-sungai")
+            out.append({
+                "base": path, "base_ref": p["base_ref"],
+                "bbox": list(p["bbox"]), "span_deg": span,
+                # frame_km = nominal zoom beat; frame_km_panel
+                # = lebar geografis aset span x 93 (meta/MANIFEST),
+                # dua besaran beda (integrasi paket 1).
+                "frame_km": p["frame_km"],
+                "frame_km_panel": p.get(
+                    "frame_km_panel",
+                    entry.get("frame_km_panel")),
+                "proyeksi": proy,
+                "resep": p.get("resep"),
+                # lebar native panel untuk gate rasio
+                # upscale (tengah zoom, Skipper 2026-12-28);
+                # dari MANIFEST panel_px, bukan tebakan.
+                "lebar_px": (entry.get("panel_px") or
+                             [p.get("lebar_px")])[0],
+                "anchor_lonlat": list(p["anchor_lonlat"]),
+                "anchor_xy": xy_dari_lonlat_panel(
+                    p["anchor_lonlat"][0],
+                    p["anchor_lonlat"][1], p),
+                "sungai": sungai_path,
+                "sungai_ref": p.get("sungai_ref")})
+        gagal_upscale = cek_rasio_upscale_zoom(out)
+        if gagal_upscale:
+            raise TolakBeat(
+                f"{kode}: rasio upscale zoom FAIL: "
+                + "; ".join(gagal_upscale))
+        # Smoothness + timing furniture 30s: plan yang
+        # mendeklarasikan pemetaan lama ditolak; adapter
+        # menulis log-utuh ke sekuens.
+        pemetaan = beat.get("pemetaan_span",
+                            PEMETAAN_SPAN_SAH)
+        gagal_smooth = cek_kontinuitas_zoom(out, pemetaan) \
+            + cek_satu_proyeksi_zoom(out) \
+            + (cek_rel_satu_proyeksi(
+                self.rel_prolog_prev, out[0])
+               if self.rel_prolog_prev and out
+               and out[0]["span_deg"] >= 180 else []) \
+            + cek_timing_furniture(out, pemetaan,
+                (beat.get("zoom") or {}).get("durasi_detik"))
+        if gagal_smooth:
+            raise TolakBeat(
+                f"{kode}: smoothness/timing furniture FAIL: "
+                + "; ".join(gagal_smooth))
+        return out
+
+    def areas(self, kode, beat, panel, asal):
+        mask = beat.get("mask") or []
+        if not mask:
+            return []
+        wash = {w.get("negara"): w for w in
+                (beat.get("deklarasi_warna") or {}).get("wash")
+                or [] if isinstance(w, dict)}
+        refs = {mr.get("negara"): mr for mr in
+                beat.get("mask_ref") or []
+                if isinstance(mr, dict)}
+        out = []
+        for negara in mask:
+            mr = refs.get(negara)
+            if mr is None:
+                raise TolakBeat(
+                    f"{kode}: mask {negara!r} tanpa mask_ref "
+                    "{ref,tahun,kata_pemicu_wash}; file mask "
+                    "tidak dikarang")
+            w = wash.get(negara)
+            if w is None or not w.get("rgb"):
+                raise TolakBeat(
+                    f"{kode}: mask {negara!r} tanpa "
+                    "deklarasi_warna.wash rgb")
+            if not _num(w.get("hilang_setelah_detik")):
+                raise TolakBeat(
+                    f"{kode}: wash {negara!r} "
+                    "hilang_setelah_detik kosong; timing wash "
+                    "tidak dikarang adapter")
+            path, _e, status = self.resolve(
+                kode, f"mask_ref {negara}", mr.get("ref"),
+                held_test=True)
+            self._asal(asal, mr["ref"], path, status, "mask")
+            detik, est = self.disebut_vo(
+                kode, beat, mr.get("kata_pemicu_wash"))
+            area = {"negara": negara, "rgb": list(w["rgb"]),
+                    "mask": path, "mask_ref": mr["ref"],
+                    "tahun_mask": mr.get("tahun"),
+                    "kata_pemicu_wash":
+                        mr.get("kata_pemicu_wash"),
+                    "disebut_vo_detik": detik,
+                    "disebut_vo_estimated": est,
+                    "hilang_setelah_detik":
+                        w["hilang_setelah_detik"],
+                    "status_kunci": MASK_STATUS_KUNCI}
+            mpr = mr.get("mask_panel_ref")
+            if mpr is not None:
+                if len(mpr) != len(panel):
+                    raise TolakBeat(
+                        f"{kode}: mask_panel_ref {negara!r} "
+                        "panjang != panel[]")
+                per = []
+                for r in mpr:
+                    if r is None:
+                        per.append(None)
+                    else:
+                        mp, _e2, st2 = self.resolve(
+                            kode, f"mask_panel_ref {negara}",
+                            r, held_test=True)
+                        self._asal(asal, r, mp, st2,
+                                   "mask-panel")
+                        per.append(mp)
+                area["mask_panel"] = per
+            out.append(area)
+        return out
+
+    def labels_pin_jalan(self, kode, beat, geo, panel, asal):
+        labels_in = geo.get("labels")
+        if labels_in is None:
+            raise TolakBeat(
+                f"{kode}: labels[] geometri hilang; 23 label "
+                "tidak dikarang adapter")
+        labels = []
+        for lab in labels_in:
+            if lab.get("kelas") not in KELAS_LABEL:
+                raise TolakBeat(
+                    f"{kode}: label {lab.get('teks')!r} kelas "
+                    f"{lab.get('kelas')!r} invalid renderer "
+                    "(wilayah -> negara)")
+            if not _lonlat_sah(lab.get("lonlat")):
+                raise TolakBeat(
+                    f"{kode}: label {lab.get('teks')!r} "
+                    "lonlat invalid")
+            off = lab.get("offset_xy") or [0, 0]
+            # Sonnet 1: xy kota = titik pin; renderer menaruh
+            # nama kiri/kanan sejajar tengah. Offset diagonal
+            # lama hanya menentukan sisi, tidak lagi posisi.
+            if lab["kelas"].startswith("kota-"):
+                off = [0, 0]
+            off_t = lab.get("offset_xy_tactical") or off
+            xy = []
+            xy_t = []
+            for p in panel:
+                x, y = xy_dari_lonlat_panel(lab["lonlat"][0],
+                                            lab["lonlat"][1], p)
+                xy.append([round(x + off[0], 2),
+                           round(y + off[1], 2)])
+                xy_t.append([round(x + off_t[0], 2),
+                             round(y + off_t[1], 2)])
+            item = {"kelas": lab["kelas"], "teks": lab["teks"],
+                    "lonlat": list(lab["lonlat"]),
+                    "offset_xy": list(off),
+                    "set": lab.get("set", "region"),
+                    "gelombang": lab.get("gelombang"),
+                    "sisi_label": lab.get("sisi_label") or (
+                        "kiri" if (lab.get("offset_xy") or [0])[0] < 0
+                        else "kanan"),
+                    "xy_panel": xy, "xy_panel_tactical": xy_t}
+            for f in ("sudut", "sudut_tactical", "tinggi",
+                      "tinggi_tactical"):
+                if lab.get(f) is not None:
+                    item[f] = lab[f]
+            labels.append(item)
+        min_frame = min(p["frame_km"] for p in panel)
+        if min_frame < FRAME_KM_KAYA \
+                and len(labels) < LABEL_KAYA_MIN:
+            raise TolakBeat(
+                f"{kode}: label {len(labels)} < "
+                f"{LABEL_KAYA_MIN} pada frame_km "
+                f"{min_frame} (<{FRAME_KM_KAYA}): kepadatan "
+                "kaya-30s FAIL sebelum render")
+        pin = []
+        for p in geo.get("pin") or []:
+            if not _lonlat_sah(p.get("lonlat")):
+                raise TolakBeat(f"{kode}: pin lonlat invalid "
+                                "(xy mentah bukan xy_panel)")
+            path, _e, status = self.resolve(
+                kode, "pin aset_ref", p.get("aset_ref"))
+            self._asal(asal, p["aset_ref"], path, status, "pin")
+            xy = [xy_dari_lonlat_panel(p["lonlat"][0],
+                                       p["lonlat"][1], pn)
+                  for pn in panel]
+            item = {"aset": path, "aset_ref": p["aset_ref"],
+                    "teks": p.get("teks") or p.get("nama"),
+                    "lonlat": list(p["lonlat"]),
+                    "tinggi": p.get("tinggi"),
+                    "kelas": p.get("kelas", "kota-penting"),
+                    "set": p.get("set", "region"),
+                    "gelombang": p.get("gelombang"),
+                    "xy_panel": xy, "xy_panel_tactical": xy}
+            if p.get("tinggi_tactical") is not None:
+                item["tinggi_tactical"] = p["tinggi_tactical"]
+            pin.append(item)
+        jalan = None
+        if geo.get("jalan"):
+            j = geo["jalan"]
+            if not _bbox_sah(j.get("bbox")):
+                raise TolakBeat(
+                    f"{kode}: jalan tanpa bbox georeferensi; "
+                    "aset jalan wajib bbox supaya di-warp, "
+                    "bukan ditempel statis")
+            path, _e, status = self.resolve(
+                kode, "jalan aset_ref", j.get("aset_ref"))
+            self._asal(asal, j["aset_ref"], path, status,
+                       "jalan")
+            jalan = {"aset": path, "aset_ref": j["aset_ref"],
+                     "bbox": list(j["bbox"]),
+                     "set": j.get("set", "region")}
+        furn = beat.get("furniture") or []
+        if "road" in furn and jalan is None:
+            raise TolakBeat(f"{kode}: furniture road tampil "
+                            "tapi jalan geometri kosong")
+        if "city-pin" in furn and not pin:
+            raise TolakBeat(f"{kode}: furniture city-pin "
+                            "tampil tapi pin[] kosong")
+        return labels, pin, jalan
+
+    def pasukan(self, kode, beat, panel, asal, sekuens):
+        """Posisi wajib; sekuens: banner NOT MEASURED;
+        still: banner rename layer*_ref -> layer*."""
+        out_banner = []
+        for p in beat.get("pasukan") or []:
+            pos = p.get("posisi") or {}
+            if not _lonlat_sah(pos.get("lonlat")):
+                raise TolakBeat(
+                    f"{kode}: pasukan {p.get('pihak')!r} "
+                    "posisi.lonlat hilang/invalid; posisi "
+                    "banner tidak dikarang")
+            banner = p.get("banner") or {}
+            if sekuens:
+                self.report["not_measured"].append(
+                    f"{kode}: banner pasukan "
+                    f"{p.get('pihak')!r} di sekuens kontinu "
+                    "NOT MEASURED (grammar belum menggambar "
+                    "banner sekuens; di luar paket 1, usulan "
+                    "rencana keputusan 8) — posisi "
+                    f"{pos['lonlat']} divalidasi, banner "
+                    "tidak hilang diam-diam")
+                continue
+            if not _num(pos.get("tinggi")):
+                raise TolakBeat(
+                    f"{kode}: pasukan {p.get('pihak')!r} "
+                    "posisi.tinggi wajib untuk banner still; "
+                    "ukuran tidak dikarang")
+            l1, st1 = self.resolve_banner(
+                kode, p.get("pihak"), "layer1_ref",
+                banner.get("layer1_ref"))
+            l2, st2 = self.resolve_banner(
+                kode, p.get("pihak"), "layer2_ref",
+                banner.get("layer2_ref"))
+            self._asal(asal, banner["layer1_ref"], l1, st1,
+                       "banner-layer1")
+            self._asal(asal, banner["layer2_ref"], l2, st2,
+                       "banner-layer2")
+            xy = xy_dari_lonlat_panel(pos["lonlat"][0],
+                                      pos["lonlat"][1],
+                                      panel[0])
+            out_banner.append({
+                "pihak": p.get("pihak"), "layer1": l1,
+                "layer2": l2, "xy": xy,
+                "tinggi": pos["tinggi"],
+                "coa_centered": banner.get("coa_centered"),
+                "margin_px": banner.get("margin_px"),
+                "status_kunci": BANNER_STATUS_KUNCI})
+        return out_banner
+
+    def _kepala(self, kode):
+        return {"kode": kode,
+                "episode": self.plan.get("episode", 2),
+                "fps": FPS_KANONIK,
+                "jalur_renderer": JALUR_RENDERER_SAH_EP2,
+                "subtitle_dibakar_di": SUBTITLE_DIBAKAR_DI,
+                "subtitle_terbakar": False,
+                "mode_uji": self.mode == "uji",
+                "mask_status_kunci": MASK_STATUS_KUNCI,
+                "banner_status_kunci": BANNER_STATUS_KUNCI}
+
+    def beat_rel(self, beat):
+        """Beat rel prolog -> beat rel_prolog renderer.
+
+        Urutan/fase/tile salah atau hilang = TolakBeat FAIL,
+        bukan unmapped: bukti prolog yang mulai langsung
+        world (cacat Skipper 2026-12-28) tidak boleh lolos
+        sebagai beat rel generik. Ref diresolusi manifest 03;
+        collage timeline status test = HELD (resolve)."""
+        kode = beat.get("kode", "?")
+        if beat.get("urutan_prolog") != list(URUTAN_PROLOG):
+            raise TolakBeat(
+                f"{kode}: beat rel tanpa urutan_prolog persis "
+                f"{list(URUTAN_PROLOG)} (dapat "
+                f"{beat.get('urutan_prolog')!r}) FAIL: urutan "
+                "terkunci Rel Thumbnail -> Rel Timeline -> "
+                "match-zoom tile -> world non-wash tidak boleh "
+                "hilang/tertukar; rel antarblok bukan jalur "
+                "plan_ke_beat (assembly 07)")
+        rel = beat.get("rel_prolog")
+        if not isinstance(rel, dict):
+            raise TolakBeat(
+                f"{kode}: rel_prolog{{thumbnail_ref,"
+                "timeline_ref,world_ref,tile_prolog,"
+                "tile_rect_collage,map_rect_collage,fase} "
+                "hilang FAIL")
+        if rel.get("tile_prolog") != "world-map":
+            raise TolakBeat(
+                f"{kode}: tile_prolog {rel.get('tile_prolog')!r} "
+                "!= 'world-map' FAIL: tile prolog Rel Timeline "
+                "= world map supaya match-zoom natural "
+                "(Skipper 2026-12-27 14:19), bukan still")
+        gagal_rel = cek_rel_satu_proyeksi(rel)
+        if gagal_rel:
+            raise TolakBeat(
+                f"{kode}: seam proyeksi P-R FAIL: "
+                + "; ".join(gagal_rel))
+        self.rel_prolog_prev = dict(rel)
+        for nama in ("tile_rect_collage", "map_rect_collage"):
+            r = rel.get(nama)
+            if not (isinstance(r, list) and len(r) == 4
+                    and all(_num(x) for x in r)
+                    and r[0] < r[2] and r[1] < r[3]):
+                raise TolakBeat(
+                    f"{kode}: rel_prolog.{nama} {r!r} bukan "
+                    "rect collage [x0,y0,x1,y1] sah FAIL")
+        fase = rel.get("fase")
+        if not (isinstance(fase, list)
+                and [f.get("nama") if isinstance(f, dict)
+                     else None for f in fase]
+                == list(URUTAN_PROLOG)
+                and all(_num(f.get("durasi_detik"))
+                        and f["durasi_detik"] > 0
+                        for f in fase)):
+            raise TolakBeat(
+                f"{kode}: rel_prolog.fase wajib urut persis "
+                f"{list(URUTAN_PROLOG)} ber-durasi_detik > 0 "
+                f"(dapat {fase!r}) FAIL")
+        dur = beat.get("durasi_detik")
+        if not _num(dur) or abs(
+                sum(f["durasi_detik"] for f in fase)
+                - dur) > 1e-6:
+            raise TolakBeat(
+                f"{kode}: jumlah durasi fase "
+                f"{sum(f['durasi_detik'] for f in fase)} != "
+                f"durasi_detik beat {dur!r} FAIL")
+        refs = {}
+        for kunci, label in (("thumbnail", "thumbnail_ref"),
+                             ("timeline", "timeline_ref"),
+                             ("world", "world_ref")):
+            refs[kunci] = rel.get(label)
+        aset_ref = beat.get("aset_ref")
+        aset_ref = [aset_ref] if isinstance(aset_ref, str) \
+            else aset_ref or []
+        hilang = [r for r in refs.values()
+                  if r not in aset_ref]
+        if hilang:
+            raise TolakBeat(
+                f"{kode}: aset_ref tidak memuat ref rel_prolog "
+                f"{hilang!r} FAIL: aset_ref wajib ketiga ref "
+                "thumbnail/timeline/world")
+        asal = []
+        path = {}
+        for kunci, label in (("thumbnail", "thumbnail_ref"),
+                             ("timeline", "timeline_ref"),
+                             ("world", "world_ref")):
+            p, _e, status = self.resolve(
+                kode, f"rel_prolog {label}", refs[kunci],
+                held_test=True)
+            path[kunci] = p
+            self._asal(asal, refs[kunci], p, status,
+                       f"rel-prolog-{kunci}")
+        kepala = self._kepala(kode)
+        kepala["urutan_prolog"] = list(URUTAN_PROLOG)
+        kepala["rel_prolog"] = {
+            "thumbnail": path["thumbnail"],
+            "timeline": path["timeline"],
+            "world": path["world"],
+            "thumbnail_ref": refs["thumbnail"],
+            "timeline_ref": refs["timeline"],
+            "world_ref": refs["world"],
+            "tile_prolog": "world-map",
+            "world_proyeksi": rel.get("world_proyeksi"),
+            "world_resep": rel.get("world_resep"),
+            "tile_world_ref": rel.get("tile_world_ref"),
+            "tile_rect_collage": list(rel["tile_rect_collage"]),
+            "map_rect_collage": list(rel["map_rect_collage"]),
+            "fase": [{"nama": f["nama"],
+                      "durasi_detik": float(f["durasi_detik"])}
+                     for f in fase],
+            "subtitle": self.subtitle(kode, beat),
+            "durasi_detik": float(dur)}
+        kepala["asal_aset"] = asal
+        if beat.get("tahun_layar") is not None:
+            self.tahun_prev = beat["tahun_layar"]
+        return kepala
+
+    def beat(self, beat):
+        kode = beat.get("kode", "?")
+        if beat.get("peran") == "rel":
+            return self.beat_rel(beat)
+        if beat.get("peran") != "peta":
+            self.report["unmapped"].append(
+                f"{kode}: peran {beat.get('peran')!r} bukan "
+                "beat renderer; jalur still/data di "
+                "luar plan_ke_beat (tidak dikarang)")
+            # chip tahun tetap dilacak antar-beat peta.
+            if beat.get("tahun_layar") is not None:
+                self.tahun_prev = beat["tahun_layar"]
+            return None
+        z = beat.get("zoom") or {}
+        kontinu = z.get("jenis") == "kontinu"
+        if kontinu and z.get("gerak") == "tahan":
+            self.report["held"].append(
+                f"{kode}: beat kontinu gerak=tahan HELD: "
+                "grammar sekuens belum mendukung panel "
+                "tunggal; keputusan Skipper terbuka (panel "
+                "tunggal didukung vs plan wajib dua panel "
+                "sama, rencana paket 1 keputusan 9)")
+            if beat.get("tahun_layar") is not None:
+                self.tahun_prev = beat["tahun_layar"]
+            return None
+        overlay = beat.get("environment_overlay")
+        persen, pesan = persen_environment_overlay(overlay)
+        if kontinu and persen is None:
+            raise TolakBeat(f"{kode}: environment_overlay "
+                            f"tidak terukur: {pesan}")
+        if persen is not None and persen > 5.0:
+            raise TolakBeat(
+                f"{kode}: environment_overlay {persen:.2f}% "
+                "> 5% FAIL (environment <=5% §1O)")
+        asal = []
+        panel = self.panel(kode, beat, asal)
+        geo = self.geometri(kode, beat, asal)
+        labels, pin, jalan = self.labels_pin_jalan(
+            kode, beat, geo, panel, asal)
+        areas = self.areas(kode, beat, panel, asal)
+        chip = self.chip(kode, beat)
+        subtitle = self.subtitle(kode, beat)
+        kepala = self._kepala(kode)
+        if kontinu:
+            if len(panel) < 2:
+                raise TolakBeat(
+                    f"{kode}: panel {len(panel)} untuk zoom "
+                    "kontinu; grammar wajib >=2 panel langkah")
+            if not _num(z.get("mulai_detik")) or not _num(
+                    z.get("durasi_detik")):
+                raise TolakBeat(
+                    f"{kode}: zoom.mulai_detik/durasi_detik "
+                    "hilang; timing zoom tidak dikarang")
+            self.pasukan(kode, beat, panel, asal, sekuens=True)
+            wf_in = beat.get("world_furniture") or {}
+            wf = dict(wf_in)
+            if wf.get("kompas_ref"):
+                kpath, _ke, kstatus = self.resolve(
+                    kode, "world_furniture kompas_ref",
+                    wf["kompas_ref"], held_test=True)
+                self._asal(asal, wf["kompas_ref"], kpath,
+                           kstatus, "world-kompas")
+                wf["kompas"] = kpath
+            if beat.get("cek_sonnet_1_9"):
+                gagal = cek_sonnet_1_9(
+                    labels=labels, pins=pin, panel=panel,
+                    wash=(beat.get("deklarasi_warna") or {}).get("wash"),
+                    subtitle_kartu=beat.get("subtitle_kartu"),
+                    chip=chip, world_furniture=wf,
+                    wajib_tanggal=bool(beat.get("chip_tanggal_wajib")))
+                if gagal:
+                    raise TolakBeat(
+                        f"{kode}: Sonnet 1-9 FAIL: "
+                        + "; ".join(gagal))
+            kepala["sekuens"] = {
+                "panel": panel, "areas": areas,
+                "labels": labels, "pin": pin, "jalan": jalan,
+                "chip": chip, "subtitle": subtitle,
+                "zoom": {"mulai_detik":
+                             float(z["mulai_detik"]),
+                         "durasi_detik":
+                             float(z["durasi_detik"])},
+                "durasi_detik": float(beat["durasi_detik"]),
+                "world_furniture": wf,
+                "cek_sonnet_1_9": bool(beat.get("cek_sonnet_1_9")),
+                "chip_tanggal_wajib": bool(
+                    beat.get("chip_tanggal_wajib")),
+                "subtitle_kartu": beat.get("subtitle_kartu"),
+                "pemetaan_span": PEMETAAN_SPAN_SAH,
+                "mode_uji": self.mode == "uji",
+                "fps": FPS_KANONIK}
+        else:
+            banner = self.pasukan(kode, beat, panel, asal,
+                                  sekuens=False)
+            kepala.update({
+                "frame_km": beat.get("frame_km"),
+                "base": panel[0]["base"],
+                "areas": [{k: a[k] for k in
+                           ("negara", "rgb", "mask",
+                            "status_kunci")} for a in areas],
+                "labels": [{"kelas": l["kelas"],
+                            "teks": l["teks"],
+                            "xy": l["xy_panel"][0]}
+                           for l in labels],
+                "pin": [{"aset": p["aset"], "xy":
+                         p["xy_panel"][0],
+                         "tinggi": p["tinggi"]} for p in pin],
+                "jalan": ({"aset": jalan["aset"],
+                           "bbox": jalan["bbox"]}
+                          if jalan else None),
+                "banner": banner,
+                "transisi": "still"})
+            if chip or subtitle:
+                self.report["not_measured"].append(
+                    f"{kode}: chip/subtitle beat still peta "
+                    "tidak dibakar renderer still (burn-in "
+                    "07); kartu dibawa plan/manifest, bukan "
+                    "beat still")
+        kepala["asal_aset"] = asal
+        return kepala
+
+    def konversi(self):
+        plan = self.plan
+        if plan.get("episode", 2) < 2:
+            raise ValueError("episode 1 legacy schema-2 di luar "
+                             "plan_ke_beat (kontrak ep2+)")
+        if plan.get("fps", FPS_KANONIK) != FPS_KANONIK:
+            raise ValueError(f"fps plan {plan.get('fps')!r} "
+                             f"bukan {FPS_KANONIK} terkunci")
+        if plan.get("jalur_renderer", JALUR_RENDERER_SAH_EP2) \
+                != JALUR_RENDERER_SAH_EP2:
+            raise ValueError("jalur_renderer plan bukan "
+                             "render_frame_peta.py terkunci")
+        if self.mode == "final" \
+                and plan.get("mode_uji") is True:
+            self.report["held"].append(
+                "plan header mode_uji true: HELD FINAL, "
+                "output uji berlabel saja")
+            return []
+        out = []
+        for beat in plan.get("beats") or []:
+            try:
+                hasil = self.beat(beat)
+            except TolakBeat as e:
+                self.report["ditolak"].append(str(e))
+                continue
+            if hasil is not None:
+                out.append(hasil)
+        return out
+
+
+def konversi(plan, vo_manifest=None, assets=None, mode="final"):
+    units = {}
+    if vo_manifest:
+        for u in vo_manifest.get("unit") or []:
+            if isinstance(u, dict) and u.get("id_baris"):
+                units[u["id_baris"]] = u
+    adapter = Adapter(plan, units, assets, mode)
+    beats = adapter.konversi()
+    return beats, adapter.report
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shot-plan", required=True)
+    ap.add_argument("--vo-manifest")
+    ap.add_argument("--asset-manifest", action="append",
+                    default=[])
+    ap.add_argument("--mode", choices=("final", "uji"),
+                    default="final")
+    ap.add_argument("--gshot-bukti",
+                    help="bukti G-SHOT render hash-bound; wajib "
+                         "mode final, diverifikasi "
+                         "shotplan_check.cek_bukti")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--report-out")
+    a = ap.parse_args()
+    try:
+        plan = json.loads(pathlib.Path(a.shot_plan).read_text(
+            encoding="utf-8"))
+        vo = json.loads(pathlib.Path(a.vo_manifest).read_text(
+            encoding="utf-8")) if a.vo_manifest else None
+        assets = load_assets(a.asset_manifest)
+    except Exception as e:  # noqa: BLE001
+        print(f"FAIL plan_ke_beat input tidak terbaca: {e}",
+              file=sys.stderr)
+        return 1
+    if a.mode == "final" and not a.gshot_bukti:
+        print("FAIL plan_ke_beat: mode final wajib "
+              "--gshot-bukti render (bukti G-SHOT hash-bound); "
+              "tanpa bukti hanya mode uji berlabel",
+              file=sys.stderr)
+        return 1
+    if a.gshot_bukti:
+        import shotplan_check
+        ok, msg = shotplan_check.cek_bukti(a.shot_plan,
+                                           a.gshot_bukti)
+        if not ok:
+            print(f"FAIL plan_ke_beat bukti G-SHOT ditolak: "
+                  f"{msg}", file=sys.stderr)
+            return 1
+        print(f"bukti G-SHOT: {msg}")
+    try:
+        beats, report = konversi(plan, vo, assets, a.mode)
+    except ValueError as e:
+        print(f"FAIL plan_ke_beat: {e}", file=sys.stderr)
+        return 1
+    hasil = {"schema": "beat-renderer/1", "mode": a.mode,
+             "blok": plan.get("blok"), "beats": beats,
+             "report": report}
+    pathlib.Path(a.out).write_text(
+        json.dumps(hasil, indent=1, ensure_ascii=False,
+                   sort_keys=True) + "\n", encoding="utf-8")
+    if a.report_out:
+        pathlib.Path(a.report_out).write_text(
+            json.dumps(report, indent=1, ensure_ascii=False,
+                       sort_keys=True) + "\n",
+            encoding="utf-8")
+    for kunci in ("held", "ditolak", "not_measured",
+                  "unmapped", "warnings", "catatan"):
+        for msg in report[kunci]:
+            print(f"{kunci.upper()} {msg}")
+    print(f"plan_ke_beat: mode={a.mode} beats={len(beats)} "
+          f"held={len(report['held'])} "
+          f"ditolak={len(report['ditolak'])} "
+          f"not_measured={len(report['not_measured'])} "
+          f"unmapped={len(report['unmapped'])} -> {a.out}")
+    if report["held"] or report["ditolak"] \
+            or report["not_measured"] or report["unmapped"]:
+        print("plan_ke_beat: INCOMPLETE/HELD (output ditulis "
+              "berlabel; bukan FINAL bersih)")
+        return 2
+    print("plan_ke_beat: PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

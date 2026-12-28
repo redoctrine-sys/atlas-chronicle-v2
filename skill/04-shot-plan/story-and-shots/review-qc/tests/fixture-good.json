@@ -159,7 +159,9 @@
     "gerak": "zoom-in",
     "kata_pemicu": "Baghdad",
     "ke_km": 800,
-    "dari_km": 2400
+    "dari_km": 2400,
+    "mulai_detik": 0.6,
+    "durasi_detik": 2.4
    },
    "efek": [
     {
@@ -356,11 +358,11 @@
     "blend_akhir_zoom_frame": 8,
     "subtitle_timing": "detik-tetap",
     "label_transisi": "ramp-alpha-linear-span-deg",
-    "label_region_ramp_deg": "52-ke-37-fadeout-17.5-ke-13.5",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
     "label_tactical_ramp_deg": "18.5-ke-14",
-    "label_kota_penting_ramp_deg": "130-ke-75",
-    "label_kota_cerita_ramp_deg": "56-ke-39",
-    "label_kota_tambahan_ramp_deg": "35-ke-27-fadeout-17.5-ke-13.5",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
     "label_alpha_min": 0.02,
     "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
     "kamera_ease": "cubic-in-out",
@@ -452,7 +454,431 @@
       "hilang_mulai_detik": 5.0
      }
     ]
-   }
+   },
+   "panel": [
+    {
+     "base_ref": "env/world-vox",
+     "bbox": [
+      32.36,
+      26.8,
+      56.36,
+      39.8
+     ],
+     "span_deg": 24,
+     "frame_km": 2400,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator"
+    },
+    {
+     "base_ref": "env/world-vox",
+     "bbox": [
+      38.36,
+      27.8,
+      50.36,
+      38.8
+     ],
+     "span_deg": 12,
+     "frame_km": 800,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "negara",
+     "teks": "ABBASID",
+     "lonlat": [
+      44.9,
+      35.1
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Tigris R.",
+     "lonlat": [
+      45.6,
+      32.7
+     ],
+     "set": "bersama",
+     "sudut": 35
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Euphrates R.",
+     "lonlat": [
+      43.2,
+      32.4
+     ],
+     "set": "bersama",
+     "sudut": -30
+    },
+    {
+     "kelas": "geografi",
+     "teks": "ZAGROS MTS.",
+     "lonlat": [
+      47.9,
+      34.2
+     ],
+     "set": "bersama",
+     "sudut": -8
+    },
+    {
+     "kelas": "geografi",
+     "teks": "Mesopotamia",
+     "lonlat": [
+      44.6,
+      31.6
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      -70,
+      26
+     ]
+    },
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      34,
+      -20
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Samarra",
+     "lonlat": [
+      43.87,
+      34.2
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Tikrit",
+     "lonlat": [
+      43.68,
+      34.61
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      -95,
+      -32
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mosul",
+     "lonlat": [
+      43.13,
+      36.34
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Kirkuk",
+     "lonlat": [
+      44.39,
+      35.47
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      85,
+      -24
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Erbil",
+     "lonlat": [
+      44.01,
+      36.19
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      -85,
+      8
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sulaymaniyah",
+     "lonlat": [
+      45.43,
+      35.56
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Kermanshah",
+     "lonlat": [
+      47.06,
+      34.31
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      10,
+      48
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hamadan",
+     "lonlat": [
+      48.51,
+      34.8
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Basra",
+     "lonlat": [
+      47.78,
+      30.51
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ahvaz",
+     "lonlat": [
+      48.67,
+      31.32
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Khorramabad",
+     "lonlat": [
+      48.35,
+      33.49
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ilam",
+     "lonlat": [
+      46.42,
+      33.64
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Kut",
+     "lonlat": [
+      45.82,
+      32.51
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      75,
+      34
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hillah",
+     "lonlat": [
+      44.43,
+      32.48
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      70,
+      24
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Karbala",
+     "lonlat": [
+      44.02,
+      32.61
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      -85,
+      28
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Najaf",
+     "lonlat": [
+      44.34,
+      31.99
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      -65,
+      58
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Nasiriyah",
+     "lonlat": [
+      46.26,
+      31.05
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Amarah",
+     "lonlat": [
+      47.15,
+      31.84
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Ramadi",
+     "lonlat": [
+      43.3,
+      33.42
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Fallujah",
+     "lonlat": [
+      43.78,
+      33.35
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      -45,
+      48
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hit",
+     "lonlat": [
+      42.83,
+      33.64
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      -75,
+      -38
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Haditha",
+     "lonlat": [
+      42.38,
+      34.14
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Baiji",
+     "lonlat": [
+      43.49,
+      35.03
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Sanandaj",
+     "lonlat": [
+      46.99,
+      35.31
+     ],
+     "set": "bersama",
+     "offset_xy": [
+      65,
+      -38
+     ]
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Dezful",
+     "lonlat": [
+      48.4,
+      32.38
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Diyarbakir",
+     "lonlat": [
+      40.21,
+      37.91
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Van",
+     "lonlat": [
+      43.38,
+      38.49
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Tabriz",
+     "lonlat": [
+      46.29,
+      38.08
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Kuwait",
+     "lonlat": [
+      47.98,
+      29.38
+     ],
+     "set": "bersama"
+    }
+   ],
+   "jalan": {
+    "aset_ref": "env/world-vox",
+    "bbox": [
+     38.0,
+     29.0,
+     50.0,
+     37.0
+    ],
+    "set": "bersama"
+   },
+   "mask_ref": [
+    {
+     "negara": "abbasid",
+     "ref": "env/world-vox",
+     "tahun": 1258,
+     "kata_pemicu_wash": "Baghdad"
+    }
+   ]
   },
   {
    "kode": "B1-02",
@@ -493,7 +919,14 @@
      "wujud": "blok",
      "varian": "leader",
      "aksi": "crossed",
-     "kata_pemicu": "crossed"
+     "kata_pemicu": "crossed",
+     "posisi": {
+      "lonlat": [
+       44.0,
+       33.5
+      ],
+      "tinggi": 120
+     }
     }
    ],
    "efek": [],

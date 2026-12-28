@@ -86,7 +86,13 @@ points at the violated item and gives the verdict.
    agent-origin 0.5 s threshold [TEST pending Skipper].
 4. Review/QC verdicts per shot ship / fix (one variable) / cut per
    `review-qc/review-checklist.md` (G-VIDEO-QA), including join
-   continuity and the four publish blockers. In an episode v1 QC pass
+   continuity and the four publish blockers. Beat gates
+   `rel_prolog` (exact prolog rail order, tile world-map,
+   prolog evidence without rail phases FAIL) and `tepi_panel`
+   (visible panel edge FAIL; continuous-zoom beat without the
+   blend lane's `tepi_panel` declaration FAIL NOT MEASURED)
+   run in `creator/scripts/gate_aturan.py`; schema and the
+   checker threshold live in `creator/video-qa-rules.md`. In an episode v1 QC pass
    (G4) fix/cut are revision notes only; execution waits for
    Skipper's G5 review. Pre-assembly asset review runs the fix loop
    directly.

@@ -42,6 +42,13 @@ manifest (pysubs2/libass pattern), never from ASR.
 - `subs.srt` (and VTT when needed) — plain sidecar for upload,
   complete even where the burn-in hides (`burn_in: false` lines).
 
+Kartu detik tetap `lines[].subtitle_kartu[{teks, mulai_detik,
+selesai_detik}]` dari 04 dibawa manifest line dan dipakai
+verbatim (ASS+SRT dari kartu sama, tidak dihitung ulang bobot
+teks); teks gabungan kartu wajib == teks baris. `output.fps/
+width/height` wajib di manifest — builder tanpa default senyap
+(exit 2). Burn-in sesudah concat oleh `assemble_ep2.py` 07.
+
 ## Generation
 
 `creator/scripts/build_subtitles.py` (stdlib only) reads the

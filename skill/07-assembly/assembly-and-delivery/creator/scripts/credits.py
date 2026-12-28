@@ -11,7 +11,7 @@ Preview / block renders: problems are warnings (exit 0). --final: any problem ex
 import argparse, json, os, re, sys
 ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['gate', 'card', 'description'])
 ap.add_argument('--manifest', required=True); ap.add_argument('--audio'); ap.add_argument('--no-prolog', action='store_true'); ap.add_argument('--final', action='store_true')
-ap.add_argument('--out'); ap.add_argument('--description', help='YouTube description credits file: gate checks it exists and holds every attribution (required with --final)'); ap.add_argument('--w', type=int, default=1920); ap.add_argument('--h', type=int, default=1080); ap.add_argument('--seconds', type=float, default=40.0); ap.add_argument('--video', action='store_true')
+ap.add_argument('--out'); ap.add_argument('--description', help='YouTube description credits file: gate checks it exists and holds every attribution (required with --final)'); ap.add_argument('--font-dir', help='folder font Alegreya eksplisit (wajib untuk card; path mapstyle lama tidak ada di repo)'); ap.add_argument('--w', type=int, default=1920); ap.add_argument('--h', type=int, default=1080); ap.add_argument('--seconds', type=float, default=40.0); ap.add_argument('--video', action='store_true')
 a = ap.parse_args()
 M = json.load(open(a.manifest, encoding='utf8')); E = {x['id']: x for x in M['aset']}
 ALWAYS = ['data-cliopatria', 'dem-terrarium', 'font-alegreya', 'ikon-shield', 'still-ai', 'vo-helio', 'sfx', 'tirai-babak']
@@ -74,7 +74,9 @@ if a.cmd == 'description':
 if not a.out: sys.exit('--out required')
 from PIL import Image, ImageDraw, ImageFont
 os.makedirs(a.out, exist_ok=True)
-FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mapstyle', 'fonts')
+FD = a.font_dir
+if not FD or not os.path.exists(os.path.join(FD, 'Alegreya-VF.ttf')):
+    sys.exit('credits card: --font-dir eksplisit dengan Alegreya-VF.ttf wajib (path ../mapstyle/fonts lama tidak ada di repo; tidak ada fallback font sistem diam-diam)')
 def font(sz, bold=False):
     f = ImageFont.truetype(os.path.join(FD, 'Alegreya-VF.ttf'), sz)
     try: f.set_variation_by_axes([700 if bold else 400])

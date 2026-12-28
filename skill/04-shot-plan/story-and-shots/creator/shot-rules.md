@@ -808,7 +808,12 @@ regeneration.
   "Transisi label muncul dll juga 30s itu ciamik"]: label/
   pin/jalan ramp alpha linear span derajat per kelas ala
   30s, dinyatakan di deklarasi_model_30s (§1O); plan tidak
-  menulis pop/fade waktu tetap untuk label peta.
+  menulis pop/fade waktu tetap untuk label peta. Kurva
+  visual 2026-12-28 11:08: kota-penting alpha1-sejak-
+  world-360, region/cerita 32-ke-25, tambahan 30-ke-24;
+  deklarasi ramp lama FAIL gate. Label kota tanpa offset
+  eksplisit default samping pin (adapter), offset
+  eksplisit dihormati.
 - Area wash flash selesai [Skipper 2026-12-27 19:45]: area
   yang disebutkan VO bergantian, hilang beberapa detik
   setelahnya; deklarasi wash wajib giliran bergantian-
@@ -875,3 +880,36 @@ regeneration.
   klaim terkunci FAIL. Header tanpa `episode` dinilai
   episode 2+ (kontrak ini kontrak episode 2+; episode 1
   legacy schema-2).
+
+## Panel wajib proyeksi (cacat Madagaskar, Skipper 2026-12-28)
+
+- Setiap `panel[]` beat zoom kontinu WAJIB `proyeksi` eksplisit:
+  panel world = `robinson1920`, panel DEM = `mercator`. Panel
+  span >60 derajat bukan robinson1920 = FAIL gate 04 (shotplan_check)
+  dan adapter. Tanpa proyeksi, anchor lonlat tidak bisa ditempatkan
+  di gambar panel: Baghdad Mercator-di-world jatuh di Madagaskar.
+  Contoh prolog v3 + fixture-good sudah berproyeksi.
+
+## Tangga panel zoom (Skipper 2026-12-28 08:36)
+
+Plan zoom kontinu wajib tangga panel dengan rasio langkah maks 3,2 dan
+upscale efektif maks 3,0 (angka checker, gate 04 cek_rasio_upscale_zoom);
+zoom world langsung ke region tanpa panel perantara FAIL. Panel
+perantara Mercator span<180 sah; panel world span≥180 robinson1920.
+mask_panel_ref sejajar jumlah panel.
+
+- [QC 2026-12-28] Beat zoom kontinu >2 panel: pemetaan
+  span log-utuh satu easing beat (model 30s); plan boleh
+  tidak mendeklarasikan pemetaan_span (adapter menulis
+  log-utuh), deklarasi langkah-sama ditolak gate 04
+  (kecepatan zoom patah di batas panel + furniture penuh
+  sebelum settle, cacat Skipper 2026-12-28 08:59).
+
+## Seam P-R Mercator (Skipper 2026-12-28 10:37)
+
+Beat P-R `rel_prolog` wajib `world_proyeksi: mercator`, `world_resep: palet-v4`, `tile_world_ref` persis `world_ref` (world DEM Mercator murni), dan panel world beat zoom berikut wajib `base_ref`+proyeksi yang sama. Gate 04 `cek_rel_satu_proyeksi` lintas beat; Robinson di P-R = FAIL seam.
+
+
+## Sonnet 1-9 (2026-12-28)
+
+shotplan_check gate Sonnet 1-9 untuk beat cek_sonnet_1_9; contoh prolog v3 labels/pin berpasangan gelombang+sisi, panel sungai_ref, world_furniture, chip 10 Feb 1258.

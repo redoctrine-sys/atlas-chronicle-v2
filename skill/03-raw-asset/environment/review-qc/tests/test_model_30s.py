@@ -140,4 +140,16 @@ assert cek_lima_vonis(dict(_vonis,fps=30,
     jalur_renderer="block_engine.py"),episode=1)==[]
 assert cek_lima_vonis(dict(_vonis,
     mask={"status_kunci":"terkunci"}),episode=1)
+# Sonnet 1-9 negatif: kasus lama wajib FAIL.
+from model_30s import cek_sonnet_1_9 as _sonnet
+_lab=[{"kelas":"kota-cerita","teks":"Karbala","lonlat":[44,32],
+       "gelombang":"regional","sisi_label":"kiri"}]
+_pin=[{"teks":"","lonlat":[44,32],"kelas":"kota-cerita",
+       "gelombang":"regional","aset_ref":"pin-sedang.png","tinggi":40}]
+_g=_sonnet(labels=_lab,pins=_pin,panel=[{}],
+    wash=[{"negara":"abbasid","tint":0.5,"penuh_detik":5,
+           "hilang_mulai_detik":15}],
+    subtitle_kartu=[{"teks":"Zoom toward Baghdad,"}],chip=[],
+    world_furniture={},artefak=[],wajib_tanggal=True)
+assert len(_g)>=9, _g
 print("test_model_30s PASS")

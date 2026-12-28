@@ -40,6 +40,7 @@ Satu still per bagian naskah: prolog + tiap blok + epilog.
 
   python3 rel_timeline_collage.py [--stills DIR] [--alpha OUT.png]
       [--gabungan OUT.png] [--bg F] [--wash F] [--judul F] [--naskah F.md]
+      [--world-map F]  (default: panel world DEM Mercator UJI di atas)
 
 Env setara sama dengan rel_timeline_per_arc.py. Arc, tanggal, caption dan
 fokus crop blok tetap satu sumber di rel_timeline_per_arc.py; file ini
@@ -53,14 +54,20 @@ CATATAN DATA
 - Blok 25 di naskah berjudul "Epilog", jadi berlabel EPILOG, bukan BLOK 25.
 - Tile PROLOG = world map, bukan still (Skipper 2026-12-27 14:19 WIB:
   "prolog better di prolog ga pakai still tapi pakai world map. Sehingga
-  ketika zoom itu natural"): tile prolog memakai world map terkunci
-  environment (frame world palet v4, LOCKED 2026-12-27 15:03 §1L;
-  composite reference look, bukan plain tier §1D), utuh contain-fit di
-  dalam tile 124 px v7 supaya urutan Rel Timeline -> world map -> zoom
-  kontinu terasa natural. Sejak 2026-12-27 15:03 WIB tile memakai
-  frame world palet v4 terkunci environment §1L
-  (base-map/20261227-...-base-map-palet-v4-world.png); world 3840
-  lama dihapus dari repo. Still prolog P02 (dipasang 2026-12-27 pagi
+  ketika zoom itu natural"): tile prolog memakai panel world DEM
+  Mercator murni palet v4 UJI yang sama dengan P-02 (vonis Skipper
+  2026-12-28 10:37 WIB: "Samakan P-R ke Mercator dulu sebelum push";
+  panel UJI, belum vonis mata, bukan aset terkunci), utuh contain-fit
+  di dalam tile 124 px v7 supaya urutan Rel Timeline -> world map ->
+  zoom kontinu terasa natural. Sejak 2026-12-28 tile memakai panel
+  DEM Mercator environment
+  (base-map/20261228-...-base-map-world-mercator-uji.png, DEM
+  Terrarium murni, atribusi Terrarium di environment MANIFEST/meta);
+  Robinson palet-v4-world lama
+  (base-map/20261227-...-base-map-palet-v4-world.png, LOCKED
+  2026-12-27 15:03 §1L) superseded KHUSUS untuk tile prolog P-R —
+  aset environment terkunci itu TIDAK dihapus dan tetap acuan di
+  luar tile prolog. Still prolog P02 (dipasang 2026-12-27 pagi
   menggantikan placeholder Blok 5) tetap aset episode di
   result/still-card/*-prolog.png, hanya tidak lagi jadi tile prolog. Mode zoom-in Rel Timeline penuh TIDAK dibangun
   di sini (catatan 14:03 tetap catat saja).
@@ -345,11 +352,14 @@ def bulat(out, x, y, rgb):
                       fill=(*warna, 255))
     gambar_halus(out, (x - 8, y - 8, x + 9, y + 9), fn)
 
-# Tile prolog = frame world palet v4 terkunci (environment §1L,
-# Skipper 2026-12-27 15:03); world 3840 lama dihapus dari repo.
+# Tile prolog = panel world DEM Mercator murni palet v4 UJI yang sama
+# dengan P-02 (Skipper 2026-12-28 10:37 "Samakan P-R ke Mercator dulu
+# sebelum push"; UJI, belum vonis mata). Robinson palet-v4-world lama
+# (20261227-...-palet-v4-world.png, LOCKED environment §1L) superseded
+# khusus tile prolog P-R; aset environment terkunci itu tidak dihapus.
 WORLD_MAP = (pathlib.Path(__file__).resolve().parents[3] / 'environment'
              / 'result/base-map'
-             / '20261227-baghdad-environment-base-map-palet-v4-world.png')
+             / '20261228-baghdad-environment-base-map-world-mercator-uji.png')
 
 def tile_world_map(path, w, h):
     """World map utuh contain-fit di tile prolog v7 (124 px, tegak):
@@ -390,8 +400,9 @@ def render_alpha(ubin, stills, world_map=WORLD_MAP):
     for k, u in ubin.items():
         c, rgb, (x0, y0, x1, y1) = DATA[k], ARCS[ARC[k]][2], u['still']
         if k == P:
-            # tile prolog = frame world palet v4 terkunci (Skipper
-            # 2026-12-27 14:19 + §1L 15:03), bukan still P02.
+            # tile prolog = panel world DEM Mercator murni palet v4
+            # UJI sama dengan P-02 (Skipper 2026-12-27 14:19 +
+            # 2026-12-28 10:37 samakan P-R ke Mercator), bukan still P02.
             if not pathlib.Path(world_map).is_file():
                 sys.exit(f'Tile PROLOG world map tidak ada: {world_map}')
             out.paste(tile_world_map(world_map, x1 - x0, y1 - y0), (x0, y0))

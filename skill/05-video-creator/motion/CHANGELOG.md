@@ -1,5 +1,79 @@
 # Changelog — motion
 
+## [1.14.10] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.
+- What: adapter mewiring sungai_ref/world_furniture/gelombang/sisi/nama pin; grammar pin hanya bersama label alpha sama, nama samping pin, sungai warp kamera, world furniture, pengisi panel berikut feather 28px anti artefak.
+- Why: Sonnet membuktikan bukti paket 1 masih beda klip 30s pada nama-pin, sungai, gelombang, label wilayah, wash, artefak, pin, subtitle/chip, world furniture.
+- Tests: lihat asal-aset bukti UJI Sonnet 1-9 (gate/tes/render/contact sheet per waktu).
+
+## [1.14.9] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:08 "transisi munculnya kota kota... font nama kotanya... seperti ini juga" + izin lanjut worktree 11:11. Push ditahan, tanpa commit/push.
+- What: kurva visual furniture 30s (penting alpha1 sejak world, negara/cerita/jalan 32->25, tambahan 30->24), label kota default samping pin, pin penting kecil di world, halo kota 1px, gate timing deklarasi lama FAIL dua arah, checklist 13 butir transisi-kota-30s, registri cacat q.
+- Why: ramp lama salah terhadap visual klip 30s; hanya Baghdad sejak world, kota lain masuk akhir zoom.
+- Tests: test_grammar_temporal_30s PASS; bukti klip/contact sheet crop kota/checklist 13 butir di asal-aset UJI.
+
+## [1.14.8] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 10:37 "Samakan P-R ke Mercator dulu sebelum push". Push ditahan, tanpa commit/push.
+- What: adapter+renderer rel gate seam P-R Mercator, deklarasi world_proyeksi/tile_world_ref.
+- Why: seam proyeksi batas P-R->P-02 hilang; satu sumber DEM Mercator dari tile Rel sampai Baghdad, yang berubah hanya labeling kurva 30s.
+- Tests: test_rel_prolog + run_fixtures 04-P seam negatif; bukti klip/contact sheet/checklist 12 butir di asal-aset UJI.
+
+## [1.14.7] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 09:56 "Unduh tile DEM world, Mercator pakai DEM murni". Push ditahan, tanpa commit/push.
+- What: bukti P-02 render ulang panel world DEM murni satu proyeksi, label/font kurva 30s, gate satu-proyeksi/flicker/timing PASS.
+- Why: satu sumber DEM satu proyeksi leg world->Baghdad, yang berubah hanya labeling persis 30s, tanpa glip-glip.
+- Tests: test_render_panel_dem clamp+kompat PASS; gate04 0 FAIL HELD; adapter held17 ditolak0; render P-02 PASS; assembly qc PASS; gate08 jalur/tepi/kontinuitas/timing/satu-proyeksi/flicker nol temuan; checklist 12/12.
+
+## [1.14.6] - 2026-12-28
+
+- Who: Kowalski, koreksi Skipper 2026-12-28 09:25 label/font belakangan + glip-glip + world DEM Mercator "Gapapa" + "yang berbeda harusnya di labelingnya". Push ditahan, tanpa commit/push.
+- What: blend kontinu smoothstep frac piramida satu sumber Mercator (bukan jendela 8 frame pop), target anchor geografis pusat kamera, gate satu-proyeksi + timing dua arah di renderer/adapter, resep panel diteruskan adapter.
+- Why: tangga beda proyeksi + pop batas panel = glip-glip; zoom bukti 6,0 dtk = label/font belakangan dari 30s 3,0 dtk.
+- Tests: test_grammar_temporal_30s (negatif dua arah + satu-proyeksi + flicker).
+
+## [1.14.5] - 2026-12-28
+
+- Who: Kowalski, cacat Skipper 2026-12-28 08:59 WIB zoom tidak smooth + line kota muncul sebelum zoom selesai; model 30s acuan. Push paket 1 ditahan, tanpa commit/push.
+- What: grammar span log-utuh satu easing beat, posisi panel dari span frame, batas blend dari span panel, frame_km font/wash span x 93, skala pin 30s, gate kontinuitas/timing di renderer+adapter, info pemetaan_span+alpha_furniture.
+- Why: jatah e sama besar per langkah panel = kecepatan zoom patah + road/label penuh sebelum settle; 30s log-linear utuh.
+- Tests: test_grammar_temporal_30s + test_plan_ke_beat.
+
+
+## [1.14.4] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 08:36 WIB "Tajamkan tengah zoom dulu sebelum push". Push ditahan, tanpa commit/push.
+- What: renderer panel resolusi native (tidak resize turun ke frame sebelum warp; crop _warp_membesar di piksel native); gate cek_rasio_upscale_zoom model_30s di render_sekuens + adapter plan_ke_beat (lebar_px dari MANIFEST panel_px); target anchor layar lerp panel awal->akhir (target_anchor_layar) dan posisi label/pin relatif anchor per panel diskala span, supaya panel perantara berpusat geser tidak membuat anchor/furniture detour; ambang Robinson world span>=180. Contoh plan P-02 tangga panel 360->120->64->40->24.
+- Why: tengah zoom blur warp 15x + detail panel dibuang resize turun; panel perantara dari sumber menajamkan tanpa sharpen/patch dan tanpa inset detail-awal (prototipe detail-awal terbukti patch/ghost, ditolak).
+- Tests: test_grammar_temporal_30s + test_plan_ke_beat PASS (tangga lama FAIL gate upscale).
+## [1.14.3] - 2026-12-28
+
+- Who: Kowalski, cacat Skipper 2026-12-28 08:20 WIB zoom world->Baghdad ngezoom ke Madagaskar baru berganti ke Baghdad; push paket 1 ditahan, tanpa commit/push/render full.
+- What: panel sekuens wajib `proyeksi` (world robinson1920, DEM mercator); grammar_temporal_30s xy_robinson1920 (tabel RX/RY base_map_palet_v4) + xy_dari_lonlat_panel + cek_jalur_kamera (span>60 non-Robinson FAIL, anchor_xy >12px dari proyeksi anchor_lonlat FAIL, anchor layar monoton mendekati anchor akhir FAIL bila menjauh); render_sekuens menolak jalur gagal + info anchor_layar per frame. plan_ke_beat menghitung anchor/label/pin/banner per proyeksi panel dan menolak panel span>60 non-Robinson. Aturan camera-rules.
+- Why: anchor Baghdad panel world dihitung Mercator (1196.59,599.84) padahal gambar world Robinson; titik itu di Madagaskar, zoom berlabuh salah lalu lompat. Robinson benar (1173.89,348.32).
+- Tests: test_grammar_temporal_30s PASS (anchor Madagaskar lama FAIL, panel world Mercator FAIL, Robinson PASS); test_plan_ke_beat PASS (P-02 panel0 robinson1920 anchor 1173.89,348.32).
+## [1.14.2] - 2026-12-28
+
+- Who: Kowalski lane REL, cacat Skipper bukti prolog mulai langsung world. Tanpa commit/push/render full; grammar_temporal_30s/warp_cakupan/gate_aturan tidak disentuh.
+- What: plan_ke_beat memetakan peran rel + rel_prolog jadi beat {kode, urutan_prolog, rel_prolog{thumbnail,timeline,world,tile_prolog,tile_rect_collage,map_rect_collage,fase,subtitle,durasi_detik}} dengan resolusi manifest 03 (collage timeline status test = HELD mode uji, final ditolak; beat rel tanpa urutan_prolog persis ditolak FAIL, bukan unmapped). render_frame_peta menerima beat rel_prolog -> segmen mp4 1920x1080@24 bersih subtitle/label UJI (burn-in 07): thumbnail hold -> timeline hold -> match-zoom dua layer satu kamera log-linear ease in-out tile rect -> world non-wash hold; deklarasi urutan_prolog/fase/aset/subtitle_terbakar false/cue SFX momen zoom. Script lama rel_timeline_zoom_ke_world.py (hardcode clone bersih/your_files + bakar subtitle) tidak dipakai apa adanya, geometri kameranya saja dari rect beat. Tes test_rel_prolog + test_plan_ke_beat diperbarui.
+- Why: jalur rel prolog putus di adapter (unmapped) dan renderer tidak punya segmen rel, sehingga bukti mulai langsung world.
+
+## [1.14.1] - 2026-12-28
+
+- Who: Kowalski lane BLEND, cacat Skipper frame 4s bukti prolog (kotak inset panel span24 kanan atas). Tanpa commit/push/render full; file lane rel/gate08 tidak disentuh.
+- What: grammar_temporal_30s tidak lagi blend_langkah panel berikut sepanjang frac zoom; di luar jendela base = warp panel kini saja, settle akhir = panel terakhir utuh. Blend coverage panel berikut hanya jendela 8 frame setara sebelum batas langkah panel internal (>2 panel, faktor_blend_batas_panel) dengan coverage feathered; jendela 7 frame awal/8 frame akhir tetap full-frame ke panel tetangga utuh. Info per frame (masuk deklarasi info_perubahan render_frame_peta) memuat blend_panel_berikut_faktor + tepi_panel{maks_gradien_coverage,ambang_gradien_coverage,status,jendela,batas_panel} supaya gate 08 bisa menolak tepi keras. Konstanta BLEND_AWAL/AKHIR_ZOOM_FRAME diimpor dari model_30s (satu rumah). Aturan dipropagasi camera-rules.
+- Why: blend sepanjang frac menampilkan panel berikut sebagai inset bertepi kotak keras di tengah zoom; model 30s hanya blend ujung 7/8 frame.
+- Tests: test_grammar_temporal_30s PASS — frame tengah zoom frac~0,5 (2 panel) nol piksel inset panel berikut + tepi gradien 0 PASS, jendela batas panel (3 panel) gradien 0,0321 <= ambang 0,08 PASS, settle akhir panel terakhir utuh; test_warp_cakupan PASS (feathered 0,0137 PASS, coverage keras sintetis 1,0 FAIL QC).
+
+## [1.14.0] - 2026-12-28
+
+- Who: Kowalski Lane B, paket 1 engine komponen B (rencana 2026-12-28); lima vonis terkunci Skipper 07:03 WIB jadi dasar. Tanpa commit/push/render full.
+- What: plan_ke_beat.py baru (plan 04 geometri + kata_ts VO 02 + manifest aset 03 -> beat JSON sekuens kontinu/still war-micro render_frame_peta): xy_panel/anchor_xy Mercator dari lonlat+bbox, span dari bbox, subtitle gap-fill, chip tahun_layar+carry-forward dinyatakan+chip_tengah, areas mask_ref+deklarasi_warna, disebut_vo_detik kata_ts (+estimated dinyatakan), resolusi path manifest 03, asal_aset per beat. Menolak label <23, overlay >5%, base komposit/plain tier, aset superseded/tidak ada, bukti G-SHOT tidak cocok (exit 1), final tanpa bukti; mask TEST/banner UJI/panel uji HELD FINAL dan hanya jalan mode uji berlabel; beat tahan HELD (keputusan Skipper terbuka), banner sekuens NOT MEASURED dinyatakan (still rename layer*_ref). Tes test_plan_ke_beat + fixtures dummy (panel Lane A belum ada). Konstanta label kaya lokal TODO pindah model_30s (milik Lane A paket ini).
+- Why: adapter_04_05 tidak menghasilkan beat JSON renderer; jalur plan->renderer putus di geometri yang tidak bisa dihitung dari plan lama.
+
 ## [1.13.6] - 2026-12-28
 
 - Who: Kowalski lane B, lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.

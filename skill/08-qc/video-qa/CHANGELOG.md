@@ -1,5 +1,65 @@
 # Changelog — video-qa
 
+## [1.16.13] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.
+- What: gate_aturan sonnet_1_9 LOCKED audit, checklist pra-tampil 22 butir FAIL-anywhere, registri cacat r-x untuk beda Sonnet 1-9.
+- Why: Sonnet membuktikan bukti paket 1 masih beda klip 30s pada nama-pin, sungai, gelombang, label wilayah, wash, artefak, pin, subtitle/chip, world furniture.
+- Tests: lihat asal-aset bukti UJI Sonnet 1-9 (gate/tes/render/contact sheet per waktu).
+
+## [1.16.12] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:08 "transisi munculnya kota kota... font nama kotanya... seperti ini juga" + izin lanjut worktree 11:11. Push ditahan, tanpa commit/push.
+- What: kurva visual furniture 30s (penting alpha1 sejak world, negara/cerita/jalan 32->25, tambahan 30->24), label kota default samping pin, pin penting kecil di world, halo kota 1px, gate timing deklarasi lama FAIL dua arah, checklist 13 butir transisi-kota-30s, registri cacat q.
+- Why: ramp lama salah terhadap visual klip 30s; hanya Baghdad sejak world, kota lain masuk akhir zoom.
+- Tests: test_grammar_temporal_30s PASS; bukti klip/contact sheet crop kota/checklist 13 butir di asal-aset UJI.
+
+## [1.16.11] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 10:37 "Samakan P-R ke Mercator dulu sebelum push". Push ditahan, tanpa commit/push.
+- What: gate_aturan seam P-R Mercator + registri cacat p.
+- Why: seam proyeksi batas P-R->P-02 hilang; satu sumber DEM Mercator dari tile Rel sampai Baghdad, yang berubah hanya labeling kurva 30s.
+- Tests: test_rel_prolog + run_fixtures 04-P seam negatif; bukti klip/contact sheet/checklist 12 butir di asal-aset UJI.
+
+## [1.16.10] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 09:56 "Unduh tile DEM world, Mercator pakai DEM murni". Push ditahan, tanpa commit/push.
+- What: gate_aturan tidak lagi mewajibkan world Robinson; registri/checklist DEM murni, checklist 12/12.
+- Why: satu sumber DEM satu proyeksi leg world->Baghdad, yang berubah hanya labeling persis 30s, tanpa glip-glip.
+- Tests: test_render_panel_dem clamp+kompat PASS; gate04 0 FAIL HELD; adapter held17 ditolak0; render P-02 PASS; assembly qc PASS; gate08 jalur/tepi/kontinuitas/timing/satu-proyeksi/flicker nol temuan; checklist 12/12.
+
+## [1.16.9] - 2026-12-28
+
+- Who: Kowalski, koreksi Skipper 2026-12-28 09:25 label/font belakangan + glip-glip + world DEM Mercator "Gapapa" + "yang berbeda harusnya di labelingnya". Push ditahan, tanpa commit/push.
+- What: gate satu_proyeksi_zoom + timing_furniture dua arah; registri cacat n (overcorrection belakangan) + o (glip-glip); checklist pra-tampil 12 butir (+satu-sumber-flicker).
+- Why: preventif label/font belakangan dan peta glip-glip tidak terulang; yang berubah hanya labeling.
+- Tests: test_grammar_temporal_30s (negatif dua arah + satu-proyeksi + flicker).
+
+## [1.16.8] - 2026-12-28
+
+- Who: Kowalski, cacat Skipper 2026-12-28 08:59 WIB zoom tidak smooth + line kota muncul sebelum zoom selesai; model 30s acuan. Push paket 1 ditahan, tanpa commit/push.
+- What: gate_aturan kontinuitas_zoom + timing_furniture (pemetaan_span wajib log-utuh zoom >2 panel, panel sekuens adapter ikut dinilai); registri cacat l/m; checklist pra-tampil 11 butir.
+- Why: preventif cacat smoothness/timing furniture tidak terulang.
+- Tests: test_gate_20261227 + test_checklist_pra_tampil.
+
+
+## [1.16.7] - 2026-12-28
+
+- Who: Kowalski lane preventif cacat, perintah Skipper 2026-12-28 08:39 WIB "Catatan cacat seperti ini tolong dipreventif agar tidak cacat lagi"; tanpa commit/push/render full.
+- What: registri cacat baru creator/support/registri-cacat.md (11 cacat yang Skipper tangkap: urutan Rel hilang, kotak inset panel berikut, anchor Madagaskar, tengah zoom blur/upscale panel kini, pin/road geser, tint wash berlubang, label di bawah wash, wash biru laut, plain tier tanpa izin, banner diklaim terpakai dari frame manual, C3c diklaim terkunci; penyebab akar + gate/cek pencegah terverifikasi grep + tes negatif persis + status otomatis/manual). Checklist pra-tampil wajib review-qc/scripts/checklist_pra_tampil.py atas asal-aset bukti: 9 butir kunci (claim-test-frame, asal-aset-frame, status-uji-terkunci, urutan-terkunci, anchor-proyeksi, rasio-upscale, georeferensi-pin-road, cakupan-tint, layer-label-wash) format "- [x] <butir>: <hasil PASS/FAIL/angka>", hilang/tanpa hasil/FAIL exit 1, --template mencetak templat. Propagasi video-qa-rules + review-checklist: bukti tidak boleh diklaim selesai/ditunjukkan sebelum checklist lulus dan hasil cek tertulis di asal-aset.
+- Why: cacat yang sama tertangkap mata Skipper sesudah gate lolos; preventif wajib tercatat per cacat, dan gate yang belum ada (rasio upscale jalur renderer sah, klaim banner terpakai, klaim terkunci umum) ditulis BELUM ADA apa adanya, ditutup sementara checklist manual.
+- Tests: tests/test_checklist_pra_tampil.py PASS (lengkap exit 0, hilang satu butir exit 1 menyebut butirnya untuk 9/9 kunci, tanpa hasil/belum centang FAIL, hasil FAIL ditolak, template memuat 9 butir dan template kosong belum lulus).
+## [1.16.6] - 2026-12-28
+
+- Who: Kowalski, cacat Skipper zoom ke Madagaskar 2026-12-28; push paket 1 ditahan, tanpa commit/push/render full.
+- What: gate_aturan cek jalur_kamera atas panel terdeklarasi (proyeksi sah, span>60 robinson1920, anchor ada, anchor_xy <=12px proyeksi anchor, monoton mendekati anchor akhir). Aturan video-qa-rules.
+- Why: gate lama tidak memeriksa proyeksi panel/jalur anchor; zoom salah labuh lolos.
+- Tests: test_gate_20261227 PASS FAILURES none (anchor Madagaskar FAIL jalur_kamera, Robinson PASS).
+## [1.16.5] - 2026-12-28
+
+- Who: Kowalski Lane GATE08, paket 1 integrasi; tanpa commit/push.
+- What: gate_aturan dua gate baru. `rel_prolog`: urutan rel prolog wajib persis ["rel-thumbnail","rel-timeline","match-zoom-tile-prolog","world-non-wash"]; beat/deklarasi prolog atau rel tanpa urutan_prolog, urutan salah/kurang/bertentangan, tile_prolog bukan world-map/tidak dinyatakan, bukti segmen prolog tanpa fase rel-thumbnail+rel-timeline+match-zoom = FAIL (frame bukti tanpa rel FAIL); field urutan_prolog + rel_prolog{fase,tile_prolog} dibaca toleran bentuk dari beat/deklarasi render bersarang; rel-fullscreen antarblok bukan urutan prolog. `tepi_panel`: deklarasi/info sekuens tepi_panel{maks_gradien_coverage,status} lane blend dinilai di mana pun dinyatakan — status bukan pass FAIL, coverage fraksi 0-1 di atas ambang checker bersama model_30s 0,08 FAIL (angka checker, bukan Skipper); beat zoom kontinu tanpa deklarasi = FAIL NOT MEASURED (temuan gate, bukan lolos diam-diam) karena tepi panel terlihat = FAIL perintah Skipper dan tanpa ukur tidak terbukti tidak terlihat. Kode rel_prolog/tepi_panel masuk KODE_LOCKED audit_shotplan_qc; aturan dipropagasi ke video-qa-rules + checklist + SKILL; fixture beat_sah berdeklarasi sah + 18 cek positif/negatif baru test_gate_20261227.
+- Why: frame bukti prolog tanpa rel dan tepi panel terlihat lolos QC tanpa deklarasi terukur; gate tertutup gagal (fail-closed) menutup keduanya.
 ## [1.16.4] - 2026-12-28
 
 - Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.

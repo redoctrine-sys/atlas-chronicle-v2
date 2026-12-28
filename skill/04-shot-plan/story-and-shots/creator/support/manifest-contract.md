@@ -42,7 +42,7 @@ text), `wash_state: wash|non-wash|tidak-relevan`, `palet`, and on
 map beats `zoom_frame_km` numerik km equal to beat `frame_km`
 (missing FAIL render, WARN sheet). `environment` dipakai must
 declare `palet: palet-v4` and `wash_state` matching `mask[]`.
-Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v2.0.0.json` (v1.0.0 SUPERSEDED) |
+Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v3.0.0.json` (v2.0.0/v1.0.0 bentuk lama) |
 
 ## Skema kanonik 04–08 (review Opus P0-5/P0-7, 2026-12-28)
 
@@ -191,6 +191,166 @@ Map beats also carry, checked by G-SHOT item 23:
   the gate refuses honestly, it never reads the [LOCKED] composite
   PNG as a render base.
 
+Geometri renderer sekuens (paket 1 Lane B, 2026-12-28,
+rencana komponen B): beat peta kontinu wajib membawa
+geometri yang selama ini tidak bisa dihitung adapter dari
+plan — `05-video-creator/motion/creator/scripts/
+plan_ke_beat.py` mengubahnya jadi beat JSON
+`render_frame_peta.py` (`sekuens{panel,areas,labels,pin,
+jalan,chip,subtitle,zoom,durasi_detik}`), dan gate 04
+memvalidasi field ini (`check_geometri_renderer`) supaya
+adapter bukan gate bayangan. Kosong = FAIL render / WARN
+sheet; bentuk salah FAIL semua stage. Contoh:
+`result/shot-manifest/20261228-...-prolog-contoh-
+inventaris-v3.0.0.json` (v2.0.0 bentuk sebelum geometri;
+v3 memakai fixture dummy panel/mask, mode_uji, HELD FINAL
+— panel DEM Lane A BELUM ADA, bukan panel produksi).
+
+- `panel[]{base_ref, bbox, span_deg, frame_km,
+  anchor_lonlat}` panel langkah zoom kontinu (≥2 untuk
+  zoom-in/out/pan): `base_ref` id manifest 03 (path base
+  tidak dikarang adapter; entri `jenis_base: polos` +
+  sha256 adalah bukti polos §1D, komposit/plain-tier
+  ditolak), `bbox [lon0,lat0,lon1,lat1]` georeferensi
+  panel, `span_deg` = lebar bbox (span dari bbox, tidak
+  ada rumus sah frame_km→span), `frame_km` panel pertama
+  = `zoom.dari_km` dan panel terakhir = `zoom.ke_km`,
+  span mengecil pada zoom-in / membesar pada zoom-out,
+  `anchor_lonlat [lon,lat]` jangkar zoom di dalam bbox
+  (nama `pusat` saja tidak cukup; adapter menghitung
+  `anchor_xy` Mercator). Pengecualian sempit leg world
+  §1O vonis 15 [LOCKED Skipper 2026-12-27 19:58]: `panel[0]`
+  nominal dunia `frame_km>=8000` boleh base komposit world
+  terkunci NE+SR grade v4 bila `deklarasi_model_30s.
+  base_zoom_leg` persis `ne-sr-grade-v4-world-ke-menengah-
+  syarat-1o` dan panel akhir menengah/dekat DEM `polos`;
+  gate 04 + adapter menolak komposit di panel lain/flash
+  (diimplementasikan integrasi paket 1 2026-12-28).
+  **Definisi frame_km disamakan
+  integrasi paket 1 2026-12-28:** `frame_km` beat dan
+  `panel[].frame_km` = **nominal zoom beat** (`panel[0] ==
+  dari_km`, `panel[-1] == ke_km == frame_km` beat; contoh
+  span 24° → nominal 2000, span 12° → nominal 800), sedangkan
+  lebar geografis panel aset dicatat meta panel + MANIFEST
+  03 sebagai **`frame_km_panel = span_deg × 93`** (span 24°
+  → 2232, span 12° → 1116) bersama `span_deg`. Dua besaran
+  beda, tidak saling menggantikan; `panel[].frame_km_panel`
+  opsional di plan, bila dinyatakan checker mewajibkan
+  `== span_deg × 93`. Checker `panel[-1].frame_km == ke_km`
+  tetap.
+- `zoom.mulai_detik` + `zoom.durasi_detik` timing zoom
+  detik dari awal beat, `mulai+durasi ≤ durasi_detik`
+  beat. Beat kontinu `gerak: tahan` **HELD** render:
+  grammar sekuens belum mendukung beat tahan panel
+  tunggal dan keputusan Skipper masih terbuka (panel
+  tunggal didukung vs plan wajib dua panel sama, rencana
+  paket 1 keputusan 9) — dukungan tidak dikarang di gate
+  maupun adapter.
+- `labels[]{kelas, teks, lonlat, offset_xy?, set?,
+  sudut?, sudut_tactical?, tinggi?, tinggi_tactical?,
+  offset_xy_tactical?}`, `pin[]{aset_ref, lonlat, tinggi,
+  kelas?, set?, tinggi_tactical?}`, `jalan{aset_ref, bbox,
+  set?}|null` — atau satu `dataset_geometri_ref` (id
+  manifest 03; isi dataset inline `dataset{labels,pin,
+  jalan}` di entri manifest atau file JSON asetnya;
+  inline+dataset dobel FAIL). `kelas` label kosakata ramp
+  renderer `negara|geografi|pegunungan|laut|danau|sungai|
+  kota-penting|kota-cerita|kota-tambahan|jalan` —
+  `kelas: wilayah` FAIL (KeyError renderer, jebakan
+  contoh v2; pakai `negara`), pin `xy` mentah tanpa
+  `lonlat` FAIL (posisi `xy_panel` dihitung adapter dari
+  lonlat+bbox panel, Mercator). `set:
+  region|tactical|bersama`. Furniture `city-pin` mewajibkan
+  `pin[]`, furniture `road` mewajibkan `jalan` ber-bbox
+  (di-warp per frame, tidak ditempel statis). Label
+  <23 pada `frame_km<8000` FAIL render sebelum render
+  (kepadatan kaya-30s §1O; label tergambar tetap dicek
+  renderer, deklarasi saja tidak cukup). Field lama
+  `label_renderer_contoh` superseded bentuk ini (WARN).
+- `mask_ref[]{negara, ref, tahun, kata_pemicu_wash,
+  mask_panel_ref?}` satu entri per negara `mask[]`: `ref`
+  id manifest 03 file mask, `tahun` int snapshot mask,
+  `kata_pemicu_wash` kata/frasa di VO beat (adapter
+  menghitung `disebut_vo_detik` dari kata_ts VO 02;
+  tanpa kata_ts proporsional + flag estimated dinyatakan),
+  `mask_panel_ref` opsional list sepanjang `panel[]`
+  (`null` = panel tanpa mask). Warna/`hilang_setelah_
+  detik` tetap dari `deklarasi_warna.wash` per negara.
+- `pasukan[].posisi{lonlat, tinggi?}` posisi pasukan/
+  banner (tinggi wajib untuk banner still; posisi tidak
+  dikarang adapter). Banner di sekuens kontinu **NOT
+  MEASURED** (grammar belum menggambarnya, di luar paket
+  1 usulan rencana keputusan 8): adapter memvalidasi
+  posisi + menyatakan NOT MEASURED di report, banner
+  still di-rename `layer1_ref/layer2_ref → layer1/layer2`.
+- `chip_tengah[]{detik, teks, tahun_berubah}` chip tahun
+  berubah di tengah beat (detik urut naik di dalam beat);
+  chip awal beat dihitung adapter dari `tahun_layar` +
+  carry-forward antar-beat yang dinyatakan di report.
+  Subtitle renderer dari `subtitle_kartu` + gap-fill kartu
+  kosong pada jeda antar/sesudah kartu.
+- Status aset geometri dibaca dari manifest 03, bukan
+  deklarasi beat: mask TEST, banner UJI, dan panel uji
+  **HELD apa adanya** di render (vonis 5 + panel belum
+  vonis mata), tidak lolos FINAL dan tidak dapat bukti
+  G-SHOT; header `mode_uji: true` membuat aset TEST/UJI
+  HELD berlabel (pratinjau UJI), bukan PASS. Adapter mode
+  final wajib bukti G-SHOT render hash-bound dan menolak
+  beat beraset belum terkunci; mode uji mengeluarkan beat
+  berlabel `mode_uji` + `asal_aset[]` per beat. Peran
+  still/data bukan beat renderer ini (unmapped di report
+  adapter, tidak dikarang); peran rel prolog dipetakan
+  adapter (skema di bawah), rel antarblok bukan jalur
+  adapter (assembly 07).
+
+Urutan prolog terkunci (lane REL, 2026-12-28; cacat bukti
+prolog mulai langsung world): beat prolog pertama/peran
+rel wajib membawa urutan terkunci Rel Thumbnail -> Rel
+Timeline (tile prolog = world map, prolog+epilog di rel)
+-> match-zoom tile prolog -> world non-wash -> zoom
+kontinu beat berikutnya, sebagai field mesin:
+
+- `urutan_prolog: ["rel-thumbnail", "rel-timeline",
+  "match-zoom-tile-prolog", "world-non-wash"]` persis;
+  hilang/tertukar FAIL gate 04 semua stage + adapter
+  menolak beat rel tanpa urutan persis (bukan unmapped).
+- `rel_prolog{thumbnail_ref, timeline_ref, world_ref,
+  tile_prolog: "world-map", tile_rect_collage,
+  map_rect_collage, fase[{nama, durasi_detik}]}`: tiga ref
+  id manifest 03 (Baghdad: gabungan rel-thumbnail LOCKED,
+  collage gabungan rel-timeline v1.5.0 status manifest
+  test — model v7 LOCKED, render gabungan menunggu vonis,
+  HELD mode uji/final ditolak — dan world palet v4
+  LOCKED), rect dalam koordinat collage, `fase` urut
+  persis `urutan_prolog` dan jumlah durasinya =
+  `durasi_detik` beat (contoh P-R 1.5+1.5+3.2+0.8 = 7.0).
+  `tile_prolog` selain `world-map` FAIL (tile prolog
+  bukan still, Skipper 2026-12-27 14:19).
+- `aset_ref` wajib memuat ketiga ref; inventaris
+  `rel-thumbnail`/`rel-timeline`/`environment` dipakai
+  ber-ref persis file itu (environment `wash_state:
+  non-wash`, `palet: palet-v4`).
+- Adapter memetakan jadi beat `{kode, urutan_prolog,
+  rel_prolog{thumbnail, timeline, world, tile_prolog,
+  tile_rect_collage, map_rect_collage, fase, subtitle,
+  durasi_detik}}`; renderer `render_frame_peta.py`
+  menghasilkan segmen mp4 1920x1080@24 bersih subtitle +
+  tanpa label UJI terbakar (burn-in assembly 07),
+  deklarasi memuat urutan/fase/aset/`subtitle_terbakar:
+  false`/cue SFX momen match-zoom. Script lama
+  `rel-timeline/creator/scripts/
+  rel_timeline_zoom_ke_world.py` (hardcode path clone
+  bersih/your_files + bakar subtitle/UJI/chip) bukti
+  teknik kamera saja, bukan jalur produksi.
+- Batas: gate memaksa skema ini pada beat prolog
+  (blok prolog/kode P-R/bagian prolog) dan beat rel yang
+  mendeklarasikannya; rel transisi antarblok tanpa
+  deklarasi prolog tidak dipaksa urutan prolog di gate,
+  tetapi adapter `plan_ke_beat` menolaknya (jalurnya
+  assembly 07). Contoh: `result/shot-manifest/
+  20261228-...-prolog-contoh-inventaris-v3.0.0.json`
+  beat P-R.
+
 Longest empty gap (jeda kosong terpanjang) [TEST 2026-12-26 Opus
 A6, item 22]: generated by the checker from timed known internal
 beats on map beats (head 0→first, interior, tail
@@ -249,8 +409,9 @@ Field mapping to 07/08: `kode`→`id`, `vo`→`teks_kanon`,
 
 Troop beats: `pasukan[]{pihak, pemimpin, unit, aksi, kata_pemicu,
 mulai, selesai, gerak|kontak, wujud, varian, induk, label_asal,
-warna, banner{bentuk, warna_kain, tekstur, layer1_ref,
-layer2_ref, coa_centered, margin_px}}` — a listed party
+warna, posisi{lonlat, tinggi?}, banner{bentuk, warna_kain,
+tekstur, layer1_ref, layer2_ref, coa_centered, margin_px}}`
+(posisi paket 1 Lane B, lihat geometri renderer di atas) — a listed party
 with neither motion nor contact that beat must not be drawn or
 legended; the gate fails it so the plan removes it.
 Representation follows zoom (§1A): `wujud: banner` cloth marks

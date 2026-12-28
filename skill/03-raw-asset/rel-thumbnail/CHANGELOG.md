@@ -1,5 +1,11 @@
 # Changelog — rel-thumbnail
 
+## [1.3.1] - 2026-12-28
+
+- Who: Kowalski lane REL, cacat Skipper bukti prolog mulai langsung world. Tanpa commit/push.
+- What: rel-thumbnail-rules mencatat jalur render prolog kini ada: gabungan terkunci fase pertama urutan prolog (plan 04 rel_prolog.thumbnail_ref -> adapter plan_ke_beat -> segmen bersih render_frame_peta, burn-in 07), dengan batas jujur render ulang gabungan dari layer tetap BELUM TERBUKTI (bukan script komposit).
+- Why: permukaan thumbnail terkunci sebelumnya tidak punya jalur render produksi yang tercatat; bukti prolog melewatkannya.
+
 ## [1.3.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

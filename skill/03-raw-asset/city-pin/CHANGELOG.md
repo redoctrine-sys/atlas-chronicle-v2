@@ -1,5 +1,12 @@
 # Changelog — city-pin (formerly castle)
 
+## [1.4.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.
+- What: hierarki Sonnet 7 memakai tier terkunci: Baghdad besar 58px, penting sedang merah 30px, sekunder kecil cokelat 22px; target world merah-putih code tidak dikarang karena marker code dilarang.
+- Why: Sonnet membuktikan bukti paket 1 masih beda klip 30s pada nama-pin, sungai, gelombang, label wilayah, wash, artefak, pin, subtitle/chip, world furniture.
+- Tests: lihat asal-aset bukti UJI Sonnet 1-9 (gate/tes/render/contact sheet per waktu).
+
 
 ## [1.4.0] - 2026-12-27
 

@@ -157,13 +157,27 @@ plan + measurements in `support/tier-render-plan.md`, script
 `scripts/tier_render.py`. Newer wins over any older baked-layer
 wording below (episode-1 v4 lock stands for ep1 only).
 
-- Plain base = parchment + DEM relief + coastline/rivers only.
-  Wash, territory/city/sea labels, compass, border, title,
-  subtitle and credit are separate layers composited over it,
-  never baked into a base. The §1L sheet/frame world v4 are
-  reference look, not plain bases; plain base tiers are BELUM ADA. The old
-  `--polos` render mode still bakes wash + sea labels + credit
-  and does not satisfy this section.
+- Plain base = parchment + DEM relief + coastline only (rivers are
+  their own alpha layer, §1N layer sungai-jalan above wash, never
+  baked into the panel). Wash, territory/city/sea labels, compass,
+  border, title, subtitle and credit are separate layers composited
+  over it, never baked into a base. The §1L sheet/frame world v4 are
+  reference look, not plain bases. Panel DEM per lokasi kini ada
+  jalur rendernya status **UJI** (Lane A paket 1 2026-12-28, belum
+  vonis mata Skipper): `scripts/render_panel_dem.py` (DEM Terrarium
+  cache saja default, tile kurang = exit 2 BELUM ADA tanpa unduhan/
+  pengisian median; zoom tile densitas ≥1,5×; bbox aktual diasert
+  sama diminta) + `scripts/palet_v4_grade.py` (grade §1L persis,
+  diekstrak dari script sheet lama yang tidak disentuh) + sungai
+  alpha terpisah warna v4 + meta skema `panel-dem/1`. Panel pertama
+  Baghdad span 24°/12° lebar 2560 (usulan rencana, keputusan lebar
+  tertunda Skipper) terdaftar MANIFEST kind `base-map-panel-dem`,
+  `jenis_base: polos`, `status_kunci: "UJI"` — ada ≠ terkunci,
+  klaim panel terkunci sebelum vonis mata FAIL. `plain_tier.py`
+  **superseded-untuk-base**: hanya sea v4 di atas kit lama +
+  wash/sungai biru lama, bukan jalur panel polos lagi (header
+  script ditandai). The old `--polos` render mode still bakes wash
+  + sea labels + credit and does not satisfy this section.
 - Zoom is rendered in tiers: each tier is a fresh DEM + vector
   render at full frame size for its span, swapped at matched scale
   during the continuous zoom (no crossfade/dissolve); one raster is never scaled through the zoom.
@@ -195,9 +209,11 @@ wording below (episode-1 v4 lock stands for ep1 only).
   `jenis_base: komposit|polos` (asset-manifest entry wins; the
   locked world PNG entries carry `jenis_base: komposit`).
   Composite HELDs a continuous-zoom sheet and FAILs render;
-  plain tiers remain BELUM ADA until a tier render exists.
-  `resep_base` bila dideklarasikan wajib `palet-v4` (§1L);
-  resep lama FAIL.
+  `polos` sah hanya dengan entri MANIFEST `jenis_base: polos` +
+  sha256 panel (gate 04, tidak dilonggarkan) — panel DEM UJI
+  di atas memenuhi bukti itu, status UJI-nya tetap menghalangi
+  klaim terkunci/FINAL sampai vonis mata. `resep_base` bila
+  dideklarasikan wajib `palet-v4` (§1L); resep lama FAIL.
 
 ## §1L Base map palet v4 — canonical home [LOCKED Skipper 2026-12-27 15:03 WIB]
 
@@ -584,7 +600,28 @@ sebelumnya):
   bukan dissolve antar skala penuh; zoom bersih tanpa blend
   ujung menyimpang dari model acuan. Deklarasi wajib
   blend_awal_zoom_frame:7 + blend_akhir_zoom_frame:8, gate
-  model_30s FAIL bila 0/hilang/berbeda.
+  model_30s FAIL bila 0/hilang/berbeda. **Panel berikut
+  dilarang tampil sebagai inset sepanjang zoom** (cacat
+  Skipper 2026-12-28 frame 4s bukti prolog: kotak inset
+  panel span24 kanan atas karena blend coverage sepanjang
+  frac zoom bertepi keras): blend coverage panel berikut
+  hanya jendela 7 frame awal / 8 frame akhir zoom
+  (full-frame ke panel tetangga utuh) dan/atau jendela
+  8 frame setara sebelum batas langkah panel internal
+  (>2 panel); di luar jendela base = warp panel kini saja,
+  settle akhir = panel terakhir utuh. Di dalam jendela
+  coverage wajib feathered (blur alpha, warna tepi panel
+  diperpanjang) sehingga tidak ada tepi kotak keras.
+  Tepi terukur: renderer mencatat
+  `tepi_panel:{maks_gradien_coverage,ambang_gradien_
+  coverage,status,jendela,batas_panel}` per frame di
+  info/deklarasi (qc_tepi_panel/cek_tepi_panel
+  warp_cakupan.py; konstanta model_30s
+  BLEND_AWAL/AKHIR_ZOOM_FRAME, FEATHER_TEPI_PANEL_PX_1920,
+  AMBANG_GRADIEN_COVERAGE_TEPI_PANEL — feather+ambang
+  angka checker, bukan angka Skipper); status FAIL
+  (gradien coverage efektif > ambang; coverage keras
+  = 1,0) wajib ditolak gate 08.
 - Warna/relief mengikuti base palet v4 lembut manual; frame
   full lebih terang/keras = penyimpangan resep, cek §1L.
 - [LOCKED Skipper 2026-12-27 19:43 WIB "DEM dong", vonis
@@ -617,16 +654,27 @@ sebelumnya):
   derajat frame saat zoom berjalan, digambar segar per frame
   mengikuti proyeksi, alpha <=0,02 tidak digambar. Ambang
   span (derajat, alpha 0->1 saat span mengecil): label
-  wilayah/sungai/laut/geo region 52->37 lalu fade-out
+  wilayah/sungai/laut/geo region 32->25 lalu fade-out
   17,5->13,5; label tactical 18,5->14; label bersama
   region/tactical memakai alpha terbesar kedua ramp dan
   posisi/rotasi bermorfosis antar set; kota penting
-  130->75; kota cerita 56->39 (fade-out 17,5->13,5 bila
-  tidak ada di set tactical); kota tambahan 35->27 lalu
-  fade-out 17,5->13,5; kota tactical 18,5->14; jalan
-  region 42->31 fade-out 17,5->13,5, jalan tactical
-  18,5->14. Pin kota memakai alpha yang sama dengan
-  labelnya (pin+label masuk bersama, bukan pin dulu label
+  alpha 1 sejak world (pin ring kecil + label kanan pin
+  membesar bertahap); kota cerita 32->25 (fade-out
+  17,5->13,5 bila tidak ada di set tactical); kota
+  tambahan 30->24 lalu fade-out 17,5->13,5; kota
+  tactical 18,5->14; jalan region 32->25 fade-out
+  17,5->13,5, jalan tactical 18,5->14. Kurva visual ini
+  koreksi Skipper 2026-12-28 11:08 ("transisi munculnya
+  kota kota... font nama kotanya... seperti ini juga"):
+  hanya Baghdad terlihat sejak world sampai span +-35,
+  kota lain/road/negara/sungai masuk bersama sangat
+  akhir zoom; ramp lama 52->37/56->39/130->75 salah
+  terhadap visual klip 30s dan FAIL gate deklarasi.
+  Label kota default di samping pin baseline sejajar
+  pusat pin, offset eksplisit dihormati; halo font kota
+  1px (2px terlihat lebih tebal saat fade dari 30s).
+  Pin kota memakai alpha yang sama dengan labelnya
+  (pin+label masuk bersama, bukan pin dulu label
   menyusul). Prioritas tabrakan saat label masuk: negara >
   geo > laut/sungai > kota penting > cerita > tambahan;
   yang kalah tabrakan gugur frame itu, bukan digeser
@@ -679,7 +727,11 @@ sebelumnya):
     r=dia/2+3 outline 2px alpha 200 se-alpha pin-nya.
   * Font dinamis persis script: ukuran =
     base x (2000/frame_km)^0,18, clamp 0,72xbase s.d.
-    1,02xmaks kelas; frame_km = span_deg x 93.
+    1,02xmaks kelas; frame_km script model 30s = span_deg x 93
+    = frame_km_panel geografis panel aset (integrasi paket 1
+    2026-12-28: frame_km beat/panel[] plan = nominal zoom beat,
+    panel[-1].frame_km == ke_km; meta/MANIFEST mencatat
+    span_deg + frame_km_panel, dua besaran tidak dicampur).
   * Set region->tactical morph span 19->13,5 derajat:
     posisi/sudut label bersama + diameter pin lerp antar
     set, bukan ganti set mendadak.
@@ -722,8 +774,11 @@ sebelumnya):
     persegi tengah zoom. Perbaikan wajib: kanvas warp
     transparan RGBA, coverage dari alpha panel itu
     sendiri (`creator/scripts/warp_cakupan.py`:
-    warp_panel/coverage_dari_panel/blend_langkah +
-    gate piksel cek_coverage_luar_nol, toleransi nol).
+    warp_panel/coverage_dari_panel/blend_langkah
+    (feathered, hanya jendela blend 7/8/batas panel di
+    atas — bukan sepanjang frac zoom) + gate piksel
+    cek_coverage_luar_nol toleransi nol untuk coverage
+    mentah + cek_tepi_panel untuk gradien tepi blend).
     Menurunkan coverage dari kecerahan kanvas berwarna
     dilarang. Deklarasi `mask_coverage_luar_panel:0` +
     `bingkai_pucat:false` +
@@ -1437,3 +1492,22 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   (DEM) dan MANIFEST (Natural Earth SR_50M): cocokkan
   dengan script render sebelum teks kredit final; gambar
   terkunci tidak diubah [TEST pending Skipper].
+
+## Panel perantara tangga zoom (Skipper 2026-12-28 08:36)
+
+Panel DEM perantara span antara world dan region (contoh Baghdad
+span120/64/40, status UJI sampai vonis mata) dirender dari sumber DEM
+tile cache palet v4, terdaftar MANIFEST + meta panel-dem/1; pusat panel
+boleh digeser dari anchor asal bbox/anchor terdeklarasi dan catatan
+cache jujur di meta (tile kurang = BELUM ADA, unduh hanya izin eksplisit).
+Tangga panel zoom wajib lulus cek_rasio_upscale_zoom model_30s.
+
+- [QC 2026-12-28] model_30s satu rumah pemetaan span
+  log-utuh + ramp furniture 30s (RAMP_FURNITURE_30S) +
+  cek_kontinuitas_zoom/cek_timing_furniture; grammar
+  mengimpor, tidak menyalin angka ramp.
+
+
+## Sonnet 1-9 (2026-12-28)
+
+model_30s cek_sonnet_1_9 satu rumah: pasangan label-pin, sungai_ref panel, gelombang regional/lokal, label wilayah, wash opsi C border r6, pin hierarki, subtitle/chip, world furniture/atribusi; renderer sungai_rgba + label sekunder pudar. Konflik wash bertahan 30s vs vonis 4 dan tekstur Robinson vs DEM Mercator dicatat, kunci lama tidak dilanggar diam.

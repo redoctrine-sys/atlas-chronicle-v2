@@ -43,7 +43,17 @@ onsets (assembly-rules, VO placement).
   "format_file": "format/v<locked>.json",
   "font_dir": "peta/fonts/",
   "subtitle_names": ["Badr al-Din Lu'lu'"],
+  "episode_nomor": 2, "cakupan": "episode-penuh|klip-uji|sebagian",
+  "script_file": "naskah-terkunci.md",
   "jalur_renderer": "render_frame_peta.py",
+  "segments": [
+    {"id": "B01", "file": "seg/B01.mp4", "sha256": "<64hex>",
+     "width": 1920, "height": 1080, "fps": 24, "frames": 96,
+     "durasi_s": 4.0, "onset_s": 0.0, "subtitle_bersih": true,
+     "subtitle_terbakar": false,
+     "deklarasi": "seg/B01.deklarasi.json",
+     "deklarasi_sha256": "<64hex>", "status": "UJI",
+     "status_aset": {"mask": "TEST", "banner": "UJI"}}],
   "subtitle_dibakar_di": "07-assembly",
   "subtitle_terbakar": false,
   "status_kunci": {"mask": "TEST", "banner": "UJI"},
@@ -101,7 +111,11 @@ onsets (assembly-rules, VO placement).
      ]}
   ],
   "audio": {"vo_ref_lufs": -23.0,
-            "beds": [{"act": "act-1", "file": "audio/bed-act1.wav"}],
+            "beds": [{"act": "act-1", "file": "audio/bed-act1.wav",
+                      "anchor": "B1-01", "mulai_s": 0.0,
+                      "selesai_s": 60.0, "fade_in_s": 1.2,
+                      "fade_out_s": 2.0, "volume_db": -18.0}],
+            "room_tone_volume_db": -36.0,
             "sfx_cues": "sfx_cues.json", "cues": "cues.json",
             "room_tone": "audio/room.wav",
             "assets_dir": "audio",
@@ -250,3 +264,51 @@ Record before/after integrated loudness and true peak plus the
 exact commands in the render log. A loudnorm `output_i` figure is
 never reported as the result; the encoded file's ebur128 summary
 is.
+
+## Jalur ep2+ satu manifest (paket 1 Lane C 2026-12-28)
+
+Executor: `creator/scripts/assemble_ep2.py` (dipanggil
+`assemble_full_episode.py --episode >=2`; ep1 legacy terpisah).
+Manifest di atas adalah satu-satunya input render — tidak ada
+shot_plan.json/--assets/--render-dir/--config di jalur ep2+.
+
+- Hold: FINAL atau `cakupan: "episode-penuh"` (default) wajib
+  `--skipper-order perintah.json` berbentuk
+  `{"tanggal": "YYYY-MM-DD", "kutipan": "<kata Skipper>",
+  "episode": 2}` [bentuk file keputusan Skipper tertunda].
+  Tanggal+kutipan+sha256 masuk `assembly-report.json`; perintah
+  tidak mem-bypass `manifest_check`/QC. Klip ANIMATIC/UJI
+  `cakupan: "klip-uji"` tanpa perintah, nama `_UJI`/`_ANIMATIC`
+  + label terlihat di frame.
+- `segments[]` divalidasi `manifest_check.py` (sha file+deklarasi,
+  onset berurutan mulai 0 tanpa celah, durasi gabungan ==
+  `output.durasi_s`, klaim bersih vs deklarasi 05, status
+  TEST/UJI menolak FINAL saja [usulan tertunda]) lalu di-probe
+  assembler (FINAL 1920x1080@24 yuv420p; durasi probe ==
+  frames/fps). `gates[]` FINAL ep2+ wajib terikat
+  `input_sha256`+`perintah`+`tanggal` selain laporan+sha256.
+- Jembatan SFX: deklarasi segmen `cue_sfx[] {detik,jenis,momen}`
+  -> `jembatan_cue_sfx.py` -> `sfx_cues.json {fps:24, cues:[{id,
+  frame, detik, jenis, momen, asset_id, gain_db, kind}]}` lewat
+  cues.json `jenis_sfx`; detik global = onset segmen + detik
+  lokal; jenis asing ditolak; gain band -18..-14 dB; cue id sama
+  <3 frame @24 digabung; divalidasi `cue_check.py --onsets`.
+  `sfx_cues.fps` wajib == manifest fps, frame konsisten detik,
+  id ada di cues.json.
+- Subtitle: `lines[].subtitle_kartu[{teks,mulai_detik,
+  selesai_detik}]` verbatim ke ASS+SRT (tidak dihitung ulang);
+  burn-in `ass=...+fontsdir=` sesudah concat, preset medium,
+  crf 17 existing [tertunda], tag bt709.
+- Audio: stem VO/bed (anchor/fade/volume beds[])/room tone
+  (file, bukan anullsrc)/SFX -> `premaster.wav` disimpan; ukur
+  VO stem (`vo_ref_lufs`) + premaster, satu gain
+  `-16 - vo_ref_lufs`, alimiter 0.84, retry stem SFX maks 3x
+  bila TP master > -1.5; mux dari `burned.mp4`, AAC 320k
+  existing [tertunda, ep1 192k]; `assembly_qc.py` dipanggil,
+  bukti frame plaque per blok diekstrak dari file final;
+  `render-log.txt` verbatim + `assembly-report.json`.
+- Exit 0 FINAL, 3 ANIMATIC/UJI, 1 FAIL, 2 hold/tidak bisa jalan.
+- `efek_assembly.py`/`buat_config_baghdad_v29.py` ditandai bukan
+  produsen segmen ep2+ (tidak dihapus; port/pensiun tertunda).
+  `credits.py card` wajib `--font-dir` eksplisit (path mapstyle
+  lama tidak ada di repo).

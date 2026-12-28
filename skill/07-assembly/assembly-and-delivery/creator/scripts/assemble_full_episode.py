@@ -17,27 +17,50 @@ Episode: default ep1 (config + nama keluaran ep1, reproduksi tidak berubah).
 --episode 2 memilih scaffold engines/atlas-chronicle-1258/engine-block/configs/
 episode_audio_1258.json + nama keluaran atlas-1258-episode-penuh.mp4;
 --config eksplisit selalu menang; episode lain wajib --config.
-Exit 0 = QA passed (loudness, true peak, A/V duration, no black at junctions)."""
+Exit 0 = QA passed (loudness, true peak, A/V duration, no black at junctions).
+EP2+ (paket 1 Lane C 2026-12-28): --episode >=2 dialihkan ke
+assemble_ep2.py, satu jalur manifest input render tunggal
+(segments[], burn-in 07, 1920x1080@24 FINAL, hold = gerbang file
+perintah tertulis Skipper). --assets/--render-dir/--config BUKAN
+input jalur ep2+ dan ditolak di sana. Di bawah ini ep1 legacy
+terpisah apa adanya (720p), config wajib eksplisit (default path
+lama tidak ada di repo, dihapus)."""
 import argparse, json, os, re, subprocess, sys, wave
 ap = argparse.ArgumentParser()
-ap.add_argument('--assets', required=True); ap.add_argument('--render-dir', required=True)
+ap.add_argument('--assets'); ap.add_argument('--render-dir')
 ap.add_argument('--out', required=True)
 ap.add_argument('--episode', type=int, default=1, help='1 = ep1 (default, reproduksi lama); 2 = scaffold 1258; lain wajib --config')
 ap.add_argument('--config', default='', help='config audio episode; kosong = menurut --episode')
 ap.add_argument('--credits-video'); ap.add_argument('--credits-description'); ap.add_argument('--credits-manifest')
 ap.add_argument('--manifest', help='assembly-manifest.json (wajib: gerbang manifest_check --final sebelum ffmpeg pertama)')
 ap.add_argument('--script', help='naskah terkunci untuk manifest_check')
-ap.add_argument('--skipper-order', help='file catatan perintah render Skipper (tanggal+Kutipan); belum membuka ep>=2 selama jalur ini 720p')
+ap.add_argument('--skipper-order', help='file perintah tertulis Skipper JSON {tanggal,kutipan,episode} (gerbang hold ep>=2 jalur assemble_ep2.py)')
+ap.add_argument('--wajib-final', action='store_true', help='ep2+: ANIMATIC/UJI jadi FAIL')
 ap.add_argument('--video', choices=['auto', 'reencode'], default='auto', help='auto: stream copy when all segments are compatible; reencode: always crf 17 medium')
 a = ap.parse_args()
-# [LOCKED Skipper] Render full ep>=2 DITAHAN sampai perintah baru;
-# jalur ini juga masih ep1 (credits 1280x720, loudnorm dua pass,
-# anullsrc) — bukan jalur final ep2+ 1080p. Tolak sebelum ffmpeg.
+# EP2+: satu jalur assemble_ep2.py (manifest tunggal). Hold
+# render full [LOCKED 2026-12-25] jadi gerbang file perintah
+# tertulis di sana; tanpa perintah FINAL/episode-penuh ditolak
+# sebelum ffmpeg, klip ANIMATIC/UJI berlabel boleh.
 if a.episode >= 2:
-    sys.exit('RENDER DITAHAN ep>=2 [LOCKED]: render full menunggu '
-             'perintah Skipper; jalur assemble_full_episode masih '
-             'ep1 720p/loudnorm, bukan final 1080p ep2+. '
-             'Bangun jalur ep2+ + gerbang dulu (assembly-rules).')
+    if a.assets or a.render_dir or a.config:
+        sys.exit('ep2+: --assets/--render-dir/--config bukan '
+                 'input jalur ep2+ (manifest input render '
+                 'tunggal, assemble_ep2.py)')
+    if not a.manifest:
+        sys.exit('wajib --manifest: render tanpa gerbang '
+                 'manifest_check dilarang [LOCKED render '
+                 'memanggil gate]')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from assemble_ep2 import main as _main_ep2
+    _argv = ['--manifest', a.manifest, '--out', a.out,
+             '--episode', str(a.episode)]
+    if a.script: _argv += ['--script', a.script]
+    if a.skipper_order: _argv += ['--skipper-order', a.skipper_order]
+    if a.wajib_final: _argv.append('--wajib-final')
+    sys.exit(_main_ep2(_argv))
+if not a.assets or not a.render_dir:
+    sys.exit('ep1 legacy: --assets dan --render-dir wajib')
 if not a.manifest:
     sys.exit('wajib --manifest: render tanpa gerbang manifest_check '
              'dilarang [LOCKED render memanggil gate]')
@@ -55,12 +78,11 @@ if _mc.returncode != 0:
              'render ditahan (FAIL/INCOMPLETE bukan PASS)')
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if not a.config:
-    if a.episode == 1:
-        a.config = os.path.join(_HERE, '..', 'configs', 'episode_audio_1204_full.json')
-    elif a.episode == 2:
-        a.config = os.path.normpath(os.path.join(_HERE, '..', '..', '..', 'atlas-chronicle-1258', 'engine-block', 'configs', 'episode_audio_1258.json'))
-    else:
-        sys.exit('episode %d: wajib --config eksplisit (tidak ada default diam-diam)' % a.episode)
+    # Default config lama (../configs/episode_audio_1204_full.json
+    # + scaffold 1258) tidak ada di repo — dihapus paket 1,
+    # bukan ditebak diam-diam.
+    sys.exit('ep1 legacy: wajib --config eksplisit (tidak ada '
+             'default di repo)')
 print('assemble: episode', a.episode, 'config', a.config)
 if a.credits_manifest:
     _g = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credits.py'),

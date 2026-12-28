@@ -210,9 +210,31 @@ and `...-collage-gabungan-v1.2.0.png`.
   ditempatkan persis di rect tile, keduanya diskalakan
   log-linear ease in-out, pusat tile bergerak ke pusat frame.
   Bukan dissolve antar skala, bukan crop-zoom PNG tile;
-  perifer Rel keluar frame oleh zoom, bukan fade. Script:
-  `creator/scripts/rel_timeline_zoom_ke_world.py`; bukti
-  contact sheet di `result/collage/20261227-baghdad-rel-timeline-zoom-ke-world-contact-sheet.png`.
+  perifer Rel keluar frame oleh zoom, bukan fade. Script
+  bukti: `creator/scripts/rel_timeline_zoom_ke_world.py`;
+  bukti contact sheet di `result/collage/20261227-baghdad-rel-timeline-zoom-ke-world-contact-sheet.png`.
+  Jalur produksi kini ada (lane REL, 2026-12-28): urutan
+  prolog terkunci Rel Thumbnail -> Rel Timeline -> match-
+  zoom tile -> world non-wash dideklarasikan plan 04
+  (`urutan_prolog` + `rel_prolog{thumbnail_ref,
+  timeline_ref, world_ref, tile_prolog: world-map,
+  tile_rect_collage, map_rect_collage, fase}`; Baghdad
+  timeline_ref collage gabungan v1.5.0, tile rect
+  [284,665,408,820], map rect [284,707,408,777] koordinat
+  collage), gate 04 menolak hilang/tertukar, adapter
+  `05-video-creator/motion/creator/scripts/
+  plan_ke_beat.py` memetakan beat rel_prolog, renderer
+  `render_frame_peta.py` menghasilkan segmen mp4
+  1920x1080@24 bersih subtitle/label UJI (burn-in
+  assembly 07) berdeklarasi urutan/fase/aset/cue SFX.
+  Batas jujur: script bukti lama hardcode path clone
+  bersih/your_files + membakar subtitle/UJI/chip, jangan
+  dipakai apa adanya (geometri kameranya saja yang dipakai
+  ulang dari rect beat); collage gabungan v1.5.0 status
+  manifest test (model v7 LOCKED, render menunggu vonis)
+  = HELD mode uji, final ditolak sampai vonis Skipper;
+  rel transisi antarblok bukan jalur adapter ini
+  (assembly 07).
 
 ## Rel Fullscreen background (T2, moved from textures-frames 2026-12-26)
 
@@ -232,14 +254,21 @@ and `...-collage-gabungan-v1.2.0.png`.
   atas peta dan bukan thumbnail (`../rel-thumbnail/`).
   Trigger/urutan/JN-VO mengikuti 04-shot-plan dan
   07-assembly.
-- Render hanya lewat `rel_timeline_collage.py`; `ref` dan
-  `per_arc` modul pendukung, `rel_timeline_alpha.py`
-  SUPERSEDED. Default script menunjuk your_files/ di luar
-  repo: isi --bg/--wash/--judul dari result/ dan tentukan
-  --naskah/--alpha/--gabungan eksplisit.
+- Render collage hanya lewat `rel_timeline_collage.py`;
+  `ref` dan `per_arc` modul pendukung,
+  `rel_timeline_alpha.py` SUPERSEDED. Default script
+  menunjuk your_files/ di luar repo: isi --bg/--wash/
+  --judul dari result/ dan tentukan --naskah/--alpha/
+  --gabungan eksplisit. Segmen video prolog (hold +
+  match-zoom) dirender jalur 05 di atas, bukan script
+  bukti zoom lama.
 - Acuan gaya awal Behance "Urban Lab. Millenium Mills";
   lisensinya NOT verified, hanya inspirasi tata letak.
 - Still-card Baghdad [TEST pending Skipper] gambarnya
   belum divonis kunci; yang LOCKED model collage v7.
   Blok 7 dan 9 dihapus dari naskah v2.9, still-nya tidak
   dipakai. Placeholder Blok 22 belum produksi; tile PROLOG = world map terkunci (Skipper 2026-12-27 14:19), still P02 tetap aset episode bukan tile prolog.
+
+## Tile prolog Mercator (Skipper 2026-12-28 10:37)
+
+Tile PROLOG + world sesudah match-zoom = world DEM Mercator murni palet v4 yang sama dengan panel awal zoom kontinu berikutnya (collage v1.6.0, status test/model v7 LOCKED, world UJI). Robinson palet-v4-world superseded untuk P-R; collage v1.5.0 superseded dihapus dari result. Plan wajib `world_proyeksi: mercator`, `world_resep: palet-v4`, `tile_world_ref` = `world_ref`; gate `cek_rel_satu_proyeksi` FAIL seam lama.

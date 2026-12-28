@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Integrasi efek_beat ke jalur assembly panel/still (Lane D 2026-12-25).
+"""[BUKAN PRODUSEN SEGMEN EP2+ — paket 1 Lane C 2026-12-28]
+Segmen ep2+ hanya dari render_frame_peta.py (vonis 2) dan masuk
+assembly lewat manifest segments[]; modul ini jalur panel/still
+lama (efek_beat), ditandai, tidak dihapus. Port vs pensiun =
+keputusan Skipper tertunda; jangan pakai untuk segmen ep2+.
+
+Integrasi efek_beat ke jalur assembly panel/still (Lane D 2026-12-25).
 
 Keputusan jalur (terukur, laporan-laneD-animasi-20261225.md): render
 full episode TIDAK lewat block_engine beat path — data beat berefek

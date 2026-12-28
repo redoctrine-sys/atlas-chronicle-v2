@@ -1,5 +1,18 @@
 # Changelog — rel-timeline
 
+## [1.7.2] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 10:37 "Samakan P-R ke Mercator dulu sebelum push". Push ditahan, tanpa commit/push.
+- What: collage v1.6.0 tile prolog world DEM Mercator murni UJI, v1.5.0 superseded dihapus dari result.
+- Why: seam proyeksi batas P-R->P-02 hilang; satu sumber DEM Mercator dari tile Rel sampai Baghdad, yang berubah hanya labeling kurva 30s.
+- Tests: test_rel_prolog + run_fixtures 04-P seam negatif; bukti klip/contact sheet/checklist 12 butir di asal-aset UJI.
+
+## [1.7.1] - 2026-12-28
+
+- Who: Kowalski lane REL, cacat Skipper bukti prolog mulai langsung world. Tanpa commit/push.
+- What: rel-timeline-rules mencatat jalur produksi urutan prolog kini ada (plan 04 urutan_prolog/rel_prolog + gate 04 + adapter plan_ke_beat + segmen match-zoom bersih render_frame_peta) dan batasnya: script bukti rel_timeline_zoom_ke_world.py hardcode path + bakar subtitle jangan dipakai apa adanya; collage gabungan v1.5.0 status manifest test (model v7 LOCKED) HELD mode uji/final ditolak; rel antarblok assembly 07.
+- Why: transisi match-zoom tile prolog sebelumnya hanya script bukti lepas; bukti prolog bisa mulai langsung world tanpa FAIL.
+
 ## [1.7.0] - 2026-12-27
 
 - Who: Kowalski, atas vonis Skipper 2026-12-27 16:24 WIB ("Oke. Push").

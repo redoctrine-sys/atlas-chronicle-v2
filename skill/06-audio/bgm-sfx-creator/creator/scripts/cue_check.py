@@ -11,8 +11,10 @@ Seconds in a cue FAIL: seconds belong in sfx_cues.json, computed by
 assembly from measured VO onsets. Density caps are READ-only [TEST] and
 never hold the gate, computed from a separate --onsets file (list of
 {"id"/"cue_id", "seconds"} or a {id: seconds} map; the real assembly
-sfx_cues.json shape {"fps": n, "cues": [{"id", "frame", "kind"}]} is
-read as frame/fps) with a sliding 60 s window. But a partially read
+sfx_cues.json shape {"fps": 24, "cues": [{"id", "frame", "detik",
+"jenis", "momen", "asset_id", "gain_db", "kind"}]} from the 07
+jembatan cue_sfx 05 -> 06 (paket 1 2026-12-28, output-contract
+§2b) is read as frame/fps) with a sliding 60 s window. But a partially read
 onsets file is a data-integrity FAIL, not a density verdict: every row
 must carry a cue id that exists in the cue list and a finite readable
 time, or density would be NOT MEASURED reported as measured (Sonnet2
@@ -53,7 +55,9 @@ def load_onsets(path):
     """(rows, problems). Rows of (cue_id, seconds, family, kind); reads
     the real assembly sfx_cues.json shape too: {"fps": n, "cues":
     [{"id", "frame", ...}]} becomes frame/fps seconds; kind rides along
-    so HENING is filtered by kind, never by family. Every unreadable
+    so HENING is filtered by kind, never by family. Row id =
+    instance id unik per momen; cue_id = id cue 06 asal (jenis
+    sama sah berulang antar momen, integrasi paket 1). Every unreadable
     row is a problem, never silently dropped: density over a partially
     read file is NOT MEASURED, not a pass."""
     data = json.loads(open(path, encoding="utf-8").read())
@@ -79,7 +83,8 @@ def load_onsets(path):
                             "density over a partially read file is "
                             "NOT MEASURED, not PASS")
             continue
-        cid = str(r.get("cue_id", r.get("id", ""))).strip()
+        cid = str(r.get("id", "")).strip()
+        cue_id = str(r.get("cue_id", cid)).strip()
         if not cid:
             problems.append(f"--onsets row {i} has no cue id; density over "
                             "a partially read file is NOT MEASURED, not PASS")
@@ -103,7 +108,7 @@ def load_onsets(path):
                             "(seconds, or frame+fps); density over a "
                             "partially read file is NOT MEASURED, not PASS")
             continue
-        rows.append((cid, float(sec), str(r.get("family", "")),
+        rows.append((cue_id, float(sec), str(r.get("family", "")),
                      str(r.get("kind", "")).upper()))
     return rows, problems
 

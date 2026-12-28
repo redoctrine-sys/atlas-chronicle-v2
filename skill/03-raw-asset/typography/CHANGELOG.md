@@ -1,5 +1,12 @@
 # Changelog — typography
 
+## [4.9.4] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.
+- What: chip tanggal 10 Feb 1258 + kartu subtitle krem besar dicatat; font subtitle Alegreya 24 terkunci berkonflik visual kartu 30s, menunggu vonis mata Skipper.
+- Why: Sonnet membuktikan bukti paket 1 masih beda klip 30s pada nama-pin, sungai, gelombang, label wilayah, wash, artefak, pin, subtitle/chip, world furniture.
+- Tests: lihat asal-aset bukti UJI Sonnet 1-9 (gate/tes/render/contact sheet per waktu).
+
 ## [4.9.3] - 2026-12-28
 
 - Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.

@@ -26,6 +26,14 @@ Membuktikan P0 rescan 17-21 tertutup di 08-qc:
   sfx_alasan_tanpa), transisi_timing_vo (zoom/match-zoom
   menyatu jendela VO, cut bebas). Tiap gate FAIL dan PASS.
 
+- rel_prolog + tepi_panel (2026-12-28): urutan rel prolog
+  persis rel-thumbnail -> rel-timeline ->
+  match-zoom-tile-prolog -> world-non-wash, tile_prolog
+  world-map, bukti segmen prolog tanpa fase rel FAIL;
+  tepi_panel lane blend status pass + maks_gradien_coverage
+  <= ambang checker bersama model_30s 0,08 fraksi (angka checker, bukan
+  Skipper), beat zoom kontinu tanpa deklarasi tepi_panel
+  FAIL NOT MEASURED.
 - lima vonis terkunci Skipper 2026-12-28 07:03: fps 24 ep2+,
   jalur_renderer render_frame_peta.py, burn-in subtitle
   07-assembly (segmen 05 bersih kecuali mode_uji), wash
@@ -137,6 +145,23 @@ def beat_sah(**kw):
                          'pin-kota', 'troop-banner', 'label',
                          'furniture', 'chip-tahun', 'subtitle'],
         inventaris_aset=inventaris(),
+        # Urutan rel prolog persis + tile world-map + tepi
+        # panel lane blend lolos (gate rel_prolog/tepi_panel).
+        urutan_prolog=['rel-thumbnail', 'rel-timeline',
+                       'match-zoom-tile-prolog',
+                       'world-non-wash'],
+        rel_prolog={'fase': ['rel-thumbnail', 'rel-timeline',
+                             'match-zoom-tile-prolog',
+                             'world-non-wash'],
+                    'tile_prolog': 'world-map',
+                    'world_ref': 'base-map/world-mercator-uji.png',
+                    'tile_world_ref':
+                        'base-map/world-mercator-uji.png',
+                    'world_proyeksi': 'mercator',
+                    'world_resep': 'palet-v4'},
+        tile_prolog='world-map',
+        tepi_panel={'status': 'pass',
+                    'maks_gradien_coverage': 0.01},
         model_acuan='prolog-30s-manual',
         deklarasi_model_30s=deklarasi_30s(kw.get('frame_km', 12000)))
     b.update(kw)
@@ -1049,6 +1074,195 @@ def main():
     cek('NEGATIF vonis5 banner klaim terkunci FAIL lima_vonis',
         'lima_vonis' in gates_beat(lima(
             status_kunci={'mask': 'TEST', 'banner': 'locked'})))
+
+    # ---- rel_prolog + tepi_panel (2026-12-28) ----------------
+    def _tanpa(b, *kunci):
+        return {k: v for k, v in b.items() if k not in kunci}
+
+    def _pesan(b, gate):
+        return ' | '.join(m for g, m in
+                          gate_aturan.cek_beat_aturan(b)
+                          if g == gate)
+
+    cek('POSITIF urutan rel prolog persis + tile world-map + '
+        'tepi_panel pass PASS',
+        gates_beat(beat_sah()) == set(),
+        str(gate_aturan.cek_beat_aturan(beat_sah())))
+    _toleran = _tanpa(beat_sah(), 'urutan_prolog', 'rel_prolog',
+                      'tile_prolog', 'tepi_panel')
+    _toleran.update(
+        deklarasi_render={
+            'urutan_prolog': 'rel-thumbnail > rel-timeline > '
+                             'match-zoom > world-non-wash',
+            'rel_prolog': {'fase': 'rel-timeline',
+                           'tile_prolog': {'jenis': 'world-map'},
+                           'world_ref': 'base-map/world-mercator-uji.png',
+                           'tile_world_ref':
+                               'base-map/world-mercator-uji.png',
+                           'world_proyeksi': 'mercator',
+                           'world_resep': 'palet-v4'}},
+        info_sekuens={'tepi_panel': {
+            'status': 'PASS',
+            # tepat di ambang checker 0,08 = masih lolos
+            'maks_gradien_coverage': '0.08'}})
+    cek('POSITIF bentuk toleran deklarasi render/info sekuens '
+        'PASS rel+tepi', gates_beat(_toleran) == set(),
+        str(gate_aturan.cek_beat_aturan(_toleran)))
+    cek('POSITIF war non-prolog tanpa urutan/tepi PASS',
+        gates_beat(_tanpa(
+            beat_sah(id='B1-01', kode='B1-01', visual='war',
+                     level='war', frame_km=350,
+                     furniture=[
+                         {'jenis': 'inset',
+                          'sifat': 'sementara-fade'},
+                         {'jenis': 'legend',
+                          'sifat': 'sementara-fade'},
+                         'subtitle']),
+            'urutan_prolog', 'rel_prolog', 'tile_prolog',
+            'tepi_panel')) == set())
+    cek('POSITIF rel-fullscreen antarblok bukan urutan prolog '
+        'PASS rel_prolog',
+        'rel_prolog' not in gates_beat(_tanpa(
+            beat_sah(id='B2-01', kode='B2-01', visual='rel',
+                     peran='rel-fullscreen'),
+            'urutan_prolog', 'rel_prolog', 'tile_prolog')))
+    cek('NEGATIF prolog tanpa urutan_prolog FAIL rel_prolog',
+        'rel_prolog' in gates_beat(_tanpa(
+            beat_sah(), 'urutan_prolog', 'rel_prolog')))
+    cek('NEGATIF urutan rel tertukar FAIL rel_prolog',
+        'rel_prolog' in gates_beat(beat_sah(urutan_prolog=[
+            'rel-timeline', 'rel-thumbnail',
+            'match-zoom-tile-prolog', 'world-non-wash'])))
+    cek('NEGATIF urutan rel kurang world-non-wash FAIL',
+        'rel_prolog' in gates_beat(_tanpa(
+            beat_sah(urutan_prolog=[
+                'rel-thumbnail', 'rel-timeline',
+                'match-zoom-tile-prolog']), 'rel_prolog')))
+    cek('NEGATIF deklarasi urutan bertentangan FAIL rel_prolog',
+        'rel_prolog' in gates_beat(beat_sah(
+            deklarasi_render={'urutan_prolog': [
+                'rel-thumbnail', 'world-non-wash']})))
+    cek('NEGATIF rel_prolog.tile_prolog still FAIL rel_prolog',
+        'rel_prolog' in gates_beat(beat_sah(rel_prolog={
+            'fase': ['rel-thumbnail', 'rel-timeline',
+                     'match-zoom-tile-prolog', 'world-non-wash'],
+            'tile_prolog': 'still-P02'})))
+    cek('NEGATIF seam P-R Robinson lama FAIL rel_prolog',
+        'rel_prolog' in gates_beat(beat_sah(rel_prolog={
+            'fase': ['rel-thumbnail', 'rel-timeline',
+                     'match-zoom-tile-prolog',
+                     'world-non-wash'],
+            'tile_prolog': 'world-map',
+            'world_ref': 'base-map/palet-v4-world.png',
+            'tile_world_ref': 'base-map/palet-v4-world.png',
+            'world_proyeksi': 'robinson1920',
+            'world_resep': 'palet-v4'})))
+    cek('NEGATIF prolog tanpa tile_prolog FAIL rel_prolog',
+        'rel_prolog' in gates_beat(_tanpa(
+            beat_sah(rel_prolog={
+                'fase': ['rel-thumbnail', 'rel-timeline',
+                         'match-zoom-tile-prolog',
+                         'world-non-wash']}),
+            'tile_prolog')))
+    _bukti_tanpa_rel = _tanpa(
+        beat_sah(id='BUKTI-1', kode='BUKTI-1'),
+        'urutan_prolog', 'rel_prolog', 'tile_prolog')
+    _bukti_tanpa_rel['bukti_segmen'] = {
+        'segmen': 'prolog', 'frame': 'bukti/frame-prolog.png'}
+    cek('NEGATIF bukti segmen prolog tanpa rel FAIL rel_prolog',
+        'rel_prolog' in gates_beat(_bukti_tanpa_rel)
+        and 'frame bukti' in _pesan(_bukti_tanpa_rel,
+                                    'rel_prolog'),
+        _pesan(_bukti_tanpa_rel, 'rel_prolog'))
+    _bukti_fase_kurang = _tanpa(
+        beat_sah(id='BUKTI-2', kode='BUKTI-2',
+                 rel_prolog={'fase': ['rel-thumbnail',
+                                      'match-zoom-tile-prolog'],
+                             'tile_prolog': 'world-map'}),
+        'urutan_prolog')
+    _bukti_fase_kurang['bukti_segmen'] = {'segmen': 'prolog'}
+    cek('NEGATIF bukti prolog fase rel kurang FAIL rel_prolog',
+        'rel_prolog' in gates_beat(_bukti_fase_kurang))
+    # Cacat Skipper 2026-12-28: anchor world Mercator
+    # (1197,600 Madagaskar) FAIL jalur_kamera; Robinson
+    # Baghdad (1174,348) PASS.
+    _panel_salah = [
+        {'span_deg': 360, 'proyeksi': 'robinson1920',
+         'bbox': [-180, -58, 180, 84],
+         'anchor_lonlat': [44.36, 33.31],
+         'anchor_xy': [1196.59, 599.84]},
+        {'span_deg': 24, 'proyeksi': 'mercator',
+         'bbox': [32.36, 26.8, 56.36, 39.8],
+         'anchor_lonlat': [44.36, 33.31],
+         'anchor_xy': [960.0, 559.38]}]
+    cek('NEGATIF anchor world Madagaskar FAIL jalur_kamera',
+        'jalur_kamera' in gates_beat(
+            beat_sah(panel=_panel_salah))
+        and 'Madagaskar' in _pesan(
+            beat_sah(panel=_panel_salah), 'jalur_kamera'))
+    _panel_benar = [dict(_panel_salah[0],
+                         anchor_xy=[1173.89, 348.32]),
+                    _panel_salah[1]]
+    cek('POSITIF anchor world Robinson Baghdad PASS jalur',
+        'jalur_kamera' not in gates_beat(
+            beat_sah(panel=_panel_benar)))
+    # Smoothness + timing furniture (Skipper 2026-12-28
+    # 08:59): tangga 5 panel tanpa pemetaan log-utuh FAIL
+    # kontinuitas_zoom+timing_furniture; log-utuh PASS.
+    _tangga = [
+        {'span_deg': s, 'lebar_px': w,
+         'proyeksi': 'robinson1920' if s >= 180 else 'mercator',
+         'bbox': [-180, -58, 180, 84] if s >= 180 else
+                 [44.36 - s / 2, 33.31 - s * 0.27,
+                  44.36 + s / 2, 33.31 + s * 0.27],
+         'anchor_lonlat': [44.36, 33.31],
+         'anchor_xy': [1173.89, 348.32] if s >= 180
+                      else [960.0, 540.0]}
+        for s, w in [(360, 1920), (120, 3840), (64, 2560),
+                     (40, 2560), (24, 2560)]]
+    cek('NEGATIF tangga panel tanpa pemetaan FAIL smooth',
+        {'kontinuitas_zoom', 'timing_furniture'}
+        <= gates_beat(beat_sah(panel=_tangga)))
+    cek('POSITIF tangga panel log-utuh PASS smooth',
+        not ({'kontinuitas_zoom', 'timing_furniture'}
+             & gates_beat(beat_sah(
+                 panel=_tangga,
+                 pemetaan_span='log-utuh'))))
+    cek('NEGATIF kontinu tanpa tepi_panel FAIL NOT MEASURED',
+        'tepi_panel' in gates_beat(_tanpa(beat_sah(),
+                                          'tepi_panel'))
+        and 'NOT MEASURED' in _pesan(
+            _tanpa(beat_sah(), 'tepi_panel'), 'tepi_panel'))
+    cek('NEGATIF tepi_panel status bukan pass FAIL',
+        'tepi_panel' in gates_beat(beat_sah(tepi_panel={
+            'status': 'fail', 'maks_gradien_coverage': 0.001})))
+    _tepi_lebih = beat_sah(tepi_panel={
+        'status': 'pass', 'maks_gradien_coverage': 0.081})
+    cek('NEGATIF coverage di atas ambang checker 0,08 FAIL',
+        'tepi_panel' in gates_beat(_tepi_lebih)
+        and 'angka checker' in _pesan(_tepi_lebih, 'tepi_panel')
+        and 'bukan angka Skipper' in _pesan(_tepi_lebih,
+                                            'tepi_panel'),
+        _pesan(_tepi_lebih, 'tepi_panel'))
+    cek('NEGATIF tepi_panel tanpa coverage/status FAIL',
+        'tepi_panel' in gates_beat(beat_sah(
+            tepi_panel={'status': 'pass'}))
+        and 'tepi_panel' in gates_beat(beat_sah(
+            tepi_panel={'maks_gradien_coverage': 0.001})))
+    cek('NEGATIF coverage persen bukan fraksi FAIL tepi_panel',
+        'tepi_panel' in gates_beat(beat_sah(tepi_panel={
+            'status': 'pass', 'maks_gradien_coverage': 2})))
+    cek('NEGATIF tepi_panel dinyatakan di war tetap dinilai',
+        'tepi_panel' in gates_beat(beat_sah(
+            id='B1-02', kode='B1-02', visual='war', level='war',
+            frame_km=350,
+            furniture=[{'jenis': 'inset',
+                        'sifat': 'sementara-fade'},
+                       {'jenis': 'legend',
+                        'sifat': 'sementara-fade'},
+                       'subtitle'],
+            tepi_panel={'status': 'fail',
+                        'maks_gradien_coverage': 0.5})))
 
     # ---- manifest_audit tile prolog
     manifest = os.path.normpath(os.path.join(

@@ -1,5 +1,18 @@
 # Changelog — assembly-and-delivery
 
+## [2.8.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.
+- What: subtitle burn-in plaque padding/shadow dari format (shadow_px) mendekati kartu krem 30s; font Alegreya 24 terkunci tetap, konflik ukuran font 30s dicatat eksplisit.
+- Why: Sonnet membuktikan bukti paket 1 masih beda klip 30s pada nama-pin, sungai, gelombang, label wilayah, wash, artefak, pin, subtitle/chip, world furniture.
+- Tests: lihat asal-aset bukti UJI Sonnet 1-9 (gate/tes/render/contact sheet per waktu).
+
+## [2.8.0] - 2026-12-28
+
+- Who: Kowalski Lane C, paket 1 engine komponen C (rencana 20261228-rencana-paket1-engine-prolog.md), lima vonis terkunci b681e7c. Tanpa commit/push/render full episode.
+- What: assembly ep2+ satu jalur manifest input render tunggal (assemble_ep2.py via assemble_full_episode --episode>=2; ep1 legacy terpisah, default config tak-ada dihapus): hold FINAL/episode-penuh = gerbang file perintah tertulis {tanggal,kutipan} (hash di report, tidak mem-bypass gate; bentuk file tertunda), klip ANIMATIC/UJI berlabel boleh; manifest segments[] divalidasi manifest_check (sha/deklarasi/onset/durasi, bersih vs deklarasi, TEST/UJI blokir FINAL saja [usulan tertunda], gates[] terikat input_sha256+perintah+tanggal) + probe assert 1920x1080@24 yuv420p FINAL; burn-in 07 sesudah concat ass=+fontsdir preset medium crf17 existing [tertunda], kartu subtitle detik tetap verbatim, build_subtitles tanpa default fps/ukuran senyap; loudness satu gain (ukur VO+premaster, premaster stem, retry SFX maks 3x), room tone file bukan anullsrc, beds anchor/fade/volume, AAC 320k existing [tertunda vs ep1 192k]; jembatan cue_sfx 05 -> sfx_cues 06 fps24 + cue_check --onsets (cue asing/gain band/merge <3 frame); sfx_cues.fps wajib == manifest; efek_assembly/buat_config ditandai bukan produsen segmen ep2+; credits --font-dir eksplisit; assembly_qc segmen senyap ep2+ + kartu kontigu. Fixture tests/test_assembly_ep2.py 17 cek.
+- Why: komponen C audit Opus: assembler ep1 menolak ep>=2 tanpa syarat, manifest hanya token gate, tidak ada burn-in, cue_sfx tidak terkonsumsi.
+
 ## [2.7.2] - 2026-12-28
 
 - Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.

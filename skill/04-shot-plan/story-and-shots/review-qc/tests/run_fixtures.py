@@ -56,6 +56,14 @@ jalur_renderer render_frame_peta.py (v1 FAIL), burn-in
 subtitle assembly 07 (segmen 05 terbakar non-UJI FAIL, UJI
 PASS), wash hilang sejak wash penuh, mask TEST + banner
 UJI belum dikunci (klaim terkunci FAIL).
+Probes 04-P cover urutan prolog terkunci lane REL
+(2026-12-28): beat prolog pertama/peran rel wajib
+urutan_prolog persis rel-thumbnail -> rel-timeline ->
+match-zoom-tile-prolog -> world-non-wash + rel_prolog
+lengkap (tile world-map, fase urut jumlah = durasi,
+aset_ref + inventaris ref persis); hilang/tertukar FAIL.
+Rel antarblok fixture-good tanpa deklarasi prolog PASS
+(batas gate, bukan dipaksa urutan prolog).
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -115,6 +123,48 @@ def main():
                             "pin-kota", "troop-banner", "label",
                             "furniture", "chip-tahun",
                             "subtitle"])
+                    # Geometri kontrak paket 1 Lane B ikut
+                    # disinkronkan seperti planner: mask_ref
+                    # mengikuti mask[]/vo, panel frame mengikuti
+                    # zoom dari/ke_km, posisi pasukan terisi.
+                    if isinstance(b.get("mask"), list) \
+                            and isinstance(b.get("mask_ref"), list):
+                        lama = {e.get("negara"): e for e in
+                                b["mask_ref"]
+                                if isinstance(e, dict)}
+                        kata0 = (b.get("vo") or "Baghdad").split()[0].strip(".,")
+                        b["mask_ref"] = [{
+                            "negara": n,
+                            "ref": (lama.get(n) or {}).get(
+                                "ref", "env/world-vox"),
+                            "tahun": (lama.get(n) or {}).get(
+                                "tahun", 1258),
+                            "kata_pemicu_wash": (
+                                (lama.get(n) or {}).get(
+                                    "kata_pemicu_wash")
+                                if (lama.get(n) or {}).get(
+                                    "kata_pemicu_wash")
+                                and (lama.get(n) or {}).get(
+                                    "kata_pemicu_wash", "")
+                                .lower() in (b.get("vo") or "")
+                                .lower() else kata0)}
+                            for n in b["mask"]]
+                    panel = b.get("panel")
+                    z = b.get("zoom") if isinstance(
+                        b.get("zoom"), dict) else {}
+                    if isinstance(panel, list) and panel:
+                        if isinstance(z.get("dari_km"),
+                                      (int, float)):
+                            panel[0]["frame_km"] = z["dari_km"]
+                        if isinstance(z.get("ke_km"),
+                                      (int, float)):
+                            panel[-1]["frame_km"] = z["ke_km"]
+                    for pasukan in b.get("pasukan") or []:
+                        if isinstance(pasukan, dict):
+                            pasukan.setdefault(
+                                "posisi",
+                                {"lonlat": [44.0, 33.5],
+                                 "tinggi": 120})
                     inv = b.get("inventaris_aset")
                     if not isinstance(inv, dict):
                         continue
@@ -295,6 +345,10 @@ def main():
             m = copy.deepcopy(good)
             m["beats"][1]["aset_ref"] = "base-map/20261227-baghdad-environment-base-map-palet-v4-sheet.png"
             m["beats"][1]["jenis_base"] = "komposit"  # honest: §1D composite
+            # panel base_ref ikut base komposit yang sama
+            # (kontrak geometri paket 1 Lane B)
+            for panel in m["beats"][1].get("panel") or []:
+                panel["base_ref"] = m["beats"][1]["aset_ref"]
             (td / "m.json").write_text(json.dumps(m), encoding="utf-8")
             (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8")
             r = subprocess.run([sys.executable, "-I", str(CHECK),
@@ -353,9 +407,17 @@ def main():
         for b in m["beats"][1:]:
             b["peran"] = "peta"; b["durasi_detik"] = 25; b["efek"] = []
             b.pop("pasukan", None)
-            b["zoom"] = {"jenis": "kontinu", "dari": 3, "ke": 3,
-                         "gerak": "tahan", "dari_km": 800, "ke_km": 800}
+            # zoom-in bergeometri kontrak paket 1 Lane B
+            # (tahan kontinu HELD, bukan PASS pacing)
+            b["zoom"] = {"jenis": "kontinu", "dari": 1, "ke": 3,
+                         "gerak": "zoom-in",
+                         "kata_pemicu": b["vo"].split()[0].strip(".,"),
+                         "dari_km": 2400, "ke_km": 800,
+                         "mulai_detik": 0.6, "durasi_detik": 2.4}
             b["frame_km"] = 800
+            b["panel"] = copy.deepcopy(good["beats"][1]["panel"])
+            b["labels"] = copy.deepcopy(good["beats"][1]["labels"])
+            b.pop("mask_ref", None); b.pop("jalan", None)
             b["landmark_terrain"] = [{"jenis": "sungai",
                                       "nama": "Tigris",
                                       "cara_baca": "bentuk"}]
@@ -430,11 +492,12 @@ def main():
         m["beats"][1]["kredit_game"] = "ck3"
         m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
                                      "wujud": "banner",
+                                     "posisi": {"lonlat": [46.0, 34.0], "tinggi": 180},
                                      "banner": {"bentuk": "swallowtail",
                                                 "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29}}]
         rc, out = probe(manifest=m)
         expect("04-F/H banner cloth + pasukan[] on kontinu PASSes §1A (reversed)",
-               rc == 0 and "banner" not in out, out)
+               rc == 0 and "FAIL" not in out, out)
         m["beats"][1]["furniture"].append("pasukan")
         rc, out = probe(manifest=m)
         expect("04-H banner cloth + troop-block furniture FAILs §1A",
@@ -531,6 +594,8 @@ def main():
         m = copy.deepcopy(good)
         m["beats"][1]["aset_ref"] = ("world-map/20261225-baghdad-environment-"
                                     "world-map-base-3840.png")
+        for panel in m["beats"][1].get("panel") or []:
+            panel["base_ref"] = m["beats"][1]["aset_ref"]
         rc, out = probe(manifest=m)
         expect("04-G known composite PNG declared polos FAILs",
                rc == 1 and "jenis_base declared 'polos'" in out, out)
@@ -677,6 +742,8 @@ def main():
                rc == 2 and "negara_vo[] not declared" in out, out)
         m = copy.deepcopy(good)
         m["beats"][1]["aset_ref"] = "still/library"  # no jenis_base in manifest
+        for panel in m["beats"][1].get("panel") or []:
+            panel["base_ref"] = "still/library"
         rc, out = probe(manifest=m)
         expect("04-H polos claimed on still asset without manifest evidence FAILs",
                rc == 1 and "plain-base claim" in out, out)
@@ -942,6 +1009,7 @@ def main():
         m["beats"][1]["furniture"] += ["banner", "banner-nama"]
         m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
                                      "wujud": "banner",
+                                     "posisi": {"lonlat": [46.0, 34.0], "tinggi": 180},
                                      "banner": {"bentuk": "swallowtail",
                                                 "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29}}]
         m["beats"][1]["identitas_pihak"] = [
@@ -1379,6 +1447,103 @@ def main():
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-O banner beat diklaim terkunci FAIL vonis 5",
                rc == 1 and "banner diklaim terkunci" in out, out)
+        # 04-P: urutan prolog terkunci lane REL 2026-12-28.
+        thumb = ("gabungan/20261226-baghdad-rel-thumbnail-"
+                 "gabungan-cover-terkunci.png")
+        tl = ("collage/20261228-baghdad-rel-timeline-"
+              "collage-gabungan-v1.6.0.png")
+        world = ("base-map/20261228-baghdad-environment-"
+                 "base-map-world-mercator-uji.png")
+        aset_rel = copy.deepcopy(assets) + [
+            {"id": r, "path": r, "sha256": "e" * 64,
+             "licence_status": "own-generated",
+             "status": "LOCKED"} for r in (thumb, tl, world)]
+
+        def manifest_prolog():
+            m = copy.deepcopy(good)
+            m["blok"] = "PROLOG"
+            b = m["beats"][0]
+            b["kode"] = "P-R"
+            b["durasi_detik"] = 7.0
+            b["aset_ref"] = [thumb, tl, world]
+            b["urutan_prolog"] = [
+                "rel-thumbnail", "rel-timeline",
+                "match-zoom-tile-prolog", "world-non-wash"]
+            b["rel_prolog"] = {
+                "thumbnail_ref": thumb, "timeline_ref": tl,
+                "world_ref": world, "tile_world_ref": world,
+                "world_proyeksi": "mercator",
+                "world_resep": "palet-v4",
+                "tile_prolog": "world-map",
+                "tile_rect_collage": [284, 665, 408, 820],
+                "map_rect_collage": [284, 707, 408, 777],
+                "fase": [
+                    {"nama": "rel-thumbnail",
+                     "durasi_detik": 1.5},
+                    {"nama": "rel-timeline",
+                     "durasi_detik": 1.5},
+                    {"nama": "match-zoom-tile-prolog",
+                     "durasi_detik": 3.2},
+                    {"nama": "world-non-wash",
+                     "durasi_detik": 0.8}]}
+            for cat, ref in (("rel-thumbnail", thumb),
+                             ("rel-timeline", tl),
+                             ("environment", world)):
+                b["inventaris_aset"][cat] = {
+                    "status": "dipakai", "ref": ref,
+                    "trigger": "beat prolog P-R",
+                    "ukuran": "fullscreen",
+                    "wash_state": "non-wash"
+                    if cat == "environment"
+                    else "tidak-relevan",
+                    "palet": "palet-v4"
+                    if cat == "environment"
+                    else "rel-terkunci-dikecualikan-palet-v4"}
+            return m
+
+        rc, out = probe(manifest=manifest_prolog(),
+                        asset_m=aset_rel, sync_inv=False)
+        expect("04-P prolog urutan persis PASS",
+               rc == 0 and "urutan_prolog" not in out, out)
+        for nama, ubah, kata in (
+                ("urutan hilang",
+                 lambda b: b.pop("urutan_prolog"),
+                 "urutan_prolog"),
+                ("urutan tertukar",
+                 lambda b: b.update(urutan_prolog=list(
+                     reversed(b["urutan_prolog"]))),
+                 "urutan_prolog"),
+                ("rel_prolog hilang",
+                 lambda b: b.pop("rel_prolog"), "rel_prolog"),
+                ("tile still",
+                 lambda b: b["rel_prolog"].update(
+                     tile_prolog="still"), "world-map"),
+                ("fase jumlah salah",
+                 lambda b: b["rel_prolog"]["fase"][2].update(
+                     durasi_detik=3.0), "jumlah durasi fase"),
+                ("seam Robinson lama",
+                 lambda b: b["rel_prolog"].update(
+                     world_proyeksi="robinson1920"),
+                 "mercator"),
+                ("tile beda world",
+                 lambda b: b["rel_prolog"].update(
+                     tile_world_ref="base-map/lain.png"),
+                 "tile_world_ref"),
+                ("inventaris ref lain",
+                 lambda b: b["inventaris_aset"][
+                     "rel-timeline"].update(
+                         ref="collage/lain.png"),
+                 "rel-timeline")):
+            m = manifest_prolog()
+            ubah(m["beats"][0])
+            rc, out = probe(manifest=m, asset_m=aset_rel,
+                            sync_inv=False)
+            expect(f"04-P prolog {nama} FAIL",
+                   rc == 1 and kata in out, out)
+        rc, out = probe(sync_inv=False)
+        expect("04-P rel antarblok tanpa deklarasi prolog "
+               "tidak dipaksa urutan PASS",
+               rc == 0 and "urutan_prolog" not in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

@@ -1049,14 +1049,22 @@ def main():
                 code, out = run(qc, "--file", str(black), *full)
                 check("qc black video FAIL (blackdetect)",
                       code == 1 and "FAIL blackdetect" in out, out)
-        # --- assembler guards (P0: no gate / ep2 render held)
+        # --- assembler guards (P0: no gate; paket 1 ep2+ satu
+        # jalur manifest tunggal, hold = gerbang perintah —
+        # fixture penuh di tests/test_assembly_ep2.py)
         asm = "creator/scripts/assemble_full_episode.py"
-        code, out = run(asm, "--assets", str(td), "--render-dir",
-                        str(td), "--out", str(td / "o1"),
+        code, out = run(asm, "--out", str(td / "o1"),
                         "--episode", "2")
-        check("assembler ep2 render held exit 2, no output",
-              code != 0 and "RENDER DITAHAN" in out
+        check("assembler ep2 tanpa manifest refused, no output",
+              code != 0 and "wajib --manifest" in out
               and not (td / "o1").exists(), out)
+        code, out = run(asm, "--assets", str(td), "--render-dir",
+                        str(td), "--out", str(td / "o1b"),
+                        "--episode", "2", "--manifest",
+                        str(td / "assembly-manifest.json"))
+        check("assembler ep2 menolak assets/render-dir (manifest "
+              "tunggal)", code != 0 and "bukan input jalur ep2+"
+              in out, out)
         code, out = run(asm, "--assets", str(td), "--render-dir",
                         str(td), "--out", str(td / "o2"))
         check("assembler without manifest refused before ffmpeg",

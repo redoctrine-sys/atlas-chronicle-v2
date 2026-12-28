@@ -1,5 +1,67 @@
 # Changelog — environment
 
+## [6.27.8] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:31 "Perbaiki mengikuti daftar Sonnet urut nomor 1". Push ditahan, tanpa commit/push.
+- What: model_30s cek_sonnet_1_9 satu rumah: pasangan label-pin, sungai_ref panel, gelombang regional/lokal, label wilayah, wash opsi C border r6, pin hierarki, subtitle/chip, world furniture/atribusi; renderer sungai_rgba + label sekunder pudar. Konflik wash bertahan 30s vs vonis 4 dan tekstur Robinson vs DEM Mercator dicatat, kunci lama tidak dilanggar diam.
+- Why: Sonnet membuktikan bukti paket 1 masih beda klip 30s pada nama-pin, sungai, gelombang, label wilayah, wash, artefak, pin, subtitle/chip, world furniture.
+- Tests: lihat asal-aset bukti UJI Sonnet 1-9 (gate/tes/render/contact sheet per waktu).
+
+## [6.27.7] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 11:08 "transisi munculnya kota kota... font nama kotanya... seperti ini juga" + izin lanjut worktree 11:11. Push ditahan, tanpa commit/push.
+- What: kurva visual furniture 30s (penting alpha1 sejak world, negara/cerita/jalan 32->25, tambahan 30->24), label kota default samping pin, pin penting kecil di world, halo kota 1px, gate timing deklarasi lama FAIL dua arah, checklist 13 butir transisi-kota-30s, registri cacat q.
+- Why: ramp lama salah terhadap visual klip 30s; hanya Baghdad sejak world, kota lain masuk akhir zoom.
+- Tests: test_grammar_temporal_30s PASS; bukti klip/contact sheet crop kota/checklist 13 butir di asal-aset UJI.
+
+## [6.27.6] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 10:37 "Samakan P-R ke Mercator dulu sebelum push". Push ditahan, tanpa commit/push.
+- What: model_30s cek_rel_satu_proyeksi: P-R tile+world DEM Mercator sama panel awal zoom, seam Robinson FAIL.
+- Why: seam proyeksi batas P-R->P-02 hilang; satu sumber DEM Mercator dari tile Rel sampai Baghdad, yang berubah hanya labeling kurva 30s.
+- Tests: test_rel_prolog + run_fixtures 04-P seam negatif; bukti klip/contact sheet/checklist 12 butir di asal-aset UJI.
+
+## [6.27.5] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 09:56 "Unduh tile DEM world, Mercator pakai DEM murni". Push ditahan, tanpa commit/push.
+- What: panel world DEM Terrarium murni Mercator (160 tile z4 diunduh izin Skipper 09:56, atribusi Terrarium meta+MANIFEST), render_panel_dem clamp rentang tile + --kompat-world-mercator, render_world_mercator reproyeksi superseded menolak jalan; model_30s world Mercator sah vonis Gapapa.
+- Why: satu sumber DEM satu proyeksi leg world->Baghdad, yang berubah hanya labeling persis 30s, tanpa glip-glip.
+- Tests: test_render_panel_dem clamp+kompat PASS; gate04 0 FAIL HELD; adapter held17 ditolak0; render P-02 PASS; assembly qc PASS; gate08 jalur/tepi/kontinuitas/timing/satu-proyeksi/flicker nol temuan; checklist 12/12.
+
+## [6.27.4] - 2026-12-28
+
+- Who: Kowalski, koreksi Skipper 2026-12-28 09:25 label/font belakangan + glip-glip + world DEM Mercator "Gapapa" + "yang berbeda harusnya di labelingnya". Push ditahan, tanpa commit/push.
+- What: model_30s cek_timing_furniture dua arah (durasi 3,0 dtk 30s + alpha e=0,5/0,75/0,9), cek_satu_proyeksi_zoom, cek_flicker_spike; panel world Mercator UJI + render_world_mercator.py (vonis Gapapa; tile DEM z4 BELUM ADA cache, reproyeksi base terkunci).
+- Why: satu sumber/satu proyeksi leg zoom, yang berubah hanya labeling persis 30s.
+- Tests: test_grammar_temporal_30s (negatif dua arah + satu-proyeksi + flicker).
+
+## [6.27.3] - 2026-12-28
+
+- Who: Kowalski, cacat Skipper 2026-12-28 08:59 WIB zoom tidak smooth + line kota muncul sebelum zoom selesai; model 30s acuan. Push paket 1 ditahan, tanpa commit/push.
+- What: model_30s pemetaan span log-utuh + RAMP_FURNITURE_30S satu rumah + cek_kontinuitas_zoom (lompatan kecepatan maks 15% checker) + cek_timing_furniture (alpha e=0,75).
+- Why: pemetaan langkah-sama membuat kecepatan zoom jatuh 40% di batas span120 dan furniture penuh sebelum settle.
+- Tests: tes negatif pemetaan lama FAIL, log-utuh PASS (test_grammar_temporal_30s).
+
+
+## [6.27.2] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 08:36 WIB "Tajamkan tengah zoom dulu sebelum push" + 08:39 "Catatan cacat seperti ini tolong dipreventif agar tidak cacat lagi". Push paket 1 ditahan, tanpa commit/push/unduhan tile.
+- What: panel perantara DEM palet v4 span120 (lebar 3840, pusat digeser barat 5,33.31), span64 (2560, pusat 35.36,33.31), span40 (2560) status UJI + sungai alpha + meta, dirender render_panel_dem.py dari tile cache gabungan lokal (nol unduhan; 1 tile z7 terpotong dibangun ulang dari tile anak z8 cache, dicatat meta catatan_cache) dan terdaftar MANIFEST. model_30s: cek_rasio_upscale_zoom (rasio langkah panel maks 3,2, upscale efektif maks 3,0 — angka checker) + SPAN_WORLD_ROBINSON_MIN=180 (panel perantara Mercator span<180 sah, world tetap Robinson).
+- Why: zoom 360->24 langsung = warp membesar 15x, tengah zoom blur (Laplacian tengah frame 10s bukti lama 42,5). Tangga 360->120->64->40->24 maks langkah 3,0.
+- Tests: test_grammar_temporal_30s (tangga lama FAIL, perantara PASS), test_plan_ke_beat PASS.
+## [6.27.1] - 2026-12-28
+
+- Who: Kowalski lane BLEND, cacat Skipper frame 4s bukti prolog (kotak inset panel span24 kanan atas). Tanpa commit/push/render full; file lane rel/gate08 tidak disentuh.
+- What: warp_cakupan blend_langkah kini feathered default (blur alpha coverage + warna tepi panel diperpanjang normalized convolution, tanpa halo hitam/bingkai kanvas; coverage mentah warp_panel tetap tepat 0 di luar panel) + blend_langkah_terukur mengembalikan metrik tepi_panel + qc_tepi_panel/cek_tepi_panel/maks_gradien_coverage (FAIL bila gradien coverage efektif > ambang). Konstanta terpusat model_30s: BLEND_AWAL_ZOOM_FRAME=7, BLEND_AKHIR_ZOOM_FRAME=8, FEATHER_TEPI_PANEL_PX_1920=24, AMBANG_GRADIEN_COVERAGE_TEPI_PANEL=0,08 (feather+ambang angka checker, bukan angka Skipper). Aturan §1O: panel berikut dilarang inset sepanjang zoom, blend hanya jendela 7/8 ujung dan/atau 8 frame sebelum batas langkah panel internal, di luar jendela base panel kini saja, tepi_panel di deklarasi untuk gate 08.
+- Why: coverage alpha tepi keras (gradien 1,0; efektif 0,5 pada frac 0,5) membentuk kotak inset panel berikut di tengah zoom. Sesudah: gradien efektif 0,0078 pada contoh 1920x1080 frac 0,5 (PASS).
+- Tests: test_warp_cakupan PASS (feathered 960x540 gradien 0,0137 PASS tanpa halo, coverage keras sintetis 1,0 FAIL QC); test_grammar_temporal_30s PASS (tengah zoom tanpa inset, jendela batas feathered PASS).
+
+## [6.27.0] - 2026-12-28
+
+- Who: Kowalski Lane A paket 1 engine (rencana 2026-12-28 Komponen A). Tanpa commit/push/render full/unduhan tile.
+- What: `render_panel_dem.py` + `palet_v4_grade.py` (grade §1L diekstrak persis, script sheet lama tidak disentuh) + `buat_sheet_bukti_panel_dem.py` + tes `test_render_panel_dem.py` (fixture tile sintetis, Kaspia tertutup, gate 04 polos ber-manifest, georeferensi); konstanta panel terpusat `model_30s.py` (lebar 2560 UJI, aspek 16:9, frame_km span×93, densitas tile 1,5×); §1D plain tier superseded-untuk-base + header `plain_tier.py`; panel Baghdad span 24° (z8) + 12° (z9) status UJI + sungai alpha terpisah + meta `panel-dem/1` masuk `result/base-map/` dan MANIFEST kind `base-map-panel-dem` jenis_base polos status uji; sheet bukti berlabel UJI + daftar asal aset di your_files.
+- Why: panel DEM palet v4 per lokasi BELUM ADA sehingga gate 04 menolak semua zoom kontinu di render; jalur ini membukanya dengan bukti UJI, bukan klaim kunci. Vonis mata panel + lebar panel keputusan tertunda Skipper.
+
 ## [6.26.5] - 2026-12-28
 
 - Who: Kowalski lane B, lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.

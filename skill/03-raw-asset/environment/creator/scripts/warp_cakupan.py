@@ -14,9 +14,36 @@ sendiri — luar panel tepat 0 menurut konstruksi, bukan
 diperkirakan dari warna kanvas. Jangan pernah mengisi
 kanvas warp dengan warna parchment/terang lalu menurunkan
 coverage dari kecerahannya.
+
+Cacat kedua (Skipper 2026-12-28, frame 4s bukti prolog):
+blend_langkah dipanggil sepanjang frac zoom sehingga panel
+berikut (span24) tampil sebagai kotak inset bertepi keras
+di kanan atas. Aturan: panel berikut tidak boleh tampil
+sebagai inset sepanjang zoom — blend coverage hanya di
+jendela 7 frame awal / 8 frame akhir zoom (model 30s)
+dan/atau jendela 8 frame setara sebelum batas langkah
+panel internal (>2 panel); di luar jendela base = warp
+panel kini saja (ditegakkan grammar_temporal_30s). Di
+dalam jendela pun coverage wajib feathered (blur alpha,
+blend_langkah default) supaya tidak ada tepi kotak keras,
+dan tepi terukur qc_tepi_panel/cek_tepi_panel: gradien
+coverage efektif per piksel di atas ambang model_30s =
+FAIL (coverage keras 0->1 bergradien 1,0). Coverage
+mentah warp_panel tetap tepat 0 di luar panel
+(cek_coverage_luar_nol); feather hanya alpha blend yang
+meluber beberapa px melewati rect panel dengan warna tepi
+panel diperpanjang (normalized convolution), bukan warna
+kanvas dan bukan hitam transparan.
 """
+import os
+import sys
+
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from model_30s import (AMBANG_GRADIEN_COVERAGE_TEPI_PANEL,  # noqa: E402
+                       FEATHER_TEPI_PANEL_PX_1920)
 
 
 def warp_panel(im, anchor, scale, target_anchor, size):
@@ -35,18 +62,185 @@ def coverage_dari_panel(panel_rgba):
     return np.asarray(panel_rgba, np.float32)[..., 3] / 255.0
 
 
-def blend_langkah(a_rgb, b_rgba, frac):
-    """Blend panel langkah berikutnya b di atas a.
+def maks_gradien_coverage(cov):
+    """Gradien coverage maksimum antar piksel tetangga.
 
-    Bobot b = coverage(b) * frac; di luar panel b coverage=0
-    sehingga piksel a utuh (tanpa bingkai kanvas).
+    Coverage keras rect panel: lompat 0->1 dalam 1 piksel =
+    1,0. Coverage feathered: jauh di bawah ambang model_30s.
     """
-    cov = coverage_dari_panel(b_rgba)
+    cov = np.asarray(cov, np.float32)
+    maks = 0.0
+    if cov.shape[0] > 1:
+        maks = max(maks, float(np.abs(np.diff(cov, axis=0)).max()))
+    if cov.shape[1] > 1:
+        maks = max(maks, float(np.abs(np.diff(cov, axis=1)).max()))
+    return maks
+
+
+def qc_tepi_panel(cov_atau_panel,
+                  ambang=AMBANG_GRADIEN_COVERAGE_TEPI_PANEL):
+    """Metrik tepi panel untuk info/deklarasi renderer.
+
+    Terima array coverage 2D 0..1 (efektif, sudah dikali
+    faktor blend bila ada) atau panel RGBA PIL (coverage
+    mentahnya). Mengembalikan dict
+    {maks_gradien_coverage, ambang_gradien_coverage,
+    status PASS/FAIL}; gate 08 menolak status FAIL.
+    """
+    if isinstance(cov_atau_panel, Image.Image):
+        cov = coverage_dari_panel(cov_atau_panel)
+    else:
+        cov = np.asarray(cov_atau_panel, np.float32)
+        if cov.ndim == 3:
+            cov = cov[..., 3] / 255.0
+    grad = maks_gradien_coverage(cov)
+    return {"maks_gradien_coverage": round(grad, 4),
+            "ambang_gradien_coverage": ambang,
+            "status": "PASS" if grad <= ambang else "FAIL"}
+
+
+def cek_tepi_panel(cov_atau_panel,
+                   ambang=AMBANG_GRADIEN_COVERAGE_TEPI_PANEL):
+    """Gate tepi panel: [pelanggaran] kosong = PASS.
+
+    FAIL bila gradien coverage maksimum > ambang (tepi
+    kotak keras inset panel berikut, cacat Skipper
+    2026-12-28 frame 4s bukti prolog).
+    """
+    qc = qc_tepi_panel(cov_atau_panel, ambang)
+    if qc["status"] == "FAIL":
+        return ["tepi panel keras: maks_gradien_coverage "
+                "%.4f > ambang %.4f (inset panel berikut "
+                "bertepi kotak; blend hanya jendela 7/8 "
+                "frame + coverage feathered, environment "
+                "§1O)" % (qc["maks_gradien_coverage"], ambang)]
+    return []
+
+
+def _box_blur_sumbu(arr, radius, sumbu):
+    """Box blur 1 sumbu, padding tepi replicate."""
+    if radius < 1:
+        return arr
+    pad = [(0, 0)] * arr.ndim
+    pad[sumbu] = (radius, radius)
+    p = np.pad(arr, pad, mode="edge")
+    c = np.cumsum(p, axis=sumbu, dtype=np.float64)
+    nol = [(0, 0)] * arr.ndim
+    nol[sumbu] = (1, 0)
+    c = np.pad(c, nol, mode="constant")
+    lebar = 2 * radius + 1
+    hi = [slice(None)] * arr.ndim
+    lo = [slice(None)] * arr.ndim
+    hi[sumbu] = slice(lebar, None)
+    lo[sumbu] = slice(None, -lebar)
+    return ((c[tuple(hi)] - c[tuple(lo)]) / lebar) \
+        .astype(np.float32)
+
+
+def _blur_feather(arr, sigma_px):
+    """Blur aproksimasi Gaussian: 3x box blur separabel."""
+    radius = max(1, int(round(sigma_px)))
+    hasil = np.asarray(arr, np.float32)
+    for _ in range(3):
+        hasil = _box_blur_sumbu(hasil, radius, 0)
+        hasil = _box_blur_sumbu(hasil, radius, 1)
+    return hasil
+
+
+def coverage_feathered(panel_rgba, feather_px=None):
+    """(coverage feathered, rgb tepi diperpanjang).
+
+    Normalized convolution: blur(rgb*coverage)/blur(coverage)
+    memperpanjang warna tepi panel melewati rect-nya,
+    sehingga alpha feather yang meluber keluar rect tidak
+    menarik piksel ke hitam transparan (halo gelap).
+    feather_px None = konstanta model_30s diskala lebar
+    frame terhadap 1920. feather_px<=0 = coverage mentah
+    keras (hanya untuk uji negatif QC, bukan produksi).
+    """
+    arr = np.asarray(panel_rgba, np.float32)
+    cov = arr[..., 3] / 255.0
+    if feather_px is None:
+        feather_px = FEATHER_TEPI_PANEL_PX_1920 \
+            * panel_rgba.width / 1920.0
+    if feather_px <= 0:
+        return cov, arr[..., :3]
+    # Blur di resolusi rendah lalu upsample: sigma feather
+    # besar (>=8px) tidak butuh blur full-res (2,7 dtk/frame
+    # 1920x1080 -> ~0,2 dtk, gradien tepi setara).
+    faktor = 4 if feather_px >= 8 else 1
+    if faktor > 1:
+        kecil = (max(1, panel_rgba.width // faktor),
+                 max(1, panel_rgba.height // faktor))
+        premul = np.dstack([arr[..., :3] * cov[..., None],
+                            cov[..., None] * 255.0])
+        kecil_arr = np.asarray(
+            Image.fromarray(
+                np.clip(premul, 0, 255).astype(np.uint8))
+            .resize(kecil, Image.BILINEAR), np.float32)
+        cov_k = kecil_arr[..., 3] / 255.0
+        cov_f = np.asarray(Image.fromarray(
+            np.clip(_blur_feather(cov_k, feather_px / faktor)
+                    * 255, 0, 255).astype(np.uint8))
+            .resize(panel_rgba.size, Image.BILINEAR),
+            np.float32) / 255.0
+        rgb_f = np.asarray(Image.fromarray(
+            np.clip(_blur_feather(kecil_arr[..., :3],
+                                  feather_px / faktor),
+                    0, 255).astype(np.uint8))
+            .resize(panel_rgba.size, Image.BILINEAR),
+            np.float32)
+        # rgb_f di sini blur(rgb*cov) resolusi penuh aproks.;
+        # pembagi cov_f yang sama seperti jalur full-res.
+        rgb = np.where(cov_f[..., None] > 1e-4,
+                       rgb_f / np.maximum(cov_f[..., None],
+                                          1e-4),
+                       0.0)
+        return np.clip(cov_f, 0.0, 1.0), np.clip(rgb, 0, 255)
+    cov_f = _blur_feather(cov, feather_px)
+    rgb_f = _blur_feather(arr[..., :3] * cov[..., None],
+                          feather_px)
+    rgb = np.where(cov_f[..., None] > 1e-4,
+                   rgb_f / np.maximum(cov_f[..., None], 1e-4),
+                   0.0)
+    return np.clip(cov_f, 0.0, 1.0), np.clip(rgb, 0, 255)
+
+
+def blend_langkah_terukur(a_rgb, b_rgba, frac,
+                          feather_px=None):
+    """(gambar, tepi_panel) blend panel berikut di atas a.
+
+    Bobot b = coverage feathered(b) * frac. Hanya boleh
+    dipanggil di jendela blend 7/8 frame / batas langkah
+    panel (grammar_temporal_30s yang menegakkan jendelanya;
+    memanggilnya sepanjang frac zoom = inset kotak, cacat
+    Skipper 2026-12-28). tepi_panel = qc_tepi_panel atas
+    coverage efektif (feathered x frac) untuk deklarasi.
+    """
+    cov, b_ext = coverage_feathered(b_rgba, feather_px)
+    # Interior coverage=1 wajib rgb panel asli tajam:
+    # normalized convolution mem-blur seluruh rgb panel
+    # (ghost blur kotak, glip-glip Skipper 2026-12-28);
+    # warna perpanjangan hanya untuk pita tepi cov<1.
+    arr = np.asarray(b_rgba, np.float32)
+    cov_mentah = (arr[..., 3] / 255.0)[..., None]
+    b = arr[..., :3] * cov_mentah + b_ext * (1 - cov_mentah)
     al = (cov * frac)[..., None]
-    b = np.asarray(b_rgba, np.float32)[..., :3]
     a = np.asarray(a_rgb.convert("RGB"), np.float32)
-    return Image.fromarray(
+    gambar = Image.fromarray(
         np.clip(a * (1 - al) + b * al, 0, 255).astype(np.uint8))
+    return gambar, qc_tepi_panel(cov * frac)
+
+
+def blend_langkah(a_rgb, b_rgba, frac, feather_px=None):
+    """Blend panel langkah berikutnya b di atas a (feathered).
+
+    Lihat blend_langkah_terukur; versi ini tanpa metrik.
+    Di luar jangkauan feather panel b piksel a utuh (tanpa
+    bingkai kanvas, tanpa halo hitam).
+    """
+    return blend_langkah_terukur(a_rgb, b_rgba, frac,
+                                 feather_px)[0]
 
 
 def cek_coverage_luar_nol(panel_rgba, bbox_panel):

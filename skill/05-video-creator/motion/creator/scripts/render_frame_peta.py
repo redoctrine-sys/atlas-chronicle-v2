@@ -45,12 +45,26 @@ Pakai:
     label ramp span, jalan+pin+kepadatan, settle kamera,
     chip/SFX menempel momen, wash VO bergantian hilang;
     deklarasi memuat cue SFX untuk assembly 07)
+    (beat berisi "rel_prolog": segmen prolog terkunci Rel
+    Thumbnail hold -> Rel Timeline hold (tile prolog = world
+    map, prolog+epilog di rel) -> match-zoom dua layer satu
+    kamera log-linear ease in-out dari tile rect collage ->
+    world non-wash hold, lalu zoom kontinu beat berikutnya;
+    1920x1080@24 bersih subtitle + tanpa label UJI terbakar
+    — burn-in subtitle/label UJI pemilik assembly 07,
+    deklarasi memuat urutan_prolog/fase/aset/cue SFX zoom.
+    Script lama rel-timeline/creator/scripts/
+    rel_timeline_zoom_ke_world.py hardcode path clone
+    bersih/your_files + membakar subtitle/UJI/chip: bukti
+    teknik kamera saja, bukan jalur produksi; geometri
+    kameranya yang dipakai ulang di sini dari rect beat)
 Menulis frame.png + frame.deklarasi.json (deklarasi_wash,
 deklarasi_layer, bukti_piksel, provenance) dan menolak
 (exit 1) bila gate piksel/deklarasi FAIL.
 """
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -65,16 +79,30 @@ sys.path.insert(0, _ENV)
 from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
                        JALUR_RENDERER_SAH_EP2,
                        MASK_STATUS_KUNCI, SUBTITLE_DIBAKAR_DI,
-                       cek_lima_vonis)
+                       cek_lima_vonis, cek_rel_satu_proyeksi)
 from renderer_opsi_c import (buat_label_layer, cek_piksel_opsi_c,
                              render_opsi_c)  # noqa: E402
 from wash_warna import cek_deklarasi_wash  # noqa: E402
 
 
 def _mode_uji(beat, cli=False):
+    """Status UJI beat (aset TEST/UJI berlabel, bukan FINAL)."""
     sek = beat.get("sekuens") or {}
     return bool(cli or beat.get("mode_uji") is True
                 or sek.get("mode_uji") is True)
+
+
+def _bakar_subtitle(beat, cli=False):
+    """Pratinjau subtitle terbakar hanya eksplisit: --mode-uji
+    CLI atau deklarasi subtitle_terbakar:true pada beat UJI.
+    Beat adapter mode uji (aset UJI, subtitle_terbakar:false)
+    adalah segmen produksi bersih untuk burn-in 07 (vonis 3);
+    mode_uji status tidak otomatis membakar (integrasi paket
+    1 2026-12-28, sebelumnya segmen bukti terbakar dobel)."""
+    sek = beat.get("sekuens") or {}
+    terbakar = beat.get("subtitle_terbakar",
+                        sek.get("subtitle_terbakar", False))
+    return bool(cli or (terbakar is True and _mode_uji(beat)))
 
 
 def _validasi_lima_vonis(beat, mode_uji):
@@ -280,6 +308,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
                                       render_sekuens, timing_wash,
                                       FONT_CHIP)
     sek = beat["sekuens"]
+    bakar = _bakar_subtitle(beat, mode_uji)
     mode_uji = _mode_uji(beat, mode_uji)
     vonis = _validasi_lima_vonis(beat, mode_uji)
     # Gate sebelum ffmpeg dibuka: kepadatan label kaya-30s
@@ -299,7 +328,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
     info = []
     try:
         for t, frame, inf in render_sekuens(
-                sek, akar, mode_uji=mode_uji):
+                sek, akar, mode_uji=bakar):
             proc.stdin.write(frame.tobytes())
             if len(info) == 0 or inf != info[-1][1]:
                 info.append((round(t, 3), inf))
@@ -315,7 +344,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
                    for a in sek.get("areas", [])]
     galat_vonis = cek_lima_vonis(
         dict(vonis, subtitle_terbakar=bool(
-            mode_uji and sek.get("subtitle")),
+            bakar and sek.get("subtitle")),
             wash=wash_timing),
         episode=beat.get("episode", sek.get("episode", 2)),
         mask_tampil=bool(sek.get("areas")))
@@ -325,7 +354,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
     deklarasi = {
         "kode": beat.get("kode"),
         **vonis,
-        "subtitle_terbakar": bool(mode_uji
+        "subtitle_terbakar": bool(bakar
                                   and sek.get("subtitle")),
         "wash": wash_timing,
         "grammar_temporal": "model-30s-1o",
@@ -335,6 +364,256 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
                         "--out segmen.mp4 (beat berisi sekuens) "
                         "-> grammar_temporal_30s.py -> "
                         "renderer_opsi_c.py",
+    }
+    return deklarasi
+
+
+# Urutan prolog terkunci (Skipper 2026-12-27); definisi
+# adapter plan_ke_beat.URUTAN_PROLOG, salinan persis di sini
+# + gate 04, kesamaannya dites (test_rel_prolog).
+URUTAN_PROLOG = ("rel-thumbnail", "rel-timeline",
+                 "match-zoom-tile-prolog", "world-non-wash")
+LEBAR_FRAME, TINGGI_FRAME = 1920, 1080
+
+
+def _rel_validasi(beat):
+    """-> rel_prolog sah; urutan/fase/tile/rect salah FAIL."""
+    rel = beat.get("rel_prolog")
+    if not isinstance(rel, dict):
+        raise ValueError("beat tanpa rel_prolog{} bukan beat "
+                         "rel prolog")
+    if beat.get("urutan_prolog") != list(URUTAN_PROLOG):
+        raise ValueError(
+            "urutan_prolog %r ditolak: wajib persis %r "
+            "(Rel Thumbnail -> Rel Timeline -> match-zoom "
+            "tile -> world non-wash) [LOCKED Skipper "
+            "2026-12-27]" % (beat.get("urutan_prolog"),
+                             list(URUTAN_PROLOG)))
+    if rel.get("tile_prolog") != "world-map":
+        raise ValueError(
+            "tile_prolog %r ditolak: wajib 'world-map' "
+            "(tile prolog Rel Timeline = world map, bukan "
+            "still) [LOCKED Skipper 2026-12-27 14:19]"
+            % rel.get("tile_prolog"))
+    fase = rel.get("fase")
+    if not (isinstance(fase, list)
+            and [f.get("nama") if isinstance(f, dict) else None
+                 for f in fase] == list(URUTAN_PROLOG)
+            and all(isinstance(f.get("durasi_detik"),
+                               (int, float))
+                    and not isinstance(f["durasi_detik"], bool)
+                    and f["durasi_detik"] > 0 for f in fase)):
+        raise ValueError(
+            "rel_prolog.fase wajib urut persis %r ber-"
+            "durasi_detik > 0 (dapat %r)"
+            % (list(URUTAN_PROLOG), fase))
+    dur = rel.get("durasi_detik")
+    if not isinstance(dur, (int, float)) or isinstance(dur, bool) \
+            or abs(sum(f["durasi_detik"] for f in fase)
+                   - dur) > 1e-6:
+        raise ValueError(
+            "jumlah durasi fase %r != rel_prolog.durasi_detik "
+            "%r" % (sum(f["durasi_detik"] for f in fase), dur))
+    for nama in ("tile_rect_collage", "map_rect_collage"):
+        r = rel.get(nama)
+        if not (isinstance(r, list) and len(r) == 4
+                and all(isinstance(x, (int, float))
+                        and not isinstance(x, bool) for x in r)
+                and 0 <= r[0] < r[2] and 0 <= r[1] < r[3]):
+            raise ValueError(
+                "rel_prolog.%s %r bukan rect collage "
+                "[x0,y0,x1,y1] sah" % (nama, r))
+    gagal_rel = cek_rel_satu_proyeksi(rel)
+    if gagal_rel:
+        raise ValueError("seam proyeksi P-R FAIL: "
+                         + "; ".join(gagal_rel))
+    for nama in ("thumbnail", "timeline", "world"):
+        if not (isinstance(rel.get(nama), str)
+                and rel[nama].strip()):
+            raise ValueError(
+                "rel_prolog.%s kosong: path aset wajib dari "
+                "adapter/manifest, tidak dikarang" % nama)
+    if beat.get("subtitle_terbakar") is True or \
+            rel.get("subtitle_terbakar") is True:
+        raise ValueError(
+            "segmen rel prolog bersih subtitle: burn-in "
+            "pemilik assembly 07, subtitle_terbakar true "
+            "ditolak [LOCKED Skipper 2026-12-28 vonis 3]")
+    return rel
+
+
+def _path_aset(p, akar):
+    if os.path.isabs(p):
+        return p
+    if p.startswith("skill/"):
+        root = os.path.normpath(os.path.join(
+            _HERE, "..", "..", "..", "..", ".."))
+        return os.path.join(root, p)
+    return os.path.join(akar, p)
+
+
+class _RelProlog:
+    """Frame per fase rel prolog; kamera match-zoom dua
+    layer satu kamera (geometri script bukti lama, rect
+    dari beat, tanpa overlay subtitle/UJI/chip)."""
+
+    def __init__(self, beat, akar="."):
+        self.rel = _rel_validasi(beat)
+        rel = self.rel
+        self.thumbnail = Image.open(_path_aset(
+            rel["thumbnail"], akar)).convert("RGB").resize(
+                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
+        collage = Image.open(_path_aset(
+            rel["timeline"], akar)).convert("RGB")
+        self.world = Image.open(_path_aset(
+            rel["world"], akar)).convert("RGB").resize(
+                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
+        # Rect beat dalam koordinat collage; skala ke frame.
+        kx = LEBAR_FRAME / collage.width
+        ky = TINGGI_FRAME / collage.height
+        self.timeline = collage.resize(
+            (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
+        self.tile = tuple(v * (kx if i % 2 == 0 else ky)
+                          for i, v in enumerate(
+                              rel["tile_rect_collage"]))
+        self.map = tuple(v * (kx if i % 2 == 0 else ky)
+                         for i, v in enumerate(
+                             rel["map_rect_collage"]))
+        self.pusat_map = ((self.map[0] + self.map[2]) / 2,
+                          (self.map[1] + self.map[3]) / 2)
+        # Tile map memenuhi lebar frame di akhir zoom;
+        # tinggi map rect contain-fit 16:9 mengikuti.
+        self.skala_maks = LEBAR_FRAME / (self.map[2]
+                                        - self.map[0])
+        self.mulai = []
+        t = 0.0
+        for f in rel["fase"]:
+            self.mulai.append(t)
+            t += float(f["durasi_detik"])
+
+    def frame_zoom(self, t):
+        """t 0..1 match-zoom: log-linear, ease in-out
+        smoothstep, pusat tile -> pusat frame."""
+        if t <= 0:
+            return self.timeline.copy()
+        if t >= 1:
+            return self.world.copy()
+        e = t * t * (3 - 2 * t)
+        s = math.exp(e * math.log(self.skala_maks))
+        px = self.pusat_map[0] + (LEBAR_FRAME / 2
+                                  - self.pusat_map[0]) * e
+        py = self.pusat_map[1] + (TINGGI_FRAME / 2
+                                  - self.pusat_map[1]) * e
+        cx = self.pusat_map[0] - (px - LEBAR_FRAME / 2) / s
+        cy = self.pusat_map[1] - (py - TINGGI_FRAME / 2) / s
+        a = 1.0 / s
+        im = self.timeline.transform(
+            (LEBAR_FRAME, TINGGI_FRAME), Image.AFFINE,
+            (a, 0, cx - LEBAR_FRAME / 2 * a,
+             0, a, cy - TINGGI_FRAME / 2 * a),
+            resample=Image.BICUBIC)
+        x0 = (self.map[0] - cx) * s + LEBAR_FRAME / 2
+        y0 = (self.map[1] - cy) * s + TINGGI_FRAME / 2
+        x1 = (self.map[2] - cx) * s + LEBAR_FRAME / 2
+        y1 = (self.map[3] - cy) * s + TINGGI_FRAME / 2
+        layer = self.world.resize(
+            (max(1, round(x1 - x0)), max(1, round(y1 - y0))),
+            Image.LANCZOS)
+        im.paste(layer, (round(x0), round(y0)))
+        # Border tile dari layer collage ikut kamera apa
+        # adanya; tidak digambar ulang di atas aset terkunci.
+        return im
+
+    def frame_pada(self, detik):
+        """Frame RGB pada detik beat (fase dari deklarasi)."""
+        fase = self.rel["fase"]
+        for i, f in enumerate(fase):
+            akhir = self.mulai[i] + float(f["durasi_detik"])
+            if detik < akhir or i == len(fase) - 1:
+                nama = f["nama"]
+                if nama == "rel-thumbnail":
+                    return self.thumbnail.copy()
+                if nama == "rel-timeline":
+                    return self.frame_zoom(0.0)
+                if nama == "match-zoom-tile-prolog":
+                    t = (detik - self.mulai[i]) / float(
+                        f["durasi_detik"])
+                    return self.frame_zoom(min(max(t, 0.0), 1.0))
+                return self.world.copy()
+        return self.world.copy()
+
+
+def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
+    """Segmen rel prolog -> mp4 1920x1080@24 bersih.
+
+    Subtitle/label UJI tidak dibakar segmen ini walau
+    mode_uji (status HELD aset): burn-in assembly 07.
+    Deklarasi memuat urutan/fase/aset/cue SFX momen zoom."""
+    import subprocess
+    mode_uji = _mode_uji(beat, mode_uji)
+    vonis = _validasi_lima_vonis(beat, mode_uji)
+    rel = _rel_validasi(beat)
+    mesin = _RelProlog(beat, akar)
+    fps = FPS_KANONIK
+    n_frame = round(float(rel["durasi_detik"]) * fps)
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+         "-s", "%dx%d" % (LEBAR_FRAME, TINGGI_FRAME),
+         "-framerate", str(fps), "-i", "-",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
+         "-preset", "medium", out_mp4],
+        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE)
+    try:
+        for i in range(n_frame):
+            frame = mesin.frame_pada(i / fps)
+            proc.stdin.write(np.asarray(frame).tobytes())
+    except BaseException:
+        proc.stdin.close()
+        proc.wait()
+        raise
+    proc.stdin.close()
+    err = proc.stderr.read().decode()
+    if proc.wait() != 0:
+        raise ValueError("ffmpeg rel prolog FAIL: " + err[-1500:])
+    fase = [{"nama": f["nama"],
+             "mulai_detik": round(mesin.mulai[i], 3),
+             "durasi_detik": float(f["durasi_detik"])}
+            for i, f in enumerate(rel["fase"])]
+    zoom_mulai = fase[2]["mulai_detik"]
+    deklarasi = {
+        "kode": beat.get("kode"),
+        **vonis,
+        "urutan_prolog": list(URUTAN_PROLOG),
+        "fase": fase,
+        "tile_prolog": rel["tile_prolog"],
+        "world_proyeksi": rel.get("world_proyeksi"),
+        "world_resep": rel.get("world_resep"),
+        "tile_world_ref": rel.get("tile_world_ref"),
+        "world_ref": rel.get("world_ref"),
+        "tile_rect_collage": list(rel["tile_rect_collage"]),
+        "map_rect_collage": list(rel["map_rect_collage"]),
+        "aset": {k: rel[k] for k in
+                 ("thumbnail", "timeline", "world")},
+        "aset_ref": {k: rel.get(k + "_ref") for k in
+                     ("thumbnail", "timeline", "world")},
+        "asal_aset": beat.get("asal_aset") or [],
+        "durasi_detik": float(rel["durasi_detik"]),
+        "subtitle": rel.get("subtitle") or [],
+        "subtitle_terbakar": False,
+        "label_uji_terbakar": False,
+        "cue_sfx": [{"detik": round(zoom_mulai + 0.05, 3),
+                     "jenis": "zoom-peta",
+                     "momen": "match-zoom-tile-prolog-mulai"}],
+        "jalur_render": "render_frame_peta.py --beat beat.json "
+                        "--out segmen.mp4 (beat berisi "
+                        "rel_prolog) -> match-zoom dua layer "
+                        "satu kamera log-linear ease in-out",
+        "batas": "collage rel-timeline status manifest test "
+                 "(model v7 LOCKED, render gabungan menunggu "
+                 "vonis): segmen HELD mode uji, bukan FINAL; "
+                 "subtitle + label UJI dibakar assembly 07, "
+                 "bukan segmen ini",
     }
     return deklarasi
 
@@ -351,6 +630,26 @@ def main():
     with open(a.beat, encoding="utf8") as f:
         beat = json.load(f)
     akar = os.path.dirname(os.path.abspath(a.beat))
+    if beat.get("rel_prolog"):
+        if not a.out.lower().endswith(".mp4"):
+            print("FAIL render_frame_peta rel_prolog: --out "
+                  "wajib segmen .mp4 (bukan frame tunggal)",
+                  file=sys.stderr)
+            return 1
+        try:
+            deklarasi = render_rel_prolog_mp4(
+                beat, akar, a.out, mode_uji=a.mode_uji)
+        except (ValueError, KeyError, OSError) as e:
+            print("FAIL render_frame_peta rel_prolog:", e,
+                  file=sys.stderr)
+            return 1
+        out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
+        with open(out_json, "w", encoding="utf8") as f:
+            json.dump(deklarasi, f, indent=1, ensure_ascii=False)
+        print("PASS", a.out, out_json,
+              "urutan_prolog", ">".join(deklarasi["urutan_prolog"]),
+              len(deklarasi["cue_sfx"]), "cue SFX")
+        return 0
     if beat.get("sekuens"):
         try:
             deklarasi = render_sekuens_mp4(

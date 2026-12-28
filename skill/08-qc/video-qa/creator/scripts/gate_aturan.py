@@ -78,6 +78,31 @@ konsekuensi gate-nya di 08-qc:
   sini "lima_vonis"; field header kontrak 04 yang diulang
   di beat/shot dinilai, beat tanpa field lima vonis tidak
   dinilai ulang di sini (header dinilai gate 04/manifest).
+- rel_prolog: urutan rel prolog wajib persis
+  ["rel-thumbnail", "rel-timeline", "match-zoom-tile-prolog",
+  "world-non-wash"] [LOCKED Skipper 2026-12-27 prolog: Rel
+  Thumbnail -> Rel Timeline (tile prolog = world map) ->
+  match-zoom -> world map non-wash]. Beat/deklarasi prolog
+  atau rel (rel-thumbnail/rel-timeline/match-zoom; transisi
+  rel-fullscreen antarblok bukan urutan prolog) tanpa
+  urutan_prolog, urutan salah/kurang, tile_prolog bukan
+  world-map (atau tidak dinyatakan), dan bukti segmen prolog
+  yang deklarasinya tidak memuat fase rel-thumbnail +
+  rel-timeline + match-zoom = FAIL (frame bukti tanpa rel
+  FAIL). Field dibaca toleran bentuk dari beat maupun
+  deklarasi render bersarang: urutan_prolog (daftar fase,
+  daftar objek fase, atau string berpisah >/,/;),
+  rel_prolog{fase, tile_prolog}.
+- tepi_panel: tepi panel terlihat = FAIL [perintah Skipper].
+  Deklarasi/info sekuens tepi_panel{maks_gradien_coverage,
+  status} (disediakan lane blend) dinilai di mana pun
+  dinyatakan: status bukan pass FAIL, maks_gradien_coverage
+  (fraksi 0-1) di atas ambang checker
+  TEPI_PANEL_MAKS_GRADIEN_COVERAGE FAIL — angka checker,
+  bukan angka Skipper. Beat sekuens zoom kontinu tanpa
+  deklarasi tepi_panel = FAIL NOT MEASURED (temuan gate,
+  bukan lolos diam-diam): tanpa ukur lane blend, tepi panel
+  tidak terbukti tidak terlihat.
 - skema kanonik 04-08 (review Opus P0-5/P0-7, 2026-12-28;
   rumah tertulis manifest-contract.md 04): gate model 30s
   hanya zoom kontinu (war/micro tanpa deklarasi 30s lolos);
@@ -112,7 +137,15 @@ try:
         merah_rgb as _merah_rgb,
         persen_environment_overlay as _persen_overlay,
         ENV_OVERLAY_MAKS_PERSEN as _ENV_MAKS_PERSEN,
-        cek_banner_dua_layer as _cek_banner)
+        cek_banner_dua_layer as _cek_banner,
+        SPAN_WORLD_ROBINSON_MIN as _SPAN_WORLD_MIN,
+        cek_rasio_upscale_zoom as _cek_upscale,
+        cek_kontinuitas_zoom as _cek_kontinuitas,
+        cek_timing_furniture as _cek_timing_furniture,
+        cek_satu_proyeksi_zoom as _cek_satu_proyeksi,
+        cek_rel_satu_proyeksi as _cek_rel_satu_proyeksi,
+        cek_sonnet_1_9 as _cek_sonnet_1_9,
+        AMBANG_GRADIEN_COVERAGE_TEPI_PANEL as _AMBANG_TEPI_PANEL)
 except ImportError:  # salinan di luar layout repo: gagal tertutup
     def _cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
                             frame_km=None):
@@ -145,6 +178,19 @@ except ImportError:  # salinan di luar layout repo: gagal tertutup
                       'environment_overlay NOT MEASURED']
 
     _ENV_MAKS_PERSEN = 5.0
+    _AMBANG_TEPI_PANEL = 0.08
+    _SPAN_WORLD_MIN = 180.0
+
+    def _cek_sonnet_1_9(**kw):
+        return ['model_30s.py tidak tersedia; Sonnet 1-9 NOT MEASURED']
+
+    def _cek_rel_satu_proyeksi(rel, panel_berikut=None):
+        return ['model_30s.py tidak tersedia; seam '
+                'proyeksi P-R NOT MEASURED']
+
+    def _cek_upscale(panel):
+        return ['model_30s.py tidak tersedia; rasio '
+                'upscale zoom NOT MEASURED']
 
     def _cek_banner(pasukan=None, banner_lama=None,
                     banner_tampil=False):
@@ -181,6 +227,22 @@ VISUAL_PETA = ('world', 'kontinu', 'peta', 'map', 'war', 'micro')
 BENTUK_WASH_TERLARANG = ('elips', 'ellipse', 'elliptical',
                          'skematik', 'schematic', 'lingkaran',
                          'circle', 'circular', 'oval')
+# [LOCKED Skipper 2026-12-27 prolog] urutan rel prolog persis;
+# tile prolog = world map supaya match-zoom natural, sesudahnya
+# world map non-wash.
+URUTAN_REL_PROLOG = ('rel-thumbnail', 'rel-timeline',
+                     'match-zoom-tile-prolog', 'world-non-wash')
+# Fase rel yang wajib termuat deklarasi bukti segmen prolog
+# (frame bukti tanpa rel = FAIL).
+FASE_REL_BUKTI_PROLOG = URUTAN_REL_PROLOG[:3]
+# Ambang checker (BUKAN angka Skipper): maks_gradien_coverage
+# tepi_panel adalah fraksi 0-1 cakupan tepi panel yang
+# gradiennya terdeteksi lane blend; di atas ambang bersama
+# model_30s.AMBANG_GRADIEN_COVERAGE_TEPI_PANEL (0,08, feather
+# 24px lane blend; satu rumah angka, jangan salin) tepi panel
+# dinilai terlihat = FAIL [perintah Skipper]. Angka checker,
+# bukan angka Skipper.
+TEPI_PANEL_MAKS_GRADIEN_COVERAGE = _AMBANG_TEPI_PANEL
 _KATEGORI_CADANGAN = (
     'banner-label', 'city-pin', 'coa', 'data-sheets', 'environment',
     'flag', 'footage-finder', 'kepung', 'panah-contact',
@@ -412,6 +474,97 @@ def _furniture(beat, shot):
     return out
 
 
+def _kumpul_field(sumber, kunci_dicari, _dalam=0, _sudah=None):
+    """[(kunci, nilai)] semua kemunculan kunci_dicari di dict/
+    list bersarang (beat, shot, deklarasi_render, info_sekuens,
+    bukti, ...), toleran bentuk wadah. Kedalaman dibatasi dan
+    siklus dict dijaga supaya deklarasi karangan tidak
+    menggantung gate."""
+    if _sudah is None:
+        _sudah = set()
+    out = []
+    if _dalam > 6 or id(sumber) in _sudah:
+        return out
+    if isinstance(sumber, dict):
+        _sudah.add(id(sumber))
+        for k, v in sumber.items():
+            if k in kunci_dicari and v is not None:
+                out.append((k, v))
+            out += _kumpul_field(v, kunci_dicari, _dalam + 1,
+                                 _sudah)
+    elif isinstance(sumber, (list, tuple)):
+        _sudah.add(id(sumber))
+        for v in sumber:
+            out += _kumpul_field(v, kunci_dicari, _dalam + 1,
+                                 _sudah)
+    return out
+
+
+def _teks_nilai(v, _dalam=0):
+    """Semua string di nilai bersarang, digabung spasi."""
+    if _dalam > 6:
+        return ''
+    if isinstance(v, str):
+        return v
+    if isinstance(v, dict):
+        return ' '.join(_teks_nilai(x, _dalam + 1)
+                        for x in v.values())
+    if isinstance(v, (list, tuple)):
+        return ' '.join(_teks_nilai(x, _dalam + 1) for x in v)
+    return ''
+
+
+def _norm_token(v):
+    return re.sub(r'-+', '-', str(v or '').strip().lower()
+                  .replace('_', '-').replace(' ', '-'))
+
+
+_ALIAS_FASE_REL = {
+    'match-zoom': 'match-zoom-tile-prolog',
+    'matchzoom': 'match-zoom-tile-prolog',
+    'match-zoom-tile': 'match-zoom-tile-prolog',
+    'world-nonwash': 'world-non-wash',
+    'non-wash-world': 'world-non-wash',
+    'world-tanpa-wash': 'world-non-wash',
+}
+
+
+def _fase_rel(v):
+    """Nama fase rel ternormalisasi dari string/objek fase."""
+    if isinstance(v, dict):
+        v = (v.get('fase') or v.get('nama') or v.get('jenis')
+             or v.get('id') or v.get('peran'))
+    nama = _norm_token(v)
+    return _ALIAS_FASE_REL.get(nama, nama)
+
+
+def _urutan_fase_rel(v):
+    """Daftar fase ternormalisasi dari deklarasi urutan toleran
+    bentuk: daftar string/objek, string berpisah > -> , ;,
+    atau objek {fase|urutan|urutan_prolog: ...}. None bila
+    bentuknya bukan urutan yang bisa dibaca."""
+    if isinstance(v, dict):
+        for k in ('urutan_prolog', 'urutan', 'fase_urutan',
+                  'fase'):
+            if k in v:
+                return _urutan_fase_rel(v[k])
+        return None
+    if isinstance(v, str):
+        bagian = [b for b in re.split(r'>|->|→|,|;', v)
+                  if b.strip()]
+        return [_fase_rel(b) for b in bagian] or None
+    if isinstance(v, (list, tuple)):
+        return [_fase_rel(b) for b in v] or None
+    return None
+
+
+def _tile_norm(v):
+    if isinstance(v, dict):
+        v = (v.get('jenis') or v.get('nama') or v.get('id')
+             or v.get('tile_prolog') or v.get('tile'))
+    return _norm_token(v)
+
+
 def cek_beat_aturan(beat, shot=None):
     """[(gate, pesan)] temuan FAIL aturan 2026-12-27 untuk satu
     beat. shot = shot induk bila beat bersarang (field shot
@@ -546,6 +699,21 @@ def cek_beat_aturan(beat, shot=None):
                 level, _ma if _ada_ma else None,
                 _dm if _ada_dm else None, frame_km):
             add('model_30s', '%s: %s' % (bid, pesan))
+        _cek_sonnet, _ada_sonnet = _ambil(beat, shot, 'cek_sonnet_1_9')
+        if _ada_sonnet and _cek_sonnet:
+            def _v(kunci):
+                v, ada = _ambil(beat, shot, kunci)
+                return v if ada else None
+            for pesan in _cek_sonnet_1_9(
+                    labels=_v('labels'), pins=_v('pin'),
+                    panel=_v('panel'),
+                    wash=(_v('deklarasi_warna') or {}).get('wash'),
+                    subtitle_kartu=_v('subtitle_kartu'),
+                    chip=_v('chip_tengah') or _v('chip'),
+                    world_furniture=_v('world_furniture'),
+                    artefak=_v('artefak_sambungan'),
+                    wajib_tanggal=bool(_v('chip_tanggal_wajib'))):
+                add('sonnet_1_9', '%s: %s' % (bid, pesan))
         # Banner dua layer skema kanonik 04:
         # pasukan[].banner.layer1_ref/layer2_ref; field atas
         # banner[].layer1/layer2 alias deprecated. Deklarasi
@@ -1119,7 +1287,10 @@ def cek_beat_aturan(beat, shot=None):
     # P03-P04 dobel. P0-7: yang dilarang dua subtitle tampil
     # bersamaan; daftar kartu detik tetap subtitle_kartu[]
     # berganti di dalam beat sah (cek bersama model_30s).
-    # Pemilik burn-in subtitle = assembly 07 [LOCKED Skipper
+    # Pemilik burn-in subtitle = assembly 07 (paket 1 Lane C:
+    # executor assemble_ep2.py burn-in sesudah concat, kartu
+    # detik tetap verbatim; gate ini hanya jadwal tampil)
+    # [LOCKED Skipper
     # 2026-12-28 07:03 vonis 3]; jadwal tampil dicek di sini,
     # pemilik/segmen bersih dicek gate lima_vonis di bawah.
     furn_mentah, _ = _ambil(beat, shot, 'furniture')
@@ -1393,4 +1564,381 @@ def cek_beat_aturan(beat, shot=None):
                 mask_tampil=_mask_tampil_lv,
                 banner_tampil=_banner_tampil_lv):
             add('lima_vonis', '%s: %s' % (bid, pesan))
+
+    # --- urutan rel prolog persis --------------------------------
+    # [LOCKED Skipper 2026-12-27 prolog] Rel Thumbnail ->
+    # Rel Timeline (tile prolog = world map) -> match-zoom ->
+    # world map non-wash. Beat/deklarasi prolog atau rel tanpa
+    # urutan_prolog, urutan salah, tile_prolog bukan world-map,
+    # atau bukti segmen prolog tanpa fase rel lengkap = FAIL
+    # (frame bukti tanpa rel FAIL). Field dibaca toleran bentuk
+    # dari beat maupun deklarasi render bersarang.
+    _sumber = [s for s in (beat, shot) if isinstance(s, dict)]
+    _dek_rel = []
+    for _s in _sumber:
+        _dek_rel += _kumpul_field(_s, ('urutan_prolog',
+                                       'rel_prolog'))
+    _urutan_dinyatakan = []   # daftar fase dari urutan_prolog
+    _fase_daftar = []         # rel_prolog.fase berbentuk daftar
+    _fase_tunggal = []        # rel_prolog.fase fase berjalan
+    _tile_dinyatakan = []     # tile dari rel_prolog bersarang
+    for _k, _v in _dek_rel:
+        if _k == 'urutan_prolog':
+            _u = _urutan_fase_rel(_v)
+            _urutan_dinyatakan.append(_u if _u is not None
+                                      else [_fase_rel(_v)])
+        elif isinstance(_v, dict):
+            for _k2 in ('urutan_prolog', 'urutan', 'fase_urutan'):
+                if _k2 in _v:
+                    _u = _urutan_fase_rel(_v[_k2])
+                    _urutan_dinyatakan.append(
+                        _u if _u is not None
+                        else [_fase_rel(_v[_k2])])
+            if 'fase' in _v:
+                _f = _v['fase']
+                if isinstance(_f, (list, tuple)) or (
+                        isinstance(_f, str) and re.search(
+                            r'>|->|→|,|;', _f)):
+                    _u = _urutan_fase_rel(_f)
+                    _fase_daftar.append(_u if _u is not None
+                                        else [_fase_rel(_f)])
+                else:
+                    _fase_tunggal.append(_fase_rel(_f))
+            for _k2 in ('tile_prolog', 'tile', 'rel_tile'):
+                if _k2 in _v and _v[_k2] is not None:
+                    _tile_dinyatakan.append(_v[_k2])
+        elif isinstance(_v, (list, tuple, str)):
+            _u = _urutan_fase_rel(_v)
+            _fase_daftar.append(_u if _u is not None
+                                else [_fase_rel(_v)])
+        else:
+            _fase_tunggal.append(_fase_rel(_v))
+    # Pemicu: kode prolog P<angka>, babak/bagian/segmen prolog,
+    # blok 0, peran/visual rel prolog (rel-fullscreen antarblok
+    # bukan urutan prolog, tidak memicu sendiri), bukti segmen
+    # prolog, atau deklarasi rel prolog dinyatakan di mana pun.
+    _kode_rel = [str(s.get(k) or '') for s in _sumber
+                 for k in ('kode', 'id')]
+    _teks_peran = ' '.join(_norm_token(s.get(k))
+                           for s in _sumber
+                           for k in ('peran', 'jenis', 'visual',
+                                     'babak', 'bagian', 'segmen',
+                                     'blok_nama', 'nama_segmen'))
+    _blok0 = any(s.get(k) == 0 or str(s.get(k)).strip() == '0'
+                 for s in _sumber
+                 for k in ('blok', 'blok_nomor')
+                 if k in s)
+    _bukti = []
+    for _s in _sumber:
+        _bukti += _kumpul_field(
+            _s, ('bukti_segmen', 'segmen_bukti', 'bukti_frame',
+                 'frame_bukti', 'bukti_prolog', 'bukti'))
+    _bukti_prolog = any(
+        'prolog' in _teks_nilai(_v).lower()
+        or (_k == 'bukti_prolog' and bool(_v))
+        for _k, _v in _bukti) or (
+        'prolog' in _teks_peran and bool(_bukti))
+    _teks_rel = ' '.join(_norm_token(s.get(k)) for s in _sumber
+                         for k in ('peran', 'jenis'))
+    _rel_fullscreen_saja = 'rel-fullscreen' in _teks_rel and not any(
+        t in _teks_peran for t in ('prolog', 'match-zoom',
+                                   'rel-thumbnail',
+                                   'rel-timeline'))
+    _pemicu_rel = bool(
+        _dek_rel or _bukti_prolog or _blok0
+        or any(re.match(r'^P\d', k) for k in _kode_rel)
+        or 'prolog' in _teks_peran
+        or 'match-zoom' in _teks_peran
+        or visual in ('rel_timeline', 'rel_thumbnail')
+        or (visual == 'rel' and not _rel_fullscreen_saja)
+        or re.search(r'\brel\b|rel-',
+                     _teks_rel.replace('rel-fullscreen', ' ')))
+    if _pemicu_rel:
+        _persis = list(URUTAN_REL_PROLOG)
+        _semua_urutan = _urutan_dinyatakan + _fase_daftar
+        _ada_persis = _persis in _semua_urutan
+        if not _semua_urutan:
+            add('rel_prolog',
+                '%s: beat/deklarasi prolog atau rel tanpa '
+                'urutan_prolog; urutan rel prolog wajib persis '
+                '%s (rel_prolog{fase, tile_prolog} toleran '
+                'bentuk) [LOCKED Skipper 2026-12-27 prolog]%s'
+                % (bid, _persis,
+                   '; frame bukti segmen prolog tanpa rel FAIL'
+                   if _bukti_prolog else ''))
+        elif not _ada_persis:
+            add('rel_prolog',
+                '%s: urutan rel prolog dinyatakan %s, wajib '
+                'persis %s (tanpa kurang/tertukar/fase asing) '
+                '[LOCKED Skipper 2026-12-27 prolog]%s'
+                % (bid, _semua_urutan, _persis,
+                   '; bukti segmen prolog wajib memuat fase %s, '
+                   'frame bukti tanpa rel lengkap FAIL'
+                   % (list(FASE_REL_BUKTI_PROLOG),)
+                   if _bukti_prolog else ''))
+        else:
+            for _u in _urutan_dinyatakan:
+                if _u != _persis:
+                    add('rel_prolog',
+                        '%s: deklarasi urutan_prolog bertentangan '
+                        '%s; satu-satunya urutan sah persis %s'
+                        % (bid, _u, _persis))
+            for _u in _fase_daftar:
+                # rel_prolog.fase daftar >=2 = deklarasi fase
+                # segmen: wajib memuat tiga fase rel berurutan,
+                # world-non-wash hanya boleh penutup.
+                if len(_u) >= 2 and _u != _persis and _u != \
+                        list(FASE_REL_BUKTI_PROLOG):
+                    add('rel_prolog',
+                        '%s: rel_prolog.fase %s tidak memuat fase '
+                        '%s berurutan (world-non-wash hanya '
+                        'penutup); bukti segmen prolog tanpa fase '
+                        'rel lengkap FAIL (frame bukti tanpa rel)'
+                        % (bid, _u, list(FASE_REL_BUKTI_PROLOG)))
+        for _f in _fase_tunggal:
+            if _f not in URUTAN_REL_PROLOG:
+                add('rel_prolog',
+                    '%s: rel_prolog.fase %r bukan fase urutan '
+                    'rel prolog %s' % (bid, _f, _persis))
+        # tile_prolog wajib world-map: dari field atas beat/shot
+        # maupun rel_prolog bersarang; tidak dinyatakan = FAIL.
+        _tile_atas, _ada_tile_atas = _ambil(
+            beat, shot, 'tile_prolog', 'rel_tile', 'tile')
+        _semua_tile = ([_tile_atas] if _ada_tile_atas else []) \
+            + _tile_dinyatakan
+        if not _semua_tile:
+            add('rel_prolog',
+                '%s: beat/deklarasi prolog atau rel tanpa '
+                'tile_prolog; tile prolog Rel Timeline wajib '
+                'dinyatakan "world-map" supaya match-zoom '
+                'natural [LOCKED Skipper 2026-12-27 prolog]'
+                % bid)
+        for _t in _semua_tile:
+            if _tile_norm(_t) not in ('world-map', 'peta-dunia'):
+                add('rel_prolog',
+                    '%s: tile_prolog %r bukan world-map; tile '
+                    'prolog = world map, bukan still '
+                    '[LOCKED Skipper 2026-12-27 prolog]'
+                    % (bid, _t))
+
+    # Seam proyeksi P-R -> zoom (Skipper 2026-12-28 10:37):
+    # deklarasi rel wajib world DEM Mercator + tile = world
+    # yang sama; panel beat ini bila panel awal zoom dunia
+    # wajib Mercator (base_ref lintas beat dicek gate 04/
+    # adapter; di sini deklarasi per beat).
+    if _pemicu_rel:
+        _rel_dicts = [_v for _k, _v in _dek_rel
+                      if isinstance(_v, dict)]
+        for _s in _sumber:
+            if any(_s.get(_f) is not None for _f in
+                   ('world_proyeksi', 'tile_world_ref')):
+                _rel_dicts.append(_s)
+        _panel_beat = beat.get('panel') if isinstance(beat, dict) else None
+        _panel0 = (_panel_beat[0] if isinstance(_panel_beat, list)
+                   and _panel_beat
+                   and isinstance(_panel_beat[0], dict) else None)
+        for _rd in _rel_dicts:
+            _rel_norm = {
+                'world_ref': _rd.get('world_ref'),
+                'tile_world_ref': _rd.get('tile_world_ref'),
+                'world_proyeksi': _rd.get('world_proyeksi'),
+                'world_resep': _rd.get('world_resep')}
+            for _g in _cek_rel_satu_proyeksi(_rel_norm, _panel0):
+                add('rel_prolog', '%s: %s' % (bid, _g))
+
+    # --- tepi panel terlihat = FAIL ------------------------------
+    # [perintah Skipper] Deklarasi/info sekuens tepi_panel
+    # {maks_gradien_coverage, status} dari lane blend dinilai
+    # di mana pun dinyatakan; beat sekuens zoom kontinu tanpa
+    # deklarasi itu FAIL NOT MEASURED, bukan lolos diam-diam:
+    # tanpa ukur lane blend tepi panel tidak terbukti tidak
+    # terlihat, dan tepi terlihat adalah FAIL.
+    _dek_tepi = []
+    for _s in _sumber:
+        _dek_tepi += [v for _k, v in _kumpul_field(
+            _s, ('tepi_panel',))]
+    _kontinu = bool(
+        (peta and level in ('world', 'kontinu')
+         and visual not in ('rel', 'rel_timeline',
+                            'rel_thumbnail', 'still',
+                            'data_sheet'))
+        or level == 'kontinu'
+        or any(s.get(k) is True for s in _sumber
+               for k in ('sekuens_zoom_kontinu',
+                         'zoom_kontinu'))
+        or 'zoom-kontinu' in _teks_peran
+        or 'match-zoom' in _teks_peran
+        or (not war_micro and any(
+            'zoom' in str(t.get('jenis') or '').lower()
+            for t in tr_list)))
+    if _kontinu and not _dek_tepi:
+        add('tepi_panel',
+            '%s: beat sekuens zoom kontinu tanpa deklarasi '
+            'tepi_panel{maks_gradien_coverage, status} dari '
+            'lane blend; tepi panel NOT MEASURED = FAIL '
+            '(bukan lolos diam-diam) karena tepi panel '
+            'terlihat = FAIL [perintah Skipper] dan tanpa ukur '
+            'tidak terbukti tidak terlihat' % bid)
+    for _tp in _dek_tepi:
+        if not isinstance(_tp, dict):
+            add('tepi_panel',
+                '%s: tepi_panel %r bukan objek '
+                '{maks_gradien_coverage, status} dari lane blend'
+                % (bid, _tp))
+            continue
+        _status = str(_tp.get('status') or '').strip().lower()
+        if _status not in ('pass', 'passed', 'lolos'):
+            add('tepi_panel',
+                '%s: tepi_panel.status %r bukan pass; tepi '
+                'panel terlihat = FAIL [perintah Skipper]'
+                % (bid, _tp.get('status')))
+        _cov = _tp.get('maks_gradien_coverage')
+        if isinstance(_cov, str):
+            try:
+                _cov = float(_cov.strip().replace(',', '.'))
+            except ValueError:
+                _cov = None
+        if not _angka(_cov) or _cov != _cov \
+                or _cov in (float('inf'), float('-inf')):
+            add('tepi_panel',
+                '%s: tepi_panel.maks_gradien_coverage %r bukan '
+                'angka fraksi 0-1; tepi panel NOT MEASURED = '
+                'FAIL, bukan lolos diam-diam'
+                % (bid, _tp.get('maks_gradien_coverage')))
+        elif _cov < 0 or _cov > 1:
+            add('tepi_panel',
+                '%s: tepi_panel.maks_gradien_coverage %g di '
+                'luar fraksi 0-1 (persen wajib dibagi 100 oleh '
+                'lane blend); deklarasi tidak sah = FAIL'
+                % (bid, _cov))
+        elif _cov > TEPI_PANEL_MAKS_GRADIEN_COVERAGE:
+            add('tepi_panel',
+                '%s: tepi_panel.maks_gradien_coverage %.4f di '
+                'atas ambang checker %.4f (angka checker, '
+                'bukan angka Skipper); tepi panel terlihat = '
+                'FAIL [perintah Skipper]'
+                % (bid, _cov,
+                   TEPI_PANEL_MAKS_GRADIEN_COVERAGE))
+        # --- jalur kamera anchor monoton ---------------------
+    # Panel world Robinson dihitung Mercator menggeser
+    # anchor Baghdad (1174,348) ke Madagaskar (1197,600):
+    # zoom detour baru berganti Baghdad (cacat Skipper
+    # 2026-12-28). Panel terdeklarasi dinilai: proyeksi
+    # sah (world Mercator DEM vonis Skipper 2026-12-28),
+    # anchor_xy cocok
+    # proyeksi anchor_lonlat <=12px (checker), posisi
+    # layar anchor monoton mendekati anchor panel akhir.
+    for _s in _sumber:
+        _panel = (_s.get('panel')
+                  or (_s.get('sekuens') or {}).get('panel')) \
+            if isinstance(_s, dict) else None
+        if not (isinstance(_panel, list) and len(_panel) >= 2
+                and all(isinstance(x, dict) for x in _panel)):
+            continue
+        _akhir = _panel[-1].get('anchor_xy')
+        _jarak_prev = None
+        for _i, _p in enumerate(_panel):
+            _proy = _p.get('proyeksi', 'mercator')
+            if _proy not in ('mercator', 'robinson1920'):
+                add('jalur_kamera',
+                    '%s: panel[%d] proyeksi %r tidak dikenal; '
+                    'wajib mercator/robinson1920' % (bid, _i, _proy))
+                continue
+            _ll, _xy = _p.get('anchor_lonlat'), _p.get('anchor_xy')
+            if not (isinstance(_ll, (list, tuple)) and len(_ll) == 2
+                    and isinstance(_xy, (list, tuple))
+                    and len(_xy) == 2):
+                add('jalur_kamera',
+                    '%s: panel[%d] tanpa anchor_lonlat/anchor_xy: '
+                    'jalur kamera zoom wajib anchor tujuan '
+                    'terdeklarasi' % (bid, _i))
+                continue
+            _ex, _ey = _xy_proyeksi_panel(_ll[0], _ll[1], _p)
+            if _ex is not None:
+                _geser = ((_xy[0] - _ex) ** 2
+                          + (_xy[1] - _ey) ** 2) ** 0.5
+                if _geser > 12:
+                    add('jalur_kamera',
+                        '%s: panel[%d] anchor_xy %r kegeser '
+                        '%.0fpx dari proyeksi %s anchor_lonlat '
+                        '%r (%.0f,%.0f); zoom berlabuh titik '
+                        'salah (detour Madagaskar, cacat '
+                        'Skipper 2026-12-28)'
+                        % (bid, _i, list(_xy), _geser, _proy,
+                           list(_ll), _ex, _ey))
+        for _g in _cek_upscale(_panel):
+            add('rasio_upscale', '%s: %s' % (bid, _g))
+        # Smoothness + timing furniture 30s (Skipper
+        # 2026-12-28 08:59): pemetaan_span wajib log-utuh
+        # pada zoom >2 panel; deklarasi lama/hilang FAIL.
+        _pemetaan = _s.get('pemetaan_span') or (
+            _s.get('sekuens') or {}).get('pemetaan_span')
+        for _g in _cek_kontinuitas(_panel, _pemetaan):
+            add('kontinuitas_zoom', '%s: %s' % (bid, _g))
+        _zdur = ((_s.get('sekuens') or {}).get('zoom') or {}).get('durasi_detik') or (_s.get('zoom') or {}).get('durasi_detik')
+        for _g in _cek_satu_proyeksi(_panel):
+            add('satu_proyeksi_zoom', '%s: %s' % (bid, _g))
+        for _g in _cek_timing_furniture(_panel, _pemetaan, _zdur):
+            add('timing_furniture', '%s: %s' % (bid, _g))
+        if isinstance(_akhir, (list, tuple)) and len(_akhir) == 2 \
+                and all(isinstance(x.get('anchor_xy'),
+                                   (list, tuple))
+                        for x in _panel):
+            for _j in range(41):
+                _e = _j / 40
+                # Jalur target anchor awal->akhir (panel
+                # perantara berpusat geser tidak membuat
+                # detour; renderer target_anchor_layar).
+                _a = _panel[0]['anchor_xy']
+                _b = _panel[-1]['anchor_xy']
+                _f = _e
+                _x = _a[0] + (_b[0] - _a[0]) * _f
+                _y = _a[1] + (_b[1] - _a[1]) * _f
+                _jarak = ((_x - _akhir[0]) ** 2
+                          + (_y - _akhir[1]) ** 2) ** 0.5
+                if _jarak_prev is not None \
+                        and _jarak > _jarak_prev + 1e-6:
+                    add('jalur_kamera',
+                        '%s: jalur kamera e=%.2f menjauh dari '
+                        'anchor tujuan (%.0fpx > %.0fpx): zoom '
+                        'wajib monoton mendekati anchor, tanpa '
+                        'detour' % (bid, _e, _jarak, _jarak_prev))
+                    break
+                _jarak_prev = _jarak
     return out
+
+
+_ROBINSON_RX = (1.0000, 0.9986, 0.9954, 0.9900, 0.9822,
+                0.9730, 0.9600, 0.9427, 0.9216, 0.8962,
+                0.8679, 0.8350, 0.7986, 0.7597, 0.7186,
+                0.6732, 0.6213, 0.5722, 0.5322)
+_ROBINSON_RY = (0.0000, 0.0620, 0.1240, 0.1860, 0.2480,
+                0.3100, 0.3720, 0.4340, 0.4958, 0.5571,
+                0.6176, 0.6769, 0.7346, 0.7903, 0.8435,
+                0.8936, 0.9394, 0.9761, 1.0)
+
+
+def _xy_proyeksi_panel(lon, lat, panel):
+    """Lonlat -> xy frame 1920x1080 proyeksi panel
+    (salinan checker grammar_temporal_30s)."""
+    import math as _math
+    if panel.get('proyeksi', 'mercator') == 'robinson1920':
+        _a = abs(lat)
+        _i = min(int(_a // 5), 17)
+        _f = (_a - _i * 5) / 5
+        _rx = _ROBINSON_RX[_i] * (1 - _f) + _ROBINSON_RX[_i + 1] * _f
+        _ry = _ROBINSON_RY[_i] * (1 - _f) + _ROBINSON_RY[_i + 1] * _f
+        _skala = 2440 * 1.5 / (2 * 0.8487 * _math.pi) * 2
+        return ((7680 / 2 + 0.8487 * _math.radians(lon)
+                 * _rx * _skala) / 4,
+                (4320 / 2 - 1.3523 * _ry
+                 * (1 if lat >= 0 else -1) * _skala) / 4)
+    _bbox = panel.get('bbox')
+    if not (isinstance(_bbox, (list, tuple)) and len(_bbox) == 4):
+        return None, None
+    def _merc(v):
+        return _math.log(_math.tan(
+            _math.pi / 4 + _math.radians(v) / 2))
+    return ((lon - _bbox[0]) / (_bbox[2] - _bbox[0]) * 1920,
+            (_merc(_bbox[3]) - _merc(lat))
+            / (_merc(_bbox[3]) - _merc(_bbox[1])) * 1080)

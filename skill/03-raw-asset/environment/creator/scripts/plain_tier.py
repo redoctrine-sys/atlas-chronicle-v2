@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-# [TEST] plain tier BELUM ADA; wash dens/celah/gradasi lama SUPERSEDED §1M opsi C — bukan jalur produksi sebelum opsi C.
+# SUPERSEDED-UNTUK-BASE (Lane A paket 1 2026-12-28, §1D): panel polos
+# kini render_panel_dem.py + palet_v4_grade.py (grade v4 penuh, sungai
+# alpha terpisah). Script ini hanya sea v4 di atas kit lama + wash/
+# sungai biru lama; jangan pakai untuk base baru. Riwayat [TEST] di
+# bawah dipertahankan apa adanya.
 """Plain base tier renderer (lane E, Skipper 2026-12-26 malam).
 
 Renders a PLAIN map base from source at panel scale — never a

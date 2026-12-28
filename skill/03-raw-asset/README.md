@@ -16,8 +16,8 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`panah-contact/`](panah-contact/README.md) | Crossed-swords contact mark [LOCKED 2026-12-26]. |
 | [`shield/`](shield/README.md) | Shield tokens rendered from flag/coa assets [LOCKED Skipper 2026-12-26], alpha PNG per party. |
 | [`ship/`](ship/README.md) | Single generative ship alpha PNG, plain sail no logo [LOCKED Skipper 2026-12-26]; old ship v4 deleted. |
-| [`city-pin/`](city-pin/README.md) | Round city pins (besar gold ring/sedang/kecil) [LOCKED Skipper 2026-12-26] + micro denah rule. |
-| [`pin-api/`](pin-api/README.md) | [SUPERSEDED Skipper 2026-12-27] Api dihapus semua termasuk Baghdad (shot-plan shot-rules Prolog); folder + frames kept for history, not production material. |
+| [`city-pin/`](city-pin/README.md) | Round city pins (besar gold ring/sedang/kecil) [LOCKED Skipper 2026-12-26], satu-satunya penanda kota; denah castle/jangkar/bintang emas dihapus Skipper 2026-12-28. |
+| [`pin-api/`](pin-api/README.md) | [SUPERSEDED Skipper 2026-12-27; raw dihapus 2026-12-28] Api dihapus semua termasuk Baghdad; 6 frame fire pin dihapus atas vonis Skipper 2026-12-28 17:20 WIB, folder tinggal tombstone tanpa frame, bukan material produksi. |
 | [`banner-label/`](banner-label/README.md) | Banner pasukan (kain + bearer, 5 bentuk, zoom jauh) dan banner-nama (plakat nama 3 layer) [LOCKED Skipper 2026-12-26]; bukan label wilayah/font (`typography/`). |
 | [`kepung/`](kepung/README.md) | Siege symbols ponton/tanggul/mesin kepung, generative alpha PNG, general not story-specific [LOCKED Skipper 2026-12-26 19:56 WIB]. |
 | [`still/`](still/README.md) | Select, brief, generate and prove episode stills (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder). |

@@ -100,7 +100,7 @@ and nothing here is selected for v2 yet. Every entry is
 - Licence: own code.
 - Files: shared module (counted under I1/I6 drawing code)
 
-### I5. Castle disc logo and place marks — [SUPERSEDED Skipper 2026-12-26; important city = round city pin besar gold ring, home ../../city-pin]
+### I5. Castle disc logo and place marks — [SUPERSEDED Skipper 2026-12-26; denah castle/jangkar pelabuhan/bintang emas ibu kota DIHAPUS Skipper 2026-12-28 17:19-17:20 WIB; important city = round city pin besar gold ring, home ../../city-pin]
 
 - Source (exact): `engines/atlas-chronicle-1204/engine-block/mapstyle/symbols.py`
   (`castle_illus`, `house`, `church`),

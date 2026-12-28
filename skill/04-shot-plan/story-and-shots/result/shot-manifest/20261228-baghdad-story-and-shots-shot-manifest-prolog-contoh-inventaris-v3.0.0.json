@@ -536,7 +536,7 @@
    ],
    "pin": [
     {
-     "aset_ref": "fixture/city-pin-besar-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
      "lonlat": [
       44.36,
       33.31
@@ -1506,7 +1506,7 @@
    ],
    "pin": [
     {
-     "aset_ref": "fixture/city-pin-besar-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
      "teks": "Baghdad",
      "lonlat": [
       44.36,
@@ -1518,7 +1518,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Damascus",
      "lonlat": [
       36.29,
@@ -1530,7 +1530,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Basra",
      "lonlat": [
       47.78,
@@ -1542,7 +1542,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Isfahan",
      "lonlat": [
       51.68,
@@ -1554,7 +1554,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Angora",
      "lonlat": [
       32.86,
@@ -1566,7 +1566,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Iconium",
      "lonlat": [
       32.48,
@@ -1578,7 +1578,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Antioch",
      "lonlat": [
       36.16,
@@ -1590,7 +1590,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
      "teks": "Jerusalem",
      "lonlat": [
       35.21,
@@ -1602,7 +1602,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
      "teks": "Maragheh",
      "lonlat": [
       46.24,
@@ -1614,7 +1614,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
      "teks": "Kermanshah",
      "lonlat": [
       47.07,
@@ -1626,7 +1626,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
      "teks": "Shiraz",
      "lonlat": [
       52.53,
@@ -1638,7 +1638,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Mosul",
      "lonlat": [
       43.13,
@@ -1650,7 +1650,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
      "teks": "Aleppo",
      "lonlat": [
       37.16,
@@ -1662,7 +1662,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-kecil-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
      "teks": "Edessa",
      "lonlat": [
       38.79,
@@ -1674,7 +1674,7 @@
      "gelombang": "regional"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Kirkuk",
      "lonlat": [
       44.39,
@@ -1686,7 +1686,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Tikrit",
      "lonlat": [
       43.68,
@@ -1698,7 +1698,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Samarra",
      "lonlat": [
       43.87,
@@ -1710,7 +1710,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Ilam",
      "lonlat": [
       46.42,
@@ -1722,7 +1722,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Karbala",
      "lonlat": [
       44.02,
@@ -1734,7 +1734,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Hillah",
      "lonlat": [
       44.43,
@@ -1746,7 +1746,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Kut",
      "lonlat": [
       45.82,
@@ -1758,7 +1758,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Kufa",
      "lonlat": [
       44.4,
@@ -1770,7 +1770,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Dezful",
      "lonlat": [
       48.42,
@@ -1782,7 +1782,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Shushtar",
      "lonlat": [
       48.86,
@@ -1794,7 +1794,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Amarah",
      "lonlat": [
       47.14,
@@ -1806,7 +1806,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Ahvaz",
      "lonlat": [
       48.67,
@@ -1818,7 +1818,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Najaf",
      "lonlat": [
       44.34,
@@ -1830,7 +1830,7 @@
      "gelombang": "lokal"
     },
     {
-     "aset_ref": "fixture/city-pin-sedang-dummy",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
      "teks": "Wasit",
      "lonlat": [
       46.3,

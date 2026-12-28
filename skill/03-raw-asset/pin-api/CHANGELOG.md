@@ -1,5 +1,12 @@
 # Changelog — pin-api
 
+## [1.6.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini". Tanpa push, paket siap push menunggu perintah Skipper.
+- What: raw asset fire pin 6 frame dihapus dari result/, MANIFEST.json ikut dihapus; README/rules/SKILL/checklist jadi tombstone superseded tanpa frame; tes negatif frame + MANIFEST tidak ada.
+- Why: api nol termasuk Baghdad terkunci 2026-12-27; raw-nya dihapus atas vonis Skipper supaya tidak terpakai lagi.
+- Tests: fixture city-pin/pin-api + test_plan_ke_beat + recheck 3x di laporan paket.
+
 ## [1.5.0] - 2026-12-27
 
 - Who: Kowalski (lane perbaikan gate), review Opus 20261227-opus-review-preventif-prolog, atas aturan Skipper 2026-12-27. Tidak ada file dihapus, tidak push.

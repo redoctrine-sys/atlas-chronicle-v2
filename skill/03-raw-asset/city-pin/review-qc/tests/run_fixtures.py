@@ -27,6 +27,19 @@ def main():
     licence = collections.Counter(licence_state(e)[0] for e in entries)
     assert status["unclassified"] == 0, f"unclassified entries: {status}"
     assert licence["fail"] == 0, f"licence fail entries: {licence}"
+    # negatif 2026-12-28: aturan basi + sheet berapi tidak kembali
+    root = os.path.normpath(os.path.join(HERE, "..", ".."))
+    rules = open(os.path.join(root, "creator", "city-pin-rules.md"), encoding="utf-8").read()
+    for frasa in ("Castle flat-plan denah at", "anchor-in-disc ports",
+                  "pelabuhan = jangkar", "ibu kota = bintang emas",
+                  "denah castle = gambar"):
+        assert frasa not in rules, frasa
+    checklist = open(os.path.join(root, "review-qc", "review-checklist.md"), encoding="utf-8").read()
+    assert "Castle denah at any zoom" not in checklist
+    assert not os.path.exists(os.path.join(root, "result",
+        "20261226-umum-city-pin-pin-kota-bulat-generatif-contact-sheet.png"))
+    assert all("contact-sheet" not in e.get("name", "") for e in entries)
+    assert len(entries) == 3
     print(f"PASS {os.path.basename(os.path.normpath(os.path.join(HERE,'..','..')))} manifest fixture: {len(entries)} entries status={dict(status)} licence={dict(licence)}")
     return 0
 

@@ -6,18 +6,16 @@ live in `../flag/` and `../coa/`, shield tokens in
 `../shield/`, bases in `../environment/`, labels in
 `../typography/`.
 
-- [LOCKED Skipper 2026-12-23] Castle flat-plan denah at
-  any zoom (micro 20 km zoom locked 2026-12-23): wall
-  footprint, square towers, gate, roof blocks, streets,
-  flat bridge; garrison tight against inner wall, centre
-  clean. Pictorial 3D castle retired.
 - [SUPERSEDED Skipper 2026-12-26] Castle disc logo (important
   city = castle disc only, ring removed) is replaced by the round
   city pin below (besar = gold ring); do not draw the castle disc
-  for an important city. Place marks anchor-in-disc ports, gold
-  star faction-blue disc capitals, bridge/island-fort where
-  narrated stay as narrated marks. Zoom-band thresholds
-  [TEST pending Skipper].
+  for an important city.
+- [DIHAPUS Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini"] Denah castle micro sebagai penanda
+  kota, jangkar pelabuhan, dan bintang emas ibu kota sudah
+  dihapus — ketiganya bukan penanda kota lagi, tidak digambar
+  di zoom mana pun. Penanda kota hanya pin bulat terkunci di
+  bawah ini. Aturan lama ketiganya superseded, jangan
+  dihidupkan dari changelog/katalog sejarah.
 - Pin home is this folder: locked generative alpha in
   `result/` + these rules. `../shield/creator/scripts/shield_castle_banner.py`
   is a LEGACY base-render kit (region/tactical wash/palette per
@@ -36,14 +34,15 @@ live in `../flag/` and `../coa/`, shield tokens in
   castle -> city-pin (17:19 WIB). [SUPERSEDED Skipper
   2026-12-27] The pin-api fire over this pin is removed — api
   dihapus semua termasuk Baghdad (shot-plan shot-rules
-  Prolog); no flame marker on any city pin.
+  Prolog); no flame marker on any city pin. [DIHAPUS Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini"]
+  Raw asset fire pin (6 frame pin-api) dan contact sheet
+  berapi di result/ folder ini dihapus dari repo; folder
+  pin-api tinggal tombstone superseded tanpa frame.
 
 ## Kapan dipakai (lane A + Opus review 2026-12-26)
 
-- Pin bulat = penanda lokasi kota; denah castle = gambar
-  tapak bangunan di micro, bukan penanda kota. Keduanya
-  tidak saling menggantikan; batas zoom pergantiannya
-  [TEST pending Skipper].
+- Pin bulat = satu-satunya penanda lokasi kota di semua
+  pita zoom; tidak ada pergantian bentuk penanda.
 - Pakai pin hanya untuk kota yang disebut VO atau
   dibutuhkan shot plan; jangan pasang pin tanpa fungsi
   memenuhi frame. Besar = kota penting/event kota, sedang =
@@ -51,10 +50,7 @@ live in `../flag/` and `../coa/`, shield tokens in
   tingkat per beat [TEST pending Skipper].
 - Satu titik per kota, pin di darat, nama di samping pin
   tidak menutup lokasi [LOCKED Skipper, date unknown —
-  dipindah dari pin-api 2026-12-26, label utuh]. Penanda
-  lain yang tetap berlaku: pelabuhan = jangkar dalam
-  cakram; ibu kota = bintang emas di cakram biru faksi;
-  jembatan/benteng pulau hanya bila dinarasikan. Shield
+  dipindah dari pin-api 2026-12-26, label utuh]. Shield
   faksi di label kota penting = shield CoA terkunci
   (typography T-09, ../shield/ shield-rules).
 - PNG di `result/` acuan bentuk terkunci dan rumah pin;

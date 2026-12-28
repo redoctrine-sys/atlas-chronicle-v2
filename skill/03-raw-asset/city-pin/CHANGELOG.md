@@ -1,5 +1,12 @@
 # Changelog — city-pin (formerly castle)
 
+## [1.6.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini". Tanpa push, paket siap push menunggu perintah Skipper.
+- What: aturan basi denah castle micro/jangkar pelabuhan/bintang emas ibu kota dihapus dari rules/README/SKILL/checklist, superseded tercatat; contact sheet berapi dihapus dari result/ + entri MANIFEST-nya; tes negatif frasa aturan lama + sheet tidak ada.
+- Why: ketiganya sudah dihapus Skipper, sisa aturan basi menyesatkan agent berikutnya; penanda kota hanya pin bulat terkunci yang sudah dipakai prolog.
+- Tests: fixture city-pin/pin-api + test_plan_ke_beat + recheck 3x di laporan paket.
+
 ## [1.5.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 15:13 WIB persis: "Kunci ini. Perbaiki reponya juga jika ada". Tanpa commit/push, paket siap push menunggu perintah Skipper.

@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.18.5] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini". Tanpa push, paket siap push menunggu perintah Skipper.
+- What: fixture asset-manifest plan_ke_beat entri pin jadi id file pin asli LOCKED cermin manifest city-pin; test_plan_ke_beat assert aset_ref pin bukan dummy.
+- Why: adapter/renderer membuktikan pin contoh prolog menunjuk aset asli terkunci.
+- Tests: fixture city-pin/pin-api + test_plan_ke_beat + recheck 3x di laporan paket.
+
 ## [1.18.4] - 2026-12-28
 
 - Who: Kowalski, vonis kunci Skipper 2026-12-28 17:15 WIB persis: "Oke kunci dan push" atas contoh banner-nama country label +20% klip sha256 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.

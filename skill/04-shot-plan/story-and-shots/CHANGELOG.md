@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.16.5] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini". Tanpa push, paket siap push menunggu perintah Skipper.
+- What: manifest contoh prolog v3 pin aset_ref fixture/city-pin-*-dummy diganti file pin asli terkunci besar/sedang/kecil result/ city-pin.
+- Why: contoh shot-plan ter-link raw asset terkunci, pola sama banner-nama; dummy hanya cermin fixture tes.
+- Tests: fixture city-pin/pin-api + test_plan_ke_beat + recheck 3x di laporan paket.
+
 ## [2.16.4] - 2026-12-28
 
 - Who: Kowalski, vonis kunci Skipper 2026-12-28 17:15 WIB persis: "Oke kunci dan push" atas contoh banner-nama country label +20% klip sha256 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.

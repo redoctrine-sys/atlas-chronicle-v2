@@ -5,8 +5,9 @@
 > `../../../04-shot-plan/story-and-shots/creator/shot-rules.md`
 > (Prolog section). Every [LOCKED] fire rule below is history
 > from 2026-12-26, kept for changelog/revert, not active
-> production rules. Frames in `../result/` are not deleted
-> and not used.
+> production rules. Raw asset fire pin (6 frame) DIHAPUS
+> dari `../result/` atas vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini"; result/ kosong,
+> MANIFEST.json ikut dihapus.
 
 One rule, one home: neighbouring asset folders are pointed
 at, not copied. This folder owns pin-api only; flag/coa assets
@@ -53,7 +54,8 @@ prolog. Bagian "kapan dipakai" lama (api hanya bila VO
 menyatakan kota terbakar, opacity 70%, dst) adalah sejarah
 2026-12-26 dan tidak aktif. Review checklist menolak api;
 shot-plan checker FAIL furniture pin-api/simbol api/efek
-api-berdenyut. Folder ini hanya menyimpan frames sejarah;
-bentuk dan tingkat pin kota milik `../city-pin/`. Renderer lama
+api-berdenyut. Frame fire pin sudah dihapus dari repo
+2026-12-28; folder ini tombstone superseded tanpa raw
+asset. Bentuk dan tingkat pin kota milik `../city-pin/`. Renderer lama
 `../environment/creator/scripts/api_world.py` yang menggambar
 api adalah legacy superseded, keluarannya gagal review.

@@ -22,13 +22,5 @@
     "licence": "own work — generative image (media image gen, own prompt), alpha PNG 480x480",
     "status": "[LOCKED Skipper 2026-12-26] round city pin, kecil tier of the simple round-pin hierarchy (besar = important city, gold ring; sedang; kecil); not a castle shape. Basis: Skipper ordered the round pin, locked the fire over it (pin-api 15:32 WIB), then ordered cleanup + push of what had not entered the repo 17:18 WIB. Fire over this pin SUPERSEDED 2026-12-27: api dihapus semua termasuk Baghdad.",
     "source": "your_files/pin-kota-bulat-alpha/20261226-pin-kota-bulat-alpha-kecil.png, generated 2026-12-26"
-  },
-  {
-    "name": "20261226-umum-city-pin-pin-kota-bulat-generatif-contact-sheet.png",
-    "size": 1753663,
-    "sha256": "2b2b320e1800a039063f2f374b78646717b1b94d5392e22c0f01d7a8297265f6",
-    "licence": "own work — proof/contact sheet composed from the generative alpha pins above",
-    "status": "[LOCKED Skipper 2026-12-26] proof sheet for the round city pin hierarchy (besar gold ring/sedang/kecil), map-size legibility and (superseded 2026-12-27) fire over the besar pin; schematic map position, not geography data",
-    "source": "your_files/20261226-pin-kota-bulat-generatif.png"
   }
 ]

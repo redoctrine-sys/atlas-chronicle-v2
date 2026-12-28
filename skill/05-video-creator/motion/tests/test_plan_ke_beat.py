@@ -83,6 +83,13 @@ def main():
     assert p2["zoom"] == {"mulai_detik": 0.6,
                           "durasi_detik": 3.0}
     assert len(p2["labels"]) >= 23 and len(p2["pin"]) == 28
+    # pin ter-link file asli terkunci, bukan fixture dummy
+    # (vonis Skipper 2026-12-28 17:20 WIB)
+    refs_pin = {p["aset_ref"] for b in beats[1:]
+                for p in b["sekuens"]["pin"]}
+    assert refs_pin and all("dummy" not in r and
+        r.startswith("20261226-umum-city-pin-pin-kota-bulat-")
+        for r in refs_pin), refs_pin
     assert p2["jalan"]["bbox"] == [38.0, 29.0, 50.0, 37.0]
     # xy_panel dari lonlat+bbox: cocok grammar + georeferensi
     for b in beats[1:]:

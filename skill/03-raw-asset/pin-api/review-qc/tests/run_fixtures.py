@@ -21,8 +21,9 @@ def main():
     assert licence_state({"licence": "art (c) Paradox Interactive, copied from ck3db.com; credit both"})[0] == "ok"
     assert licence_state({"licence": "art (c) Paradox Interactive"})[0] == "fail"
     path = os.path.normpath(os.path.join(HERE, "..", "..", "result", "MANIFEST.json"))
-    entries, err = load_manifest(json.load(open(path)))
-    assert err is None, err
+    # raw fire pin + MANIFEST dihapus 2026-12-28: tidak ada entri
+    assert not os.path.exists(path), path
+    entries = []
     status = collections.Counter(classify_status(e.get("status", "")) for e in entries)
     licence = collections.Counter(licence_state(e)[0] for e in entries)
     assert status["unclassified"] == 0, f"unclassified entries: {status}"
@@ -37,6 +38,10 @@ def main():
     skill = open(os.path.join(root, "SKILL.md"), encoding="utf-8").read()
     assert skill.startswith("---") and "SUPERSEDED Skipper 2026-12-27" in skill.split("---")[1]
     assert status["superseded"] == len(entries)
+    # negatif 2026-12-28: raw fire pin + MANIFEST dihapus
+    assert entries == [], entries
+    sisa = [f for f in os.listdir(os.path.join(root, "result")) if f.endswith(".png")]
+    assert sisa == [], sisa
     print(f"PASS {os.path.basename(os.path.normpath(os.path.join(HERE,'..','..')))} manifest fixture: {len(entries)} entries status={dict(status)} licence={dict(licence)}")
     return 0
 

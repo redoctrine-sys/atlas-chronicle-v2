@@ -7,7 +7,7 @@ description: "[SUPERSEDED Skipper 2026-12-27] Api dihapus semua termasuk Baghdad
 
 > **[SUPERSEDED Skipper 2026-12-27] Api dihapus semua, termasuk
 > Baghdad.** Canonical home: shot-plan shot-rules Prolog section.
-> Folder/frames kept for history, not production material; review
+> Raw fire pin dihapus Skipper 2026-12-28 17:20 WIB; folder tombstone tanpa frame, not production material; review
 > checklist menolak api di frame produksi.
 
 Two lanes:

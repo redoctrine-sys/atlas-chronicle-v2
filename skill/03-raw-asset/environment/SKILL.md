@@ -1,6 +1,6 @@
 ---
 name: environment
-description: "Select and prove Atlas map bases and geographic data (world base, continuous zoom, DEM terrain, Cliopatria borders, Natural Earth, polity masks, war/micro terrain, locked references, palette/overrides) with licence attribution. It does not draw symbols, type, textures, or stills."
+description: "Select and prove Atlas map bases, geographic data, and map furniture (world base, continuous zoom, DEM terrain, Cliopatria borders, Natural Earth, polity masks, war/micro terrain, compass, legend plaque/content, locked references, palette/overrides) with licence attribution. Legend assets live here since Skipper 2026-12-28 18:31 WIB; its Cormorant SC + Italianno font files stay in typography. It does not draw type, textures, or stills."
 ---
 
 # environment

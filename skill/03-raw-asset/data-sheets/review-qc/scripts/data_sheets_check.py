@@ -36,6 +36,15 @@ group is recognised only when CATALOG.md and
 creator/data-sheets-rules.md (beside the result/ assets dir)
 both record "`<group>/`" with a Skipper verdict + date nearby;
 an unrecorded new folder FAILs.
+Kartu tokoh/family tree (Skipper 2026-12-28 18:33 WIB "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"):
+kartu tokoh dipakai saat tokoh penting pertama diperkenalkan,
+di-generate baru tiap tokoh berbeda, tokoh sama kartu sama
+sepanjang video; family tree saat silsilah menentukan
+keputusan, generate baru per silsilah, silsilah sama tree sama
+sepanjang video; acuan QC style terkunci rules §9/§10.
+Selection entries kartu-tokoh-a/b wajib tokoh_id+ kartu_ref+
+pemakaian+acuan_qc_style, family-tree wajib silsilah_id+
+tree_ref+alasan_pakai+acuan_qc_style; pelanggaran FAIL.
 Exit 1 on any FAIL; missing/empty/unrecognised input FAILs, never skips.
 Licence is an allowlist: anything unlisted (BELUM, unclear, NC-SA...)
 fails. SUPERSEDED items fail: replaced material is not usable."""
@@ -122,6 +131,16 @@ def group_fail(name, assets_dir):
         return "old"
     group=name.split("/")[0]
     return None if _recorded(group,assets_dir) else "unrecorded"
+KARTU_SPECIMEN=("kartu-tokoh/20261226-baghdad-data-sheets-t3-"
+    "kartu-tokoh-panel-lengkung.png",
+    "kartu-tokoh/20261226-baghdad-data-sheets-t3-"
+    "kartu-tokoh-sketsa-sepia-samping.png")
+TREE_SPECIMEN=("family-tree/20261226-baghdad-data-sheets-"
+    "family-tree-hasil-akhir.png",)
+def _acuan_ok(ref, specimens, section):
+    ref=str(ref or "")
+    return any(s in ref for s in specimens) or (
+        "data-sheets-rules" in ref and section in ref)
 ASSETS_DIR=None
 def main(argv):
     global ASSETS_DIR
@@ -148,7 +167,7 @@ def main(argv):
     if err:
         print("FAIL",err); return 1
     fails=[]; held=[]; pending={"unselected":0,"unclassified":0,"licence":0}
-    seen=set()
+    seen=set(); kartu_entries=[]; tree_entries=[]
     for i,it in enumerate(items):
         if not isinstance(it,dict):
             fails.append(f"item {i} not an object"); continue
@@ -225,7 +244,81 @@ def main(argv):
                 fails.append(f"{ident} unknown card_type")
             if it.get("card_type") in test_types and classify_status(it.get("status"))=="locked":
                 fails.append(f"{ident} test type presented as LOCKED")
+            if it.get("card_type") in ("kartu-tokoh-a","kartu-tokoh-b"):
+                kartu_entries.append(it)
+                for f in ("tokoh_id","kartu_ref","pemakaian","acuan_qc_style"):
+                    if it.get(f) in (None,"",[],{}):
+                        fails.append(f"{ident} kartu tokoh missing {f} "
+                            "(generate baru per tokoh, konsisten "
+                            "sepanjang video, acuan QC style "
+                            "terkunci §9; Skipper 2026-12-28 18:33)")
+                if it.get("pemakaian") not in (None,"","perkenalan-pertama","pengulangan"):
+                    fails.append(f"{ident} kartu tokoh pemakaian "
+                        f"{it.get('pemakaian')} not perkenalan-pertama/"
+                        "pengulangan (kartu saat tokoh penting "
+                        "pertama diperkenalkan)")
+                if it.get("acuan_qc_style") and not _acuan_ok(
+                        it.get("acuan_qc_style"),KARTU_SPECIMEN,"§9"):
+                    fails.append(f"{ident} kartu tokoh acuan_qc_style "
+                        "bukan style terkunci §9 (spesimen "
+                        "kartu-tokoh panel-lengkung/sketsa-sepia)")
+                if any(s in str(it.get("kartu_ref") or "")
+                       for s in KARTU_SPECIMEN):
+                    fails.append(f"{ident} kartu tokoh memakai "
+                        "spesimen terkunci sebagai kartu; wajib "
+                        "generate baru per tokoh")
+            if it.get("card_type")=="family-tree":
+                tree_entries.append(it)
+                for f in ("silsilah_id","tree_ref","alasan_pakai","acuan_qc_style"):
+                    if it.get(f) in (None,"",[],{}):
+                        fails.append(f"{ident} family tree missing {f} "
+                            "(generate baru per silsilah, konsisten "
+                            "sepanjang video, acuan QC style "
+                            "terkunci §10; Skipper 2026-12-28 18:33)")
+                if it.get("alasan_pakai") not in (None,"","silsilah-menentukan-keputusan"):
+                    fails.append(f"{ident} family tree alasan_pakai "
+                        f"{it.get('alasan_pakai')} not "
+                        "silsilah-menentukan-keputusan (family tree "
+                        "saat silsilah menentukan keputusan)")
+                if it.get("acuan_qc_style") and not _acuan_ok(
+                        it.get("acuan_qc_style"),TREE_SPECIMEN,"§10"):
+                    fails.append(f"{ident} family tree acuan_qc_style "
+                        "bukan style terkunci §10 (spesimen "
+                        "family-tree hasil-akhir lima layer)")
+                if any(s in str(it.get("tree_ref") or "")
+                       for s in TREE_SPECIMEN):
+                    fails.append(f"{ident} family tree memakai "
+                        "spesimen terkunci sebagai tree; wajib "
+                        "generate baru per silsilah")
 
+    # Konsistensi sepanjang video + generate baru (18:33):
+    # sama -> kartu/tree sama; berbeda -> kartu/tree berbeda.
+    for entries,idf,reff,label in (
+            (kartu_entries,"tokoh_id","kartu_ref","kartu tokoh"),
+            (tree_entries,"silsilah_id","tree_ref","family tree")):
+        by_id={}; by_ref={}
+        for it in entries:
+            i,r=it.get(idf),it.get(reff)
+            if not i or not r: continue
+            if i in by_id and by_id[i]!=r:
+                fails.append(f"{label} {i} tidak konsisten: "
+                    f"{reff} berubah {by_id[i]} -> {r} sepanjang "
+                    "video (wajib sama)")
+            if r in by_ref and by_ref[r]!=i:
+                fails.append(f"{label} {r} dipakai {by_ref[r]} dan "
+                    f"{i}: wajib generate baru tiap "
+                    f"{'tokoh' if label=='kartu tokoh' else 'silsilah'} berbeda")
+            by_id.setdefault(i,r); by_ref.setdefault(r,i)
+    _perkenalan={}
+    for it in kartu_entries:
+        if it.get("tokoh_id"):
+            _perkenalan.setdefault(it["tokoh_id"],[]).append(
+                it.get("pemakaian"))
+    for tokoh,pemakaians in _perkenalan.items():
+        if pemakaians.count("perkenalan-pertama")!=1:
+            fails.append(f"kartu tokoh {tokoh} wajib tepat satu "
+                "pemakaian perkenalan-pertama (saat tokoh penting "
+                f"pertama diperkenalkan), dapat {pemakaians}")
     if not inventory:
         try:
             slots=load(argv[2]).get("slot_ids")

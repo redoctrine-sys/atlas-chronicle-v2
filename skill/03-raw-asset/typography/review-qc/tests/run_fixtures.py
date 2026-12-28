@@ -73,6 +73,8 @@ bad=copy.deepcopy(GOOD); bad["element"]="legend-title"; bad["font"]="Alegreya"; 
 rc,out=run([bad]); cek("Alegreya on Opus legend surface fails",rc==1 and "Cormorant SC" in out,out)
 bad=copy.deepcopy(GOOD); bad["element"]="legend-title"; bad["font"]="Cormorant Garamond"; bad["size_px_1080p"]=19
 rc,out=run([bad]); cek("Cormorant Garamond is not Cormorant SC",rc==1,out)
+bad=copy.deepcopy(GOOD); bad["path"]="plaque/20261226-umum-typography-plaque-opus-isi-legend-alpha.png"
+rc,out=run([bad]); cek("aset legend di typography FAIL pindah environment",rc==1 and "rumahnya environment" in out,out)
 bad=copy.deepcopy(GOOD); bad["size_px_1080p"]=40
 rc,out=run([bad]); cek("locked subtitle size enforced",rc==1 and "24px" in out,out)
 # slots coverage + assets-dir hash proof

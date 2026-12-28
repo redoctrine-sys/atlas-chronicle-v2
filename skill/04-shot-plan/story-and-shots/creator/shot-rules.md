@@ -179,7 +179,18 @@ nothing below decides a pending verdict.
 
   G-SHOT item 24 WARNs on missing `fungsi_kalimat`/`keluarga_data`
   and on a table mismatch without `alasan_visual`; it does not hold
-  the gate.
+  the gate. [LOCKED Skipper 2026-12-28 18:33 WIB "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"]
+  Kartu tokoh beat = tokoh penting pertama diperkenalkan;
+  kartu di-generate baru per tokoh dan tokoh yang sama memakai
+  kartu yang sama sepanjang video (beat menyatakan
+  `tokoh_id` + `kartu_ref` + `pemakaian` + `acuan_qc_style`
+  style terkunci data-sheets §9). Family tree beat = silsilah
+  menentukan keputusan; tree di-generate baru per silsilah
+  dan silsilah yang sama memakai tree yang sama sepanjang
+  video (`silsilah_id` + `tree_ref` + `alasan_pakai:
+  silsilah-menentukan-keputusan` + `acuan_qc_style` §10).
+  Gate data-sheets FAIL tidak-konsisten/tidak-generate-baru/
+  acuan bukan style terkunci (data-sheets rules §11).
 - [LOCKED Skipper 2026-12-24] Principle: "I do not want an empty map
   without action for too long." [TEST 2026-12-25] The 3 s warning /
   6 s second-action-or-`alasan_peta_lama` figures and the
@@ -283,7 +294,10 @@ nothing below decides a pending verdict.
   banner world-to-theatre only vs troop+leader shield war/micro
   only, never together, no morph. Numeric zoom bands stay [TEST].
   Shot-plan consequence only: every map beat declares `furniture[]`
-  (names, or `{jenis, sifat: sementara|permanen}` for inset/legend)
+  (names, or `{jenis, sifat: sementara|permanen}` for inset/legend;
+  aset legend di environment sejak vonis Skipper 2026-12-28 18:31
+  "Pindahkan legend ke environment", beat ber-legend mencatat
+  inventaris `environment` dipakai+ref, bukan typography)
   and G-SHOT item 23 checks the declaration against §1A and against
   the beat's own content (lane D2 2026-12-26): three triggers are
   not conflated — `banner` cloth marks a troop unit at

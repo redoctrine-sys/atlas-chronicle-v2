@@ -1,5 +1,11 @@
 # Superseded — environment
 
+- Legend di typography (terpisah dari kompas + aturan tampil
+  §1A) → pindah ke environment [vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment"];
+  gate environment_check FAIL nama legend lama typography /
+  legend di luar furniture|contact-sheet, typography_check
+  FAIL aset legend di typography.
+
 - [DIHAPUS Skipper 2026-12-28 18:17 WIB "Oke hapus yang basi",
   kategori 5 environment] Reference wash kuat era
   region/tactical (2 file result/wash/, bertentangan wash

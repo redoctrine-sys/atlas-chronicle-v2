@@ -2630,8 +2630,16 @@ def check_inventaris_aset(k, b, fails, stage="render", warns=None):
                "label-sungai", "label-laut", "label-danau",
                "label-pegunungan", "label-geografi", "label-ai",
                "tahun", "kartu-tanggal", "judul-act",
-               "kartu-quote", "legend", "inset"}:
-        wajib["typography"] = "label/subtitle/legend furniture"
+               "kartu-quote", "inset"}:
+        wajib["typography"] = "label/subtitle/inset furniture"
+    if "legend" in furn:
+        # Legend pindah typography -> environment (vonis Skipper
+        # 2026-12-28 18:31 "Pindahkan legend ke environment"):
+        # beat ber-legend wajib inventaris environment dipakai+ref
+        # aset legend, bukan typography.
+        wajib["environment"] = ("legend furniture environment "
+                                "(aset legend di environment, "
+                                "pindah 2026-12-28 18:31)")
     for cat, why in sorted(wajib.items()):
         if status.get(cat) == "tidak-dipakai":
             fails.append(f"{k}: inventaris_aset[{cat!r}] "

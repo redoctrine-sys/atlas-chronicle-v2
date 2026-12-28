@@ -84,6 +84,12 @@ def main(argv):
         _p=str(entry_path(it) or "").lower()
         if any(k in _p for k in ("wash-kuat","furniture-border-sobekan","road-region","road-tactical","koordinat-region-tactical")):
             fails.append(f"{ident} aset basi environment dihapus Skipper 2026-12-28 18:17 'Oke hapus yang basi': {_p}")
+        if "legend" in _p and ("typography" in _p or not _p.startswith(("furniture/","contact-sheet/"))):
+            fails.append(f"{ident} legend wajib di environment "
+                         "result/furniture/ (contact sheet di "
+                         "contact-sheet/), nama lama typography "
+                         "dilarang (vonis Skipper 2026-12-28 18:31 "
+                         "'Pindahkan legend ke environment'): "+_p)
         fp=os.path.join(ASSETS_DIR,str(entry_path(it) or ""))
         verr=verify_asset_file(fp,it)
         if verr:

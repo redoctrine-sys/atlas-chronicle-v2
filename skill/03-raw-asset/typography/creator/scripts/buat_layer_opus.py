@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Layer alpha dari frame asli Opus generatif (sisa-opus-pin/01-typography-generatif.png).
 Border/plakat = piksel asli frame. Tulisan diangkat jadi layer teks (bentuk huruf persis asli).
-Interior plakat/legend dikosongkan dengan tekstur perkamen dari area kosong frame yang sama."""
+Interior plakat/legend dikosongkan dengan tekstur perkamen dari area kosong frame yang sama.
+Layer legend (plakat-legend-kosong + isi-legend) hasil script ini
+disimpan sebagai aset environment/result/furniture/20261226-umum-
+environment-furniture-legend-{plakat-kosong,isi}-alpha.png (vonis
+Skipper 2026-12-28 18:31 "Pindahkan legend ke environment"), bukan
+typography/result/plaque/ lagi."""
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import numpy as np, os
 from collections import deque

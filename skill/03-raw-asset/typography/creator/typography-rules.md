@@ -8,8 +8,12 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 ## §1 Fonts (T-01–T-07) — all SIL OFL 1.1
 
 - [LOCKED Skipper 2026-12-22] Alegreya variable (T-01) is the ep2+
-  furniture family: subtitle Regular 24 px, legend title Bold 19 px,
-  legend label Medium 18 px, inset tab Bold 15 px (1080p).
+  furniture family: subtitle Regular 24 px (kini 28 px §2),
+  inset tab Bold 15 px (1080p). Legend title/label Alegreya
+  Bold 19/Medium 18 SUPERSEDED: permukaan legend model Opus
+  memakai Cormorant SC + Italianno [LOCKED Skipper 2026-12-26
+  17:06/17:10 WIB] dan aset legend pindah ke environment
+  [vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment"]; ukuran px font baru [TEST pending Skipper].
 - [LOCKED Skipper 2026-12-21] Alegreya Italic variable (T-02): river
   "Name R.", sea names, ordinary-city names.
 - [LOCKED Skipper, date unknown] Alegreya SC Bold (T-03): top act
@@ -69,11 +73,15 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   checked against the previous beat's year by 04
   shotplan_check (non-red on change FAILs, red without change
   FAILs). Date card still replaces the year at war/micro.
-- [LOCKED Skipper 2026-12-22] Legend B text (T-10): only symbols
-  actually drawn; width 272 px, Alegreya Bold 19/Medium 18, no
-  Shield entry, world frame has no legend (2026-12-22 lock).
-  When legend/inset appear per zoom: environment §1A
-  [LOCKED Skipper 2026-12-26], pointed to here. Inset tab
+- Legend (T-10): aset + aturan tampil kini canonical di
+  environment §1A [vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment"], pointed to here, tidak
+  direstat di typography. Yang tetap dari kunci 2026-12-22:
+  only symbols actually drawn, no Shield entry, world frame
+  has no legend. Yang SUPERSEDED: width 272 px + Alegreya
+  Bold 19/Medium 18 era code-drawn — font isi legend
+  Cormorant SC + Italianno [LOCKED 2026-12-26], ukuran px
+  [TEST pending Skipper]. When legend/inset appear per zoom:
+  environment §1A [LOCKED Skipper 2026-12-26]. Inset tab
   (T-11): Alegreya Bold 15 px; inset parent chain per level is
   superseded; 272×154 size retained as starting value
   [TEST pending Skipper].
@@ -159,8 +167,9 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   Locked layers in `result/`: `plaque/…-opus-plakat-judul-kosong-alpha.png`,
   `title/…-opus-teks-judul-alpha.png`,
   `label/…-opus-label-kota-alpha.png`,
-  `plaque/…-opus-plakat-legend-kosong-alpha.png`,
-  `plaque/…-opus-isi-legend-alpha.png`,
+  legend plakat kosong + isi di environment
+  `../environment/result/furniture/20261226-umum-environment-furniture-legend-{plakat-kosong,isi}-alpha.png`
+  [vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment"],
   `plaque/…-opus-plakat-subtitle-kosong-alpha.png`,
   `inset/…-opus-inset-border-alpha.png` (border only, centre
   transparent — a separate layer),
@@ -189,7 +198,8 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   plaque and inset filled with its map, with no added
   typography/text on the surfaces. Skipper: "Kunci ini".
   Proof sheet:
-  `result/contact-sheet/20261226-umum-typography-contact-sheet-plakat-legend-inset-bersih.png`.
+  `../environment/result/contact-sheet/20261226-umum-environment-contact-sheet-plakat-legend-inset-bersih.png`
+  (pindah ke environment 2026-12-28 18:31 WIB).
   Text, when needed, is a separate layer above the empty
   plaque (Cormorant SC / Italianno above); the inset map fill
   stays under the border-only layer and remains style/proof,
@@ -218,7 +228,9 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   Plakat judul act di awal blok lalu fade; timing
   [TEST pending Skipper]. Label AI di tiap still AI.
 - Legend hanya simbol tampil yang tidak berlabel sendiri;
-  entry Shield tidak masuk legend. Year top-left di zoom
+  entry Shield tidak masuk legend. Aset legend di
+  environment/result/furniture/ (vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment"); typography
+  hanya rumah font Cormorant SC + Italianno-nya. Year top-left di zoom
   kontinu, date card menggantikannya di war/micro; dobel
   dengan chip tahun code §1O.
 - Teks lengkap OFL 1.1 Alegreya wajib ada di samping font

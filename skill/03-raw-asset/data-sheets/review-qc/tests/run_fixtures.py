@@ -252,4 +252,74 @@ with tempfile.TemporaryDirectory() as _td:
         "[LOCKED Skipper 2026-12-29 WIB] `rantai-utang/` group.\n")
     rc,out=_exec(_inv,("--assets-dir",_res,"--inventory"))
     cek("inventory recorded new folder passes",rc==0,out)
+# Kartu tokoh + family tree (Skipper 2026-12-28 18:33 "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"):
+# generate baru per tokoh/silsilah, sama konsisten sepanjang
+# video, acuan QC style terkunci §9/§10, kapan dipakai.
+_KA={"id":"KT-1","card_type":"kartu-tokoh-a","status":"LOCKED",
+ "licence_status":"own-generated","source":"§9/§11",
+ "path":"kartu/qutuz.png","sha256":"a"*64,"tokoh_id":"qutuz",
+ "kartu_ref":"kartu-tokoh/episode/qutuz-v1.png",
+ "pemakaian":"perkenalan-pertama",
+ "acuan_qc_style":"kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png"}
+_KB=dict(_KA,id="KT-2",path="kartu/qutuz-2.png",
+ pemakaian="pengulangan")
+_KC=dict(_KA,id="KT-3",path="kartu/hulagu.png",tokoh_id="hulagu",
+ kartu_ref="kartu-tokoh/episode/hulagu-v1.png")
+rc,out=run([_KA,_KB,_KC])
+cek("kartu generate-baru+konsisten+acuan terkunci passes",rc==0,out)
+bad=dict(_KB,kartu_ref="kartu-tokoh/episode/qutuz-v2-drift.png")
+rc,out=run([_KA,bad])
+cek("kartu tokoh sama kartu beda fails tidak konsisten",
+    rc==1 and "tidak konsisten" in out,out)
+bad=dict(_KC,kartu_ref=_KA["kartu_ref"])
+rc,out=run([_KA,bad])
+cek("kartu tokoh beda kartu sama fails generate baru",
+    rc==1 and "generate baru" in out,out)
+bad=dict(_KA); bad.pop("tokoh_id")
+rc,out=run([bad])
+cek("kartu missing tokoh_id fails",rc==1 and "missing tokoh_id" in out,out)
+bad=dict(_KA,acuan_qc_style="style-bebas-baru")
+rc,out=run([bad])
+cek("kartu acuan QC bukan style terkunci fails",
+    rc==1 and "bukan style terkunci" in out,out)
+bad=dict(_KA,kartu_ref=_KA["acuan_qc_style"])
+rc,out=run([bad])
+cek("kartu memakai spesimen terkunci fails generate baru",
+    rc==1 and "spesimen terkunci" in out,out)
+rc,out=run([dict(_KA,pemakaian="pengulangan")])
+cek("kartu tanpa perkenalan-pertama fails",
+    rc==1 and "perkenalan-pertama" in out,out)
+rc,out=run([_KA,dict(_KB,pemakaian="perkenalan-pertama")])
+cek("kartu perkenalan-pertama dua kali fails",
+    rc==1 and "tepat satu" in out,out)
+_FA={"id":"FT-1","card_type":"family-tree","status":"LOCKED",
+ "licence_status":"own-generated","source":"§10/§11",
+ "path":"tree/mongol.png","sha256":"a"*64,"silsilah_id":"mongol",
+ "tree_ref":"family-tree/episode/mongol-v1.png",
+ "alasan_pakai":"silsilah-menentukan-keputusan",
+ "acuan_qc_style":"family-tree/20261226-baghdad-data-sheets-family-tree-hasil-akhir.png"}
+_FB=dict(_FA,id="FT-2",path="tree/mongol-2.png")
+_FC=dict(_FA,id="FT-3",path="tree/ayyubid.png",
+ silsilah_id="ayyubid",tree_ref="family-tree/episode/ayyubid-v1.png")
+rc,out=run([_FA,_FB,_FC])
+cek("family tree generate-baru+konsisten+acuan terkunci passes",rc==0,out)
+rc,out=run([_FA,dict(_FB,tree_ref="family-tree/episode/mongol-v2-drift.png")])
+cek("family tree silsilah sama tree beda fails tidak konsisten",
+    rc==1 and "tidak konsisten" in out,out)
+rc,out=run([_FA,dict(_FC,tree_ref=_FA["tree_ref"])])
+cek("family tree silsilah beda tree sama fails generate baru",
+    rc==1 and "generate baru" in out,out)
+bad=dict(_FA); bad.pop("silsilah_id")
+rc,out=run([bad])
+cek("family tree missing silsilah_id fails",
+    rc==1 and "missing silsilah_id" in out,out)
+rc,out=run([dict(_FA,alasan_pakai="hiasan")])
+cek("family tree alasan bukan silsilah-menentukan-keputusan fails",
+    rc==1 and "silsilah-menentukan-keputusan" in out,out)
+rc,out=run([dict(_FA,acuan_qc_style="style-bebas-baru")])
+cek("family tree acuan QC bukan style terkunci fails",
+    rc==1 and "bukan style terkunci" in out,out)
+rc,out=run([dict(_FA,tree_ref=_FA["acuan_qc_style"])])
+cek("family tree memakai spesimen terkunci fails generate baru",
+    rc==1 and "spesimen terkunci" in out,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

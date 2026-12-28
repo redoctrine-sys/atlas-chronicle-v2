@@ -73,3 +73,9 @@ catalog item above:
 - Date-chip C3/C3c — deleted 2026-12-27 20:03 (Skipper: never locked); year chip = code red-blip 30s model, environment §1O.
 - Alegreya Sans for ep2+ legend/inset — replaced 2026-12-22 by
   Alegreya at furniture sizes (T-05–T-07 remain episode-1 material).
+- T-01/T-10 legend Alegreya Bold 19/Medium 18 + lebar 272 px
+  (baris katalog v1 di atas = bukti sejarah, bukan aturan aktif)
+  SUPERSEDED untuk permukaan legend: font isi legend
+  Cormorant SC + Italianno [LOCKED Skipper 2026-12-26], aset
+  legend pindah typography → environment [vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment"],
+  canonical environment §1A; ukuran px font baru [TEST].

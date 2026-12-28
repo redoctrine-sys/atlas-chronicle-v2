@@ -1,3 +1,6 @@
+# Layer legend di sheet ini asetnya di environment/result/furniture/
+# (pindah dari typography 2026-12-28 18:31 "Pindahkan legend ke
+# environment"); script ini hanya menyusun proof dari /tmp layer.
 from PIL import Image, ImageDraw, ImageFont
 import os
 import sys

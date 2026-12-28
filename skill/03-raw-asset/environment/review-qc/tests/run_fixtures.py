@@ -66,6 +66,11 @@ cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r
 for _basi in ("wash/20261223-umum-environment-wash-reference-region-wash-kuat-terkunci.png","furniture/20261226-umum-environment-furniture-border-sobekan-alpha.png","road/20261226-baghdad-environment-road-region-alpha.png","road/20261226-baghdad-environment-road-tactical-alpha.png","kota/20261226-umum-environment-kota-koordinat-region-tactical.json"):
     bad=copy.deepcopy(GOOD); bad["path"]=_basi
     badcase("aset basi environment FAIL "+_basi.split("/")[-1],[bad],"aset basi environment")
+for _leg in ("plaque/20261226-umum-typography-plaque-opus-isi-legend-alpha.png","plaque/20261226-umum-environment-plaque-legend-isi-alpha.png"):
+    bad=copy.deepcopy(GOOD); bad["path"]=_leg
+    badcase("legend nama lama/luar furniture FAIL "+_leg.split("/")[-1],[bad],"legend wajib di environment")
+good=copy.deepcopy(GOOD); good["path"]="furniture/20261226-umum-environment-furniture-legend-isi-alpha.png"
+rc,out=run([good]); cek("legend di environment furniture PASS",rc==0,out)
 bad=copy.deepcopy(GOOD); bad["kind"]="Region-2000"
 rc,out=run([bad]); cek("superseded level category fails",rc==1 and "superseded" in out,out)
 # slots coverage + assets-dir hash proof

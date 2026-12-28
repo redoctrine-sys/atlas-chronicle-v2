@@ -1,5 +1,17 @@
 # Changelog — video-qa
 
+## [1.19.11] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:33 WIB persis: "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree". Tanpa push.
+- What: registri xx + checklist butir 37 kartu-family-generate-konsisten; tes checklist 37 butir.
+- Why: preventif kartu/tree drift, dipakai ulang, style menyimpang acuan terkunci.
+
+## [1.19.10] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment". Tanpa push.
+- What: registri ww + checklist butir 36 legend-environment; tes checklist 36 butir.
+- Why: legend salah rumah / font Alegreya basi dicegah gate, bukan catatan saja.
+
 ## [1.19.9] - 2026-12-28
 
 - Who: Kowalski, Skipper 18:21 WIB persis: "Apakah aturan udah tercatat". Tanpa push.

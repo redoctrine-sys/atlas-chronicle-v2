@@ -34,7 +34,14 @@ rubric locked by Skipper.
 ## Procedure
 
 1. Choose card type by information shape (figure/event/numbers/date/
-   kinship/claims), never by decoration. Numbers/relations verified
+   kinship/claims), never by decoration. [LOCKED Skipper
+   2026-12-28 18:33 WIB "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"]
+   Kartu tokoh saat tokoh penting pertama diperkenalkan,
+   generate baru per tokoh, tokoh sama kartu sama sepanjang
+   video; family tree saat silsilah menentukan keputusan,
+   generate baru per silsilah, silsilah sama tree sama
+   sepanjang video; acuan QC style terkunci §9/§10
+   (rules §11, gate-enforced). Numbers/relations verified
    or hedged/empty — never invented to fill a column.
 2. Locked cards render as locked; test types/models are marked
    [TEST pending Skipper] on the sheet package.

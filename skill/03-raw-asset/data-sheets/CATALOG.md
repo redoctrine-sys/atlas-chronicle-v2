@@ -23,6 +23,14 @@ claimed no asset files were copied into v2 and every item was
 migration residue: the files had been migrated and 66 of them
 locked on 2026-12-23/26. It is replaced by this file.
 
+[LOCKED Skipper 2026-12-28 18:33 WIB "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"]
+The kartu-tokoh/ and family-tree/ locked specimens are the QC
+style reference (§9/§10, rules §11): a production card/tree is
+generated new per figure/lineage, the same figure/lineage keeps
+the same card/tree throughout the video, kartu tokoh is used
+when an important figure is first introduced and family tree
+when lineage determines the decision.
+
 ## Locked files in result/ (49) — three groups (current)
 
 Skipper 2026-12-28 18:09 WIB: "Oke rapikan folder data sheet

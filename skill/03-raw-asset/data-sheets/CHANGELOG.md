@@ -1,5 +1,18 @@
 # Changelog — data-sheets
 
+## [4.13.0] - 2026-12-28
+
+- Who: Kowalski atas vonis Skipper 2026-12-28 18:33 WIB persis: "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree". Tanpa push sebelum laporan.
+- What: rules §11 kapan dipakai + generate baru + konsisten +
+  acuan QC style terkunci (kartu tokoh perkenalan pertama
+  tokoh penting, family tree silsilah menentukan keputusan);
+  gate data_sheets_check FAIL field hilang/acuan bukan style
+  terkunci/tokoh-silsilah sama kartu-tree beda/berbeda kartu-tree
+  sama/tanpa tepat satu perkenalan-pertama; checklist butir 13;
+  propagasi shot-plan + QC registri xx/checklist 37.
+- Why: model terkunci belum punya aturan pakai; kartu/tree
+  tidak drift dan tidak dipakai ulang antar tokoh/silsilah.
+
 ## [4.12.0] - 2026-12-28
 
 - Who: Kowalski atas vonis Skipper 2026-12-28 18:13 WIB persis: "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga". Tanpa push sebelum laporan.

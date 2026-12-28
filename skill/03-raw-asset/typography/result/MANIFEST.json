@@ -90,22 +90,6 @@
     "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
   },
   {
-    "name": "plaque/20261226-umum-typography-plaque-opus-plakat-legend-kosong-alpha.png",
-    "size": 99602,
-    "sha256": "daeb5a02e15a659b89d6acef64a75beff7153398936af1a0b908e29e61e6a089",
-    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; empty legend plaque alpha layer 2048x1152, below legend content",
-    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
-  },
-  {
-    "name": "plaque/20261226-umum-typography-plaque-opus-isi-legend-alpha.png",
-    "size": 114574,
-    "sha256": "b9cb2b9f9f06239cafd6bce2c2662817c9d10f7c7d47841c27c4b365c483d236",
-    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-    "status": "LOCKED Skipper 2026-12-26 17:06 WIB — Opus generative frame layered typography model; legend content alpha layer 2048x1152, above empty legend plaque",
-    "source": "~/workspace/your_files/typography-opus-asli-layer/ (cut from sisa-opus-pin/01-typography-generatif.png, original Opus generative frame; maker creator/scripts/buat_layer_opus.py)"
-  },
-  {
     "name": "plaque/20261226-umum-typography-plaque-opus-plakat-subtitle-kosong-alpha.png",
     "size": 130722,
     "sha256": "e2f2a61f47e39d476882ff8ca04d444f76d26ccc07e35950ff66e03c36d620d6",
@@ -216,13 +200,5 @@
     "status": "LOCKED Skipper 2026-12-26 17:10 WIB — full OFL 1.1 licence text beside Italianno font",
     "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/italianno/OFL.txt (Google Fonts GitHub, downloaded 2026-12-26)",
     "external-name": true
-  },
-  {
-    "name": "contact-sheet/20261226-umum-typography-contact-sheet-plakat-legend-inset-bersih.png",
-    "size": 1246508,
-    "sha256": "c0f5b2fc133d50d129039f648fa743054ae2bcd27e34a7763b0f93df3fd0253d",
-    "licence": "Project-proprietary (own generative artwork; no third-party licence recorded)",
-    "status": "LOCKED Skipper 2026-12-26 17:17 WIB — clean plaque/legend/inset proof: empty title plaque, empty legend plaque, inset filled with map, no added typography/text",
-    "source": "~/workspace/your_files/20261226-plakat-legend-inset-bersih.png (composed from locked Opus frame layers in result/plaque/ and result/inset/)"
   }
 ]

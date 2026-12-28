@@ -1,5 +1,11 @@
 # Changelog — typography
 
+## [4.11.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment". Tanpa push.
+- What: legend plakat+isi+contact sheet keluar ke environment; MANIFEST 26 -> 23; rules §1/§2/T-10 + CATALOG font legend Alegreya Bold 19/Medium 18 + lebar 272 px superseded -> Cormorant SC + Italianno terkunci 2026-12-26 ukuran px [TEST]; gate FAIL aset legend di typography + tes negatif; typography tetap rumah file font.
+- Why: legend furniture peta, rumahnya environment bersama kompas.
+
 ## [4.10.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 15:13 WIB persis: "Kunci ini. Perbaiki reponya juga jika ada". Tanpa commit/push, paket siap push menunggu perintah Skipper.

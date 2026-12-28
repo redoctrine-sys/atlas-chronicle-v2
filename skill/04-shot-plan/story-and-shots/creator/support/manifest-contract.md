@@ -42,7 +42,7 @@ text), `wash_state: wash|non-wash|tidak-relevan`, `palet`, and on
 map beats `zoom_frame_km` numerik km equal to beat `frame_km`
 (missing FAIL render, WARN sheet). `environment` dipakai must
 declare `palet: palet-v4` and `wash_state` matching `mask[]`.
-Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v3.0.0.json` (v2.0.0/v1.0.0 bentuk lama) |
+Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; furniture `legend` mewajibkan inventaris `environment` dipakai+ref aset legend — pindah dari typography vonis Skipper 2026-12-28 18:31 "Pindahkan legend ke environment"; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v3.0.0.json` (v2.0.0/v1.0.0 bentuk lama) |
 
 ## Skema kanonik 04–08 (review Opus P0-5/P0-7, 2026-12-28)
 
@@ -395,7 +395,16 @@ form vocabulary (lane D2): data/tokoh `kartu_tokoh_variasi:
 panel-lengkung|sketsa-sepia` (data-sheets §9 locked variations)
 and data/relasi `family_tree_model: lima-layer-base-parch`
 (data-sheets §10); invalid or wrong-family values FAIL, missing
-declaration WARNs NOT MEASURED.
+declaration WARNs NOT MEASURED. [LOCKED Skipper 2026-12-28
+18:33 WIB "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"] Data/tokoh beat
+also carries `tokoh_id`, `kartu_ref`, `pemakaian:
+perkenalan-pertama|pengulangan` (tepat satu perkenalan-pertama
+per tokoh), `acuan_qc_style` menunjuk style terkunci
+data-sheets §9; data/relasi beat carries `silsilah_id`,
+`tree_ref`, `alasan_pakai: silsilah-menentukan-keputusan`,
+`acuan_qc_style` §10. Tokoh/silsilah sama wajib kartu/tree
+sama sepanjang video, tokoh/silsilah berbeda wajib kartu/tree
+baru; gate data-sheets FAIL pelanggaran (rules §11).
 Filler: `creator/scripts/isi_field_shotplan.py` derives derivable
 fields from data already in the manifest (fungsi/keluarga,
 negara_vo alias scan, jangkar from pusat+label, jenis_base from

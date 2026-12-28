@@ -1165,6 +1165,18 @@ def main():
         expect("04-J jalan tidak-dipakai beralasan tanpa road PASSes",
                rc == 0 and "PASS" in out, out)
 
+        # Legend pindah ke environment (vonis 2026-12-28 18:31):
+        # beat war ber-legend sementara + inventaris environment
+        # tidak-dipakai FAIL, alasannya menyebut legend.
+        m = copy.deepcopy(good)
+        m["beats"][2]["furniture"].append({"jenis": "legend",
+                                           "sifat": "sementara"})
+        m["beats"][2]["inventaris_aset"]["environment"] = {
+            "status": "tidak-dipakai", "alasan": "legend di typography"}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J legend vs inventaris environment tidak-dipakai FAILs",
+               rc == 1 and "legend furniture environment" in out, out)
+
         # 04-K: lane A rescan P0 1-11 definisi terukur
         m = copy.deepcopy(good); del m["beats"][1]["frame_km"]
         rc, out = probe(manifest=m, sync_inv=False)

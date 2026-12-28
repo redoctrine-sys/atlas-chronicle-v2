@@ -88,6 +88,28 @@ is locked by this section.
   (1240x1759 RGBA, corner alpha 0; best used fairly large,
   filigree merges at small height). Reference licence NOT
   verified (Pinterest reference, recreated generatively).
+- Legend adalah furniture peta, satu rumah dengan kompas di
+  kategori ini [vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment"]: plakat kosong
+  `result/furniture/20261226-umum-environment-furniture-legend-plakat-kosong-alpha.png`
+  + isi
+  `result/furniture/20261226-umum-environment-furniture-legend-isi-alpha.png`
+  (dua layer alpha terkunci Skipper 2026-12-26 17:06 WIB,
+  pindah dari typography/result/plaque/) + proof
+  `result/contact-sheet/20261226-umum-environment-contact-sheet-plakat-legend-inset-bersih.png`
+  (terkunci 2026-12-26 17:17 WIB). Aturan tampil tetap §1A di
+  atas: hanya simbol tampil yang tidak berlabel sendiri, entry
+  Shield tidak masuk, frame world tanpa legend, kondisional
+  sebentar sesudah cut war/micro lalu fade, tidak permanen di
+  zoom kontinu. Font isi legend = Cormorant SC + Italianno
+  [LOCKED Skipper 2026-12-26 17:06/17:10 WIB, model frame
+  Opus]; aturan lama Alegreya Bold 19/Medium 18 + lebar
+  272 px (T-10 era code-drawn) SUPERSEDED untuk permukaan
+  legend ini, ukuran px font baru [TEST pending Skipper]
+  sampai bukti beat legend divonis mata. Typography tetap
+  rumah font-nya (file Cormorant SC/Italianno di sana),
+  aset + aturan tampil legend di environment. Beat ber-legend
+  mencatat inventaris `environment` dipakai+ref, bukan
+  typography.
   Scale bar is NOT used [LOCKED Skipper 2026-12-26 19:57 WIB
   "Scalenya gausah pakai" / "Scale ga perlu"]: no scale-bar
   asset, furniture, or rule; the earlier [TEST] scale-bar proof

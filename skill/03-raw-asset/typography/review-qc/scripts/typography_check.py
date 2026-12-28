@@ -81,6 +81,11 @@ def main(argv):
             fails.append(f"{ident} path not a non-empty string")
         if str(it.get("licence_status","")).lower() in ("cc-by-4.0","eu-dem-copernicus") and not it.get("attribution"):
             fails.append(f"{ident} attribution required for licence")
+        if "legend" in str(entry_path(it) or "").lower():
+            fails.append(f"{ident} aset legend rumahnya environment "
+                         "(vonis Skipper 2026-12-28 18:31 'Pindahkan "
+                         "legend ke environment'); typography hanya "
+                         "rumah font Cormorant SC + Italianno")
         fp=os.path.join(ASSETS_DIR,str(entry_path(it) or ""))
         verr=verify_asset_file(fp,it)
         if verr:

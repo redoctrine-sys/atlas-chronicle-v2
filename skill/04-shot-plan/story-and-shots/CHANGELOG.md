@@ -1,5 +1,21 @@
 # Changelog — story-and-shots
 
+## [2.16.10] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:33 WIB persis: "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree". Tanpa push.
+- What: shot-rules + manifest-contract kartu tokoh perkenalan
+  pertama/generate baru per tokoh/konsisten sepanjang video,
+  family tree silsilah menentukan keputusan/generate baru per
+  silsilah/konsisten, acuan QC style terkunci §9/§10, field
+  tokoh_id/kartu_ref/pemakaian dan silsilah_id/tree_ref/alasan_pakai.
+- Why: beat data tokoh/relasi tidak drift/tidak memakai ulang.
+
+## [2.16.9] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment". Tanpa push.
+- What: inventaris beat ber-legend wajib environment dipakai+ref aset legend, bukan typography (shotplan_check + shot-rules + manifest-contract); tes 04-J legend vs environment tidak-dipakai FAIL.
+- Why: inventaris jujur mengikuti rumah aset legend yang baru.
+
 ## [2.16.8] - 2026-12-28
 
 - Who: Kowalski, Skipper 18:21 WIB persis: "Apakah aturan udah tercatat". Tanpa push.

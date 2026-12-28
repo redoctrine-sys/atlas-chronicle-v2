@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.32.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment". Tanpa push.
+- What: legend plakat kosong + isi pindah typography/result/plaque/ -> result/furniture/20261226-umum-environment-furniture-legend-{plakat-kosong,isi}-alpha.png, contact sheet plakat-legend-inset -> result/contact-sheet/; MANIFEST 54 -> 57 (old_name tercatat); rules §1A canonical aset+aturan tampil+font Cormorant SC + Italianno, Alegreya 19/18 + 272 px superseded ukuran px [TEST]; gate FAIL nama legend lama/luar furniture|contact-sheet + tes negatif; README/SKILL maps+furniture.
+- Why: legend furniture peta satu rumah kompas + aturan tampil §1A, tidak terpisah di typography.
+
 ## [6.31.1] - 2026-12-28
 
 - Who: Kowalski, Skipper 18:21 WIB persis: "Aturan jalan dan faftat kota ketika area lain juga akan berubah juga kan?" / "Apakah aturan udah tercatat". Tanpa push.

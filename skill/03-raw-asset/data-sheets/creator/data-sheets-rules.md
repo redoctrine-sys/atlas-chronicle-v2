@@ -481,18 +481,72 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   are the production assets. Reference licence NOT verified (above)
   applies to every file of this package in `result/MANIFEST.json`.
 
+## §11 Kapan dipakai + generate baru + konsisten + acuan QC style [LOCKED Skipper 2026-12-28 18:33 WIB]
+
+[LOCKED Skipper 2026-12-28 18:33 WIB "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"]
+
+- [LOCKED] Kartu tokoh (§9) dipakai saat tokoh penting pertama
+  diperkenalkan. Family tree (§10) dipakai saat silsilah
+  menentukan keputusan (keputusan/tahta; §2 content rules tetap:
+  kinship beats only, verified relations only, state follows
+  story year).
+- [LOCKED] Kartu tokoh selalu di-generate baru ketika tokohnya
+  berbeda: satu tokoh = satu kartu hasil generate untuk tokoh
+  itu, tidak memakai kartu tokoh lain dan tidak memakai
+  spesimen terkunci Qutuz sebagai kartu tokoh lain. Tokoh yang
+  sama konsisten memakai kartu yang sama sepanjang video —
+  kemunculan berikutnya memakai kartu yang sama persis, bukan
+  generate ulang yang bisa drift. Variasi A/B dipilih sekali
+  untuk tokoh itu (§9) dan tidak berganti di tengah video.
+- [LOCKED] Begitu juga family tree: di-generate baru per
+  silsilah (satu silsilah = satu family tree hasil generate
+  untuk silsilah itu, spesimen Mongol 1257 bukan template
+  konten silsilah lain), dan silsilah yang sama konsisten
+  memakai family tree yang sama sepanjang video; perubahan
+  state mengikuti story year (§2) di atas tree yang sama,
+  bukan tree baru yang drift.
+- [LOCKED] Acuan QC-nya adalah style yang sama dengan yang
+  kita kunci: kartu tokoh baru di-QC terhadap style terkunci
+  §9 (variasi A panel lengkung / B sketsa sepia samping,
+  spesimen di `result/kartu-tokoh/`), family tree baru di-QC
+  terhadap style terkunci §10 (lima layer base-parch, spesimen
+  di `result/family-tree/`). Style menyimpang dari acuan
+  terkunci gagal QC, bukan variasi baru diam-diam.
+- Manifest selection entry kartu tokoh wajib menyatakan
+  `tokoh_id`, `kartu_ref` (identitas kartu hasil generate
+  tokoh itu), `pemakaian`
+  (`perkenalan-pertama` tepat sekali per tokoh, kemunculan
+  berikutnya `pengulangan`), dan `acuan_qc_style` menunjuk
+  spesimen/style terkunci §9. Family tree wajib
+  `silsilah_id`, `tree_ref`, `alasan_pakai:
+  silsilah-menentukan-keputusan`, dan `acuan_qc_style`
+  menunjuk spesimen/style terkunci §10. Gate
+  `data_sheets_check.py` FAIL: field hilang, acuan QC bukan
+  style terkunci, tokoh/silsilah sama dengan kartu/tree
+  berbeda (tidak konsisten), tokoh/silsilah berbeda dengan
+  kartu/tree sama (tidak generate baru), kartu tanpa tepat
+  satu `perkenalan-pertama` per tokoh, family tree tanpa
+  alasan silsilah-menentukan-keputusan.
+
 ## Kapan dipakai (lane A + Opus review 2026-12-26)
 
-- Orang diperkenalkan/diangkar ulang = kartu tokoh;
-  orang disebut di tengah aksi peta = pop-up still
-  (`../still/`); negara = banner-nama/label wilayah.
-  Pilihan T3 §1 vs kartu A/B §9 dan pilih A vs B
-  [TEST pending Skipper]. Wajah token simbolik, tidak
-  diklaim wajah asli; lisensi reference kartu NOT verified.
-- Family tree §10: hanya bila relasi keluarga menentukan
-  keputusan/tahta ("son of / brother / cousin / heir");
-  relasi tak terverifikasi tidak digambar; lisensi
-  reference NOT verified. Engine multi-state [TEST].
+- [LOCKED Skipper 2026-12-28 18:33 WIB "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"]
+  Tokoh penting pertama diperkenalkan = kartu tokoh §9,
+  generate baru per tokoh, tokoh sama kartu sama sepanjang
+  video, acuan QC style terkunci §9 (§11). Orang disebut di
+  tengah aksi peta = pop-up still (`../still/`); negara =
+  banner-nama/label wilayah. Pilihan T3 §1 vs kartu A/B §9
+  [TEST pending Skipper]; pilih A vs B per tokoh sekali,
+  konsisten sepanjang video (§11). Wajah token simbolik,
+  tidak diklaim wajah asli; lisensi reference kartu NOT
+  verified.
+- [LOCKED Skipper 2026-12-28 18:33 WIB] Family tree §10:
+  dipakai saat silsilah menentukan keputusan/tahta
+  ("son of / brother / cousin / heir"), generate baru per
+  silsilah, silsilah sama tree sama sepanjang video, acuan
+  QC style terkunci §10 (§11); relasi tak terverifikasi
+  tidak digambar; lisensi reference NOT verified. Engine
+  multi-state [TEST].
 - A3 = angka diperselisihkan/hedge; rantai = mekanisme
   sebab/utang [TEST], node Sicily BELUM ADA; P3 =
   peristiwa+akibat

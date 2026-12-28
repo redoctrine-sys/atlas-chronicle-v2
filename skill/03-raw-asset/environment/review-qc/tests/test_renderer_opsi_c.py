@@ -190,5 +190,41 @@ cek("gate piksel mask berlubang FAIL tint tidak penuh",
                       frame_km=1800)["frame"],
         base, areas_lubang, frame_km=1800)))
 
+# Lima vonis 2026-12-28: subtitle tidak dibakar default
+# (milik 07), mode_uji saja; mask TEST; timing wash penuh.
+sub_layer = np.zeros((H, W, 4), np.uint8)
+sub_layer[480:520, 300:660] = (248, 235, 203, 255)
+try:
+    render_opsi_c(base, areas, frame_km=1800,
+                  subtitle_rgba=sub_layer)
+    cek("subtitle dibakar tanpa mode_uji FAIL", False)
+except ValueError as e:
+    cek("subtitle dibakar tanpa mode_uji FAIL",
+        "07-assembly" in str(e), str(e))
+uji = render_opsi_c(base, areas, frame_km=1800,
+                    subtitle_rgba=sub_layer, mode_uji=True)
+cek("pratinjau mode_uji membakar subtitle + deklarasi",
+    uji["provenance"]["subtitle_terbakar"] is True
+    and uji["provenance"]["subtitle_dibakar_di"]
+    == "07-assembly"
+    and uji["provenance"]["mask_status_kunci"] == "TEST")
+cek("default provenance subtitle bersih",
+    hasil["provenance"]["subtitle_terbakar"] is False)
+areas_timing = [dict(areas[0], penuh_detik=5.545,
+                     hilang_setelah_detik=3), areas[1]]
+dek_t = render_opsi_c(base, areas_timing,
+                      frame_km=1800)["deklarasi_wash"][0]
+cek("deklarasi wash penuh+hilang sejak penuh",
+    dek_t["penuh_detik"] == 5.545
+    and abs(dek_t["hilang_mulai_detik"] - 8.545) < 1e-9,
+    str(dek_t))
+try:
+    render_opsi_c(base, [dict(areas[0],
+                              status_kunci="terkunci")],
+                  frame_km=1800)
+    cek("klaim mask terkunci FAIL", False)
+except ValueError as e:
+    cek("klaim mask terkunci FAIL", "TEST" in str(e), str(e))
+
 print("FAILURES:", fails if fails else "none")
 sys.exit(1 if fails else 0)

@@ -74,8 +74,16 @@ hold, NOT MEASURED is never PASS.
 
 ## Master format
 
-- [LOCKED 2026-12-21] Episode 2+ final: 1920x1080, 16:9, 30 fps,
-  rendered natively at 1080p. Test/QC renders: 960x540 only.
+- [LOCKED 2026-12-21; fps LOCKED Skipper 2026-12-28 07:03
+  "Kunci kelimanya sesuai saranmu" vonis 1] Episode 2+ final:
+  1920x1080, 16:9, **24 fps** (`fps` wajib 24, konstanta
+  tunggal `model_30s.FPS_KANONIK` environment; 30 fps lama
+  superseded), rendered natively at 1080p. Test/QC renders:
+  960x540 only. Jalur renderer sah ep2+ `jalur_renderer:
+  "render_frame_peta.py"` [vonis 2]; engine v1 hanya
+  riwayat/episode 1, segmen ep2+ dari jalur v1 ditolak
+  assembly (gate `manifest_check.py`/`assembly_qc.py` item
+  lima-vonis, cek bersama `model_30s.cek_lima_vonis`).
   Episode 1 stays 1280x720 as published; no re-render, no upscale
   (no 720p->1080p transcode presented as 1080p).
 - [LOCKED 2026-12-21] No 9:16 / 1:1 derivatives and no watermark
@@ -234,6 +242,15 @@ hold, NOT MEASURED is never PASS.
 
 - [LOCKED, date unknown] Burned-in subtitles are mandatory on every
   episode; SRT/VTT sidecars accompany, never replace, the burn-in.
+- [LOCKED Skipper 2026-12-28 07:03 "Kunci kelimanya sesuai
+  saranmu" vonis 3] **Burn-in subtitle pemiliknya assembly 07**:
+  manifest wajib `subtitle_dibakar_di: "07-assembly"`. Segmen
+  masuk dari 05 wajib bersih subtitle (`subtitle_terbakar:
+  false` di manifest/segmen); `subtitle_terbakar: true` hanya
+  sah sebagai pratinjau UJI eksplisit `mode_uji: true`, selain
+  itu assembly menolak segmennya (gate lima-vonis). Font/plakat
+  tetap rumah typography, geometri plakat tetap format
+  terkunci — yang dikunci di sini pemilik burn-in-nya.
 - [LOCKED 2026-12-22] Episode 2+ form is subtitle A: parchment
   plaque, Alegreya, bottom-centre, on every level and still. The
   plaque geometry's home is the visual stage (05); assembly owns cue
@@ -424,7 +441,8 @@ hold, NOT MEASURED is never PASS.
   rules live in `03-raw-asset/rel-thumbnail`, assembly does not
   create them.
 - [LOCKED, date unknown] Pre-upload QA on the exact file: duration
-  vs shot plan, 1920x1080 30 fps (ep2+), loudness gate above, no
+  vs shot plan, 1920x1080 24 fps (ep2+, vonis 1 2026-12-28),
+  loudness gate above, no
   black frames at joins, sha256 + byte size recorded, credit gate
   `--final` PASS, pronunciation check clean, unreleased mp4 never
   pushed to a public repo.

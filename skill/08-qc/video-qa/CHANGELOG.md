@@ -1,5 +1,10 @@
 # Changelog — video-qa
 
+## [1.16.4] - 2026-12-28
+
+- Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.
+- What: video-qa-rules/checklist/SKILL: lima vonis terkunci (fps 24, jalur render_frame_peta.py, burn-in 07-assembly segmen 05 bersih kecuali mode_uji, wash hilang sejak penuh, mask TEST/banner UJI belum dikunci); gate_aturan gate lima_vonis memanggil cek bersama model_30s.cek_lima_vonis, probe negatif tiap vonis di test_gate_20261227; contoh/fixture fps 24.
+- Why: lima vonis sebelumnya tertunda/netral kini terkunci; propagasi ke rules/gate/checklist wilayah lane C.
 ## [1.16.3] - 2026-12-28
 
 - Who: Kowalski lane C (teks/contoh), paket tanpa-vonis review Opus; Skipper 05:49 WIB "Boleh, lanjutkan proses repo itu".

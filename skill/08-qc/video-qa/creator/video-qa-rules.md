@@ -105,8 +105,9 @@ FAIL, bukan "tidak terukur lalu lolos".
   banyak asal intervalnya tidak tumpang tindih — kartu
   berganti di dalam beat sah, dua tampil bersamaan FAIL;
   daftar string >1 tanpa waktu FAIL. Pemilik burn-in
-  subtitle (05/07) vonis tertunda; gate ini hanya menilai
-  jadwal tampilnya.
+  subtitle = assembly 07 [LOCKED Skipper 2026-12-28 07:03
+  vonis 3]; gate ini menilai jadwal tampilnya, pemilik +
+  segmen 05 bersih dinilai gate `lima_vonis` di bawah.
 - [LOCKED Skipper 2026-12-27 16:31] `sfx_terpasang`: tiap
   beat wajib `sfx{direncanakan:[{cue, detik, file}],
   terpasang:true}` atau `sfx_alasan_tanpa` eksplisit.
@@ -240,9 +241,11 @@ FAIL, bukan "tidak terukur lalu lolos".
   sync). Motion needs a slowed clip, audio needs an ear, pacing needs
   an uninterrupted full watch. Timestamps come from the tool, offsets
   are reported measured, never rounded into a pass.
-- [LOCKED 2026-12-21] Resolution: test/QC renders 960x540; episode 1
+- [LOCKED 2026-12-21; fps LOCKED Skipper 2026-12-28 07:03
+  vonis 1] Resolution: test/QC renders 960x540; episode 1
   final stays 1280x720 as published; episode 2+ final is native
-  1920x1080, upscale forbidden. The technical script judges against
+  1920x1080 at **24 fps** (`fps` wajib 24, konstanta tunggal
+  `model_30s.FPS_KANONIK`), upscale forbidden. The technical script judges against
   the `--expect` the caller declares from the episode lock; it does
   not freeze episode geometry itself.
 
@@ -431,9 +434,40 @@ FAIL, bukan "tidak terukur lalu lolos".
   coa_centered,margin_px>=8}`; banner tampil tanpa
   deklarasi dua layer FAIL (field atas `banner[].layer1`/
   `layer2` alias deprecated yang masih diterima di 08,
-  isinya tetap dicek; set file banner UJI belum dikunci,
-  vonis status kunci tertunda). Environment ≤5% kanonik
+  isinya tetap dicek; set file banner `status_kunci:"UJI"`
+  belum dikunci [LOCKED Skipper 2026-12-28 07:03 vonis 5],
+  klaim terkunci FAIL gate `lima_vonis`). Environment ≤5% kanonik
   `environment_overlay{frame_px,bbox_terburuk[]}` dihitung
   checker; `environment_persen` angka jadi alias
   deprecated cadangan. Ambang merah chip satu konstanta
   bersama `model_30s.AMBANG_MERAH_*` gate 04+08.
+
+## Lima vonis terkunci [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"]
+
+Gate `lima_vonis` di `gate_aturan.py`, satu definisi cek
+bersama `model_30s.cek_lima_vonis` environment (gate 04+08,
+konstanta `FPS_KANONIK=24` di sana — jangan salin angka/
+logikanya). Semua pelanggaran FAIL, bukan WARN. Field header
+kontrak 04 yang diulang di beat/shot dinilai di sini; header
+tanpa pengulangan beat dinilai gate 04/manifest 07.
+
+1. `fps` episode 2+ wajib 24; fps lain (termasuk 30 lama)
+   FAIL.
+2. `jalur_renderer` episode 2+ wajib `"render_frame_peta.py"`;
+   jalur engine v1/`block_engine` FAIL ep2+ (engine v1 hanya
+   riwayat/episode 1).
+3. `subtitle_dibakar_di` wajib `"07-assembly"` (burn-in
+   subtitle pemilik assembly 07); segmen 05 wajib
+   `subtitle_terbakar: false`, `true` hanya sah bersama
+   `mode_uji: true` (pratinjau UJI), selain itu FAIL.
+4. Wash hilang dihitung sejak wash penuh:
+   `deklarasi_warna.wash[].penuh_detik` +
+   `hilang_mulai_detik >= penuh_detik` + durasi tampil
+   minimum existing (batas bawah `hilang_setelah_detik`
+   2-5, operasionalisasi checker `wash_warna`); hilang
+   sebelum itu FAIL.
+5. Mask `status_kunci: "TEST"` + banner dua layer
+   `status_kunci: "UJI"` — keduanya **belum dikunci**;
+   klaim `"terkunci"`/`"locked"` untuk salah satunya FAIL.
+   Struktur deklarasi banner/mask tetap wajib; yang belum
+   dikunci asetnya, bukan strukturnya.

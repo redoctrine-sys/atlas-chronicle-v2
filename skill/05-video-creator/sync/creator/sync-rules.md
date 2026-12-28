@@ -10,7 +10,14 @@ to Skipper. Superseded/rejected items live in
 Subtitle split, one home each: **style** in
 03-raw-asset/typography, **sync** here,
 **burn-in/sidecar gate** in 07-assembly. This file never restates
-plaque geometry or assembly numbers.
+plaque geometry or assembly numbers. Burn-in subtitle
+pemiliknya assembly 07 [LOCKED Skipper 2026-12-28 07:03
+"Kunci kelimanya sesuai saranmu" vonis 3]:
+`subtitle_dibakar_di: "07-assembly"`, segmen 05 bersih
+subtitle (`subtitle_terbakar: false` kecuali pratinjau
+`mode_uji: true`) — sync menilai cue/timing, bukan membakar.
+Frame timing ep2+ pada fps 24 terkunci (vonis 1,
+`model_30s.FPS_KANONIK`); delta ms di bawah tidak berubah.
 
 ## Trigger-word binding
 
@@ -51,7 +58,8 @@ plaque geometry or assembly numbers.
   may not author.
 - [LOCKED 2026-12-22] Burned-in subtitle on every line; hidden
   only while a quote card shows (state-machine), sidecar stays
-  complete. Style: typography. Burn-in proof: 07-assembly.
+  complete. Style: typography. Burn-in proof + pemilik
+  burn-in: 07-assembly [vonis 3 2026-12-28 di atas].
 - Cue grouping/length/gap numbers are owned by 07-assembly's
   locked subtitle rules and pointed to, not restated or
   replaced here. Sync requires: every VO line carries a cue

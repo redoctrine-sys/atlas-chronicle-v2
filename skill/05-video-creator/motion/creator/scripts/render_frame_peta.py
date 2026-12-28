@@ -1,6 +1,18 @@
 #!/usr/bin/env python3
 """Jalur render frame peta produksi (05-video-creator).
 
+Jalur renderer sah ep2+ [LOCKED Skipper 2026-12-28 07:03
+WIB "Kunci kelimanya sesuai saranmu" vonis 2]: modul ini;
+engine v1 hanya riwayat/ep1. FPS ep2+ 24 terkunci (vonis
+1, FPS_KANONIK model_30s — fps lain ditolak jelas).
+Subtitle TIDAK dibakar default (vonis 3): burn-in pemilik
+assembly 07, segmen 05 bersih; hanya pratinjau UJI
+eksplisit (--mode-uji / mode_uji:true) yang membakar.
+Wash hilang dihitung sejak wash penuh (vonis 4). Mask
+status TEST + banner status UJI belum dikunci (vonis 5),
+klaim terkunci ditolak. Deklarasi render mencatat fps/
+jalur_renderer/subtitle_terbakar/status itu.
+
 Link renderer_opsi_c (03-raw-asset/environment, §1M/§1N)
 ke produksi: beat peta dari shot-plan (04) dirender di sini,
 bukan script lepas. Assembly (07) mengonsumsi frame/segmen
@@ -50,13 +62,80 @@ _ENV = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset",
     "environment", "creator", "scripts"))
 sys.path.insert(0, _ENV)
+from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
+                       JALUR_RENDERER_SAH_EP2,
+                       MASK_STATUS_KUNCI, SUBTITLE_DIBAKAR_DI,
+                       cek_lima_vonis)
 from renderer_opsi_c import (buat_label_layer, cek_piksel_opsi_c,
                              render_opsi_c)  # noqa: E402
 from wash_warna import cek_deklarasi_wash  # noqa: E402
 
 
-def render_beat_peta(beat, akar="."):
+def _mode_uji(beat, cli=False):
+    sek = beat.get("sekuens") or {}
+    return bool(cli or beat.get("mode_uji") is True
+                or sek.get("mode_uji") is True)
+
+
+def _validasi_lima_vonis(beat, mode_uji):
+    """Tolak jelas pelanggaran lima vonis di pintu render.
+
+    fps absen = default FPS_KANONIK; fps lain ep2+ FAIL.
+    Mengembalikan dict field deklarasi lima vonis."""
+    sek = beat.get("sekuens") or {}
+    episode = beat.get("episode", sek.get("episode", 2))
+    fps = beat.get("fps", sek.get("fps", FPS_KANONIK))
+    if episode >= 2 and fps != FPS_KANONIK:
+        raise ValueError(
+            "fps %r ditolak: FPS ep2+ terkunci %d [LOCKED "
+            "Skipper 2026-12-28 07:03 vonis 1]"
+            % (fps, FPS_KANONIK))
+    jalur = beat.get("jalur_renderer",
+                     sek.get("jalur_renderer",
+                             JALUR_RENDERER_SAH_EP2))
+    if episode >= 2 and jalur != JALUR_RENDERER_SAH_EP2:
+        raise ValueError(
+            "jalur_renderer %r ditolak: jalur sah ep2+ %r, "
+            "engine v1 riwayat/ep1 saja [LOCKED Skipper "
+            "2026-12-28 07:03 vonis 2]"
+            % (jalur, JALUR_RENDERER_SAH_EP2))
+    terbakar = beat.get("subtitle_terbakar",
+                        sek.get("subtitle_terbakar", False))
+    if terbakar is True and not mode_uji:
+        raise ValueError(
+            "subtitle_terbakar true tanpa mode_uji ditolak: "
+            "segmen 05 bersih, burn-in di 07-assembly "
+            "[LOCKED Skipper 2026-12-28 07:03 vonis 3]")
+    for nama, wajib in (("mask", MASK_STATUS_KUNCI),
+                        ("banner", BANNER_STATUS_KUNCI)):
+        nilai = beat.get(nama + "_status_kunci",
+                         sek.get(nama + "_status_kunci"))
+        if nilai is not None and nilai != wajib:
+            raise ValueError(
+                "%s status_kunci %r ditolak: wajib %r, "
+                "belum dikunci, klaim terkunci FAIL "
+                "[LOCKED Skipper 2026-12-28 07:03 vonis 5]"
+                % (nama, nilai, wajib))
+    for b in beat.get("banner") or []:
+        if isinstance(b, dict) and b.get("status_kunci") \
+                not in (None, BANNER_STATUS_KUNCI):
+            raise ValueError(
+                "banner %r status_kunci %r ditolak: wajib "
+                "%r, belum dikunci [LOCKED 2026-12-28 "
+                "vonis 5]" % (b.get("pihak"),
+                              b.get("status_kunci"),
+                              BANNER_STATUS_KUNCI))
+    return {"fps": fps, "jalur_renderer": jalur,
+            "subtitle_dibakar_di": SUBTITLE_DIBAKAR_DI,
+            "mode_uji": bool(mode_uji),
+            "mask": {"status_kunci": MASK_STATUS_KUNCI},
+            "banner_status_kunci": BANNER_STATUS_KUNCI}
+
+
+def render_beat_peta(beat, akar=".", mode_uji=False):
     """Render satu beat peta; kembalikan (frame, deklarasi)."""
+    mode_uji = _mode_uji(beat, mode_uji)
+    vonis = _validasi_lima_vonis(beat, mode_uji)
     def path(p):
         return p if os.path.isabs(p) else os.path.join(akar, p)
 
@@ -71,7 +150,12 @@ def render_beat_peta(beat, akar="."):
     # areas boleh []/hilang: prolog mulai world non-wash,
     # jalur komposit §1N yang sama (P1-4/P1-8).
     areas = [{"negara": a["negara"], "rgb": a["rgb"],
-              "mask": mask(a["mask"])}
+              "mask": mask(a["mask"]),
+              "hilang_setelah_detik":
+                  a.get("hilang_setelah_detik", 3),
+              "penuh_detik": a.get("penuh_detik"),
+              "hilang_mulai_detik": a.get("hilang_mulai_detik"),
+              "status_kunci": a.get("status_kunci")}
              for a in beat.get("areas") or []]
     sungai = None
     if beat.get("sungai_mask"):
@@ -146,7 +230,8 @@ def render_beat_peta(beat, akar="."):
         transisi=beat.get("transisi", "zoom-kontinu"),
         sungai_mask=sungai, jalan_rgba=jalan_rgba,
         labels=beat.get("labels"),
-        pin_rgba=pin_rgba, troop_rgba=troop_rgba)
+        pin_rgba=pin_rgba, troop_rgba=troop_rgba,
+        mode_uji=mode_uji)
     label_rgba = None
     if beat.get("labels"):
         label_rgba, _ = buat_label_layer(
@@ -163,6 +248,9 @@ def render_beat_peta(beat, akar="."):
         raise ValueError("gate frame peta FAIL: " + "; ".join(galat))
     deklarasi = {
         "kode": beat.get("kode"),
+        **vonis,
+        "subtitle_terbakar": False,
+        "wash": hasil["deklarasi_wash"],
         "frame_km": beat["frame_km"],
         "deklarasi_warna": {"wash": hasil["deklarasi_wash"]},
         "deklarasi_layer": hasil["deklarasi_layer"],
@@ -170,7 +258,9 @@ def render_beat_peta(beat, akar="."):
             "frame": None, "base": beat["base"],
             "mask": {a["negara"]: a["mask"]
                      for a in beat.get("areas") or []}},
-        "banner": beat.get("banner") or [],
+        "banner": [dict(b, status_kunci=BANNER_STATUS_KUNCI)
+                   if isinstance(b, dict) else b
+                   for b in beat.get("banner") or []],
         "pin": beat.get("pin") or [],
         "provenance": hasil["provenance"],
         "jalur_render": "05-video-creator/motion/creator/"
@@ -181,14 +271,17 @@ def render_beat_peta(beat, akar="."):
     return hasil["frame"], deklarasi
 
 
-def render_sekuens_mp4(beat, akar, out_mp4):
+def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
     """Segmen grammar temporal 30s -> mp4 preset medium."""
     import subprocess
     from grammar_temporal_30s import (FPS, _font_wajib,
                                       cek_kepadatan_label,
                                       chip_pada, cue_sfx,
-                                      render_sekuens, FONT_CHIP)
+                                      render_sekuens, timing_wash,
+                                      FONT_CHIP)
     sek = beat["sekuens"]
+    mode_uji = _mode_uji(beat, mode_uji)
+    vonis = _validasi_lima_vonis(beat, mode_uji)
     # Gate sebelum ffmpeg dibuka: kepadatan label kaya-30s
     # dan font chip §1O gagal jelas, bukan mp4 setengah jadi.
     cek_kepadatan_label(sek)
@@ -205,7 +298,8 @@ def render_sekuens_mp4(beat, akar, out_mp4):
         stderr=subprocess.PIPE)
     info = []
     try:
-        for t, frame, inf in render_sekuens(sek, akar):
+        for t, frame, inf in render_sekuens(
+                sek, akar, mode_uji=mode_uji):
             proc.stdin.write(frame.tobytes())
             if len(info) == 0 or inf != info[-1][1]:
                 info.append((round(t, 3), inf))
@@ -217,8 +311,23 @@ def render_sekuens_mp4(beat, akar, out_mp4):
     err = proc.stderr.read().decode()
     if proc.wait() != 0:
         raise ValueError("ffmpeg sekuens FAIL: " + err[-1500:])
+    wash_timing = [timing_wash(a, settle)
+                   for a in sek.get("areas", [])]
+    galat_vonis = cek_lima_vonis(
+        dict(vonis, subtitle_terbakar=bool(
+            mode_uji and sek.get("subtitle")),
+            wash=wash_timing),
+        episode=beat.get("episode", sek.get("episode", 2)),
+        mask_tampil=bool(sek.get("areas")))
+    if galat_vonis:
+        raise ValueError("gate lima vonis FAIL: "
+                         + "; ".join(galat_vonis))
     deklarasi = {
         "kode": beat.get("kode"),
+        **vonis,
+        "subtitle_terbakar": bool(mode_uji
+                                  and sek.get("subtitle")),
+        "wash": wash_timing,
         "grammar_temporal": "model-30s-1o",
         "cue_sfx": cue_sfx(sek, settle),
         "info_perubahan": info,
@@ -234,13 +343,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--beat", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--mode-uji", action="store_true",
+                    help="pratinjau UJI: subtitle dibakar "
+                         "(default segmen 05 bersih, burn-in "
+                         "07-assembly, vonis 3)")
     a = ap.parse_args()
     with open(a.beat, encoding="utf8") as f:
         beat = json.load(f)
     akar = os.path.dirname(os.path.abspath(a.beat))
     if beat.get("sekuens"):
         try:
-            deklarasi = render_sekuens_mp4(beat, akar, a.out)
+            deklarasi = render_sekuens_mp4(
+                beat, akar, a.out, mode_uji=a.mode_uji)
         except (ValueError, KeyError, OSError) as e:
             print("FAIL render_frame_peta sekuens:", e,
                   file=sys.stderr)
@@ -252,7 +366,8 @@ def main():
               len(deklarasi["cue_sfx"]), "cue SFX")
         return 0
     try:
-        frame, deklarasi = render_beat_peta(beat, akar)
+        frame, deklarasi = render_beat_peta(
+            beat, akar, mode_uji=a.mode_uji)
     except (ValueError, KeyError, OSError) as e:
         print("FAIL render_frame_peta:", e, file=sys.stderr)
         return 1

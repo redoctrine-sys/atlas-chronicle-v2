@@ -210,7 +210,7 @@ def main():
         print(f"cannot run: {e}")
         return 2
     out = man.get("output", {})
-    fps = float(out.get("fps", 30))
+    fps = float(out.get("fps", 24))  # ep2+ terkunci 24 (vonis 1 2026-12-28); manifest fps governs
     gap = GAP_FRAMES / fps
     names = {n.strip() for n in a.names.split(",") if n.strip()}
     names |= set(man.get("subtitle_names", []))

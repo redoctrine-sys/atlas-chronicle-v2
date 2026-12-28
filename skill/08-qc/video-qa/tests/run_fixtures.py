@@ -66,7 +66,7 @@ def gen(td, name, vsrc, asrc, dur=6, extra_vf=None, extra_af=None):
         cmd += ["-vf", extra_vf]
     if extra_af:
         cmd += ["-af", extra_af]
-    cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+    cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "24",
             "-c:a", "aac", "-b:a", "192k", str(media)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     return media if r.returncode == 0 and media.exists() else None
@@ -127,59 +127,59 @@ def main():
             return 3
         gain = -16.0 - float(m.group(1))
         tone = f"sine=frequency=440:sample_rate=48000,volume={gain:.2f}dB"
-        good = gen(td, "good.mp4", "testsrc2=size=1920x1080:rate=30", tone)
-        black = gen(td, "black.mp4", "color=c=black:size=1920x1080:rate=30",
+        good = gen(td, "good.mp4", "testsrc2=size=1920x1080:rate=24", tone)
+        black = gen(td, "black.mp4", "color=c=black:size=1920x1080:rate=24",
                     tone)
-        silent = gen(td, "silent.mp4", "testsrc2=size=1920x1080:rate=30",
+        silent = gen(td, "silent.mp4", "testsrc2=size=1920x1080:rate=24",
                      "anullsrc=channel_layout=stereo:sample_rate=48000")
         # 0.2 s black insert inside otherwise good picture
         shortblack = gen(
-            td, "shortblack.mp4", "testsrc2=size=1920x1080:rate=30", tone,
+            td, "shortblack.mp4", "testsrc2=size=1920x1080:rate=24", tone,
             extra_vf="drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:"
                      "enable='between(t,2,2.2)'")
         # cream box margin: picture padded with near-cream
-        cream = gen(td, "cream.mp4", "testsrc2=size=1824x984:rate=30", tone,
+        cream = gen(td, "cream.mp4", "testsrc2=size=1824x984:rate=24", tone,
                     extra_vf="pad=1920:1080:48:48:color=0xF2E1B8")
         # 640x360 media for the S5/S6/P2 cases (cheaper detectors)
-        good360 = gen(td, "good360.mp4", "testsrc2=size=640x360:rate=30",
+        good360 = gen(td, "good360.mp4", "testsrc2=size=640x360:rate=24",
                       tone)
-        lrcream = gen(td, "lrcream.mp4", "testsrc2=size=592x360:rate=30",
+        lrcream = gen(td, "lrcream.mp4", "testsrc2=size=592x360:rate=24",
                       tone, extra_vf="pad=640:360:24:0:color=0xF2E1B8")
         leftcream = gen(td, "leftcream.mp4",
-                        "testsrc2=size=616x360:rate=30", tone,
+                        "testsrc2=size=616x360:rate=24", tone,
                         extra_vf="pad=640:360:24:0:color=0xF2E1B8")
-        gap07 = gen(td, "gap07.mp4", "testsrc2=size=640x360:rate=30",
+        gap07 = gen(td, "gap07.mp4", "testsrc2=size=640x360:rate=24",
                     tone, extra_af="volume=0:enable='between(t,2,2.7)'")
-        gap03 = gen(td, "gap03.mp4", "testsrc2=size=640x360:rate=30",
+        gap03 = gen(td, "gap03.mp4", "testsrc2=size=640x360:rate=24",
                     tone, extra_af="volume=0:enable='between(t,2,2.3)'")
         cumblack = gen(
-            td, "cumblack.mp4", "color=c=black:size=640x360:rate=30",
+            td, "cumblack.mp4", "color=c=black:size=640x360:rate=24",
             tone, extra_vf="drawbox=x=0:y=0:w=iw:h=ih:color=white:"
                            "t=fill:enable='between(t,2.9,3.1)'")
         # P0 damaged-file probes (640x360 unless the damage is size)
         black75 = gen(
-            td, "black75.mp4", "testsrc2=size=640x360:rate=30", tone,
+            td, "black75.mp4", "testsrc2=size=640x360:rate=24", tone,
             extra_vf="drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:"
                      "enable='lt(t,4.5)'")
         small320 = gen(td, "small320.mp4",
-                       "testsrc2=size=320x180:rate=30", tone)
-        quiet = gen(td, "quiet.mp4", "testsrc2=size=640x360:rate=30",
+                       "testsrc2=size=320x180:rate=24", tone)
+        quiet = gen(td, "quiet.mp4", "testsrc2=size=640x360:rate=24",
                     f"sine=frequency=440:sample_rate=48000,"
                     f"volume={gain - 36:.2f}dB")
         audiostop = td / "audiostop.mp4"
         r = subprocess.run(
             ["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi",
-             "-i", "testsrc2=size=640x360:rate=30", "-f", "lavfi",
+             "-i", "testsrc2=size=640x360:rate=24", "-f", "lavfi",
              "-t", "2", "-i",
              "sine=frequency=440:sample_rate=48000,"
              f"volume={gain:.2f}dB", "-t", "6",
-             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "24",
              "-c:a", "aac", "-b:a", "192k", str(audiostop)],
             capture_output=True, text=True)
         if r.returncode != 0 or not audiostop.exists():
             audiostop = None
         long1080 = gen(td, "long1080.mp4",
-                       "color=c=0x336699:size=1920x1080:rate=30", tone,
+                       "color=c=0x336699:size=1920x1080:rate=24", tone,
                        dur=12)
         if not (good and black and silent and shortblack and cream
                 and good360 and lrcream and leftcream and gap07
@@ -207,7 +207,7 @@ def main():
         rep_fail = report_for(td, "report-fail.txt", good, result="FAIL")
 
         qc = "review-qc/scripts/video_qc.py"
-        base = ["--expect", "1920x1080", "--expect-fps", "30",
+        base = ["--expect", "1920x1080", "--expect-fps", "24",
                 "--expect-codec", "h264", "--expect-duration-s", "6",
                 "--subtitle", str(srt), "--whitelist", str(wl_empty)]
 
@@ -229,7 +229,7 @@ def main():
 
         code, out = q(good, rep_good)
         check("good media + 07 PASS report same sha256 PASS",
-              code == 0 and "fps 30.000" in out
+              code == 0 and "fps 24.000" in out
               and "audio/video duration difference" in out
               and "edge margin" in out, out)
         code, out = q(good)
@@ -274,7 +274,7 @@ def main():
               code == 0 and "WARN cream/white box margin" in out
               and "left+right" in out, out)
         code, out = run(qc, "--file", str(good), "--expect", "1280x720",
-                        "--expect-fps", "30", "--expect-codec", "h264",
+                        "--expect-fps", "24", "--expect-codec", "h264",
                         "--expect-duration-s", "6", "--subtitle", str(srt),
                         "--whitelist", str(wl_empty),
                         "--assembly-report", str(rep_good))
@@ -288,7 +288,7 @@ def main():
                         "--expect", "1920x1080")
         check("missing file exit 2", code == 2, out)
 
-        base360 = ["--expect", "640x360", "--expect-fps", "30",
+        base360 = ["--expect", "640x360", "--expect-fps", "24",
                    "--expect-codec", "h264", "--expect-duration-s", "6",
                    "--subtitle", str(srt), "--whitelist", str(wl_empty)]
 
@@ -336,7 +336,7 @@ def main():
         check("P0 black 75% PASS report still FAIL in 08",
               code == 1 and "FAIL black intervals total" in out, out)
         code, out = run(qc, "--file", str(small320),
-                        "--expect", "1920x1080", "--expect-fps", "30",
+                        "--expect", "1920x1080", "--expect-fps", "24",
                         "--expect-codec", "h264",
                         "--expect-duration-s", "6",
                         "--subtitle", str(srt),
@@ -409,7 +409,7 @@ def main():
         if r.returncode == 0 and substream.exists():
             rep = report_for(td, "report-substream.txt", substream)
             args = ["--file", str(substream), "--expect", "640x360",
-                    "--expect-fps", "30", "--expect-codec", "h264",
+                    "--expect-fps", "24", "--expect-codec", "h264",
                     "--expect-duration-s", "6",
                     "--whitelist", str(wl_empty),
                     "--assembly-report", str(rep)]
@@ -436,7 +436,7 @@ def main():
         r = subprocess.run(
             [sys.executable, "-I", "-c", wrapper, sys.executable, "-I",
              str(ROOT / qc), "--file", str(long1080),
-             "--expect", "1920x1080", "--expect-fps", "30",
+             "--expect", "1920x1080", "--expect-fps", "24",
              "--expect-codec", "h264", "--expect-duration-s", "12",
              "--subtitle", str(srt), "--whitelist", str(wl_empty),
              "--assembly-report", str(rep_long),

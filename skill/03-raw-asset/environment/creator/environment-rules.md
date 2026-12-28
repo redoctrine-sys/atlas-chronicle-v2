@@ -186,8 +186,11 @@ wording below (episode-1 v4 lock stands for ep1 only).
   gate 2026-12-26: map beats declare `negara_vo[]`/`mask[]`,
   undeclared HELDs at render). Subject/vassal named in VO
   still must have mask + colour + label (§3). Baghdad masks
-  entered `result/mask/` 2026-12-26 [TEST pending Skipper,
-  UNSELECTED, §3] — the gate is unchanged.
+  entered `result/mask/` 2026-12-26, status `TEST`
+  (`status_kunci:"TEST"`) — keputusan statusnya terkunci
+  [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya
+  sesuai saranmu" vonis 5], asetnya sendiri belum dikunci;
+  klaim mask terkunci FAIL. Gate unchanged.
 - Composite base gate (2026-12-26): shot-plan map beats declare
   `jenis_base: komposit|polos` (asset-manifest entry wins; the
   locked world PNG entries carry `jenis_base: komposit`).
@@ -306,8 +309,9 @@ here and do not restate the numbers.
   panel wash/non-wash dilarang sebagai mask produksi
   (terukur P04: 16 lubang, 9.959px = 1,87% interior,
   terbesar 2.392px; cakupan tint interior 98,13%).
-  Mask dari poligon sumber (Cliopatria, status TEST
-  belum dikunci) tidak berlubang. Gate:
+  Mask dari poligon sumber (Cliopatria, status TEST —
+  keputusan terkunci 2026-12-28 vonis 5, aset belum
+  dikunci) tidak berlubang. Gate:
   `cek_cakupan_tint_mask` di renderer_opsi_c (dipanggil
   cek_piksel_opsi_c), lubang >0,2% interior FAIL
   (ambang angka checker). Enklave sah wajib dinyatakan
@@ -363,8 +367,23 @@ here and do not restate the numbers.
   `hilang_setelah_detik` 2-5 di `wash_warna.py` (gate 04+08);
   rentang 2-5 detik operasionalisasi checker untuk "beberapa
   detik", bukan angka Skipper; hilang/menetap = FAIL.
+  [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya
+  sesuai saranmu" vonis 4] **Wash hilang dihitung sejak wash
+  penuh**, bukan sejak mulai muncul/disebut VO:
+  `hilang_setelah_detik` = detik dari `penuh_detik` (reveal
+  selesai) ke `hilang_mulai_detik` (fade mulai), wajib
+  `hilang_mulai_detik >= penuh_detik + 2` (durasi tampil
+  minimum existing); hold wash penuh 0,5 dtk §1O di dalam
+  rentang itu, bukan ditambah di atasnya. Deklarasi timing
+  menyatakan `penuh_detik` + `hilang_mulai_detik`; gate
+  `wash_warna.py` + cek bersama `model_30s.cek_lima_vonis`
+  FAIL bila lebih awal/tidak konsisten.
 - Link renderer ke produksi [Skipper 18:41 "Gimana cara
-  link ini ke renderer?"]: jalur sah =
+  link ini ke renderer?"; LOCKED Skipper 2026-12-28 07:03
+  WIB "Kunci kelimanya sesuai saranmu" vonis 2: jalur
+  renderer sah ep2+ `render_frame_peta.py`
+  (`jalur_renderer:"render_frame_peta.py"`), engine v1
+  hanya riwayat/ep1]: jalur sah =
   `05-video-creator/motion/creator/scripts/render_frame_peta.py`
   (beat JSON shot-plan -> `renderer_opsi_c.py` -> frame +
   `.deklarasi.json` berisi deklarasi_wash/layer,
@@ -381,7 +400,8 @@ here and do not restate the numbers.
   (dunia: "tanpa-border-tint-saja"),
   reveal:"sesudah-kamera-settle",
   giliran:"bergantian-sesuai-vo",
-  hilang_setelah_detik:2-5}]`,
+  hilang_setelah_detik:2-5 (sejak penuh_detik, vonis 4),
+  penuh_detik, hilang_mulai_detik}]`,
   satu entri per negara mask/wash (`garis_temu` wajib bila
   >=2 area wash berdampingan). Kosong/hilang, entri bukan
   bentuk itu, model bukan opsi-c (motif D FAIL), tint bukan
@@ -490,6 +510,27 @@ Renderer opsi C menerima `alpha` per area wash untuk
 envelope itu. Deklarasi saja tanpa jalur ini bukan bukti
 grammar diterapkan.
 
+**Lima vonis terkunci [LOCKED Skipper 2026-12-28 07:03 WIB
+"Kunci kelimanya sesuai saranmu"]** (canonical home §1O ini
++ §1M vonis 4; cek bersama `model_30s.cek_lima_vonis`,
+konstanta tunggal `FPS_KANONIK=24` di `model_30s.py`, gate
+04+08 dan renderer 05 mengimpor/memanggil yang sama):
+1. **FPS 24 ep2+** — field `fps` wajib 24; fps lain ditolak
+   jelas di renderer, FAIL di gate.
+2. **Jalur renderer sah ep2+ `render_frame_peta.py`** —
+   `jalur_renderer:"render_frame_peta.py"`; engine v1 hanya
+   riwayat/ep1, bukan jalur produksi ep2+.
+3. **Burn-in subtitle pemilik assembly 07** —
+   `subtitle_dibakar_di:"07-assembly"`, segmen 05
+   `subtitle_terbakar:false` bersih; hanya pratinjau UJI
+   eksplisit (`mode_uji:true`) yang membakar di 05.
+4. **Wash hilang dihitung sejak wash penuh** — §1M:
+   `hilang_mulai_detik >= penuh_detik + 2` dtk tampil.
+5. **Mask TEST + banner UJI belum dikunci** —
+   `status_kunci:"TEST"` (mask) / `"UJI"` (banner); yang
+   terkunci keputusannya, bukan asetnya; klaim terkunci
+   FAIL.
+
 [Skipper 19:38 "Aku cocok dengan model 30s tadi. Yang full
 kurang"; 19:38 "Rekap. Lalu buat aturan shot plan dan
 renderer mengenai temuan ini. Kalau ada yang bertentangan
@@ -528,9 +569,12 @@ sebelumnya):
   detik shot-plan apa adanya, tidak menghitung ulang dari
   panjang teks dan tidak menggesernya diam-diam antar jalur.
   Deklarasi wajib `subtitle_timing:"detik-tetap"`, gate
-  model_30s FAIL bila bobot-teks/hilang/berbeda.
+  model_30s FAIL bila bobot-teks/hilang/berbeda. Burn-in
+  subtitle pemilik assembly 07 [LOCKED 2026-12-28 vonis 3
+  di atas]: segmen 05 bersih, pratinjau UJI saja membakar.
 - Still ken-burns dinyatakan durasinya = durasi beat penuh.
-- Encode 1920x1080 24fps CRF17 preset medium (manual
+- Encode 1920x1080 24fps CRF17 preset medium [FPS 24 ep2+
+  terkunci 2026-12-28 vonis 1 di atas] (manual
   10,0 Mbps); veryfast full 4,66 Mbps ditolak untuk hasil
   yang divonis mata Skipper.
 - Blend ujung zoom ala 30s = grammar [SELESAI Skipper
@@ -1233,7 +1277,10 @@ so the checker is a gate, not an orphan (review Opus
   Successor masks dated after the beat year are not exact-year
   borders and must be declared as such. Prolog opening stays plain
   (no wash); prolog masks serve event beats.
-- [TEST pending Skipper, entered on his order 2026-12-26 22:04 WIB]
+- [Status TEST — keputusan terkunci LOCKED Skipper
+  2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"
+  vonis 5, aset belum dikunci; entered on his order
+  2026-12-26 22:04 WIB]
   Baghdad polity masks are now in the repo: `result/mask/` soft-alpha
   PNGs 3840×2160 mode L Robinson (14 for the 1258 slice, 10 for
   1264) for the 18 `tier_render.NEGARA_ALIAS` parties that have a
@@ -1243,7 +1290,9 @@ so the checker is a gate, not an orphan (review Opus
   Builder `scripts/buat_mask_wilayah.py` (Cliopatria CC BY 4.0,
   nominal "(...)" entries dropped, mamluk 1258 Syria cut lat>31,6 &
   lon>33,5, delhi = "Mamluk Dynasty"). Entered is not locked:
-  UNSELECTED until Skipper's eye verdicts them; snapshot polygons
+  `status_kunci:"TEST"`, not locked as assets until
+  Skipper's eye verdicts them (klaim terkunci FAIL,
+  vonis 5); snapshot polygons
   are not exact-year borders. Attribution required wherever the
   masks are used: "Map data: Cliopatria (Seshat Global History
   Databank), CC BY 4.0 — borders approximate". A BELUM ADA polity
@@ -1253,10 +1302,11 @@ so the checker is a gate, not an orphan (review Opus
   irisan 1258) dilampirkan atas perintah Skipper 2026-12-26
   22:16–22:17 WIB ("Ini lampirkan juga" / "Iya push"):
 
-![Mask wilayah — sheet bukti mask 1258 [TEST pending Skipper]](../result/contact-sheet/20261226-baghdad-environment-contact-sheet-mask-wilayah.png)
+![Mask wilayah — sheet bukti mask 1258 [TEST]](../result/contact-sheet/20261226-baghdad-environment-contact-sheet-mask-wilayah.png)
 
   Caption: sheet contoh mask wilayah di atas berstatus
-  [TEST pending Skipper] UNSELECTED, sama dengan mask-nya —
+  TEST (keputusan terkunci 2026-12-28 vonis 5, aset belum
+  dikunci), sama dengan mask-nya —
   contoh hasil, bukan kunci dan bukan klaim batas tahun persis.
 - [LOCKED Skipper, date unknown] Borders drawn only via border-line
   masks + formula, never baked into base (E8) — but only the index
@@ -1372,8 +1422,8 @@ texture frames"); locked rules below moved unchanged, IDs kept.
 - Inset/legend: kondisional sesudah cut war/micro lalu
   fade, atau inset sebagai jangkar lokasi §1B; tidak
   permanen. Durasi tampil [TEST pending Skipper].
-- Mask/wash hanya negara disebut VO beat itu [TEST
-  UNSELECTED]; label power/city/river boleh tampil saat zoom,
+- Mask/wash hanya negara disebut VO beat itu [mask status
+  TEST, vonis 5 2026-12-28]; label power/city/river boleh tampil saat zoom,
   pigmen wash ΔE >= 35 dari land/sea v4 + deklarasi
   deklarasi_warna.wash wajib (§1M [LOCKED 2026-12-27 15:55]); 12 id/tahun tanpa poligon BELUM ADA, jangan
   karang mask. Plain tier BELUM ADA: frame world palet v4 §1L

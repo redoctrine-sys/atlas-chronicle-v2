@@ -50,6 +50,12 @@ Probes 04-N cover skema kanonik 04-08 (review Opus P0-5/P0-7,
 2026-12-28): kontinu tanpa deklarasi model 30s FAIL di 04,
 war tanpa deklarasi PASS, subtitle_kartu satu pada satu
 waktu, alias deprecated environment_persen/banner[] WARN.
+Probes 04-O cover lima vonis terkunci Skipper 2026-12-28
+07:03 WIB "Kunci kelimanya sesuai saranmu": fps 24 ep2+,
+jalur_renderer render_frame_peta.py (v1 FAIL), burn-in
+subtitle assembly 07 (segmen 05 terbakar non-UJI FAIL, UJI
+PASS), wash hilang sejak wash penuh, mask TEST + banner
+UJI belum dikunci (klaim terkunci FAIL).
 Cross-stage probes (P0 04-A/04-B/04-C) use the real shapes:
 stage-02 vo-manifest unit[].id_baris + teks_kanon
 (fixture-vo-manifest.json, as vo_manifest.py writes it) and stage-03
@@ -739,7 +745,7 @@ def main():
         m["beats"][1]["negara_vo"] = ["ayyubid", "france"]
         m["beats"][1]["mask"] = ["ayyubid"]
         m["beats"][1]["deklarasi_warna"]["wash"] = [
-            {"negara": "ayyubid", "rgb": [170, 60, 50], "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3}]
+            {"negara": "ayyubid", "rgb": [170, 60, 50], "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3, "penuh_detik": 2.0, "hilang_mulai_detik": 5.0}]
         for u in v["unit"]:
             if u["id_baris"] == "B1-01": u["teks_kanon"] = teks
         rc, out = probe(manifest=m, vo_m=v)
@@ -1161,7 +1167,7 @@ def main():
         # 15:55] — deklarasi pigmen wajib, ΔE CIE76 >= 35.
         m = copy.deepcopy(good)
         m["beats"][1]["deklarasi_warna"]["wash"] = [
-            {"negara": "abbasid", "rgb": [196, 64, 38], "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3}]
+            {"negara": "abbasid", "rgb": [196, 64, 38], "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3, "penuh_detik": 2.0, "hilang_mulai_detik": 5.0}]
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-L wash Abbasid (196,64,38) vermilion UJI PASS, biru laut FAIL §1M",
                rc == 0 and "deklarasi_warna.wash" not in out, out)
@@ -1171,7 +1177,7 @@ def main():
                 ("inti sungai", [194, 184, 157], "inti sungai v4")):
             m = copy.deepcopy(good)
             m["beats"][1]["deklarasi_warna"]["wash"] = [
-                {"negara": "abbasid", "rgb": rgb, "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3}]
+                {"negara": "abbasid", "rgb": rgb, "model": "opsi-c", "tint": 0.20, "border": "tebal-tinta-warna-area", "garis_temu": "satu-border-bersama-tinta-gelap-netral", "reveal": "sesudah-kamera-settle", "giliran": "bergantian-sesuai-vo", "hilang_setelah_detik": 3, "penuh_detik": 2.0, "hilang_mulai_detik": 5.0}]
             rc, out = probe(manifest=m, sync_inv=False)
             expect(f"04-L wash dekat {nama} {rgb} FAIL ΔE §1M",
                    rc == 1 and "terlalu dekat" in out
@@ -1303,6 +1309,76 @@ def main():
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-N banner deprecated layer2 hilang FAIL",
                rc == 1 and "banner[]" in out, out)
+        # 04-O: lima vonis terkunci Skipper 2026-12-28 07:03.
+        rc, out = probe(sync_inv=False)
+        expect("04-O lima vonis deklarasi sah PASS",
+               rc == 0 and "fps" not in out
+               and "jalur_renderer" not in out
+               and "status_kunci" not in out, out)
+        m = copy.deepcopy(good); m["fps"] = 30
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O fps 30 ep2+ FAIL vonis 1",
+               rc == 1 and "fps 30 bukan 24" in out, out)
+        m = copy.deepcopy(good); m["beats"][1]["fps"] = 25
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O fps beat 25 FAIL vonis 1",
+               rc == 1 and "fps 25 bukan 24" in out, out)
+        m = copy.deepcopy(good)
+        m["jalur_renderer"] = "block_engine.py"
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O jalur v1 block_engine ep2+ FAIL vonis 2",
+               rc == 1 and "jalur_renderer" in out
+               and "render_frame_peta.py" in out, out)
+        m = copy.deepcopy(good); m["episode"] = 1
+        m["fps"] = 30; m["jalur_renderer"] = "block_engine.py"
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O episode 1 riwayat bebas vonis 1-2 PASS",
+               rc == 0 and "fps 30" not in out
+               and "jalur_renderer" not in out, out)
+        m = copy.deepcopy(good)
+        m["subtitle_dibakar_di"] = "05-video-creator"
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O burn-in bukan 07-assembly FAIL vonis 3",
+               rc == 1 and "subtitle_dibakar_di" in out, out)
+        m = copy.deepcopy(good); m["subtitle_terbakar"] = True
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O segmen 05 terbakar non-UJI FAIL vonis 3",
+               rc == 1 and "subtitle_terbakar true" in out, out)
+        m["mode_uji"] = True
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O segmen 05 terbakar mode_uji PASS vonis 3",
+               rc == 0 and "subtitle_terbakar" not in out, out)
+        m = copy.deepcopy(good)
+        w = m["beats"][1]["deklarasi_warna"]["wash"][0]
+        w["hilang_mulai_detik"] = w["penuh_detik"] + 1
+        w["hilang_setelah_detik"] = 1
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O wash hilang sebelum penuh+2 FAIL vonis 4",
+               rc == 1 and "hilang_mulai_detik" in out
+               and "sejak wash penuh" in out, out)
+        m = copy.deepcopy(good)
+        w = m["beats"][1]["deklarasi_warna"]["wash"][0]
+        del w["penuh_detik"]; del w["hilang_mulai_detik"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O wash tanpa penuh/hilang FAIL render vonis 4",
+               rc == 1 and "penuh_detik/hilang_mulai_detik" in out,
+               out)
+        m = copy.deepcopy(good)
+        m["status_kunci"]["mask"] = "terkunci"
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O mask diklaim terkunci FAIL vonis 5",
+               rc == 1 and "mask diklaim terkunci" in out, out)
+        m = copy.deepcopy(good)
+        m["status_kunci"]["banner"] = "locked"
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O banner diklaim terkunci FAIL vonis 5",
+               rc == 1 and "banner diklaim terkunci" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][2]["pasukan"][0]["banner"] = {
+            "status_kunci": "terkunci"}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-O banner beat diklaim terkunci FAIL vonis 5",
+               rc == 1 and "banner diklaim terkunci" in out, out)
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":

@@ -68,6 +68,11 @@ WASH_DELTA_E_TETANGGA_MIN = 20.0
 # setelahnya; tidak semua area di-wash menetap sepanjang
 # beat/blok. Rentang 2-5 detik = operasionalisasi checker
 # untuk "beberapa detik", bukan angka Skipper.
+# [LOCKED Skipper 2026-12-28 07:03 "Kunci kelimanya sesuai
+# saranmu", vonis 4] hilang_setelah_detik dihitung sejak
+# wash PENUH (penuh_detik), bukan sejak mulai muncul/
+# disebut VO: hilang_mulai_detik = penuh_detik +
+# hilang_setelah_detik, wajib >= penuh + 2 dtk tampil.
 WASH_GILIRAN_TERKUNCI = "bergantian-sesuai-vo"
 WASH_HILANG_SETELAH_DETIK_MIN = 2.0
 WASH_HILANG_SETELAH_DETIK_MAKS = 5.0
@@ -239,13 +244,51 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
                 <= WASH_HILANG_SETELAH_DETIK_MAKS):
             galat.append(
                 "wash %r hilang_setelah_detik %r bukan "
-                "2-5 detik: wash hilang beberapa detik "
-                "sesudah area disebut VO, tidak menetap "
+                "2-5 detik sejak wash penuh: wash hilang "
+                "dihitung sejak wash penuh (penuh_detik), "
+                "bukan sejak mulai muncul, tidak menetap "
                 "sepanjang beat/blok (environment §1M/§1O "
-                "[LOCKED Skipper 2026-12-27 19:45]; rentang "
-                "2-5 operasionalisasi checker untuk "
-                "'beberapa detik', bukan angka Skipper)"
+                "[LOCKED Skipper 2026-12-27 19:45 + "
+                "2026-12-28 07:03 vonis 4]; rentang 2-5 "
+                "operasionalisasi checker untuk 'beberapa "
+                "detik', bukan angka Skipper)"
                 % (negara, hilang))
+        penuh = entri.get("penuh_detik")
+        hilang_mulai = entri.get("hilang_mulai_detik")
+        if penuh is not None or hilang_mulai is not None:
+            if not (isinstance(penuh, (int, float))
+                    and not isinstance(penuh, bool)
+                    and isinstance(hilang_mulai, (int, float))
+                    and not isinstance(hilang_mulai, bool)):
+                galat.append(
+                    "wash %r penuh_detik/hilang_mulai_detik "
+                    "%r/%r wajib numerik berpasangan: wash "
+                    "hilang dihitung sejak wash penuh "
+                    "(environment §1M [LOCKED Skipper "
+                    "2026-12-28 07:03 vonis 4])"
+                    % (negara, penuh, hilang_mulai))
+            elif hilang_mulai < penuh \
+                    + WASH_HILANG_SETELAH_DETIK_MIN:
+                galat.append(
+                    "wash %r hilang_mulai_detik %g < "
+                    "penuh_detik %g + %g dtk tampil minimum: "
+                    "wash hilang dihitung sejak wash penuh, "
+                    "bukan sejak mulai muncul (environment "
+                    "§1M [LOCKED Skipper 2026-12-28 07:03 "
+                    "vonis 4])"
+                    % (negara, hilang_mulai, penuh,
+                       WASH_HILANG_SETELAH_DETIK_MIN))
+            elif isinstance(hilang, (int, float)) \
+                    and abs((hilang_mulai - penuh)
+                            - hilang) > 1e-6:
+                galat.append(
+                    "wash %r hilang_mulai_detik-penuh_detik "
+                    "%g != hilang_setelah_detik %g: satu "
+                    "timing wash sejak penuh, bukan dua "
+                    "angka beda (environment §1M vonis 4 "
+                    "2026-12-28)" % (negara,
+                                     hilang_mulai - penuh,
+                                     hilang))
         border_wajib = border_untuk_frame_km(frame_km)
         if entri.get("border") != border_wajib:
             galat.append(

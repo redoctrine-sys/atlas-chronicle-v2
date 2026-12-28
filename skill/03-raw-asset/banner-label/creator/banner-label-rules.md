@@ -400,3 +400,17 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   `creator/scripts/banner_layers.py`
   (`build_layers`/`check_layers`), test
   `review-qc/tests/test_banner_layers.py`.
+
+- Status kunci set banner dua layer [LOCKED Skipper
+  2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"
+  vonis 5]: keputusannya terkunci bahwa set file banner
+  dua layer 20261227 berstatus `status_kunci: "UJI"` —
+  **belum dikunci** asetnya (sama seperti mask wilayah
+  `status_kunci: "TEST"`). Struktur dua layer + CoA
+  centered margin >=8px di atas tetap wajib; yang belum
+  dikunci set filenya. Klaim banner/mask "terkunci"/"locked"
+  FAIL (gate 08 `lima_vonis`, cek bersama
+  `model_30s.cek_lima_vonis`; fixture manifest folder ini
+  menolak entri `-uji-` berstatus locked). Jangan tulis
+  set UJI ini sebagai aset terkunci di plan/manifest/
+  laporan sebelum vonis kunci Skipper berikutnya.

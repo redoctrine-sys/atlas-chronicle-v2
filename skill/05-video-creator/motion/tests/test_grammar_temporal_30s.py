@@ -10,9 +10,9 @@ from grammar_temporal_30s import (  # noqa: E402
     CHIP_GEOMETRI, CHIP_OUTLINE, FONT_CHIP, SUBTITLE_GEOMETRI,
     _gambar_chip_subtitle, _warp_jalan, alpha_ramp,
     cek_georeferensi_beat, cek_kepadatan_label,
-    chip_pada, cue_sfx, envelope_wash, faktor_morph,
+    chip_pada, cue_sfx, envelope_wash, faktor_morph, FPS,
     jendela_blend, jumlah_label_tergambar, kamera_zoom,
-    render_sekuens, subtitle_pada)
+    render_sekuens, subtitle_pada, timing_wash)
 
 ZOOM = {"mulai_detik": 0.6, "durasi_detik": 3.0}
 SETTLE = 3.6
@@ -34,9 +34,20 @@ def main():
     mulai = SETTLE + 0.445
     assert 0 < envelope_wash(AREA, mulai + 0.75, SETTLE)[0] < 1
     assert envelope_wash(AREA, mulai + 1.5, SETTLE)[0] == 1.0
-    # hilang beberapa detik sesudahnya
-    assert envelope_wash(AREA, mulai + 1.5 + 0.5 + 3 + 0.6,
+    # Vonis 4 (2026-12-28): hilang dihitung sejak wash PENUH.
+    # penuh=mulai+1,5; fade mulai penuh+3 (hilang_setelah),
+    # bukan penuh+0,5 hold+3 seperti sebelum vonis.
+    tw = timing_wash(AREA, SETTLE)
+    assert tw["penuh_detik"] == round(mulai + 1.5, 3), tw
+    assert tw["hilang_mulai_detik"] == round(
+        mulai + 1.5 + 3, 3), tw
+    assert envelope_wash(AREA, mulai + 1.5 + 2.99,
+                         SETTLE)[0] == 1.0
+    assert abs(envelope_wash(AREA, mulai + 1.5 + 3.25,
+                             SETTLE)[0] - 0.5) < 1e-9
+    assert envelope_wash(AREA, mulai + 1.5 + 3.5,
                          SETTLE)[0] == 0.0
+    assert FPS == 24
     # label ramp span, bukan pop
     assert alpha_ramp("negara", 60) == 0.0
     assert 0 < alpha_ramp("negara", 44) < 1
@@ -180,9 +191,15 @@ def main():
     assert SUBTITLE_GEOMETRI == {"font_px": 24, "h": 48, "r": 10,
                                  "lebar_tambah": 52, "y": 981}
     kosong = np.zeros((1080, 1920, 3), "uint8")
-    sub = _gambar_chip_subtitle(
+    # Vonis 3: default subtitle TIDAK dibakar (milik 07);
+    # hanya pratinjau mode_uji yang membakar plakat.
+    bersih = _gambar_chip_subtitle(
         kosong, {"subtitle": [{"detik": 0, "teks": "Baghdad"}]},
         0.0)
+    assert not (bersih > 200).any()
+    sub = _gambar_chip_subtitle(
+        kosong, {"subtitle": [{"detik": 0, "teks": "Baghdad"}]},
+        0.0, mode_uji=True)
     assert (sub[985, 850:1070] > 200).any()       # plakat y981
     assert not (sub[970] > 200).any()
     if not os.path.isfile(FONT_CHIP):

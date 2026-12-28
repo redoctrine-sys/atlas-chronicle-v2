@@ -38,8 +38,9 @@ rubric locked by Skipper.
    mask gate), masks + source polygons + metadata in
    `result/mask/`, proof sheet in `result/contact-sheet/`
    (embedded in §3). Source Cliopatria CC BY 4.0 with attribution;
-   status [TEST pending Skipper] UNSELECTED until his eye verdicts
-   them — entered is not locked. Polities with no source polygon
+   status `status_kunci:"TEST"` — keputusan terkunci [LOCKED
+   Skipper 2026-12-28 07:03 vonis 5], aset belum dikunci until
+   his eye verdicts them; klaim terkunci FAIL. Polities with no source polygon
    are BELUM ADA (listed in §3/metadata); never invent a mask.
 3. Diff every new map set against the single locked manifest /
    reference frames; missing described assets are gaps, not assumed.

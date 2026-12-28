@@ -1,5 +1,11 @@
 # Changelog — story-and-shots
 
+## [2.14.4] - 2026-12-28
+
+- Who: Kowalski lane A, paket lima vonis; Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu".
+- What: Lima vonis terkunci dipropagasi ke manifest-contract + shot-rules + checklist item 29 dan ditegakkan shotplan_check (probe 04-O): (1) fps ep2+ 24 via impor model_30s.FPS_KANONIK; (2) jalur_renderer ep2+ render_frame_peta.py, engine v1/block_engine riwayat/ep1 saja (teks bukti G-SHOT/SKILL diperbarui); (3) subtitle_dibakar_di 07-assembly, segmen 05 subtitle_terbakar false kecuali mode_uji true; (4) wash penuh_detik/hilang_mulai_detik, hilang sejak wash penuh + 2 detik tampil minimum checker; (5) status_kunci mask TEST + banner UJI belum dikunci, klaim terkunci FAIL. Header episode ditambah (tanpa episode = ep2+, kontrak ini kontrak ep2+). Contoh prolog v2 + fixture-good berfield lima vonis, contoh lolos --stage sheet.
+- Why: lima vonis yang sebelumnya tertunda/netral kini terkunci Skipper; plan tidak boleh lagi menyatakan fps/jalur/burn-in/wash/status kunci yang bertentangan.
+
 ## [2.14.3] - 2026-12-28
 
 - Who: Kowalski lane C (teks/contoh), paket tanpa-vonis review Opus; Skipper 05:49 WIB "Boleh, lanjutkan proses repo itu".

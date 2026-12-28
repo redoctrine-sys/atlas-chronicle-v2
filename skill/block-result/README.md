@@ -39,6 +39,10 @@ ini belum ada di repo — jangan mengarang resepnya dari klip.
 - **Tiru:** gerak (zoom kontinu, settle, blend ujung 7/8),
   kepadatan label kaya zoom menengah/dekat, transisi label
   ramp span, chip tahun code merah blip putih 0,6 detik.
+- Jalur renderer sah episode 2+ = `render_frame_peta.py`
+  pada FPS 24, engine v1 hanya riwayat/episode 1 [LOCKED
+  Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"]; klip manual di rak ini
+  bukti UJI, bukan jalur produksi.
 - **Jangan tiru:** wash motif D vermilion (sudah diganti
   opsi C border+tint §1M), marker titik code (pin city-pin
   terkunci sejak world), bingkai pucat persegi tengah zoom

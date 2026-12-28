@@ -2,7 +2,8 @@ import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(__file__),"..","..","creator","scripts"))
 from model_30s import (cek_deklarasi_model_30s,WAJIB,
     cek_model_30s_beat,cek_kartu_subtitle,merah_rgb,
-    persen_environment_overlay,cek_banner_dua_layer)
+    persen_environment_overlay,cek_banner_dua_layer,
+    cek_lima_vonis,FPS_KANONIK)
 baik=dict(WAJIB,jalan_tampil=True,base_sumber="dem",jumlah_label=23,hold_nonwash_sebelum_reveal_detik=0.445,hold_wash_sesudah_reveal_detik=0.5,plakat_subtitle="satu-baris-30s")
 assert cek_deklarasi_model_30s(baik,2000)==[]
 assert cek_deklarasi_model_30s(None,2000)
@@ -110,4 +111,33 @@ assert cek_banner_dua_layer(banner_lama=[{"layer1":"l1.png",
 assert cek_banner_dua_layer(banner_tampil=True)
 assert cek_banner_dua_layer(
     pasukan=[{"pihak":"mongol","wujud":"blok"}])==[]
+# Lima vonis terkunci 2026-12-28 07:03: cek bersama gate 04+08.
+assert FPS_KANONIK==24
+_vonis=dict(fps=24,jalur_renderer="render_frame_peta.py",
+    subtitle_dibakar_di="07-assembly",subtitle_terbakar=False,
+    wash=[{"negara":"abbasid","penuh_detik":5.545,
+           "hilang_mulai_detik":8.545}],
+    mask={"status_kunci":"TEST"},banner={"status_kunci":"UJI"})
+assert cek_lima_vonis(_vonis,mask_tampil=True,banner_tampil=True)==[]
+assert cek_lima_vonis(dict(_vonis,fps=30))
+assert cek_lima_vonis(dict(_vonis,fps=None))
+assert cek_lima_vonis(dict(_vonis,jalur_renderer="block_engine.py"))
+assert cek_lima_vonis(dict(_vonis,subtitle_dibakar_di="05-video-creator"))
+assert cek_lima_vonis(dict(_vonis,subtitle_terbakar=True))
+assert cek_lima_vonis(dict(_vonis,subtitle_terbakar=True,
+    mode_uji=True))==[]
+assert cek_lima_vonis(dict(_vonis,wash=[{"negara":"x",
+    "penuh_detik":5.5,"hilang_mulai_detik":7.4}]))
+assert cek_lima_vonis(dict(_vonis,wash=[{"negara":"x",
+    "penuh_detik":5.5,"hilang_mulai_detik":7.5}]))==[]
+assert cek_lima_vonis(dict(_vonis,wash=[{"negara":"x"}]))
+assert cek_lima_vonis(dict(_vonis,mask={"status_kunci":"terkunci"}))
+assert cek_lima_vonis(dict(_vonis,banner={"status_kunci":"terkunci"}))
+assert cek_lima_vonis({k:v for k,v in _vonis.items()
+    if k!="mask"},mask_tampil=True)
+# ep1/riwayat bebas fps+jalur, status tetap dinilai.
+assert cek_lima_vonis(dict(_vonis,fps=30,
+    jalur_renderer="block_engine.py"),episode=1)==[]
+assert cek_lima_vonis(dict(_vonis,
+    mask={"status_kunci":"terkunci"}),episode=1)
 print("test_model_30s PASS")

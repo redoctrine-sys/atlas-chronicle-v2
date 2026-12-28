@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.26.5] - 2026-12-28
+
+- Who: Kowalski lane B, lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.
+- What: FPS_KANONIK=24 satu rumah model_30s + cek bersama cek_lima_vonis (fps/jalur render_frame_peta.py/subtitle 07-assembly segmen 05 bersih kecuali mode_uji/wash hilang sejak penuh/mask TEST+banner UJI klaim terkunci FAIL) untuk gate 04+08; wash_warna hilang_setelah dihitung sejak penuh_detik + validasi penuh/hilang_mulai; renderer_opsi_c subtitle hanya mode_uji, deklarasi timing wash, provenance status; §1O/§1M + CATALOG mask TEST keputusan terkunci. Tes model_30s + renderer opsi C.
+- Why: lima vonis sebelumnya tertunda/netral; satu definisi supaya gate dan renderer tidak beda.
+
 ## [6.26.4] - 2026-12-28
 
 - Who: Kowalski, temuan Skipper 2026-12-28 06:36 WIB tint wash tidak penuh + pin/label/jalan kegeser pada klip bukti UJI. Tanpa commit/push/hapus/render full; lima vonis tertunda.

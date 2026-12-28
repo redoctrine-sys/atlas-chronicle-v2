@@ -52,6 +52,14 @@ def main():
     assert err is None, err
     status = collections.Counter(classify_status(e.get("status", "")) for e in entries)
     licence = collections.Counter(licence_state(e)[0] for e in entries)
+    # vonis 5 terkunci 2026-12-28: set banner UJI belum
+    # dikunci; entri -uji- tidak boleh berstatus locked dan
+    # status_kunci terdeklarasi wajib "UJI".
+    for e in entries:
+        if "-uji-" in str(e.get("name", "")):
+            assert classify_status(e.get("status", "")) != "locked", e
+            if "status_kunci" in e:
+                assert e["status_kunci"] == "UJI", e
     assert status["unclassified"] == 0, f"unclassified entries: {status}"
     assert licence["fail"] == 0, f"licence fail entries: {licence}"
     # Guard: banner_generatif.py superseded set render refuses,

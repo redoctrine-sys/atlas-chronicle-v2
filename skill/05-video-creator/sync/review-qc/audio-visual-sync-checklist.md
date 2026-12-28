@@ -3,8 +3,11 @@
 Run on bindings + cues against the VO manifest before assembly.
 [TEST] deltas warn only; dead anchors, absent trigger words, and
 overlapping cues FAIL. Script: `scripts/sync_check.py`; fixtures:
-`python3 -I tests/run_fixtures.py`. Final subtitle burn-in proof
-is 07-assembly's gate, pointed to not repeated.
+`python3 -I tests/run_fixtures.py`. Final subtitle burn-in proof + pemilik burn-in is
+07-assembly's gate (`subtitle_dibakar_di: "07-assembly"`,
+segmen 05 `subtitle_terbakar: false` kecuali `mode_uji:
+true` [LOCKED 2026-12-28 vonis 3]; fps ep2+ 24 vonis 1),
+pointed to not repeated.
 
 | # | Item | Runner | Pass condition |
 |---|---|---|---|

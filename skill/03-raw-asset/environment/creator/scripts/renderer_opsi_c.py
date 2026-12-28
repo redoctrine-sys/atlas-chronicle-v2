@@ -18,6 +18,13 @@ Zoom kontinu dinyatakan frame_km (region/tactical bukan
 kategori frame); transisi crossfade/dissolve, api, dan scale
 bar ditolak di pintu masuk, bukan sekadar tidak digambar.
 
+Lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci
+kelimanya sesuai saranmu": subtitle tidak dibakar di sini
+(pemilik burn-in assembly 07; subtitle_rgba hanya pratinjau
+mode_uji eksplisit), mask status TEST belum dikunci, wash
+hilang dihitung sejak wash penuh (penuh_detik/
+hilang_mulai_detik di deklarasi).
+
 Gate piksel `cek_piksel_opsi_c` mengikat deklarasi ke piksel
 hasil render: interior area wajib blend tint 0,20 dari base,
 border wajib tinta warna area, garis temu wajib tinta gelap
@@ -106,16 +113,32 @@ def _validasi_area(areas):
             raise ValueError("wash %r alpha %r wajib 0..1 "
                              "(envelope temporal reveal/hilang "
                              "grammar 30s §1O)" % (nama, alpha))
+        if a.get("status_kunci") not in (None, "TEST"):
+            raise ValueError(
+                "mask %r status_kunci %r bukan 'TEST': mask "
+                "belum dikunci, klaim terkunci FAIL [LOCKED "
+                "Skipper 2026-12-28 07:03 vonis 5]"
+                % (nama, a.get("status_kunci")))
         bersih.append({"negara": nama, "rgb": rgb, "mask": mask,
                        "alpha": float(alpha),
                        "hilang_setelah_detik": a.get(
-                           "hilang_setelah_detik", 3)})
+                           "hilang_setelah_detik", 3),
+                       "penuh_detik": a.get("penuh_detik"),
+                       "hilang_mulai_detik": a.get(
+                           "hilang_mulai_detik")})
     return bersih
 
 
 def deklarasi_dari_areas(areas, frame_km=None):
-    """Deklarasi_warna.wash persis kontrak gate 04+08."""
-    return [{"negara": a["negara"], "rgb": list(a["rgb"]),
+    """Deklarasi_warna.wash persis kontrak gate 04+08.
+
+    Timing wash vonis 4 (2026-12-28): penuh_detik +
+    hilang_mulai_detik ikut dinyatakan bila area
+    menyatakannya; hilang_mulai dihitung dari penuh_detik
+    + hilang_setelah_detik bila hanya penuh yang ada."""
+    out = []
+    for a in _validasi_area(areas):
+        e = {"negara": a["negara"], "rgb": list(a["rgb"]),
              "model": WASH_MODEL_TERKUNCI,
              "tint": WASH_TINT_TERKUNCI,
              "border": border_untuk_frame_km(frame_km),
@@ -124,7 +147,15 @@ def deklarasi_dari_areas(areas, frame_km=None):
              "giliran": WASH_GILIRAN_TERKUNCI,
              "hilang_setelah_detik": a.get(
                  "hilang_setelah_detik", 3)}
-            for a in _validasi_area(areas)]
+        if a.get("penuh_detik") is not None:
+            e["penuh_detik"] = a["penuh_detik"]
+            e["hilang_mulai_detik"] = (
+                a["hilang_mulai_detik"]
+                if a.get("hilang_mulai_detik") is not None
+                else a["penuh_detik"]
+                + e["hilang_setelah_detik"])
+        out.append(e)
+    return out
 
 
 def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
@@ -134,7 +165,7 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
                   pin_rgba=None, troop_rgba=None,
                   furniture_rgba=None, chip_rgba=None,
                   subtitle_rgba=None, api=False, scale_bar=False,
-                  labels=None):
+                  labels=None, mode_uji=False):
     """Render satu frame peta opsi C di atas base palet v4.
 
     base_rgb: ndarray HxWx3 (base-map + base-wash palet v4
@@ -149,6 +180,12 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
     melanggar §1N (P1-4 review Opus 2026-12-27).
     Mengembalikan dict frame/layer/deklarasi/provenance.
     """
+    if subtitle_rgba is not None and not mode_uji:
+        raise ValueError(
+            "subtitle dibakar di renderer 05 dilarang: "
+            "burn-in subtitle pemilik 07-assembly, segmen "
+            "05 bersih kecuali pratinjau mode_uji eksplisit "
+            "[LOCKED Skipper 2026-12-28 07:03 vonis 3]")
     if api:
         raise ValueError("api dihapus semua [LOCKED Skipper "
                          "2026-12-27]; renderer menolak api")
@@ -286,6 +323,10 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
             "negara": [a["negara"] for a in areas],
             "jalan_layer": "sungai-jalan" if jalan_rgba
                            is not None else None,
+            "subtitle_terbakar": subtitle_rgba is not None,
+            "subtitle_dibakar_di": "07-assembly",
+            "mode_uji": bool(mode_uji),
+            "mask_status_kunci": "TEST",
             "piksel_garis_temu": int(temu_band.sum()),
             "audit_label": audit_label,
         },

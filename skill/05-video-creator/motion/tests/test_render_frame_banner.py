@@ -59,6 +59,25 @@ def main():
         # banner+pin benar-benar tergambar di atas base
         assert not np.all(frame == (220, 205, 175))
         assert dek['banner'][0]['pihak'] == 'mongol'
+        # Lima vonis 2026-12-28 di deklarasi render.
+        assert dek['fps'] == 24, dek
+        assert dek['jalur_renderer'] == 'render_frame_peta.py'
+        assert dek['subtitle_dibakar_di'] == '07-assembly'
+        assert dek['subtitle_terbakar'] is False
+        assert dek['mask']['status_kunci'] == 'TEST'
+        assert dek['banner'][0]['status_kunci'] == 'UJI'
+        for rusak in (dict(beat(), fps=30),
+                      dict(beat(), jalur_renderer='block_engine.py'),
+                      dict(beat(), subtitle_terbakar=True),
+                      dict(beat(), mask_status_kunci='terkunci')):
+            try:
+                mod.render_beat_peta(rusak, d)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(
+                    'pelanggaran lima vonis harus FAIL: %r'
+                    % (rusak,))
         assert dek['pin'][0]['aset'] == PIN
         try:
             mod.render_beat_peta(beat(margin=7), d)

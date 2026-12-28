@@ -1,5 +1,15 @@
 {
  "blok": "B1",
+ "episode": 2,
+ "fps": 24,
+ "jalur_renderer": "render_frame_peta.py",
+ "subtitle_dibakar_di": "07-assembly",
+ "subtitle_terbakar": false,
+ "mode_uji": false,
+ "status_kunci": {
+  "mask": "TEST",
+  "banner": "UJI"
+ },
  "naskah_sha256": "abc123",
  "vo_manifest": "vo-manifest.json",
  "aset_manifest": "aset.json",
@@ -437,7 +447,9 @@
       "garis_temu": "satu-border-bersama-tinta-gelap-netral",
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "hilang_setelah_detik": 3
+      "hilang_setelah_detik": 3,
+      "penuh_detik": 2.0,
+      "hilang_mulai_detik": 5.0
      }
     ]
    }

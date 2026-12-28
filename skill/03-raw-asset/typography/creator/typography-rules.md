@@ -44,6 +44,13 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 - [LOCKED Skipper 2026-12-22] Subtitle plaque text (T-08): Alegreya
   24 px/1080p, max 2 lines × 42 chars, bottom-centre, hidden only
   during quote cards. Plaque shape: T8 below.
+- [LOCKED Skipper 2026-12-28 07:03 "Kunci kelimanya sesuai
+  saranmu" vonis 3] Subtitle **dibakar di 07-assembly**
+  (`subtitle_dibakar_di: "07-assembly"`); segmen 05 bersih
+  subtitle (`subtitle_terbakar: false`, `true` hanya
+  pratinjau `mode_uji: true`). Typography tetap rumah
+  font/plakat subtitle di atas — vonis ini mengunci pemilik
+  burn-in, bukan mengubah font/plakat.
 - [LOCKED Skipper 2026-12-27] Subtitle fill light/subtle, bukan
   hitam: subtitle box fill is light (cream plaque family), never
   a black/dark fill box. Declared per beat as

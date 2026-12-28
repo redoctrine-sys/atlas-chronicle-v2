@@ -20,7 +20,13 @@ manifest-vs-locked-script NOT MEASURED.
 Resolution/fps expectations come from the manifest output when
 --manifest is given; --expect/--fps that disagree with the manifest
 FAIL instead of quietly lowering the bar, and a FINAL manifest that
-is not 1920x1080@30 FAILs however well the file matches it.
+is not 1920x1080@24 FAILs however well the file matches it
+(fps ep2+ terkunci 24 [LOCKED Skipper 2026-12-28 07:03
+"Kunci kelimanya sesuai saranmu" vonis 1], konstanta tunggal
+model_30s.FPS_KANONIK via manifest_check; manifest juga
+menilai lima vonis: jalur_renderer render_frame_peta.py,
+subtitle_dibakar_di 07-assembly, segmen 05 bersih subtitle
+kecuali mode_uji, status_kunci mask TEST/banner UJI).
 Burn-in is measured honestly: --ass proves the burn-in cue text,
 --burnin-evidence <dir with one frame file per block id> proves
 frame evidence exists (plaque content stays the checklist/HUMAN
@@ -47,7 +53,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from cue_rules import (MAX_CHARS, MAX_LINES, MAX_CPS, MIN_DUR, MAX_DUR,
                        GAP_FRAMES, MIN_WORDS_LINE, norm_text)
 from manifest_check import (parse_locked_rows, audio_used,
-                            check_credits, placement_paths)
+                            check_credits, placement_paths,
+                            FPS_KANONIK, masalah_lima_vonis)
 
 TARGET_I, TOL_I, MAX_TP = -16.0, 0.5, -1.0
 
@@ -325,7 +332,7 @@ def main():
         man_out.get("fps"), (int, float)) and \
         math.isfinite(man_out["fps"]) else None
     eff_expect = man_expect or a.expect
-    eff_fps = man_fps or a.fps or 30.0
+    eff_fps = man_fps or a.fps or FPS_KANONIK or 24.0
 
     def item(name, ok, detail=""):
         emit(f"{'PASS' if ok else 'FAIL'} {name} {detail}".rstrip())
@@ -374,9 +381,18 @@ def main():
                      f"--fps {a.fps} != manifest fps {man_fps}")
             if man_out.get("kind") == "FINAL":
                 item("final-format",
-                     man_expect == "1920x1080" and man_fps == 30.0,
+                     man_expect == "1920x1080"
+                     and FPS_KANONIK is not None
+                     and man_fps == float(FPS_KANONIK),
                      f"FINAL manifest {man_expect}@{man_fps} "
-                     "(ep2+ final is 1920x1080@30)")
+                     f"(ep2+ final is 1920x1080@{FPS_KANONIK}, "
+                     "fps terkunci 24 vonis 1 2026-12-28)")
+            if man:
+                _lima = masalah_lima_vonis(man)
+                item("lima-vonis", not _lima,
+                     "; ".join(_lima[:5]) if _lima else
+                     "fps/jalur/subtitle/status_kunci sesuai "
+                     "lima vonis terkunci 2026-12-28")
             if v:
                 got = f"{v['width']}x{v['height']}"
                 if eff_expect:
@@ -430,6 +446,15 @@ def main():
                         bad.append(f"segment ids {got_ids} != manifest "
                                    f"block ids {want_ids}")
                 for seg in segs if isinstance(segs, list) else []:
+                    if isinstance(seg, dict) and (
+                            seg.get("subtitle_terbakar") is True
+                            and seg.get("mode_uji") is not True):
+                        bad.append(
+                            f"{seg.get('id','?')}: segmen 05 "
+                            "subtitle_terbakar true tanpa "
+                            "mode_uji (segmen masuk wajib bersih "
+                            "subtitle, burn-in di 07-assembly "
+                            "[LOCKED 2026-12-28 vonis 3])")
                     si = probe(seg["path"])
                     if si is None:
                         bad.append(f"{seg.get('id','?')}: unprobeable")

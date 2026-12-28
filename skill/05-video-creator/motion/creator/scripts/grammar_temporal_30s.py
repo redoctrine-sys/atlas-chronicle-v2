@@ -15,7 +15,10 @@ Yang dijalankan (vonis 1-15 + analisa deep §1O):
 - wash opsi C: alpha 0 selama kamera bergerak; reveal cubic
   1,5 dtk mulai sesudah settle + hold non-wash 0,445 dtk;
   area yang disebut VO bergantian, hilang (fade 0,5 dtk)
-  hilang_setelah_detik sesudah reveal penuh; dunia tint saja.
+  hilang_setelah_detik dihitung sejak wash PENUH
+  (penuh_detik), bukan sejak mulai muncul [LOCKED Skipper
+  2026-12-28 07:03 "Kunci kelimanya sesuai saranmu" vonis
+  4]; dunia tint saja.
 - label/pin/jalan: alpha ramp linear terhadap span derajat
   per kelas (bukan pop/fade waktu), alpha<=0,02 tidak
   digambar, prioritas tabrakan negara>geo>laut/sungai>
@@ -23,7 +26,12 @@ Yang dijalankan (vonis 1-15 + analisa deep §1O):
   di zoom menengah/dekat, furniture digambar segar per frame.
 - chip tahun code 30s: merah blip teks putih-krem tepat
   0,6 dtk saat angka tahun berganti, selain itu parchment.
-- subtitle: ganti kartu pada detik tetap shot-plan.
+- subtitle: kartu detik tetap shot-plan, TIDAK dibakar di
+  segmen 05 (burn-in pemilik assembly 07); hanya pratinjau
+  mode_uji eksplisit yang membakar [LOCKED 2026-12-28
+  07:03 vonis 3]. FPS ep2+ 24 terkunci (FPS_KANONIK
+  model_30s, vonis 1); jalur sah render_frame_peta.py
+  (vonis 2), engine v1 riwayat/ep1 saja.
 - SFX menempel momen: cue wash = reveal+0,05, marker =
   reveal+0,35, zoom/chip = momen+0,05 (assembly mengonsumsi
   daftar cue dari deklarasi sekuens).
@@ -77,11 +85,12 @@ _ENV = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset",
     "environment", "creator", "scripts"))
 sys.path.insert(0, _ENV)
+from model_30s import FPS_KANONIK  # noqa: E402
 from renderer_opsi_c import (buat_label_layer, render_opsi_c,  # noqa: E402
                              ukuran_label_1h)
 from warp_cakupan import blend_langkah, warp_panel  # noqa: E402
 
-FPS = 24
+FPS = FPS_KANONIK  # satu rumah model_30s (vonis 1)
 SETTLE_AWAL, SETTLE_AKHIR = 6, 7
 BLEND_AWAL, BLEND_AKHIR = 7, 8
 HOLD_NONWASH, REVEAL_DURASI, HOLD_WASH = 0.445, 1.5, 0.5
@@ -244,25 +253,44 @@ def span_frame(panel, e):
                            - math.log(spans[i])))
 
 
+def timing_wash(area, settle_detik):
+    """Timing wash satu area (vonis 4, 2026-12-28).
+
+    mulai reveal = max(sebutan VO, settle+hold non-wash);
+    penuh_detik = mulai + durasi reveal; hilang_mulai_detik
+    = penuh_detik + hilang_setelah_detik — dihitung sejak
+    wash penuh, bukan sejak mulai muncul/disebut VO.
+    Hold wash penuh 0,5 dtk (§1O) di dalam hilang_setelah
+    (minimum 2 dtk), bukan ditambah di atasnya."""
+    mulai = max(area["disebut_vo_detik"],
+                settle_detik + HOLD_NONWASH)
+    penuh = mulai + REVEAL_DURASI
+    return {"negara": area.get("negara"),
+            "mulai_detik": round(mulai, 3),
+            "penuh_detik": round(penuh, 3),
+            "hilang_mulai_detik": round(
+                penuh + area.get("hilang_setelah_detik", 3), 3)}
+
+
 def envelope_wash(area, t, settle_detik):
     """Alpha wash satu area: reveal sesudah settle, hilang.
 
     Reveal mulai max(sebutan VO, settle+hold non-wash);
     sebutan VO saat kamera masih bergerak menunggu settle —
-    wash tidak pernah muncul di tengah gerak kamera.
-    """
-    mulai = max(area["disebut_vo_detik"],
-                settle_detik + HOLD_NONWASH)
+    wash tidak pernah muncul di tengah gerak kamera. Fade
+    hilang mulai hilang_mulai_detik timing_wash (sejak
+    wash penuh, vonis 4)."""
+    tw = timing_wash(area, settle_detik)
+    mulai, penuh = tw["mulai_detik"], tw["penuh_detik"]
+    hilang_mulai = tw["hilang_mulai_detik"]
     if t < mulai:
         return 0.0, mulai
-    if t < mulai + REVEAL_DURASI:
+    if t < penuh:
         return ease_cubic((t - mulai) / REVEAL_DURASI), mulai
-    penuh_sampai = mulai + REVEAL_DURASI + HOLD_WASH \
-        + area.get("hilang_setelah_detik", 3)
-    if t < penuh_sampai:
+    if t < hilang_mulai:
         return 1.0, mulai
-    if t < penuh_sampai + FADE_HILANG:
-        return 1.0 - (t - penuh_sampai) / FADE_HILANG, mulai
+    if t < hilang_mulai + FADE_HILANG:
+        return 1.0 - (t - hilang_mulai) / FADE_HILANG, mulai
     return 0.0, mulai
 
 
@@ -509,7 +537,7 @@ def _font_wajib(path, nama):
     return path
 
 
-def _gambar_chip_subtitle(frame, beat, t):
+def _gambar_chip_subtitle(frame, beat, t, mode_uji=False):
     im = Image.fromarray(frame).convert("RGB")
     d = ImageDraw.Draw(im, "RGBA")
     s = im.height / 1080.0      # geometri §1O pada 1920x1080
@@ -533,7 +561,10 @@ def _gambar_chip_subtitle(frame, beat, t):
         d.text((x + lebar / 2, y + h / 2), teks, font=font,
                fill=CHIP_TEKS_MERAH if merah else CHIP_TEKS,
                anchor="mm")
-    sub = subtitle_pada(beat.get("subtitle"), t)
+    # Subtitle TIDAK dibakar default (vonis 3): burn-in
+    # pemilik assembly 07; hanya pratinjau mode_uji.
+    sub = subtitle_pada(beat.get("subtitle"), t) \
+        if mode_uji else None
     if sub:
         g = SUBTITLE_GEOMETRI
         font = ImageFont.truetype(
@@ -625,7 +656,8 @@ def cek_kepadatan_label(beat):
                 % (nama, frame_km, n, LABEL_KAYA_MIN))
 
 
-def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
+def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
+                   mode_uji=None):
     """Generator (t, frame_rgb, info) grammar temporal 30s.
 
     Panel langkah di-warp coverage-nol antar langkah;
@@ -640,6 +672,18 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
             return os.path.join(_ROOT, p)
         return os.path.join(akar, p)
 
+    if mode_uji is None:
+        mode_uji = beat.get("mode_uji") is True
+    if beat.get("fps", FPS) != FPS:
+        raise ValueError(
+            "fps %r bukan %d: FPS ep2+ terkunci 24 "
+            "[LOCKED Skipper 2026-12-28 07:03 vonis 1]"
+            % (beat.get("fps"), FPS))
+    if beat.get("subtitle_terbakar") is True and not mode_uji:
+        raise ValueError(
+            "subtitle_terbakar true tanpa mode_uji: segmen "
+            "05 bersih, burn-in di 07-assembly [LOCKED "
+            "Skipper 2026-12-28 07:03 vonis 3]")
     cek_kepadatan_label(beat)
     gagal_geo = cek_georeferensi_beat(beat, ukuran)
     if gagal_geo:
@@ -720,10 +764,14 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
                 else masks[ai][i]
             if mask is None:
                 mask = masks[ai][-1]
+            tw = timing_wash(a, settle)
             areas.append({"negara": a["negara"], "rgb": a["rgb"],
                           "mask": mask, "alpha": al,
                           "hilang_setelah_detik":
-                              a.get("hilang_setelah_detik", 3)})
+                              a.get("hilang_setelah_detik", 3),
+                          "penuh_detik": tw["penuh_detik"],
+                          "hilang_mulai_detik":
+                              tw["hilang_mulai_detik"]})
         # furniture segar: label ramp + pin + jalan
         labels = []
         for lab in beat.get("labels", []):
@@ -807,7 +855,8 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
             jalan_rgba=jalan_layer, label_rgba=label_layer,
             pin_rgba=np.asarray(pin_layer))
         frame = hasil["frame"]
-        frame = _gambar_chip_subtitle(frame, beat, t)
+        frame = _gambar_chip_subtitle(frame, beat, t,
+                                      mode_uji=mode_uji)
         yield t, frame, {
             "e": round(e, 4), "bergerak": bergerak,
             "span_deg": round(span, 2),
@@ -819,4 +868,9 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080)):
             "blend_faktor": None if blend_faktor is None
                             else round(blend_faktor, 3),
             "chip": chip_pada(beat.get("chip"), t),
+            "fps": FPS,
+            "mode_uji": bool(mode_uji),
+            "subtitle_terbakar": bool(
+                mode_uji and subtitle_pada(
+                    beat.get("subtitle"), t)),
         }

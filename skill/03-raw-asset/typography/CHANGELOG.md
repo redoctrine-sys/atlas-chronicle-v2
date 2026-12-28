@@ -1,5 +1,10 @@
 # Changelog — typography
 
+## [4.9.3] - 2026-12-28
+
+- Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.
+- What: typography-rules/checklist: subtitle dibakar di 07-assembly (subtitle_dibakar_di), segmen 05 bersih kecuali mode_uji; font/plakat tetap.
+- Why: lima vonis sebelumnya tertunda/netral kini terkunci; propagasi ke rules/gate/checklist wilayah lane C.
 ## [4.9.2] - 2026-12-28
 
 - Who: Kowalski, perintah Skipper 2026-12-28 06:23 WIB "Unduh font chip dari LFS, render ulang buktinya". Tanpa commit/push/hapus; lima vonis tertunda tidak dikunci.

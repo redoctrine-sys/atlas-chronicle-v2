@@ -98,8 +98,10 @@ nothing below decides a pending verdict.
 - Enforcement is the existing render path, not a new orphan:
   `shotplan_check.py` is G-SHOT, called before contact sheets
   and render; a render-stage PASS writes the hash-bound bukti
-  that `block_engine.py` full render ep2+ and 08-qc preflight
-  `--final` verify (`--cek-bukti`). A beat without a complete
+  that the lawful episode-2+ renderer `render_frame_peta.py`
+  [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"; engine v1 is
+  history/episode-1 only] and 08-qc preflight `--final`
+  verify (`--cek-bukti`). A beat without a complete
   inventory cannot produce that bukti, so it cannot render.
 
 ## Beat grammar
@@ -312,7 +314,7 @@ nothing below decides a pending verdict.
   at render. [LOCKED Skipper 2026-12-27 15:55 WIB, canonical
   home environment §1M] Wash adalah highlight wilayah, pigmen
   wash jangan mendekati warna land/sea palet v4: beat peta
-  ber-wash/mask wajib `deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik}]` per negara mask (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)); kosong/bukan rgb/ΔE CIE76
+  ber-wash/mask wajib `deklarasi_warna.wash=[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik,penuh_detik,hilang_mulai_detik}]` per negara mask (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5, dan hilang dihitung sejak wash penuh [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"]: `hilang_mulai_detik` >= `penuh_detik` + 2 detik durasi tampil minimum, batas bawah hilang_setelah_detik 2-5 operasionalisasi checker bukan angka Skipper; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)); kosong/bukan rgb/ΔE CIE76
   pigmen < 35 terhadap ramp darat/sea/inti sungai v4 FAIL
   G-SHOT item 25 (ambang 35 + konstanta satu definisi di
   environment `creator/scripts/wash_warna.py`, dipakai gate
@@ -326,7 +328,9 @@ nothing below decides a pending verdict.
   tint 0,20, garis temu dua area satu border bersama tinta
   gelap netral, label di atas wash; motif D fill digantikan.
   Deklarasi wash wajib model/tint/border (+garis_temu bila
-  >=2 area) + reveal/giliran/hilang_setelah_detik §1M, level
+  >=2 area) + reveal/giliran/hilang_setelah_detik +
+  penuh_detik/hilang_mulai_detik (hilang sejak wash penuh)
+  §1M, level
   dunia tint saja tanpa border; salah/hilang FAIL item 25. `jenis_base: polos` is only valid with
   asset-manifest evidence; a beat declaration alone FAILs.
 - [LOCKED Skipper 2026-12-27 17:23 WIB, canonical home
@@ -790,8 +794,12 @@ regeneration.
   assembly tidak menghitung ulang (§1O). Kartu dinyatakan
   `subtitle_kartu[]{teks,mulai_detik,selesai_detik}`:
   boleh banyak asal satu tampil pada satu waktu (interval
-  tidak tumpang tindih); pemilik burn-in subtitle vonis
-  tertunda, skema ini hanya jadwal tampil.
+  tidak tumpang tindih); pemilik burn-in subtitle =
+  assembly 07 [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"]:
+  plan menulis `subtitle_dibakar_di:"07-assembly"`, segmen
+  05 `subtitle_terbakar:false` kecuali `mode_uji:true`
+  (pratinjau UJI); subtitle terbakar di 05 non-UJI FAIL
+  gate 04.
 - Kepadatan label selesai [Skipper 2026-12-27 19:45
   "Seperti 30s"]: kaya 23-24 label zoom menengah/dekat,
   dinyatakan kepadatan_label+jumlah_label di
@@ -805,6 +813,10 @@ regeneration.
   yang disebutkan VO bergantian, hilang beberapa detik
   setelahnya; deklarasi wash wajib giliran bergantian-
   sesuai-vo + hilang_setelah_detik 2-5 (§1M, gate 04+08).
+  Titik hitung hilang terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu":
+  sejak wash penuh — `hilang_mulai_detik` >= `penuh_detik`
+  + 2 detik durasi tampil minimum (batas bawah
+  hilang_setelah_detik 2-5, operasionalisasi checker).
   Shot-plan menulis urutan sebutan VO + momen hilang tiap
   area; wash menetap sepanjang beat/blok = menyimpang.
 - Analisa deep 30s [Skipper 2026-12-27 19:48]: shot-plan
@@ -842,6 +854,24 @@ regeneration.
   `banner[].layer1`/`layer2` = alias deprecated (08
   menerima, 04 WARN), bukan bentuk yang ditulis plan baru.
   Struktur deklarasinya yang wajib; set file banner masih
-  **UJI belum dikunci**, status kuncinya vonis tertunda —
-  jangan tulis terkunci. Pin kota sama: `pin:[{aset,xy,
+  **UJI belum dikunci** (`status_kunci:"UJI"`, sama seperti
+  mask wilayah `status_kunci:"TEST"` belum dikunci)
+  [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"] — jangan tulis
+  terkunci, klaim terkunci FAIL gate 04. Pin kota sama: `pin:[{aset,xy,
   tinggi}]` dari city-pin terkunci.
+- Lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu":
+  (1) `fps` episode 2+ = 24 (konstanta tunggal
+  `model_30s.FPS_KANONIK`, gate 04 mengimpornya, bukan
+  angka salinan); (2) `jalur_renderer` episode 2+ =
+  `"render_frame_peta.py"`, engine v1/`block_engine` hanya
+  riwayat/episode 1, nilai v1 di plan episode 2+ FAIL;
+  (3) burn-in subtitle pemiliknya assembly 07
+  (`subtitle_dibakar_di:"07-assembly"`, segmen 05
+  `subtitle_terbakar:false` kecuali `mode_uji:true`);
+  (4) wash hilang dihitung sejak wash penuh
+  (`hilang_mulai_detik` >= `penuh_detik` + 2 detik durasi
+  tampil minimum checker); (5) mask `status_kunci:"TEST"`
+  dan banner `status_kunci:"UJI"`, keduanya belum dikunci,
+  klaim terkunci FAIL. Header tanpa `episode` dinilai
+  episode 2+ (kontrak ini kontrak episode 2+; episode 1
+  legacy schema-2).

@@ -63,6 +63,21 @@ konsekuensi gate-nya di 08-qc:
   eksplisit), transisi_timing_vo (zoom/match-zoom menyatu
   jendela VO beat; cut bersih bebas timing). Skema beat
   persisnya di creator/video-qa-rules.md.
+- lima vonis terkunci Skipper 2026-12-28 07:03 WIB
+  "Kunci kelimanya sesuai saranmu": (1) fps ep2+ wajib 24
+  (konstanta tunggal model_30s.FPS_KANONIK), (2)
+  jalur_renderer ep2+ wajib "render_frame_peta.py" (engine
+  v1 riwayat/ep1 saja), (3) subtitle_dibakar_di wajib
+  "07-assembly" dan segmen 05 subtitle_terbakar:false
+  kecuali mode_uji:true (pratinjau UJI), (4) wash hilang
+  dihitung sejak wash penuh: hilang_mulai_detik >=
+  penuh_detik + durasi tampil minimum existing, (5) mask
+  status_kunci:"TEST" + banner status_kunci:"UJI", keduanya
+  belum dikunci, klaim terkunci FAIL. Ceknya satu definisi
+  bersama model_30s.cek_lima_vonis (gate 04+08), gate di
+  sini "lima_vonis"; field header kontrak 04 yang diulang
+  di beat/shot dinilai, beat tanpa field lima vonis tidak
+  dinilai ulang di sini (header dinilai gate 04/manifest).
 - skema kanonik 04-08 (review Opus P0-5/P0-7, 2026-12-28;
   rumah tertulis manifest-contract.md 04): gate model 30s
   hanya zoom kontinu (war/micro tanpa deklarasi 30s lolos);
@@ -139,6 +154,19 @@ except ImportError:  # salinan di luar layout repo: gagal tertutup
         return ['layer_peta.py (environment §1N) tidak '
                 'ditemukan; urutan layer NOT MEASURED, beat '
                 'peta tidak lolos tanpa ukur']
+
+try:
+    from model_30s import (cek_lima_vonis as _cek_lima_vonis,
+        FPS_KANONIK as _FPS_KANONIK)
+except ImportError:  # cek bersama lane B belum ada: gagal tertutup
+    _FPS_KANONIK = None
+
+    def _cek_lima_vonis(deklarasi, episode=2, mask_tampil=False,
+                        banner_tampil=False):
+        return ['model_30s.cek_lima_vonis tidak tersedia; '
+                'lima vonis terkunci 2026-12-28 NOT MEASURED, '
+                'deklarasi lima vonis tidak lolos tanpa cek '
+                'bersama']
 
 SEA_PALET_V4 = (204, 195, 169)
 SEA_BIRU_SUPERSEDED = (172, 199, 217)
@@ -1091,7 +1119,9 @@ def cek_beat_aturan(beat, shot=None):
     # P03-P04 dobel. P0-7: yang dilarang dua subtitle tampil
     # bersamaan; daftar kartu detik tetap subtitle_kartu[]
     # berganti di dalam beat sah (cek bersama model_30s).
-    # Pemilik burn-in subtitle vonis tertunda, netral di sini.
+    # Pemilik burn-in subtitle = assembly 07 [LOCKED Skipper
+    # 2026-12-28 07:03 vonis 3]; jadwal tampil dicek di sini,
+    # pemilik/segmen bersih dicek gate lima_vonis di bawah.
     furn_mentah, _ = _ambil(beat, shot, 'furniture')
     jenis_furn = []
     for item in _daftar(furn_mentah):
@@ -1294,4 +1324,73 @@ def cek_beat_aturan(beat, shot=None):
                 '%s: transisi %s %s; zoom/match-zoom wajib '
                 'menyatu timing VO beat [LOCKED Skipper '
                 '2026-12-27 16:31]' % (bid, _jenis, m))
+    # --- lima vonis terkunci 2026-12-28 07:03 -------------------
+    # Satu definisi cek bersama model_30s.cek_lima_vonis
+    # (gate 04+08); di sini hanya merakit deklarasi kontrak
+    # dari beat/shot. Field header 04 (fps, jalur_renderer,
+    # subtitle_dibakar_di, subtitle_terbakar+mode_uji,
+    # status_kunci{mask,banner}) boleh diulang di beat;
+    # beat/shot tanpa satu pun field lima vonis tidak dinilai
+    # di sini (header-nya rumah gate 04/manifest 07).
+    _dek = {}
+    _ada_lima = False
+    for _k in ('fps', 'jalur_renderer', 'subtitle_dibakar_di',
+               'subtitle_terbakar', 'mode_uji',
+               'mask_status_kunci', 'banner_status_kunci'):
+        _v, _ada = _ambil(beat, shot, _k)
+        if _ada:
+            _dek[_k] = _v
+            _ada_lima = True
+    _sk, _ada_sk = _ambil(beat, shot, 'status_kunci')
+    if _ada_sk:
+        _ada_lima = True
+        if isinstance(_sk, dict):
+            if 'mask' in _sk:
+                _dek['mask_status_kunci'] = _sk['mask']
+            if 'banner' in _sk:
+                _dek['banner_status_kunci'] = _sk['banner']
+        else:
+            _dek['mask_status_kunci'] = _sk
+            _dek['banner_status_kunci'] = _sk
+    _pasukan_lv, _ = _ambil(beat, shot, 'pasukan')
+    _status_banner = [
+        p['banner']['status_kunci'] for p in
+        (_pasukan_lv if isinstance(_pasukan_lv, list) else [])
+        if isinstance(p, dict) and isinstance(p.get('banner'), dict)
+        and 'status_kunci' in p['banner']]
+    if _status_banner:
+        _ada_lima = True
+        _dek.setdefault('banner_status_kunci', _status_banner)
+    _mask_lv, _ada_mask_lv = _ambil(beat, shot, 'mask')
+    if isinstance(_mask_lv, dict) and 'status_kunci' in _mask_lv:
+        _ada_lima = True
+        _dek.setdefault('mask_status_kunci',
+                        _mask_lv['status_kunci'])
+    _dw_lv, _ada_dw_lv = _ambil(beat, shot, 'deklarasi_warna')
+    _wash_lv = _dw_lv.get('wash') if isinstance(_dw_lv, dict) else None
+    if isinstance(_wash_lv, list) and any(
+            isinstance(e, dict) and ('penuh_detik' in e
+                                     or 'hilang_mulai_detik' in e)
+            for e in _wash_lv):
+        _ada_lima = True
+        _dek['wash'] = _wash_lv
+    _ep_lv, _ada_ep_lv = _ambil(beat, shot, 'episode')
+    if _ada_ep_lv and _angka(_ep_lv) and _ep_lv >= 2:
+        _ada_lima = True
+    if _ada_lima:
+        _furn_lv = {j for j, _s in _furniture(beat, shot)}
+        _bn_lv, _ada_bn_lv = _ambil(beat, shot, 'banner')
+        _banner_tampil_lv = 'banner' in _furn_lv or bool(_bn_lv) or (
+            isinstance(_pasukan_lv, list) and any(
+                isinstance(p, dict) and p.get('wujud') == 'banner'
+                for p in _pasukan_lv))
+        _mask_tampil_lv = bool(_mask_lv) and not (
+            isinstance(_mask_lv, str) and _mask_lv.strip().lower()
+            in ('tidak-ada', 'non-wash', 'none', ''))
+        for pesan in _cek_lima_vonis(
+                _dek,
+                episode=_ep_lv if _ada_ep_lv and _angka(_ep_lv) else 2,
+                mask_tampil=_mask_tampil_lv,
+                banner_tampil=_banner_tampil_lv):
+            add('lima_vonis', '%s: %s' % (bid, pesan))
     return out

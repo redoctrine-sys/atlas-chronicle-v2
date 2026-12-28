@@ -654,7 +654,7 @@ def run_qc(a, src, exp_w, exp_h):
                   "(stream durations absent)")
         else:
             diff = abs(float(vd) - float(ad))
-            frame = 1.0 / fps if fps else 1.0 / 30
+            frame = 1.0 / fps if fps else 1.0 / 24  # fps ep2+ 24 vonis 1 2026-12-28
             print(f"INFO audio/video duration difference {diff:.3f}s "
                   f"(video {float(vd):.2f}s, audio {float(ad):.2f}s, "
                   f"1 frame = {frame:.3f}s)")

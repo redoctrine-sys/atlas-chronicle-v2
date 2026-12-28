@@ -1,5 +1,10 @@
 # Changelog — sync
 
+## [1.4.2] - 2026-12-28
+
+- Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.
+- What: sync-rules/checklist: burn-in subtitle pemilik 07-assembly, segmen 05 bersih kecuali mode_uji; frame timing ep2+ fps 24.
+- Why: lima vonis sebelumnya tertunda/netral kini terkunci; propagasi ke rules/gate/checklist wilayah lane C.
 ## [1.4.1] - 2026-12-28
 
 - Who: Kowalski Lane C, paket perbaikan tanpa-vonis review Opus repo keseluruhan, persetujuan Skipper 2026-12-28 05:49 WIB. Tanpa commit/push/hapus/unduh; lima vonis tertunda tidak dikunci.

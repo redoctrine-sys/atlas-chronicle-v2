@@ -9,7 +9,9 @@ Rules in `../creator/banner-label-rules.md`.
   2026-12-26 (never banner+troop together, no morph).
 - Model banner pasukan aktif hanya set troop generatif fill
   dua layer 20261227 (layer1 base alpha + layer2 CoA aset
-  centered margin >=8px, UJI). Set gemini-detail 20261226
+  centered margin >=8px, `status_kunci: "UJI"` belum dikunci
+  [LOCKED Skipper 2026-12-28 07:03 vonis 5]; klaim terkunci
+  FAIL, fixture manifest menolak entri `-uji-` locked). Set gemini-detail 20261226
   (80 file) DIHAPUS 2026-12-27 perintah Skipper 19:50 WIB;
   memakainya gagal review.
   The CoA sits

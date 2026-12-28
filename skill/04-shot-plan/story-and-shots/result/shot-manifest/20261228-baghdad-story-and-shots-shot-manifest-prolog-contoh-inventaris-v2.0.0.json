@@ -1,5 +1,15 @@
 {
  "blok": "PROLOG-CONTOH",
+ "episode": 2,
+ "fps": 24,
+ "jalur_renderer": "render_frame_peta.py",
+ "subtitle_dibakar_di": "07-assembly",
+ "subtitle_terbakar": false,
+ "mode_uji": false,
+ "status_kunci": {
+  "mask": "TEST",
+  "banner": "UJI"
+ },
  "naskah_sha256": "contoh-bukan-naskah-terkunci",
  "vo_manifest": "contoh",
  "aset_manifest": "contoh",
@@ -660,7 +670,9 @@
       "garis_temu": "satu-border-bersama-tinta-gelap-netral",
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "hilang_setelah_detik": 3
+      "hilang_setelah_detik": 3,
+      "penuh_detik": 2.0,
+      "hilang_mulai_detik": 5.0
      }
     ]
    },
@@ -1256,5 +1268,5 @@
    }
   }
  ],
- "catatan": "CONTOH v2.0.0 (2026-12-28, review Opus P1-9) menggantikan v1.0.0 SUPERSEDED: zoom kontinu tanpa loncat (dari_km beat = ke_km beat sebelumnya), deklarasi_layer §1N, model_acuan+deklarasi_model_30s §1O, environment_overlay kanonik 04-08, subtitle_kartu detik tetap, base resep palet-v4 (bukan regional A komposit). Bukan shot plan prolog terkunci: VO/aset_ref contoh. jenis_base polos di sini bentuk deklarasi contoh: panel polos palet v4 per lokasi BELUM ADA terdaftar di manifest environment (frame world palet v4 yang ada = komposit acuan, plain tier bukan permintaan Skipper), mask wilayah [TEST] belum dikunci — contoh ini lolos shotplan_check --stage sheet tanpa --asset-manifest; stage render / klaim polos dengan manifest nyata FAIL sampai panel polos terdaftar jenis_base polos+sha256 dan divonis Skipper. Tidak ada pasukan di beat prolog ini, jadi tidak ada deklarasi banner pasukan[].banner{layer1_ref,layer2_ref} (wajib bila banner tampil, set banner UJI belum dikunci). Field label_renderer_contoh = contoh bentuk field renderer 05 Lane B (set/xy_panel_tactical/sudut_tactical/tinggi_tactical), bukan skema gate 04. Tile prolog Rel Timeline = world map, bukan still P02."
+ "catatan": "CONTOH v2.0.0 (2026-12-28, review Opus P1-9) menggantikan v1.0.0 SUPERSEDED: zoom kontinu tanpa loncat (dari_km beat = ke_km beat sebelumnya), deklarasi_layer §1N, model_acuan+deklarasi_model_30s §1O, environment_overlay kanonik 04-08, subtitle_kartu detik tetap, base resep palet-v4 (bukan regional A komposit). Bukan shot plan prolog terkunci: VO/aset_ref contoh. jenis_base polos di sini bentuk deklarasi contoh: panel polos palet v4 per lokasi BELUM ADA terdaftar di manifest environment (frame world palet v4 yang ada = komposit acuan, plain tier bukan permintaan Skipper), mask wilayah status_kunci TEST belum dikunci, banner status_kunci UJI belum dikunci, header lima vonis terkunci Skipper 2026-12-28 07:03 WIB (episode 2, fps 24, jalur_renderer render_frame_peta.py, subtitle_dibakar_di 07-assembly segmen 05 subtitle_terbakar false, wash hilang sejak penuh_detik) — contoh ini lolos shotplan_check --stage sheet tanpa --asset-manifest; stage render / klaim polos dengan manifest nyata FAIL sampai panel polos terdaftar jenis_base polos+sha256 dan divonis Skipper. Tidak ada pasukan di beat prolog ini, jadi tidak ada deklarasi banner pasukan[].banner{layer1_ref,layer2_ref} (wajib bila banner tampil, set banner UJI belum dikunci). Field label_renderer_contoh = contoh bentuk field renderer 05 Lane B (set/xy_panel_tactical/sudut_tactical/tinggi_tactical), bukan skema gate 04. Tile prolog Rel Timeline = world map, bukan still P02."
 }

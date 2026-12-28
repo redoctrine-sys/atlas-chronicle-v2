@@ -194,6 +194,19 @@ to Skipper. Superseded/rejected items live in
   grade v4; tile DEM lokasi flash belum ada = render
   berhenti BELUM ADA, bukan base pengganti.
 
+- [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya
+  sesuai saranmu", canonical environment §1O/§1M] Lima
+  vonis: (1) FPS ep2+ 24 (`FPS_KANONIK` model_30s, satu
+  rumah; fps lain ditolak renderer), (2) jalur renderer
+  sah ep2+ `render_frame_peta.py`, engine v1 riwayat/ep1
+  saja, (3) burn-in subtitle pemilik assembly 07, segmen
+  05 bersih kecuali pratinjau `mode_uji` eksplisit,
+  (4) wash hilang dihitung sejak wash penuh
+  (`hilang_mulai_detik >= penuh_detik + 2`), (5) mask
+  status TEST + banner status UJI belum dikunci, klaim
+  terkunci FAIL. Cek bersama `model_30s.cek_lima_vonis`
+  untuk gate 04+08; deklarasi render mencatat
+  fps/jalur_renderer/subtitle_terbakar/status.
 - [LOCKED Skipper 2026-12-27 19:59, canonical environment
   §1O/§1M] Renderer catatan vonis 1-15 + bug mask: renderer
   mengeksekusi deklarasi shot-plan apa adanya (wash opsi C

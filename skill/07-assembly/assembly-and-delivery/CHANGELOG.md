@@ -1,5 +1,10 @@
 # Changelog — assembly-and-delivery
 
+## [2.7.2] - 2026-12-28
+
+- Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.
+- What: assembly-rules/support-subtitles/template manifest: fps ep2+ 24 (30 lama superseded), jalur_renderer render_frame_peta.py, burn-in subtitle pemilik 07-assembly, segmen masuk 05 bersih subtitle kecuali mode_uji; manifest_check + assembly_qc gate lima-vonis memakai cek bersama model_30s.cek_lima_vonis/FPS_KANONIK (lane B), fixture media/probe negatif lima vonis; default fps creator scripts 24.
+- Why: lima vonis sebelumnya tertunda/netral kini terkunci; propagasi ke rules/gate/checklist wilayah lane C.
 ## [2.7.1] - 2026-12-28
 
 - Who: Kowalski Lane C, paket perbaikan tanpa-vonis review Opus repo keseluruhan, persetujuan Skipper 2026-12-28 05:49 WIB. Tanpa commit/push/hapus/unduh; lima vonis tertunda tidak dikunci.

@@ -43,7 +43,11 @@ onsets (assembly-rules, VO placement).
   "format_file": "format/v<locked>.json",
   "font_dir": "peta/fonts/",
   "subtitle_names": ["Badr al-Din Lu'lu'"],
-  "output": {"width": 1920, "height": 1080, "fps": 30,
+  "jalur_renderer": "render_frame_peta.py",
+  "subtitle_dibakar_di": "07-assembly",
+  "subtitle_terbakar": false,
+  "status_kunci": {"mask": "TEST", "banner": "UJI"},
+  "output": {"width": 1920, "height": 1080, "fps": 24,
              "kind": "FINAL|ANIMATIC"},
   "acts": [
     {"id": "act-1", "title": "<act title>", "chapter_title": "<poetic> (<years>)",

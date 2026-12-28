@@ -2,8 +2,9 @@
 """Mask wilayah (soft alpha) pihak yang disebut VO, irisan 1258 & 1264.
 
 Perintah Skipper 2026-12-26 22:04 WIB: mask wilayah masuk repo.
-Status hasil: [TEST pending Skipper] UNSELECTED — masuk repo bukan
-vonis kunci; mask hanya untuk polity yang disebut VO beat itu
+Status hasil: status_kunci TEST — keputusan terkunci [LOCKED
+Skipper 2026-12-28 07:03 vonis 5], aset belum dikunci; masuk
+repo bukan vonis kunci aset; mask hanya untuk polity yang disebut VO beat itu
 (environment-rules §1D/§3).
 
 Sumber poligon: Cliopatria (Seshat Global History Databank),
@@ -329,8 +330,10 @@ def main():
     globe = globe_mask()
 
     meta = {
-        "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; "
-                  "entered on his order 2026-12-26; mask only for "
+        "status_kunci": "TEST",
+        "status": "TEST, keputusan terkunci 2026-12-28 vonis 5, "
+                  "aset belum dikunci awaiting his eye; entered "
+                  "on his order 2026-12-26; mask only for "
                   "VO-named polities; not locked",
         "sumber": "Cliopatria cliopatria.geojson (dataset tidak di repo; "
                   "path via --cliopatria/CLIOPATRIA_GEOJSON)",

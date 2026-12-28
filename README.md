@@ -226,14 +226,15 @@ terpakai (koreksi banner 19:07).
 ## Entry point: persiapan, perintah yang ada, urutan QC
 
 Bagian ini hanya menunjuk perintah yang benar-benar ada di
-repo; aturan tetap di rumah skill masing-masing. **Jalur
-renderer yang sah/kanonik untuk episode 2+ masih vonis
-tertunda Skipper** (review Opus 2026-12-27 P0-2) — daftar
-perintah di bawah tidak menyatakan jalur mana pun kanonik,
-dan render full episode tetap ditahan sampai perintah baru
-Skipper. Lima vonis tertunda (FPS, jalur renderer sah,
-pemilik burn-in subtitle, titik hitung wash hilang, status
-kunci mask+banner) tidak diputuskan di sini.
+repo; aturan tetap di rumah skill masing-masing. **Lima
+vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"**: (1) FPS episode 2+ = 24; (2) jalur
+renderer sah episode 2+ = `render_frame_peta.py`, engine
+v1 hanya riwayat/episode 1; (3) burn-in subtitle pemiliknya
+assembly 07, segmen 05 bersih kecuali pratinjau UJI;
+(4) wash hilang dihitung sejak wash penuh; (5) mask
+statusnya TEST dan banner UJI, keduanya belum dikunci.
+Render full episode tetap ditahan sampai perintah baru
+Skipper.
 
 Persiapan clone baru:
 
@@ -264,7 +265,8 @@ python3 skill/04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py \
   --tulis-bukti <bukti-gshot.json>
 
 # segmen peta dari beat JSON (beat berisi sekuens -> mp4);
-# status jalur ini sebagai jalur sah = vonis tertunda, lihat atas
+# jalur renderer sah episode 2+ [LOCKED Skipper 2026-12-28
+# 07:03 WIB]; engine v1 hanya riwayat/episode 1
 python3 skill/05-video-creator/motion/creator/scripts/render_frame_peta.py \
   --beat beat.json --out segmen.mp4
 

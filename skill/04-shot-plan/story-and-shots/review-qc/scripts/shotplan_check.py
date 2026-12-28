@@ -181,9 +181,27 @@ kanonik (environment_persen deprecated, WARN + wajib
 overlay), banner pasukan[].banner.layer1_ref/layer2_ref
 kanonik (banner[] atas deprecated, WARN), subtitle_kartu[]
 detik tetap satu pada satu waktu (berganti boleh, tumpang
-tindih FAIL; pemilik burn-in vonis tertunda, netral).
-Ambang merah, persen overlay, kartu subtitle, banner dua
-layer: satu definisi model_30s.py bersama gate 08.
+tindih FAIL). Ambang merah, persen overlay, kartu subtitle,
+banner dua layer: satu definisi model_30s.py bersama gate 08.
+
+Lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci
+kelimanya sesuai saranmu" (rumah tertulis manifest-contract
++ shot-rules): (1) fps episode 2+ wajib FPS_KANONIK
+(model_30s, konstanta tunggal lane B, diimpor di sini);
+(2) jalur_renderer episode 2+ wajib "render_frame_peta.py",
+engine v1/block_engine hanya riwayat/episode 1; (3)
+subtitle_dibakar_di wajib "07-assembly", segmen 05
+subtitle_terbakar false kecuali mode_uji true; (4) wash
+hilang dihitung sejak wash penuh: hilang_mulai_detik >=
+penuh_detik + durasi tampil minimum 2 detik (batas bawah
+hilang_setelah_detik 2-5, wash_warna.
+WASH_HILANG_SETELAH_DETIK_MIN, operasionalisasi checker
+bukan angka Skipper); (5) status_kunci mask "TEST" dan
+banner "UJI", keduanya belum dikunci, klaim terkunci FAIL.
+Header tanpa episode dinilai episode 2+ (kontrak ini
+kontrak episode 2+; episode 1 legacy schema-2). Nilai salah
+FAIL semua stage; deklarasi wajib kosong _kurang (FAIL
+render, WARN sheet).
 """
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -193,7 +211,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "environment" / "creator"
                        / "scripts"))
 from tier_render import NEGARA_ALIAS, canonical_negara, check_mask_gate
-from wash_warna import cek_deklarasi_wash
+from wash_warna import cek_deklarasi_wash, WASH_HILANG_SETELAH_DETIK_MIN
+# Konstanta fps tunggal milik lane B di model_30s
+# (FPS_KANONIK); gate ini mengimpornya seperti cek bersama
+# lain, tidak menduplikasi angkanya sebagai konstanta baru.
+from model_30s import (FPS_KANONIK, JALUR_RENDERER_SAH_EP2,
+                       SUBTITLE_DIBAKAR_DI, MASK_STATUS_KUNCI,
+                       BANNER_STATUS_KUNCI)  # konstanta lima vonis terpusat model_30s (profil de facto)
 from layer_peta import cek_deklarasi_layer
 from model_30s import (cek_model_30s_beat, cek_kartu_subtitle,
                        merah_rgb, persen_environment_overlay,
@@ -1410,6 +1434,159 @@ def check_model_30s_dan_subtitle(k, b, stage, fails, warns):
                 fails.append(f"{k}: {kunci}: {pesan}")
 
 
+# Lima vonis terkunci Skipper 2026-12-28 07:03 WIB; nilai
+# terpusat di model_30s (diimpor di atas), tidak disebar.
+STATUS_KUNCI_SAH = {"mask": MASK_STATUS_KUNCI,
+                    "banner": BANNER_STATUS_KUNCI}
+KLAIM_TERKUNCI = {"terkunci", "locked", "lock"}
+
+def _ep2_plus(m, fails):
+    """Kontrak ini kontrak episode 2+; header tanpa episode
+    dinilai ep2+, episode:1 hanya riwayat/legacy."""
+    ep = m.get("episode")
+    if ep is None:
+        return True
+    if not isinstance(ep, int) or isinstance(ep, bool) or ep < 1:
+        fails.append(f"header: episode {ep!r} bukan int >= 1")
+        return True
+    return ep >= 2
+
+def _cek_fps_jalur(awalan, d, ep2, stage, fails, warns, wajib):
+    if not ep2:
+        return
+    if "fps" in d:
+        if d["fps"] != FPS_KANONIK or isinstance(d["fps"], bool):
+            fails.append(f"{awalan}: fps {d['fps']!r} bukan "
+                         f"{FPS_KANONIK} terkunci episode 2+ "
+                         "(Skipper 2026-12-28 07:03 WIB)")
+    elif wajib:
+        _kurang(stage, fails, warns,
+                f"{awalan}: fps tidak dinyatakan; episode 2+ "
+                "wajib fps terkunci (FAIL render)")
+    if "jalur_renderer" in d:
+        if d["jalur_renderer"] != JALUR_RENDERER_SAH_EP2:
+            fails.append(f"{awalan}: jalur_renderer "
+                         f"{d['jalur_renderer']!r} bukan "
+                         f"{JALUR_RENDERER_SAH_EP2!r} jalur sah "
+                         "episode 2+ (engine v1/block_engine "
+                         "hanya riwayat/episode 1; Skipper "
+                         "2026-12-28 07:03 WIB)")
+    elif wajib:
+        _kurang(stage, fails, warns,
+                f"{awalan}: jalur_renderer tidak dinyatakan; "
+                f"episode 2+ wajib {JALUR_RENDERER_SAH_EP2!r} "
+                "(FAIL render)")
+
+def _cek_subtitle_bakar(awalan, d, stage, fails, warns, wajib):
+    if "subtitle_dibakar_di" in d:
+        if d["subtitle_dibakar_di"] != SUBTITLE_DIBAKAR_DI:
+            fails.append(f"{awalan}: subtitle_dibakar_di "
+                         f"{d['subtitle_dibakar_di']!r} bukan "
+                         f"{SUBTITLE_DIBAKAR_DI!r}: burn-in "
+                         "subtitle pemiliknya assembly 07 "
+                         "(Skipper 2026-12-28 07:03 WIB)")
+    elif wajib:
+        _kurang(stage, fails, warns,
+                f"{awalan}: subtitle_dibakar_di tidak "
+                f"dinyatakan; wajib {SUBTITLE_DIBAKAR_DI!r} "
+                "(FAIL render)")
+    if d.get("subtitle_terbakar") is True and d.get("mode_uji") is not True:
+        fails.append(f"{awalan}: subtitle_terbakar true di "
+                     "segmen 05 tanpa mode_uji true: segmen 05 "
+                     "bersih, burn-in di assembly 07, terbakar "
+                     "hanya pratinjau UJI (Skipper 2026-12-28 "
+                     "07:03 WIB)")
+    elif "subtitle_terbakar" in d and not isinstance(
+            d["subtitle_terbakar"], bool):
+        fails.append(f"{awalan}: subtitle_terbakar "
+                     f"{d['subtitle_terbakar']!r} bukan bool")
+
+def _cek_status_kunci(awalan, jenis, nilai, fails):
+    sah = STATUS_KUNCI_SAH[jenis]
+    if nilai is True or (isinstance(nilai, str)
+                         and nilai.strip().lower() in KLAIM_TERKUNCI):
+        fails.append(f"{awalan}: {jenis} diklaim terkunci "
+                     f"({nilai!r}) padahal status_kunci sah "
+                     f"{sah!r} belum dikunci (Skipper "
+                     "2026-12-28 07:03 WIB)")
+    elif nilai != sah:
+        fails.append(f"{awalan}: status_kunci {jenis} "
+                     f"{nilai!r} bukan {sah!r} (belum dikunci; "
+                     "Skipper 2026-12-28 07:03 WIB)")
+
+def check_lima_vonis_header(m, ep2, stage, fails, warns):
+    _cek_fps_jalur("header", m, ep2, stage, fails, warns, wajib=True)
+    _cek_subtitle_bakar("header", m, stage, fails, warns, wajib=True)
+    sk = m.get("status_kunci")
+    if sk is None:
+        _kurang(stage, fails, warns,
+                "header: status_kunci tidak dinyatakan; wajib "
+                "{mask: TEST, banner: UJI} belum dikunci "
+                "(FAIL render)")
+    elif not isinstance(sk, dict):
+        fails.append(f"header: status_kunci {sk!r} bukan objek "
+                     "{mask, banner}")
+    else:
+        for jenis in STATUS_KUNCI_SAH:
+            if jenis in sk:
+                _cek_status_kunci("header", jenis, sk[jenis], fails)
+            else:
+                _kurang(stage, fails, warns,
+                        f"header: status_kunci.{jenis} tidak "
+                        f"dinyatakan; wajib "
+                        f"{STATUS_KUNCI_SAH[jenis]!r} (FAIL render)")
+
+def check_lima_vonis_beat(k, b, ep2, stage, fails, warns):
+    _cek_fps_jalur(k, b, ep2, stage, fails, warns, wajib=False)
+    _cek_subtitle_bakar(k, b, stage, fails, warns, wajib=False)
+    sk = b.get("status_kunci")
+    if isinstance(sk, dict):
+        for jenis in STATUS_KUNCI_SAH:
+            if jenis in sk:
+                _cek_status_kunci(k, jenis, sk[jenis], fails)
+    elif sk is not None:
+        fails.append(f"{k}: status_kunci {sk!r} bukan objek "
+                     "{mask, banner}")
+    for jenis in STATUS_KUNCI_SAH:
+        kunci = f"{jenis}_status_kunci"
+        if kunci in b:
+            _cek_status_kunci(k, jenis, b[kunci], fails)
+    for p in b["pasukan"] if isinstance(b.get("pasukan"), list) else []:
+        banner = p.get("banner") if isinstance(p, dict) else None
+        if isinstance(banner, dict) and "status_kunci" in banner:
+            _cek_status_kunci(k, "banner", banner["status_kunci"],
+                              fails)
+    # Wash hilang sejak wash penuh (vonis 4).
+    dw = b.get("deklarasi_warna") if isinstance(
+        b.get("deklarasi_warna"), dict) else {}
+    for entri in dw["wash"] if isinstance(dw.get("wash"), list) else []:
+        if not isinstance(entri, dict):
+            continue
+        negara = entri.get("negara", "?")
+        penuh = entri.get("penuh_detik")
+        hilang = entri.get("hilang_mulai_detik")
+        if penuh is None and hilang is None:
+            _kurang(stage, fails, warns,
+                    f"{k}: wash {negara!r} penuh_detik/"
+                    "hilang_mulai_detik tidak dinyatakan; wash "
+                    "hilang dihitung sejak wash penuh (FAIL "
+                    "render)")
+        elif not is_num(penuh) or not is_num(hilang):
+            fails.append(f"{k}: wash {negara!r} penuh_detik "
+                         f"{penuh!r}/hilang_mulai_detik "
+                         f"{hilang!r} wajib numerik berpasangan "
+                         "(hilang sejak wash penuh)")
+        elif hilang < penuh + WASH_HILANG_SETELAH_DETIK_MIN:
+            fails.append(f"{k}: wash {negara!r} "
+                         f"hilang_mulai_detik {hilang} < "
+                         f"penuh_detik {penuh} + "
+                         f"{WASH_HILANG_SETELAH_DETIK_MIN} detik "
+                         "durasi tampil minimum (batas bawah "
+                         "hilang_setelah_detik 2-5, "
+                         "operasionalisasi checker): wash "
+                         "hilang dihitung sejak wash penuh "
+                         "(Skipper 2026-12-28 07:03 WIB)")
+
 def check_inventaris_aset(k, b, fails, stage="render", warns=None):
     """inventaris_aset: every raw-asset category, dipakai+ref or
     tidak-dipakai+alasan. Kosong/tanpa alasan = FAIL (Skipper
@@ -1673,6 +1850,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         (held if stage=="render" else warns).append("NOT MEASURED: vo text vs vo-manifest (no --vo-manifest)")
     if assets is None:
         (held if stage=="render" else warns).append("NOT MEASURED: aset_ref resolution (no --asset-manifest)")
+    ep2 = _ep2_plus(m, fails)
+    check_lima_vonis_header(m, ep2, stage, fails, warns)
     if not beats:
         fails.append("0 beats examined"); return fails, warns, held, infos
     wajib = m.get("baris_wajib")
@@ -1989,6 +2168,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             k, b, stage, fails, warns, tahun_terakhir)
         check_deklarasi_layer(k, b, stage, fails, warns)
         check_model_30s_dan_subtitle(k, b, stage, fails, warns)
+        check_lima_vonis_beat(k, b, ep2, stage, fails, warns)
         # Kartu tokoh / family-tree form vocabulary (data-sheets
         # §9/§10 locked forms; lane D2 contract entry).
         ktv = b.get("kartu_tokoh_variasi")

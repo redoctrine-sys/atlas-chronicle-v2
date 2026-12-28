@@ -68,6 +68,19 @@ shot plan, renderer, qc dll ya").
 Bug mask divonis Skipper 2026-12-27 19:59 "Oh. Tanpa
 bingkai": coverage luar panel warp wajib tepat 0, kanvas
 warp transparan (warp_cakupan.py), bingkai pucat dilarang.
+Lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci
+kelimanya sesuai saranmu": (1) FPS 24 ep2+ (FPS_KANONIK di
+modul ini, satu rumah; gate/renderer lain mengimpor, tidak
+menyalin angka), (2) jalur renderer sah ep2+ =
+render_frame_peta.py, engine v1 hanya riwayat/ep1,
+(3) burn-in subtitle pemilik assembly 07, segmen 05 bersih
+kecuali pratinjau UJI eksplisit (mode_uji), (4) wash hilang
+dihitung sejak wash penuh (penuh_detik -> hilang_mulai_detik
+>= penuh + durasi tampil minimum), (5) mask status TEST +
+banner status UJI, keduanya belum dikunci sebagai aset;
+yang terkunci adalah keputusannya, klaim terkunci FAIL.
+Cek bersamanya cek_lima_vonis di modul ini (pola cek bersama
+existing), dipanggil gate 04 dan 08.
 """
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
@@ -230,8 +243,9 @@ def cek_banner_dua_layer(pasukan=None, banner_lama=None,
     layer2, alias deprecated yang masih diterima gate 08
     (manifest-contract 04); banner_tampil True (furniture
     banner / wujud banner) tanpa deklarasi apa pun FAIL.
-    Struktur dua layer saja yang dicek di sini; status kunci
-    set file banner UJI belum divonis Skipper (tertunda),
+    Struktur dua layer saja yang dicek di sini; status set
+    file banner UJI terkunci keputusannya [LOCKED Skipper
+    2026-12-28 07:03 "Kunci kelimanya sesuai saranmu"],
     fungsi ini tidak mengunci asetnya."""
     pesan = []
     ada_deklarasi = False
@@ -250,8 +264,8 @@ def cek_banner_dua_layer(pasukan=None, banner_lama=None,
             pesan.append(
                 f"pasukan {pihak!r} banner wajib layer1_ref+"
                 "layer2_ref file terpisah (skema kanonik 04-08 "
-                "pasukan[].banner; set banner UJI belum "
-                "dikunci)")
+                "pasukan[].banner; set banner status UJI, "
+                "belum dikunci)")
         elif banner.get("coa_centered") is not True \
                 or not _angka(banner.get("margin_px")) \
                 or banner["margin_px"] < 8:
@@ -281,7 +295,7 @@ def cek_banner_dua_layer(pasukan=None, banner_lama=None,
             "banner tampil tanpa deklarasi dua layer "
             "pasukan[].banner{layer1_ref,layer2_ref,"
             "coa_centered,margin_px} (skema kanonik 04-08; "
-            "set banner UJI belum dikunci)")
+            "set banner status UJI, belum dikunci)")
     return pesan
 
 
@@ -292,9 +306,11 @@ def cek_kartu_subtitle(kartu):
     tumpang tindih — kartu berganti di dalam beat sah, dua
     tampil bersamaan dilarang. Entri string tanpa waktu
     hanya sah tunggal (daftar string >1 tidak bisa
-    membuktikan satu-pada-satu-waktu). Siapa membakar
-    subtitle (05/07) vonis tertunda; cek ini netral soal
-    itu, hanya jadwal tampilnya."""
+    membuktikan satu-pada-satu-waktu). Burn-in subtitle
+    pemilik assembly 07 [LOCKED Skipper 2026-12-28 07:03
+    "Kunci kelimanya sesuai saranmu"], segmen 05 bersih
+    kecuali pratinjau UJI; cek ini hanya jadwal tampilnya,
+    pemilik burn-in dicek cek_lima_vonis."""
     if kartu is None:
         return []
     if not isinstance(kartu, (list, tuple)):
@@ -329,6 +345,140 @@ def cek_kartu_subtitle(kartu):
                     "daftar kartu detik tetap boleh berganti "
                     "tetapi tidak tampil bersamaan"]
     return []
+
+
+# --- Lima vonis terkunci Skipper 2026-12-28 07:03 WIB
+# "Kunci kelimanya sesuai saranmu" (environment §1O/§1M):
+# satu definisi di modul ini, dipanggil gate 04 dan 08
+# (cek_lima_vonis) dan diimpor renderer 05 — jangan salin
+# angka/nilai ini ke gate/renderer lain.
+FPS_KANONIK = 24                    # vonis 1: ep2+ wajib 24
+JALUR_RENDERER_SAH_EP2 = "render_frame_peta.py"  # vonis 2
+SUBTITLE_DIBAKAR_DI = "07-assembly"              # vonis 3
+MASK_STATUS_KUNCI = "TEST"          # vonis 5: belum dikunci
+BANNER_STATUS_KUNCI = "UJI"         # vonis 5: belum dikunci
+try:  # durasi tampil minimum wash: rumahnya wash_warna §1M
+    from wash_warna import (  # noqa: E402
+        WASH_HILANG_SETELAH_DETIK_MIN as _WASH_TAMPIL_MIN)
+except Exception:  # modul dimuat tanpa folder scripts di path
+    _WASH_TAMPIL_MIN = 2.0
+WASH_TAMPIL_PENUH_MIN_DETIK = _WASH_TAMPIL_MIN   # vonis 4
+
+
+def _entri_status(nilai):
+    """Nilai status dari dict/list/None -> daftar status."""
+    if nilai is None:
+        return []
+    if isinstance(nilai, dict):
+        return [nilai.get("status_kunci")]
+    if isinstance(nilai, (list, tuple)):
+        return [e.get("status_kunci") if isinstance(e, dict)
+                else e for e in nilai]
+    return [nilai]
+
+
+def cek_lima_vonis(deklarasi, episode=2, mask_tampil=False,
+                   banner_tampil=False):
+    """Cek bersama lima vonis terkunci 2026-12-28 07:03.
+
+    deklarasi: dict field kontrak bersama {fps,
+    jalur_renderer, subtitle_dibakar_di, subtitle_terbakar,
+    mode_uji, wash:[{negara, penuh_detik,
+    hilang_mulai_detik}], mask:{status_kunci} |
+    mask_status_kunci, banner:{status_kunci} |
+    banner_status_kunci}. episode<2 (riwayat/ep1, engine v1)
+    bebas vonis fps/jalur; vonis subtitle/wash/status tetap
+    dinilai bila fieldnya dinyatakan. mask_tampil/
+    banner_tampil True = aset itu tampil di beat/segmen,
+    statusnya wajib dinyatakan. Kembalikan [pesan FAIL]."""
+    d = deklarasi if isinstance(deklarasi, dict) else {}
+    pesan = []
+    ep2 = _angka(episode) and episode >= 2
+    if ep2:
+        if d.get("fps") != FPS_KANONIK:
+            pesan.append(
+                f"fps {d.get('fps')!r} bukan {FPS_KANONIK}: "
+                "FPS ep2+ terkunci 24 [LOCKED Skipper "
+                "2026-12-28 07:03 'Kunci kelimanya sesuai "
+                "saranmu', environment §1O]")
+        if d.get("jalur_renderer") != JALUR_RENDERER_SAH_EP2:
+            pesan.append(
+                f"jalur_renderer {d.get('jalur_renderer')!r} "
+                f"bukan {JALUR_RENDERER_SAH_EP2!r}: jalur "
+                "renderer sah ep2+ render_frame_peta.py, "
+                "engine v1 hanya riwayat/ep1 [LOCKED Skipper "
+                "2026-12-28 07:03, environment §1O]")
+    if d.get("subtitle_dibakar_di") != SUBTITLE_DIBAKAR_DI:
+        pesan.append(
+            f"subtitle_dibakar_di "
+            f"{d.get('subtitle_dibakar_di')!r} bukan "
+            f"{SUBTITLE_DIBAKAR_DI!r}: burn-in subtitle "
+            "pemilik assembly 07 [LOCKED Skipper 2026-12-28 "
+            "07:03, environment §1O]")
+    if d.get("subtitle_terbakar") is True \
+            and d.get("mode_uji") is not True:
+        pesan.append(
+            "subtitle_terbakar true di segmen 05 tanpa "
+            "mode_uji true: segmen 05 bersih, subtitle "
+            "dibakar di 07-assembly, hanya pratinjau UJI "
+            "eksplisit yang membakar [LOCKED Skipper "
+            "2026-12-28 07:03, environment §1O]")
+    elif d.get("subtitle_terbakar") not in (True, False):
+        pesan.append(
+            f"subtitle_terbakar {d.get('subtitle_terbakar')!r} "
+            "wajib false di segmen 05 (true hanya pratinjau "
+            "mode_uji) [LOCKED Skipper 2026-12-28 07:03]")
+    wash = d.get("wash", d.get("wash_timing"))
+    if wash is not None:
+        if not isinstance(wash, (list, tuple)):
+            pesan.append("wash timing bukan daftar "
+                         "[{negara, penuh_detik, "
+                         "hilang_mulai_detik}] (vonis 4)")
+        else:
+            for e in wash:
+                if not isinstance(e, dict):
+                    pesan.append(f"wash timing entri {e!r} "
+                                 "bukan objek (vonis 4)")
+                    continue
+                penuh = e.get("penuh_detik")
+                hilang = e.get("hilang_mulai_detik")
+                if not (_angka(penuh) and _angka(hilang)):
+                    pesan.append(
+                        f"wash {e.get('negara')!r} wajib "
+                        "penuh_detik + hilang_mulai_detik "
+                        "numerik: wash hilang dihitung sejak "
+                        "wash penuh [LOCKED Skipper 2026-12-28 "
+                        "07:03, environment §1M]")
+                elif hilang < penuh + WASH_TAMPIL_PENUH_MIN_DETIK:
+                    pesan.append(
+                        f"wash {e.get('negara')!r} "
+                        f"hilang_mulai_detik {hilang:g} < "
+                        f"penuh_detik {penuh:g} + durasi "
+                        f"tampil minimum "
+                        f"{WASH_TAMPIL_PENUH_MIN_DETIK:g} dtk: "
+                        "wash hilang dihitung sejak wash "
+                        "penuh, bukan sejak mulai muncul "
+                        "[LOCKED Skipper 2026-12-28 07:03, "
+                        "environment §1M]")
+    for nama, wajib_status, tampil in (
+            ("mask", MASK_STATUS_KUNCI, mask_tampil),
+            ("banner", BANNER_STATUS_KUNCI, banner_tampil)):
+        nilai = d.get(nama, d.get(nama + "_status_kunci"))
+        status = _entri_status(nilai)
+        if tampil and not status:
+            pesan.append(
+                f"{nama} tampil tanpa status_kunci: wajib "
+                f"{wajib_status!r}, belum dikunci [LOCKED "
+                "Skipper 2026-12-28 07:03 'Kunci kelimanya "
+                "sesuai saranmu', environment §1O]")
+        for s in status:
+            if s != wajib_status:
+                pesan.append(
+                    f"{nama} status_kunci {s!r} bukan "
+                    f"{wajib_status!r}: {nama} belum dikunci, "
+                    "klaim terkunci FAIL [LOCKED Skipper "
+                    "2026-12-28 07:03, environment §1O]")
+    return pesan
 
 
 def cek_model_30s_beat(zoom_jenis, model_acuan, deklarasi,

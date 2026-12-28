@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [1.13.6] - 2026-12-28
+
+- Who: Kowalski lane B, lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.
+- What: grammar_temporal_30s FPS impor FPS_KANONIK model_30s, timing_wash hilang sejak wash penuh (fade mulai penuh+hilang_setelah, bukan penuh+0,5 hold+hilang), subtitle tidak dibakar default hanya mode_uji; render_frame_peta validasi fps 24/jalur/subtitle/status di pintu render + --mode-uji + deklarasi fps/jalur_renderer/subtitle_terbakar/wash timing/mask TEST/banner UJI; camera-rules lima vonis. Tes grammar + banner render.
+- Why: jalur sah ep2+ dan pemilik burn-in subtitle kini terkunci, bukan tertunda.
+
 ## [1.13.5] - 2026-12-28
 
 - Who: Kowalski, temuan Skipper 2026-12-28 06:36 WIB pin/label/jalan kegeser pada klip bukti UJI. Tanpa commit/push/hapus/render full; lima vonis tertunda.

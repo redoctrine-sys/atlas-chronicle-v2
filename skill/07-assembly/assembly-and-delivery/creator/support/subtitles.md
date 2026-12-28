@@ -2,7 +2,14 @@
 
 Cue rules, timing rules and exceptions live in
 `../assembly-rules.md` (Subtitles) — pointed to here, never
-restated. This file is only how the files are produced. Synthesis
+restated. This file is only how the files are produced.
+Burn-in subtitle pemiliknya assembly 07 [LOCKED Skipper
+2026-12-28 07:03 "Kunci kelimanya sesuai saranmu" vonis 3]:
+manifest `subtitle_dibakar_di: "07-assembly"`, segmen masuk
+05 bersih subtitle (`subtitle_terbakar: false`, `true` hanya
+pratinjau `mode_uji: true`); fps ep2+ 24 (vonis 1,
+`model_30s.FPS_KANONIK`). Gate: `manifest_check.py` +
+`assembly_qc.py` item lima-vonis. Synthesis
 2026-12-25: subtitle text is born from the locked script + VO
 manifest (pysubs2/libass pattern), never from ASR.
 

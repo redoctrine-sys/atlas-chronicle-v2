@@ -9,6 +9,9 @@ One config per block (configs/blokNN.json) + per-shot data (data-shot/blokNN.jso
 # Opus 2026-12-26] Eksekutor tetap v1 pin (engine-pin.json). Menjalankan
 # salinan v2 ini langsung ditolak supaya tidak ada render tak tercatat
 # dari kode inventaris (region/tactical lama masih di dalamnya).
+# [LOCKED Skipper 2026-12-28 07:03 vonis 2] Engine v1/inventaris ini
+# hanya riwayat/ep1; jalur renderer sah ep2+ render_frame_peta.py
+# (FPS 24 vonis 1 — angka FPS lama di file ini bukan jalur ep2+).
 import os as _os, sys as _sys
 if __name__ == "__main__" and _os.environ.get("ATLAS_V2_ENGINE_INVENTORY_OK") != "1":
     print("INVENTARIS v2: block_engine salinan belum kanonik/belum "

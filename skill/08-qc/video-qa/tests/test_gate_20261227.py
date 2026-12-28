@@ -26,6 +26,13 @@ Membuktikan P0 rescan 17-21 tertutup di 08-qc:
   sfx_alasan_tanpa), transisi_timing_vo (zoom/match-zoom
   menyatu jendela VO, cut bebas). Tiap gate FAIL dan PASS.
 
+- lima vonis terkunci Skipper 2026-12-28 07:03: fps 24 ep2+,
+  jalur_renderer render_frame_peta.py, burn-in subtitle
+  07-assembly (segmen 05 bersih kecuali mode_uji), wash
+  hilang sejak penuh, mask TEST + banner UJI belum dikunci;
+  probe negatif tiap vonis FAIL gate lima_vonis (cek bersama
+  model_30s.cek_lima_vonis).
+
 Jalankan: python3 skill/08-qc/video-qa/tests/test_gate_20261227.py
 """
 import copy
@@ -988,6 +995,60 @@ def main():
         rc == 2 and 'palet_v4' in {x['gate'] for x in t
                                    if x['severity'] == 'error'},
         'rc=%s' % rc)
+
+    # ---- lima vonis terkunci 2026-12-28 07:03 (gate lima_vonis)
+    def lima(**kw):
+        d = dict(episode=2, fps=24,
+                 jalur_renderer='render_frame_peta.py',
+                 subtitle_dibakar_di='07-assembly',
+                 subtitle_terbakar=False,
+                 status_kunci={'mask': 'TEST', 'banner': 'UJI'})
+        d.update(kw)
+        return beat_sah(**d)
+
+    cek('POSITIF lima vonis deklarasi lengkap PASS',
+        gates_beat(lima()) == set(), str(gates_beat(lima())))
+    cek('POSITIF subtitle terbakar pratinjau mode_uji PASS lima',
+        'lima_vonis' not in gates_beat(lima(
+            subtitle_terbakar=True, mode_uji=True)))
+    cek('NEGATIF vonis1 fps 30 ep2 FAIL lima_vonis',
+        'lima_vonis' in gates_beat(lima(fps=30)))
+    cek('NEGATIF vonis2 jalur engine v1 ep2 FAIL lima_vonis',
+        'lima_vonis' in gates_beat(lima(
+            jalur_renderer='block_engine.py')))
+    cek('NEGATIF vonis3 subtitle dibakar di 05 FAIL lima_vonis',
+        'lima_vonis' in gates_beat(lima(
+            subtitle_dibakar_di='05-video-creator')))
+    cek('NEGATIF vonis3 segmen 05 subtitle terbakar non-UJI '
+        'FAIL lima_vonis',
+        'lima_vonis' in gates_beat(lima(subtitle_terbakar=True)))
+    _wash_timing = [{'negara': 'Abbasid', 'rgb': [196, 64, 38],
+                     'model': 'opsi-c', 'tint': 0.20,
+                     'border': 'tanpa-border-tint-saja',
+                     'garis_temu': 'tanpa-border-tint-saja',
+                     'reveal': 'sesudah-kamera-settle',
+                     'giliran': 'bergantian-sesuai-vo',
+                     'hilang_setelah_detik': 3,
+                     'penuh_detik': 5.0, 'hilang_mulai_detik': 8.0}]
+    cek('POSITIF vonis4 wash hilang sejak penuh PASS lima',
+        'lima_vonis' not in gates_beat(lima(
+            negara_vo=['Abbasid'], mask=['Abbasid'],
+            highlight_lokasi=highlight_poligon(),
+            deklarasi_warna={'wash': _wash_timing})))
+    _wash_cepat = [dict(_wash_timing[0], hilang_mulai_detik=6.0,
+                        hilang_setelah_detik=2)]
+    cek('NEGATIF vonis4 wash hilang sebelum penuh+minimum '
+        'FAIL lima_vonis',
+        'lima_vonis' in gates_beat(lima(
+            negara_vo=['Abbasid'], mask=['Abbasid'],
+            highlight_lokasi=highlight_poligon(),
+            deklarasi_warna={'wash': _wash_cepat})))
+    cek('NEGATIF vonis5 mask klaim terkunci FAIL lima_vonis',
+        'lima_vonis' in gates_beat(lima(
+            status_kunci={'mask': 'terkunci', 'banner': 'UJI'})))
+    cek('NEGATIF vonis5 banner klaim terkunci FAIL lima_vonis',
+        'lima_vonis' in gates_beat(lima(
+            status_kunci={'mask': 'TEST', 'banner': 'locked'})))
 
     # ---- manifest_audit tile prolog
     manifest = os.path.normpath(os.path.join(

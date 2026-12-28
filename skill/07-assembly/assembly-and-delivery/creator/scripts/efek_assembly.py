@@ -10,7 +10,9 @@ visualnya oleh modul ini (frame_beat.ambil_bergerak -> efek_beat),
 lalu assembly menempel subtitle plakat + audio seperti biasa.
 
 Kontrak untuk pemilik integrasi (render_malam.py):
-  segmen visual saja, 1920x1080 30fps, TANPA audio/subtitle:
+  segmen visual saja, 1920x1080 24fps (fps ep2+ terkunci 24
+  [LOCKED Skipper 2026-12-28 07:03 vonis 1]; segmen bersih
+  subtitle, burn-in di 07-assembly vonis 3), TANPA audio/subtitle:
     python3 tools/efek_assembly.py --efek-json <efek-unit.json> \
         --kode B21-02 --durasi <detik VO+pad unit> \
         --assets <root aset ep2> --out <segmen-visual.mp4>
@@ -34,6 +36,7 @@ dari peta-unit.json assembly.
 import argparse
 import json
 import os
+import pathlib
 import subprocess
 import sys
 import time
@@ -42,7 +45,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 EB = os.path.dirname(HERE)
 sys.path.insert(0, EB)
 
-FPS = 30
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / '03-raw-asset' / 'environment' / 'creator' / 'scripts'))
+from model_30s import FPS_KANONIK as FPS  # vonis 1; terpusat model_30s
 
 
 def muat_efek(path):
@@ -133,7 +137,7 @@ def _terapkan_overlay(frame, overlay):
 
 def render_segmen_visual(beat, durasi_dtk, assets_root, out_path,
                          config=None):
-    """Render visual beat berefek jadi mp4 diam-audio 30fps.
+    """Render visual beat berefek jadi mp4 diam-audio 24fps.
 
     Mengembalikan dict pengukuran: frame total/bergerak/cache-hit,
     detik render, ms per frame bergerak. Frame hitam tidak pernah

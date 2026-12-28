@@ -68,6 +68,14 @@ never hold this technical gate.
 
 ## Subtitles
 
+- [ ] Lima vonis terkunci 2026-12-28 07:03: manifest
+      `output.fps` 24 (ep2+), `jalur_renderer:
+      "render_frame_peta.py"` (engine v1 riwayat/ep1 saja),
+      `subtitle_dibakar_di: "07-assembly"`, segmen masuk 05
+      `subtitle_terbakar: false` kecuali pratinjau
+      `mode_uji: true`, `status_kunci{mask:"TEST",
+      banner:"UJI"}` belum dikunci — `manifest_check.py` +
+      `assembly_qc.py` item lima-vonis PASS.
 - [ ] Burn-in present on all levels/stills; plaque form per locked
       format; badge not covered. Render log shows the mux input was
       the burned file (not the unburned join), plus one frame of

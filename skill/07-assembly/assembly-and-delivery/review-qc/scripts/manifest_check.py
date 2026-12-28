@@ -5,7 +5,16 @@ Step 2 of the procedure (SKILL.md; step 1 builds the manifest).
 Checks, per creator/assembly-rules.md (Inputs and refusal, Rel five
 inputs, FINAL/ANIMATIC gate):
 
-- schema, FINAL format 1920x1080@30, locked format file with complete
+- schema, FINAL format 1920x1080@24 (fps ep2+ terkunci 24
+  [LOCKED Skipper 2026-12-28 07:03 "Kunci kelimanya sesuai
+  saranmu" vonis 1], konstanta tunggal model_30s.FPS_KANONIK),
+  lima vonis di manifest: jalur_renderer ep2+
+  "render_frame_peta.py" (engine v1 riwayat/ep1 saja),
+  subtitle_dibakar_di "07-assembly" (burn-in pemilik assembly
+  07), segmen masuk 05 subtitle_terbakar:false kecuali
+  mode_uji:true (pratinjau UJI), status_kunci mask TEST /
+  banner UJI belum dikunci (klaim terkunci FAIL) — satu cek
+  bersama model_30s.cek_lima_vonis, locked format file with complete
   subtitle style, font dir present with font files, output kind;
 - locked script (--script) parsed by the ONE official parser
   (02-voice-over vo_manifest parse_naskah): script_sha256, per-line
@@ -88,6 +97,101 @@ AUDIO_KEYS = {"vo_ref_lufs", "bed", "beds", "sfx_cues", "cues",
               "room_tone", "assets_dir", "credits_manifest",
               "gate0_decision", "description", "credit_card"}
 TOL = 0.05
+
+
+def _muat_model_30s():
+    """Modul cek bersama lima vonis (environment model_30s.py,
+    lane B): FPS_KANONIK + cek_lima_vonis satu definisi untuk
+    gate 04/07/08 — jangan salin angka/logikanya di sini."""
+    scripts = (SKILL_ROOT / "03-raw-asset" / "environment"
+               / "creator" / "scripts")
+    if str(scripts) not in sys.path:
+        sys.path.insert(0, str(scripts))
+    spec = importlib.util.spec_from_file_location(
+        "model_30s_07", scripts / "model_30s.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+try:
+    _MODEL_30S = _muat_model_30s()
+    FPS_KANONIK = _MODEL_30S.FPS_KANONIK
+    _cek_lima_vonis = _MODEL_30S.cek_lima_vonis
+except Exception:  # gagal tertutup, bukan lolos diam
+    FPS_KANONIK = None
+
+    def _cek_lima_vonis(deklarasi, episode=2, mask_tampil=False,
+                        banner_tampil=False):
+        return ["model_30s.cek_lima_vonis tidak tersedia; lima "
+                "vonis terkunci 2026-12-28 NOT MEASURED, manifest "
+                "tidak lolos tanpa cek bersama"]
+
+
+def masalah_lima_vonis(man):
+    """Pesan FAIL lima vonis [LOCKED Skipper 2026-12-28 07:03]
+    untuk assembly manifest, dinilai cek bersama
+    model_30s.cek_lima_vonis. Deklarasi manifest: output.fps,
+    jalur_renderer, subtitle_dibakar_di (atau
+    subtitles.subtitle_dibakar_di), subtitle_terbakar +
+    mode_uji segmen masuk 05 (top-level, dan per entri
+    segments[]/segmen[] / images owner 05 yang
+    menyatakannya), status_kunci{mask,banner} bila dinyatakan.
+    episode int <2 = riwayat/ep1 (fps/jalur bebas vonis);
+    tanpa episode int manifest ini dinilai ep2+."""
+    man = man if isinstance(man, dict) else {}
+    out = man.get("output") or {}
+    subs = man.get("subtitles") or {}
+    episode = man.get("episode")
+    episode = episode if isinstance(episode, int) and \
+        not isinstance(episode, bool) else 2
+    base = {
+        "fps": out.get("fps"),
+        "jalur_renderer": man.get("jalur_renderer",
+                                  out.get("jalur_renderer")),
+        "subtitle_dibakar_di": man.get(
+            "subtitle_dibakar_di", subs.get("subtitle_dibakar_di")),
+        "subtitle_terbakar": man.get("subtitle_terbakar"),
+        "mode_uji": man.get("mode_uji"),
+    }
+    sk = man.get("status_kunci")
+    if isinstance(sk, dict):
+        if "mask" in sk:
+            base["mask_status_kunci"] = sk["mask"]
+        if "banner" in sk:
+            base["banner_status_kunci"] = sk["banner"]
+    pesan = list(_cek_lima_vonis(base, episode=episode))
+    segmen = []
+    for kunci in ("segments", "segmen"):
+        if isinstance(man.get(kunci), list):
+            segmen += [(str(e.get("id") or kunci), e)
+                       for e in man[kunci] if isinstance(e, dict)]
+    for act in man.get("acts", []) if isinstance(
+            man.get("acts"), list) else []:
+        for blok in (act.get("blocks", []) if isinstance(
+                act, dict) else []):
+            for line in (blok.get("lines", []) if isinstance(
+                    blok, dict) else []):
+                for img in (line.get("images", []) if isinstance(
+                        line, dict) else []):
+                    if isinstance(img, dict) and \
+                            "subtitle_terbakar" in img:
+                        segmen.append(
+                            (str(line.get("id") or "image"), img))
+    for nama, entri in segmen:
+        if "subtitle_terbakar" not in entri and \
+                "jalur_renderer" not in entri and \
+                "fps" not in entri:
+            continue
+        dek = dict(base)
+        for k in ("fps", "jalur_renderer", "subtitle_dibakar_di",
+                  "subtitle_terbakar", "mode_uji"):
+            if k in entri:
+                dek[k] = entri[k]
+        for m in _cek_lima_vonis(dek, episode=episode):
+            if m not in pesan:
+                pesan.append(f"segmen {nama}: {m}")
+    return pesan
 
 
 def load_parse_naskah():
@@ -380,8 +484,12 @@ def main():
         fail(f"FINAL output {out.get('width')}x{out.get('height')} != "
              "1920x1080 (ep2+ final native 1080p; 960x540/1280x720 "
              "are test/ep1, never FINAL)")
-    if want_final and out.get("fps") not in (30, 30.0):
-        fail(f"FINAL fps {out.get('fps')!r} != 30")
+    if want_final and out.get("fps") != FPS_KANONIK:
+        fail(f"FINAL fps {out.get('fps')!r} != {FPS_KANONIK} "
+             "(fps ep2+ terkunci 24, model_30s.FPS_KANONIK "
+             "[LOCKED Skipper 2026-12-28 07:03 vonis 1])")
+    for masalah in masalah_lima_vonis(man):
+        fail(f"lima_vonis: {masalah}")
     if not man.get("format_file"):
         fail("format_file missing (locked format owns plaque geometry)")
     elif not exists(man["format_file"]):

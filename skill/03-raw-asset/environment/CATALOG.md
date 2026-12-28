@@ -167,7 +167,10 @@ frame categories.
   VO-named parties of `tier_render.NEGARA_ALIAS`, plus source-polygon
   GeoJSON subset and metadata JSON, built by
   `creator/scripts/buat_mask_wilayah.py` from Cliopatria (CC BY 4.0).
-  Status **[TEST pending Skipper] UNSELECTED** — entered, not locked.
+  Status **`status_kunci:"TEST"`** — keputusan status
+  terkunci [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci
+  kelimanya sesuai saranmu" vonis 5], asetnya belum
+  dikunci; klaim mask terkunci FAIL.
   No polygon in Cliopatria, so no mask made: byzantium, georgia,
   nizari, novgorod (both slices) and abbasid, dali, goryeo, rum
   (1264 slice); reasons in the metadata `belum_ada` list. The v1

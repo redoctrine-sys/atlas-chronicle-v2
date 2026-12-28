@@ -1484,7 +1484,7 @@ def buat_frame_pada(cfg, dari, ke, out_w, out_h, halaman, rel, peta):
 
 
 def render(cfg, dari, ke, out, contact_sheet=None, rel_out=None,
-           lebar=960, fps=30, pratinjau=False, izinkan_gagal=None):
+           lebar=960, fps=24, pratinjau=False  # fps ep2+ 24 vonis 1 2026-12-28, izinkan_gagal=None):
     """Render satu transisi. izinkan_gagal = alasan tertulis mode draf:
     checklist/gate yang gagal dicatat di metadata + return, TANPA
     watermark pratinjau, tetapi hasil BUKAN final dan tidak boleh

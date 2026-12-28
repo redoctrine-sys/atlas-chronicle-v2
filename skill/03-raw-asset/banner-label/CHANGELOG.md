@@ -1,5 +1,10 @@
 # Changelog — banner-label
 
+## [1.18.2] - 2026-12-28
+
+- Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.
+- What: banner-label-rules/checklist: status set banner dua layer status_kunci UJI belum dikunci (keputusan terkunci vonis 5), klaim terkunci FAIL; fixture manifest menolak entri -uji- berstatus locked / status_kunci bukan UJI.
+- Why: lima vonis sebelumnya tertunda/netral kini terkunci; propagasi ke rules/gate/checklist wilayah lane C.
 ## [1.18.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

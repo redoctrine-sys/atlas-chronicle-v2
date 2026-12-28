@@ -84,8 +84,18 @@ failure at an early gate never reaches the full watch.
       definisi model_30s.py gate 04+08): model 30s hanya
       zoom kontinu (war/micro tanpa deklarasi lolos),
       environment_overlay dihitung checker, banner
-      pasukan[].banner layer1_ref/layer2_ref (set UJI
-      belum dikunci), subtitle_kartu satu pada satu waktu.
+      pasukan[].banner layer1_ref/layer2_ref (set
+      status_kunci UJI belum dikunci), subtitle_kartu satu
+      pada satu waktu.
+- [ ] Lima vonis terkunci 2026-12-28 07:03 PASS gate
+      `lima_vonis` (cek bersama model_30s.cek_lima_vonis):
+      fps ep2+ 24, jalur_renderer render_frame_peta.py
+      (v1 riwayat/ep1 saja), subtitle_dibakar_di
+      07-assembly + segmen 05 subtitle_terbakar:false
+      kecuali mode_uji:true, wash hilang sejak penuh
+      (hilang_mulai_detik >= penuh_detik + tampil minimum),
+      mask status_kunci TEST + banner UJI belum dikunci
+      (klaim terkunci FAIL).
 - [ ] Every block transition is Rel Fullscreen per its five inputs;
       no black/ghost frames at joins outside the whitelist.
 

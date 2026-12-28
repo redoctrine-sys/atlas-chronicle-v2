@@ -16,6 +16,12 @@ stays readable.
 | `jn_hening[]` | JN codes allowed 3 s silence (act boundary / heaviest) |
 | `rel_checklist` | five inputs background/rel/script/still/map, each `pass|fail|pending`; item 5 conflict recorded HELD + `pending_skipper: true` (see rules) |
 | `grammar_sambungan` | optional [TEST 2026-12-25]: non-Rel join kind → device → duration, one device per join kind per episode; Rel joins exempt (locked) |
+| `episode` | int nomor episode; kontrak ini kontrak episode 2+ (episode 1 = legacy schema-2 di bawah, tidak diperluas), jadi header tanpa `episode` dinilai episode 2+; `episode: 1` hanya untuk riwayat |
+| `fps` | [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"] episode 2+ wajib 24 (konstanta tunggal `model_30s.FPS_KANONIK`, gate 04 mengimpornya); nilai lain FAIL. Beat boleh mengulang `fps`, nilainya sama diceknya |
+| `jalur_renderer` | [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"] episode 2+ wajib `"render_frame_peta.py"`; nilai engine v1/`block_engine`/engine lama FAIL episode 2+ (engine v1 hanya riwayat/episode 1). Beat boleh mengulang, sama diceknya |
+| `subtitle_dibakar_di` | [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"] wajib `"07-assembly"`: burn-in subtitle pemiliknya assembly 07 |
+| `subtitle_terbakar` + `mode_uji` | segmen 05 wajib `subtitle_terbakar: false`; `true` hanya sah bersama `mode_uji: true` (pratinjau UJI), selain itu FAIL. Boleh di header dan/atau beat |
+| `status_kunci` | [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"] `{mask: "TEST", banner: "UJI"}`: mask wilayah TEST dan set banner dua layer UJI, keduanya **belum dikunci**; klaim `"terkunci"`/`"locked"` untuk salah satunya FAIL |
 
 ## Beat (mandatory)
 
@@ -55,16 +61,22 @@ lolos 04 tidak boleh gagal 08 hanya karena nama field.
 | Model 30s §1O | Beat **kontinu** wajib `model_acuan: "prolog-30s-manual"` + `deklarasi_model_30s{...}` lengkap; hilang/tidak lengkap FAIL di 04 dan 08. Beat **war/micro tanpa deklarasi 30s lolos** gate model 30s (road dilarang §1G, base generatif — deklarasi 30s di sana hanya bisa palsu); aturan war/micro lain tetap berlaku | — |
 | Environment ≤5% | `environment_overlay{frame_px:[W,H], bbox_terburuk:[{jenis,bbox_px:[x0,y0,x1,y1]}]}`; checker menghitung persennya (jumlah luas bbox frame terburuk / luas frame, tumpang-tindih dobel) | `environment_persen` (dan `environment_pct`/`persen_environment`/`environment_screen_pct`, `inventaris_aset.environment.persen`) angka jadi: 08 menerimanya sebagai cadangan, 04 WARN dan tetap mewajibkan overlay; dinyatakan bersama overlay tetapi beda >0,1 poin FAIL |
 | Banner dua layer | `pasukan[].banner{bentuk, warna_kain, tekstur, layer1_ref, layer2_ref, coa_centered, margin_px}`; banner tampil (furniture `banner` / `wujud: banner`) tanpa deklarasi ini FAIL di 04 dan 08 | Field atas `banner[].layer1`/`layer2` (+`coa_centered`, `margin_px`): 08 menerimanya, 04 WARN; isinya tetap dicek |
-| Subtitle | `subtitle_kartu[]{teks, mulai_detik, selesai_detik}` kartu detik tetap: **boleh banyak asal satu pada satu waktu** (interval tidak tumpang tindih, kartu berganti di dalam beat sah); `furniture_tunggal{subtitle:1}` berarti satu tampil pada satu waktu, bukan satu kartu per beat. Fill kanonik bersarang `deklarasi_warna.subtitle_fill` | `subtitle`/`subtitle_teks`/`teks_subtitle` daftar kartu berwaktu sama diceknya; daftar string >1 tanpa waktu FAIL (tidak membuktikan satu-pada-satu-waktu); `subtitle_fill` lepas alias lama. **Pemilik burn-in subtitle (05/07) vonis tertunda** — skema ini hanya jadwal tampil, netral soal siapa membakar |
+| Subtitle | `subtitle_kartu[]{teks, mulai_detik, selesai_detik}` kartu detik tetap: **boleh banyak asal satu pada satu waktu** (interval tidak tumpang tindih, kartu berganti di dalam beat sah); `furniture_tunggal{subtitle:1}` berarti satu tampil pada satu waktu, bukan satu kartu per beat. Fill kanonik bersarang `deklarasi_warna.subtitle_fill` | `subtitle`/`subtitle_teks`/`teks_subtitle` daftar kartu berwaktu sama diceknya; daftar string >1 tanpa waktu FAIL (tidak membuktikan satu-pada-satu-waktu); `subtitle_fill` lepas alias lama. **Pemilik burn-in subtitle = assembly 07** [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"]: header `subtitle_dibakar_di: "07-assembly"`, segmen 05 `subtitle_terbakar: false` kecuali `mode_uji: true` (pratinjau UJI) |
 | Ambang merah chip | Satu konstanta checker `model_30s.AMBANG_MERAH_*` (R≥120, selisih ≥50) dipakai 04 dan 08; angka checker, bukan angka Skipper | — |
 
-Status yang **tidak** dikunci skema ini: set file banner
-dua layer masih **UJI belum divonis Skipper** (struktur
-deklarasinya yang wajib, bukan kunci asetnya), mask
-wilayah [TEST] belum dikunci, plain tier bukan permintaan
-Skipper. Lima vonis tertunda (FPS, jalur renderer sah,
-pemilik burn-in subtitle, titik hitung wash hilang, status
-kunci mask+banner) tidak diputuskan di sini.
+Lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu" dan
+ditegakkan gate 04: (1) `fps` episode 2+ = 24
+(`model_30s.FPS_KANONIK`); (2) `jalur_renderer` episode 2+
+= `"render_frame_peta.py"`, engine v1 riwayat/episode 1
+saja; (3) `subtitle_dibakar_di: "07-assembly"`, segmen 05
+`subtitle_terbakar: false` kecuali `mode_uji: true`;
+(4) wash hilang dihitung sejak wash penuh
+(`penuh_detik`/`hilang_mulai_detik` di deklarasi wash);
+(5) `status_kunci{mask: "TEST", banner: "UJI"}` — set
+file banner dua layer UJI dan mask wilayah TEST, keduanya
+belum dikunci (struktur deklarasinya yang wajib, bukan
+kunci asetnya), klaim terkunci untuk keduanya FAIL.
+Plain tier bukan permintaan Skipper.
 
 Map beats (`peran: peta`) additionally: `zoom{jenis: kontinu|war|micro, dari, ke,
 dari_km, ke_km, gerak: zoom-in|zoom-out|pan|tahan, kata_pemicu}`
@@ -99,7 +111,7 @@ categories. War = 350 km, micro = 20 km frame.
   kanonik.
 - `tahun_layar` (int, wajib bila furniture `tahun`) +
   `deklarasi_warna{subtitle_fill:[r,g,b], tahun_berubah:bool,
-  tahun_fill:[r,g,b]|null, wash:[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik}]}` (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)):
+  tahun_fill:[r,g,b]|null, wash:[{negara,rgb,model,tint,border,garis_temu,reveal,giliran,hilang_setelah_detik,penuh_detik,hilang_mulai_detik}]}` (reveal sesudah-kamera-settle, giliran bergantian-sesuai-vo, hilang_setelah_detik 2-5; level dunia tint saja tanpa border (border/garis_temu tanpa-border-tint-saja)). Wash hilang dihitung sejak wash penuh [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"]: `penuh_detik` = detik wash mencapai penuh, `hilang_mulai_detik` wajib >= `penuh_detik` + 2 detik durasi tampil minimum (2 detik = batas bawah `hilang_setelah_detik` 2-5 yang sudah ada, operasionalisasi checker `wash_warna.WASH_HILANG_SETELAH_DETIK_MIN`, bukan angka Skipper) dan `hilang_mulai_detik - penuh_detik == hilang_setelah_detik` (satu timing sejak penuh); hilang sebelum itu FAIL:
   wash wajib bila beat peta punya wash/mask, satu entri per
   negara mask; kosong/bukan rgb/ΔE CIE76 pigmen < 35 terhadap
   ramp darat/sea/inti sungai palet v4 FAIL (environment §1M
@@ -250,8 +262,8 @@ needs `label_asal` and a colour differing from `warna_induk`;
 vassal banner on kontinu is [TEST pending Skipper] WARN).
 `banner.bentuk: swallowtail|shield|membulat|lancip-v|hravenian`;
 banner dua layer (struktur deklarasi wajib, skema kanonik
-04–08 di atas; set file banner UJI belum dikunci, vonis
-status kunci tertunda): layer1_ref + layer2_ref wajib file
+04–08 di atas; set file banner `status_kunci: "UJI"` belum
+dikunci [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"], klaim terkunci FAIL): layer1_ref + layer2_ref wajib file
 result banner-label terpisah, coa_centered:true,
 margin_px>=8 — hilang = FAIL gate 04 dan 08.
 form+cloth colour stay fixed per party per episode (change
@@ -302,10 +314,12 @@ Deferred WARN-later fields (lane A §6.6, not added): `bagian`,
 
 G-SHOT bukti (lane D2): a render-stage PASS can write a hash-bound
 proof (`shotplan_check.py --tulis-bukti bukti.json`: manifest +
-checker + input sha256). `block_engine.py` full render ep2+
-requires `--shot-manifest` + `--gshot-bukti` and verifies via
-`--cek-bukti`; preflight verifies an explicit pair and requires
-it on `--final` ep2+. A sheet-stage PASS never authorizes render.
+checker + input sha256). Jalur renderer sah episode 2+ adalah
+`render_frame_peta.py` [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"];
+engine v1/`block_engine.py` hanya riwayat/episode 1 dan bukan
+jalur render episode 2+. Preflight verifies an explicit pair and
+requires it on `--final` ep2+. A sheet-stage PASS never
+authorizes render.
 
 Rel beats: `peta_jenis` records the honest destination frame kind
 (`peta|still|data`).

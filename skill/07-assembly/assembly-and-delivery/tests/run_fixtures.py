@@ -103,7 +103,14 @@ def manifest(script_sha):
         "format_file": "format.json", "font_dir": "fonts",
         "vo_manifest": "vo-manifest.json",
         "subtitle_names": ["Badr al-Din Lu'lu'"],
-        "output": {"width": 1920, "height": 1080, "fps": 30,
+        # lima vonis terkunci 2026-12-28: fps 24, jalur
+        # render_frame_peta.py, burn-in 07-assembly, segmen
+        # 05 bersih subtitle, mask TEST/banner UJI.
+        "jalur_renderer": "render_frame_peta.py",
+        "subtitle_dibakar_di": "07-assembly",
+        "subtitle_terbakar": False,
+        "status_kunci": {"mask": "TEST", "banner": "UJI"},
+        "output": {"width": 1920, "height": 1080, "fps": 24,
                    "kind": "ANIMATIC"},
         "acts": [
             {"id": "act-1", "title": "Act One",
@@ -277,7 +284,7 @@ def write_tree(td):
          "kind": "SFX", "description": "soft whoosh",
          "asset_id": "sfx01", "family": "whoosh"}]))
     (td / "sfx_cues.json").write_text(json.dumps(
-        {"fps": 30, "cues": [{"id": "C01", "frame": 135}]}))
+        {"fps": 24, "cues": [{"id": "C01", "frame": 108}]}))
     (td / "description.txt").write_text(
         "Fixture description.\n\n" + ATTRIBUTION + "\n")
     (td / "credit-card.txt").write_text("Music\n" + ATTRIBUTION + "\n")
@@ -353,6 +360,25 @@ def main():
         check("manifest_check good PASS", code == 0, out)
         probe("FINAL good PASS (ledger+placement+VO binding)",
               final_manifest(sha), 0, "RESULT PASS")
+        # --- lima vonis terkunci 2026-12-28 07:03
+        m = final_manifest(sha); m["output"]["fps"] = 30
+        probe("vonis1 FINAL fps 30 FAIL", m, 1, "lima_vonis")
+        m = final_manifest(sha)
+        m["jalur_renderer"] = "block_engine.py"
+        probe("vonis2 jalur engine v1 FAIL", m, 1, "lima_vonis")
+        m = final_manifest(sha)
+        m["subtitle_dibakar_di"] = "05-video-creator"
+        probe("vonis3 burn-in bukan 07 FAIL", m, 1, "lima_vonis")
+        m = final_manifest(sha); m["subtitle_terbakar"] = True
+        probe("vonis3 segmen 05 subtitle terbakar non-UJI FAIL",
+              m, 1, "lima_vonis")
+        m = final_manifest(sha)
+        m["subtitle_terbakar"] = True; m["mode_uji"] = True
+        probe("vonis3 pratinjau mode_uji PASS", m, 0, "RESULT PASS")
+        m = final_manifest(sha)
+        m["status_kunci"] = {"mask": "terkunci", "banner": "locked"}
+        probe("vonis5 mask/banner klaim terkunci FAIL", m, 1,
+              "lima_vonis")
         m = final_manifest(sha); del m["gates"]
         probe("FINAL no gates evidence = exit 3 NOT MEASURED", m, 3,
               "gates[] upstream evidence missing")
@@ -571,7 +597,7 @@ def main():
         m["audio"]["surprise"] = "audio/bed.wav"
         probe("P0-4 unknown audio key FAIL", m, 1, "not a known")
         (td / "sfx_cues-unlinked.json").write_text(json.dumps(
-            {"fps": 30, "cues": [{"id": "C99", "frame": 10,
+            {"fps": 24, "cues": [{"id": "C99", "frame": 10,
                                   "file": "audio/unlinked.wav"}]}))
         write_wav(td / "audio/unlinked.wav", 1.0)
         m = final_manifest(sha)
@@ -580,7 +606,7 @@ def main():
               "no ledger")
         (td / "audio/unlinked.wav").unlink()
         (td / "sfx_cues-nolink.json").write_text(json.dumps(
-            {"fps": 30, "cues": [{"id": "C01", "frame": 135}]}))
+            {"fps": 24, "cues": [{"id": "C01", "frame": 108}]}))
         (td / "cues-noasset.json").write_text(json.dumps([
             {"id": "C01", "anchor": "B1-01", "kind": "SFX",
              "description": "whoosh", "empty_reason": "not searched"}]))
@@ -876,7 +902,7 @@ def main():
                      "-c:v", "libx264", "-preset", "ultrafast", "-crf", "32",
                      "-pix_fmt", "yuv420p",
                      "-color_primaries", "bt709", "-color_trc", "bt709",
-                     "-colorspace", "bt709", "-r", "30",
+                     "-colorspace", "bt709", "-r", "24",
                      "-c:a", "aac", "-b:a", "320k", str(media)],
                     capture_output=True, text=True)
                 return media if r.returncode == 0 else None
@@ -893,19 +919,19 @@ def main():
                           r.stderr[r.stderr.rfind("Summary:"):])
             gain = -16.0 - float(m.group(1)) if m else None
             sine = f"sine=frequency=440:sample_rate=48000"
-            good = gen("good.mp4", "testsrc2=size=1920x1080:rate=30",
+            good = gen("good.mp4", "testsrc2=size=1920x1080:rate=24",
                        f"{sine},volume={gain:.2f}dB") \
                 if gain is not None else None
-            silent = gen("silent.mp4", "testsrc2=size=1920x1080:rate=30",
+            silent = gen("silent.mp4", "testsrc2=size=1920x1080:rate=24",
                          "anullsrc=channel_layout=stereo:"
                          "sample_rate=48000")
-            black = gen("black.mp4", "color=c=black:size=1920x1080:rate=30",
+            black = gen("black.mp4", "color=c=black:size=1920x1080:rate=24",
                         f"{sine},volume={gain:.2f}dB") \
                 if gain is not None else None
-            quiet = gen("quiet.mp4", "testsrc2=size=1920x1080:rate=30",
+            quiet = gen("quiet.mp4", "testsrc2=size=1920x1080:rate=24",
                         f"{sine},volume={gain - 14:.2f}dB") \
                 if gain is not None else None
-            small = gen("small.mp4", "testsrc2=size=640x360:rate=30",
+            small = gen("small.mp4", "testsrc2=size=640x360:rate=24",
                         f"{sine},volume={gain:.2f}dB") \
                 if gain is not None else None
             # 0.8 s digital silence mid-file (0.5 s threshold probe)
@@ -925,14 +951,14 @@ def main():
             gap = td / "gap.mp4"
             r = subprocess.run(
                 ["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi",
-                 "-i", "testsrc2=size=1920x1080:rate=30",
+                 "-i", "testsrc2=size=1920x1080:rate=24",
                  "-i", str(gap_wav), "-t", "32", "-vf",
                  "format=yuv420p,setparams=range=tv:"
                  "color_primaries=bt709:color_trc=bt709:colorspace=bt709",
                  "-c:v", "libx264", "-preset", "ultrafast", "-crf", "32",
                  "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
                  "-color_trc", "bt709", "-colorspace", "bt709",
-                 "-r", "30", "-c:a", "aac", "-b:a", "320k", str(gap)],
+                 "-r", "24", "-c:a", "aac", "-b:a", "320k", str(gap)],
                 capture_output=True, text=True)
             gap = gap if r.returncode == 0 else None
             if not (good and silent and black and quiet and small

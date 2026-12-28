@@ -72,6 +72,8 @@ python3 -I $S/review-qc/scripts/shotplan_check.py --manifest block.json \
   --stage render --script script.md --vo-manifest vo-manifest.json \
   --asset-manifest aset.json --tulis-bukti bukti-gshot.json
   # missing inputs at render = HELD; PASS writes hash-bound bukti,
-  # which block_engine full render ep2+ and preflight --final verify
+  # verified by the lawful ep2+ renderer render_frame_peta.py
+  # [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"; engine v1 history/ep1 only]
+  # and preflight --final
 python3 -I $S/review-qc/tests/run_fixtures.py
 ```

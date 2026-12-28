@@ -1,5 +1,11 @@
 # Changelog — repository root
 
+## [2026-12-28] Lima vonis terkunci (lane A: README/reference/04-shot-plan)
+
+- Who: Kowalski lane A, paket lima vonis; Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu".
+- What: README entry point menyatakan kelima vonis terkunci (FPS 24 ep2+; jalur renderer sah ep2+ render_frame_peta.py, engine v1 riwayat/ep1 saja; burn-in subtitle assembly 07, segmen 05 bersih kecuali pratinjau UJI; wash hilang sejak wash penuh; mask TEST + banner UJI belum dikunci) menggantikan teks vonis tertunda; block-result menunjuk jalur sah + FPS 24. Propagasi gate/skema/contoh di 04-shot-plan story-and-shots 2.14.4 (lihat changelog skill itu). Entri lama yang menyebut tertunda adalah riwayat, tidak diubah.
+- Why: review Opus 2026-12-27 P0-2 dan lima vonis tertunda selesai divonis Skipper.
+
 ## [2026-12-28] Entry point + bersih-bersih teks Lane C (paket tanpa-vonis)
 
 - Who: Kowalski Lane C, persetujuan Skipper 2026-12-28 05:49 WIB; tanpa commit/push/hapus/unduh.

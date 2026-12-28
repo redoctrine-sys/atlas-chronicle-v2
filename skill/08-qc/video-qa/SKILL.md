@@ -70,8 +70,9 @@ points at the violated item and gives the verdict.
    around joins; (4) full watch with sound, only for what passed
    1–3. A failure at gate 1 never reaches gate 4.
 3. Technical QC evidence: `review-qc/scripts/video_qc.py --file
-   final.mp4 --expect 1920x1080 --expect-fps 30 --expect-codec h264
-   --expect-duration-s <shot plan> --subtitle subs.srt
+   final.mp4 --expect 1920x1080 --expect-fps 24 --expect-codec h264
+   --expect-duration-s <shot plan> (fps ep2+ terkunci 24,
+   lima vonis 2026-12-28) --subtitle subs.srt
    --assembly-report assembly-qc-report.txt --whitelist
    whitelist.json`. Exit 1 = FAIL (measured [LOCKED] violation:
    resolution/loudness/declared-brief mismatch, majority/full
@@ -103,6 +104,6 @@ Q=skill/08-qc/video-qa
 python3 -I $Q/creator/scripts/contact_sheet.py --file final.mp4 --out sheets/ --mode episode --font <episode-font.ttf>
 python3 -I $Q/creator/scripts/contact_sheet.py --file final.mp4 --out sheets/ --mode shot --shots shots.json --font <episode-font.ttf>
 python3 -I $Q/creator/scripts/contact_sheet.py --file final.mp4 --out sheets/ --mode join --joins joins.json --font <episode-font.ttf>
-python3 -I $Q/review-qc/scripts/video_qc.py --file final.mp4 --expect 1920x1080 --expect-fps 30 --expect-codec h264 --expect-duration-s <shot-plan> --subtitle subs.srt --assembly-report assembly-qc-report.txt --whitelist whitelist.json
+python3 -I $Q/review-qc/scripts/video_qc.py --file final.mp4 --expect 1920x1080 --expect-fps 24 --expect-codec h264 --expect-duration-s <shot-plan> --subtitle subs.srt --assembly-report assembly-qc-report.txt --whitelist whitelist.json
 python3 -I $Q/tests/run_fixtures.py
 ```

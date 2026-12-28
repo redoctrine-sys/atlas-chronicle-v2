@@ -47,6 +47,27 @@ def centre_font(font_layer, border_layer):
     return out, dx
 
 
+LAPIS_WAJIB = ("base", "still", "border", "font")
+
+
+def cek_lapis_scroll(layers):
+    """Cek preventif cacat B5-08 2026-12-29: scroll hanya base+teks
+    (tanpa still gabungan, tanpa border) lolos QC dan ditangkap mata
+    Skipper. Empat lapis peletakan 1 wajib ada, 2048x1152, alpha
+    tidak kosong. Kembalikan daftar FAIL (kosong = lolos)."""
+    fails = []
+    for name in LAPIS_WAJIB:
+        layer = layers.get(name)
+        if layer is None:
+            fails.append(f"lapis {name} hilang")
+            continue
+        if layer.size != (W, H):
+            fails.append(f"lapis {name} ukuran {layer.size} != {(W, H)}")
+        if layer.getchannel("A").getbbox() is None:
+            fails.append(f"lapis {name} alpha kosong")
+    return fails
+
+
 def composite(base, still, border, font):
     gab = Image.new("RGBA", (W, H), (216, 207, 192, 255))
     for layer in (base, still, border, font):

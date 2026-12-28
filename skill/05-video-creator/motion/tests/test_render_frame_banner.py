@@ -4,7 +4,11 @@
 Skipper 2026-12-27 19:23 CoA centered margin>=8px, 19:24
 layer1 base alpha + layer2 CoA aset, 19:58 pin terkunci.
 Beat banner dimuat dari result banner-label repo, bukan
-RGBA bebas caller; margin <8 ditolak.
+RGBA bebas caller; margin <8 ditolak. Jalur still juga
+menjalankan validasi PARTIES + anti-tabrakan warna kain
+(vonis Skipper 2026-12-28 19:22 WIB "Pernaiki lagi"):
+Mamluk sumber_coa coa FAIL, kain/CoA merah bertabrakan
+FAIL, banner tanpa checklist CoA FAIL.
 """
 import importlib.util
 import os
@@ -40,7 +44,10 @@ def beat(margin=29):
                     'layer1': B + 'layer1-base-alpha-uji-v0.1.0.png',
                     'layer2': B + 'layer2-coa-alpha-uji-v0.1.0.png',
                     'xy': [560, 60], 'tinggi': 300,
-                    'coa_centered': True, 'margin_px': margin}],
+                    'coa_centered': True, 'margin_px': margin,
+                    'coa_id': 'shield-mongol',
+                    'checklist_coa': True,
+                    'sumber_coa': 'coa'}],
         'pin': [{'aset': PIN, 'xy': [820, 420], 'tinggi': 60}],
     }
 
@@ -79,6 +86,51 @@ def main():
                     'pelanggaran lima vonis harus FAIL: %r'
                     % (rusak,))
         assert dek['pin'][0]['aset'] == PIN
+        # PARTIES di jalur still: Mamluk bahan flag EU4,
+        # berlabel sumber_coa coa FAIL sebelum layer dibuka.
+        _m = beat()
+        _m['banner'][0].update(pihak='mamluk',
+                               sumber_coa='coa')
+        try:
+            mod.render_beat_peta(_m, d)
+        except ValueError as e:
+            assert 'PARTIES' in str(e), e
+        else:
+            raise AssertionError(
+                'Mamluk sumber_coa coa harus FAIL still')
+        # Tanpa checklist CoA FAIL still.
+        _c = beat()
+        _c['banner'][0]['checklist_coa'] = False
+        try:
+            mod.render_beat_peta(_c, d)
+        except ValueError as e:
+            assert 'checklist_coa' in str(e), e
+        else:
+            raise AssertionError(
+                'tanpa checklist CoA harus FAIL still')
+        # Anti-tabrakan di jalur still: kain merah + CoA
+        # merah sintetis (England) FAIL bertabrakan.
+        _l1 = Image.new('RGBA', (200, 200), (0, 0, 0, 0))
+        _l2 = Image.new('RGBA', (200, 200), (0, 0, 0, 0))
+        for _x in range(20, 180):
+            for _y in range(20, 180):
+                _l1.putpixel((_x, _y), (200, 30, 30, 255))
+        for _x in range(70, 130):
+            for _y in range(70, 130):
+                _l2.putpixel((_x, _y), (205, 35, 35, 255))
+        _l1.save(os.path.join(d, 'eng-l1.png'))
+        _l2.save(os.path.join(d, 'eng-l2.png'))
+        _e = beat()
+        _e['banner'][0].update(
+            pihak='england', layer1='eng-l1.png',
+            layer2='eng-l2.png', coa_id='shield-england')
+        try:
+            mod.render_beat_peta(_e, d)
+        except ValueError as e:
+            assert 'bertabrakan' in str(e), e
+        else:
+            raise AssertionError(
+                'kain/CoA merah harus FAIL still')
         try:
             mod.render_beat_peta(beat(margin=7), d)
         except ValueError as e:
@@ -86,7 +138,8 @@ def main():
         else:
             raise AssertionError('margin 7 harus FAIL')
     print('PASS banner dua layer + pin jalur render, '
-          'margin<8 FAIL')
+          'margin<8/PARTIES/checklist/anti-tabrakan '
+          'still FAIL')
     return 0
 
 

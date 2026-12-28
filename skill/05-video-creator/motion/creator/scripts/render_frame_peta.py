@@ -28,7 +28,13 @@ Beat JSON:
  "banner": [{"pihak": "mongol", "layer1": "skill/03-raw-asset/"
    "banner-label/result/...layer1....png", "layer2": "...layer2...",
    "xy": [x, y], "tinggi": 180, "coa_centered": true,
-   "margin_px": 29}] (opsional, dua layer terkunci 19:24,
+   "margin_px": 29, "coa_id": "...", "checklist_coa": true,
+   "sumber_coa": "coa"|"flag"}] (opsional, dua layer
+   terkunci 19:24; jalur still menjalankan validasi PARTIES
+   coa_id/sumber_coa + anti-tabrakan warna kain yang sama
+   dengan sekuens/gate 04/adapter — vonis Skipper
+   2026-12-28 19:22 WIB "Pernaiki lagi", catatan tersisa
+   review ulang Sonnet),
    CoA centered margin>=8px 19:23; layer1 alpha bersih),
  "pin": [{"aset": "skill/03-raw-asset/city-pin/result/...png",
    "xy": [x, y], "tinggi": 40}] (opsional, pin terkunci),
@@ -85,6 +91,18 @@ from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
 from renderer_opsi_c import (buat_label_layer, cek_piksel_opsi_c,
                              render_opsi_c)  # noqa: E402
 from wash_warna import cek_deklarasi_wash  # noqa: E402
+from tier_render import canonical_negara  # noqa: E402
+_BANNER = os.path.normpath(os.path.join(
+    _HERE, "..", "..", "..", "..", "03-raw-asset",
+    "banner-label", "creator", "scripts"))
+sys.path.insert(0, _BANNER)
+from banner_layers import (bentuk_dari_nama,  # noqa: E402
+                           cek_tabrakan_kain)
+_SHIELD = os.path.normpath(os.path.join(
+    _HERE, "..", "..", "..", "..", "03-raw-asset", "shield",
+    "creator", "scripts"))
+sys.path.insert(0, _SHIELD)
+from shield_flag_coa import validasi_coa_party  # noqa: E402
 
 
 def _mode_uji(beat, cli=False):
@@ -210,11 +228,38 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
                 if it.get("coa_centered") is not True or \
                         not isinstance(it.get("margin_px"),
                                        (int, float)) or \
+                        isinstance(it.get("margin_px"), bool) or \
                         it["margin_px"] < 8:
                     raise ValueError(
                         "banner %r CoA wajib centered "
                         "margin>=8px [LOCKED 19:23]"
                         % it.get("pihak"))
+                # Jalur still = jalur sekuens (vonis Skipper
+                # 2026-12-28 19:22 "Pernaiki lagi"): checklist
+                # CoA + sumber_coa wajib, PARTIES dicocokkan
+                # (Mamluk berlabel coa FAIL), anti-tabrakan
+                # warna kain dijalankan atas layer terbuka
+                # (England bertabrakan FAIL render still).
+                if not it.get("coa_id") or \
+                        it.get("checklist_coa") is not True or \
+                        it.get("sumber_coa") not in ("coa", "flag"):
+                    raise ValueError(
+                        "banner %r wajib coa_id + "
+                        "checklist_coa:true + sumber_coa "
+                        "coa|flag [TERKUNCI 2026-12-28 "
+                        "16:44 + 17:26]" % it.get("pihak"))
+                _neg = (it.get("negara") or it.get("induk")
+                        or it.get("pihak"))
+                _err = validasi_coa_party(
+                    canonical_negara(_neg) or _neg,
+                    it.get("coa_id"), it.get("sumber_coa"),
+                    coa_id_wajib_cocok=False)
+                if _err:
+                    raise ValueError(
+                        "banner %r %s (PARTIES dicocokkan di "
+                        "renderer still, vonis 2026-12-28 "
+                        "19:22 \"Pernaiki lagi\")"
+                        % (it.get("pihak"), _err))
                 l1 = Image.open(aset(it["layer1"])).convert("RGBA")
                 l2 = Image.open(aset(it["layer2"])).convert("RGBA")
                 if l1.size != l2.size:
@@ -227,6 +272,16 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
                 if any(sudut):
                     raise ValueError("banner layer1 alpha "
                                      "tidak bersih %r" % sudut)
+                _tabrak = cek_tabrakan_kain(
+                    l1, l2, it.get("bentuk")
+                    or bentuk_dari_nama(it.get("layer1")))
+                if _tabrak:
+                    raise ValueError(
+                        "banner %r %s (anti-tabrakan kain "
+                        "dijalankan di renderer still, vonis "
+                        "2026-12-28 19:22 \"Pernaiki lagi\")"
+                        % (it.get("pihak"),
+                           "; ".join(_tabrak)))
                 im = l1.copy(); im.alpha_composite(l2)
             else:
                 im = Image.open(aset(it["aset"])).convert("RGBA")

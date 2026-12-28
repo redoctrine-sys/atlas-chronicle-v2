@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [1.18.9] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:22 WIB persis: "Pernaiki lagi". Tanpa push.
+- What: jalur still render_frame_peta.py menjalankan validasi PARTIES coa_id/sumber_coa (checklist CoA wajib, Mamluk berlabel coa FAIL) dan anti-tabrakan warna kain atas layer terbuka (kain/CoA bertabrakan FAIL), sama dengan sekuens/gate 04/adapter; tes negatif still Mamluk/tanpa-checklist/kain-merah di test_render_frame_banner.
+- Why: catatan tersisa review ulang Sonnet — renderer still hanya cek CoA centered/margin, banner bertabrakan atau sumber salah bisa lolos frame still.
+
 ## [1.18.8] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.

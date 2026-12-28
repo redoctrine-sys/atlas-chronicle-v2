@@ -1,5 +1,23 @@
 # Changelog — story-and-shots
 
+## [2.16.2] - 2026-12-28
+
+- Who: Kowalski, Vonis Skipper 2026-12-28 16:44 WIB persis: "Aturannya juga. Penggunaan banner type harus udah checklist dengan COA nya dan pastikan unit dengan bannernya konsisten sepanjang episode. Dan harus berbeda antara unit 1 dan lainnya. Jkka ada 2 unit dari negara atau vassal yang sama pastikan colour benderanya sama namun logonya beda"; lalu "Push dong dan beri catatan" 16:44 WIB.
+- What: skema unit_id/negara/coa_id/checklist_coa + gate 04 lintas-beat FAIL ganti banner/identik/warna beda/logo sama/tanpa checklist.
+- Why: banner type terchecklist CoA, konsisten per unit sepanjang episode, berbeda antar-unit, negara/vassal sama warna sama logo beda; set 87 file tetap UJI belum terkunci asetnya.
+
+## [2.16.1] - 2026-12-28
+
+- Who: Kowalski, Vonis kunci Skipper 2026-12-28 16:42 WIB persis: "Nice kunci" atas klip contoh banner kain jejak dotted dua jenis UJI sha256 608daf7138f9d0347a8589a13f6a1d075c15cbaac65444b345a7b34476bded66 (6,0 dtk 1920x1080@24; (a) Hamadan->Baghdad kota utama, (b) Hamadan->Khuzistan wilayah naskah). Tanpa push.
+- What: skema pasukan[].jejak terkunci; gate jenis kota-utama/wilayah-naskah tetap.
+- Why: propagasi kunci ke skill/shot-plan/renderer/QC + recheck 3x; jangan klaim set banner 87 file terkunci.
+
+## [2.16.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 16:32 WIB banner kain + jejak dotted. Desain UJI, tanpa push.
+- What: manifest-contract `pasukan[].jejak{dari,ke}` kota-utama/wilayah-naskah; gate shotplan_check FAIL jenis asing/wilayah tak disebut VO/lonlat hilang/jejak di war-micro.
+
+
 ## [2.15.12] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 15:17 WIB persis: "Oke terapkan" (preventif Sonnet tidak terlalu spesifik + pendapat Kowalski). Tanpa commit/push.

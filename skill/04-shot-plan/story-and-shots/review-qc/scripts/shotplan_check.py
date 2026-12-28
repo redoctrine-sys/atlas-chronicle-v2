@@ -557,6 +557,36 @@ def check_furniture(k, b, fails, warns, held, stage):
         fails.append(f"{k}: pasukan[] on non-map beat; troop units "
                      "are map content (banner cloth kontinu, troop "
                      "block + leader shield war/micro, §1A)")
+    # Jejak dotted banner kain (vonis Skipper 2026-12-28 16:32 WIB):
+    # asal/tujuan hanya kota-utama atau wilayah-naskah (nama di VO).
+    for _p in pasukan_data:
+        _j = _p.get("jejak")
+        if _j is None:
+            continue
+        if war_micro or b.get("peran") != "peta":
+            fails.append(f"{k}: pasukan {_p.get('pihak')} jejak dotted "
+                         "di luar world map zoom kontinu (banner kain "
+                         "world-theatre saja, vonis 2026-12-28 16:32)")
+        if _p.get("wujud") not in (None, "banner"):
+            fails.append(f"{k}: pasukan {_p.get('pihak')} jejak dotted "
+                         f"wujud {_p.get('wujud')!r} bukan banner")
+        if not isinstance(_j, dict):
+            fails.append(f"{k}: pasukan {_p.get('pihak')} jejak bukan objek")
+            continue
+        for _sisi in ("dari", "ke"):
+            _t = _j.get(_sisi)
+            if not isinstance(_t, dict) or _t.get("jenis") not in (
+                    "kota-utama", "wilayah-naskah") or not _t.get("nama") \
+                    or not (isinstance(_t.get("lonlat"), (list, tuple))
+                            and len(_t["lonlat"]) == 2):
+                fails.append(f"{k}: pasukan {_p.get('pihak')} jejak.{_sisi} "
+                             "wajib {jenis: kota-utama|wilayah-naskah, "
+                             "nama, lonlat[2]} (vonis 2026-12-28 16:32)")
+            elif _t["jenis"] == "wilayah-naskah" and str(
+                    _t["nama"]).lower() not in str(b.get("vo") or "").lower():
+                fails.append(f"{k}: pasukan {_p.get('pihak')} jejak.{_sisi} "
+                             f"wilayah-naskah {_t['nama']!r} tidak disebut "
+                             "di VO beat (wilayah spesifik naskah saja)")
     simbol_jenis = {s.get("jenis") for s in b["simbol"]
                     if isinstance(s, dict)} \
         if isinstance(b.get("simbol"), list) else set()
@@ -818,8 +848,25 @@ def check_lane_a(k, b, stage, fails, warns, held):
                     fails.append(f"{k}: pasukan {pihak!r} banner wajib layer1_ref+layer2_ref terpisah (struktur dua layer; set banner UJI belum dikunci)")
                 if banner.get("coa_centered") is not True or not isinstance(banner.get("margin_px"), (int, float)) or banner["margin_px"] < 8:
                     fails.append(f"{k}: pasukan {pihak!r} banner CoA wajib centered margin>=8px (struktur dua layer; set banner UJI belum dikunci)")
-            banner_forms.append((pihak, banner.get("bentuk"),
-                                 banner.get("warna_kain")))
+                # Banner-CoA-konsistensi [TERKUNCI Skipper 2026-12-28
+                # 16:44 WIB]: checklist CoA + identitas unit/negara.
+                if not banner.get("coa_id") or banner.get("checklist_coa") is not True:
+                    fails.append(f"{k}: pasukan {pihak!r} banner tanpa checklist CoA (coa_id + checklist_coa: true wajib, vonis Skipper 2026-12-28 16:44)")
+                if not (p.get("unit_id") or p.get("unit") or p.get("pemimpin")):
+                    fails.append(f"{k}: pasukan {pihak!r} banner tanpa identitas unit (unit_id/unit/pemimpin wajib agar konsistensi episode bisa dicek, vonis 16:44)")
+                if not (p.get("negara") or p.get("induk") or pihak):
+                    fails.append(f"{k}: pasukan {pihak!r} banner tanpa negara/vassal (negara/induk/pihak wajib, vonis 16:44)")
+            banner_forms.append({
+                "unit": p.get("unit_id") or p.get("unit") or
+                        (f"{p.get('pemimpin')}|{pihak}" if p.get("pemimpin") else None),
+                "negara": p.get("negara") or p.get("induk") or pihak,
+                "pihak": pihak,
+                "tanda": (banner.get("bentuk"), banner.get("warna_kain"),
+                          banner.get("tekstur"), banner.get("layer1_ref"),
+                          banner.get("coa_id") or banner.get("layer2_ref")),
+                "warna": banner.get("warna_kain"),
+                "logo": banner.get("coa_id") or banner.get("layer2_ref"),
+            })
         if p.get("kata_pemicu") and not word_in(p["kata_pemicu"],
                                                 b.get("vo")):
             warns.append(f"{k}: pasukan {pihak!r} kata_pemicu "
@@ -2995,17 +3042,25 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 continue
             if p.get("gerak") is not True and p.get("kontak") is not True:
                 fails.append(f"{k}: troop party {p.get('pihak')!r} idle+no contact: do not draw/legend")
-        for pihak, bentuk, warna in check_lane_a(k, b, stage, fails,
-                                                 warns, held):
-            if pihak is None or (bentuk is None and warna is None):
+        for rec in check_lane_a(k, b, stage, fails, warns, held):
+            # Banner-CoA-konsistensi [TERKUNCI Skipper 2026-12-28
+            # 16:44 WIB] lintas-beat sepanjang episode.
+            unit, negara = rec["unit"], rec["negara"]
+            if unit is None:
                 continue
-            tetap = banner_tetap.setdefault(pihak, (bentuk, warna))
-            if tetap != (bentuk, warna):
-                warns.append(f"{k}: banner {pihak!r} bentuk/warna "
-                             f"{(bentuk, warna)} differs from earlier "
-                             f"{tetap}; banner form+cloth colour stay "
-                             "fixed per party per episode [TEST "
-                             "pending Skipper choice: warns]")
+            tetap = banner_tetap.setdefault(unit, rec)
+            if tetap["tanda"] != rec["tanda"]:
+                fails.append(f"{k}: unit {unit!r} ganti banner tengah episode {tetap['tanda']} -> {rec['tanda']}; unit dengan bannernya konsisten sepanjang episode (vonis Skipper 2026-12-28 16:44)")
+            for lain_unit, lain in banner_tetap.items():
+                if lain_unit == unit:
+                    continue
+                if lain["tanda"] == rec["tanda"]:
+                    fails.append(f"{k}: unit {unit!r} dan {lain_unit!r} banner identik; banner harus berbeda antara unit satu dan lainnya (vonis 16:44)")
+                if negara is not None and lain["negara"] == negara:
+                    if lain["warna"] != rec["warna"]:
+                        fails.append(f"{k}: unit {unit!r} dan {lain_unit!r} negara/vassal sama {negara!r} warna bendera beda {lain['warna']!r} vs {rec['warna']!r}; warna bendera sama (vonis 16:44)")
+                    if lain["logo"] is not None and lain["logo"] == rec["logo"]:
+                        fails.append(f"{k}: unit {unit!r} dan {lain_unit!r} negara/vassal sama {negara!r} logo sama {rec['logo']!r}; logo harus beda (vonis 16:44)")
         kartu = b.get("kartu") if isinstance(b.get("kartu"), dict) else {}
         if kartu.get("varian") == "scroll" and kartu.get("border"):
             if kartu["border"] == prev_scroll_border:

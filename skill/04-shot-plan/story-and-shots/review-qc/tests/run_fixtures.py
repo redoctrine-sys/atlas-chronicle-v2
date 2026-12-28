@@ -490,11 +490,11 @@ def main():
         # troop-block furniture is.
         m = copy.deepcopy(good); m["beats"][1]["furniture"].append("banner")
         m["beats"][1]["kredit_game"] = "ck3"
-        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
+        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "unit_id": "mongol-1", "negara": "mongol", "gerak": True,
                                      "wujud": "banner",
                                      "posisi": {"lonlat": [46.0, 34.0], "tinggi": 180},
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True}}]
         rc, out = probe(manifest=m)
         expect("04-F/H banner cloth + pasukan[] on kontinu PASSes §1A (reversed)",
                rc == 0 and "FAIL" not in out, out)
@@ -1007,11 +1007,11 @@ def main():
                rc == 1 and "kepung" in out, out)
         m = copy.deepcopy(good); m["beats"][1]["kredit_game"] = "ck3"
         m["beats"][1]["furniture"] += ["banner", "banner-nama"]
-        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
+        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "unit_id": "mongol-1", "negara": "mongol", "gerak": True,
                                      "wujud": "banner",
                                      "posisi": {"lonlat": [46.0, 34.0], "tinggi": 180},
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True}}]
         m["beats"][1]["identitas_pihak"] = [
             {"pihak": "mongol", "cara": "banner-nama"}]
         rc, out = probe(manifest=m)
@@ -1053,10 +1053,10 @@ def main():
                rc == 1 and "conflicts with kartu_tokoh_variasi" in out, out)
         m = copy.deepcopy(good); m["beats"][1]["kredit_game"] = "ck3"
         m["beats"][1]["furniture"] += ["banner", "contact"]
-        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "gerak": True,
+        m["beats"][1]["pasukan"] = [{"pihak": "mongol", "unit_id": "mongol-1", "negara": "mongol", "gerak": True,
                                      "kontak": True, "wujud": "banner",
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True}}]
         rc, out = probe(manifest=m)
         expect("04-I contact on kontinu WARNs [TEST pending Skipper], PASS",
                rc == 0 and "contact mark on kontinu" in out, out)

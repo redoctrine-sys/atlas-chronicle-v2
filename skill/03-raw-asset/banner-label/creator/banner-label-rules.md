@@ -414,3 +414,67 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   menolak entri `-uji-` berstatus locked). Jangan tulis
   set UJI ini sebagai aset terkunci di plan/manifest/
   laporan sebelum vonis kunci Skipper berikutnya.
+## Banner kain + jejak dotted [TERKUNCI Skipper 2026-12-28 16:42 WIB "Nice kunci"]
+
+"Nah banner kain itu digunakan pada world map zoom. Sebagai penanda unit pasukan atau leader yang akan melakukan suatu tindakan terhadap wilayah lain. Aku ingkn ada animasi jejak pergerakannya dari unit ini berupa garis bulat bulat. Asal garisnya dari a. Kota utama ke kota utama b. Dari dan ke wilayah spesifik yang disebutkan di naskah"
+
+- Fungsi: banner kain di world map zoom (zoom kontinu jauh/menengah,
+  bukan war/micro) menandai unit pasukan/leader yang **akan bertindak**
+  terhadap wilayah lain. Banner bukan penanda garnisun diam dan bukan
+  dekorasi wilayah.
+- Jejak pergerakan: garis **bulat-bulat (dotted)** teranimasi dari
+  titik asal ke titik tujuan, digambar bertahap mengikuti kata pemicu
+  VO (draw-on), bukan muncul utuh sekaligus. Banner unit bergerak
+  mengikuti ujung jejak; jejak yang sudah dilewati tetap terbaca
+  sampai beat selesai lalu hilang bersama banner (tidak permanen).
+- Asal/tujuan garis hanya dua jenis, dinyatakan di shot-plan
+  `pasukan[].jejak{dari,ke}`, tidak dikarang renderer:
+  a. `kota-utama` -> `kota-utama` (kota penting/utama kedua pihak);
+  b. `wilayah-naskah` -> `wilayah-naskah` (wilayah spesifik yang
+     disebutkan naskah/VO beat itu; nama wajib cocok kata VO).
+  Campuran a/b sah bila naskah menyebutnya (mis. kota utama ke wilayah
+  spesifik). Titik tanpa nama+lonlat FAIL gate.
+- Warna jejak = warna pihak (aksen banner), kontras terhadap
+  land/sea/wash; bukan biru laut. Titik bulat, bukan garis solid,
+  bukan panah gradasi war (itu panah-gerak war/micro).
+- Status model: TERKUNCI. Vonis kunci Skipper 2026-12-28 16:42 WIB persis: "Nice kunci" atas klip contoh banner kain jejak dotted dua jenis UJI sha256 608daf7138f9d0347a8589a13f6a1d075c15cbaac65444b345a7b34476bded66 (6,0 dtk 1920x1080@24; (a) Hamadan->Baghdad kota utama, (b) Hamadan->Khuzistan wilayah naskah).
+  Rekomendasi yang tampil di contoh ikut terkunci: titik sedang
+  jarak rapat tidak menyatu, busur landai, banner ikut ujung
+  jejak, jejak bertahan selama beat lalu hilang bersama banner.
+- Angka model terkunci dari contoh itu (asal: asal-aset contoh
+  2026-12-28, sebelumnya angka checker [TEST]): radius titik 9px,
+  jarak pusat titik 31px, lengkung busur 0,12. Rumah angka:
+  `motion/creator/scripts/jejak_banner.py`
+  (RADIUS_TITIK/JARAK_TITIK/LENGKUNG); mengubahnya = vonis baru.
+- Status set file banner kain 87 file (65 base variasi + 10 contoh
+  pihak + 12 layer/composite empat pihak): tetap
+  `status_kunci: "UJI"`, BELUM terkunci asetnya. Vonis "Nice kunci"
+  mengunci model pemakaian banner kain + jejak dotted, bukan
+  mengunci set 87 file itu; jangan klaim set terkunci dan jangan
+  tampilkan sebagai terkunci sebelum vonis kunci set tersendiri.
+  Banner Mongol composite di contoh pun aset UJI.
+
+
+## Banner type + CoA + konsistensi unit [TERKUNCI Skipper 2026-12-28 16:44 WIB]
+
+Vonis persis: "Aturannya juga. Penggunaan banner type harus udah checklist dengan COA nya dan pastikan unit dengan bannernya konsisten sepanjang episode. Dan harus berbeda antara unit 1 dan lainnya. Jkka ada 2 unit dari negara atau vassal yang sama pastikan colour benderanya sama namun logonya beda"
+
+- Pemakaian banner type wajib **checklist dengan CoA-nya**:
+  deklarasi `pasukan[].banner{..., coa_id, checklist_coa: true}`
+  (logo = `coa_id`, boleh sama dengan `layer2_ref`); banner tampil
+  tanpa `coa_id` atau tanpa `checklist_coa: true` FAIL gate 04.
+- Identitas unit dinyatakan `pasukan[].unit_id` (fallback `unit`,
+  lalu `pemimpin`+`pihak`) dan negara/vassalnya
+  `pasukan[].negara` (fallback `induk`, lalu `pihak`); banner tampil
+  tanpa identitas unit/negara FAIL — konsistensi tidak bisa dicek
+  tanpa identitas, tidak dikarang gate.
+- **Unit yang sama bannernya konsisten sepanjang episode**: tanda
+  tangan banner (bentuk, warna_kain, tekstur, layer1_ref,
+  coa_id/layer2_ref) tidak berubah antar-beat; ganti tengah episode
+  FAIL.
+- **Banner berbeda antara unit satu dan lainnya**: dua unit berbeda
+  dengan tanda tangan banner identik FAIL.
+- **Dua unit dari negara/vassal yang sama: warna bendera sama,
+  logo beda** — `warna_kain` berbeda FAIL, `coa_id` sama FAIL.
+- Set 87 file banner kain tetap UJI; aturan ini mengunci pemakaian
+  dan konsistensinya, bukan mengunci set asetnya.

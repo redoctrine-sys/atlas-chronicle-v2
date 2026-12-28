@@ -1,5 +1,23 @@
 # Changelog — banner-label
 
+## [1.19.2] - 2026-12-28
+
+- Who: Kowalski, Vonis Skipper 2026-12-28 16:44 WIB persis: "Aturannya juga. Penggunaan banner type harus udah checklist dengan COA nya dan pastikan unit dengan bannernya konsisten sepanjang episode. Dan harus berbeda antara unit 1 dan lainnya. Jkka ada 2 unit dari negara atau vassal yang sama pastikan colour benderanya sama namun logonya beda"; lalu "Push dong dan beri catatan" 16:44 WIB.
+- What: seksi banner type + CoA + konsistensi unit terkunci; set 87 file tetap UJI.
+- Why: banner type terchecklist CoA, konsisten per unit sepanjang episode, berbeda antar-unit, negara/vassal sama warna sama logo beda; set 87 file tetap UJI belum terkunci asetnya.
+
+## [1.19.1] - 2026-12-28
+
+- Who: Kowalski, Vonis kunci Skipper 2026-12-28 16:42 WIB persis: "Nice kunci" atas klip contoh banner kain jejak dotted dua jenis UJI sha256 608daf7138f9d0347a8589a13f6a1d075c15cbaac65444b345a7b34476bded66 (6,0 dtk 1920x1080@24; (a) Hamadan->Baghdad kota utama, (b) Hamadan->Khuzistan wilayah naskah). Tanpa push.
+- What: model banner kain + jejak dotted terkunci; angka 9/31/0,12 terkunci dari contoh; set 87 file tetap UJI belum terkunci asetnya.
+- Why: propagasi kunci ke skill/shot-plan/renderer/QC + recheck 3x; jangan klaim set banner 87 file terkunci.
+
+## [1.19.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 16:32 WIB persis soal banner kain world map zoom + jejak dotted kota utama/wilayah naskah. Desain UJI, belum vonis mata, tanpa push.
+- What: banner-label-rules seksi Banner kain + jejak dotted; set banner tetap UJI.
+
+
 ## [1.18.2] - 2026-12-28
 
 - Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.

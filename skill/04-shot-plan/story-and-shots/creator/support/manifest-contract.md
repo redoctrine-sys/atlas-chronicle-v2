@@ -60,7 +60,7 @@ lolos 04 tidak boleh gagal 08 hanya karena nama field.
 | Penanda zoom | `zoom.jenis: kontinu\|war\|micro` (08 membaca `level` setara; `world` = ujung zoom kontinu, bukan kategori frame) | `level: region\|tactical` superseded, FAIL |
 | Model 30s §1O | Beat **kontinu** wajib `model_acuan: "prolog-30s-manual"` + `deklarasi_model_30s{...}` lengkap; hilang/tidak lengkap FAIL di 04 dan 08. Beat **war/micro tanpa deklarasi 30s lolos** gate model 30s (road dilarang §1G, base generatif — deklarasi 30s di sana hanya bisa palsu); aturan war/micro lain tetap berlaku | — |
 | Environment ≤5% | `environment_overlay{frame_px:[W,H], bbox_terburuk:[{jenis,bbox_px:[x0,y0,x1,y1]}]}`; checker menghitung persennya (jumlah luas bbox frame terburuk / luas frame, tumpang-tindih dobel) | `environment_persen` (dan `environment_pct`/`persen_environment`/`environment_screen_pct`, `inventaris_aset.environment.persen`) angka jadi: 08 menerimanya sebagai cadangan, 04 WARN dan tetap mewajibkan overlay; dinyatakan bersama overlay tetapi beda >0,1 poin FAIL |
-| Banner dua layer | `pasukan[].banner{bentuk, warna_kain, tekstur, layer1_ref, layer2_ref, coa_centered, margin_px}`; banner tampil (furniture `banner` / `wujud: banner`) tanpa deklarasi ini FAIL di 04 dan 08 | Field atas `banner[].layer1`/`layer2` (+`coa_centered`, `margin_px`): 08 menerimanya, 04 WARN; isinya tetap dicek |
+| Banner dua layer | `pasukan[].banner{bentuk, warna_kain, tekstur, layer1_ref, layer2_ref, coa_centered, margin_px, coa_id, checklist_coa}` + `pasukan[].unit_id` + `pasukan[].negara`; banner tampil (furniture `banner` / `wujud: banner`) tanpa deklarasi ini FAIL di 04 dan 08. Aturan banner-CoA-konsistensi [TERKUNCI Skipper 2026-12-28 16:44 WIB persis: "Aturannya juga. Penggunaan banner type harus udah checklist dengan COA nya dan pastikan unit dengan bannernya konsisten sepanjang episode. Dan harus berbeda antara unit 1 dan lainnya. Jkka ada 2 unit dari negara atau vassal yang sama pastikan colour benderanya sama namun logonya beda"]: checklist CoA wajib (`coa_id` + `checklist_coa: true`), unit sama banner konsisten sepanjang episode, banner antar-unit berbeda, negara/vassal sama warna bendera sama logo beda — pelanggaran FAIL gate 04 lintas-beat | Field atas `banner[].layer1`/`layer2` (+`coa_centered`, `margin_px`): 08 menerimanya, 04 WARN; isinya tetap dicek |
 | Subtitle | `subtitle_kartu[]{teks, mulai_detik, selesai_detik}` kartu detik tetap: **boleh banyak asal satu pada satu waktu** (interval tidak tumpang tindih, kartu berganti di dalam beat sah); `furniture_tunggal{subtitle:1}` berarti satu tampil pada satu waktu, bukan satu kartu per beat. Fill kanonik bersarang `deklarasi_warna.subtitle_fill` | `subtitle`/`subtitle_teks`/`teks_subtitle` daftar kartu berwaktu sama diceknya; daftar string >1 tanpa waktu FAIL (tidak membuktikan satu-pada-satu-waktu); `subtitle_fill` lepas alias lama. **Pemilik burn-in subtitle = assembly 07** [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"]: header `subtitle_dibakar_di: "07-assembly"`, segmen 05 `subtitle_terbakar: false` kecuali `mode_uji: true` (pratinjau UJI) |
 | Ambang merah chip | Satu konstanta checker `model_30s.AMBANG_MERAH_*` (R≥120, selisih ≥50) dipakai 04 dan 08; angka checker, bukan angka Skipper | — |
 
@@ -283,6 +283,18 @@ v3 memakai fixture dummy panel/mask, mode_uji, HELD FINAL
   1 usulan rencana keputusan 8): adapter memvalidasi
   posisi + menyatakan NOT MEASURED di report, banner
   still di-rename `layer1_ref/layer2_ref → layer1/layer2`.
+- `pasukan[].jejak{dari{jenis,nama,lonlat}, ke{jenis,nama,lonlat},
+  kata_pemicu}` [TERKUNCI Skipper 2026-12-28 16:42 WIB "Nice kunci",
+  klip contoh sha 608daf71; vonis asal 16:32 WIB]:
+  banner kain world map zoom menandai unit pasukan/leader yang akan
+  bertindak terhadap wilayah lain, dengan animasi jejak garis
+  bulat-bulat (dotted) dari asal ke tujuan. `jenis` hanya
+  `kota-utama` (kota utama ke kota utama) atau `wilayah-naskah`
+  (dari/ke wilayah spesifik yang disebutkan naskah; `nama` wajib
+  muncul di VO beat). `lonlat` wajib, posisi tidak dikarang adapter.
+  Jejak hanya pada `wujud: banner` beat peta kontinu; di war/micro
+  FAIL (di sana troop + leader shield). Tanpa `jejak` = banner tanpa
+  garis, sah hanya bila unit belum bergerak di beat itu.
 - `chip_tengah[]{detik, teks, tahun_berubah}` chip tahun
   berubah di tengah beat (detik urut naik di dalam beat);
   chip awal beat dihitung adapter dari `tahun_layar` +

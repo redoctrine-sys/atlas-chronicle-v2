@@ -2,7 +2,7 @@
 """Tes checklist pra-tampil (preventif cacat, Skipper 2026-12-28
 08:39 WIB): asal-aset lengkap PASS, hilang satu butir FAIL menyebut
 butirnya, butir tanpa hasil FAIL, hasil FAIL ditolak, template
-memuat 28 butir dan template kosong belum lulus."""
+memuat 30 butir (butir 29 jejak-banner-dotted 16:42, butir 30 banner-coa-konsistensi 16:44) dan template kosong belum lulus."""
 import os
 import subprocess
 import sys
@@ -16,7 +16,7 @@ from checklist_pra_tampil import (BUTIR_MANUAL, BUTIR_WAJIB,  # noqa: E402
                                   periksa, templat, tulis_hasil)
 
 KUNCI = [k for k, _ in BUTIR_WAJIB]
-assert len(KUNCI) == 28, KUNCI
+assert len(KUNCI) == 30, KUNCI
 
 
 def jalankan(teks):
@@ -96,7 +96,7 @@ kode, keluar = jalankan(asal_aset(
     hasil={"sungai-garis": "FAIL sungai hilang PASS deklarasi"}))
 assert kode == 1 and "sungai-garis" in keluar, (kode, keluar)
 
-# Template: memuat 28 butir persis; template kosong belum lulus.
+# Template: memuat 30 butir (butir 29 jejak-banner-dotted 16:42, butir 30 banner-coa-konsistensi 16:44) persis; template kosong belum lulus.
 r = subprocess.run([sys.executable, SKRIP, "--template"],
                    capture_output=True, text=True)
 assert r.returncode == 0, r.stderr

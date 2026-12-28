@@ -49,8 +49,11 @@ live in `../flag/` and `../coa/`, shield tokens in
   base whose cloth does not collide with the CoA under
   the anti-collision rule below, then stack the CoA.
   White background lifted by flood-fill from the edge,
-  banner not patched. Render:
-  `creator/scripts/banner_pinterest.py --alpha-dir result`.
+  banner not patched. Render script lama
+  `banner_pinterest.py` sudah dihapus (superseded,
+  riwayat git saja; review Sonnet 2026-12-28 B6) —
+  bentuk ini bukan model aktif, jangan render ulang
+  dari rujukan ini.
 - Vintage heraldic gonfalon form [SUPERSEDED 2026-12-26 by
   Gemini shape set below; LOCKED Skipper 2026-12-26
   11:29 WIB]: pin
@@ -82,8 +85,9 @@ live in `../flag/` and `../coa/`, shield tokens in
   stack the CoA. White background lifted by flood-fill
   from the edge, banner not patched. This replaces the
   first-pin gonfalon form above as the banner model;
-  older assets are kept, not deleted. Render:
-  `creator/scripts/banner_pinterest2.py --alpha-dir result`.
+  older assets are kept, not deleted. Render script lama
+  `banner_pinterest2.py` sudah dihapus (superseded,
+  riwayat git saja; B6) — bukan model aktif.
 - Gemini banner shape set [SUPERSEDED 2026-12-26 by detailed
   Gemini set with bearer below; LOCKED Skipper 2026-12-26
   11:33 WIB]: "lah? minta gemini aja yang generate via
@@ -251,7 +255,13 @@ live in `../flag/` and `../coa/`, shield tokens in
   Teutonic cloth darkened (red-on-red and white-on-white
   collisions); Abbasid, Mamluk and Rum party cloth unchanged.
   Per-party dominant/significant/cloth values are recorded in
-  `result/MANIFEST.json`.
+  `result/MANIFEST.json`. Jalur aktif dua layer menegakkannya
+  di `banner_layers.check_layers` (warna kain dominan layer1
+  di cloth_bbox vs warna signifikan CoA layer2 terpasang;
+  review Sonnet raw1-5 B2, vonis Skipper 2026-12-28 18:42
+  "Perbaiki") — contoh UJI yang kainnya bertabrakan FAIL
+  gate sampai kain diganti, bukan lolos karena set lama
+  pernah memeriksa cloth_colour.
 - Legend shows drawn symbols/parties only, cross-checked
   with typography. Labels never cover the location they
   name. Code: `creator/scripts/banner_troop.py`,
@@ -379,6 +389,14 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   per label: `banner_nama{party, coa_id, checklist_coa:
   true, line, lebar_px, aset_ref, coa_ref}`; tanpa CoA
   terchecklist ditolak (aturan banner-CoA 16:44).
+  `coa_id`+`sumber_coa` banner-nama wajib cocok
+  `PARTIES` di `../shield/creator/scripts/shield_flag_coa.py`
+  (`validasi_coa_party`: coa_id = file sumber/token shield/
+  `shield-<party>`, sumber = `coa` CK3 atau `flag` EU4 —
+  Mamluk/Teutonic wajib `flag`); party tak terpetakan FAIL,
+  bukan dikarang (B4/C1 review Sonnet raw1-5, vonis Skipper
+  2026-12-28 18:42 "Perbaiki"). Gate 04 + adapter
+  plan_ke_beat + renderer grammar menegakkannya.
   Lebar plakat prolog: contoh awal 560/450/560px ->
   50% -> +20% = 336/270/336px pada frame_km acuan
   2000, disimpan di data shot-plan per label (lingkup
@@ -425,7 +443,11 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   ganti pihak = ganti layer 2 saja. Build/gate:
   `creator/scripts/banner_layers.py`
   (`build_layers`/`check_layers`), test
-  `review-qc/tests/test_banner_layers.py`.
+  `review-qc/tests/test_banner_layers.py`. Bbox kain
+  (`cloth_bbox`) dari siluet alpha zona bendera, bukan
+  saturasi: kain abu/hitam/krem polos wajib terbaca
+  (review Sonnet 2026-12-28 B3, dites sintetis + aset
+  nyata hravenian abu/hitam/krem = bbox merah).
 
 - Status kunci set banner dua layer [LOCKED Skipper
   2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"
@@ -472,6 +494,24 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   jarak pusat titik 31px, lengkung busur 0,12. Rumah angka:
   `motion/creator/scripts/jejak_banner.py`
   (RADIUS_TITIK/JARAK_TITIK/LENGKUNG); mengubahnya = vonis baru.
+- Sambungan renderer [lane B 2026-12-28, review Sonnet B1]:
+  model terkunci ini digambar jalur sah zoom kontinu —
+  adapter `05-motion/creator/scripts/plan_ke_beat.py`
+  meneruskan `pasukan[].banner+jejak` shot-plan menjadi
+  `sekuens.banner[]` (xy_panel per panel, mulai_detik dari
+  kata_ts kata_pemicu, warna_rgb wajib), renderer
+  `grammar_temporal_30s.render_sekuens` memanggil
+  `jejak_banner.gambar_jejak` per frame + composite banner
+  dua layer di layer troop-banner §1N (di atas pin, di
+  bawah label), banner mengikuti ujung jejak, jangkar
+  tengah-bawah sprite, tinggi px layar tetap deklarasi.
+  Sebelum sambungan ini `gambar_jejak` hanya dipanggil
+  test dan adapter menyatakan banner sekuens NOT
+  MEASURED — klaim registri "Otomatis" waktu itu
+  mendahului sambungannya, dikoreksi registri pp.
+  Bukti frame/klip contoh beat UJI menunggu vonis mata
+  Skipper; tes `motion/tests/test_banner_jejak_sekuens.py`
+  + `test_plan_ke_beat.py`.
 - Status set file banner kain 87 file (65 base variasi + 10 contoh
   pihak + 12 layer/composite empat pihak): tetap
   `status_kunci: "UJI"`, BELUM terkunci asetnya. Vonis "Nice kunci"
@@ -502,5 +542,20 @@ Vonis persis: "Aturannya juga. Penggunaan banner type harus udah checklist denga
   dengan tanda tangan banner identik FAIL.
 - **Dua unit dari negara/vassal yang sama: warna bendera sama,
   logo beda** — `warna_kain` berbeda FAIL, `coa_id` sama FAIL.
+- `sumber_coa` banner kain wajib cocok kategori `PARTIES`
+  negara party itu (`validasi_coa_party(...,
+  coa_id_wajib_cocok=False)`: Mamluk/Teutonic `flag`, CK3
+  `coa`); `coa_id` banner kain adalah logo unit sehingga
+  tidak wajib sama file kanonik party (negara sama logo
+  wajib beda di atas). Party/vassal di luar PARTIES cukup
+  kategori coa|flag dinyatakan (B4/C1, vonis 2026-12-28
+  18:42). Gate 04 + `jejak_banner.validasi_banner_unit`.
 - Set 87 file banner kain tetap UJI; aturan ini mengunci pemakaian
   dan konsistensinya, bukan mengunci set asetnya.
+
+## Superseded — aturan troop 19:02-19:03 direvert
+
+Vonis Skipper 2026-12-28 19:12 WIB persis: "Revert kedua
+aturan troop ini". Tinggi banner kain 195px dan titik awal
+jejak.dari pasti/terduga+dasar SUPERSEDED; banner kain
+kembali 260px/1920, jejak.dari bentuk sebelumnya.

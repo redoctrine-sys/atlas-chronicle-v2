@@ -155,4 +155,11 @@ with tempfile.TemporaryDirectory() as _td:
         "import importlib.util; s=importlib.util.spec_from_file_location('sh',%r); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); assert len(m.PARTIES)==18; print('parties ok')" % _shield_py],
         capture_output=True,text=True)
     cek("shield.py PARTIES record importable", r.returncode==0 and "parties ok" in r.stdout, r.stdout+r.stderr)
+# Nama icons-tokens / path sumber lama FAIL (vonis 2026-12-28 18:42).
+bad=copy.deepcopy(GOOD); bad["path"]="20261226-baghdad-icons-tokens-shield-mamluk-flag-coa-alpha.png"
+rc,out=run([bad]); cek("nama icons-tokens shield FAIL",rc==1 and "icons-tokens" in out,out)
+bad=copy.deepcopy(GOOD); bad["source"]="asset eu4/result/eu4/MAM-mamluks.png"
+rc,out=run([bad]); cek("source eu4/result/eu4 lama FAIL",rc==1 and "path lama" in out,out)
+bad=copy.deepcopy(GOOD); bad["source"]="asset ck3/result/ck3/e_mongol_empire-mongol-empire.png"
+rc,out=run([bad]); cek("source ck3/result/ck3 lama FAIL",rc==1 and "path lama" in out,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

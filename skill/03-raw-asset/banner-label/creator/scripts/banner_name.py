@@ -43,7 +43,7 @@ BASE = RESULT / "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png
 FONT = (RAW / "typography/result/font/cormorant-sc"
         / "CormorantSC-SemiBold.ttf")
 SHIELD = (RAW / "shield/result"
-          / "20261226-baghdad-icons-tokens-shield-{}-flag-coa-alpha.png")
+          / "20261226-baghdad-shield-{}-flag-coa-alpha.png")
 INK = (62, 45, 28, 255)
 COA_FACTOR = 1.30 * 1.30 * 0.90 * 0.90   # 1.3689, locked 2026-12-26
 COA_HEIGHT = 1.16 * COA_FACTOR            # x plaque height

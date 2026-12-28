@@ -12,7 +12,18 @@ dan 2"], rules in `../creator/flag-rules.md`.
   source page's own statement.
 - Names specific per tag (`<TAG>-<slug>.png`); no party
   substituted for a missing one, failures listed by tag.
-- EU4 PNGs are 64x64 as served, no alpha invented.
+- EU4 PNGs are 64x64 as served, mode as served: 964 RGB +
+  10 RGBA measured in MANIFEST (GAZ, HOB, HWK, ILI, INN, MJO,
+  MSG, NAK, NEH, SHU); alpha neither invented nor stripped.
+  Fixture FAILs if counts/RGBA names drift from this line
+  (vonis Skipper 2026-12-28 18:42 "Perbaiki").
+- Flag anakronistik: beat periode 1251-1264 (episode 2)
+  tidak memakai flag negara modern/formable pasca-periode;
+  daftar tolak eksplisit 49 tag (USA, AUS, CAN, MEX, dst)
+  satu definisi `../creator/scripts/flag_periode.py`, gate
+  04 shotplan_check + 08 gate_aturan FAIL, aturan di
+  `../creator/flag-rules.md`. Pihak periode = aset pihak
+  persisnya, bukan negara modern penerusnya.
 - A copied EU4 flag is never used as proof of a period
   charge; the shield verified-charge note records
   which charges are historically verified.

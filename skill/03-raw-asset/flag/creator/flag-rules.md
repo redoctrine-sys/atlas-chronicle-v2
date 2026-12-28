@@ -24,8 +24,16 @@ EU4 country flag images.
 
 - EU4 flags copied from eu4db.com `country-tags/` page
   (game version 1.37.5), `/img/flags/<TAG>.webp`, 64x64 as
-  served with no alpha in the source, converted WebP to
-  PNG. EU4DB creators page allows reuse in a guide, video,
+  served, converted WebP to PNG with the mode as served:
+  measured in `result/MANIFEST.json` 964 RGB + 10 RGBA
+  (GAZ-gazikumukh, HOB-hobyo, HWK-hathawekela, ILI-illinois,
+  INN-innu, MJO-majorca, MSG-mississage, NAK-nakawe,
+  NEH-nehiyaw, SHU-shu). Alpha is neither invented nor
+  stripped; a refresh that changes the mode counts or the
+  RGBA names fails `review-qc/tests/run_fixtures.py` until
+  this rule and the checklist are updated in the same package
+  (vonis Skipper 2026-12-28 18:42 WIB "Perbaiki": checklist
+  said no alpha, 10 files are RGBA). EU4DB creators page allows reuse in a guide, video,
   wiki or blog with the page named as source; the
   underlying game art belongs to Paradox Interactive.
 - No licence beyond that statement is claimed anywhere in
@@ -76,6 +84,33 @@ folder. It re-fetches eu4db.com, rewrites `result/` and
 `result/MANIFEST.json`, and prints the total plus every
 failure by tag. A failed fetch is reported, never filled
 from another party.
+
+## Flag anakronistik beat periode [vonis Skipper 2026-12-28 18:42 WIB "Perbaiki"]
+
+Perpustakaan ini memuat flag semua era; set terkunci bukan
+izin tampil di semua beat. Di beat periode 1251–1264
+(episode 2 Baghdad; beat bertahun_layar di rentang itu, atau
+beat episode 2 tanpa tahun), flag negara modern/formable
+pasca-periode FAIL — daftar tolak eksplisit 49 tag di
+`creator/scripts/flag_periode.py` (`FLAG_TOLAK_PERIODE`, satu
+definisi dipakai gate 04 `shotplan_check` dan gate 08
+`gate_aturan`), termasuk USA, AUS Australia, CAN Kanada,
+MEX Meksiko, BRZ, CHL, COL, PEU, VNZ, PRG, CUB, HAT, CAM,
+ALA, CAL, TEX, LOU, FLO, QUE, AOT, NZL, GER, ITA, SPA, RUS,
+GBR, NED, AUH, PRU, GRE, SWI, RMN, ROM, TUR Ottomans, ISR,
+IRQ, SYR, LEB, ARB, PER, EGY, AFG, KOR, KHA, MUG, MNG, QNG,
+YUA Yuan, EIC. Ref nama file `<TAG>-<slug>.png` dan nilai
+party/pihak/negara nama modern sama-sama ditolak; prosa VO
+yang menyebut nama itu tidak digate di sini. Polity yang
+sungguh ada 1251–1264 (England, France, Portugal, Norway,
+Sweden, Scotland, Bulgaria, Serbia, Croatia, Byzantium,
+Holy Roman Empire, Mamluks, Teutonic Order) tidak ada di
+daftar tolak; pihak periode tetap wajib aset pihak persisnya,
+jangan substitusi negara modern penerusnya (Goryeo bukan
+Korea, Mamluk bukan Egypt modern, Mongol bukan Mongolia
+modern). Menambah/mengurangi tag tolak = edit
+`flag_periode.py` + seksi ini paket yang sama, tes negatif
+di fixture flag/04/08.
 
 ## Kapan dipakai
 

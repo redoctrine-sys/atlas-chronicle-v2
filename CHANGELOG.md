@@ -1,5 +1,11 @@
 # Changelog — repository root
 
+## [2026-12-28] Perbaiki review Sonnet raw1-5 lane A (tanpa push)
+
+- Who: Kowalski lane A, review Sonnet 5 kategori raw asset main 2f541d0, vonis Skipper 2026-12-28 18:42 WIB "Perbaiki".
+- What: X1 lisensi frasa kata utuh (limited bukan MIT) + fixture negatif, X2 "belum terkunci" bukan locked (asset_manifest + kontrak); B2 gate banner check_layers anti-tabrakan kain, B5 checklist set gemini-detail terhapus dibersihkan; B4/C1 coa_id+sumber_coa cocok PARTIES shield_flag_coa di gate 04/adapter/renderer/jejak; D1 T3/P3/A3 ditolak gate data-sheets + renderer panel guard mati, fixture GOOD scroll; P1/E1 ukuran pin sheet superseded satu ukuran aktif 58/30/28/22; P2 anchor/capital icon mati dihapus shield+scene kit. Versi banner 1.19.5 coa 1.2.2 shield 1.4.3 data-sheets 4.13.1 environment 6.32.1 city-pin 1.6.1 story-and-shots 2.16.11 motion 1.18.7 scene 1.11.2 video-qa 1.19.12; registri yy checklist 38.
+- Why: aturan terkunci belum dijalankan gate/renderer dan aturan lama hidup berdampingan aturan baru.
+
 ## [2026-12-28] Lima vonis terkunci (lane A: README/reference/04-shot-plan)
 
 - Who: Kowalski lane A, paket lima vonis; Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu".

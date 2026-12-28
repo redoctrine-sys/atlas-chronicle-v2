@@ -55,12 +55,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from banner_layers import shield_file  # noqa: F401  (rumah aktif B6; re-export nama lama)
 from banner_troop import draw_banner
 from coa_placement import place_coa
 
 ROOT = Path(__file__).resolve().parents[2]          # banner-label/
 RAW = ROOT.parent                                    # 03-raw-asset/
-SHIELD = RAW / "shield" / "result"
 W, H = 240, 560
 BANNER_W, BANNER_H = 152, 416                        # 4x acuan 38x104
 POLE_X, BASE_Y = 40, 520
@@ -180,11 +180,6 @@ def cloth_colour(party, shield):
                            "cloth_how": how}
     raise ValueError(f"{party}: no cloth colour passes the "
                      f"CoA collision check vs {significant}")
-
-
-def shield_file(party):
-    return SHIELD / (f"20261226-baghdad-icons-tokens-shield-"
-                     f"{party}-flag-coa-alpha.png")
 
 
 def render(party):

@@ -174,24 +174,75 @@ def main():
         assert bx == [] and any(kata in d
                                 for d in rx["ditolak"]), rx
 
-    # --- banner: sekuens NOT MEASURED, still rename ---
-    pasukan = [{"pihak": "mongol", "gerak": True,
-                "posisi": {"lonlat": [46.0, 34.0],
+    # --- banner kain + jejak sekuens tersambung (B1) ---
+    pasukan = [{"pihak": "mongol", "unit_id": "mongol-1",
+                "negara": "mongol", "wujud": "banner",
+                "gerak": True,
+                "posisi": {"lonlat": [48.51, 34.80],
                            "tinggi": 180},
                 "banner": {
                     "layer1_ref":
                         "fixture/banner-mongol-layer1-dummy",
                     "layer2_ref":
                         "fixture/banner-mongol-layer2-dummy",
-                    "coa_centered": True, "margin_px": 29}}]
+                    "coa_centered": True, "margin_px": 29,
+                    "coa_id": "shield-mongol-flag-coa",
+                    "checklist_coa": True,
+                    "sumber_coa": "coa",
+                    "bentuk": "swallowtail",
+                    "warna_kain": "merah",
+                    "tekstur": "polos"},
+                "jejak": {
+                    "dari": {"jenis": "kota-utama",
+                             "nama": "Hamadan",
+                             "lonlat": [48.51, 34.80]},
+                    "ke": {"jenis": "kota-utama",
+                           "nama": "Baghdad",
+                           "lonlat": [44.36, 33.31]},
+                    "kata_pemicu": "Baghdad",
+                    "durasi_detik": 2.5,
+                    "warna_rgb": [168, 52, 42]}}]
     planb = copy.deepcopy(plan)
     planb["beats"][2]["pasukan"] = copy.deepcopy(pasukan)
     planb["beats"] = [planb["beats"][2]]
     bb, rb = pb.konversi(planb, vo, assets, mode="uji")
-    assert len(bb) == 1
-    assert any("banner" in n and "NOT MEASURED" in n
-               for n in rb["not_measured"]), rb
-    assert "banner" not in bb[0]["sekuens"]
+    assert len(bb) == 1, rb
+    assert not any("banner" in n and "NOT MEASURED" in n
+                   for n in rb["not_measured"]), rb
+    bsek = bb[0]["sekuens"]["banner"][0]
+    assert bsek["layer1"].endswith(
+        "banner-mongol-layer1.png"), bsek
+    assert bsek["status_kunci"] == "UJI"
+    assert len(bsek["xy_panel"]) == len(
+        bb[0]["sekuens"]["panel"]) == 5
+    assert bsek["jejak"]["dari"]["nama"] == "Hamadan"
+    assert bsek["jejak"]["ke"]["nama"] == "Baghdad"
+    # kata_ts fixture: "Baghdad," mulai 1,0s, bukan estimated
+    assert bsek["jejak"]["mulai_detik"] == 1.0, bsek
+    assert bsek["jejak"]["mulai_estimated"] is False
+    assert bsek["jejak"]["warna_rgb"] == [168, 52, 42]
+    assert any(a["jenis"] == "banner-layer1"
+               for a in bb[0]["asal_aset"])
+    # negatif jejak/banner: wilayah tak disebut VO, warna
+    # hilang, checklist CoA hilang -> beat ditolak jelas
+    for mutasi, kata in (
+            (lambda q: q[0]["jejak"]["ke"].update(
+                jenis="wilayah-naskah", nama="Fars"),
+             "wilayah-naskah"),
+            (lambda q: q[0]["jejak"].pop("warna_rgb"),
+             "warna_rgb"),
+            (lambda q: q[0]["banner"].pop("checklist_coa"),
+             "checklist_coa"),
+            (lambda q: q[0]["jejak"].pop("kata_pemicu"),
+             "kata_pemicu")):
+        planx = copy.deepcopy(plan)
+        px = copy.deepcopy(pasukan)
+        mutasi(px)
+        planx["beats"][2]["pasukan"] = px
+        planx["beats"] = [planx["beats"][2]]
+        bx, rx = pb.konversi(planx, vo, assets, mode="uji")
+        assert bx == [] and any(
+            kata in d for d in rx["ditolak"]), (kata, rx)
     still = copy.deepcopy(plan["beats"][2])
     still["zoom"] = {"jenis": "war", "dari": 1, "ke": 1,
                      "gerak": "tahan", "dari_km": 350,
@@ -201,6 +252,7 @@ def main():
     still["mask"] = []
     still.pop("mask_ref")
     still["pasukan"] = copy.deepcopy(pasukan)
+    still["pasukan"][0].pop("jejak")  # jejak kontinu saja
     plans = copy.deepcopy(plan)
     plans["beats"] = [still]
     bs, rs = pb.konversi(plans, vo, assets, mode="uji")
@@ -208,10 +260,21 @@ def main():
     banner = bs[0]["banner"][0]
     assert banner["layer1"].endswith("banner-mongol-layer1.png")
     assert banner["layer2"].endswith("banner-mongol-layer2.png")
-    assert "layer1_ref" not in banner
+    # layer1 hasil rename ref; ref asal tetap dinyatakan
+    # untuk konsistensi banner-CoA lintas beat (16:44)
+    assert banner["layer1_ref"].endswith(
+        "banner-mongol-layer1-dummy")
     assert banner["status_kunci"] == "UJI"
-    assert banner["xy"] == pb.xy_dari_lonlat(
-        46.0, 34.0, still["panel"][0]["bbox"])
+    assert banner["xy"] == pb.xy_dari_lonlat_panel(
+        48.51, 34.80, still["panel"][0])
+    # jejak di beat still/war ditolak (banner kontinu saja)
+    stillj = copy.deepcopy(still)
+    stillj["pasukan"] = copy.deepcopy(pasukan)
+    planj = copy.deepcopy(plan)
+    planj["beats"] = [stillj]
+    bj, rj = pb.konversi(planj, vo, assets, mode="uji")
+    assert bj == [] and any("jejak dotted" in d
+                            for d in rj["ditolak"]), rj
 
     # --- checker 04 memvalidasi field baru ---
     assets_sc = {ref: e for ref, (e, _d) in assets.items()}

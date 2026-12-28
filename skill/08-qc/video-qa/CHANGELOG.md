@@ -1,5 +1,22 @@
 # Changelog — video-qa
 
+## [1.19.14] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:09 WIB persis: "Perbaiki yang basi. Sebenarnta footage ini sebagai data aja ga sih? Jadi tidak diterapkan secara langsung ke video?". Tanpa push.
+- What: registri aab + checklist butir 40 footage-data-saja; tes checklist 40 butir.
+- Why: preventif README basi dan footage tayang langsung tidak terulang.
+
+## [1.19.13] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.
+- What: gate flag_anakronistik gate_aturan (daftar tolak flag_periode.py sama gate 04); registri yy + checklist butir 38 flag-anakronistik-periode; tes checklist 38 butir + test_gate flag anakronistik.
+- Why: preventif flag modern/nama shield lama/path lama/alpha salah ukur.
+
+
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: registri yy + checklist pra-tampil butir 39 perbaiki-review-raw1-5-lane-a; tes checklist 38 butir.
+- Why: preventif cacat review Sonnet raw1-5 lane A tidak terulang diam-diam.
 ## [1.19.11] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:33 WIB persis: "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree". Tanpa push.

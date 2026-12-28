@@ -182,6 +182,22 @@ def main():
     # ---- kontrol positif: non-wash + palet v4 + kompas world
     cek('POSITIF beat world non-wash palet v4 PASS',
         gates_beat(beat_sah()) == set(), str(gates_beat(beat_sah())))
+    # Flag anakronistik (vonis 2026-12-28 18:42 "Perbaiki"):
+    # USA/AUS/CAN/MEX di beat 1258 FAIL flag_anakronistik;
+    # Mamluk pihak periode lolos.
+    for _ref in ('USA-united-states.png', 'AUS-australia.png',
+                 'CAN-canada.png', 'MEX-mexico.png'):
+        _b = beat_sah()
+        _b['inventaris_aset']['flag'] = {
+            'status': 'dipakai', 'ref': _ref}
+        cek('NEGATIF flag anakronistik %s beat 1258 FAIL' % _ref,
+            'flag_anakronistik' in gates_beat(_b),
+            str(gate_aturan.cek_beat_aturan(_b)))
+    _b = beat_sah()
+    _b['inventaris_aset']['flag'] = {
+        'status': 'dipakai', 'ref': 'MAM-mamluks.png'}
+    cek('POSITIF flag Mamluk pihak periode PASS',
+        gates_beat(_b) == set(), str(gates_beat(_b)))
     cek('POSITIF wash negara VO PASS',
         gates_beat(beat_sah(
             negara_vo=['Abbasid'], mask=['Abbasid'],

@@ -586,3 +586,16 @@ wajib [skrip] (manual [manual]); TIDAK DIUKUR/WARISAN bukan
 lulus. Gate 08 membaca data_blok beat, bukan daftar nama
 prolog di engine. Uji blok asing wajib golongkan FAIL:
 cacat sungguhan vs "gate meminta Baghdad".
+
+## Flag anakronistik beat periode (Skipper 2026-12-28 18:42 WIB)
+
+Vonis persis: "Perbaiki". Gate `flag_anakronistik` di
+`gate_aturan.py`: beat periode 1251–1264 yang mereferensi
+flag negara modern/formable pasca-periode (USA, AUS
+Australia, CAN Kanada, MEX Meksiko + daftar tolak eksplisit
+49 tag satu definisi `03-raw-asset/flag/creator/scripts/
+flag_periode.py`) FAIL; gate ini gate episode Baghdad, beat
+tanpa tahun tetap digate, tahun di luar rentang
+membebaskan. Sama dengan gate 04 shotplan_check; canonical
+flag-rules.md. Registri cacat yy, checklist pra-tampil
+butir 38 flag-anakronistik-periode.

@@ -58,8 +58,14 @@ from `result/` + MANIFEST, superseded by the sepia scroll
 (§6–§8). The card content rules below remain as history of
 the information shapes; no panel file is a locked asset or
 style reference any more. Gate inventory FAILs old panel files.
+Status mati ditegakkan (D1 review Sonnet raw1-5, vonis
+Skipper 2026-12-28 18:42 "Perbaiki"): selection
+`card_type` T3/P3/A3 ditolak gate data_sheets_check dan
+renderer `panel_datasheet.draw_panel_data_sheet` menolak
+model T3/P3/A3 (POHON tetap); pengganti kartu-tokoh-a/b,
+scroll, family-tree.
 
-- [LOCKED Skipper 2026-12-23] T3 figure card (D-01): generative
+- [SEJARAH, panel mati 2026-12-28; dulu LOCKED 2026-12-23] T3 figure card (D-01): generative
   outline court-card portrait in plaque cream (symbolic token face,
   not a claim of the real face), name in event red, shield level
   with title+subtitle, portrait box flush cap-height to last data
@@ -68,9 +74,9 @@ style reference any more. Gate inventory FAILs old panel files.
   silhouette rule (still ST-13), recorded here so neither rule
   silently overrides the other.
   Placement gate required before production use.
-- [LOCKED Skipper 2026-12-23] P3 event+consequence (D-02): title +
+- [SEJARAH, panel mati 2026-12-28; dulu LOCKED 2026-12-23] P3 event+consequence (D-02): title +
   chronology + consequence, same furniture.
-- [LOCKED Skipper 2026-12-23] A3 numbers hedge-first (D-03):
+- [SEJARAH, panel mati 2026-12-28; dulu LOCKED 2026-12-23] A3 numbers hedge-first (D-03):
   uncertainty is the headline, competing claims side by side with
   sources, weaker claim dimmed never struck through.
 - [DELETED Skipper 2026-12-27 20:03] C3c date chip: never
@@ -122,8 +128,8 @@ style reference any more. Gate inventory FAILs old panel files.
   21:28 WIB; priority 1 of 4] Secondary content is pruned first:
   a data sheet carries the claim the VO beat makes plus the minimum
   geographic/contextual anchor needed to place it, and negative
-  space rises around that claim. Locked furniture T3/P3/A3
-  (§1) is unchanged — density falls inside the furniture, the
+  space rises around that claim. Furniture panel T3/P3/A3 mati 2026-12-28;
+  (§1) is not revived — density falls inside the furniture, the
   furniture itself is not redesigned by this test.
 - [TEST 2026-12-25] Pruning order: duplicate labels, secondary
   rows, decorative vignette area, then secondary claims. Never
@@ -148,7 +154,7 @@ applied. No new type until status/source/renderer are consistent.
   disputed/hedged numbers, kinship, parallel comparison, dense
   dates, cause-effect chains. Geographic movement is the map's;
   atmosphere is the still's.
-- [TEST] Five families: Tokoh T3 (D-01); Peristiwa P3
+- [TEST] Five families (nama bentuk informasi; panel T3/P3/A3 mati 2026-12-28, wujud aktif kartu tokoh/scroll): Tokoh T3 (D-01); Peristiwa P3
   (D-02/D-04, quote-card inside this family, verified Juwayni
   only — quote text BELUM ADA in this folder, renderer refuses a
   quote without its source attached); Klaim & banding A3/D-06/D-09
@@ -330,10 +336,10 @@ sheet `result/kartu-tokoh/20261226-umum-data-sheets-contact-sheet-kartu-tokoh-du
 "Oke kunci keduanya sebagai variasi" — and his 20:35 WIB addition
 that the rules must be written down ("aturan-aturannya juga ditulis
 ya"), which is what this section is. Both variations are locked AS
-VARIATIONS: neither replaces the other, and neither deletes or
-replaces the §1 T3 variation-3 figure card, which stays locked as
-it is. A kartu tokoh is the Tokoh T3 family (§5) card used when a
-named figure is introduced or re-anchored for the viewer; for a new
+VARIATIONS: neither replaces the other. Panel T3 dihapus
+Skipper 2026-12-28 18:08 (status mati); kartu tokoh ini
+pengganti aktifnya. A kartu tokoh is the Tokoh family card
+used when a named figure is introduced or re-anchored for the viewer; for a new
 figure, pick variation A or B per placement (the two may alternate
 across figures/episodes) and generate that figure in the chosen
 variation's form — the locked specimens below are the form
@@ -535,8 +541,8 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   generate baru per tokoh, tokoh sama kartu sama sepanjang
   video, acuan QC style terkunci §9 (§11). Orang disebut di
   tengah aksi peta = pop-up still (`../still/`); negara =
-  banner-nama/label wilayah. Pilihan T3 §1 vs kartu A/B §9
-  [TEST pending Skipper]; pilih A vs B per tokoh sekali,
+  banner-nama/label wilayah. T3 panel mati, bukan pilihan;
+  pilih kartu A vs B per tokoh sekali,
   konsisten sepanjang video (§11). Wajah token simbolik,
   tidak diklaim wajah asli; lisensi reference kartu NOT
   verified.

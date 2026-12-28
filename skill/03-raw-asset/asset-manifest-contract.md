@@ -31,7 +31,11 @@ domain check is NOT MEASURED for it, never passed by silence.
 record) and an enum on selection entries. `classify_status()` in
 `asset_manifest.py` derives the one machine class:
 
-- `locked` — verdict recorded (locked/terkunci, not negated).
+- `locked` — verdict recorded (locked/terkunci, not negated:
+  "not locked"/"belum kunci"/"belum terkunci"/"belum dikunci"/
+  "tidak terkunci"/"not yet locked" are NOT locked — review
+  Sonnet raw1-5 X2, vonis Skipper 2026-12-28 18:42 "Perbaiki";
+  without a test/uji marker such text is `unclassified`).
 - `test` — test/candidate material.
 - `unselected` — text carries UNSELECTED: selection is **pending
   Skipper**. Reported as pending/HELD; never treated as locked,
@@ -111,7 +115,12 @@ is `own-generated`; a provenance gap written in the entry
 third-party licence question. Paradox game art passes only with
 both recorded credits (fan source ck3db.com/eu4db.com + Paradox
 Interactive credit), per the locked credit rule in
-`flag/creator/flag-rules.md`.
+`flag/creator/flag-rules.md`. Free-text phrases match as whole
+words/phrases, never as substrings inside other words (X1):
+"limited editorial use" contains "mit" but is not MIT, "disc"
+is not ISC, "absurd" is not BSD; such text stays pending/fail,
+never `ok` by substring. Fixture negatif in banner-label
+`review-qc/tests/run_fixtures.py`.
 
 ## File proof
 

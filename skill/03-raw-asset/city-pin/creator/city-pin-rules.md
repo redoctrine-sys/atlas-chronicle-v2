@@ -71,7 +71,7 @@ live in `../flag/` and `../coa/`, shield tokens in
 
 ## Sonnet 1-9 (2026-12-28)
 
-hierarki Sonnet 7 memakai tier terkunci; tier per peran dan tinggi satu rumah di environment-rules "Cacat visual prolog 2026-12-28" (`model_30s.peran_pin`); target world merah-putih code tidak dikarang karena marker code dilarang.
+hierarki Sonnet 7 memakai tier terkunci; tier per peran dan tinggi satu rumah di environment-rules "Cacat visual prolog 2026-12-28" (`model_30s.peran_pin` / `SONNET_PIN_TINGGI` 58/30/28/22, subjek_world 14 — satu-satunya ukuran pin aktif; angka sheet 53/25/18 + 50/22/17 superseded, P1/E1 vonis Skipper 2026-12-28 18:42); target world merah-putih code tidak dikarang karena marker code dilarang.
 
 ## Highlighter nama kota besar (2026-12-28)
 

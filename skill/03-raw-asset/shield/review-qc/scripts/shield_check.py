@@ -81,6 +81,21 @@ def main(argv):
             fails.append(f"{ident} path not a non-empty string")
         if str(it.get("licence_status","")).lower() in ("cc-by-4.0","eu-dem-copernicus") and not it.get("attribution"):
             fails.append(f"{ident} attribution required for licence")
+        # Nama kategori terhapus / path sumber lama FAIL (vonis
+        # Skipper 2026-12-28 18:42 "Perbaiki"): shield bukan
+        # icons-tokens, sumber ../coa/result|../flag/result.
+        # old_name boleh memuat nama lama sebagai catatan.
+        _nama=str(it.get("name") or ident or "")
+        if "icons-tokens" in _nama or "icons-tokens" in str(entry_path(it) or ""):
+            fails.append(f"{ident} nama icons-tokens kategori terhapus: "
+                         "wajib 20261226-baghdad-shield-<party>-flag-coa-alpha.png")
+        _src=str(it.get("source") or "")
+        for _lama in ("ck3/result/ck3/","eu4/result/eu4/",
+                      "--alpha-dir result/shield"):
+            if _lama in _src:
+                fails.append(f"{ident} source path lama {_lama!r}: "
+                             "wajib ../coa/result/ atau ../flag/result/, "
+                             "--alpha-dir result")
         fp=os.path.join(ASSETS_DIR,str(entry_path(it) or ""))
         verr=verify_asset_file(fp,it)
         if verr:

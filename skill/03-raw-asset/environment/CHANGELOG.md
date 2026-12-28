@@ -1,5 +1,11 @@
 # Changelog — environment
 
+
+## [6.32.1] - 2026-12-28
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: P1/E1 ukuran pin sheet 53/25/18 + 50/22/17 ditandai superseded di rules §1E/§1H/hierarki, checklist butir 20, superseded.md, script sheet provenance; satu ukuran aktif model_30s.SONNET_PIN_TINGGI 58/30/28/22 (subjek_world 14).
+- Why: dua ukuran pin aktif sekaligus membingungkan renderer/gate/agent berikutnya.
 ## [6.32.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment". Tanpa push.

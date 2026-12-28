@@ -49,3 +49,14 @@ live in `../flag/` and `../coa/`, shield tokens in
   di produksi lambang leader diambil dari token CoA
   `../shield/`, kredit ganda Paradox mengikuti
   `../flag/creator/flag-rules.md`.
+
+## Superseded — aturan troop 19:02-19:03 direvert
+
+Vonis Skipper 2026-12-28 19:12 WIB persis: "Revert kedua
+aturan troop ini". Aturan troop 25% lebih kecil (banner kain
+195px, blok war 0,75/micro 0,525) dan aturan titik awal
+pasti/terduga (kepastian+dasar wajib) SUPERSEDED, tidak
+berlaku. Ukuran kembali sebelumnya: banner kain 260px/1920,
+blok micro skala 0,70 logo 0,85, war skala 1,0; shot-plan
+kembali bentuk sebelumnya tanpa kewajiban kepastian/dasar
+titik awal.

@@ -215,6 +215,12 @@ map_rect_collage, fase urut persis ber-durasi jumlah =
 durasi beat} + aset_ref ketiga ref + inventaris
 rel-thumbnail/rel-timeline/environment dipakai ber-ref
 persis file itu; hilang/salah urutan FAIL semua stage.
+Flag anakronistik (vonis Skipper 2026-12-28 18:42 "Perbaiki"):
+beat periode 1251-1264 (tahun_layar di rentang, atau episode 2
+tanpa tahun) yang mereferensi flag negara modern/formable
+pasca-periode (USA/AUS/CAN/MEX dst, daftar tolak eksplisit 49
+tag satu definisi 03 flag_periode.py) FAIL semua stage.
+
 Rel transisi antarblok (bukan prolog, tanpa deklarasi
 prolog) tidak dipaksa urutan prolog di gate ini; adapter
 plan_ke_beat menolak beat rel tanpa urutan persis karena
@@ -228,6 +234,14 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "environment" / "creator"
                        / "scripts"))
 from tier_render import NEGARA_ALIAS, canonical_negara, check_mask_gate
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset" / "flag" / "creator"
+                       / "scripts"))
+from flag_periode import cek_flag_anakronistik
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset" / "shield" / "creator"
+                       / "scripts"))
+from shield_flag_coa import validasi_coa_party  # B4/C1 PARTIES
 from wash_warna import cek_deklarasi_wash, WASH_HILANG_SETELAH_DETIK_MIN
 # Konstanta fps tunggal milik lane B di model_30s
 # (FPS_KANONIK); gate ini mengimpornya seperti cek bersama
@@ -617,6 +631,15 @@ def check_furniture(k, b, fails, warns, held, stage):
                          "sumber_coa agar inventaris bahan "
                          "sumber jujur, vonis 2026-12-28 17:26 "
                          "\"Betulkan\")")
+        elif _bn is not None and validasi_coa_party(
+                _bn.get("party"), _bn.get("coa_id"),
+                _bn.get("sumber_coa")):
+            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
+                         "banner_nama " + validasi_coa_party(
+                             _bn.get("party"), _bn.get("coa_id"),
+                             _bn.get("sumber_coa"))
+                         + " (B4/C1 review Sonnet raw1-5, "
+                         "vonis Skipper 2026-12-28 18:42)")
         elif _bn is None and _lab.get("kelas") == "negara" \
                 and zoom_jenis == "kontinu" \
                 and (b.get("zoom") or {}).get("gerak") == "zoom-in":
@@ -893,6 +916,20 @@ def check_lane_a(k, b, stage, fails, warns, held):
                     fails.append(f"{k}: pasukan {pihak!r} banner tanpa checklist CoA (coa_id + checklist_coa: true wajib, vonis Skipper 2026-12-28 16:44)")
                 if banner.get("sumber_coa") not in ("coa", "flag"):
                     fails.append(f"{k}: pasukan {pihak!r} banner tanpa sumber_coa coa|flag (bahan sumber CoA/flag wajib dinyatakan agar inventaris jujur, vonis Skipper 2026-12-28 17:26 \"Betulkan\")")
+                else:
+                    _neg = (p.get("negara") or p.get("induk")
+                            or pihak)
+                    _err = validasi_coa_party(
+                        canonical_negara(_neg) or _neg,
+                        banner.get("coa_id"),
+                        banner.get("sumber_coa"),
+                        coa_id_wajib_cocok=False)
+                    if _err:
+                        fails.append(f"{k}: pasukan {pihak!r} "
+                                     f"banner {_err} (B4/C1 "
+                                     "review Sonnet raw1-5, "
+                                     "vonis Skipper 2026-12-28 "
+                                     "18:42)")
                 if not (p.get("unit_id") or p.get("unit") or p.get("pemimpin")):
                     fails.append(f"{k}: pasukan {pihak!r} banner tanpa identitas unit (unit_id/unit/pemimpin wajib agar konsistensi episode bisa dicek, vonis 16:44)")
                 if not (p.get("negara") or p.get("induk") or pihak):
@@ -2488,6 +2525,19 @@ def check_inventaris_aset(k, b, fails, stage="render", warns=None):
                 fails.append(f"{k}: inventaris_aset[{cat!r}] dipakai "
                              "tanpa ref spesifik (aset/ref wajib "
                              "disebut, bukan kosong)")
+            if cat == "footage-finder":
+                # Footage-finder data saja (vonis Skipper
+                # 2026-12-28 19:09): daftar calon + bukti
+                # lisensi, tidak diterapkan langsung ke video;
+                # still terpilih masuk lewat kategori still.
+                fails.append(f"{k}: inventaris_aset['footage-finder'] "
+                             "dipakai but footage-finder data saja "
+                             "(daftar calon + bukti lisensi, tidak "
+                             "diterapkan langsung ke video; still "
+                             "terpilih lewat inventaris 'still' "
+                             "dipakai+ref, footage-finder "
+                             "tidak-dipakai alasan data saja; "
+                             "vonis Skipper 2026-12-28 19:09)")
             if cat == "pin-api":
                 fails.append(f"{k}: inventaris_aset['pin-api'] "
                              "dipakai but api dihapus semua termasuk "
@@ -2802,6 +2852,12 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             for ref in extra_refs:
                 check_asset_status(k, ref, assets, stage, fails, warns, held, mode_uji=m.get("mode_uji") is True)
         check_inventaris_aset(k, b, fails, stage, warns)
+        # Flag anakronistik beat periode 1251-1264 FAIL (vonis
+        # Skipper 2026-12-28 18:42 "Perbaiki"; daftar tolak
+        # eksplisit satu definisi flag/creator/scripts/
+        # flag_periode.py, aturan flag-rules.md).
+        for _pesan in cek_flag_anakronistik(b, m):
+            fails.append(f"{k}: {_pesan}")
         _panel_berikut = next(
             (bb["panel"][0] for bb in beats[idx_beat + 1:]
              if isinstance(bb, dict)

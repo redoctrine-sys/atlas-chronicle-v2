@@ -43,8 +43,10 @@ Pakai:
     (beat berisi "sekuens": grammar temporal model 30s
     §1O dijalankan per frame — reveal wash sesudah settle,
     label ramp span, jalan+pin+kepadatan, settle kamera,
-    chip/SFX menempel momen, wash VO bergantian hilang;
-    deklarasi memuat cue SFX untuk assembly 07)
+    chip/SFX menempel momen, wash VO bergantian hilang,
+    banner kain dua layer UJI + jejak dotted mengikuti
+    ujungnya di layer troop-banner §1N; deklarasi memuat
+    cue SFX + banner/jejak untuk assembly 07/gate 08)
     (beat berisi "rel_prolog": segmen prolog terkunci Rel
     Thumbnail hold -> Rel Timeline hold (tile prolog = world
     map, prolog+epilog di rel) -> match-zoom dua layer satu
@@ -144,7 +146,8 @@ def _validasi_lima_vonis(beat, mode_uji):
                 "belum dikunci, klaim terkunci FAIL "
                 "[LOCKED Skipper 2026-12-28 07:03 vonis 5]"
                 % (nama, nilai, wajib))
-    for b in beat.get("banner") or []:
+    for b in list(beat.get("banner") or []) + list(
+            sek.get("banner") or []):
         if isinstance(b, dict) and b.get("status_kunci") \
                 not in (None, BANNER_STATUS_KUNCI):
             raise ValueError(
@@ -358,6 +361,31 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
                                   and sek.get("subtitle")),
         "wash": wash_timing,
         "grammar_temporal": "model-30s-1o",
+        # Banner kain + jejak dotted sekuens (B1): status
+        # UJI apa adanya, jejak dari/ke + timing kata
+        # pemicu dinyatakan untuk gate 08/mata Skipper.
+        "banner": [{
+            "pihak": b.get("pihak"),
+            "unit_id": b.get("unit_id"),
+            "layer1": b.get("layer1"),
+            "layer2": b.get("layer2"),
+            "status_kunci": BANNER_STATUS_KUNCI,
+            "jejak": (None if not b.get("jejak") else {
+                "dari": {k: b["jejak"]["dari"].get(k)
+                         for k in ("jenis", "nama",
+                                   "lonlat")},
+                "ke": {k: b["jejak"]["ke"].get(k)
+                       for k in ("jenis", "nama",
+                                 "lonlat")},
+                "kata_pemicu": b["jejak"].get(
+                    "kata_pemicu"),
+                "mulai_detik": b["jejak"].get(
+                    "mulai_detik"),
+                "durasi_detik": b["jejak"].get(
+                    "durasi_detik"),
+                "warna_rgb": b["jejak"].get(
+                    "warna_rgb")})}
+            for b in sek.get("banner") or []],
         "cue_sfx": cue_sfx(sek, settle),
         "info_perubahan": info,
         "jalur_render": "render_frame_peta.py --beat beat.json "

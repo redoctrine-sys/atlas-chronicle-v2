@@ -21,7 +21,11 @@ Rules in `../creator/banner-label-rules.md`.
 - Kain banner aktif: base troop generatif fill 20261227
   lima bentuk, CoA aset layer 2 centered margin >=8px.
 - Cloth colour never collides with its CoA [LOCKED
-  2026-12-26]: `banner_coa.cloth_colour` check passes
+  2026-12-26]: gate aktif dua layer
+  `banner_layers.check_layers` menjalankan
+  `banner_coa.collides` warna kain dominan layer1 lawan
+  warna signifikan CoA layer2 (B2); `cloth_colour` tangga
+  pengganti kainnya. Check passes
   against every significant CoA colour (>= 15% interior
   cluster); colliding party cloth is modified by changing
   the dominant colour (darkened lightness 0.11, then
@@ -37,24 +41,12 @@ Rules in `../creator/banner-label-rules.md`.
   WIB]; a generator-drawn emblem fails review. Base cloth
   colour comes from the 10-colour base set and passes the
   anti-collision check against its CoA.
-- Detailed Gemini set with bearer [LOCKED Skipper
-  2026-12-26 11:43 WIB]: crest ornament above crossbar,
-  beaded/diamond gold trim, side ribbons, tassels/tip
-  pattern per shape, and the pale ink-sketch bearer
-  soldier holding the pole generated together with the
-  banner; a banner without crest detail or without its
-  bearer fails review (model lama SUPERSEDED, riwayat git).
-- Clean bearer alpha [LOCKED Skipper 2026-12-26 12:02
-  WIB]: white fill inside the bearer figure is alpha
-  (opaque-white pixels in the bearer zone = 0), ink sketch
-  readable, banner part coloured/opaque; a white halo or
-  white-filled bearer fails review.
-- Five forms + twist [LOCKED Skipper 2026-12-26 12:03 and
-  12:04 WIB]: swallowtail, shield, rounded, V-point and
-  Hravenian forms present, each twisted slightly from the
-  reference (crest/ornament/proportions/trim), vintage
-  heraldic style kept; a form copied 100 percent from the
-  reference fails review.
+- Riwayat (bukan butir aktif): set gemini-detail 20261226
+  (crest/pita/bearer sketsa) DIHAPUS 2026-12-27; checklist
+  tidak lagi menuntut crest, pita, atau bearer sketsa model
+  itu (review Sonnet raw1-5 B5, vonis Skipper 2026-12-28
+  18:42 "Perbaiki"). Memakai set terhapus tetap gagal review
+  (butir model aktif di atas).
 - Banner-nama [LOCKED Skipper 2026-12-26 20:48 WIB]: three
   separate alpha layers (banner / CoA / font) on one aligned
   canvas, corner alpha 0, stacked banner -> CoA -> font;

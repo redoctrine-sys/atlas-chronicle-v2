@@ -8,8 +8,9 @@ difolder sendiri sendiri"). Set terkunci [LOCKED Skipper 2026-12-26 11:02 WIB].
 
 Source (accessed 2026-12-26): https://eu4db.com/country-tags/
 — every country tag (974, game version 1.37.5) with
-/img/flags/<TAG>.webp, 64x64 as served, no alpha in
-source. EU4DB creators page: everything on EU4DB can go
+/img/flags/<TAG>.webp, 64x64 as served, mode as served
+(measured 964 RGB + 10 RGBA; alpha neither invented nor
+stripped, flag-rules.md). EU4DB creators page: everything on EU4DB can go
 into a guide/video/wiki/blog with the page named as source;
 the underlying game art belongs to Paradox Interactive.
 CK3 coats of arms live in ../coa/.

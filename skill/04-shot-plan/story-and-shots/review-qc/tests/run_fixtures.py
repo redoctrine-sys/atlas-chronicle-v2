@@ -1110,6 +1110,20 @@ def main():
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-J pin-api dipakai FAILs (api dihapus)",
                rc == 1 and "pin-api" in out and "api dihapus" in out, out)
+        # Footage-finder data saja (vonis 2026-12-28 19:09):
+        # dipakai di inventaris beat FAIL, still terpilih
+        # lewat kategori still.
+        m = copy.deepcopy(good)
+        m["beats"][1]["inventaris_aset"]["footage-finder"] = {
+            "status": "dipakai",
+            "ref": "footage-list calon Baghdad",
+            "trigger": "probe footage data saja",
+            "ukuran": [1920, 1080],
+            "wash_state": "tidak-relevan", "palet": "palet-v4",
+            "zoom_frame_km": m["beats"][1].get("frame_km")}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J footage-finder dipakai FAILs (data saja)",
+               rc == 1 and "footage-finder data saja" in out, out)
         # Bahan sumber CoA (vonis 2026-12-28 17:26 "Betulkan"):
         # banner_nama sumber_coa=coa tapi inventaris coa
         # tidak-dipakai FAIL; sumber hilang juga FAIL.
@@ -1132,6 +1146,22 @@ def main():
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-J banner_nama tanpa sumber_coa FAILs",
                rc == 1 and "sumber_coa" in out, out)
+        # B4/C1: coa_id+sumber_coa cocok PARTIES. Mamluk flag
+        # EU4 berlabel coa FAIL; coa_id party lain FAIL.
+        for _bn, _nama in (
+                ({"party": "mamluk", "coa_id": "MAM-mamluks.png",
+                  "checklist_coa": True, "sumber_coa": "coa",
+                  "lebar_px": 336}, "mamluk sumber coa"),
+                ({"party": "abbasid", "coa_id": "shield-mongol",
+                  "checklist_coa": True, "sumber_coa": "coa",
+                  "lebar_px": 336}, "coa_id party lain")):
+            m = copy.deepcopy(good)
+            m["beats"][1].setdefault("labels", []).append(
+                {"kelas": "negara", "teks": "X",
+                 "banner_nama": _bn})
+            rc, out = probe(manifest=m, sync_inv=False)
+            expect(f"04-J banner_nama {_nama} FAILs (PARTIES)",
+                   rc == 1 and "PARTIES" in out, out)
         m = copy.deepcopy(good)
         m["beats"][1]["inventaris_aset"]["environment"] = {
             "status": "tidak-dipakai", "alasan": "cuma base+wash"}
@@ -1176,6 +1206,40 @@ def main():
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-J legend vs inventaris environment tidak-dipakai FAILs",
                rc == 1 and "legend furniture environment" in out, out)
+
+        # Flag anakronistik beat periode (vonis 2026-12-28 18:42
+        # "Perbaiki"): USA/AUS/CAN/MEX di inventaris flag beat
+        # 1258 FAIL; flag pihak periode Mamluk tidak ditolak.
+        for _ref in ("USA-united-states.png", "AUS-australia.png",
+                     "CAN-canada.png", "MEX-mexico.png"):
+            m = copy.deepcopy(good)
+            m["beats"][1]["tahun_layar"] = 1258
+            _flag = dict(m["beats"][1]["inventaris_aset"].get("flag")
+                         or {})
+            _flag.update({"status": "dipakai", "ref": _ref,
+                          "trigger": "probe anakronistik",
+                          "ukuran": [64, 64],
+                          "wash_state": "tidak-relevan",
+                          "palet": "palet-v4",
+                          "zoom_frame_km":
+                              m["beats"][1].get("frame_km")})
+            m["beats"][1]["inventaris_aset"]["flag"] = _flag
+            rc, out = probe(manifest=m, sync_inv=False)
+            expect(f"04-J flag anakronistik {_ref} beat 1258 FAILs",
+                   rc == 1 and "flag anakronistik" in out, out)
+        m = copy.deepcopy(good)
+        m["beats"][1]["tahun_layar"] = 1258
+        _flag = dict(m["beats"][1]["inventaris_aset"].get("flag") or {})
+        _flag.update({"status": "dipakai", "ref": "MAM-mamluks.png",
+                      "trigger": "bahan sumber shield Mamluk",
+                      "ukuran": [64, 64],
+                      "wash_state": "tidak-relevan",
+                      "palet": "palet-v4",
+                      "zoom_frame_km": m["beats"][1].get("frame_km")})
+        m["beats"][1]["inventaris_aset"]["flag"] = _flag
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J flag Mamluk pihak periode tidak anakronistik",
+               "flag anakronistik" not in out, out)
 
         # 04-K: lane A rescan P0 1-11 definisi terukur
         m = copy.deepcopy(good); del m["beats"][1]["frame_km"]

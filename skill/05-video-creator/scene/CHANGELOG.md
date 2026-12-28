@@ -1,5 +1,11 @@
 # Changelog — scene
 
+
+## [1.11.2] - 2026-12-28
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: P2 anchor_icon+capital_icon mati dihapus kit.py (salinan shield_castle_banner).
+- Why: jangkar/bintang emas bukan penanda kota lagi; fungsi mati jangan dihidupkan.
 ## [1.11.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

@@ -1031,8 +1031,8 @@ tidak dipilih) and constant `BASE_MAP_OPSI_B` in
 
 - Panel contoh di atas memuat overlay basis sheet yang sama —
   road putus-putus sepia region/tactical, pin kota terkunci
-  city-pin ukuran sheet terakhir (region 53/25/18, tactical
-  50/22/17), label negara/kota/sungai "R."/laut/geografi/
+  city-pin ukuran sheet saat itu (region 53/25/18, tactical
+  50/22/17 — SUPERSEDED, ukuran pin AKTIF satu-satunya hierarki model 30s `model_30s.SONNET_PIN_TINGGI` subjek 58 / penting 30 / lokal 28 / sekunder 22 (subjek_world 14); angka sheet 53/25/18 + 50/22/17 SUPERSEDED (P1/E1 review Sonnet raw1-5, vonis Skipper 2026-12-28 18:42 "Perbaiki")), label negara/kota/sungai "R."/laut/geografi/
   pegunungan-bukit, posisi kota data koordinat terkunci — tetapi
   kunci §1E hanya mengunci parameter base map di atas; overlay
   itu tidak dikunci ulang/melebihi statusnya di rumah masing-
@@ -1159,9 +1159,10 @@ hidup di sini.
   sudah tampil.
 - Pin kota tampil: aset city-pin bulat generatif
   besar/sedang/kecil terkunci sebelumnya (home city-pin);
-  ukuran tampil terakhir semua −30% lagi atas perintah
-  Skipper 21:52 — pita zoom menengah 53/25/18, dekat 50/22/17
-  (penting/cerita/tambahan). Ukuran tampil lama superseded.
+  ukuran pin AKTIF satu-satunya hierarki model 30s `model_30s.SONNET_PIN_TINGGI` subjek 58 / penting 30 / lokal 28 / sekunder 22 (subjek_world 14); angka sheet 53/25/18 + 50/22/17 SUPERSEDED (P1/E1 review Sonnet raw1-5, vonis Skipper 2026-12-28 18:42 "Perbaiki"). Angka sheet lama semua -30% atas perintah
+  Skipper 21:52 (pita zoom menengah 53/25/18, dekat
+  50/22/17) tinggal sejarah sheet itu, bukan ukuran tampil
+  aktif dan tidak dipakai renderer/gate.
 
 ## §1I Render dari sumber — canonical home
 
@@ -1562,7 +1563,8 @@ ditegakkan per frame oleh grammar renderer 05.
 - Hierarki pin 30s: Baghdad medali 58; regional penting merah
   30 nama gelap; lokal merah 28 nama gelap; regional sekunder
   (kota-tambahan) cokelat 22 nama pudar. Menggantikan "lokal
-  cokelat 22" daftar Sonnet 7.
+  cokelat 22" daftar Sonnet 7. Ini satu-satunya ukuran pin
+  aktif; angka sheet 53/25/18 + 50/22/17 superseded (P1/E1).
 - Mask wash dihaluskan sigma 3 px + anti-gerigi border 1 px.
   Tint 0,20, warna tinta border, dan vonis 4 TIDAK diubah.
 - Konflik terbuka (vonis Skipper): wash 30s = motif D cat air

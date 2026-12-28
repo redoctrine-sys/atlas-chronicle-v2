@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Find and prove visual assets (archive photos, stock clips, document images, original artwork) per shot for an Atlas episode: ranked candidate set, licence verification per file on its own page, quality floor, gap ladder, credit-manifest entries. Footage assets are not locked as a set (LOCKED Skipper 2026-12-26 13:03 WIB); this search skill is what carries over, each episode searches and proves its own assets. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video.
+Data saja [LOCKED Skipper 2026-12-28 19:09 WIB "Perbaiki yang basi. Sebenarnta footage ini sebagai data aja ga sih? Jadi tidak diterapkan secara langsung ke video?"]: find and prove candidates (archive photos, stock clips, document images, original artwork) per shot — ranked candidate list + licence proof per file + credit record. Tidak diterapkan langsung ke video; still terpilih masuk lewat kategori `still`. Footage assets are not locked as a set (LOCKED Skipper 2026-12-26 13:03 WIB); this search skill is what carries over, each episode searches and proves its own assets. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video.
 
 Aturan ada di `creator/footage-rules.md` (rumah tunggal); `SKILL.md` hanya
 memuat prosedur dan gate. README ini hanya menunjuk.

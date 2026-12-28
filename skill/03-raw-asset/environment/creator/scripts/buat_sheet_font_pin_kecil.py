@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Ukuran pin sheet di script ini (53/25/18, 50/22/17) SUPERSEDED P1/E1 2026-12-28; aktif model_30s.SONNET_PIN_TINGGI 58/30/28/22. Script provenance sheet lama, bukan renderer aktif.
 """Skipper 2026-12-26 21:52 WIB menyetujui usulan font style map
 ("Boleh terapkan") + pin kota SEMUA dikecilkan 30% lagi; 21:53 WIB
 label bukit/pegunungan wajib tampil jelas kedua panel searah bentang.

@@ -1,5 +1,16 @@
 # Changelog — motion
 
+## [1.18.8] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.
+- What: fixture asset-manifest plan_ke_beat id/path shield ikut nama baru 20261226-baghdad-shield-<party>-flag-coa-alpha.png.
+- Why: nama lama icons-tokens kategori terhapus dibetulkan lane C flag.
+
+
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: B4/C1 adapter plan_ke_beat + renderer grammar _sprite_banner_nama + jejak_banner.validasi_banner_unit mencocokkan coa_id/sumber_coa PARTIES; tes negatif banner-nama + jejak Mamluk.
+- Why: renderer memilih shield dari party tetapi coa_id/sumber hanya dicek tidak kosong/kategori.
 ## [1.18.6] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.

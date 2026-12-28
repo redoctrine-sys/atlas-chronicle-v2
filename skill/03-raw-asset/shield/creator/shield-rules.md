@@ -13,7 +13,13 @@ live in `../flag/` and `../coa/`, shield tokens in
   `../coa/result/` (preferred, shield-shaped alpha) or
   `../flag/result/` (exact party where CK3 has no such
   title), rendered transparent alpha PNG 200x244 per party
-  in `result/` (`*-flag-coa-alpha.png`) by
+  in `result/` (`20261226-baghdad-shield-<party>-flag-coa-alpha.png`;
+  nama lama `...-baghdad-icons-tokens-shield-...` kategori
+  icons-tokens terhapus 2026-12-26 dibetulkan vonis Skipper
+  2026-12-28 18:42 WIB "Perbaiki", old_name tercatat
+  MANIFEST; path sumber MANIFEST `../coa/result/` /
+  `../flag/result/`, bukan `ck3/result/ck3/` /
+  `eu4/result/eu4/`) by
   `creator/scripts/shield_flag_coa.py --alpha-dir result`;
   mapping registry in that script (`PARTIES`) and MANIFEST.
   All 18 Baghdad parties map (16 CK3 coa, Mamluk + Teutonic

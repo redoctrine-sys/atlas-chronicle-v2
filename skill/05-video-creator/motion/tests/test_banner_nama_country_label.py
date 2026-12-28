@@ -52,6 +52,21 @@ def main():
         "negara", "X", 2000,
         banner_nama={k: v for k, v in BN.items()
                      if k != "sumber_coa"}))
+    # B4/C1: coa_id/sumber_coa cocok PARTIES shield_flag_coa.
+    # Mamluk sumber flag EU4, berlabel coa FAIL; coa_id party
+    # lain FAIL; party tak terpetakan FAIL.
+    assert gagal(lambda: _sprite_label(
+        "negara", "MAMLUKS", 2000,
+        banner_nama=dict(BN, party="mamluk",
+                         coa_id="MAM-mamluks.png",
+                         sumber_coa="coa")))
+    assert gagal(lambda: _sprite_label(
+        "negara", "X", 2000,
+        banner_nama=dict(BN, coa_id="shield-mongol")))
+    assert gagal(lambda: _sprite_label(
+        "negara", "X", 2000,
+        banner_nama=dict(BN, party="khwarezm",
+                         coa_id="shield-khwarezm")))
     # Wilayah/laut tidak jadi plakat, tetap teks polos.
     assert gagal(lambda: _sprite_label(
         "geografi", "Syria", 2000, banner_nama=BN))

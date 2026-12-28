@@ -1,7 +1,14 @@
-"""Panel data sheet variasi 3 — TERKUNCI vonis Skipper 2026-12-23.
+"""Panel data sheet variasi 3 — SUPERSEDED, status mati.
 
-Tiga model terkunci: T3 tokoh, P3 peristiwa+akibat, A3 angka
-hedge-first. (C3c dihapus 2026-12-27 20:03, Skipper: tidak
+Model panel T3 tokoh / P3 peristiwa+akibat / A3 angka
+hedge-first DIHAPUS Skipper 2026-12-28 18:08 WIB "Hapus"
+(panel version files deleted, digantikan scroll sepia +
+kartu tokoh §9); draw_panel_data_sheet menolak model
+T3/P3/A3 dengan galat, tidak menggambarnya lagi (D1 review
+Sonnet raw1-5, vonis Skipper 2026-12-28 18:42 "Perbaiki").
+Isi file di bawah sejarah geometri/konten bentuk informasi;
+model POHON (family tree) tetap jalan. Dulu: TERKUNCI
+vonis Skipper 2026-12-23. (C3c dihapus 2026-12-27 20:03, Skipper: tidak
 pernah dikunci; chip tahun code merah blip putih §1O.) Portrait tokoh generatif
 outline court-card krem (token panel, wajah simbolik — bukan klaim
 wajah asli, pengecualian sadar dari siluet still), judul nama tokoh
@@ -18,7 +25,8 @@ hanya bagian bawah figur, bukan atasnya.
 
 PANEL_DATA_SHEET = {
     "model": "variasi-3",
-    "terkunci": "2026-12-23",
+    "status": "SUPERSEDED mati, dihapus Skipper 2026-12-28 18:08",
+    "terkunci": "2026-12-23 (sejarah)",
     "tokoh_T3": {
         "portrait": "generatif outline court-card krem senada plakat",
         "judul_nama": "merah peristiwa (154,44,36), Cormorant SC Bold",
@@ -236,11 +244,19 @@ def _a3_klaim(d, data):
 
 
 def draw_panel_data_sheet(frame, data, assets_root=""):
-    """Gambar panel data sheet terkunci di frame 1920x1080.
-    Kembalikan (rect, galat_gate). Model tak dikenal = galat,
-    bukan panel karangan."""
+    """Gambar panel data sheet di frame 1920x1080.
+    Kembalikan (rect, galat_gate). Model panel T3/P3/A3 mati
+    (dihapus Skipper 2026-12-28 18:08) = galat, tidak
+    digambar; model tak dikenal = galat, bukan karangan.
+    POHON tetap jalan."""
     from PIL import ImageDraw
     model = (data or {}).get("model")
+    if model in ("T3", "P3", "A3"):
+        return None, ["model panel %s mati: panel T3/P3/A3 "
+                      "dihapus Skipper 2026-12-28 18:08, "
+                      "digantikan scroll sepia/kartu tokoh "
+                      "§9 (D1, vonis 2026-12-28 18:42)"
+                      % model]
     d = ImageDraw.Draw(frame)
     if model == "T3":
         rect = (56, 198, 640, 584)
@@ -346,4 +362,6 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         frame.paste(gambar, (0, 0))
         return (0, 0, 1920, 1080), galat
     return None, ["model panel data sheet tidak dikenal: %r "
-                  "(terkunci T3/P3/A3; C3c dihapus 2026-12-27)" % (model,)]
+                  "(panel T3/P3/A3 mati dihapus 2026-12-28; "
+                  "C3c dihapus 2026-12-27; POHON jalan)"
+                  % (model,)]

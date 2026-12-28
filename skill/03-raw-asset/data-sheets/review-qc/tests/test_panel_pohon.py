@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tes panel A3 (X3) dan pohon keluarga. Jalankan: python3 test_panel_pohon.py
+"""Tes panel T3/P3/A3 mati (D1) dan pohon keluarga. Jalankan: python3 test_panel_pohon.py
 [--keluar DIR] untuk menyimpan frame uji PNG."""
 import copy
 import hashlib
@@ -42,36 +42,14 @@ def panel(data, nama=None):
     return hashlib.md5(frame.tobytes()).hexdigest(), galat, teks, frame
 
 
-def p06(k1, k2, castile=("Castile", "claims a German crown")):
-    return {"model": "A3", "hedge": "TWO CLAIMS, FAR AWAY", "klaim": [
-        {"angka": "Tunis", "sumber": "claims the caliph's title", "keadaan": k1},
-        {"angka": castile[0], "sumber": castile[1], "keadaan": k2}]}
+# D1: panel T3/P3/A3 mati (dihapus Skipper 2026-12-28
+# 18:08) — renderer menolak, tidak menggambar.
+for _model in ("T3", "P3", "A3"):
+    _h, _galat, _teks, _frame = panel({"model": _model})
+    cek("panel %s mati ditolak" % _model,
+        len(_galat) == 1 and "mati" in _galat[0]
+        and _teks == [], _galat)
 
-
-lama = {"model": "A3", "hedge": "HOW MANY DIED?",
-        "klaim": [["200,000", "a claim"], ["over 800,000", "another"]]}
-eksplisit = dict(lama, klaim=[{"angka": a, "sumber": s, "keadaan": "terisi"}
-                              for a, s in lama["klaim"]])
-cek("A3 lama = keadaan terisi", panel(lama)[0] == panel(eksplisit)[0])
-a = panel(p06("terisi", "kosong"), "P06a")
-cek("P06a tanpa galat", a[1] == [], a[1])
-cek("P06a Castile tak digambar",
-    not any("Castile" in t or "German" in t for t in a[2]), a[2])
-cek("P06a piksel tak bergantung isi kolom kosong",
-    a[0] == panel(p06("terisi", "kosong", ("XXXXXXX", "YYYY")))[0])
-cek("P06a kolom Tunis digambar", "Tunis" in a[2])
-b = panel(p06("redup", "terisi"), "P06b")
-cek("P06b tanpa galat, Castile digambar", b[1] == [] and "Castile" in b[2], b[1])
-cek("P06 dua keadaan berbeda", a[0] != b[0])
-# piksel di luar panel+bayangan tidak berubah antar keadaan
-lf = a[3].copy()
-lf.paste(b[3].crop((56, 198, 701, 501)), (56, 198))
-cek("beda P06a/b hanya di dalam panel", lf.tobytes() == b[3].tobytes())
-g = panel(p06("terisi", "terisi", ("Castile", "a German crown he never visits")))[1]
-cek("teks > 308 px dilaporkan", len(g) == 1 and "kolom 308" in g[0], g)
-g = panel(p06("terisi", "samar"))
-cek("keadaan tak dikenal = galat, tidak digambar",
-    len(g[1]) == 1 and "Castile" not in g[2], g[1])
 
 # Data pohon contoh Mongol test dihapus 2026-12-28 (Skipper 17:31
 # "Sisakan yang udah dikunci coba"); mesin diuji dengan fixture

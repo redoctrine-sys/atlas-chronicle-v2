@@ -15,6 +15,10 @@ wording; only the folder changed.
 - `creator/constraint-rules.md`
 - `creator/keyframe-rules.md`
 - `creator/rigging-rules.md`
+Banner kain + jejak dotted zoom kontinu: renderer
+`creator/scripts/grammar_temporal_30s.py` +
+`jejak_banner.py`, adapter `plan_ke_beat.py` (B1
+2026-12-28); aturan model di banner-label-rules.
 Superseded and classification records: `creator/support/`.
 Cross-lane synthesis [TEST]: `support/`.
 

@@ -1,5 +1,11 @@
 # Changelog — coa
 
+
+## [1.2.2] - 2026-12-28
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: C1 coa-rules: sumber_coa+coa_id dicocokkan PARTIES shield_flag_coa (validasi_coa_party), Mamluk/Teutonic wajib flag.
+- Why: inventaris sumber jujur hanya memeriksa kategori, bukan file sumber sebenarnya.
 ## [1.2.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.

@@ -1,5 +1,16 @@
 # Changelog — banner-label
 
+## [1.19.6] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.
+- What: referensi shield banner_coa/banner_name + MANIFEST ikut nama baru 20261226-baghdad-shield-<party>-flag-coa-alpha.png.
+- Why: nama lama icons-tokens kategori terhapus dibetulkan lane C flag.
+
+
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: B2 gate aktif banner_layers.check_layers menjalankan anti-tabrakan warna kain dominan layer1 vs warna signifikan CoA layer2 (collides); B5 checklist menghapus butir set gemini-detail terhapus (crest/pita/bearer sketsa) jadi riwayat; rules cloth-colour + banner-nama/pasukan coa_id+sumber_coa cocok PARTIES; fixture X1/X2 lisensi kata utuh + belum terkunci.
+- Why: aturan terkunci anti-tabrakan belum dijalankan jalur dua layer aktif dan checklist menuntut set yang sudah dihapus; contoh UJI England merah-di-atas-merah kini FAIL gate sampai kain diganti.
 ## [1.19.4] - 2026-12-28
 
 - Who: Kowalski, vonis kunci Skipper 2026-12-28 17:15 WIB persis: "Oke kunci dan push" atas contoh banner-nama country label +20% klip sha256 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.

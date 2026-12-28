@@ -36,13 +36,14 @@ stays readable.
 | `teks_layar[]` | English viewer text only; no codes/status |
 | `catatan` | production notes, codes, verification status |
 | `inventaris_aset` | [LOCKED Skipper 2026-12-27 14:19] per-beat inventory of **every** raw-asset category: object keyed by category folder name under `03-raw-asset` (checker reads the real `SKILL.md` folders at check time — 18 at 2026-12-27, new folder auto-required, unknown/stale category FAILs), each `{status: dipakai, ref}` with a specific asset/ref (string or list) or `{status: tidak-dipakai, alasan}` with a non-empty reason (short is fine, absent is not). Missing/empty inventory, a missing category, dipakai without ref, or tidak-dipakai without alasan FAILs at every stage. Dipakai entries also carry the machine fields of the raw-asset
+| Flag anakronistik | Beat periode 1251–1264 (episode 2; `tahun_layar` di rentang atau beat episode 2 tanpa tahun) tidak mereferensi flag negara modern/formable pasca-periode: daftar tolak eksplisit 49 tag (USA/AUS/CAN/MEX dst) satu definisi `03-raw-asset/flag/creator/scripts/flag_periode.py`, FAIL gate 04 + 08 (vonis Skipper 2026-12-28 18:42 "Perbaiki"); pihak periode = aset pihak persisnya | — |
 inventory schema (canonical home `03-raw-asset/asset-manifest-contract.md`
 "Skema inventaris per beat"): `trigger`, `ukuran` ([w,h] px or
 text), `wash_state: wash|non-wash|tidak-relevan`, `palet`, and on
 map beats `zoom_frame_km` numerik km equal to beat `frame_km`
 (missing FAIL render, WARN sheet). `environment` dipakai must
 declare `palet: palet-v4` and `wash_state` matching `mask[]`.
-Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; furniture `legend` mewajibkan inventaris `environment` dipakai+ref aset legend — pindah dari typography vonis Skipper 2026-12-28 18:31 "Pindahkan legend ke environment"; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v3.0.0.json` (v2.0.0/v1.0.0 bentuk lama) |
+Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; furniture `legend` mewajibkan inventaris `environment` dipakai+ref aset legend — pindah dari typography vonis Skipper 2026-12-28 18:31 "Pindahkan legend ke environment"; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus; `footage-finder` dipakai FAILs — data saja daftar calon+bukti lisensi, tidak diterapkan langsung ke video, still terpilih lewat `still` dipakai+ref, vonis Skipper 2026-12-28 19:09). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v3.0.0.json` (v2.0.0/v1.0.0 bentuk lama) |
 
 ## Skema kanonik 04–08 (review Opus P0-5/P0-7, 2026-12-28)
 
@@ -276,25 +277,37 @@ v3 memakai fixture dummy panel/mask, mode_uji, HELD FINAL
   `mask_panel_ref` opsional list sepanjang `panel[]`
   (`null` = panel tanpa mask). Warna/`hilang_setelah_
   detik` tetap dari `deklarasi_warna.wash` per negara.
-- `pasukan[].posisi{lonlat, tinggi?}` posisi pasukan/
-  banner (tinggi wajib untuk banner still; posisi tidak
-  dikarang adapter). Banner di sekuens kontinu **NOT
-  MEASURED** (grammar belum menggambarnya, di luar paket
-  1 usulan rencana keputusan 8): adapter memvalidasi
-  posisi + menyatakan NOT MEASURED di report, banner
-  still di-rename `layer1_ref/layer2_ref → layer1/layer2`.
+- `pasukan[].posisi{lonlat, tinggi}` posisi pasukan/
+  banner (tinggi px layar wajib sekuens kontinu maupun
+  still; posisi/ukuran tidak dikarang adapter). Banner
+  kain sekuens kontinu digambar grammar per frame
+  (tersambung lane B 2026-12-28, review Sonnet B1;
+  sebelumnya NOT MEASURED): adapter `plan_ke_beat`
+  meneruskan `sekuens.banner[]` (layer1/layer2 hasil
+  rename `layer*_ref`, xy_panel per panel dari lonlat,
+  status UJI, checklist CoA + sumber_coa wajib),
+  renderer `grammar_temporal_30s` menggambarnya di
+  layer troop-banner §1N dengan jangkar tengah-bawah
+  sprite pada titik posisi/ujung jejak.
 - `pasukan[].jejak{dari{jenis,nama,lonlat}, ke{jenis,nama,lonlat},
-  kata_pemicu}` [TERKUNCI Skipper 2026-12-28 16:42 WIB "Nice kunci",
-  klip contoh sha 608daf71; vonis asal 16:32 WIB]:
-  banner kain world map zoom menandai unit pasukan/leader yang akan
-  bertindak terhadap wilayah lain, dengan animasi jejak garis
-  bulat-bulat (dotted) dari asal ke tujuan. `jenis` hanya
-  `kota-utama` (kota utama ke kota utama) atau `wilayah-naskah`
-  (dari/ke wilayah spesifik yang disebutkan naskah; `nama` wajib
-  muncul di VO beat). `lonlat` wajib, posisi tidak dikarang adapter.
-  Jejak hanya pada `wujud: banner` beat peta kontinu; di war/micro
-  FAIL (di sana troop + leader shield). Tanpa `jejak` = banner tanpa
-  garis, sah hanya bila unit belum bergerak di beat itu.
+  kata_pemicu, warna_rgb, durasi_detik?}` [TERKUNCI Skipper
+  2026-12-28 16:42 WIB "Nice kunci", klip contoh sha 608daf71;
+  vonis asal 16:32 WIB]: banner kain world map zoom menandai unit
+  pasukan/leader yang akan bertindak terhadap wilayah lain, dengan
+  animasi jejak garis bulat-bulat (dotted) dari asal ke tujuan.
+  `jenis` hanya `kota-utama` (kota utama ke kota utama) atau
+  `wilayah-naskah` (dari/ke wilayah spesifik yang disebutkan
+  naskah; `nama` wajib muncul di VO beat). `lonlat` wajib, posisi
+  tidak dikarang adapter. `kata_pemicu` wajib: adapter menghitung
+  `mulai_detik` draw-on dari kata_ts VO (estimated dinyatakan),
+  renderer menggambar bertahap selama `durasi_detik` jejak atau
+  sampai akhir beat, banner mengikuti ujung, jejak bertahan
+  sampai beat selesai. `warna_rgb` [r,g,b] warna pihak wajib
+  (atau `deklarasi_warna.wash` pihak), tidak dikarang adapter/
+  renderer. Jejak hanya pada `wujud: banner` beat peta kontinu;
+  di war/micro/still FAIL (di sana troop + leader shield).
+  Tanpa `jejak` = banner tanpa garis, sah hanya bila unit belum
+  bergerak di beat itu.
 - `chip_tengah[]{detik, teks, tahun_berubah}` chip tahun
   berubah di tengah beat (detik urut naik di dalam beat);
   chip awal beat dihitung adapter dari `tahun_layar` +

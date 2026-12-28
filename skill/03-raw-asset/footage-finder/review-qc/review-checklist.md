@@ -45,16 +45,21 @@ never PASS.
    are addressed to the script owner, not decided here.
 9. Reference/production separation: no study file in the package,
    no production asset in the study folder.
-10. Atlas panel originals: anachronism label recorded. The panel
+10. Data saja (LOCKED Skipper 2026-12-28 19:09): keluaran
+    daftar calon + bukti lisensi, tidak diterapkan langsung ke
+    video; still terpilih masuk lewat kategori `still`
+    (inventaris beat `footage-finder` tidak-dipakai, gate 04
+    FAIL dipakai).
+11. Atlas panel originals: anachronism label recorded. The panel
     route/style rules live in `03-raw-asset/still` +
     `04-shot-plan` (pointed to here); the style verdict is judged
     there / in 08-qc, never PASS by citation from this skill.
 
 ## [TEST] diagnostics (report only)
 
-11. Motion-direction / entry-exit tags present on selected clips.
-12. Registry line per source, status in one place.
-13. [TEST pending Skipper] items listed with counts, never decided
+12. Motion-direction / entry-exit tags present on selected clips.
+13. Registry line per source, status in one place.
+14. [TEST pending Skipper] items listed with counts, never decided
     here: CC BY-SA monetisation, "no known restrictions", jenis
     `clip`, image reuse (footage budget vs 07 duplicate ban),
     panel-floor lock date, frontal contemporary portrait/photo of

@@ -17,6 +17,17 @@ there / in 08-qc, never re-decided or cited from v1 here. The
 
 ## Position
 
+- [LOCKED Skipper 2026-12-28 19:09 WIB "Perbaiki yang basi. Sebenarnta footage ini sebagai data aja ga sih? Jadi tidak diterapkan secara langsung ke video?"] Footage-finder
+  adalah **data saja**: keluaran kategori ini daftar calon
+  (ranked candidate set) + bukti lisensi per file + gap/credit
+  record. Ia **tidak diterapkan langsung ke video** — tidak ada
+  beat yang menampilkan aset footage-finder apa adanya. Calon
+  yang terpilih masuk video sebagai still lewat kategori
+  `still` (inventaris beat: `still` dipakai+ref file still-nya,
+  `footage-finder` selalu tidak-dipakai dengan alasan data saja;
+  gate 04 FAIL `footage-finder` dipakai). Lisensi/era tetap
+  dibuktikan di sini sebelum still terpilih dipakai.
+
 - [LOCKED Skipper 2026-12-26 13:03 WIB] Footage assets are NOT
   locked as a set ("Footage finder juga gausah. Yang penting udah
   ada skill pencariannya kan?"): what carries over is this search

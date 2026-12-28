@@ -60,14 +60,29 @@ _LICENCE_OK = ("project-proprietary", "own code", "own-generated",
                "proof sheet composited from",
                "proof/contact sheet composed from")
 _LICENCE_BAD = ("belum", "unclear", "unknown", "nc-sa", "nc-nd",
-                "all rights reserved", "gpl", "no licence",
-                "no license")
+                "all rights reserved", "gpl", "lgpl", "agpl",
+                "no licence", "no license")
 _LICENCE_PENDING = ("verify before reuse", "not recorded",
                     "licence not recorded", "license not recorded")
 # "no third-party licence recorded" is a provenance statement about
 # own/generated work, not an unresolved third-party licence.
 _LICENCE_OK_OVERRIDE = ("no third-party licence recorded",
                         "no third-party license recorded")
+
+
+def _frasa_cocok(t, frasa):
+    """Frasa lisensi cocok sebagai kata/frasa utuh, bukan
+    substring di dalam kata lain (review Sonnet raw1-5 X1,
+    vonis Skipper 2026-12-28 18:42 "Perbaiki"): "limited
+    editorial use" mengandung "mit" tetapi BUKAN lisensi MIT;
+    "disc" bukan ISC; "absurd" bukan BSD. Batas = bukan
+    alfanumerik, jadi "mit-cmu"/"cc-by-4.0" tetap cocok."""
+    return re.search(r"(?<![a-z0-9])" + re.escape(frasa)
+                     + r"(?![a-z0-9])", t) is not None
+
+
+def _ada_frasa(t, frasa_list):
+    return any(_frasa_cocok(t, f) for f in frasa_list)
 
 
 def classify_status(status):
@@ -101,7 +116,11 @@ def classify_status(status):
         return "test"
     if t.startswith("locked") or (
             ("locked" in t or "terkunci" in t)
-            and "not locked" not in t and "belum kunci" not in t):
+            and "not locked" not in t and "belum kunci" not in t
+            and "belum terkunci" not in t
+            and "belum dikunci" not in t
+            and "tidak terkunci" not in t
+            and "not yet locked" not in t):
         return "locked"
     if re.search(r"\btest\b", t):
         return "test"
@@ -203,15 +222,15 @@ def licence_state(entry):
     # ("emblems not verified fact") is not a licence statement.
     if "licence not verified" in t or "license not verified" in t:
         return "pending", text
-    if any(p in t for p in _LICENCE_BAD) and not any(
-            p in t for p in _LICENCE_OK_OVERRIDE):
+    if _ada_frasa(t, _LICENCE_BAD) and not _ada_frasa(
+            t, _LICENCE_OK_OVERRIDE):
         return "fail", f"licence not in allowlist: {text}"
     if "verify before reuse" in t:
         return "pending", text
-    if any(p in t for p in _LICENCE_OK):
+    if _ada_frasa(t, _LICENCE_OK):
         return "ok", text
-    if any(p in t for p in _LICENCE_PENDING) and not any(
-            p in t for p in _LICENCE_OK_OVERRIDE):
+    if _ada_frasa(t, _LICENCE_PENDING) and not _ada_frasa(
+            t, _LICENCE_OK_OVERRIDE):
         return "pending", text
     return "pending", text
 

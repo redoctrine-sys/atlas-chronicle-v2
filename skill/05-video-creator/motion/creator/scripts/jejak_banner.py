@@ -14,7 +14,14 @@ wilayah spesifik yang disebutkan di naskah"
 
 Modul ini hanya menggambar jejak + posisi ujungnya; banner kain
 sendiri aset banner-label (set 87 file status UJI, belum terkunci
-asetnya), peta panel environment.
+asetnya), peta panel environment. Tersambung renderer zoom
+kontinu sah 2026-12-28 (lane B, review Sonnet B1):
+grammar_temporal_30s.render_sekuens memanggil gambar_jejak
+per frame di layer troop-banner §1N dan menggambar banner
+dua layer mengikuti ujungnya; adapter plan_ke_beat
+meneruskan pasukan[].banner+jejak dari shot-plan. Sebelum
+sambungan itu gambar_jejak hanya dipanggil test dan
+adapter menyatakan banner sekuens NOT MEASURED.
 
 Vonis kunci Skipper 2026-12-28 16:42 WIB persis: "Nice kunci" atas klip contoh banner kain jejak dotted dua jenis UJI sha256 608daf7138f9d0347a8589a13f6a1d075c15cbaac65444b345a7b34476bded66 (6,0 dtk 1920x1080@24; (a) Hamadan->Baghdad kota utama, (b) Hamadan->Khuzistan wilayah naskah).
 Angka di bawah angka model terkunci dari contoh itu (asal-aset
@@ -24,8 +31,16 @@ sedang jarak rapat tidak menyatu, busur landai, banner ikut ujung
 jejak, jejak bertahan selama beat.
 """
 import math
+import os
+import sys
 
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..",
+    "..", "..", "03-raw-asset", "shield", "creator",
+    "scripts")))
+from shield_flag_coa import validasi_coa_party  # noqa: E402
 
 JENIS_TITIK = ("kota-utama", "wilayah-naskah")
 RADIUS_TITIK = 9         # px, TERKUNCI 2026-12-28 16:42 "Nice kunci" (contoh sha 608daf71)
@@ -78,8 +93,10 @@ def gambar_jejak(base, a, b, fraksi, warna=(178, 34, 34),
     """Gambar titik bulat-bulat sejauh fraksi 0..1; kembalikan ujung.
 
     Draw-on bertahap mengikuti kata pemicu VO; fraksi 0 = belum ada
-    titik, banner masih di asal. Titik digambar di layer sendiri
-    (§1N: di atas wash/sungai-jalan, di bawah pin/label).
+    titik, banner masih di asal. Titik digambar ke layer
+    yang diberikan pemanggil (renderer: layer troop-banner
+    §1N, di atas pin, di bawah label; banner digambar
+    sesudah jejak di layer yang sama).
     """
     fraksi = min(1.0, max(0.0, fraksi))
     pts = titik_busur(a, b)
@@ -141,6 +158,14 @@ def validasi_banner_unit(pasukan_episode):
             raise ValueError(f"unit {unit!r} banner tanpa checklist CoA")
         if banner.get("sumber_coa") not in ("coa", "flag"):
             raise ValueError(f"unit {unit!r} banner tanpa sumber_coa coa|flag (inventaris bahan sumber jujur, vonis 2026-12-28 17:26)")
+        _err = validasi_coa_party(
+            negara, banner.get("coa_id"),
+            banner.get("sumber_coa"),
+            coa_id_wajib_cocok=False)
+        if _err:
+            raise ValueError(f"unit {unit!r} banner {_err} "
+                             "(B4/C1 review Sonnet raw1-5, "
+                             "vonis 2026-12-28 18:42)")
         if not unit or not negara:
             raise ValueError("banner tanpa identitas unit/negara")
         rec = {"negara": negara, "tanda": _tanda_banner(banner),

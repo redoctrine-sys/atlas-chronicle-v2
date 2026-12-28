@@ -1,5 +1,11 @@
 # Changelog — city-pin (formerly castle)
 
+
+## [1.6.1] - 2026-12-28
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: P1 satu ukuran pin aktif SONNET_PIN_TINGGI 58/30/28/22, angka sheet superseded di rules.
+- Why: pin home menyatakan ukuran aktif tunggal, bukan dua tangga.
 ## [1.6.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini". Tanpa push, paket siap push menunggu perintah Skipper.

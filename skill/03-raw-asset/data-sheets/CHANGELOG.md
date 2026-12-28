@@ -1,5 +1,11 @@
 # Changelog — data-sheets
 
+
+## [4.13.1] - 2026-12-28
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: D1 card_type T3/P3/A3 ditolak gate data_sheets_check (panel mati dihapus 18:08), fixture GOOD scroll + negatif T3/P3/A3; panel_datasheet header SUPERSEDED + draw menolak T3/P3/A3 (POHON jalan), test_panel_pohon negatif; rules/checklist status mati.
+- Why: kartu T3/P3/A3 bertentangan: panel dihapus tetapi gate masih menerima sebagai pilihan LOCKED dan fixture GOOD memakai T3.
 ## [4.13.0] - 2026-12-28
 
 - Who: Kowalski atas vonis Skipper 2026-12-28 18:33 WIB persis: "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree". Tanpa push sebelum laporan.

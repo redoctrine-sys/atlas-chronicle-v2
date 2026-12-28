@@ -1,6 +1,6 @@
 ---
 name: footage-finder
-description: "Find and prove visual assets (archive photos, stock clips, document images, original artwork) per shot for an Atlas episode: ranked candidate set, licence verification per file on its own page, quality floor, gap ladder, credit-manifest entries. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video."
+description: "Data saja (LOCKED Skipper 2026-12-28 19:09): candidate list + licence proof per file per shot; tidak diterapkan langsung ke video, still terpilih masuk lewat kategori still. Supporting skill: licence guard and era check for original images; footage is not mandatory in the Atlas format. It does not write the shot plan, generate stills, or assemble video."
 ---
 
 # footage-finder
@@ -27,11 +27,14 @@ This file holds only procedure and gates; rules are not copied here.
   format spec (frame size, panel slot size), subject fact sheet when
   it exists. An unlocked, still-moving shot list is returned, not
   searched.
-- Out: `footage-<slug>.md` decision document (per-shot decision,
-  rejection table, gap report, gate status), the asset package
-  (selected + backup files, systematic names, sha256), and one
-  credit-manifest entry per asset in the exact shape of
-  `creator/support/output-contract.md`.
+- Out (data saja, LOCKED Skipper 2026-12-28 19:09):
+  `footage-<slug>.md` decision document (per-shot candidate
+  list, rejection table, gap report, gate status), licence
+  proof per candidate file, and one credit-manifest entry per
+  selected asset. Bukan aset tayang: still terpilih diserahkan
+  ke kategori `still` dan masuk video lewat inventaris
+  `still` dipakai+ref; inventaris beat `footage-finder` selalu
+  tidak-dipakai (alasan data saja), gate 04 FAIL dipakai.
 - Panel-image route and still style live in this repo:
   `03-raw-asset/still` still-rules (panel/style) and
   `04-shot-plan` shot-rules (which visual per beat), pointed to

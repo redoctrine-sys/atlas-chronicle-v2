@@ -3,7 +3,7 @@
 import copy, json, os, subprocess, sys, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__))
 CHECK=os.path.join(os.path.dirname(os.path.dirname(HERE)),"review-qc","scripts","data_sheets_check.py")
-GOOD={'id': 'DS-001', 'card_type': 'T3', 'status': 'LOCKED', 'licence_status': 'own-code', 'source': 'D-01', 'path': 'sheets/T3.py', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+GOOD={'id': 'DS-001', 'card_type': 'scroll', 'status': 'LOCKED', 'licence_status': 'own-code', 'source': 'rules §6 scroll sepia', 'path': 'sheets/scroll.py', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
 SECOND=None
 ITEMS=[GOOD]+([SECOND] if SECOND else [])
 fails=[]
@@ -69,6 +69,9 @@ good=copy.deepcopy(GOOD); good["card_type"]="scroll"
 rc,out=run([good]); cek("scroll card type passes",rc==0,out)
 bad=copy.deepcopy(GOOD); bad["card_type"]="scroll"; bad["licence"]="border clipart; licence NOT verified"
 rc,out=run([bad]); cek("scroll NOT verified licence fails selection",rc==1 and "pending" in out,out)
+for _mati in ("T3","P3","A3"):
+    bad=copy.deepcopy(GOOD); bad["card_type"]=_mati
+    badcase(f"panel {_mati} mati ditolak gate",[bad],"panel T3/P3/A3 mati")
 bad=copy.deepcopy(GOOD); bad["card_type"]="mystery"
 rc,out=run([bad]); cek("unknown card type fails",rc==1 and "unknown" in out,out)
 # slots coverage + assets-dir hash proof

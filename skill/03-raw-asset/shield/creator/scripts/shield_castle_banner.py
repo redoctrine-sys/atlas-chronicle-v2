@@ -262,6 +262,10 @@ def city_pin_icon(d, cx, cy, r, side=MAROON, big=False, tingkat=None):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side,
                   outline=(255, 255, 255), width=max(1, int(r * 0.2)))
 
+# anchor_icon (jangkar pelabuhan) + capital_icon (bintang
+# emas ibu kota) DIHAPUS: penanda kota hanya pin bulat
+# terkunci (city-pin rules, Skipper 2026-12-28 17:19-17:20;
+# fungsi mati review Sonnet raw1-5 P2, vonis 18:42).
 def castle_icon(d, cx, cy, r, side=MAROON, big=False):
     """SUPERSEDED name (castle disc, replaced Skipper 2026-12-26):
     old callers now draw the locked round city pin, never a castle.
@@ -274,13 +278,6 @@ def tower_icon(d, cx, cy, r, side=MAROON):
     for i in (-1, 0, 1):
         d.rectangle([cx + i * r * .22 - r * .08, cy - r * .7, cx + i * r * .22 + r * .08, cy - r * .5], fill=(255, 255, 255))
 
-def anchor_icon(d, cx, cy, r, side=MAROON):
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side, outline=(255, 255, 255), width=max(2, int(r * 0.12)))
-    c = (255, 255, 255); lw = max(2, int(r * 0.13))
-    d.line([cx, cy - r * .5, cx, cy + r * .5], fill=c, width=lw)
-    d.arc([cx - r * .5, cy - r * .1, cx + r * .5, cy + r * .7], 10, 170, fill=c, width=lw)
-    d.line([cx - r * .28, cy - r * .22, cx + r * .28, cy - r * .22], fill=c, width=lw)
-    d.ellipse([cx - r * .12, cy - r * .64, cx + r * .12, cy - r * .4], outline=c, width=lw)
 
 def star(d, cx, cy, R, fill, r=None):
     r = r or R * 0.42
@@ -291,9 +288,6 @@ def star(d, cx, cy, R, fill, r=None):
         pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
     d.polygon(pts, fill=fill)
 
-def capital_icon(d, cx, cy, r, side=BLUE):
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=side, outline=(255, 255, 255), width=max(2, int(r * 0.12)))
-    star(d, cx, cy, r * 0.62, GOLD)
 
 def burst(d, cx, cy, R, fill=(236, 190, 56), edge=(120, 80, 20)):
     pts = []

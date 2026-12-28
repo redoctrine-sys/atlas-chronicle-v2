@@ -92,4 +92,13 @@ for buruk in (
         raise AssertionError(f"seharusnya FAIL: {buruk}")
     except ValueError:
         pass
+# B4/C1: banner kain Mamluk sumber wajib flag (PARTIES EU4)
+try:
+    validasi_banner_unit([_unit("u9", "mamluk", "hijau", "coa-m")])
+    raise AssertionError("mamluk sumber coa seharusnya FAIL")
+except ValueError:
+    pass
+_m = _unit("u9", "mamluk", "hijau", "coa-m")
+_m["banner"]["sumber_coa"] = "flag"
+assert validasi_banner_unit([_m])
 print("test_banner_coa_konsistensi PASS")

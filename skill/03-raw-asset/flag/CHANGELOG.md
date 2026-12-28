@@ -1,5 +1,11 @@
 # Changelog — flag
 
+## [2.3.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.
+- What: alpha sesuai ukur 964 RGB + 10 RGBA bernama (checklist/rules/ambil_flag docstring, fixture FAIL drift); gate flag anakronistik beat periode 1251-1264 daftar tolak eksplisit 49 tag modern/formable (USA/AUS/CAN/MEX dst) satu definisi creator/scripts/flag_periode.py dipakai gate 04+08.
+- Why: checklist "no alpha" salah ukur dan flag negara modern bisa lolos beat Baghdad diam-diam.
+
 ## [2.2.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

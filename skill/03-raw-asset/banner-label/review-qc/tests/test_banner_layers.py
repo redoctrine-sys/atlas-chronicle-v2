@@ -6,7 +6,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]
                        / "creator" / "scripts"))
 from PIL import Image, ImageDraw  # noqa: E402
-from banner_layers import check_layers, clean_alpha  # noqa: E402
+from banner_layers import (BEARER_TOP, check_layers,  # noqa: E402
+                           clean_alpha, cloth_bbox,
+                           shield_file)
 
 # layer1 sintetis: kain merah + bearer, sisa putih opak
 l1 = Image.new("RGBA", (300, 600), (0, 0, 0, 0))
@@ -39,4 +41,66 @@ ImageDraw.Draw(l2b).rectangle(
 compb = l1c.copy()
 compb.alpha_composite(l2b)
 assert check_layers(l1c, l2b, compb, cloth, bad), "geser lolos"
+# B2: kain merah + CoA merah signifikan -> FAIL anti-tabrakan
+l2r = Image.new("RGBA", l1.size, (0, 0, 0, 0))
+ImageDraw.Draw(l2r).rectangle(
+    [coa[0], coa[1], coa[2] - 1, coa[3] - 1],
+    fill=(170, 45, 45, 255))
+compr = l1c.copy()
+compr.alpha_composite(l2r)
+v = check_layers(l1c, l2r, compr, cloth, coa)
+assert any("bertabrakan" in x for x in v), v
 print("test_banner_layers PASS")
+# B3 review Sonnet 2026-12-28: cloth_bbox kain abu/hitam/
+# krem polos dulu crash min() kosong (deteksi saturasi);
+# siluet alpha wajib tepat untuk semua warna kain.
+for nama, warna in (("abu", (128, 128, 128, 255)),
+                    ("hitam", (10, 10, 10, 255)),
+                    ("krem", (238, 228, 205, 255)),
+                    ("merah", (180, 40, 40, 255))):
+    im = Image.new("RGBA", (300, 600), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([50, 20, 249, 339], fill=warna)  # kain
+    d.rectangle([130, 400, 169, 579],
+                fill=(120, 110, 100, 255))  # bearer di bawah
+    assert cloth_bbox(im, "swallowtail") == (50, 20, 249, 339), \
+        (nama, cloth_bbox(im, "swallowtail"))
+# zona kosong / bentuk asing: ValueError jelas, bukan crash
+for buruk in (lambda: cloth_bbox(
+        Image.new("RGBA", (300, 600), (0, 0, 0, 0)),
+        "swallowtail"),
+        lambda: cloth_bbox(l1c, "bentuk-asing")):
+    try:
+        buruk()
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("cloth_bbox buruk harus FAIL")
+# aset nyata: base hravenian abu/hitam/krem bbox sama
+# persis dengan merah (siluet sama, warna kain beda) dan
+# dekat bbox saturasi lama (78,8,336,674) selisih <=6px.
+RESULT = (Path(__file__).resolve().parents[2] / "result")
+bbox_warna = {}
+for warna in ("abu", "hitam", "krem", "merah"):
+    f = RESULT / ("20261227-umum-banner-label-banner-"
+                  f"hravenian-{warna}-troop-generatif-"
+                  "alpha-uji-v0.1.0.png")
+    bbox_warna[warna] = cloth_bbox(
+        Image.open(f).convert("RGBA"), "hravenian")
+assert len(set(bbox_warna.values())) == 1, bbox_warna
+lama = (78, 8, 336, 674)
+assert all(abs(a - b) <= 6 for a, b in
+           zip(bbox_warna["abu"], lama)), bbox_warna
+# B6: BEARER_TOP + shield_file rumahnya modul aktif ini;
+# script superseded mengimpor dari sini, bukan sebaliknya.
+assert BEARER_TOP["hravenian"] == 0.675
+assert shield_file("mongol").name == (
+    "20261226-baghdad-icons-tokens-shield-mongol-"
+    "flag-coa-alpha.png")
+assert shield_file("mongol").is_file()
+import banner_coa  # noqa: E402
+import banner_gemini_detail  # noqa: E402
+assert banner_coa.shield_file is shield_file
+assert banner_gemini_detail.BEARER_TOP is BEARER_TOP
+print("test_banner_layers PASS (termasuk B3 abu/hitam/krem"
+      " + B6 rumah aktif)")

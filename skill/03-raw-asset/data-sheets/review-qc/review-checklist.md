@@ -3,7 +3,7 @@
 | # | Check | Pass |
 |---|---|---|
 | 1 | Card type matches information shape; locked cards unaltered | yes |
-| 2 | A3 hedge-first, sources shown, weaker dimmed not struck | yes |
+| 2 | Angka diperselisihkan hedge-first, sources shown, weaker dimmed not struck (bentuk informasi A3; panel A3/T3/P3 mati dihapus 2026-12-28, card_type T3/P3/A3 ditolak gate, D1) | yes |
 | 3 | Family tree verified relations, state=story year, v1 defects fixed | yes |
 | 4 | Test types/model/states/sizing/inset marked [TEST pending Skipper] | yes |
 | 5 | No unverified amount/figure displayed; empty stays empty | yes |

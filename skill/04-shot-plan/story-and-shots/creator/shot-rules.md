@@ -973,7 +973,13 @@ banner kain `pasukan[].banner.sumber_coa` sama.
 Gate 04 FAIL turunan tampil tapi kategori sumber
 tidak-dipakai, FAIL `sumber_coa` hilang, dan FAIL
 shield furniture dengan coa+flag dua-duanya
-tidak-dipakai.
+tidak-dipakai. `coa_id`+`sumber_coa` juga dicocokkan
+`PARTIES` shield_flag_coa (`validasi_coa_party`):
+banner-nama coa_id wajib file sumber/token shield party
++ sumber kategori PARTIES (Mamluk/Teutonic `flag`);
+banner kain sumber wajib kategori PARTIES negara itu,
+coa_id logo unit bebas beda (B4/C1, vonis Skipper
+2026-12-28 18:42 "Perbaiki").
 TERKUNCI 2026-12-28 17:15 "Oke kunci dan push" atas
 contoh +20% klip sha 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.
 Canonical: banner-label-rules.
@@ -987,3 +993,30 @@ udah tercatat". Beat cek_sonnet_1_9 wajib
 beat wilayah lain memakai data jalan/daftar kota Baghdad
 FAIL gate 04 `cek_data_wilayah`. Aturan tampil tetap, isi
 per wilayah. Canonical: environment-rules.
+
+## Flag anakronistik beat periode (Skipper 2026-12-28 18:42 WIB)
+
+Vonis persis: "Perbaiki". Beat periode 1251–1264 (episode 2;
+`tahun_layar` di rentang, atau beat episode 2 tanpa tahun)
+tidak boleh mereferensi flag negara modern/formable
+pasca-periode — USA, AUS Australia, CAN Kanada, MEX Meksiko
+dan 45 tag lain daftar tolak eksplisit satu definisi
+`03-raw-asset/flag/creator/scripts/flag_periode.py`
+(`FLAG_TOLAK_PERIODE`). Ref inventaris `flag`/`shield`/`coa`,
+`coa_ref`, dan nilai party/pihak/negara nama modern FAIL gate
+04 semua stage; pihak periode wajib aset pihak persisnya
+(Mamluk bukan Egypt modern, Goryeo bukan Korea, Mongol bukan
+Mongolia modern). Canonical: flag-rules.md seksi flag
+anakronistik; gate 08 sama (`flag_anakronistik`).
+
+
+## Footage-finder data saja (Skipper 2026-12-28 19:09 WIB)
+
+Vonis persis: "Perbaiki yang basi. Sebenarnta footage ini sebagai data aja ga sih? Jadi tidak diterapkan secara langsung ke video?" Footage-finder adalah data saja: daftar
+calon + bukti lisensi per file, tidak diterapkan langsung ke
+video. Inventaris beat `footage-finder` selalu
+tidak-dipakai dengan alasan data saja (atau tidak ada calon
+dicari di beat ini); gate 04 FAIL `footage-finder` dipakai.
+Calon terpilih masuk video sebagai still lewat kategori
+`still` (inventaris `still` dipakai+ref file still-nya).
+Canonical: footage-finder creator/footage-rules.md Position.

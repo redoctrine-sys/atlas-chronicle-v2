@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fixture: status/lisensi MANIFEST folder ini konsisten (lane F 2026-12-26).
+Alpha terukur + gate flag anakronistik (vonis Skipper 2026-12-28 18:42 "Perbaiki").
 
 Memakai classifier kanonik ../../asset_manifest.py, tidak menyalin
 logikanya. Gagal bila ada entri unclassified, lisensi fail, atau
@@ -27,7 +28,49 @@ def main():
     licence = collections.Counter(licence_state(e)[0] for e in entries)
     assert status["unclassified"] == 0, f"unclassified entries: {status}"
     assert licence["fail"] == 0, f"licence fail entries: {licence}"
-    print(f"PASS {os.path.basename(os.path.normpath(os.path.join(HERE,'..','..')))} manifest fixture: {len(entries)} entries status={dict(status)} licence={dict(licence)}")
+    # Alpha sesuai ukur (vonis 2026-12-28 18:42): checklist lama
+    # "no alpha" salah, 10 file RGBA dari sumber. Drift = FAIL
+    # sampai flag-rules + checklist diperbarui paket yang sama.
+    modes = collections.Counter((e.get("width"), e.get("height"),
+                                 e.get("mode")) for e in entries)
+    assert modes == {(64, 64, "RGB"): 964, (64, 64, "RGBA"): 10}, modes
+    rgba = sorted(e["name"] for e in entries if e.get("mode") == "RGBA")
+    assert rgba == ["GAZ-gazikumukh.png", "HOB-hobyo.png",
+                    "HWK-hathawekela.png", "ILI-illinois.png",
+                    "INN-innu.png", "MJO-majorca.png",
+                    "MSG-mississage.png", "NAK-nakawe.png",
+                    "NEH-nehiyaw.png", "SHU-shu.png"], rgba
+    result_dir = os.path.dirname(path)
+    on_disk = sorted(f for f in os.listdir(result_dir)
+                     if f.endswith(".png"))
+    assert on_disk == sorted(e["name"] for e in entries), \
+        "file result/ != MANIFEST entries"
+    # Gate anakronistik: daftar tolak eksplisit satu definisi
+    # creator/scripts/flag_periode.py (gate 04 + 08 mengimpornya).
+    sys.path.insert(0, os.path.normpath(os.path.join(
+        HERE, "..", "..", "creator", "scripts")))
+    from flag_periode import (FLAG_TOLAK_PERIODE,
+                              cek_flag_anakronistik)
+    keys = {e["key"] for e in entries}
+    assert set(FLAG_TOLAK_PERIODE) <= keys, \
+        sorted(set(FLAG_TOLAK_PERIODE) - keys)
+    for tag in ("USA", "AUS", "CAN", "MEX"):
+        ref = next(e["name"] for e in entries if e["key"] == tag)
+        beat = {"tahun_layar": 1258, "inventaris_aset":
+                {"flag": {"status": "dipakai", "ref": ref}}}
+        assert cek_flag_anakronistik(beat), tag
+    # Pihak periode persis lolos; tahun di luar periode lolos;
+    # beat episode 2 tanpa tahun tetap digate (tanpa celah).
+    assert not cek_flag_anakronistik(
+        {"tahun_layar": 1258, "ref": "MAM-mamluks.png"})
+    assert not cek_flag_anakronistik(
+        {"tahun_layar": 2026, "ref": "USA-united-states.png"})
+    assert cek_flag_anakronistik(
+        {"ref": "AUS-australia.png"}, {"episode": 2})
+    assert cek_flag_anakronistik(
+        {"labels": [{"banner_nama": {"party": "mexico"}}]},
+        anggapan_periode=True)
+    print(f"PASS {os.path.basename(os.path.normpath(os.path.join(HERE,'..','..')))} manifest fixture: {len(entries)} entries status={dict(status)} licence={dict(licence)} modes={dict(modes)} tolak={len(FLAG_TOLAK_PERIODE)}")
     return 0
 
 if __name__ == "__main__":

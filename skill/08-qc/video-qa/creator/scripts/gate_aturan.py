@@ -31,6 +31,12 @@ konsekuensi gate-nya di 08-qc:
   tint 0,20).
 - inventaris_aset per beat menutup semua kategori raw-asset
   (diturunkan dari folder skill/03-raw-asset ber-SKILL.md).
+- flag_anakronistik: beat periode 1251-1264 mereferensi flag
+  negara modern/formable pasca-periode (USA/AUS/CAN/MEX dst,
+  daftar tolak eksplisit 49 tag satu definisi flag
+  flag_periode.py) = FAIL [vonis Skipper 2026-12-28 18:42
+  "Perbaiki"]; gate ini gate episode Baghdad, beat tanpa
+  tahun tetap digate, tahun di luar rentang membebaskan.
 - tile prolog Rel Timeline = world map, bukan still.
 - environment <=5% layar, subtitle light (bukan fill hitam),
   chip tahun code §1O: blip merah 0,6 detik hanya saat tahun
@@ -213,6 +219,24 @@ except ImportError:  # cek bersama lane B belum ada: gagal tertutup
                 'lima vonis terkunci 2026-12-28 NOT MEASURED, '
                 'deklarasi lima vonis tidak lolos tanpa cek '
                 'bersama']
+
+# Flag anakronistik beat periode 1251-1264 (vonis Skipper
+# 2026-12-28 18:42 "Perbaiki"): daftar tolak eksplisit satu
+# definisi flag creator/scripts/flag_periode.py, diimpor gate
+# ini dan 04 shotplan_check — jangan salin daftarnya.
+_FLAG_DIR = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..',
+    '03-raw-asset', 'flag', 'creator', 'scripts'))
+if os.path.isdir(_FLAG_DIR) and _FLAG_DIR not in sys.path:
+    sys.path.insert(0, _FLAG_DIR)
+try:
+    from flag_periode import cek_flag_anakronistik as _cek_flag_anakronistik
+except ImportError:  # salinan di luar layout repo: gagal tertutup
+    def _cek_flag_anakronistik(beat, header=None,
+                               anggapan_periode=False):
+        return ['flag_periode.py (flag anakronistik periode '
+                '1251-1264) tidak ditemukan; NOT MEASURED, '
+                'beat tidak lolos tanpa cek bersama']
 
 SEA_PALET_V4 = (204, 195, 169)
 SEA_BIRU_SUPERSEDED = (172, 199, 217)
@@ -1078,6 +1102,11 @@ def cek_beat_aturan(beat, shot=None):
                         add('inventaris_aset',
                             '%s: sublayer %r status %r tidak sah'
                             % (bid, nama, status))
+
+    # --- flag anakronistik beat periode ---------------------------
+    for _pesan in _cek_flag_anakronistik(
+            beat, anggapan_periode=True):
+        add('flag_anakronistik', '%s: %s' % (bid, _pesan))
 
     # --- tile prolog = world map ------------------------------------
     tile, ada_tile = _ambil(beat, shot, 'tile_prolog', 'rel_tile',

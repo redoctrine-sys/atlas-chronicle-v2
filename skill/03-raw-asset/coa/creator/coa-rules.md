@@ -67,7 +67,14 @@ beat yang menampilkan token shield turunan CoA ini
 turunan flag EU4 (`sumber_coa: "flag"`) mencatat
 kategori `flag`. Gate 04 FAIL bila turunan tampil tapi
 kategori sumbernya dinyatakan tidak-dipakai, dan FAIL
-bila `sumber_coa` tidak dinyatakan.
+bila `sumber_coa` tidak dinyatakan. Kategori itu juga
+dicocokkan dengan `PARTIES` di
+`../shield/creator/scripts/shield_flag_coa.py`
+(`validasi_coa_party`), bukan hanya dinyatakan: turunan
+flag EU4 (Mamluk/Teutonic) berlabel `sumber_coa: "coa"`
+FAIL, dan `coa_id` banner-nama wajib file sumber/token
+shield party itu (B4/C1 review Sonnet raw1-5, vonis
+Skipper 2026-12-28 18:42 "Perbaiki").
 
 Folder ini perpustakaan sumber, bukan simbol siap tayang.
 Di peta CoA tampil lewat `../shield/` (token leader/layer

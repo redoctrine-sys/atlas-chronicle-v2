@@ -1,5 +1,16 @@
 # Changelog — shield
 
+## [1.5.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.
+- What: 18 file rename icons-tokens -> 20261226-baghdad-shield-<party>-flag-coa-alpha.png (old_name MANIFEST); source MANIFEST ../coa/result|../flag/result + --alpha-dir result; generator shield_flag_coa nama/source dibetulkan; shield_check FAIL nama/path lama.
+- Why: kategori icons-tokens terhapus 2026-12-26, path lama eu4/result/eu4 + ck3/result/ck3 menyesatkan.
+
+
+
+- Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.
+- What: B4/C1 validasi_coa_party+sumber_coa_party+coa_id_sah di shield_flag_coa (satu rumah PARTIES); P2 anchor_icon+capital_icon mati dihapus shield_castle_banner.
+- Why: coa_id cukup tidak kosong dan sumber_coa kategori apa pun lolos; jangkar/bintang emas sudah dihapus Skipper 17:19-17:20, fungsi mati jangan dihidupkan.
 ## [1.4.2] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.

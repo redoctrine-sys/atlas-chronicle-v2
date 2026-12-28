@@ -72,6 +72,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from banner_coa import EU4, LIC, PARTIES, SRC_PAGE, cloth_colour, shield_file
+from banner_layers import BEARER_TOP  # noqa: F401  (rumah aktif B6)
 from coa_placement import place_coa
 from banner_generatif import BASE_COLOURS, lift_white
 
@@ -90,13 +91,7 @@ SHAPES = {
     "hravenian": ("banner-hravenian", (0.38, 0.50),
                   ["mongol", "teutonic"]),
 }
-# Awal zona pasukan (fraksi tinggi sesudah crop): di bawah
-# garis ini fill putih figur jadi alpha, bendera di atasnya
-# tidak disentuh. Diukur dari base tiap bentuk: kepala
-# pasukan mulai sesudah ujung/tassel bendera.
-BEARER_TOP = {"swallowtail": 0.595, "shield": 0.615,
-              "membulat": 0.615, "lancip-v": 0.625,
-              "hravenian": 0.675}
+# BEARER_TOP rumah aktifnya banner_layers.py (B6).
 # Twist proporsi code untuk bentuk yang generate ulangnya
 # kena kuota Gemini 429; shield/hravenian twist generatif.
 TWIST_SCALE = {"swallowtail": 0.94, "membulat": 0.96,

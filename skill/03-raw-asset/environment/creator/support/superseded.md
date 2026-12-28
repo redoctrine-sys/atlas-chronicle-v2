@@ -49,7 +49,9 @@
   0,525) lalu opsi B §1E; jangan revert.
 - Ukuran tampil pin lama (region 76/35/25, tactical
   72/32/24) → semua −30% lagi 53/25/18 + 50/22/17 (§1H),
-  Skipper 21:52 → 2026-12-26. Label kota ukuran kecil
+  Skipper 21:52 → 2026-12-26 → SUPERSEDED hierarki aktif
+  model_30s.SONNET_PIN_TINGGI 58/30/28/22 (subjek_world 14),
+  P1/E1 vonis Skipper 2026-12-28 18:42. Label kota ukuran kecil
   sesaat → dibesarkan lagi ke sebelumnya (§1H), Skipper
   21:43 → 2026-12-26.
 - Terrain glyphs (tree/mountain/rock/hachure code) and the

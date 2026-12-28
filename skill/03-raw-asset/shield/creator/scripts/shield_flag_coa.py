@@ -21,7 +21,7 @@ Interactive mention wherever these shields are used
 
 Output: transparent alpha PNG per party, 200x244 canvas.
 CK3 coats are trimmed to their alpha bbox and fitted;
-EU4 flags (square, no alpha in source) are clipped into a
+EU4 flags (square) are clipped into a
 heater-shield silhouette so the token reads as a shield.
 
 Usage (from shield/):
@@ -85,6 +85,74 @@ SRC_PAGE = {"ck3": "https://ck3db.com/coat-of-arms",
             "eu4": "https://eu4db.com/country-tags/"}
 
 
+def sumber_coa_party(party):
+    """Kategori bahan sumber sah party: "coa" (CK3) atau
+    "flag" (EU4), None bila party tidak ada di PARTIES."""
+    entri = PARTIES.get(str(party or "").strip().lower())
+    if entri is None:
+        return None
+    return "flag" if entri[0] == "eu4" else "coa"
+
+
+def coa_id_sah(party):
+    """Himpunan coa_id sah banner-nama party: file sumber
+    PARTIES, token shield turunannya, dan bentuk pendek
+    shield-<party> yang sudah dipakai data shot-plan."""
+    party = str(party or "").strip().lower()
+    entri = PARTIES.get(party)
+    if entri is None:
+        return set()
+    fname = entri[1]
+    token = out_name(party)
+    return {fname, fname.rsplit(".", 1)[0], token,
+            token.rsplit(".", 1)[0], f"shield-{party}",
+            f"shield-{party}-flag-coa"}
+
+
+def validasi_coa_party(party, coa_id, sumber_coa,
+                       coa_id_wajib_cocok=True):
+    """None bila cocok PARTIES, selain itu pesan pelanggaran.
+
+    Review Sonnet raw1-5 B4/C1 (vonis Skipper 2026-12-28
+    18:42 "Perbaiki"): coa_id+sumber_coa dicocokkan dengan
+    PARTIES, bukan cukup tidak kosong / kategori apa pun —
+    Mamluk (flag EU4) berlabel sumber_coa "coa" FAIL, begitu
+    juga coa_id party lain. coa_id_wajib_cocok=False untuk
+    banner kain pasukan: coa_id di sana logo unit (negara
+    sama logo wajib beda, vonis 16:44) sehingga tidak harus
+    sama file kanonik party, tetapi sumber_coa tetap wajib
+    cocok kategori PARTIES party/negara itu. Party di luar
+    PARTIES (vassal/pihak baru belum terpetakan) tidak
+    diputuskan di sini: banner-nama wajib party terpetakan
+    (shield dipilih dari party), banner kain cukup kategori
+    coa|flag yang sudah dicek pemanggil."""
+    party_norm = str(party or "").strip().lower()
+    sumber_sah = sumber_coa_party(party_norm)
+    if sumber_sah is None:
+        if coa_id_wajib_cocok:
+            return (f"party {party!r} tidak ada di PARTIES "
+                    "shield_flag_coa; shield banner-nama "
+                    "dipilih dari party, party tak terpetakan "
+                    "tidak boleh dikarang")
+        return None
+    if sumber_coa != sumber_sah:
+        return (f"sumber_coa {sumber_coa!r} tidak cocok "
+                f"PARTIES party {party_norm!r}: bahan sumber "
+                f"wajib {sumber_sah!r} "
+                f"({PARTIES[party_norm][1]}), inventaris "
+                "bahan sumber harus jujur")
+    if coa_id_wajib_cocok:
+        cid = str(coa_id or "").strip()
+        cid = cid.replace("\\", "/").rsplit("/", 1)[-1]
+        if cid not in coa_id_sah(party_norm):
+            return (f"coa_id {coa_id!r} tidak cocok PARTIES "
+                    f"party {party_norm!r} (sah: file sumber "
+                    f"{PARTIES[party_norm][1]} / token shield "
+                    f"{out_name(party_norm)} / "
+                    f"shield-{party_norm})")
+    return None
+
+
 def shield_mask(w, h):
     """Heater-shield silhouette alpha mask."""
     m = Image.new("L", (w, h), 0)
@@ -117,7 +185,7 @@ def render(party):
 
 
 def out_name(party):
-    return f"20261226-baghdad-icons-tokens-shield-{party}-flag-coa-alpha.png"
+    return f"20261226-baghdad-shield-{party}-flag-coa-alpha.png"
 
 
 def write_alpha(alpha_dir):
@@ -130,14 +198,16 @@ def write_alpha(alpha_dir):
         render(party).save(dest, "PNG")
         data = dest.read_bytes()
         entries.append({
-            "name": f"shield/{out_name(party)}",
+            "name": out_name(party),
             "size": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
             "licence": LIC[game],
             "status": ("[LOCKED Skipper 2026-12-26] shield = "
                        "flag/coa CK3-EU4 asset; credit both fan "
                        "source and Paradox mention"),
-            "source": (f"{note}; asset {game}/result/{fname} "
+            "source": (f"{note}; asset "
+                       f"{'../coa' if game == 'ck3' else '../flag'}"
+                       f"/result/{fname} "
                        f"via {SRC_PAGE[game]}; rendered by "
                        "creator/scripts/shield_flag_coa.py "
                        "--alpha-dir result"),

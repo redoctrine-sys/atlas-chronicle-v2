@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.3.0] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 19:09 WIB persis: "Perbaiki yang basi. Sebenarnta footage ini sebagai data aja ga sih? Jadi tidak diterapkan secara langsung ke video?". Tanpa push.
+- What: footage-finder data saja di footage-rules Position + README + SKILL; README stage 03 basi panel T3/P3/A3 dan legend typography dibetulkan.
+- Why: daftar calon + bukti lisensi bukan aset tayang; still terpilih masuk video lewat kategori still.
+
 ## [4.2.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

@@ -45,6 +45,20 @@ Yang dijalankan (vonis 1-15 + analisa deep §1O):
 - SFX menempel momen: cue wash = reveal+0,05, marker =
   reveal+0,35, zoom/chip = momen+0,05 (assembly mengonsumsi
   daftar cue dari deklarasi sekuens).
+- banner kain + jejak dotted [TERKUNCI Skipper 2026-12-28
+  16:42 "Nice kunci"; tersambung renderer lane B
+  2026-12-28 review Sonnet B1]: beat["banner"] digambar
+  per frame di layer troop-banner §1N (di atas pin, di
+  bawah label) lewat jejak_banner.gambar_jejak (radius
+  9/jarak 31/lengkung 0,12 pada 1920, diskala ukuran
+  frame) + composite layer1/layer2 banner UJI; banner
+  mengikuti ujung jejak, draw-on ease dari mulai_detik
+  (kata pemicu VO, dihitung adapter plan_ke_beat) selama
+  durasi_detik jejak atau sampai akhir beat. Jangkar
+  banner = tengah-bawah sprite pada titik posisi/ujung
+  jejak; tinggi px layar tetap sesuai deklarasi (skala
+  damped §1A belum berangka terkunci). Banner tanpa
+  jejak = unit belum bergerak, diam di posisi.
 
 Beat sekuens JSON (di render_frame_peta):
 {"kode": "P03", "fps": 24,
@@ -74,6 +88,23 @@ full-frame; xy_panel pin/label ber-lonlat wajib cocok
 proyeksi Mercator bbox panel + offset_xy (pin <=12px,
 label <=24px pada 1920x1080); label kota-penting
 offset anchor maks 240px.
+ "banner": [{"pihak": "mongol", "unit_id": "mongol-1",
+             "layer1": "skill/.../layer1....png",
+             "layer2": "skill/.../layer2....png",
+             "lonlat": [48.51, 34.80], "tinggi": 260,
+             "coa_centered": true, "margin_px": 29,
+             "coa_id": "...", "checklist_coa": true,
+             "sumber_coa": "coa", "status_kunci": "UJI",
+             "jejak": {"dari": {"jenis": "kota-utama",
+                                "nama": "Hamadan",
+                                "lonlat": [48.51, 34.80]},
+                       "ke": {"jenis": "kota-utama",
+                              "nama": "Baghdad",
+                              "lonlat": [44.36, 33.31]},
+                       "kata_pemicu": "marched",
+                       "mulai_detik": 1.2,
+                       "durasi_detik": 2.5,
+                       "warna_rgb": [168, 52, 42]}}],
  "chip": [{"detik": 0, "teks": "1258", "tahun_berubah": true}],
  "subtitle": [{"detik": 0, "teks": "..."}],
  "zoom": {"mulai_detik": 0.6, "durasi_detik": 3.0},
@@ -124,6 +155,13 @@ _BANNER_NAMA = os.path.normpath(os.path.join(
     "banner-label", "creator", "scripts"))
 sys.path.insert(0, _BANNER_NAMA)
 from banner_name import compose as _compose_banner_nama  # noqa: E402
+_SHIELD = os.path.normpath(os.path.join(
+    _HERE, "..", "..", "..", "..", "03-raw-asset", "shield",
+    "creator", "scripts"))
+sys.path.insert(0, _SHIELD)
+from shield_flag_coa import validasi_coa_party  # noqa: E402
+sys.path.insert(0, _HERE)
+from jejak_banner import gambar_jejak, validasi_jejak  # noqa: E402
 
 PROYEKSI_PANEL = ("mercator", "robinson1920")
 FPS = FPS_KANONIK  # satu rumah model_30s (vonis 1)
@@ -445,6 +483,14 @@ def cue_sfx(beat, settle_detik):
         cues.append({"detik": round(mulai + 0.35, 3),
                      "jenis": "marker-titik",
                      "momen": "wash-marker-%s" % a["negara"]})
+    for b in beat.get("banner", []) or []:
+        j = b.get("jejak") if isinstance(b, dict) else None
+        if isinstance(j, dict) and isinstance(
+                j.get("mulai_detik"), (int, float)):
+            cues.append({
+                "detik": round(j["mulai_detik"] + 0.05, 3),
+                "jenis": "marker-titik",
+                "momen": "jejak-banner-%s" % b.get("pihak")})
     for c in beat.get("chip", []):
         if c.get("tahun_berubah"):
             cues.append({"detik": round(c["detik"] + 0.05, 3),
@@ -1085,6 +1131,13 @@ def _sprite_banner_nama(teks, banner_nama, frame_km):
             "coa|flag (aturan banner-CoA "
             "Skipper 2026-12-28 16:44); plakat tanpa CoA "
             "terchecklist ditolak" % teks)
+    _err = validasi_coa_party(party, bn.get("coa_id"),
+                              bn.get("sumber_coa"))
+    if _err:
+        raise ValueError(
+            "banner_nama label negara %r %s (B4/C1 review "
+            "Sonnet raw1-5, vonis Skipper 2026-12-28 18:42)"
+            % (teks, _err))
     lebar = bn.get("lebar_px")
     if not isinstance(lebar, (int, float)) or lebar <= 0:
         raise ValueError(
@@ -1503,6 +1556,216 @@ def _layer_world_furniture(beat, panel, e, span, ukuran, path):
     return np.asarray(im), round(a, 3)
 
 
+def _angka_banner(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) \
+        and math.isfinite(x)
+
+
+def _xy_panel_banner(item, panel, ukuran, label):
+    """xy_panel per panel dari xy_panel deklarasi / lonlat."""
+    xy = item.get("xy_panel")
+    if xy is not None:
+        if not (isinstance(xy, list) and len(xy) == len(panel)
+                and all(isinstance(v, (list, tuple))
+                        and len(v) == 2
+                        and all(_angka_banner(c) for c in v)
+                        for v in xy)):
+            raise ValueError(
+                "%s xy_panel wajib %d pasang [x,y] sepanjang "
+                "panel[]" % (label, len(panel)))
+        return [list(v) for v in xy]
+    lonlat = item.get("lonlat")
+    if not (isinstance(lonlat, (list, tuple))
+            and len(lonlat) == 2
+            and all(_angka_banner(c) for c in lonlat)):
+        raise ValueError(
+            "%s wajib xy_panel per panel atau lonlat[2]; "
+            "posisi banner tidak dikarang" % label)
+    return [list(xy_dari_lonlat_panel(lonlat[0], lonlat[1],
+                                      pn, ukuran))
+            for pn in panel]
+
+
+def _validasi_banner_sekuens(beat, panel, path, ukuran):
+    """Banner kain sekuens -> daftar siap gambar per frame.
+
+    Fail-closed: layer1/layer2 dua layer UJI, CoA centered
+    margin>=8, checklist CoA + sumber_coa (16:44/17:26),
+    tinggi dinyatakan, jejak dua jenis vonis Skipper +
+    mulai_detik/warna_rgb dinyatakan. Tidak ada yang
+    dikarang renderer.
+    """
+    out = []
+    for b in beat.get("banner") or []:
+        if not isinstance(b, dict) or not b.get("pihak"):
+            raise ValueError("banner sekuens wajib objek "
+                             "ber-pihak")
+        pihak = b["pihak"]
+        if b.get("status_kunci") not in (None, "UJI"):
+            raise ValueError(
+                "banner %r status_kunci %r ditolak: set "
+                "banner UJI belum dikunci [vonis 5]"
+                % (pihak, b.get("status_kunci")))
+        if b.get("coa_centered") is not True or not \
+                _angka_banner(b.get("margin_px")) or \
+                b["margin_px"] < 8:
+            raise ValueError(
+                "banner %r CoA wajib centered margin>=8px "
+                "[LOCKED 2026-12-27 19:23]" % pihak)
+        if not b.get("coa_id") or \
+                b.get("checklist_coa") is not True or \
+                b.get("sumber_coa") not in ("coa", "flag"):
+            raise ValueError(
+                "banner %r wajib coa_id + checklist_coa:true "
+                "+ sumber_coa coa|flag [TERKUNCI 2026-12-28 "
+                "16:44 + 17:26]" % pihak)
+        if not _angka_banner(b.get("tinggi")) or \
+                b["tinggi"] <= 0:
+            raise ValueError(
+                "banner %r tinggi px wajib dinyatakan >0; "
+                "ukuran tidak dikarang" % pihak)
+        if not b.get("layer1") or not b.get("layer2"):
+            raise ValueError(
+                "banner %r wajib layer1+layer2 dua layer "
+                "[LOCKED 2026-12-27 19:24]" % pihak)
+        l1 = Image.open(path(b["layer1"])).convert("RGBA")
+        l2 = Image.open(path(b["layer2"])).convert("RGBA")
+        if l1.size != l2.size:
+            raise ValueError(
+                "banner %r layer1/layer2 kanvas beda "
+                "[19:24]" % pihak)
+        sudut = [l1.getpixel(c)[3] for c in
+                 [(0, 0), (l1.width - 1, 0),
+                  (0, l1.height - 1),
+                  (l1.width - 1, l1.height - 1)]]
+        if any(sudut):
+            raise ValueError(
+                "banner %r layer1 alpha tidak bersih %r"
+                % (pihak, sudut))
+        im = l1.copy()
+        im.alpha_composite(l2)
+        tinggi = int(round(b["tinggi"]))
+        sprite = im.resize(
+            (max(1, round(im.width * tinggi / im.height)),
+             tinggi), Image.LANCZOS)
+        item = {"pihak": pihak, "unit_id": b.get("unit_id"),
+                "sprite": sprite,
+                "xy_panel": _xy_panel_banner(
+                    b, panel, ukuran, "banner %r" % pihak),
+                "jejak": None}
+        j = b.get("jejak")
+        if j is not None:
+            vo = (j.get("vo_teks") if isinstance(j, dict)
+                  else None) or beat.get("vo") or ""
+            validasi_jejak(j, vo)
+            mulai = j.get("mulai_detik")
+            if not _angka_banner(mulai) or mulai < 0 or \
+                    mulai >= beat["durasi_detik"]:
+                raise ValueError(
+                    "banner %r jejak.mulai_detik %r wajib "
+                    "0<=mulai<durasi beat (kata pemicu VO "
+                    "dihitung adapter, tidak dikarang "
+                    "renderer)" % (pihak, mulai))
+            durasi = j.get("durasi_detik")
+            if durasi is not None and (
+                    not _angka_banner(durasi) or durasi <= 0):
+                raise ValueError(
+                    "banner %r jejak.durasi_detik %r wajib "
+                    ">0 bila dinyatakan" % (pihak, durasi))
+            warna = j.get("warna_rgb")
+            if not (isinstance(warna, (list, tuple))
+                    and len(warna) == 3 and all(
+                        isinstance(c, int)
+                        and not isinstance(c, bool)
+                        and 0 <= c <= 255 for c in warna)):
+                raise ValueError(
+                    "banner %r jejak.warna_rgb wajib [r,g,b] "
+                    "warna pihak dinyatakan plan; warna "
+                    "jejak tidak dikarang renderer" % pihak)
+            item["jejak"] = {
+                "dari": dict(j["dari"], xy_panel=
+                             _xy_panel_banner(
+                                 j["dari"], panel, ukuran,
+                                 "jejak.dari %r" % pihak)),
+                "ke": dict(j["ke"], xy_panel=
+                           _xy_panel_banner(
+                               j["ke"], panel, ukuran,
+                               "jejak.ke %r" % pihak)),
+                "mulai_detik": float(mulai),
+                "durasi_detik": (None if durasi is None
+                                 else float(durasi)),
+                "warna_rgb": tuple(warna),
+                "kata_pemicu": j.get("kata_pemicu")}
+        out.append(item)
+    return out
+
+
+def _tempel_alpha(layer, sprite, x, y):
+    """alpha_composite dengan crop tepi (dest boleh negatif)."""
+    x0, y0 = max(0, x), max(0, y)
+    x1 = min(layer.width, x + sprite.width)
+    y1 = min(layer.height, y + sprite.height)
+    if x1 <= x0 or y1 <= y0:
+        return
+    potong = sprite.crop((x0 - x, y0 - y, x1 - x, y1 - y))
+    layer.alpha_composite(potong, (x0, y0))
+
+
+def _layer_banner_jejak(banners, beat, panel, e, span, t,
+                        ukuran):
+    """(troop_rgba|None, info) banner kain + jejak dotted.
+
+    Jejak digambar dulu (gambar_jejak), banner di atasnya
+    mengikuti ujung; keduanya satu layer troop-banner
+    §1N. Fraksi draw-on ease_cubic dari mulai_detik
+    selama durasi jejak / sampai akhir beat; jejak
+    bertahan sesudah fraksi 1 sampai beat selesai.
+    """
+    if not banners:
+        return None, []
+    layer = Image.new("RGBA", ukuran)
+    skala = ukuran[0] / 1920.0
+    info = []
+    for b in banners:
+        j = b["jejak"]
+        if j is None:
+            ujung = _xy_morph(b, e, span, panel)
+            fraksi = None
+        else:
+            durasi = j["durasi_detik"] or max(
+                beat["durasi_detik"] - j["mulai_detik"], 1e-9)
+            mentah = (t - j["mulai_detik"]) / durasi
+            fraksi = ease_cubic(min(1.0, max(0.0, mentah)))
+            a = _xy_morph(j["dari"], e, span, panel)
+            z = _xy_morph(j["ke"], e, span, panel)
+            ujung = gambar_jejak(
+                layer, a, z, fraksi, warna=j["warna_rgb"],
+                radius=max(1, round(9 * skala)),
+                jarak=max(2, round(31 * skala)))
+        sprite = b["sprite"]
+        x = round(ujung[0] - sprite.width / 2)
+        y = round(ujung[1] - sprite.height)
+        _tempel_alpha(layer, sprite, x, y)
+        info.append({
+            "pihak": b["pihak"], "unit_id": b["unit_id"],
+            "status_kunci": "UJI",
+            "fraksi_jejak": (None if fraksi is None
+                             else round(fraksi, 3)),
+            "ujung_xy": [round(ujung[0], 1),
+                         round(ujung[1], 1)],
+            "banner_anchor_xy": [round(ujung[0], 1),
+                                 round(ujung[1], 1)],
+            "jejak": (None if j is None else {
+                "dari": {"jenis": j["dari"]["jenis"],
+                         "nama": j["dari"]["nama"]},
+                "ke": {"jenis": j["ke"]["jenis"],
+                       "nama": j["ke"]["nama"]},
+                "warna_rgb": list(j["warna_rgb"]),
+                "mulai_detik": j["mulai_detik"],
+                "durasi_detik": j["durasi_detik"]})})
+    return np.asarray(layer), info
+
+
 def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                    mode_uji=None, hanya_frame=None):
     """Generator (t, frame_rgb, info) grammar temporal 30s.
@@ -1605,6 +1868,8 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
     pin_ims = {p.get("teks") or p.get("nama"): (
         Image.open(path(p["aset"])).convert("RGBA"), p)
         for p in beat.get("pin", [])}
+    banners = _validasi_banner_sekuens(beat, panel, path,
+                                       ukuran)
     ingatan = {}
     jalan_lama, jalan_lama_im = None, None
     sungai_ims = [None if not p.get("sungai") else
@@ -1828,11 +2093,16 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                 a_s * sungai_alpha, 0, 255).astype(np.uint8)
         furniture_layer, world_alpha = _layer_world_furniture(
             beat, panel, e, span, ukuran, path)
+        # Banner kain + jejak dotted layer troop-banner
+        # §1N: di atas pin, di bawah label (B1).
+        banner_layer, banner_info = _layer_banner_jejak(
+            banners, beat, panel, e, span, t, ukuran)
         hasil = render_opsi_c(
             np.asarray(base_im), areas, frame_km=frame_km,
             sungai_rgba=sungai_layer,
             jalan_rgba=jalan_layer, label_rgba=label_layer,
             pin_rgba=np.asarray(pin_layer),
+            troop_rgba=banner_layer,
             furniture_rgba=furniture_layer)
         frame = hasil["frame"]
         frame = _gambar_chip_subtitle(frame, beat, t,
@@ -1843,6 +2113,8 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             "frame_km": round(frame_km),
             "alpha_wash": alpha_wash,
             "jumlah_label": len(terpilih),
+            "jumlah_banner": len(banner_info),
+            "banner": banner_info,
             "jumlah_pin": n_pin,
             "pasangan_label_pin": pasangan,
             "tata": tata,

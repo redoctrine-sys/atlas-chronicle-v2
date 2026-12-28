@@ -738,7 +738,7 @@
     },
     "shield": {
      "status": "dipakai",
-     "ref": "20261226-baghdad-icons-tokens-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
+     "ref": "20261226-baghdad-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
      "trigger": "CoA terkunci di plakat banner-nama country label, checklist_coa per label negara; kredit Paradox Interactive + fan ck3db/eu4db wajib",
      "ukuran": [
       95,
@@ -1043,7 +1043,7 @@
       ],
       "lebar_px": 270,
       "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
-      "coa_ref": "20261226-baghdad-icons-tokens-shield-mongol-flag-coa-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mongol-flag-coa-alpha.png",
       "sumber_coa": "coa"
      }
     },
@@ -1066,7 +1066,7 @@
       ],
       "lebar_px": 336,
       "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
-      "coa_ref": "20261226-baghdad-icons-tokens-shield-abbasid-flag-coa-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-abbasid-flag-coa-alpha.png",
       "sumber_coa": "coa"
      }
     },
@@ -1089,7 +1089,7 @@
       ],
       "lebar_px": 336,
       "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
-      "coa_ref": "20261226-baghdad-icons-tokens-shield-mamluk-flag-coa-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mamluk-flag-coa-alpha.png",
       "sumber_coa": "flag"
      }
     },
@@ -2194,7 +2194,7 @@
     },
     "shield": {
      "status": "dipakai",
-     "ref": "20261226-baghdad-icons-tokens-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
+     "ref": "20261226-baghdad-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
      "trigger": "CoA terkunci di plakat banner-nama country label, checklist_coa per label negara; kredit Paradox Interactive + fan ck3db/eu4db wajib",
      "ukuran": [
       95,

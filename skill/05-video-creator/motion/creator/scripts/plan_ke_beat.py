@@ -52,11 +52,16 @@ mengeluarkannya berlabel mode_uji + asal_aset per beat.
 Beat kontinu gerak=tahan HELD: grammar sekuens belum
 mendukung panel tunggal, keputusan Skipper terbuka (rencana
 paket 1 keputusan 9); dukungan tidak dikarang di sini.
-Banner di sekuens kontinu NOT MEASURED (di luar paket 1,
-usulan rencana keputusan 8): posisi pasukan divalidasi,
-banner tidak digambar grammar, dinyatakan di report —
-bukan hilang diam-diam. Peran still/data bukan beat
-renderer ini: unmapped di report.
+Banner kain + jejak dotted di sekuens kontinu digambar
+grammar (tersambung lane B 2026-12-28, review Sonnet B1;
+sebelumnya NOT MEASURED): pasukan[].banner dua layer
+UJI + posisi{lonlat,tinggi} + jejak{dari,ke,kata_pemicu,
+warna_rgb,durasi_detik?} menjadi sekuens.banner[] —
+xy_panel per panel dari lonlat, mulai_detik jejak dari
+kata_ts kata_pemicu (estimated dinyatakan), warna jejak
+dari jejak.warna_rgb atau deklarasi_warna.wash pihak.
+Peran still/data bukan beat renderer ini: unmapped di
+report.
 
 Exit: 0 semua beat peta terpetakan bersih (final), 2 output
 ditulis tetapi held/not_measured/unmapped/ditolak tersisa
@@ -77,6 +82,9 @@ sys.path.insert(0, str(SKILL / "03-raw-asset" / "environment"
                        / "creator" / "scripts"))
 sys.path.insert(0, str(SKILL / "04-shot-plan" / "story-and-shots"
                        / "review-qc" / "scripts"))
+sys.path.insert(0, str(SKILL / "03-raw-asset" / "shield"
+                       / "creator" / "scripts"))
+from shield_flag_coa import validasi_coa_party  # noqa: E402
 from asset_manifest import (classify_status, entry_path,  # noqa: E402
                             entry_refs, load_manifest)
 from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
@@ -378,8 +386,8 @@ class Adapter:
                       + r"(?!\w)", vo, re.I)
         if m is None:
             raise TolakBeat(
-                f"{kode}: kata pemicu wash {kata!r} tidak ada "
-                "di vo beat; disebut_vo_detik tidak dikarang")
+                f"{kode}: kata pemicu {kata!r} tidak ada "
+                "di vo beat; timing VO tidak dikarang")
         frac = m.start() / max(len(vo), 1)
         detik = round(frac * float(beat["durasi_detik"]), 3)
         self.report["warnings"].append(
@@ -676,6 +684,14 @@ class Adapter:
                         "coa|flag, lebar_px > 0} "
                         "(aturan banner-CoA 2026-12-28 16:44; "
                         "sumber_coa vonis 17:26)")
+                _err = validasi_coa_party(
+                    bn.get("party"), bn.get("coa_id"),
+                    bn.get("sumber_coa"))
+                if _err:
+                    raise TolakBeat(
+                        f"{kode}: label negara {lab['teks']!r} "
+                        f"banner_nama {_err} (B4/C1 review "
+                        "Sonnet raw1-5, vonis 2026-12-28 18:42)")
                 for f in ("aset_ref", "coa_ref"):
                     if bn.get(f):
                         path, status = self.resolve_banner(
@@ -758,9 +774,18 @@ class Adapter:
         return labels, pin, jalan
 
     def pasukan(self, kode, beat, panel, asal, sekuens):
-        """Posisi wajib; sekuens: banner NOT MEASURED;
-        still: banner rename layer*_ref -> layer*."""
+        """Banner kain pasukan -> beat renderer.
+
+        Sekuens kontinu: banner dua layer UJI + jejak
+        dotted (grammar menggambar per frame, B1). Still:
+        rename layer*_ref -> layer* + xy panel pertama.
+        Checklist CoA + sumber_coa wajib dua-duanya
+        (16:44/17:26); tinggi wajib dinyatakan.
+        """
         out_banner = []
+        wash_rgb = {w.get("negara"): w.get("rgb") for w in
+                    (beat.get("deklarasi_warna") or {}).get(
+                        "wash") or [] if isinstance(w, dict)}
         for p in beat.get("pasukan") or []:
             pos = p.get("posisi") or {}
             if not _lonlat_sah(pos.get("lonlat")):
@@ -768,22 +793,23 @@ class Adapter:
                     f"{kode}: pasukan {p.get('pihak')!r} "
                     "posisi.lonlat hilang/invalid; posisi "
                     "banner tidak dikarang")
-            banner = p.get("banner") or {}
-            if sekuens:
-                self.report["not_measured"].append(
-                    f"{kode}: banner pasukan "
-                    f"{p.get('pihak')!r} di sekuens kontinu "
-                    "NOT MEASURED (grammar belum menggambar "
-                    "banner sekuens; di luar paket 1, usulan "
-                    "rencana keputusan 8) — posisi "
-                    f"{pos['lonlat']} divalidasi, banner "
-                    "tidak hilang diam-diam")
-                continue
-            if not _num(pos.get("tinggi")):
+            if not _num(pos.get("tinggi")) or \
+                    pos["tinggi"] <= 0:
                 raise TolakBeat(
                     f"{kode}: pasukan {p.get('pihak')!r} "
-                    "posisi.tinggi wajib untuk banner still; "
-                    "ukuran tidak dikarang")
+                    "posisi.tinggi wajib >0 untuk banner "
+                    "sekuens/still; ukuran tidak dikarang")
+            banner = p.get("banner") or {}
+            if not banner.get("coa_id") or \
+                    banner.get("checklist_coa") is not True \
+                    or banner.get("sumber_coa") not in (
+                        "coa", "flag"):
+                raise TolakBeat(
+                    f"{kode}: pasukan {p.get('pihak')!r} "
+                    "banner wajib coa_id + "
+                    "checklist_coa:true + sumber_coa "
+                    "coa|flag (banner-CoA 2026-12-28 "
+                    "16:44 + 17:26)")
             l1, st1 = self.resolve_banner(
                 kode, p.get("pihak"), "layer1_ref",
                 banner.get("layer1_ref"))
@@ -794,17 +820,131 @@ class Adapter:
                        "banner-layer1")
             self._asal(asal, banner["layer2_ref"], l2, st2,
                        "banner-layer2")
-            xy = xy_dari_lonlat_panel(pos["lonlat"][0],
-                                      pos["lonlat"][1],
-                                      panel[0])
-            out_banner.append({
-                "pihak": p.get("pihak"), "layer1": l1,
-                "layer2": l2, "xy": xy,
+            item = {
+                "pihak": p.get("pihak"),
+                "unit_id": p.get("unit_id") or p.get("unit"),
+                "negara": p.get("negara") or p.get("induk")
+                or p.get("pihak"),
+                "layer1": l1, "layer2": l2,
+                "layer1_ref": banner.get("layer1_ref"),
+                "layer2_ref": banner.get("layer2_ref"),
+                "lonlat": list(pos["lonlat"]),
                 "tinggi": pos["tinggi"],
                 "coa_centered": banner.get("coa_centered"),
                 "margin_px": banner.get("margin_px"),
-                "status_kunci": BANNER_STATUS_KUNCI})
+                "coa_id": banner.get("coa_id"),
+                "checklist_coa": True,
+                "sumber_coa": banner.get("sumber_coa"),
+                "bentuk": banner.get("bentuk"),
+                "warna_kain": banner.get("warna_kain"),
+                "tekstur": banner.get("tekstur"),
+                "status_kunci": BANNER_STATUS_KUNCI}
+            if not sekuens:
+                if p.get("jejak") is not None:
+                    raise TolakBeat(
+                        f"{kode}: pasukan "
+                        f"{p.get('pihak')!r} jejak dotted "
+                        "hanya world map zoom kontinu; "
+                        "beat still/war/micro troop + "
+                        "leader shield (vonis 2026-12-28 "
+                        "16:32)")
+                item["xy"] = xy_dari_lonlat_panel(
+                    pos["lonlat"][0], pos["lonlat"][1],
+                    panel[0])
+                out_banner.append(item)
+                continue
+            item["xy_panel"] = [
+                xy_dari_lonlat_panel(pos["lonlat"][0],
+                                     pos["lonlat"][1], pn)
+                for pn in panel]
+            jejak = p.get("jejak")
+            if jejak is not None:
+                item["jejak"] = self._jejak(
+                    kode, beat, panel, p, jejak, wash_rgb)
+            out_banner.append(item)
         return out_banner
+
+    def _jejak(self, kode, beat, panel, pasukan, jejak,
+               wash_rgb):
+        """pasukan[].jejak plan -> jejak beat sekuens.
+
+        Jenis hanya kota-utama/wilayah-naskah (nama
+        wilayah wajib di VO), kata_pemicu wajib (timing
+        draw-on dari kata_ts, estimated dinyatakan),
+        warna_rgb dari jejak/deklarasi wash pihak.
+        """
+        pihak = pasukan.get("pihak")
+        if not isinstance(jejak, dict):
+            raise TolakBeat(
+                f"{kode}: pasukan {pihak!r} jejak bukan "
+                "objek {dari,ke,kata_pemicu,warna_rgb}")
+        out = {}
+        for sisi in ("dari", "ke"):
+            t = jejak.get(sisi)
+            if not isinstance(t, dict) or t.get(
+                    "jenis") not in ("kota-utama",
+                                     "wilayah-naskah") \
+                    or not t.get("nama") or not _lonlat_sah(
+                        t.get("lonlat")):
+                raise TolakBeat(
+                    f"{kode}: pasukan {pihak!r} "
+                    f"jejak.{sisi} wajib {{jenis: "
+                    "kota-utama|wilayah-naskah, nama, "
+                    "lonlat[2]} (vonis 2026-12-28 16:32)")
+            if t["jenis"] == "wilayah-naskah" and str(
+                    t["nama"]).lower() not in str(
+                        beat.get("vo") or "").lower():
+                raise TolakBeat(
+                    f"{kode}: pasukan {pihak!r} "
+                    f"jejak.{sisi} wilayah-naskah "
+                    f"{t['nama']!r} tidak disebut di VO "
+                    "beat")
+            out[sisi] = {
+                "jenis": t["jenis"], "nama": t["nama"],
+                "lonlat": list(t["lonlat"]),
+                "xy_panel": [
+                    xy_dari_lonlat_panel(
+                        t["lonlat"][0], t["lonlat"][1], pn)
+                    for pn in panel]}
+        kata = jejak.get("kata_pemicu")
+        if not kata:
+            raise TolakBeat(
+                f"{kode}: pasukan {pihak!r} "
+                "jejak.kata_pemicu wajib; timing draw-on "
+                "mengikuti kata pemicu VO, tidak dikarang")
+        mulai, est = self.disebut_vo(kode, beat, kata)
+        if mulai >= float(beat["durasi_detik"]):
+            raise TolakBeat(
+                f"{kode}: pasukan {pihak!r} jejak mulai "
+                f"{mulai}s di luar durasi beat "
+                f"{beat['durasi_detik']}s")
+        warna = jejak.get("warna_rgb") or wash_rgb.get(
+            pihak) or wash_rgb.get(pasukan.get("negara"))
+        if not (isinstance(warna, (list, tuple))
+                and len(warna) == 3 and all(
+                    isinstance(c, int)
+                    and not isinstance(c, bool)
+                    and 0 <= c <= 255 for c in warna)):
+            raise TolakBeat(
+                f"{kode}: pasukan {pihak!r} jejak "
+                "warna_rgb wajib [r,g,b] warna pihak "
+                "(jejak.warna_rgb atau "
+                "deklarasi_warna.wash pihak); warna jejak "
+                "tidak dikarang adapter")
+        durasi = jejak.get("durasi_detik")
+        if durasi is not None and (not _num(durasi)
+                                   or durasi <= 0):
+            raise TolakBeat(
+                f"{kode}: pasukan {pihak!r} "
+                "jejak.durasi_detik wajib >0 bila "
+                "dinyatakan")
+        out.update({
+            "kata_pemicu": kata, "mulai_detik": mulai,
+            "mulai_estimated": est,
+            "durasi_detik": durasi,
+            "warna_rgb": list(warna),
+            "vo_teks": beat.get("vo") or ""})
+        return out
 
     def _kepala(self, kode):
         return {"kode": kode,
@@ -986,7 +1126,8 @@ class Adapter:
                 raise TolakBeat(
                     f"{kode}: zoom.mulai_detik/durasi_detik "
                     "hilang; timing zoom tidak dikarang")
-            self.pasukan(kode, beat, panel, asal, sekuens=True)
+            banner_sekuens = self.pasukan(
+                kode, beat, panel, asal, sekuens=True)
             wf_in = beat.get("world_furniture") or {}
             wf = dict(wf_in)
             if wf.get("kompas_ref"):
@@ -1011,6 +1152,8 @@ class Adapter:
             kepala["sekuens"] = {
                 "panel": panel, "areas": areas,
                 "labels": labels, "pin": pin, "jalan": jalan,
+                "banner": banner_sekuens,
+                "vo": beat.get("vo") or "",
                 "chip": chip, "subtitle": subtitle,
                 "zoom": {"mulai_detik":
                              float(z["mulai_detik"]),

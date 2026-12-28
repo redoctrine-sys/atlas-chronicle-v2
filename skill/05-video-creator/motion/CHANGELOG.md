@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [1.18.6] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.
+- What: adapter plan_ke_beat + renderer grammar/jejak_banner menolak banner tanpa sumber_coa coa|flag; tes negatif.
+- Why: renderer tidak menerima beat yang bahan sumber CoA/flag-nya tidak dinyatakan.
+
 ## [1.18.5] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini". Tanpa push, paket siap push menunggu perintah Skipper.

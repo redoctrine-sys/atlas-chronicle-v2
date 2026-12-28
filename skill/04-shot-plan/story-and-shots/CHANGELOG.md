@@ -1,5 +1,11 @@
 # Changelog — story-and-shots
 
+## [2.16.6] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.
+- What: sumber_coa coa|flag wajib banner_nama+banner kain; gate 04 FAIL kategori bahan sumber tidak-dipakai/sumber hilang/shield coa+flag tidak-dipakai; manifest prolog P-02/P-03 coa+flag dipakai ref sumber; tes negatif 04-J.
+- Why: inventaris CoA belum jujur, turunan tampil tapi kategori sumber dinyatakan tidak-dipakai.
+
 ## [2.16.5] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini". Tanpa push, paket siap push menunggu perintah Skipper.

@@ -605,13 +605,18 @@ def check_furniture(k, b, fails, warns, held, stage):
         elif _bn is not None and (not isinstance(_bn, dict)
                 or not _bn.get("party") or not _bn.get("coa_id")
                 or _bn.get("checklist_coa") is not True
+                or _bn.get("sumber_coa") not in ("coa", "flag")
                 or not isinstance(_bn.get("lebar_px"),
                                   (int, float))
                 or _bn["lebar_px"] <= 0):
             fails.append(f"{k}: label negara {_lab.get('teks')!r} "
                          "banner_nama wajib {party, coa_id, "
-                         "checklist_coa: true, lebar_px > 0} "
-                         "(aturan banner-CoA 2026-12-28 16:44)")
+                         "checklist_coa: true, sumber_coa: "
+                         "coa|flag, lebar_px > 0} "
+                         "(aturan banner-CoA 2026-12-28 16:44; "
+                         "sumber_coa agar inventaris bahan "
+                         "sumber jujur, vonis 2026-12-28 17:26 "
+                         "\"Betulkan\")")
         elif _bn is None and _lab.get("kelas") == "negara" \
                 and zoom_jenis == "kontinu" \
                 and (b.get("zoom") or {}).get("gerak") == "zoom-in":
@@ -886,6 +891,8 @@ def check_lane_a(k, b, stage, fails, warns, held):
                 # 16:44 WIB]: checklist CoA + identitas unit/negara.
                 if not banner.get("coa_id") or banner.get("checklist_coa") is not True:
                     fails.append(f"{k}: pasukan {pihak!r} banner tanpa checklist CoA (coa_id + checklist_coa: true wajib, vonis Skipper 2026-12-28 16:44)")
+                if banner.get("sumber_coa") not in ("coa", "flag"):
+                    fails.append(f"{k}: pasukan {pihak!r} banner tanpa sumber_coa coa|flag (bahan sumber CoA/flag wajib dinyatakan agar inventaris jujur, vonis Skipper 2026-12-28 17:26 \"Betulkan\")")
                 if not (p.get("unit_id") or p.get("unit") or p.get("pemimpin")):
                     fails.append(f"{k}: pasukan {pihak!r} banner tanpa identitas unit (unit_id/unit/pemimpin wajib agar konsistensi episode bisa dicek, vonis 16:44)")
                 if not (p.get("negara") or p.get("induk") or pihak):
@@ -2574,6 +2581,41 @@ def check_inventaris_aset(k, b, fails, stage="render", warns=None):
         wajib["city-pin"] = "city-pin furniture/simbol pin"
     if furn & {"shield", "shield-kota"}:
         wajib["shield"] = "shield/shield-kota furniture"
+    # Bahan sumber CoA/flag (vonis Skipper 2026-12-28 17:26
+    # "Betulkan"): token shield di banner-nama/banner kain
+    # turunan kategori coa (CK3) atau flag (EU4); kategori
+    # sumbernya wajib dipakai, tidak boleh dinyatakan
+    # tidak-dipakai padahal turunannya tampil.
+    _sumber = []
+    for _lab in b.get("labels") or []:
+        _bn = _lab.get("banner_nama") if isinstance(_lab, dict) else None
+        if isinstance(_bn, dict):
+            _sumber.append(("banner_nama country label",
+                            _bn.get("sumber_coa")))
+    for _p in pasukan:
+        _bn = _p.get("banner") if isinstance(_p, dict) else None
+        if isinstance(_bn, dict) and _bn.get("checklist_coa") is True:
+            _sumber.append(("banner kain pasukan",
+                            _bn.get("sumber_coa")))
+    for _asal, _src in _sumber:
+        if _src in ("coa", "flag"):
+            wajib[_src] = (f"{_asal} sumber_coa={_src} "
+                           "(bahan sumber token shield)")
+        else:
+            fails.append(f"{k}: {_asal} tanpa sumber_coa "
+                         "coa|flag: bahan sumber CoA/flag "
+                         "tidak dinyatakan, inventaris tidak "
+                         "bisa jujur FAIL (vonis 2026-12-28 "
+                         "17:26)")
+    if furn & {"shield", "shield-kota"} \
+            and status.get("coa") == "tidak-dipakai" \
+            and status.get("flag") == "tidak-dipakai":
+        fails.append(f"{k}: shield furniture tampil tapi "
+                     "inventaris coa dan flag dua-duanya "
+                     "tidak-dipakai: token shield turunan "
+                     "salah satu bahan sumber itu, kategori "
+                     "sumbernya wajib dipakai FAIL (vonis "
+                     "2026-12-28 17:26)")
     if furn & {"banner", "banner-nama", "label-pasukan"}:
         wajib["banner-label"] = "banner/banner-nama furniture"
     if "kapal" in furn or "kapal" in simbol:

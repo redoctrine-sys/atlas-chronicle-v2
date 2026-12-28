@@ -247,6 +247,17 @@ def main():
         (lambda b: b["labels"][3].update(
             banner_nama=dict(b["labels"][0]["banner_nama"])),
          "banner_nama"),
+        # inventaris bahan sumber jujur (vonis 17:26 "Betulkan")
+        (lambda b: b["inventaris_aset"].update(coa={
+            "status": "tidak-dipakai",
+            "alasan": "tidak ada CoA ditampilkan"}),
+         "bahan sumber"),
+        (lambda b: b["inventaris_aset"].update(flag={
+            "status": "tidak-dipakai",
+            "alasan": "tidak ada flag ditampilkan"}),
+         "bahan sumber"),
+        (lambda b: b["labels"][0]["banner_nama"].pop(
+            "sumber_coa"), "sumber_coa"),
     ]
     for mutasi, kata in mutasi_checker:
         planx = copy.deepcopy(plan)

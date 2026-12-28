@@ -139,6 +139,8 @@ def validasi_banner_unit(pasukan_episode):
         negara = p.get("negara") or p.get("induk") or p.get("pihak")
         if not banner.get("coa_id") or banner.get("checklist_coa") is not True:
             raise ValueError(f"unit {unit!r} banner tanpa checklist CoA")
+        if banner.get("sumber_coa") not in ("coa", "flag"):
+            raise ValueError(f"unit {unit!r} banner tanpa sumber_coa coa|flag (inventaris bahan sumber jujur, vonis 2026-12-28 17:26)")
         if not unit or not negara:
             raise ValueError("banner tanpa identitas unit/negara")
         rec = {"negara": negara, "tanda": _tanda_banner(banner),

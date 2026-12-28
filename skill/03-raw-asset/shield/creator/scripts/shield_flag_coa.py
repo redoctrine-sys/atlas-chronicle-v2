@@ -42,7 +42,7 @@ COA = RAW / "coa" / "result"
 FLAG = RAW / "flag" / "result"
 W, H = 200, 244
 
-# party -> (game, file in coa/result/ck3 or flag/result/eu4, note)
+# party -> (game, file in coa/result/ or flag/result/, note)
 PARTIES = {
     "abbasid":   ("ck3", "d_sunni-sunni-caliphate.png",
                   "CK3 Sunni Caliphate title (Abbasid caliphs)"),

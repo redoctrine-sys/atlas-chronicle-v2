@@ -1077,10 +1077,12 @@ def _sprite_banner_nama(teks, banner_nama, frame_km):
     bn = banner_nama or {}
     party = bn.get("party")
     if not party or bn.get("checklist_coa") is not True \
-            or not bn.get("coa_id"):
+            or not bn.get("coa_id") \
+            or bn.get("sumber_coa") not in ("coa", "flag"):
         raise ValueError(
             "banner_nama label negara %r wajib party + "
-            "coa_id + checklist_coa true (aturan banner-CoA "
+            "coa_id + checklist_coa true + sumber_coa "
+            "coa|flag (aturan banner-CoA "
             "Skipper 2026-12-28 16:44); plakat tanpa CoA "
             "terchecklist ditolak" % teks)
     lebar = bn.get("lebar_px")

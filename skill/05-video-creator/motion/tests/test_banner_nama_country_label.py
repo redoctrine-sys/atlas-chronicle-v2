@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "creator", "scripts"))
 from grammar_temporal_30s import _sprite_label  # noqa: E402
 
 BN = {"party": "abbasid", "coa_id": "shield-abbasid-flag-coa",
-      "checklist_coa": True, "line": [45, 105, 185],
-      "lebar_px": 336}
+      "checklist_coa": True, "sumber_coa": "coa",
+      "line": [45, 105, 185], "lebar_px": 336}
 
 
 def gagal(fn):
@@ -47,6 +47,11 @@ def main():
         "negara", "X", 2000, banner_nama=dict(BN, coa_id="")))
     assert gagal(lambda: _sprite_label(
         "negara", "X", 2000, banner_nama=dict(BN, lebar_px=0)))
+    # Tanpa sumber_coa bahan sumber tidak dinyatakan: FAIL.
+    assert gagal(lambda: _sprite_label(
+        "negara", "X", 2000,
+        banner_nama={k: v for k, v in BN.items()
+                     if k != "sumber_coa"}))
     # Wilayah/laut tidak jadi plakat, tetap teks polos.
     assert gagal(lambda: _sprite_label(
         "geografi", "Syria", 2000, banner_nama=BN))

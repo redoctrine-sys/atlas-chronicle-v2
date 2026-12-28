@@ -932,8 +932,9 @@ Vonis persis: "Besarkan 20%. Ini nanti kamu mengganti font
 sebelumnya kan? Jadi tinggal kamu link raw asset banner ini
 ke positioning nama negara sebelumnya kan?" Ya: label kelas
 `negara` di zoom kontinu zoom-in wajib
-`banner_nama{party, coa_id, checklist_coa: true, line,
-lebar_px, aset_ref, coa_ref}`; positioning tetap lonlat
+`banner_nama{party, coa_id, checklist_coa: true,
+sumber_coa: coa|flag, line, lebar_px, aset_ref,
+coa_ref}`; positioning tetap lonlat
 label negara yang sudah ada, renderer mengganti font teks
 polos negara dengan plakat banner-nama raw asset terkunci
 + CoA shield terkunci. Label wilayah/laut/geografi tetap
@@ -942,6 +943,15 @@ Lebar prolog 336/270/336px (contoh awal 560/450/560 ->
 50% vonis 16:59 -> +20% vonis 17:06) di data label
 lingkup L. Furniture `banner-nama` + inventaris
 banner-label/shield dipakai + kredit_game keduanya wajib.
+Inventaris bahan sumber jujur (vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan"):
+`sumber_coa: "coa"` mewajibkan kategori `coa`
+dipakai+ref file CK3 sumber token shield,
+`sumber_coa: "flag"` mewajibkan kategori `flag`;
+banner kain `pasukan[].banner.sumber_coa` sama.
+Gate 04 FAIL turunan tampil tapi kategori sumber
+tidak-dipakai, FAIL `sumber_coa` hilang, dan FAIL
+shield furniture dengan coa+flag dua-duanya
+tidak-dipakai.
 TERKUNCI 2026-12-28 17:15 "Oke kunci dan push" atas
 contoh +20% klip sha 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.
 Canonical: banner-label-rules.

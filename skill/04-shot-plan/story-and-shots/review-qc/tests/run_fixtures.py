@@ -192,6 +192,14 @@ def main():
                     if b.get("pasukan"): need.add("troop")
                     if furn & {"banner", "banner-nama", "label-pasukan"}:
                         need.add("banner-label")
+                    for lab in b.get("labels") or []:
+                        bn = lab.get("banner_nama") if isinstance(lab, dict) else None
+                        if isinstance(bn, dict) and bn.get("sumber_coa") in ("coa", "flag"):
+                            need.add(bn["sumber_coa"])
+                    for pas in b.get("pasukan") or []:
+                        bn = pas.get("banner") if isinstance(pas, dict) else None
+                        if isinstance(bn, dict) and bn.get("sumber_coa") in ("coa", "flag"):
+                            need.add(bn["sumber_coa"])
                     if furn & {"shield", "shield-kota"}: need.add("shield")
                     if "city-pin" in furn: need.add("city-pin")
                     if "kapal" in furn: need.add("ship")
@@ -494,7 +502,7 @@ def main():
                                      "wujud": "banner",
                                      "posisi": {"lonlat": [46.0, 34.0], "tinggi": 180},
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True, "sumber_coa": "coa"}}]
         rc, out = probe(manifest=m)
         expect("04-F/H banner cloth + pasukan[] on kontinu PASSes §1A (reversed)",
                rc == 0 and "FAIL" not in out, out)
@@ -1011,7 +1019,7 @@ def main():
                                      "wujud": "banner",
                                      "posisi": {"lonlat": [46.0, 34.0], "tinggi": 180},
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True, "sumber_coa": "coa"}}]
         m["beats"][1]["identitas_pihak"] = [
             {"pihak": "mongol", "cara": "banner-nama"}]
         rc, out = probe(manifest=m)
@@ -1056,7 +1064,7 @@ def main():
         m["beats"][1]["pasukan"] = [{"pihak": "mongol", "unit_id": "mongol-1", "negara": "mongol", "gerak": True,
                                      "kontak": True, "wujud": "banner",
                                      "banner": {"bentuk": "swallowtail",
-                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True}}]
+                                                "warna_kain": "hitam", "layer1_ref": "banner-label/result/layer1.png", "layer2_ref": "banner-label/result/layer2.png", "coa_centered": True, "margin_px": 29, "coa_id": "coa-mongol-1", "checklist_coa": True, "sumber_coa": "coa"}}]
         rc, out = probe(manifest=m)
         expect("04-I contact on kontinu WARNs [TEST pending Skipper], PASS",
                rc == 0 and "contact mark on kontinu" in out, out)
@@ -1102,6 +1110,28 @@ def main():
         rc, out = probe(manifest=m, sync_inv=False)
         expect("04-J pin-api dipakai FAILs (api dihapus)",
                rc == 1 and "pin-api" in out and "api dihapus" in out, out)
+        # Bahan sumber CoA (vonis 2026-12-28 17:26 "Betulkan"):
+        # banner_nama sumber_coa=coa tapi inventaris coa
+        # tidak-dipakai FAIL; sumber hilang juga FAIL.
+        m = copy.deepcopy(good)
+        m["beats"][1].setdefault("labels", []).append(
+            {"kelas": "negara", "teks": "ABBASID",
+             "banner_nama": {"party": "abbasid",
+                             "coa_id": "shield-abbasid",
+                             "checklist_coa": True,
+                             "sumber_coa": "coa",
+                             "lebar_px": 336}})
+        m["beats"][1]["inventaris_aset"]["coa"] = {
+            "status": "tidak-dipakai",
+            "alasan": "tidak ada CoA ditampilkan"}
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J banner_nama sumber coa vs inventaris coa tidak-dipakai FAILs",
+               rc == 1 and "inventaris_aset['coa']" in out
+               and "bahan sumber" in out, out)
+        del m["beats"][1]["labels"][-1]["banner_nama"]["sumber_coa"]
+        rc, out = probe(manifest=m, sync_inv=False)
+        expect("04-J banner_nama tanpa sumber_coa FAILs",
+               rc == 1 and "sumber_coa" in out, out)
         m = copy.deepcopy(good)
         m["beats"][1]["inventaris_aset"]["environment"] = {
             "status": "tidak-dipakai", "alasan": "cuma base+wash"}

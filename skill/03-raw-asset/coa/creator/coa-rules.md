@@ -59,6 +59,16 @@ filled from another party.
 
 ## Kapan dipakai
 
+Inventaris shot-plan jujur soal bahan sumber (vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan"):
+beat yang menampilkan token shield turunan CoA ini
+(banner-nama `sumber_coa: "coa"`, banner kain
+`sumber_coa: "coa"`, shield) wajib mencatat kategori
+`coa` dipakai+ref file sumbernya, bukan tidak-dipakai;
+turunan flag EU4 (`sumber_coa: "flag"`) mencatat
+kategori `flag`. Gate 04 FAIL bila turunan tampil tapi
+kategori sumbernya dinyatakan tidak-dipakai, dan FAIL
+bila `sumber_coa` tidak dinyatakan.
+
 Folder ini perpustakaan sumber, bukan simbol siap tayang.
 Di peta CoA tampil lewat `../shield/` (token leader/layer
 banner-nama) atau `../banner-label/` (kain/banner-nama);

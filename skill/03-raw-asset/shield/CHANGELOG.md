@@ -1,5 +1,11 @@
 # Changelog — shield
 
+## [1.4.2] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.
+- What: komentar path lama shield_flag_coa.py coa/result/ck3 + flag/result/eu4 dibetulkan coa/result/ + flag/result/.
+- Why: file sekarang langsung di result/, komentar lama menyesatkan.
+
 ## [1.4.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

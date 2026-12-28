@@ -56,7 +56,8 @@ def _unit(unit_id, negara, warna, logo, bentuk="swallowtail"):
             "banner": {"bentuk": bentuk, "warna_kain": warna,
                        "tekstur": "polos", "layer1_ref": f"l1-{logo}",
                        "layer2_ref": logo, "coa_id": logo,
-                       "checklist_coa": True}}
+                       "checklist_coa": True,
+                       "sumber_coa": "coa"}}
 
 
 # sah: unit sama konsisten + negara sama warna sama logo beda

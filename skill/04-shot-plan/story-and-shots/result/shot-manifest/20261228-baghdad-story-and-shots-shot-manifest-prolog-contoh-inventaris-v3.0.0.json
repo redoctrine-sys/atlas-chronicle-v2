@@ -655,8 +655,19 @@
      "zoom_frame_km": 2000
     },
     "coa": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada CoA ditampilkan di beat ini"
+     "status": "dipakai",
+     "ref": [
+      "d_sunni-sunni-caliphate.png",
+      "e_mongol_empire-mongol-empire.png"
+     ],
+     "trigger": "bahan sumber token shield Abbasid+Mongol di plakat banner-nama country label (sumber_coa=coa); tampil lewat shield, bukan PNG mentah; kredit ck3db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
     },
     "data-sheets": {
      "status": "tidak-dipakai",
@@ -686,8 +697,16 @@
      "zoom_frame_km": 2000
     },
     "flag": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada flag ditampilkan di beat ini"
+     "status": "dipakai",
+     "ref": "MAM-mamluks.png",
+     "trigger": "bahan sumber token shield Mamluk di plakat banner-nama country label (sumber_coa=flag, EU4 karena CK3 tidak punya title Mamluk); tampil lewat shield; kredit eu4db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
     },
     "footage-finder": {
      "status": "tidak-dipakai",
@@ -1024,7 +1043,8 @@
       ],
       "lebar_px": 270,
       "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
-      "coa_ref": "20261226-baghdad-icons-tokens-shield-mongol-flag-coa-alpha.png"
+      "coa_ref": "20261226-baghdad-icons-tokens-shield-mongol-flag-coa-alpha.png",
+      "sumber_coa": "coa"
      }
     },
     {
@@ -1046,7 +1066,8 @@
       ],
       "lebar_px": 336,
       "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
-      "coa_ref": "20261226-baghdad-icons-tokens-shield-abbasid-flag-coa-alpha.png"
+      "coa_ref": "20261226-baghdad-icons-tokens-shield-abbasid-flag-coa-alpha.png",
+      "sumber_coa": "coa"
      }
     },
     {
@@ -1068,7 +1089,8 @@
       ],
       "lebar_px": 336,
       "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
-      "coa_ref": "20261226-baghdad-icons-tokens-shield-mamluk-flag-coa-alpha.png"
+      "coa_ref": "20261226-baghdad-icons-tokens-shield-mamluk-flag-coa-alpha.png",
+      "sumber_coa": "flag"
      }
     },
     {
@@ -2083,8 +2105,19 @@
      "zoom_frame_km": 800
     },
     "coa": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada CoA ditampilkan di beat ini"
+     "status": "dipakai",
+     "ref": [
+      "d_sunni-sunni-caliphate.png",
+      "e_mongol_empire-mongol-empire.png"
+     ],
+     "trigger": "bahan sumber token shield Abbasid+Mongol di plakat banner-nama country label (sumber_coa=coa); tampil lewat shield, bukan PNG mentah; kredit ck3db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     },
     "data-sheets": {
      "status": "tidak-dipakai",
@@ -2114,8 +2147,16 @@
      "zoom_frame_km": 800
     },
     "flag": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada flag ditampilkan di beat ini"
+     "status": "dipakai",
+     "ref": "MAM-mamluks.png",
+     "trigger": "bahan sumber token shield Mamluk di plakat banner-nama country label (sumber_coa=flag, EU4 karena CK3 tidak punya title Mamluk); tampil lewat shield; kredit eu4db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     },
     "footage-finder": {
      "status": "tidak-dipakai",

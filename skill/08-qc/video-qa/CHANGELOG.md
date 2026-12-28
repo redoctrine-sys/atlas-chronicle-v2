@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.19.7] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.
+- What: registri ss + checklist butir 32 inventaris-bahan-sumber-coa.
+- Why: cacat inventaris tidak jujur dicegah gate, bukan catatan saja.
+
 ## [1.19.6] - 2026-12-28
 
 - Who: Kowalski, vonis kunci Skipper 2026-12-28 17:15 WIB persis: "Oke kunci dan push" atas contoh banner-nama country label +20% klip sha256 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.

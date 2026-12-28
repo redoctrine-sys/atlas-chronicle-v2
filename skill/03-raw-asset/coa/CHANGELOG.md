@@ -1,5 +1,11 @@
 # Changelog — coa
 
+## [1.2.1] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.
+- What: aturan inventaris bahan sumber jujur di coa-rules (sumber_coa=coa wajib kategori coa dipakai+ref).
+- Why: CoA tampil lewat token shield banner-nama tapi inventaris prolog menyatakan tidak-dipakai.
+
 ## [1.2.0] - 2026-12-26
 
 - Who: Kowalski (lane F2) menerapkan review Opus sungguhan

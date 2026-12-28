@@ -664,14 +664,18 @@ class Adapter:
                 if not isinstance(bn, dict) or not bn.get(
                         "party") or not bn.get("coa_id") \
                         or bn.get("checklist_coa") is not True \
+                        or bn.get("sumber_coa") not in (
+                            "coa", "flag") \
                         or not isinstance(bn.get("lebar_px"),
                                           (int, float)) \
                         or bn["lebar_px"] <= 0:
                     raise TolakBeat(
                         f"{kode}: label negara {lab['teks']!r} "
                         "banner_nama wajib {party, coa_id, "
-                        "checklist_coa: true, lebar_px > 0} "
-                        "(aturan banner-CoA 2026-12-28 16:44)")
+                        "checklist_coa: true, sumber_coa: "
+                        "coa|flag, lebar_px > 0} "
+                        "(aturan banner-CoA 2026-12-28 16:44; "
+                        "sumber_coa vonis 17:26)")
                 for f in ("aset_ref", "coa_ref"):
                     if bn.get(f):
                         path, status = self.resolve_banner(

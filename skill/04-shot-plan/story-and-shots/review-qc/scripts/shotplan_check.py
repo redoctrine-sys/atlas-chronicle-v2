@@ -229,7 +229,8 @@ jalurnya hanya rel prolog (rel antarblok assembly 07).
 import argparse, hashlib, json, math, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset"))
-from asset_manifest import classify_status, entry_refs, load_manifest
+from asset_manifest import (classify_status, entry_path,
+                            entry_refs, load_manifest)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "environment" / "creator"
                        / "scripts"))
@@ -774,7 +775,55 @@ def check_furniture(k, b, fails, warns, held, stage):
                          "(§1A fixes its screen size; asset still "
                          "[TEST]) [TEST: warns, does not hold gate]")
 
-def check_lane_a(k, b, stage, fails, warns, held):
+def _cek_tabrakan_banner_gate04(k, pihak, banner, assets,
+                                fails, warns):
+    """Anti-tabrakan warna kain banner kain di gate 04.
+
+    B2 review ulang Sonnet 2026-12-28: cek yang sama
+    dengan build_layers dijalankan gate 04/adapter/
+    renderer jalur render; England bertabrakan FAIL di
+    sini bila file layer ter-resolve (path repo/skill/
+    03-raw-asset atau path entri manifest). File tak
+    terukur (id tanpa path nyata / pointer LFS) = WARN
+    NOT MEASURED dinyatakan, bukan lolos diam-diam;
+    adapter+renderer tetap fail-closed.
+    """
+    refs = []
+    for f in ("layer1_ref", "layer2_ref"):
+        ref = banner.get(f)
+        entry = (assets or {}).get(ref)
+        refs.append(entry_path(entry) if isinstance(
+            entry, dict) and entry_path(entry) else ref)
+    if not all(refs):
+        return
+    skill = pathlib.Path(__file__).resolve().parents[4]
+    sys.path.insert(0, str(skill / "03-raw-asset"
+                           / "banner-label" / "creator"
+                           / "scripts"))
+    try:
+        from banner_layers import cek_tabrakan_file
+    except ImportError as e:
+        warns.append(f"{k}: pasukan {pihak!r} banner "
+                     f"anti-tabrakan kain NOT MEASURED di "
+                     f"gate 04: banner_layers tidak "
+                     f"terimpor ({e})")
+        return
+    tabrak, terukur, alasan = cek_tabrakan_file(
+        refs[0], refs[1], banner.get("bentuk"),
+        basis=(skill.parent, skill, skill / "03-raw-asset"))
+    if tabrak:
+        fails.append(f"{k}: pasukan {pihak!r} banner "
+                     + "; ".join(tabrak)
+                     + " (B2 review Sonnet 2026-12-28: "
+                     "anti-tabrakan kain di gate 04)")
+    elif not terukur:
+        warns.append(f"{k}: pasukan {pihak!r} banner "
+                     f"anti-tabrakan kain NOT MEASURED di "
+                     f"gate 04: {alasan}")
+
+
+def check_lane_a(k, b, stage, fails, warns, held,
+                 assets=None):
     """Lane A fields: pasukan wujud/varian/banner, simbol[],
     identitas_pihak[], kredit_game, rute_aset, kartu{}, mode_still.
     FAIL only enforces [LOCKED] rules; absence of new fields WARNs,
@@ -930,6 +979,8 @@ def check_lane_a(k, b, stage, fails, warns, held):
                                      "review Sonnet raw1-5, "
                                      "vonis Skipper 2026-12-28 "
                                      "18:42)")
+                _cek_tabrakan_banner_gate04(
+                    k, pihak, banner, assets, fails, warns)
                 if not (p.get("unit_id") or p.get("unit") or p.get("pemimpin")):
                     fails.append(f"{k}: pasukan {pihak!r} banner tanpa identitas unit (unit_id/unit/pemimpin wajib agar konsistensi episode bisa dicek, vonis 16:44)")
                 if not (p.get("negara") or p.get("induk") or pihak):
@@ -3142,7 +3193,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                     and not b.get("popup"):
                 fails.append(f"{k}: kartu_tokoh_variasi on a beat that "
                              "is not data/tokoh (or a map pop-up); the "
-                             "card is the Tokoh T3 family (data-sheets §9)")
+                             "card is the Tokoh family (kartu tokoh, data-sheets §9)")
         elif b.get("peran") == "data" and b.get("keluarga_data") == "tokoh":
             warns.append(f"{k}: data/tokoh beat without "
                          "kartu_tokoh_variasi panel-lengkung|sketsa-sepia "
@@ -3182,7 +3233,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 continue
             if p.get("gerak") is not True and p.get("kontak") is not True:
                 fails.append(f"{k}: troop party {p.get('pihak')!r} idle+no contact: do not draw/legend")
-        for rec in check_lane_a(k, b, stage, fails, warns, held):
+        for rec in check_lane_a(k, b, stage, fails, warns,
+                                held, assets):
             # Banner-CoA-konsistensi [TERKUNCI Skipper 2026-12-28
             # 16:44 WIB] lintas-beat sepanjang episode.
             unit, negara = rec["unit"], rec["negara"]

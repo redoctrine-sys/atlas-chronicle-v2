@@ -95,8 +95,7 @@ assert all(abs(a - b) <= 6 for a, b in
 # script superseded mengimpor dari sini, bukan sebaliknya.
 assert BEARER_TOP["hravenian"] == 0.675
 assert shield_file("mongol").name == (
-    "20261226-baghdad-icons-tokens-shield-mongol-"
-    "flag-coa-alpha.png")
+    "20261226-baghdad-shield-mongol-flag-coa-alpha.png")
 assert shield_file("mongol").is_file()
 import banner_coa  # noqa: E402
 import banner_gemini_detail  # noqa: E402
@@ -104,3 +103,40 @@ assert banner_coa.shield_file is shield_file
 assert banner_gemini_detail.BEARER_TOP is BEARER_TOP
 print("test_banner_layers PASS (termasuk B3 abu/hitam/krem"
       " + B6 rumah aktif)")
+# R2 review ulang Sonnet 2026-12-28: baris sempit
+# tiang/finial di atas kain tidak menggeser bbox.
+im = Image.new("RGBA", (300, 600), (0, 0, 0, 0))
+d = ImageDraw.Draw(im)
+d.rectangle([149, 2, 150, 19], fill=(90, 70, 50, 255))  # finial
+d.rectangle([50, 20, 249, 339], fill=(180, 40, 40, 255))
+assert cloth_bbox(im, "swallowtail") == (50, 20, 249, 339), \
+    cloth_bbox(im, "swallowtail")
+# R2: check_layers atas 4 composite asli UJI
+# 20261227-baghdad-*: centering lulus semua; England
+# hanya FAIL tabrakan warna (diklaim), tiga lain bersih.
+# PNG wajib termaterialisasi (bukan pointer LFS).
+for pihak, bentuk in (("abbasid", "membulat"),
+                      ("england", "swallowtail"),
+                      ("mamluk", "lancip-v"),
+                      ("mongol", "swallowtail")):
+    pre = (f"20261227-baghdad-banner-label-banner-{pihak}-"
+           f"{bentuk}-")
+    l1a = Image.open(
+        RESULT / (pre + "layer1-base-alpha-uji-v0.1.0.png")
+    ).convert("RGBA")
+    l2a = Image.open(
+        RESULT / (pre + "layer2-coa-alpha-uji-v0.1.0.png")
+    ).convert("RGBA")
+    compa = Image.open(
+        RESULT / (pre + "composite-uji-v0.1.0.png")
+    ).convert("RGBA")
+    v = check_layers(l1a, l2a, compa,
+                     cloth_bbox(l1a, bentuk),
+                     l2a.getchannel("A").getbbox())
+    assert not any("centered" in x for x in v), (pihak, v)
+    if pihak == "england":
+        assert v and all("bertabrakan" in x for x in v), v
+    else:
+        assert v == [], (pihak, v)
+print("test_banner_layers PASS (R2 finial + 4 composite "
+      "asli: centering lulus, England tabrakan saja)")

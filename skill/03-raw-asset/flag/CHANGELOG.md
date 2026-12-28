@@ -1,5 +1,11 @@
 # Changelog — flag
 
+## [2.3.1] - 2026-12-28
+
+- Who: Kowalski lane B, review Sonnet ulang R4 (+ fixture R3 lisensi GPL di fixture flag). Tanpa commit/push.
+- What: gate flag anakronistik episode 2 semua tahun ≤1264 (kilas balik 1219/762 FAIL), slug party egypt/korea/mongolia/persia ditolak, ref `USA-united-states` tanpa `.png` ditolak, wash negara Syria/Iraq/Arabia/Rus lolos (hanya ref flag ditolak); flag-rules + checklist + fixture disamakan.
+- Why: celah dan salah tolak R4 — flag USA kilas balik lolos, wash wilayah periode ditolak.
+
 ## [2.3.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.

@@ -578,9 +578,10 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
     if _alpha_il < 1.0 and _alpha_il > 0:
         out = Image.blend(out, _lapis, _alpha_il)
     rects["inset_legend_alpha"] = _alpha_il
-    # Panel data sheet variasi 3 TERKUNCI (Skipper 2026-12-23
-    # 11:01 "Nice. Kunci ini"): T3/P3/A3 dari shot panel_data,
-    # digambar sesudah legend sebelum subtitle; rect + galat gate
+    # panel_data: model POHON saja yang digambar, sesudah legend
+    # sebelum subtitle. Panel T3/P3/A3 mati (dihapus Skipper
+    # 2026-12-28 18:08, digantikan scroll sepia/kartu tokoh);
+    # renderer menolaknya dengan galat. Rect + galat gate
     # dinyatakan apa adanya (anti lulus palsu).
     if shot.get("panel_data"):
         try:

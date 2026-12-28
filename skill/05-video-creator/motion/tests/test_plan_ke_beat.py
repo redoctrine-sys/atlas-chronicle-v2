@@ -207,7 +207,14 @@ def main():
     planb["beats"] = [planb["beats"][2]]
     bb, rb = pb.konversi(planb, vo, assets, mode="uji")
     assert len(bb) == 1, rb
+    # B2/R5: layer dummy fixture tidak terukur anti-
+    # tabrakannya di adapter dan itu dinyatakan NOT
+    # MEASURED (bukan lolos diam-diam); banner sekuens
+    # sendiri tetap tersambung renderer (B1).
+    assert any("anti-tabrakan kain NOT MEASURED" in n
+               for n in rb["not_measured"]), rb
     assert not any("banner" in n and "NOT MEASURED" in n
+                   and "anti-tabrakan" not in n
                    for n in rb["not_measured"]), rb
     bsek = bb[0]["sekuens"]["banner"][0]
     assert bsek["layer1"].endswith(
@@ -243,6 +250,42 @@ def main():
         bx, rx = pb.konversi(planx, vo, assets, mode="uji")
         assert bx == [] and any(
             kata in d for d in rx["ditolak"]), (kata, rx)
+    # B2/R5 review ulang Sonnet: PARTIES + anti-tabrakan
+    # banner kain di adapter dan gate 04, bukan hanya
+    # build_layers. Mamluk berlabel sumber_coa coa FAIL
+    # (PARTIES flag EU4); England layer asli bertabrakan
+    # FAIL. PNG England wajib termaterialisasi.
+    eng = ("skill/03-raw-asset/banner-label/result/"
+           "20261227-baghdad-banner-label-banner-england-"
+           "swallowtail-")
+    for ubah, kata in (
+            (lambda q: q[0].update(
+                pihak="mamluk", negara="mamluk"), "sumber_coa"),
+            (lambda q: (q[0].update(
+                pihak="england", negara="england"),
+                q[0]["banner"].update(
+                    layer1_ref=eng + "layer1-base-alpha-"
+                    "uji-v0.1.0.png",
+                    layer2_ref=eng + "layer2-coa-alpha-"
+                    "uji-v0.1.0.png",
+                    coa_id="shield-england-flag-coa")),
+             "bertabrakan")):
+        planx = copy.deepcopy(plan)
+        px = copy.deepcopy(pasukan)
+        ubah(px)
+        planx["beats"][2]["pasukan"] = px
+        planx["beats"] = [planx["beats"][2]]
+        bx, rx = pb.konversi(planx, vo, assets, mode="uji")
+        assert bx == [] and any(
+            kata in d for d in rx["ditolak"]), (kata, rx)
+        # gate 04 atas pasukan yang sama juga FAIL
+        fails, warns, held = [], [], []
+        sc.check_lane_a(
+            "P-02",
+            {"furniture": ["banner"], "pasukan": px,
+             "zoom": {"jenis": "kontinu"}},
+            "sheet", fails, warns, held)
+        assert any(kata in f for f in fails), (kata, fails)
     still = copy.deepcopy(plan["beats"][2])
     still["zoom"] = {"jenis": "war", "dari": 1, "ke": 1,
                      "gerak": "tahan", "dari_km": 350,

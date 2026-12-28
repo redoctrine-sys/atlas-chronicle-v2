@@ -60,8 +60,16 @@ _LICENCE_OK = ("project-proprietary", "own code", "own-generated",
                "proof sheet composited from",
                "proof/contact sheet composed from")
 _LICENCE_BAD = ("belum", "unclear", "unknown", "nc-sa", "nc-nd",
-                "all rights reserved", "gpl", "lgpl", "agpl",
+                "all rights reserved",
                 "no licence", "no license")
+# Keluarga GPL dicocokkan pola khusus TANPA batas akhir kata
+# (review Sonnet ulang R3, 2026-12-28): kata-utuh _frasa_cocok
+# meloloskan "GPLv3"/"AGPLv3"/"LGPLv2.1"/"GPLv2 only" jadi
+# pending dan "own code, GPLv3" jadi ok, padahal substring
+# "gpl" lama mem-FAIL semuanya. Batas awal saja (bukan
+# alfanumerik) supaya varian berversi tetap tertangkap tanpa
+# menangkap substring di tengah kata lain.
+_RE_LISENSI_GPL = re.compile(r"(?<![a-z0-9])[al]?gpl")
 _LICENCE_PENDING = ("verify before reuse", "not recorded",
                     "licence not recorded", "license not recorded")
 # "no third-party licence recorded" is a provenance statement about
@@ -198,6 +206,12 @@ def licence_state(entry):
     # launder a NOT verified border/reference (Opus review fix).
     hay = " ".join(str(entry.get(f) or "") for f in
                    ("licence", "source", "attribution")).lower()
+    # Keluarga GPL FAIL mutlak (R3): menang atas frasa ok
+    # ("own code, GPLv3"), override provenance, jalur Paradox,
+    # dan licence_status allowlist yang akan mencuci teks GPL.
+    if (_RE_LISENSI_GPL.search(hay) or _RE_LISENSI_GPL.search(
+            str(entry.get("licence_status") or "").lower())):
+        return "fail", f"licence not in allowlist (GPL family): {hay}"
     if "licence not verified" in hay or "license not verified" in hay:
         return "pending", "licence NOT verified recorded on entry"
     ls = entry.get("licence_status")

@@ -37,8 +37,12 @@ DEFAULT_UJI = {
     'shot_panjang_dtk': 9.0,               # R5 shot >9 dtk
     'beat_min_shot_panjang': 3,            # R5 wajib >=3 beat
     'beat_pertama_maks_dtk': 1.5,          # R5 beat isi pertama sesudah cut
-    'panel_durasi_min_dtk': {              # R9
-        'T3': 3.5, 'P3': 3.0, 'A3': 4.0, 'chip': 1.5, 'still': 2.5},
+    # R9. Panel T3/P3/A3 mati (dihapus Skipper 2026-12-28 18:08,
+    # digantikan scroll sepia/kartu tokoh): durasi minimal bentuk
+    # pengganti belum divonis, tidak dikarang di sini; config
+    # episode boleh menambah jenis baru lewat panel_durasi_min_dtk
+    # sesudah vonis. Panel mati dinyatakan = warn panel_mati.
+    'panel_durasi_min_dtk': {'chip': 1.5, 'still': 2.5},
     'peta_diam_warn_dtk': 3.0,             # R7 >3 dtk peringatan
     'peta_diam_alasan_dtk': 6.0,           # R7 >6 dtk wajib alasan
     'transisi_tactical_war': 'cut-bersih',  # matriks 2C
@@ -122,17 +126,32 @@ def _still_panel(s):
                 or s.get('panel_data'))
 
 
-def _jenis_panel(s):
-    kandidat = [s.get('panel_jenis'),
-                (s.get('panel_data') or {}).get('jenis')
-                if isinstance(s.get('panel_data'), dict) else None,
-                s.get('panel'), s.get('panel_rencana')]
-    for v in kandidat:
+PANEL_MATI = ('T3', 'P3', 'A3')  # dihapus Skipper 2026-12-28 18:08
+
+
+def _kandidat_panel(s):
+    pd = s.get('panel_data') if isinstance(s.get('panel_data'), dict) else {}
+    return [s.get('panel_jenis'), pd.get('jenis'), pd.get('model'),
+            s.get('panel'), s.get('panel_rencana')]
+
+
+def _panel_mati(s):
+    for v in _kandidat_panel(s):
+        if isinstance(v, str):
+            m = re.search(r'\b(T3|P3|A3)\b', v)
+            if m:
+                return m.group(1)
+    return None
+
+
+def _jenis_panel(s, minimums=None):
+    for v in _kandidat_panel(s):
         if not isinstance(v, str):
             continue
-        m = re.search(r'\b(T3|P3|A3)\b', v)
-        if m:
-            return m.group(1)
+        for jenis in (minimums or {}):
+            if re.search(r'\b' + re.escape(str(jenis).lower()) + r'\b',
+                         v.lower()):
+                return jenis
         if 'chip' in v.lower():
             return 'chip'
         if 'still' in v.lower():
@@ -210,10 +229,19 @@ def cek_cut_scene_uji(shots, cfg=None):
                 'beat isi pertama di %.1f dtk, maks %.1f dtk sesudah '
                 'cut (R5 uji)' % (beats[0], c['beat_pertama_maks_dtk']))
 
+        # Panel mati T3/P3/A3 dinyatakan = warn (bukan pilihan
+        # hidup; pengganti scroll sepia/kartu tokoh).
+        mati = _panel_mati(s)
+        if mati:
+            add(s, 'panel_mati',
+                'panel %s mati: panel T3/P3/A3 dihapus Skipper '
+                '2026-12-28 18:08, digantikan scroll sepia/kartu '
+                'tokoh (data-sheets §6-§9); ganti jenis panel' % mati)
+
         # R9: durasi minimal tampil panel per jenis.
-        jenis = _jenis_panel(s)
+        jenis = _jenis_panel(s, c['panel_durasi_min_dtk'])
         dpan = _durasi_panel(s)
-        if jenis and dpan is not None:
+        if not mati and jenis and dpan is not None:
             minimum = c['panel_durasi_min_dtk'].get(jenis)
             if minimum is not None and dpan < minimum:
                 add(s, 'panel_durasi_min',

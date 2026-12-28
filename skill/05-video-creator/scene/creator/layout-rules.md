@@ -101,12 +101,17 @@ stated.
   change is the clean cut into war). Region/tactical-only banner
   is superseded with those categories.
 
-## Data-sheet panels
+## Data sheets
 
-- [LOCKED 2026-12-23] Panel set variation 3: T3 figure (portrait,
-  name, shield 50×61 aligned with title), P3 event+consequence,
-  A3 numbers hedge-first. Year chip code red-blip §1O. Vox-classic data-sheet
-  model is [TEST 2026-12-24] and does not replace the locked set.
+- [DELETED Skipper 2026-12-28 18:08 WIB "Hapus"; superseded]
+  Panel set variation 3 (T3 figure, P3 event+consequence, A3
+  numbers hedge-first, formerly [LOCKED 2026-12-23]) is dead:
+  not a layout choice, not a style reference. Active forms are
+  the sepia scroll and kartu tokoh (data-sheets §6–§9); gate
+  and renderer reject card_type/model T3/P3/A3. Year chip code
+  red-blip §1O remains. Vox-classic data-sheet model is
+  [TEST 2026-12-24] and does not replace the locked scroll/
+  kartu-tokoh forms.
 - [TEST 2026-12-24] Fullscreen vs panel follows amount of
   information: much detail fullscreen, little detail as a panel
   over map/still. Small generative vignette allowed, never fully

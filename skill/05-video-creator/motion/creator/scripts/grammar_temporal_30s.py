@@ -155,6 +155,9 @@ _BANNER_NAMA = os.path.normpath(os.path.join(
     "banner-label", "creator", "scripts"))
 sys.path.insert(0, _BANNER_NAMA)
 from banner_name import compose as _compose_banner_nama  # noqa: E402
+from banner_layers import (bentuk_dari_nama,  # noqa: E402
+                           cek_tabrakan_kain)
+from tier_render import canonical_negara  # noqa: E402
 _SHIELD = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset", "shield",
     "creator", "scripts"))
@@ -1593,7 +1596,11 @@ def _validasi_banner_sekuens(beat, panel, path, ukuran):
     margin>=8, checklist CoA + sumber_coa (16:44/17:26),
     tinggi dinyatakan, jejak dua jenis vonis Skipper +
     mulai_detik/warna_rgb dinyatakan. Tidak ada yang
-    dikarang renderer.
+    dikarang renderer. Banner kain juga dicocokkan
+    PARTIES coa_id/sumber_coa (Mamluk berlabel coa FAIL)
+    dan anti-tabrakan warna kain vs CoA dijalankan di
+    sini (England bertabrakan FAIL render), bukan hanya
+    build_layers (review ulang Sonnet 2026-12-28 B2/R5).
     """
     out = []
     for b in beat.get("banner") or []:
@@ -1619,6 +1626,15 @@ def _validasi_banner_sekuens(beat, panel, path, ukuran):
                 "banner %r wajib coa_id + checklist_coa:true "
                 "+ sumber_coa coa|flag [TERKUNCI 2026-12-28 "
                 "16:44 + 17:26]" % pihak)
+        _neg = (b.get("negara") or b.get("induk") or pihak)
+        _err = validasi_coa_party(
+            canonical_negara(_neg) or _neg, b.get("coa_id"),
+            b.get("sumber_coa"), coa_id_wajib_cocok=False)
+        if _err:
+            raise ValueError(
+                "banner %r %s (B4/C1+R5 review Sonnet "
+                "2026-12-28: PARTIES dicocokkan di renderer)"
+                % (pihak, _err))
         if not _angka_banner(b.get("tinggi")) or \
                 b["tinggi"] <= 0:
             raise ValueError(
@@ -1642,6 +1658,14 @@ def _validasi_banner_sekuens(beat, panel, path, ukuran):
             raise ValueError(
                 "banner %r layer1 alpha tidak bersih %r"
                 % (pihak, sudut))
+        _tabrak = cek_tabrakan_kain(
+            l1, l2, b.get("bentuk")
+            or bentuk_dari_nama(b.get("layer1")))
+        if _tabrak:
+            raise ValueError(
+                "banner %r %s (B2 review Sonnet 2026-12-28: "
+                "anti-tabrakan kain dijalankan di renderer)"
+                % (pihak, "; ".join(_tabrak)))
         im = l1.copy()
         im.alpha_composite(l2)
         tinggi = int(round(b["tinggi"]))

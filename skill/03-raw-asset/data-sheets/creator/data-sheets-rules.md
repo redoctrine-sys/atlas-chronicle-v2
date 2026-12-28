@@ -185,7 +185,6 @@ applied. No new type until status/source/renderer are consistent.
   border sobekan furniture dihapus 2026-12-28; §3 mask [TEST UNSELECTED]),
   ../kepung/ [LOCKED], ../panah-contact/ [LOCKED].
   Overlay M1/M2 BELUM ADA (no source in repo, not drawn);
-  T3 Hulagu portrait BELUM ADA (renderer refuses to invent one);
   Sicily debt chain sheet BELUM ADA (engine ready, sourced nodes
   not yet in repo; nominal never shown unverified).
 

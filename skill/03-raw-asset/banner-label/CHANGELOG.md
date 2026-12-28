@@ -1,5 +1,11 @@
 # Changelog — banner-label
 
+## [1.19.7] - 2026-12-28
+
+- Who: Kowalski lane A banner, review ulang Sonnet paket perbaikan (main aaddf24) R1/R2/B2/R5. Tanpa commit/push.
+- What: R1 assert nama shield baru di test_banner_layers; R2 cloth_bbox mengeluarkan baris sempit tiang/finial terdepan (<=1% baris terlebar) + test check_layers 4 composite asli 20261227-baghdad-* (centering lulus semua, England hanya FAIL tabrakan warna); B2/R5 anti-tabrakan kain (cek_tabrakan_kain/file satu definisi) + validasi PARTIES coa_id/sumber_coa banner kain dijalankan gate 04, adapter plan_ke_beat.pasukan, renderer grammar _validasi_banner_sekuens — Mamluk berlabel coa FAIL, England bertabrakan FAIL render; file tak terukur di gate 04/adapter dinyatakan NOT MEASURED.
+- Why: cek sebelumnya hanya di build_layers sehingga composite England bertabrakan dan Mamluk salah label lolos jalur render; bbox alpha polos menggeser pusat kain 1,5px melewati toleransi centering 1px.
+
 ## [1.19.6] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C kategori 6 flag). Tanpa push.

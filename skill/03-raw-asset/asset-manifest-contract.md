@@ -119,8 +119,13 @@ Interactive credit), per the locked credit rule in
 words/phrases, never as substrings inside other words (X1):
 "limited editorial use" contains "mit" but is not MIT, "disc"
 is not ISC, "absurd" is not BSD; such text stays pending/fail,
-never `ok` by substring. Fixture negatif in banner-label
-`review-qc/tests/run_fixtures.py`.
+never `ok` by substring. One exception (R3, review Sonnet
+ulang 2026-12-28): the GPL family matches by pattern
+`(?<![a-z0-9])[al]?gpl` with no trailing word boundary, so
+versioned variants ("GPLv3", "AGPLv3", "LGPLv2.1",
+"GPLv2 only") FAIL, including mixed with an ok phrase
+("own code, GPLv3" is fail, never ok). Fixture negatif in
+banner-label and flag `review-qc/tests/run_fixtures.py`.
 
 ## File proof
 

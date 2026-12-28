@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate flag anakronistik beat periode 1251-1264 (episode 2).
+"""Gate flag anakronistik beat episode 2 (semua tahun <=1264).
 
 Vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C
 kategori 6 flag). Perpustakaan flag EU4 memuat 974 flag semua
@@ -20,6 +20,10 @@ TIDAK ditolak di sini; pihak periode tetap wajib aset pihak
 persisnya (flag-rules: jangan substitusi), dan charge game
 tetap bukan bukti lambang periode (verified-charge shield).
 Menambah tag tolak = edit daftar ini + flag-rules.md paket sama.
+Review Sonnet ulang R4 (2026-12-28): episode 2 digate semua
+tahun <=1264 (kilas balik ikut), slug egypt/korea/mongolia/
+persia ditolak, ref tanpa .png ditolak, wash negara wilayah/
+periode Syria/Iraq/Arabia/Rus lolos (hanya ref flag ditolak).
 """
 import re
 
@@ -64,32 +68,46 @@ _SLUG_TOLAK = {
     "iraq", "syria", "lebanon", "arabia", "afghanistan",
     "mughals", "ming", "qing", "yuan",
     "east-india-company", "united-central-america",
+    # Review Sonnet ulang R4 (2026-12-28): slug party ini lolos
+    # walau tag-nya (EGY/KOR/KHA/PER) sudah di daftar tolak.
+    "egypt", "korea", "mongolia", "persia",
 }
+# Nama wilayah/entitas periode: sebagai wash negara LOLOS
+# (Syria/Iraq/Arabia label wilayah wajib prolog, Rus entitas
+# periode); hanya ref flag-nya (SYR-syria.png dst) ditolak.
+# Di luar konteks wash, nilai party/pihak/negara nama ini
+# tetap ditolak seperti slug modern lain.
+_SLUG_WILAYAH_WASH = {"syria", "iraq", "arabia", "rus"}
+_KUNCI_KONTEKS_WASH = ("wash", "deklarasi_warna", "mask")
 
-_RE_FILE_FLAG = re.compile(r"\b([A-Z0-9]{3})-([a-z0-9]+(?:-[a-z0-9]+)*)\.png\b")
+# Ekstensi TIDAK wajib (R4): ref "USA-united-states" tanpa
+# ".png" sama anakronistiknya dengan nama file lengkap.
+_RE_FILE_FLAG = re.compile(r"\b([A-Z0-9]{3})-([a-z0-9]+(?:-[a-z0-9]+)*)\b")
 _KUNCI_PARTY = {"party", "pihak", "negara", "coa_id", "unit_id"}
 
 
 def _tahun(v):
-    return v if isinstance(v, int) and not isinstance(v, bool) else None
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return v
+    if isinstance(v, str) and v.strip().isdigit():
+        return int(v.strip())
+    return None
 
 
-def beat_periode(beat, header=None):
-    """True bila beat ini beat periode 1251-1264.
-
-    Tahun beat (tahun_layar/tahun) di dalam rentang = periode;
-    tahun di luar rentang = bukan (episode lain tidak digate
-    daftar ini). Tanpa tahun beat, header episode 2 / proyek
-    1251-1264 = periode, supaya beat prolog tanpa tahun_layar
-    tidak jadi celah. Tanpa bukti periode sama sekali = False
-    (gate 08 memanggil dengan anggapan_periode=True karena
-    gate itu gate episode Baghdad; lihat cek_flag_anakronistik).
-    """
+def _tahun_beat(beat):
     if isinstance(beat, dict):
         for kunci in ("tahun_layar", "tahun", "year"):
             t = _tahun(beat.get(kunci))
             if t is not None:
-                return PERIODE_AWAL <= t <= PERIODE_AKHIR
+                return t
+    return None
+
+
+def _episode2(beat, header):
+    if isinstance(beat, dict) and beat.get("episode") == 2:
+        return True
     if isinstance(header, dict):
         if header.get("episode") == 2:
             return True
@@ -99,12 +117,39 @@ def beat_periode(beat, header=None):
     return False
 
 
-def _kumpul_ref(v, kunci=None, keluar=None):
+def beat_periode(beat, header=None):
+    """True bila beat ini digate daftar tolak flag.
+
+    Episode 2 (header/beat episode=2 atau proyek 1251-1264):
+    SEMUA tahun <=1264 digate, termasuk kilas balik di bawah
+    1251 (R4: USA tahun 1219/762 lolos sebelumnya, padahal
+    negara itu lebih belum ada lagi); tahun >1264 dan beat
+    episode 2 tanpa tahun: tanpa tahun tetap digate (prolog),
+    >1264 bebas. Tanpa bukti episode 2, tahun beat di dalam
+    1251-1264 = periode, di luar rentang = bukan (episode lain
+    tidak digate daftar ini). Tanpa bukti apa pun = False
+    (gate 08 memanggil dengan anggapan_periode=True karena
+    gate itu gate episode Baghdad; lihat cek_flag_anakronistik).
+    """
+    t = _tahun_beat(beat)
+    if _episode2(beat, header):
+        return t is None or t <= PERIODE_AKHIR
+    if t is not None:
+        return PERIODE_AWAL <= t <= PERIODE_AKHIR
+    return False
+
+
+def _kumpul_ref(v, kunci=None, keluar=None, konteks_wash=False):
     """(tag, slug, teks) dari string ref-like di dalam beat.
 
-    Hanya pola nama file flag <TAG>-<slug>.png dan nilai kunci
-    party/pihak/negara yang dinilai; prosa VO/trigger yang
-    menyebut nama negara modern tidak digate di sini.
+    Hanya pola ref flag <TAG>-<slug> (ekstensi .png tidak
+    wajib, R4) dan nilai kunci party/pihak/negara yang
+    dinilai; prosa VO/trigger yang menyebut nama negara
+    modern tidak digate di sini. Pengecualian wash (R4):
+    negara wash/mask bernama wilayah/periode (Syria, Iraq,
+    Arabia, Rus) bukan ref flag, jadi lolos; ref flag-nya
+    (SYR-syria.png) tetap tertangkap pola file di konteks
+    mana pun, dan nama modern lain di wash tetap ditolak.
     """
     if keluar is None:
         keluar = []
@@ -114,14 +159,18 @@ def _kumpul_ref(v, kunci=None, keluar=None):
         if kunci in _KUNCI_PARTY:
             slug = re.sub(r"[^a-z0-9]+", "-",
                           v.strip().lower()).strip("-")
-            if slug in _SLUG_TOLAK or v.strip().upper() in FLAG_TOLAK_PERIODE:
+            if konteks_wash and slug in _SLUG_WILAYAH_WASH:
+                pass  # wash wilayah/periode, bukan flag (R4)
+            elif slug in _SLUG_TOLAK or v.strip().upper() in FLAG_TOLAK_PERIODE:
                 keluar.append((v.strip().upper(), slug, v))
     elif isinstance(v, dict):
         for k, x in v.items():
-            _kumpul_ref(x, k, keluar)
+            ks = str(k).lower()
+            _kumpul_ref(x, k, keluar, konteks_wash or any(
+                c in ks for c in _KUNCI_KONTEKS_WASH))
     elif isinstance(v, (list, tuple)):
         for x in v:
-            _kumpul_ref(x, kunci, keluar)
+            _kumpul_ref(x, kunci, keluar, konteks_wash)
     return keluar
 
 
@@ -129,21 +178,17 @@ def cek_flag_anakronistik(beat, header=None, anggapan_periode=False):
     """Daftar pesan FAIL flag anakronistik di beat periode.
 
     Kosong = lolos (beat bukan periode, atau tidak ada flag
-    tolak). anggapan_periode=True untuk gate 08: beat tanpa
-    tahun/header di sana tetap beat episode Baghdad, jadi
-    daftar tolak tetap berlaku; tahun beat di luar rentang
-    tetap membebaskan.
+    tolak). anggapan_periode=True untuk gate 08: beat di sana
+    tetap beat episode Baghdad, jadi daftar tolak berlaku
+    untuk semua tahun <=1264 (R4, termasuk kilas balik) dan
+    beat tanpa tahun; hanya tahun >1264 yang membebaskan.
     """
     if not isinstance(beat, dict):
         return []
     periode = beat_periode(beat, header)
     if not periode and anggapan_periode:
-        t = None
-        for kunci in ("tahun_layar", "tahun", "year"):
-            t = _tahun(beat.get(kunci))
-            if t is not None:
-                break
-        periode = t is None
+        t = _tahun_beat(beat)
+        periode = t is None or t <= PERIODE_AKHIR
     if not periode:
         return []
     fails, sudah = [], set()
@@ -155,11 +200,11 @@ def cek_flag_anakronistik(beat, header=None, anggapan_periode=False):
             continue
         sudah.add((tag, slug))
         fails.append(
-            "flag anakronistik %s-%s.png (%s) di beat periode "
-            "%d-%d: negara modern/formable pasca-periode belum "
+            "flag anakronistik %s-%s (%s) di beat episode 2 "
+            "tahun <=%d: negara modern/formable pasca-periode belum "
             "ada, FAIL; pakai aset pihak periode persisnya "
             "(coa/flag exact party, flag-rules) atau tidak "
             "tampilkan flag pihak itu (vonis Skipper "
             "2026-12-28 18:42 \"Perbaiki\")"
-            % (tag, slug, nama, PERIODE_AWAL, PERIODE_AKHIR))
+            % (tag, slug, nama, PERIODE_AKHIR))
     return fails

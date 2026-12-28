@@ -88,10 +88,13 @@ from another party.
 ## Flag anakronistik beat periode [vonis Skipper 2026-12-28 18:42 WIB "Perbaiki"]
 
 Perpustakaan ini memuat flag semua era; set terkunci bukan
-izin tampil di semua beat. Di beat periode 1251–1264
-(episode 2 Baghdad; beat bertahun_layar di rentang itu, atau
-beat episode 2 tanpa tahun), flag negara modern/formable
-pasca-periode FAIL — daftar tolak eksplisit 49 tag di
+izin tampil di semua beat. Di beat episode 2 Baghdad semua
+tahun ≤1264 (termasuk kilas balik di bawah 1251, mis. 1219/
+762 — review Sonnet ulang R4 2026-12-28; beat episode 2 tanpa
+tahun juga digate, tahun >1264 bebas; tanpa bukti episode 2
+hanya beat bertahun 1251–1264 yang digate), flag negara
+modern/formable pasca-periode FAIL — daftar tolak eksplisit
+49 tag di
 `creator/scripts/flag_periode.py` (`FLAG_TOLAK_PERIODE`, satu
 definisi dipakai gate 04 `shotplan_check` dan gate 08
 `gate_aturan`), termasuk USA, AUS Australia, CAN Kanada,
@@ -99,9 +102,16 @@ MEX Meksiko, BRZ, CHL, COL, PEU, VNZ, PRG, CUB, HAT, CAM,
 ALA, CAL, TEX, LOU, FLO, QUE, AOT, NZL, GER, ITA, SPA, RUS,
 GBR, NED, AUH, PRU, GRE, SWI, RMN, ROM, TUR Ottomans, ISR,
 IRQ, SYR, LEB, ARB, PER, EGY, AFG, KOR, KHA, MUG, MNG, QNG,
-YUA Yuan, EIC. Ref nama file `<TAG>-<slug>.png` dan nilai
-party/pihak/negara nama modern sama-sama ditolak; prosa VO
-yang menyebut nama itu tidak digate di sini. Polity yang
+YUA Yuan, EIC. Ref `<TAG>-<slug>` ditolak dengan atau tanpa
+ekstensi `.png` (R4: `USA-united-states` saja FAIL), dan
+nilai party/pihak/negara nama modern sama-sama ditolak,
+termasuk slug egypt, korea, mongolia, persia (R4); prosa VO
+yang menyebut nama itu tidak digate di sini. Pengecualian
+wash (R4): wash/mask negara bernama wilayah/entitas periode
+Syria, Iraq, Arabia, Rus LOLOS — nama itu label wilayah,
+bukan flag; hanya ref flag-nya (`SYR-syria.png` dst) yang
+ditolak, dan di luar konteks wash nilai party nama itu
+tetap ditolak. Polity yang
 sungguh ada 1251–1264 (England, France, Portugal, Norway,
 Sweden, Scotland, Bulgaria, Serbia, Croatia, Byzantium,
 Holy Roman Empire, Mamluks, Teutonic Order) tidak ada di

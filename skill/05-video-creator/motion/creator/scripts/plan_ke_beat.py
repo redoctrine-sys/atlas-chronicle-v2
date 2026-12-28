@@ -85,6 +85,9 @@ sys.path.insert(0, str(SKILL / "04-shot-plan" / "story-and-shots"
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "shield"
                        / "creator" / "scripts"))
 from shield_flag_coa import validasi_coa_party  # noqa: E402
+sys.path.insert(0, str(SKILL / "03-raw-asset" / "banner-label"
+                       / "creator" / "scripts"))
+from tier_render import canonical_negara  # noqa: E402
 from asset_manifest import (classify_status, entry_path,  # noqa: E402
                             entry_refs, load_manifest)
 from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
@@ -780,7 +783,14 @@ class Adapter:
         dotted (grammar menggambar per frame, B1). Still:
         rename layer*_ref -> layer* + xy panel pertama.
         Checklist CoA + sumber_coa wajib dua-duanya
-        (16:44/17:26); tinggi wajib dinyatakan.
+        (16:44/17:26); tinggi wajib dinyatakan. Banner
+        kain dicocokkan PARTIES (Mamluk berlabel coa
+        FAIL) + anti-tabrakan warna kain dijalankan di
+        adapter atas file layer ter-resolve (England
+        bertabrakan FAIL; file tak terukur dinyatakan
+        NOT MEASURED, renderer tetap fail-closed),
+        bukan hanya build_layers (review ulang Sonnet
+        2026-12-28 B2/R5).
         """
         out_banner = []
         wash_rgb = {w.get("negara"): w.get("rgb") for w in
@@ -810,6 +820,19 @@ class Adapter:
                     "checklist_coa:true + sumber_coa "
                     "coa|flag (banner-CoA 2026-12-28 "
                     "16:44 + 17:26)")
+            _neg = (p.get("negara") or p.get("induk")
+                    or p.get("pihak"))
+            _err = validasi_coa_party(
+                canonical_negara(_neg) or _neg,
+                banner.get("coa_id"),
+                banner.get("sumber_coa"),
+                coa_id_wajib_cocok=False)
+            if _err:
+                raise TolakBeat(
+                    f"{kode}: pasukan {p.get('pihak')!r} "
+                    f"banner {_err} (B4/C1+R5 review Sonnet "
+                    "2026-12-28: PARTIES dicocokkan di "
+                    "adapter)")
             l1, st1 = self.resolve_banner(
                 kode, p.get("pihak"), "layer1_ref",
                 banner.get("layer1_ref"))
@@ -820,6 +843,23 @@ class Adapter:
                        "banner-layer1")
             self._asal(asal, banner["layer2_ref"], l2, st2,
                        "banner-layer2")
+            from banner_layers import cek_tabrakan_file
+            _tabrak, _terukur, _alasan = cek_tabrakan_file(
+                l1, l2, banner.get("bentuk"),
+                basis=(SKILL.parent, SKILL,
+                       SKILL / "03-raw-asset"))
+            if _tabrak:
+                raise TolakBeat(
+                    f"{kode}: pasukan {p.get('pihak')!r} "
+                    "banner " + "; ".join(_tabrak)
+                    + " (B2 review Sonnet 2026-12-28: "
+                    "anti-tabrakan kain di adapter)")
+            if not _terukur:
+                self.report["not_measured"].append(
+                    f"{kode}: banner {p.get('pihak')} "
+                    f"anti-tabrakan kain NOT MEASURED di "
+                    f"adapter: {_alasan}; renderer "
+                    "fail-closed saat membuka layer")
             item = {
                 "pihak": p.get("pihak"),
                 "unit_id": p.get("unit_id") or p.get("unit"),

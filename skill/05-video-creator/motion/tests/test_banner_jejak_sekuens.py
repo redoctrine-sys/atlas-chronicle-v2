@@ -138,6 +138,20 @@ def main():
                 "warna_rgb"),
             lambda b: b["banner"][0]["jejak"].pop(
                 "mulai_detik"),
+            # R5: Mamluk berlabel sumber_coa coa FAIL
+            # PARTIES di renderer (bahan sumber flag EU4)
+            lambda b: b["banner"][0].update(
+                pihak="mamluk", negara="mamluk",
+                sumber_coa="coa"),
+            # B2: England layer asli bertabrakan warna
+            # kain FAIL render, bukan hanya build_layers
+            lambda b: b["banner"][0].update(
+                pihak="england", negara="england",
+                coa_id="shield-england-flag-coa",
+                layer1=B.replace("mongol", "england")
+                + "layer1-base-alpha-uji-v0.1.0.png",
+                layer2=B.replace("mongol", "england")
+                + "layer2-coa-alpha-uji-v0.1.0.png"),
         ]
         for m in mutasi:
             buruk = copy.deepcopy(beat())

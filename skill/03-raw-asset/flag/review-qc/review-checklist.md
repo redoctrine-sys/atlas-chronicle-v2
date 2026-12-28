@@ -17,12 +17,17 @@ dan 2"], rules in `../creator/flag-rules.md`.
   MSG, NAK, NEH, SHU); alpha neither invented nor stripped.
   Fixture FAILs if counts/RGBA names drift from this line
   (vonis Skipper 2026-12-28 18:42 "Perbaiki").
-- Flag anakronistik: beat periode 1251-1264 (episode 2)
+- Flag anakronistik: beat episode 2 semua tahun ≤1264
+  (kilas balik ikut; R4 review Sonnet ulang 2026-12-28)
   tidak memakai flag negara modern/formable pasca-periode;
   daftar tolak eksplisit 49 tag (USA, AUS, CAN, MEX, dst)
-  satu definisi `../creator/scripts/flag_periode.py`, gate
-  04 shotplan_check + 08 gate_aturan FAIL, aturan di
-  `../creator/flag-rules.md`. Pihak periode = aset pihak
+  + slug party egypt/korea/mongolia/persia, ref tanpa
+  `.png` ikut ditolak, wash negara Syria/Iraq/Arabia/Rus
+  lolos (hanya ref flag ditolak); satu definisi
+  `../creator/scripts/flag_periode.py`, gate 04
+  shotplan_check + 08 gate_aturan FAIL, aturan di
+  `../creator/flag-rules.md`, fixture negatif di
+  `tests/run_fixtures.py`. Pihak periode = aset pihak
   persisnya, bukan negara modern penerusnya.
 - A copied EU4 flag is never used as proof of a period
   charge; the shield verified-charge note records

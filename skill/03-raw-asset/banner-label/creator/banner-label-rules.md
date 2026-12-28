@@ -261,7 +261,16 @@ live in `../flag/` and `../coa/`, shield tokens in
   review Sonnet raw1-5 B2, vonis Skipper 2026-12-28 18:42
   "Perbaiki") — contoh UJI yang kainnya bertabrakan FAIL
   gate sampai kain diganti, bukan lolos karena set lama
-  pernah memeriksa cloth_colour.
+  pernah memeriksa cloth_colour. Cek yang sama
+  (`cek_tabrakan_kain`/`cek_tabrakan_file`) wajib jalan di
+  gate 04, adapter `plan_ke_beat.pasukan`, dan renderer
+  `grammar_temporal_30s._validasi_banner_sekuens` bersama
+  validasi PARTIES `coa_id`/`sumber_coa` banner kain
+  (review ulang Sonnet 2026-12-28 B2/R5): England
+  bertabrakan FAIL render, Mamluk berlabel `coa` FAIL
+  (bahan sumbernya flag EU4); file layer tak terukur di
+  gate 04/adapter dinyatakan NOT MEASURED, renderer
+  fail-closed.
 - Legend shows drawn symbols/parties only, cross-checked
   with typography. Labels never cover the location they
   name. Code: `creator/scripts/banner_troop.py`,
@@ -447,7 +456,13 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   (`cloth_bbox`) dari siluet alpha zona bendera, bukan
   saturasi: kain abu/hitam/krem polos wajib terbaca
   (review Sonnet 2026-12-28 B3, dites sintetis + aset
-  nyata hravenian abu/hitam/krem = bbox merah).
+  nyata hravenian abu/hitam/krem = bbox merah). Baris
+  sempit tiang/finial terdepan (lebar <=1% baris
+  terlebar zona bendera) dikeluarkan dari bbox supaya
+  ujung finial tidak menggeser pusat kain (review ulang
+  R2): 4 composite asli 20261227-baghdad-* lulus
+  centering, England hanya FAIL tabrakan warna; dites
+  `check_layers` atas keempatnya di test_banner_layers.
 
 - Status kunci set banner dua layer [LOCKED Skipper
   2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"

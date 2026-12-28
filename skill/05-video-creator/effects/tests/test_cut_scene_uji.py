@@ -53,8 +53,8 @@ def shot(kode='B4-01', **kw):
 
 # --- kontrol positif -------------------------------------------------
 cek('POSITIF shot sah tanpa temuan', gates([shot()]) == set())
-cek('POSITIF still beat rapat + panel T3 cukup',
-    gates([shot(visual_utama='still/keymap', panel_jenis='T3',
+cek('POSITIF still beat rapat + panel still cukup',
+    gates([shot(visual_utama='still/keymap', panel_jenis='still',
                 panel_start_dtk=1.0, panel_end_dtk=5.0,
                 beats=[0.5, 3.0, 6.0])]) == set())
 cek('POSITIF tactical->war cut-bersih',
@@ -62,7 +62,7 @@ cek('POSITIF tactical->war cut-bersih',
            shot('B4-05', level='war',
                 transisi_dari_sebelumnya='cut-bersih')]) == set())
 cek('POSITIF panel melintasi cut bersih boleh',
-    gates([shot(panel_jenis='A3', panel_durasi_dtk=4.5,
+    gates([shot(panel_jenis='still', panel_durasi_dtk=4.5,
                 panel_lintas='cut-bersih')]) == set())
 cek('POSITIF kilas balik ber-caption',
     gates([shot(kilas_balik=True,
@@ -100,22 +100,28 @@ cek('shot >9 dtk beats belum dinyatakan = warn',
         [shot(durasi_shot_dtk=12.0, beats=None)]))
 cek('beat pertama >1,5 dtk = warn',
     'beat_pertama' in gates([shot(beats=[2.0, 4.0, 6.0])]))
-for jenis, dur in (('T3', 3.0), ('P3', 2.5), ('A3', 1.9),
-                   ('chip', 1.0), ('still', 2.0)):
+for jenis, dur in (('chip', 1.0), ('still', 2.0)):
     cek('panel %s %.1f dtk < minimal = warn' % (jenis, dur),
         'panel_durasi_min' in gates(
             [shot(panel_jenis=jenis, panel_durasi_dtk=dur)]))
+for jenis in ('T3', 'P3', 'A3'):
+    cek('panel %s mati = warn panel_mati' % jenis,
+        'panel_mati' in gates(
+            [shot(panel_jenis=jenis, panel_durasi_dtk=9.0)]))
+cek('panel_data model T3 mati = warn panel_mati',
+    'panel_mati' in gates(
+        [shot(panel_data={'model': 'T3'}, panel_durasi_dtk=9.0)]))
 cek('panel dibawa lintas cut menambah durasi (lolos)',
     'panel_durasi_min' not in gates(
         [shot(panel_jenis='still', panel_durasi_dtk=1.9,
               panel_lanjut_dtk=2.7)]))
 cek('panel melintasi zoom dinyatakan = warn',
     'panel_lintas_zoom' in gates(
-        [shot(panel_jenis='T3', panel_durasi_dtk=4.0,
+        [shot(panel_jenis='still', panel_durasi_dtk=4.0,
               panel_melintasi_zoom=True)]))
 cek('panel end melewati shot + zoom berikut = warn',
     'panel_lintas_zoom' in gates(
-        [shot('B4-02', panel_jenis='T3', panel_start_dtk=6.0,
+        [shot('B4-02', panel_jenis='still', panel_start_dtk=6.0,
               panel_end_dtk=9.0),
          shot('B4-03', level='tactical',
               transisi_dari_sebelumnya='zoom-saja')]))

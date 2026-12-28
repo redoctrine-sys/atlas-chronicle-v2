@@ -80,8 +80,10 @@ def cek_peletakan_t3(kotak_portrait, judul_atas, baris_terakhir_bawah,
     return galat
 
 
-# --- Renderer produksi panel data sheet (kunci penuh Skipper
-# 2026-12-23 11:01 "Nice. Kunci ini") -------------------------------
+# --- Renderer panel data sheet: panel T3/P3/A3 SUPERSEDED mati
+# (dihapus Skipper 2026-12-28 18:08; dulu kunci penuh 2026-12-23
+# 11:01 "Nice. Kunci ini"). Cabang T3/P3/A3 di bawah sejarah tak
+# terjangkau — draw menolaknya; model POHON saja yang aktif. -----
 # Dipanggil ep2_frame.compose_ep2 dari shot["panel_data"]:
 #   {"model": "T3"|"P3"|"A3", ...isi per model...}
 # T3: nama, subjudul, baris [[label, nilai] x4], portrait (path

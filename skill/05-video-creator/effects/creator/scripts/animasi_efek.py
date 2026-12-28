@@ -511,7 +511,9 @@ def gambar_data_sheet(ukuran, judul, baris, fraksi, counter=None,
     (waterfall + alpha wadah), highlight merah satu frasa berpindah,
     counter chip berjalan bila counter diberikan. Garis tepi sepia
     tipis tanpa robek, Alegreya, parchment — gaya terpilih uji
-    2026-12-24, bukan mengganti T3/P3/A3 terkunci."""
+    2026-12-24, bukan mengganti scroll sepia/kartu tokoh
+    terkunci (panel T3/P3/A3 mati, dihapus Skipper 2026-12-28
+    18:08)."""
     fraksi = _clamp01(fraksi)
     im = Image.new('RGB', ukuran, PARCHMENT)
     d = ImageDraw.Draw(im)

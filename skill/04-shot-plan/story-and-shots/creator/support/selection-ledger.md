@@ -79,7 +79,9 @@ TEST fields.
 3. Block concept menu — TEST. 4. Through-line/fingerprint — TEST.
 5. Act motion budget — TEST. 6. beegnyc war/micro taste — TEST.
 7. Family-tree/T3 pruning states — SELECTED (record state; sheet
-owned by 03).
+owned by 03). [Panel T3 mati dihapus Skipper 2026-12-28 18:08,
+digantikan scroll sepia/kartu tokoh; pruning states keluarga
+Tokoh tetap, wujud panel tidak.]
 
 ## raw-asset-dependency (7)
 1. Raw-asset-first — SELECTED [LOCKED 2026-12-25]. 2. Still

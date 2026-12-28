@@ -102,6 +102,7 @@ BUTIR_WAJIB = (
     ("subtitle-ukuran", "vonis 13:27: subtitle bawah 28 px (ASS 41) kartu h56, dua baris satu kartu utuh; ukuran sebelum-sesudah + detik bukti"),
     ("jejak-banner-dotted", "TERKUNCI 2026-12-28 16:42 \"Nice kunci\" sha 608daf71: beat banner kain world map zoom berjejak dotted radius 9px jarak 31px lengkung 0,12, banner di ujung, jejak bertahan selama beat, asal/tujuan kota-utama atau wilayah-naskah disebut VO; tanpa banner nyatakan tidak dipakai dari gate 04; set banner 87 file tetap UJI berlabel"),
     ("banner-coa-konsistensi", "TERKUNCI 2026-12-28 16:44: banner type checklist CoA (coa_id+checklist_coa), unit sama banner konsisten sepanjang episode, banner antar-unit berbeda, negara/vassal sama warna bendera sama logo beda; gate 04 lintas-beat + validasi_banner_unit; tanpa banner nyatakan tidak dipakai dari gate 04; set 87 file tetap UJI"),
+    ("banner-nama-country-label", "TERKUNCI 2026-12-28 17:15 \"Oke kunci dan push\" sha 95874f5a (vonis 17:06): country label world map zoom = plakat banner-nama raw asset terkunci di positioning label negara yang sama (lonlat shot-plan), mengganti font teks polos negara; wilayah/laut tetap teks; party+coa_id+checklist_coa+lebar_px di data label, gate 04 FAIL kelas non-negara/CoA hilang/negara zoom-in tanpa banner_nama; lebar prolog 336/270/336px = 560/450/560 -> 50% -> +20%"),
     ("layer-label-wash",
      "layer label di atas wash (urutan layer terkunci; label "
      "power/city/river tidak tertutup wash)"),

@@ -609,7 +609,8 @@
     "city-pin",
     "tahun",
     "subtitle",
-    "border"
+    "border",
+    "banner-nama"
    ],
    "negara_vo": [
     "abbasid"
@@ -619,7 +620,7 @@
    ],
    "jenis_base": "polos",
    "rute_aset": "render-data",
-   "kredit_game": "tidak",
+   "kredit_game": "keduanya",
    "identitas_pihak": [
     {
      "pihak": "abbasid",
@@ -630,8 +631,16 @@
    "catatan": "CONTOH v2: zoom kontinu 12000->2000 km meneruskan P-01 tanpa loncat; kota/penamaan/jalan ramp alpha span §1O, wash reveal sesudah kamera settle. Base resep palet-v4. | Panel perantara span120/64/40 (penajaman tengah zoom Skipper 2026-12-28): tangga 360->120->64->40->24, rasio langkah maks 3,0; zoom langsung 360->24 rasio 15 ditolak gate rasio upscale. | World Mercator satu proyeksi leg zoom vonis Skipper 2026-12-28 Gapapa; yang berubah hanya labeling.",
    "inventaris_aset": {
     "banner-label": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada banner/label pasukan di beat ini"
+     "status": "dipakai",
+     "ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+     "trigger": "banner-nama sebagai country label world map zoom, di-link ke positioning label negara (lonlat) mengganti font teks polos negara; lebar plakat 336/270/336px = contoh awal 560/450/560, 50% vonis 2026-12-28 16:59, +20% vonis 17:06; label wilayah/laut tetap teks polos",
+     "ukuran": [
+      336,
+      69
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
     },
     "city-pin": {
      "status": "dipakai",
@@ -709,8 +718,16 @@
      "alasan": "beat ini bukan Rel Timeline"
     },
     "shield": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada leader shield di beat ini"
+     "status": "dipakai",
+     "ref": "20261226-baghdad-icons-tokens-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
+     "trigger": "CoA terkunci di plakat banner-nama country label, checklist_coa per label negara; kredit Paradox Interactive + fan ck3db/eu4db wajib",
+     "ukuran": [
+      95,
+      110
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
     },
     "ship": {
      "status": "tidak-dipakai",
@@ -995,7 +1012,20 @@
       53.0,
       34.6
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "banner_nama": {
+      "party": "mongol",
+      "coa_id": "shield-mongol-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       150,
+       45,
+       35
+      ],
+      "lebar_px": 270,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-icons-tokens-shield-mongol-flag-coa-alpha.png"
+     }
     },
     {
      "kelas": "negara",
@@ -1004,7 +1034,20 @@
       45.8,
       35.0
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "banner_nama": {
+      "party": "abbasid",
+      "coa_id": "shield-abbasid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       45,
+       105,
+       185
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-icons-tokens-shield-abbasid-flag-coa-alpha.png"
+     }
     },
     {
      "kelas": "negara",
@@ -1013,7 +1056,20 @@
       36.5,
       29.8
      ],
-     "set": "region"
+     "set": "region",
+     "banner_nama": {
+      "party": "mamluk",
+      "coa_id": "shield-mamluk-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       190,
+       150,
+       20
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-icons-tokens-shield-mamluk-flag-coa-alpha.png"
+     }
     },
     {
      "kelas": "geografi",
@@ -1992,18 +2048,27 @@
     "city-pin",
     "tahun",
     "subtitle",
-    "border"
+    "border",
+    "banner-nama"
    ],
    "negara_vo": [],
    "mask": [],
    "jenis_base": "polos",
    "rute_aset": "render-data",
-   "kredit_game": "tidak",
+   "kredit_game": "keduanya",
    "catatan": "CONTOH v2: zoom kontinu 2000->800 km meneruskan P-02; frame dekat kota/label/jalan kaya 24 label, tanpa api, tahun tetap parchment. Base resep palet-v4.",
    "inventaris_aset": {
     "banner-label": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada banner/label pasukan di beat ini"
+     "status": "dipakai",
+     "ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+     "trigger": "banner-nama sebagai country label world map zoom, di-link ke positioning label negara (lonlat) mengganti font teks polos negara; lebar plakat 336/270/336px = contoh awal 560/450/560, 50% vonis 2026-12-28 16:59, +20% vonis 17:06; label wilayah/laut tetap teks polos",
+     "ukuran": [
+      336,
+      69
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     },
     "city-pin": {
      "status": "dipakai",
@@ -2081,8 +2146,16 @@
      "alasan": "beat ini bukan Rel Timeline"
     },
     "shield": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada leader shield di beat ini"
+     "status": "dipakai",
+     "ref": "20261226-baghdad-icons-tokens-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
+     "trigger": "CoA terkunci di plakat banner-nama country label, checklist_coa per label negara; kredit Paradox Interactive + fan ck3db/eu4db wajib",
+     "ukuran": [
+      95,
+      110
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 800
     },
     "ship": {
      "status": "tidak-dipakai",

@@ -363,6 +363,32 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   sama (CoA dobel) dan menggantikan label wilayah: satu nama
   per tempat per frame [TEST pending Skipper]. Label kecil di samping banner kain =
   label teks warna faksi (`../typography/`), bukan banner-nama.
+- Banner-nama sebagai **country label world map zoom**
+  [vonis Skipper 2026-12-28 16:52 "Kenapa ini ga dipakai
+  pada world map zoom? Untuk country label?", 16:53 "Iya
+  boleh", 16:59 "Oke. Buat 50% lebih kecil", 17:06
+  "Besarkan 20%. Ini nanti kamu mengganti font sebelumnya
+  kan? Jadi tinggal kamu link raw asset banner ini ke
+  positioning nama negara sebelumnya kan?" — status contoh
+  TERKUNCI 17:15 "Oke kunci dan push" atas contoh +20%
+  klip sha 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f]: ya, raw
+  asset banner-nama di-link ke positioning label negara
+  yang sudah ada di shot-plan (lonlat label kelas
+  `negara`), mengganti font teks polos country label;
+  label wilayah/laut/geografi tetap teks polos. Skema
+  per label: `banner_nama{party, coa_id, checklist_coa:
+  true, line, lebar_px, aset_ref, coa_ref}`; tanpa CoA
+  terchecklist ditolak (aturan banner-CoA 16:44).
+  Lebar plakat prolog: contoh awal 560/450/560px ->
+  50% -> +20% = 336/270/336px pada frame_km acuan
+  2000, disimpan di data shot-plan per label (lingkup
+  L), engine tidak menghafal nama negara. Renderer:
+  `grammar_temporal_30s._sprite_banner_nama` via
+  `banner_name.compose`; adapter `plan_ke_beat`
+  meneruskan + mencatat asal aset; gate 04
+  `shotplan_check` FAIL banner_nama di kelas non-negara,
+  CoA checklist hilang, dan label negara zoom kontinu
+  zoom-in tanpa banner_nama.
 - Bentuk + warna kain tetap per pihak sepanjang episode
   [TEST pending Skipper untuk pilihan Mongol/Teutonic yang
   kini punya dua contoh]; banner pihak yang belum ada

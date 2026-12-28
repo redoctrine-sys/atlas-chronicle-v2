@@ -648,6 +648,38 @@ class Adapter:
                       "tinggi_tactical", "bertahan"):
                 if lab.get(f) is not None:
                     item[f] = lab[f]
+            # Banner-nama country label (vonis Skipper
+            # 2026-12-28 17:06): raw asset banner-nama
+            # di-link ke positioning label negara yang
+            # sudah ada (lonlat di atas), mengganti font
+            # teks polos negara; wilayah/laut tetap teks.
+            bn = lab.get("banner_nama")
+            if bn is not None:
+                if lab["kelas"] != "negara":
+                    raise TolakBeat(
+                        f"{kode}: label {lab['teks']!r} kelas "
+                        f"{lab['kelas']!r} banner_nama ditolak; "
+                        "plakat hanya country label kelas "
+                        "negara, wilayah/laut tetap teks polos")
+                if not isinstance(bn, dict) or not bn.get(
+                        "party") or not bn.get("coa_id") \
+                        or bn.get("checklist_coa") is not True \
+                        or not isinstance(bn.get("lebar_px"),
+                                          (int, float)) \
+                        or bn["lebar_px"] <= 0:
+                    raise TolakBeat(
+                        f"{kode}: label negara {lab['teks']!r} "
+                        "banner_nama wajib {party, coa_id, "
+                        "checklist_coa: true, lebar_px > 0} "
+                        "(aturan banner-CoA 2026-12-28 16:44)")
+                for f in ("aset_ref", "coa_ref"):
+                    if bn.get(f):
+                        path, status = self.resolve_banner(
+                            kode, bn["party"],
+                            "banner-nama " + f, bn[f])
+                        self._asal(asal, bn[f], path, status,
+                                   "banner-nama-" + f)
+                item["banner_nama"] = dict(bn)
             labels.append(item)
         min_frame = min(p["frame_km"] for p in panel)
         if min_frame < FRAME_KM_KAYA \

@@ -1,5 +1,17 @@
 # Changelog — video-qa
 
+## [1.19.6] - 2026-12-28
+
+- Who: Kowalski, vonis kunci Skipper 2026-12-28 17:15 WIB persis: "Oke kunci dan push" atas contoh banner-nama country label +20% klip sha256 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.
+- What: registri rr + checklist butir 31 banner-nama-country-label TERKUNCI; ukuran plakat +20% dari ukuran 50% (prolog 336/270/336px) terkunci.
+- Why: propagasi kunci ke skill/shot-plan/renderer/gate/QC + recheck 3x; set banner kain 87 file tetap UJI belum terkunci asetnya.
+
+## [1.19.5] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 16:52-17:06 WIB: banner-nama dipakai sebagai country label world map zoom, plakat 50% lebih kecil lalu dibesarkan 20%, raw asset banner di-link ke positioning nama negara sebelumnya mengganti font teks polos. Tanpa push, contoh +20% UJI menunggu vonis mata.
+- What: registri cacat baris rr + checklist pra-tampil butir 31 banner-nama-country-label.
+- Why: country label terbaca sebagai plakat + CoA di positioning label negara yang sama; wilayah/laut tetap teks polos; lebar prolog 336/270/336px di data label lingkup L.
+
 ## [1.19.4] - 2026-12-28
 
 - Who: Kowalski, Vonis Skipper 2026-12-28 16:44 WIB persis: "Aturannya juga. Penggunaan banner type harus udah checklist dengan COA nya dan pastikan unit dengan bannernya konsisten sepanjang episode. Dan harus berbeda antara unit 1 dan lainnya. Jkka ada 2 unit dari negara atau vassal yang sama pastikan colour benderanya sama namun logonya beda"; lalu "Push dong dan beri catatan" 16:44 WIB.

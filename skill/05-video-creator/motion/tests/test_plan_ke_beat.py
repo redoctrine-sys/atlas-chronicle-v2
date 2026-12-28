@@ -232,6 +232,14 @@ def main():
          "posisi"),
         (lambda b: b["pin"][0].update(
             lonlat=None, xy=[960, 540]), "pin"),
+        # banner-nama country label (vonis 2026-12-28 17:06)
+        (lambda b: b["labels"][0].pop("banner_nama"),
+         "banner_nama"),
+        (lambda b: b["labels"][0]["banner_nama"].update(
+            checklist_coa=False), "banner_nama"),
+        (lambda b: b["labels"][3].update(
+            banner_nama=dict(b["labels"][0]["banner_nama"])),
+         "banner_nama"),
     ]
     for mutasi, kata in mutasi_checker:
         planx = copy.deepcopy(plan)

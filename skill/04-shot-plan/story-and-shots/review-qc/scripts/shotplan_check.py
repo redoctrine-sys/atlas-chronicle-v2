@@ -587,6 +587,40 @@ def check_furniture(k, b, fails, warns, held, stage):
                 fails.append(f"{k}: pasukan {_p.get('pihak')} jejak.{_sisi} "
                              f"wilayah-naskah {_t['nama']!r} tidak disebut "
                              "di VO beat (wilayah spesifik naskah saja)")
+    # Banner-nama country label (vonis Skipper 2026-12-28
+    # 16:52-17:06): plakat raw asset banner-nama di-link ke
+    # positioning label negara yang sudah ada, mengganti
+    # font teks polos negara di world map zoom kontinu;
+    # label wilayah/laut/geografi tetap teks polos.
+    for _lab in b.get("labels") or []:
+        if not isinstance(_lab, dict):
+            continue
+        _bn = _lab.get("banner_nama")
+        if _bn is not None and _lab.get("kelas") != "negara":
+            fails.append(f"{k}: label {_lab.get('teks')!r} kelas "
+                         f"{_lab.get('kelas')!r} banner_nama "
+                         "ditolak; plakat hanya country label "
+                         "kelas negara, wilayah/laut tetap teks "
+                         "polos (vonis 2026-12-28 17:06)")
+        elif _bn is not None and (not isinstance(_bn, dict)
+                or not _bn.get("party") or not _bn.get("coa_id")
+                or _bn.get("checklist_coa") is not True
+                or not isinstance(_bn.get("lebar_px"),
+                                  (int, float))
+                or _bn["lebar_px"] <= 0):
+            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
+                         "banner_nama wajib {party, coa_id, "
+                         "checklist_coa: true, lebar_px > 0} "
+                         "(aturan banner-CoA 2026-12-28 16:44)")
+        elif _bn is None and _lab.get("kelas") == "negara" \
+                and zoom_jenis == "kontinu" \
+                and (b.get("zoom") or {}).get("gerak") == "zoom-in":
+            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
+                         "tanpa banner_nama di zoom kontinu; "
+                         "country label world map zoom memakai "
+                         "plakat banner-nama di positioning label "
+                         "negara yang sama, bukan font teks polos "
+                         "(vonis 2026-12-28 17:06)")
     simbol_jenis = {s.get("jenis") for s in b["simbol"]
                     if isinstance(s, dict)} \
         if isinstance(b.get("simbol"), list) else set()

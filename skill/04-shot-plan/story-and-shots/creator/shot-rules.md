@@ -925,3 +925,23 @@ sungai_wajib, chip_tanggal, prioritas_label, lingkup L);
 nama/daftar/koordinat blok tidak ditulis di engine/gate dan
 manifest prolog tidak disalin jadi templat blok lain.
 Canonical: environment-rules + registri cacat U/P/L.
+
+## Banner-nama country label (Skipper 2026-12-28 17:06)
+
+Vonis persis: "Besarkan 20%. Ini nanti kamu mengganti font
+sebelumnya kan? Jadi tinggal kamu link raw asset banner ini
+ke positioning nama negara sebelumnya kan?" Ya: label kelas
+`negara` di zoom kontinu zoom-in wajib
+`banner_nama{party, coa_id, checklist_coa: true, line,
+lebar_px, aset_ref, coa_ref}`; positioning tetap lonlat
+label negara yang sudah ada, renderer mengganti font teks
+polos negara dengan plakat banner-nama raw asset terkunci
++ CoA shield terkunci. Label wilayah/laut/geografi tetap
+teks polos dan banner_nama di kelas itu FAIL gate 04.
+Lebar prolog 336/270/336px (contoh awal 560/450/560 ->
+50% vonis 16:59 -> +20% vonis 17:06) di data label
+lingkup L. Furniture `banner-nama` + inventaris
+banner-label/shield dipakai + kredit_game keduanya wajib.
+TERKUNCI 2026-12-28 17:15 "Oke kunci dan push" atas
+contoh +20% klip sha 95874f5ae76af3ef9668ab309fddb925540454478304ee740ee8fa9bd744699f.
+Canonical: banner-label-rules.

@@ -119,6 +119,11 @@ from renderer_opsi_c import (buat_label_layer, render_opsi_c,  # noqa: E402
                              ukuran_label_1h)
 from warp_cakupan import (coverage_taper_dalam,  # noqa: E402
                           qc_tepi_panel, rect_panel, warp_panel)
+_BANNER_NAMA = os.path.normpath(os.path.join(
+    _HERE, "..", "..", "..", "..", "03-raw-asset",
+    "banner-label", "creator", "scripts"))
+sys.path.insert(0, _BANNER_NAMA)
+from banner_name import compose as _compose_banner_nama  # noqa: E402
 
 PROYEKSI_PANEL = ("mercator", "robinson1920")
 FPS = FPS_KANONIK  # satu rumah model_30s (vonis 1)
@@ -932,7 +937,8 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
             kelas, nama, frame_km, lab.get("tinta") or (
                 "gelap" if kelas == "kota-cerita" else None),
             sorot=kota_disorot(nama, lab.get("gelombang"), kelas,
-                               subjek))
+                               subjek),
+            banner_nama=lab.get("banner_nama"))
         sudut = lab.get("sudut", 0) + (
             lab.get("sudut_tactical", lab.get("sudut", 0))
             - lab.get("sudut", 0)) * sudut_morph
@@ -1047,14 +1053,77 @@ def _sorot(im):
     return dasar
 
 
-def _sprite_label(kelas, teks, frame_km, tinta=None, sorot=False):
+def _sprite_banner_nama(teks, banner_nama, frame_km):
+    """Plakat banner-nama raw asset terkunci sebagai country
+    label world map zoom (vonis Skipper 2026-12-28 17:06:
+    "Besarkan 20%. Ini nanti kamu mengganti font sebelumnya
+    kan? Jadi tinggal kamu link raw asset banner ini ke
+    positioning nama negara sebelumnya kan?").
+
+    Ya: positioning = lonlat label kelas negara yang sudah
+    ada di shot-plan (tata_furniture menaruh sprite di
+    _xy label itu), yang diganti hanya wujudnya: font teks
+    polos negara -> plakat banner-nama (base generatif
+    terkunci + CoA shield terkunci + font Cormorant SC,
+    banner_name.compose). Label wilayah/laut/geografi
+    tetap teks polos, tidak lewat jalur ini.
+    lebar_px = lebar plakat pada frame_km acuan label
+    negara 2000 (ukuran 40px); ukuran mengikuti ramp
+    ukuran label negara yang sama. Angka prolog: contoh
+    awal 560/450/560 -> 50% (vonis 16:59) -> +20%
+    (vonis 17:06) = 336/270/336, disimpan di data
+    shot-plan per label, bukan di engine (anti-overfit).
+    """
+    bn = banner_nama or {}
+    party = bn.get("party")
+    if not party or bn.get("checklist_coa") is not True \
+            or not bn.get("coa_id"):
+        raise ValueError(
+            "banner_nama label negara %r wajib party + "
+            "coa_id + checklist_coa true (aturan banner-CoA "
+            "Skipper 2026-12-28 16:44); plakat tanpa CoA "
+            "terchecklist ditolak" % teks)
+    lebar = bn.get("lebar_px")
+    if not isinstance(lebar, (int, float)) or lebar <= 0:
+        raise ValueError(
+            "banner_nama label negara %r lebar_px %r wajib "
+            "angka > 0 dari data shot-plan" % (teks, lebar))
+    skala = ukuran_label_1h("negara", frame_km) / 40.0
+    target = max(40, int(round(lebar * skala)))
+    line = bn.get("line")
+    line = tuple(line) if line else None
+    # Compose besar lalu turunkan: font layer banner_name
+    # punya lantai ukuran untuk plakat perkenalan besar;
+    # skala turun menjaga proporsi terkunci apa adanya.
+    im = _compose_banner_nama(teks.upper(), party, line, w=1200)
+    faktor = target / 1200.0
+    im = im.resize((max(1, int(round(im.width * faktor))),
+                    max(1, int(round(im.height * faktor)))),
+                   Image.LANCZOS)
+    return im
+
+
+def _sprite_label(kelas, teks, frame_km, tinta=None, sorot=False,
+                  banner_nama=None):
     """Sprite label §1H ter-cache per kelas/teks/ukuran.
 
     tinta "gelap" mengganti HANYA warna huruf (halo krem
     tetap); recolor piksel lama ikut menggelapkan halo
     sehingga nama tampak tebal (review 2026-12-28)."""
+    if banner_nama is not None and kelas != "negara":
+        raise ValueError(
+            "banner_nama hanya untuk label kelas negara "
+            "(country label world map zoom); label %r kelas "
+            "%r tetap teks polos (wilayah/laut/geografi "
+            "tidak jadi plakat)" % (teks, kelas))
     ukuran = ukuran_label_1h(kelas, frame_km)
-    kunci = (kelas, teks, ukuran, tinta, sorot)
+    kunci = (kelas, teks, ukuran, tinta, sorot,
+             repr(sorted((banner_nama or {}).items()))
+             if banner_nama else None)
+    if kunci not in _SPRITE_CACHE and kelas == "negara" \
+            and banner_nama:
+        _SPRITE_CACHE[kunci] = _sprite_banner_nama(
+            teks, banner_nama, frame_km)
     if kunci not in _SPRITE_CACHE:
         layer, _audit = buat_label_layer(
             [{"kelas": kelas, "teks": teks, "xy": (400, 80),

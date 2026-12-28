@@ -14,12 +14,31 @@ files in this repo; a proof enters `result/` only once locked.
 Gate inventory FAILs any non-locked entry.
 [LOCKED Skipper 2026-12-28 18:09 WIB "Oke rapikan folder data
 sheet sekatanh. Harisnya cuma ada 3 ya? Family tree, scroll fact
-dan kartu tokoh?"] `result/` has exactly three groups:
+dan kartu tokoh?"] `result/` currently has three groups:
 `family-tree/` (8), `scroll-fact/` (38: peletakan 1 + border
 variatif + contoh kota sepia + contact sheets), `kartu-tokoh/`
 (3). The old `scroll/`, `scroll-variasi/`, `t3/` and
 `contact-sheet/` folders were merged into their group; gate
-inventory FAILs any entry outside the three groups.
+inventory FAILs old merged folders and unrecorded new folders
+(new-folder rule next).
+[LOCKED Skipper 2026-12-28 18:13 WIB "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga"] The three
+groups are the current locked structure, not a closed set. If a
+future episode needs a data sheet that fits none of them, it may
+be recreated new in a NEW group folder under `result/` — never
+forced into family-tree/scroll-fact/kartu-tokoh, and never by
+reviving a merged/deleted folder (scroll/, scroll-variasi/, t3/,
+contact-sheet/, panel/, claim-sheet/, vignette/). A new folder
+requires Skipper's verdict first: the proof is shown to his eye
+and locked before anything enters `result/` (locked-only rule
+above stands; UJI/test proof stays outside `result/`). The new
+group is recorded in the same package in `CATALOG.md` (group row
++ verdict), here in the rules (its own section), and
+`result/MANIFEST.json` (locked entries carrying the verdict);
+gate inventory recognises a new group only when CATALOG and
+these rules both record it with a Skipper verdict + date, and
+FAILs an unrecorded new folder. Shot-plan data beats reference
+the new group in the data-sheets inventory (dipakai + ref) like
+any locked group.
 
 [LOCKED Skipper 2026-12-23] Shared furniture: parchment plaque (246,236,212), sepia frame
 (122,90,52), event red (154,44,36), shield CoA terkunci 50×61 dari `../shield/result/`

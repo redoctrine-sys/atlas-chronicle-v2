@@ -22,11 +22,20 @@ deleted specimen, 22.7-23.0% on its six placement stills,
 parchment example image (rules §8). Old T3/P3/A3 panel
 version files also FAIL (Skipper 2026-12-28 18:08 WIB
 "Hapus"): superseded by the sepia scroll. Inventory entries
-must live in exactly three groups (Skipper 2026-12-28 18:09 WIB
-"Oke rapikan folder data sheet sekatanh. Harisnya cuma ada 3
-ya? Family tree, scroll fact dan kartu tokoh?"): family-tree/,
-scroll-fact/, kartu-tokoh/; the old scroll/, scroll-variasi/,
-t3/ and contact-sheet/ folders FAIL.
+live in three groups (Skipper 2026-12-28 18:09 WIB "Oke
+rapikan folder data sheet sekatanh. Harisnya cuma ada 3 ya?
+Family tree, scroll fact dan kartu tokoh?"): family-tree/,
+scroll-fact/, kartu-tokoh/. The three are not a closed set
+(Skipper 2026-12-28 18:13 WIB "Oke buat aturan. Jima nanti ada
+perlu data sheet. Bisa recrete baru dengan folder yang baru
+juga"): a future data sheet may be recreated in a NEW group
+folder, never forced into the three and never by reviving a
+merged/deleted folder (scroll/, scroll-variasi/, t3/,
+contact-sheet/, panel/, claim-sheet/, vignette/ FAIL). A new
+group is recognised only when CATALOG.md and
+creator/data-sheets-rules.md (beside the result/ assets dir)
+both record "`<group>/`" with a Skipper verdict + date nearby;
+an unrecorded new folder FAILs.
 Exit 1 on any FAIL; missing/empty/unrecognised input FAILs, never skips.
 Licence is an allowlist: anything unlisted (BELUM, unclear, NC-SA...)
 fails. SUPERSEDED items fail: replaced material is not usable."""
@@ -81,8 +90,38 @@ def magenta_fringe(fp, name):
 def old_panel(name):
     return bool(OLD_PANEL.search(str(name or "")))
 GROUPS=("family-tree/","scroll-fact/","kartu-tokoh/")
-def wrong_group(name):
-    return not str(name or "").startswith(GROUPS)
+OLD_GROUPS=("scroll/","scroll-variasi/","t3/","contact-sheet/",
+            "panel/","claim-sheet/","vignette/")
+_record_cache={}
+def _recorded(group, assets_dir):
+    # New folder (Skipper 2026-12-28 18:13): recognised only
+    # when CATALOG + rules beside result/ record the group
+    # with a Skipper verdict + date. Missing record = FAIL.
+    base=pathlib.Path(assets_dir).resolve().parent
+    for rel in ("CATALOG.md","creator/data-sheets-rules.md"):
+        fp=base/rel
+        if fp not in _record_cache:
+            try: _record_cache[fp]=fp.read_text(encoding="utf-8")
+            except Exception: _record_cache[fp]=""
+        text=_record_cache[fp]; needle=f"`{group}/`"; ok=False
+        start=0
+        while True:
+            i=text.find(needle,start)
+            if i<0: break
+            window=text[max(0,i-600):i+600]
+            if "Skipper" in window and re.search(
+                    r"20\d\d-\d\d-\d\d",window):
+                ok=True; break
+            start=i+1
+        if not ok: return False
+    return True
+def group_fail(name, assets_dir):
+    name=str(name or "")
+    if name.startswith(GROUPS): return None
+    if name.startswith(OLD_GROUPS) or "/" not in name:
+        return "old"
+    group=name.split("/")[0]
+    return None if _recorded(group,assets_dir) else "unrecorded"
 ASSETS_DIR=None
 def main(argv):
     global ASSETS_DIR
@@ -156,12 +195,21 @@ def main(argv):
                          "in result/; deleted 2026-12-28 18:07, "
                          "sepia parchment example is the style "
                          "reference (rules §8)")
-        if inventory and wrong_group(entry_path(it)):
-            fails.append(f"{ident} outside the three data-sheets "
-                         "groups family-tree/scroll-fact/kartu-tokoh "
-                         "(Skipper 2026-12-28 18:09); old scroll/"
-                         "scroll-variasi/t3/contact-sheet folders "
-                         "were merged away")
+        if inventory:
+            gf=group_fail(entry_path(it),ASSETS_DIR)
+            if gf=="old":
+                fails.append(f"{ident} outside the three data-sheets "
+                             "groups family-tree/scroll-fact/kartu-tokoh "
+                             "(Skipper 2026-12-28 18:09); old scroll/"
+                             "scroll-variasi/t3/contact-sheet folders "
+                             "were merged away")
+            elif gf=="unrecorded":
+                fails.append(f"{ident} new data-sheets folder "
+                             f"{str(entry_path(it)).split('/')[0]}/ not "
+                             "recorded with a Skipper verdict + date "
+                             "in CATALOG.md + creator/"
+                             "data-sheets-rules.md (Skipper "
+                             "2026-12-28 18:13 new-folder rule)")
         if inventory and old_panel(entry_path(it)):
             fails.append(f"{ident} old T3/P3/A3 panel version "
                          "in result/; deleted 2026-12-28 18:08, "

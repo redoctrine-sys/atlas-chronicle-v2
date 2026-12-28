@@ -16,9 +16,11 @@ Two lanes (Skipper, 2026-12-25):
   `review-qc/scripts/data_sheets_check.py` with `review-qc/tests/run_fixtures.py`.
 - `creator/support/open-source-synthesis.md` holds cross-lane
   synthesis notes [TEST]. `CATALOG.md` is the current locked-only
-  inventory of `result/` (49 locked files in three groups only:
+  inventory of `result/` (49 locked files in three groups:
   family-tree/, scroll-fact/, kartu-tokoh/, Skipper 2026-12-28
-  18:09 WIB);
+  18:09 WIB; a future data sheet may add a new folder group
+  with Skipper's verdict recorded in CATALOG + rules + gate,
+  18:13 WIB);
   it is evidence, not an active rule.
 
 This file holds only procedure and gates; rules are not copied here.

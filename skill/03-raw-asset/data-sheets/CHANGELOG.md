@@ -1,5 +1,24 @@
 # Changelog — data-sheets
 
+## [4.12.0] - 2026-12-28
+
+- Who: Kowalski atas vonis Skipper 2026-12-28 18:13 WIB persis: "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga". Tanpa push sebelum laporan.
+- What: aturan folder baru — tiga kelompok family-tree/
+  scroll-fact/kartu-tokoh bukan himpunan tertutup; data sheet
+  masa depan yang tidak muat boleh recreate baru di folder
+  kelompok baru result/, tidak dipaksa kelompok lama, tidak
+  menghidupkan folder merged/deleted. Folder baru wajib vonis
+  Skipper (bukti terkunci mata sebelum result/, locked-only
+  tetap) dan tercatat paket yang sama di CATALOG (baris
+  kelompok + vonis), rules (seksi sendiri), MANIFEST locked.
+  Gate inventory mengenali kelompok baru hanya dari catatan
+  CATALOG + rules ber-vonis Skipper + tanggal; folder baru
+  belum tercatat FAIL, folder lama tetap FAIL. Checklist
+  butir 12; propagasi shot-plan + QC registri tt/checklist 33.
+- Why: kebutuhan data sheet berikutnya tidak terjebak struktur
+  tiga kelompok hari ini, dan folder baru tidak muncul diam-diam
+  tanpa vonis/catatan.
+
 ## [4.11.0] - 2026-12-28
 
 - Who: Kowalski atas vonis Skipper 2026-12-28 18:09 WIB "Oke

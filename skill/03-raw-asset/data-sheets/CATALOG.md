@@ -23,7 +23,7 @@ claimed no asset files were copied into v2 and every item was
 migration residue: the files had been migrated and 66 of them
 locked on 2026-12-23/26. It is replaced by this file.
 
-## Locked files in result/ (49) — three groups only
+## Locked files in result/ (49) — three groups (current)
 
 Skipper 2026-12-28 18:09 WIB: "Oke rapikan folder data sheet
 sekatanh. Harisnya cuma ada 3 ya? Family tree, scroll fact dan
@@ -41,6 +41,20 @@ FAILs any entry outside them.
 Rules for each group live in `creator/data-sheets-rules.md`
 (§1 cards, §6–§8 scroll, §9 kartu tokoh, §10 family tree); this
 catalog does not restate them.
+
+## New data sheet, new folder (future)
+
+[LOCKED Skipper 2026-12-28 18:13 WIB "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga"] The
+three groups above are not a closed set. A future data sheet
+that fits none of them may be recreated new in a new group
+folder under `result/`, not forced into an old group and not by
+reviving a merged/deleted folder. The new folder requires
+Skipper's verdict (proof locked by his eye before entering
+`result/`) and is recorded here as a new group row with that
+verdict, in `creator/data-sheets-rules.md` as its own section,
+and in `result/MANIFEST.json` as locked entries; gate inventory
+FAILs a new folder that CATALOG + rules do not record with a
+Skipper verdict + date.
 
 Shared furniture of the locked family: parchment plaque
 (246,236,212), sepia frame (122,90,52), Cormorant SC + Italianno

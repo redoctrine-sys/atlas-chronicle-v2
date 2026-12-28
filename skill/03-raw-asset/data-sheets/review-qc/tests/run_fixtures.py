@@ -226,4 +226,30 @@ with tempfile.TemporaryDirectory() as _td:
     rc,out=_exec(_inv,("--assets-dir",_td,"--inventory"))
     cek("inventory old scroll folder fails three-group gate",
         rc==1 and "three data-sheets groups" in out,out)
+# New-folder rule (Skipper 2026-12-28 18:13 "Oke buat aturan.
+# Jima nanti ada perlu data sheet. Bisa recrete baru dengan
+# folder yang baru juga"): a new group folder passes only when
+# CATALOG + rules beside result/ record it with a Skipper
+# verdict + date; unrecorded new folder FAILs, recorded passes.
+with tempfile.TemporaryDirectory() as _td:
+    _res=os.path.join(_td,"result"); os.makedirs(os.path.join(_res,"rantai-utang"))
+    _data=b"fixture-rantai"
+    open(os.path.join(_res,"rantai-utang","kartu.png"),"wb").write(_data)
+    _inv=[{"name":"rantai-utang/kartu.png","size":len(_data),
+           "sha256":hashlib.sha256(_data).hexdigest(),
+           "licence":"Project-proprietary",
+           "status":"locked \u2014 [LOCKED Skipper 2026-12-29]"}]
+    rc,out=_exec(_inv,("--assets-dir",_res,"--inventory"))
+    cek("inventory unrecorded new folder fails",
+        rc==1 and "not recorded" in out,out)
+    _rec="| `rantai-utang/` | 1 | Skipper 2026-12-29 WIB verdict |\n"
+    open(os.path.join(_td,"CATALOG.md"),"w").write(_rec)
+    rc,out=_exec(_inv,("--assets-dir",_res,"--inventory"))
+    cek("inventory new folder recorded in CATALOG only fails",
+        rc==1 and "not recorded" in out,out)
+    os.makedirs(os.path.join(_td,"creator"))
+    open(os.path.join(_td,"creator","data-sheets-rules.md"),"w").write(
+        "[LOCKED Skipper 2026-12-29 WIB] `rantai-utang/` group.\n")
+    rc,out=_exec(_inv,("--assets-dir",_res,"--inventory"))
+    cek("inventory recorded new folder passes",rc==0,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

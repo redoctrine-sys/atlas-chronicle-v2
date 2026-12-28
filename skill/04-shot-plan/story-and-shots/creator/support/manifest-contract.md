@@ -377,6 +377,12 @@ checked against the visual-choice table in shot-rules (deviation
 records `alasan_visual`); data beats also `keluarga_data` in
 `tokoh|peristiwa|klaim-banding|relasi|rantai` (five families, 03
 data-sheets). Missing/mismatch WARNs, never holds the gate.
+[LOCKED Skipper 2026-12-28 18:13 WIB "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga"] A data sheet
+recreated in a new folder group (03 data-sheets, Skipper
+verdict + CATALOG/rules/gate record) is referenced by the beat
+in the data-sheets inventory (dipakai + ref to the new group);
+a new `keluarga_data` value enters this contract in the same
+package as the folder record.
 
 Sync fields (one tolerance table per kind in shot-rules, item 17):
 `lag_cut_detik` cut vs VO onset [TEST +0.3…+0.8 s, WARN];

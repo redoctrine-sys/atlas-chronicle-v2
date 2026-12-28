@@ -1,9 +1,14 @@
 # result — data-sheets
 
 Work results produced with the `data-sheets` skill live here,
-in exactly three groups (Skipper 2026-12-28 18:09 WIB):
+in three groups (Skipper 2026-12-28 18:09 WIB):
 `family-tree/`, `scroll-fact/`, `kartu-tokoh/` — locked files
-only; contact sheets live with their group.
+only; contact sheets live with their group. A future data sheet
+that fits none of them may be recreated in a new group folder
+here (Skipper 2026-12-28 18:13 WIB), only with Skipper's
+verdict and recorded in `../CATALOG.md` +
+`../creator/data-sheets-rules.md`; gate inventory FAILs an
+unrecorded new folder.
 
 Naming (canonical rule: repository root `README.md`,
 `../../../../README.md`):

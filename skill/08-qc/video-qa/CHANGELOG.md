@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.19.8] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:13 WIB persis: "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga". Tanpa push.
+- What: registri tt + checklist butir 33 data-sheet-folder-baru.
+- Why: folder baru data sheet dicegah muncul tanpa vonis/catatan,
+  dan kebutuhan baru tidak dipaksa tiga kelompok lama.
+
 ## [1.19.7] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.

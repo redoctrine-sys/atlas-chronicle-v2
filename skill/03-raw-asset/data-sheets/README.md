@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Select and prove Atlas data sheets: sepia scroll, kartu tokoh, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in typography. `result/` holds locked files only (49) in exactly three groups — `family-tree/` (8), `scroll-fact/` (38), `kartu-tokoh/` (3) — Skipper 2026-12-28 17:31/18:07/18:08/18:09 WIB; test types keep [TEST] rules without example files.
+Select and prove Atlas data sheets: sepia scroll, kartu tokoh, family tree, test comparison/timeline/chain types, Vox-classic display model, claim states and inset anchor. Stills/vignettes live in still, type in typography, plaque surface in typography. `result/` holds locked files only (49) in three groups — `family-tree/` (8), `scroll-fact/` (38), `kartu-tokoh/` (3) — Skipper 2026-12-28 17:31/18:07/18:08/18:09 WIB; test types keep [TEST] rules without example files. The three groups are not closed: a future data sheet may be recreated in a new folder with Skipper's verdict, recorded in CATALOG + rules + gate (Skipper 2026-12-28 18:13 WIB).
 
 The rules themselves live in `SKILL.md` (one rule, one home); this
 README only explains the folder and points to them.

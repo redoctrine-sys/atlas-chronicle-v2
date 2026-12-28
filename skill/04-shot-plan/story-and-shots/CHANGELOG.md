@@ -1,5 +1,16 @@
 # Changelog — story-and-shots
 
+## [2.16.7] - 2026-12-28
+
+- Who: Kowalski, vonis Skipper 2026-12-28 18:13 WIB persis: "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga". Tanpa push.
+- What: beat data mereferensi data sheet folder kelompok baru
+  (03 data-sheets, vonis Skipper + catatan CATALOG/rules/gate)
+  di inventaris data-sheets dipakai+ref; nilai keluarga_data
+  baru masuk manifest-contract paket yang sama, tidak dikarang
+  diam-diam di plan.
+- Why: folder baru data sheet sah dipakai shot-plan tanpa
+  memaksa tiga kelompok lama.
+
 ## [2.16.6] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:26 WIB persis: "Betulkan". Tanpa push.

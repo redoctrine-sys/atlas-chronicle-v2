@@ -157,7 +157,15 @@ nothing below decides a pending verdict.
   records `alasan_visual` instead of silently breaking it. Data
   sheets stay within the five families owned by 03 data-sheets
   (`keluarga_data`: tokoh / peristiwa / klaim-banding / relasi /
-  rantai), recorded on every data beat.
+  rantai), recorded on every data beat. [LOCKED Skipper 2026-12-28 18:13 WIB "Oke buat aturan. Jima nanti ada perlu data sheet. Bisa recrete baru dengan folder yang baru juga"]
+  A future data sheet that fits no locked group
+  (family-tree/scroll-fact/kartu-tokoh) may be recreated in a
+  new folder group in 03 data-sheets result/ with Skipper's
+  verdict, recorded in its CATALOG + rules + gate; the beat
+  references it in the data-sheets inventory (dipakai + ref)
+  like any locked group, and a new `keluarga_data` value is
+  recorded in the same package, never invented silently in a
+  plan.
 
   | `fungsi_kalimat` | Visual |
   |---|---|

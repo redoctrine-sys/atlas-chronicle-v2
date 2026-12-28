@@ -35,15 +35,8 @@ stays readable.
 | `efek[]` | `{jenis, kata_pemicu, durasi_detik, data, mulai, target, redup[], keadaan_akhir}`; `kata_pemicu` exact substring of `vo`; uninstalled effect `jenis` carries `[BELUM ADA DI ENGINE]`. Internal-beat fields [TEST 2026-12-26 Opus A1/A5, WARN item 22]: `mulai` seconds from beat start in [0, `durasi_detik`), entries ordered by `mulai`; `target` what it acts on; `redup[]` names dimmed (`[]` = none, explicit); `keadaan_akhir` state left behind. Motion mode is derived from `jenis` by the checker (stepped: route-draw/arrow-grow/leader-grow/highlight/dim/container-fill/label-stagger/pin-drop/contact-pop/hatch-grow/counter + engine arsir-tumbuh/dim-wilayah/border-chase/rute-draw-on/panah-lengkung/pin-spring/leader-line/data-sheet; kontinu: wash-reveal/border-morph/merge/trail-fade + engine belah-wilayah/gabung-wilayah/wash-menyebar/jejak-memudar/kamera-drift/momentum-handoff — the 16 `efek_beat.JENIS` names are the same vocabulary, sync-probed lane D2), never typed — a typed `mode_gerak` disagreeing with the derived mode WARNs, an unlisted `jenis` is NOT MEASURED |
 | `teks_layar[]` | English viewer text only; no codes/status |
 | `catatan` | production notes, codes, verification status |
-| `inventaris_aset` | [LOCKED Skipper 2026-12-27 14:19] per-beat inventory of **every** raw-asset category: object keyed by category folder name under `03-raw-asset` (checker reads the real `SKILL.md` folders at check time — 18 at 2026-12-27, new folder auto-required, unknown/stale category FAILs), each `{status: dipakai, ref}` with a specific asset/ref (string or list) or `{status: tidak-dipakai, alasan}` with a non-empty reason (short is fine, absent is not). Missing/empty inventory, a missing category, dipakai without ref, or tidak-dipakai without alasan FAILs at every stage. Dipakai entries also carry the machine fields of the raw-asset
-| Flag anakronistik | Beat periode 1251–1264 (episode 2; `tahun_layar` di rentang atau beat episode 2 tanpa tahun) tidak mereferensi flag negara modern/formable pasca-periode: daftar tolak eksplisit 49 tag (USA/AUS/CAN/MEX dst) satu definisi `03-raw-asset/flag/creator/scripts/flag_periode.py`, FAIL gate 04 + 08 (vonis Skipper 2026-12-28 18:42 "Perbaiki"); pihak periode = aset pihak persisnya | — |
-inventory schema (canonical home `03-raw-asset/asset-manifest-contract.md`
-"Skema inventaris per beat"): `trigger`, `ukuran` ([w,h] px or
-text), `wash_state: wash|non-wash|tidak-relevan`, `palet`, and on
-map beats `zoom_frame_km` numerik km equal to beat `frame_km`
-(missing FAIL render, WARN sheet). `environment` dipakai must
-declare `palet: palet-v4` and `wash_state` matching `mask[]`.
-Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; furniture `legend` mewajibkan inventaris `environment` dipakai+ref aset legend — pindah dari typography vonis Skipper 2026-12-28 18:31 "Pindahkan legend ke environment"; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus; `footage-finder` dipakai FAILs — data saja daftar calon+bukti lisensi, tidak diterapkan langsung ke video, still terpilih lewat `still` dipakai+ref, vonis Skipper 2026-12-28 19:09). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v3.0.0.json` (v2.0.0/v1.0.0 bentuk lama) |
+| `inventaris_aset` | [LOCKED Skipper 2026-12-27 14:19] per-beat inventory of **every** raw-asset category: object keyed by category folder name under `03-raw-asset` (checker reads the real `SKILL.md` folders at check time — 18 at 2026-12-27, new folder auto-required, unknown/stale category FAILs), each `{status: dipakai, ref}` with a specific asset/ref (string or list) or `{status: tidak-dipakai, alasan}` with a non-empty reason (short is fine, absent is not). Missing/empty inventory, a missing category, dipakai without ref, or tidak-dipakai without alasan FAILs at every stage. Dipakai entries also carry the machine fields of the raw-asset inventory schema (canonical home `03-raw-asset/asset-manifest-contract.md` "Skema inventaris per beat"): `trigger`, `ukuran` ([w,h] px or text), `wash_state: wash|non-wash|tidak-relevan`, `palet`, and on map beats `zoom_frame_km` numerik km equal to beat `frame_km` (missing FAIL render, WARN sheet). `environment` dipakai must declare `palet: palet-v4` and `wash_state` matching `mask[]`. Cross-checked against beat content (peran/pasukan/furniture/simbol may not contradict tidak-dipakai; furniture `legend` mewajibkan inventaris `environment` dipakai+ref aset legend — pindah dari typography vonis Skipper 2026-12-28 18:31 "Pindahkan legend ke environment"; kontinu map beat environment entry carries `sublayer{kota,label,jalan}` each dipakai+ref/tidak-dipakai+alasan, furniture road/label/city-pin forces jalan/label/kota dipakai (§1G/§1H); `pin-api` dipakai FAILs, api dihapus; `footage-finder` dipakai FAILs — data saja daftar calon+bukti lisensi, tidak diterapkan langsung ke video, still terpilih lewat `still` dipakai+ref, vonis Skipper 2026-12-28 19:09). G-SHOT bukti binds the category list. Example: `result/shot-manifest/20261228-...-prolog-contoh-inventaris-v3.0.0.json` (v2.0.0/v1.0.0 bentuk lama) |
+| Flag anakronistik | Beat bertahun <=1264 di episode mana pun (beat tanpa tahun: bila rentang `tahun_episode`/data episode berakhir <=1264) tidak mereferensi flag negara modern/formable: satu rumah `03-raw-asset/flag/creator/flag-rules.md` + `flag_periode.py`, FAIL gate 04 + 08 |
 
 ## Skema kanonik 04–08 (review Opus P0-5/P0-7, 2026-12-28)
 
@@ -189,9 +182,9 @@ Map beats also carry, checked by G-SHOT item 23:
   them polos FAILs). `polos` needs asset-manifest evidence — a
   beat declaration alone FAILs when an asset manifest was supplied
   (lane D2). Composite HELDs a zoom sheet and FAILs render;
-  undeclared HELDs at render. Plain base tiers are BELUM ADA —
-  the gate refuses honestly, it never reads the [LOCKED] composite
-  PNG as a render base.
+  undeclared HELDs at render. Plain base: panel DEM polos ADA, status UJI (03 environment MANIFEST; teks
+  "BELUM ADA" SUPERSEDED); the gate never reads the [LOCKED] composite PNG as a
+  render base.
 
 Geometri renderer sekuens (paket 1 Lane B, 2026-12-28,
 rencana komponen B): beat peta kontinu wajib membawa
@@ -206,7 +199,8 @@ sheet; bentuk salah FAIL semua stage. Contoh:
 `result/shot-manifest/20261228-...-prolog-contoh-
 inventaris-v3.0.0.json` (v2.0.0 bentuk sebelum geometri;
 v3 memakai fixture dummy panel/mask, mode_uji, HELD FINAL
-— panel DEM Lane A BELUM ADA, bukan panel produksi).
+— bukan panel produksi; panel DEM
+Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
 
 - `panel[]{base_ref, bbox, span_deg, frame_km,
   anchor_lonlat}` panel langkah zoom kontinu (≥2 untuk
@@ -323,11 +317,10 @@ v3 memakai fixture dummy panel/mask, mode_uji, HELD FINAL
   HELD berlabel (pratinjau UJI), bukan PASS. Adapter mode
   final wajib bukti G-SHOT render hash-bound dan menolak
   beat beraset belum terkunci; mode uji mengeluarkan beat
-  berlabel `mode_uji` + `asal_aset[]` per beat. Peran
-  still/data bukan beat renderer ini (unmapped di report
-  adapter, tidak dikarang); peran rel prolog dipetakan
-  adapter (skema di bawah), rel antarblok bukan jalur
-  adapter (assembly 07).
+  berlabel `mode_uji` + `asal_aset[]` per beat. Peran data dan still non-fullscreen bukan beat renderer ini (unmapped di report
+  adapter, tidak dikarang); still `mode_still: fullscreen`, rel prolog, dan
+  pembuka blok Rel Timeline (`rel_blok`) dipetakan adapter [vonis 2026-12-28
+  20:27; teks lama "still unmapped, rel antarblok milik 07" SUPERSEDED].
 
 Urutan prolog terkunci (lane REL, 2026-12-28; cacat bukti
 prolog mulai langsung world): beat prolog pertama/peran
@@ -344,7 +337,7 @@ kontinu beat berikutnya, sebagai field mesin:
   tile_prolog: "world-map", tile_rect_collage,
   map_rect_collage, fase[{nama, durasi_detik}]}`: tiga ref
   id manifest 03 (Baghdad: gabungan rel-thumbnail LOCKED,
-  collage gabungan rel-timeline v1.5.0 status manifest
+  collage gabungan rel-timeline v1.6.0 (v1.5.0 SUPERSEDED, dihapus) status manifest
   test — model v7 LOCKED, render gabungan menunggu vonis,
   HELD mode uji/final ditolak — dan world palet v4
   LOCKED), rect dalam koordinat collage, `fase` urut
@@ -382,8 +375,10 @@ A6, item 22]: generated by the checker from timed known internal
 beats on map beats (head 0→first, interior, tail
 last→`durasi_detik`), reported in seconds per beat/block, never
 typed. >3 s WARNs, >6 s without `alasan_peta_lama` WARNs. Unknown
-`efek.jenis`, untimed acting troops and untimed pop-up do not fill
-the gap; a troop party/pop-up with numeric `mulai` counts.
+`efek.jenis`, efek/pop-up the sanctioned renderer does not draw
+(`kemampuan_renderer.py`), and untimed acting troops do not fill the gap; a
+troop party with numeric `mulai` counts. ("pop-up with `mulai` counts"
+SUPERSEDED, shot-rules "Gate jujur".)
 
 Every non-rel beat: `fungsi_kalimat` [TEST 2026-12-26 Opus A4,
 item 24] in `di-mana-ke-mana|siapa|hubungan-keluarga|angka-diperselisihkan|sebab-akibat|dampak-manusia|peristiwa`,

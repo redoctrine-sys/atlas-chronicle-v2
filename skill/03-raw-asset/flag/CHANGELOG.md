@@ -1,5 +1,12 @@
 # Changelog — flag
 
+## [2.4.1] - 2026-12-29
+
+- Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.
+- What: periode flag dibaca dari tahun_episode/data episode.
+- Why: review Opus repo keseluruhan 2026-12-29 (`644a94a`).
+- Tests: 04 test_review_opus_20261229; test_flag_izin.
+
 ## [2.4.0] - 2026-12-28
 
 - Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.

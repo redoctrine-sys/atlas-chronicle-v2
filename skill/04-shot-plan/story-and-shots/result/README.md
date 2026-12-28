@@ -25,7 +25,8 @@ reports, specs and the like).
   bukan plan terkunci, bukan bukti PASS. Bentuk inventaris/
   geometri tetap tiru v3.0.0 di bawah; isi VO v3 bukan v2.9.
 
-- `shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
+- [contoh bentuk saja: panel dummy, P-01 tahan belum bisa render]
+  `shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
   — contoh berlaku (CONTOH, bukan plan terkunci): zoom
   kontinu dari_km = ke_km beat sebelumnya, deklarasi_layer,
   model_acuan + deklarasi_model_30s, environment_overlay,

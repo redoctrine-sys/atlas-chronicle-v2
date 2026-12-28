@@ -25,8 +25,24 @@ Jangan naikkan status tanpa bukti frame + vonis Skipper.
 PERAN = {
     "peta": "tergambar",
     "rel": "tergambar",
-    "still": "tergambar",   # mode_still fullscreen (beat_still)
+    "still": "tergambar",   # hanya mode_still fullscreen (STILL_MODE)
     "data": "tidak-tergambar",  # unmapped: scroll/family-tree/kartu
+}
+
+# peran still: mode_still -> status. Mode lain (popup/inset/kosong)
+# unmapped di adapter (review Opus S3, 2026-12-29).
+STILL_MODE = {"fullscreen": "tergambar"}
+
+# furniture[] -> status; yang tidak tercantum di sini tidak diklaim
+# apa pun (review Opus P4, 2026-12-29).
+FURNITURE = {
+    "legend": "tidak-tergambar",
+    "kartu-tanggal": "tidak-tergambar",
+    "judul-act": "tidak-tergambar",
+    "kartu-quote": "tidak-tergambar",
+    "label-ai": "tidak-tergambar",
+    "inset": "tidak-tergambar",
+    "shield-kota": "held",
 }
 
 # efek[].jenis -> status. Kosakata = MODE_EFEK gate 04 (union tabel
@@ -41,6 +57,11 @@ EFEK = {jenis: "tidak-tergambar" for jenis in (
     "panah-lengkung", "jejak-memudar", "pin-spring", "leader-line",
     "kamera-drift", "momentum-handoff", "data-sheet",
 )}
+# wash-reveal direalisasikan renderer lewat areas[] (mask + wash,
+# envelope saat disebut VO), bukan lewat efek[]: tanpa WARN bila
+# beat mendeklarasikan mask, tetap tidak mengisi jeda (efek.mulai
+# tidak dibaca).
+EFEK["wash-reveal"] = "lewat-areas"
 
 # field beat/top-level di luar efek[]
 FIELD = {
@@ -79,3 +100,27 @@ def status_efek(jenis):
 def mengisi_jeda_efek(jenis):
     """Hanya efek tergambar yang boleh mengisi jeda kosong."""
     return status_efek(jenis) == "tergambar"
+
+
+def status_still(mode_still):
+    return STILL_MODE.get(mode_still, "tidak-tergambar")
+
+
+def furniture_tak_tergambar(beat):
+    """Nama furniture[] beat yang tidak digambar renderer sah."""
+    furn = beat.get("furniture") if isinstance(beat, dict) else None
+    out = []
+    for f in furn if isinstance(furn, list) else []:
+        nama = f.get("jenis") if isinstance(f, dict) else f
+        if isinstance(nama, str) and FURNITURE.get(nama) \
+                in ("tidak-tergambar", "held") and nama not in out:
+            out.append(nama)
+    return out
+
+
+def efek_tergambar_di(beat, jenis):
+    """True bila efek tidak perlu WARN pada beat ini."""
+    st = status_efek(jenis)
+    if st == "lewat-areas":
+        return bool(beat.get("mask"))
+    return st == "tergambar"

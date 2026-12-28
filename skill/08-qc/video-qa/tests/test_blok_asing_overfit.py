@@ -93,4 +93,12 @@ assert any("bukan data wilayah" in x for x in
            m.cek_data_wilayah(_salah)), _salah
 assert m.cek_data_wilayah(DATA_ASING) == []
 assert m.cek_data_wilayah({"subjek_kota": "X"})
+# Review Opus S6/K4: blok asing juga diuji di gate 04, adapter,
+# renderer, dan Rel Timeline (episode lain menyalin Baghdad FAIL).
+import subprocess  # noqa: E402
+
+_r = subprocess.run([sys.executable, str(
+    SKILL / "05-video-creator/motion/tests/test_review_opus_20261229.py")],
+    capture_output=True, text=True)
+assert _r.returncode == 0, _r.stdout + _r.stderr
 print("PASS test_blok_asing_overfit")

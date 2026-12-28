@@ -164,7 +164,7 @@ failure at an early gate never reaches the full watch.
 ## Pra-tampil (sebelum bukti ditunjukkan ke Skipper)
 
 - [ ] Checklist pra-tampil lulus atas file asal-aset bukti:
-      `scripts/checklist_pra_tampil.py <asal-aset.md>` exit 0,
+      `scripts/checklist_pra_tampil.py <asal-aset.md> --klip <klip.mp4>` exit 0,
       sembilan butir (claim-test-frame, asal-aset-frame,
       status-uji-terkunci, urutan-terkunci, anchor-proyeksi,
       rasio-upscale, georeferensi-pin-road, cakupan-tint,

@@ -198,7 +198,8 @@ nothing below decides a pending verdict.
   frame-similarity threshold are diagnostic proposals, not measured
   gates. [TEST 2026-12-26, Opus A6] The empty stretch is measured,
   not counted: longest empty gap (jeda kosong terpanjang) from
-  `efek[].mulai` times — head 0→first, interior gaps, tail
+  `efek[].mulai` times of effects the sanctioned renderer
+  draws (others do not fill; "Gate jujur" below, which wins) — head 0→first, interior gaps, tail
   last→beat end — reported in seconds per beat and per block
   (G-SHOT item 22). Two effects at 0 s and 1 s in a 10 s beat leave
   a 9 s tail and WARN, however many effects the beat lists. Acting
@@ -325,8 +326,8 @@ nothing below decides a pending verdict.
   `jenis_base`; G-SHOT item 25 FAILs mask outside the VO,
   `negara_vo` without alias evidence in the beat VO (a planner
   assertion is not evidence, lane D2), and composite base at
-  render (plain tiers BELUM ADA; sheet/frame palet v4 §1L are
-  composite reference, lane A). [LOCKED Skipper 2026-12-27
+  render (plain DEM panels exist, status UJI, not locked; sheet/frame palet v4
+  §1L are composite reference, lane A). [LOCKED Skipper 2026-12-27
   15:03 WIB] Base recipe is palet v4 only (canonical home
   03-raw-asset/environment §1L, pointed to here): a map beat
   declaring `resep_base` must declare `palet-v4`; old recipes
@@ -543,6 +544,11 @@ no stage restates another's rule.
   zoom out → travel the rail → next still fullscreen with the rail
   still visible → map. One whole parchment background sheet, never
   patched; the timeline appears only in transitions.
+  [2026-12-29] Order for block openings: Rel Timeline -> match-zoom block
+  tile -> world non-wash (rel-timeline-rules "Pembuka blok"; the older
+  "next still fullscreen -> map" order is SUPERSEDED). Whether the JN is
+  still spoken over the Rel and whether the 1.4 s limit still applies:
+  MENUNGGU VONIS SKIPPER, not decided here.
 - [LOCKED Skipper 2026-12-23] Block opening: the JN summary is spoken
   over the Rel motion, then the destination still, then the map
   within 1.4 s. 3 s of silence only at act boundaries and after the

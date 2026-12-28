@@ -544,7 +544,7 @@ pencegahnya. Bukti (klip/frame/contact sheet) tidak boleh diklaim
 selesai atau ditunjukkan ke Skipper sebelum checklist pra-tampil
 lulus: sembilan butir wajib tertulis ber-hasil (PASS/FAIL/angka)
 di file asal-aset bukti dan
-`../review-qc/scripts/checklist_pra_tampil.py <asal-aset.md>`
+`../review-qc/scripts/checklist_pra_tampil.py <asal-aset.md> --klip <klip.mp4>`
 exit 0 (templat: `--template`). Hasil cek dilampirkan di
 asal-aset, bukan hanya disebut di chat.
 
@@ -599,3 +599,8 @@ tanpa tahun tetap digate, tahun di luar rentang
 membebaskan. Sama dengan gate 04 shotplan_check; canonical
 flag-rules.md. Registri cacat yy, checklist pra-tampil
 butir 38 flag-anakronistik-periode.
+
+- [QC 2026-12-29, scope L] Jalur renderer sah ep2+: preflight mode
+  `--plan --segmen-dir` (plan 04 + deklarasi render; `qc_frame` atas
+  frame awal/tengah/akhir beat peta). Yang tidak bisa diukur = TIDAK
+  DIUKUR (exit 3), bukan PASS. Mode `--assets` hanya engine v1.

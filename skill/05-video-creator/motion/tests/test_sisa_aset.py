@@ -196,13 +196,17 @@ def tes_sekuens(d, ikon):
                                       hanya_frame={0})), "di luar batas")
 
 
+HEAD = {"blok": "B2", "episode": 2}
+EP = rel_blok.episode_data.cari(HEAD)[0]
+
+
 def plan_blok():
     return {"kode": "B2-R", "peran": "rel",
             "urutan_blok": list(rel_blok.URUTAN_BLOK),
             "durasi_detik": 2.0,
             "rel_blok": {
                 "timeline_ref": "t", "tile_ref": "s", "world_ref": "w",
-                "tile_rect_collage": rel_blok.geometri(2)["tile"],
+                "tile_rect_collage": rel_blok.geometri(2, EP)["tile"],
                 "world_proyeksi": "mercator", "world_resep": "palet-v4",
                 "fase": [{"nama": n, "durasi_detik": d} for n, d in
                          zip(rel_blok.URUTAN_BLOK, (0.5, 1.0, 0.5))]}}
@@ -210,27 +214,27 @@ def plan_blok():
 
 def tes_blok(d):
     b = plan_blok()
-    assert rel_blok.validasi_rel_blok(b, "B2") == []
-    ada(rel_blok.validasi_rel_blok({"peran": "peta"}, "B2"),
+    assert rel_blok.validasi_rel_blok(b, HEAD) == []
+    ada(rel_blok.validasi_rel_blok({"peran": "peta"}, HEAD),
         "tidak dibuka")
-    ada(rel_blok.validasi_rel_blok(b, "B3"), "!= tile blok")
+    ada(rel_blok.validasi_rel_blok(b, dict(HEAD, blok="B3")), "!= tile blok")
     ada(rel_blok.validasi_rel_blok(
-        dict(b, urutan_blok=["world-non-wash"]), "B2"), "urutan_blok")
+        dict(b, urutan_blok=["world-non-wash"]), HEAD), "urutan_blok")
     ok = {"jenis": rel_blok.PENGECUALIAN_SAH, "tile_sama": True,
           "alasan": "tile sama dengan prolog", "vonis": "contoh tes"}
     assert rel_blok.validasi_pengecualian(ok, "B1") == []
     ada(rel_blok.validasi_pengecualian(ok, "B2"), "blok pertama")
     ada(rel_blok.validasi_pengecualian(dict(ok, vonis=""), "B1"),
         "vonis")
-    col = os.path.join(d, rel_blok.COLLAGE)
+    col = os.path.join(d, EP["collage"])
     Image.new("RGB", (2048, 1152), (210, 190, 150)).save(col)
-    tile = os.path.join(d, "x-rel-timeline-still-card-blok02.png")
+    tile = os.path.join(d, "x-baghdad-rel-timeline-still-card-blok02.png")
     Image.new("RGB", (2048, 1152), (120, 20, 20)).save(tile)
     world = os.path.join(d, "world.png")
     Image.new("RGB", (1920, 1080), (20, 90, 150)).save(world)
     refs = aset_map({"t": (col, "LOCKED"), "s": (tile, "LOCKED"),
                      "w": (world, "LOCKED")})
-    ad = pb.Adapter({"blok": "B2"}, {}, refs, mode="final")
+    ad = pb.Adapter(HEAD, {}, refs, mode="final")
     beat = ad.beat(b)
     assert beat["rel_blok"]["tile"] == tile
     tolak(lambda: ad.beat(dict(b, rel_blok=dict(

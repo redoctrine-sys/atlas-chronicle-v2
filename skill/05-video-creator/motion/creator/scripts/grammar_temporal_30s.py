@@ -1909,6 +1909,7 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                       haluskan_mask(Image.open(path(m)), ukuran)
                       for m in per])
     jalan_im = None
+    jalan_lama, jalan_lama_im = None, None
     if beat.get("jalan"):
         # aset jalan apa adanya; penjajaran per frame dari
         # bbox aset vs bbox frame (_warp_jalan), bukan
@@ -1938,7 +1939,6 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
     banners = _validasi_banner_sekuens(beat, panel, path,
                                        ukuran)
     ingatan = {}
-    jalan_lama, jalan_lama_im = None, None
     sungai_ims = [None if not p.get("sungai") else
                   Image.open(path(p["sungai"])).convert("RGBA")
                   for p in panel]

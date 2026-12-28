@@ -70,6 +70,10 @@ hold, NOT MEASURED is never PASS.
   `creator/scripts/jembatan_cue_sfx.py` -> `sfx_cues.json`
   {fps:24} via cues.json `jenis_sfx` (06 output-contract),
   validated `cue_check.py --onsets`; unknown jenis refused.
+- [2026-12-29, scope L] `segments[]` ep2+ ditulis
+  `creator/scripts/tulis_segments.py` dari mp4 + deklarasi render 05
+  (diukur ffprobe + sha, tidak diketik). PNG ditolak: war/micro belum
+  segmen video (gerak menunggu vonis Skipper).
 - [LOCKED, date unknown] Inputs: shot plan JSON carrying the script
   sha256, VO manifest with real WAV durations (estimates replaced
   before frames are built), BGM/SFX decision document, credits
@@ -169,6 +173,9 @@ hold, NOT MEASURED is never PASS.
   generated per episode; patching or stacking backgrounds is
   forbidden — a defective background means regenerating the whole
   sheet. Motion is code-drawn without crossfade (ghosting).
+  [2026-12-29] Map order here is superseded for block openings; see
+  `04-shot-plan/story-and-shots/creator/shot-rules.md` (JN and 1.4 s
+  await Skipper).
 - [LOCKED 2026-12-23] Five-input checklist — Background, Rel,
   Script, original Still, Map — one failure and the final render
   refuses. Small description text comes from the script in full;

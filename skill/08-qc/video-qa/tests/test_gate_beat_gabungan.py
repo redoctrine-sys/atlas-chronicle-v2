@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Gate 08 beat lengkap: inventaris/SFX hilang di adapter (6 temuan
 bukti prolog 2026-12-28) wajib FAIL."""
+import contextlib
+import io
+import json
 import pathlib
 import sys
+import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]
                        / "review-qc/scripts"))
-from gate_beat_gabungan import periksa  # noqa: E402
+from gate_beat_gabungan import periksa, tak_diukur  # noqa: E402
+from gate_beat_gabungan import main as utama  # noqa: E402
 
 
 def main():
@@ -24,6 +29,18 @@ def main():
     pesan = " ".join(m for _g, m in periksa(
         plan, baru, {"cue_sfx": []}))  # cue dikarang
     assert "tidak ada di deklarasi render" in pesan
+    # tanpa deklarasi render = TIDAK DIUKUR, bukan dilewati diam-diam
+    assert tak_diukur(plan, None) and tak_diukur(plan, {})
+    assert tak_diukur(plan, {"cue_sfx": []}) is None
+    with tempfile.TemporaryDirectory() as d:
+        p = pathlib.Path(d)
+        (p / "plan.json").write_text(json.dumps({"beats": [{"kode": "X"}]}))
+        (p / "beat.json").write_text(json.dumps({"beats": [{"kode": "X"}]}))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = utama(["--plan", str(p / "plan.json"),
+                        "--beat", str(p / "beat.json")])
+        assert "TIDAK DIUKUR X" in out.getvalue() and rc != 0, out.getvalue()
     print("PASS test_gate_beat_gabungan")
 
 

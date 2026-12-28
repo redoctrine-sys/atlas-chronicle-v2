@@ -12,9 +12,12 @@ layers") -> world map non-wash -> zoom kontinu beat berikutnya.
 Model prolog terkunci tidak diubah dan tidak diurus modul ini.
 Rel Thumbnail hanya judul episode, tidak membuka blok.
 
-Rect tile diambil dari tata collage v7 terkunci
-(rel_timeline_collage.susun), bukan diketik bebas. Tata itu
-data Baghdad; episode lain perlu TATA sendiri.
+Rect tile diambil dari tata collage model v7 terkunci
+(rel_timeline_collage.susun) atas data episode plan itu
+(episode_data, ../support/data-episode/episode-*.json), bukan diketik bebas.
+Header plan/beat (episode_id / episode / tahun_episode) wajib
+cocok dengan data: episode lain yang menyalin rect atau collage
+ditolak di gate 04, adapter, dan renderer (satu definisi ini).
 """
 import math
 import os
@@ -23,10 +26,11 @@ import re
 import sys
 
 _HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(_HERE))
+import episode_data  # noqa: E402
 
 URUTAN_BLOK = ("rel-timeline", "match-zoom-tile-blok",
                "world-non-wash")
-COLLAGE = "20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png"
 PENGECUALIAN_SAH = "blok-pertama-sesudah-prolog"
 
 
@@ -40,25 +44,29 @@ def blok_prolog(blok):
     return "prolog" in str(blok or "").lower()
 
 
-def nomor_blok(blok):
-    """'B3' / 'blok-3' -> 3; 'epilog' -> kunci epilog; None."""
+def nomor_blok(blok, ep=None):
+    """'B3' / 'blok-3' -> 3; 'epilog' -> blok epilog data episode
+    (tanpa ep: None, tidak ditebak); selain itu None."""
     teks = str(blok or "").strip().lower()
     if "epilog" in teks:
-        return _collage().E
+        return ep["epilog_blok"] if ep else None
     m = re.fullmatch(r"(?:blok|b)[\s\-_]*0*(\d+)", teks)
     return int(m.group(1)) if m else None
 
 
-def geometri(n):
+def geometri(n, ep):
     """Rect tile, node rail, fokus crop blok n (koordinat
-    collage) atau None bila blok tidak punya tile."""
+    collage) data episode ep, atau None bila tidak punya tile."""
+    if ep is None:
+        return None
     c = _collage()
-    ubin = c.susun()
+    ubin = c.susun(ep)
     if n not in ubin or n == c.P:
         return None
     u = ubin[n]
-    return {"tile": list(u["still"]), "node": [u["stem"], c.rail_y(n)],
-            "fokus": c.DATA[n].fokus, "ukuran": [c.W, c.H]}
+    return {"tile": list(u["still"]), "node": [u["stem"], c.rail_y(n, ep)],
+            "fokus": c.konteks(ep)[0][n].fokus, "ukuran": [c.W, c.H],
+            "ubin": u}
 
 
 def kotak_kamera(geo, margin=0.12):
@@ -85,8 +93,39 @@ def _num(x):
         and math.isfinite(x)
 
 
-def validasi_rel_blok(beat, blok):
-    """-> daftar galat beat pembuka blok (shot-plan/adapter)."""
+def cek_nama_ref(ep, n, timeline=None, tile=None):
+    """Ref/path berupa nama file wajib milik data episode ep."""
+    galat = []
+    if _teks(timeline) and timeline.lower().endswith(".png") \
+            and os.path.basename(timeline) != ep["collage"]:
+        galat.append("timeline %r bukan collage %s episode %s"
+                     % (timeline, ep["collage"], ep["episode_id"]))
+    if _teks(tile) and tile.lower().endswith(".png"):
+        akhir = "-blok%02d.png" % n
+        nama = os.path.basename(tile)
+        if ep["still_card_mengandung"] not in nama \
+                or not nama.endswith(akhir):
+            galat.append("tile %r bukan still-card blok itu (%s, "
+                         "memuat %r)" % (tile, akhir,
+                                         ep["still_card_mengandung"]))
+    return galat
+
+
+def cek_collage_prolog(header, timeline):
+    """Prolog: collage rel-timeline wajib milik episode header."""
+    if not (_teks(timeline)
+            and "rel-timeline-collage" in os.path.basename(timeline)):
+        return []
+    ep, galat = episode_data.cari(header)
+    return galat or cek_nama_ref(ep, 0, timeline=timeline)
+
+
+def validasi_rel_blok(beat, header):
+    """-> daftar galat beat pembuka blok. header = dict plan
+    (shot-plan/adapter) atau beat renderer: blok, episode,
+    episode_id, tahun_episode."""
+    header = header if isinstance(header, dict) else {}
+    blok = header.get("blok")
     galat = []
     if beat.get("peran") != "rel":
         return ["blok %r tidak dibuka Rel Timeline: beat pertama "
@@ -103,11 +142,17 @@ def validasi_rel_blok(beat, blok):
     for k in ("timeline_ref", "tile_ref", "world_ref"):
         if not _teks(rel.get(k)):
             galat.append("rel_blok.%s kosong" % k)
-    n = nomor_blok(blok)
-    geo = geometri(n) if n is not None else None
-    if geo is None:
-        galat.append("header blok %r tidak punya tile di collage v7" % blok)
-    elif rel.get("tile_rect_collage") != geo["tile"]:
+    ep, galat_ep = episode_data.cari(header)
+    galat += galat_ep
+    n = nomor_blok(blok, ep)
+    geo = geometri(n, ep) if n is not None else None
+    if ep is not None and geo is None:
+        galat.append("header blok %r tidak punya tile di data "
+                     "episode %s" % (blok, ep["episode_id"]))
+    if geo is not None:
+        galat += cek_nama_ref(ep, n, rel.get("timeline_ref"),
+                              rel.get("tile_ref"))
+    if geo is not None and rel.get("tile_rect_collage") != geo["tile"]:
         galat.append("rel_blok.tile_rect_collage %r != tile blok %r "
                      "di collage %r" % (rel.get("tile_rect_collage"),
                                         blok, geo["tile"]))
@@ -132,18 +177,19 @@ def validasi_rel_blok(beat, blok):
     return galat
 
 
-def validasi_path(n, timeline, tile):
-    """Path ter-resolve wajib collage terkunci + still-card blok."""
-    galat = []
-    if os.path.basename(timeline) != COLLAGE:
-        galat.append("timeline %r bukan collage %s"
-                     % (timeline, COLLAGE))
-    akhir = ("-epilog.png" if not isinstance(n, int)
-             else "-blok%02d.png" % n)
+def validasi_path(n, timeline, tile, header):
+    """Path ter-resolve wajib collage + still-card episode header."""
+    ep, galat = episode_data.cari(header)
+    if galat:
+        return galat
+    if os.path.basename(timeline) != ep["collage"]:
+        galat.append("timeline %r bukan collage %s episode %s"
+                     % (timeline, ep["collage"], ep["episode_id"]))
+    akhir = "-blok%02d.png" % n
     nama = os.path.basename(tile)
-    if "rel-timeline-still-card" not in nama or not nama.endswith(akhir):
-        galat.append("tile %r bukan still-card blok itu (%s)"
-                     % (tile, akhir))
+    if ep["still_card_mengandung"] not in nama or not nama.endswith(akhir):
+        galat.append("tile %r bukan still-card blok itu (%s, memuat %r)"
+                     % (tile, akhir, ep["still_card_mengandung"]))
     return galat
 
 

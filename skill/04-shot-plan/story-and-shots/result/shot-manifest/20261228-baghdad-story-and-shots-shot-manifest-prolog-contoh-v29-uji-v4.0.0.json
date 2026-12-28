@@ -112,18 +112,14 @@
       "kode": "P06",
       "vo": "Ten days after the surrender, Hulagu had the caliph killed.",
       "peran": "still",
-      "visual": "still sunyi, tahan sebentar (payoff kecil)",
+      "visual": "still sunyi, tahan sebentar",
       "jangkar_mata": {
         "dari": "tengah",
         "ke": "tengah"
       },
-      "fungsi": "payoff kecil",
+      "fungsi": "akibat penyerahan",
       "status_renderer": "held: still belum terkunci",
-      "payoff": {
-        "janji_id": "pesta",
-        "tahan_detik": 1.0
-      },
-      "catatan_payoff": "contoh bentuk saja; janji pesta dibayar B24-14, bukan di sini"
+      "catatan_payoff": "tanpa payoff: janji pesta dibayar di beat B24-14 (janji.bayar), bukan di prolog (diperbaiki 2026-12-29, review Opus S8)"
     },
     {
       "kode": "P07",
@@ -146,7 +142,7 @@
         "dari": "tengah",
         "ke": "tengah"
       },
-      "fungsi": "jembatan ke blok 1, tanam janji pesta",
+      "fungsi": "jembatan ke blok 1 (janji pesta ditanam di B1-01)",
       "status_renderer": "tergambar"
     }
   ],

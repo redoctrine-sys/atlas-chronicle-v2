@@ -3,6 +3,7 @@
 08:39 WIB): asal-aset lengkap PASS, hilang satu butir FAIL menyebut
 butirnya, butir tanpa hasil FAIL, hasil FAIL ditolak, template
 memuat 46 butir (butir 29 jejak-banner-dotted 16:42, butir 30 banner-coa-konsistensi 16:44, butir 31 banner-nama-country-label 17:06, butir 32 inventaris-bahan-sumber-coa 17:26, butir 33 data-sheet-folder-baru 18:13, butir 34 environment-basi 18:17, butir 35 data-jalan-kota-per-wilayah 18:21, butir 36 legend-environment 18:31, butir 37 kartu-family-generate-konsisten 18:33, butir 38 flag-anakronistik-periode 18:42, butir 39 perbaiki-review-raw1-5-lane-a 18:42, butir 40 footage-data-saja 19:09, butir 41 kepung-aturan-pakai-renderer 19:26, butir 42 contact-aturan-pakai-renderer 20:07, butir 43 flag-daftar-izin-dan-mentah 20:23, butir 44 ukuran-troop-kastil 20:23, butir 45 sisa-aset-ikon-pembuka-blok 20:27, butir 46 gate-jujur-kemampuan-renderer Opus 2026-12-28) dan template kosong belum lulus."""
+import json
 import os
 import subprocess
 import sys
@@ -13,26 +14,38 @@ SKRIP = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                      "checklist_pra_tampil.py")
 sys.path.insert(0, os.path.dirname(os.path.abspath(SKRIP)))
 from checklist_pra_tampil import (BUTIR_MANUAL, BUTIR_WAJIB,  # noqa: E402
-                                  periksa, templat, tulis_hasil)
+                                  periksa, sha256_berkas, templat,
+                                  tulis_hasil)
 
 KUNCI = [k for k, _ in BUTIR_WAJIB]
 assert len(KUNCI) == 46, KUNCI
 
 
-def jalankan(teks):
-    with tempfile.NamedTemporaryFile("w", suffix=".md",
-                                     delete=False) as f:
+TMP = tempfile.mkdtemp(prefix="checklist-")
+
+
+def tulis(nama, teks):
+    path = os.path.join(TMP, nama)
+    with open(path, "w") as f:
         f.write(teks)
-        path = f.name
-    try:
-        r = subprocess.run([sys.executable, SKRIP, path],
-                           capture_output=True, text=True)
-        return r.returncode, r.stdout + r.stderr
-    finally:
-        os.unlink(path)
+    return path
 
 
-SHA = "a" * 64
+KLIP = tulis("klip.mp4", "klip uji")
+SHA = sha256_berkas(KLIP)
+HASIL = {"sha256_klip": SHA, "butir": {
+    k: {"status": "PASS", "angka": "terukur 0"}
+    for k in KUNCI if k not in BUTIR_MANUAL}}
+SHA_HASIL = sha256_berkas(tulis("hasil.json", json.dumps(HASIL)))
+ASAL = "sumber=hasil.json sha256=" + SHA_HASIL
+
+
+def jalankan(teks, klip=True):
+    path = tulis("asal-aset.md", teks)
+    r = subprocess.run([sys.executable, SKRIP, path]
+                       + (["--klip", KLIP] if klip else []),
+                       capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
 
 
 def asal_aset(lewati=(), hasil=None):
@@ -42,14 +55,34 @@ def asal_aset(lewati=(), hasil=None):
         if k in lewati:
             continue
         penanda = "manual" if k in BUTIR_MANUAL else "skrip"
-        baris.append("- [x] %s: %s" % (
-            k, hasil.get(k, "PASS [%s] terukur 0" % penanda)))
+        bawaan = "PASS [%s] terukur 0" % penanda
+        if penanda == "skrip":
+            bawaan += " " + ASAL
+        baris.append("- [x] %s: %s" % (k, hasil.get(k, bawaan)))
     return "\n".join(baris) + "\n"
 
 
 # Lengkap: PASS exit 0.
 kode, keluar = jalankan(asal_aset())
 assert kode == 0 and "PASS" in keluar, (kode, keluar)
+
+# S4/S5: tanpa --klip bukan klaim PASS.
+kode, keluar = jalankan(asal_aset(), klip=False)
+assert kode != 0, (kode, keluar)
+# S4/S5: PASS [skrip] ketik tangan (tanpa asal / sha karangan / berkas
+# tidak ada / butir tidak PASS di hasil / hasil milik klip lain) ditolak.
+tulis("lain.json", json.dumps(dict(HASIL, sha256_klip="b" * 64)))
+tulis("kosong.json", json.dumps({"sha256_klip": SHA, "butir": {}}))
+for buruk in (
+        "PASS [skrip] terukur 0",
+        "PASS [skrip] sumber=hasil.json sha256=" + "c" * 64,
+        "PASS [skrip] sumber=tidak-ada.json sha256=" + SHA_HASIL,
+        "PASS [skrip] sumber=lain.json sha256=%s"
+        % sha256_berkas(os.path.join(TMP, "lain.json")),
+        "PASS [skrip] sumber=kosong.json sha256=%s"
+        % sha256_berkas(os.path.join(TMP, "kosong.json"))):
+    kode, keluar = jalankan(asal_aset(hasil={"rasio-upscale": buruk}))
+    assert kode == 1 and "rasio-upscale" in keluar, (buruk, kode, keluar)
 
 # PASS ketik tangan tanpa penanda skrip/manual ditolak;
 # TIDAK DIUKUR dan WARISAN bukan lulus (preventif U/P/L).
@@ -61,16 +94,25 @@ for hasil_buruk in ("PASS terukur 0", "TIDAK DIUKUR [skrip]",
     assert kode == 1 and "rasio-upscale" in keluar, (
         hasil_buruk, kode, keluar)
 
-# tulis_hasil: butir tanpa hasil = TIDAK DIUKUR, sha terikat.
-teks = tulis_hasil({"rasio-upscale": {
-    "status": "PASS", "angka": "maks 1,0", "sumber": "gate"}},
-    {}, SHA)
+# tulis_hasil: butir tanpa hasil = TIDAK DIUKUR, sha dan asal terikat.
+satu = {"sha256_klip": SHA, "butir": {
+    "rasio-upscale": {"status": "PASS", "angka": "maks 1,0"}}}
+teks = tulis_hasil(satu, {}, SHA, ("h.json", "d" * 64))
 assert "sha256-klip: " + SHA in teks
-assert "- [x] rasio-upscale: PASS [skrip] maks 1,0 gate" in teks
-kurang, fail, belum = periksa(teks, SHA)
-assert "rasio-upscale" not in kurang + fail + belum
-assert "anchor-proyeksi" in belum, belum
-kurang, fail, belum = periksa(asal_aset(), "b" * 64)
+assert "- [x] rasio-upscale: PASS [skrip] maks 1,0 sumber=h.json" in teks
+assert "- [x] anchor-proyeksi: TIDAK DIUKUR [skrip]" in teks
+# hasil milik klip lain tidak menjadi PASS
+assert "PASS [skrip]" not in tulis_hasil(satu, {}, "b" * 64,
+                                         ("h.json", "d" * 64))
+r = subprocess.run(
+    [sys.executable, SKRIP, "--tulis-hasil",
+     os.path.join(TMP, "hasil.json"), "--klip", KLIP, "--keluar",
+     os.path.join(TMP, "keluar.md"), "--manual",
+     tulis("manual.json", json.dumps(
+         {k: {"status": "PASS", "angka": "dicek"} for k in BUTIR_MANUAL}))],
+    capture_output=True, text=True)
+assert r.returncode == 0, r.stdout + r.stderr
+kurang, fail, belum = periksa(asal_aset(), "b" * 64, TMP)
 assert "sha256-klip-tidak-cocok" in kurang, kurang
 
 # Hilang satu butir: FAIL exit 1 menyebut butirnya.
@@ -104,7 +146,7 @@ for kunci in KUNCI:
     assert "- [ ] %s:" % kunci in r.stdout, kunci
 assert templat() == r.stdout
 kurang, fail, belum = periksa(r.stdout)
-assert kurang == ["sha256-klip"] + KUNCI and fail == [] \
+assert kurang == ["sha256-klip", "klip-wajib"] + KUNCI and fail == [] \
     and belum == [], (kurang, fail, belum)
 kode, _keluar = jalankan(r.stdout)
 assert kode == 1, kode

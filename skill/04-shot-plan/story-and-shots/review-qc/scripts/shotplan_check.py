@@ -230,12 +230,11 @@ tanpa tahun) yang mereferensi flag negara modern/formable
 pasca-periode (USA/AUS/CAN/MEX dst, daftar tolak eksplisit 49
 tag satu definisi 03 flag_periode.py) FAIL semua stage.
 
-Rel transisi antarblok (bukan prolog, tanpa deklarasi
-prolog) tidak dipaksa urutan prolog di gate ini; adapter
-plan_ke_beat menolak beat rel tanpa urutan persis karena
-jalurnya hanya rel prolog (rel antarblok assembly 07).
+Rel pembuka blok (bukan prolog) tidak dipaksa urutan prolog; ia
+wajib urutan_blok + rel_blok (rel_blok.py, satu definisi gate 04,
+adapter, renderer; vonis 2026-12-28 20:27).
 """
-import argparse, hashlib, json, math, pathlib, re, statistics, sys
+import argparse, ast, hashlib, json, math, os, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset"))
 from asset_manifest import (classify_status, entry_path,
@@ -2582,6 +2581,10 @@ def check_rel_prolog(k, b, m, pertama, fails, panel_berikut=None):
     if not prolog and "urutan_prolog" not in b \
             and "rel_prolog" not in b:
         return
+    rp = b.get("rel_prolog")
+    if isinstance(rp, dict):
+        for g in rel_blok.cek_collage_prolog(m, rp.get("timeline_ref")):
+            fails.append(f"{k}: {g} (rel-timeline-rules, data episode)")
     if b.get("urutan_prolog") != list(URUTAN_PROLOG):
         fails.append(
             f"{k}: urutan_prolog {b.get('urutan_prolog')!r} "
@@ -3041,8 +3044,24 @@ def check_hook_janji_aksi(m, beats, warns):
                              "tanpa bayar/motif tidak terbaca [TEST "
                              "Opus 2026-12-28: warns, does not hold "
                              "gate]")
+    janji_map = {j["id"]: j for j in janji or []
+                 if isinstance(j, dict) and _teks_isi(j.get("id"))}
     for b in beats:
         k = b.get("kode", "?")
+        baris = b.get("baris") if isinstance(b.get("baris"), list) else []
+        di_beat = {x for x in [k, *baris] if isinstance(x, str)}
+        payoff_ = b.get("payoff")
+        tanam_ = b.get("tanam_janji")
+        for nama, jid, fld in (
+                ("payoff", payoff_.get("janji_id")
+                 if isinstance(payoff_, dict) else None, "bayar"),
+                ("tanam_janji", tanam_, "tanam")):
+            j = janji_map.get(jid) if isinstance(jid, str) else None
+            if j and _teks_isi(j.get(fld)) and j[fld] not in di_beat:
+                warns.append(f"{k}: {nama} {jid!r} di beat yang salah: "
+                             f"janji.{fld} = {j[fld]!r}, beat ini "
+                             f"{sorted(di_beat)} [TEST 2026-12-29: "
+                             "warns, does not hold gate]")
         aksi = b.get("aksi_cerita")
         if aksi is not None:
             if not isinstance(aksi, dict) or not all(
@@ -3146,6 +3165,13 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     wajib = wajib or []
     if not wajib:
         fails.append("baris_wajib missing/empty: coverage check cannot be disabled")
+    if "tahun_episode" in m:
+        th = m["tahun_episode"]
+        if not (isinstance(th, list) and len(th) == 2
+                and all(type(x) is int for x in th)
+                and th[0] <= th[1]):
+            fails.append(f"header: tahun_episode {th!r} bukan "
+                         "[awal, akhir] int")
     # Pembuka blok Rel Timeline (vonis Skipper 2026-12-28 20:27);
     # blok prolog tetap diurus check_rel_prolog (model terkunci).
     blok = m.get("blok")
@@ -3160,7 +3186,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
     if not bebas and not rel_blok.blok_prolog(blok):
         b0 = beats[0]
         k0 = b0.get("kode", "?")
-        for g in rel_blok.validasi_rel_blok(b0, blok):
+        for g in rel_blok.validasi_rel_blok(b0, m):
             fails.append(f"{k0}: {g} (pembuka blok Rel Timeline, "
                          "rel-timeline-rules)")
         rel = b0.get("rel_blok")
@@ -3184,6 +3210,20 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 if e.get("status") != "dipakai" or rel.get(f) not in r:
                     fails.append(f"{k0}: inventaris_aset[{cat!r}] "
                                  f"wajib dipakai ber-ref rel_blok.{f}")
+            # manifest aset: nama file ter-resolve juga milik episode
+            ep = rel_blok.episode_data.cari(m)[0]
+            n = rel_blok.nomor_blok(blok, ep)
+            if assets and ep is not None and n is not None:
+                nama = {}
+                for f in ("timeline_ref", "tile_ref"):
+                    a_ = assets.get(rel.get(f)) \
+                        if isinstance(rel.get(f), str) else None
+                    if isinstance(a_, dict):
+                        nama[f] = a_.get("path") or a_.get("name")
+                for g in rel_blok.cek_nama_ref(
+                        ep, n, nama.get("timeline_ref"),
+                        nama.get("tile_ref")):
+                    fails.append(f"{k0}: {g} (manifest aset)")
             e = inv.get("rel-thumbnail")
             if isinstance(e, dict) and e.get("status") == "dipakai":
                 fails.append(f"{k0}: rel-thumbnail hanya judul "
@@ -3212,6 +3252,17 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                          "plan_ke_beat (kemampuan_renderer); beat ini "
                          "tidak masuk jalur renderer sah [TEST Opus "
                          "2026-12-28: warns, does not hold gate]")
+        elif b.get("peran") == "still" \
+                and _kemampuan.status_still(b.get("mode_still")) \
+                != "tergambar":
+            warns.append(f"{k}: STILL-TAK-TERGAMBAR mode_still "
+                         f"{b.get('mode_still')!r} unmapped di adapter "
+                         "(hanya fullscreen) [TEST: warns, does not "
+                         "hold gate]")
+        for f_ in _kemampuan.furniture_tak_tergambar(b):
+            warns.append(f"{k}: FURNITURE-TAK-TERGAMBAR {f_!r} tidak "
+                         "digambar renderer sah (kemampuan_renderer) "
+                         "[TEST: warns, does not hold gate]")
         covered += b["baris"] if isinstance(b.get("baris"), list) else []
         if vo_units is not None:
             for code in b["baris"] if isinstance(b.get("baris"), list) else []:
@@ -3318,7 +3369,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 mulai_semua.append(float(mulai))
                 if _kemampuan.mengisi_jeda_efek(e.get("jenis")):
                     mulai_list.append(float(mulai))
-                else:
+                elif not _kemampuan.efek_tergambar_di(b, e.get("jenis")):
                     # Opus 2026-12-28 rek.2: renderer sah tidak
                     # membaca efek[]; jangan lolos sebagai pengisi.
                     warns.append(
@@ -3761,14 +3812,19 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         seen_label, seen_actor, run, run_codes, best, best_codes = set(), set(), 0.0, [], 0.0, []
         for idx, b in enumerate(beats):
             dur = b.get("durasi_detik") if isinstance(b.get("durasi_detik"), (int, float)) else 0
-            actors = {p.get("pihak") for p in (b["pasukan"] if isinstance(b.get("pasukan"), list) else []) if isinstance(p, dict)}
+            actors = {p.get("pihak") for p in (b["pasukan"] if isinstance(b.get("pasukan"), list) else []) if isinstance(p, dict) and p.get("wujud") != "blok"}
             label = (b.get("label_baca") or {}).get("teks") if isinstance(b.get("label_baca"), dict) else None
+            # Hanya yang tergambar jadi informasi baru (review Opus
+            # S2): efek[]/popup tak-tergambar dan pasukan wujud blok
+            # (held) tidak memutus hitungan.
+            gambar = [p for p in (b["pasukan"] if isinstance(b.get("pasukan"), list) else [])
+                      if isinstance(p, dict) and p.get("wujud") != "blok"]
             new_info = (idx == 0 or b.get("peran") != beats[idx - 1].get("peran")
                         or any(isinstance(e, dict) and word_in(e.get("kata_pemicu", ""), b.get("vo"))
-                               for e in (b["efek"] if isinstance(b.get("efek"), list) else []) if isinstance(e, dict))
-                        or any(isinstance(p, dict) and (p.get("gerak") is True or p.get("kontak") is True)
-                               for p in (b["pasukan"] if isinstance(b.get("pasukan"), list) else []) if isinstance(p, dict))
-                        or bool(b.get("popup"))
+                               and _kemampuan.mengisi_jeda_efek(e.get("jenis"))
+                               for e in (b["efek"] if isinstance(b.get("efek"), list) else []))
+                        or any(p.get("gerak") is True or p.get("kontak") is True for p in gambar)
+                        or (b.get("popup") and _kemampuan.FIELD["popup"] == "tergambar")
                         or (label and label not in seen_label)
                         or bool(actors - seen_actor))
             if label: seen_label.add(label)
@@ -3832,19 +3888,83 @@ def _sha256_file(path):
     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
 
 def _bukti_deps():
-    root = pathlib.Path(__file__).resolve().parents[4]
-    return {
-        "tier_render.py": root / "03-raw-asset" / "environment"
-        / "creator" / "scripts" / "tier_render.py",
-        "asset_manifest.py": root / "03-raw-asset" / "asset_manifest.py",
-    }
+    """Semua modul repo yang dipakai gate (closure import, termasuk
+    import di dalam fungsi) + data episode Rel Timeline. Kunci =
+    path relatif skill/."""
+    ini = pathlib.Path(__file__).resolve()
+    akar = ini.parents[4]
+    peta = {}
+    for p in akar.rglob("*.py"):
+        if "tests" not in p.parts:
+            peta.setdefault(p.stem, []).append(p)
+    hasil, antre = {}, [ini]
+    while antre:
+        f = antre.pop()
+        pohon = ast.parse(f.read_text(encoding="utf-8"))
+        for n in ast.walk(pohon):
+            if isinstance(n, ast.Import):
+                nama = [x.name for x in n.names]
+            elif isinstance(n, ast.ImportFrom) and n.module:
+                nama = [n.module]
+            else:
+                continue
+            for m in nama:
+                for q in peta.get(m.split(".")[0], []):
+                    kunci = q.relative_to(akar).as_posix()
+                    if q != ini and kunci not in hasil:
+                        hasil[kunci] = q
+                        antre.append(q)
+    for q in sorted((akar / "03-raw-asset" / "rel-timeline"
+                     / "creator" / "support" / "data-episode").glob("*.json")):
+        hasil[q.relative_to(akar).as_posix()] = q
+    return dict(sorted(hasil.items()))
+
+def _cek_input_terikat(bukti, bukti_path, vo_manifest, asset_manifests):
+    """Naskah, VO, dan manifest aset yang dicatat bukti wajib masih
+    byte yang sama; input yang dipakai pemanggil wajib yang itu."""
+    dasar = pathlib.Path(bukti_path).resolve().parent
+    jalur = bukti.get("input_path") or {}
+    sha_aset = bukti.get("asset_manifest_sha256") or []
+    pasangan = [("naskah", jalur.get("script"), bukti.get("script_sha256")),
+                ("vo-manifest", jalur.get("vo_manifest"),
+                 bukti.get("vo_manifest_sha256"))]
+    daftar = jalur.get("asset_manifest") or []
+    if not sha_aset or len(daftar) != len(sha_aset):
+        return "bukti tidak mengikat manifest aset"
+    pasangan += [("manifest aset", p, h) for p, h in zip(daftar, sha_aset)]
+    for label, p, h in pasangan:
+        if not p or not h:
+            return f"bukti tidak mengikat {label}"
+        try:
+            sekarang = _sha256_file(dasar / p)
+        except OSError as e:
+            return f"{label} terikat tidak terbaca: {e}"
+        if sekarang != h:
+            return f"{label} berubah sejak PASS ({p}); re-run the gate"
+    try:
+        if vo_manifest and _sha256_file(vo_manifest) \
+                != bukti.get("vo_manifest_sha256"):
+            return "vo-manifest yang dipakai bukan yang lolos gate"
+        for p in asset_manifests or []:
+            if _sha256_file(p) not in sha_aset:
+                return f"manifest aset {p} bukan yang lolos gate"
+    except OSError as e:
+        return f"input tidak terbaca: {e}"
+    return None
+
+def _rel_dari(bukti_path, p):
+    if not p:
+        return None
+    return os.path.relpath(os.path.abspath(p), os.path.dirname(
+        os.path.abspath(bukti_path)))
 
 def _blok_norm(v):
     s = str(v or "").strip().upper()
     digits = "".join(c for c in s if c.isdigit())
     return int(digits) if digits else s
 
-def cek_bukti(manifest_path, bukti_path, blok=None):
+def cek_bukti(manifest_path, bukti_path, blok=None,
+              vo_manifest=None, asset_manifests=None):
     """Verify a hash-bound G-SHOT PASS proof. -> (ok, message).
 
     The proof binds the exact manifest bytes and the exact checker
@@ -3876,10 +3996,20 @@ def cek_bukti(manifest_path, bukti_path, blok=None):
         return False, ("G-SHOT bukti stale: daftar kategori "
                        "03-raw-asset berubah sejak PASS (folder "
                        "bertambah/berkurang); re-run the gate")
-    for dep, path in _bukti_deps().items():
-        if (bukti.get("deps_sha256") or {}).get(dep) != _sha256_file(path):
+    deps = _bukti_deps()
+    tercatat = bukti.get("deps_sha256") or {}
+    for dep, path in deps.items():
+        if tercatat.get(dep) != _sha256_file(path):
             return False, (f"G-SHOT bukti stale: {dep} changed since "
                            "the PASS; re-run the gate")
+    lebih = sorted(set(tercatat) - set(deps))
+    if lebih:
+        return False, ("G-SHOT bukti stale: modul/data gate hilang "
+                       f"sejak PASS {lebih}; re-run the gate")
+    galat = _cek_input_terikat(bukti, bukti_path, vo_manifest,
+                               asset_manifests)
+    if galat:
+        return False, f"G-SHOT bukti ditolak: {galat}"
     try:
         manifest = json.loads(pathlib.Path(manifest_path)
                               .read_text(encoding="utf-8"))
@@ -4008,6 +4138,11 @@ def main():
                                    if a.vo_manifest else None),
             "asset_manifest_sha256": [_sha256_file(x)
                                       for x in a.asset_manifest],
+            "input_path": {
+                "script": _rel_dari(a.tulis_bukti, a.script),
+                "vo_manifest": _rel_dari(a.tulis_bukti, a.vo_manifest),
+                "asset_manifest": [_rel_dari(a.tulis_bukti, x)
+                                   for x in a.asset_manifest]},
             "beats": len(beats),
             "blok": m.get("blok") if isinstance(m, dict) else None,
             "kategori_raw_asset": kategori_raw_asset(),

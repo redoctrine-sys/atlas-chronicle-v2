@@ -154,6 +154,19 @@ Jalur file di tabel relatif ke root repo; `04` =
 | aaf | Tidak ada batas ukuran troop terhadap kastil war/micro | 2026-12-28 20:23 | Ukuran blok hanya angka terkunci; data `bw_px`/`len_km` bebas membesar | `troop.py` `cek_ukuran_troop` (war 2,0x, micro 0,8x) di block_engine, war_v18, gate 04 | `troop/review-qc/tests/test_ukuran_troop.py` | Otomatis; checklist butir 44; block_engine/war_v18 hanya dicek statis (engine inventaris tidak jalan di repo) | U |
 | aag | Ikon (ship/shield/panah) tanpa ukuran proporsional, simbol hilang diam-diam di render, blok dibuka tanpa Rel Timeline, still fullscreen tanpa jalur render | 2026-12-28 20:27 | Kategori 11-19: gate hanya cek simbol sebagian, renderer tidak menggambar kapal/shield/panah shot-plan, blok bukan prolog tanpa aturan transisi; vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." | Modul *_pakai + ikon_proporsi.py satu definisi gate 04/adapter/renderer; rel_blok.py; render_still_mp4 | test_sisa_aset + run_fixtures 04 | Otomatis gate 04 + renderer; ukuran dan tampilan = mata Skipper |
 | aah | Gate meloloskan efek[]/popup sebagai pengisi jeda padahal renderer sah tidak membacanya; hook/payoff tanpa field/cek; jangkar_mata boleh kosong | 2026-12-28 | Analisa Opus shotplan-vs-rawasset: highlight/label-stagger/route-draw/redup/popup direncanakan tetapi tidak tergambar, beat kosong tercatat terisi; vonis Skipper persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push" | Tabel kemampuan_renderer satu sumber gate 04+adapter; WARN EFEK-/POPUP-/PERAN-TAK-TERGAMBAR dan tidak mengisi jeda; field [TEST] hook/janji/aksi_cerita/payoff + WARN jangkar kosong/pemicu ambigu; contoh prolog v2.9 UJI + padanan kode still + MULAI-DI-SINI | motion/tests/test_kemampuan_renderer.py (uji terkecil: 10 dtk highlight WARN + jeda 10,00 dtk; sinkron kosakata; contoh benar/salah) | Otomatis gate 04 + adapter not_measured; checklist butir 46; port efek_beat/kunci still/v2.9 menunggu vonis Skipper | U |
+| aai | Keluaran adapter beats[] tidak bisa masuk renderer | 2026-12-29 | Review Opus K1: adapter menulis daftar, renderer membaca satu beat | `render_frame_peta.py --kode` (pilih_beat); tanpa --kode FAIL jelas | motion/tests/test_review_opus_20261229.py; run_e2e_fixture | Otomatis; tampilan tetap mata Skipper | L |
+| aaj | Episode lain menyalin rect/collage pembuka blok lolos gate 04 | 2026-12-29 | Review Opus K3/K4: data Baghdad di modul, tanpa cek identitas episode | Data per episode `rel-timeline/creator/support/data-episode/`, `episode_data.cari` dipakai gate 04, adapter, renderer | motion/tests/test_review_opus_20261229.py; test_blok_asing_overfit | Otomatis; tampilan tetap mata Skipper | L |
+| aak | jalan.sebelumnya dimuat lalu dibuang, tidak digambar | 2026-12-29 | Review Opus T4: inisialisasi ulang sesudah pemuatan | Inisialisasi dipindah sebelum pemuatan | tes_jalan_lama (kode lama gagal) | Otomatis; tampilan tetap mata Skipper | L |
+| aal | segments[] assembly harus diketik tangan | 2026-12-29 | Review Opus T5/K2: tidak ada penulis | `07/.../tulis_segments.py`; PNG ditolak | test_tulis_segments | Otomatis; tampilan tetap mata Skipper | L |
+| aam | Preflight ep2+ meminta masukan engine v1; qc_frame tidak tersambung | 2026-12-29 | Review Opus T2/T3 | `preflight.py --plan`; tanpa deklarasi/label = TIDAK DIUKUR | test_preflight_plan | Otomatis; tampilan tetap mata Skipper | L |
+| aan | Pacing, still popup, furniture, wash-reveal tidak jujur | 2026-12-29 | Review Opus S2/S3/S9/P4 | kemampuan_renderer (STILL_MODE, FURNITURE, lewat-areas) + WARN gate 04 | 04 test_review_opus_20261229 | Otomatis; tampilan tetap mata Skipper | L |
+| aao | Bukti G-SHOT tidak mengikat modul gate, VO, naskah, aset | 2026-12-29 | Review Opus S1 | Closure import + data episode + hash input dicek cek_bukti | run_fixtures 04-H (ubah satu byte) | Otomatis; tampilan tetap mata Skipper | L |
+| aap | Payoff di beat salah lolos; contoh v4 memperagakannya | 2026-12-29 | Review Opus S8 | WARN payoff/tanam vs janji.bayar/tanam (bukan penahan); contoh v4 dibetulkan | 04 test_review_opus_20261229 | Otomatis; tampilan tetap mata Skipper | L |
+| aaq | Periode flag hardcode Baghdad; flag modern di 1204 lolos | 2026-12-29 | Review Opus T10 | flag_periode membaca tahun_episode/data episode | 04 test_review_opus_20261229 | Otomatis; tampilan tetap mata Skipper | L |
+| aar | Gate tata Rel bergantung font sistem/luar repo | 2026-12-29 | Review Opus S7 | FONTS hanya font repo (+ env); pointer LFS ditolak | tes_font_repo | Otomatis; tampilan tetap mata Skipper | L |
+| aas | PASS checklist bisa diketik tangan; deklarasi hilang dilewati diam | 2026-12-29 | Review Opus S4/S5 | PASS [skrip] wajib sumber+sha terikat klip, --klip wajib; TIDAK DIUKUR di gate_beat_gabungan | test_checklist_pra_tampil; test_gate_beat_gabungan | Otomatis; tampilan tetap mata Skipper | L |
+| aat | Perintah gate di MULAI-DI-SINI salah; adapter tidak ada di README | 2026-12-29 | Review Opus T1 | Dibetulkan | scripts/tests/test_perintah_dokumen.py | Otomatis; tampilan tetap mata Skipper | L |
+| aau | Gate 08 menuntut urutan prolog pada beat pembuka blok (FAIL palsu) | 2026-12-29 | Ditemukan uji blok nyata 2026-12-29 | gate_aturan: urutan_blok persis tanpa penanda prolog bukan rel prolog | test_preflight_plan tes_pembuka_blok | Otomatis; tampilan tetap mata Skipper | L |
 
 ## Cara pakai
 
@@ -161,11 +174,12 @@ Jalur file di tabel relatif ke root repo; `04` =
    asal-aset bukti: `checklist_pra_tampil.py --template` untuk
    templat kosong, isi hasil tiap butir (PASS/FAIL dan/atau angka
    terukur dari gate di tabel di atas).
-2. Jalankan `checklist_pra_tampil.py <asal-aset.md>`; exit 1 =
+2. Jalankan `checklist_pra_tampil.py <asal-aset.md> --klip <klip.mp4>`; exit 1 =
    bukti belum boleh diklaim selesai/ditunjukkan, perbaiki butir
    yang disebut. Exit 0 = semua butir wajib tertulis ber-hasil lulus.
-3. Checklist memeriksa status berpenanda skrip/manual +
-   sha klip cocok, bukan kebenaran angka itu sendiri:
+3. Checklist memeriksa status berpenanda skrip/manual,
+   PASS [skrip] menunjuk berkas hasil `sumber=... sha256=...`
+   yang terikat sha klip; bukan kebenaran angka itu sendiri:
    angka wajib berasal dari gate/tes di tabel ini yang
    mengukur piksel/geometri output, dan mata Skipper tetap
    vonis terakhir. Butir TIDAK DIUKUR/WARISAN disebut

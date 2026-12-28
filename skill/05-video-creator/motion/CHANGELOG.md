@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.21.1] - 2026-12-29
+
+- Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.
+- What: --kode di renderer, jalan.sebelumnya tergambar, tabel still/furniture/wash, deklarasi membawa asal_aset+mode_uji.
+- Why: review Opus repo keseluruhan 2026-12-29 (`644a94a`).
+- Tests: test_review_opus_20261229, test_sisa_aset.
+
 ## [1.21.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.

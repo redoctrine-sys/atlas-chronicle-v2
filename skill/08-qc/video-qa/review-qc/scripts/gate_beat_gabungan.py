@@ -8,6 +8,10 @@ ada di beat adapter (tidak hilang di jalan).
 
 Pakai: gate_beat_gabungan.py --plan plan.json --beat beat-X.json
        [--deklarasi segmen-X.deklarasi.json] ... (pasangan per kode)
+
+--beat menerima satu beat atau keluaran adapter {"beats": [...]}.
+Beat tanpa deklarasi render = TIDAK DIUKUR (dilaporkan, bukan
+lulus): exit 2 bila tidak ada temuan lain.
 """
 import argparse
 import json
@@ -77,6 +81,16 @@ def periksa(plan_beat, beat_adapter, deklarasi=None):
     return list(dict.fromkeys(out))
 
 
+def tak_diukur(plan_beat, deklarasi):
+    """Alasan cek berbasis render tidak bisa dijalankan; None bila bisa."""
+    if deklarasi is None:
+        return "tanpa deklarasi render (cue SFX, sorot kota, tepi panel)"
+    if ((plan_beat.get("sfx") or {}).get("direncanakan")
+            and deklarasi.get("cue_sfx") is None):
+        return "deklarasi render tanpa cue_sfx (cue SFX plan)"
+    return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", required=True)
@@ -88,9 +102,12 @@ def main(argv=None):
     for p in a.deklarasi:
         d = json.load(open(p))
         dek[d["kode"]] = d
-    total = 0
+    total, tak = 0, 0
+    beats = []
     for p in a.beat:
-        b = json.load(open(p))
+        isi = json.load(open(p))
+        beats += isi["beats"] if "beats" in isi else [isi]
+    for b in beats:
         kode = b.get("kode")
         if kode not in plan:
             print("FAIL %s: beat tidak ada di plan" % kode)
@@ -101,8 +118,12 @@ def main(argv=None):
         print("%s temuan %d" % (kode, len(temuan)))
         for g, m in temuan:
             print("  - %s: %s" % (g, m))
-    print("TOTAL %d" % total)
-    return 1 if total else 0
+        alasan = tak_diukur(plan[kode], dek.get(kode))
+        if alasan:
+            tak += 1
+            print("  TIDAK DIUKUR %s: %s" % (kode, alasan))
+    print("TOTAL %d TIDAK-DIUKUR %d" % (total, tak))
+    return 1 if total else (2 if tak else 0)
 
 
 if __name__ == "__main__":

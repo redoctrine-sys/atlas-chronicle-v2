@@ -1693,7 +1693,17 @@ def cek_beat_aturan(beat, shot=None):
         or (visual == 'rel' and not _rel_fullscreen_saja)
         or re.search(r'\brel\b|rel-',
                      _teks_rel.replace('rel-fullscreen', ' ')))
-    if _pemicu_rel:
+    # Pembuka blok bukan prolog [vonis Skipper 2026-12-28 20:27]:
+    # urutan_blok persis = bukan rel prolog, kecuali ada penanda
+    # prolog apa pun (rect/urutan-nya diperiksa rel_blok.py).
+    _pembuka_blok = any(
+        s.get('urutan_blok') == ['rel-timeline', 'match-zoom-tile-blok',
+                                 'world-non-wash']
+        for s in _sumber) and not (
+        _dek_rel or _bukti_prolog or _blok0
+        or any(re.match(r'^P\d', k) for k in _kode_rel)
+        or 'prolog' in _teks_peran)
+    if _pemicu_rel and not _pembuka_blok:
         _persis = list(URUTAN_REL_PROLOG)
         _semua_urutan = _urutan_dinyatakan + _fase_daftar
         _ada_persis = _persis in _semua_urutan

@@ -35,19 +35,14 @@ import argparse, os, pathlib, re, sys
 from collections import namedtuple
 from PIL import Image, ImageDraw, ImageFont
 import rel_timeline_ref as ref
+import episode_data
 
 W, H, INK, PAPER, WS, YF = ref.W, ref.H, ref.INK, ref.PAPER, ref.WS, ref.YF
 
-# (kunci, label, warna, blok) dari atas ke bawah
-ARCS = [
- ('mongol', 'MONGOL HOUSE',         (74, 112, 48),  (1, 13, 14, 19, 20, 24)),
- ('islam',  'ISLAMIC WORLD',        (168, 44, 36),  (3, 4, 5, 15, 16, 18)),
- ('latin',  'LATIN WEST & MAGHREB', (42, 84, 146),  (6, 7, 22)),
- ('asia',   'EAST & SOUTH ASIA',    (142, 84, 4), (2, 8, 9, 10)),
- ('rus',    'RUS & THE BALTIC',     (14, 122, 124), (11, 12, 23)),
- ('byz',    'BYZANTIUM & CAUCASUS', (122, 58, 134), (17, 21)),
- ('dunia',  'THE WORLD',            (72, 66, 62),   (25,)),
-]
+# Isi episode (arc, kartu, tahun) tinggal di ../support/data-episode/episode-*.json
+# (episode_data.py); modul ini hanya model tata letak.
+EPISODE = episode_data.aktif()
+ARCS = EPISODE['arcs']   # (kunci, label, warna, blok) dari atas ke bawah
 RAIL_Y0, RAIL_GAP, RAIL_W = 662, 17, 2
 RAIL_X0, RAIL_X1, LABEL_X = 284, 1962, 84
 RAIL_END = RAIL_Y0 + RAIL_GAP * (len(ARCS) - 1)
@@ -56,53 +51,36 @@ FS_DATE, FS_CAP, FS_YEAR, FS_LABEL, LEAD = 18, 16, 17, 14, 17
 SCRIM = (247, 229, 190)
 ARC = {b: i for i, a in enumerate(ARCS) for b in a[3]}
 
-TICKS = {1251: 296, 1252: 376, 1253: 416, 1254: 484, 1255: 522, 1256: 560,
-         1257: 606, 1258: 672, 1259: 1130, 1260: 1378, 1261: 1634, 1262: 1750,
-         1263: 1808, 1264: 1866}
+TICKS = EPISODE['tahun_x_per_arc']
 TOP_ATAS = 330           # di atas garis ini hanya judul dan parchment kosong
 RASIO_MAX = 1.0          # still tegak atau persegi (lebar/tinggi), bukan landscape
 
 # sisi: 'atas'/'bawah' rel; stem: x titik di rel; x,y: pojok kiri atas still;
 # w,h: still; fokus: pusat crop 0..1; src: baris naskah; tahun_src: penandanya
 C = namedtuple('C', 'blok sisi stem x y w h fokus tanggal caption src tahun_src')
-CARDS = [
- C(1,'atas',340,296,428,116,140,(0.4,0.6),'1251','A new Great Khan is crowned','B1-01','1251'),
- C(2,'bawah',448,420,838,116,132,(0.3,0.5),'1253',"Dali's capital falls to Kublai",'B2-07','1253'),
- C(3,'atas',580,490,462,104,118,(0.36,0.4),'Nov 1256','The Nizari imam walks out','B3-08','19 Nov 1256'),
- C(11,'bawah',636,610,876,108,130,(0.5,0.6),'1257','The Mongol tax list reaches Novgorod','B11-01','1257'),
- C(8,'atas',700,610,378,112,114,(0.56,0.5),'Jan 1258','A Mongol army enters Thăng Long','B8-06','Jan 1258'),
- C(4,'atas',800,740,340,154,166,(0.62,0.5),'Feb 1258','Baghdad opens its gates, and is looted','B4-15','Feb 1258'),
- C(5,'bawah',864,770,824,108,130,(0.26,0.55),'1258',"Baghdad's markets reopen",'B5-01','1258'),
- C(10,'atas',926,910,424,96,126,(0.4,0.55),'1258','Delhi: Balban does the ruling','B10-03','1258'),
- C(6,'bawah',984,890,892,122,122,(0.3,0.6),'Jun 1258',"Oxford: barons bind England's king",'B6-06','Jun 1258'),
- C(7,'atas',1040,1024,466,106,110,(0.62,0.5),'1258',"Tunis's caliph has no rival left",'B7-02','1258'),
- C(9,'bawah',1100,1028,846,106,126,(0.38,0.5),'1258',"Pandya's army crosses to Sri Lanka",'B9-08','1258'),
- C(21,'atas',1162,1146,360,102,132,(0.8,0.65),'1259','A Georgian king flees west','B21-06','1259'),
- C(12,'bawah',1222,1150,812,104,130,(0.48,0.45),'1259',"Daniel's men pull down their own walls",'B12-09','1259'),
- C(13,'atas',1284,1264,432,114,130,(0.56,0.4),'Aug 1259','Möngke dies below Diaoyu','B13-04','11 Aug 1259'),
- C(14,'bawah',1342,1272,880,108,126,(0.25,0.6),'1259','Kublai besieges Ezhou','B14-01','1259'),
- C(15,'atas',1412,1394,348,102,136,(0.66,0.5),'Jan 1260','Aleppo fights, and is sacked','B15-06','Jan 1260'),
- C(23,'bawah',1472,1400,828,110,114,(0.52,0.6),'Jul 1260','Samogitians break the knights at Durbe','B23-06','13 Jul 1260'),
- C(16,'atas',1534,1514,456,122,124,(0.3,0.6),'3 Sep 1260','Ain Jalut: the Mongol line breaks','B16-11','3 Sep 1260'),
- C(22,'bawah',1600,1530,898,102,120,(0.66,0.5),'4 Sep 1260','Montaperti: a flag goes down','B22-05','4 Sep 1260'),
- C(18,'atas',1668,1654,390,102,130,(0.74,0.5),'Jun 1261','A refugee becomes caliph in Cairo','B18-02','13 Jun 1261'),
- C(17,'bawah',1714,1650,842,104,128,(0.52,0.55),'Jul 1261','A secret way into Constantinople','B17-09','Jul 1261'),
- C(19,'atas',1784,1768,464,102,112,(0.44,0.6),'1262',"Alghu keeps Ariq Böke's taxes",'B19-09','1262'),
- C(20,'bawah',1836,1768,894,92,122,(0.36,0.6),'Jan 1263','The ice of the Terek breaks','B20-11','Jan 1263'),
- C(24,'bawah',1898,1878,818,98,132,(0.4,0.6),'1264','Ariq Böke surrenders to Kublai','B24-01','1264'),
- C(25,'atas',1930,1884,352,92,122,(0.26,0.5),'1251–1264','The names stay on the tax lists','B25-12','1251–1264'),
-]
 
-FONTS = {'date': [os.environ.get('REL_FONT_DATE'), WS / 'map-collage/fonts/alegreya.ttf',
-                  '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'],
-         'cap': [os.environ.get('REL_FONT_CAP'), WS / 'map-collage/fonts/alegreya_i.ttf',
-                 '/usr/share/fonts/truetype/noto/NotoSerif-Italic.ttf']}
+
+def kartu(d):
+    """Dict kartu data episode -> C."""
+    return C(**{**d, 'fokus': tuple(d['fokus'])})
+
+CARDS = [kartu(d) for d in EPISODE['cards']]
+
+# Font repo (Alegreya) lebih dulu: gate 04 menghitung tata lewat
+# susun(), jadi tidak boleh bergantung font sistem/luar repo.
+FONT_REPO = (pathlib.Path(__file__).resolve().parents[3]
+             / 'typography/result/font/alegreya')
+FONTS = {'date': [os.environ.get('REL_FONT_DATE'), FONT_REPO / 'Alegreya.ttf'],
+         'cap': [os.environ.get('REL_FONT_CAP'),
+                 FONT_REPO / 'Alegreya-Italic-VF.ttf']}
 
 def font(kind, size):
     for f in FONTS[kind]:
-        if f and pathlib.Path(f).is_file():
+        # pointer LFS (< 1 KB) bukan font
+        if f and pathlib.Path(f).is_file() and pathlib.Path(f).stat().st_size > 1024:
             return ImageFont.truetype(str(f), size)
-    sys.exit(f'Font {kind} tidak ditemukan; set REL_FONT_{kind.upper()}')
+    sys.exit(f'Font {kind} tidak ditemukan (git lfs pull typography/result/font/alegreya) '
+             f'atau set REL_FONT_{kind.upper()}')
 
 def rail_y(blok):
     return RAIL_Y0 + RAIL_GAP * ARC[blok]

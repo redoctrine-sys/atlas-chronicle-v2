@@ -84,6 +84,13 @@ diikat sama sekali = warn. kontak_selesai_dtk (data-shot) = detik kontak
 war selesai; selingan war tidak boleh mulai sebelumnya. Episode ditebak
 dari shot_plan.proyek (1204=ep1) atau --episode N eksplisit.
 
+Jalur renderer sah ep2+ (2026-12-29): --plan plan.json
+--segmen-dir seg/ [--beat beat.json] [--gshot-bukti b.json]
+membaca plan 04 + deklarasi render, menjalankan qc_frame pada
+frame awal/tengah/akhir beat peta. Exit 0 lulus, 2 FAIL, 3 ada
+TIDAK DIUKUR (bukan PASS). Mode --assets di bawah tetap untuk
+engine v1.
+
 Pakai:
   python tools/preflight.py --assets <ep_assets> [--blocks 1,2,..] [--strict]
          [--episode N] [--episode-dir <folder episode>] [--configs-dir D] [--data-dir D]
@@ -1752,7 +1759,148 @@ def _namespace(a):
     # ep1: CONFIGS_DIR/DATA_DIR default engine-block ep1
 
 
+# ---- jalur ep2+: plan 04 + deklarasi render 05 [2026-12-29] ------
+# Review Opus T2/T3: jalur renderer sah tidak menghasilkan
+# configs/blokNN.json atau shot_plan.json engine v1. Mode --plan
+# membaca plan 04 + <kode>.deklarasi.json + <kode>.mp4|png.
+# Yang tidak bisa diukur = TIDAK DIUKUR (exit 3), bukan PASS.
+PIKSEL_TAK_TERUKUR = ('_TIDAK_TERPERIKSA',)
+
+
+def _frame_segmen(path, tmp):
+    """[(label, path png)] frame awal/tengah/akhir segmen."""
+    import subprocess
+    if path.endswith('.png'):
+        return [('frame', path)]
+    r = subprocess.run(
+        ['ffprobe', '-v', 'error', '-count_frames', '-select_streams',
+         'v:0', '-show_entries', 'stream=nb_read_frames', '-of',
+         'csv=p=0', path], capture_output=True, text=True)
+    n = int(r.stdout.strip() or 0) if r.returncode == 0 else 0
+    out = []
+    for label, i in (('awal', 0), ('tengah', n // 2), ('akhir', n - 1)):
+        f = os.path.join(tmp, '%s-%s.png' % (
+            os.path.splitext(os.path.basename(path))[0], label))
+        subprocess.run(
+            ['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf',
+             'select=eq(n\\,%d)' % i, '-frames:v', '1', f],
+            capture_output=True)
+        if n > 0 and os.path.isfile(f):
+            out.append((label, f))
+    return out
+
+
+def preflight_plan(plan_path, segmen_dir, beat_paths=(),
+                   gshot_bukti=''):
+    """-> (fail, tak_diukur): list baris temuan."""
+    import subprocess
+    import tempfile
+    try:
+        from mapstyle.pixel_qc import qc_frame
+    except ImportError:
+        from pixel_qc import qc_frame
+    sys.path.insert(0, os.path.normpath(os.path.join(
+        HERE, '..', '..', 'review-qc', 'scripts')))
+    from gate_beat_gabungan import periksa, tak_diukur
+    fail, tak = [], []
+    plan = jload(plan_path)
+    beats = plan.get('beats') or []
+    if not beats:
+        fail.append('plan_kosong: %s tanpa beats[]' % plan_path)
+    adapter = {}
+    for p in beat_paths:
+        isi = jload(p)
+        for b in isi['beats'] if 'beats' in isi else [isi]:
+            adapter[b.get('kode')] = b
+    if gshot_bukti:
+        cek = os.path.normpath(os.path.join(
+            HERE, '..', '..', '..', '..', '04-shot-plan',
+            'story-and-shots', 'review-qc', 'scripts',
+            'shotplan_check.py'))
+        r = subprocess.run(
+            [sys.executable, cek, '--manifest', plan_path,
+             '--cek-bukti', gshot_bukti], capture_output=True, text=True)
+        if r.returncode != 0:
+            fail.append('gshot_bukti: %s' % r.stdout.strip()[-300:])
+    else:
+        tak.append('gshot_bukti: tanpa --gshot-bukti')
+    m = re.search(r'\d+', str(plan.get('blok') or ''))
+    blok = int(m.group(0)) if m else 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for beat in beats:
+            k = beat.get('kode', '?')
+            dpath = os.path.join(segmen_dir, '%s.deklarasi.json' % k)
+            seg = next((q for q in (
+                os.path.join(segmen_dir, k + e)
+                for e in ('.mp4', '.png')) if os.path.isfile(q)), None)
+            dek = jload(dpath) if os.path.isfile(dpath) else None
+            if dek is None or seg is None:
+                tak.append('%s: tanpa deklarasi render/segmen di %s'
+                           % (k, segmen_dir))
+                continue
+            if k in adapter:
+                fail += ['%s %s' % g for g in periksa(beat, adapter[k], dek)]
+            else:
+                tak.append('%s: tanpa beat adapter (--beat): gate aturan '
+                           'tidak dijalankan' % k)
+            alasan = tak_diukur(beat, dek)
+            if alasan:
+                tak.append('%s: %s' % (k, alasan))
+            frames = _frame_segmen(seg, tmp)
+            if not frames:
+                tak.append('%s: frame segmen tidak terbaca' % k)
+            if beat.get('peran') != 'peta':
+                tak.append('%s: peran %r: gate piksel hanya untuk frame '
+                           'peta; hanya ukuran frame diperiksa'
+                           % (k, beat.get('peran')))
+            level = str(beat.get('zoom_jenis') or '')
+            level = level if level in ('war', 'micro') else 'kontinu'
+            for label, f in frames:
+                if beat.get('peran') != 'peta':
+                    from PIL import Image
+                    with Image.open(f) as im:
+                        if im.size != (1920, 1080):
+                            fail.append('%s@%s UKURAN_FRAME: %s'
+                                        % (k, label, im.size))
+                    continue
+                for t in qc_frame(f, level=level, blok=blok,
+                                  frame_id='%s@%s' % (k, label),
+                                  log_path=os.path.join(
+                                      segmen_dir, nama_log_qc(blok))):
+                    baris = '%s@%s %s: %s' % (k, label, t['kode'], t['pesan'])
+                    if t['kode'].endswith(PIKSEL_TAK_TERUKUR):
+                        tak.append(baris)
+                    elif t['kode'] == 'SUDUT_TIDAK_PUTIH':
+                        # border putih = furniture engine v1; renderer
+                        # sah tidak menggambarnya: menunggu vonis
+                        tak.append(baris + ' [border putih ep2+ menunggu '
+                                   'vonis Skipper]')
+                    elif t['tingkat'] == 'error':
+                        fail.append(baris)
+    return fail, list(dict.fromkeys(tak))
+
+
+def main_plan(argv):
+    ap = argparse.ArgumentParser(prog='preflight.py --plan')
+    ap.add_argument('--plan', required=True)
+    ap.add_argument('--segmen-dir', required=True,
+                    help='folder <kode>.mp4|png + <kode>.deklarasi.json')
+    ap.add_argument('--beat', action='append', default=[],
+                    help='keluaran adapter plan_ke_beat.py')
+    ap.add_argument('--gshot-bukti', default='')
+    a = ap.parse_args(argv)
+    fail, tak = preflight_plan(a.plan, a.segmen_dir, a.beat, a.gshot_bukti)
+    for x in fail:
+        print('FAIL', x)
+    for x in tak:
+        print('TIDAK DIUKUR', x)
+    print('preflight ep2+: %d FAIL, %d TIDAK DIUKUR' % (len(fail), len(tak)))
+    return 2 if fail else (3 if tak else 0)
+
+
 def main():
+    if any(x == '--plan' or x.startswith('--plan=') for x in sys.argv[1:]):
+        sys.exit(main_plan(sys.argv[1:]))
     ap = argparse.ArgumentParser()
     ap.add_argument('--assets', required=True)
     ap.add_argument('--blocks', default='')

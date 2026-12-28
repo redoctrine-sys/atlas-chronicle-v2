@@ -135,8 +135,12 @@ def main():
                                   mode="final")
     assert len(beats3) == 1, report3
     assert not (report3["held"] or report3["ditolak"]
-                or report3["not_measured"]
                 or report3["unmapped"]), report3
+    # S9 Opus 2026-12-29: wash-reveal tanpa mask memang tidak
+    # tergambar (lewat areas hanya bila mask dinyatakan), jadi
+    # tepat satu not_measured bernama itu yang jujur.
+    assert len(report3["not_measured"]) == 1 and \
+        "wash-reveal" in report3["not_measured"][0], report3
 
     # --- kata_ts tidak ada: estimated dinyatakan ---
     beats4, report4 = pb.konversi(plan, None, assets,

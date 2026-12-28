@@ -219,7 +219,7 @@ and `...-collage-gabungan-v1.2.0.png`.
   (`urutan_prolog` + `rel_prolog{thumbnail_ref,
   timeline_ref, world_ref, tile_prolog: world-map,
   tile_rect_collage, map_rect_collage, fase}`; Baghdad
-  timeline_ref collage gabungan v1.5.0, tile rect
+  timeline_ref collage gabungan v1.6.0 (v1.5.0 SUPERSEDED), tile rect
   [284,665,408,820], map rect [284,707,408,777] koordinat
   collage), gate 04 menolak hilang/tertukar, adapter
   `05-video-creator/motion/creator/scripts/
@@ -230,11 +230,11 @@ and `...-collage-gabungan-v1.2.0.png`.
   Batas jujur: script bukti lama hardcode path clone
   bersih/your_files + membakar subtitle/UJI/chip, jangan
   dipakai apa adanya (geometri kameranya saja yang dipakai
-  ulang dari rect beat); collage gabungan v1.5.0 status
+  ulang dari rect beat); collage gabungan v1.6.0 status
   manifest test (model v7 LOCKED, render menunggu vonis)
   = HELD mode uji, final ditolak sampai vonis Skipper;
-  rel transisi antarblok bukan jalur adapter ini
-  (assembly 07).
+  rel pembuka blok dipetakan adapter lewat `rel_blok` (bagian "Pembuka blok"
+  di bawah; teks lama "bukan jalur adapter" SUPERSEDED 2026-12-28 20:27).
 
 ## Rel Fullscreen background (T2, moved from textures-frames 2026-12-26)
 

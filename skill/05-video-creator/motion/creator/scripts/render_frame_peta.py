@@ -754,6 +754,11 @@ LEBAR_FRAME, TINGGI_FRAME = 1920, 1080
 def _rel_validasi(beat):
     """-> rel_prolog sah; urutan/fase/tile/rect salah FAIL."""
     rel = beat.get("rel_prolog")
+    if isinstance(rel, dict):
+        galat = rel_blok.cek_collage_prolog(
+            beat, rel.get("timeline_ref"))
+        if galat:
+            raise ValueError("rel_prolog FAIL: " + "; ".join(galat))
     if not isinstance(rel, dict):
         raise ValueError("beat tanpa rel_prolog{} bukan beat "
                          "rel prolog")
@@ -950,20 +955,21 @@ class _RelBlok:
     def __init__(self, beat, akar="."):
         blok = beat.get("blok")
         galat = rel_blok.validasi_rel_blok(
-            dict(beat, peran="rel"), blok)
+            dict(beat, peran="rel"), beat)
         rel = beat.get("rel_blok") or {}
         for k in ("timeline", "tile", "world"):
             if not (isinstance(rel.get(k), str) and rel[k]):
                 galat.append("rel_blok.%s path kosong" % k)
+        ep = rel_blok.episode_data.cari(beat)[0]
         if not galat:
-            n = rel_blok.nomor_blok(blok)
+            n = rel_blok.nomor_blok(blok, ep)
             galat = rel_blok.validasi_path(n, rel["timeline"],
-                                           rel["tile"])
+                                           rel["tile"], beat)
         if galat:
             raise ValueError("pembuka blok FAIL: " + "; ".join(galat))
         self.rel = rel
         self.blok_kode = blok
-        self.geo = rel_blok.geometri(n)
+        self.geo = rel_blok.geometri(n, ep)
         collage = Image.open(_path_aset(
             rel["timeline"], akar)).convert("RGB")
         if list(collage.size) != self.geo["ukuran"]:
@@ -1016,8 +1022,7 @@ class _RelBlok:
         dasar = im.crop((round(x0), round(y0),
                          round(x0) + hi.width, round(y0) + hi.height))
         im.paste(hi, (round(x0), round(y0)))
-        u = rel_blok._collage().susun()[
-            rel_blok.nomor_blok(self.blok_kode)]
+        u = self.geo["ubin"]
         atas = u["sisi"] == "atas"
         stem = (u["stem"] * LEBAR_FRAME / self.geo["ukuran"][0]
                 - cx) * s + LEBAR_FRAME / 2
@@ -1181,17 +1186,59 @@ def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
     return deklarasi
 
 
+def pilih_beat(data, kode=None):
+    """Satu beat dari isi file --beat. Keluaran asli adapter
+    plan_ke_beat.py ({"schema": "beat-renderer/1", "beats": [...]})
+    diterima langsung dengan --kode; tanpa kode = gagal jelas,
+    bukan beat pertama ditebak."""
+    if not (isinstance(data, dict) and "beats" in data):
+        if kode is not None and (not isinstance(data, dict)
+                                 or data.get("kode") != kode):
+            raise ValueError("--kode %r tidak cocok dengan beat "
+                             "tunggal di file" % kode)
+        return data
+    beats = [b for b in data.get("beats") or [] if isinstance(b, dict)]
+    ada = [b.get("kode") for b in beats]
+    if kode is None:
+        raise ValueError(
+            "file --beat berisi beats[] (keluaran plan_ke_beat.py); "
+            "pilih satu dengan --kode <KODE>, tersedia %r" % ada)
+    cocok = [b for b in beats if b.get("kode") == kode]
+    if len(cocok) != 1:
+        raise ValueError("--kode %r cocok %d beat; tersedia %r "
+                         "(beat held/ditolak adapter tidak ada di "
+                         "file)" % (kode, len(cocok), ada))
+    return cocok[0]
+
+
+def lengkapi_deklarasi(dek, beat, cli_uji):
+    """Status segmen untuk assembly: asal aset + mode uji efektif."""
+    dek.setdefault("asal_aset", beat.get("asal_aset") or [])
+    dek["mode_uji"] = bool(
+        cli_uji or beat.get("mode_uji") is True
+        or (beat.get("sekuens") or {}).get("mode_uji") is True
+        or dek.get("mode_uji") is True)
+    return dek
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--beat", required=True)
+    ap.add_argument("--kode",
+                    help="kode beat bila --beat berisi beats[] "
+                         "(keluaran plan_ke_beat.py)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--mode-uji", action="store_true",
                     help="pratinjau UJI: subtitle dibakar "
                          "(default segmen 05 bersih, burn-in "
                          "07-assembly, vonis 3)")
     a = ap.parse_args()
-    with open(a.beat, encoding="utf8") as f:
-        beat = json.load(f)
+    try:
+        with open(a.beat, encoding="utf8") as f:
+            beat = pilih_beat(json.load(f), a.kode)
+    except (ValueError, OSError) as e:
+        print("FAIL render_frame_peta:", e, file=sys.stderr)
+        return 1
     akar = os.path.dirname(os.path.abspath(a.beat))
     if beat.get("rel_prolog"):
         if not a.out.lower().endswith(".mp4"):
@@ -1206,6 +1253,7 @@ def main():
             print("FAIL render_frame_peta rel_prolog:", e,
                   file=sys.stderr)
             return 1
+        lengkapi_deklarasi(deklarasi, beat, a.mode_uji)
         out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
         with open(out_json, "w", encoding="utf8") as f:
             json.dump(deklarasi, f, indent=1, ensure_ascii=False)
@@ -1227,6 +1275,7 @@ def main():
             print("FAIL render_frame_peta %s:" % _kunci, e,
                   file=sys.stderr)
             return 1
+        lengkapi_deklarasi(deklarasi, beat, a.mode_uji)
         out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
         with open(out_json, "w", encoding="utf8") as f:
             json.dump(deklarasi, f, indent=1, ensure_ascii=False)
@@ -1240,6 +1289,7 @@ def main():
             print("FAIL render_frame_peta sekuens:", e,
                   file=sys.stderr)
             return 1
+        lengkapi_deklarasi(deklarasi, beat, a.mode_uji)
         out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
         with open(out_json, "w", encoding="utf8") as f:
             json.dump(deklarasi, f, indent=1, ensure_ascii=False)
@@ -1253,6 +1303,7 @@ def main():
         print("FAIL render_frame_peta:", e, file=sys.stderr)
         return 1
     Image.fromarray(frame).save(a.out)
+    lengkapi_deklarasi(deklarasi, beat, a.mode_uji)
     deklarasi["bukti_piksel"]["frame"] = os.path.basename(a.out)
     out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
     with open(out_json, "w", encoding="utf8") as f:

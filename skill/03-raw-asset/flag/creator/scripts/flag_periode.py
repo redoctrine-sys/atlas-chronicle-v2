@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Gate flag anakronistik beat episode 2 (semua tahun <=1264).
+"""Gate flag anakronistik beat periode (tahun <=1264).
+
+2026-12-29 (review Opus T10): rentang periode dibaca dari
+header plan/data episode, bukan konstanta episode Baghdad.
+Paragraf riwayat di bawah soal "episode 2" SUPERSEDED oleh
+beat_periode().
 
 Vonis Skipper 2026-12-28 18:42 WIB persis: "Perbaiki" (lane C
 kategori 6 flag). Perpustakaan flag EU4 memuat 974 flag semua
@@ -25,9 +30,21 @@ tahun <=1264 (kilas balik ikut), slug egypt/korea/mongolia/
 persia ditolak, ref tanpa .png ditolak, wash negara wilayah/
 periode Syria/Iraq/Arabia/Rus lolos (hanya ref flag ditolak).
 """
+import os
 import re
+import sys
 
-PERIODE_AWAL, PERIODE_AKHIR = 1251, 1264
+# Tahun terakhir daftar tolak di bawah sahih: semua entri belum
+# ada pada/sebelum tahun ini. Ini batas DAFTAR, bukan rentang
+# episode; rentang episode dibaca dari header plan
+# (tahun_episode) atau data episode (rentang_episode).
+BATAS_DAFTAR = 1264
+
+sys.path.insert(0, os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+    "rel-timeline", "creator", "scripts")))
+import episode_data  # noqa: E402
+
 
 # tag EU4 -> nama negara modern/formable pasca-periode.
 FLAG_TOLAK_PERIODE = {
@@ -105,38 +122,43 @@ def _tahun_beat(beat):
     return None
 
 
-def _episode2(beat, header):
-    if isinstance(beat, dict) and beat.get("episode") == 2:
-        return True
-    if isinstance(header, dict):
-        if header.get("episode") == 2:
-            return True
-        proyek = str(header.get("proyek") or header.get("blok") or "")
-        if "1251" in proyek and "1264" in proyek:
-            return True
-    return False
+def rentang_episode(beat, header=None):
+    """[awal, akhir] episode: header.tahun_episode, lalu data
+    episode (rel-timeline/data, nomor/episode_id header atau
+    beat); None bila tidak dinyatakan di mana pun."""
+    for sumber in (header, beat):
+        if not isinstance(sumber, dict):
+            continue
+        th = sumber.get("tahun_episode")
+        if isinstance(th, list) and len(th) == 2 \
+                and all(_tahun(x) is not None for x in th):
+            return [_tahun(x) for x in th]
+    for sumber in (header, beat):
+        if isinstance(sumber, dict):
+            data, _galat = episode_data.cari(sumber)
+            if data:
+                return data["tahun"]
+    return None
 
 
 def beat_periode(beat, header=None):
     """True bila beat ini digate daftar tolak flag.
 
-    Episode 2 (header/beat episode=2 atau proyek 1251-1264):
-    SEMUA tahun <=1264 digate, termasuk kilas balik di bawah
-    1251 (R4: USA tahun 1219/762 lolos sebelumnya, padahal
-    negara itu lebih belum ada lagi); tahun >1264 dan beat
-    episode 2 tanpa tahun: tanpa tahun tetap digate (prolog),
-    >1264 bebas. Tanpa bukti episode 2, tahun beat di dalam
-    1251-1264 = periode, di luar rentang = bukan (episode lain
-    tidak digate daftar ini). Tanpa bukti apa pun = False
-    (gate 08 memanggil dengan anggapan_periode=True karena
-    gate itu gate episode Baghdad; lihat cek_flag_anakronistik).
+    Beat bertahun <= BATAS_DAFTAR digate di episode mana pun
+    (termasuk kilas balik, dan episode 1204); tahun sesudahnya
+    bebas. Pengecualian: header episode 1 legacy tanpa
+    tahun_episode tidak digate. Beat tanpa tahun digate bila
+    rentang episodenya (rentang_episode) berakhir
+    <= BATAS_DAFTAR.
     """
     t = _tahun_beat(beat)
-    if _episode2(beat, header):
-        return t is None or t <= PERIODE_AKHIR
+    rentang = rentang_episode(beat, header)
     if t is not None:
-        return PERIODE_AWAL <= t <= PERIODE_AKHIR
-    return False
+        if rentang is None and isinstance(header, dict) \
+                and header.get("episode") == 1:
+            return False
+        return t <= BATAS_DAFTAR
+    return rentang is not None and rentang[1] <= BATAS_DAFTAR
 
 
 def _kumpul_ref(v, kunci=None, keluar=None, konteks_wash=False):
@@ -188,7 +210,7 @@ def cek_flag_anakronistik(beat, header=None, anggapan_periode=False):
     periode = beat_periode(beat, header)
     if not periode and anggapan_periode:
         t = _tahun_beat(beat)
-        periode = t is None or t <= PERIODE_AKHIR
+        periode = t is None or t <= BATAS_DAFTAR
     if not periode:
         return []
     fails, sudah = [], set()
@@ -200,11 +222,11 @@ def cek_flag_anakronistik(beat, header=None, anggapan_periode=False):
             continue
         sudah.add((tag, slug))
         fails.append(
-            "flag anakronistik %s-%s (%s) di beat episode 2 "
+            "flag anakronistik %s-%s (%s) di beat periode "
             "tahun <=%d: negara modern/formable pasca-periode belum "
             "ada, FAIL; pakai aset pihak periode persisnya "
             "(coa/flag exact party, flag-rules) atau tidak "
             "tampilkan flag pihak itu (vonis Skipper "
             "2026-12-28 18:42 \"Perbaiki\")"
-            % (tag, slug, nama, PERIODE_AKHIR))
+            % (tag, slug, nama, BATAS_DAFTAR))
     return fails

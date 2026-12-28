@@ -259,7 +259,8 @@ ulang panel/mask/road tanpanya.
 
 Baca berurutan: README ini -> README tahap -> README skill
 -> `SKILL.md` skill itu -> file aturan yang ditunjuknya.
-Contoh plan prolog yang berlaku:
+Contoh BENTUK plan prolog (bukan contoh siap render: panel/mask dummy,
+P-01 `gerak: tahan` ditahan adapter, belum bisa dirender):
 `skill/04-shot-plan/story-and-shots/result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
 (v2.0.0/v1.0.0 di folder yang sama SUPERSEDED bentuk lama,
 jangan ditiru).
@@ -278,15 +279,35 @@ python3 skill/04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py \
   --vo-manifest <vo-manifest.json> --asset-manifest <MANIFEST.json> \
   --tulis-bukti <bukti-gshot.json>
 
-# segmen peta dari beat JSON (beat berisi sekuens -> mp4);
-# jalur renderer sah episode 2+ [LOCKED Skipper 2026-12-28
-# 07:03 WIB]; engine v1 hanya riwayat/episode 1
-python3 skill/05-video-creator/motion/creator/scripts/render_frame_peta.py \
-  --beat beat.json --out segmen.mp4
+# adapter 04 -> 05: keluaran berisi beats[] (mode uji berlabel; mode
+# final menambah --mode final --gshot-bukti <bukti-gshot.json>);
+# exit 2 = ada beat held/tak tergambar, bukan sukses penuh
+python3 skill/05-video-creator/motion/creator/scripts/plan_ke_beat.py \
+  --shot-plan <plan.json> --vo-manifest <vo-manifest.json> \
+  --asset-manifest <MANIFEST.json> --mode uji --out beat.json
 
-# gate 08: preflight menjalankan gate aturan + piksel;
-# video_qc memeriksa file hasil assembly
-python3 skill/08-qc/video-qa/creator/scripts/preflight.py --assets <assets> --help
+# segmen dari satu beat keluaran adapter; jalur renderer sah
+# episode 2+ [LOCKED Skipper 2026-12-28 07:03 WIB]; engine v1
+# hanya riwayat/episode 1. War/micro = PNG (belum segmen video)
+python3 skill/05-video-creator/motion/creator/scripts/render_frame_peta.py \
+  --beat beat.json --kode <KODE> --out seg/<KODE>.mp4
+
+# segments[] manifest assembly dari segmen mp4 + deklarasi render
+python3 skill/07-assembly/assembly-and-delivery/creator/scripts/tulis_segments.py \
+  --manifest <assembly.json> --segmen seg/<KODE>.mp4 --out <assembly-baru.json>
+
+# gate 08 jalur sah ep2+: plan 04 + deklarasi render; exit 2 FAIL,
+# 3 ada TIDAK DIUKUR (label/sungai/elemen belum dideklarasikan
+# renderer, jadi beat peta saat ini belum bisa exit 0)
+python3 skill/08-qc/video-qa/creator/scripts/preflight.py \
+  --plan <plan.json> --segmen-dir seg --beat beat.json \
+  --gshot-bukti <bukti-gshot.json>
+
+# checklist pra-tampil: --klip wajib untuk klaim PASS
+python3 skill/08-qc/video-qa/review-qc/scripts/checklist_pra_tampil.py \
+  <asal-aset.md> --klip <klip.mp4>
+
+# file hasil assembly (preflight --assets hanya untuk engine v1)
 python3 skill/08-qc/video-qa/review-qc/scripts/video_qc.py --help
 ```
 
@@ -294,7 +315,7 @@ Urutan QC (satu urutan, murah dulu): `check_ownership.py`
 -> gate 04 `shotplan_check.py --stage sheet` -> contact
 sheet divonis mata Skipper -> gate 04 `--stage render` +
 bukti G-SHOT terikat hash -> render segmen -> preflight 08
-(gate aturan `gate_aturan.py` + gate piksel, bukti G-SHOT
-diverifikasi `--cek-bukti`) -> continuity-review -> assembly
+`--plan` (gate aturan + `qc_frame` atas frame render; yang tidak bisa
+diukur = TIDAK DIUKUR; bukti G-SHOT diverifikasi `--cek-bukti`) -> continuity-review -> assembly
 07 -> `video_qc.py` + checklist 08 -> mata/telinga Skipper.
 NOT MEASURED bukan PASS di tahap mana pun.

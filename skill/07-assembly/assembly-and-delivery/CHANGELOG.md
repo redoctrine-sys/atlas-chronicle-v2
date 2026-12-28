@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.11.2] - 2026-12-29
+
+- Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.
+- What: tulis_segments.py; urutan Rel pembuka blok menunjuk shot-rules.
+- Why: review Opus repo keseluruhan 2026-12-29 (`644a94a`).
+- Tests: test_tulis_segments.
+
 ## [2.11.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 15:13 WIB persis: "Kunci ini. Perbaiki reponya juga jika ada". Tanpa commit/push, paket siap push menunggu perintah Skipper.

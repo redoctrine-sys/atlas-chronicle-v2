@@ -981,6 +981,18 @@ def main():
                            capture_output=True, text=True)
         expect("04-I cek-bukti accepts bukti for its own block",
                r.returncode == 0 and "verified" in r.stdout, r.stdout)
+        # review Opus S1: bukti mengikat hash VO/naskah/aset
+        for nama in ("vo.json", "script.md", "aset.json"):
+            asli = (td / nama).read_bytes()
+            (td / nama).write_bytes(asli + b" ")
+            r = subprocess.run([sys.executable, "-I", str(CHECK),
+                                "--manifest", str(td / "m.json"),
+                                "--cek-bukti", str(td / "bukti.json")],
+                               capture_output=True, text=True)
+            expect("04-H cek-bukti rejects one byte changed " + nama,
+                   r.returncode == 1 and "berubah sejak PASS" in r.stdout,
+                   r.stdout)
+            (td / nama).write_bytes(asli)
         # Paradox two credits (celah 9)
         sys.path.insert(0, str(HERE.parents[3] / "03-raw-asset"))
         from asset_manifest import licence_state
@@ -1595,9 +1607,13 @@ def main():
         m = copy.deepcopy(good); m["episode"] = 1
         m["fps"] = 30; m["jalur_renderer"] = "block_engine.py"
         rc, out = probe(manifest=m, sync_inv=False)
-        expect("04-O episode 1 riwayat bebas vonis 1-2 PASS",
-               rc == 0 and "fps 30" not in out
-               and "jalur_renderer" not in out, out)
+        # 2026-12-29 (review Opus K4): episode 1 tetap bebas vonis
+        # 1-2, tetapi pembuka blok ber-rect episode 2 tidak boleh
+        # dipakai episode lain (tidak ada data Rel episode 1).
+        expect("04-O episode 1 riwayat bebas vonis 1-2",
+               "fps 30" not in out and "jalur_renderer" not in out, out)
+        expect("04-O episode 1 menyalin rect episode 2 FAIL",
+               rc == 1 and "data Rel Timeline" in out, out)
         m = copy.deepcopy(good)
         m["subtitle_dibakar_di"] = "05-video-creator"
         rc, out = probe(manifest=m, sync_inv=False)

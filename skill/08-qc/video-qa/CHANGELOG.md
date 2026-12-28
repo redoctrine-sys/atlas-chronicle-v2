@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.19.19] - 2026-12-29
+
+- Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.
+- What: preflight --plan + qc_frame, checklist menolak PASS tanpa asal, TIDAK DIUKUR di gate_beat_gabungan, gate_aturan pembuka blok bukan prolog, registri aai-aau.
+- Why: review Opus repo keseluruhan 2026-12-29 (`644a94a`).
+- Tests: test_preflight_plan, test_checklist_pra_tampil, test_gate_beat_gabungan, test_blok_asing_overfit.
+
 ## [1.19.18] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.

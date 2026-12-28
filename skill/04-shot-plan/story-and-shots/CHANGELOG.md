@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.18.1] - 2026-12-29
+
+- Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.
+- What: cek episode pembuka blok, kejujuran pacing/still/furniture/wash, bukti G-SHOT mengikat modul+input, payoff vs janji (WARN), contoh v4 dibetulkan, teks bertentangan ditandai SUPERSEDED.
+- Why: review Opus repo keseluruhan 2026-12-29 (`644a94a`).
+- Tests: run_fixtures, test_review_opus_20261229.
+
 ## [2.18.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.

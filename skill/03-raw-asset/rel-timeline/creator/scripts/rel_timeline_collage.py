@@ -83,7 +83,7 @@ from rel_timeline_per_arc import (ARCS, INK, LABEL_X, PAPER, RAIL_GAP,
                                   RAIL_W, RAIL_X0, RAIL_X1, RASIO_MAX, SCRIM, YF, font)
 
 W, H = ref.W, ref.H
-P, E = 'P', 25                            # kunci prolog; epilog = Blok 25 naskah
+P, E = 'P', arc.EPISODE['epilog_blok']    # kunci prolog; epilog = blok akhir naskah
 
 # GESERAN VERTIKAL: satu-satunya angka yang menaikkan komposisi. Semua posisi-y
 # di bawah ini = posisi v4 - GESER; judul, wash dan background tidak ikut.
@@ -103,10 +103,17 @@ FS_DATE, FS_CAP, FS_BAG = 14, 13, 11      # deskripsi: tanggal, caption, label b
 LEAD, PAD = 14, 7
 FS_YEAR, FS_LABEL = 17, 14
 
-DATA = {c.blok: c for c in arc.CARDS}
-DATA[P] = arc.C(P, 'bawah', 0, 0, 0, 0, 0, (.55, .45), '1251–1264',
-                'The years around the fall of Baghdad', 'P01', '1251–1264')
-ARC = {**arc.ARC, P: arc.ARC[E]}          # prolog dan epilog di rel THE WORLD
+
+
+def konteks(ep):
+    """Data episode -> (kartu per blok, indeks arc per blok)."""
+    data = {c['blok']: arc.kartu(c) for c in ep['cards']}
+    data[P] = arc.kartu(ep['kartu_prolog'])
+    idx = {b: i for i, a in enumerate(ep['arcs']) for b in a[3]}
+    idx[P] = idx[ep['epilog_blok']]  # prolog dan epilog satu rel
+    return data, idx
+
+DATA, ARC = konteks(arc.EPISODE)
 
 # ACUAN KERAPIAN: dua angka ini berlaku untuk semua still, tidak ada pengecualian.
 LEBAR = 124                               # lebar seragam; jangan diatur per still
@@ -120,50 +127,25 @@ KOLOM = [RAIL_X0 + i * (LEBAR + CELAH) for i in range(13)]
 # Letak: 'luar' = menjauhi rel; 'kiri'|'kanan' = di kolom kosong sebelahnya, rata
 # atas still; 'kiri-bawah' = di kiri, rata bawah still.
 # Still di dalamnya = still yang ditumpangi, sekolom dan lebih dekat ke rel.
-TATA = {
- 1:  ('atas', 0, (4, 5), 350, 'kanan'),
- 3:  ('atas', 2, (2, 3), 590, 'kiri-bawah'),
- 8:  ('atas', 3, (1, 1), 722, 'kanan'),
- 4:  ('atas', 3, (3, 4), 744, 'kanan', 8),
- 10: ('atas', 5, (2, 3), 1002, 'luar'),
- 13: ('atas', 6, (4, 5), 1102, 'kanan'),
- 21: ('atas', 6, (1, 1), 1138, 'kanan', 13),
- 15: ('atas', 8, (3, 4), 1378, 'luar'),
- 16: ('atas', 9, (1, 1), 1506, 'luar'),
- 18: ('atas', 10, (2, 3), 1625, 'luar'),
- 24: ('atas', 12, (1, 1), 1897, 'kiri'),
- E:  ('atas', 12, (3, 4), 1912, 'kiri', 24),
- P:  ('bawah', 0, (4, 5), 330, 'luar'),
- 2:  ('bawah', 1, (1, 1), 460, 'luar'),
- 11: ('bawah', 2, (3, 4), 624, 'luar'),
- 5:  ('bawah', 4, (5, 6), 862, 'kiri'),
- 6:  ('bawah', 5, (2, 3), 980, 'luar'),
- 12: ('bawah', 6, (4, 5), 1120, 'luar'),
- 14: ('bawah', 7, (1, 1), 1249, 'luar'),
- 23: ('bawah', 9, (1, 1), 1488, 'kiri'),
- 22: ('bawah', 9, (3, 4), 1524, 'kiri', 23),
- 17: ('bawah', 10, (3, 4), 1648, 'luar'),
- 19: ('bawah', 11, (5, 6), 1765, 'luar'),
- 20: ('bawah', 12, (2, 3), 1874, 'luar'),
-}
-def sela(i):
-    return KOLOM[i] - (CELAH + 1) // 2    # tengah celah di kiri kolom i
+# Isinya per episode: ../support/data-episode/episode-*.json.
+TATA = arc.EPISODE['tata']
 
-TICKS = {1251: 298, 1252: 378, 1253: 438, 1254: 492, 1255: 529, 1256: 566, 1257: 603,
-         1258: sela(3), 1259: sela(6), 1260: sela(8), 1261: sela(10), 1262: sela(11),
-         1263: 1815, 1264: 1896}
-FASE = (1258, 1259, 1260, 1261, 1262)     # tahun yang diberi garis pemisah vertikal
+TICKS = arc.EPISODE['tahun_x_collage']
+FASE = tuple(arc.EPISODE['tahun_pemisah_fase'])  # tahun bergaris pemisah vertikal
 
 def nama(k):
     return {P: 'PROLOG', E: 'EPILOG'}.get(k, f'BLOK {k}')
 
-def rail_y(k):
-    return RAIL_Y0 + RAIL_GAP * ARC[k]
+def rail_y(k, ep=None):
+    idx = ARC if ep is None else konteks(ep)[1]
+    return RAIL_Y0 + RAIL_GAP * idx[k]
 
-def susun():
-    """Kotak still dan deskripsi tiap bagian."""
+def susun(ep=None):
+    """Kotak still dan deskripsi tiap bagian (ep = data episode lain)."""
+    data = DATA if ep is None else konteks(ep)[0]
     ubin = {}
-    for k, (sisi, kol, (rl, rt), stem, letak, *dalam) in TATA.items():
+    for k, (sisi, kol, (rl, rt), stem, letak, *dalam) in \
+            (TATA if ep is None else ep['tata']).items():
         atas, x, w, h = sisi == 'atas', KOLOM[kol], LEBAR, round(LEBAR * rt / rl)
         if dalam:                         # tumpukan: CELAH dari still di dalamnya
             _, sy0, _, sy1 = ubin[dalam[0]]['still']
@@ -171,7 +153,7 @@ def susun():
         else:
             y = DASAR_ATAS if atas else DASAR_BAWAH
         y0 = y - h if atas else y
-        lines = ref.wrap(DATA[k].caption, font('cap', FS_CAP), w - 2 * PAD)
+        lines = ref.wrap(data[k].caption, font('cap', FS_CAP), w - 2 * PAD)
         th = FS_BAG + 3 + FS_DATE + LEAD * len(lines) + 2 * PAD
         if letak == 'luar':
             tx, ty = x, y0 - th if atas else y0 + h

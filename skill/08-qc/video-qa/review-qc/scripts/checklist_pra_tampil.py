@@ -24,8 +24,20 @@ dan WARISAN bukan lulus: exit 1 menyebut butirnya, supaya
 manual (claim test, asal aset, status, urutan) berpenanda
 [manual]; sisanya wajib [skrip].
 
+Asal hasil terukur (review Opus 2026-12-29 S4/S5): PASS [skrip]
+sah hanya bila barisnya menunjuk berkas hasil pengukuran
+`sumber=<path> sha256=<hex>` yang (a) ada, (b) sha-nya cocok,
+(c) sha256_klip di dalamnya = klip bukti, (d) butir itu PASS
+di dalamnya. Teks PASS ketik tangan ditolak. --klip wajib.
+Batas jujur: gate ini memeriksa asal dan ikatan, bukan
+membuktikan berkas hasil memang dibuat alat ukur.
+
+Format hasil.json:
+    {"sha256_klip": "<hex>",
+     "butir": {"<kunci>": {"status": "PASS", "angka": "..."}}}
+
 Pakai:
-    checklist_pra_tampil.py <asal-aset.md> [--klip klip.mp4]
+    checklist_pra_tampil.py <asal-aset.md> --klip klip.mp4
     checklist_pra_tampil.py --tulis-hasil hasil.json \
         --klip klip.mp4 --keluar asal-aset.md \
         [--manual manual.json]
@@ -33,6 +45,7 @@ Pakai:
 """
 import hashlib
 import json
+import os
 import re
 import sys
 
@@ -130,6 +143,7 @@ BUTIR_MANUAL = frozenset((
     "claim-test-frame", "asal-aset-frame",
     "status-uji-terkunci", "urutan-terkunci"))
 STATUS_SAH = ("PASS", "FAIL", "TIDAK DIUKUR", "WARISAN")
+_ASAL = re.compile(r"\bsumber=(?P<path>\S+)\s+sha256=(?P<sha>[0-9a-f]{64})\b")
 
 
 def templat():
@@ -148,11 +162,29 @@ def templat():
     return "\n".join(baris) + "\n"
 
 
-def periksa(teks, sha_klip=None):
+def asal_sah(hasil, kunci, sha_klip, akar):
+    """True bila PASS [skrip] didukung berkas hasil terikat klip."""
+    m = _ASAL.search(hasil)
+    if not m:
+        return False
+    path = os.path.join(akar, m.group("path"))
+    try:
+        if sha256_berkas(path) != m.group("sha"):
+            return False
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return (data.get("sha256_klip") == sha_klip
+                and str(data["butir"][kunci]["status"]).upper() == "PASS")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
+def periksa(teks, sha_klip=None, akar="."):
     """(kurang, fail, belum_diukur) dari isi asal-aset.
 
     kurang: hilang/belum dicentang/tanpa status sah/PASS
-    tanpa penanda [skrip]|[manual]/sha klip tidak cocok.
+    tanpa penanda [skrip]|[manual]/PASS [skrip] tanpa asal hasil
+    terukur/sha klip tidak cocok/klip tidak diberikan.
     fail: tertulis FAIL. belum_diukur: TIDAK DIUKUR atau
     WARISAN (bukan lulus). Kemunculan terakhir dinilai.
     """
@@ -169,6 +201,8 @@ def periksa(teks, sha_klip=None):
         kurang.append("sha256-klip")
     elif sha_klip and m_sha.group(1) != sha_klip:
         kurang.append("sha256-klip-tidak-cocok")
+    if not sha_klip:
+        kurang.append("klip-wajib")
     for kunci, _arti in BUTIR_WAJIB:
         centang, hasil = hasil_per_kunci.get(kunci, (False, ""))
         status = next((s for s in STATUS_SAH
@@ -182,7 +216,8 @@ def periksa(teks, sha_klip=None):
         elif kunci in BUTIR_MANUAL:
             if "[manual]" not in hasil:
                 kurang.append(kunci)
-        elif "[skrip]" not in hasil:
+        elif "[skrip]" not in hasil or not asal_sah(
+                hasil, kunci, sha_klip, akar):
             kurang.append(kunci)
     return kurang, fail, belum
 
@@ -195,27 +230,34 @@ def sha256_berkas(path):
     return h.hexdigest()
 
 
-def tulis_hasil(hasil, manual, sha_klip):
+def tulis_hasil(hasil, manual, sha_klip, sumber=None):
     """Asal-aset checklist ditulis skrip dari hasil ukur.
 
-    hasil/manual: {kunci: {status, angka, sumber}}; butir
-    tanpa hasil ditulis TIDAK DIUKUR, bukan PASS karangan.
+    hasil: isi berkas hasil.json ({"sha256_klip", "butir"});
+    sumber: (path relatif asal-aset, sha256) berkas itu.
+    Butir tanpa hasil, atau hasil yang tidak terikat klip ini,
+    ditulis TIDAK DIUKUR, bukan PASS karangan.
     """
+    terikat = bool(hasil) and hasil.get("sha256_klip") == sha_klip
+    butir = (hasil or {}).get("butir") or {} if terikat else {}
     baris = ["## Checklist pra-tampil (hasil ditulis skrip, "
              "terikat sha klip)", "",
              "sha256-klip: %s" % sha_klip, ""]
     for kunci, _arti in BUTIR_WAJIB:
-        sumber_data = manual if kunci in BUTIR_MANUAL else hasil
-        penanda = "manual" if kunci in BUTIR_MANUAL else "skrip"
-        entri = (sumber_data or {}).get(kunci) or {}
+        manualkah = kunci in BUTIR_MANUAL
+        entri = ((manual or {}) if manualkah else butir).get(kunci) or {}
         status = str(entri.get("status") or "TIDAK DIUKUR").upper()
-        if status not in STATUS_SAH:
+        if status not in STATUS_SAH or (
+                status == "PASS" and not manualkah and not sumber):
             status = "TIDAK DIUKUR"
         rincian = " ".join(str(entri.get(k) or "") for k in
-                           ("angka", "sumber")).strip()
+                           ("angka", "sumber") if manualkah or k == "angka")
+        if status == "PASS" and not manualkah:
+            rincian += " sumber=%s sha256=%s" % sumber
+        rincian = rincian.strip()
         centang = "x"  # status tercatat, termasuk TIDAK DIUKUR
         baris.append("- [%s] %s: %s [%s]%s" % (
-            centang, kunci, status, penanda,
+            centang, kunci, status, "manual" if manualkah else "skrip",
             (" " + rincian) if rincian else ""))
     return "\n".join(baris) + "\n"
 
@@ -226,9 +268,8 @@ def main(argv):
         return 0
     if "--tulis-hasil" in argv:
         try:
-            hasil = json.load(open(
-                argv[argv.index("--tulis-hasil") + 1],
-                encoding="utf-8"))
+            berkas_hasil = argv[argv.index("--tulis-hasil") + 1]
+            hasil = json.load(open(berkas_hasil, encoding="utf-8"))
             klip = argv[argv.index("--klip") + 1]
             keluar = argv[argv.index("--keluar") + 1]
             manual = (json.load(open(
@@ -237,15 +278,21 @@ def main(argv):
         except (ValueError, IndexError, OSError) as e:
             print("FAIL tulis-hasil: %s" % e)
             return 1
-        teks = tulis_hasil(hasil, manual, sha256_berkas(klip))
+        sumber = (os.path.relpath(
+            berkas_hasil, os.path.dirname(os.path.abspath(keluar))),
+            sha256_berkas(berkas_hasil))
+        if " " in sumber[0]:
+            print("FAIL tulis-hasil: path hasil tidak boleh berspasi")
+            return 1
+        teks = tulis_hasil(hasil, manual, sha256_berkas(klip), sumber)
         with open(keluar, "w", encoding="utf-8") as f:
             f.write(teks)
         print("checklist ditulis skrip ke %s (sha256-klip %s)"
               % (keluar, sha256_berkas(klip)))
         argv = [keluar, "--klip", klip]
-    if not argv or len(argv) not in (1, 3):
+    if len(argv) != 3 or argv[1] != "--klip":
         print("pakai: checklist_pra_tampil.py <asal-aset.md> "
-              "[--klip klip.mp4] | --tulis-hasil hasil.json "
+              "--klip klip.mp4 (wajib) | --tulis-hasil hasil.json "
               "--klip klip.mp4 --keluar asal-aset.md "
               "[--manual manual.json] | --template",
               file=sys.stderr)
@@ -253,13 +300,12 @@ def main(argv):
     try:
         with open(argv[0], encoding="utf-8") as f:
             teks = f.read()
-        sha_klip = (sha256_berkas(argv[2])
-                    if len(argv) == 3 and argv[1] == "--klip"
-                    else None)
+        sha_klip = sha256_berkas(argv[2])
     except OSError as e:
         print("FAIL checklist pra-tampil: tidak terbaca: %s" % e)
         return 1
-    kurang, fail, belum = periksa(teks, sha_klip)
+    kurang, fail, belum = periksa(
+        teks, sha_klip, os.path.dirname(os.path.abspath(argv[0])))
     if kurang or fail or belum:
         print("FAIL checklist pra-tampil: bukti belum boleh "
               "diklaim selesai/ditunjukkan")

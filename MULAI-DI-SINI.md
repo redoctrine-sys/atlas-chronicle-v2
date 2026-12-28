@@ -11,13 +11,15 @@ Pilihan gambar tetap butuh vonis mata Skipper.
    `skill/03-raw-asset/README.md`); status TEST/UJI tidak naik
    jadi terkunci tanpa vonis Skipper.
 4. `04-shot-plan` manifest per blok; gate:
-   `python3 skill/04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py <manifest.json>`
+   `python3 skill/04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py --manifest <manifest.json> --stage sheet`
    PASS gate BUKAN bukti gambar ada: efek[]/popup/peran data tidak
    digambar renderer sah (tabel satu sumber
    `skill/05-video-creator/motion/creator/scripts/kemampuan_renderer.py`,
    WARN EFEK-/POPUP-/PERAN-TAK-TERGAMBAR).
-5. `05-video-creator` adapter `plan_ke_beat.py` -> renderer sah
-   `render_frame_peta.py` (ep2+ 1080p, fps 24).
+5. `05-video-creator` adapter `plan_ke_beat.py` (menulis `beats[]`)
+   -> renderer sah `render_frame_peta.py --kode <KODE>`, satu beat per
+   panggilan (ep2+ 1080p, fps 24). Beat war/micro keluar PNG, belum
+   video (menunggu vonis). Perintah lengkap: README.md.
 6. `06-audio`, `07-assembly` (subtitle dibakar di assembly),
    `08-qc` checklist pra-tampil + registri cacat.
 
@@ -28,6 +30,9 @@ boleh dipakai diam-diam untuk episode lain; pihak/mask yang belum
 ada = penolakan menyebut data yang kurang, bukan tebakan lambang.
 
 ## Berhenti dan tanya Skipper bila
+Daftar lengkap yang menunggu vonis: `CHECKLIST-EPISODE-BARU.md`
+bagian "Menunggu vonis Skipper".
+
 - mau mengunci still/ukuran/mask/banner UJI, mengubah kata
   terkunci, push, menghapus file/branch, mengeluarkan uang;
 - port vs pensiun `efek_beat.py`, beat `tahan`, v2.9 vs v1.1:

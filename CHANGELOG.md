@@ -1,5 +1,12 @@
 # Changelog — repository root
 
+## [2026-12-29] Perbaikan tanpa vonis dari review Opus
+
+- Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Lane ini tanpa commit/push.
+- What: `render_frame_peta.py --kode`; data Rel Timeline per episode + cek lintas episode; `tulis_segments.py`; `preflight.py --plan`; kejujuran gate 04; bukti G-SHOT mengikat input; periode flag per episode; checklist menolak PASS ketikan; perintah MULAI/README; fixture e2e jalur sah. Daftar tahan menunggu vonis: `CHECKLIST-EPISODE-BARU.md`.
+- Why: rantai putus sesudah adapter dan ada lolos palsu lintas episode.
+- Tests: tercatat per skill; kegagalan lama disebut di laporan lane.
+
 ## [2026-12-28] Gabung panah-contact/flag/troop + sisa aset 11-19 + masukan Opus
 
 - Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.

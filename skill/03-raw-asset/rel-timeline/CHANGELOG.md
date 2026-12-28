@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.8.1] - 2026-12-29
+
+- Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.
+- What: data collage/arc/kartu/tata per episode (creator/support/data-episode/, episode_data.py); identitas episode dicek; font repo; rect Baghdad tidak berubah.
+- Why: review Opus repo keseluruhan 2026-12-29 (`644a94a`).
+- Tests: motion test_review_opus_20261229, test_sisa_aset.
+
 ## [1.8.0] - 2026-12-28
 
 - Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.

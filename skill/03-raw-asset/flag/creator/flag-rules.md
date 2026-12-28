@@ -113,12 +113,17 @@ kedua**: tidak ada di daftar tolak BUKAN izin tampil.
 ## Flag anakronistik beat periode [vonis Skipper 2026-12-28 18:42 WIB "Perbaiki"]
 
 Perpustakaan ini memuat flag semua era; set terkunci bukan
-izin tampil di semua beat. Di beat episode 2 Baghdad semua
-tahun ≤1264 (termasuk kilas balik di bawah 1251, mis. 1219/
-762 — review Sonnet ulang R4 2026-12-28; beat episode 2 tanpa
-tahun juga digate, tahun >1264 bebas; tanpa bukti episode 2
-hanya beat bertahun 1251–1264 yang digate), flag negara
-modern/formable pasca-periode FAIL — daftar tolak eksplisit
+izin tampil di semua beat. Aturan digate [2026-12-29, review
+Opus T10; menggantikan aturan "beat episode 2 Baghdad" yang
+SUPERSEDED]: beat bertahun ≤1264 di episode mana pun FAIL
+(termasuk kilas balik dan episode 1204), tahun >1264 bebas;
+beat tanpa tahun digate bila rentang episodenya berakhir ≤1264.
+Rentang episode dibaca dari header plan `tahun_episode`
+[awal, akhir], lalu data episode (rel-timeline/creator/support/data-episode). Header
+`episode: 1` legacy tanpa rentang tidak digate. 1264 = batas
+sah daftar tolak, bukan rentang satu episode; daftar ini tidak
+memuat negara yang baru berdiri antara tahun episode dan 1264.
+Flag negara modern/formable pasca-periode FAIL — daftar tolak eksplisit
 49 tag di
 `creator/scripts/flag_periode.py` (`FLAG_TOLAK_PERIODE`, satu
 definisi dipakai gate 04 `shotplan_check` dan gate 08

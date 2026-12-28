@@ -29,9 +29,9 @@ JSON yang benar-benar dibaca render_frame_peta.py:
   Thumbnail -> Rel Timeline (tile prolog = world map,
   prolog+epilog di rel) -> match-zoom tile -> world
   non-wash -> zoom kontinu beat berikutnya. Beat rel tanpa
-  urutan_prolog persis ditolak FAIL (bukan unmapped): rel
-  transisi antarblok bukan jalur adapter ini (assembly 07),
-  tidak dikarang di sini. Collage rel-timeline status test
+  urutan_prolog persis ditolak FAIL (bukan unmapped), kecuali
+  pembuka blok ber-urutan_blok/rel_blok (vonis 2026-12-28
+  20:27), yang dipetakan adapter ini juga. Collage rel-timeline status test
   di manifest (model v7 LOCKED, render gabungan menunggu
   vonis) = HELD mode uji berlabel, mode final ditolak.
 
@@ -69,7 +69,7 @@ warna_rgb,durasi_detik?} menjadi sekuens.banner[] —
 xy_panel per panel dari lonlat, mulai_detik jejak dari
 kata_ts kata_pemicu (estimated dinyatakan), warna jejak
 dari jejak.warna_rgb atau deklarasi_warna.wash pihak.
-Peran still/data bukan beat renderer ini: unmapped di
+Peran data dan still non-fullscreen bukan beat renderer ini: unmapped di
 report.
 
 Exit: 0 semua beat peta terpetakan bersih (final), 2 output
@@ -896,7 +896,7 @@ class Adapter:
         """Pembuka blok Rel Timeline (bukan prolog)."""
         kode = beat.get("kode", "?")
         blok = self.plan.get("blok")
-        galat = rel_blok.validasi_rel_blok(beat, blok)
+        galat = rel_blok.validasi_rel_blok(beat, self.plan)
         if rel_blok.blok_prolog(blok):
             galat.append("blok prolog memakai urutan_prolog "
                          "terkunci, bukan urutan_blok")
@@ -911,12 +911,16 @@ class Adapter:
             path[k] = p
             self._asal(asal, rel[k + "_ref"], p, status,
                        f"rel-blok-{k}")
+        ep = rel_blok.episode_data.cari(self.plan)[0]
         galat = rel_blok.validasi_path(
-            rel_blok.nomor_blok(blok), path["timeline"],
-            path["tile"])
+            rel_blok.nomor_blok(blok, ep), path["timeline"],
+            path["tile"], self.plan)
         if galat:
             raise TolakBeat(f"{kode}: " + "; ".join(galat))
         kepala = self._kepala(kode)
+        kepala["episode_id"] = ep["episode_id"]
+        if self.plan.get("tahun_episode") is not None:
+            kepala["tahun_episode"] = self.plan["tahun_episode"]
         kepala.update({
             "blok": blok, "urutan_blok": list(beat["urutan_blok"]),
             "rel_blok": dict(rel, **path),
@@ -1281,7 +1285,7 @@ class Adapter:
                 f"{beat.get('urutan_prolog')!r}) FAIL: urutan "
                 "terkunci Rel Thumbnail -> Rel Timeline -> "
                 "match-zoom tile -> world non-wash tidak boleh "
-                "hilang/tertukar; rel antarblok bukan jalur "
+                "hilang/tertukar; rel antarblok wajib rel_blok, bukan jalur "
                 "plan_ke_beat (assembly 07)")
         rel = beat.get("rel_prolog")
         if not isinstance(rel, dict):
@@ -1302,6 +1306,10 @@ class Adapter:
                 f"{kode}: seam proyeksi P-R FAIL: "
                 + "; ".join(gagal_rel))
         self.rel_prolog_prev = dict(rel)
+        gagal_collage = rel_blok.cek_collage_prolog(
+            self.plan, rel.get("timeline_ref"))
+        if gagal_collage:
+            raise TolakBeat(f"{kode}: " + "; ".join(gagal_collage))
         for nama in ("tile_rect_collage", "map_rect_collage"):
             r = rel.get(nama)
             if not (isinstance(r, list) and len(r) == 4
@@ -1402,8 +1410,7 @@ class Adapter:
         # gate 04). Laporkan bernama, jangan hilang diam-diam.
         for e in beat.get("efek") or []:
             if isinstance(e, dict) and \
-                    _kemampuan.status_efek(e.get("jenis")) \
-                    != "tergambar":
+                    not _kemampuan.efek_tergambar_di(beat, e.get("jenis")):
                 self.report["not_measured"].append(
                     f"{kode}: EFEK-TAK-TERGAMBAR efek "
                     f"{e.get('jenis')!r} tidak digambar renderer sah "
@@ -1655,8 +1662,10 @@ def main():
         return 1
     if a.gshot_bukti:
         import shotplan_check
-        ok, msg = shotplan_check.cek_bukti(a.shot_plan,
-                                           a.gshot_bukti)
+        ok, msg = shotplan_check.cek_bukti(
+            a.shot_plan, a.gshot_bukti,
+            vo_manifest=a.vo_manifest,
+            asset_manifests=a.asset_manifest)
         if not ok:
             print(f"FAIL plan_ke_beat bukti G-SHOT ditolak: "
                   f"{msg}", file=sys.stderr)

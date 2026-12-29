@@ -33,7 +33,7 @@ Usage (venv with PIL/numpy/shapely):
     [LOCKED Skipper 2026-12-27 15:03, environment-rules §1L]
     sea palet-v4 = sea hangat (204,195,169) satu resep semua
     zoom (default). Resep lama opsi-b (sea biru 172,199,217)
-    dan acuan-terkunci (§1K TEST) SUPERSEDED dan ditolak
+    dan acuan-terkunci (§1K TEST, support/superseded.md) SUPERSEDED dan ditolak
     argparse. Catatan jujur: jalur ini menerapkan warna sea
     v4 di atas base kit lama; grade penuh palet v4 (ramp darat
     6 stop + sungai + pantai) ada di base_map_palet_v4.py.

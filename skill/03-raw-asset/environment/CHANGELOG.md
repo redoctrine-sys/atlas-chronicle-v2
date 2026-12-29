@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.41.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 13:14 WIB: "Apakah repoku sudah cukup rapi strukturnta juga?"; rencana merapikannya disampaikan 13:16 WIB.
+- What: daftar isi di depan environment-rules; enam bagian yang sudah diganti pindah utuh ke support/superseded.md dengan tabel letak lama dan gantinya; rujukan §1E, §1F, §1K diperbarui
+- Why: aturan berlaku dan riwayat tercampur, agent lain bisa memakai yang lama
+- Tests: tidak ada baris hilang (dibandingkan baris demi baris); run_fixtures environment PASS
+
 ## [6.41.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).

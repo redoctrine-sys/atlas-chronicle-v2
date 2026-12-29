@@ -10,6 +10,24 @@ Selected 2026-12-25 from the 66 classified v1 materials in
 `support/selection-ledger.md`. Taste verdicts are Skipper's eye;
 nothing below decides a pending verdict.
 
+## Cari aturan di sini
+
+Semua bagian di berkas ini berlaku; yang sudah diganti ada di
+`support/superseded.md`. Arti tiap field: `support/manifest-contract.md`.
+
+| Yang dicari | Bagian |
+|---|---|
+| Kalimat ini ditampilkan sebagai apa, berapa lama | "Narasi ke tampilan" [TEST], lalu "Visual choice" |
+| Pembuka blok | "Rel transitions", rel-timeline-rules "Pembuka blok" |
+| Prolog | "Prolog: urutan, wash, api"; isinya environment-rules "Prolog versi 2" |
+| Zoom, denah war dan micro | "Zoom", "Tangga panel zoom", "Panel wajib proyeksi" |
+| Waktu terhadap suara, subtitle | "VO trigger and timing" |
+| Pasukan dan tanda kontak | "Troops and contact", troop-rules |
+| Kota, sungai, jalan, nama alam | "Peta: fakta kota…", environment-rules |
+| Nama negara di peta | "Banner-nama country label", "Flag anakronistik" |
+| Apa yang belum digambar renderer | "Kemampuan renderer" |
+| Aset tiap beat | "Inventaris raw asset keseluruhan per beat" |
+
 ## Order of work: raw asset first
 
 - [LOCKED Skipper 2026-12-25] Stage 03 raw assets are collected
@@ -86,16 +104,12 @@ nothing below decides a pending verdict.
   `result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
   (zoom kontinu tanpa loncat, deklarasi_layer/model 30s/
   environment_overlay/subtitle_kartu lengkap, base palet
-  v4; v2.0.0/v1.0.0 di folder yang sama SUPERSEDED bentuk
-  lama 2026-12-28 — v1 zoom loncat + regional A komposit +
-  tanpa deklarasi model 30s, v2 bentuk sebelum geometri —
-  jangan ditiru, file dipertahankan riwayat)
+  v4; jangan meniru v1.0.0 dan v2.0.0 di folder yang sama)
   — Rel Thumbnail/Rel Timeline (tile prolog = world map, not
   still P02, Skipper 2026-12-27 14:19) → world non-wash →
   zoom menengah → zoom dekat, kota/label/jalan dipakai on the
   zoom beats. No G-SHOT prologue manifest exists in the repo
-  yet (`siapkan_prolog.py` reads production data outside the
-  repo), so the example is declared an example, never passed
+  yet, so the example is declared an example, never passed
   off as the locked prologue plan.
   Versi 2 (UJI, P01-P04, naskah v2.10, izin Skipper 2026-12-29
   12:29 dan 12:31 WIB):
@@ -610,8 +624,7 @@ no stage restates another's rule.
   still card until the card fills the frame top to bottom -> the crop
   opens left and right into the original landscape still (09:53 WIB
   "jangan still framenya diperbesar") -> that still held -> hard cut
-  -> world non-wash (rel-timeline-rules "Pembuka blok"; "rail still
-  visible" at the end of the zoom is SUPERSEDED).
+  -> world non-wash (rel-timeline-rules "Pembuka blok").
 - [LOCKED Skipper 2026-12-23] Block opening: the JN summary is spoken
   over the opening (Rel motion into the held still), then the map.
   The old limit "map within 1.4 s" is dropped (Skipper 2026-12-29
@@ -1025,8 +1038,7 @@ Plan zoom kontinu wajib tangga panel dengan rasio langkah maks 3,2 dan
 upscale efektif maks 3,0 (angka checker, gate 04 cek_rasio_upscale_zoom);
 zoom world langsung ke region tanpa panel perantara FAIL. Panel
 perantara Mercator span<180 sah; panel world span≥180 juga
-Mercator (world DEM Mercator terkunci Skipper 2026-12-28;
-"panel world span≥180 robinson1920" SUPERSEDED).
+Mercator (world DEM Mercator terkunci Skipper 2026-12-28).
 mask_panel_ref sejajar jumlah panel. Mask dan panel ditempel
 menurut `proyeksi`/`bbox` entri manifest 03
 (asset-manifest-contract, bagian Georeferensi); mask Robinson dan

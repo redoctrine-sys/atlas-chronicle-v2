@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.28.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 13:14 WIB: "Apakah repoku sudah cukup rapi strukturnta juga?"; rencana merapikannya disampaikan 13:16 WIB.
+- What: daftar isi di depan shot-rules; tiga potongan riwayat pindah ke support/superseded.md
+- Why: aturan berlaku mudah dicari
+- Tests: run_fixtures PASS
+
 ## [2.28.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).

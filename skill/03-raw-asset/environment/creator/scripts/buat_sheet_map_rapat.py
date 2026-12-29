@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """[Divonis Skipper 2026-12-26 21:38 WIB "Nah iya ini. Bagus."]
-map rapat bertekstur; aturan kanonik environment-rules.md §1F-§1G.
+map rapat bertekstur; riwayat §1F di support/superseded.md, jalan §1G di environment-rules.
 Sigma 0,9 + tekstur 2,1x di script ini SUPERSEDED oleh base opsi B
 §1E (sigma 1,8, tex 1,0x) — jangan pakai angka lama itu lagi.
 

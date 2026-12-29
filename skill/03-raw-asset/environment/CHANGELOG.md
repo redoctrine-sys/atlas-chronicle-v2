@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.39.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: data fakta peta (85 kota bersumber, sungai, alam, ruas jalan), fakta_peta.py, dua layer jalan Baghdad baru, aturan butir 6-9
+- Why: Skipper 12:04-12:10 WIB: peta terasa kosong, nama alam tidak terbaca di tiap zoom, dan kota tidak dicek faktanya.
+- Tests: test_fakta_peta PASS
+
 ## [6.38.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

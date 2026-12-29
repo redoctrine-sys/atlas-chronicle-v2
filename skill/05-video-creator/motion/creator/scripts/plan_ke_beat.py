@@ -119,6 +119,7 @@ import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
 import still_pakai  # noqa: E402
 import legend_pakai  # noqa: E402
+import fakta_peta  # noqa: E402
 import troop_pakai  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
@@ -705,6 +706,89 @@ class Adapter:
             out.append(area)
         return out
 
+    def _jalan_sorot(self, kode, beat, s):
+        """{dari, ke, kata_pemicu} -> jalur menyala antarkota lewat
+        ruas data fakta; kota tujuan wajib disebut VO beat ini."""
+        db = beat.get("data_blok") or {}
+        titik = fakta_peta.rute(db.get("wilayah"), s.get("dari"),
+                                s.get("ke"))
+        if not titik:
+            raise TolakBeat(f"{kode}: jalan.sorot {s.get('dari')!r} ke "
+                            f"{s.get('ke')!r}: tidak ada ruas yang "
+                            "menghubungkannya di data fakta peta")
+        if s["ke"] not in fakta_peta.kota_disebut(beat.get("vo")):
+            raise TolakBeat(f"{kode}: jalan.sorot ke {s['ke']} yang tidak "
+                            "disebut narasi beat ini")
+        detik, _est = self.disebut_vo(kode, beat, s.get("kata_pemicu"))
+        z = beat.get("zoom") or {}
+        settle = float(z.get("mulai_detik") or 0) + float(
+            z.get("durasi_detik") or 0)
+        return {"dari": s["dari"], "ke": s["ke"], "titik": titik,
+                "mulai_detik": max(detik, settle),
+                "durasi_detik": float(s.get("durasi_detik", 1.5))}
+
+    def _sungai_sorot(self, kode, beat, labels):
+        """Sungai yang disebut VO menyala sejak namanya diucapkan."""
+        if not (beat.get("data_blok") or {}).get("label_alam"):
+            return []
+        out = []
+        for l in labels:
+            n = fakta_peta.nama_sungai(l["teks"])
+            if l["kelas"] == "sungai" and fakta_peta.disebut(
+                    n, beat.get("vo")):
+                detik, _est = self.disebut_vo(kode, beat, n)
+                out.append({"nama": n, "mulai_detik": detik,
+                            "durasi_detik": 1.5,
+                            "titik": fakta_peta.data()["sungai"][n]
+                            ["titik"]})
+        return out
+
+    def _label_fakta(self, kode, beat, labels, panel):
+        """Label beat ber-label_alam (environment-rules "Cek fakta
+        peta dan label alam"): nama alam dari data (label_alam.py),
+        label sungai ditaruh di garisnya, sorot hanya subjek dan kota
+        yang disebut VO, kota lain tinta gelap tanpa plakat."""
+        db, out = beat["data_blok"], []
+        salah, belum = fakta_peta.cek_kota(
+            labels, int(beat.get("tahun_layar") or 0), beat.get("vo"))
+        if salah:
+            raise TolakBeat(f"{kode}: " + "; ".join(salah))
+        if belum and self.mode != "uji":
+            raise TolakBeat(f"{kode}: " + "; ".join(belum))
+        self.report["warnings"] += [f"{kode}: {b}" for b in belum]
+        disebut = set(fakta_peta.kota_disebut(beat.get("vo")))
+        bbox = panel[-1]["bbox"]
+        for l in labels:
+            l = dict(l)
+            if l["kelas"] in ("geografi", "pegunungan", "laut", "danau"):
+                continue
+            if l["kelas"] == "sungai":
+                n = fakta_peta.nama_sungai(l["teks"])
+                t = fakta_peta.tempat_sungai(
+                    n, bbox, l.get("lonlat"), wilayah=db.get("wilayah"),
+                    kota=[k["lonlat"] for k in labels
+                          if k["kelas"].startswith("kota-")]) \
+                    if n in fakta_peta.data()["sungai"] else None
+                if t is None:
+                    self.report["warnings"].append(
+                        f"{kode}: label sungai {n} tidak digambar: garis "
+                        "bernama itu tidak ada di layar akhir")
+                    continue
+                l.update(lonlat=t[0], sudut=t[1], set="bersama",
+                         tinta="alam")
+                if fakta_peta.disebut(n, beat.get("vo")):
+                    l["skala"] = 1.2
+                l.pop("sudut_tactical", None)
+            elif l["kelas"].startswith("kota-"):
+                n = fakta_peta.nama_baku(l["teks"])
+                l["sorot"] = l["teks"] == db.get("subjek_kota") \
+                    or n in disebut
+                l["tinta"] = "gelap"
+                if n in disebut and l["teks"] != db.get("subjek_kota"):
+                    l.update(bertahan=True, skala=1.15)
+            out.append(l)
+        return out
+
     def labels_pin_jalan(self, kode, beat, geo, panel, asal):
         labels_in = geo.get("labels")
         if labels_in is None:
@@ -712,6 +796,8 @@ class Adapter:
                 f"{kode}: labels[] geometri hilang; 23 label "
                 "tidak dikarang adapter")
         labels = []
+        if (beat.get("data_blok") or {}).get("label_alam"):
+            labels_in = self._label_fakta(kode, beat, labels_in, panel)
         for lab in labels_in:
             if lab.get("kelas") not in KELAS_LABEL:
                 raise TolakBeat(
@@ -748,7 +834,8 @@ class Adapter:
                         else "kanan"),
                     "xy_panel": xy, "xy_panel_tactical": xy_t}
             for f in ("sudut", "sudut_tactical", "tinggi",
-                      "tinggi_tactical", "bertahan"):
+                      "tinggi_tactical", "bertahan", "sorot",
+                      "tinta", "skala"):
                 if lab.get(f) is not None:
                     item[f] = lab[f]
             # Banner-nama country label (vonis Skipper
@@ -803,7 +890,8 @@ class Adapter:
             labels.append(item)
         min_frame = min(p["frame_km"] for p in panel)
         if min_frame < FRAME_KM_KAYA \
-                and len(labels) < LABEL_KAYA_MIN:
+                and len(labels) < LABEL_KAYA_MIN \
+                and not (beat.get("data_blok") or {}).get("label_alam"):
             raise TolakBeat(
                 f"{kode}: label {len(labels)} < "
                 f"{LABEL_KAYA_MIN} pada frame_km "
@@ -851,6 +939,9 @@ class Adapter:
             jalan = {"aset": path, "aset_ref": j["aset_ref"],
                      "bbox": list(j["bbox"]),
                      "set": j.get("set", "region")}
+            if j.get("sorot"):
+                jalan["sorot"] = [self._jalan_sorot(kode, beat, s)
+                                  for s in j["sorot"]]
             lama = j.get("sebelumnya")
             if lama:
                 # Jalan region yang padam saat jalan tactical
@@ -1763,6 +1854,7 @@ class Adapter:
             ikon = self.ikon(kode, beat, asal)
             kepala["sekuens"] = {
                 "ikon": ikon,
+                "sungai_sorot": self._sungai_sorot(kode, beat, labels),
                 "panel": panel, "areas": areas,
                 "labels": labels, "pin": pin, "jalan": jalan,
                 "banner": banner_sekuens,

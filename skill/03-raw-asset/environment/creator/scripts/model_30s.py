@@ -1492,10 +1492,14 @@ def peran_pin(nama, gelombang, kelas, subjek=None):
     return "penting"
 
 
-def kota_disorot(nama, gelombang, kelas, subjek=None):
+def kota_disorot(nama, gelombang, kelas, subjek=None, sorot=None):
     """Kota besar ber-highlighter: subjek data_blok +
     regional penting gelombang pertama; sekunder dan
-    lokal tidak."""
+    lokal tidak. sorot (bool, dari adapter di luar prolog): subjek
+    dan kota yang disebut narasi saja (environment-rules "Cek fakta
+    peta", 2026-12-29)."""
+    if isinstance(sorot, bool):
+        return sorot and str(kelas).startswith("kota-")
     return str(kelas).startswith("kota-") and peran_pin(
         nama, gelombang, kelas, subjek) in ("subjek", "penting")
 
@@ -1513,7 +1517,7 @@ def cek_sorot_kota(labels, tergambar, disorot, subjek=None):
     for nama in tergambar or []:
         lab = info.get(nama, {})
         wajib = kota_disorot(nama, lab.get("gelombang"),
-                             lab.get("kelas"), subjek)
+                             lab.get("kelas"), subjek, lab.get("sorot"))
         if wajib and nama not in disorot:
             out.append(f"kota besar {nama!r} tanpa highlighter")
         if not wajib and nama in disorot:

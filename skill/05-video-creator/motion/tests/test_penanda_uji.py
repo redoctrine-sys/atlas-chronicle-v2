@@ -23,9 +23,9 @@ import tulis_segments as ts  # noqa: E402
 def rencana():
     ep = pb.rel_blok.episode_data.cari({"episode": 2})[0]
     fase = [{"nama": n, "durasi_detik": 0.2}
-            for n in pb.rel_blok.URUTAN_BLOK]
-    rel = {"kode": "B5-00", "peran": "rel", "durasi_detik": 1.0,
-           "urutan_blok": list(pb.rel_blok.URUTAN_BLOK),
+            for n in pb.rel_blok.urutan_untuk("still")]
+    rel = {"kode": "B5-00", "peran": "rel", "durasi_detik": 0.2 * len(fase),
+           "urutan_blok": list(pb.rel_blok.urutan_untuk("still")),
            "rel_blok": {"timeline_ref": "collage/" + ep["collage"],
                         "tile_ref": "x/" + ep["still_card_mengandung"]
                         + "-blok05.png", "world_ref": "uji/dunia",

@@ -1122,3 +1122,14 @@ Opus yang tanpa vonis mata; sisanya tertunda (di bawah).
   contact/panah, aset baru (peta pecah 1264, banjir/es), tile
   blok 22, collage 24 tile, ukuran contact/ikon, pembersihan
   worktree lama.
+
+## Peta: fakta kota, sungai, jalan, nama alam (2026-12-29)
+
+Rumah aturan: environment-rules "Cek fakta peta dan label alam".
+Kewajiban planner untuk tiap beat peta zoom kontinu selain prolog:
+`data_blok.label_alam: true`; kota hanya dari data fakta peta dan
+hidup di tahun beat; kota dan sungai yang disebut VO ada di `labels`;
+`jalan` memakai aset yang terdaftar di data fakta. Salah fakta FAIL,
+belum dicek HELD. Dengan `label_alam` jumlah label tidak lagi
+diwajibkan 23: isi ditentukan oleh kota yang terbukti ada.
+Contoh lulus: shot manifest blok05 v1.2.0.

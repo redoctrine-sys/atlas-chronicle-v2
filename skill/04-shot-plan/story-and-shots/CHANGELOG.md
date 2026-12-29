@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.26.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: gate check_fakta_peta, plan blok05 v1.2.0 (v1.1.0 SUPERSEDED), aturan planner peta
+- Why: Skipper 12:04-12:10 WIB: peta terasa kosong, nama alam tidak terbaca di tiap zoom, dan kota tidak dicek faktanya.
+- Tests: run_fixtures 3/3, probes 243/243 PASS
+
 ## [2.25.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

@@ -568,6 +568,9 @@ def kota_terkunci():
             for wilayah in data[level].values():
                 for nama, _lon, _lat, peran in wilayah["kota"]:
                     kota.setdefault(nama, peran)
+        import fakta_peta
+        for nama, k in fakta_peta.data()["kota"].items():
+            kota.setdefault(nama, k["peran"])
         _kota_cache = kota
     return _kota_cache
 
@@ -625,6 +628,11 @@ def buat_label_layer(labels, shape, frame_km):
             # Nama kota penting/lokal tinta gelap ala 30s;
             # warna = kelas kota-penting §1H, halo tetap.
             rgb, alpha = KELAS_LABEL_1H["kota-penting"][4:6]
+        elif lab.get("tinta") == "alam":
+            # Nama alam: kontras >= 4,5 di atas peta (label_alam).
+            rgb = (46, 62, 64) if kelas in ("laut", "danau", "sungai") \
+                else (80, 58, 32)
+            alpha = 255
         ukuran = ukuran_label_1h(kelas, frame_km)
         font = ImageFont.truetype(path, ukuran)
         x, y = lab["xy"]

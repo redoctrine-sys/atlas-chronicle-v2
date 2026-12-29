@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.35.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: label_alam.py (nama alam per level zoom), sungai dan jalur yang disebut menyala, garis disibak di bawah nama; test_penanda_uji ikut urutan pembuka baru
+- Why: Skipper 12:04-12:10 WIB: peta terasa kosong, nama alam tidak terbaca di tiap zoom, dan kota tidak dicek faktanya.
+- Tests: test_penanda_uji, test_plan_ke_beat, test_rel_prolog PASS
+
 ## [1.34.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

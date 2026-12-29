@@ -1721,5 +1721,30 @@ tidak diubah.
    yang diukur, digeser ke bagian yang terlihat, tanpa menabrak kota,
    jalan, atau subtitle.
 
+6. **Yang disebut disorot.** Hanya kota subjek dan kota yang disebut
+   narasi yang berplakat (di luar prolog terkunci). Jalur ke kota itu
+   dan sungai yang disebut menyala sejak namanya diucapkan, tumbuh
+   1,5 detik, lalu tetap; nama sungainya 1,2 kali lebih besar.
+7. **Garis di belakang tulisan disibak.** Jalan dan sungai memudar di
+   bawah nama apa pun, jadi tidak ada label yang ditembus garis. Nama
+   alam memilih tempat dengan garis paling sedikit.
+8. **Ambang luas.** Nama alam wajib bila bagiannya yang terlihat
+   minimal 2% frame [TEST]; yang di bawahnya tercatat di
+   `rencana_alam.di_bawah_ambang_luas` (contoh: Laut Merah 0,44% di
+   peta luas Baghdad).
+9. **Kotak tahun dan subtitle** boleh menutup jalan atau sungai, tidak
+   boleh menutup kota, pin, atau nama.
+
+Cara pakai: `data_blok.label_alam: true` di beat peta zoom kontinu;
+`jalan.sorot: [{"dari": "<kota>", "ke": "<kota>"}]` bila jalurnya mau dinyalakan. Data:
+`result/kota/20261229-umum-environment-fakta-peta.json` (85 kota,
+sungai, bentuk alam, ruas jalan). Wilayah baru: tambah kotanya di data
+itu dengan sumber, tambah ruas di `jalan.<wilayah>`, lalu gambar ulang
+dengan `creator/scripts/fakta_peta.py jalan --wilayah … --pita luas
+--bbox … --panel … --out …`. Penolak:
+`shotplan_check.py` di 04 (salah fakta = FAIL, belum dicek = HELD di
+render final). Baris 13:27 WIB tentang plakat semua kota besar tetap
+berlaku untuk prolog saja.
+
 Kesalahan yang melahirkan aturan ini ada di
 `review-qc/support/recurring-defects.md`.

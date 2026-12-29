@@ -848,9 +848,9 @@ def main():
                rc == 0 and "label-laut" not in out, out)
         # alias outside the 18 + ambiguous bare word
         m = copy.deepcopy(good); v = copy.deepcopy(vo)
-        teks = "The Ayyubids held Damascus, and France watched."
+        teks = "The Ayyubids held Mosul, and France watched."
         m["beats"][1]["vo"] = teks
-        m["beats"][1]["zoom"]["kata_pemicu"] = "Damascus"
+        m["beats"][1]["zoom"]["kata_pemicu"] = "Mosul"
         m["beats"][1]["negara_vo"] = ["ayyubid", "france"]
         m["beats"][1]["mask"] = ["ayyubid"]
         m["beats"][1]["deklarasi_warna"]["wash"] = [

@@ -294,6 +294,7 @@ from model_30s import (FPS_KANONIK, JALUR_RENDERER_SAH_EP2,
                        BANNER_STATUS_KUNCI)  # konstanta lima vonis terpusat model_30s (profil de facto)
 from layer_peta import cek_deklarasi_layer
 from mask_geo import cek_bbox_plan, cek_geo, geo_dari_entri
+import fakta_peta  # noqa: E402
 from model_30s import (FRAME_KM_KAYA, KELAS_LABEL, LABEL_KAYA_MIN,
                        SPAN_WORLD_ROBINSON_MIN,
                        PEMETAAN_SPAN_SAH, cek_kontinuitas_zoom,
@@ -1755,7 +1756,8 @@ def _cek_labels_pin_jalan(k, geo, b, stage, fails, warns, held,
                              f"{f} must be numerik")
     fk = b.get("frame_km")
     if is_num(fk) and fk < FRAME_KM_KAYA \
-            and len(labels) < LABEL_KAYA_MIN:
+            and len(labels) < LABEL_KAYA_MIN \
+            and not (b.get("data_blok") or {}).get("label_alam"):
         _kurang(stage, fails, warns,
                 f"{k}: labels {len(labels)} < {LABEL_KAYA_MIN} "
                 f"pada frame_km {fk} (<{FRAME_KM_KAYA}): "
@@ -2447,6 +2449,30 @@ def check_deklarasi_layer(k, b, stage, fails, warns):
         return
     for pesan in cek_deklarasi_layer(b.get("deklarasi_layer")):
         fails.append(f"{k}: {pesan}")
+
+def check_fakta_peta(k, b, m, stage, fails, warns, held, assets=None):
+    """Kota pada zamannya, sungai bernama, jalan, dan nama alam di beat
+    peta zoom kontinu (environment-rules "Cek fakta peta dan label
+    alam", Skipper 2026-12-29). Salah fakta = FAIL; belum dicek = HELD
+    (tidak lolos final). Prolog terkunci hanya diberi peringatan:
+    mengubahnya menunggu Skipper."""
+    z = b.get("zoom") if isinstance(b.get("zoom"), dict) else {}
+    if b.get("peran") != "peta" or "kontinu" not in str(z.get("jenis")):
+        return
+    geo = b
+    if b.get("dataset_geometri_ref"):
+        geo = ((assets or {}).get(b["dataset_geometri_ref"])
+               or {}).get("dataset") or {}
+    salah, belum = fakta_peta.cek_beat(b, geo)
+    if rel_blok.blok_prolog(m.get("blok")):
+        if salah or belum:
+            warns.append(f"{k}: fakta peta prolog terkunci, menunggu "
+                         "keputusan Skipper: " + "; ".join(salah + belum))
+        return
+    fails.extend(f"{k}: fakta peta: {g}" for g in salah)
+    (held if stage == "render" and held is not None else warns).extend(
+        f"{k}: fakta peta: {g}" for g in belum)
+
 
 def check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets=None,
                                  held=None):
@@ -3368,14 +3394,14 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
                 ar if isinstance(ar, list) else []
             inv = b0.get("inventaris_aset")
             inv = inv if isinstance(inv, dict) else {}
-            wajib = rel_blok.ref_wajib(b0)
-            for f in wajib:
+            ref_rel = rel_blok.ref_wajib(b0)
+            for f in ref_rel:
                 if rel.get(f) and rel[f] not in ar:
                     fails.append(f"{k0}: aset_ref tidak memuat "
                                  f"rel_blok.{f}")
             for cat, f in (("rel-timeline", "timeline_ref"),
                            ("environment", "world_ref")):
-                if f not in wajib:
+                if f not in ref_rel:
                     continue
                 e = inv.get(cat)
                 e = e if isinstance(e, dict) else {}
@@ -3783,6 +3809,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
         check_deklarasi_layer(k, b, stage, fails, warns)
         check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets,
                                      held)
+        check_fakta_peta(k, b, m, stage, fails, warns, held, assets)
         check_lima_vonis_beat(k, b, ep2, stage, fails, warns)
         # Kartu tokoh / family-tree form vocabulary (data-sheets
         # §9/§10 locked forms; lane D2 contract entry).

@@ -158,21 +158,23 @@ def pelat_layar(ukuran=FRAME):
     return cap_label(Image.new("RGBA", ukuran))
 
 
-def perbesar(im, u, persen, kotak=None):
-    """Gerak still: `im` layar penuh diperbesar linear dari tengah
-    sampai `persen` pada u=1. `kotak` = kotak label di layar. Label
+def perbesar(im, u, persen, kotak=None, pusat=(0.5, 0.5)):
+    """Gerak still: `im` layar penuh diperbesar linear ke `pusat`
+    (0..1, bawaan tengah) sampai `persen` pada u=1. `kotak` = kotak label di layar. Label
     yang akan terdorong keluar layar ditahan di tempatnya."""
     from PIL import Image
     s = 1 + persen / 100.0 * min(1.0, max(0.0, u))
     w, h = im.size
     if s == 1:
         return im.copy()
-    dx, dy = w * (1 - 1 / s) / 2, h * (1 - 1 / s) / 2
-    out = im.resize((w, h), Image.BICUBIC, box=(dx, dy, w - dx, h - dy))
+    px, py = w * pusat[0], h * pusat[1]
+    dx, dy = px * (1 - 1 / s), py * (1 - 1 / s)
+    out = im.resize((w, h), Image.BICUBIC,
+                    box=(dx, dy, dx + w / s, dy + h / s))
     if kotak:
         x0, y0, x1, y1 = kotak
         a = 1 + persen / 100.0
-        if (x1 - w / 2) * a + w / 2 > w or (y1 - h / 2) * a + h / 2 > h:
+        if (x1 - px) * a + px > w or (y1 - py) * a + py > h:
             x0, y0 = int(x0), int(y0)
             out.paste(im.crop((x0, y0, w, h)), (x0, y0))
     return out

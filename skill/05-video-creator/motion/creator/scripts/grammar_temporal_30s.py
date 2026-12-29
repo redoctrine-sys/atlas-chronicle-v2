@@ -252,6 +252,20 @@ def ease_cubic(t):
     return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
 
 
+def laju_rata(t, tepi=0.15):
+    """Jalan barisan jauh: naik dan turun pelan di `tepi` pertama dan
+    terakhir, selebihnya kecepatan tetap. Dipakai jejak `laju: rata`,
+    supaya banner terlihat berangkat tepat di katanya dan tidak
+    berhenti lama sebelum kalimat selesai."""
+    t = min(1.0, max(0.0, t))
+    v = 1 / (1 - tepi)
+    if t < tepi:
+        return v * t * t / (2 * tepi)
+    if t > 1 - tepi:
+        return 1 - v * (1 - t) ** 2 / (2 * tepi)
+    return v * (t - tepi / 2)
+
+
 def _alpha_satu_ramp(ramp, span_deg):
     dari, penuh, keluar, habis = ramp
     if span_deg >= dari:
@@ -464,7 +478,14 @@ def timing_wash(area, settle_detik):
     = penuh_detik + hilang_setelah_detik — dihitung sejak
     wash penuh, bukan sejak mulai muncul/disebut VO.
     Hold wash penuh 0,5 dtk (§1O) di dalam hilang_setelah
-    (minimum 2 dtk), bukan ditambah di atasnya."""
+    (minimum 2 dtk), bukan ditambah di atasnya.
+
+    `lanjutan` = wash yang sudah penuh di beat sebelumnya: menyala
+    sejak frame pertama; batas tampil 2-5 detik tetap berlaku."""
+    if area.get("lanjutan"):
+        return {"negara": area.get("negara"), "mulai_detik": 0.0,
+                "penuh_detik": 0.0, "hilang_mulai_detik": round(
+                    area.get("hilang_setelah_detik", 3), 3)}
     mulai = max(area["disebut_vo_detik"],
                 settle_detik + HOLD_NONWASH)
     penuh = mulai + REVEAL_DURASI
@@ -495,8 +516,16 @@ def envelope_wash(area, t, settle_detik):
     sebutan VO saat kamera masih bergerak menunggu settle —
     wash tidak pernah muncul di tengah gerak kamera. Fade
     hilang mulai hilang_mulai_detik timing_wash (sejak
-    wash penuh, vonis 4)."""
+    wash penuh, vonis 4).
+
+    Wash `lanjutan` {sisa, turun_detik}: tersambung penuh dari beat
+    sebelumnya, menipis ke `sisa`, bertahan, lalu padam pelan (1,2 detik)."""
     tw = timing_wash(area, settle_detik)
+    lanjut = area.get("lanjutan")
+    if lanjut:
+        turun = ease_cubic(t / lanjut["turun_detik"])
+        padam = 1.0 - ease_cubic((t - tw["hilang_mulai_detik"]) / 1.2)
+        return (1.0 - (1.0 - lanjut["sisa"]) * turun) * padam, 0.0
     mulai, penuh = tw["mulai_detik"], tw["penuh_detik"]
     hilang_mulai = tw["hilang_mulai_detik"]
     if t < mulai:
@@ -2006,6 +2035,12 @@ def _validasi_banner_sekuens(beat, panel, path, ukuran):
                 "durasi_detik": (None if durasi is None
                                  else float(durasi)),
                 "warna_rgb": tuple(warna),
+                # pasukan yang baru mendekat berhenti sebelum kota
+                "henti": min(1.0, max(0.3, float(j.get("henti", 1)))),
+                # busur ke sisi lain, mis. tepi barat sungai
+                "balik": j.get("busur_balik") is True,
+                "laju": j.get("laju"),
+                "lengkung": float(j.get("lengkung", 0.12)),
                 "kata_pemicu": j.get("kata_pemicu")}
         out.append(item)
     return out
@@ -2046,11 +2081,13 @@ def _layer_banner_jejak(banners, beat, panel, e, span, t,
             durasi = j["durasi_detik"] or max(
                 beat["durasi_detik"] - j["mulai_detik"], 1e-9)
             mentah = (t - j["mulai_detik"]) / durasi
-            fraksi = ease_cubic(min(1.0, max(0.0, mentah)))
+            jalan = laju_rata if j["laju"] == "rata" else ease_cubic
+            fraksi = jalan(min(1.0, max(0.0, mentah))) * j["henti"]
             a = _xy_morph(j["dari"], e, span, panel)
             z = _xy_morph(j["ke"], e, span, panel)
             ujung = gambar_jejak(
                 layer, a, z, fraksi, warna=j["warna_rgb"],
+                balik=j["balik"], lengkung=j["lengkung"],
                 radius=max(1, round(9 * skala)),
                 jarak=max(2, round(31 * skala)))
         sprite = b["sprite"]

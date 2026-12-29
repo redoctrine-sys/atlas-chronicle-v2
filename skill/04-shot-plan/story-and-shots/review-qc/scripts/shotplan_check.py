@@ -447,6 +447,13 @@ def is_num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 CODE_RE = re.compile(r"(SP-\d+|BELUM ADA|vonis_|status\s*:|TODO|UNVERIFIED|\b[A-Z]\d+-\d+[a-z]?\b)")
 
+PASUKAN_JAUH = re.compile(
+    r"\b(?:march(?:ed|ing)|rode (?:out|west|east|north|south|with|into)|"
+    r"riding|advanced|besieged|closed on|led (?:his|her|their) army|"
+    r"sent an army|came with an army|(?:an?|his|main) army "
+    r"(?:came|reached|back|toward))\b", re.IGNORECASE)
+
+
 def word_in(phrase, text):
     return bool(phrase) and re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text or "", re.IGNORECASE) is not None
 
@@ -806,6 +813,15 @@ def check_furniture(k, b, fails, warns, held, stage):
                          "world-theatre zoom the acting unit is "
                          "marked by its banner (§1A), troop blocks "
                          "belong to war/micro")
+    # Pasukan bergerak jauh = banner kain di zoom peta dunia (Skipper
+    # 2026-12-29 17:13 WIB); yang tidak memakainya menulis alasannya.
+    if b.get("peran") != "data" and "banner" not in present:
+        gerak = PASUKAN_JAUH.search(str(b.get("vo") or ""))
+        if gerak and not str(b.get("alasan_tanpa_banner") or "").strip():
+            warns.append(f"{k}: narasi {gerak.group(0)!r} = pasukan "
+                         "bergerak, tetapi tidak ada banner kain di zoom "
+                         "peta dunia dan alasan_tanpa_banner kosong "
+                         "(banner-label-rules, Kapan banner kain dipakai)")
     darat = [p for p in pasukan_data if p.get("wujud") != "kapal"]
     if darat and war_micro and "pasukan" not in present:
         fails.append(f"{k}: pasukan[] on {zoom_jenis} beat without "
@@ -3569,8 +3585,17 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
             # Suara tidak boleh melewati gambar beat-nya.
             butuh = sum((vo_durasi or {}).get(c) or 0 for c in
                         (b["baris"] if isinstance(b.get("baris"), list) else []))
-            if butuh and is_num(b.get("durasi_detik")) \
-                    and butuh > b["durasi_detik"] + 0.05:
+            # Baris yang dibagi beberapa beat (`vo_potongan`): suaranya
+            # dibanding jumlah durasi semua beat pemakai baris itu.
+            ada_dtk = b.get("durasi_detik")
+            pakai = [x for x in beats
+                     if set(x.get("baris") or []) & set(b.get("baris") or [])
+                     and is_num(x.get("durasi_detik"))] \
+                if isinstance(b.get("baris"), list) else []
+            if is_num(ada_dtk) and len(pakai) > 1 \
+                    and any(x.get("vo_potongan") for x in pakai):
+                ada_dtk = sum(x["durasi_detik"] for x in pakai)
+            if butuh and is_num(ada_dtk) and butuh > ada_dtk + 0.05:
                 (fails if stage == "render" else warns).append(
                     f"{k}: suara {butuh:.2f} detik lebih panjang dari "
                     f"durasi_detik {b['durasi_detik']}; durasi beat "

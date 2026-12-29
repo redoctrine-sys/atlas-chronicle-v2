@@ -631,6 +631,19 @@ no stage restates another's rule.
   10:37 WIB); the opening lasts as long as its JN needs. 3 s of silence only at act boundaries and after the
   heaviest block; the JN list is written at the episode head. A JN
   is never a map or a data sheet.
+- [UJI 2026-12-29, usulan dari blok 4] Pembuka tanpa hening panjang.
+  Sebabnya vonis Skipper atas klip blok 4, 17:07 WIB: "terlalu banyak
+  hening di openingnya". Yang ia kunci hanya baris 1 sampai 3 blok 4
+  (17:25 WIB: "oke boleh, kunci"). Usul untuk blok lain:
+  - Narator masuk sekitar detik 1 (blok 4: 0,8).
+  - Sesudah kalimat JN selesai, potong dalam 0,2 detik.
+  - Di batas babak: tidak ada perkamen kosong. Kutipan langsung
+    muncul dan ditahan cukup untuk dibaca (4 kata per detik), jeda
+    tanpa narator paling lama sekitar 6 detik.
+  - Jeda itu tidak sunyi total: nada rendah atau angin pelan.
+  Aturan terkunci "3 s of silence only at act boundaries" dan kutipan
+  7 detik (01-script) belum berubah; blok lain yang mau lebih pendek
+  mengisi `kutipan.tahan_detik` dan `kutipan.vonis_tahan`.
 - [LOCKED, date unknown] Rel checklist, five inputs — Background,
   Rel, Script, Still, Map; a final render refuses on any failure.
   **Item 5 ("enter the map") is in conflict and PENDING Skipper's

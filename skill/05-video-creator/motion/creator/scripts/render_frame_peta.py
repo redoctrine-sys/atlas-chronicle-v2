@@ -1163,6 +1163,8 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
     def tempel(frame, t):
         """Legend = furniture: ukuran layar tetap, tidak ikut zoom."""
         frame = frame.convert("RGB")
+        if beat.get("chip"):
+            frame = _chip_di(frame, beat["chip"], t)
         if pelat is not None:
             frame.paste(pelat, (0, 0), pelat)
         a = legend_pakai.alpha_legend(t, mulai, lama) if legenda else 0
@@ -1619,17 +1621,20 @@ def render_still_mp4(beat, akar, out_mp4, mode_uji=False):
     label = _cek_label_ai(im, lab, crop, (
         0, 0, LEBAR_FRAME, TINGGI_FRAME), "still %s" % beat.get("kode"))
     n = round(dur * FPS_KANONIK)
-    persen = MODEL_30S["still_kenburns_persen"]
+    persen = st.get("persen") or MODEL_30S["still_kenburns_persen"]
+    pusat = tuple(st.get("bidik") or (0.5, 0.5))
     beku = _tulis_mp4((np.asarray(still_pakai.perbesar(
-        penuh, i / max(1, n - 1), persen, label)) for i in range(n)),
-        out_mp4, "still")
+        penuh, i / max(1, n - 1), persen, label, pusat))
+        for i in range(n)), out_mp4, "still")
     return {"kode": beat.get("kode"), **vonis, "mode_still": "fullscreen",
             "aset": st["aset"], "aset_ref": st.get("aset_ref"),
             "label_ai_layar": label,
             "asal_aset": beat.get("asal_aset") or [],
             "durasi_detik": float(dur), "subtitle_terbakar": False,
-            "gerak": {"jenis": "perbesar-linear-tengah",
-                      "persen": persen}, "layar_beku_detik": beku,
+            "gerak": {"jenis": "perbesar-linear-tengah"
+                      if pusat == (0.5, 0.5) else "perbesar-linear-bidik",
+                      "persen": persen, "pusat": list(pusat)},
+            "layar_beku_detik": beku,
             "qc_kontinuitas": "08-qc/continuity-review (belum "
                               "dijalankan renderer)",
             "jalur_render": "render_frame_peta.py --beat beat.json "

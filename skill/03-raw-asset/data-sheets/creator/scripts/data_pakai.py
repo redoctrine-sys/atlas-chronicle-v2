@@ -59,6 +59,7 @@ TEKS_MIN_PX = 40
 # WIB "fontnya terlalu besar. Minta juga deskripsi"], px pada 2048 [TEST]
 JUDUL_SCROLL_PX, DESKRIPSI_PX, DESKRIPSI_MIN_PX = 50, 38, 32
 KATA_PER_DETIK = 3.0         # semua kata di scroll harus sempat dibaca
+QUOTE_KATA_PER_DETIK = 4.0   # kutipan tanpa narator yang menyaingi [UJI]
 
 
 def jenis_data(beat):
@@ -98,11 +99,24 @@ def kurang_data(beat):
         out = ["kutipan.%s kosong" % k for k in ("teks", "sumber")
                if not str(q.get(k) or "").strip()]
         h = q.get("hening_detik", 0)
+        tahan = q.get("tahan_detik")
+        if tahan is not None:
+            # pengecualian satu beat, bukan aturan baru: wajib vonis
+            n = len(("%s %s" % (q.get("teks"), q.get("sumber"))).split())
+            if not str(q.get("vonis_tahan") or "").strip():
+                out.append("kutipan.tahan_detik tanpa vonis_tahan")
+            if not n / QUOTE_KATA_PER_DETIK <= tahan <= QUOTE_DETIK:
+                out.append("kutipan.tahan_detik %r: %d kata butuh %.1f "
+                           "sampai %g detik" % (tahan, n, n
+                                                / QUOTE_KATA_PER_DETIK,
+                                                QUOTE_DETIK))
+        else:
+            tahan = QUOTE_DETIK
         if h not in (0, HENING_DETIK) or beat.get("durasi_detik") \
-                != h + QUOTE_DETIK:
+                != h + tahan:
             out.append("durasi quote %r wajib hening (0 atau %g) + %g "
                        "detik" % (beat.get("durasi_detik"), HENING_DETIK,
-                                  QUOTE_DETIK))
+                                  tahan))
         return out
     if jenis == "lembar" and not beat.get("aset_ref"):
         return ["aset_ref lembar data kosong"]

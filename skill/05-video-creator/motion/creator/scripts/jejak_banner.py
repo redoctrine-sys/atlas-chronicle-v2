@@ -89,7 +89,8 @@ def titik_busur(a, b, lengkung=LENGKUNG):
 
 
 def gambar_jejak(base, a, b, fraksi, warna=(178, 34, 34),
-                 radius=RADIUS_TITIK, jarak=JARAK_TITIK):
+                 radius=RADIUS_TITIK, jarak=JARAK_TITIK, balik=False,
+                 lengkung=LENGKUNG):
     """Gambar titik bulat-bulat sejauh fraksi 0..1; kembalikan ujung.
 
     Draw-on bertahap mengikuti kata pemicu VO; fraksi 0 = belum ada
@@ -99,7 +100,7 @@ def gambar_jejak(base, a, b, fraksi, warna=(178, 34, 34),
     sesudah jejak di layer yang sama).
     """
     fraksi = min(1.0, max(0.0, fraksi))
-    pts = titik_busur(a, b)
+    pts = titik_busur(a, b, -lengkung if balik else lengkung)
     total, akum = 0.0, [0.0]
     for p, q in zip(pts, pts[1:]):
         total += math.hypot(q[0] - p[0], q[1] - p[1])

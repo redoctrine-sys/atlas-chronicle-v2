@@ -808,6 +808,9 @@ class Adapter:
                     "hilang_setelah_detik":
                         w["hilang_setelah_detik"],
                     "status_kunci": MASK_STATUS_KUNCI}
+            if w.get("lanjutan") is not None:
+                area["lanjutan"] = self._wash_lanjutan(
+                    kode, negara, w["lanjutan"])
             if w.get("kata_pemicu_hilang"):
                 self.hilang_di_kata(kode, beat, area,
                                     w["kata_pemicu_hilang"])
@@ -838,6 +841,26 @@ class Adapter:
                 area["mask_panel_geo"] = per_geo
             out.append(area)
         return out
+
+    def _wash_lanjutan(self, kode, negara, lanjut):
+        """Wash yang diteruskan dari beat sebelumnya (tidak menyapu
+        ulang): beat sebelumnya wajib menampilkan negara yang sama."""
+        beats = self.plan.get("beats") or []
+        n = next((i for i, b in enumerate(beats)
+                  if b.get("kode") == kode), 0)
+        if n == 0 or negara not in (beats[n - 1].get("mask") or []):
+            raise TolakBeat(
+                f"{kode}: wash {negara!r} lanjutan, tapi beat "
+                "sebelumnya tidak menampilkan wash itu")
+        sisa = lanjut.get("sisa") if isinstance(lanjut, dict) else None
+        turun = lanjut.get("turun_detik", 1.0) \
+            if isinstance(lanjut, dict) else None
+        if not _num(sisa) or not 0.3 <= sisa <= 1 \
+                or not _num(turun) or turun <= 0:
+            raise TolakBeat(
+                f"{kode}: wash {negara!r} lanjutan wajib {{sisa 0,3-1, "
+                "turun_detik > 0}")
+        return {"sisa": sisa, "turun_detik": turun}
 
     def _jalan_sorot(self, kode, beat, s):
         """{dari, ke, kata_pemicu} -> jalur menyala antarkota lewat
@@ -889,7 +912,8 @@ class Adapter:
         for l in labels:
             n = fakta_peta.nama_sungai(l["teks"])
             if l["kelas"] == "sungai" and fakta_peta.disebut(
-                    n, beat.get("vo")):
+                    n, beat.get("vo")) \
+                    and all(x["nama"] != n for x in out):
                 detik, _est = self.disebut_vo(kode, beat, n)
                 out.append({"nama": n, "mulai_detik": detik,
                             "durasi_detik": 1.5,
@@ -1350,6 +1374,19 @@ class Adapter:
                                  "label_ai": self._label_ai(kode, ref),
                                  "durasi_detik": float(dur)},
                        "asal_aset": asal})
+        bidik = (beat.get("still") or {}).get("bidik")
+        if bidik is not None:   # titik tujuan kamera, bawaan tengah
+            if not (isinstance(bidik, (list, tuple)) and len(bidik) == 2
+                    and all(_num(v) and 0 <= v <= 1 for v in bidik)):
+                raise TolakBeat(f"{kode}: still.bidik {bidik!r} wajib "
+                                "[x, y] 0..1")
+            kepala["still"]["bidik"] = list(bidik)
+            persen = beat["still"].get("persen")
+            if persen is not None:   # [UJI] kamera mendekat ke sasaran
+                if not (_num(persen) and 0 < persen <= 15):
+                    raise TolakBeat(f"{kode}: still.persen {persen!r} "
+                                    "wajib lebih dari 0, paling besar 15")
+                kepala["still"]["persen"] = persen
         if beat.get("tahun_layar") is not None:
             self.tahun_prev = beat["tahun_layar"]
         return kepala
@@ -1557,6 +1594,9 @@ class Adapter:
                     s["lonlat"][0], s["lonlat"][1], panel[0]),
                 "lonlat": list(s["lonlat"]),
                 "tinggi": s.get("tinggi", UKURAN_DEFAULT),
+                "mulai_detik": self.disebut_vo(
+                    kode, beat, s["kata_pemicu"])[0]
+                if _num(beat.get("durasi_detik")) else 0.0,
                 "pihak": list(s["pihak"]),
                 "kata_pemicu": s["kata_pemicu"],
                 "vo": beat.get("vo") or "",
@@ -1991,9 +2031,39 @@ class Adapter:
                 f"{kode}: pasukan {pihak!r} "
                 "jejak.durasi_detik wajib >0 bila "
                 "dinyatakan")
+        henti = jejak.get("henti", 1.0)
+        if not _num(henti) or not 0.3 <= henti <= 1:
+            raise TolakBeat(
+                f"{kode}: pasukan {pihak!r} jejak.henti {henti!r} "
+                "wajib 0,3 sampai 1 (bagian rute yang ditempuh)")
+        lengkung = jejak.get("lengkung", 0.12)
+        if not _num(lengkung) or not 0.12 <= lengkung <= 0.35:
+            raise TolakBeat(
+                f"{kode}: pasukan {pihak!r} jejak.lengkung {lengkung!r} "
+                "wajib 0,12 (bawaan terkunci) sampai 0,35")
+        laju = jejak.get("laju")
+        if laju not in (None, "rata"):
+            raise TolakBeat(
+                f"{kode}: pasukan {pihak!r} jejak.laju {laju!r} "
+                "hanya 'rata' atau kosong")
+        a, z = out["dari"]["xy_panel"][-1], out["ke"]["xy_panel"][-1]
+        lama = durasi or float(beat["durasi_detik"]) - mulai
+        # puncak: laju rata 1/(1-0,15), ease cubic 3 kali rata-rata
+        puncak = math.dist(a, z) * henti / lama * (
+            1.18 if laju == "rata" else 3.0)
+        if laju == "rata" and puncak > gerak_pakai.LAJU_MAKS:
+            raise TolakBeat(
+                f"{kode}: banner {pasukan.get('unit_id')!r} "
+                f"{puncak:.0f} px/detik, batas "
+                f"{gerak_pakai.LAJU_MAKS:.0f}")
         out.update({
             "kata_pemicu": kata, "mulai_detik": mulai,
             "mulai_estimated": est,
+            **({"laju": laju} if laju else {}),
+            **({} if lengkung == 0.12 else {"lengkung": lengkung}),
+            **({} if henti == 1 else {"henti": henti}),
+            **({"busur_balik": True} if jejak.get("busur_balik")
+               is True else {}),
             "durasi_detik": durasi,
             "warna_rgb": list(warna),
             "vo_teks": beat.get("vo") or ""})
@@ -2351,6 +2421,11 @@ class Adapter:
                 "vo": beat.get("vo") or "",
                 "kontak": bool(kontak_tanda),
                 "kontak_tanda": kontak_tanda,
+                # Chip tanggal; dulu hilang diam-diam di war/micro.
+                "chip": [{"detik": float(c["detik"]),
+                          "teks": str(c["teks"]),
+                          "tahun_berubah": bool(c.get("tahun_berubah"))}
+                         for c in beat.get("chip_tengah") or []],
                 "transisi": "cut"})
             if gerak:
                 kepala["gerak_peta"] = self.gerak_peta(

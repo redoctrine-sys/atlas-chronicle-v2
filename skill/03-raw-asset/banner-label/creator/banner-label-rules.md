@@ -540,6 +540,52 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   tampilkan sebagai terkunci sebelum vonis kunci set tersendiri.
   Banner Mongol composite di contoh pun aset UJI.
 
+- Dua isian opsional `jejak` [UJI 2026-12-29, blok 4 baris 14]:
+  `henti` 0,3 sampai 1 = bagian rute yang ditempuh; dipakai saat
+  narasi bilang pasukan mendekat, belum sampai, dan supaya beberapa
+  banner tidak menumpuk di satu kota. `busur_balik: true` = busur ke
+  sisi lain, misalnya supaya rute tetap di tepi barat sungai.
+
+## Kapan banner kain dipakai [vonis Skipper 2026-12-29 17:13 WIB]
+
+Vonis persis, menjawab usul memakai banner di blok 4 baris 14: "ini
+gak lebih baik menggunakannya pada map world zoomed?"
+
+**Blok 4 baris 14 [TERKUNCI Skipper 2026-12-29 17:52 WIB "Kunci
+banner"]:** pembawa banner Mongol versi b (v0.2.0-b, dipilih 17:38
+"Versi b"). Perbaikan helm, sudut kain, dan pita boleh masuk sebagai
+v0.3.0-b tanpa mengubah rupa lainnya.
+
+Penjabaran di bawah ini usulan penerap untuk semua blok dan episode;
+yang terkunci baru contoh blok 4 di atas.
+
+- **Pakai** bila narasi menyebut pasukan atau pemimpin bergerak jauh
+  (berangkat, berbaris, mendekat, mengirim pasukan) dan asalnya kota
+  lain. Urutannya: (1) banner kain + jejak titik di zoom peta dunia,
+  (2) potongan bersih, (3) blok pasukan di peta perang. Jumlah blok
+  pihak itu di (3) sama dengan jumlah banner di (1), atau blok
+  tambahannya punya sumber dan alasan tertulis.
+- **Jangan pakai** untuk gerakan di dalam satu medan perang, pasukan
+  yang diam, atau kapal (kapal memakai simbol kapal).
+- **Alasan wajib tertulis.** Beat yang narasinya menyebut gerakan
+  pasukan tetapi tidak memakai banner mengisi `alasan_tanpa_banner`.
+  Gate 04 memberi WARN bila kosong.
+- **Asal dan tujuan** kota bernama dengan lonlat dan sumber. Tidak
+  ada kota asal di sumber = jangan digambar.
+- **Jumlah** mengikuti narasi: satu banner per arah atau unit yang
+  disebut. Dua unit senegara wajib beda logo, dan logonya wajib lolos
+  anti-tabrakan warna kain. Tidak cukup logo yang jujur = kurangi
+  jumlah banner, jangan pinjam logo pihak lain.
+- **Gerak** pelan dan terus-menerus (`laju: rata`): berangkat di nama
+  pasukannya, sampai dekat kota saat kalimat selesai. Batas puncak
+  sama dengan blok pasukan, 260 px/detik; yang lebih cepat ditolak.
+  Blok 4 baris 14: sekitar 410 px dalam 4 detik, puncak 120.
+- **Peta bersih**: jalan dagang tidak digambar bersama jejak titik.
+  Jejak yang menimpa sungai digeser dengan `lengkung` (sampai 0,35).
+- **Wilayah asal** tetap terlihat tipis: wash dari beat sebelumnya
+  diteruskan dengan `lanjutan`, tidak menyapu ulang dan tidak hilang
+  mendadak di potongan. Batas tampil 2-5 detik tetap berlaku.
+- Tidak ada plakat nama negara yang sama di frame itu.
 
 ## Banner type + CoA + konsistensi unit [TERKUNCI Skipper 2026-12-28 16:44 WIB]
 

@@ -102,3 +102,27 @@ _m = _unit("u9", "mamluk", "hijau", "coa-m")
 _m["banner"]["sumber_coa"] = "flag"
 assert validasi_banner_unit([_m])
 print("test_banner_coa_konsistensi PASS")
+# Kolom baru 2026-12-29 (banner blok 4 baris 14): bawaan tidak berubah
+from jejak_banner import titik_busur  # noqa: E402
+from grammar_temporal_30s import (envelope_wash, laju_rata,  # noqa: E402
+                                  timing_wash)
+_a, _b = (0, 0), (0, 400)
+_t = Image.new("RGBA", (900, 500), (0, 0, 0, 0))
+assert gambar_jejak(_t.copy(), (400, 20), (400, 420), 0.5) == \
+    gambar_jejak(_t.copy(), (400, 20), (400, 420), 0.5, lengkung=LENGKUNG)
+_sisi = [max(abs(x) for x, _ in titik_busur(_a, _b, k))
+         for k in (LENGKUNG, 0.32)]
+assert _sisi[1] > 2 * _sisi[0]
+# laju rata: monoton, ujung 0/1, puncak 1/(1-0,15)
+_v = [laju_rata(i / 200) for i in range(201)]
+assert _v[0] == 0 and abs(_v[-1] - 1) < 1e-9
+assert max(q - p for p, q in zip(_v, _v[1:])) * 200 < 1.18
+assert all(q > p for p, q in zip(_v, _v[1:]))
+# wash lanjutan: penuh di frame 0, menipis, padam sesudah batas tampil
+_w = {"negara": "mongol", "disebut_vo_detik": 0.5,
+      "hilang_setelah_detik": 5,
+      "lanjutan": {"sisa": 0.5, "turun_detik": 1.2}}
+assert timing_wash(_w, 2.8)["hilang_mulai_detik"] == 5
+assert [round(envelope_wash(_w, t, 2.8)[0], 3)
+        for t in (0, 1.2, 4.9, 6.3)] == [1.0, 0.5, 0.5, 0.0]
+print("test_kolom_banner_blok4 PASS")

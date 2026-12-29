@@ -319,6 +319,13 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   (atau `deklarasi_warna.wash` pihak), tidak dikarang adapter/
   renderer. Jejak hanya pada `wujud: banner` beat peta kontinu;
   di war/micro/still FAIL (di sana troop + leader shield).
+  Opsional: `henti` 0,3–1 (berhenti sebelum tujuan), `busur_balik`,
+  `lengkung` 0,12–0,35, `laju: "rata"` (jalan terus, tolak >260 px/dtk).
+  Wash: `deklarasi_warna.wash[].lanjutan {sisa 0,3–1, turun_detik}` =
+  meneruskan wash beat sebelumnya, `penuh_detik` 0.
+  Beat yang narasinya menggerakkan pasukan tanpa banner mengisi
+  `alasan_tanpa_banner` (WARN bila kosong; aturan: banner-label-rules
+  "Kapan banner kain dipakai").
   Tanpa `jejak` = banner tanpa garis, sah hanya bila unit belum
   bergerak di beat itu.
 - `chip_tengah[]{detik, teks, tahun_berubah}` chip tahun

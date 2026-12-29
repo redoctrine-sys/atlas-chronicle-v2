@@ -34,7 +34,7 @@ WARN EFEK-/POPUP-/PERAN-TAK-TERGAMBAR).
 | warna, huruf, ukuran, detik transisi, gerak still, letak nama alam, letak kotak tahun, pelat "AI generated" | renderer, dari "Angka tampilan". Agent tidak mengatur dan tidak menulis ulang di plan |
 | tampilan tiap kalimat, kota yang tampil, kata pemicu, batas dua beat | agent, memakai aturan pilih di `shot-rules.md` |
 | kata naskah, tabel narasi tiap blok, penguncian gaya dan aset, biaya, menghapus berkas, mengubah aturan terkunci | Skipper |
-| push ke main | Claude boleh langsung bila paketnya lolos tes [izin Skipper 2026-12-29 16:20 WIB "Boleh langsung push"], kecuali ada berkas dihapus atau aturan terkunci berubah: itu tanya dulu. Agent lain tidak tercakup izin ini dan selalu tanya dulu |
+| push ke main | Claude boleh langsung bila paketnya lolos tes [izin Skipper 2026-12-29 17:02 WIB "Langsung push", atas pertanyaan "paket yang lolos tes langsung kupush, atau kutanya dulu tiap kali?"], kecuali ada berkas dihapus atau aturan terkunci berubah: itu tanya dulu. Agent lain tidak tercakup izin ini dan selalu tanya dulu |
 
 ### Blok baru, episode mana pun
 

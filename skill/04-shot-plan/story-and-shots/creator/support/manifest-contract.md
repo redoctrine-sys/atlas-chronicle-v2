@@ -22,6 +22,7 @@ stays readable.
 | `subtitle_dibakar_di` | [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"] wajib `"07-assembly"`: burn-in subtitle pemiliknya assembly 07 |
 | `subtitle_terbakar` + `mode_uji` | segmen 05 wajib `subtitle_terbakar: false`; `true` hanya sah bersama `mode_uji: true` (pratinjau UJI), selain itu FAIL. Boleh di header dan/atau beat |
 | `status_kunci` | [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"] `{mask: "TEST", banner: "UJI"}`: mask wilayah TEST dan set banner dua layer UJI, keduanya **belum dikunci**; klaim `"terkunci"`/`"locked"` untuk salah satunya FAIL |
+| `kunci_narasi` | opsional; ada sesudah Skipper menyetujui tabel narasi blok itu. `{status, vonis, yang_dikunci, tidak_ikut, baris[{no, kode, kalimat, tampil, isi, mulai_detik, selesai_detik}]}`. Yang terkunci: kalimat mana tampil sebagai apa, isinya, dan berapa detik. Mengubahnya butuh vonis baru Skipper. Gambar pengganti dengan isi yang sama boleh ditukar tanpa mengubah tabel. Contoh: plan blok05 v1.6.0 |
 
 ## Beat (mandatory)
 

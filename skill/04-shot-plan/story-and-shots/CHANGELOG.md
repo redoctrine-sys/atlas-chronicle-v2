@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.31.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:09 WIB: "Oke setuju" (tabel narasi blok 5 dikunci).
+- What: Tabel narasi blok 5 (28 baris) [LOCKED] tercatat di plan blok05 v1.6.0 sebagai kunci_narasi; field-nya dijelaskan di manifest-contract. Gambar dan gerak kartu tokoh tetap UJI.
+- Why: Yang ingin dikunci Skipper: kalimat mana tampil sebagai apa dan berapa lama; agen lain harus bisa membacanya dari plan.
+- Tests: Kalimat dan detik 28 baris dicocokkan dengan 13 beat; shotplan_check sama seperti sebelumnya.
+
 ## [2.31.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 15:30 WIB: "Aku ganti kartu tokoh pakai 2 ini". Geraknya [UJI], belum dikunci.

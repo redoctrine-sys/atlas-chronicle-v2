@@ -76,7 +76,267 @@
    "beda_saat_bayar": "pelindung dan khalifah mati, al-Tusi mengukur planet"
   }
  ],
- "catatan": "Shot plan Blok 5 Baghdad II (air, buku, observatorium 1258-1260) dari naskah terkunci v2.10 sha 040d3639. DRAFT: still/kartu/scroll-isi/layer banner-nama Mongol masih celah create bernama, panel DEM UJI, mask TEST, collage/tile TEST. JN5 milik pembuka Blok 6, tidak masuk blok ini. v1.1.0: pembuka lima fase, durasi beat dan kartu subtitle mengikuti rekaman VO, mask Mercator UJI. v1.2.0: kota, sungai, dan jalan peta lulus cek fakta; label alam otomatis. v1.3.0: wash Mongol sesudah jatuhnya Baghdad memuat Irak; zoom B5-04 dan B5-06 sepanjang narasi; Tigris dan Efrat menyala di kata water, beat itu ditahan 0,8 detik supaya sorotnya sempat terlihat. v1.4.0: waktu subtitle, wash, jalur, dan sungai mengikuti jeda rekaman (vo-manifest v1.1.0), bukan jumlah huruf. v1.5.0 [UJI]: transisi kartu tokoh (B5-02 dan B5-12 layar penuh, B5-10 al-Tusi di peta); al-Tusi diperkenalkan layar penuh di B3-02, jadi dua kemunculannya di blok ini pengulangan; plakat MONGOL EMPIRE B5-10 ke selatan supaya kartu punya tempat. v1.6.0 [UJI]: B5-02 kartu mendatar; B5-10 kartu tegak al-Tusi; B5-11 ruang dalam observatorium; B5-12 still, bukan kartu; nyala Tigris di B5-04 padam di kata known.",
+ "catatan": "Shot plan Blok 5 Baghdad II (air, buku, observatorium 1258-1260) dari naskah terkunci v2.10 sha 040d3639. DRAFT: still/kartu/scroll-isi/layer banner-nama Mongol masih celah create bernama, panel DEM UJI, mask TEST, collage/tile TEST. JN5 milik pembuka Blok 6, tidak masuk blok ini. v1.1.0: pembuka lima fase, durasi beat dan kartu subtitle mengikuti rekaman VO, mask Mercator UJI. v1.2.0: kota, sungai, dan jalan peta lulus cek fakta; label alam otomatis. v1.3.0: wash Mongol sesudah jatuhnya Baghdad memuat Irak; zoom B5-04 dan B5-06 sepanjang narasi; Tigris dan Efrat menyala di kata water, beat itu ditahan 0,8 detik supaya sorotnya sempat terlihat. v1.4.0: waktu subtitle, wash, jalur, dan sungai mengikuti jeda rekaman (vo-manifest v1.1.0), bukan jumlah huruf. v1.5.0 [UJI]: transisi kartu tokoh (B5-02 dan B5-12 layar penuh, B5-10 al-Tusi di peta); al-Tusi diperkenalkan layar penuh di B3-02, jadi dua kemunculannya di blok ini pengulangan; plakat MONGOL EMPIRE B5-10 ke selatan supaya kartu punya tempat. v1.6.0 [UJI]: B5-02 kartu mendatar; B5-10 kartu tegak al-Tusi; B5-11 ruang dalam observatorium; B5-12 still, bukan kartu; nyala Tigris di B5-04 padam di kata known. Tabel narasi 28 baris [LOCKED]: lihat kunci_narasi.",
+ "kunci_narasi": {
+  "status": "LOCKED",
+  "vonis": "Skipper 2026-12-29 16:09 WIB \"Oke setuju\", atas saran: tabel 28 barisnya dikunci",
+  "yang_dikunci": "kalimat mana tampil sebagai apa, isinya, dan berapa detik",
+  "tidak_ikut": "gambar (UJI), gerak kartu tokoh (UJI), pengucapan, nada suara, mask, banner",
+  "baris": [
+   {
+    "no": 1,
+    "kode": "B5-R",
+    "kalimat": "In the city, the people who were left still had to eat.",
+    "tampil": "Rel timeline",
+    "isi": "Timeline episode, zoom ke Blok 5, membuka jadi gambar pasar satu layar",
+    "mulai_detik": 0,
+    "selesai_detik": 7.5
+   },
+   {
+    "no": 2,
+    "kode": "B5-01",
+    "kalimat": "In a looted city, somebody has to open the first shop.",
+    "tampil": "Still",
+    "isi": "Pedagang membuka lapak di jalan yang rusak",
+    "mulai_detik": 7.5,
+    "selesai_detik": 12.0
+   },
+   {
+    "no": 3,
+    "kode": "B5-01",
+    "kalimat": "Baghdad's markets reopened in 1258, on Mongol orders.",
+    "tampil": "Still",
+    "isi": "Gambar pasar yang sama, kamera mendekat pelan",
+    "mulai_detik": 12.0,
+    "selesai_detik": 17.7
+   },
+   {
+    "no": 4,
+    "kode": "B5-02",
+    "kalimat": "Some people had been spared.",
+    "tampil": "Kartu tokoh",
+    "isi": "Doquz Khatun dari dekat, kamera mulai mundur",
+    "mulai_detik": 17.7,
+    "selesai_detik": 20.4
+   },
+   {
+    "no": 5,
+    "kode": "B5-02",
+    "kalimat": "Hulagu's wife, Doquz Khatun, was a Christian,",
+    "tampil": "Kartu tokoh",
+    "isi": "Kamera sampai satu kartu penuh, namanya muncul tepat saat disebut",
+    "mulai_detik": 20.4,
+    "selesai_detik": 24.8
+   },
+   {
+    "no": 6,
+    "kode": "B5-02",
+    "kalimat": "and she had asked for the lives of the city's Christians.",
+    "tampil": "Kartu tokoh",
+    "isi": "Baris kedua muncul: umat Kristen Baghdad selamat",
+    "mulai_detik": 24.8,
+    "selesai_detik": 29.1
+   },
+   {
+    "no": 7,
+    "kode": "B5-03",
+    "kalimat": "So a Mongol queen had protected people",
+    "tampil": "Peta",
+    "isi": "Zoom dari peta dunia ke Irak",
+    "mulai_detik": 29.1,
+    "selesai_detik": 32.7
+   },
+   {
+    "no": 8,
+    "kode": "B5-03",
+    "kalimat": "that the caliph's walls could not.",
+    "tampil": "Peta",
+    "isi": "Wilayah Mongol diwarnai, Baghdad di dalamnya",
+    "mulai_detik": 32.7,
+    "selesai_detik": 35.3
+   },
+   {
+    "no": 9,
+    "kode": "B5-04",
+    "kalimat": "You may have heard that the Tigris ran black with ink from Baghdad's libraries.",
+    "tampil": "Peta",
+    "isi": "Zoom ke Baghdad, sungai Tigris menyala",
+    "mulai_detik": 35.3,
+    "selesai_detik": 41.5
+   },
+   {
+    "no": 10,
+    "kode": "B5-04",
+    "kalimat": "No known writer of the time says so.",
+    "tampil": "Peta",
+    "isi": "Nyala Tigris padam, sungainya kembali biasa",
+    "mulai_detik": 41.5,
+    "selesai_detik": 44.5
+   },
+   {
+    "no": 11,
+    "kode": "B5-05",
+    "kalimat": "The libraries were looted, but the black river is a later legend.",
+    "tampil": "Still",
+    "isi": "Guru dan murid di depan rak buku yang setengah kosong",
+    "mulai_detik": 44.5,
+    "selesai_detik": 50.0
+   },
+   {
+    "no": 12,
+    "kode": "B5-05",
+    "kalimat": "Within about two years, teachers were teaching again.",
+    "tampil": "Still",
+    "isi": "Gambar yang sama, kamera mendekat ke guru",
+    "mulai_detik": 50.0,
+    "selesai_detik": 53.4
+   },
+   {
+    "no": 13,
+    "kode": "B5-06",
+    "kalimat": "The deeper wound was quieter.",
+    "tampil": "Peta",
+    "isi": "Zoom pelan ke Baghdad",
+    "mulai_detik": 53.4,
+    "selesai_detik": 56.7
+   },
+   {
+    "no": 14,
+    "kode": "B5-06",
+    "kalimat": "It was water.",
+    "tampil": "Peta",
+    "isi": "Tigris dan Efrat menyala di kata water",
+    "mulai_detik": 56.7,
+    "selesai_detik": 59.6
+   },
+   {
+    "no": 15,
+    "kode": "B5-07",
+    "kalimat": "The fields around Baghdad lived on canals, and canals fill with mud.",
+    "tampil": "Still",
+    "isi": "Orang menggali lumpur di kanal",
+    "mulai_detik": 59.6,
+    "selesai_detik": 65.5
+   },
+   {
+    "no": 16,
+    "kode": "B5-07",
+    "kalimat": "People have to dig them out, by hand, again and again.",
+    "tampil": "Still",
+    "isi": "Gambar yang sama, kamera mendekat pelan",
+    "mulai_detik": 65.5,
+    "selesai_detik": 70.0
+   },
+   {
+    "no": 17,
+    "kode": "B5-08",
+    "kalimat": "Baghdad's canals had been failing before Hulagu came.",
+    "tampil": "Data sheet",
+    "isi": "Gulungan berisi fakta kanal Nahrawan",
+    "mulai_detik": 70.0,
+    "selesai_detik": 74.8
+   },
+   {
+    "no": 18,
+    "kode": "B5-08",
+    "kalimat": "How much damage Hulagu added is still argued.",
+    "tampil": "Data sheet",
+    "isi": "Data sheet yang sama ditahan",
+    "mulai_detik": 74.8,
+    "selesai_detik": 78.8
+   },
+   {
+    "no": 19,
+    "kode": "B5-09",
+    "kalimat": "But you cannot dig a canal with people who are dead.",
+    "tampil": "Still",
+    "isi": "Ladang kosong, kanal rusak, tidak ada orang",
+    "mulai_detik": 78.8,
+    "selesai_detik": 83.4
+   },
+   {
+    "no": 20,
+    "kode": "B5-09",
+    "kalimat": "After 1258, there were far fewer hands, and the fields began to go.",
+    "tampil": "Still",
+    "isi": "Gambar yang sama, kamera mendekat pelan",
+    "mulai_detik": 83.4,
+    "selesai_detik": 90.2
+   },
+   {
+    "no": 21,
+    "kode": "B5-10",
+    "kalimat": "And the astronomer?",
+    "tampil": "Peta",
+    "isi": "Baghdad dari dekat, tahun berganti ke 1259",
+    "mulai_detik": 90.2,
+    "selesai_detik": 92.2
+   },
+   {
+    "no": 22,
+    "kode": "B5-10",
+    "kalimat": "In 1259, Hulagu gave al-Tusi a hilltop at Maragha, to the north,",
+    "tampil": "Peta + kartu kecil",
+    "isi": "Peta melebar, kartu tegak al-Tusi muncul, garisnya ke Maragha, jalur dari Baghdad menyala",
+    "mulai_detik": 92.2,
+    "selesai_detik": 98.4
+   },
+   {
+    "no": 23,
+    "kode": "B5-10",
+    "kalimat": "and the money to build an observatory.",
+    "tampil": "Peta + kartu kecil",
+    "isi": "Ditahan, lalu kartunya menutup",
+    "mulai_detik": 98.4,
+    "selesai_detik": 101.2
+   },
+   {
+    "no": 24,
+    "kode": "B5-11",
+    "kalimat": "He filled it with instruments, scholars, and books.",
+    "tampil": "Still",
+    "isi": "Al-Tusi di dalam observatorium, dengan alat, sarjana, dan buku",
+    "mulai_detik": 101.2,
+    "selesai_detik": 105.4
+   },
+   {
+    "no": 25,
+    "kode": "B5-11",
+    "kalimat": "Some of those books, later writers say, came from the looted libraries.",
+    "tampil": "Still",
+    "isi": "Gambar yang sama, kamera mendekat pelan",
+    "mulai_detik": 105.4,
+    "selesai_detik": 110.6
+   },
+   {
+    "no": 26,
+    "kode": "B5-12",
+    "kalimat": "Rukn al-Din, the imam who had sheltered al-Tusi, was dead,",
+    "tampil": "Still",
+    "isi": "Al-Tusi mengukur planet di malam hari",
+    "mulai_detik": 110.6,
+    "selesai_detik": 116.0
+   },
+   {
+    "no": 27,
+    "kode": "B5-12",
+    "kalimat": "and so was the caliph whose fall al-Tusi had predicted.",
+    "tampil": "Still",
+    "isi": "Gambar yang sama, kamera mendekat pelan",
+    "mulai_detik": 116.0,
+    "selesai_detik": 120.0
+   },
+   {
+    "no": 28,
+    "kode": "B5-12",
+    "kalimat": "Al-Tusi was measuring the planets.",
+    "tampil": "Still",
+    "isi": "Gambar yang sama, sampai blok selesai",
+    "mulai_detik": 120.0,
+    "selesai_detik": 122.6
+   }
+  ]
+ },
  "beats": [
   {
    "kode": "B5-R",

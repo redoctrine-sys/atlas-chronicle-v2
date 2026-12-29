@@ -946,7 +946,7 @@
     }
    ],
    "jalan": {
-    "aset_ref": "env/world-vox",
+    "aset_ref": "env/road-fixture",
     "bbox": [
      38.0,
      29.0,

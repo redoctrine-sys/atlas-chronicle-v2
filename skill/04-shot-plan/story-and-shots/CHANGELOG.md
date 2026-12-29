@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.22.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Shot plan blok 5 v1.1.0 (lima fase pembuka, durasi menurut rekaman, peta pertama datang dari world, label regional di semua peta sekawasan, mask Mercator UJI); gate memakai `world_furniture_wajib` yang sama dengan adapter dan mewajibkan bbox aset jalan.
+- Why: Plan v1.0.0 lolos sebagian gate tetapi tidak bisa dirender.
+- Tests: run_fixtures 3/3 dan 240/240.
+
 ## [2.21.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """gvo_check.py — automatic items of gate G-VO over vo-manifest.json plus the VO folder. Manual items (pronunciation ASR, Skipper listening test) are never marked passed by this script; [TEST] items 11-14 do not hold G-VO pending Skipper's verdict, item 15 is DEFERRED to 08-qc. CLI flags are v1 tokens, unchanged; new flags are additive."""
-import argparse, hashlib, json, math, os, re, statistics, struct, sys, wave
+import argparse, hashlib, json, math, os, re, statistics, struct, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "creator", "scripts"))
+import audio_vo  # noqa: E402
 
 GAGAL = []
 
@@ -108,12 +112,12 @@ def main():
     if cocok == len(units):
         baris("LOLOS", f"kelengkapan & sha256: {cocok}/{len(units)} berkas cocok dengan manifest")
 
-    # 2. Keseragaman format WAV
+    # 2. Keseragaman format rekaman sumber
     fmt = set()
     for u in units:
         p = os.path.join(a.vo_dir, u["berkas"]) if u.get("berkas") else None
         if p and os.path.exists(p):
-            w = wave.open(p, "rb")
+            w = audio_vo.buka(p)
             fmt.add((w.getframerate(), w.getnchannels(), w.getsampwidth()))
             w.close()
     if len(fmt) == 1:
@@ -122,7 +126,7 @@ def main():
     elif fmt:
         baris("GAGAL", f"format tidak seragam: {sorted(fmt)}")
     else:
-        baris("GAGAL", "format WAV tidak terbaca pada unit mana pun")
+        baris("GAGAL", "format rekaman tidak terbaca pada unit mana pun")
 
     # 3. Pace terhadap target (agregat laju_naskah; per-unit hanya peringatan)
     # Basis DIUBAH Skipper 2026-12-11 (vo-rules 'Pace'):
@@ -263,7 +267,7 @@ def main():
         if rms is None and u.get("berkas"):
             p = os.path.join(a.vo_dir, u["berkas"])
             if os.path.exists(p):
-                w = wave.open(p, "rb")
+                w = audio_vo.buka(p)
                 n, kanal, lebar = w.getnframes(), w.getnchannels(), w.getsampwidth()
                 raw = w.readframes(n) if lebar == 2 else b""
                 w.close()

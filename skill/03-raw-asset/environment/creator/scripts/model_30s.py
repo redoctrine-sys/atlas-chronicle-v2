@@ -842,7 +842,7 @@ def cek_timing_furniture(panel, pemetaan=None,
             durasi_zoom_detik, (int, float)):
         lo = DURASI_ZOOM_30S * (1 - TOLERANSI_DURASI_ZOOM_30S)
         hi = DURASI_ZOOM_30S * (1 + TOLERANSI_DURASI_ZOOM_30S)
-        if durasi_zoom_detik > hi:
+        if durasi_zoom_detik > hi + 1e-6:
             gagal.append(
                 "timing furniture belakangan: durasi zoom "
                 "world->subjek %.1fs vs klip 30s %.1fs "
@@ -852,7 +852,7 @@ def cek_timing_furniture(panel, pemetaan=None,
                 "2026-12-28 label/font belakangan)"
                 % (durasi_zoom_detik, DURASI_ZOOM_30S, lo, hi,
                    durasi_zoom_detik / DURASI_ZOOM_30S))
-        elif durasi_zoom_detik < lo:
+        elif durasi_zoom_detik < lo - 1e-6:
             gagal.append(
                 "timing furniture terlalu awal: durasi zoom "
                 "world->subjek %.1fs vs klip 30s %.1fs "
@@ -1593,11 +1593,11 @@ def cek_subtitle_chip_30s(subtitle_kartu, chip,
     return out
 
 
-def cek_world_furniture(deklarasi):
+def cek_world_furniture(deklarasi, wajib=None):
     """Sonnet 9: samudra/graticule/kompas/atribusi wajib."""
     d = deklarasi if isinstance(deklarasi, dict) else {}
     out = []
-    for kunci in SONNET_WORLD_FURNITURE_WAJIB:
+    for kunci in wajib or SONNET_WORLD_FURNITURE_WAJIB:
         if not d.get(kunci):
             out.append(f"world furniture {kunci!r} hilang "
                        "(Sonnet 9)")
@@ -1607,6 +1607,28 @@ def cek_world_furniture(deklarasi):
                    "4.0 (Sonnet 9, lisensi)")
     return out
 
+
+
+# Di bawah span ini graticule, nama samudra, dan kompas sudah hilang
+# (grammar_temporal_30s._layer_world_furniture).
+SPAN_WORLD_FURNITURE_HILANG = 40.0
+
+
+def world_furniture_wajib(panel, wash=None):
+    """Unsur world_furniture yang wajib di beat ini. Peta yang tidak
+    pernah selebar dunia tidak punya samudra/graticule/kompas;
+    atribusi Cliopatria tetap wajib selama wash tampil (CC BY).
+    Panel tanpa bbox/span = dianggap world, bukan dilewati."""
+    lebar = []
+    for p in panel or []:
+        b = p.get("bbox") if isinstance(p, dict) else None
+        lebar.append(
+            b[2] - b[0] if isinstance(b, (list, tuple)) and len(b) == 4
+            else (p.get("span_deg") if isinstance(p, dict) else None)
+            or 360.0)
+    if not lebar or max(lebar) > SPAN_WORLD_FURNITURE_HILANG + 0.5:
+        return tuple(SONNET_WORLD_FURNITURE_WAJIB)
+    return ("atribusi",) if wash else ()
 
 
 def _wilayah_dikenal():
@@ -1702,6 +1724,7 @@ def cek_sonnet_1_9(labels=None, pins=None, panel=None,
     out += cek_subtitle_chip_30s(
         subtitle_kartu, chip, wajib_tanggal=wajib_tanggal,
         chip_tanggal=d.get("chip_tanggal"))              # 8
-    if world_furniture is not None:
-        out += cek_world_furniture(world_furniture)      # 9
+    wajib9 = world_furniture_wajib(panel, wash)
+    if wajib9:
+        out += cek_world_furniture(world_furniture, wajib9)  # 9
     return out

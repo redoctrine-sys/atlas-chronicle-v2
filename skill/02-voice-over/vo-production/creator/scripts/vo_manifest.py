@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """vo_manifest.py — writes vo-manifest.json, the single downstream timing ruler, from the locked script plus VO files. Deterministic, stdlib only. CLI flags and manifest field names are v1 data-format tokens, unchanged; new flags/fields are additive."""
-import argparse, datetime, hashlib, json, math, os, re, struct, sys, wave
+import argparse, datetime, hashlib, json, math, os, re, struct, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import audio_vo  # noqa: E402
 
 WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
 # Line codes: P01, B1-01, B1-02a, JN1, PA05a, S01 ... (script-forge stage
@@ -292,7 +295,7 @@ def ukur_wav(path):
     per-unit loudness-lane proxy (not integrated LUFS; assembly owns the
     master loudnorm). 16-bit WAV only; other widths measure duration only.
     """
-    w = wave.open(path, "rb")
+    w = audio_vo.buka(path)
     rate, kanal, lebar = w.getframerate(), w.getnchannels(), w.getsampwidth()
     n = w.getnframes()
     raw = w.readframes(n) if lebar == 2 else b""
@@ -342,6 +345,15 @@ def baca_manifest_lama(path):
     return lama
 
 
+def naskah_terkunci(status):
+    """Dua bentuk baris STATUS yang dipakai naskah: Inggris (templat
+    01) dan Indonesia (naskah v2.10). Kata "terkunci" tanpa "dikunci
+    Skipper" bukan bukti."""
+    s = (status or "").strip().upper()
+    return s.startswith("LOCKED BY SKIPPER") or bool(
+        re.match(r"TERKUNCI\b.*\bDIKUNCI SKIPPER\b", s))
+
+
 def main():
     ap = argparse.ArgumentParser(description="Penulis vo-manifest.json (produksi-vo)")
     ap.add_argument("--naskah", required=True)
@@ -383,9 +395,9 @@ def main():
     naskah_status = m_status.group(1).strip() if m_status else None
 
     rows = parse_naskah(a.naskah, napas_dtk)
-    if not a.hanya_id and not (naskah_status or "").upper().startswith("LOCKED BY SKIPPER"):
+    if not a.hanya_id and not naskah_terkunci(naskah_status):
         sys.exit(f"naskah belum terkunci (STATUS: {naskah_status!r}) — batch VO penuh hanya dari "
-                 "naskah LOCKED BY SKIPPER; uji pace memakai --hanya-id")
+                 "naskah LOCKED BY SKIPPER / TERKUNCI ... dikunci Skipper; uji pace memakai --hanya-id")
     hanya_id = None
     if a.hanya_id:
         hanya_id = [s.strip() for s in a.hanya_id.split(",") if s.strip()]
@@ -457,16 +469,22 @@ def main():
     napas_polos = 0
     for i, row in enumerate(rows):
         id_baris, teks_kanon = row["id_baris"], row["teks_kanon"]
-        nama = id_baris + ".wav"
-        path = os.path.join(a.vo_dir, nama)
-        if not os.path.exists(path):
-            hilang.append(nama)
+        try:
+            path = audio_vo.cari(a.vo_dir, id_baris)
+        except ValueError as e:
+            sys.exit(str(e))
+        if path is None:
+            hilang.append(id_baris + " (.wav/.mp3)")
             continue
+        nama = os.path.basename(path)
         teks_tts = tts_lines[i] if tts_lines else teks_kanon
         if tts_lines and re.search(r"\[[^\]]*\]", teks_tts):
             print(f"[WARNING] {id_baris}: teks_tts memuat kurung [...] — flag redaksi ikut terkirim ke TTS?",
                   file=sys.stderr)
-        ukur = ukur_wav(path)
+        try:
+            ukur = ukur_wav(path)
+        except (OSError, ValueError, EOFError) as e:
+            sys.exit(f"{id_baris}: rekaman tidak terbaca: {e}")
         durasi, hening = ukur["durasi_dtk"], ukur["hening_ekor_dtk"]
         format_set.add(ukur["format"])
         sha = hashlib.sha256(open(path, "rb").read()).hexdigest()

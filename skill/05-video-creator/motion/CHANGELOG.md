@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.31.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Syarat sekuens yang tidak butuh menggambar frame (kepadatan label, georeferensi, kamera, timing, Sonnet 1-9) jadi satu fungsi `cek_sebelum_render` yang dipanggil renderer dan adapter; bbox jalan wajib cocok dengan aset.
+- Why: Empat beat peta lolos gate 04 dan adapter lalu baru ditolak renderer.
+- Tests: test_plan_ke_beat, test_peta_diam_zoom_pelan, test_mask_panel lulus.
+
 ## [1.30.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.35.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: `buat_mask_panel.py --plan/--masuk-manifest` membuat semua mask Mercator yang diminta satu shot plan; lubang poligon di bawah 24/1920 lebar frame diisi dan dicatat; garis border tidak lagi digambar di tepi layar saat wilayah terpotong frame; bbox kedua aset jalan dicatat di MANIFEST dan `cek_bbox_plan(wajib=True)` menolak jalan tanpa bbox; `world_furniture_wajib` menurut lebar panel; toleransi pembulatan durasi zoom; lima mask Mercator Mongol 1258 (UJI).
+- Why: Render blok 5 dengan aset asli menunjukkan simpul jalan meleset 36 px dari pin kota, bingkai merah di tepi layar, dan bercak di dalam wash.
+- Tests: review-qc/tests/test_letak_dan_tepi.py 6/6, motion/tests/test_mask_panel.py lulus.
+
 ## [6.34.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

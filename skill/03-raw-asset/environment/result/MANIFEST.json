@@ -81,6 +81,12 @@
  },
  {
   "name": "road/20261226-baghdad-environment-road-zoom-luas-alpha.png",
+  "bbox": [
+   33,
+   28,
+   56,
+   39
+  ],
   "size": 121231,
   "sha256": "d04f22acd11333a2d1ab175a8d502fbbacd1d44602efe701ff301bd9a7be70ca",
   "licence": "own code-drawn alpha layer (project); schematic routes between locked city coordinates, not historical-path claim",
@@ -90,6 +96,12 @@
  },
  {
   "name": "road/20261226-baghdad-environment-road-zoom-dekat-alpha.png",
+  "bbox": [
+   38,
+   30,
+   50,
+   36.5
+  ],
   "size": 130443,
   "sha256": "03847c69b3f7bf52552e3a96d0fc6f9365a63052c997ee8cbda90bb6a943c273",
   "licence": "own code-drawn alpha layer (project); schematic routes between locked city coordinates, not historical-path claim",
@@ -772,5 +784,85 @@
   "resep": "palet-v4",
   "jenis_base": "polos",
   "frame_km_panel": 33480.0
+ },
+ {
+  "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-world-mercator-uji.png",
+  "size": 11259,
+  "sha256": "d21b0ced724570242dea5ced62ed6101b55b8503cb22319b369d67a900268507",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   -180.0,
+   -57.98480801923986,
+   180.0,
+   78.38485516080925
+  ]
+ },
+ {
+  "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-span120-uji.png",
+  "size": 26949,
+  "sha256": "887ee3f7adad60a201a9f38986364feab6df1ad668b5ca41e573288332ffec03",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   -42.000732421875,
+   -1.742437655748074,
+   77.991943359375,
+   54.7816821000196
+  ]
+ },
+ {
+  "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-span64-uji.png",
+  "size": 19714,
+  "sha256": "fa8130e90e1f4e5befb22fc5c682afb8d795119af9278c5183cf854bbe7536aa",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   3.350830078125,
+   17.113886416282014,
+   67.34619140625,
+   46.99524110694595
+  ]
+ },
+ {
+  "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-span40-uji.png",
+  "size": 18343,
+  "sha256": "136509f0a0c94026e57bd45cc0abb99920250ab57a0d1594af5b662dfb0640c6",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   24.356689453125,
+   23.43521411110719,
+   64.3524169921875,
+   42.187829010590825
+  ]
+ },
+ {
+  "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-span24-uji.png",
+  "size": 14918,
+  "sha256": "4b7e7c0bcbafe7c09d88548714056471113b303d019d0106a47636d60c7934f7",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   32.354736328125,
+   27.495785872971293,
+   56.3543701171875,
+   38.76693348394694
+  ]
  }
 ]

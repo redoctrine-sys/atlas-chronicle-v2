@@ -25,6 +25,15 @@ Contoh:
       --bbox=16,34.5,40,46.2 --ukuran 2560x1440 --out-dir /tmp/mask \\
       --episode konstantinopel
 
+  # semua mask yang diminta satu shot plan (blok mana pun):
+  python3 buat_mask_panel.py --plan plan.json --out-dir ../../result/mask \
+      --masuk-manifest --out-plan plan-baru.json
+
+--plan membaca `mask_ref[]{negara,tahun}` dan `panel[]` tiap beat,
+membuat mask yang belum ada, dan menulis plan baru yang ref-nya
+sudah Mercator. Panel yang tidak disentuh wilayahnya = null.
+Pihak tanpa poligon = galat bernama, bukan mask karangan.
+
 Keluaran per panel: PNG mode L + .meta.json. Field `entri_manifest`
 di meta siap disalin ke MANIFEST environment: memuat proyeksi+bbox
 yang diwajibkan gate 04/adapter/renderer. Status selalu TEST: mask
@@ -79,7 +88,13 @@ def pilih_fitur(features, cid, nama, tahun):
     return cocok[0]
 
 
-def raster(geometri, bbox, ukuran, potong=None):
+# Lubang poligon yang di layar lebih kecil dari ini (bagian lebar
+# frame, 24 px pada 1920) habis tertutup garis border dua sisi dan
+# tampil sebagai bercak, bukan enklave; diisi dan dicatat di meta.
+LUBANG_MIN_FRAK = 24 / 1920.0
+
+
+def raster(geometri, bbox, ukuran, potong=None, catatan=None):
     """Poligon lon/lat -> mask L Mercator bbox pada `ukuran`."""
     w, h = ukuran[0] * SS, ukuran[1] * SS
     atas, bawah = _merc(bbox[3]), _merc(bbox[1])
@@ -98,8 +113,13 @@ def raster(geometri, bbox, ukuran, potong=None):
             if luar[:, 0].max() + geser < bbox[0] \
                     or luar[:, 0].min() + geser > bbox[2]:
                 continue
-            fill_part(kanvas, px(luar, geser),
-                      [px(x, geser) for x in lubang])
+            dalam = [px(x, geser) for x in lubang]
+            besar = [x for x in dalam
+                     if np.ptp(x, axis=0).max() >= LUBANG_MIN_FRAK * w]
+            if catatan is not None:
+                catatan["lubang_kecil_diisi"] = catatan.get(
+                    "lubang_kecil_diisi", 0) + len(dalam) - len(besar)
+            fill_part(kanvas, px(luar, geser), besar)
     if potong:
         lon, lat = potong
         x, y = px(np.array([[lon, lat]], float), 0.0)[0]
@@ -119,7 +139,8 @@ def buat(fitur, cid, tahun, bbox, ukuran, label, out_dir, episode,
          tanggal, sumber):
     # Suriah dilepas dari mamluk 1258 (sama dengan mask Robinson).
     potong = (33.5, 31.6) if (cid, tahun) == ("mamluk", 1258) else None
-    im = raster(fitur["geometry"], bbox, ukuran, potong)
+    catatan = {}
+    im = raster(fitur["geometry"], bbox, ukuran, potong, catatan)
     isi = np.asarray(im) > 127
     if not isi.any():
         raise ValueError("%s %d tidak menyentuh panel %s"
@@ -146,17 +167,87 @@ def buat(fitur, cid, tahun, bbox, ukuran, label, out_dir, episode,
         "to_year": p.get("to_year", p.get("ToYear")),
         "koreksi": KOREKSI.get((cid, tahun), ""),
         "ukuran_px": list(ukuran), "panel": label,
-        "px_penuh": int(isi.sum()), "entri_manifest": entri}
+        "px_penuh": int(isi.sum()), **catatan,
+        "entri_manifest": entri}
     path.with_suffix(".meta.json").write_text(json.dumps(
         meta, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
 
 
+def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
+              masuk_manifest):
+    """Buat mask semua beat plan; -> (plan baru, daftar entri)."""
+    base = {e["name"]: e for e in json.loads(
+        (RESULT.parent / "MANIFEST.json").read_text(encoding="utf-8"))}
+    jadi, baru = {}, []
+
+    def satu(cid, tahun, ref):
+        kunci = (cid, tahun, ref)
+        if kunci in jadi:
+            return jadi[kunci]
+        meta = RESULT.parent / (ref[:-4] + ".meta.json")
+        if ref not in base or not meta.is_file():
+            raise ValueError("panel %r tidak ada di MANIFEST atau tanpa "
+                             ".meta.json" % ref)
+        bbox, uk, label = panel_dari_meta(meta)
+        f = pilih_fitur(fitur, cid, PETA_NAMA.get(cid), tahun)
+        akhir = "-mask-%s-%d-mercator-%s.png" % (cid, tahun, label)
+        ada = [n for n in base if n.endswith(akhir)]
+        if ada:
+            jadi[kunci] = ada[0]
+            return ada[0]
+        try:
+            path = buat(f, cid, tahun, bbox, uk, label, out_dir,
+                        episode, tanggal, sumber)
+        except ValueError as e:
+            if "tidak menyentuh panel" not in str(e):
+                raise
+            jadi[kunci] = None
+            return None
+        entri = json.loads(path.with_suffix(".meta.json").read_text(
+            encoding="utf-8"))["entri_manifest"]
+        baru.append(entri)
+        jadi[kunci] = entri["name"]
+        print("TEST", path)
+        return entri["name"]
+
+    for b in plan.get("beats") or []:
+        panel = [p.get("base_ref") for p in b.get("panel") or []]
+        for mr in b.get("mask_ref") or []:
+            if not panel:
+                raise ValueError("%s: mask_ref tanpa panel"
+                                 % b.get("kode"))
+            lama = {mr.get("ref"), *(mr.get("mask_panel_ref") or [])}
+            refs = [satu(mr["negara"], mr["tahun"], p) for p in panel]
+            if refs[-1] is None:
+                raise ValueError(
+                    "%s: %s %s tidak terlihat di panel akhir %s"
+                    % (b.get("kode"), mr["negara"], mr["tahun"],
+                       panel[-1]))
+            mr["ref"], mr["mask_panel_ref"] = refs[-1], refs
+            ar = b.get("aset_ref")
+            if isinstance(ar, list):
+                b["aset_ref"] = [x for x in ar if x not in lama] \
+                    + [refs[-1]]
+    if masuk_manifest and baru:
+        p = RESULT.parent / "MANIFEST.json"
+        isi = json.loads(p.read_text(encoding="utf-8")) + baru
+        p.write_text(json.dumps(isi, indent=1, ensure_ascii=False)
+                     + "\n", encoding="utf-8")
+    return plan, baru
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--pihak", action="append", required=True,
+    ap.add_argument("--plan", help="shot plan: buat semua mask yang "
+                                   "dimintanya")
+    ap.add_argument("--out-plan", help="plan dengan ref mask baru")
+    ap.add_argument("--masuk-manifest", action="store_true",
+                    help="tambahkan entri ke MANIFEST environment "
+                         "(out-dir wajib result/mask)")
+    ap.add_argument("--pihak", action="append", default=[],
                     help='id kanonik, atau id="Name" Cliopatria')
-    ap.add_argument("--tahun", type=int, required=True)
+    ap.add_argument("--tahun", type=int)
     ap.add_argument("--poligon", default=str(POLIGON))
     ap.add_argument("--cliopatria")
     ap.add_argument("--panel-meta", action="append", default=[])
@@ -171,6 +262,25 @@ def main():
         sumber = a.cliopatria or a.poligon
         fitur = json.loads(pathlib.Path(sumber).read_text(
             encoding="utf-8"))["features"]
+        tanggal = a.tanggal or datetime.date.today().strftime("%Y%m%d")
+        if a.masuk_manifest and pathlib.Path(a.out_dir).resolve() \
+                != RESULT.resolve():
+            raise ValueError("--masuk-manifest hanya untuk --out-dir "
+                             "%s" % RESULT)
+        if a.plan:
+            os.makedirs(a.out_dir, exist_ok=True)
+            plan, baru = dari_plan(
+                json.loads(pathlib.Path(a.plan).read_text(
+                    encoding="utf-8")), fitur, a.out_dir, a.episode,
+                tanggal, pathlib.Path(sumber).name, a.masuk_manifest)
+            if a.out_plan:
+                pathlib.Path(a.out_plan).write_text(json.dumps(
+                    plan, indent=1, ensure_ascii=False) + "\n",
+                    encoding="utf-8")
+            print("mask baru:", len(baru))
+            return 0
+        if not a.pihak or a.tahun is None:
+            raise ValueError("beri --plan, atau --pihak dan --tahun")
         panel = [panel_dari_meta(m) for m in a.panel_meta]
         if a.bbox:
             b = [float(x) for x in a.bbox.split(",")]
@@ -183,15 +293,26 @@ def main():
                 raise ValueError("panel %s bbox/ukuran tidak sah: "
                                  "%r %r" % (label, b, uk))
         os.makedirs(a.out_dir, exist_ok=True)
-        tanggal = a.tanggal or datetime.date.today().strftime("%Y%m%d")
+        baru = []
         for ph in a.pihak:
             cid, _, nama = ph.partition("=")
             f = pilih_fitur(fitur, cid, nama or PETA_NAMA.get(cid),
                             a.tahun)
             for b, uk, label in panel:
-                print("TEST", buat(f, cid, a.tahun, b, uk, label,
-                                   a.out_dir, a.episode, tanggal,
-                                   pathlib.Path(sumber).name))
+                path = buat(f, cid, a.tahun, b, uk, label,
+                            a.out_dir, a.episode, tanggal,
+                            pathlib.Path(sumber).name)
+                print("TEST", path)
+                baru.append(json.loads(path.with_suffix(
+                    ".meta.json").read_text(encoding="utf-8"))
+                    ["entri_manifest"])
+        if a.masuk_manifest:
+            p = RESULT.parent / "MANIFEST.json"
+            nama = {e["name"] for e in baru}
+            isi = [e for e in json.loads(p.read_text(encoding="utf-8"))
+                   if e["name"] not in nama] + baru
+            p.write_text(json.dumps(isi, indent=1, ensure_ascii=False)
+                         + "\n", encoding="utf-8")
     except (ValueError, OSError, KeyError) as e:
         print("FAIL buat_mask_panel:", e, file=sys.stderr)
         return 1

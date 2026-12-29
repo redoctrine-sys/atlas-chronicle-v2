@@ -2033,37 +2033,12 @@ def _layer_banner_jejak(banners, beat, panel, e, span, t,
     return np.asarray(layer), info
 
 
-def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
-                   mode_uji=None, hanya_frame=None):
-    """Generator (t, frame_rgb, info) grammar temporal 30s.
-
-    Panel langkah di-warp coverage-nol antar langkah;
-    furniture (label/pin/jalan) digambar segar tiap frame
-    di atas hasil warp, wash lewat renderer opsi C dengan
-    alpha envelope per area.
-    """
-    def path(p):
-        if os.path.isabs(p):
-            return p
-        if p.startswith("skill/"):
-            return os.path.join(_ROOT, p)
-        return os.path.join(akar, p)
-
-    # Daftar izin flag + tolak flag mentah (flag-rules,
-    # vonis 2026-12-28 20:23), sebelum aset dibuka.
-    tolak_flag(beat, (akar,))
-    if mode_uji is None:
-        mode_uji = beat.get("mode_uji") is True
-    if beat.get("fps", FPS) != FPS:
-        raise ValueError(
-            "fps %r bukan %d: FPS ep2+ terkunci 24 "
-            "[LOCKED Skipper 2026-12-28 07:03 vonis 1]"
-            % (beat.get("fps"), FPS))
-    if beat.get("subtitle_terbakar") is True and not mode_uji:
-        raise ValueError(
-            "subtitle_terbakar true tanpa mode_uji: segmen "
-            "05 bersih, burn-in di 07-assembly [LOCKED "
-            "Skipper 2026-12-28 07:03 vonis 3]")
+def cek_sebelum_render(beat, ukuran=(1920, 1080)):
+    """Semua syarat sekuens yang bisa diukur tanpa menggambar frame:
+    kepadatan label, georeferensi, jalur kamera, upscale, timing, dan
+    Sonnet 1-9. Satu definisi renderer dan adapter, supaya beat yang
+    pasti ditolak renderer sudah ditolak saat plan dikonversi.
+    -> beat dengan panel satu anchor; ValueError bila gagal."""
     cek_kepadatan_label(beat)
     gagal_geo = cek_georeferensi_beat(beat, ukuran)
     if gagal_geo:
@@ -2103,6 +2078,41 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         if gagal_sonnet:
             raise ValueError("QC Sonnet 1-9 FAIL: "
                              + "; ".join(gagal_sonnet))
+    return beat
+
+
+def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
+                   mode_uji=None, hanya_frame=None):
+    """Generator (t, frame_rgb, info) grammar temporal 30s.
+
+    Panel langkah di-warp coverage-nol antar langkah;
+    furniture (label/pin/jalan) digambar segar tiap frame
+    di atas hasil warp, wash lewat renderer opsi C dengan
+    alpha envelope per area.
+    """
+    def path(p):
+        if os.path.isabs(p):
+            return p
+        if p.startswith("skill/"):
+            return os.path.join(_ROOT, p)
+        return os.path.join(akar, p)
+
+    # Daftar izin flag + tolak flag mentah (flag-rules,
+    # vonis 2026-12-28 20:23), sebelum aset dibuka.
+    tolak_flag(beat, (akar,))
+    if mode_uji is None:
+        mode_uji = beat.get("mode_uji") is True
+    if beat.get("fps", FPS) != FPS:
+        raise ValueError(
+            "fps %r bukan %d: FPS ep2+ terkunci 24 "
+            "[LOCKED Skipper 2026-12-28 07:03 vonis 1]"
+            % (beat.get("fps"), FPS))
+    if beat.get("subtitle_terbakar") is True and not mode_uji:
+        raise ValueError(
+            "subtitle_terbakar true tanpa mode_uji: segmen "
+            "05 bersih, burn-in di 07-assembly [LOCKED "
+            "Skipper 2026-12-28 07:03 vonis 3]")
+    beat = cek_sebelum_render(beat, ukuran)
     panel = beat["panel"]
     # Panel resolusi native, TIDAK resize turun ke frame:
     # detail panel perantara dipakai warp apa adanya

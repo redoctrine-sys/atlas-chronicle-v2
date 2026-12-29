@@ -69,6 +69,16 @@ def _dilasi(m, r):
 
 
 def _erosi(m, r):
+    # Tepi frame bukan batas wilayah: di luar frame dianggap
+    # lanjutan pixel tepi, supaya wilayah yang terpotong frame
+    # tidak dibingkai garis border sepanjang tepi layar.
+    if r and m.size:
+        return _erosi_dalam(np.pad(m, r, mode="edge"), r)[
+            r:-r, r:-r]
+    return m.copy()
+
+
+def _erosi_dalam(m, r):
     out = m.copy()
     for _ in range(r):
         out = out & _geser(out, 1, 0) & _geser(out, -1, 0) \

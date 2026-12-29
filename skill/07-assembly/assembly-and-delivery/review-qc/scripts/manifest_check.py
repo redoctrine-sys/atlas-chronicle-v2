@@ -94,7 +94,7 @@ Exit 0 pass, 1 validation failure (refuse, return to owner stage),
 2 cannot run, 3 incomplete (NOT MEASURED items; gate not passed).
 """
 import argparse, hashlib, importlib.util, json, math, pathlib, re
-import subprocess, sys, tempfile, wave
+import subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve()
 SKILL_ROOT = HERE.parents[4]  # skill/
 sys.path.insert(0, str(HERE.parents[2] / "creator" / "scripts"))
@@ -110,6 +110,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "rel-timeline" / "creator"
                        / "scripts"))
 import rel_blok  # noqa: E402  satu definisi pembuka blok 04/05/07
+sys.path.insert(0, str(SKILL_ROOT / "02-voice-over" / "vo-production"
+                       / "creator" / "scripts"))
+import audio_vo  # noqa: E402  WAV/MP3 sumber VO, satu definisi 02/07
 
 STYLE_KEYS = ("font", "font_size", "text_color", "plaque_color",
               "outline_px", "margin_lr_px", "margin_v_px", "alignment")
@@ -1152,8 +1155,7 @@ def main():
                 pause = 0.0
             if line.get("vo_file") and exists(line["vo_file"]):
                 try:
-                    with wave.open(str(resolve(line["vo_file"])),
-                                   "rb") as w:
+                    with audio_vo.buka(resolve(line["vo_file"])) as w:
                         real = w.getnframes() / w.getframerate()
                     if abs(real - dur) > TOL:
                         fail(f"{lid}: duration_s {dur} != real WAV "

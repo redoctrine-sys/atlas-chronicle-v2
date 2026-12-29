@@ -361,6 +361,22 @@ class Adapter:
                 "(jeda antar/sesudah kartu detik tetap)")
         return out
 
+    def _cek_sebelum_render(self, kode, sekuens):
+        """Syarat renderer yang tidak butuh menggambar frame, satu
+        definisi di grammar. Pustaka/font tidak ada = tidak diukur,
+        bukan lolos."""
+        try:
+            import grammar_temporal_30s as grammar
+            grammar.cek_sebelum_render(dict(sekuens, mode_uji=False))
+        except (ImportError, OSError) as e:
+            self.report["not_measured"].append(
+                f"{kode}: syarat sebelum render tidak diukur: {e}")
+        except ValueError as e:
+            if "[BELUM ADA] font" not in str(e):
+                raise TolakBeat(f"{kode}: {e}")
+            self.report["not_measured"].append(
+                f"{kode}: syarat sebelum render tidak diukur: {e}")
+
     def chip(self, kode, beat):
         furn = beat.get("furniture") or []
         tahun = beat.get("tahun_layar")
@@ -809,7 +825,7 @@ class Adapter:
                     "bukan ditempel statis")
             path, _e, status = self.resolve(
                 kode, "jalan aset_ref", j.get("aset_ref"))
-            beda = cek_bbox_plan(j["bbox"], _e, "jalan")
+            beda = cek_bbox_plan(j["bbox"], _e, "jalan", wajib=True)
             if beda:
                 raise TolakBeat(f"{kode}: {beda[0]}")
             self._asal(asal, j["aset_ref"], path, status,
@@ -1627,6 +1643,7 @@ class Adapter:
                 "pemetaan_span": PEMETAAN_SPAN_SAH,
                 "mode_uji": self.mode == "uji",
                 "fps": FPS_KANONIK}
+            self._cek_sebelum_render(kode, kepala["sekuens"])
         else:
             banner = self.pasukan(kode, beat, panel, asal,
                                   sekuens=False)

@@ -46,11 +46,17 @@ def cek_geo(geo, nama):
     return []
 
 
-def cek_bbox_plan(bbox_plan, entri, nama):
+def cek_bbox_plan(bbox_plan, entri, nama, wajib=False):
     """[pesan FAIL] bbox di plan beda dari bbox aset di manifest 03
     (label/pin/jalan akan bergeser terhadap gambar). Entri tanpa
-    bbox tidak bisa dibandingkan, jadi tidak dinilai di sini."""
+    bbox tidak bisa dibandingkan; `wajib` menolaknya (aset jalan:
+    bbox plan yang ditebak dari panel menggeser simpul dari pin
+    kota), selain itu tidak dinilai di sini."""
     b = (entri or {}).get("bbox")
+    if wajib and entri and not _bbox_sah(b):
+        return ["%s: manifest 03 tidak mencatat bbox asetnya, jadi "
+                "letaknya tidak bisa diperiksa; isi bbox aset di "
+                "MANIFEST environment" % nama]
     if not (_bbox_sah(b) and _bbox_sah(bbox_plan)):
         return []
     tol = 0.002 * (b[2] - b[0])

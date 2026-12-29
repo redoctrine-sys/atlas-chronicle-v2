@@ -6,6 +6,13 @@ Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
 
+## [0.10.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Rekaman MP3 diterima selain WAV (`audio_vo.py`, satu pembaca untuk 02 dan 07); STATUS naskah berbahasa Indonesia dikenali; manifest memakai folder dan nama relatif; vo-manifest blok 5 masuk result (rekamannya tidak masuk git).
+- Why: Rekaman blok 5 hanya ada sebagai MP3 dan manifest awal memuat jalur mesin lain.
+- Tests: tests/test_rekaman_mp3.py dan fixture 02 lulus.
+
 ## [0.9.1] - 2026-12-26
 
 - Who: Kowalski, applying Opus fix-review findings (lane B

@@ -1757,7 +1757,8 @@ def _cek_labels_pin_jalan(k, geo, b, stage, fails, warns, held,
                                  held_test=False, mode_uji=mode_uji)
             fails.extend(f"{k}: {g}" for g in cek_bbox_plan(
                 jalan.get("bbox"), (assets or {}).get(
-                    str(jalan.get("aset_ref"))), "jalan"))
+                    str(jalan.get("aset_ref"))), "jalan",
+                wajib=True))
             if not _bbox_sah(jalan.get("bbox")):
                 fails.append(f"{k}: jalan bbox "
                              f"{jalan.get('bbox')!r} invalid; "

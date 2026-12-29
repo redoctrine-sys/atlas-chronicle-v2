@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.14.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Durasi VO dibaca lewat pembaca 02 (WAV atau MP3).
+- Why: Rekaman MP3 ditolak 07 walau 02 menerimanya.
+- Tests: run_fixtures 109.
+
 ## [2.14.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

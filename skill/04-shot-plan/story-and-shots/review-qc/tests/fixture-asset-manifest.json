@@ -67,5 +67,9 @@
   "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
   "slot_id": "B1-03",
   "status": "LOCKED"
- }
+ },
+ {"id": "env/road-fixture", "kind": "road", "path": "maps/road.png",
+  "sha256": "abababababababababababababababababababababababababababababababab",
+  "licence_status": "own-generated", "status": "LOCKED",
+  "bbox": [38.0, 29.0, 50.0, 37.0]}
 ]

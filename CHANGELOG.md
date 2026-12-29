@@ -1,5 +1,12 @@
 # Changelog — repository root
 
+## [2026-12-29] Alur kerja ikut dicatat, tidak hanya hasilnya
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 17:17 WIB: "jangan lupa setiap flowmu dicatat dan dipush ya, seperti permintaan pasukan mongol ini".
+- What: `asset-manifest-contract.md` "Meminta atau mengganti aset lewat agent lain" (tujuh langkah, daftar periksa, contoh banner Mongol dengan teks permintaan asli dan statusnya); MULAI-DI-SINI: meminta suara dan data peta mentah, repo titipan, "Mengirim paket ke main", bukti hasil bisa diulang; tabel "Sedang dikerjakan di luar repo" diperbarui. Paket tanpa catatan alur dikembalikan ke pembuatnya.
+- Why: alurnya hanya ada di percakapan, jadi agent lain tidak bisa mengulanginya.
+- Tests: `test_perintah_dokumen.py`, `test_angka_tampilan.py`, `--cek-catatan`, dan seluruh tes. Tidak ada kode, aset, atau aturan terkunci yang berubah.
+
 ## [2026-12-29] Setiap pekerjaan dicatat dan bisa diulang
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga" dan "Boleh langsung push".

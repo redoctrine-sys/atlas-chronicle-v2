@@ -247,17 +247,18 @@ sumbernya (§5): tulis `data_blok.jalan_tidak_ada`.
 Pekerjaan yang hasilnya belum masuk repo, siapa pun pembuatnya. Baris
 dibuat saat diminta dan dihapus sesudah hasilnya punya `catatan_kerja`
 di rumahnya (`MULAI-DI-SINI.md` "Catat setiap pekerjaan"). Repo titipan =
-`redoctrine-sys/atlas-titipan`. Keadaan 2026-12-29 17:00 WIB.
+`redoctrine-sys/atlas-titipan`. Keadaan 2026-12-29 17:25 WIB.
 
 | Pekerjaan | Siapa | Diminta | Hasil ke | Keadaan |
 |---|---|---|---|---|
-| Peta Dali, lima lebar | Muse mengirim data mentah (tile dan zip sungai), Claude membuat petanya | R-30 diizinkan Skipper 10:51 WIB; 16:11 WIB "Kenapa ga minta raw datanya?" | titipan `dari-muse/peta-dali/`, lalu `environment/result/base-map/` | data mentah sudah di titipan `dari-muse/peta-dali/mentah/`, petanya belum dibuat. Dicatat saat dibuat: sha256 zip tile, z/x/y, versi OpenCV, perintah `render_panel_dem.py` |
-| Data mentah peta 24 wilayah, 12.167 tile, sekitar 1,2 GB | Muse | Skipper 16:19 WIB "Boleh semua" | titipan `dari-muse/peta-mentah/` | Karakorum dan Alamut sudah mulai masuk, sisanya menyusul |
-| 12 gambar blok 4 | Muse | tabel narasi blok 4 dikunci, Skipper 16:17 WIB "Kunci" | titipan `dari-muse/blok-4/` dengan `MANIFEST-BLOK-4.json` | 12 gambar sudah di titipan, sedang diperiksa; belum divonis Skipper |
-| Suara blok 4, 18 baris v2.11 | Muse | Skipper 16:10 WIB "Udah pas" untuk nada suara seluruh episode | titipan `dari-muse/vo-v2.11/blok04/` | 18 rekaman sudah di titipan, speed 88 menurut log rekaman; belum didengar Skipper. Kalimat pembuka JN3 belum ada |
+| Peta Dali, lima lebar | Muse mengirim data mentah (tile dan zip sungai), Claude membuat petanya | R-30 diizinkan Skipper 10:51 WIB; 16:11 WIB "Kenapa ga minta raw datanya?" | titipan `dari-muse/peta-dali/`, lalu `environment/result/base-map/` | data mentah sudah di titipan `dari-muse/peta-dali/mentah/`; contoh petanya sudah dibuat Claude sebagai UJI, belum masuk repo. Dicatat saat dibuat: sha256 zip tile, z/x/y, versi OpenCV, perintah `render_panel_dem.py` |
+| Data mentah peta 24 wilayah, 12.167 tile, sekitar 1,2 GB | Muse | Skipper 16:19 WIB "Boleh semua" | titipan `dari-muse/peta-mentah/` | 21 dari 24 wilayah sudah di titipan; sisanya menyusul |
+| 12 gambar blok 4 | Muse | tabel narasi blok 4 dikunci, Skipper 16:17 WIB "Kunci" | titipan `dari-muse/blok-4/` dengan `MANIFEST-BLOK-4.json` | 12 gambar di titipan. Dua diminta ulang dan versi 2-nya sudah masuk: kartu al-Mustasim (huruf nama salah) dan surat Hulagu (pena logam, cap mirip stiker). Belum divonis Skipper |
+| Suara blok 4, 18 baris v2.11 | Muse | Skipper 16:10 WIB "Udah pas" untuk nada suara seluruh episode | titipan `dari-muse/vo-v2.11/blok04/` | 18 rekaman dan kalimat pembuka JN3 sudah di titipan, speed 88 menurut log rekaman; belum disetujui Skipper |
 | `JN5.wav`, kalimat jembatan sesudah blok 5 | Muse | satu setelan dengan blok 5, speed 88 | di luar repo; 11,054 detik, sha256 berawalan `a8c811fc` | ada, belum didengar Skipper |
-| Musik dan efek suara Baghdad: peta emosi per adegan, calon lagu baru | Claude | Skipper 16:25 WIB "untuk bgm dan sfx juga kurang polesan, kurang megah, kurang sedih dan kurang membawa emosi"; penggantian dua aturan audio dijawab "Boleh ganti" | `06-audio/bgm-sfx-creator` | dikerjakan. Sampai masuk, `audio-rules.md` masih memuat dua aturan lama itu |
-| Gerak peta war dan micro, enam gerakan | Claude | Skipper 16:18 WIB "Boleh lakukan dan tambahkan" | `05-video-creator/motion` | dikerjakan |
+| Musik dan efek suara Baghdad: peta emosi per adegan, calon lagu baru | Claude | Skipper 16:25 WIB "untuk bgm dan sfx juga kurang polesan, kurang megah, kurang sedih dan kurang membawa emosi"; penggantian dua aturan audio dijawab "Boleh ganti" | `06-audio/bgm-sfx-creator` | aturan, pencampur, dan pemeriksa sudah di main. Peta suara blok 5 versi A ditolak; versi A2 dijawab Skipper "ini udah oke" (17:13 WIB), belum masuk repo |
+| Gerak peta war dan micro, enam gerakan | Claude | Skipper 16:18 WIB "Boleh lakukan dan tambahkan" | `05-video-creator/motion`, `03-raw-asset/troop` | paketnya jadi beserta klip uji, belum masuk repo; arah hadap dan kecepatan pasukan sedang dibetulkan atas koreksi Skipper |
+| Pembawa banner Mongol, 2 versi prajurit Mongol 1258 | Muse | Skipper 17:14 WIB "Boleh" | titipan `dari-muse/banner-kain/`, lalu `banner-label/result/` | diminta 17:15 WIB, belum ada hasil. Teks permintaannya di `asset-manifest-contract.md` "Contoh: pembawa banner Mongol" |
 | Kota dan warna wilayah semua blok | Claude | Skipper 16:00 WIB "Oke. Percepat" | `03-raw-asset/environment` | dikerjakan |
 
 ## Yang masih kurang untuk menutup blocker 2

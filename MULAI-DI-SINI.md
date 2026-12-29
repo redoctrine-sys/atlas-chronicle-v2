@@ -119,8 +119,28 @@ langsung menjadi isi `cara`. Satu gambar:
 - yang tidak boleh ada, termasuk benda yang salah zaman;
 - tulisan "AI generated" dipasang dengan kode, letak dan ukurannya.
 
+Mengganti gambar yang sudah ada: urutan langkah, daftar periksa hasilnya,
+dan contoh permintaan yang benar-benar dikirim ada di
+`skill/03-raw-asset/asset-manifest-contract.md` "Meminta atau mengganti
+aset lewat agent lain".
+
 Suara: daftar `kode` + `teks_tts` persis, suara, bahasa, speed, satu
-berkas per baris bernama `<KODE>.mp3`.
+berkas per baris bernama `<KODE>.mp3`. Rekam satu blok dulu, perdengarkan
+ke Skipper, baru sisanya dengan setelan yang sama.
+
+Data peta mentah, bila mesin ini tidak bisa mengunduh: minta datanya,
+bukan peta jadinya, supaya petanya dibuat dengan skrip repo ini. Kirim
+daftar tile (z/x/y) per wilayah; tile yang sama antarwilayah ditulis
+sekali. Minta kembali satu tar per wilayah, paling besar 90 MB, beserta
+sumber, atribusi, jam unduh, perintah dan skrip pengunduhnya, dan sha256
+tiap tar.
+
+Hasil dititipkan di repo privat `atlas-titipan` (tanpa Git LFS, paling
+besar 100 MB per berkas): Muse di `dari-muse/`, Claude di `dari-claude/`
+pada cabangnya sendiri. Bahan uji dan gambar yang belum divonis tidak
+masuk repo ini. Penyimpanan bersama bisa menambah metadata sehingga
+sha256 berubah; pindahkan berkas dalam tar, lalu cek sha256 sesudah
+dibuka.
 
 Minta dikembalikan bersama berkasnya, per berkas: sha256 berkas akhir,
 prompt atau teks yang benar-benar dikirim, alat dan versinya, seed bila
@@ -128,6 +148,31 @@ ada, percobaan ke berapa, letak tulisan AI, yang diperiksa dan
 hasilnya. Tanpa itu pekerjaannya belum selesai. Contoh yang rugi: prompt
 sembilan gambar blok 5 dan perintah 15 efek suara tidak pernah disimpan,
 jadi berkasnya tidak bisa dibuat ulang persis walau lognya sudah dicari.
+
+### Mengirim paket ke main
+
+Siapa yang boleh: tabel "Yang diputuskan agent dan yang tidak".
+
+1. Satu pekerjaan, satu paket. Pekerjaan yang jalan bersamaan tidak
+   menyunting berkas yang sama, dan hanya satu sesi yang mendorong ke
+   main; yang lain menyerahkan patch atau bundel kepadanya.
+2. Pasang di atas main terbaru. CHANGELOG dan VERSION yang bentrok
+   digabung: nomor baru di atas nomor main, kedua isinya tetap ada.
+3. **Paket membawa catatan alurnya**: siapa meminta dengan kata aslinya,
+   langkahnya, perintah atau teks yang dikirim, cara memeriksa, status
+   (UJI atau terkunci), dan yang belum selesai [Skipper 2026-12-29 17:17
+   WIB "jangan lupa setiap flowmu dicatat dan dipush ya"]. Alur yang
+   berguna untuk episode lain masuk petunjuk skillnya; sisanya cukup di
+   CHANGELOG. Tidak ada catatannya = kembalikan ke pembuatnya.
+4. Jalankan semua tes sebelum dan sesudah. Bandingkan nama tes yang
+   gagal, bukan jumlahnya; yang tadinya lulus tidak boleh gagal.
+5. `git diff --name-status origin/main` tidak boleh memuat baris `D`.
+   Bila ada, sebut berkasnya ke Skipper dan tunggu jawabannya.
+6. Dorong tanpa force, lalu cocokkan commit di GitHub dengan
+   `git ls-remote`. Berkas LFS baru pernah ditolak jaringan sesi cloud
+   (2026-12-29); paket seperti itu dikirim dari PC.
+7. Laporkan nomor commit, berkas yang berubah, dan tes yang masih gagal.
+   Yang salah sesudah masuk main dibetulkan dengan commit baru.
 
 ## Merender satu blok sampai satu episode penuh
 
@@ -272,7 +317,18 @@ dan jawab semuanya; satu "tidak" berarti dibetulkan dulu.
 
 **7. Perlihatkan ke Skipper** satu blok dulu, sebelum blok berikutnya.
 Koreksi yang berlaku umum masuk ke aturan skill; koreksi untuk blok itu
-saja masuk ke shot plannya.
+saja masuk ke shot plannya. Skill dianggap siap bila dua blok berbeda
+berturut-turut tidak memerlukan koreksi umum baru [cara kerja disetujui
+Skipper 2026-12-29 11:32 WIB].
+
+Membuktikan hasilnya bisa diulang [UJI]: render lagi dari repo, lalu
+bandingkan gambar tiap segmen dengan yang disetujui; keluaran yang sama
+berarti sama di setiap frame. Terakhir dicoba: 12 dari 13 segmen blok 5
+sama, satu beda karena aturannya berubah sesudah klip dibuat.
+
+```text
+ffmpeg -v error -i <segmen.mp4> -map 0:v -f md5 -
+```
 
 Yang belum ada di repo dan harus disediakan pemilik produksi: layanan
 suara Helio (di Muse: `tts speak`, `avocado_v2:MAI_03`, bahasa en, speed

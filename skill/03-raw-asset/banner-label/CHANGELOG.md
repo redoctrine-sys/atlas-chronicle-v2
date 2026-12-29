@@ -1,5 +1,12 @@
 # Changelog — banner-label
 
+## [1.19.10] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 17:10 WIB "lalu logo banner kain ga pernah dipakai?", 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?", 17:14 WIB "Boleh" (mengganti pembawa banner menjadi prajurit Mongol).
+- What: catatan saja, tidak ada berkas atau aturan yang berubah. Pembawa banner Mongol sedang diganti: berkas v0.1.0 menggambar ksatria Eropa, dua versi prajurit Mongol 1258 diminta ke Muse (v0.2.0-a dan -b, UJI, belum ada hasil). Banner kain dipakai di zoom peta dunia, sesuai aturan terkunci 2026-12-26 11:06 WIB; peta war dan micro tetap memakai blok pasukan. Aturan umum kapan banner wajib dipakai menyusul dari pekerjaan blok 4.
+- Why: model banner dan mesinnya sudah ada, tetapi prolog, blok 4, dan blok 5 tidak memanggilnya. Alur dan teks permintaannya: `../asset-manifest-contract.md` "Contoh: pembawa banner Mongol".
+- Tests: teks saja.
+
 ## [1.19.9] - 2026-12-29
 
 - Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).

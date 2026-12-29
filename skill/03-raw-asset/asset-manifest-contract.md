@@ -184,6 +184,76 @@ dan adapter `plan_ke_beat.py`: aset tanpa catatan lengkap ditahan di
 mode uji dan ditolak di final. Penanda uji dikecualikan, karena final
 memang menolaknya.
 
+## Meminta atau mengganti aset lewat agent lain
+
+[Skipper 2026-12-29 17:17 WIB "jangan lupa setiap flowmu dicatat dan
+dipush ya, seperti permintaan pasukan mongol ini"] Berlaku untuk
+kategori mana pun dan episode mana pun.
+
+1. **Lihat dulu.** Buka aset yang ada dan lihat gambarnya. Baca aturan
+   pakainya di kategori itu, lalu cek apakah ada shot plan yang
+   memanggilnya.
+2. **Tulis yang salah dan yang harus tetap.** Yang tetap ditulis dengan
+   angka: ukuran px, transparansi, letak lapisan yang menumpang di
+   atasnya.
+3. **Minta izin Skipper** untuk perubahannya, sebelum meminta gambar.
+4. **Kirim satu permintaan lengkap**: berkas asal, yang diganti, yang
+   dilarang, yang tetap, tempat dan tahunnya, jumlah versi, tempat
+   simpan, nama berkas, dan catatan yang harus ikut kembali. Teksnya
+   disimpan utuh, bukan diringkas.
+5. **Hasil masuk repo titipan** `atlas-titipan`, berstatus UJI, dengan
+   catatan per berkas: prompt yang benar-benar dikirim, alat dan
+   versinya, seed bila ada, percobaan ke berapa, sha256. Berkas lama
+   tidak ditimpa; hasil baru memakai nama lama dengan versi baru.
+6. **Periksa hasilnya** dengan daftar di bawah. Yang salah diminta ulang
+   dengan menyebut yang salah saja dan "selain itu sudah benar".
+7. **Skipper memilih versinya.** Baru sesudah itu berkasnya masuk repo
+   ini dengan `--daftar`, lalu `--cek-catatan` harus lulus.
+
+Selama belum sampai langkah 7, pekerjaannya satu baris di
+`MANIFEST-DATA-LUAR.md` "Sedang dikerjakan di luar repo".
+
+Yang diperiksa di langkah 6, buka gambarnya, jangan hanya catatannya:
+
+- sha256 sama dengan catatan; ukuran dan transparansi sama dengan yang
+  diminta;
+- bagian yang harus tetap tidak bergeser: tumpuk dengan versi lama atau
+  dengan lapisan di atasnya;
+- pakaian, senjata, alat, lampu, tanaman, dan bangunan benar untuk tahun
+  dan tempat itu. Yang pernah lolos dari pembuatnya: alat bidik mirip
+  teropong, lampu kaca, pena bermata logam, cap merah mirip stiker,
+  ksatria Eropa membawa banner Mongol;
+- huruf di dalam gambar: ejaan, jenis huruf, dan letaknya persis seperti
+  yang diminta;
+- tidak ada lambang, tulisan, atau tanda yang tidak diminta;
+- area subtitle tenang, dan tulisan "AI generated" ada bila gambarnya
+  tampil sendiri di layar.
+
+### Contoh: pembawa banner Mongol (belum selesai)
+
+Asal: Skipper 2026-12-29 17:10 WIB "lalu logo banner kain ga pernah
+dipakai?". Izin mengganti pembawanya: 17:14 WIB "Boleh". Banner berlambang
+Mongol itu dibawa ksatria Eropa berhelm dan berzirah pelat, dan ada
+bercak krem di sudut kiri bawah kainnya. Yang tetap: kain, tiang,
+377x1000 px, dan letak lambang lapis 2 (x 94 sampai 281, y 206 sampai
+393). Langkah 1 sampai 4 selesai; langkah 5 sampai 7 belum. Teks yang
+benar-benar dikirim ke Muse, 17:15 WIB:
+
+> Satu permintaan gambar lagi, Ridho sudah setuju: pembawa banner kain
+> Mongol. File sekarang di atlas-chronicle-v2:
+> skill/03-raw-asset/banner-label/result/20261227-baghdad-banner-label-banner-mongol-swallowtail-layer1-base-alpha-uji-v0.1.0.png
+> (377x1000, latar transparan). Pembawanya masih ksatria Eropa. Ganti
+> hanya orangnya menjadi prajurit Mongol sekitar tahun 1258: baju zirah
+> lamelar kulit dan besi, jubah deel, helm kerucut dengan pelindung
+> leher, sepatu bot kulit, perisai bundar kecil. Tanpa jubah putih, zirah
+> pelat, atau lambang apa pun. Kain, tiang, posisi, ukuran, dan gaya
+> gambarnya tetap sama persis, supaya lambang layer 2 tetap pas di tengah
+> kain. Tolong bersihkan juga bercak krem di sudut kiri bawah kain. Buat
+> 2 versi. Simpan ke atlas-titipan main, dari-muse/banner-kain/, nama
+> lama dengan v0.2.0-a dan v0.2.0-b, tetap UJI, beserta catatan utuh per
+> berkas: prompt yang benar-benar dikirim, alat dan versinya, seed bila
+> ada, percobaan ke berapa, sha256.
+
 ## Licence
 
 Selection entries: `licence_status` against the allowlist in

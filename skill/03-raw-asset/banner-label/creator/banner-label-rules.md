@@ -341,7 +341,12 @@ asset, and no layer carries another layer's content:
    notch (the notch eats ~13% of the right side; long
    labels shrink to fit, never run under the CoA or into
    the notch), optional faction-colour line with a centre
-   sepia diamond under the label. Specimen layer:
+   sepia diamond under the label. [LOCKED Skipper 2026-12-29
+   05:57 WIB "Line underscore sepanjang teks"] The line's
+   length equals the rendered text width exactly (line x0/x1 =
+   text bbox x0/x1, measured in QC); never shorter or longer
+   than the label text (B5-03 Mongol v1 line started under the
+   O and ran past the E; v2 line = text width 1016px). Specimen layer:
    `result/20261226-umum-banner-label-banner-nama-layer-font-abbasid-alpha.png`.
    Generator letters in the plaque fail review.
 

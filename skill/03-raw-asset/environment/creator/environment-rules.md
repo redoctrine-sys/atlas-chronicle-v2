@@ -818,7 +818,12 @@ sebelumnya):
     divonis terpisah.
   * 10 "Sesuaikan dengan 30s": graticule alpha 0,30 fade
     e 0->0,55 + grain kertas screen-space sigma 2,2 seed
-    tetap + vignette tepi 9% 90px = grammar model, bukan
+    tetap + vignette tepi 9% 90px mengikuti frame persegi panjang
+    (jarak ke tepi terdekat/sudut frame), TIDAK oval/elips
+    di tengah [LOCKED Skipper 2026-12-29 05:56 WIB
+    "Vignettenya jangan oval. Catat juga"]; ffmpeg
+    `vignette` elips dilarang, pakai mask persegi panjang.
+    = grammar model, bukan
     dressing yang dihapus. Deklarasi graticule/
     grain_kertas/vignette wajib persis gate.
   * 11 "Boleh" (UKURAN diganti vonis 2026-12-28 13:27, lihat "Highlighter kota besar dan ukuran subtitle"): plakat subtitle satu baris ala 30s

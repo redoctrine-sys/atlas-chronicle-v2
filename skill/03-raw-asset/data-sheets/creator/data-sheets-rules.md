@@ -374,14 +374,31 @@ reference, not artwork to reuse for another person.
   desainnya diganti: (1) "AI generated" terlihat sepanjang kartu
   tampil, bukan hanya di akhir geseran; (2) pelat nama tidak pernah
   berada di belakang subtitle yang sedang tampil
-  (`data_pakai.cek_nama_subtitle`: FAIL di final, HELD di uji). Kartu
-  panjang yang sekarang, isian sementara, masih melanggar (2).
+  (`data_pakai.cek_nama_subtitle`: FAIL di final, HELD di uji).
 - [Skipper 2026-12-29 11:55 WIB] Two separate models:
   `kartu-layar-penuh` (the card is the whole screen) and
-  `kartu-di-peta` (the card sits on a map beat). Skipper designs
-  both; until then variation A (panel lengkung) fills
-  `kartu-layar-penuh`. The picture always comes from `kartu_ref`,
-  so a new design replaces the ref, not the code.
+  `kartu-di-peta` (the card sits on a map beat). The picture always
+  comes from `kartu_ref`, so a new design replaces the ref, not the
+  code.
+- [Skipper 2026-12-29 15:30 WIB "Aku ganti kartu tokoh pakai 2 ini"]
+  Tiap tokoh punya dua gambar:
+
+  | Model | Bentuk | Isi gambarnya |
+  |---|---|---|
+  | `kartu-layar-penuh` | mendatar 16:9, minimal 1920x1080 (2560x1440 lebih tajam) | tokoh di kiri; nama dan deskripsi di langit kanan atas; 160 px terbawah (pada tinggi 1080) tanpa teks untuk subtitle; "AI generated" |
+  | `kartu-di-peta` | tegak 768x1984 | pelat nama di atas, tokoh dari samping, "AI generated" di kanan bawah |
+
+  Gambarnya masih UJI: Doquz Khatun dan al-Tusi sudah dibuat, belum
+  masuk `result/` sampai Skipper menyetujui. Nama dan deskripsi sudah
+  tercetak, jadi kode tidak menulis teks kedua; ini pengecualian aturan
+  pelat kosong di bawah. Wajah boleh terlihat dari samping, pilihan
+  Skipper; tokoh yang sama memakai wajah dan busana yang sama di semua
+  gambarnya. Kartu tegak layar penuh (variasi A) hanya isian sementara.
+- Menambah atau menukar kartu: simpan gambarnya tanpa diubah, lalu
+  catat letaknya di MANIFEST dalam piksel gambar itu sendiri:
+  `kotak_kartu.nama`, `kotak_kartu.deskripsi[]` satu kotak tiap baris,
+  `kotak_kartu.wajah` (mendatar); `kotak_kartu.pelat` (tegak); dan
+  `label_ai.kotak`. Kode dan aturannya tidak perlu disentuh.
 - [UJI, menunggu nilai Skipper] Transisi kedua model, satu definisi
   di `scripts/kartu_tokoh.py`. Shot plan hanya mencatat kapan nama
   dan kota diucapkan (detik beat, diukur dari jeda rekaman); detik
@@ -389,12 +406,17 @@ reference, not artwork to reuse for another person.
 
   | Model | Masuk | Tahan | Keluar |
   |---|---|---|---|
-  | `kartu-layar-penuh` | kartu utuh minimal 0,5 detik; lalu satu gerakan 2,4-4 detik: kartu ke sisi, zoom menyusul sebelum geserannya habis, sampai 0,2 detik sesudah nama; nama tampil saat diucapkan | minimal 2 detik, kamera turun pelan | potong langsung |
+  | `kartu-layar-penuh` mendatar | mulai 1,3 kali di dekat tokoh, mundur sampai 1,015 kali tepat 0,2 detik sesudah nama; nama dan tiap baris deskripsi tampil saat diucapkan | minimal 2 detik sesudah baris terakhir; kamera masih mundur pelan sampai kalimat selesai | potong langsung |
+  | `kartu-layar-penuh` tegak (sementara) | kartu utuh minimal 0,5 detik; lalu satu gerakan 2,4-4 detik: kartu ke sisi, zoom menyusul sebelum geserannya habis, sampai 0,2 detik sesudah nama; nama tampil saat diucapkan | minimal 2 detik, kamera turun pelan | potong langsung |
   | `kartu-di-peta` | 0,2 detik sebelum nama, selama 0,6: membesar dari sisi arah kota; garis ke titik kota mulai 0,1 detik sebelum kota diucapkan, selama 0,5 | minimal 2 detik, sampai kalimat selesai | 0,45 detik, lalu peta kosong lagi 0,15 detik |
 
   Kartu layar penuh tidak pernah berhenti di tengah gerakan dan tidak
   bertumpuk dengan subtitle. Nama terlalu awal: kartu langsung dekat di
   sisi, tanpa gerakan.
+  Kartu mendatar: `kartu_tokoh.cek_mendatar` menolak nama, deskripsi,
+  atau wajah yang terpotong, mepet tepi (30 px), atau tertutup
+  subtitle. Bila
+  deskripsinya sampai y 937, bagi `subtitle_kartu` supaya satu baris.
   Kartu di peta menunggu kamera peta diam. Ukurannya satu angka
   (`LEBAR_PETA`), mengecil sendiri hanya bila sempit. Letaknya dicari
   sendiri: tidak menutupi kota, jalan, pasukan, panah, plakat, chip
@@ -402,9 +424,12 @@ reference, not artwork to reuse for another person.
   kota, berbelok di bawah atau atas nama kotanya, dan menghindari
   jalan. Tidak ada tempat = ditolak, bukan menutupi. Bila sisi dekat
   kota terisi plakat negara, geser plakatnya di plan beat itu.
-- "AI generated" digambar kode di kedua model, karena potongan dan
-  zoom bisa membuang atau mengecilkan tulisan di dalam gambar. Di peta
-  letaknya di bawah plakat nama, tidak di atas tokoh.
+- "AI generated" terlihat di setiap frame dan tidak pernah dobel. Yang
+  sudah tercetak dipakai apa adanya: di kartu mendatar ditahan di
+  tempat akhirnya; di peta tetap di pojok kartu, diperbesar ke 28 px.
+  Pelat nama kartu tegak juga diperbesar di peta (minimal 300 px) dan
+  menjulur keluar kartu, tidak menutupi tokoh. Kartu sementara memakai
+  pelat dari kode.
 
 - [LOCKED Skipper 2026-12-26 20:34 WIB] Variation A — panel
   lengkung: a tall Art Nouveau arched panel; outline thin and soft

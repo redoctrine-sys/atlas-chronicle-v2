@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.31.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 15:30 WIB: "Aku ganti kartu tokoh pakai 2 ini". Geraknya [UJI], belum dikunci.
+- What: Plan blok05 v1.6.0 [UJI]: B5-02 kartu mendatar Doquz Khatun, B5-10 kartu tegak al-Tusi, B5-11 ruang dalam observatorium, B5-12 still penutup menggantikan kartu al-Tusi yang berulang, nyala Tigris padam di B5-04. Gambarnya UJI, belum di repo. Kontrak: kartu.transisi.bentuk mendatar, deskripsi_detik, sungai_padam.
+- Why: Desain kartu diganti Skipper; gambar B5-11 dan B5-12 tidak cocok dengan kalimatnya; legenda sungai hitam dibantah narasinya.
+- Tests: shotplan_check v1.6.0: tanpa FAIL; HELD hanya gambar yang menunggu vonis.
+
 ## [2.30.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 11:55 WIB: "full kartu tokoh, dan kartu tokoh di map. Ini akan 2 model berbeda. Kamu fokus membuat transisi dan shot plannya sehingga mulus". [UJI], belum dikunci.

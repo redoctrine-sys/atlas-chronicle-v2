@@ -107,6 +107,22 @@ def tes_sungai_ditunjuk_narasi():
         assert "tidak sempat" in str(e)
     else:
         raise AssertionError
+    # nyala padam di kata yang membantah, dan harus sempat terlihat
+    b.update(durasi_detik=9, vo="It was water. No writer says so.",
+             sungai_padam=[{"sungai": "Tigris", "kata_pemicu": "writer"}])
+    b["subtitle_kartu"].append({"teks": "No writer says so.",
+                                "mulai_detik": 5, "selesai_detik": 8})
+    s = a._sungai_sorot("x", b, lab)[0]
+    assert s["padam_detik"] > s["mulai_detik"] + 2 and s["padam_durasi"]
+    for ubah in ({"kata_pemicu": "water"}, {"sungai": "Euphrates"}):
+        try:
+            a._sungai_sorot("x", dict(b, sungai_padam=[
+                dict(b["sungai_padam"][0], **ubah)]), lab)
+        except pb.TolakBeat as e:
+            assert "sungai_padam" in str(e)
+        else:
+            raise AssertionError(ubah)
+    b.pop("sungai_padam")
     b["sungai_sorot"][0]["sungai"] = "Euphrates"
     try:
         a._sungai_sorot("x", b, lab)

@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.19.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 15:30 WIB: "Aku ganti kartu tokoh pakai 2 ini". Geraknya [UJI], belum dikunci.
+- What: KartuMendatar (kartu 16:9 dengan nama dan deskripsi tercetak) dan kartu tegak utuh di peta; letak tulisan per kartu di MANIFEST kotak_kartu, jadi kartu baru cukup ditukar; gate konsistensi mengenal dua model per tokoh.
+- Why: Desain kartu diganti Skipper; tulisannya tidak boleh dobel, tertutup subtitle, atau kehilangan AI generated.
+- Tests: test_kartu_tokoh: 9 tes; frame terakhir sama dengan gambar kiriman.
+
 ## [4.18.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 11:55 WIB: "full kartu tokoh, dan kartu tokoh di map. Ini akan 2 model berbeda. Kamu fokus membuat transisi dan shot plannya sehingga mulus". [UJI], belum dikunci.

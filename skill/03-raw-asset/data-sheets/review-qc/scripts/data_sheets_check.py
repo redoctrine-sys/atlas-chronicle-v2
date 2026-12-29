@@ -312,6 +312,8 @@ def main(argv):
         for it in entries:
             i,r=it.get(idf),it.get(reff)
             if not i or not r: continue
+            # dua model kartu (2026-12-29): satu gambar tiap model
+            if it.get("model")=="kartu-di-peta": i=f"{i} (di peta)"
             if i in by_id and by_id[i]!=r:
                 fails.append(f"{label} {i} tidak konsisten: "
                     f"{reff} berubah {by_id[i]} -> {r} sepanjang "

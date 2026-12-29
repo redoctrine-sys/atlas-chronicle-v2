@@ -10,6 +10,10 @@ nama tokoh, kota, atau detik milik satu blok.
   kartu-layar-penuh  beat data, `kartu.transisi`. Tata bahasa pembuka
       blok yang disetujui: kartu utuh -> satu gerakan menyambung (kartu
       ke sisi sambil zoom) -> nama muncul saat diucapkan -> tahan.
+      Kartu mendatar 16:9 (desain Skipper 2026-12-29 15:30 WIB) sudah
+      memuat nama dan deskripsi: kamera mulai dekat ke tokoh, mundur
+      sampai seluruh kartu terlihat, dan tulisannya tampil saat
+      diucapkan. Kode tidak menulis teks kedua (KartuMendatar).
   kartu-di-peta      beat peta, `kartu_peta`. Potongan kartu muncul di
       sisi kosong saat nama diucapkan, garis tumbuh ke kota saat kotanya
       diucapkan, menutup setelah kalimat selesai. Peta harus sudah diam.
@@ -67,6 +71,21 @@ HARGA_KECIL = 150   # piksel jarak yang setara dengan turun satu ukuran
 HARGA_SILANG = 40   # per piksel garis penunjuk yang menyeberangi jalan
 
 
+# --- kartu mendatar (nama dan deskripsi sudah di gambarnya) [UJI] -----
+DEKAT = 1.3           # perbesaran awal terhadap piksel aslinya; lebih
+                      # dari ini gambarnya mulai buram
+HAMPIR = 1.015        # perbesaran saat nama diucapkan; sisanya habis
+                      # pelan sampai kalimat selesai, jadi tidak beku
+TEKS_MUNCUL = 0.5
+TEPI_TEKS = 30        # nama dan deskripsi tidak mepet tepi layar, px
+SUBTITLE_SATU, SUBTITLE_DUA = 971, 937   # tepi atas kartu subtitle 07
+SUBTITLE_BAWAH = 1031
+HURUF_SEBARIS = 42    # sama dengan MAX_CHARS build_subtitles.py (07)
+TINGGI_PETA = 700     # kartu tegak utuh di peta
+PELAT_PETA = 300      # lebar pelat namanya; tetap, supaya nama terbaca
+                      # walau kartunya mengecil di peta yang sempit
+
+
 def _angka(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) \
         and math.isfinite(x)
@@ -88,6 +107,11 @@ def geser(u):
 def hitung_layar(tr, durasi):
     """Detik tiap fase kartu layar penuh -> dict. ValueError bila waktu
     tahannya tidak cukup."""
+    if tr.get("bentuk") == "mendatar":
+        return hitung_mendatar(tr, durasi)
+    if tr.get("bentuk") not in (None, "tegak"):
+        raise ValueError("kartu.transisi.bentuk %r bukan tegak atau "
+                         "mendatar" % tr.get("bentuk"))
     for k in ("nama_detik", "vo_selesai_detik"):
         if not _angka(tr.get(k)):
             raise ValueError("kartu.transisi.%s wajib angka (detik beat)"
@@ -115,6 +139,37 @@ def hitung_layar(tr, durasi):
                             TAHAN_MIN))
     return {k: v if v is None else [round(x, 3) for x in v]
             for k, v in out.items()}
+
+
+def hitung_mendatar(tr, durasi):
+    """Detik tiap fase kartu mendatar -> dict."""
+    desk = tr.get("deskripsi_detik") or []
+    if not (_angka(tr.get("nama_detik"))
+            and _angka(tr.get("vo_selesai_detik"))
+            and isinstance(desk, (list, tuple)) and all(map(_angka, desk))):
+        raise ValueError("kartu.transisi mendatar wajib nama_detik, "
+                         "vo_selesai_detik, dan deskripsi_detik[] (angka, "
+                         "detik beat)")
+    if tr.get("nama") or tr.get("gelar"):
+        raise ValueError("kartu mendatar sudah memuat nama dan deskripsi; "
+                         "kosongkan kartu.transisi.nama dan gelar")
+    nama, selesai = float(tr["nama_detik"]), float(tr["vo_selesai_detik"])
+    urut = [nama, *map(float, desk)]
+    if urut != sorted(urut) or not 0 <= nama < selesai <= durasi + 1e-6:
+        raise ValueError("kartu.transisi: urutan detik nama, deskripsi, "
+                         "dan akhir kalimat terbalik")
+    if durasi - urut[-1] - TEKS_MUNCUL < TAHAN_MIN - 1e-6:
+        raise ValueError("kartu mendatar: tulisan terakhir baru terbaca "
+                         "detik %.2f, tahan %.2f < %.1f detik"
+                         % (urut[-1] + TEKS_MUNCUL,
+                            durasi - urut[-1] - TEKS_MUNCUL, TAHAN_MIN))
+    akhir = max(GERAK_MIN, nama + GERAK_SESUDAH_NAMA)
+    return {"zoom": [0.0, round(akhir, 3)],
+            "sisa": [round(akhir / 2, 3), round(selesai, 3)],
+            "nama": [nama, nama + TEKS_MUNCUL],
+            "deskripsi": [[float(t), float(t) + TEKS_MUNCUL] for t in desk],
+            "tahan": [round(max(akhir, urut[-1] + TEKS_MUNCUL), 3),
+                      float(durasi)]}
 
 
 def hitung_peta(kp, durasi, kamera_diam):
@@ -199,6 +254,190 @@ def _letak(tingkat, lebar, x, y, ukuran):
     k = im.width / lebar
     return im.transform(ukuran, Image.AFFINE,
                         (k, 0, -x * k, 0, k, -y * k), Image.BICUBIC)
+
+
+def tanpa_isi(im, kotak):
+    """Salinan `im` dengan isi tiap `kotak` diganti perkamen di
+    sekitarnya: dipakai menunda tulisan yang sudah tercetak di kartu,
+    berkas aslinya tidak disentuh."""
+    import numpy as np
+    out = im.convert("RGB")
+    for x0, y0, x1, y1 in kotak:
+        p = 40
+        a0, b0 = max(0, x0 - p), max(0, y0 - p)
+        a1, b1 = min(im.width, x1 + p), min(im.height, y1 + p)
+        c = np.asarray(out.crop((a0, b0, a1, b1)), np.float32)
+        h, w = c.shape[:2]
+        kx0, ky0, kx1, ky1 = x0 - a0, y0 - b0, x1 - a0, y1 - b0
+        g = c.mean(2)
+        # huruf = lebih gelap dari perkamen di kotak itu, ditebalkan
+        isi = np.zeros((h, w), bool)
+        dlm = g[ky0:ky1, kx0:kx1]
+        luar = np.ones((h, w), bool)
+        luar[ky0:ky1, kx0:kx1] = False
+        terang = max(np.percentile(dlm, 90),
+                     np.median(g[luar]) if luar.any() else 0)
+        isi[ky0:ky1, kx0:kx1] = dlm < terang - 16
+        if isi[ky0:ky1, kx0:kx1].mean() > 0.45:   # pelat, bukan huruf
+            isi[ky0:ky1, kx0:kx1] = True
+        isi = np.asarray(Image.fromarray(isi.astype(np.uint8) * 255).filter(
+            ImageFilter.MaxFilter(7))) > 0
+
+        def kabur(v, r):
+            for sumbu in (0, 1):
+                q = np.pad(v, [(r + 1, r) if s == sumbu else (0, 0)
+                               for s in (0, 1)], mode="edge")
+                q = q.astype(np.float64).cumsum(sumbu)
+                n = 2 * r + 1
+                v = (np.take(q, range(n, q.shape[sumbu]), sumbu)
+                     - np.take(q, range(q.shape[sumbu] - n), sumbu)) / n
+            return v
+        ada = (~isi).astype(np.float32)
+        isian = np.zeros_like(c)
+        kurang = np.ones((h, w), bool)
+        for r in (4, 8, 16, 32, 64):     # sekecil mungkin yang terisi
+            b = ada
+            v = [c[..., k] * ada for k in range(3)]
+            for _ in range(2):
+                b = kabur(b, r)
+                v = [kabur(q, r) for q in v]
+            pakai = kurang & (b > 0.06)
+            for k in range(3):
+                isian[..., k][pakai] = v[k][pakai] / b[pakai]
+            kurang &= ~pakai
+        halus_ = np.stack([kabur(isian[..., k], 3) for k in range(3)], 2)
+        # butir perkamen dari pinggir kotak, supaya tidak tampak licin
+        beda = c - np.stack([kabur(c[..., k], 3) for k in range(3)], 2)
+        butir = beda[ada > 0].std() if (ada > 0).any() else 0
+        acak = np.random.default_rng(1).normal(0, min(3.0, butir), (h, w, 1))
+        lunak = np.asarray(Image.fromarray(isi.astype(np.uint8) * 255)
+                           .filter(ImageFilter.GaussianBlur(1.2)),
+                           np.float32)[..., None] / 255
+        c = c * (1 - lunak) + (halus_ + acak) * lunak
+        out.paste(Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)),
+                  (a0, b0))
+    return out
+
+
+def kamera_mendatar(fase, pusat, t):
+    """(perbesaran, x0, y0) jendela 1920x1080 di kartu pada detik t.
+    Titik tetapnya satu, dan geraknya tidak pernah berhenti di tengah."""
+    def u(k):
+        a, b = fase[k]
+        return halus((t - a) / (b - a))
+    s = (DEKAT / HAMPIR) ** (1 - u("zoom")) * HAMPIR ** (1 - u("sisa"))
+    return s, pusat[0] * (1920 - 1920 / s), pusat[1] * (1080 - 1080 / s)
+
+
+def cek_mendatar(tr, durasi, isi, subtitle, lebar=1920):
+    """[pesan] nama, deskripsi, dan wajah utuh di layar dan tidak pernah
+    di belakang subtitle selama tampil. `isi` = kotak_kartu MANIFEST,
+    piksel pada gambar kartu selebar `lebar`."""
+    f, out = hitung_mendatar(tr, durasi), []
+
+    def layar(k):
+        return [v * 1920 / lebar for v in k]
+    isi = {n: [layar(q) for q in k] if n == "deskripsi" else layar(k)
+           for n, k in (isi or {}).items() if k}
+    desk = isi.get("deskripsi") or []
+    if not isi.get("nama") or len(desk) != len(f["deskripsi"]):
+        return ["kotak_kartu MANIFEST wajib nama dan %d baris deskripsi, "
+                "sama banyak dengan kartu.transisi.deskripsi_detik"
+                % len(f["deskripsi"])]
+    benda = [("nama", isi["nama"], f["nama"][0])] + [
+        ("deskripsi baris %d" % (i + 1), k, w[0])
+        for i, (k, w) in enumerate(zip(desk, f["deskripsi"]))]
+    if isi.get("wajah"):
+        benda.append(("wajah", isi["wajah"], 0.0))
+    for nama, k, mulai in benda:
+        for i in range(int(mulai * 10 + 0.999), int(durasi * 10)):
+            t = i / 10
+            s, x0, y0 = kamera_mendatar(f, tr.get("bidik") or (0.5, 0.5), t)
+            q = [(k[0] - x0) * s, (k[1] - y0) * s,
+                 (k[2] - x0) * s, (k[3] - y0) * s]
+            a = 0 if nama == "wajah" else TEPI_TEKS
+            if q[0] < a or q[1] < a or q[2] > 1920 - a or q[3] > 1080 - a:
+                out.append("%s kartu terpotong atau mepet tepi layar di detik %.1f"
+                           % (nama, t))
+                break
+            c = [c for c in subtitle or []
+                 if c["mulai_detik"] <= t <= c["selesai_detik"]]
+            atas = min([SUBTITLE_SATU if len(q_["teks"]) <= HURUF_SEBARIS
+                        else SUBTITLE_DUA for q_ in c], default=None)
+            if atas is not None and q[3] > atas and q[1] < SUBTITLE_BAWAH:
+                out.append("%s kartu tertutup subtitle di detik %.1f; bagi "
+                           "kartu subtitlenya supaya satu baris" % (nama, t))
+                break
+    return out
+
+
+class KartuMendatar:
+    """frame_pada(t) -> PIL RGB, kartu mendatar yang sudah memuat nama,
+    deskripsi, dan tulisan "AI generated"."""
+
+    def __init__(self, kartu, tr, durasi, isi, label, ukuran=(1920, 1080)):
+        self.ukuran, self.k = ukuran, ukuran[0] / 1920
+        self.fase = hitung_mendatar(tr, durasi)
+        if abs(kartu.width * 9 - kartu.height * 16) > 0.02 * 9 * kartu.width \
+                or kartu.width < 1920:
+            raise ValueError("kartu mendatar %dx%d wajib 16:9 dan minimal "
+                             "1920 px" % kartu.size)
+        self.pusat = tr.get("bidik") or (0.5, 0.5)
+        if not (len(self.pusat) == 2 and all(
+                _angka(v) and 0 <= v <= 1 for v in self.pusat)):
+            raise ValueError("kartu.transisi.bidik mendatar wajib [x, y] "
+                             "0..1, titik tetap kamera")
+        if not isi or not label or not label.get("kotak"):
+            raise ValueError("kartu mendatar: MANIFEST wajib kotak_kartu "
+                             "(nama, deskripsi[]) dan label_ai.kotak")
+        galat = cek_mendatar(tr, durasi, isi, None, kartu.width)
+        if galat:
+            raise ValueError("; ".join(galat))
+        kartu = kartu.convert("RGB")
+        self.skala = kartu.width / 1920
+
+        def px(k):
+            return [round(v) for v in k]
+        self.teks = [(px(isi["nama"]), self.fase["nama"])] + [
+            (px(k), w) for k, w in zip(isi["deskripsi"],
+                                       self.fase["deskripsi"])]
+        self.penuh = kartu
+        ai = [round(v) for v in label["kotak"]]       # piksel kartu
+        self.dasar = tanpa_isi(kartu, [k for k, _w in self.teks] + [ai])
+        # tulisan AI yang tercetak ditahan di tempat akhirnya, jadi
+        # terlihat di setiap frame dan tidak pernah dobel
+        q = self.k / self.skala
+        self.kotak = [round(v * q) for v in ai]
+        self.ai = kartu.crop(tuple(ai)).resize(
+            (self.kotak[2] - self.kotak[0], self.kotak[3] - self.kotak[1]),
+            Image.LANCZOS)
+
+    def kamera(self, t):
+        return kamera_mendatar(self.fase, self.pusat, t)
+
+    def frame_pada(self, t):
+        im = self.dasar
+        muncul = [(k, min(1.0, (t - w[0]) / (w[1] - w[0])))
+                  for k, w in self.teks if t > w[0]]
+        if muncul:
+            im = im.copy()
+            for k, a in muncul:
+                # pinggir kotak dibaurkan supaya batasnya tidak tampak
+                k = [k[0] - 8, k[1] - 8, k[2] + 8, k[3] + 8]
+                asli = self.penuh.crop(tuple(k))
+                im.paste(Image.blend(im.crop(tuple(k)), asli, a),
+                         (k[0], k[1]))
+        s, x0, y0 = self.kamera(t)
+        W, H = self.ukuran
+        z = self.skala / (s * self.k)
+        im = im.transform((W, H), Image.AFFINE,
+                          (z, 0, x0 * self.skala, 0, z, y0 * self.skala),
+                          Image.BICUBIC)
+        im.paste(self.ai, tuple(self.kotak[:2]))
+        return im
+
+    def kotak_ai(self):
+        return list(self.kotak)
 
 
 class KartuLayar:
@@ -422,22 +661,93 @@ class KartuPeta:
             self.gambar = self.gambar.crop((
                 round(potong[0] * w), round(potong[1] * h),
                 round(potong[2] * w), round(potong[3] * h)))
+        self.isi, self.label = kp.get("kotak_kartu"), kp.get("label_ai")
+        self.utuh = potong is None
+        if self.utuh:
+            if not (self.isi or {}).get("pelat") \
+                    or not (self.label or {}).get("kotak"):
+                raise ValueError("kartu tegak utuh di peta: MANIFEST wajib "
+                                 "kotak_kartu.pelat dan label_ai.kotak; "
+                                 "atau isi kartu_peta.potong")
+            if kp.get("nama") or kp.get("gelar"):
+                raise ValueError("kartu tegak utuh sudah memuat namanya; "
+                                 "kosongkan kartu_peta.nama dan gelar")
+            if self.gambar.height < 1.5 * self.gambar.width:
+                raise ValueError("kartu di peta %dx%d wajib tegak"
+                                 % self.gambar.size)
+            self.dasar = tanpa_isi(self.gambar, [
+                [round(v) for v in self.label["kotak"]]])
         self.kotak = self.garis = self.pin = None
 
+    def _bentuk_utuh(self, i):
+        """Kartu tegak utuh: pelat nama dan tulisan AI diambil dari
+        kartunya sendiri dan diperbesar supaya terbaca di peta."""
+        k = self.s
+        h = round(TINGGI_PETA * SUSUT_PETA[i] * k)
+        w = round(self.gambar.width * h / self.gambar.height)
+        pel = self.gambar.crop(tuple(round(v) for v in self.isi["pelat"]))
+        z = h / self.gambar.height
+        pw = max(round(PELAT_PETA * k), round(pel.width * z))
+        ph = round(pel.height * pw / pel.width)
+        atas = sum(self.isi["pelat"][1::2]) < self.gambar.height
+        lebih = max(0, round(ph - self.isi["pelat"][3] * z) if atas else
+                    round(self.isi["pelat"][1] * z) + ph - h)
+        ai = self.gambar.crop(tuple(round(v) for v in self.label["kotak"]))
+        ah = round(28 * k)
+        ai = ai.resize((round(ai.width * ah / ai.height), ah),
+                       Image.LANCZOS)
+        pad, S = round(8 * k), 4
+        W = max(w, pw) + 2 * pad
+        y0 = pad + (lebih if atas else 0)
+        im = Image.new("RGBA", (W, h + lebih + 2 * pad
+                                + (0 if atas else ah + round(6 * k))))
+
+        def tempel(g, x, y):
+            m = Image.new("L", (g.width * S, g.height * S))
+            r = round(8 * k) * S
+            ImageDraw.Draw(m).rounded_rectangle(
+                (0, 0, m.width - 1, m.height - 1), r, fill=255)
+            g = g.convert("RGBA")
+            g.putalpha(m.resize(g.size, Image.LANCZOS))
+            im.alpha_composite(g, (x, y))
+            ImageDraw.Draw(im).rounded_rectangle(
+                (x, y, x + g.width - 1, y + g.height - 1), round(8 * k),
+                outline=TEPI_KREM + (255,), width=2)
+        tempel(self.dasar.resize((w, h), Image.LANCZOS), (W - w) // 2, y0)
+        # tepi yang menghadap tokoh tetap di tempat asalnya, sisanya
+        # menjulur keluar kartu: tokohnya tidak tertutup
+        tempel(pel.resize((pw, ph), Image.LANCZOS), (W - pw) // 2,
+               pad if atas else y0 + round(self.isi["pelat"][1] * z))
+        # tulisan AI tetap di pojok kartunya, hanya diperbesar
+        q = [v * z for v in self.label["kotak"]]
+        tepi = round(6 * k)
+        x0 = (W - w) // 2
+        pos = (round(min(max(x0 + (q[0] + q[2] - ai.width) / 2, x0 + tepi),
+                         x0 + w - tepi - ai.width)),
+               round(min(max(y0 + (q[1] + q[3] - ah) / 2, y0 + tepi),
+                         y0 + h - tepi - ah)))
+        if not atas and pos[1] + ah > y0 + self.isi["pelat"][1] * z:
+            pos = ((W - ai.width) // 2, y0 + h + lebih + tepi)
+        im.alpha_composite(ai, pos)
+        return self._bayang(im), [*pos, pos[0] + ai.width, pos[1] + ah]
+
+    def _bayang(self, im):
+        """Bayangan searah chip tahun dan subtitle."""
+        k = self.s
+        a = im.getchannel("A").point(lambda v: round(v * 0.42))
+        b = Image.new("RGBA", im.size, (62, 44, 28, 255))
+        b.putalpha(ImageChops.offset(a, round(4 * k), round(5 * k)).filter(
+            ImageFilter.GaussianBlur(2.5 * k)))
+        b.alpha_composite(im)
+        return b
+
     def _bentuk(self, i):
-        """Sprite kartu ukuran ke-i. Tanpa `potong` gambar dianggap
-        kartu peta jadi (bingkai dan nama ada di gambarnya)."""
+        """Sprite kartu ukuran ke-i."""
+        if self.utuh:
+            return self._bentuk_utuh(i)
         lw = round(LEBAR_PETA * SUSUT_PETA[i] * self.s)
         lh, k = round(lw * 1.31), self.s
         ai = sprite_ai(20 * k)
-        if self.kp.get("potong") is None:
-            h = round(1.22 * lh)
-            w = round(self.gambar.width * h / self.gambar.height)
-            im = Image.new("RGBA", (w, h + ai.height + 4))
-            im.alpha_composite(self.gambar.resize((w, h), Image.LANCZOS))
-            pos = ((w - ai.width) // 2, h + 4)
-            im.alpha_composite(ai, (max(0, pos[0]), pos[1]))
-            return im, [*pos, pos[0] + ai.width, pos[1] + ai.height]
         fn, fg = _font(FONT_NAMA, 42 * k), _font(FONT_GELAR, 36 * k)
         nama, gelar = self.kp.get("nama") or "", self.kp.get("gelar") or ""
         pw = round(max(fn.getlength(nama), fg.getlength(gelar)) + 40 * k)
@@ -480,13 +790,7 @@ class KartuPeta:
         # di bawah plakat, bukan di atas badan tokoh
         pos = (round(cx - ai.width / 2), py + ph + round(3 * k))
         im.alpha_composite(ai, pos)
-        # bayangan searah chip tahun dan subtitle
-        a = im.getchannel("A").point(lambda v: round(v * 0.42))
-        b = Image.new("RGBA", im.size, (62, 44, 28, 255))
-        b.putalpha(ImageChops.offset(a, round(4 * k), round(5 * k)).filter(
-            ImageFilter.GaussianBlur(2.5 * k)))
-        b.alpha_composite(im)
-        return b, [*pos, pos[0] + ai.width, pos[1] + ai.height]
+        return self._bayang(im), [*pos, pos[0] + ai.width, pos[1] + ai.height]
 
     def tempatkan(self, halangan, garis_peta, kota):
         """Pilih tempat dan ukuran: garis pendek dan tidak menyeberangi

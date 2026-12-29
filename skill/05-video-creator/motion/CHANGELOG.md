@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.40.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 15:30 WIB: "Aku ganti kartu tokoh pakai 2 ini". Geraknya [UJI], belum dikunci.
+- What: Adapter meneruskan kotak_kartu dan label_ai kartu, menolak nama, deskripsi, atau wajah yang tertutup subtitle; sungai_padam mengembalikan sungai ke warna peta dalam 1 detik.
+- Why: Kartu kiriman Skipper dan baris 10 tabel narasi.
+- Tests: test_kartu_tokoh, test_review_klip_blok5 hijau.
+
 ## [1.39.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 11:55 WIB: "full kartu tokoh, dan kartu tokoh di map. Ini akan 2 model berbeda. Kamu fokus membuat transisi dan shot plannya sehingga mulus". [UJI], belum dikunci.

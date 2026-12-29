@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.42.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 15:30 WIB: "Aku ganti kartu tokoh pakai 2 ini". Geraknya [UJI], belum dikunci.
+- What: model_30s: sungai_padam dihitung sebagai gerak di ukuran layar beku.
+- Why: Beat dengan sungai yang padam tidak diam.
+- Tests: test_review_klip_blok5 hijau.
+
 ## [6.42.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).

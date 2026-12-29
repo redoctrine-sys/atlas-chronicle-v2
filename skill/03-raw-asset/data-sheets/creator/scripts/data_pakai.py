@@ -38,10 +38,10 @@ VARIAN = {"tokoh-a": "tokoh", "tokoh-b": "tokoh", "scroll": "scroll",
           "tree": "lembar", "rantai": "lembar", "a3": "lembar",
           "p3": "lembar", "quote": "quote"}
 # Dua model kartu tokoh yang berbeda (Skipper 2026-12-29 11:55 WIB);
-# desain keduanya menunggu Skipper. Gambarnya selalu dari `kartu_ref` di
+# contoh desainnya kartu Doquz Khatun kiriman Skipper. Gambarnya selalu dari `kartu_ref` di
 # plan, jadi mengganti desain = mengganti ref, bukan kode.
 MODEL_KARTU = {
-    "kartu-layar-penuh": "tergambar",   # isi sementara: panel lengkung §9
+    "kartu-layar-penuh": "tergambar",   # mendatar; tegak = sementara
     "kartu-di-peta": "ditulis di beat peta sebagai kartu_peta, bukan "
                      "beat data (kartu_tokoh.py)"}
 HENING_DETIK, QUOTE_DETIK = 3.0, 7.0     # lama terkunci, juga di 07
@@ -311,12 +311,22 @@ class Data:
             k = w / 1920
             kartu = buka(data["aset"]).convert("RGBA")
             lebar = round(KARTU_LEBAR * k)
+            mendatar = (data.get("transisi") or {}).get("bentuk") \
+                == "mendatar"
+            if mendatar:
+                self.asli = kartu
+                self.gerak = kartu_tokoh.KartuMendatar(
+                    kartu, data["transisi"], self.dur,
+                    data.get("kotak_kartu"), data.get("label_ai"), ukuran)
+                self.diam = False
+                return
             if kartu.width < lebar:
                 raise ValueError("kartu tokoh lebar %d px < %d px: akan "
                                  "buram" % (kartu.width, lebar))
             if kartu.height <= kartu.width:
-                raise ValueError("kartu tokoh wajib potret (§9), bukan "
-                                 "%dx%d" % kartu.size)
+                raise ValueError("kartu tokoh %dx%d mendatar: isi "
+                                 "kartu.transisi.bentuk mendatar"
+                                 % kartu.size)
             self.asli = kartu
             if data.get("transisi"):
                 self.gerak = kartu_tokoh.KartuLayar(

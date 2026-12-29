@@ -2592,8 +2592,17 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             lapis = Image.new("RGBA", ukuran) if sungai_layer is None \
                 else Image.fromarray(sungai_layer)
             for s in beat["sungai_sorot"]:
-                _gambar_jalan_sorot(lapis, s, t, bbox_kamera(
+                u = 0.0 if s.get("padam_detik") is None else min(
+                    1.0, max(0.0, (t - s["padam_detik"])
+                             / s["padam_durasi"]))
+                sisa = 1 - u * u * (3 - 2 * u)
+                if sisa <= 0:
+                    continue
+                dasar = lapis.copy() if sisa < 1 else lapis
+                _gambar_jalan_sorot(dasar, s, t, bbox_kamera(
                     panel, e, ukuran), ukuran, "sungai")
+                if sisa < 1:
+                    lapis = Image.blend(lapis, dasar, sisa)
             sungai_layer = np.asarray(lapis)
         if alam is not None:
             jalan_layer = _sibak(jalan_layer, label_im)

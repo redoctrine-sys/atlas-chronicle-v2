@@ -5,11 +5,13 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = os.path.join(HERE, "..", "creator", "scripts")
-sys.path[:0] = [HERE, S]
+sys.path[:0] = [HERE, S, os.path.join(
+    HERE, "..", "..", "..", "07-assembly", "assembly-and-delivery",
+    "creator", "scripts")]
 import render_frame_peta  # noqa: E402,F401  (memasang jalur modul 03)
 import data_pakai as D  # noqa: E402
 import kartu_tokoh as K  # noqa: E402
@@ -130,6 +132,104 @@ def tes_frame_layar():
     assert y + w * 2400 / 720 <= 901
     ditolak(D.Data, dict(data, transisi=dict(TR, bidik=[0.1, 0.9])),
             lambda p: kartu())
+
+
+ISI = {"nama": [700, 590, 1220, 665], "wajah": [640, 130, 700, 215],
+       "deskripsi": [[714, 828, 1204, 886], [557, 895, 1361, 953]]}
+AI = {"teks": "AI generated", "kotak": [1731, 1022, 1907, 1069]}
+TM = {"bentuk": "mendatar", "nama_detik": 4.0, "vo_selesai_detik": 10.0,
+      "deskripsi_detik": [5.0, 7.0], "bidik": [0.1, 0.1]}
+
+
+def kartu_mendatar(ukuran=(1920, 1080)):
+    im = Image.new("RGB", (1920, 1080), (240, 222, 190))
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(K.FONT_NAMA, 40)
+    for k, t in ((ISI["nama"], "SOMEONE HERE"),
+                 (ISI["deskripsi"][0], "First line here."),
+                 (ISI["deskripsi"][1], "Second line here.")):
+        d.text(((k[0] + k[2]) / 2, (k[1] + k[3]) / 2), t, font=f,
+               fill=(60, 40, 20), anchor="mm")
+    d.rectangle(AI["kotak"], fill=(20, 20, 20))
+    d.text((1819, 1045), "AI generated", font=ImageFont.truetype(
+        K.FONT_NAMA, 24), fill=(255, 255, 255), anchor="mm")
+    return im.resize(ukuran, Image.LANCZOS)
+
+
+def gelap(im, k):
+    g = np.asarray(im.convert("L").crop(tuple(k)))
+    return int((g < 110).sum())
+
+
+def tes_kartu_mendatar():
+    asli = kartu_mendatar()
+    m = D.Data({"jenis": "tokoh", "durasi_detik": 11.0, "aset": "k",
+                "transisi": TM, "kotak_kartu": ISI, "label_ai": AI},
+               lambda p: asli)
+    # frame terakhir = kartu kiriman, tanpa teks kedua
+    beda = np.abs(np.asarray(m.frame_pada(10.95)).astype(int)
+                  - np.asarray(asli)).mean()
+    assert beda < 0.3, beda
+    # tiap tulisan baru tampil saat diucapkan
+    for t, ada in ((3.9, 0), (4.6, 1), (6.9, 2), (7.6, 3)):
+        im, (s, x0, y0) = m.frame_pada(t), m.gerak.kamera(t)
+        for i, k in enumerate([ISI["nama"], *ISI["deskripsi"]]):
+            q = [round((k[0] - x0) * s), round((k[1] - y0) * s),
+                 round((k[2] - x0) * s), round((k[3] - y0) * s)]
+            assert (gelap(im, q) > 200) == (i < ada), (t, i)
+    # tulisan AI yang tercetak: satu, diam, di setiap frame
+    for t in (0, 1, 2.5, 4, 6, 10.9):
+        im = m.frame_pada(t)
+        assert not P.label_di_gambar(im, m.gerak.kotak_ai()), t
+        x0, y0, x1, y1 = AI["kotak"]
+        assert gelap(im, (x1 + 1, y0 - 40, 1920, 1080)) == 0, t
+    # kamera hanya mundur, tidak berhenti sebelum kalimat selesai
+    s = [m.gerak.kamera(i / 24)[0] for i in range(240)]
+    assert s[0] == K.DEKAT and all(b < a for a, b in zip(s[3:], s[4:235]))
+
+
+def tes_kartu_mendatar_ditolak():
+    satu = [{"teks": "x" * 30, "mulai_detik": 0, "selesai_detik": 10}]
+    dua = [dict(satu[0], teks="x" * 50)]
+    assert K.cek_mendatar(TM, 11.0, ISI, satu) == []
+    assert any("tertutup" in g for g in K.cek_mendatar(TM, 11.0, ISI, dua))
+    assert K.cek_mendatar(TM, 11.0, {"nama": ISI["nama"]}, satu)
+    # wajah terpotong kamera
+    assert any("wajah" in g for g in K.cek_mendatar(
+        dict(TM, bidik=[1, 1]), 11.0, ISI, satu))
+    assert "nama" in ditolak(K.hitung_layar, dict(TM, nama="X"), 11.0)
+    assert "tahan" in ditolak(
+        K.hitung_layar, dict(TM, vo_selesai_detik=9.0), 9.4)
+    ditolak(K.KartuMendatar, kartu(), TM, 11.0, ISI, AI)
+    ditolak(K.KartuMendatar, kartu_mendatar(), TM, 11.0, ISI, None)
+    import build_subtitles
+    assert K.HURUF_SEBARIS == build_subtitles.MAX_CHARS
+
+
+def tes_kartu_tegak_utuh_di_peta():
+    im = kartu()
+    d = ImageDraw.Draw(im)
+    d.rectangle((600, 2350, 700, 2384), fill=(0, 0, 0))
+    d.text((650, 2367), "AI generated", font=ImageFont.truetype(
+        K.FONT_NAMA, 14), fill=(255, 255, 255), anchor="mm")
+    kp = {k: v for k, v in KP.items() if k not in ("potong", "nama")}
+    kp.update(kotak_kartu={"pelat": [120, 2200, 620, 2320]},
+              label_ai={"kotak": [600, 2350, 700, 2384]})
+    k = K.KartuPeta(kp, im, 10.0, 3.0)
+    k.tempatkan([], None, {"X": [(945, 505, 1100, 545), (900, 500, 940, 540)]})
+    f = k.tempel(Image.new("RGB", (1920, 1080), (200, 190, 150)), 7.0)
+    assert not P.label_di_gambar(f, k.kotak_ai())
+    assert not P.cek_label_layar(k.kotak_ai())
+    # pelat di atas: menjulur ke luar kartu, badan kartu tidak tertutup
+    atas = K.KartuPeta(dict(kp, kotak_kartu={"pelat": [60, 80, 660, 300]}),
+                       im, 10.0, 3.0)
+    s, ai = atas._bentuk(4)
+    h = round(K.TINGGI_PETA * K.SUSUT_PETA[4])
+    pelat = round(220 * K.PELAT_PETA / 600)
+    assert s.height == h + 16 + pelat - round(300 * h / 2400)
+    assert ai[3] < s.height and ai[3] - ai[1] == 28
+    ditolak(K.KartuPeta, dict(kp, nama="X"), im, 10.0, 3.0)
+    ditolak(K.KartuPeta, dict(kp, kotak_kartu=None), im, 10.0, 3.0)
 
 
 def tes_plan_tanpa_transisi_tidak_berubah():

@@ -95,7 +95,8 @@ categories. War = 350 km, micro = 20 km frame.
   kota berganti di tahun beat itu); `mask_ref[].gabung[{negara, tahun,
   alasan}]` (wilayah yang sudah direbut ikut diwarnai);
   `sungai_sorot[{sungai, kata_pemicu, durasi_detik}]` (sungai menyala
-  walau namanya tidak disebut); `event_negara[]` (wash untuk peristiwa
+  walau namanya tidak disebut); `sungai_padam[{sungai, kata_pemicu}]`
+  [UJI] (nyalanya hilang di kata yang membantah); `event_negara[]` (wash untuk peristiwa
   tanpa nama pihak di VO); `deklarasi_warna.wash[].kata_pemicu_hilang`
   (wash dan banner pihak itu padam di kata ini);
   `labels[]/pin[].tampil_sejak_span`; `vo_potongan: true` (satu baris VO
@@ -552,15 +553,19 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   (0..1) di tepi atas layar saat kartu dekat, lalu di akhir beat.
   Kepala tokoh harus utuh di kedua ujungnya; lihat frame terakhirnya.
   Tanpa `transisi`, gerak lama (turun ke plakat nama) tetap berlaku.
+  Kartu 16:9: `bentuk: mendatar`, `nama` dan `gelar` kosong,
+  `deskripsi_detik[]` satu angka tiap baris deskripsi di gambarnya, dan
+  `bidik` = [x, y] titik tetap kamera (0..1) di dekat tokohnya.
 - `kartu_peta{model: kartu-di-peta, tokoh_id, kartu_ref, potong, nama,
   gelar, nama_detik, kota, kota_detik, vo_selesai_detik}` [UJI] di beat
   peta zoom kontinu. `potong` [x0,y0,x1,y1] bagian gambar 0..1 untuk
-  bingkai lonjong; tanpa `potong` gambarnya dianggap kartu jadi. `kota`
+  bingkai lonjong; tanpa `potong` kartunya tegak utuh, `nama` dan
+  `gelar` kosong, dan letak pelatnya dari MANIFEST `kotak_kartu`. `kota`
   harus tampil di peta itu. `kartu_ref` kosong wajib `celah_aset`.
 - Semua `*_detik` di dua field ini adalah detik beat saat kata itu
   mulai diucapkan: `subtitle_kartu[0].mulai_detik` (awal rekaman di
   beat) + `mulai_s` kata itu di `kata_ts` vo-manifest; jangan ditebak
-  dari jumlah huruf. Contoh terpakai: plan blok05 v1.5.0.
+  dari jumlah huruf. Contoh terpakai: plan blok05 v1.6.0.
 - Blok pasukan war/micro (`pasukan[].wujud: blok`): `varian`,
   `posisi.lonlat`, dan `warna_rgb` (atau wash pihak itu) wajib;
   vassal wajib `label_asal`. Legend: `environment-rules` §1A.

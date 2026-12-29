@@ -247,8 +247,9 @@ sering atau paling berat:
 
 Jangan ditebak. Kalau butuh salah satunya, berhenti dan tanyakan.
 
-- Desain dua model kartu tokoh (layar penuh dan di peta): Skipper yang
-  mengganti; slotnya sudah ada.
+- Gambar kartu tokoh: Doquz Khatun dan al-Tusi sudah ada sebagai UJI,
+  menunggu persetujuan Skipper. Tokoh lain belum punya. Tiap tokoh perlu
+  gambar mendatar dan tegak; caranya di data-sheets-rules §9.
 - Bingkai scroll: gambar pihak ketiga, lisensinya belum terbukti, akan
   diganti. Final menolaknya.
 - Lambang tujuh pihak masih UJI: Venice, Genoa, Norway, Lithuania,

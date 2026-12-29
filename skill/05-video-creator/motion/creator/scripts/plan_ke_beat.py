@@ -258,6 +258,7 @@ def load_assets(paths):
     return assets
 
 
+SUNGAI_PADAM_DETIK = 1.0  # sorot sungai kembali ke warna peta [UJI]
 SOROT_TAHAN_MIN = 0.7  # detik sorot tetap menyala sebelum potong [TEST]
 
 
@@ -877,6 +878,21 @@ class Adapter:
                             "durasi_detik": 1.5,
                             "titik": fakta_peta.data()["sungai"][n]
                             ["titik"]})
+        for p in beat.get("sungai_padam") or []:
+            s = [x for x in out if x["nama"] == p.get("sungai")]
+            if not s:
+                raise TolakBeat(f"{kode}: sungai_padam {p.get('sungai')!r} "
+                                "tidak sedang menyala di beat ini")
+            detik, _est = self.disebut_vo(kode, beat, p.get("kata_pemicu"))
+            for x in s:
+                if detik < x["mulai_detik"] + x["durasi_detik"] \
+                        + SOROT_TAHAN_MIN or detik + SUNGAI_PADAM_DETIK \
+                        > beat["durasi_detik"]:
+                    raise TolakBeat(
+                        f"{kode}: sungai_padam mulai {detik} detik: terlalu "
+                        "dekat dengan nyalanya atau akhir beat")
+                x.update(padam_detik=detik,
+                         padam_durasi=SUNGAI_PADAM_DETIK)
         return out
 
     def _label_fakta(self, kode, beat, labels, panel):
@@ -1352,9 +1368,28 @@ class Adapter:
             data["aset"] = ambil("kartu_ref tokoh "
                                  f"{beat.get('tokoh_id')!r}",
                                  beat.get("kartu_ref"))
-            data["latar"] = ambil("latar kartu", data_pakai.LATAR)
-            if beat["kartu"].get("transisi"):
-                data["transisi"] = beat["kartu"]["transisi"]
+            tr = beat["kartu"].get("transisi")
+            if tr:
+                data["transisi"] = tr
+            if (tr or {}).get("bentuk") == "mendatar":
+                # kartu jadi: letak nama dan deskripsinya dari MANIFEST
+                isi = self.assets[beat["kartu_ref"]][0].get("kotak_kartu")
+                if not isi:
+                    raise TolakBeat(f"{kode}: kotak_kartu {beat['kartu_ref']}"
+                                    " belum dicatat di MANIFEST 03")
+                from PIL import Image
+                try:
+                    with Image.open(data["aset"]) as im:
+                        lebar = im.width
+                except OSError as e:
+                    raise TolakBeat(f"{kode}: {e}")
+                galat = kartu_tokoh.cek_mendatar(
+                    tr, float(dur), isi, beat.get("subtitle_kartu"), lebar)
+                if galat:
+                    raise TolakBeat(f"{kode}: " + "; ".join(galat))
+                data["kotak_kartu"] = isi
+            else:
+                data["latar"] = ambil("latar kartu", data_pakai.LATAR)
             try:
                 from PIL import Image
                 with Image.open(data["aset"]) as im:
@@ -1429,7 +1464,11 @@ class Adapter:
                 + float(beat["zoom"]["durasi_detik"]))
         except ValueError as e:
             raise TolakBeat(f"{kode}: {e}")
-        return {"kartu_peta": dict(kp, aset=path)}
+        # kartu tegak utuh: letak pelat nama dan tulisan AI dari MANIFEST
+        isi = {} if kp.get("potong") else {
+            k: self.assets[kp["kartu_ref"]][0].get(k)
+            for k in ("kotak_kartu", "label_ai")}
+        return {"kartu_peta": dict(kp, aset=path, **isi)}
 
     def _cek_kontak(self, kode, beat):
         """Aturan beat tanda contact (contact_pakai, sama dengan

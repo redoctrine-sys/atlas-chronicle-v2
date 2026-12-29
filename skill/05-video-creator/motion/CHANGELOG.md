@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.24.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: render_frame_peta.py: --shot-plan, --gshot-bukti, --vo-manifest, --asset-manifest. Bukti G-SHOT dicek lagi, beat dihitung ulang dari plan + manifest aset dan harus sama persis dengan beat.json; baru sesudah itu deklarasi memuat bukti_final. Tanpa opsi itu render tetap jalan, statusnya selalu UJI.
+- Why: beat.json tulisan tangan yang mengaku aset "locked" keluar sebagai segmen LOCKED dan lolos cek FINAL (R-10); mask TEST di wash hilang dari status segmen.
+- Tests: motion/tests/test_beat_tangan_final.py (gagal di kode lama, lulus di kode baru).
+
 ## [1.23.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

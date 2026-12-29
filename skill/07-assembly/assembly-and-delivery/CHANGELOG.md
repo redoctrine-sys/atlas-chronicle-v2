@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.12.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: tulis_segments.py: LOCKED hanya bila deklarasi memuat bukti_final dari renderer; mask berstatus TEST/UJI yang dipakai wash membuat segmen UJI.
+- Why: beat.json tulisan tangan yang mengaku aset "locked" keluar sebagai segmen LOCKED dan lolos cek FINAL (R-10); mask TEST di wash hilang dari status segmen.
+- Tests: motion/tests/test_beat_tangan_final.py, tests/test_tulis_segments.py.
+
 ## [2.11.3] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

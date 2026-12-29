@@ -292,6 +292,14 @@ python3 skill/05-video-creator/motion/creator/scripts/plan_ke_beat.py \
 python3 skill/05-video-creator/motion/creator/scripts/render_frame_peta.py \
   --beat beat.json --kode <KODE> --out seg/<KODE>.mp4
 
+# render FINAL satu beat: tambahkan bukti yang sama dengan adapter
+# --mode final. Tanpa empat opsi ini segmen selalu berstatus UJI,
+# walau beat.json mengaku asetnya locked (R-10)
+python3 skill/05-video-creator/motion/creator/scripts/render_frame_peta.py \
+  --beat beat.json --kode <KODE> --out seg/<KODE>.mp4 \
+  --shot-plan <plan.json> --gshot-bukti <bukti-gshot.json> \
+  --vo-manifest <vo-manifest.json> --asset-manifest <MANIFEST.json>
+
 # segments[] manifest assembly dari segmen mp4 + deklarasi render
 python3 skill/07-assembly/assembly-and-delivery/creator/scripts/tulis_segments.py \
   --manifest <assembly.json> --segmen seg/<KODE>.mp4 --out <assembly-baru.json>

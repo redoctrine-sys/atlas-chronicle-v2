@@ -1,6 +1,13 @@
 # Changelog — scene
 
 
+## [1.11.3] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: penulisan frame ke ffmpeg lewat helper bersama motion/creator/scripts/ffmpeg_pipa.py.
+- Why: satu tempat untuk pencegahan render macet; sebab gagal ffmpeg kini tampil (lihat motion 1.21.2).
+- Tests: motion/tests/test_ffmpeg_pipa.py.
+
 ## [1.11.2] - 2026-12-28
 
 - Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.

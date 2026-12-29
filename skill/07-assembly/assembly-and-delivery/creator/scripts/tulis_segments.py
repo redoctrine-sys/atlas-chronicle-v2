@@ -47,7 +47,10 @@ def probe(p):
 
 def status_dari(dek):
     """-> (status segmen, status_aset). Tanpa asal_aset terukur =
-    UJI (tidak boleh naik ke FINAL karena tidak diketahui)."""
+    UJI (tidak boleh naik ke FINAL karena tidak diketahui). LOCKED
+    hanya bila renderer mencatat bukti_final (beat = keluaran
+    adapter final dari plan ber-bukti G-SHOT): kata `locked` di
+    beat atau deklarasi saja bukan bukti (R-10)."""
     aset = {}
     for a in dek.get("asal_aset") or []:
         if isinstance(a, dict) \
@@ -58,8 +61,13 @@ def status_dari(dek):
         k = str((b or {}).get("status_kunci") or "").upper()
         if k in ("TEST", "UJI"):
             aset[f"banner {b.get('pihak')}"] = k
+    mask = str((dek.get("mask") or {}).get("status_kunci")
+               or "").upper()
+    if mask in ("TEST", "UJI"):
+        for w in dek.get("wash") or []:
+            aset[f"mask {(w or {}).get('negara')}"] = mask
     uji = bool(aset) or dek.get("mode_uji") is not False \
-        or not dek.get("asal_aset")
+        or not dek.get("asal_aset") or not dek.get("bukti_final")
     return ("UJI" if uji else "LOCKED"), aset
 
 

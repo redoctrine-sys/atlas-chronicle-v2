@@ -23,7 +23,6 @@ import argparse
 import hashlib
 import json
 import os
-import subprocess
 import sys
 
 import numpy as np
@@ -33,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..",
                                      "..", "..", ".."))
 sys.path.insert(0, HERE)
+from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
 from grammar_temporal_30s import (  # noqa: E402
     FPS, FONT_CHIP, render_sekuens, xy_dari_lonlat_panel)
 
@@ -200,20 +200,14 @@ def main():
                              "contact-sheet-uji.png"))
     klip = os.path.join(
         args.out_dir, "klip-banner-jejak-uji.mp4")
-    proc = subprocess.Popen(
-        ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt",
-         "rgb24", "-s", "1920x1080", "-framerate", str(FPS),
-         "-i", "-", "-c:v", "libx264", "-pix_fmt",
-         "yuv420p", "-crf", "17", "-preset", "medium",
-         klip], stdin=subprocess.PIPE,
-        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    for frame in frames_klip:
-        proc.stdin.write(frame.tobytes())
-    proc.stdin.close()
-    err = proc.stderr.read().decode()
-    if proc.wait() != 0:
-        raise SystemExit("ffmpeg bukti UJI FAIL: "
-                         + err[-1500:])
+    with tulis_ke_ffmpeg(
+            ["-y", "-f", "rawvideo", "-pix_fmt",
+             "rgb24", "-s", "1920x1080", "-framerate", str(FPS),
+             "-i", "-", "-c:v", "libx264", "-pix_fmt",
+             "yuv420p", "-crf", "17", "-preset", "medium",
+             klip], "bukti UJI") as tulis:
+        for frame in frames_klip:
+            tulis(frame.tobytes())
     sha = hashlib.sha256(
         open(klip, "rb").read()).hexdigest()
     deklarasi = {

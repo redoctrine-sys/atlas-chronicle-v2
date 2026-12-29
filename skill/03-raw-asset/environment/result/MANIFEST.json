@@ -111,7 +111,8 @@
   "sha256": "7ae761fd790b80fac9952a360b97b93507ff75c13ba33e011b8f628f727c1b84",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Abbasid Caliphate\" snapshot 1216-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-castile-1258.png",
@@ -119,7 +120,8 @@
   "sha256": "207b34a376ebe0973b45ec61a591300d24b7a58ccfa49781093ee6122c017e32",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Crown of Castile\" snapshot 1250-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-castile-1264.png",
@@ -127,7 +129,8 @@
   "sha256": "f90457f96435022117e614ec7a317ffdc13dd8d882175688feb45fb6417aca44",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Crown of Castile\" snapshot 1260-1284 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-dai-viet-1258.png",
@@ -135,7 +138,8 @@
   "sha256": "f764384fca77ac13e71ce6bc0632a2001c56dcbea0aa412e4181e56155ea042f",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Đại Việt\" snapshot 1241-1278 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-dai-viet-1264.png",
@@ -143,7 +147,8 @@
   "sha256": "b491756357f95fcdbef185638e9e5e8cf2dd6309f2225da8391be359183d7f2e",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Đại Việt\" snapshot 1241-1278 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-dali-1258.png",
@@ -151,7 +156,8 @@
   "sha256": "149869e2cdb5b392cb9f08a1961010b62bdb470c79ad81f7a9aa4a8004cf8797",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Kingdom of Dali\" snapshot 1056-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3); koreksi: polygon snapshot 1056-1259 as-is, but Dali fell 1253-54; the 1258 world render washes this area in Mongol colour with no Dali label — not a claim Dali ruled in 1258",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-delhi-1258.png",
@@ -159,7 +165,8 @@
   "sha256": "b7484b9aedd856c166b549e37c711317be18856d4f80d4a14ecda9ecf468b74e",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Mamluk Dynasty\" snapshot 1250-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3); koreksi: Cliopatria name \"Mamluk Dynasty\" = Delhi Mamluk dynasty; nominal duplicate \"(Delhi Sultanate)\" filtered out (render_peta_dunia_1258.py)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-delhi-1264.png",
@@ -167,7 +174,8 @@
   "sha256": "e0e9a26c3c7f00ca3a9338ef9775999da63764839ac6eb9ea324e5b7374f661d",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Mamluk Dynasty\" snapshot 1260-1293 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3); koreksi: Cliopatria name \"Mamluk Dynasty\" = Delhi Mamluk dynasty; nominal duplicate \"(Delhi Sultanate)\" filtered out (render_peta_dunia_1258.py)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-england-1258.png",
@@ -175,7 +183,8 @@
   "sha256": "d21421bfbd655a89c2df42336ddeb0ba72e0cc7694081e77dd41fa24b2ea27ec",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Kingdom of England\" snapshot 1250-1271 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-england-1264.png",
@@ -183,7 +192,8 @@
   "sha256": "548174b5ae04be39bb1548cc5e31e75b9d242a1f7b1bd6fa691706af8f52f9e0",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Kingdom of England\" snapshot 1250-1271 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-goryeo-1258.png",
@@ -191,7 +201,8 @@
   "sha256": "bcc2e6f76d61ee26e813d6f4025e96ff3ac5b62ac14b9c7b75ce71c377609c38",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Goryeo\" snapshot 1227-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-iceland-1258.png",
@@ -199,7 +210,8 @@
   "sha256": "6cfa4f676303ac634761413d91fb86ec546847880ccbfdbb4c18aeb4c803d530",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Icelandic Commonwealth\" snapshot 936-1271 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-iceland-1264.png",
@@ -207,7 +219,8 @@
   "sha256": "beba0ce107a955ed74120dc71b1cd29bae6a8b125ec78cdb8892413990a7e145",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Icelandic Commonwealth\" snapshot 936-1271 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-latin-1258.png",
@@ -215,7 +228,8 @@
   "sha256": "d905298f7912aca7a0b09cb836e2ee511784b6a32efb47d2d0291ee5cd12a80b",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Latin Empire\" snapshot 1250-1271 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-latin-1264.png",
@@ -223,7 +237,8 @@
   "sha256": "5ca1fa71a424853f27055063e072f842a2e316a0a403906ff3754db38d546456",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Latin Empire\" snapshot 1250-1271 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3); koreksi: Cliopatria polygon 1250-1271 outlives the Latin Empire's fall in 1261 (v1 mask paket A metadata: extinguish manually, plan's job) — not a 1264 ruling/border claim",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-mamluk-1258.png",
@@ -231,7 +246,8 @@
   "sha256": "aa0a17d966b0269a2ba37d34f5f1d6f34e67cec7e3732405f9e93a3259daa5b7",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Mamluk Sultanate\" snapshot 1250-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3); koreksi: Syria cut (lat>31.6 & lon>33.5 removed; that territory was Ayyubid until 1260, left neutral) per render_peta_dunia_1258.py; GeoJSON keeps the source polygon, the cut is applied to the mask",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-mamluk-1264.png",
@@ -239,7 +255,8 @@
   "sha256": "07bae4f021454a66861fc551a93ea65cefed6b12f82d7e40ba1938107c45b417",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Mamluk Sultanate\" snapshot 1260-1271 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-mongol-1258.png",
@@ -247,7 +264,8 @@
   "sha256": "d98d66efa0ba1958a7576c16490a8670cff9a9e9946116f075821849078a6fe7",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Mongol Empire\" snapshot 1250-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-mongol-1264.png",
@@ -255,7 +273,8 @@
   "sha256": "19971ee30b4e42e3611c6f5c6a38d2378f1278f8c384f063132a622ba4b176ce",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Mongol Empire\" snapshot 1260-1271 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-rum-1258.png",
@@ -263,7 +282,8 @@
   "sha256": "7395fe99439d76026be8a49fadb401d6129832cf3728ab3285b67f9412f2e4dc",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Sultanate of Rum\" snapshot 1250-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-song-1258.png",
@@ -271,7 +291,8 @@
   "sha256": "6d37cce1e42f91aea67812276e5d7889c2609f225f1d96dd4209463abdf365ef",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Southern Song\" snapshot 1250-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-song-1264.png",
@@ -279,7 +300,8 @@
   "sha256": "d4686bd366afe2674755222179af219b6599a93a1e7f15a4cec9147bc87e88c5",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Southern Song\" snapshot 1260-1278 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-teutonic-1258.png",
@@ -287,7 +309,8 @@
   "sha256": "fe5887119ad048bef40848025f16513cd02894813540bb35b037eddf8e13eaae",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Teutonic Order\" snapshot 1250-1259 for 1258 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-teutonic-1264.png",
@@ -295,7 +318,8 @@
   "sha256": "8573d7446238667622c1911413538b8a5ffbec6be26eeb7adda5e76ee75120ad",
   "licence": "derived from Cliopatria (Seshat Global History Databank) CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
   "status": "[TEST pending Skipper] UNSELECTED awaiting his eye; entered on his order 2026-12-26; mask only for VO-named polities; Cliopatria \"Teutonic Order\" snapshot 1260-1271 for 1264 slice, successor-dated polygon is not an exact-year border; soft alpha 3840x2160 mode L Robinson (environment-rules §3)",
-  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)"
+  "source": "creator/scripts/buat_mask_wilayah.py from Cliopatria cliopatria.geojson (dataset outside repo, ~/workspace/produksi-1258/assets-ep2-20261223/peta/; path via CLIOPATRIA_GEOJSON)",
+  "proyeksi": "robinson"
  },
  {
   "name": "mask/20261226-baghdad-environment-mask-poligon-sumber.geojson",

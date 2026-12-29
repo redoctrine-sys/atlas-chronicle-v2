@@ -22,7 +22,10 @@ gate 08 membaca bukti_piksel dari deklarasi itu.
 Beat JSON:
 {"kode": "P03", "frame_km": 12000, "base": "path/base.png",
  "areas": [{"negara": "abbasid", "rgb": [196,64,38],
-            "mask": "path/mask.png"}],
+            "mask": "path/mask.png", "mask_geo":
+              {"proyeksi": "mercator", "bbox": [...]}}],
+ "base_bbox": [lon0,lat0,lon1,lat1] (wajib bila ada areas:
+   mask ditempel menurut koordinat, bukan diregangkan),
  "labels": [{"kelas": "negara", "teks": "...", "xy": [x, y]}],
  "sungai_mask": "path/sungai.png" (opsional),
  "banner": [{"pihak": "mongol", "layer1": "skill/03-raw-asset/"
@@ -135,6 +138,8 @@ sys.path.insert(0, _KEPUNG)
 from kepung_pakai import validasi_kepung  # noqa: E402
 sys.path.insert(0, _HERE)
 import ikon_gambar  # noqa: E402
+from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
+from grammar_temporal_30s import muat_mask  # noqa: E402
 _RAW = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset"))
 for _k in ("rel-timeline", "still"):
@@ -433,8 +438,12 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
 
     # areas boleh []/hilang: prolog mulai world non-wash,
     # jalur komposit §1N yang sama (P1-4/P1-8).
+    ukuran_base = (base.shape[1], base.shape[0])
     areas = [{"negara": a["negara"], "rgb": a["rgb"],
-              "mask": mask(a["mask"]),
+              "mask": np.asarray(muat_mask(
+                  path(a["mask"]), a.get("mask_geo"),
+                  beat.get("base_bbox"), ukuran_base,
+                  a["negara"])) > 127,
               "hilang_setelah_detik":
                   a.get("hilang_setelah_detik", 3),
               "penuh_detik": a.get("penuh_detik"),
@@ -649,7 +658,6 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
 def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
     """Segmen grammar temporal 30s -> mp4 preset medium."""
     tolak_flag(beat, (akar,))
-    import subprocess
     from grammar_temporal_30s import (FPS, _font_wajib,
                                       cek_kepadatan_label,
                                       chip_pada, cue_sfx,
@@ -668,28 +676,17 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
            (0, sek["durasi_detik"])):
         _font_wajib(FONT_CHIP, "chip AlegreyaSans-Bold")
     settle = sek["zoom"]["mulai_detik"] + sek["zoom"]["durasi_detik"]
-    proc = subprocess.Popen(
-        ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-         "-s", "1920x1080", "-framerate", str(FPS), "-i", "-",
-         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
-         "-preset", "medium", out_mp4],
-        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE)
     info = []
-    try:
+    with tulis_ke_ffmpeg(
+            ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+             "-s", "1920x1080", "-framerate", str(FPS), "-i", "-",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
+             "-preset", "medium", out_mp4], "sekuens") as tulis:
         for t, frame, inf in render_sekuens(
                 sek, akar, mode_uji=bakar):
-            proc.stdin.write(frame.tobytes())
+            tulis(frame.tobytes())
             if len(info) == 0 or inf != info[-1][1]:
                 info.append((round(t, 3), inf))
-    except BaseException:
-        proc.stdin.close()
-        proc.wait()
-        raise
-    proc.stdin.close()
-    err = proc.stderr.read().decode()
-    if proc.wait() != 0:
-        raise ValueError("ffmpeg sekuens FAIL: " + err[-1500:])
     wash_timing = [timing_wash(a, settle)
                    for a in sek.get("areas", [])]
     galat_vonis = cek_lima_vonis(
@@ -925,26 +922,14 @@ class _RelProlog:
 
 
 def _tulis_mp4(frames, out_mp4, nama):
-    import subprocess
-    proc = subprocess.Popen(
-        ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-         "-s", "%dx%d" % (LEBAR_FRAME, TINGGI_FRAME),
-         "-framerate", str(FPS_KANONIK), "-i", "-",
-         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
-         "-preset", "medium", out_mp4],
-        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE)
-    try:
+    with tulis_ke_ffmpeg(
+            ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+             "-s", "%dx%d" % (LEBAR_FRAME, TINGGI_FRAME),
+             "-framerate", str(FPS_KANONIK), "-i", "-",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
+             "-preset", "medium", out_mp4], nama) as tulis:
         for frame in frames:
-            proc.stdin.write(frame.tobytes())
-    except BaseException:
-        proc.stdin.close()
-        proc.wait()
-        raise
-    proc.stdin.close()
-    err = proc.stderr.read().decode()
-    if proc.wait() != 0:
-        raise ValueError("ffmpeg %s FAIL: %s" % (nama, err[-1500:]))
+            tulis(frame.tobytes())
 
 
 class _RelBlok:
@@ -1211,11 +1196,83 @@ def pilih_beat(data, kode=None):
     return cocok[0]
 
 
-def lengkapi_deklarasi(dek, beat, cli_uji):
-    """Status segmen untuk assembly: asal aset + mode uji efektif."""
+def _beda(a, b, jalur="beat"):
+    """Jalur field pertama yang berbeda, None bila sama."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b)):
+            if (k in a) != (k in b):
+                return "%s.%s" % (jalur, k)
+            d = _beda(a[k], b[k], "%s.%s" % (jalur, k))
+            if d:
+                return d
+        return None
+    if isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            return jalur
+        for i, (x, y) in enumerate(zip(a, b)):
+            d = _beda(x, y, "%s[%d]" % (jalur, i))
+            if d:
+                return d
+        return None
+    return None if a == b else jalur
+
+
+def bukti_final(beat, shot_plan, gshot_bukti, vo_manifest,
+                asset_manifest):
+    """Bukti bahwa beat ini keluaran adapter mode final dari plan
+    yang lolos G-SHOT (R-10). Statusnya dihitung ulang dari
+    manifest aset, tidak dipercaya dari isi beat.json: beat tulisan
+    tangan yang mengaku `locked` tidak punya bukti ini, jadi
+    segmennya tetap UJI. Tidak cocok -> ValueError."""
+    sys.path.insert(0, os.path.normpath(os.path.join(
+        _HERE, "..", "..", "..", "..", "04-shot-plan",
+        "story-and-shots", "review-qc", "scripts")))
+    import plan_ke_beat
+    import shotplan_check
+    ok, pesan = shotplan_check.cek_bukti(
+        shot_plan, gshot_bukti, vo_manifest=vo_manifest,
+        asset_manifests=asset_manifest)
+    if not ok:
+        raise ValueError("bukti G-SHOT ditolak: " + pesan)
+
+    def muat(p):
+        with open(p, encoding="utf8") as f:
+            return json.load(f)
+
+    hasil, laporan = plan_ke_beat.konversi(
+        muat(shot_plan), muat(vo_manifest) if vo_manifest else None,
+        plan_ke_beat.load_assets(asset_manifest), "final")
+    kode = beat.get("kode")
+    asli = [b for b in hasil if b.get("kode") == kode]
+    if len(asli) != 1:
+        raise ValueError(
+            "beat %r tidak keluar dari adapter mode final: %s" % (
+                kode, "; ".join(m for m in laporan["held"]
+                                + laporan["ditolak"]
+                                if str(kode) in m)[:600]
+                or "tidak ada di plan"))
+    d = _beda(json.loads(json.dumps(asli[0])), beat)
+    if d:
+        raise ValueError(
+            "beat %r beda dari hasil adapter mode final di %s: beat "
+            "diubah tangan atau adapter dijalankan dengan argumen "
+            "lain" % (kode, d))
+
+    def sha(p):
+        with open(p, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+
+    return {"shot_plan_sha256": sha(shot_plan),
+            "gshot_bukti_sha256": sha(gshot_bukti)}
+
+
+def lengkapi_deklarasi(dek, beat, cli_uji, bukti=None):
+    """Status segmen untuk assembly: asal aset + mode uji efektif.
+    Tanpa bukti_final() segmen selalu UJI."""
     dek.setdefault("asal_aset", beat.get("asal_aset") or [])
+    dek["bukti_final"] = bukti
     dek["mode_uji"] = bool(
-        cli_uji or beat.get("mode_uji") is True
+        cli_uji or bukti is None or beat.get("mode_uji") is True
         or (beat.get("sekuens") or {}).get("mode_uji") is True
         or dek.get("mode_uji") is True)
     return dek
@@ -1232,11 +1289,32 @@ def main():
                     help="pratinjau UJI: subtitle dibakar "
                          "(default segmen 05 bersih, burn-in "
                          "07-assembly, vonis 3)")
+    ap.add_argument("--shot-plan",
+                    help="render FINAL: plan 04 sumber beat ini, "
+                         "bersama --gshot-bukti dan "
+                         "--asset-manifest (argumen sama dengan "
+                         "adapter --mode final). Tanpa ini segmen "
+                         "berstatus UJI")
+    ap.add_argument("--gshot-bukti")
+    ap.add_argument("--vo-manifest")
+    ap.add_argument("--asset-manifest", action="append", default=[])
     a = ap.parse_args()
     try:
         with open(a.beat, encoding="utf8") as f:
             beat = pilih_beat(json.load(f), a.kode)
-    except (ValueError, OSError) as e:
+        bukti = None
+        if a.shot_plan or a.gshot_bukti:
+            if not (a.shot_plan and a.gshot_bukti
+                    and a.asset_manifest):
+                raise ValueError("render final wajib --shot-plan, "
+                                 "--gshot-bukti, dan "
+                                 "--asset-manifest bersama")
+            bukti = bukti_final(beat, a.shot_plan, a.gshot_bukti,
+                                a.vo_manifest, a.asset_manifest)
+        else:
+            print("UJI: tanpa --shot-plan/--gshot-bukti segmen ini "
+                  "tidak bisa jadi FINAL")
+    except (ValueError, OSError, KeyError) as e:
         print("FAIL render_frame_peta:", e, file=sys.stderr)
         return 1
     akar = os.path.dirname(os.path.abspath(a.beat))
@@ -1253,7 +1331,7 @@ def main():
             print("FAIL render_frame_peta rel_prolog:", e,
                   file=sys.stderr)
             return 1
-        lengkapi_deklarasi(deklarasi, beat, a.mode_uji)
+        lengkapi_deklarasi(deklarasi, beat, a.mode_uji, bukti)
         out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
         with open(out_json, "w", encoding="utf8") as f:
             json.dump(deklarasi, f, indent=1, ensure_ascii=False)
@@ -1275,7 +1353,7 @@ def main():
             print("FAIL render_frame_peta %s:" % _kunci, e,
                   file=sys.stderr)
             return 1
-        lengkapi_deklarasi(deklarasi, beat, a.mode_uji)
+        lengkapi_deklarasi(deklarasi, beat, a.mode_uji, bukti)
         out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
         with open(out_json, "w", encoding="utf8") as f:
             json.dump(deklarasi, f, indent=1, ensure_ascii=False)
@@ -1289,7 +1367,7 @@ def main():
             print("FAIL render_frame_peta sekuens:", e,
                   file=sys.stderr)
             return 1
-        lengkapi_deklarasi(deklarasi, beat, a.mode_uji)
+        lengkapi_deklarasi(deklarasi, beat, a.mode_uji, bukti)
         out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
         with open(out_json, "w", encoding="utf8") as f:
             json.dump(deklarasi, f, indent=1, ensure_ascii=False)
@@ -1303,7 +1381,7 @@ def main():
         print("FAIL render_frame_peta:", e, file=sys.stderr)
         return 1
     Image.fromarray(frame).save(a.out)
-    lengkapi_deklarasi(deklarasi, beat, a.mode_uji)
+    lengkapi_deklarasi(deklarasi, beat, a.mode_uji, bukti)
     deklarasi["bukti_piksel"]["frame"] = os.path.basename(a.out)
     out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
     with open(out_json, "w", encoding="utf8") as f:

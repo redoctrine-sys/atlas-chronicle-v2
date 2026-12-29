@@ -253,15 +253,8 @@ def rect_panel(anchor, scale, target, ukuran):
             y0 + ukuran[1] * scale)
 
 
-def coverage_taper_dalam(ukuran, rect, lebar_maks=TAPER_PANEL_MAKS_PX_1920):
-    """Coverage panel dengan taper HANYA ke dalam rect.
-
-    Sisi rect yang jatuh di dalam frame di-ramp smoothstep
-    selebar clamp(jarak sisi ke tepi frame, MIN, lebar_maks);
-    sisi di luar frame tidak di-ramp. Tidak ada pelebaran
-    warna keluar rect (smear) dan tidak ada kotak keras
-    (cacat bingkai detik 24-25, Skipper 2026-12-28).
-    """
+def taper_sumbu(ukuran, rect, lebar_maks=TAPER_PANEL_MAKS_PX_1920):
+    """(cov baris, cov kolom) coverage_taper_dalam; cov = cy x cx."""
     w, h = ukuran
     def sumbu(n, a, b, gap_a, gap_b):
         c = np.arange(n, dtype=np.float32) + 0.5
@@ -273,8 +266,20 @@ def coverage_taper_dalam(ukuran, rect, lebar_maks=TAPER_PANEL_MAKS_PX_1920):
                 t = np.clip(jarak / lebar, 0.0, 1.0)
                 cov = cov * (t * t * (3 - 2 * t))
         return cov
-    cx = sumbu(w, rect[0], rect[2], rect[0], w - rect[2])
-    cy = sumbu(h, rect[1], rect[3], rect[1], h - rect[3])
+    return (sumbu(h, rect[1], rect[3], rect[1], h - rect[3]),
+            sumbu(w, rect[0], rect[2], rect[0], w - rect[2]))
+
+
+def coverage_taper_dalam(ukuran, rect, lebar_maks=TAPER_PANEL_MAKS_PX_1920):
+    """Coverage panel dengan taper HANYA ke dalam rect.
+
+    Sisi rect yang jatuh di dalam frame di-ramp smoothstep
+    selebar clamp(jarak sisi ke tepi frame, MIN, lebar_maks);
+    sisi di luar frame tidak di-ramp. Tidak ada pelebaran
+    warna keluar rect (smear) dan tidak ada kotak keras
+    (cacat bingkai detik 24-25, Skipper 2026-12-28).
+    """
+    cy, cx = taper_sumbu(ukuran, rect, lebar_maks)
     return cy[:, None] * cx[None, :]
 
 

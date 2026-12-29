@@ -1,5 +1,33 @@
 # Changelog — motion
 
+## [1.24.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: render_frame_peta.py: --shot-plan, --gshot-bukti, --vo-manifest, --asset-manifest. Bukti G-SHOT dicek lagi, beat dihitung ulang dari plan + manifest aset dan harus sama persis dengan beat.json; baru sesudah itu deklarasi memuat bukti_final. Tanpa opsi itu render tetap jalan, statusnya selalu UJI.
+- Why: beat.json tulisan tangan yang mengaku aset "locked" keluar sebagai segmen LOCKED dan lolos cek FINAL (R-10); mask TEST di wash hilang dari status segmen.
+- Tests: motion/tests/test_beat_tangan_final.py (gagal di kode lama, lulus di kode baru).
+
+## [1.23.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: R-14: mask ditempel menurut koordinatnya. Adapter membawa mask_geo (proyeksi+bbox) dari manifest 03, renderer sekuens dan still me-warp mask ke panel; mask Robinson/tanpa bbox, mask yang terpotong di tengah panel, dan bbox plan yang beda dari bbox aset ditolak. Beat still membawa base_bbox.
+- Why: mask Robinson satu dunia hanya diregangkan ke ukuran panel Mercator: wash meleset sekitar 285 px dari Baghdad di span 24 dan tidak ada gate yang menangkap.
+- Tests: test_mask_panel.py (5 wilayah, letak wash diukur dari piksel): semua gagal di kode lama. Model prolog terkunci tidak diubah; prolog perlu mask Mercator baru, jadi letak wash-nya akan berubah dan perlu mata Skipper.
+
+## [1.22.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: R-17 kamera: komposit panel diurutkan span kasar ke halus (bobot_panel) untuk zoom-in, zoom-out, dan pan; posisi_panel mengikuti kemajuan kamera saat span sama; kamera berlabuh ke pusat panel akhir walau anchor tidak di tengah; anchor per panel yang beda disatukan (panel_satu_anchor); cek_jalur_kamera kini FAIL bila ada bagian frame di luar semua panel (lubang_frame).
+- Why: zoom-out memakai panel terhalus sebagai dasar dan pan hanya menggambar panel pertama: 11-30% frame hitam, sementara QC tepi PASS karena hanya mengukur gradien. Zoom-in prolog dengan bbox panel asli: beda maksimum 2 dari 255 (pergeseran sub-piksel), dicek dengan panel sintetis; belum dibandingkan dengan aset asli.
+- Tests: test_kamera_panel.py (Baghdad, Konstantinopel, Dali, Reykjavik, Delhi; piksel dibandingkan dengan geografi yang benar): 9 dari 10 kasus gagal di kode lama. Fixture test_grammar_temporal_30s: bbox panel world dibetulkan jadi benar-benar 360 derajat.
+
+## [1.21.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: ffmpeg_pipa.py: satu helper penulis frame ke ffmpeg (stderr ke file sementara, -loglevel error -nostats), dengan batas macet 300 detik per frame (env ATLAS_FFMPEG_BATAS_DETIK; waktu membuat frame tidak dihitung). Dipakai segmen sekuens, Rel/still, bukti banner, blok_renderer, rel_fullscreen_engine, efek_assembly. ffmpeg yang mati atau macet melaporkan sebab aslinya, bukan BrokenPipe atau diam selamanya.
+- Why: render pembuka blok macet di PC Windows (temuan uji 2026-12-29): stderr=PIPE baru dibaca sesudah semua frame ditulis; pipa 4 KB (Windows) penuh di sekitar frame 68. Di Linux pipa 64 KB, jadi render video panjang juga bisa macet. Pencegahan diminta Skipper 08:55 WIB: "Preventif ini bisa diantisipasi di code?". Byte MP4 tidak berubah (dicek 6 frame, sha sama).
+- Tests: test_ffmpeg_pipa.py: ffmpeg tiruan 1 MB stderr macet di kode lama dan PASS di sini; ffmpeg diam dihentikan; frame lambat tidak dihentikan; Popen stdin=PIPE di luar helper FAIL (dikecualikan dua engine riwayat ber-stderr DEVNULL).
+
 ## [1.21.1] - 2026-12-29
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.

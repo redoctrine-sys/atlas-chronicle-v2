@@ -98,6 +98,18 @@ simbol) may not contradict `tidak-dipakai`; `pin-api` dipakai
 FAILs (api dihapus semua, Skipper 2026-12-27). Sublayer
 kota/label/jalan on kontinu beats: 04 manifest-contract.
 
+## Georeferensi (panel, jalan, mask)
+
+Entri gambar yang ditempel di panel peta mencatat koordinatnya:
+`bbox [lon0,lat0,lon1,lat1]`, dan untuk mask wilayah juga
+`proyeksi: mercator`. Gate 04, adapter 05, dan renderer menolak mask
+tanpa keduanya, dan menolak bbox plan (panel/jalan) yang beda dari
+bbox entri. 24 mask world 20261226 bertanda `proyeksi: robinson`:
+arsip, tidak bisa dipakai di panel Mercator. Buat versi Mercator
+dengan `environment/creator/scripts/buat_mask_panel.py`; field
+`entri_manifest` di meta-nya siap disalin ke MANIFEST. (R-14,
+2026-12-29)
+
 ## Licence
 
 Selection entries: `licence_status` against the allowlist in

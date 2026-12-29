@@ -66,6 +66,8 @@ HOME = os.path.expanduser("~")
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 SKILL = os.path.join(REPO, "skill")
+sys.path.insert(0, os.path.join(SKILL, "05-video-creator/motion/creator/scripts"))
+from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
 GATE = os.path.join(SKILL, "04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py")
 FONT_SC = os.environ.get("ATLAS_FONT_SC", f"{SKILL}/03-raw-asset/typography/result/font/cormorant-sc/CormorantSC-SemiBold.ttf")
 FONT_IT = os.environ.get("ATLAS_FONT_IT", f"{SKILL}/03-raw-asset/typography/result/font/italianno/Italianno-Regular.ttf")
@@ -484,28 +486,28 @@ def main():
     total = sum(b["_dur"]+0.30 for b in cfg["beats"])
     # video pipe
     mp4 = f"{a.out}/{cfg['blok']}.mp4"
-    proc = subprocess.Popen(
-        ["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgb24",
-         "-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",audio,
-         "-c:v","libx264","-pix_fmt","yuv420p","-crf","18","-preset","medium",
-         "-c:a","aac","-b:a","160k","-shortest",mp4], stdin=subprocess.PIPE)
     sheet_frames, srt, clock = [], [], 0.0
     tahun_sebelumnya = None
-    for bi, b in enumerate(cfg["beats"]):
-        dur = b["_dur"]+0.30; n = round(dur*FPS)
-        srt.append(f"{bi+1}\n{srt_time(clock)} --> {srt_time(clock+b['_dur'])}\n"
-                   f"{b['teks']}\n")
-        for i in range(n):
-            t = i/max(1, n-1)
-            frame = map_frame(b, t) if b["visual"] == "peta" else still_frame(b, t)
-            draw_subtitle(frame, b["teks"], b.get("tahun",""), b["kode"],
-                          tahun_sebelumnya=tahun_sebelumnya)
-            if i == n//2: sheet_frames.append(frame.convert("RGB").resize((640,360)))
-            proc.stdin.write(frame.convert("RGB").tobytes())
-        if b.get("tahun"): tahun_sebelumnya = b["tahun"]
-        clock += dur
-        print(b["kode"], round(dur,2), "s", "VO" if b.get("vo") else "VO BELUM ADA")
-    proc.stdin.close(); proc.wait()
+    with tulis_ke_ffmpeg(
+            ["-y","-f","rawvideo","-pix_fmt","rgb24",
+             "-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",audio,
+             "-c:v","libx264","-pix_fmt","yuv420p","-crf","18","-preset","medium",
+             "-c:a","aac","-b:a","160k","-shortest",mp4],
+            f"blok {cfg['blok']}") as tulis:
+        for bi, b in enumerate(cfg["beats"]):
+            dur = b["_dur"]+0.30; n = round(dur*FPS)
+            srt.append(f"{bi+1}\n{srt_time(clock)} --> {srt_time(clock+b['_dur'])}\n"
+                       f"{b['teks']}\n")
+            for i in range(n):
+                t = i/max(1, n-1)
+                frame = map_frame(b, t) if b["visual"] == "peta" else still_frame(b, t)
+                draw_subtitle(frame, b["teks"], b.get("tahun",""), b["kode"],
+                              tahun_sebelumnya=tahun_sebelumnya)
+                if i == n//2: sheet_frames.append(frame.convert("RGB").resize((640,360)))
+                tulis(frame.convert("RGB").tobytes())
+            if b.get("tahun"): tahun_sebelumnya = b["tahun"]
+            clock += dur
+            print(b["kode"], round(dur,2), "s", "VO" if b.get("vo") else "VO BELUM ADA")
     open(f"{a.out}/{cfg['blok']}.srt","w").write("\n".join(srt))
     cols = 3; rows = math.ceil(len(sheet_frames)/cols)
     sheet = Image.new("RGB", (cols*640+40, rows*400+90), (243,233,211))

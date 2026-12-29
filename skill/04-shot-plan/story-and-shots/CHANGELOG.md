@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.18.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: mask_ref/mask_panel_ref: proyeksi+bbox entri manifest dicek; bbox panel dan jalan dibandingkan dengan bbox aset.
+- Why: R-14/R-19: mask salah proyeksi dan bbox contoh yang beda dari aset lolos gate.
+- Tests: motion/tests/test_mask_panel.py tes_adapter_dan_gate04.
+
 ## [2.18.1] - 2026-12-29
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.

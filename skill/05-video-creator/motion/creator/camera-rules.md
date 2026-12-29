@@ -277,6 +277,11 @@ to Skipper. Superseded/rejected items live in
   `cek_jalur_kamera` di grammar_temporal_30s, render_sekuens menolak
   render, gate 08 `jalur_kamera` FAIL. Info per frame memuat
   `anchor_layar` untuk audit tabel pusat sebelum/sesudah.
+- Seluruh frame wajib tertutup panel di sepanjang jalur (zoom-in,
+  zoom-out, pan): bagian di luar semua panel tampil hitam dan
+  ditolak `cek_jalur_kamera` (perbaikan R-17, 2026-12-29). Pan butuh
+  panel yang saling tumpang; pan serong butuh panel lebih lebar di
+  bawahnya. `anchor_lonlat` tiap panel boleh beda pada pan.
 
 ## Ketajaman tengah zoom — tangga panel (Skipper 2026-12-28 08:36)
 

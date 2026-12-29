@@ -117,6 +117,7 @@ for _k in ("rel-timeline", "troop"):
 import rel_blok  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
+from mask_geo import cek_bbox_plan, cek_geo, geo_dari_entri  # noqa: E402
 from asset_manifest import (classify_status, entry_path,  # noqa: E402
                             entry_refs, load_manifest)
 from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
@@ -496,6 +497,9 @@ class Adapter:
             path, entry, status = self.resolve(
                 kode, f"panel[{i}] base_ref", p.get("base_ref"),
                 held_test=True)
+            beda = cek_bbox_plan(p["bbox"], entry, f"panel[{i}]")
+            if beda:
+                raise TolakBeat(f"{kode}: {beda[0]}")
             if entry.get("jenis_base") == "komposit":
                 # Pengecualian sempit §1O vonis 15: panel[0]
                 # leg world->menengah NE+SR grade v4 dengan
@@ -583,6 +587,13 @@ class Adapter:
                 + "; ".join(gagal_smooth))
         return out
 
+    def _geo_mask(self, kode, negara, entri):
+        geo = geo_dari_entri(entri)
+        galat = cek_geo(geo, repr(negara))
+        if galat:
+            raise TolakBeat(f"{kode}: {galat[0]}")
+        return geo
+
     def areas(self, kode, beat, panel, asal):
         mask = beat.get("mask") or []
         if not mask:
@@ -614,11 +625,13 @@ class Adapter:
             path, _e, status = self.resolve(
                 kode, f"mask_ref {negara}", mr.get("ref"),
                 held_test=True)
+            geo = self._geo_mask(kode, negara, _e)
             self._asal(asal, mr["ref"], path, status, "mask")
             detik, est = self.disebut_vo(
                 kode, beat, mr.get("kata_pemicu_wash"))
             area = {"negara": negara, "rgb": list(w["rgb"]),
                     "mask": path, "mask_ref": mr["ref"],
+                    "mask_geo": geo,
                     "tahun_mask": mr.get("tahun"),
                     "kata_pemicu_wash":
                         mr.get("kata_pemicu_wash"),
@@ -633,10 +646,11 @@ class Adapter:
                     raise TolakBeat(
                         f"{kode}: mask_panel_ref {negara!r} "
                         "panjang != panel[]")
-                per = []
+                per, per_geo = [], []
                 for r in mpr:
                     if r is None:
                         per.append(None)
+                        per_geo.append(None)
                     else:
                         mp, _e2, st2 = self.resolve(
                             kode, f"mask_panel_ref {negara}",
@@ -644,7 +658,10 @@ class Adapter:
                         self._asal(asal, r, mp, st2,
                                    "mask-panel")
                         per.append(mp)
+                        per_geo.append(
+                            self._geo_mask(kode, negara, _e2))
                 area["mask_panel"] = per
+                area["mask_panel_geo"] = per_geo
             out.append(area)
         return out
 
@@ -781,6 +798,9 @@ class Adapter:
                     "bukan ditempel statis")
             path, _e, status = self.resolve(
                 kode, "jalan aset_ref", j.get("aset_ref"))
+            beda = cek_bbox_plan(j["bbox"], _e, "jalan")
+            if beda:
+                raise TolakBeat(f"{kode}: {beda[0]}")
             self._asal(asal, j["aset_ref"], path, status,
                        "jalan")
             jalan = {"aset": path, "aset_ref": j["aset_ref"],
@@ -1551,8 +1571,9 @@ class Adapter:
             kepala.update({
                 "frame_km": beat.get("frame_km"),
                 "base": panel[0]["base"],
+                "base_bbox": panel[0]["bbox"],
                 "areas": [{k: a[k] for k in
-                           ("negara", "rgb", "mask",
+                           ("negara", "rgb", "mask", "mask_geo",
                             "status_kunci")} for a in areas],
                 "labels": [{"kelas": l["kelas"],
                             "teks": l["teks"],

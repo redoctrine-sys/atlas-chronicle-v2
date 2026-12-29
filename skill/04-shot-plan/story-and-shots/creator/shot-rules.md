@@ -963,7 +963,10 @@ zoom world langsung ke region tanpa panel perantara FAIL. Panel
 perantara Mercator span<180 sah; panel world span≥180 juga
 Mercator (world DEM Mercator terkunci Skipper 2026-12-28;
 "panel world span≥180 robinson1920" SUPERSEDED).
-mask_panel_ref sejajar jumlah panel.
+mask_panel_ref sejajar jumlah panel. Mask dan panel ditempel
+menurut `proyeksi`/`bbox` entri manifest 03
+(asset-manifest-contract, bagian Georeferensi); mask Robinson dan
+bbox plan yang beda dari bbox aset FAIL.
 
 - [QC 2026-12-28] Beat zoom kontinu >2 panel: pemetaan
   span log-utuh satu easing beat (model 30s); plan boleh

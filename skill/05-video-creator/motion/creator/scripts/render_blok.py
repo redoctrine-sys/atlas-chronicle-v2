@@ -367,7 +367,18 @@ def render_beat(beat_json, b, seg, sidik, tambahan):
     return kode, "jadi"
 
 
-def catat_render(a, ep, siap, hasil, belum, argv):
+def keadaan_repo():
+    """(commit, berkas terlacak yang berubah). Dibaca sebelum merender:
+    repo bisa berubah selama render berjam-jam."""
+    berubah = subprocess.run(
+        ["git", "-C", str(SKILL.parent), "status", "--porcelain",
+         "--untracked-files=no"], capture_output=True, text=True).stdout
+    return (asset_manifest.commit_repo()
+            or "tidak diketahui: bukan clone git",
+            [x[3:] for x in berubah.splitlines()])
+
+
+def catat_render(a, ep, siap, hasil, belum, argv, repo):
     """Tambah satu catatan ke <kerja>/catatan-render.json."""
     from importlib.metadata import PackageNotFoundError, version
 
@@ -383,10 +394,6 @@ def catat_render(a, ep, siap, hasil, belum, argv):
             lama = json.loads(p.read_text(encoding="utf-8"))
         except ValueError:      # rusak: disisihkan, tidak ditimpa
             os.replace(p, p.with_suffix(".rusak.json"))
-    berubah = subprocess.run(
-        ["git", "-C", str(SKILL.parent), "status", "--porcelain",
-         "--untracked-files=no"], capture_output=True, text=True).stdout
-    skrip = pathlib.Path(__file__).resolve().relative_to(SKILL.parent)
     ff = subprocess.run(["ffmpeg", "-version"], capture_output=True,
                         text=True).stdout.split("\n")[0][:60]
     seg = ep.kerja / "seg"
@@ -394,10 +401,10 @@ def catat_render(a, ep, siap, hasil, belum, argv):
         "siapa": a.oleh or "tidak diketahui: --oleh tidak diisi",
         "tanggal": datetime.datetime.now().astimezone().isoformat(
             timespec="seconds"),
-        "cara": shlex.join(["python3", skrip.as_posix()] + list(argv)),
-        "versi_repo": asset_manifest.commit_repo()
-        or "tidak diketahui: bukan clone git",
-        "berkas_repo_berubah": [x[3:] for x in berubah.splitlines()],
+        "cara": shlex.join(["python3", str(__file__)]
+                           + list(argv)),
+        "dari_folder": os.getcwd(),
+        "versi_repo": repo[0], "berkas_repo_berubah": repo[1],
         "mesin": "%s, Python %d.%d.%d, numpy %s, Pillow %s, %s" % (
             (sys.platform,) + sys.version_info[:3]
             + (pustaka("numpy"), pustaka("Pillow"), ff)),
@@ -507,7 +514,7 @@ def main(argv=None):
                     sha_aset[f] = sha(f)
                 h.update(sha_aset[f].encode())
             kerjaan.append((bj, b, seg, h.hexdigest(), extra))
-    gagal, status_seg = 0, {}
+    gagal, status_seg, repo = 0, {}, keadaan_repo()
     with cf.ThreadPoolExecutor(a.serentak) as ex:
         for f in cf.as_completed([ex.submit(render_beat, *k)
                                   for k in kerjaan]):
@@ -516,7 +523,8 @@ def main(argv=None):
             status_seg[kode] = status
             print("  %s %s" % (kode, status[:400]), flush=True)
     print("CATATAN", catat_render(a, ep, siap, status_seg, belum,
-                                  sys.argv[1:] if argv is None else argv))
+                                  sys.argv[1:] if argv is None else argv,
+                                  repo))
     print("HASIL RENDER: %d segmen ada, %d gagal, %d blok belum lengkap "
           "-> %s" % (len(kerjaan) - gagal, gagal, belum, seg))
     return 1 if gagal or belum else 0

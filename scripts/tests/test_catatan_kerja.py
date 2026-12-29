@@ -139,13 +139,15 @@ def tes_catatan_render():
             rb.catat_render(types.SimpleNamespace(oleh=oleh, mode="uji"),
                             ep, [(1, None)],
                             {"B1-01": "jadi", "B1-02": "GAGAL x"}, 0,
-                            ["--blok", "1", "--kerja", "a b"])
+                            ["--blok", "1", "--kerja", "a b"],
+                            ("abc123", []))
         c = json.loads((d / "catatan-render.json").read_text("utf-8"))
         assert len(c) == 2 and c[0]["siapa"] == "Muse"
         assert c[1]["siapa"].startswith("tidak diketahui")
         assert c[0]["cara"].endswith("render_blok.py --blok 1 --kerja 'a b'")
         assert c[0]["segmen"]["B1-01"]["sha256"] == rb.sha(
             d / "seg/B1-01.mp4")
+        assert c[0]["versi_repo"] == "abc123" and c[0]["dari_folder"]
         assert c[0]["segmen"]["B1-02"] == {"status": "GAGAL x"}
 
 

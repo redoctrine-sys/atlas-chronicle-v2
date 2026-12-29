@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.41.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".
+- What: `catatan-render.json` mencatat commit sebelum render dimulai (dulu sesudahnya) dan folder tempat perintah dijalankan.
+- Why: Repo berubah selama render 15 menit, jadi commit yang tercatat bukan yang dipakai.
+- Tests: test_catatan_kerja. Blok 5 dirender ulang dari repo: 12 dari 13 segmen sama persis per frame dengan klip UJI 16:05 WIB; B5-06 beda karena segmen klip itu dibuat sebelum waktu nyala sungainya dibetulkan 0,11 detik.
+
 ## [1.41.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".

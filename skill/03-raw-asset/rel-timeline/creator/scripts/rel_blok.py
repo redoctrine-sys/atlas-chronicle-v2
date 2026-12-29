@@ -5,10 +5,17 @@ renderer.
 Vonis Skipper 2026-12-28 20:27 WIB persis: "Dan juga aturan rel
 timeleine sebagai pembuka block dengan model transisi sama dengan
 ketika prolog." Tiap blok bukan prolog dibuka: Rel Timeline
-(collage, leader line ke tile blok) -> match-zoom ke tile blok
-(dua layer satu kamera log-linear ease in-out, sama dengan
-prolog; rail tetap terlihat, rel-timeline-rules "Identity and
-layers") -> world map non-wash -> zoom kontinu beat berikutnya.
+(collage, leader line ke tile blok) -> match-zoom ke still card
+blok itu (dua layer satu kamera log-linear ease in-out, sama
+dengan prolog) sampai gambarnya memenuhi layar -> still yang
+sama ditahan layar penuh -> potong langsung ke world map
+non-wash -> zoom kontinu beat berikutnya.
+
+Zoom sampai layar penuh: keputusan Skipper 2026-12-29 09:34 WIB
+persis: "ketika ke still card, aku ingin sampai fullscreen,
+jadi awalan block tetap gambar still". Aturan lama "zoom
+berhenti di tile, rail tetap terlihat" SUPERSEDED untuk pembuka
+blok.
 Model prolog terkunci tidak diubah dan tidak diurus modul ini.
 Rel Thumbnail hanya judul episode, tidak membuka blok.
 
@@ -30,7 +37,7 @@ sys.path.insert(0, str(_HERE))
 import episode_data  # noqa: E402
 
 URUTAN_BLOK = ("rel-timeline", "match-zoom-tile-blok",
-               "world-non-wash")
+               "still-layar-penuh", "world-non-wash")
 PENGECUALIAN_SAH = "blok-pertama-sesudah-prolog"
 
 
@@ -69,19 +76,25 @@ def geometri(n, ep):
             "ubin": u}
 
 
-def kotak_kamera(geo, margin=0.12):
-    """Kotak 16:9 akhir zoom: tile + node rail tetap terlihat."""
-    x0, y0, x1, y1 = geo["tile"]
-    nx, ny = geo["node"]
-    W, H = geo["ukuran"]
-    ax0, ay0 = min(x0, nx - 6), min(y0, ny - 6)
-    ax1, ay1 = max(x1, nx + 6), max(y1, ny + 6)
-    w = max((ax1 - ax0), (ay1 - ay0) * 16 / 9) * (1 + 2 * margin)
-    w = min(w, W, H * 16 / 9)
-    h = w * 9 / 16
-    cx = min(max((ax0 + ax1) / 2, w / 2), W - w / 2)
-    cy = min(max((ay0 + ay1) / 2, h / 2), H - h / 2)
-    return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]
+def jendela_still(e, tile, crop_tile, crop_penuh, layar):
+    """Satu saat zoom tile -> layar penuh.
+
+    e: 0..1 sesudah ease. tile: rect tile di layar saat e=0.
+    crop_tile / crop_penuh: kotak sumber still di tile / di layar
+    penuh. -> (skala kamera, titik collage di tengah layar,
+    rect still di layar, kotak sumber still). Rasio rect selalu
+    sama dengan rasio kotak sumber, jadi still tidak pernah
+    gepeng; e=0 persis tile, e=1 persis layar penuh."""
+    W, H = layar
+    x0, y0, x1, y1 = tile
+    s = math.exp(e * math.log(H / (y1 - y0)))
+    tx, ty = (x0 + x1) / 2, (y0 + y1) / 2
+    px, py = tx + (W / 2 - tx) * e, ty + (H / 2 - ty) * e
+    sumber = [a + (b - a) * e for a, b in zip(crop_tile, crop_penuh)]
+    h = (y1 - y0) * s
+    w = h * (sumber[2] - sumber[0]) / (sumber[3] - sumber[1])
+    return (s, (tx - (px - W / 2) / s, ty - (py - H / 2) / s),
+            [px - w / 2, py - h / 2, px + w / 2, py + h / 2], sumber)
 
 
 def _teks(v):

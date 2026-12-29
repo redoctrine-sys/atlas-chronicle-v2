@@ -37,7 +37,7 @@ import plan_ke_beat as pb  # noqa: E402
 KERTAS, GARIS, TINTA = (214, 204, 180), (176, 160, 128), (92, 74, 52)
 # jenis -> (ukuran px, alpha). Panel, mask, dan collage di bawah.
 UKURAN = {
-    "STILL": ((1920, 1080), False), "STILL-CARD": ((1024, 1280), False),
+    "STILL": ((1920, 1080), False), "STILL-CARD": ((2048, 1152), False),
     "RUTE JALAN": ((1920, 1080), True), "PIN": ((96, 120), True),
     "BANNER": ((360, 480), True), "LAMBANG": ((360, 480), True),
     "PLAKAT": ((1200, 300), True), "KOMPAS": ((240, 240), True),

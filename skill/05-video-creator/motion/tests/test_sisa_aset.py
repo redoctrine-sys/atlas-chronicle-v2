@@ -209,7 +209,7 @@ def plan_blok():
                 "tile_rect_collage": rel_blok.geometri(2, EP)["tile"],
                 "world_proyeksi": "mercator", "world_resep": "palet-v4",
                 "fase": [{"nama": n, "durasi_detik": d} for n, d in
-                         zip(rel_blok.URUTAN_BLOK, (0.5, 1.0, 0.5))]}}
+                         zip(rel_blok.URUTAN_BLOK, (0.5, 0.7, 0.4, 0.4))]}}
 
 
 def tes_blok(d):
@@ -243,11 +243,9 @@ def tes_blok(d):
     awal, akhir = mesin.frame_zoom(0), mesin.frame_zoom(1)
     hitung = lambda im: int((np.asarray(im) == (120, 20, 20))
                             .all(axis=2).sum())
-    assert hitung(awal) == 0 and hitung(akhir) > 200000, hitung(akhir)
-    # node rail tetap dalam frame di akhir zoom
-    k = rel_blok.kotak_kamera(mesin.geo)
-    nx, ny = mesin.geo["node"]
-    assert k[0] <= nx <= k[2] and k[1] <= ny <= k[3], (k, nx, ny)
+    # zoom berakhir di still layar penuh, bukan berhenti di tile
+    assert hitung(awal) == 0 and hitung(akhir) == 1920 * 1080
+    assert hitung(mesin.frame_pada(1.4)) == 1920 * 1080
     assert mesin.frame_pada(1.9).getpixel((5, 5)) == (20, 90, 150)
     dek = rfp.render_rel_blok_mp4(beat, d, os.path.join(d, "b.mp4"))
     assert dek["urutan_blok"] == list(rel_blok.URUTAN_BLOK)

@@ -136,6 +136,7 @@
    "urutan_blok": [
     "rel-timeline",
     "match-zoom-tile-blok",
+    "still-layar-penuh",
     "world-non-wash"
    ],
    "rel_blok": {
@@ -157,11 +158,15 @@
      },
      {
       "nama": "match-zoom-tile-blok",
-      "durasi_detik": 2
+      "durasi_detik": 1.5
+     },
+     {
+      "nama": "still-layar-penuh",
+      "durasi_detik": 1
      },
      {
       "nama": "world-non-wash",
-      "durasi_detik": 1
+      "durasi_detik": 0.5
      }
     ]
    }

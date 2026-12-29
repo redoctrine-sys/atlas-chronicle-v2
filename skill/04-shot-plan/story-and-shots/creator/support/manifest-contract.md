@@ -597,7 +597,7 @@ memakai data Baghdad FAIL `cek_data_wilayah` gate 04/08.
 | Objek | Field wajib |
 |---|---|
 | header (opsional) | `pengecualian_pembuka_rel{jenis: "blok-pertama-sesudah-prolog", tile_sama: true, alasan, vonis}` |
-| beat pembuka blok | `peran: rel`, `urutan_blok[rel-timeline, match-zoom-tile-blok, world-non-wash]`, `durasi_detik`, `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi, world_resep, fase[]}`; ketiga ref ada di `aset_ref` |
+| beat pembuka blok | `peran: rel`, `urutan_blok[rel-timeline, match-zoom-tile-blok, still-layar-penuh, world-non-wash]` (keputusan 2026-12-29 09:34), `durasi_detik`, `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi, world_resep, fase[]}`; ketiga ref ada di `aset_ref` |
 | simbol `kapal` | `lonlat` atau `armada[]`, `tinggi_frac`, `kata_pemicu`, `aset_ref` |
 | simbol `panah-*` | `pihak`, `rute[]`, `lebar_frac`, `warna_rgb`, `schematic` (+`sumber_rute` bila false), `kata_pemicu`, `aset_ref` |
 | simbol `shield` | `pihak`, `lonlat`, `tinggi_frac`, `sumber_coa`, `kata_pemicu`, `aset_ref` |

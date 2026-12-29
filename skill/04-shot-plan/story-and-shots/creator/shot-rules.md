@@ -544,9 +544,12 @@ no stage restates another's rule.
   zoom out → travel the rail → next still fullscreen with the rail
   still visible → map. One whole parchment background sheet, never
   patched; the timeline appears only in transitions.
-  [2026-12-29] Order for block openings: Rel Timeline -> match-zoom block
-  tile -> world non-wash (rel-timeline-rules "Pembuka blok"; the older
-  "next still fullscreen -> map" order is SUPERSEDED). Whether the JN is
+  [Skipper 2026-12-29 09:34 WIB: "ketika ke still card, aku ingin
+  sampai fullscreen, jadi awalan block tetap gambar still"] Order for
+  block openings: Rel Timeline -> match-zoom into the block's still card
+  until it fills the frame -> the same still held fullscreen -> hard cut
+  -> world non-wash (rel-timeline-rules "Pembuka blok"; "rail still
+  visible" at the end of the zoom is SUPERSEDED). Whether the JN is
   still spoken over the Rel and whether the 1.4 s limit still applies:
   MENUNGGU VONIS SKIPPER, not decided here.
 - [LOCKED Skipper 2026-12-23] Block opening: the JN summary is spoken

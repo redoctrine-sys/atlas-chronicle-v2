@@ -277,8 +277,10 @@ Tile PROLOG + world sesudah match-zoom = world DEM Mercator murni palet v4 yang 
 
 Vonis persis: "Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog."
 
-- Tiap blok bukan prolog dibuka beat `peran: rel` ber-`urutan_blok` persis `rel-timeline` -> `match-zoom-tile-blok` -> `world-non-wash`, lalu zoom kontinu di beat berikutnya. Match-zoom memakai rumus prolog (dua layer satu kamera, log-linear ease in-out), rail dan node tetap terlihat di akhir zoom.
+- Tiap blok bukan prolog dibuka beat `peran: rel` ber-`urutan_blok` persis `rel-timeline` -> `match-zoom-tile-blok` -> `still-layar-penuh` -> `world-non-wash`, lalu zoom kontinu di beat berikutnya. Match-zoom memakai rumus prolog (dua layer satu kamera, log-linear ease in-out).
+- Keputusan Skipper 2026-12-29 09:34 WIB, persis: "ketika ke still card, aku ingin sampai fullscreen, jadi awalan block tetap gambar still". Zoom berjalan sampai still card blok itu memenuhi layar 16:9, lalu gambar yang sama ditahan layar penuh tanpa lompatan posisi, skala, atau crop. Selama zoom crop melebar dari rasio tile ke 16:9 (still tidak pernah gepeng) dan leader line tertarik keluar tepi. SUPERSEDED: "rail dan node tetap terlihat di akhir zoom" dan urutan tiga fase tanpa `still-layar-penuh` (gate 04/08 menolak). Prolog terkunci tidak berubah.
+- Still ke peta: potong langsung ke `world-non-wash` (tanpa crossfade, sama dengan aturan umum). Still card wajib lolos `still_pakai.validasi_ukuran_gambar` (crop 16:9 <= 10%, lebar >= 1280 [TEST]); lama tahan still belum diputuskan, diatur `fase[].durasi_detik` [TEST].
 - `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi: mercator, world_resep: palet-v4, fase[{nama, durasi_detik}]}`. Rect tile dari tata collage (`rel_timeline_collage.susun`), bukan diketik bebas; timeline = collage gabungan v1.6.0, tile = still-card blok itu.
 - Pengecualian hanya header `pengecualian_pembuka_rel{jenis: "blok-pertama-sesudah-prolog", tile_sama: true, alasan, vonis}` untuk blok 1.
 - Satu definisi `scripts/rel_blok.py` (gate 04, adapter, renderer `render_rel_blok_mp4`). Model prolog terkunci tidak diubah.
-- Batas: tata tile masih data Baghdad; `world_ref` diperlakukan sebagai gambar jadi (kesamaan piksel dengan panel zoom berikutnya tidak diukur); durasi fase dan margin kamera [TEST].
+- Batas: tata tile masih data Baghdad; `world_ref` diperlakukan sebagai gambar jadi (kesamaan piksel dengan panel zoom berikutnya tidak diukur); durasi fase [TEST].

@@ -546,8 +546,10 @@ no stage restates another's rule.
   patched; the timeline appears only in transitions.
   [Skipper 2026-12-29 09:34 WIB: "ketika ke still card, aku ingin
   sampai fullscreen, jadi awalan block tetap gambar still"] Order for
-  block openings: Rel Timeline -> match-zoom into the block's still card
-  until it fills the frame -> the same still held fullscreen -> hard cut
+  block openings: Rel Timeline -> camera-only match-zoom into the block's
+  still card until the card fills the frame top to bottom -> the crop
+  opens left and right into the original landscape still (09:53 WIB
+  "jangan still framenya diperbesar") -> that still held -> hard cut
   -> world non-wash (rel-timeline-rules "Pembuka blok"; "rail still
   visible" at the end of the zoom is SUPERSEDED). Whether the JN is
   still spoken over the Rel and whether the 1.4 s limit still applies:

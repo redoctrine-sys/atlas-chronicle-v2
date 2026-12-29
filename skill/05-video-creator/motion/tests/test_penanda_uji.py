@@ -24,7 +24,7 @@ def rencana():
     ep = pb.rel_blok.episode_data.cari({"episode": 2})[0]
     fase = [{"nama": n, "durasi_detik": 0.2}
             for n in pb.rel_blok.URUTAN_BLOK]
-    rel = {"kode": "B5-00", "peran": "rel", "durasi_detik": 0.8,
+    rel = {"kode": "B5-00", "peran": "rel", "durasi_detik": 1.0,
            "urutan_blok": list(pb.rel_blok.URUTAN_BLOK),
            "rel_blok": {"timeline_ref": "collage/" + ep["collage"],
                         "tile_ref": "x/" + ep["still_card_mengandung"]

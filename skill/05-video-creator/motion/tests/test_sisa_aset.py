@@ -209,7 +209,7 @@ def plan_blok():
                 "tile_rect_collage": rel_blok.geometri(2, EP)["tile"],
                 "world_proyeksi": "mercator", "world_resep": "palet-v4",
                 "fase": [{"nama": n, "durasi_detik": d} for n, d in
-                         zip(rel_blok.URUTAN_BLOK, (0.5, 0.7, 0.4, 0.4))]}}
+                         zip(rel_blok.URUTAN_BLOK, (0.5, 0.6, 0.3, 0.3, 0.3))]}}
 
 
 def tes_blok(d):
@@ -240,12 +240,12 @@ def tes_blok(d):
     tolak(lambda: ad.beat(dict(b, rel_blok=dict(
         b["rel_blok"], tile_ref="t"))), "still-card")
     mesin = rfp._RelBlok(beat, d)
-    awal, akhir = mesin.frame_zoom(0), mesin.frame_zoom(1)
+    awal, akhir = mesin.frame_zoom(0), mesin.frame_buka(1)
     hitung = lambda im: int((np.asarray(im) == (120, 20, 20))
                             .all(axis=2).sum())
-    # zoom berakhir di still layar penuh, bukan berhenti di tile
+    # kartu berakhir jadi still layar penuh, bukan berhenti di tile
     assert hitung(awal) == 0 and hitung(akhir) == 1920 * 1080
-    assert hitung(mesin.frame_pada(1.4)) == 1920 * 1080
+    assert hitung(mesin.frame_pada(1.5)) == 1920 * 1080
     assert mesin.frame_pada(1.9).getpixel((5, 5)) == (20, 90, 150)
     dek = rfp.render_rel_blok_mp4(beat, d, os.path.join(d, "b.mp4"))
     assert dek["urutan_blok"] == list(rel_blok.URUTAN_BLOK)

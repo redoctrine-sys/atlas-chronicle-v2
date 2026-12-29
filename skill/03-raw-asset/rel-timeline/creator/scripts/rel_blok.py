@@ -7,13 +7,21 @@ timeleine sebagai pembuka block dengan model transisi sama dengan
 ketika prolog." Tiap blok bukan prolog dibuka: Rel Timeline
 (collage, leader line ke tile blok) -> match-zoom ke still card
 blok itu (dua layer satu kamera log-linear ease in-out, sama
-dengan prolog) sampai gambarnya memenuhi layar -> still yang
-sama ditahan layar penuh -> potong langsung ke world map
+dengan prolog) -> kartu membuka jadi still landscape aslinya ->
+still itu ditahan layar penuh -> potong langsung ke world map
 non-wash -> zoom kontinu beat berikutnya.
 
-Zoom sampai layar penuh: keputusan Skipper 2026-12-29 09:34 WIB
-persis: "ketika ke still card, aku ingin sampai fullscreen,
-jadi awalan block tetap gambar still". Aturan lama "zoom
+Keputusan Skipper 2026-12-29 09:34 WIB persis: "ketika ke still
+card, aku ingin sampai fullscreen, jadi awalan block tetap
+gambar still"; bentuknya 09:53 WIB persis: "jangan still
+framenya diperbesar, tapi zoom berhentimu ketika screeen menjadi
+full, atau transisikan ketika udah full diatas dan bawah dari
+still timeline yang berbentuk kotak cropped lalu menjadi
+landscape still asli". Selama zoom hanya kamera yang bergerak:
+kartu tetap kotak cropped dan tidak menutup kartu tetangga. Zoom
+berhenti saat kartu penuh dari tepi atas sampai bawah layar,
+lalu potongannya membuka ke kiri dan kanan; gambar di tengah
+tidak bergeser dan tidak berubah skala. Aturan lama "zoom
 berhenti di tile, rail tetap terlihat" SUPERSEDED untuk pembuka
 blok.
 Model prolog terkunci tidak diubah dan tidak diurus modul ini.
@@ -37,7 +45,8 @@ sys.path.insert(0, str(_HERE))
 import episode_data  # noqa: E402
 
 URUTAN_BLOK = ("rel-timeline", "match-zoom-tile-blok",
-               "still-layar-penuh", "world-non-wash")
+               "buka-still-landscape", "still-layar-penuh",
+               "world-non-wash")
 PENGECUALIAN_SAH = "blok-pertama-sesudah-prolog"
 
 
@@ -73,28 +82,51 @@ def geometri(n, ep):
     u = ubin[n]
     return {"tile": list(u["still"]), "node": [u["stem"], c.rail_y(n, ep)],
             "fokus": c.konteks(ep)[0][n].fokus, "ukuran": [c.W, c.H],
-            "ubin": u}
+            "ubin": u,
+            "warna_rel": list(ep["arcs"][c.konteks(ep)[1][n]][2])}
 
 
-def jendela_still(e, tile, crop_tile, crop_penuh, layar):
-    """Satu saat zoom tile -> layar penuh.
-
-    e: 0..1 sesudah ease. tile: rect tile di layar saat e=0.
-    crop_tile / crop_penuh: kotak sumber still di tile / di layar
-    penuh. -> (skala kamera, titik collage di tengah layar,
-    rect still di layar, kotak sumber still). Rasio rect selalu
-    sama dengan rasio kotak sumber, jadi still tidak pernah
-    gepeng; e=0 persis tile, e=1 persis layar penuh."""
+def rect_akhir_zoom(crop_tile, crop_penuh, layar):
+    """Rect kartu di layar saat zoom berhenti = tempat potongan itu
+    berada di still layar penuh. crop_tile dihitung dari `fokus`
+    kartu di data episode (rumus collage), bukan ditebak, jadi
+    membukanya kartu tidak menggeser gambar. ValueError bila
+    potongan tidak setinggi penuh still: tidak ada titik berhenti
+    yang penuh atas-bawah."""
     W, H = layar
-    x0, y0, x1, y1 = tile
-    s = math.exp(e * math.log(H / (y1 - y0)))
-    tx, ty = (x0 + x1) / 2, (y0 + y1) / 2
-    px, py = tx + (W / 2 - tx) * e, ty + (H / 2 - ty) * e
-    sumber = [a + (b - a) * e for a, b in zip(crop_tile, crop_penuh)]
-    h = (y1 - y0) * s
-    w = h * (sumber[2] - sumber[0]) / (sumber[3] - sumber[1])
-    return (s, (tx - (px - W / 2) / s, ty - (py - H / 2) / s),
-            [px - w / 2, py - h / 2, px + w / 2, py + h / 2], sumber)
+    kx = W / (crop_penuh[2] - crop_penuh[0])
+    ky = H / (crop_penuh[3] - crop_penuh[1])
+    r = [(crop_tile[0] - crop_penuh[0]) * kx,
+         (crop_tile[1] - crop_penuh[1]) * ky,
+         (crop_tile[2] - crop_penuh[0]) * kx,
+         (crop_tile[3] - crop_penuh[1]) * ky]
+    if r[1] > 0.5 or r[3] < H - 0.5:
+        raise ValueError(
+            "potongan still card tidak setinggi penuh still "
+            "landscape (atas %.0f, bawah %.0f dari %d px): zoom "
+            "tidak bisa berhenti penuh atas-bawah" % (r[1], r[3], H))
+    return r
+
+
+def kamera_tile(e, tile, akhir, layar):
+    """Zoom kamera saja: rect kartu e=0 `tile` -> e=1 `akhir`.
+    -> (skala, titik collage di tengah layar, rect kartu)."""
+    W, H = layar
+    s = math.exp(e * math.log(
+        (akhir[3] - akhir[1]) / (tile[3] - tile[1])))
+    pusat = []
+    for i, layar_i in ((0, W), (1, H)):
+        a = (tile[i] + tile[i + 2]) / 2
+        b = (akhir[i] + akhir[i + 2]) / 2
+        pusat.append(a - (a + (b - a) * e - layar_i / 2) / s)
+    return s, tuple(pusat), [
+        (tile[i] - pusat[i % 2]) * s + (W, H)[i % 2] / 2
+        for i in range(4)]
+
+
+def jendela_buka(e, akhir, lebar):
+    """Tepi kiri dan kanan potongan still saat membuka."""
+    return akhir[0] * (1 - e), akhir[2] + (lebar - akhir[2]) * e
 
 
 def _teks(v):

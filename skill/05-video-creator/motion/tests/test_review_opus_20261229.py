@@ -124,7 +124,7 @@ def tes_lintas_episode(d):
              "tile_rect_collage": rel_blok.geometri(2, ep)["tile"],
              "world_proyeksi": "mercator", "world_resep": "palet-v4",
              "fase": [{"nama": n, "durasi_detik": t} for n, t in
-                      zip(rel_blok.URUTAN_BLOK, (0.5, 0.7, 0.4, 0.4))]}}
+                      zip(rel_blok.URUTAN_BLOK, (0.5, 0.6, 0.3, 0.3, 0.3))]}}
 
     def gate04(head):
         fails = sc.check(dict(head, baris_wajib=["B2-01"], beats=[b]),

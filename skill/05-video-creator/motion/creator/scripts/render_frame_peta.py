@@ -952,9 +952,10 @@ def _still_penuh(im):
 
 class _RelBlok:
     """Pembuka blok: collage hold -> match-zoom ke still card
-    (dua layer satu kamera, rumus prolog) sampai layar penuh ->
-    still yang sama ditahan -> world non-wash. Zoom sampai layar
-    penuh: keputusan Skipper 2026-12-29 09:34 WIB."""
+    (dua layer satu kamera, rumus prolog) sampai kartu penuh
+    atas-bawah -> potongannya membuka ke kiri-kanan jadi still
+    landscape -> ditahan -> world non-wash. Keputusan Skipper
+    2026-12-29 09:34 dan 09:53 WIB (rel_blok.py)."""
 
     def __init__(self, beat, akar="."):
         blok = beat.get("blok")
@@ -989,6 +990,16 @@ class _RelBlok:
         x0, y0, x1, y1 = self.geo["tile"]
         self.crop_tile = rel_blok._collage().ref.kotak_crop(
             self.still.size, x1 - x0, y1 - y0, self.geo["fokus"])
+        self.akhir = rel_blok.rect_akhir_zoom(
+            self.crop_tile, self.crop_penuh,
+            (LEBAR_FRAME, TINGGI_FRAME))
+        # Kartu di tepi collage: kamera bisa melewati tepinya.
+        # Kertas dan rel diteruskan, bukan hitam.
+        self.pad = LEBAR_FRAME // 10
+        self.luas = Image.fromarray(np.pad(
+            np.asarray(self.timeline),
+            ((self.pad,) * 2, (self.pad,) * 2, (0, 0)), "edge"))
+        self.ujung_zoom = self._zoom(1.0)
         self.world = Image.open(_path_aset(
             rel["world"], akar)).convert("RGB").resize(
                 (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
@@ -1001,63 +1012,113 @@ class _RelBlok:
         if t <= 0:
             return self.timeline.copy()
         if t >= 1:
-            return self.penuh.copy()
-        e = t * t * (3 - 2 * t)
-        s, (cx, cy), rect, sumber = rel_blok.jendela_still(
-            e, self.tile, self.crop_tile, self.crop_penuh,
-            (LEBAR_FRAME, TINGGI_FRAME))
+            return self._garis(self.ujung_zoom, 0.0)
+        im = self._zoom(t * t * (3 - 2 * t))
+        return self._garis(im, 0.0)
+
+    def _zoom(self, e):
+        """(gambar tanpa leader line, skala, pusat): kamera saja."""
+        s, (cx, cy), rect = rel_blok.kamera_tile(
+            e, self.tile, self.akhir, (LEBAR_FRAME, TINGGI_FRAME))
         a = 1.0 / s
-        im = self.timeline.transform(
+        im = self.luas.transform(
             (LEBAR_FRAME, TINGGI_FRAME), Image.AFFINE,
-            (a, 0, cx - LEBAR_FRAME / 2 * a,
-             0, a, cy - TINGGI_FRAME / 2 * a),
+            (a, 0, cx + self.pad - LEBAR_FRAME / 2 * a,
+             0, a, cy + self.pad - TINGGI_FRAME / 2 * a),
             resample=Image.BICUBIC)
-        # Layer hi-res: still card blok itu. Tepinya dibulatkan ke
-        # piksel, isinya tidak: kotak sumber mengikuti pembulatan
-        # supaya gambar tidak bergetar selama zoom.
         x0, y0, x1, y1 = bulat = [round(v) for v in rect]
-        k = (sumber[3] - sumber[1]) / (rect[3] - rect[1])
-        kotak = [sumber[i % 2] + (bulat[i] - rect[i % 2]) * k
-                 for i in range(4)]
-        batas = self.still.size * 2
-        hi = self.still.resize(
-            (x1 - x0, y1 - y0), Image.LANCZOS,
-            box=[min(max(v, 0), b) for v, b in zip(kotak, batas)])
-        # Leader line + titik ujung collage di atas still, tertarik
-        # keluar tepi seiring zoom: di layar penuh tinggal still.
-        polos = im.copy()
-        self._garis(im, hi, (x0, y0), s, cx, cy, e)
-        # Garis tepi kartu collage ikut melebar, digambar di luar
-        # still: kartu tidak menyatu dengan kartu tetangga, dan
-        # garisnya keluar layar sendiri saat still penuh.
+        if e >= 1:
+            # Potongan dari still layar penuh itu sendiri: membuka
+            # kartu tidak mengubah satu piksel pun di tengah.
+            hi = self.penuh.crop((x0, 0, x1, TINGGI_FRAME))
+            im.paste(hi, (x0, 0))
+        else:
+            # Layer hi-res still card. Tepi dibulatkan ke piksel,
+            # isinya tidak: kotak sumber mengikuti pembulatan
+            # supaya gambar tidak bergetar selama zoom.
+            c = self.crop_tile
+            k = (c[3] - c[1]) / (rect[3] - rect[1])
+            kotak = [c[i % 2] + (bulat[i] - rect[i % 2]) * k
+                     for i in range(4)]
+            batas = self.still.size * 2
+            im.paste(self.still.resize(
+                (x1 - x0, y1 - y0), Image.LANCZOS,
+                box=[min(max(v, 0), b)
+                     for v, b in zip(kotak, batas)]), (x0, y0))
+        self._tepi(im, x0, y0, x1, y1, s)
+        return im, s, (cx, cy)
+
+    def _tepi(self, im, x0, y0, x1, y1, s):
+        """Garis tepi kartu collage, digambar di luar still."""
         b = max(1, round(s * LEBAR_FRAME / self.geo["ukuran"][0]))
         ImageDraw.Draw(im).rectangle(
             (x0 - b, y0 - b, x1 + b - 1, y1 + b - 1),
             outline=tuple(rel_blok._collage().INK[:3]), width=b)
-        stem = (self.geo["ubin"]["stem"] * LEBAR_FRAME
-                / self.geo["ukuran"][0] - cx) * s + LEBAR_FRAME / 2
-        gx = round(stem)
-        gy = y1 if self.geo["ubin"]["sisi"] == "atas" else y0 - b
-        im.paste(polos.crop((gx, gy, gx + b, gy + b)), (gx, gy))
-        im.paste(hi, (x0, y0))
+
+    def _garis(self, zoom, geser):
+        """Leader line + titik ujung di atas still, bentuk dan ukuran
+        collage v7 digambar tajam pada skala kamera. geser 0..1:
+        tertarik keluar tepi kartu saat membuka."""
+        dasar, s, (cx, cy) = zoom
+        im = dasar.copy()
+        if geser >= 1:
+            return im
+        c, u = rel_blok._collage(), self.geo["ubin"]
+        k = s * LEBAR_FRAME / self.geo["ukuran"][0]  # px layar/collage
+        x = (u["stem"] - 1) * k - cx * s + LEBAR_FRAME / 2
+        y = (c.ujung(u) + 0.5) * k - cy * s + TINGGI_FRAME / 2
+        atas = u["sisi"] == "atas"
+        tepi = (self.tile[3 if atas else 1] - cy) * s \
+            + TINGGI_FRAME / 2
+        tepi += k if atas else -k
+        jauh = abs(tepi - y) + c.R_TEPI * k
+        y += jauh * geser * (1 if atas else -1)
+        x0, x1 = math.floor(x - 5 * k), math.ceil(x + 8 * k)
+        y0, y1 = [round(v) for v in (
+            (y - c.R_TEPI * k - 1, tepi) if atas
+            else (tepi, y + c.R_TEPI * k + 1))]
+        if y1 <= y0:
+            return im
+        n = 3
+        lapis = Image.new("RGBA", ((x1 - x0) * n, (y1 - y0) * n),
+                          (*c.SCRIM[:3], 0))
+        d = ImageDraw.Draw(lapis)
+
+        def kotak(a, b, warna):
+            ya, yb = (y, y1 + 1) if atas else (y0 - 1, y)
+            if yb <= ya:
+                return
+            d.rectangle(((a - x0) * n, (ya - y0) * n,
+                         (b - x0) * n - 1, (yb - y0) * n), fill=warna)
+        kotak(x, x + 3 * k, (*c.SCRIM[:3], 150))
+        kotak(x + k, x + 2 * k, (*self.geo["warna_rel"], 255))
+        px, py = (x + 1.5 * k - x0) * n, (y - y0) * n
+        for r, warna in ((c.R_TEPI, c.SCRIM[:3]),
+                         (c.R_UJUNG, self.geo["warna_rel"])):
+            r *= k * n
+            d.ellipse((px - r, py - r, px + r, py + r),
+                      fill=(*warna, 255))
+        lapis = lapis.convert("RGBa").resize(
+            (x1 - x0, y1 - y0), Image.LANCZOS).convert("RGBA")
+        im.paste(lapis, (x0, y0), lapis)
         return im
 
-    def _garis(self, im, hi, asal, s, cx, cy, e):
-        skala = LEBAR_FRAME / self.geo["ukuran"][0]
-        u, lebar = self.geo["ubin"], max(2, round(4 * s))
-        stem = (u["stem"] * skala - cx) * s + LEBAR_FRAME / 2
-        uy = (rel_blok._collage().ujung(u) * skala - cy) * s \
-            + TINGGI_FRAME / 2
-        atas = u["sisi"] == "atas"
-        tepi = self.tile[3 if atas else 1]
-        tepi = (tepi - cy) * s + TINGGI_FRAME / 2
-        a, b = (uy - lebar, tepi) if atas else (tepi, uy + lebar)
-        a, b = round(a), round(b)
-        geser = round((b - a) * e) * (1 if atas else -1)
-        strip = im.crop((round(stem - lebar), a,
-                         round(stem + lebar), b))
-        hi.paste(strip, (round(stem - lebar) - asal[0],
-                         a + geser - asal[1]))
+    def frame_buka(self, t):
+        """Kartu penuh atas-bawah -> still landscape layar penuh:
+        hanya tepi kiri dan kanan yang bergerak."""
+        if t <= 0:
+            return self.frame_zoom(1.0)
+        if t >= 1:
+            return self.penuh.copy()
+        e = t * t * (3 - 2 * t)
+        dasar, s, pusat = self.ujung_zoom
+        kiri, kanan = [round(v) for v in rel_blok.jendela_buka(
+            e, self.akhir, LEBAR_FRAME)]
+        im = dasar.copy()
+        im.paste(self.penuh.crop((kiri, 0, kanan, TINGGI_FRAME)),
+                 (kiri, 0))
+        self._tepi(im, kiri, 0, kanan, TINGGI_FRAME, s)
+        return self._garis((im, s, pusat), min(1.0, 2 * e))
 
     def frame_pada(self, detik):
         fase = self.rel["fase"]
@@ -1068,6 +1129,10 @@ class _RelBlok:
                     return self.frame_zoom(0.0)
                 if f["nama"] == "match-zoom-tile-blok":
                     return self.frame_zoom(
+                        (detik - self.mulai[i])
+                        / float(f["durasi_detik"]))
+                if f["nama"] == "buka-still-landscape":
+                    return self.frame_buka(
                         (detik - self.mulai[i])
                         / float(f["durasi_detik"]))
                 if f["nama"] == "still-layar-penuh":
@@ -1096,7 +1161,8 @@ def render_rel_blok_mp4(beat, akar, out_mp4, mode_uji=False):
                   "durasi_detik": float(f["durasi_detik"])}
                  for i, f in enumerate(rel["fase"])],
         "tile_rect_collage": mesin.geo["tile"],
-        "zoom_akhir": "still-card-layar-penuh",
+        "zoom_akhir": "still-card-penuh-atas-bawah",
+        "rect_akhir_zoom": [round(v, 2) for v in mesin.akhir],
         "still_ke_world": "potong-langsung",
         "aset": {k: rel[k] for k in ("timeline", "tile", "world")},
         "asal_aset": beat.get("asal_aset") or [],
@@ -1401,6 +1467,12 @@ def main():
         print("PASS", a.out, out_json,
               len(deklarasi["cue_sfx"]), "cue SFX")
         return 0
+    if not a.out.lower().endswith(".png"):
+        print("FAIL render_frame_peta war/micro: jalur ini hanya satu "
+              "frame tanpa durasi; --out wajib .png. Bentuk gerak "
+              "war/micro menunggu vonis Skipper (R-02), jangan "
+              "mengganti nama PNG jadi video", file=sys.stderr)
+        return 1
     try:
         frame, deklarasi = render_beat_peta(
             beat, akar, mode_uji=a.mode_uji)

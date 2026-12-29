@@ -1698,7 +1698,8 @@ def cek_beat_aturan(beat, shot=None):
     # prolog apa pun (rect/urutan-nya diperiksa rel_blok.py).
     _pembuka_blok = any(
         s.get('urutan_blok') == ['rel-timeline', 'match-zoom-tile-blok',
-                                 'still-layar-penuh', 'world-non-wash']
+                                 'buka-still-landscape', 'still-layar-penuh',
+                                 'world-non-wash']
         for s in _sumber) and not (
         _dek_rel or _bukti_prolog or _blok0
         or any(re.match(r'^P\d', k) for k in _kode_rel)

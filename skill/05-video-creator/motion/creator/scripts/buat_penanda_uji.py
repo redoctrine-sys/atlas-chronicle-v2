@@ -155,6 +155,30 @@ def peta(bbox, lebar=3840):
     return im
 
 
+def still_card(n):
+    """Still landscape bergaris bernomor. Kartu di collage dipotong
+    dari gambar ini dengan rumus collage asli, jadi letak potongan,
+    sambungan, dan arah membukanya bisa diperiksa mata."""
+    w, h = UKURAN["STILL-CARD"][0]
+    im = Image.new("RGB", (w, h), KERTAS)
+    d = ImageDraw.Draw(im)
+    f = ImageFont.load_default(h // 14)
+    for i in range(16):
+        x0, x1 = w * i // 16, w * (i + 1) // 16
+        d.rectangle((x0, 0, x1, h), fill=(
+            (196, 184, 156), (176, 162, 130))[i % 2])
+        for y in (0.13, 0.87):
+            d.text(((x0 + x1) / 2, h * y), str(i + 1), font=f,
+                   fill=TINTA, anchor="mm")
+    for y in (0.25, 0.75):
+        d.line((0, h * y, w, h * y), fill=TINTA, width=4)
+    kotak_teks = tulis(Image.new("RGB", (w * 3 // 16, h // 3), KERTAS),
+                       "STILL (PENANDA)\nblok %s" % n)
+    for x in (w // 6, w // 2, w * 5 // 6):
+        im.paste(kotak_teks, (x - kotak_teks.width // 2, h // 3))
+    return im
+
+
 def collage(plan):
     """Tata collage asli (rect tile dari data episode), isi kotak."""
     ep, galat = pb.rel_blok.episode_data.cari(plan)
@@ -173,8 +197,9 @@ def collage(plan):
         d.ellipse((nx - 5, ny - 5, nx + 5, ny + 5), fill=TINTA)
     for n, g in geo.items():
         x0, y0, x1, y1 = (round(v) for v in g["tile"])
-        im.paste(kotak((x1 - x0, y1 - y0), "STILL-CARD\nblok %d" % n,
-                       isi=(196, 184, 156)), (x0, y0))
+        im.paste(pb.rel_blok._collage().ref.crop(
+            still_card(n), x1 - x0, y1 - y0, g["fokus"]), (x0, y0))
+        d.rectangle((x0, y0, x1 - 1, y1 - 1), outline=TINTA)
     d.text((40, 30), "REL TIMELINE (PENANDA)", fill=TINTA,
            font=ImageFont.load_default(44))
     return im, ep["collage"]
@@ -200,8 +225,7 @@ def buat(plan, assets, folder):
         elif jenis == "STILL-CARD":
             ep = pb.rel_blok.episode_data.cari(plan)[0]
             n = pb.rel_blok.nomor_blok(plan.get("blok"), ep)
-            im = kotak(UKURAN[jenis][0], "STILL-CARD\nblok %s" % n,
-                       isi=(196, 184, 156))
+            im = still_card(n)
             nama = "penanda-%s-blok%02d.png" % (
                 (ep or {}).get("still_card_mengandung"), n or 0)
         elif jenis == "REL THUMBNAIL":

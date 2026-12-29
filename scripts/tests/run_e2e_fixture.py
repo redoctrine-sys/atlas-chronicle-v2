@@ -83,7 +83,7 @@ def rencana(ep):
                          "tile_rect_collage": rel_blok.geometri(2, ep)["tile"],
                          "world_proyeksi": "mercator", "world_resep": "palet-v4",
                          "fase": [{"nama": n, "durasi_detik": d} for n, d in
-                                  zip(rel_blok.URUTAN_BLOK, (0.5, 0.7, 0.4, 0.4))]},
+                                  zip(rel_blok.URUTAN_BLOK, (0.5, 0.6, 0.3, 0.3, 0.3))]},
                inventaris_aset=inv(rel_timeline="uji/collage", environment="uji/world"))
     still = dict(umum, kode="B2-S", baris=["B2-02"], vo="The city holds.",
                  peran="still", mode_still="fullscreen", aset_ref="uji/still",

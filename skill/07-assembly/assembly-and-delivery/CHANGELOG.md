@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.12.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: tulis_segments.py: aset `penanda` tercatat PENANDA di status_aset; segmennya tetap UJI.
+- Why: laporan segmen harus membedakan kotak penanda dari aset uji.
+- Tests: motion/tests/test_penanda_uji.py.
+
 ## [2.12.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

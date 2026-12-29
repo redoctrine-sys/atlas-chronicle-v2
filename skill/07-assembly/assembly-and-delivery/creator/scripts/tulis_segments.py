@@ -55,8 +55,9 @@ def status_dari(dek):
     for a in dek.get("asal_aset") or []:
         if isinstance(a, dict) \
                 and a.get("status") != STATUS_TERKUNCI:
-            aset[str(a.get("ref"))] = "TEST" \
-                if a.get("status") == "test" else "UJI"
+            aset[str(a.get("ref"))] = {
+                "test": "TEST", "penanda": "PENANDA"}.get(
+                    a.get("status"), "UJI")
     for b in dek.get("banner") or []:
         k = str((b or {}).get("status_kunci") or "").upper()
         if k in ("TEST", "UJI"):

@@ -277,6 +277,8 @@ class Adapter:
             raise TolakBeat(f"{kode}: {label} {ref!r} status "
                             f"{status} di manifest 03: tidak "
                             "bisa dipakai")
+        if entry.get("penanda") is True:
+            status = "penanda"  # kotak UJI: tidak pernah final
         if status != "locked":
             msg = (f"{kode}: {label} {ref!r} status {status} "
                    f"({entry.get('status')!r}) belum dikunci")

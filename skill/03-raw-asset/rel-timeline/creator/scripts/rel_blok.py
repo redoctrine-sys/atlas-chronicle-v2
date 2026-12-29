@@ -55,6 +55,26 @@ URUTAN_BLOK = ("rel-timeline", "match-zoom-tile-blok",
 URUTAN_LANGSUNG = URUTAN_BLOK[:-1]
 URUTAN_SAH = (URUTAN_BLOK, URUTAN_LANGSUNG)
 PENGECUALIAN_SAH = "blok-pertama-sesudah-prolog"
+# Detik baku tiap fase pembuka (klip blok 5, Skipper 2026-12-29 10:05
+# dan 12:06 WIB) [TEST]. Hanya still yang boleh lebih lama, yaitu bila
+# kalimat jembatan (JN) lebih panjang dari pembukanya.
+FASE_DETIK = {"rel-timeline": 1.3, "match-zoom-tile-blok": 3.2,
+              "buka-still-landscape": 1.0, "still-layar-penuh": 2.0}
+
+
+def cek_fase_detik(fase):
+    """[pesan] fase pembuka yang menyimpang dari FASE_DETIK."""
+    out = []
+    for f in fase or []:
+        baku, d = FASE_DETIK.get(f.get("nama")), f.get("durasi_detik")
+        if baku is None or not isinstance(d, (int, float)):
+            continue
+        if d < baku - 1e-6 or (f["nama"] != "still-layar-penuh"
+                               and d > baku + 1e-6):
+            out.append("fase %s %g detik, baku %g%s" % (
+                f["nama"], d, baku, " atau lebih"
+                if f["nama"] == "still-layar-penuh" else ""))
+    return out
 
 
 def urutan_sah(v):
@@ -123,10 +143,16 @@ def kartu_lain(n, ep):
             for k, u in c.susun(ep).items() if k != n}
 
 
-def teks_tahun(ep):
-    """Kotak tahun selama Rel Timeline: rentang episode."""
-    a, b = ep["tahun"]
-    return str(a) if a == b else "%d\u2013%d" % (a, b)
+def detik_chip(fase):
+    """Kotak tahun muncul saat kartu mulai membuka. Sebelum itu
+    tempatnya dipakai judul episode di timeline (review klip blok 5,
+    2026-12-29)."""
+    t = 0.0
+    for f in fase:
+        if f["nama"] == "buka-still-landscape":
+            break
+        t += float(f["durasi_detik"])
+    return round(t, 3)
 
 
 def rect_akhir_zoom(crop_tile, crop_penuh, layar):

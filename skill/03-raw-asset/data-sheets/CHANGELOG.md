@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.15.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: kartu turun sampai 90% beat; pelat AI di kartu
+- Why: kartu berhenti di tengah kalimat lalu diam
+- Tests: test_beat_data PASS
+
 ## [4.15.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

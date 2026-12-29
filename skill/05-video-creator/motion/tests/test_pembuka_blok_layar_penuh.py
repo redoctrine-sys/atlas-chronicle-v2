@@ -30,7 +30,7 @@ def still(w, h):
         -1).astype(np.uint8))
 
 
-def mesin(d, n, ukuran=(2048, 1152), tetangga=None):
+def mesin(d, n, ukuran=(2048, 1152), tetangga=None, chip=None):
     ep = EP
     berkas = {"timeline": ep["collage"], "world": "world.png",
               "tile": "x-%s-blok%02d.png" % (
@@ -44,6 +44,7 @@ def mesin(d, n, ukuran=(2048, 1152), tetangga=None):
     return rfp._RelBlok({
         "kode": "B%d-R" % n, "blok": "B%d" % n, "episode": 2,
         "urutan_blok": urut, "durasi_detik": sum(FASE),
+        "chip": chip or [],
         "rel_blok": dict(
             berkas, tetangga=tetangga or {}, timeline_ref="t", tile_ref="s", world_ref="w",
             tile_rect_collage=rb.geometri(n, ep)["tile"],
@@ -171,24 +172,38 @@ def tes_kartu_tetangga_tajam(d):
                 n, g["ubin"]["k"])
 
 
-def tes_kotak_tahun_sepanjang_pembuka(d):
-    """Kotak tahun tampil di semua fase, rentang tahun dari data
-    episode (sama dengan prolog), tidak berubah posisi."""
-    m = mesin(d, 17)
-    assert m.chip[0]["teks"] == "%d\u2013%d" % tuple(EP["tahun"])
+def tes_kotak_tahun_sesudah_judul(d):
+    """Kotak tahun menutupi judul timeline, jadi baru muncul saat
+    kartu membuka; sesudah itu tetap ada dan tidak pindah tempat."""
+    fase = [{"nama": a, "durasi_detik": b}
+            for a, b in zip(rb.URUTAN_BLOK, FASE)]
+    mulai = rb.detik_chip(fase)
+    assert mulai == FASE[0] + FASE[1]
+    chip = [{"detik": mulai, "teks": "1258"}]
+    m = mesin(d, 17, chip=chip)
     t, isi = 0.0, []
     for f in FASE:
         for x in (t + 0.02, t + f - 0.02):
             jadi, polos = larik(m.frame_pada(x)), \
                 larik(m._gambar_pada(x))
-            beda = np.abs(jadi - polos).max(-1) > 0
-            ys, xs = np.where(beda)
+            ys, xs = np.where(np.abs(jadi - polos).max(-1) > 0)
+            if x < mulai:
+                assert not len(xs), ("kotak menutupi judul", x)
+                continue
             assert len(xs), ("kotak tahun hilang", x)
-            isi.append(jadi[100:130, 130:220])
             assert xs.min() >= 90 and ys.min() >= 80 \
                 and xs.max() < 420 and ys.max() < 160
+            # Kotaknya agak tembus; bandingkan di latar yang sama.
+            if mulai + 0.9 < x < sum(FASE[:4]):
+                isi.append(jadi[100:130, 130:220])
         t += f
-    assert all(np.abs(i - isi[0]).mean() < 6 for i in isi)
+    assert len(isi) > 1 and all(
+        np.abs(i - isi[0]).mean() < 6 for i in isi)
+    try:
+        mesin(d, 17, chip=[{"detik": 0.0, "teks": "1258"}])
+    except Exception:
+        return
+    raise AssertionError("kotak tahun di atas judul tidak ditolak")
 
 
 def tes_tepi_collage_tidak_hitam(d):

@@ -183,6 +183,28 @@ def isi(manifest, assets=None, mask_kosong=False, furniture_baku=False,
     return m, report
 
 
+def isi_waktu_subtitle(manifest, vo):
+    """Waktu kartu subtitle dari waktu kata rekaman (kata_ts 02)."""
+    sys.path.insert(0, str(
+        pathlib.Path(__file__).resolve().parents[4] / "02-voice-over"
+        / "vo-production" / "creator" / "scripts"))
+    import vo_manifest
+    unit, laporan = {u["id_baris"]: u for u in vo["unit"]}, []
+    for b in manifest["beats"]:
+        kartu, baris = b.get("subtitle_kartu"), b.get("baris") or []
+        if not kartu or len(baris) != 1 \
+                or not (unit.get(baris[0]) or {}).get("kata_ts"):
+            laporan.append("%s: waktu subtitle BELUM TERISI (tidak ada "
+                           "kata_ts satu baris)" % b.get("kode"))
+            continue
+        for k, (a, z) in zip(kartu, vo_manifest.waktu_kartu(
+                kartu, unit[baris[0]]["kata_ts"],
+                b.get("vo_mulai_detik"))):
+            k["mulai_detik"], k["selesai_detik"] = a, min(
+                z, b["durasi_detik"])
+    return laporan
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("manifest")
@@ -190,6 +212,8 @@ def main():
     ap.add_argument("--mask-kosong", action="store_true")
     ap.add_argument("--furniture-baku", action="store_true")
     ap.add_argument("--keadaan-akhir-mekanis", action="store_true")
+    ap.add_argument("--waktu-subtitle", metavar="VO_MANIFEST",
+                    help="hanya isi waktu subtitle_kartu dari kata_ts")
     ap.add_argument("--tulis", action="store_true",
                     help="write filled manifest back to MANIFEST path")
     a = ap.parse_args()
@@ -201,8 +225,13 @@ def main():
                 for key in ("id", "slot_id", "name"):
                     if entry.get(key):
                         assets.setdefault(entry[key], entry)
-    filled, report = isi(manifest, assets, a.mask_kosong,
-                         a.furniture_baku, a.keadaan_akhir_mekanis)
+    if a.waktu_subtitle:
+        report = isi_waktu_subtitle(manifest, json.load(
+            open(a.waktu_subtitle, encoding="utf-8")))
+        filled = manifest
+    else:
+        filled, report = isi(manifest, assets, a.mask_kosong,
+                             a.furniture_baku, a.keadaan_akhir_mekanis)
     for line in report:
         print(line, file=sys.stderr)
     belum = sum("BELUM TERISI" in line for line in report)

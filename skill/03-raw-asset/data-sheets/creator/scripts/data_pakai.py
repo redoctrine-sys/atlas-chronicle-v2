@@ -17,6 +17,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "still",
+                                "creator", "scripts"))
 try:
     from PIL import Image, ImageDraw, ImageFont
     import scroll_peletakan1 as sp  # noqa: E402
@@ -45,7 +47,7 @@ KARTU_LEBAR = 640
 KARTU_ATAS = 40
 KARTU_BAWAH = 900        # tepi atas daerah subtitle dua baris
 DIAM_AWAL = 0.8
-TURUN_PORSI = 0.6        # selesai turun pada 60% durasi beat
+TURUN_PORSI = 0.9        # turun sepanjang beat, berhenti di 90%
 TINTA = (74, 51, 32, 255)
 TEKS_MIN_PX = 40
 
@@ -258,6 +260,19 @@ class Data:
             rect = (x, self.y1, x + self.kartu.width,
                     self.y1 + self.kartu.height)
         return self.asli.convert("RGB"), crop, rect
+
+    def cap_label(self):
+        """Pelat "AI generated" pada gambar AI yang belum memuatnya
+        -> label_ai dalam piksel gambar asli."""
+        import still_pakai
+        if self.jenis == "tokoh":
+            self.asli, kotak = still_pakai.cap_label(
+                self.asli, k=self.asli.width / self.kartu.width)
+            self.kartu = self.asli.resize(self.kartu.size, Image.LANCZOS)
+        else:  # lembar dan scroll: satu layar penuh
+            self.im, kotak = still_pakai.cap_label(self.im)
+            self.asli = self.im
+        return {"teks": still_pakai.TEKS_AI, "kotak": kotak}
 
     def frame_pada(self, t):
         if self.jenis == "quote":

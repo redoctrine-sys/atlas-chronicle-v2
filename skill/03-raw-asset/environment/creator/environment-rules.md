@@ -1759,6 +1759,14 @@ tidak diubah.
    peta luas Baghdad).
 9. **Kotak tahun dan subtitle** boleh menutup jalan atau sungai, tidak
    boleh menutup kota, pin, atau nama.
+10. **Penguasa kota menurut tanggal, bukan tahun.** Bila sebuah kota
+    berganti penguasa di tahun beat itu, beat wajib menulis
+    `tanggal_cerita`, dan wash mengikuti penguasa pada tanggal itu.
+    Data: `kekuasaan` di berkas fakta peta, dengan sumber. Contoh:
+    Baghdad Abbasid sampai 10 Februari 1258, sesudahnya Mongol, jadi
+    wash Mongol bulan Maret memuat Irak (`mask_ref[].gabung`).
+11. **Pihak yang jatuh di tengah kalimat** padam seluruhnya di kata itu:
+    wash dan banner namanya (`kata_pemicu_hilang`).
 
 Cara pakai: `data_blok.label_alam: true` di beat peta zoom kontinu;
 `jalan.sorot: [{"dari": "<kota>", "ke": "<kota>"}]` bila jalurnya mau dinyalakan. Data:

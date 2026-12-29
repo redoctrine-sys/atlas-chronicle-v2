@@ -66,6 +66,10 @@ class Gagal(Exception):
         self.kode = kode
 
 
+# Volume bawaan terhadap suara, dB [TEST]; audio.json boleh menulis lain.
+MUSIK_DB, RUANG_DB = -18.0, -36.0
+
+
 def sha256_file(p):
     return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 
@@ -460,12 +464,12 @@ def main(argv=None):
                 selesai = span_act[1] if selesai is None else selesai
             bed_events.append((
                 resolve(b["file"]), float(mulai),
-                float(b.get("volume_db", -18.0)), True,
+                float(b.get("volume_db", MUSIK_DB)), True,
                 (float(mulai), float(selesai),
                  float(b.get("fade_in_s", 0.0)),
                  float(b.get("fade_out_s", 0.0)))))
         bed_stem = stem("bed_stem", bed_events)
-        room_vol = float(audio.get("room_tone_volume_db", -36.0))
+        room_vol = float(audio.get("room_tone_volume_db", RUANG_DB))
         room_stem = stem("room_stem", [
             (resolve(audio["room_tone"]), 0.0, room_vol, True,
              (0.0, total_s, 0.0, 0.0))])

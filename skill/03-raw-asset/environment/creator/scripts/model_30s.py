@@ -152,6 +152,55 @@ WAJIB = {
  "mask_coverage_luar_panel": 0,
  "bingkai_pucat": False,
 }
+# Layar tidak boleh membeku lebih lama dari ini, detik [TEST]. Asalnya
+# tahanan terlama di prolog terkunci: peta dunia P-01 5 detik (4,625
+# di bukti videonya). Diukur renderer dari frame jadi; subtitle tidak
+# dihitung sebagai gerak.
+LAYAR_BEKU_MAKS_DETIK = 5.0
+
+
+def cek_layar_beku(detik, nama=""):
+    """[pesan] dari `layar_beku_detik` deklarasi render."""
+    if not isinstance(detik, (int, float)) or isinstance(detik, bool) \
+            or detik <= LAYAR_BEKU_MAKS_DETIK:
+        return []
+    return ["%s: layar tidak berubah %.1f detik (maks %g): beri gerak, "
+            "perpanjang zoom, atau pecah adegannya" % (
+                nama, detik, LAYAR_BEKU_MAKS_DETIK)]
+
+
+def jeda_beku_rencana(beat, detik_kata):
+    """Rentang terlama tanpa gerak di beat peta zoom kontinu, dihitung
+    dari plan: kamera, wash, jalur dan sungai menyala, kotak tahun.
+    `detik_kata(kata)` -> detik kata itu diucapkan, atau None."""
+    dur = beat.get("durasi_detik")
+    z = beat.get("zoom") or {}
+    if not isinstance(dur, (int, float)):
+        return None
+    gerak = [(0.0, 0.0), (float(dur), float(dur))]
+    if z.get("gerak") != "tahan" and isinstance(
+            z.get("durasi_detik"), (int, float)):
+        a = float(z.get("mulai_detik") or 0)
+        gerak.append((a, a + z["durasi_detik"]))
+    for w in (beat.get("deklarasi_warna") or {}).get("wash") or []:
+        p, h = w.get("penuh_detik"), w.get("hilang_mulai_detik")
+        if isinstance(p, (int, float)):
+            gerak.append((p - WAJIB["wash_reveal_durasi_detik"], p))
+        if isinstance(h, (int, float)) and h < dur:
+            gerak.append((h, h + 0.5))
+    jalan = beat.get("jalan") if isinstance(
+        beat.get("jalan"), dict) else {}
+    for s in (jalan.get("sorot") or []) + (
+            beat.get("sungai_sorot") or []):
+        t = detik_kata(s.get("kata_pemicu"))
+        if t is not None:
+            gerak.append((t, t + float(s.get("durasi_detik", 1.5))))
+    beku, ujung = 0.0, 0.0
+    for a, b in sorted(gerak):
+        beku, ujung = max(beku, a - ujung), max(ujung, b)
+    return round(beku, 2)
+
+
 PLAKAT_SUBTITLE_BOLEH = ("satu-baris-30s", "terkunci-dua-baris")
 
 # --- Skema kanonik 04-08 bersama (review Opus P0-5/P0-7,

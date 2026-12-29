@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.37.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: layar beku diukur dari frame jadi dan ditolak di final; still, scroll, lembar bergerak 4%; sungai_sorot; banner pihak yang jatuh ikut padam; pemicu dihitung sejak suara mulai; render_blok mengisi waktu kata
+- Why: lima catatan review klip blok 5 dan temuan subtitle
+- Tests: test_review_klip_blok5 7/7, test_prolog_versi_2, test_plan_ke_beat PASS
+
 ## [1.36.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").

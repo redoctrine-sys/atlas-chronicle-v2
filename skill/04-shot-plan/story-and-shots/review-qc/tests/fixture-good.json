@@ -43,7 +43,7 @@
       "teks_layar": [],
       "efek": [],
       "fallback": 0,
-      "durasi_detik": 4,
+      "durasi_detik": 8.0,
       "inventaris_aset": {
         "banner-label": {
           "status": "tidak-dipakai",
@@ -155,19 +155,19 @@
         "fase": [
           {
             "nama": "rel-timeline",
-            "durasi_detik": 1
+            "durasi_detik": 1.3
           },
           {
             "nama": "match-zoom-tile-blok",
-            "durasi_detik": 1.5
+            "durasi_detik": 3.2
           },
           {
             "nama": "buka-still-landscape",
-            "durasi_detik": 0.5
+            "durasi_detik": 1.0
           },
           {
             "nama": "still-layar-penuh",
-            "durasi_detik": 0.5
+            "durasi_detik": 2.0
           },
           {
             "nama": "world-non-wash",
@@ -484,17 +484,18 @@
       },
       "subtitle_kartu": [
         {
-          "teks": "Baghdad, 1258.",
+          "teks": "In Baghdad,",
           "mulai_detik": 0,
-          "selesai_detik": 2
+          "selesai_detik": 1.667
         },
         {
-          "teks": "The river still runs.",
-          "mulai_detik": 2,
+          "teks": "the Abbasid caliph waited.",
+          "mulai_detik": 1.667,
           "selesai_detik": 4
         }
       ],
       "tahun_layar": 1258,
+      "tanggal_cerita": "1258-01",
       "deklarasi_warna": {
         "subtitle_fill": [
           250,

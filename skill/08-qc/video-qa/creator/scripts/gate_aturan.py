@@ -210,9 +210,13 @@ except ImportError:  # salinan di luar layout repo: gagal tertutup
 
 try:
     from model_30s import (cek_lima_vonis as _cek_lima_vonis,
+        cek_layar_beku as _cek_layar_beku,
         FPS_KANONIK as _FPS_KANONIK)
 except ImportError:  # cek bersama lane B belum ada: gagal tertutup
     _FPS_KANONIK = None
+
+    def _cek_layar_beku(detik, nama=''):
+        return ['model_30s.cek_layar_beku tidak tersedia']
 
     def _cek_lima_vonis(deklarasi, episode=2, mask_tampil=False,
                         banner_tampil=False):
@@ -1609,6 +1613,10 @@ def cek_beat_aturan(beat, shot=None):
                 mask_tampil=_mask_tampil_lv,
                 banner_tampil=_banner_tampil_lv):
             add('lima_vonis', '%s: %s' % (bid, pesan))
+
+    _beku, _ada_beku = _ambil(beat, shot, 'layar_beku_detik')
+    for pesan in _cek_layar_beku(_beku, bid) if _ada_beku else ():
+        add('layar_beku', pesan)
 
     # --- urutan rel prolog persis --------------------------------
     # [LOCKED Skipper 2026-12-27 prolog] Rel Thumbnail ->

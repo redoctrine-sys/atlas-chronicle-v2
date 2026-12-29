@@ -44,6 +44,9 @@ FONT_WAJIB = ("alegreya/Alegreya.ttf", "alegreya-sans/*.ttf",
               "cormorant-sc/CormorantSC-SemiBold.ttf", "italianno/*.ttf")
 BATAS_BEAT_DETIK = 3600
 sys.path.insert(0, str(ASM / "review-qc" / "scripts"))
+sys.path.append(str(SKILL / "02-voice-over" / "vo-production"
+                    / "creator" / "scripts"))
+import vo_manifest  # noqa: E402  waktu kata dari jeda rekaman
 
 
 def sha(p):
@@ -174,6 +177,14 @@ class Episode:
         kepala = {}
         if self.vo_berkas:
             kepala = json.loads(self.vo_berkas[-1].read_text("utf-8"))
+        # Waktu kata yang belum ada diukur dari rekamannya sendiri.
+        for u in self.vo.values():
+            f = pathlib.Path(self.a.vo_dir) / \
+                pathlib.PurePosixPath(u["berkas"]).name
+            if not u.get("kata_ts") and f.is_file() \
+                    and sha(f) == u["sha256"]:
+                u["kata_ts"] = vo_manifest.kata_dari_jeda(
+                    str(f), u["teks_kanon"], u.get("teks_tts"))
         kepala.update(unit=[self.vo[r["id_baris"]] for r in self.rows
                             if r["id_baris"] in self.vo],
                       naskah_sha256=self.sha)

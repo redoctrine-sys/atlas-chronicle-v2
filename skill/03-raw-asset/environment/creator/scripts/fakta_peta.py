@@ -275,6 +275,43 @@ def cek_jalan(labels, wilayah, pita, tahun):
     return salah
 
 
+def cek_kekuasaan(beat):
+    """Wilayah yang berpindah tangan di tengah cerita (`kekuasaan` di
+    data). Wash dihitung dari poligon per tahun, jadi tahun yang sama
+    bisa sebelum atau sesudah jatuh: beat menyatakan `tanggal_cerita`."""
+    salah, belum = [], []
+    tahun = beat.get("tahun_layar")
+    tgl = str(beat.get("tanggal_cerita") or tahun)
+    for mr in beat.get("mask_ref") or []:
+        gab = {g.get("negara") for g in mr.get("gabung") or []}
+        for k in data().get("kekuasaan") or []:
+            if mr.get("negara") not in (k["dari"], k["ke"]) \
+                    or not isinstance(tahun, int) \
+                    or mr.get("tahun", tahun) > k["poligon_sampai"]:
+                continue
+            batas = k["tanggal"]
+            if len(tgl) < 7 and tgl == batas[:4]:
+                belum.append(
+                    "wash %s %s: %s jatuh %s; tulis tanggal_cerita "
+                    "beat ini (YYYY-MM atau YYYY-MM-DD)" % (
+                        mr["negara"], tgl, k["kota"], batas))
+                continue
+            sesudah = tgl > batas[:len(tgl)]
+            if mr["negara"] == k["dari"] and sesudah:
+                salah.append("wash %s pada %s: %s sudah jatuh ke %s "
+                             "sejak %s" % (k["dari"], tgl, k["kota"],
+                                           k["ke"], batas))
+            if mr["negara"] == k["ke"] and sesudah != (
+                    k["dari"] in gab):
+                salah.append(
+                    "wash %s pada %s %s" % (k["ke"], tgl, (
+                        "belum memuat %s yang jatuh %s: tambahkan "
+                        "mask_ref.gabung %s" if sesudah else
+                        "sudah memuat %s padahal baru jatuh %s (%s)")
+                        % (k["kota"], batas, k["dari"])))
+    return salah, belum
+
+
 def cek_beat(beat, geo=None):
     """Satu pintu gate 04/08 untuk beat peta zoom kontinu.
     -> (salah[], belum[]): salah = FAIL, belum = tertahan untuk final."""
@@ -291,6 +328,9 @@ def cek_beat(beat, geo=None):
     salah += ["narasi menyebut sungai %s tetapi labelnya tidak ada di "
               "peta" % n for n in sungai_disebut(beat.get("vo"))
               if n not in ada]
+    s, b = cek_kekuasaan(beat)
+    salah += s
+    belum += b
     if panel:
         s, b = cek_sungai(labels, panel[-1]["bbox"])
         salah += s

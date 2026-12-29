@@ -1,5 +1,12 @@
 # Changelog — banner-label
 
+## [1.19.9] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: banner_layers menemukan pemilik nama token perisai tanpa bergantung urutan import
+- Why: test_banner_layers gagal bila dijalankan sendiri
+- Tests: test_banner_layers PASS
+
 ## [1.19.8] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").

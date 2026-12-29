@@ -280,6 +280,10 @@ for _k in ("ship", "panah-gerak", "shield", "troop", "rel-timeline",
                            / "scripts"))
 import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[4]
+                    / "02-voice-over" / "vo-production" / "creator"
+                    / "scripts"))
+import vo_manifest as _vo_manifest  # noqa: E402  waktu kata
 from still_pakai import cek_label_ai  # noqa: E402
 from legend_pakai import kurang_legend  # noqa: E402
 from panah_pakai import validasi_jumlah, validasi_panah  # noqa: E402
@@ -290,6 +294,7 @@ from troop_pakai import kurang_blok, validasi_blok  # noqa: E402
 # Konstanta fps tunggal milik lane B di model_30s
 # (FPS_KANONIK); gate ini mengimpornya seperti cek bersama
 # lain, tidak menduplikasi angkanya sebagai konstanta baru.
+import model_30s  # noqa: E402
 from model_30s import (FPS_KANONIK, JALUR_RENDERER_SAH_EP2,
                        SUBTITLE_DIBAKAR_DI, MASK_STATUS_KUNCI,
                        BANNER_STATUS_KUNCI)  # konstanta lima vonis terpusat model_30s (profil de facto)
@@ -2475,6 +2480,26 @@ def check_fakta_peta(k, b, m, stage, fails, warns, held, assets=None):
         f"{k}: fakta peta: {g}" for g in belum)
 
 
+def check_layar_beku(k, b, stage, fails, warns):
+    """Beat peta: tidak ada rentang tanpa gerak lebih lama dari
+    LAYAR_BEKU_MAKS_DETIK. Detik kata dari letaknya di vo (perkiraan);
+    ukuran pastinya dari frame jadi di renderer dan gate 08."""
+    z = b.get("zoom") if isinstance(b.get("zoom"), dict) else {}
+    if b.get("peran") != "peta" or "kontinu" not in str(z.get("jenis")):
+        return
+    vo = str(b.get("vo") or "")
+
+    def detik(kata):
+        i = vo.lower().find(str(kata or "\0").lower())
+        return None if i < 0 else i / max(1, len(vo)) * b["durasi_detik"]
+    lama = model_30s.jeda_beku_rencana(b, detik)
+    if lama is not None and lama > model_30s.LAYAR_BEKU_MAKS_DETIK:
+        (fails if stage == "render" else warns).append(
+            f"{k}: peta diam {lama:g} detik (maks "
+            f"{model_30s.LAYAR_BEKU_MAKS_DETIK:g}): perpanjang zoom "
+            "sampai akhir narasi, atau nyalakan yang disebut narasi")
+
+
 def check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets=None,
                                  held=None):
     """Skema kanonik 04-08 (P0-5/P0-7), satu fungsi bersama
@@ -3313,8 +3338,39 @@ def check_hook_janji_aksi(m, beats, warns):
                     break
 
 
+def check_waktu_subtitle(b, vo_kata, stage, fails, warns, held):
+    """Kartu subtitle muncul saat kata pertamanya diucapkan, diukur
+    dari jeda rekaman (kata_ts 02), bukan dibagi menurut jumlah huruf."""
+    k, kartu = b.get("kode", "?"), b.get("subtitle_kartu")
+    baris = b.get("baris") if isinstance(b.get("baris"), list) else []
+    if len(baris) != 1 or baris[0] not in vo_kata \
+            or not isinstance(kartu, list) or not kartu:
+        return
+    kata = vo_kata[baris[0]]
+    if not kata:
+        (held if stage == "render" else warns).append(
+            f"{k}: {baris[0]} belum punya waktu kata; jalankan "
+            "vo_manifest.py --isi-kata-ts")
+        return
+    try:
+        benar = _vo_manifest.waktu_kartu(kartu, kata,
+                                         b.get("vo_mulai_detik"))
+    except (ValueError, KeyError, TypeError) as e:
+        fails.append(f"{k}: subtitle_kartu: {e}")
+        return
+    for c, (mulai, _akhir) in zip(kartu, benar):
+        beda = c["mulai_detik"] - mulai
+        if abs(beda) > _vo_manifest.SUBTITLE_SELISIH_MAKS:
+            (fails if stage == "render" else warns).append(
+                "%s: subtitle %r mulai %.2f, suaranya %.2f (selisih "
+                "%.2f detik, batas %.2f); jalankan isi_field_shotplan.py "
+                "--waktu-subtitle" % (
+                    k, str(c["teks"])[:40], c["mulai_detik"], mulai,
+                    abs(beda), _vo_manifest.SUBTITLE_SELISIH_MAKS))
+
+
 def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
-          vo_durasi=None):
+          vo_durasi=None, vo_kata=None):
     fails, warns, held, infos = [], [], [], []
     if not isinstance(m, dict):
         fails.append(f"manifest must be a JSON object, got {type(m).__name__}")
@@ -3379,6 +3435,9 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
         for g in rel_blok.validasi_rel_blok(b0, m):
             fails.append(f"{k0}: {g} (pembuka blok Rel Timeline, "
                          "rel-timeline-rules)")
+        for g in rel_blok.cek_fase_detik(
+                (b0.get("rel_blok") or {}).get("fase")):
+            (fails if stage == "render" else warns).append(f"{k0}: {g}")
         # JN diucapkan di atas pembuka (keputusan Skipper 2026-12-29
         # 10:37 WIB); blok pertama boleh jembatan masuk lain.
         kode_baris = b0.get("baris") \
@@ -3475,8 +3534,13 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
             joined = " ".join(vo_units[c] for c in
                               (b["baris"] if isinstance(b.get("baris"), list) else [])
                               if c in vo_units)
-            if (b.get("baris") and not joined) or (joined and b.get("vo") != joined):
+            sama = (str(b.get("vo") or "-") in joined
+                    if b.get("vo_potongan") else b.get("vo") == joined)
+            if (b.get("baris") and not joined) or (joined and not sama):
                 fails.append(f"{k}: vo != vo-manifest teks_kanon for its baris")
+            if vo_kata is not None:
+                check_waktu_subtitle(b, vo_kata, stage, fails, warns,
+                                     held)
             # Suara tidak boleh melewati gambar beat-nya.
             butuh = sum((vo_durasi or {}).get(c) or 0 for c in
                         (b["baris"] if isinstance(b.get("baris"), list) else []))
@@ -3811,6 +3875,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
         check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets,
                                      held)
         check_fakta_peta(k, b, m, stage, fails, warns, held, assets)
+        check_layar_beku(k, b, stage, fails, warns)
         check_lima_vonis_beat(k, b, ep2, stage, fails, warns)
         # Kartu tokoh / family-tree form vocabulary (data-sheets
         # §9/§10 locked forms; lane D2 contract entry).
@@ -4289,7 +4354,7 @@ def main():
     except Exception as e:
         print(f"FAIL unreadable manifest/script: {e}")
         return 1
-    vo_units = vo_durasi = assets = None
+    vo_units = vo_durasi = vo_kata = assets = None
     if a.vo_manifest:
         try:
             vm = json.load(open(a.vo_manifest, encoding="utf-8"))
@@ -4309,6 +4374,8 @@ def main():
                 + (u.get("jeda_sesudah_rancang") or 0)
                 for u in units if isinstance(u, dict)
                 and is_num(u.get("durasi_dtk"))}
+            vo_kata = {u.get("id_baris"): u.get("kata_ts")
+                       for u in units if isinstance(u, dict)}
         else:
             units = vm.get("units") or vm.get("baris") or []
             vo_units = {u.get("kode") or u.get("id"): u.get("teks_kanon") or u.get("teks") or "" for u in units if isinstance(u, dict)}
@@ -4341,7 +4408,7 @@ def main():
                         return 1
                     assets.setdefault(ref, i)  # whole entry: status + jenis_base
     try:
-        fails, warns, held, infos = check(m, a.stage, script_bytes, vo_units, assets, vo_durasi)
+        fails, warns, held, infos = check(m, a.stage, script_bytes, vo_units, assets, vo_durasi, vo_kata)
     except Exception as e:  # wrong-typed input: readable FAIL, no traceback
         print(f"FAIL manifest shape not checkable: {type(e).__name__}: {e}")
         return 1

@@ -260,6 +260,59 @@ nothing below decides a pending verdict.
   end within the same block where the script supplies one; where it
   does not, the absence is recorded, not invented.
 
+## Narasi ke tampilan: aturan pilih [TEST]
+
+[Skipper 2026-12-29 11:45 WIB: "Ketika ada narasi A. Itu ditampilkan
+via still, atau acrion di map, dan berapa lama ... yang ingin aku
+kunci"] Satu kalimat narasi = satu beat. Baca tabel dari atas; baris
+pertama yang cocok yang dipakai. Isi tabel ini [TEST] sampai Skipper
+menguncinya. Angkanya tidak diulang di sini: lihat "Angka tampilan" di
+`MULAI-DI-SINI.md`. `fungsi_kalimat` di atas tetap dicatat.
+
+| # | Isi kalimat | Tampilan | Aksi | Masuk | Tahan | Keluar |
+|---|---|---|---|---|---|---|
+| 1 | Kalimat jembatan (JN), pembuka blok | Rel Timeline ke still blok | kamera masuk ke kartu, kartu membuka | awal blok | sampai kalimatnya habis | potong langsung |
+| 2 | Pasukan menyerang, mengepung, bertemu, menyerah | denah war/micro | blok pasukan; tanda kontak hanya bila VO menyebut bentrok | potong langsung | sepanjang kalimat | potong langsung |
+| 3 | Tokoh penting disebut pertama kali | kartu tokoh layar penuh | kartu turun ke plakat namanya | awal kalimat | sepanjang kalimat | potong langsung |
+| 4 | Siapa menguasai wilayah, wilayah jatuh | peta | wash pihak itu | kata nama pihak, sesudah kamera berhenti | 2-5 detik penuh | pudar, atau tepat di kata jatuhnya |
+| 5 | Pindah atau letak: "di", "ke", "dari" kota | peta | plakat kota tujuan, jalur menyala dari kota asal | kata nama kota tujuan | sampai beat habis | potong langsung |
+| 6 | Sungai, air, laut, gurun | peta | sungainya menyala | kata itu, walau namanya tidak disebut | sampai beat habis | potong langsung |
+| 7 | Klaim yang diperdebatkan, angka, daftar | scroll fact | satu kalimat pendek di bingkai | awal kalimat | sepanjang kalimat | potong langsung |
+| 8 | Orang biasa, kerja tangan, akibat, suasana | still layar penuh | gambar membesar pelan | awal kalimat | sepanjang kalimat | potong langsung |
+
+Aturan pendamping:
+
+- **Lama beat** = 0,3 detik sebelum suara + lama rekaman + 0,3 detik.
+  Sorot di kata terakhir butuh waktu dilihat: beat-nya ditambah, bukan
+  sorotnya dibuang.
+- **Kamera peta** bergerak sejak sekitar 0,5 detik dan selesai saat
+  sekitar 60-70% kalimat, supaya peta tidak membeku. Kalau kalimat itu
+  butuh wash, kamera selesai lebih awal karena wash menunggu kamera.
+- **Satu beat satu aksi utama.** Dua aksi = pecah kalimatnya jadi dua
+  beat di batas koma (`vo_potongan: true`).
+- **Dua beat berturut tidak memakai gambar yang sama.** Peta sesudah
+  peta memakai jarak kamera lain; still sesudah still memakai still lain.
+- **Tidak cocok dengan baris mana pun:** tulis `alasan_visual` dan
+  pakai baris 8. Jangan mengarang jenis tampilan baru.
+
+Contoh dari blok 5 dan prolog:
+
+| # | Narasi | Benar | Salah, dan sudah pernah terjadi |
+|---|---|---|---|
+| 1 | JN4 "In the city, the people who were left still had to eat." | kotak 1258 muncul saat kartu membuka | kotak 1251-1264 menutupi judul di timeline |
+| 2 | P04 "its caliph came out of the city" | 13 blok mengelilingi Baghdad, tanpa panah karena arahnya tidak terbukti | pasukan diam dijajarkan, atau cincin terbuka |
+| 3 | B5-02 "Hulagu's wife, Doquz Khatun, was a Christian" | kartu turun sampai 90% kalimat, berhenti di plakat nama | kartu berhenti di tengah kalimat lalu diam 4 detik |
+| 4 | B5-03 "So a Mongol queen had protected people" | wash Mongol memuat Irak, `tanggal_cerita: 1258-03` | wash Mongol 1258 tanpa Irak, Baghdad tampak di luar |
+| 5 | B5-10 "Hulagu gave al-Tusi a hilltop at Maragha, to the north" | jalur Baghdad ke Maragha menyala, plakat hanya di dua kota itu | semua kota berplakat, mata tidak tahu harus melihat ke mana |
+| 6 | B5-06 "It was water." | Tigris dan Efrat menyala di kata "water", beat ditahan 0,8 detik | peta hanya zoom, atau sorot mulai tepat saat beat dipotong |
+| 7 | B5-08 "How much damage Hulagu added is still argued." | scroll "The canals were already failing" | kerusakan digambar di peta seolah pasti |
+| 8 | B5-01 "somebody has to open the first shop" | still pedagang membuka toko, membesar 4% | still diam total 9,6 detik |
+
+Penolaknya: layar beku, sorot yang tidak sempat terlihat, wash salah
+tanggal, dan kota salah zaman ditolak `shotplan_check.py`, adapter, atau
+renderer. Yang TIDAK bisa ditolak mesin: baris mana yang cocok untuk satu
+kalimat. Itu diperiksa mata, beat demi beat.
+
 ## Zoom: continuous Vox, war/micro remain
 
 - [LOCKED Skipper 2026-12-25 10:28–10:29; active decision, production proof pending] The
@@ -509,6 +562,7 @@ Source/licence table for trial figures in this file:
   | cut | `lag_cut_detik` (cut vs VO onset) | +0.3 to +0.8 s after onset | [TEST] proposal (Fern/Vox median onset→cut 0.5/0.7 s); WARN G-SHOT 17 |
   | efek/panel entry | `lag_detik`, `konten_lag_detik` | entry −0.5 to +0.6 s of trigger word; content ≤1 s after entering | [TEST] house rule above; WARN G-SHOT 17 |
   | still/data panel | beat `lag_detik` | keyword lag −0.5…+1 s (this row only; the efek/panel row does not also judge it) | [LOCKED still ST-37] ep2+ ERROR beyond +1 s; below −0.5 s FAIL too (lane D2: a negative lag is not a pass); missing/non-numeric HELD at render |
+  | subtitle card | `subtitle_kartu[].mulai_detik` vs the first word spoken | ≤0.25 s (`vo_manifest.SUBTITLE_SELISIH_MAKS`) | [TEST] FAIL at render; times are filled by `isi_field_shotplan.py --waktu-subtitle`, never by letter count |
   | visual onset | measured in 05 | 0–300 ms after word onset, max 1 s | [TEST] 05 sync-rules, pointed to, not re-measured here |
 - [TEST 2026-12-25, Mayer pre-training/segmenting, lab context] Name
   before mechanism: a new actor/place/mechanism is named and shown

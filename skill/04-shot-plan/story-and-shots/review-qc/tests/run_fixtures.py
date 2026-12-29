@@ -468,6 +468,10 @@ def main():
             b["inventaris_aset"]["still"] = {
                 "status": "tidak-dipakai",
                 "alasan": "beat diubah jadi peta di probe pacing"}
+        for b in m["beats"]:  # yang diuji jarak info, bukan layar beku
+            if isinstance(b.get("zoom"), dict):
+                b["zoom"].update(mulai_detik=0.5, durasi_detik=20,
+                                 selesai_detik=20.5)
         rc, out = probe(manifest=m)
         expect("04-E pacing monotony + >45s no-new-info WARN item 18, PASS",
                rc == 0 and "monotony candidate" in out

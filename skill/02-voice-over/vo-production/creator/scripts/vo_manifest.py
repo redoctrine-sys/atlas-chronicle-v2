@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """vo_manifest.py — writes vo-manifest.json, the single downstream timing ruler, from the locked script plus VO files. Deterministic, stdlib only. CLI flags and manifest field names are v1 data-format tokens, unchanged; new flags/fields are additive."""
-import argparse, datetime, hashlib, json, math, os, re, struct, sys
+import argparse, datetime, difflib, hashlib, json, math, os, re, struct, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audio_vo  # noqa: E402
@@ -329,6 +329,193 @@ def ukur_wav(path):
     return hasil
 
 
+# Waktu kata dari jeda rekaman [TEST 2026-12-29]. Bagian yang diucapkan
+# dipotong oleh jeda yang terukur; jeda dicocokkan ke tanda baca, lalu
+# kata di antara dua jeda dibagi menurut suku kata. Bukan ASR: di dalam
+# satu penggalan selisihnya bisa sampai sekitar 0,3 detik.
+JEDA_DBFS = -38.0
+JEDA_MIN_DTK = 0.12
+SUBTITLE_SELISIH_MAKS = 0.25  # kartu terhadap suara, detik; gate 04
+
+
+def _penggal(path):
+    """[(mulai, selesai)] bagian bersuara, dipisah jeda >= JEDA_MIN."""
+    w = audio_vo.buka(path)
+    rate, kanal, lebar = w.getframerate(), w.getnchannels(), \
+        w.getsampwidth()
+    n = w.getnframes()
+    raw = w.readframes(n) if lebar == 2 else b""
+    w.close()
+    if not raw:
+        return []
+    data = struct.unpack("<%dh" % (n * kanal), raw)
+    lompat = max(1, rate // 100) * kanal  # jendela 10 ms
+    ambang = 32768 * 10 ** (JEDA_DBFS / 20)
+    keras = [max(map(abs, data[i:i + lompat])) > ambang
+             for i in range(0, len(data), lompat)]
+    dt, out, awal, diam = lompat / kanal / rate, [], None, 0
+    for i, k in enumerate(keras + [False] * int(JEDA_MIN_DTK / .01 + 2)):
+        if k:
+            awal = i if awal is None else awal
+            diam = 0
+        elif awal is not None:
+            diam += 1
+            if diam * dt >= JEDA_MIN_DTK:
+                out.append((awal * dt, (i - diam + 1) * dt))
+                awal, diam = None, 0
+    return out
+
+
+def _suku(kata):
+    """Perkiraan suku kata Inggris; angka dibaca per digit ganda."""
+    k = re.sub(r"[^a-z0-9]", "", kata.lower())
+    if k.isdigit():
+        return 2 * ((len(k) + 1) // 2) + (len(k) > 2)
+    n = len(re.findall(r"[aeiouy]+", k))
+    if k.endswith("e") and not k.endswith("le") and n > 1:
+        n -= 1
+    return max(n, 1) + 0.15 * len(re.findall(r"[^aeiouy]", k)) / 2
+
+
+def _bobot(kanon, tts):
+    """Bobot suku kata tiap kata kanon; kata yang dieja lain di teks
+    TTS ("1258" = "twelve fifty-eight") memakai bobot ejaannya."""
+    a, b = kanon.split(), re.sub(r"-", " ", tts or kanon).split()
+    kunci = lambda x: [re.sub(r"\W", "", w).lower() for w in x]  # noqa
+    out = [0.0] * len(a)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(
+            None, kunci(a), kunci(b), False).get_opcodes():
+        if op == "equal" or i1 == i2 or j1 == j2:
+            for i in range(i1, i2):
+                out[i] = _suku(a[i])
+        else:
+            total = sum(_suku(w) for w in b[j1:j2])
+            asal = sum(_suku(w) for w in a[i1:i2])
+            for i in range(i1, i2):
+                out[i] = total * _suku(a[i]) / asal
+    return a, out
+
+
+def kata_dari_jeda(path, kanon, tts=None):
+    """kata_ts[] (ts_sumber "jeda") satu rekaman, atau None."""
+    kata, bobot = _bobot(kanon, tts)
+    seg = _penggal(path)
+    if not kata or not seg:
+        return None
+    n, m = len(kata), len(seg)
+    laju = sum(b - a for a, b in seg) / sum(bobot)
+    kum = [0.0]
+    for b in bobot:
+        kum.append(kum[-1] + b)
+
+    def batas(i, jeda):  # jeda sesudah kata ke-i (0 = tidak ada)
+        akhir = kata[i - 1].rstrip("\"')\u201d\u2019")[-1:]
+        kelas = 2 if akhir in ".?!" else 1 if akhir in ",;:\u2014" else 0
+        if not jeda:
+            return (0.0, 0.08, 0.6)[kelas]
+        return (0.1 + 3 * jeda, 0.0, 0.0)[kelas]
+
+    # DP: penggal j berisi kata [i0, i1). Jeda di tengah kata (huruf
+    # letup) = dua penggal digabung, dengan denda sepanjang jedanya.
+    INF = float("inf")
+    biaya = [[INF] * (m + 1) for _ in range(n + 1)]
+    asal = [[None] * (m + 1) for _ in range(n + 1)]
+    biaya[0][0] = 0.0
+    for j1 in range(1, m + 1):
+        for j0 in range(max(0, j1 - 3), j1):
+            suara = sum(b - a for a, b in seg[j0:j1])
+            denda = sum(5 * (seg[j + 1][0] - seg[j][1])
+                        for j in range(j0, j1 - 1))
+            jeda = seg[j1][0] - seg[j1 - 1][1] if j1 < m else 0
+            for i0 in range(n):
+                if biaya[i0][j0] == INF:
+                    continue
+                dalam = 0.0
+                for i1 in range(i0 + 1, n + 1):
+                    duga = (kum[i1] - kum[i0]) * laju
+                    c = biaya[i0][j0] + denda + dalam \
+                        + (suara - duga) ** 2 / (0.3 * duga + 0.05)
+                    if i1 < n:
+                        dalam += batas(i1, 0)
+                        c += batas(i1, jeda) if j1 < m else INF
+                    elif j1 < m:
+                        c = INF
+                    if c < biaya[i1][j1]:
+                        biaya[i1][j1], asal[i1][j1] = c, (i0, j0)
+    if asal[n][m] is None:
+        return None
+    potong, i, j = [], n, m
+    while j:
+        i0, j0 = asal[i][j]
+        potong.append((i0, i, seg[j0:j]))
+        i, j = i0, j0
+    out = []
+    for i0, i1, bagian in reversed(potong):
+        suara = sum(b - a for a, b in bagian)
+        per = suara / (kum[i1] - kum[i0])
+
+        def jam(s, bagian=bagian):  # detik suara -> detik berkas
+            for a, b in bagian:
+                if s <= b - a + 1e-9:
+                    return a + s
+                s -= b - a
+            return bagian[-1][1]
+        for i in range(i0, i1):
+            out.append({"kata": kata[i], "i": i,
+                        "mulai_s": round(jam((kum[i] - kum[i0]) * per), 3),
+                        "selesai_s": round(
+                            jam((kum[i + 1] - kum[i0]) * per), 3),
+                        "ts_sumber": "jeda"})
+    return out
+
+
+def isi_kata_ts(path, vo_dir):
+    """Isi kata_ts yang masih kosong di vo-manifest yang sudah ada."""
+    m = json.load(open(path, encoding="utf-8"))
+    n = 0
+    for u in m["unit"]:
+        if u.get("kata_ts"):
+            continue
+        p = os.path.join(vo_dir, u["berkas"])
+        if hashlib.sha256(open(p, "rb").read()).hexdigest() != u["sha256"]:
+            sys.exit(u["id_baris"] + ": rekaman bukan yang di vo-manifest")
+        u["kata_ts"] = kata_dari_jeda(p, u["teks_kanon"], u["teks_tts"])
+        n += bool(u["kata_ts"])
+    m["catatan"] = [c for c in m.get("catatan") or []
+                    if not c.startswith("kata_ts null")]
+    m["catatan"].insert(0, "kata_ts dari jeda rekaman (ts_sumber jeda), "
+                           "bukan ASR.")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(m, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print("kata_ts diisi dari jeda rekaman: %d unit" % n)
+
+
+def waktu_kartu(kartu, kata_ts, vo_mulai=None):
+    """Waktu kartu subtitle menurut suara: [(mulai, selesai)] detik
+    beat. Kartu mulai saat kata pertamanya diucapkan dan bertahan
+    sampai kartu berikutnya; kartu terakhir sampai kata terakhirnya
+    selesai. ValueError bila teksnya bukan potongan baris itu."""
+    kunci = lambda w: re.sub(r"\W", "", str(w)).lower()  # noqa: E731
+    semua = [kunci(k["kata"]) for k in kata_ts]
+    letak, dari = [], 0
+    for k in kartu:
+        q = [w for w in map(kunci, str(k["teks"]).split()) if w]
+        i = next((i for i in range(dari, len(semua) - len(q) + 1)
+                  if semua[i:i + len(q)] == q), None) if q else None
+        if i is None:
+            raise ValueError("kartu %r bukan potongan baris VO"
+                             % k["teks"])
+        letak.append((i, i + len(q)))
+        dari = i + len(q)
+    mulai = [0.0 if a == 0 else kata_ts[a]["mulai_s"] for a, _ in letak]
+    geser = float(kartu[0]["mulai_detik"]) - mulai[0] \
+        if vo_mulai is None else float(vo_mulai)
+    akhir = mulai[1:] + [kata_ts[letak[-1][1] - 1]["selesai_s"]]
+    return [(round(geser + a, 3), round(geser + b, 3))
+            for a, b in zip(mulai, akhir)]
+
+
 def baca_manifest_lama(path):
     """Previous manifest at the output path, for carry-over and mixed-
     batch detection. None when absent; unreadable/old-schema fails hard
@@ -355,6 +542,12 @@ def naskah_terkunci(status):
 
 
 def main():
+    if "--isi-kata-ts" in sys.argv[1:]:
+        p = argparse.ArgumentParser()
+        p.add_argument("--isi-kata-ts", required=True, metavar="MANIFEST")
+        p.add_argument("--vo-dir", required=True)
+        x = p.parse_args()
+        return isi_kata_ts(x.isi_kata_ts, x.vo_dir)
     ap = argparse.ArgumentParser(description="Penulis vo-manifest.json (produksi-vo)")
     ap.add_argument("--naskah", required=True)
     ap.add_argument("--vo-dir", required=True)
@@ -501,6 +694,8 @@ def main():
         kata_ts = lama_u.get("kata_ts") if (sha_sama and teks_sama and lama_u.get("kata_ts")) else None
         if kata_ts:
             kata_ts_dibawa += 1
+        else:
+            kata_ts = kata_dari_jeda(path, teks_kanon, teks_tts)
         if lama_u and isinstance(lama_u.get("take"), int):
             take = lama_u["take"] + 1 if id_baris in retake_ids else lama_u["take"]
         else:

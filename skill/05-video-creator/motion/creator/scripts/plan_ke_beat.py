@@ -252,6 +252,9 @@ def load_assets(paths):
     return assets
 
 
+SOROT_TAHAN_MIN = 0.7  # detik sorot tetap menyala sebelum potong [TEST]
+
+
 class Adapter:
     def __init__(self, plan, vo_units=None, assets=None,
                  mode="final"):
@@ -334,7 +337,7 @@ class Adapter:
 
     def _label_ai(self, kode, ref):
         """label_ai gambar AI dari manifest 03; None untuk gambar
-        lain. Gambar AI tanpa tulisan itu: final ditolak."""
+        lain. Gambar AI tanpa tulisan itu: renderer mencap pelatnya."""
         entri = self.assets[ref][0]
         galat = still_pakai.cek_label_ai(entri, ref)
         if galat:
@@ -343,7 +346,7 @@ class Adapter:
             if self.mode != "uji":
                 raise TolakBeat(f"{kode}: {galat[0]}")
             return None
-        return entri.get("label_ai") \
+        return (entri.get("label_ai") or {"cap": True}) \
             if still_pakai.gambar_ai(entri) else None
 
     # --- potongan terhitung ---
@@ -441,7 +444,16 @@ class Adapter:
         """(detik lokal beat, estimated) dari kata_ts 02."""
         norm = lambda w: str(w).strip(".,;:!?\"'").lower()  # noqa: E731
         target = [norm(w) for w in str(kata).split()]
-        offset = 0.0
+        # Suara mulai di `vo_mulai_detik`, atau di kartu pertama (sama
+        # dengan perakit 07), bukan di detik 0 beat.
+        kartu = beat.get("subtitle_kartu") or [{}]
+        if beat.get("vo_potongan"):  # lewati kartu beat sebelumnya
+            kartu = [k for k in kartu if str(k.get("teks"))
+                     in str(beat.get("vo"))] or kartu
+        offset = beat.get("vo_mulai_detik")
+        if offset is None:
+            offset = kartu[0].get("mulai_detik") or 0.0
+        offset, pertama = float(offset), True
         for code in beat.get("baris") or []:
             unit = self.vo_units.get(code)
             if unit is None:
@@ -449,7 +461,7 @@ class Adapter:
             kata_ts = unit.get("kata_ts") or []
             words = [norm(k.get("kata", "")) for k in kata_ts]
             awal = 0
-            if beat.get("vo_potongan") and offset == 0.0:
+            if beat.get("vo_potongan") and pertama and words:
                 # Satu baris VO dibagi dua beat (`vo_potongan: true`):
                 # detik lokal dihitung dari kata pertama beat ini,
                 # bukan dari awal baris.
@@ -457,22 +469,41 @@ class Adapter:
                         str(beat.get("vo") or "").split()][:3]
                 awal = next((i for i in range(1, len(words))
                              if buka and words[i:i + len(buka)] == buka),
-                            None)
+                            0 if words[:len(buka)] == buka else None)
                 if awal is None:
                     raise TolakBeat(
                         f"{kode}: vo_potongan, tetapi awal vo beat tidak "
                         f"ada di kata_ts {code}")
-                offset = -float(kata_ts[awal]["mulai_s"])
+                offset -= float(kata_ts[awal]["mulai_s"])
+            pertama = False
             for i in range(awal, len(words) - len(target) + 1):
                 if words[i:i + len(target)] == target:
                     est = kata_ts[i].get("ts_sumber") \
-                        == "estimated"
+                        in ("estimated", "jeda")
                     return (round(offset + float(
                         kata_ts[i]["mulai_s"]), 3), est)
             offset += float(unit.get("durasi_dtk") or 0) \
                 + float(unit.get("jeda_sesudah_rancang") or 0)
-        # Tanpa kata_ts: proporsional posisi kata di vo beat,
-        # dinyatakan estimated (pola adapter_04_05 bind).
+        # Tanpa kata_ts: letak kata di kartu subtitle yang memuatnya
+        # (kartu mengikuti rekaman VO), lalu proporsional di vo beat.
+        # Keduanya dinyatakan estimated.
+        for k in beat.get("subtitle_kartu") or []:
+            if beat.get("vo_potongan") and str(
+                    k.get("teks")) not in str(beat.get("vo")):
+                continue  # kartu bersambung dari beat sebelumnya
+            m = re.search(r"(?<!\w)" + re.escape(str(kata)) + r"(?!\w)",
+                          str(k.get("teks") or ""), re.I)
+            if m and _num(k.get("mulai_detik")) \
+                    and _num(k.get("selesai_detik")):
+                detik = round(k["mulai_detik"] + m.start()
+                              / max(len(k["teks"]), 1)
+                              * (k["selesai_detik"]
+                                 - k["mulai_detik"]), 3)
+                self.report["warnings"].append(
+                    f"{kode}: disebut_vo_detik kata {kata!r} estimated "
+                    f"dari kartu subtitle {detik}s (kata_ts VO 02 "
+                    "tidak ada)")
+                return detik, True
         vo = beat.get("vo") or ""
         m = re.search(r"(?<!\w)" + re.escape(str(kata))
                       + r"(?!\w)", vo, re.I)
@@ -505,6 +536,7 @@ class Adapter:
                 f"{kode}: wash {area['negara']!r} padam di kata {kata!r} "
                 f"= {lama} detik sesudah penuh, wajib 2-5 detik")
         area["hilang_setelah_detik"] = lama
+        area["padam_di_kata"] = kata
 
     def geometri(self, kode, beat, asal):
         """labels/pin/jalan inline atau dataset_geometri_ref."""
@@ -765,10 +797,31 @@ class Adapter:
                 "durasi_detik": float(s.get("durasi_detik", 1.5))}
 
     def _sungai_sorot(self, kode, beat, labels):
-        """Sungai yang disebut VO menyala sejak namanya diucapkan."""
+        """Sungai yang disebut VO menyala sejak namanya diucapkan.
+        VO yang menunjuk sungai tanpa nama ("It was water"):
+        `sungai_sorot: [{"sungai": "Tigris", "kata_pemicu": "water"}]`."""
         if not (beat.get("data_blok") or {}).get("label_alam"):
             return []
         out = []
+        ada = {fakta_peta.nama_sungai(l["teks"]) for l in labels
+               if l["kelas"] == "sungai"}
+        for s in beat.get("sungai_sorot") or []:
+            if s.get("sungai") not in ada:
+                raise TolakBeat(f"{kode}: sungai_sorot "
+                                f"{s.get('sungai')!r} tidak berlabel di "
+                                "peta beat ini")
+            detik, _est = self.disebut_vo(kode, beat,
+                                          s.get("kata_pemicu"))
+            lama = float(s.get("durasi_detik", 1.5))
+            if detik + lama + SOROT_TAHAN_MIN > beat["durasi_detik"]:
+                raise TolakBeat(
+                    f"{kode}: sungai_sorot mulai {detik} + {lama} detik "
+                    f"tidak sempat terlihat (tahan {SOROT_TAHAN_MIN} "
+                    "detik): panjangkan beat atau percepat sorotnya")
+            out.append({"nama": s["sungai"], "mulai_detik": detik,
+                        "durasi_detik": lama,
+                        "titik": fakta_peta.data()["sungai"]
+                        [s["sungai"]]["titik"]})
         for l in labels:
             n = fakta_peta.nama_sungai(l["teks"])
             if l["kelas"] == "sungai" and fakta_peta.disebut(
@@ -1122,24 +1175,25 @@ class Adapter:
         if galat:
             raise TolakBeat(f"{kode}: " + "; ".join(galat))
         kepala = self._kepala(kode)
+        tetangga = self._kartu_tetangga(
+            kode, rel_blok.nomor_blok(blok, ep), ep, asal, rel)
         kepala["episode_id"] = ep["episode_id"]
         if self.plan.get("tahun_episode") is not None:
             kepala["tahun_episode"] = self.plan["tahun_episode"]
         kepala.update({
             "blok": blok, "urutan_blok": list(beat["urutan_blok"]),
-            "rel_blok": dict(rel, tetangga=self._kartu_tetangga(
-                kode, rel_blok.nomor_blok(blok, ep), ep, asal, rel),
-                **path),
+            "rel_blok": dict(rel, tetangga=tetangga,
+                             tetangga_ai=self.tetangga_ai, **path),
             "durasi_detik": float(beat["durasi_detik"]),
             "asal_aset": asal})
-        # Kotak tahun selama Rel: rentang episode seperti prolog;
-        # tahun blok muncul merah di beat peta pertama.
-        if beat.get("tahun_layar") is not None:
-            kepala["chip"] = self.chip(kode, beat)
-        else:
-            kepala["chip"] = [{
-                "detik": 0, "teks": rel_blok.teks_tahun(ep),
-                "tahun_berubah": False}]
+        # Kotak tahun: tidak ada selama timeline (di sana judul episode
+        # berada di tempat kotak itu), lalu tahun blok sejak kartu mulai
+        # membuka. Tahun = tahun_layar pertama di plan blok ini.
+        tahun = next((b["tahun_layar"] for b in self.plan.get("beats") or []
+                      if b.get("tahun_layar") is not None), None)
+        kepala["chip"] = [] if tahun is None else [{
+            "detik": rel_blok.detik_chip(rel["fase"]),
+            "teks": str(tahun), "tahun_berubah": False}]
         return kepala
 
     def _kartu_tetangga(self, kode, n, ep, asal, rel):
@@ -1147,6 +1201,7 @@ class Adapter:
         Kartu tanpa still tepat satu hanya bisa digambar dari piksel
         collage yang diperbesar: buram, jadi final menolaknya."""
         ada, kurang, belum_kunci = {}, [], 0
+        self.tetangga_ai = []  # kartu buatan AI: renderer mencap pelat
         nama = {str(ref): os.path.basename(str(ref))
                 for ref in self.assets}
         for m in rel_blok.kartu_lain(n, ep):
@@ -1171,6 +1226,8 @@ class Adapter:
             status = classify_status(entry.get("status"))
             belum_kunci += status != "locked"
             ada[str(m)] = path
+            if still_pakai.gambar_ai(entry):
+                self.tetangga_ai.append(str(m))
             self._asal(asal, cocok[0], path, status,
                        "rel-blok-tetangga")
         for jumlah, teks in (

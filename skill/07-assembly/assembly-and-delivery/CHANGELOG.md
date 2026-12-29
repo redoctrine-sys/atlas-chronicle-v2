@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.15.3] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: volume bawaan musik dan suara ruang jadi konstanta bernama
+- Why: semua angka tampilan di satu daftar
+- Tests: test_assembly_ep2 PASS
+
 ## [2.15.2] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

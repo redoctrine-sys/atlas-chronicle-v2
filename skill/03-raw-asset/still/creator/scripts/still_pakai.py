@@ -3,6 +3,8 @@
 renderer. Leader-line rel ada di pembuka blok
 (rel-timeline/creator/scripts/rel_blok.py), bukan di still."""
 
+import os
+
 MODE_DIDUKUNG = "fullscreen"
 FRAME = (1920, 1080)
 CROP_MAKS = 0.10  # [TEST] bagian gambar maksimal yang terpotong
@@ -44,14 +46,15 @@ def gambar_ai(entri):
 
 
 def cek_label_ai(entri, ref=""):
-    """[pesan] bila gambar AI tidak tercatat memuat tulisannya."""
-    if not gambar_ai(entri):
+    """[pesan] bila label_ai gambar AI salah tulis. Gambar AI tanpa
+    label_ai tidak ditolak: renderer mencap pelatnya (cap_label), jadi
+    tulisan itu tidak pernah bergantung pada pembuat gambar."""
+    if not gambar_ai(entri) or entri.get("label_ai") is None:
         return []
-    lab = entri.get("label_ai")
+    lab = entri["label_ai"]
     if not isinstance(lab, dict) or str(lab.get("teks") or "").strip(
             ).lower() != TEKS_AI.lower():
-        return ["gambar AI %r tanpa label_ai di manifest 03: tulisan "
-                "%r wajib ada di dalam gambar" % (ref, TEKS_AI)]
+        return ["gambar AI %r label_ai.teks wajib %r" % (ref, TEKS_AI)]
     k = lab.get("kotak")
     if not (isinstance(k, (list, tuple)) and len(k) == 4
             and all(isinstance(v, (int, float)) for v in k)
@@ -104,3 +107,62 @@ def cek_label_layar(kotak, ukuran=FRAME, nama="gambar"):
         return ["%s: tulisan %r terlalu kecil di layar (%.0f px)"
                 % (nama, TEKS_AI, kotak[3] - kotak[1])]
     return []
+
+
+# --- pelat yang dicap renderer dan gerak still ------------------
+# Pelat "AI generated" (typography T-15: huruf 22 px pada 1280; bentuk
+# mengikuti gambar yang disetujui Skipper 2026-12-29 11:43 WIB).
+# Ukuran dalam piksel pada tinggi 1080 [TEST].
+PELAT_AI = {"font_px": 33, "pad_x": 12, "pad_y": 5, "potong": 6,
+            "kanan": 12, "bawah": 9, "isi": (236, 226, 200, 190),
+            "tinta": (62, 44, 28, 255)}
+_FONT_PELAT = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+    "typography", "result", "font", "cormorant-sc",
+    "CormorantSC-SemiBold.ttf")
+
+
+def cap_label(im, crop=None, k=None):
+    """Gambar AI tanpa tulisan -> (salinan ber-pelat di pojok kanan
+    bawah, kotak pelat dalam piksel gambar). `crop`: bagian gambar yang
+    tampil; `k`: piksel gambar per piksel layar (bawaan: crop selayar)."""
+    from PIL import Image, ImageDraw, ImageFont
+    crop = crop or (0, 0, *im.size)
+    p, k = PELAT_AI, k or (crop[3] - crop[1]) / 1080.0
+    font = ImageFont.truetype(_FONT_PELAT, max(8, round(p["font_px"] * k)))
+    kiri, atas, kanan, bawah = font.getbbox(TEKS_AI)
+    w = round(kanan - kiri + 2 * p["pad_x"] * k)
+    h = round(bawah - atas + 2 * p["pad_y"] * k)
+    x0 = round(crop[2] - p["kanan"] * k) - w
+    y0 = round(crop[3] - p["bawah"] * k) - h
+    c = p["potong"] * k
+    lapis = Image.new("RGBA", (w, h))
+    d = ImageDraw.Draw(lapis)
+    d.polygon([(c, 0), (w - 1 - c, 0), (w - 1, c), (w - 1, h - 1 - c),
+               (w - 1 - c, h - 1), (c, h - 1), (0, h - 1 - c), (0, c)],
+              fill=p["isi"])
+    d.text((p["pad_x"] * k - kiri, p["pad_y"] * k - atas), TEKS_AI,
+           font=font, fill=p["tinta"])
+    out = im.convert("RGBA")
+    out.alpha_composite(lapis, (x0, y0))
+    return out.convert(im.mode), [x0, y0, x0 + w, y0 + h]
+
+
+def perbesar(im, u, persen, kotak=None):
+    """Gerak still: `im` layar penuh diperbesar linear dari tengah
+    sampai `persen` pada u=1. `kotak` = kotak label di layar. Label
+    yang akan terdorong keluar layar ditahan di tempatnya."""
+    from PIL import Image
+    s = 1 + persen / 100.0 * min(1.0, max(0.0, u))
+    w, h = im.size
+    if s == 1:
+        return im.copy()
+    dx, dy = w * (1 - 1 / s) / 2, h * (1 - 1 / s) / 2
+    out = im.resize((w, h), Image.BICUBIC, box=(dx, dy, w - dx, h - dy))
+    if kotak:
+        x0, y0, x1, y1 = kotak
+        a = 1 + persen / 100.0
+        if (x1 - w / 2) * a + w / 2 > w or (y1 - h / 2) * a + h / 2 > h:
+            x0, y0 = int(x0), int(y0)
+            out.paste(im.crop((x0, y0, w, h)), (x0, y0))
+    return out

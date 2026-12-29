@@ -135,8 +135,32 @@ def panel_dari_meta(path):
         pathlib.Path(path).name.split(".")[0]
 
 
+def gabung_fitur(features, cid, tahun, gabung):
+    """Poligon pihak + poligon pihak yang sudah ia taklukkan sesudah
+    tanggal tertentu. Batasnya tetap batas Cliopatria kedua poligon;
+    dasar sejarahnya `kekuasaan` di data fakta peta."""
+    f = pilih_fitur(features, cid, PETA_NAMA.get(cid), tahun)
+    if not gabung:
+        return f, ""
+    luar, nama = list(ll_koordinat(f["geometry"])), []
+    for g in gabung:
+        h = pilih_fitur(features, g["negara"],
+                        PETA_NAMA.get(g["negara"]), g["tahun"])
+        luar += ll_koordinat(h["geometry"])
+        nama.append(g["negara"])
+    return dict(f, geometry={"type": "MultiPolygon",
+                             "coordinates": luar}), \
+        "-sesudah-" + "-".join(nama)
+
+
+def ll_koordinat(geometri):
+    return geometri["coordinates"] \
+        if geometri["type"] == "MultiPolygon" \
+        else [geometri["coordinates"]]
+
+
 def buat(fitur, cid, tahun, bbox, ukuran, label, out_dir, episode,
-         tanggal, sumber):
+         tanggal, sumber, akhiran=""):
     # Suriah dilepas dari mamluk 1258 (sama dengan mask Robinson).
     potong = (33.5, 31.6) if (cid, tahun) == ("mamluk", 1258) else None
     catatan = {}
@@ -145,8 +169,8 @@ def buat(fitur, cid, tahun, bbox, ukuran, label, out_dir, episode,
     if not isi.any():
         raise ValueError("%s %d tidak menyentuh panel %s"
                          % (cid, tahun, label))
-    nama = "%s-%s-environment-mask-%s-%d-mercator-%s.png" % (
-        tanggal, episode, cid, tahun, label)
+    nama = "%s-%s-environment-mask-%s-%d%s-mercator-%s.png" % (
+        tanggal, episode, cid, tahun, akhiran, label)
     path = pathlib.Path(out_dir) / nama
     im.save(path, optimize=True)
     p = fitur["properties"]
@@ -181,8 +205,9 @@ def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
         (RESULT.parent / "MANIFEST.json").read_text(encoding="utf-8"))}
     jadi, baru = {}, []
 
-    def satu(cid, tahun, ref):
-        kunci = (cid, tahun, ref)
+    def satu(cid, tahun, ref, gabung=()):
+        kunci = (cid, tahun, ref, tuple(
+            (g["negara"], g["tahun"]) for g in gabung))
         if kunci in jadi:
             return jadi[kunci]
         meta = RESULT.parent / (ref[:-4] + ".meta.json")
@@ -190,15 +215,16 @@ def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
             raise ValueError("panel %r tidak ada di MANIFEST atau tanpa "
                              ".meta.json" % ref)
         bbox, uk, label = panel_dari_meta(meta)
-        f = pilih_fitur(fitur, cid, PETA_NAMA.get(cid), tahun)
-        akhir = "-mask-%s-%d-mercator-%s.png" % (cid, tahun, label)
+        f, ekor = gabung_fitur(fitur, cid, tahun, gabung)
+        akhir = "-mask-%s-%d%s-mercator-%s.png" % (
+            cid, tahun, ekor, label)
         ada = [n for n in base if n.endswith(akhir)]
         if ada:
             jadi[kunci] = ada[0]
             return ada[0]
         try:
             path = buat(f, cid, tahun, bbox, uk, label, out_dir,
-                        episode, tanggal, sumber)
+                        episode, tanggal, sumber, ekor)
         except ValueError as e:
             if "tidak menyentuh panel" not in str(e):
                 raise
@@ -218,7 +244,8 @@ def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
                 raise ValueError("%s: mask_ref tanpa panel"
                                  % b.get("kode"))
             lama = {mr.get("ref"), *(mr.get("mask_panel_ref") or [])}
-            refs = [satu(mr["negara"], mr["tahun"], p) for p in panel]
+            refs = [satu(mr["negara"], mr["tahun"], p,
+                         mr.get("gabung") or ()) for p in panel]
             if refs[-1] is None:
                 raise ValueError(
                     "%s: %s %s tidak terlihat di panel akhir %s"
@@ -232,7 +259,7 @@ def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
     if masuk_manifest and baru:
         p = RESULT.parent / "MANIFEST.json"
         isi = json.loads(p.read_text(encoding="utf-8")) + baru
-        p.write_text(json.dumps(isi, indent=1, ensure_ascii=False)
+        p.write_text(json.dumps(isi, indent=2, ensure_ascii=False)
                      + "\n", encoding="utf-8")
     return plan, baru
 
@@ -311,7 +338,7 @@ def main():
             nama = {e["name"] for e in baru}
             isi = [e for e in json.loads(p.read_text(encoding="utf-8"))
                    if e["name"] not in nama] + baru
-            p.write_text(json.dumps(isi, indent=1, ensure_ascii=False)
+            p.write_text(json.dumps(isi, indent=2, ensure_ascii=False)
                          + "\n", encoding="utf-8")
     except (ValueError, OSError, KeyError) as e:
         print("FAIL buat_mask_panel:", e, file=sys.stderr)

@@ -178,9 +178,17 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   repeated in credits. Record its place in MANIFEST as
   `label_ai{teks, kotak[x0,y0,x1,y1]}` (source pixels);
   `scripts/still_pakai.py` is the one check for gate 04, adapter and
-  renderer: missing, cropped, or under 14 px at 1280 = refused. In
-  the timeline card, which is a crop of the still, the renderer
-  moves the picture's own label plate to the card corner.
+  renderer: cropped or under 14 px at 1280 = refused. An AI picture
+  without the text gets the plate stamped by the renderer
+  (`still_pakai.cap_label`), neighbour cards included. In the
+  timeline card, which is a crop of the still, the renderer moves
+  the picture's own label plate to the card corner.
+- [2026-12-29, blok 5 clip review; motion LOCKED in the prologue
+  model] A fullscreen still is never frozen: it grows linearly from
+  the centre for the whole beat (`model_30s.WAJIB
+  still_kenburns_persen`), and the label plate stays put. The
+  renderer does this by itself; a plan cannot switch it off. The
+  opener's own still hold is Skipper's choice and stays still.
 - [LOCKED Skipper, date unknown] Usage logging + AI ledger (ST-48):
   every still incl. drafts/failures in project `log-usage.md`;
   ledger `ai_generated`, tool, date, `prompt_ref`, on-screen label.

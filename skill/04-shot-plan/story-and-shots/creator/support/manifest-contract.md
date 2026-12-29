@@ -89,6 +89,17 @@ categories. War = 350 km, micro = 20 km frame.
   `kanvas{id, frame_km}` bila disebut wajib sama, zoom-in
   `ke_km < dari_km`, zoom-out `ke_km > dari_km`, tahan sama.
   Kosong/bukan angka FAIL render (WARN sheet), beda FAIL.
+- Field peta sejak 2026-12-29 [TEST], aturannya di environment-rules
+  "Cek fakta peta dan label alam":
+  `tanggal_cerita` "YYYY-MM" atau "YYYY-MM-DD" (wajib bila penguasa
+  kota berganti di tahun beat itu); `mask_ref[].gabung[{negara, tahun,
+  alasan}]` (wilayah yang sudah direbut ikut diwarnai);
+  `sungai_sorot[{sungai, kata_pemicu, durasi_detik}]` (sungai menyala
+  walau namanya tidak disebut); `event_negara[]` (wash untuk peristiwa
+  tanpa nama pihak di VO); `deklarasi_warna.wash[].kata_pemicu_hilang`
+  (wash dan banner pihak itu padam di kata ini);
+  `labels[]/pin[].tampil_sejak_span`; `vo_potongan: true` (satu baris VO
+  dibagi dua beat).
 - `landmark_terrain[]` [LOCKED Skipper 2026-12-27]: ≥1 entri
   `{jenis: pegunungan|laut|sungai|danau|pantai, nama, cara_baca}`
   per beat peta/level zoom, nama geografi nyata; jangkar terrain
@@ -268,8 +279,10 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   mask_panel_ref?}` satu entri per negara `mask[]`: `ref`
   id manifest 03 file mask, `tahun` int snapshot mask,
   `kata_pemicu_wash` kata/frasa di VO beat (adapter
-  menghitung `disebut_vo_detik` dari kata_ts VO 02;
-  tanpa kata_ts proporsional + flag estimated dinyatakan),
+  menghitung `disebut_vo_detik` dari kata_ts VO 02, dihitung sejak
+  suara mulai di beat (`vo_mulai_detik`, atau kartu subtitle pertama);
+  `ts_sumber: jeda` tetap berlabel estimated; tanpa kata_ts dari
+  kartu subtitle),
   `mask_panel_ref` opsional list sepanjang `panel[]`
   (`null` = panel tanpa mask). Entri 03 tiap mask wajib
   `proyeksi: mercator` + `bbox`; bbox mask boleh beda dari
@@ -538,7 +551,8 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   without it WARNs. Every AI image (still, kartu tokoh, still scroll,
   still pembuka) carries the text "AI generated" inside the picture
   (ST-47); its place is `label_ai{teks, kotak}` in the stage-03
-  manifest entry. Missing = FAIL at render, HELD in mode_uji. An
+  manifest entry. An AI image without it is stamped by the renderer; a
+  wrong text or box = FAIL at render, HELD in mode_uji. An
   asset marked `akan_diganti` is held the same way.
 - Furniture vocabulary also: `label-pasukan`, `label-geografi`,
   `road` (kontinu region/tactical-equivalent only, war/micro

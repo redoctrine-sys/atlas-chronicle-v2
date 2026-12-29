@@ -472,6 +472,19 @@ def timing_wash(area, settle_detik):
                 penuh + area.get("hilang_setelah_detik", 3), 3)}
 
 
+def sisa_banner(areas, lab, t, settle_detik):
+    """1..0: banner pihak yang jatuh di tengah kalimat ikut padam
+    bersama wash-nya (`padam_di_kata`), supaya nama kekhalifahan tidak
+    tinggal sesudah VO berkata ia menyerah. Banner lain tetap 1."""
+    party = (lab.get("banner_nama") or {}).get("party")
+    for a in areas or []:
+        if party and a.get("padam_di_kata") \
+                and a.get("negara") == party:
+            mulai = timing_wash(a, settle_detik)["hilang_mulai_detik"]
+            return min(1.0, max(0.0, 1 - (t - mulai) / FADE_HILANG))
+    return 1.0
+
+
 def envelope_wash(area, t, settle_detik):
     """Alpha wash satu area: reveal sesudah settle, hilang.
 
@@ -2441,6 +2454,7 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         for item in terpilih:
             lab, al, sprite = item["lab"], item["alpha"], \
                 item["sprite"]
+            al *= sisa_banner(beat.get("areas"), lab, t, settle)
             if al < 1:
                 sprite = sprite.copy()
                 sprite.putalpha(sprite.split()[3].point(

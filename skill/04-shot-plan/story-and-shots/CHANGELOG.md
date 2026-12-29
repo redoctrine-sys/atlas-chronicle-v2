@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.28.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: tabel Narasi ke tampilan [TEST]; gate layar beku, detik fase pembuka, waktu subtitle; isi_field_shotplan --waktu-subtitle; plan blok05 v1.4.0
+- Why: agent lain harus bisa memilih tampilan dan waktunya tanpa menebak
+- Tests: run_fixtures 3/3 + 243/243 PASS
+
 ## [2.27.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").

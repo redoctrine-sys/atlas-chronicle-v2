@@ -125,11 +125,13 @@ def tes_mode_final_menolak_uji():
 
 
 def tes_label_ai_dan_aset_akan_diganti():
-    """Gambar AI tanpa tulisan dan bingkai bertanda akan_diganti:
-    uji tertahan bernama, final ditolak."""
+    """Gambar AI tanpa tulisan dicap renderer; label salah dan
+    bingkai bertanda akan_diganti: uji tertahan, final ditolak."""
     lab = {"teks": "AI generated", "kotak": [550, 2350, 700, 2380]}
     for f, extra, pesan in (
-            (0, {"licence": "AI generated (project)"}, "tanpa label_ai"),
+            (0, {"licence": "AI generated (project)"}, None),
+            (0, {"gambar_ai": True, "label_ai": dict(lab, teks="AI")},
+             "label_ai.teks"),
             (0, {"gambar_ai": True, "label_ai": lab}, None),
             (1, {}, "akan diganti")):
         with tempfile.TemporaryDirectory() as d:
@@ -144,6 +146,10 @@ def tes_label_ai_dan_aset_akan_diganti():
             ada, rep = pb.konversi(dict(
                 KEPALA, beats=[BEATS[f]], mode_uji=False), None, a,
                 mode="final")
+            if f == 0 and pesan is None:
+                cap = ada[0]["data"]["label_ai"]
+                assert cap == (lab if "label_ai" in extra
+                               else {"cap": True}), cap
             if pesan:
                 assert not ada and any(
                     pesan in x for x in rep["ditolak"]), rep

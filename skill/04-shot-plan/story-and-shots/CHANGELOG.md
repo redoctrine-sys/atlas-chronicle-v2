@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.32.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:45 WIB: "Boleh", atas pertanyaan kata "won" dan "attacked" memunculkan pedang silang.
+- What: Kontrak tanda contact menyebut won/attacked; aturannya di panah-contact-rules.
+- Why: Daftar kata terkunci bertambah.
+- Tests: run_fixtures.
+
 ## [2.32.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".

@@ -44,6 +44,25 @@ def main():
         gagal(validasi_tanda(entri(kata_pemicu=kata),
                              "The army %s them." % kata, "war"),
               "bukan kata kontak")
+    for kata, vo in (
+            ("won", "The caliph's commander rode out against the Mongols, "
+                    "and won."),
+            ("won", "He won the battle in one day."),
+            ("won", "They won at Ain Jalut."),
+            ("attacked", "Before dawn they attacked."),
+            ("attacked", "At daybreak, they attacked."),
+            ("attacked", "They never attacked at night, but at dawn, they "
+                         "attacked.")):
+        assert validasi_tanda(entri(kata_pemicu=kata), vo, "war") == [], vo
+    for kata, vo, sebab in (
+            ("won", "Kublai won the throne.", "bukan pertempuran"),
+            ("won", "He won over the nobles.", "bukan pertempuran"),
+            ("won", "Neither side had almost won.", "tidak terjadi"),
+            ("won", "Had they won, the road was open.", "tidak terjadi"),
+            ("attacked", "They never attacked.", "tidak terjadi"),
+            ("attacked", "The Mongols didn't, and hadn\u2019t attacked.",
+             "tidak terjadi")):
+        gagal(validasi_tanda(entri(kata_pemicu=kata), vo, "war"), sebab)
     gagal(validasi_tanda(entri(kata_pemicu="fought"), VO, "war"),
           "tidak ada di vo")
     for pihak in (["A"], ["A", "a"], ["A", "B", "C"], None):

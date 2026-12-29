@@ -20,8 +20,10 @@ Sonnet 20:04 + pendapat Kowalski). Ditegakkan gate 04
   atas.
 - ukuran default 72 px pada lebar 1920 [TEST] (uji 56/72/96).
 
-Tidak bisa dijamin mesin, tetap dicek manusia: "met" pertemuan
-diplomatik, kalimat negatif ("never fought"), pengepungan tanpa
+Kata saja tidak pernah memunculkan tanda: beat harus menyatakan
+kontak, dua pihak, dan titiknya. "won"/"attacked" juga diperiksa
+kalimatnya (kata_bukan_tempur). Tidak bisa dijamin mesin, tetap dicek
+manusia: "met" pertemuan diplomatik, "never fought", pengepungan tanpa
 bentrokan sungguhan.
 
 Armada laut memakai tanda yang sama (pendapat Kowalski),
@@ -46,8 +48,21 @@ UKURAN_UJI = (56, 72, 96)      # [TEST]
 # Daftar aturan terkunci: clashed / met / fought / stormed, plus
 # bentuk kini clashes/meets. Bentuk infinitif (clash/meet/fight/
 # storm) sengaja tidak dipakai: "marched to meet" baru niat.
+# "won" dan "attacked" ditambahkan [LOCKED Skipper 2026-12-29 16:45 WIB
+# "Boleh", atas pertanyaan 'Boleh kata "won" dan "attacked" memunculkan
+# pedang silang di peta blok 4?'], dengan syarat kata_bukan_tempur().
 KATA_KONTAK = ("clashed", "clashes", "met", "meets", "fought",
-               "stormed")
+               "stormed", "won", "attacked")
+KATA_BERSYARAT = ("won", "attacked")
+_BATAL = re.compile(
+    r"\b(not|never|nobody|no one|nearly|almost|would|could|might|if|"
+    r"unless)\b|n['\u2019]t\b", re.IGNORECASE)
+_TEMPUR = re.compile(
+    r"\b(battles?|wars?|fights?|fighting|fields?|siege|day|victory|"
+    r"victories)\b", re.IGNORECASE)
+_KETERANGAN = re.compile(      # "won there", "won at Ain Jalut": tanpa objek
+    r"(there|here|again|at|in|on|near|outside|by|with|after|and|but)\b",
+    re.IGNORECASE)
 
 
 def entri_manifest():
@@ -70,6 +85,32 @@ def _ada_kata(frasa, teks):
                      teks or "", re.IGNORECASE) is not None
 
 
+def kata_bukan_tempur(k, vo):
+    """-> alasan bila "won"/"attacked" di vo ini bukan pertempuran yang
+    terjadi, None bila lolos. Dilihat per anak kalimat:
+    - dibatalkan atau baru andaian sebelum katanya: "never attacked",
+      "had they won";
+    - "won" dengan yang dimenangkan bukan pertempuran: "won the throne",
+      "won over the nobles". "and won", "won the battle" lolos.
+    Kata yang sama di dua anak kalimat: cukup satu yang lolos."""
+    alasan = None
+    for bagian in re.split(r"[.!?;:,]", vo or ""):
+        for m in re.finditer(r"(?<!\w)%s(?!\w)" % re.escape(k), bagian,
+                             re.IGNORECASE):
+            depan, sesudah = bagian[:m.start()], bagian[m.end():].strip()
+            if _BATAL.search(depan) \
+                    or re.match(r"\s*(and |but )?had\s+\w+(\s+\w+)?\s*$",
+                                depan, re.IGNORECASE):
+                alasan = "tidak terjadi atau baru andaian"
+            elif k.lower() == "won" and sesudah \
+                    and not _KETERANGAN.match(sesudah) \
+                    and not _TEMPUR.search(sesudah):
+                alasan = "yang dimenangkan bukan pertempuran"
+            else:
+                return None
+    return alasan
+
+
 def kata_sah(kata, vo):
     """-> galat atau None untuk kata_pemicu."""
     if not isinstance(kata, str) or not kata.strip() \
@@ -80,6 +121,14 @@ def kata_sah(kata, vo):
         return ("tanda contact kata_pemicu %r bukan kata kontak; wajib "
                 "memuat salah satu %s (marched/approached/besieged "
                 "saja tidak memicu)" % (kata, list(KATA_KONTAK)))
+    if not any(_ada_kata(k, kata) for k in KATA_KONTAK
+               if k not in KATA_BERSYARAT):
+        for k in KATA_BERSYARAT:
+            g = _ada_kata(k, kata) and kata_bukan_tempur(k, vo)
+            if g:
+                return ("tanda contact kata_pemicu %r: %s di %r; pedang "
+                        "silang hanya untuk pertempuran yang terjadi"
+                        % (kata, g, vo))
     return None
 
 

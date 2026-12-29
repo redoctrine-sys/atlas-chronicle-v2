@@ -1,5 +1,12 @@
 # Changelog — panah-contact
 
+## [2.3.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:45 WIB: "Boleh", atas pertanyaan kata "won" dan "attacked" memunculkan pedang silang.
+- What: Dua kata masuk daftar kata kontak terkunci: "won" dan "attacked", hanya untuk pertempuran yang terjadi; kalimat yang membatalkan, mengandaikan, atau memenangkan takhta dan semacamnya ditolak.
+- Why: Kalimat perang B4-09 dan B4-11 memakainya.
+- Tests: test_contact_pakai (6 sah, 6 ditolak); naskah v2.11 dicek utuh: hanya B4-09, B4-11, dan B23-05, ketiganya pertempuran.
+
 ## [2.2.0] - 2026-12-28
 
 - Who: Sonnet, vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag". Tanpa commit/push.

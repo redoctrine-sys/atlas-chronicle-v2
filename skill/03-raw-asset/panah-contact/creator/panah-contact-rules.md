@@ -33,7 +33,7 @@ live in `../flag/` and `../coa/`, shield tokens in
 - Meski bernama panah, aset ini bukan panah arah; panah
   arah ada di `../panah-gerak/`.
 - Contact shot (dua pasukan bertemu/kontak terlihat,
-  "clashed / met / fought / stormed") tanpa tanda contact
+  "clashed / met / fought / stormed / won / attacked") tanpa tanda contact
   gagal review. Shot sebelum kontak, pasukan yang hanya
   bergerak, atau pengepungan tanpa bentrokan tidak memakai
   tanda ini. Tidak menutup nama tempat.
@@ -61,7 +61,16 @@ gate 04, adapter `plan_ke_beat`, renderer `render_frame_peta`.
   tanpa entri berposisi FAIL.
 - War/micro still saja. Kontinu, Rel, beat non-peta FAIL.
 - `kata_pemicu` ada di VO dan memuat clashed/clashes/met/
-  meets/fought/stormed. marched/approached/besieged saja FAIL.
+  meets/fought/stormed/won/attacked. marched/approached/besieged
+  saja FAIL.
+- "won" dan "attacked" [LOCKED Skipper 2026-12-29 16:45 WIB "Boleh",
+  atas pertanyaan 'Boleh kata "won" dan "attacked" memunculkan pedang
+  silang di peta blok 4?']: hanya bila kalimatnya pertempuran yang
+  terjadi. "never attacked", "had they won", "won the throne", "won
+  over the nobles" FAIL; "rode out against the Mongols, and won",
+  "won the battle", "At daybreak, they attacked" sah. Naskah Baghdad
+  v2.11 dicek utuh: "won" hanya di B4-09, "attacked" hanya di B4-11
+  dan B23-05, ketiganya pertempuran. B23-05 masih [UNVERIFIED].
 - Dua pihak berbeda, keduanya ada di `pasukan[]` (dicek gate 04
   dan adapter; beat renderer tidak membawa pasukan[] dari
   adapter).
@@ -77,6 +86,8 @@ gate 04, adapter `plan_ke_beat`, renderer `render_frame_peta`.
 - Tidak dijamin mesin: "met" diplomatik, kalimat negatif,
   pengepungan tanpa bentrokan sungguhan, label yang sudah
   terbakar di base.
+- Tanda ini belum bisa satu beat dengan blok pasukan yang bergerak:
+  renderer menolaknya dengan pesan jelas (urutan lapis).
 - Armada laut: tanda sama (pendapat Kowalski) — **menunggu
   vonis Skipper**.
 - Belum dibangun: animasi pop/fade, timing kata, troop blok di

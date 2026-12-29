@@ -517,7 +517,8 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   kata_pemicu, aset_ref, tinggi? (default 72 [TEST]),
   skematik?}`; war/micro saja (kontinu/Rel/non-peta FAIL);
   `kontak: true` <-> entri contact; `kata_pemicu` di VO memuat
-  clashed/clashes/met/meets/fought/stormed; kedua pihak ada di
+  clashed/clashes/met/meets/fought/stormed/won/attacked (dua yang
+  terakhir hanya untuk pertempuran yang terjadi); kedua pihak ada di
   `pasukan[]`; aset hanya
   `20261226-umum-panah-contact-pedang-silang-alpha.png`.
   Adapter -> beat still `kontak: true` + `kontak_tanda[]{aset,

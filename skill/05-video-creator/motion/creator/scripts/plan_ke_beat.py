@@ -112,11 +112,12 @@ from tier_render import canonical_negara  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import ikon_gambar  # noqa: E402
 import kemampuan_renderer as _kemampuan  # noqa: E402  satu sumber gate+adapter
-for _k in ("rel-timeline", "troop", "data-sheets"):
+for _k in ("rel-timeline", "troop", "data-sheets", "still"):
     sys.path.insert(0, str(SKILL / "03-raw-asset" / _k / "creator"
                            / "scripts"))
 import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
+import still_pakai  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
 from mask_geo import cek_bbox_plan, cek_geo, geo_dari_entri  # noqa: E402
@@ -326,6 +327,20 @@ class Adapter:
     def _asal(self, asal, ref, path, status, jenis):
         asal.append({"ref": ref, "path": path,
                      "status": status, "jenis": jenis})
+
+    def _label_ai(self, kode, ref):
+        """label_ai gambar AI dari manifest 03; None untuk gambar
+        lain. Gambar AI tanpa tulisan itu: final ditolak."""
+        entri = self.assets[ref][0]
+        galat = still_pakai.cek_label_ai(entri, ref)
+        if galat:
+            self.report["held"].append(
+                f"{kode}: {galat[0]}; HELD, bukan FINAL")
+            if self.mode != "uji":
+                raise TolakBeat(f"{kode}: {galat[0]}")
+            return None
+        return entri.get("label_ai") \
+            if still_pakai.gambar_ai(entri) else None
 
     # --- potongan terhitung ---
     def subtitle(self, kode, beat):
@@ -959,6 +974,7 @@ class Adapter:
             path[k] = p
             self._asal(asal, rel[k + "_ref"], p, status,
                        f"rel-blok-{k}")
+        path["label_ai"] = self._label_ai(kode, rel["tile_ref"])
         ep = rel_blok.episode_data.cari(self.plan)[0]
         galat = rel_blok.validasi_path(
             rel_blok.nomor_blok(blok, ep), path["timeline"],
@@ -1043,6 +1059,7 @@ class Adapter:
         self._asal(asal, ref, path, status, "still")
         kepala = self._kepala(kode)
         kepala.update({"still": {"aset": path, "aset_ref": ref,
+                                 "label_ai": self._label_ai(kode, ref),
                                  "durasi_detik": float(dur)},
                        "asal_aset": asal})
         if beat.get("tahun_layar") is not None:
@@ -1067,12 +1084,25 @@ class Adapter:
         def ambil(label, ref):
             if isinstance(ref, list) and len(ref) == 1:
                 ref = ref[0]
-            path, _e, status = self.resolve(kode, label, ref,
-                                            held_test=True)
+            path, entri, status = self.resolve(kode, label, ref,
+                                               held_test=True)
             self._asal(asal, ref, path, status, "data-sheets")
+            lab = self._label_ai(kode, ref)
+            if lab:
+                data["label_ai"] = lab
+            if entri.get("akan_diganti"):
+                self.report["held"].append(
+                    f"{kode}: {ref} {entri['akan_diganti']}; HELD, "
+                    "bukan FINAL")
+                if self.mode != "uji":
+                    raise TolakBeat(f"{kode}: {ref} "
+                                    f"{entri['akan_diganti']}")
             return path
 
         if jenis == "tokoh":
+            galat = data_pakai.kurang_data(beat)
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
             data["aset"] = ambil("kartu_ref tokoh "
                                  f"{beat.get('tokoh_id')!r}",
                                  beat.get("kartu_ref"))

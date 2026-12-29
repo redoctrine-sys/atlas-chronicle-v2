@@ -66,6 +66,8 @@ KURANG = [
     (beat("K-3", "scroll", teks_layar=["a"],
           kartu={"border": "r1c2", "still_ref": "still.png"}),
      "border scroll"),
+    (beat("K-7", "tokoh-a", kartu_ref="kartu.png", tokoh_id="x",
+          kartu={"model": "kartu-di-peta"}), "menunggu desain"),
     (beat("K-4", "t3"), "belum punya render"),
     (beat("K-5", "quote", kutipan={"teks": "a", "sumber": "b"}),
      "durasi quote"),
@@ -120,6 +122,31 @@ def tes_mode_final_menolak_uji():
                                   mode_uji=False), None, aset(d),
                              mode="final")
         assert not b and rep["ditolak"]
+
+
+def tes_label_ai_dan_aset_akan_diganti():
+    """Gambar AI tanpa tulisan dan bingkai bertanda akan_diganti:
+    uji tertahan bernama, final ditolak."""
+    lab = {"teks": "AI generated", "kotak": [550, 2350, 700, 2380]}
+    for f, extra, pesan in (
+            (0, {"licence": "AI generated (project)"}, "tanpa label_ai"),
+            (0, {"gambar_ai": True, "label_ai": lab}, None),
+            (1, {}, "akan diganti")):
+        with tempfile.TemporaryDirectory() as d:
+            a = aset(d)
+            for ref in ("kartu.png", "still.png"):
+                a[ref][0].update(extra, status="LOCKED uji")
+            ada, rep = pb.konversi(dict(KEPALA, beats=[BEATS[f]]), None,
+                                   a, mode="uji")
+            assert ada and (pesan is None) == (
+                not any(pesan in h for h in rep["held"])
+                if pesan else True), rep["held"]
+            ada, rep = pb.konversi(dict(
+                KEPALA, beats=[BEATS[f]], mode_uji=False), None, a,
+                mode="final")
+            if pesan:
+                assert not ada and any(
+                    pesan in x for x in rep["ditolak"]), rep
 
 
 def tes_mp4_dan_fase_jeda():

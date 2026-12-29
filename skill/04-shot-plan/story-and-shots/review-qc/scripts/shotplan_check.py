@@ -274,12 +274,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "scripts"))
 import kemampuan_renderer as _kemampuan  # noqa: E402  tabel Opus 2026-12-28
 for _k in ("ship", "panah-gerak", "shield", "troop", "rel-timeline",
-           "data-sheets"):
+           "data-sheets", "still"):
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                            / "03-raw-asset" / _k / "creator"
                            / "scripts"))
 import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
+from still_pakai import cek_label_ai  # noqa: E402
 from panah_pakai import validasi_jumlah, validasi_panah  # noqa: E402
 from shield_pakai import validasi_shield  # noqa: E402
 from ship_pakai import validasi_kapal  # noqa: E402
@@ -531,12 +532,44 @@ def _cek_ukuran_troop_beat(k, b, fails, warns):
                 fails.append(f"{k}: {asal} {pesan}")
 
 
+def _cek_gambar_tertahan(k, ref, assets, stage, fails, warns, held=None,
+                         mode_uji=False):
+    """Gambar AI tanpa tulisan "AI generated" dan aset bertanda
+    akan_diganti: klip uji boleh (HELD), render final ditolak."""
+    entry = (assets or {}).get(ref) if isinstance(ref, str) else None
+    if not isinstance(entry, dict):
+        return
+    pesan = cek_label_ai(entry, ref)
+    if entry.get("akan_diganti"):
+        pesan.append(f"{ref!r} {entry['akan_diganti']}")
+    for p in pesan:
+        (warns if stage != "render" else held if mode_uji
+         and held is not None else fails).append(f"{k}: {p}")
+
+
+def _ref_gambar_turunan(b):
+    """Ref gambar beat di luar aset_ref: kartu, scroll, pembuka."""
+    kartu = b.get("kartu") if isinstance(b.get("kartu"), dict) else {}
+    rel = b.get("rel_blok") if isinstance(b.get("rel_blok"), dict) else {}
+    out = [b.get("kartu_ref"), kartu.get("still_ref"), rel.get("tile_ref")]
+    if data_pakai.jenis_data(b) == "scroll" and kartu.get("border"):
+        try:
+            out += data_pakai.ref_scroll(kartu["border"])
+        except ValueError:
+            pass
+    sudah = b.get("aset_ref")
+    sudah = sudah if isinstance(sudah, list) else [sudah]
+    return [r for r in out if isinstance(r, str) and r not in sudah]
+
+
 def check_asset_status(k, ref, assets, stage, fails, warns, held=None, mode_uji=False):
     """Status class from the stage-03 asset manifest list, not the beat."""
     if ref not in assets:
         fails.append(f"{k}: aset_ref {ref!r} not in asset manifest")
         return
     entry = assets[ref]
+    _cek_gambar_tertahan(k, ref, assets, stage, fails, warns, held,
+                         mode_uji)
     status = classify_status(entry.get("status") if isinstance(entry, dict) else entry)
     if status == "locked":
         return
@@ -3436,6 +3469,9 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
                                              "gambar.aset_ref")
             for ref in extra_refs:
                 check_asset_status(k, ref, assets, stage, fails, warns, held, mode_uji=m.get("mode_uji") is True)
+        for ref in _ref_gambar_turunan(b):
+            _cek_gambar_tertahan(k, ref, assets, stage, fails, warns, held,
+                                 m.get("mode_uji") is True)
         check_inventaris_aset(k, b, fails, stage, warns)
         # Flag anakronistik beat periode 1251-1264 FAIL (vonis
         # Skipper 2026-12-28 18:42 "Perbaiki"; daftar tolak

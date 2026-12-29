@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""JN di pembuka blok, durasi beat ikut suara, dan label AI tidak
-lagi diminta di frame (keputusan Skipper 2026-12-29 10:37 WIB)."""
+"""JN di pembuka blok dan durasi beat ikut suara (keputusan
+Skipper 2026-12-29 10:37 WIB)."""
 import copy
 import pathlib
 import sys
@@ -39,12 +39,6 @@ def main():
         assert ada == [kena == 1, kena == 2], (lebih, stage, ada)
     f, w = cek(good)
     assert not any("1.4" in x and b0["kode"] in x for x in f + w)
-    # label AI di kredit, bukan di frame
-    m = copy.deepcopy(good)
-    for furn in ([], ["label-ai"]):
-        m["beats"][1].update(peran="still", mode_still="fullscreen",
-                             furniture=furn)
-        assert not any("label-ai" in x for x in cek(m)[1]), furn
     print("PASS test_suara_pembuka")
 
 

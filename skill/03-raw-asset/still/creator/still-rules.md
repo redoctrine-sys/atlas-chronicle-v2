@@ -172,8 +172,15 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   content; the generator does not decide which stills exist.
 - [LOCKED Skipper, date unknown] AI badge (ST-47): small subtle
   "AI generated" on every AI still, missing = FAIL; original carries
-  painter + year; synthetic disclosure at upload. Exact badge size
-  is Skipper's eye verdict, [TEST pending Skipper].
+  painter + year; synthetic disclosure at upload. Confirmed
+  2026-12-29 11:44 WIB ("Biarkan tulisan Ai generated", "Itu
+  wajib"): the text is inside the picture, readable on screen, and
+  repeated in credits. Record its place in MANIFEST as
+  `label_ai{teks, kotak[x0,y0,x1,y1]}` (source pixels);
+  `scripts/still_pakai.py` is the one check for gate 04, adapter and
+  renderer: missing, cropped, or under 14 px at 1280 = refused. In
+  the timeline card, which is a crop of the still, the renderer
+  moves the picture's own label plate to the card corner.
 - [LOCKED Skipper, date unknown] Usage logging + AI ledger (ST-48):
   every still incl. drafts/failures in project `log-usage.md`;
   ledger `ai_generated`, tool, date, `prompt_ref`, on-screen label.

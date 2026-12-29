@@ -210,6 +210,11 @@ applied. No new type until status/source/renderer are consistent.
   the border-pisah sheet, scale 80%, opacity 80% (alpha max 204),
   shifted +80 px right. Licence of the pin clipart is NOT verified
   (recorded in MANIFEST.json); do not claim it as own artwork.
+  AKAN DIGANTI (Skipper 2026-12-29 11:46 WIB, "Nanti ini aku
+  ganti", "Tandai dulu di repo"): every border from that pin is
+  marked `akan_diganti` in MANIFEST; test clips may use it, final
+  render is refused until the marked files are replaced. Do not
+  make a substitute border on your own.
 - Still layer is per-episode (Baghdad city still is the locked
   specimen); swapping the still does not unlock base/border/font
   geometry. Other placements (panel left, still top, ...) are not
@@ -343,6 +348,16 @@ figure, pick variation A or B per placement (the two may alternate
 across figures/episodes) and generate that figure in the chosen
 variation's form — the locked specimens below are the form
 reference, not artwork to reuse for another person.
+
+- [Skipper 2026-12-29 11:55 WIB] Two separate models:
+  `kartu-layar-penuh` (the card is the whole screen) and
+  `kartu-di-peta` (the card sits on a map beat). Skipper designs
+  both; until then variation A (panel lengkung) fills
+  `kartu-layar-penuh`, and `kartu-di-peta` is a marked slot the
+  gate refuses to draw. Plan field `kartu.model`; the picture comes
+  from `kartu_ref`, so a new design replaces the ref, not the code
+  (`scripts/data_pakai.py` MODEL_KARTU). Their transitions are
+  worked on after this package.
 
 - [LOCKED Skipper 2026-12-26 20:34 WIB] Variation A — panel
   lengkung: a tall Art Nouveau arched panel; outline thin and soft
@@ -560,8 +575,8 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   border berotasi, tidak sama dua berurutan, dipotong
   bukan di-scale. Bentuk border LOCKED tetapi lisensi
   sumber clipart Pinterest/creativemarket NOT verified:
-  pemakaian di video terbit menunggu keputusan lisensi
-  Skipper [TEST pending Skipper]. Kapan scroll dipilih
+  bingkainya akan diganti Skipper (2026-12-29 11:46 WIB); sampai
+  itu hanya klip uji. Kapan scroll dipilih
   dibanding kartu biasa [TEST pending Skipper].
 - Shield pada kartu: shield CoA terkunci dari `../shield/`
   (token polos superseded untuk kartu, lane A rescan

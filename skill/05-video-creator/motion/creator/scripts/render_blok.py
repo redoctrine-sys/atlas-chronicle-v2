@@ -412,6 +412,9 @@ def main(argv=None):
                 print("  -", x[:400])
         else:
             print("%s SIAP" % k)
+        for x in tertahan:
+            if "akan diganti" in x or "label_ai" in x:
+                print("  ! " + x)
         if tertahan:
             print("  %d hal tertahan untuk FINAL (%s)" % (
                 len(tertahan), kerja / k / "gate-04.txt"))

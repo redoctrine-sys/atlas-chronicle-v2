@@ -52,19 +52,20 @@ PINS = [
      "gelombang": "lokal", "lonlat": [29.72, 40.43],
      "aset_ref": "city-pin-sedang", "tinggi": 28},
 ]
+PANEL = {"sungai_ref": "x", "bbox": [20, 34, 38, 46]}  # peta regional
 CHIP = [{"teks": "13 Apr 1204", "tahun_berubah": False}]
 
 # Blok asing koheren lulus dengan data_blok-nya sendiri.
 assert m.peran_pin("Konstantinopel", "regional",
                    "kota-penting", "Konstantinopel") == "subjek"
 assert m.cek_sonnet_1_9(
-    labels=LABELS, pins=PINS, panel=[{"sungai_ref": "x"}],
+    labels=LABELS, pins=PINS, panel=[PANEL],
     subtitle_kartu=[], chip=CHIP, wajib_tanggal=True,
     data_blok=DATA_ASING) == []
 
 # Tanpa data_blok: FAIL tertutup, bukan memaksakan Baghdad.
 tanpa = m.cek_sonnet_1_9(labels=LABELS, pins=PINS,
-                         panel=[{"sungai_ref": "x"}])
+                         panel=[PANEL])
 assert any("data_blok hilang" in x for x in tanpa), tanpa
 assert not any("Tigris" in x or "MONGOL" in x
                for x in tanpa), tanpa
@@ -72,10 +73,10 @@ assert not any("Tigris" in x or "MONGOL" in x
 # Cacat sungguhan tetap FAIL di blok asing.
 hilang = [l for l in LABELS if l["teks"] != "Anatolia"]
 assert m.cek_sonnet_1_9(
-    labels=hilang, pins=PINS, panel=[{"sungai_ref": "x"}],
+    labels=hilang, pins=PINS, panel=[PANEL],
     chip=CHIP, wajib_tanggal=True, data_blok=DATA_ASING)
 assert m.cek_sonnet_1_9(
-    labels=LABELS, pins=PINS[:1], panel=[{"sungai_ref": "x"}],
+    labels=LABELS, pins=PINS[:1], panel=[PANEL],
     chip=CHIP, wajib_tanggal=True, data_blok=DATA_ASING)
 
 # Engine tidak lagi memuat daftar nama blok sebagai logika:

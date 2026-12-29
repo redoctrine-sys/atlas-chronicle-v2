@@ -338,7 +338,7 @@ tidak menurunkannya jadi WARN.
   continuity-review); (4) copyright violation or missing
   AI label. Everything else is a recorded warning. Monetisation audit
   per episode (violence lines scanned, non-graphic stills,
-  documentary tone, AI label in credits and description, Altered/synthetic label,
+  documentary tone, AI label inside every AI image, in credits and description, Altered/synthetic label,
   Unlisted first) is pointed to in `07-assembly`; video-qa records
   that it was done and judges blockers 1–4 on the file.
 - [TEST 2026-12-25, pending Skipper] FINAL requires G-AUDIO-B:

@@ -33,6 +33,12 @@ LATAR = "rel-background/20261226-umum-rel-timeline-rel-background-" \
 VARIAN = {"tokoh-a": "tokoh", "tokoh-b": "tokoh", "scroll": "scroll",
           "tree": "lembar", "rantai": "lembar", "a3": "lembar",
           "p3": "lembar", "quote": "quote"}
+# Dua model kartu tokoh yang berbeda (Skipper 2026-12-29 11:55 WIB);
+# desain keduanya menunggu Skipper. Gambarnya selalu dari `kartu_ref` di
+# plan, jadi mengganti desain = mengganti ref, bukan kode.
+MODEL_KARTU = {
+    "kartu-layar-penuh": "tergambar",   # isi sementara: panel lengkung §9
+    "kartu-di-peta": "menunggu desain Skipper"}
 HENING_DETIK, QUOTE_DETIK = 3.0, 7.0     # lama terkunci, juga di 07
 # Tata letak tokoh [TEST pending Skipper], piksel pada 1920x1080
 KARTU_LEBAR = 640
@@ -57,6 +63,10 @@ def kurang_data(beat):
     if jenis is None:
         return ["kartu.varian %r belum punya render; pilih salah satu %s"
                 % (kartu.get("varian"), ", ".join(sorted(VARIAN)))]
+    model = kartu.get("model") or "kartu-layar-penuh"
+    if jenis == "tokoh" and MODEL_KARTU.get(model) != "tergambar":
+        return ["kartu.model %r %s" % (model, MODEL_KARTU.get(
+            model, "bukan salah satu %s" % ", ".join(MODEL_KARTU)))]
     if jenis == "tokoh" and not beat.get("kartu_ref"):
         return ["kartu_ref tokoh %r kosong" % beat.get("tokoh_id")]
     if jenis == "scroll":
@@ -195,6 +205,7 @@ class Data:
                     or im.width < 0.95 * w:
                 raise ValueError("lembar data %dx%d: wajib 16:9 dan "
                                  "selebar layar" % im.size)
+            self.asli = im
             self.im = im.resize(ukuran, Image.LANCZOS)
         elif self.jenis == "scroll":
             lapis = {k: buka(data["lapis"][k]).convert("RGBA")
@@ -203,6 +214,7 @@ class Data:
             galat = sp.cek_lapis_scroll(lapis)
             if galat:
                 raise ValueError("scroll: " + "; ".join(galat))
+            self.asli = lapis["still"]
             self.im = sp.composite(*(lapis[k] for k in (
                 "base", "still", "border", "font"))).resize(
                     ukuran, Image.LANCZOS)
@@ -223,6 +235,7 @@ class Data:
             if kartu.height <= kartu.width:
                 raise ValueError("kartu tokoh wajib potret (§9), bukan "
                                  "%dx%d" % kartu.size)
+            self.asli = kartu
             self.kartu = kartu.resize(
                 (lebar, round(kartu.height * lebar / kartu.width)),
                 Image.LANCZOS)
@@ -234,6 +247,17 @@ class Data:
             self.diam = self.y0 == self.y1
         else:
             raise ValueError("jenis data %r tidak dikenal" % self.jenis)
+
+    def kotak_gambar_akhir(self):
+        """(gambar asli, crop, rect layar) saat gambar berhenti:
+        dipakai memeriksa tulisan AI utuh di layar."""
+        w, h = self.ukuran
+        crop, rect = (0, 0, *self.asli.size), (0, 0, w, h)
+        if self.jenis == "tokoh":
+            x = (w - self.kartu.width) // 2
+            rect = (x, self.y1, x + self.kartu.width,
+                    self.y1 + self.kartu.height)
+        return self.asli.convert("RGB"), crop, rect
 
     def frame_pada(self, t):
         if self.jenis == "quote":

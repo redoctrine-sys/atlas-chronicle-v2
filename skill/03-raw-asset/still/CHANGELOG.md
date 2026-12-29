@@ -1,5 +1,12 @@
 # Changelog — still
 
+## [4.6.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: still_pakai.py: tulisan AI generated di dalam gambar diperiksa (ada, utuh di layar, tidak terlalu kecil); label_ai di MANIFEST.
+- Why: Skipper 2026-12-29 11:44 WIB ("Itu wajib").
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [4.5.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.

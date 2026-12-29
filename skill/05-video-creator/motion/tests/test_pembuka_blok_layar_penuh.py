@@ -218,6 +218,38 @@ def tes_still_kecil_ditolak(d):
         raise AssertionError("still tegak lolos untuk layar penuh")
 
 
+def tes_label_ai_ikut_kartu(d):
+    """Pelat "AI generated" di pojok still utuh di kartu, selama
+    membuka, dan persis di posisi aslinya saat layar penuh."""
+    m = mesin(d, 17)
+    im = m.still.copy()
+    x0, y0, x1, y1 = kotak = [im.width - 185, im.height - 41,
+                              im.width - 13, im.height - 10]
+    g = np.full((y1 - y0, x1 - x0, 3), 255, np.uint8)
+    g[8:-8, 10:-10][:, ::6] = 0
+    g[8:-8, 10:-10][:, 1::6] = 0
+    im.paste(Image.fromarray(g), (x0, y0))
+    m.still = im
+    m.penuh, m.crop_penuh = rfp._still_penuh(im)
+    m._siapkan_label({"teks": "AI generated", "kotak": kotak})
+    m.ujung_zoom = m._zoom(1.0)
+    a, b, c, e = m.label
+    pelat = np.asarray(m.penuh)[b:e, a:c].astype(int)
+    for t in (0.0, 0.3, 0.7, 0.95, 1.0):
+        f = np.asarray(m.frame_buka(t)).astype(int)
+        _k, kanan = rfp.rel_blok.jendela_buka(
+            t * t * (3 - 2 * t), m.akhir, 1920)
+        x = a - (1920 - round(kanan))
+        assert abs(f[b:e, x:x + c - a] - pelat).mean() < 1, t
+    assert (np.asarray(m.frame_buka(1)) == np.asarray(m.penuh)).all()
+    for rusak in ([0, 0, 172, 31], [x0, y0, x1 + 90, y1]):
+        try:
+            m._siapkan_label({"teks": "AI generated", "kotak": rusak})
+        except ValueError:
+            continue
+        raise AssertionError("label %r lolos" % rusak)
+
+
 if __name__ == "__main__":
     gagal = 0
     for nama, fn in sorted(globals().copy().items()):

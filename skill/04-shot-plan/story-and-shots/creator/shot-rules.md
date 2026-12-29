@@ -172,7 +172,7 @@ nothing below decides a pending verdict.
   | `fungsi_kalimat` | Visual |
   |---|---|
   | `di-mana-ke-mana` | peta |
-  | `siapa` | kartu tokoh (data/tokoh, or pop-up on a map beat) |
+  | `siapa` | kartu tokoh: dua model, `kartu-layar-penuh` (data/tokoh) atau `kartu-di-peta` (di beat peta, menunggu desain Skipper) |
   | `hubungan-keluarga` | data/relasi (family tree) |
   | `angka-diperselisihkan` | data/klaim-banding |
   | `sebab-akibat` | data/rantai |

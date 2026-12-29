@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.15.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: 20 bingkai scroll ditandai akan_diganti; dua model kartu tokoh (kartu-layar-penuh, kartu-di-peta) sebagai slot.
+- Why: Skipper 2026-12-29 11:46 dan 11:55 WIB.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [4.14.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

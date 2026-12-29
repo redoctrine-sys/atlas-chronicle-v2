@@ -40,9 +40,10 @@ FURNITURE = {
     "kartu-tanggal": "tidak-tergambar",
     "judul-act": "tidak-tergambar",
     "kartu-quote": "tidak-tergambar",
-    # keputusan Skipper 2026-12-29 10:37 WIB: cukup di kartu kredit
-    # dan deskripsi video, dicek manifest_check 07
-    "label-ai": "lewat-kredit",
+    # tulisan ada di dalam gambar AI itu sendiri, wajib (Skipper
+    # 2026-12-29 11:44 WIB); renderer menolak bila terpotong
+    # (still_pakai.py). Kartu kredit dan deskripsi tetap memuatnya.
+    "label-ai": "tergambar",
     "inset": "tidak-tergambar",
     "shield-kota": "held",
 }

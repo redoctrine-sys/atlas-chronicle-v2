@@ -524,14 +524,19 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
 - `rute_aset: pakai-ulang|tumpuk-kode|render-data|generate|
   cari-footage|belum-ada` — `belum-ada` without `celah_aset`
   FAILs; missing WARNs.
-- `kartu{varian, border, peletakan}` — `varian: t3|tokoh-a|
+- `kartu{varian, border, peletakan, model}` — `model`
+  `kartu-layar-penuh` (bawaan) atau `kartu-di-peta` (slot, menunggu
+  desain Skipper); `varian: t3|tokoh-a|
   tokoh-b|p3|a3|tree|rantai|scroll`; scroll border never the
   same two in a row (FAIL, data-sheets scroll locked); tokoh-a/b
   must agree with `kartu_tokoh_variasi`. Data beat without
   `kartu{}` WARNs.
 - `mode_still: fullscreen|popup|rel|scroll|artefak` — still beat
-  without it WARNs. The AI label is not drawn on frames: it lives in
-  the credit card and the description, checked by 07.
+  without it WARNs. Every AI image (still, kartu tokoh, still scroll,
+  still pembuka) carries the text "AI generated" inside the picture
+  (ST-47); its place is `label_ai{teks, kotak}` in the stage-03
+  manifest entry. Missing = FAIL at render, HELD in mode_uji. An
+  asset marked `akan_diganti` is held the same way.
 - Furniture vocabulary also: `label-pasukan`, `label-geografi`,
   `road` (kontinu region/tactical-equivalent only, war/micro
   FAILs), `kapal`, `judul-act`, `kartu-quote` (subtitle hidden),

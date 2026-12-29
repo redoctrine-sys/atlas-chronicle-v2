@@ -230,10 +230,11 @@ hold, NOT MEASURED is never PASS.
   interludes inside a shot (3–4 s; ep2+ some post-contact war action,
   max 3 s) remain conditional; they do not replace Rel block
   transitions (resolves K5). Subtitle stays visible; the rail
-  appears only in Rel transitions (ep1: as published). The AI label
-  for generative stills is written in the closing credit card and
-  the description, not on the frame (Skipper 2026-12-29 10:37 WIB);
-  `manifest_check.py` checks both texts.
+  appears only in Rel transitions (ep1: as published). The text
+  "AI generated" is inside every generative image (still-rules
+  ST-47, Skipper 2026-12-29 11:44 WIB), and the closing credit card
+  and the description say it too; `manifest_check.py` checks both
+  texts.
 
 ## Segment integrity and concat
 

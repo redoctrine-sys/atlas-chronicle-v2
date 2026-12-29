@@ -997,6 +997,20 @@ def _still_penuh(im):
              (y + TINGGI_FRAME) * ky))
 
 
+def _cek_label_ai(im, label, crop, rect, nama):
+    """Tulisan "AI generated" ada di gambar dan utuh di layar ->
+    kotaknya di layar, atau None untuk gambar bukan AI."""
+    if not label:
+        return None
+    layar = still_pakai.kotak_di_layar(label["kotak"], crop, rect)
+    galat = still_pakai.label_di_gambar(im, label["kotak"], nama) \
+        or still_pakai.cek_label_layar(layar, (
+            LEBAR_FRAME, TINGGI_FRAME), nama)
+    if galat:
+        raise ValueError("; ".join(galat))
+    return [round(v, 1) for v in layar]
+
+
 def _chip_rel(beat, ep):
     """Kotak tahun pembuka blok, sama dengan prolog: rentang tahun
     episode dari data episode, atau chip beat (adapter)."""
@@ -1054,6 +1068,7 @@ class _RelBlok:
         self.akhir = rel_blok.rect_akhir_zoom(
             self.crop_tile, self.crop_penuh,
             (LEBAR_FRAME, TINGGI_FRAME))
+        self._siapkan_label(rel.get("label_ai"))
         # Kartu di tepi collage: kamera bisa melewati tepinya.
         # Kertas dan rel diteruskan, bukan hitam.
         self.pad = LEBAR_FRAME // 10
@@ -1070,6 +1085,36 @@ class _RelBlok:
         for f in rel["fase"]:
             self.mulai.append(t)
             t += float(f["durasi_detik"])
+
+    def _siapkan_label(self, label):
+        """Kartu di timeline adalah potongan tengah still, jadi
+        tulisan "AI generated" di pojoknya ikut terpotong. Pelatnya
+        dipindah ke pojok kartu dan ikut tepi kanan sampai still
+        terbuka penuh, tempat pelat itu persis di posisi aslinya."""
+        self.label = None
+        self.still_kartu = self.still
+        kotak = _cek_label_ai(
+            self.still, label, self.crop_penuh,
+            (0, 0, LEBAR_FRAME, TINGGI_FRAME), "still kartu")
+        if not kotak:
+            return
+        self.label = [round(v) for v in kotak]
+        x0, y0, x1, y1 = [round(v) for v in label["kotak"]]
+        dx = self.crop_penuh[2] - self.crop_tile[2]
+        dy = self.crop_penuh[3] - self.crop_tile[3]
+        self.still_kartu = self.still.copy()
+        self.still_kartu.paste(self.still.crop((x0, y0, x1, y1)),
+                               (round(x0 - dx), round(y0 - dy)))
+
+    def _pelat(self, im, kanan):
+        """Pelat label di pojok jendela yang tepi kanannya `kanan`."""
+        if not self.label:
+            return
+        x0, y0, x1, y1 = self.label
+        if kanan > x0:  # pelat asli mulai terlihat: tutup utuh
+            x1 = LEBAR_FRAME
+        im.paste(self.penuh.crop((x0, y0, x1, y1)),
+                 (x0 - (LEBAR_FRAME - kanan), y0))
 
     def _siapkan_tetangga(self, ep, rel, akar):
         """Still kartu lain dari `rel_blok.tetangga` {blok: path}.
@@ -1133,8 +1178,9 @@ class _RelBlok:
             # kartu tidak mengubah satu piksel pun di tengah.
             hi = self.penuh.crop((x0, 0, x1, TINGGI_FRAME))
             im.paste(hi, (x0, 0))
+            self._pelat(im, x1)
         else:
-            self._tempel(im, self.still, self.crop_tile, rect)
+            self._tempel(im, self.still_kartu, self.crop_tile, rect)
         self._tepi(im, x0, y0, x1, y1, s)
         return im, s, (cx, cy)
 
@@ -1250,6 +1296,7 @@ class _RelBlok:
         im = dasar.copy()
         im.paste(self.penuh.crop((kiri, 0, kanan, TINGGI_FRAME)),
                  (kiri, 0))
+        self._pelat(im, kanan)
         self._tepi(im, kiri, 0, kanan, TINGGI_FRAME, s)
         return self._garis((im, s, pusat), min(1.0, 2 * e))
 
@@ -1300,7 +1347,7 @@ def render_rel_blok_mp4(beat, akar, out_mp4, mode_uji=False):
         "tile_rect_collage": mesin.geo["tile"],
         "zoom_akhir": "still-card-penuh-atas-bawah",
         "rect_akhir_zoom": [round(v, 2) for v in mesin.akhir],
-        "chip": mesin.chip,
+        "chip": mesin.chip, "label_ai_layar": mesin.label,
         "kartu_tetangga_tajam": len(mesin.tetangga),
         "kartu_tetangga_dari_collage": mesin.tetangga_tanpa_still,
         "still_ke_world": "potong-langsung",
@@ -1331,12 +1378,16 @@ def render_still_mp4(beat, akar, out_mp4, mode_uji=False):
     if not isinstance(dur, (int, float)) or isinstance(dur, bool) \
             or not dur > 0:
         raise ValueError("still durasi_detik %r invalid" % (dur,))
-    frame = np.asarray(_still_penuh(Image.open(
-        _path_aset(st["aset"], akar)).convert("RGB"))[0])
+    im = Image.open(_path_aset(st["aset"], akar)).convert("RGB")
+    penuh, crop = _still_penuh(im)
+    label = _cek_label_ai(im, st.get("label_ai"), crop, (
+        0, 0, LEBAR_FRAME, TINGGI_FRAME), "still %s" % beat.get("kode"))
+    frame = np.asarray(penuh)
     _tulis_mp4((frame for _ in range(round(dur * FPS_KANONIK))),
                out_mp4, "still")
     return {"kode": beat.get("kode"), **vonis, "mode_still": "fullscreen",
             "aset": st["aset"], "aset_ref": st.get("aset_ref"),
+            "label_ai_layar": label,
             "asal_aset": beat.get("asal_aset") or [],
             "durasi_detik": float(dur), "subtitle_terbakar": False,
             "qc_kontinuitas": "08-qc/continuity-review (belum "
@@ -1362,6 +1413,11 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
         raise ValueError("data durasi_detik %r invalid" % (dur,))
     mesin = data_pakai.Data(
         d, lambda p: Image.open(_path_aset(p, akar)))
+    label = None
+    if d.get("label_ai"):
+        im, crop, rect = mesin.kotak_gambar_akhir()
+        label = _cek_label_ai(im, d["label_ai"], crop, rect,
+                              "data %s" % beat.get("kode"))
     n = round(dur * FPS_KANONIK)
     if mesin.diam:
         diam = np.asarray(mesin.frame_pada(0))
@@ -1379,6 +1435,7 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
                      "selesai_detik": float(dur), "quote": d["teks"]})
     return {"kode": beat.get("kode"), **vonis, "mode_data": d["jenis"],
             "varian": d.get("varian"), "teks": d.get("teks"),
+            "label_ai_layar": label,
             "asal_aset": beat.get("asal_aset") or [],
             "durasi_detik": float(dur), "subtitle_terbakar": False,
             "gerak": "turun-ke-nama" if d["jenis"] == "tokoh"

@@ -1,5 +1,13 @@
 # Changelog — bgm-sfx-creator
 
+## [2.8.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:25 WIB: "untuk bgm dan sfx juga kurang polesan, kurang megah, kurang sedih dan kurang membawa emosi" dan "Boleh ganti"; 16:26 WIB: "yang penting creditnya tidak melanggar youtube".
+- What: Musik mengikuti emosi adegan lewat peta suara; dua aturan lama dipindah ke superseded; syarat kredit YouTube; `suara_check.py`, `kredit_suara.py`; teks atribusi tujuh lagu disamakan dengan situs resminya; usul jarak musik 12 LU [TEST, menunggu Skipper], target 18-22 LU belum diganti.
+- Why: Klip blok 5 datar: musik 20 LU di bawah suara, satu lagu per babak, 13,3 detik senyap digital.
+- Penggabungan ke main: syarat YouTube dikunci sebatas kata Skipper, rinciannya [TEST]; FINAL menolak musik kurang dari 18 LU di bawah suara selama usul 12 LU belum diputuskan; `hening` di peta dibedakan dari cue `HENING`; teks lama aturan 2026-12-15 disimpan di superseded; peta versi A tidak dimasukkan karena Skipper menilai transisinya kurang halus dan efeknya aneh (16:57 WIB).
+- Tests: test_suara 15, run_fixtures 73
+
 ## [2.7.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), catatan dari Muse (Kowalski, atlas-titipan 3b4e402), Skipper 2026-12-29 16:20 WIB: "Selalu record dan update repo".

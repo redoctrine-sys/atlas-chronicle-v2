@@ -123,7 +123,7 @@ TS_SUMBER = {"asr", "listened", "estimated"}
 AUDIO_KEYS = {"vo_ref_lufs", "bed", "beds", "sfx_cues", "cues",
               "room_tone", "room_tone_volume_db", "assets_dir",
               "credits_manifest", "gate0_decision", "description",
-              "credit_card"}
+              "credit_card", "peta_suara", "katalog"}
 TOL = 0.05
 
 
@@ -718,6 +718,42 @@ def audio_used(man, base):
             problems.append("audio.bed object lacks file")
         else:
             used_files.append(("bed", bed_file))
+    elif audio.get("peta_suara"):
+        # musik per emosi adegan (campur_suara.py) [TEST 2026-12-29]
+        try:
+            peta = json.loads(resolve(audio["peta_suara"]).read_text(
+                encoding="utf-8"))
+            kat = {e["id"]: e for e in json.loads(resolve(
+                audio["katalog"]).read_text(encoding="utf-8"))["assets"]}
+            if not peta.get("musik") and len(str(
+                    peta.get("tanpa_musik", "")).strip()) < 10:
+                problems.append("peta_suara tidak punya musik dan tidak "
+                                "menulis alasan tanpa_musik")
+            if peta.get("ruang") == "sintetis-uji":
+                final_problems.append("peta_suara memakai ruang sintetis; "
+                                      "FINAL butuh rekaman berlisensi")
+            dekat = [str(c.get("id")) for c in peta.get("musik", [])
+                     if float(c.get("bawah_vo_lu", 12)) < 18]
+            if dekat:
+                final_problems.append(
+                    "peta_suara musik %s kurang dari 18 LU di bawah VO: "
+                    "target terkunci 18-22 LU, usul 12 LU masih TEST "
+                    "(06 audio-rules)" % ", ".join(dekat))
+            for bag in ("musik", "ambience", "sfx"):
+                for c in peta.get(bag, []):
+                    e = kat.get(c.get("aset"))
+                    if e is None:
+                        problems.append(f"peta_suara {c.get('id')}: aset "
+                                        f"{c.get('aset')!r} tidak ada di "
+                                        "katalog")
+                        continue
+                    folder = resolve(audio.get("assets_dir") or ".")
+                    q = folder / e["local_file"]
+                    if not q.exists():
+                        q = folder / pathlib.Path(e["local_file"]).name
+                    used_files.append((f"peta_suara {c['id']}", str(q)))
+        except (OSError, KeyError, ValueError, TypeError) as e:
+            problems.append(f"audio.peta_suara/katalog tidak terbaca: {e}")
     elif not gate0_ok:
         problems.append("no audio bed (audio.bed / audio.beds[]) and "
                         "no written Gate 0 decision; bed is required "

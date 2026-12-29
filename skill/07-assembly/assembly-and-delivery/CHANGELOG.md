@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.17.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:25 WIB: "untuk bgm dan sfx juga kurang polesan, kurang megah, kurang sedih dan kurang membawa emosi" dan "Boleh ganti"; 16:26 WIB: "yang penting creditnya tidak melanggar youtube".
+- What: `campur_suara.py` dan `audio.peta_suara` di manifest; jalur `beds[]` tidak berubah. FINAL menolak musik peta suara yang kurang dari 18 LU di bawah suara (target terkunci) selama usul 12 LU masih [TEST].
+- Why: Lagu, suara tempat, dan hening ditempel ke kata narasi, bukan detik.
+- Tests: test_assembly_ep2 (peta suara, 12 LU ditolak di FINAL, 18 LU tidak), run_fixtures
+
 ## [2.16.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).

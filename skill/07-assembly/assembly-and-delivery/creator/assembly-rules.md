@@ -351,7 +351,9 @@ hold, NOT MEASURED is never PASS.
   the mix — the numbers are not restated here. The mechanism is
   free, including sidechain ducking (resolves K2: the v1 "no
   ducking" lint is removed, replaced by measuring the result).
-  Music is placed per act (resolves K3: the old 7-unique-tracks /
+  Music is placed per scene through `audio.peta_suara`, mixed by
+  `campur_suara.py` [Skipper 2026-12-29 "Boleh ganti"]; `beds[]` still
+  works for the old per-act placement (resolves K3: the old 7-unique-tracks /
   10-placements lint is superseded).
 - [LOCKED, date unknown] SFX cue gain safe
   band -18…-14 dB (outside = manifest warning); per-cue variation

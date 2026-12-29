@@ -10,9 +10,9 @@ and verification status.
 
 Audio files themselves stay outside this repo: BGM files are
 2.5–18.6 MB each and episode assets are not pushed. No example audio
-is attached; the catalog plus sha256 is the attachment. Episode 2
-reuse of episode 1 BGM/SFX is [LOCKED Skipper 2026-12-23]
-(`../audio-rules.md`); the per-asset ear verdict recorded in the
+is attached; the catalog plus sha256 is the attachment. Reuse is no
+longer mandatory [Skipper 2026-12-29, `../audio-rules.md`]: a new file
+gets its own entry here before it is mixed. The per-asset ear verdict recorded in the
 catalog (`ear verdict pending`) still stands until heard. Catalog
 status is provenance/ear state, never ledger `status: jelas`:
 copying an entry into an episode manifest must pass

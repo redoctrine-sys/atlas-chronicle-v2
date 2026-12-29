@@ -1,5 +1,9 @@
 # Episode 2 (Baghdad) music map — production record
 
+Digantikan 2026-12-29: musik sekarang per adegan, lewat peta suara tiap
+blok (`output-contract.md` bagian 5). Tabel di bawah tinggal catatan
+rencana lama per babak.
+
 [TEST 2026-12-25] Measured Lane C record; swell/dip/SFX levels are a
 proposal awaiting Skipper's ear, not locked. Assets reuse episode 1
 [LOCKED Skipper 2026-12-23], all Incompetech / Kevin MacLeod

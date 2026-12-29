@@ -20,6 +20,11 @@ zapsplat.com, freesound.org; subdomains count) or bare name;
 attribution, UNVERIFIED and download/API rules live in
 `../audio-rules.md`, not repeated here.
 
+Halaman satu lagu Incompetech: `https://incompetech.com/music/royalty-free/index.html?isrc=<ISRC>`.
+Teks atribusi disalin dari kotak "Attribution Code" di situs itu; tujuh
+lagu di katalog dicocokkan 2026-12-29. Halamannya tidak memuat penanda
+Content ID, dan FAQ-nya menyebut klaim otomatis tetap bisa muncul.
+
 ## Licence-checked, NOT verified [TEST pending Skipper]
 
 Checked 2026-12-25, deliberately not in the table above: wyzowl/

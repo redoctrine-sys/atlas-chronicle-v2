@@ -26,7 +26,8 @@ bed-to-VO relations, cue density, licence completeness.
   is not "claim-free": every asset carries URL + licence + sha256,
   recorded on the download day because licences change.
 - [LOCKED, date unknown] Music and SFX are separate lanes in one
-  pipeline: music is decided per act mood, SFX per beat cue. They are
+  pipeline: music is decided per act mood [per adegan sejak
+  2026-12-29, "Boleh ganti"], SFX per beat cue. They are
   never merged into one vague "audio stage".
 - [LOCKED 2026-12-03] Silence is a valid result. Absence of sound
   (nothing provided / nothing fits) is not designed silence: a
@@ -130,9 +131,16 @@ bed-to-VO relations, cue density, licence completeness.
   rhythm (gambar/ritme VO), after VO exists — never as raw assets
   picked before the shot/VO timing they must follow.
 
-- [LOCKED, date unknown] One track per segment; for a documentary the
-  segment is the act, not the whole video. Mood follows the beat;
-  no vocals competing with VO (in doubt, the track is out); track
+- [LOCKED Skipper 2026-12-29 16:25 WIB, "Boleh ganti"] Musik
+  mengikuti emosi adegan, bukan satu lagu per babak. Tiap blok punya
+  peta emosi lebih dulu (`support/output-contract.md` bagian 5); lagu
+  boleh berganti di dalam satu blok, dan satu lagu boleh kembali
+  sebagai tema. Pergantiannya harus halus dan efek suaranya menyatu
+  dengan adegan: versi A blok 5 (9 potongan dari 5 lagu dalam 2 menit,
+  bunyi angin dan kertas) dinilai Skipper "sfx dan bgmnya kurang halus
+  transisinya. sfxnya juga aneh" (2026-12-29 16:57 WIB); batas
+  angkanya menunggu versi berikutnya. Aturan lama ada di `support/superseded.md`. Tetap
+  berlaku: mood follows the beat; no vocals competing with VO (in doubt, the track is out); track
   duration covers its segment; loops are cut only at zero crossings
   (the cut itself is assembly work). Between two tracks, choose the
   simpler one.
@@ -141,9 +149,10 @@ bed-to-VO relations, cue density, licence completeness.
   beats an equal marked one. A marked track that is still chosen
   keeps its licence certificate with the asset record as a claim
   shield. The same care applies to library SFX others may register.
-- [LOCKED 2026-12-15] Music changes at the first block of the act
+- [LOCKED 2026-12-15; the "only at the act" part replaced 2026-12-29,
+  see above] Music at an act change starts at the first block of the act
   (the act's opening interlude), never on a separate act card — there
-  is no act card. Direction per act, not per family; a music plan
+  is no act card. Direction per scene [was: per act], not per family; a music plan
   anchored to an obsolete script is rebuilt against the locked
   script before mixing. At most one character/institution sound
   marker per episode (episode 1: the Innocent bell), set in the shot
@@ -159,7 +168,20 @@ bed-to-VO relations, cue density, licence completeness.
   justifies a copyrighted track or an unverified source, and never
   covers the narration. How far the bed swells is [TEST], awaiting
   Skipper's ear, not locked here.
-- [LOCKED Skipper 2026-12-23] Episode 2 reuses episode 1 BGM/SFX.
+- [LOCKED Skipper 2026-12-29 16:25 WIB, "Boleh ganti"] Lagu dan efek
+  suara baru boleh dipakai; audio episode 1 tidak lagi wajib dipakai
+  ulang. Pilihan akhir lagu baru milik Skipper, dari daftar calon yang
+  memuat halaman resmi, lisensi, atribusi, dan catatan Content ID.
+- [LOCKED Skipper 2026-12-29 16:26 WIB: "yang penting creditnya tidak
+  melanggar youtube"]. Penerapannya [TEST, rincian dari Claude]: hanya
+  lisensi yang membolehkan video
+  bermonetisasi. NC, ND, SA, dan lisensi tidak jelas ditolak. Kredit
+  CC BY ditulis persis di kartu penutup dan di deskripsi, dengan
+  catatan bahwa lagunya dipotong dan disesuaikan kerasnya. Teksnya
+  dibuat `scripts/kredit_suara.py` dari berkas yang benar-benar
+  terpakai. Jangan menjanjikan "bebas klaim": sistem otomatis YouTube
+  tetap bisa mengklaim, dan bukti lisensi disimpan untuk menyanggah.
+- [LOCKED Skipper 2026-12-23]
   Episode 1 audio specifics (five 4 s silences, Innocent bell, slap
   on the first panel of each block, 1.2 s move gap, 2.5 s [NAPAS])
   are episode 1 only. The slap pattern for episode 2+ is not yet
@@ -173,9 +195,19 @@ bed-to-VO relations, cue density, licence completeness.
 - [LOCKED 2026-12-15] Hard gate: while VO speaks, VO sits at least
   6 LU above the bed, measured per VO window from stems; below 6 LU
   is a render FAIL, not a warning. Working target: bed 18-22 LU
-  under VO. The mechanism is free, including sidechain ducking —
+  under VO [usul angka baru di bawah, belum diputuskan Skipper]. The
+  mechanism is free, including sidechain ducking —
   the measured result is what is mandatory (episode 2 test measured
   20.6 LU under VO with sidechain ducking, 2026-12-25).
+- [TEST 2026-12-29, menunggu Skipper] Usul pengganti target 18-22 LU:
+  musik 12 LU di bawah VO (rentang 10-14), naik ke 4 LU di bawah VO di
+  jeda 0,75 detik ke atas. Batas keras 6 LU tidak berubah. Sebab: di
+  20 LU musik hampir tidak terdengar di klip blok 5, dan penelitian
+  Torcoli dkk. (AES) memakai 10 LU sebagai jarak terkecil narator ke
+  musik. Hanya jalur `peta_suara` yang memakai angka ini, dan hanya
+  untuk UJI: `manifest_check.py` menolak FINAL yang musiknya kurang dari
+  18 LU di bawah VO sampai Skipper mendengar dan memutuskan. Jalur
+  `beds[]` tetap di target lama.
 - [TEST 2026-12-25, pending Skipper/assembly] One VO window = VO
   onset to VO end per line ID; the VO stem and the post-ducking bed
   stem are measured with the same meter over that window; report

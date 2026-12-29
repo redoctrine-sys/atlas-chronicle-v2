@@ -152,7 +152,9 @@ onsets (assembly-rules, VO placement).
 - `audio` keys are a closed set; unknown keys FAIL. `room_tone` is
   required; `bed` (single) or `beds[]` (one `{act, file}` per act)
   is required unless `gate0_decision` records a written no-bed
-  decision. `sfx_cues.json` cue ids link through `cues.json`
+  decision, or `peta_suara` (JSON `peta-suara/1`) plus `katalog`
+  (asset-catalog.json) replaces `beds[]`: `campur_suara.py` then mixes
+  music, ambience, SFX and silences per scene. `sfx_cues.json` cue ids link through `cues.json`
   `asset_id` to the credits entry id (05 output contract).
 
 Credits: `credits_manifest` is the real 06 ledger

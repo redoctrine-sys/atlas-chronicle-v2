@@ -295,6 +295,66 @@ def main():
         check("final 1920x1080@24 yuv420p",
               r.stdout.strip() == "1920,1080,yuv420p,24/1", r.stdout)
 
+        # peta_suara: musik per emosi adegan lewat campur_suara.py
+        write_wav(td / "audio/bed-panjang.wav", 9.0, 220, amp=0.05)
+        cr = json.loads((td / "credits.json").read_text())
+        cr["aset"][0]["catatan"] = (
+            "file=bed-panjang.wav sha256="
+            + sha(td / "audio/bed-panjang.wav"))
+        (td / "credits-peta.json").write_text(json.dumps(cr))
+        (td / "katalog.json").write_text(json.dumps({"assets": [
+            {"id": "bgm01", "local_file": "bed-panjang.wav"}]}))
+        peta = {"skema": "peta-suara/1", "status": "UJI",
+                "adegan": [{"id": "E1", "baris": [1, 2]}],
+                "musik": [{"id": "M1", "aset": "bgm01", "adegan": ["E1"],
+                           "mulai": "BLOK", "selesai": "B2-01",
+                           "keluar_s": 0.5, "ekor_s": 0.8}],
+                "ambience": [], "sfx": [], "hening": []}
+        (td / "peta.json").write_text(json.dumps(peta))
+        m = salin()
+        for k in ("beds",):
+            m["audio"].pop(k)
+        m["audio"].update(peta_suara="peta.json", katalog="katalog.json",
+                          credits_manifest="credits-peta.json")
+        (td / "audio/bed.wav").rename(td / "bed-simpan.wav")
+        code, out = run(asm, "--episode", "2", "--manifest",
+                        str(tulis(m, "m-peta.json")), "--out",
+                        str(td / "o-peta"))
+        rep = json.loads((td / "o-peta/assembly-report.json").read_text())
+        check("peta_suara dirakit exit 3",
+              code == 3 and [c["id"] for c in rep["campur_suara"]["cue"]]
+              == ["M1"], out)
+        # target terkunci 18-22 LU: 12 LU hanya untuk UJI
+        sys.path.insert(0, str(ROOT / "review-qc" / "scripts"))
+        import manifest_check
+        for lu, ditolak in ((None, True), (12, True), (18, False)):
+            peta["musik"][0].pop("bawah_vo_lu", None)
+            if lu:
+                peta["musik"][0]["bawah_vo_lu"] = lu
+            (td / "peta.json").write_text(json.dumps(peta))
+            f = [x for x in manifest_check.audio_used(m, td)["final_problems"]
+                 if "18 LU" in x]
+            check(f"peta_suara {lu or 'bawaan'} LU di FINAL "
+                  + ("ditolak" if ditolak else "tidak ditolak"),
+                  bool(f) == ditolak, f)
+        peta["musik"][0].pop("bawah_vo_lu")
+        peta["musik"][0]["selesai"] = "B9-99"
+        (td / "peta.json").write_text(json.dumps(peta))
+        code, out = run(asm, "--episode", "2", "--manifest",
+                        str(td / "m-peta.json"), "--out",
+                        str(td / "o-peta2"))
+        check("peta_suara jangkar mati ditolak",
+              code == 1 and "B9-99" in out, out)
+        peta["musik"] = []
+        (td / "peta.json").write_text(json.dumps(peta))
+        code, out = run(asm, "--episode", "2", "--manifest",
+                        str(td / "m-peta.json"), "--out",
+                        str(td / "o-peta3"))
+        check("peta_suara tanpa musik dan tanpa alasan ditolak",
+              code == 1 and "tanpa_musik" in out, out)
+        (td / "bed-simpan.wav").rename(td / "audio/bed.wav")
+        (td / "audio/bed-panjang.wav").unlink()
+
         # negatif: tanpa perintah FINAL / episode-penuh
         m = salin(); m["output"]["kind"] = "FINAL"
         m["cakupan"] = "episode-penuh"

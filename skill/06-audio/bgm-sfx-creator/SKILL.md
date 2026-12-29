@@ -77,6 +77,25 @@ This file holds only procedure and gates; rules are not copied here.
 
 ## Commands
 
+Urutan musik satu blok: tabel narasi terkunci -> peta emosi
+(`peta-suara/1`, output-contract bagian 5) -> lagu dan suara dipilih
+Skipper -> campur -> periksa -> kredit -> telinga Skipper. Gambar dan
+suara narator tidak disentuh.
+
+```text
+C=skill/07-assembly/assembly-and-delivery/creator/scripts/campur_suara.py
+A=skill/06-audio/bgm-sfx-creator
+python3 $C --peta <peta-suara.json> --vo-manifest <vo-manifest.json> --vo-dir <rekaman> \
+    --cari-onset --aset-dir <audio> --video <klip-blok.mp4> --nama <hasil>.mp4 --out <kerja>
+python3 $A/review-qc/scripts/suara_check.py --klip <kerja>/<hasil>.mp4 --campur <kerja> \
+    --peta <peta-suara.json> --baris <jumlah baris tabel> --laporan <kerja>/periksa.json
+python3 $A/creator/scripts/kredit_suara.py --campur <kerja> --aset-dir <audio> --out <kerja>/kredit
+python3 $A/tests/test_suara.py
+```
+
+`--cari-onset` untuk klip yang sudah jadi; saat merakit dari segmen,
+isi `audio.peta_suara` dan `audio.katalog` di manifest rakit.
+
 ```text
 A=skill/06-audio/bgm-sfx-creator
 python3 -I $A/creator/scripts/cue_check.py --cues cues.json --vo-manifest vo-manifest.json --manifest credits-manifest.json

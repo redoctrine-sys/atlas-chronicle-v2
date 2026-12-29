@@ -447,6 +447,30 @@ def main(argv=None):
                            default=total_s)
                        if i + 1 < len(acts) else total_s)
             act_span[act.get("id")] = (float(mulai), float(selesai))
+        # audio.peta_suara [TEST 2026-12-29]: musik per emosi adegan,
+        # dicampur campur_suara.py; tanpa itu jalur beds[] lama dipakai.
+        campur = None
+        if audio.get("peta_suara"):
+            sys.path.insert(0, str(HERE))
+            import campur_suara
+            vm = json.loads(resolve(vo_rel).read_text(encoding="utf-8")) \
+                if vo_rel else None
+            if not vm:
+                raise Gagal("audio.peta_suara butuh vo_manifest (waktu kata)")
+            try:
+                campur = campur_suara.bangun(
+                    json.loads(resolve(audio["peta_suara"]).read_text(
+                        encoding="utf-8")), vm["unit"],
+                    {l["id"]: float(l["onset_s"]) for l in lines},
+                    {l["id"]: resolve(l["vo_file"]) for l in lines},
+                    json.loads(resolve(audio["katalog"]).read_text(
+                        encoding="utf-8"))["assets"],
+                    resolve(audio.get("assets_dir") or "."), total_s,
+                    jalur.out)
+            except campur_suara.Tolak as e:
+                raise Gagal(f"campur_suara: {e}")
+            report["campur_suara"] = {
+                k: campur[k] for k in ("cue", "hening", "aset_dipakai")}
         bed_events = []
         beds = audio.get("beds") or (
             [audio["bed"]] if audio.get("bed") else [])
@@ -471,11 +495,18 @@ def main(argv=None):
                 (float(mulai), float(selesai),
                  float(b.get("fade_in_s", 0.0)),
                  float(b.get("fade_out_s", 0.0)))))
-        bed_stem = stem("bed_stem", bed_events)
+        if campur:
+            bed_stem = jalur.out / "bed_stem.wav"
+            peta_sfx = jalur.out / "peta_sfx_stem.wav"
+            (jalur.out / "sfx_stem.wav").replace(peta_sfx)
+        else:
+            bed_stem = stem("bed_stem", bed_events)
         room_vol = float(audio.get("room_tone_volume_db", RUANG_DB))
-        room_stem = stem("room_stem", [
+        room_stem = stem("ruang_stem" if campur else "room_stem", [
             (resolve(audio["room_tone"]), 0.0, room_vol, True,
-             (0.0, total_s, 0.0, 0.0))])
+             (0.0, total_s, 0.0, 0.0))]
+            + ([(jalur.out / "room_stem.wav", 0.0, 0.0, False, None)]
+               if campur else []))
         # SFX file: cue file / cues.json file / credits catatan
         cues06 = {}
         if audio.get("cues"):
@@ -519,6 +550,8 @@ def main(argv=None):
                     f).is_absolute() else f, float(detik),
                            float(c.get("gain_db", -16.0)) + red_db,
                            False, None))
+            if campur:
+                ev.append((peta_sfx, 0.0, red_db, False, None))
             return ev
 
         # 7. loudness satu gain: ukur VO + premaster, apply, retry

@@ -20,3 +20,16 @@
   (verified 2026-12-04); manual one-sitting batch download.
 - -14 LUFS platform / -18 LUFS stickman figures as Atlas targets ->
   master loudness owned by assembly; pointed to, not imported.
+- "[LOCKED, date unknown] One track per segment; for a documentary the
+  segment is the act, not the whole video." -> musik mengikuti emosi
+  adegan [Skipper 2026-12-29 16:25 WIB: "Boleh ganti"].
+- "[LOCKED Skipper 2026-12-23] Episode 2 reuses episode 1 BGM/SFX." ->
+  lagu dan efek baru boleh, dipilih Skipper [Skipper 2026-12-29 16:25
+  WIB: "Boleh ganti", sesudah 16:25 "untuk bgm dan sfx juga kurang
+  polesan, kurang megah, kurang sedih dan kurang membawa emosi"].
+- "[LOCKED 2026-12-15] Music changes at the first block of the act
+  (the act's opening interlude), never on a separate act card",
+  "Direction per act, not per family", dan "music is decided per act
+  mood" -> musik boleh berganti di adegan mana pun; bagian aturan yang
+  sama dengan "satu lagu per babak" [Skipper 2026-12-29 16:25 WIB:
+  "Boleh ganti"]. Tetap berlaku: tanpa kartu babak terpisah.

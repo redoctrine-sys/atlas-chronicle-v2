@@ -113,3 +113,32 @@ read-only): `id`, `jenis` (`musik`/`sfx`/…), `nama`, `sumber`,
 [TEST pending Skipper]: `file=<relative/path under assets-dir>` and
 `sha256=<64hex>`. The decision document references entries by `id`;
 if they disagree, the manifest is fixed first, then the document.
+
+## 5. Peta suara per blok (`peta-suara/1`) [TEST]
+
+Satu JSON per blok, dibaca `07-assembly/.../campur_suara.py`. Ditulis
+dari tabel narasi yang terkunci, sebelum mencari lagu.
+
+```json
+{"skema": "peta-suara/1", "blok": "B5",
+ "adegan": [
+  {"id": "A07", "baris": [14], "dari": "B5-06", "sampai": "B5-06@canal",
+   "emosi": "berat", "kekuatan": 4}],
+ "musik": [], "ambience": [], "sfx": [], "hening": []}
+```
+
+- Bentuk lengkap tiap isyarat ada di kepala `campur_suara.py`.
+- Jangkar selalu baris atau kata, tidak pernah detik: `B5-06`,
+  `B5-06@water`, `B5-06@water#2` (kemunculan kedua), `B5-02@spared.akhir`,
+  `B5-06@akhir+0.2`, `BLOK`, `BLOK@akhir`. Kata yang muncul dua kali
+  tanpa `#n` ditolak.
+- Tiap baris tabel narasi masuk satu adegan. Adegan tanpa musik menulis
+  sebabnya di `tanpa_musik`.
+- `hening` di peta = musik berhenti sementara narator tetap bicara dan
+  suara ruang tetap ada. Ini bukan cue `HENING` di bagian 1, yang juga
+  menghentikan narator; aturan tempatnya (batas babak dan pukulan
+  terberat) tidak berubah.
+- `kekuatan` 0 (hening) sampai 5 (puncak). Beri paling banyak dua
+  puncak 5 per blok, dan hening tepat sebelum atau pada kalimat terberat.
+- Suara tempat harus ada berkasnya. `ruang_tone` buatan mesin hanya
+  untuk UJI.

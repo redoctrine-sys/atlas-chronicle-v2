@@ -233,6 +233,15 @@ python3 skill/07-assembly/assembly-and-delivery/creator/scripts/assemble_ep2.py 
     --script <naskah.md> --vo-manifest <vo> --out <kerja>/rakit
 ```
 
+Musik mengikuti emosi adegan: tulis peta suara blok (`peta-suara/1`)
+dari tabel narasi terkunci, lalu isi `audio.peta_suara` dan
+`audio.katalog`. Perintah campur, periksa, dan kredit ada di
+`skill/06-audio/bgm-sfx-creator/SKILL.md` "Commands"; bisa juga
+mengganti suara klip yang gambarnya sudah jadi tanpa merender ulang.
+Contoh peta yang disetujui belum ada: versi A blok 5 dinilai Skipper
+"kurang halus transisinya. sfxnya juga aneh" (2026-12-29 16:57 WIB).
+Lagu baru dipilih Skipper, dan agen melaporkan ukuran, bukan rasa.
+
 **5. QC.** 07 mengukur berkas jadi, 08 membaca laporannya.
 
 ```text
@@ -307,6 +316,7 @@ bila keduanya beda). LOCKED = vonis Skipper; TEST = belum.
 | Scroll: kata per detik, judul dan deskripsi | 3.0 | `data_pakai.KATA_PER_DETIK` | TEST |
 | Legend: mulai, lama, pudar, detik | [0.3, 4.0, 0.5] | `[legend_pakai.MULAI, legend_pakai.LAMA, legend_pakai.PUDAR]` | TEST |
 | Musik dan suara ruang terhadap narasi, dB | [-18.0, -36.0] | `[assemble_ep2.MUSIK_DB, assemble_ep2.RUANG_DB]` | TEST |
+| Peta suara: musik di bawah narasi, saat jeda, jarak terkecil, LU | [12.0, 4.0, 10.0] | `[campur_suara.MUSIK_BAWAH_VO, campur_suara.MUSIK_CELAH, campur_suara.MUSIK_MIN_LU]` | TEST |
 | Keras suara akhir, LUFS | -16.0 | `model_30s.ASSEMBLY_TARGET_LUFS` | LOCKED |
 | Meleset paling banyak dari angka itu, LU | 0.5 | `assemble_ep2.LOUDNESS_TOLERANSI` | LOCKED |
 | Puncak suara sebelum dikodekan, dBTP | -1.5 | `model_30s.ASSEMBLY_TP_PRE_ENCODE` | LOCKED |

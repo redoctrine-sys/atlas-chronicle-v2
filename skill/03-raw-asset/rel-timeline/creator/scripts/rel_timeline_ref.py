@@ -210,7 +210,10 @@ def crop(im, w, h, fokus):
     cw, ch = w * s, h * s
     x = min(max(im.width * fokus[0] - cw / 2, 0), im.width - cw)
     y = min(max(im.height * fokus[1] - ch / 2, 0), im.height - ch)
-    return im.resize((w, h), Image.LANCZOS, box=(x, y, x + cw, y + ch))
+    # Pembulatan float bisa -1e-13 / lewat tepi: Pillow menolak box itu.
+    x, y = max(x, 0), max(y, 0)
+    return im.resize((w, h), Image.LANCZOS, box=(
+        x, y, min(x + cw, im.width), min(y + ch, im.height)))
 
 def render_alpha(ps, stills):
     out = Image.new('RGBA', (W, H), (*INK[:3], 0))

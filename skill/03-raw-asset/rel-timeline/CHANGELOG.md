@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.8.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: ref.crop: kotak crop dijepit ke tepi gambar sebelum Pillow resize.
+- Why: pembuka blok gagal di tengah match-zoom untuk still-card ber-rasio tertentu (1024x1280 di blok 17/18): pembulatan float membuat kotak mulai di -1e-13 px. Ditemukan render percobaan UJI.
+- Tests: review-qc/tests/test_crop_ref.py (gagal di kode lama, 2322 crop lulus di kode baru).
+
 ## [1.8.1] - 2026-12-29
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.

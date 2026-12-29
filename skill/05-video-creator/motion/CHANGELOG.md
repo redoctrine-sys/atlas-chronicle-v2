@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.26.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: grammar_temporal_30s: sisi nama kota dipilih sekali untuk seluruh jalur pan (rencana_sisi_pan) dan banner jadi rintangan lunak bagi nama kota. Zoom dengan span berbeda (termasuk prolog) tidak memakai jalur baru.
+- Why: Render percobaan blok 17: nama kota melompat sisi di tengah pan dan menutup banner.
+- Tests: tests/test_nama_pan_banner.py 2 tes FAIL di kode lama, PASS di kode baru; B17-01 (zoom) piksel identik lama/baru.
+
 ## [1.25.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

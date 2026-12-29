@@ -1048,7 +1048,7 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
                    span_akhir=None, ingatan=None,
                    ukuran=(1920, 1080), sudut_morph=0.0,
                    cadangan=(), jalan_alpha_frame=None,
-                   data_blok=None):
+                   data_blok=None, rintangan=()):
     """Tata nama + pin satu frame (satu sumber keduanya).
 
     Kota dulu (nama menempel pinnya: sisi shot-plan, lalu
@@ -1057,7 +1057,10 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
     Semua pin kota tampil jadi penghalang sejak awal.
     Kota tanpa tempat disembunyikan BERSAMA pinnya dan
     dicatat. ingatan (dict) menahan pilihan posisi antar
-    frame supaya nama tidak melompat-lompat.
+    frame supaya nama tidak melompat-lompat. rintangan =
+    kotak banner kain, terpenting dulu: nama dan plakat
+    menghindarinya selama ada tempat lain, tidak pernah
+    hilang karenanya (penghalang lunak, seperti jalan).
     """
     _db = data_blok or {}
     subjek = _db.get("subjek_kota")
@@ -1087,6 +1090,11 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
     peta_nama = np.zeros((gh, gw), bool)
     for kotak in cadangan:
         _isi_kotak(peta_nama, *kotak)
+    # peta_banner[n] = n kotak terpenting; [0] kosong.
+    peta_banner = [np.zeros((gh, gw), bool)]
+    for kotak in rintangan:
+        peta_banner.append(peta_banner[-1].copy())
+        _isi_kotak(peta_banner[-1], *kotak)
     # Garis jalan = penghalang LUNAK: dihindari bila ada
     # posisi lain, tidak pernah membuat nama hilang.
     peta_jalan = np.zeros((gh, gw), bool)
@@ -1176,11 +1184,20 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
         lintasan = (True,) if (kelas.startswith("kota-")
             and nama != subjek) \
             or nama in wilayah_wajib else (True, False)
-        for utuh, batas_jalan in [(u, bj) for u in lintasan
-                                  for bj in ((6, None)
-                                             if kelas == "kota-tambahan"
-                                             else (None,))]:
-            for k in urutan:
+        # Posisi yang sudah dipakai bertahan walau menyentuh
+        # banner: nama yang melompat lebih buruk. Kota subjek
+        # tetap di sisi shot-plan-nya, tidak digeser banner.
+        kain = peta_banner[:1] if nama == subjek \
+            else peta_banner[::-1]
+        tetap = [] if lama is None or not rintangan \
+            or nama == subjek else [
+                (u, peta_banner[0], None, [lama]) for u in lintasan]
+        for utuh, banner, batas_jalan, coba in tetap + [
+                (u, pb, bj, urutan) for u in lintasan
+                for pb in kain
+                for bj in ((6, None) if kelas == "kota-tambahan"
+                           else (None,))]:
+            for k in coba:
                 cx, cy = x + pilihan[k][0], y + pilihan[k][1]
                 if utuh and not (
                         sprite.width / 2 <= cx
@@ -1189,7 +1206,8 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
                         <= ukuran[1] - sprite.height / 2):
                     continue
                 if _tumpang(peta_pin, jejak, cx, cy) or \
-                        _tumpang(peta_nama, jejak, cx, cy):
+                        _tumpang(peta_nama, jejak, cx, cy) or \
+                        _tumpang(banner, jejak, cx, cy):
                     continue
                 if batas_jalan is not None and _tumpang(
                         peta_jalan, jejak, cx, cy) > batas_jalan:
@@ -1588,6 +1606,81 @@ def _cadangan_frame():
     chip tahun + cap UJI, kartu subtitle 07, atribusi."""
     return ((0, 0, 320, 156), (600, 936, 1320, 1040),
             (1380, 1036, 1920, 1080))
+
+
+def rencana_sisi_pan(beat, panel, ukuran=(1920, 1080),
+                     banners=()):
+    """{nama kota: posisi nama} yang utuh sepanjang pan dan,
+    selama bisa, tidak di atas banner kain.
+
+    Tanpa ini nama memakai sisi shot-plan, lalu melompat ke sisi
+    lain begitu tepi layar memotongnya di tengah gerak (render
+    uji 2026-12-29, Adrianople). Hanya pan (span panel awal =
+    akhir): sisi nama pada zoom, termasuk prolog terkunci, tidak
+    diubah. Nama yang tidak punya sisi utuh dibiarkan ke
+    tata_furniture.
+    """
+    if len(panel) < 2 or abs(panel[0]["span_deg"]
+                             - panel[-1]["span_deg"]) > 1e-6:
+        return {}
+    subjek = (beat.get("data_blok") or {}).get("subjek_kota")
+    pin = {p.get("teks") or p.get("nama"): p
+           for p in beat.get("pin") or []}
+    hasil = {}
+    for lab in beat.get("labels") or []:
+        nama = lab["teks"]
+        if not lab["kelas"].startswith("kota-") or nama == subjek:
+            continue
+        sprite = _sprite_label(
+            lab["kelas"], nama, _frame_km_panel(panel, 0.0),
+            lab.get("tinta") or ("gelap" if lab["kelas"]
+                                 == "kota-cerita" else None),
+            sorot=kota_disorot(nama, lab.get("gelombang"),
+                               lab["kelas"], subjek))
+        w, h = sprite.size
+        jalur = []
+        for n in range(21):
+            span = span_frame(panel, n / 20)
+            r = _tinggi_pin_item(pin.get(nama), nama, span,
+                                 panel[-1]["span_deg"], subjek) / 2
+            x, y = _xy_morph(lab, n / 20, span, panel)
+            if -r < x < ukuran[0] + r and -r < y < ukuran[1] + r:
+                jalur.append((x, y, r, kotak_banner(
+                    banners, panel, n / 20, span)))
+
+        def utuh(k, hindari=True):
+            for x, y, r, kain in jalur:
+                dx, dy = _calon_kota(lab.get("sisi_label"), r,
+                                     w, h)[k]
+                x0, y0 = x + dx - w / 2, y + dy - h / 2
+                if x0 < 0 or y0 < 0 or x0 + w > ukuran[0] \
+                        or y0 + h > ukuran[1] or hindari and any(
+                            x0 < c and y0 < d and x0 + w > a
+                            and y0 + h > b for a, b, c, d in kain):
+                    return False
+            return True
+
+        if jalur and not utuh(0):
+            k = next((k for hindari in (True, False)
+                      for k in range(8) if utuh(k, hindari)), None)
+            if k is not None:
+                hasil[nama] = k
+    return hasil
+
+
+def kotak_banner(banners, panel, e, span):
+    """Kotak layar banner kain, terpenting dulu: tempat akhirnya,
+    lalu titik berangkat. Tetap sepanjang beat (ikut kamera),
+    bukan posisi berjalan: nama akan melompat mengikuti banner."""
+    akhir = [b if b["jejak"] is None else b["jejak"]["ke"]
+             for b in banners]
+    awal = [(b, b["jejak"]["dari"]) for b in banners if b["jejak"]]
+    out = []
+    for b, titik in [*zip(banners, akhir), *awal]:
+        w, h = b["sprite"].size
+        x, y = _xy_morph(titik, e, span, panel)
+        out.append((x - w / 2, y - h, x + w / 2, y))
+    return out
 
 
 def jumlah_label_tergambar(beat, e):
@@ -2063,7 +2156,7 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         for ll in ikon_gambar.titik_ikon(it)] for it in ikon]
     banners = _validasi_banner_sekuens(beat, panel, path,
                                        ukuran)
-    ingatan = {}
+    ingatan = rencana_sisi_pan(beat, panel, ukuran, banners)
     sungai_ims = [None if not p.get("sungai") else
                   Image.open(path(p["sungai"])).convert("RGBA")
                   for p in panel]
@@ -2181,7 +2274,8 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             panel[-1]["span_deg"], ingatan, ukuran,
             faktor_morph(span), _cadangan_frame(),
             None if jalan_layer is None else jalan_layer[..., 3],
-            data_blok=beat.get("data_blok"))
+            data_blok=beat.get("data_blok"),
+            rintangan=kotak_banner(banners, panel, e, span))
         if not bergerak and _frame_km_nominal(panel, e) \
                 < FRAME_KM_KAYA \
                 and len(terpilih) < LABEL_KAYA_MIN:

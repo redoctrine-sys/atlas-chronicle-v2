@@ -5,6 +5,13 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.3.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), vonis Skipper 2026-12-29 16:09 WIB ("Oke setuju") dan 16:15 WIB ("Gas").
+- What: Naskah terkunci Baghdad v2.11.0 masuk result. v2.10.0 tetap disimpan dan tidak diubah.
+- Why: 118 baris dipoles supaya nama tidak diulang; lima di antaranya diluruskan sesudah sumbernya dibuka. Prolog dan Blok 5 sama persis dengan v2.10, jadi manifest suara dan shot plan yang mengikat sha256 v2.10 tetap cocok teksnya; ikat ulang ke v2.11 saat berkas itu berikutnya diubah.
+- Tests: perbandingan per baris (118 beda, semuanya disetujui), `script_stage.py check` FAIL 0.
+
 ## [4.3.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 15:52 WIB: "Boleh. Sekalian perbaikan untuk skill script forgenya".

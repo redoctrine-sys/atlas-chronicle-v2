@@ -168,6 +168,74 @@ def lint_kata(v, bahasa):
                          f" — fix: {rule['fix']}")
     return hasil
 
+def nama_dalam(teks, umum):
+    """Capitalised names in one VO text, possessive stripped, in spoken order.
+
+    The list comes from the script itself, never from an episode: a word is a
+    name when it is capitalised and never appears in lower case (`umum`).
+    Neighbouring capitals count once, by their last word ("Jia Sidao" →
+    Sidao, "Rukn al-Din" → Din), so a full name is not two repeats.
+    """
+    hasil, akhir = [], None
+    for m in BESAR.finditer(teks):
+        w = re.sub(r"['’]s?$", "", m.group(0))
+        if len(w) < 3 or w in BULAN or umum[w.lower()]:
+            continue
+        if hasil and teks[akhir:m.start()] in (" ", " al-"):
+            hasil[-1] = w
+        else:
+            hasil.append(w)
+        akhir = m.end()
+    return hasil
+
+
+def nama_berulang(v):
+    """Pair check for the no-ambiguity rule: names the ear hears too often.
+
+    Returns (same name twice in one line, same name in 4+ lines in a row).
+    READ only: a contrast or two people with one name can earn the repeat.
+    """
+    umum = Counter(w.lower() for x in v for w in kata(x["teks"]) if w.islower())
+    per_baris = [(x, Counter(nama_dalam(x["teks"], umum))) for x in v]
+    satu = [f"{x['kode']} {w} {n}x" for x, c in per_baris for w, n in c.items() if n > 1]
+    runtun, jalan = [], {}
+    for x, c in per_baris + [(None, {})]:
+        for w in [w for w in jalan if x is None or w not in c or x["blok"] != jalan[w][-1]["blok"]]:
+            r = jalan.pop(w)
+            if len(r) >= 4:
+                runtun.append(f"{r[0]['kode']}→{r[-1]['kode']} {w}")
+        for w in c:
+            jalan.setdefault(w, []).append(x)
+    return satu, runtun
+
+
+HITUNGAN_LAMPIRAN = (
+    ("VO lines", r"(?:baris VO|VO lines)\s*:?\s*(\d+)|(\d+) VO lines"),
+    ("words", r"\bkata (\d+)|(\d+) words"),
+    ("blocks", r"\bblok (\d+)|(\d+) blocks"),
+    ("breaths", r"\bnapas (\d+)|(\d+) \[NAPAS\]"),
+    ("silences", r"hening besar (\d+)|(\d+) silences"),
+)
+
+
+def hitungan_lampiran(isi, nyata):
+    """Counts written in the appendix that differ from the body: [(name, written, real)]."""
+    di, beda = False, []
+    for ln in isi:
+        if ln.startswith("## "):
+            di = ln.startswith("## Lampiran")
+        # only a line that declares itself a count; prose may mention numbers
+        if not di or not re.search(r"Hitungan mesin|Counts \(made by", ln):
+            continue
+        for nama, pola in HITUNGAN_LAMPIRAN:
+            m = re.search(pola, ln)
+            if m:
+                tulis = int(next(g for g in m.groups() if g))
+                if tulis != nyata[nama]:
+                    beda.append((nama, tulis, nyata[nama]))
+    return beda
+
+
 def cmd_cek(a):
     u, isi = baca(a.files[0])
     v, gagal, lihat = vo(u), [], []
@@ -249,6 +317,11 @@ def cmd_cek(a):
             gagal.append(f"Appendix A block {b} stale: missing {sorted(set(badan)-set(kode))} · extra {sorted(set(kode)-set(badan))} → run `appendix`")
         elif kode != badan:
             lihat.append(f"Appendix A block {b}: code order differs from body → run `appendix`")
+    beda = hitungan_lampiran(isi, {"VO lines": len(v), "words": n_kata, "breaths": nap, "silences": hen,
+                                   "blocks": len([b for b in blk if b and b.isdigit()])})
+    if beda:
+        lihat.append("appendix counts stale: " + ", ".join(f"{n} written {t}, body {r}" for n, t, r in beda)
+                     + " → run `appendix` after the last edit")
     if a.silences is not None and hen != a.silences:
         lihat.append(f"silences {hen}, expected {a.silences}")
     numeric_blk = [b for b in blk if b and b.isdigit()]
@@ -292,6 +365,9 @@ def cmd_cek(a):
         kena = [x["kode"] for x in v if any(flag in b for b in x.get("bendera", []))]
         if kena:
             lihat.append(f"[{flag}] on {len(kena)} line(s): {', '.join(kena)}")
+            if flag == "UNVERIFIED" and re.search(r"^STATUS:\s*(?:TERKUNCI|LOCKED)", "\n".join(isi), re.M):
+                lihat.append(f"script is locked with {len(kena)} [UNVERIFIED] line(s) \u2014 open their sources"
+                             " before VO is recorded (creator/script-rules.md \u00a72)")
     judul = next((ln for ln in isi if ln.startswith("# Script:")), "")
     rentang_judul = re.search(r"\((\d{3,4})\s*[\u2013\u2014-]\s*(\d{3,4})\)", judul)
     if not rentang_judul:
@@ -317,6 +393,16 @@ def cmd_cek(a):
         tp, tq = TAHUN.findall(p["teks"]), TAHUN.findall(q["teks"])
         if (p["kode"] in baru or q["kode"] in baru) and set(tp) & set(tq) and p["blok"] == q["blok"]:
             lihat.append(f"{p['kode']}→{q['kode']}: year {sorted(set(tp) & set(tq))[0]} spoken twice in a row")
+    for x in v:
+        for th, n in Counter(TAHUN.findall(x["teks"])).items():
+            if n > 1:
+                lihat.append(f"{x['kode']}: year {th} spoken {n} times in one line")
+    satu, runtun = nama_berulang(v)
+    if satu:
+        lihat.append(f"name repeated inside one line on {len({s.split()[0] for s in satu})} line(s) — read aloud;"
+                     f" pronoun or role if the owner is clear (creator/script-rules.md §2): {', '.join(satu)}")
+    if runtun:
+        lihat.append(f"same name in 4+ lines in a row, {len(runtun)} run(s) — read aloud: {', '.join(runtun)}")
     akhir = None
     for i, x in enumerate(v):
         dekat = lama is None or any(y["kode"] in baru for y in v[max(0, i - 1):i + 1])
@@ -503,7 +589,7 @@ def cmd_tokoh(a):
     for x in v:
         for s in kalimat(x["teks"]):
             for m in BESAR.finditer(s):
-                w = re.sub(r"['’]s$", "", m.group(0))
+                w = re.sub(r"['\u2019]s?$", "", m.group(0))
                 if len(w) < 3 or w in BULAN or umum[w.lower()] or (m.start() == 0 and w.lower() in umum):
                     continue
                 nama.setdefault(w, []).append(x)
@@ -529,7 +615,9 @@ def cmd_lampiran(a):
     v = vo(u)
     nap = sum(1 for x in u if x["j"] in ("napas", "hening"))
     k = sum(len(kata(x["teks"])) for x in v)
-    print(f"**Counts (made by `script_stage.py appendix`): {len(v)} VO lines, {k} words, {nap} [NAPAS] markers.**"
+    print(f"**Counts (made by `script_stage.py appendix`): {len(v)} VO lines, {k} words, {nap} [NAPAS] markers, "
+          f"{sum(1 for x in u if x['j'] == 'hening')} silences, "
+          f"{len({x['blok'] for x in v if (x['blok'] or '').isdigit()})} blocks.**"
           f"\n\n| Act | Block | Contents (line codes, display order) |\n|---|---|---|")
     g = OrderedDict()
     for x in v:

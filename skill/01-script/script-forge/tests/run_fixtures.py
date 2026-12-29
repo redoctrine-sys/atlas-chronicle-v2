@@ -129,5 +129,42 @@ case("quote with trailing do-not-show fails", ["check", "s.md"],
 case("quote duration other than 7s fails", ["check", "s.md"],
      {"s.md": GOOD.replace("QUOTE 7 s", "QUOTE 3 s")}, 1, "quote marker incomplete")
 
+
+
+def quiet(name, script, unwanted):
+    """The check passes and does NOT print `unwanted`."""
+    code, out = run(["check", "s.md"], {"s.md": script})
+    ok = code == 0 and unwanted not in out
+    print(f"[{'PASS' if ok else 'FAIL'}] {name} (exit {code})")
+    if not ok:
+        failures.append(name)
+        print(out)
+
+
+# Name repetition (pair to the no-ambiguity rule), 2026-12-29. Names are
+# invented on purpose: the checker must take them from the script.
+VO = "The king sent his army east, because he wanted the river."
+case("name twice in one line is READ, exit 0", ["check", "s.md"],
+     {"s.md": GOOD.replace(VO, "Orvane took the ford. Orvane's riders burned it.")}, 0, "B1-01 Orvane 2x")
+quiet("pronoun instead of the name is silent",
+      GOOD.replace(VO, "Orvane took the ford. He burned it."), "name repeated")
+quiet("one full name is not two repeats",
+      GOOD.replace(VO, "Tarik al-Venn took the ford, and Jia Sorel burned it."), "name repeated")
+run4 = "".join(f"- **B1-0{i}** [TAHUN: 1251] \u2014 {t}\n" for i, t in enumerate(
+    ["Orvane took the ford.", "Then Orvane slept.", "At dawn Orvane rode on.", "The city feared Orvane."], 2))
+long = GOOD.replace("- **JN1**", run4 + "- **JN1**").replace("B1-01 JN1", "B1-01 B1-02 B1-03 B1-04 B1-05 JN1")
+case("same name in 4 lines in a row is READ", ["check", "s.md"], {"s.md": long}, 0, "B1-02\u2192B1-05 Orvane")
+quiet("same name in 3 lines in a row is silent",
+      long.replace("The city feared Orvane.", "The city feared him."), "same name in 4+")
+case("year twice in one line is READ", ["check", "s.md"],
+     {"s.md": GOOD.replace(VO, "In 1251 the king rode. In June 1251 he won.")}, 0, "year 1251 spoken 2 times")
+hit = "## Lampiran A\n- Hitungan mesin: baris VO {} \u00b7 kata 29 \u00b7 blok 1 \u00b7 napas 2 (hening besar 1)\n"
+case("stale appendix counts are READ", ["check", "s.md"],
+     {"s.md": GOOD.replace("## Lampiran A\n", hit.format(4))}, 0, "VO lines written 4, body 3")
+quiet("matching appendix counts are silent",
+      GOOD.replace("## Lampiran A\n", hit.format(3)), "appendix counts stale")
+case("locked script with UNVERIFIED line is READ", ["check", "s.md"],
+     {"s.md": unv.replace("STATUS: DRAFT", "STATUS: LOCKED BY SKIPPER 2026-12-29")}, 0, "script is locked with 1")
+
 print(f"\nFAILURES {len(failures)}")
 sys.exit(1 if failures else 0)

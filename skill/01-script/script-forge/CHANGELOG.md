@@ -5,6 +5,13 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.3.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 15:52 WIB: "Boleh. Sekalian perbaikan untuk skill script forgenya".
+- What: Aturan pasangan untuk "No ambiguity": nama tidak diulang bila pemiliknya sudah jelas di telinga ([TEST]; aturan LOCKED tidak diubah). Aturan [TEST] bahwa hedge tidak menutupi klaim yang belum dicek. `check` menambah READ: nama berulang dalam satu baris, nama sama di 4+ baris berurutan, tahun disebut dua kali dalam satu baris, hitungan lampiran tidak cocok dengan badan, naskah terkunci yang masih punya [UNVERIFIED]. Daftar nama diambil dari naskah itu sendiri. `appendix` juga mencetak hening dan blok. `names` tidak lagi menganggap "Mongols'" sebagai tokoh baru. Lint menandai "some accounts" dan "some sources". Ujian baca keras untuk nama di checklist §5.
+- Why: Naskah Baghdad v2.10 lolos semua gate, padahal 121 dari 385 baris mengulang nama, lampirannya basi (386 baris dan 4 hening; badannya 385 dan 5), dan 5 dari 9 baris [UNVERIFIED] perlu diluruskan sesudah sumbernya dibuka.
+- Tests: `tests/run_fixtures.py` ditambah 9 kasus, FAILURES 0. Semua temuan baru READ, tidak ada yang FAIL.
+
 ## [4.2.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

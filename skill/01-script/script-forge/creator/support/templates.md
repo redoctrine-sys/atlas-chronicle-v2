@@ -106,6 +106,10 @@ One code = one line, never reused. Aim for ≤25 words per line;
 no sentence over 30 words [TEST, machine READ]; more than 2
 sentences in one VO line is a machine FAIL (locked rule).
 
+Counts in the appendix are pasted from `script_stage.py appendix`
+after the last edit, never typed. `check` compares them with the body
+and prints READ when they differ.
+
 Year marker: the year of that line's event; `A–B` for a process,
 `A→B` for two points (older first), `c.` for uncertain, `TODAY` for
 the present. It is never read aloud.

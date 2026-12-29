@@ -45,7 +45,7 @@ LINT_RULES = [
      "origin": "enrichment review #9, attribution brake", "date": "2026-12-25",
      "fix": "name who says it, or state the fact with its card",
      "patterns": [r"it is said", r"some say", r"many believe", r"historians say",
-                  r"sources say", r"reportedly"]},
+                  r"sources say", r"some sources(?! say)", r"some accounts", r"reportedly"]},
     {"language": "en", "category": "unearned superlative (match the fact sheet)", "level": "suggestion",
      "origin": "enrichment integration #8, v1 remainder", "date": "2026-12-25",
      "fix": "name the comparison the card supports; counter-example that passes: 'the most famous of the three brothers' with the card naming all three",

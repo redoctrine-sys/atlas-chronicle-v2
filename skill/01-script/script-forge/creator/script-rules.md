@@ -37,6 +37,21 @@
 - [LOCKED Skipper 2026-12-24] No ambiguity: actors, fleets, and
   armies are named with origin + cargo + leader. A pronoun only when
   its possible owner is unique and already named.
+- [TEST 2026-12-29] Pair to the rule above: once the owner is clear
+  to a listener, do not say the name again. "Clear" is judged by ear,
+  from this line and the line before it only. Work in this order:
+  (1) pronoun; (2) role ("the king", "the city", "the fleet") when
+  two owners fit the pronoun; (3) the name, when both fail, after a
+  [NAPAS] or block change, or when the repeat itself is the contrast
+  ("The caliph had the name, and Baybars had the army"). Never trade
+  a fact, a hedge, or the actor of a claim for a shorter line.
+  Example, from Baghdad v2.10:
+  before — "Yuzbak laid his face against his son's face, and died.
+  Yuzbak had been a sultan for about two years."
+  after — "He laid his face against his son's face, and died. He had
+  been a sultan for about two years."
+  Counter-example, keep the name: "The pope cut him off from the
+  Church. Manfred kept the island" — "He" could be the pope.
 - [LOCKED Skipper, date unknown] Casus belli requires a trigger +
   validation. "Peace" only after the preceding war has been told. A
   post-peace reason must not become a pre-peace reason for war.
@@ -134,6 +149,13 @@
   verified against an opened source before locking. Attribution
   names a checkable source; empty attribution is forbidden. A
   single source enters only in distanced wording.
+- [TEST 2026-12-29] A hedge does not excuse a wrong claim. Before
+  lock, open the source behind every [UNVERIFIED] line and match who
+  acted and what happened; "some accounts say" is replaced by the
+  kind of source that says it ("a Persian history says"). Baghdad
+  v2.10 was locked with "some sources say Qutuz had promised Aleppo
+  to Baybars"; both chronicles opened later say he asked and was
+  refused.
 - [LOCKED Skipper 2026-12-25] Who-does-what is
   matched against the chronicle or original source: subject,
   action, object, order. The direction of an action never comes

@@ -63,6 +63,14 @@ No item in this section may suggest cutting or rewording locked prologue, JN, fl
 - Read the draft aloud without pictures before locking (the
   station-8 read-aloud; no TTS before lock): stretches that only
   make sense with the image are flagged.
+- Read-aloud test for names [TEST 2026-12-29]: take the two READ
+  lists of `script_stage.py check` ("name repeated inside one line",
+  "same name in 4+ lines in a row") and say each line with the line
+  before it, once. Answer per line: stiff → pronoun or role; owner
+  unclear without the name → keep; contrast → keep. Then read only
+  the replacements to someone, or cover the page, and ask of every
+  pronoun: who is it? One wrong or slow answer restores the name.
+  An empty list is not the goal: the machine cannot hear contrast.
 - Haiku cut test: try cutting a weak stretch hard; if nothing is
   lost, suggest the cut. No percentage or word-count gate.
 - Pointed evidence: using the existing cards, flag a claim whose line names no concrete person, act, object or witness. No separate table; never a request for an on-screen quote.

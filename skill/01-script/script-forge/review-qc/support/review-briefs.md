@@ -40,6 +40,7 @@ placement and feel.
 3. SUGGESTIONS — at most 10, separate; they do not hold the lock.
    Diagnostic findings (H-8, H-6, audience-state, beat-function,
    value-reversal, weakest line per act, leak taxonomy,
+   names repeated although the owner is clear,
    and all checklist §5 items) are SUGGESTIONS, go in
    their own table, and do not count against the 10.
 4. Thin blocks that remain, and blocks not to touch.

@@ -76,7 +76,8 @@ This file holds only procedure and gates; rules are not copied here.
    neighbours first. If MUST-FIX items remain at the third version,
    stop patching, return to the leaking station (outline or cards),
    and report to Skipper. A gate never passes because rounds ran out.
-8. **Read aloud** (no TTS before lock; flag stretches that only
+8. **Read aloud** (names first: the read-aloud test for names in
+   `review-qc/review-checklist.md` §5; no TTS before lock; flag stretches that only
    make sense with the image — `review-qc/review-checklist.md` §5
    [TEST]), then **lock by Skipper**. On Skipper's verdict,
    set `STATUS: LOCKED BY SKIPPER <date>`. His verdict is the final

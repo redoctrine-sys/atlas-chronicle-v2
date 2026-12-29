@@ -172,10 +172,11 @@ def badge(d, x0, y0, bw, color, unit=None, leader=False, skala=1.0):
 
 
 def wash_dot_block(img, cx, cy, color, unit=None, leader=False,
-                   bw=46, bh=112, seed=1, skala_logo=1.0):
+                   bw=46, bh=112, seed=1, skala_logo=1.0, pekat=1.0):
     """Blok titik wash tegak memanjang atas-bawah di (cx, cy) px.
     Grid 5x13 sama blok terkunci sampel; bw/bh diskalakan
-    pemanggil mengikuti kanvas. Mengembalikan kotak blok."""
+    pemanggil mengikuti kanvas. Mengembalikan kotak blok. `pekat`
+    > 1: titik sebesar itu dan dua lapis (troop_pakai.PEKAT)."""
     color = warna_titik_terbaca(color)
     cx, cy, bw, bh = int(round(cx)), int(round(cy)), int(round(bw)), int(round(bh))
     rng = random.Random(seed * 104729 + cx * 31 + cy)
@@ -183,7 +184,7 @@ def wash_dot_block(img, cx, cy, color, unit=None, leader=False,
     layer = Image.new("RGBA", ((bw + pad * 2) * SS, (bh + pad * 2) * SS),
                       (0, 0, 0, 0))
     cols, rows = 5, 13
-    r_dot = max(1.2, 3.6 * bw / 46.0)
+    r_dot = max(1.2, 3.6 * bw / 46.0) * pekat
     for r in range(rows):
         for c in range(cols):
             x = pad + 5 + c * (bw - 10) / (cols - 1) if bw > 10 else pad + bw / 2
@@ -191,7 +192,8 @@ def wash_dot_block(img, cx, cy, color, unit=None, leader=False,
             wash_dot(layer, x, y, r_dot, tuple(color), rng)
     layer = layer.resize((bw + pad * 2, bh + pad * 2), Image.LANCZOS)
     layer = layer.filter(ImageFilter.GaussianBlur(0.6))
-    img.alpha_composite(layer, (cx - bw // 2 - pad, cy - bh // 2 - pad))
+    for _ in range(2 if pekat > 1 else 1):
+        img.alpha_composite(layer, (cx - bw // 2 - pad, cy - bh // 2 - pad))
     badge(ImageDraw.Draw(img), cx - bw // 2, cy - bh // 2, bw,
           tuple(color), unit, leader, skala=skala_logo)
     return (cx - bw // 2 - pad, cy - bh // 2 - pad,

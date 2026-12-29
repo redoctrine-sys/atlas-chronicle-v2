@@ -10,7 +10,7 @@ yang dipanggil untuk membuat video, dan mana yang jangan dipanggil.
 | Waktu suara | `02-voice-over/vo-production`: `vo_manifest.py`, `audio_vo.py`; pemeriksa `gvo_check.py` |
 | Shot plan | `04-shot-plan/story-and-shots`: `isi_field_shotplan.py`; pemeriksa `shotplan_check.py` |
 | Render | `05-video-creator/motion`: `render_blok.py`, `plan_ke_beat.py`, `render_frame_peta.py`, `grammar_temporal_30s.py`, `label_alam.py`, `kemampuan_renderer.py`, `buat_penanda_uji.py` |
-| Aset yang digambar | `03-raw-asset/*`: semua `*_pakai.py`, `rel_blok.py`, `rel_timeline_collage.py`, `fakta_peta.py`, `model_30s.py`, `wash_warna.py`, `banner_name.py`, `banner_layers.py`, `shield_flag_coa.py`, `troop.py` |
+| Aset yang digambar | `03-raw-asset/*`: semua `*_pakai.py`, `rel_blok.py`, `rel_timeline_collage.py`, `fakta_peta.py`, `model_30s.py`, `wash_warna.py`, `banner_name.py`, `banner_layers.py`, `shield_flag_coa.py`, `troop.py`; gerak pasukan, panah tumbuh, bentrok, dan kota jatuh: `gerak_pakai.py` |
 | Catatan kerja | `03-raw-asset/asset_manifest.py`: `--daftar`, `--cek-catatan` |
 | Peta baru | `03-raw-asset/environment`: `render_panel_dem.py`, `buat_mask_panel.py`, `fakta_peta.py jalan`; `ndimage_np.py` pengganti scipy |
 | Rakit | `07-assembly/assembly-and-delivery`: `susun_manifest.py`, `assemble_ep2.py`, `build_subtitles.py`; pemeriksa `manifest_check.py`, `assembly_qc.py` |
@@ -27,7 +27,7 @@ Bagian mesin lama yang belum bisa dihapus. Alasannya di kolom kanan.
 |---|---|
 | `05-video-creator/effects`: `efek_beat.py`, `animasi_efek.py`, `animasi_wilayah.py`, `cut_scene_uji.py`; `07-assembly`: `efek_assembly.py` | 16 efek (belah, gabung, dan arsir wilayah, border berjalan, label bertahap, lembar data, dan lain-lain) belum ada penggantinya di renderer; pindah atau pensiun menunggu Skipper |
 | `05-video-creator/scene`: `frame_beat.py`, `ep2_frame.py`, `blok_renderer.py`, `inset_anchor.py`, `landscape*.py`; `motion`: `kamera_world.py`, `beat.py`, `perf.py`, `selera_gerak.py`; `environment`: `api_world.py`, `render_peta_dunia_*.py`, `base_zoom_1258.py` | dibaca tes yang masih lulus |
-| `motion`: `movement.py`, `rigging.py`, `war_anim.py`; `scene`: `kit.py`, `frame_furniture.py`; `typography`: `label_hierarki.py` | sebagian isinya masih dipakai `troop.py`, `render_panel_dem.py`, atau `preflight.py` |
+| `motion`: `movement.py`, `rigging.py`, `war_anim.py`; `scene`: `kit.py`, `frame_furniture.py`; `typography`: `label_hierarki.py` | sebagian isinya masih dipakai `troop.py`, `gerak_pakai.py` (panah gradasi A), `render_panel_dem.py`, atau `preflight.py` |
 | `panah_gerak.py`, `label_kota_negara.py`, `region_parchment.py`, `terrain_layer.py`, `partition.py` | memuat gaya atau gerak yang pernah dikunci Skipper dan belum dipindah ke renderer |
 | `rel_fullscreen_engine.py`, `buat_config_baghdad_v29.py`, `assemble_full_episode.py`, `konversi_data_shot_ep2.py`, `beat_map.py` | jalur rakitan episode 1 dan draf v2.9 |
 

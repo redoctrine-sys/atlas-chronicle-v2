@@ -113,7 +113,7 @@ SIMBOL = {
 }
 
 # pasukan wujud blok di war/micro: troop_pakai.gambar_blok (R-11,
-# 2026-12-29). Titik diam; geraknya dibawa panah dan zoom pelan.
+# 2026-12-29). Diam, `masuk`, atau `langkah` (gerak_pakai).
 TROOP_BLOK = "tergambar"
 
 

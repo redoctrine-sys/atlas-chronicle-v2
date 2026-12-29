@@ -27,7 +27,7 @@ live in `../flag/` and `../coa/`, shield tokens in
 - Panah-gerak menunjukkan arah gerak; titik temu pasukan
   memakai `../panah-contact/`.
 - Trigger per tipe: serang = maju menyerang ("attacked /
-  charged"); flank = memutar ke sisi ("flanked /
+  charged / rode out"); flank = memutar ke sisi ("flanked /
   encircled"); mundur = mundur teratur ("withdrew /
   retreated"); rout = pecah dan lari sesudah kontak
   ("broke / fled"), tidak sebelum kontak; tembakan =
@@ -49,3 +49,8 @@ live in `../flag/` and `../coa/`, shield tokens in
 - Satu definisi `scripts/panah_pakai.py`: gate 04, adapter plan_ke_beat, renderer (beat still war/micro dan sekuens kontinu lewat `05-video-creator/motion/creator/scripts/ikon_gambar.py`).
 - Wajib per simbol: `kata_pemicu` di VO dan semantik geraknya, `pihak`, `rute` >=2 lonlat, `warna_rgb`, `schematic` true|false (false wajib `sumber_rute`), `aset_ref` spesimen terkunci persis tipenya. Rout wajib kontak di beat. Maksimal 2 per pihak.
 - Field `lebar_frac` (lebar badan / tinggi frame): kontinu 0.005..0.016 (anjuran 0.010), war 0.008..0.022 (0.013), micro 0.010..0.028 (0.017) — panah-gerak; angka [TEST], rumah `../../ikon_proporsi.py`.
+- Panah di beat pasukan bergerak ditulis `panah: true` di
+  `pasukan[].langkah[]`, bukan `simbol[]`: jalurnya jalur pasukannya
+  (troop-rules "Gerak peta"). Kata serang "rode out"
+  [LOCKED, Skipper 2026-12-29 17:34 WIB "video uji mu keduanya oke"].
+  "closed on" masih usulan: bisa diuji (HELD), final ditolak.

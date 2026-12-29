@@ -1,5 +1,12 @@
 # Changelog — panah-gerak
 
+## [1.3.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan". "rode out": 17:34 WIB "video uji mu keduanya oke" [LOCKED].
+- What: aturan panah yang mengikuti langkah pasukan; "rode out" jadi kata serang; usulan "closed on" (HELD). Gradasi dan bentuk terkunci tidak berubah.
+- Why: jalur panah dan jalur pasukan sekarang satu.
+- Tests: motion/tests/test_gerak_peta.py 22 kelompok (lulus dan gagal per gerakan); prolog versi 2 P-04 sama per piksel sebelum dan sesudah.
+
 ## [1.2.0] - 2026-12-28
 
 - Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.

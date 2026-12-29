@@ -25,8 +25,9 @@ live in `../flag/` and `../coa/`, shield tokens in
   parties shown) lives in
   `../../05-video-creator/motion/creator/constraint-rules.md`,
   pointed to here, never restated. Micro block scale 0.70,
-  logo 0.85 [LOCKED Skipper 2026-12-23]. Anti-stiffness
-  rigging [TEST pending Skipper], default off.
+  logo 0.85 [LOCKED Skipper 2026-12-23]. Shown 1.33x
+  outside the prolog since 2026-12-29, see "Ukuran dan kepekatan".
+  Anti-stiffness rigging [TEST pending Skipper], default off.
 - Troop appears only at war/micro, never together with the
   banner and never by morphing from it: environment §1A
   [LOCKED Skipper 2026-12-26], pointed to here.
@@ -91,6 +92,92 @@ Arah masuk mengikuti sumber. Baghdad 1258: Hulagu dari timur, Kitbuqa
 dari selatan, Baiju dari utara lewat tepi barat Tigris (Wikipedia
 "Siege of Baghdad"). Titik persis dan urutan blok = skema, jadi tanpa
 panah dan tanpa nama komandan di layar.
+
+### Gerak peta (war/micro, 2026-12-29)
+
+[Skipper 2026-12-29 16:17 WIB "diperdalam animasi codenya. Tapi yang
+tidak rentan eror", 16:18 WIB "Boleh lakukan dan tambahkan"] Enam
+gerakan, semuanya bentuk yang sudah ada yang dipindah atau diwarnai.
+Klip ujinya disetujui [Skipper 2026-12-29 17:34 WIB "video uji mu
+keduanya oke"]; angka selain arah dan kecepatan masih TEST. Satu definisi:
+`scripts/gerak_pakai.py` (gate 04, adapter, renderer). Semua kolom
+opsional; plan tanpa kolom ini tidak bergerak dengan cara baru.
+
+| Narasi | Gerakan | Isi di plan |
+|---|---|---|
+| beberapa pasukan datang | 1 datang bergiliran dari luar layar | `langkah` tiap pasukan + `gerak_peta.bertahap: true` |
+| maju, lalu dipaksa mundur | 2 dua langkah berurutan | dua isi `langkah`, yang kedua `gerak: mundur` |
+| pasukan bergerak dan kata geraknya disebut | 3 panah tumbuh di jalurnya, habis saat tiba | `panah: true` di langkah itu |
+| bertempur, satu pihak kalah | 4 saling dorong, barisan kalah pecah | `gerak_peta.bentrok` + satu simbol contact |
+| dikepung | 5 cincin menutup dari arah datangnya | `gerak_peta.kepung_tutup`, tanpa `masuk` |
+| kota jatuh, dijarah | 6 gerbang tertandai, lalu warna menyebar | `gerak_peta.kota_jatuh` (micro) |
+
+Alur satu adegan [Skipper 17:17 WIB "jangan lupa setiap flowmu dicatat"]:
+
+1. Baca kalimatnya, pilih satu gerakan dari tabel. Tidak cocok: pakai
+   gambar still, jangan memaksakan pasukan.
+2. Tulis letak dan arah datang tiap pasukan beserta sumbernya.
+3. Ambil detik katanya dari `vo-manifest`; isi `langkah` dan
+   `gerak_peta`. `skala` 1; kepungan 0,8.
+4. Jalankan adapter. Pesan tolak menyebut pasukan, detik, dan
+   perbaikannya; ubah plan sampai 0 ditolak.
+5. Render adegan itu saja, pasang suara aslinya, lalu tonton sendiri:
+   per setengah detik, dan per 1/6 detik saat berbelok dan bentrok.
+6. Tanya: barisan menghadap sasarannya, nama kota terbaca, tidak ada
+   yang bertumpuk, gerak selesai pada katanya. Baru kirim ke Skipper.
+
+Bentuk isian: `manifest-contract.md` "Gerak peta". Yang wajib:
+
+- Rute punya `sumber`. Titik yang tidak disebut sumber: `skematik:
+  true`. Tidak ada rute buatan mesin.
+- Waktu ditulis dari kata, `{"kata": ..., "geser": detik}`, bukan
+  tebakan. Gerak paling jauh 1 detik dari kata pemicunya; pasukan yang
+  dibutuhkan sebuah kata sudah di tempat (`siap_di_kata`).
+- Pasukan yang belum disebut mulai dari luar layar.
+- Lewat sungai besar hanya bila sumber menyebut jembatan atau perahu
+  (`menyeberang`). Berhenti di air selalu ditolak.
+- Pedang silang di beat bergerak selalu lewat `bentrok`. Yang pecah
+  hanya pihak kalah, sesudah bentrok; pihak yang mundur tanpa pecah
+  memakai langkah `mundur`.
+- Kota tidak berganti warna sebelum tanggal jatuhnya di data fakta, dan
+  warna baru muncul di gerbang yang sudah dilewati pasukan. Letak
+  gerbang dari `denah` base di MANIFEST environment, bukan ditebak.
+- Keadaan akhir terlihat minimal 0,5 detik sebelum potong.
+- Kecepatan [LOCKED, Skipper 17:34 WIB, atas "terlalu cepat
+  pergerakannya" 17:10]: puncak 260 px layar per detik, sekitar separuh versi pertama. Tidak muat di
+  kalimatnya: pendekkan jalurnya atau mulai lebih dekat, bukan
+  dipercepat. Panah tumbuh sambil pasukannya berangkat.
+
+#### Arah hadap
+
+[LOCKED, Skipper 2026-12-29 17:34 WIB "video uji mu keduanya oke",
+atas klip versi 2. Asalnya 17:10 WIB "arah sudut miring block pasukan aneh.
+tidak searah menghadap target (castle) atau pasukan"] Berlaku di beat
+ber-`langkah` atau ber-`gerak_peta`, dan di situ menggantikan "upright"
+di model terkunci dan "Blocks stay upright" di rigging-rules. Prolog dan
+plan lama tetap tegak.
+
+- Sisi lebar barisan (13 titik) = depannya. Saat berjalan ia menghadap
+  arah jalurnya, saat tiba menghadap sasarannya, berputar halus 1 detik.
+- Sasaran bawaan: kota di beat itu; pengepung ke pusat kota; yang
+  bentrok saling berhadapan; yang mundur, lari, atau sudah di dalam kota
+  ke arah jalannya, dan berbelok dulu sebelum menjauh. Lainnya diisi di
+  `pasukan[].hadap`.
+- Barisan simetris depan-belakang, jadi beloknya paling jauh 90 derajat.
+- Perisai dan tulisan asal tetap tegak.
+
+#### Ukuran dan kepekatan
+
+[LOCKED, Skipper 2026-12-29 17:25 WIB "oke boleh, kunci"; sebelumnya
+17:20 "yaa" atas usul sepertiga lebih besar dan lebih pekat] Semua blok war dan micro di luar prolog tampil 1,33
+kali ukuran terkunci, titiknya 15% lebih besar dan dua lapis. Kode yang
+memasangnya (`troop_pakai.tampilan`); plan tetap menulis `skala` 1, atau
+kurang dari 1 bila banyak blok berbagi tempat (kepungan: 0,8). Bentuk,
+warna, dan jumlah titik tidak berubah. Adapter menolak blok yang
+bertumpuk lebih dari 30% atau menutupi nama kota; batas terhadap kastil
+di bawah tetap berlaku.
+
+Tidak dipakai: tentara berjalan, api, asap, 3D, gerak acak.
 
 ## Ukuran troop vs kastil [vonis Skipper 2026-12-28 20:23 WIB]
 

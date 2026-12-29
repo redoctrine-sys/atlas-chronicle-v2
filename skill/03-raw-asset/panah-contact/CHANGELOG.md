@@ -1,5 +1,12 @@
 # Changelog — panah-contact
 
+## [2.4.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan". [UJI], belum dikunci.
+- What: Pedang silang bisa satu beat dengan pasukan yang bergerak lewat `gerak_peta.bentrok`. Daftar kata dan bentuk tanda tidak berubah.
+- Why: B4-09b ("won") dan B4-11b ("attacked") punya pasukan yang bergerak; dulu renderer menolaknya.
+- Tests: motion/tests/test_gerak_peta.py, test_contact_pakai.
+
 ## [2.3.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:45 WIB: "Boleh", atas pertanyaan kata "won" dan "attacked" memunculkan pedang silang.

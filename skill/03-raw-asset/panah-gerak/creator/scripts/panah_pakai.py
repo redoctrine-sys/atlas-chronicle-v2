@@ -21,7 +21,7 @@ ASET = {"panah-" + t: "skill/03-raw-asset/panah-gerak/result/"
         "20261226-umum-icons-tokens-panah-gerak-%s-alpha.png" % t
         for t in TIPE}
 KATA = {
-    "serang": ("menyerang", "menyerbu", "maju", "attacked",
+    "serang": ("menyerang", "menyerbu", "maju", "attacked", "rode out",
                "charged", "advanced"),
     "flank": ("memutar", "mengapit", "mengepung", "flanked",
               "encircled"),

@@ -1,5 +1,12 @@
 # Changelog — troop
 
+## [1.8.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan"; 17:10 WIB "terlalu cepat pergerakannya, dan juga arah sudut miring block pasukan aneh. tidak searah menghadap target (castle) atau pasukan)"; ukuran: 17:25 WIB "oke boleh, kunci" [LOCKED]. Arah, kecepatan: 17:34 WIB "video uji mu keduanya oke" [LOCKED].
+- What: gerak_pakai.py: enam gerakan peta war/micro dan pemeriksanya, satu definisi untuk gate 04, adapter, renderer. Kolom baru opsional. Barisan menghadap sasarannya, puncak kecepatan 260 px per detik. troop_pakai.tampilan: semua blok war dan micro di luar prolog 1,33 kali lebih besar dan lebih pekat; cek_diam menolak blok bertumpuk atau menutupi nama kota. Warna titik yang tidak terbaca ditolak sebelum render.
+- Why: pasukan baru bisa satu gerak masuk lurus.
+- Tests: review-qc/tests/test_ukuran_troop.py (ukuran, tumpuk, nama kota); motion/tests/test_gerak_peta.py 22 kelompok (lulus dan gagal per gerakan); prolog versi 2 P-04 sama per piksel sebelum dan sesudah.
+
 ## [1.7.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).

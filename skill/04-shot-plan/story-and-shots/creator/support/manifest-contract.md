@@ -573,6 +573,31 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   vassal wajib `label_asal`. Legend: `environment-rules` §1A.
   Blok yang masuk ke tempatnya: `posisi.dari_lonlat` dan `masuk
   {mulai_detik, selesai_detik}`; wajib untuk `mengepung: true`.
+- Gerak peta (war/micro, opsional; kapan dipakai: troop-rules "Gerak
+  peta"). Detik boleh angka atau `{"kata": "attacked", "geser": -0.3}`
+  yang dihitung dari rekaman.
+  - `pasukan[].langkah[]`: `ke_lonlat`, `lewat [lonlat | "nama
+    gerbang"]`, dua dari `mulai|tiba|lama`, `gerak
+    maju|memutar|mundur|lari`, `kata_pemicu`, `panah`, `menyeberang`,
+    `siap_di_kata`. Pasukannya wajib `unit_id`, `posisi.dari_lonlat`,
+    `posisi.lonlat` = tujuan langkah terakhir, `sumber`, `skematik`
+    (false wajib `sumber_rute`). Tidak bersama `masuk`.
+  - `pasukan[].hadap: "kota" | "jalur" | unit_id | [lon, lat]`:
+    sasaran yang dihadapi saat berhenti. Biasanya tidak perlu diisi.
+  - `pasukan[].skala`: 1 = ukuran standar. Pembesaran 1,33 dan pekatnya
+    dipasang kode (troop-rules), tidak ditulis di plan.
+  - `gerak_peta.bertahap: true`: pasukan tiba bergiliran.
+  - `gerak_peta.bentrok {mulai, lama, menang, kalah, unit, pecah
+    [unit_id], pecah_mulai, pecah_lama}`; wajib `kontak: true` dan satu
+    simbol contact, yang menentukan letaknya.
+  - `gerak_peta.kepung_tutup {mulai, selesai, dari_unit [unit_id]}`:
+    mengisi `masuk` tiap blok `mengepung`; `dari_unit` = yang tiba dulu
+    menurut sumber.
+  - `gerak_peta.kota_jatuh {pihak, warna_rgb, gerbang [nama], mulai,
+    selesai, kata_pemicu, sumber}`: micro, base yang punya `denah`
+    (tembok, gerbang, garis tengah dan lebar sungai) di MANIFEST.
+  Contoh isian yang lulus dan yang ditolak:
+  `05-video-creator/motion/tests/test_gerak_peta.py`.
 - `panel[0].bingkai_px [x0,y0,x1,y1]` (war/micro): bagian gambar base
   yang dipotret kamera, 16:9, dalam piksel gambar. Untuk membuang
   sambungan di tepi atau memberi ruang subtitle; `bbox` tetap bbox

@@ -290,6 +290,7 @@ from legend_pakai import kurang_legend  # noqa: E402
 from panah_pakai import validasi_jumlah, validasi_panah  # noqa: E402
 from shield_pakai import validasi_shield  # noqa: E402
 from ship_pakai import validasi_kapal  # noqa: E402
+import gerak_pakai  # noqa: E402
 import troop_pakai  # noqa: E402
 from troop_pakai import kurang_blok, validasi_blok  # noqa: E402
 # Konstanta fps tunggal milik lane B di model_30s
@@ -488,7 +489,7 @@ def _cek_flag_beat(k, b, assets, fails):
 _RE_UKURAN = re.compile(r"(\d+(?:\.\d+)?)\s*[x\u00d7]\s*(\d+(?:\.\d+)?)")
 
 
-def _cek_ukuran_troop_beat(k, b, fails, warns):
+def _cek_ukuran_troop_beat(k, b, fails, warns, prolog=False):
     """Ukuran/skala troop yang DIDEKLARASIKAN beat war/micro:
     inventaris_aset['troop'].ukuran|skala dan pasukan[] blok
     .ukuran|skala. Ukuran = dimensi terpanjang px/1920."""
@@ -505,6 +506,7 @@ def _cek_ukuran_troop_beat(k, b, fails, warns):
     kastil = _troop.kastil_px(level, skala_denah)
     inv = b.get("inventaris_aset")
     entri = []
+    inv_troop = inv.get("troop") if isinstance(inv, dict) else None
     if isinstance(inv, dict) and isinstance(inv.get("troop"), dict) \
             and inv["troop"].get("status") == "dipakai":
         entri.append(("inventaris_aset['troop']", inv["troop"]))
@@ -532,6 +534,8 @@ def _cek_ukuran_troop_beat(k, b, fails, warns):
                 # leader, bentuk terbesar).
                 s = 1.0 if level == "war" else _troop.SKALA_BLOK_MICRO
                 w, h = (36, 88) if level == "war" else (54 * s, 132 * s)
+                if e is not inv_troop:
+                    skala = troop_pakai.tampilan(e, prolog)["skala"]
                 px.append(skala * _troop.ukuran_tampil(
                     w, h, leader=True, skala_logo=1.0 if level == "war"
                     else _troop.SKALA_LOGO_MICRO))
@@ -3608,7 +3612,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
         _cek_flag_beat(k, b, assets, fails)
         # Batas ukuran troop vs kastil war/micro (troop-rules,
         # vonis Skipper 2026-12-28 20:23).
-        _cek_ukuran_troop_beat(k, b, fails, warns)
+        _cek_ukuran_troop_beat(k, b, fails, warns,
+                               "prolog" in str(m.get("blok") or "").lower())
         _panel_berikut = next(
             (bb["panel"][0] for bb in beats[idx_beat + 1:]
              if isinstance(bb, dict)
@@ -3834,7 +3839,9 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
             # pasukan hadir sejak frame pertama, jadi bukan
             # informasi baru di detik itu (R-42, 2026-12-29).
             if dur:
-                points = sorted(mulai_list)
+                points = sorted(mulai_list) + (
+                    gerak_pakai.titik_mulai(b) if gerak_pakai.punya(b)
+                    else [])
                 if any(isinstance(p_, dict) and is_num(p_.get("mulai"))
                        for p_ in b.get("pasukan") or []):
                     warns.append(f"{k}: PASUKAN-MULAI-TAK-DIBACA "
@@ -3945,12 +3952,20 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
                     warns.append(f"{k}: production code/status in efek.data: {v!r} [TEST: warns, does not hold gate]")
         if b.get("pasukan") is not None and not isinstance(b.get("pasukan"), list):
             fails.append(f"{k}: pasukan must be a list, got {type(b['pasukan']).__name__}")
+        # Gerak peta war/micro (troop-rules "Gerak peta"): satu definisi
+        # dengan adapter dan renderer. Waktu kata di sini perkiraan dari
+        # kartu subtitle.
+        _jadi = b
+        if gerak_pakai.punya(b):
+            _jadi, _g = gerak_pakai.siapkan(b)
+            fails.extend(f"{k}: {g}" for g in _g)
+            held.extend(f"{k}: {g}" for g in gerak_pakai.tertahan(b))
         for p in b["pasukan"] if isinstance(b.get("pasukan"), list) else []:
             if not isinstance(p, dict):
                 fails.append(f"{k}: pasukan entry must be an object, got {type(p).__name__}")
                 continue
             if p.get("mengepung") is True and p is b["pasukan"][0]:
-                fails.extend(f"{k}: {g}" for g in troop_pakai.cek_kepung(b))
+                fails.extend(f"{k}: {g}" for g in troop_pakai.cek_kepung(_jadi))
             if p.get("gerak") is not True and p.get("kontak") is not True \
                     and p.get("mengepung") is not True:
                 fails.append(f"{k}: troop party {p.get('pihak')!r} idle+no contact: do not draw/legend")
@@ -4133,9 +4148,10 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
             # Hanya yang tergambar jadi informasi baru (review Opus
             # S2): efek[]/popup tak-tergambar tidak memutus hitungan;
             # blok pasukan hanya saat pihaknya pertama muncul, karena
-            # titiknya diam (R-11).
+            # titiknya diam (R-11), kecuali yang ber-`langkah`.
             gambar = [p for p in (b["pasukan"] if isinstance(b.get("pasukan"), list) else [])
-                      if isinstance(p, dict) and p.get("wujud") != "blok"]
+                      if isinstance(p, dict) and (
+                          p.get("wujud") != "blok" or p.get("langkah"))]
             new_info = (idx == 0 or b.get("peran") != beats[idx - 1].get("peran")
                         or any(isinstance(e, dict) and word_in(e.get("kata_pemicu", ""), b.get("vo"))
                                and _kemampuan.mengisi_jeda_efek(e.get("jenis"))

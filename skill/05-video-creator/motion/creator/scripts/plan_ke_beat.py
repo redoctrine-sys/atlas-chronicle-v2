@@ -122,6 +122,7 @@ import still_pakai  # noqa: E402
 import legend_pakai  # noqa: E402
 import fakta_peta  # noqa: E402
 from renderer_opsi_c import cek_peran_kota  # noqa: E402
+import gerak_pakai  # noqa: E402
 import troop_pakai  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
@@ -687,6 +688,13 @@ class Adapter:
                     "bukan permintaan Skipper, status TEST")
             self._asal(asal, p["base_ref"], path, status,
                        "panel-base")
+            if (beat.get("zoom") or {}).get("jenis") in ("war", "micro") \
+                    and entry.get("panel_px") and not p.get("bingkai_px") \
+                    and abs(entry["panel_px"][0] * 9
+                            - entry["panel_px"][1] * 16) > 32:
+                raise TolakBeat(
+                    f"{kode}: gambar {p['base_ref']!r} "
+                    f"{entry['panel_px']} bukan 16:9; isi bingkai_px")
             if p.get("bingkai_px") is not None:
                 p = self._bingkai(kode, beat, p, entry)
                 span = p["span_deg"]
@@ -1547,6 +1555,123 @@ class Adapter:
                 "zoom_jenis": zoom_jenis})
         return out
 
+    def _tahan(self, kode, pesan):
+        """Boleh diuji, belum boleh final."""
+        self.report["held"].append(f"{kode}: {pesan}; HELD, bukan FINAL")
+        if self.mode != "uji":
+            raise TolakBeat(f"{kode}: {pesan}")
+
+    def siapkan_gerak(self, kode, beat):
+        """Beat berkolom gerak baru: waktu berkata jadi detik."""
+        jadi, galat = gerak_pakai.siapkan(
+            beat, lambda k: self.disebut_vo(kode, beat, k)[0])
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        for g in gerak_pakai.tertahan(beat):
+            self._tahan(kode, g)
+        return jadi
+
+    def gerak_peta(self, kode, beat, panel, troop, kontak_tanda):
+        """gerak_peta plan -> {bentrok, kota_jatuh} berpiksel."""
+        gp = beat.get("gerak_peta") or {}
+        out = {"bertahap": True} if gp.get("bertahap") else {}
+        if gp.get("bentrok"):
+            k = gp["bentrok"]
+            galat = gerak_pakai.pasang_bentrok(
+                troop, k, kontak_tanda[0]["xy"])
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            kontak_tanda[0]["muncul_detik"] = k["mulai_detik"]
+            out["bentrok"] = {n: k[n] for n in (
+                "menang", "kalah", "unit", "mulai_detik",
+                "selesai_detik")}
+        if gp.get("kota_jatuh"):
+            k = gp["kota_jatuh"]
+            tembok, gerbang = self._denah(kode, panel[0])
+            out["kota_jatuh"] = {
+                **{n: k[n] for n in (
+                    "pihak", "warna_rgb", "gerbang", "mulai_detik",
+                    "selesai_detik", "sumber")},
+                "tembok_xy": tembok,
+                "gerbang_xy": [self._gerbang(kode, gerbang, g)
+                               for g in k["gerbang"]]}
+            galat = gerak_pakai.pasang_kota(troop, out["kota_jatuh"])
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        self._pasang_hadap(kode, beat, panel[0], troop)
+        d = self._entri_denah(panel[0])
+        if d.get("sungai_px"):
+            px, k = self._px_denah(d, panel[0])
+            out["sungai"] = {"garis_xy": [[px(q) for q in g]
+                                          for g in d["sungai_px"]],
+                             "lebar_px": round(d["sungai_lebar_px"] * k, 1)}
+        elif (beat.get("zoom") or {}).get("jenis") == "micro":
+            self.report["not_measured"].append(
+                f"{kode}: base micro tanpa denah.sungai_px; pasukan di "
+                "sungai tidak diperiksa")
+        return out
+
+    def _entri_denah(self, panel):
+        return self.assets[panel["base_ref"]][0].get("denah") or {}
+
+    @staticmethod
+    def _px_denah(d, panel):
+        """-> (piksel gambar ke piksel layar, perbesarannya)."""
+        x0, y0, x1, y1 = panel.get("bingkai_px") or (
+            0, 0, *d["ukuran_px"])
+        kx, ky = UKURAN_FRAME[0] / (x1 - x0), UKURAN_FRAME[1] / (y1 - y0)
+        return (lambda p: [round((p[0] - x0) * kx, 2),
+                           round((p[1] - y0) * ky, 2)]), kx
+
+    def _pasang_hadap(self, kode, beat, panel, troop):
+        """Barisan menghadap kota, lawan, atau arah jalannya."""
+        def ke_px(q):
+            return xy_dari_lonlat_panel(q[0], q[1], panel)
+        tembok = None
+        if self._entri_denah(panel):
+            tembok = self._denah(kode, panel)[0]
+            kota = [sum(v) / len(v) for v in zip(*tembok)]
+        else:
+            q = (beat.get("kepung") or {}).get("lonlat") \
+                or panel.get("anchor_lonlat")
+            kota = ke_px(q) if q else None
+        galat = gerak_pakai.pasang_hadap(beat, troop, ke_px, kota, tembok)
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+
+    def _denah(self, kode, panel):
+        """Tembok dan gerbang kota di gambar denah (MANIFEST `denah`,
+        piksel gambar) -> piksel layar sesudah dibingkai."""
+        d = self._entri_denah(panel)
+        if not d:
+            raise TolakBeat(
+                f"{kode}: {panel['base_ref']!r} belum punya `denah` "
+                "(tembok_px, gerbang_px) di MANIFEST; letak gerbang tidak "
+                "dikarang")
+        px, _ = self._px_denah(d, panel)
+        return [px(p) for p in d["tembok_px"]], {
+            n: px(p) for n, p in d["gerbang_px"].items()}
+
+    @staticmethod
+    def _gerbang(kode, gerbang, nama):
+        if nama not in gerbang:
+            raise TolakBeat(f"{kode}: gerbang {nama!r} tidak ada di denah; "
+                            f"ada {sorted(gerbang)}")
+        return gerbang[nama]
+
+    def _cek_layar_gerak(self, kode, hasil):
+        """Pemeriksa yang butuh gambar base; tanpa gambar = tidak
+        diukur di sini, renderer tetap memeriksanya."""
+        try:
+            from render_frame_peta import cek_gerak
+            galat = cek_gerak(hasil)
+        except (ImportError, OSError) as e:
+            self.report["not_measured"].append(
+                f"{kode}: letak gerak di layar tidak diukur: {e}")
+            return
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+
     def troop(self, kode, beat, panel, asal):
         """Blok pasukan war/micro -> item troop_pakai.gambar_blok."""
         wash_rgb = {w.get("negara"): w.get("rgb") for w in
@@ -1563,12 +1688,26 @@ class Adapter:
             out.append({
                 "pihak": p.get("pihak"), "varian": p["varian"],
                 "warna_rgb": list(troop_pakai.warna_blok(p, wash_rgb)),
-                "lonlat": list(ll), "skala": p.get("skala", 1.0),
+                "lonlat": list(ll),
+                **troop_pakai.tampilan(p, rel_blok.blok_prolog(
+                    self.plan.get("blok"))),
                 "label_asal": p.get("label_asal"),
                 "xy": list(xy_dari_lonlat_panel(ll[0], ll[1], panel[0]))})
             galat = troop_pakai.cek_masuk(p, beat.get("durasi_detik"))
             if galat:
                 raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            if gerak_pakai.punya(beat):
+                out[-1].update(
+                    unit_id=p.get("unit_id") or p.get("pihak"),
+                    menyeberang=p.get("menyeberang"))
+            if p.get("langkah"):
+                def ke_px(q):
+                    return xy_dari_lonlat_panel(q[0], q[1], panel[0])
+                gerbang = self._denah(kode, panel[0])[1] if any(
+                    isinstance(q, str) for L in p["langkah"]
+                    for q in L.get("lewat") or []) else {}
+                gerak_pakai.item(p, out[-1], ke_px, lambda n:
+                                 self._gerbang(kode, gerbang, n))
             if p.get("masuk"):
                 d = p["posisi"]["dari_lonlat"]
                 out[-1].update(
@@ -1580,6 +1719,11 @@ class Adapter:
                    % p["varian"])
             path = str(SKILL / "03-raw-asset" / "troop" / "result" / ref)
             self._asal(asal, ref, path, "locked", "troop")
+        if not gerak_pakai.punya(beat):  # yang berputar: sesudah hadap
+            self._cek_subtitle_blok(kode, beat, out)
+        return out
+
+    def _cek_subtitle_blok(self, kode, beat, out):
         z = beat.get("zoom") or {}
         galat = troop_pakai.cek_subtitle(
             out, beat.get("subtitle_kartu"), z.get("jenis"),
@@ -1587,7 +1731,6 @@ class Adapter:
             if out else []
         if galat:
             raise TolakBeat(f"{kode}: " + "; ".join(galat))
-        return out
 
     def legend(self, kode, beat, troop):
         """Legend sementara war/micro -> {entri, mulai, lama}."""
@@ -2012,6 +2155,12 @@ class Adapter:
         # Kontak/tanda di rel, kontinu, atau beat non-peta ditolak
         # sebelum jalur mana pun mengembalikan hasil.
         self._cek_kontak(kode, beat)
+        if gerak_pakai.punya(beat) and (
+                beat.get("peran") != "peta"
+                or (beat.get("zoom") or {}).get("jenis")
+                not in ("war", "micro")):
+            raise TolakBeat(f"{kode}: langkah dan gerak_peta hanya untuk "
+                            "war/micro")
         if beat.get("peran") == "rel":
             if "urutan_blok" in beat or "rel_blok" in beat:
                 hasil = self.beat_rel_blok(beat)
@@ -2141,6 +2290,9 @@ class Adapter:
                 "fps": FPS_KANONIK}
             self._cek_sebelum_render(kode, kepala["sekuens"])
         else:
+            gerak = gerak_pakai.punya(beat)
+            if gerak:
+                beat = self.siapkan_gerak(kode, beat)
             if beat.get("kartu_peta"):
                 raise TolakBeat(f"{kode}: kartu_peta baru bisa di peta "
                                 "zoom kontinu, belum di war/micro")
@@ -2187,6 +2339,18 @@ class Adapter:
                 "kontak": bool(kontak_tanda),
                 "kontak_tanda": kontak_tanda,
                 "transisi": "cut"})
+            if gerak:
+                kepala["gerak_peta"] = self.gerak_peta(
+                    kode, beat, panel, troop, kontak_tanda)
+                self._cek_subtitle_blok(kode, beat, troop)
+                self._cek_layar_gerak(kode, kepala)
+            elif troop and troop[0].get("pekat"):
+                from render_frame_peta import kotak_label
+                galat = troop_pakai.cek_diam(
+                    troop, z.get("jenis"), kotak_label(kepala),
+                    beat.get("durasi_detik"))
+                if galat:
+                    raise TolakBeat(f"{kode}: " + "; ".join(galat))
             if chip or subtitle:
                 self.report["not_measured"].append(
                     f"{kode}: chip/subtitle beat still peta "

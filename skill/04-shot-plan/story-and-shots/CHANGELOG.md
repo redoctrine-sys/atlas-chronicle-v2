@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.33.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan"; 17:10 WIB "terlalu cepat pergerakannya, dan juga arah sudut miring block pasukan aneh. tidak searah menghadap target (castle) atau pasukan)"; ukuran: 17:25 WIB "oke boleh, kunci" [LOCKED]. Arah, kecepatan: 17:34 WIB "video uji mu keduanya oke" [LOCKED].
+- What: gate 04 memeriksa `langkah` dan `gerak_peta`; gerak dihitung sebagai pengisi jeda. Batas troop terhadap kastil dihitung dari ukuran tampil baru. Bentuk isian di manifest-contract.
+- Why: isi plan yang salah ditolak sebelum render.
+- Tests: motion/tests/test_gerak_peta.py 22 kelompok (lulus dan gagal per gerakan); prolog versi 2 P-04 sama per piksel sebelum dan sesudah.
+
 ## [2.32.2] - 2026-12-29
 
 - Who: Claude (sesi cloud), catatan dari Muse (Kowalski, atlas-titipan 3b4e402), Skipper 2026-12-29 16:20 WIB: "Selalu record dan update repo".

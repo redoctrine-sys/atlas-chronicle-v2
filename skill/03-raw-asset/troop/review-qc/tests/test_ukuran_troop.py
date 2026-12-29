@@ -93,8 +93,61 @@ def tes_gate04():
     assert fails, "kastil 105 px: troop 92 px > 0.8x harus FAIL"
 
 
+def tes_ukuran_tampil():
+    """Skipper 2026-12-29 17:20 WIB "yaa": 1,33 kali dan lebih pekat di
+    semua plan, kecuali prolog terkunci."""
+    import troop_pakai as tp
+    from PIL import Image
+    assert tp.tampilan({"skala": 0.8}, True) == {"skala": 0.8}
+    assert tp.tampilan({}, True) == {"skala": 1.0}
+    assert tp.tampilan({}, False) == {"skala": 1.33, "pekat": 1.15}
+    assert tp.tampilan({"skala": 0.8}, False)["skala"] == 1.064
+    # ukuran standar lolos batas kastil di kedua peta, semua varian
+    for level, (w, h, logo) in tp.UKURAN_BLOK.items():
+        for unit, leader in tp.VARIAN.values():
+            s = tp.BESAR_PASUKAN
+            assert T.cek_ukuran_troop(level, T.ukuran_tampil(
+                w * s, h * s, unit, leader, logo * s),
+                T.kastil_px(level)) is None
+
+    def tinta(**x):
+        im = Image.new("RGBA", (1920, 1080))
+        tp.gambar_blok(im, [dict({"pihak": "a", "varian": "infanteri",
+                                  "warna_rgb": [178, 46, 40],
+                                  "xy": [900, 500]}, **x)], "war")
+        return im.getbbox(), sum(im.getchannel("A").tobytes())
+    lama, baru = tinta(), tinta(**tp.tampilan({}, False))
+    assert baru[1] > 1.33 ** 2 * 1.15 * lama[1], (lama, baru)
+    # gate 04 memakai ukuran tampil yang sama: 1,2 x 1,33 lewat batas
+    b = {"zoom": {"jenis": "war"}, "pasukan": [
+        {"pihak": "mongol", "wujud": "blok", "skala": 1.2}]}
+    for prolog, gagal in ((True, False), (False, True)):
+        f = []
+        g04._cek_ukuran_troop_beat("B", b, f, [], prolog)
+        assert bool(f) == gagal, f
+
+
+def tes_diam_tidak_menumpuk():
+    import troop_pakai as tp
+
+    def blok(nama, x, y, **k):
+        return dict({"pihak": "mongol", "unit_id": nama, "xy": [x, y],
+                     "varian": "leader"}, **tp.tampilan({}, False), **k)
+    a = blok("a", 500, 500)
+    assert tp.cek_diam([a, blok("b", 560, 500)], "war") == []
+    assert "bertumpuk" in tp.cek_diam([a, blok("b", 520, 500)], "war")[0]
+    # bertumpuk di tengah jalan masuk juga ketahuan
+    b = blok("b", 700, 500, dari_xy=[300, 500],
+             masuk={"mulai_detik": 0, "selesai_detik": 2})
+    assert "bertumpuk" in tp.cek_diam([a, b], "war", durasi=3)[0]
+    nama = [("Baghdad", (540, 480, 640, 510))]
+    assert "menutupi nama 'Baghdad'" in tp.cek_diam(
+        [blok("a", 530, 500)], "war", nama)[0]
+    assert tp.cek_diam([blok("a", 440, 500)], "war", nama) == []
+
+
 if __name__ == "__main__":
     for tes in (tes_batas, tes_acuan_kastil, tes_ukuran_terkunci_lolos,
-                tes_gate04):
+                tes_gate04, tes_ukuran_tampil, tes_diam_tidak_menumpuk):
         tes()
         print("PASS", tes.__name__)

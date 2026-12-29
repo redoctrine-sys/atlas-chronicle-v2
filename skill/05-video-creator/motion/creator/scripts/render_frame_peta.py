@@ -148,6 +148,7 @@ for _k in ("rel-timeline", "still", "data-sheets", "troop"):
 import rel_blok  # noqa: E402
 import legend_pakai  # noqa: E402
 import still_pakai  # noqa: E402
+import gerak_pakai  # noqa: E402
 import troop_pakai  # noqa: E402
 import data_pakai  # noqa: E402
 sys.path.insert(0, os.path.normpath(os.path.join(
@@ -986,6 +987,97 @@ ZOOM_PELAN_WAR = 1.04
 ZOOM_PELAN_MAKS = 1.10
 
 
+def _base_beat(beat, akar="."):
+    """Gambar base beat war/micro sesudah dibingkai (1920x1080)."""
+    p = beat["base"]
+    im = Image.open(p if os.path.isabs(p) else os.path.join(akar, p))
+    return im.convert("RGB").resize(
+        (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS,
+        box=tuple(beat["bingkai_px"]) if beat.get("bingkai_px") else None)
+
+
+def kotak_label(beat):
+    """[(teks, kotak layar)] semua nama yang digambar beat."""
+    out = []
+    for lab in beat.get("labels") or []:
+        k = Image.fromarray(buat_label_layer(
+            [lab], (TINGGI_FRAME, LEBAR_FRAME),
+            beat["frame_km"])[0]).getchannel("A").getbbox()
+        if k:
+            out.append((lab.get("teks"), k))
+    return out
+
+
+def cek_gerak(beat, akar="."):
+    """[pesan] letak gerak di layar: sungai, nama kota, legend, tulisan
+    AI, tepi layar. Dipanggil adapter dan renderer."""
+    if any(beat.get(k) for k in ("kepung", "ikon", "banner")):
+        return ["beat bergerak (langkah/gerak_peta) belum bisa bersama "
+                "simbol kepung, ikon, atau banner; panahnya ditulis di "
+                "pasukan[].langkah[].panah"]
+    pelat = still_pakai.pelat_layar((LEBAR_FRAME, TINGGI_FRAME))[1] \
+        if beat.get("label_ai") else None
+    return gerak_pakai.cek_layar(beat, _base_beat(beat, akar),
+                                 kotak_label(beat), pelat)
+
+
+class _PetaGerak:
+    """Satu frame peta war/micro bergerak, langsung dari detiknya.
+    Urutan lapis §1N: peta, warna kota, panah, pasukan, tanda bentrok,
+    nama. `deklarasi` memakai keadaan akhir beat."""
+
+    def __init__(self, beat, akar, mode_uji):
+        galat = cek_gerak(beat, akar)
+        if galat:
+            raise ValueError("gerak peta FAIL sebelum gambar: "
+                             + "; ".join(galat))
+        gp = beat.get("gerak_peta") or {}
+        blok = beat.get("troop") or []
+        polos = {k: v for k, v in beat.items()
+                 if k not in ("troop", "labels", "kontak", "kontak_tanda")}
+        self.dasar, _ = render_beat_peta(polos, akar, mode_uji=mode_uji)
+        if self.dasar.shape[:2] != (TINGGI_FRAME, LEBAR_FRAME):
+            raise ValueError("base beat bergerak bukan 1920x1080; isi "
+                             "panel.bingkai_px")
+        akhir = dict(beat, troop=[b for b in blok if not b.get("pecah")])
+        _, self.deklarasi = render_beat_peta(akhir, akar, mode_uji=mode_uji)
+        ukuran = (LEBAR_FRAME, TINGGI_FRAME)
+        self.im, self.level = Image.fromarray(self.dasar), beat["zoom_jenis"]
+        self.blok = gerak_pakai.Pasukan(blok, self.level, ukuran)
+        self.kota = gerak_pakai.KotaJatuh(
+            self.dasar, gp["kota_jatuh"], beat["frame_km"]) \
+            if gp.get("kota_jatuh") else None
+        self.nama = Image.fromarray(buat_label_layer(
+            beat["labels"], ukuran[::-1], beat["frame_km"])[0]) \
+            if beat.get("labels") else None
+        self.tanda = []
+        for it in beat.get("kontak_tanda") or []:
+            lapis = _gambar_kontak([it], ukuran, lambda p: _path_aset(
+                p, akar), beat.get("labels"), beat["frame_km"])
+            self.tanda.append((it.get("muncul_detik") or 0.0,
+                               Image.fromarray(lapis)))
+        self.panah = any(s.get("panah") for b in blok
+                         for s in gerak_pakai.langkah_item(b))
+
+    def __call__(self, t):
+        im = self.im.copy()
+        if self.kota:
+            self.kota.tempel(im, t)
+        if self.panah:
+            lapis = Image.new("RGBA", im.size)
+            gerak_pakai.gambar_panah(lapis, self.blok.items, t, self.level)
+            im.paste(lapis, (0, 0), lapis)
+        self.blok.tempel(im, t)
+        for muncul, lapis in self.tanda:
+            a = min(1.0, max(0.0, (t - muncul) / 0.15))
+            if a > 0:
+                im.paste(lapis, (0, 0), lapis.getchannel("A").point(
+                    lambda v: round(v * a)))
+        if self.nama:
+            im.paste(self.nama, (0, 0), self.nama)
+        return im
+
+
 def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
     """Beat war/micro -> segmen mp4: satu gambar utuh, kamera zoom
     pelan sepanjang beat (keputusan Skipper 2026-12-29 10:37 WIB).
@@ -1004,13 +1096,18 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
         raise ValueError("zoom.skala_akhir %r di luar 1.0..%.2f"
                          % (skala, ZOOM_PELAN_MAKS))
     blok = beat.get("troop") or []
-    gerak = any(b.get("masuk") for b in blok)
+    peta = _PetaGerak(beat, akar, mode_uji) if "gerak_peta" in beat else None
+    gerak = peta is None and any(b.get("masuk") for b in blok)
     if gerak and (beat.get("kepung") or beat.get("ikon")
                   or beat.get("kontak_tanda")):
         raise ValueError("blok bergerak bersama kepung/ikon/contact di satu "
                          "beat belum didukung: urutan lapisnya salah")
-    frame, deklarasi = render_beat_peta(beat, akar, mode_uji=mode_uji,
-                                        tanpa_troop=gerak)
+    if peta:
+        frame, deklarasi = peta.dasar, peta.deklarasi
+        deklarasi["gerak_peta"] = beat["gerak_peta"]
+    else:
+        frame, deklarasi = render_beat_peta(
+            beat, akar, mode_uji=mode_uji, tanpa_troop=gerak)
     im = Image.fromarray(frame)
     stempel = troop_pakai.stempel_blok(blok, beat["zoom_jenis"], im.size) \
         if gerak else None
@@ -1049,8 +1146,11 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
             s = 1 + (skala - 1) * ease_cubic(i / (n - 1))
             w, h = im.width / s, im.height / s
             x, y = (im.width - w) / 2, (im.height - h) / 2
-            isi = im if stempel is None else troop_pakai.tempel_blok(
-                im.convert("RGB"), blok, stempel, i / FPS_KANONIK)
+            if peta:
+                isi = peta(i / FPS_KANONIK)
+            else:
+                isi = im if stempel is None else troop_pakai.tempel_blok(
+                    im.convert("RGB"), blok, stempel, i / FPS_KANONIK)
             yield tempel(isi.resize(
                 (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS,
                 box=(x, y, x + w, y + h)), i / FPS_KANONIK)
@@ -1060,6 +1160,8 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
         durasi_detik=float(dur), subtitle_terbakar=False,
         gerak={"jenis": "zoom-pelan", "skala_akhir": skala,
                "blok_masuk": sum(bool(b.get("masuk")) for b in blok),
+               **({"langkah": sum(len(b.get("langkah") or [])
+                                  for b in blok)} if peta else {}),
                "status": "UJI"}, cue_sfx=[])
     return deklarasi
 

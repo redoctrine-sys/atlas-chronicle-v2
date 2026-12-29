@@ -87,7 +87,7 @@ def cek_masuk(p, dur=None):
     """[pesan] blok bergerak: `posisi.dari_lonlat` (titik mulai) dan
     `masuk {mulai_detik, selesai_detik}` berpasangan dan wajar."""
     dari, m = (p.get("posisi") or {}).get("dari_lonlat"), p.get("masuk")
-    if dari is None and m is None:
+    if p.get("langkah") or (dari is None and m is None):
         return []
     nama = p.get("unit_id") or p.get("pihak")
     if not (isinstance(dari, (list, tuple)) and len(dari) == 2
@@ -106,6 +106,9 @@ def cek_masuk(p, dur=None):
 def xy_pada(it, t):
     """Tengah blok di detik t: diam di `xy`, atau meluncur dari
     `dari_xy` selama `masuk` (ease masuk-keluar)."""
+    if "hadap_xy" in it:
+        import gerak_pakai
+        return gerak_pakai.posisi(it, t)
     if not it.get("dari_xy"):
         return tuple(it["xy"])
     a, b = it["masuk"]["mulai_detik"], it["masuk"]["selesai_detik"]
@@ -140,9 +143,15 @@ def cek_subtitle(items, kartu, level, skala_akhir=1.0, durasi=None):
             u = min(1.0, t / durasi) if durasi else 1.0
             s = 1 + (skala_akhir - 1) * u * u * (3 - 2 * u)
             for i, it in enumerate(items):
+                if t > (it.get("pecah") or {}).get("mulai_detik", t):
+                    continue  # barisan yang sudah pecah
                 x, y = xy_pada(it, t)
                 m = float(it.get("skala") or 1.0)
                 hx, hy = w0 * m / 2 + 12, h0 * m / 2 + 8
+                if "hadap_xy" in it:   # barisan yang berputar
+                    import gerak_pakai
+                    q = gerak_pakai.titik_blok(it, t, level) - (x, y)
+                    hx, hy = abs(q).max(0) + 12
                 if 960 + (x + hx - 960) * s > kx[0] \
                         and 960 + (x - hx - 960) * s < kx[1] \
                         and 540 + (y + hy - 540) * s > ky \
@@ -166,6 +175,60 @@ VARIAN = {"infanteri": (None, False), "leader": (None, True),
           "cav": ("cav", False), "arch": ("arch", False),
           "vassal": (None, True)}
 UKURAN_BLOK = {"war": (36, 88, 1.0), "micro": (37.8, 92.4, 0.85)}
+# LOCKED, Skipper 2026-12-29 17:25 WIB "oke boleh, kunci" (sepertiga
+# lebih besar dan lebih pekat): semua blok war dan micro di luar prolog terkunci.
+BESAR_PASUKAN = 1.33   # dikalikan ke `skala` plan
+PEKAT = 1.15           # titik 15% lebih besar, dua lapis
+TUMPUK_MAKS = 0.30     # bagian blok yang boleh tertutup blok lain
+
+
+def tampilan(p, prolog):
+    """{skala, pekat} tampil satu blok. Satu tempat untuk adapter dan
+    gate 04; prolog terkunci memakai ukuran lamanya persis."""
+    s = p.get("skala", 1.0)
+    return {"skala": s} if prolog else {
+        "skala": round((s or 1.0) * BESAR_PASUKAN, 4), "pekat": PEKAT}
+
+
+def cek_diam(items, level, label=(), durasi=None):
+    """[pesan] blok tegak (tanpa `langkah`) yang bertumpuk atau menutupi
+    nama kota, sepanjang gerak masuknya. label = [(teks, kotak)]. Blok
+    yang berputar diperiksa gerak_pakai.cek_layar."""
+    w0, h0, logo = UKURAN_BLOK[level]
+    akhir = float(durasi or 0)
+    out = {}
+
+    def kotak(it, t):
+        x, y = xy_pada(it, t)
+        s = float(it.get("skala") or 1.0)
+        return x - w0 * s / 2, y - h0 * s / 2, x + w0 * s / 2, y + h0 * s / 2
+
+    def irisan(a, b):
+        return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(
+            0, min(a[3], b[3]) - max(a[1], b[1]))
+    for i in range(int(akhir * 12) + 2):
+        t = min(akhir, i / 12)
+        q = [kotak(it, t) for it in items]
+        for a, it in enumerate(items):
+            nama = it.get("unit_id") or it["pihak"]
+            for b in range(a + 1, len(items)):
+                luas = min((k[2] - k[0]) * (k[3] - k[1]) for k in (q[a], q[b]))
+                if irisan(q[a], q[b]) > TUMPUK_MAKS * luas:
+                    out.setdefault((a, "tumpuk"), "blok %s bertumpuk dengan "
+                                   "%s (detik %.1f); renggangkan" % (
+                                       nama, items[b].get("unit_id")
+                                       or items[b]["pihak"], t))
+            # badge menonjol di pojok kanan atas
+            unit, leader = VARIAN[it["varian"]]
+            r = 16 * float(it.get("skala") or 1.0) * logo \
+                if unit or leader else 0
+            k = (q[a][0], q[a][1] - r, q[a][2] + r, q[a][3])
+            for teks, n in label:
+                if irisan(k, n):
+                    out.setdefault((a, "label"), "blok %s menutupi nama %r "
+                                   "(detik %.1f); geser blok atau labelnya"
+                                   % (nama, teks, t))
+    return list(out.values())
 
 
 def kurang_blok(p, wash_rgb=None):
@@ -178,6 +241,12 @@ def kurang_blok(p, wash_rgb=None):
     if warna_blok(p, wash_rgb) is None:
         out.append("pasukan %r tanpa warna_rgb dan tanpa wash pihak itu"
                    % nama)
+    else:
+        import troop
+        try:
+            troop.warna_titik_terbaca(warna_blok(p, wash_rgb))
+        except ValueError as e:  # dulu baru ketahuan saat render
+            out.append("pasukan %r: %s" % (nama, e))
     pos = (p.get("posisi") or {}).get("lonlat")
     if not (isinstance(pos, (list, tuple)) and len(pos) == 2):
         out.append("pasukan %r posisi.lonlat kosong" % nama)
@@ -228,7 +297,7 @@ def tempel_blok(im, items, stempel, t):
 
 def gambar_blok(kanvas, items, level, seed0=0):
     """Gambar blok di kanvas RGBA -> [deklarasi]. item: {pihak, varian,
-    warna_rgb, xy (tengah blok), skala?, label_asal?}."""
+    warna_rgb, xy (tengah blok), skala?, pekat?, label_asal?}."""
     import troop
     from PIL import ImageDraw, ImageFont
     k = kanvas.width / 1920
@@ -248,7 +317,8 @@ def gambar_blok(kanvas, items, level, seed0=0):
                              % (it["pihak"], x, y))
         kotak = troop.wash_dot_block(
             kanvas, x, y, it["warna_rgb"], unit=unit, leader=leader,
-            bw=w0 * s, bh=h0 * s, seed=seed0 + len(out) + 1, skala_logo=logo * s)
+            bw=w0 * s, bh=h0 * s, seed=seed0 + len(out) + 1,
+            skala_logo=logo * s, pekat=float(it.get("pekat") or 1.0))
         if it.get("label_asal"):
             f = ImageFont.truetype(str(
                 pathlib.Path(__file__).resolve().parents[3] / "typography"

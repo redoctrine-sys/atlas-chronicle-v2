@@ -38,7 +38,9 @@ generative ship, furniture) do not change because a rig moves them.
   columns move, sector arrows replace route arrows on arrival.
 - [LOCKED, date unknown] Blocks stay upright facing camera;
   rotation along travel direction is not imitated from reference
-  clips. Morph into points only at contact/rout. Ships are never
+  clips. [Superseded for war/micro beats with `langkah` or
+  `gerak_peta`, Skipper 2026-12-29 17:10 WIB: blocks face their target;
+  rule in troop-rules "Arah hadap".] Morph into points only at contact/rout. Ships are never
   points and never rotate (naval profile).
 - Acting-troops/vassal/contact appearance law is owned and
   judged by `../../motion` (G-CONSTRAINT); the rig takes it
@@ -95,7 +97,7 @@ generative ship, furniture) do not change because a rig moves them.
 
 - All blocks moving in unison, or one side moving as one slab.
 - Morph outside contact/rout; rotating blocks to travel
-  direction; feigned retreat without a pursuer; rout without
+  direction (except troop-rules "Arah hadap"); feigned retreat without a pursuer; rout without
   contact; breach/sortie that is not in the source.
 - Crossing walls except at gate/breach, crossing rivers except
   at drawn bridge/ford, ships on land or in narrow rivers.

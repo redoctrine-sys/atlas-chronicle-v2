@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.44.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan"; 17:10 WIB "terlalu cepat pergerakannya, dan juga arah sudut miring block pasukan aneh. tidak searah menghadap target (castle) atau pasukan)". [UJI], belum dikunci.
+- What: MANIFEST: base micro 20 km punya `denah` (tembok, lima gerbang, dan sungai, diukur dari gambarnya); base war 350 km punya `panel_px`.
+- Why: letak gerbang tidak ditebak; base war 1920x1088 bukan 16:9 dan dulu baru gagal saat render.
+- Tests: motion/tests/test_gerak_peta.py 22 kelompok (lulus dan gagal per gerakan); prolog versi 2 P-04 sama per piksel sebelum dan sesudah.
+
 ## [6.43.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".

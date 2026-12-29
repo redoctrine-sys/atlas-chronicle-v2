@@ -86,8 +86,9 @@ gate 04, adapter `plan_ke_beat`, renderer `render_frame_peta`.
 - Tidak dijamin mesin: "met" diplomatik, kalimat negatif,
   pengepungan tanpa bentrokan sungguhan, label yang sudah
   terbakar di base.
-- Tanda ini belum bisa satu beat dengan blok pasukan yang bergerak:
-  renderer menolaknya dengan pesan jelas (urutan lapis).
+- Satu beat dengan pasukan yang bergerak: lewat `gerak_peta.bentrok`
+  (troop-rules "Gerak peta"); tandanya muncul saat kedua barisan
+  bertemu. Pasukan ber-`masuk` tanpa bentrok tetap ditolak renderer.
 - Armada laut: tanda sama (pendapat Kowalski) — **menunggu
   vonis Skipper**.
 - Belum dibangun: animasi pop/fade, timing kata, troop blok di

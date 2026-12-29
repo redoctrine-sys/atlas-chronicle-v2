@@ -1690,3 +1690,36 @@ menulis alasannya di `data_blok.jalan_tidak_ada` dan
 `sumber_jalan` dikosongkan. Alasan tertulis tidak menggantikan
 data yang ada: wilayah yang jalannya tersedia di road/result
 tetap wajib memakainya, dan jalan wilayah lain tetap FAIL.
+
+## Cek fakta peta dan label alam (Skipper 2026-12-29 12:04–12:10 WIB) — canonical home
+
+Skipper, persis: "aku merasa petanya kurang lengkap, cities list
+yang masuk frame? menuirutmu gimana? labelling juga. atau jalannya
+kurang menyambung? sehingga map terasa kosong"; "labelling laut,
+arabia, gurun, pengungunan ini ada catcat entah kurang jelas atau
+tidak muncul pada level level zoom"; "buat aturan agar tidak diulangi
+yang fatal contoh tidak crosscek fakta kota"; "catat di repo juga".
+Berlaku untuk semua wilayah dan semua blok. Model prolog terkunci
+tidak diubah.
+
+1. **Fakta kota.** Tiap kota punya nama pada zamannya, rentang tahun
+   ada sebagai kota, status (hidup / menurun / reruntuhan), dan
+   sumber. Kota di luar rentang tahun beat atau berstatus reruntuhan
+   ditolak. Kota tanpa sumber = belum-dicek: peringatan di uji, ditolak
+   di final. Satu sumber per kota, dua bila meragukan; ingatan bukan
+   sumber; yang tidak ketemu sumbernya tidak ditampilkan.
+2. **Kota yang disebut narasi** wajib ada di peta, disorot, dan paling
+   terbaca. Kota yang tidak disebut tidak boleh lebih mencolok darinya.
+   Area yang benar-benar kosong diisi kota yang sudah dicek; jangan
+   menambah kota hanya supaya ramai.
+3. **Label sungai** berada di dekat garis sungai yang bernama sama.
+   Sungai yang garisnya tidak ada di panel tidak diberi label.
+4. **Jalan** tidak melintasi laut, dan tiap ruas berujung di kota yang
+   tampil. Kota besar yang tampil tersambung ke tetangganya.
+5. **Label alam.** Laut, gurun, pegunungan, dan wilayah yang luasnya
+   cukup di frame selalu berlabel di setiap level zoom, dengan kontras
+   yang diukur, digeser ke bagian yang terlihat, tanpa menabrak kota,
+   jalan, atau subtitle.
+
+Kesalahan yang melahirkan aturan ini ada di
+`review-qc/support/recurring-defects.md`.

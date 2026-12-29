@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.38.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Aturan cek fakta peta (kota, sungai, jalan) dan label alam di tiap level zoom, beserta contoh kesalahannya.
+- Why: Skipper 2026-12-29 12:06-12:10 WIB: buat aturan supaya kesalahan fakta kota tidak terulang, catat di repo juga.
+- Tests: teks aturan; gate menyusul
+
 ## [6.37.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

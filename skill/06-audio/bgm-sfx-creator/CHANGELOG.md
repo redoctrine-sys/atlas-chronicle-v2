@@ -1,5 +1,12 @@
 # Changelog — bgm-sfx-creator
 
+## [2.7.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), catatan dari Muse (Kowalski, atlas-titipan 3b4e402), Skipper 2026-12-29 16:20 WIB: "Selalu record dan update repo".
+- What: Catatan 15 efek suara diperbarui dari log Muse: perintah konversi, potongan, penguatan, dan versi ffmpeg tidak tersimpan; sha256, judul, dan alamat sumbernya cocok dengan katalog.
+- Why: Alasan yang tercatat harus benar.
+- Tests: asset_manifest.py --cek-catatan 0 ditolak; 15 sha256 cocok.
+
 ## [2.7.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".

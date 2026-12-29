@@ -522,8 +522,8 @@
        "siapa": "Muse (Kowalski)",
        "tanggal": "2026-12-29, diserahkan 11:10 WIB",
        "diminta": "\"Ninta dulu gapapa. Tapi gausah render penuh dulu.\" (Skipper 2026-12-29 10:50 WIB)",
-       "alat": "media.image_gen; tulisan \"AI generated\" ditambahkan dengan kode",
-       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1258, pagi, pedagang tersisa membuka toko pertama di pasar yang dijarah, kios kayu, barang sedikit, keranjang terguling; tanpa mayat, api, pasukan",
+       "alat": "media.image_gen di Muse, model dan versinya tidak tercatat; tulisan \"AI generated\" ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1258, pagi, pedagang tersisa membuka toko pertama di pasar yang dijarah, kios kayu, barang sedikit, keranjang terguling; tanpa mayat, api, pasukan",
        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
        "diperiksa": "Muse: tanpa glif, tanpa anakronisme (review_kontinuitas); Claude: tulisan AI terbaca di klip; Skipper melihat gambarnya"
       }
@@ -904,8 +904,8 @@
        "siapa": "Muse (Kowalski)",
        "tanggal": "2026-12-29, diserahkan 15:38 WIB",
        "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB)",
-       "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
-       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 2560x1440, wajah dan busana mengikuti kartu tegak v8, nama dan deskripsi di langit kanan atas, 160 px terbawah (skala 1080) tanpa teks",
+       "alat": "image_gen di Muse, model dan versinya tidak tercatat; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: digenerate dari nol, 2560x1440, wajah dan busana mengikuti kartu tegak v8, nama dan deskripsi di langit kanan atas, 160 px terbawah (skala 1080) tanpa teks",
        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
        "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
       }
@@ -941,8 +941,8 @@
        "siapa": "Muse (Kowalski)",
        "tanggal": "2026-12-29, diserahkan 15:38 WIB",
        "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB)",
-       "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
-       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 768x1984, plakat nama di atas, hadap samping, bawah bersih",
+       "alat": "image_gen di Muse, model dan versinya tidak tercatat; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: digenerate dari nol, 768x1984, plakat nama di atas, hadap samping, bawah bersih",
        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
        "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
       }
@@ -3665,8 +3665,8 @@
        "siapa": "Muse (Kowalski)",
        "tanggal": "2026-12-29, diserahkan 11:10 WIB",
        "diminta": "\"Ninta dulu gapapa. Tapi gausah render penuh dulu.\" (Skipper 2026-12-29 10:50 WIB)",
-       "alat": "media.image_gen; tulisan \"AI generated\" ditambahkan dengan kode",
-       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1260, guru mengajar murid melingkar, rak perpustakaan sebagian kosong, gulungan tertutup polos; tanpa sungai hitam",
+       "alat": "media.image_gen di Muse, model dan versinya tidak tercatat; tulisan \"AI generated\" ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1260, guru mengajar murid melingkar, rak perpustakaan sebagian kosong, gulungan tertutup polos; tanpa sungai hitam",
        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
        "diperiksa": "Muse: tanpa glif, tanpa anakronisme (review_kontinuitas); Claude: tulisan AI terbaca di klip; Skipper melihat gambarnya"
       }
@@ -5130,8 +5130,8 @@
        "siapa": "Muse (Kowalski)",
        "tanggal": "2026-12-29, diserahkan 11:10 WIB",
        "diminta": "\"Ninta dulu gapapa. Tapi gausah render penuh dulu.\" (Skipper 2026-12-29 10:50 WIB)",
-       "alat": "media.image_gen; tulisan \"AI generated\" ditambahkan dengan kode",
-       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1258, warga menggali lumpur kanal dengan tangan ke keranjang anyaman; tanpa pasukan, mesin, api",
+       "alat": "media.image_gen di Muse, model dan versinya tidak tercatat; tulisan \"AI generated\" ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1258, warga menggali lumpur kanal dengan tangan ke keranjang anyaman; tanpa pasukan, mesin, api",
        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
        "diperiksa": "Muse: tanpa glif, tanpa anakronisme (review_kontinuitas); Claude: tulisan AI terbaca di klip; Skipper melihat gambarnya"
       }
@@ -5468,8 +5468,8 @@
        "siapa": "Muse (Kowalski)",
        "tanggal": "2026-12-29, diserahkan 11:10 WIB",
        "diminta": "\"Ninta dulu gapapa. Tapi gausah render penuh dulu.\" (Skipper 2026-12-29 10:50 WIB)",
-       "alat": "media.image_gen; tulisan \"AI generated\" ditambahkan dengan kode",
-       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1259, ladang mulai kosong, kanal berlumpur, tanah retak, pekerja jauh sangat sedikit; tanpa mayat, api",
+       "alat": "media.image_gen di Muse, model dan versinya tidak tercatat; tulisan \"AI generated\" ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1259, ladang mulai kosong, kanal berlumpur, tanah retak, pekerja jauh sangat sedikit; tanpa mayat, api",
        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
        "diperiksa": "Muse: tanpa glif, tanpa anakronisme (review_kontinuitas); Claude: tulisan AI terbaca di klip; Skipper melihat gambarnya"
       }
@@ -6955,8 +6955,8 @@
         "siapa": "Muse (Kowalski)",
         "tanggal": "2026-12-29, diserahkan 15:38 WIB",
         "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB)",
-        "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
-        "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 768x1984, model kartu Doquz Khatun v8: plakat nama di atas, hadap samping, sorban putih, jubah cokelat, bola armiler di samping",
+        "alat": "image_gen di Muse, model dan versinya tidak tercatat; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
+        "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: digenerate dari nol, 768x1984, model kartu Doquz Khatun v8: plakat nama di atas, hadap samping, sorban putih, jubah cokelat, bola armiler di samping",
         "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
         "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
        }
@@ -7140,8 +7140,8 @@
        "siapa": "Muse (Kowalski)",
        "tanggal": "2026-12-29, diserahkan 15:38 WIB",
        "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB)",
-       "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
-       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 2048x1152, bagian dalam observatorium Maragha: al-Tusi, cendekiawan, rak buku, bola armiler, globe langit, kuadran besar di dinding; tanpa teleskop",
+       "alat": "image_gen di Muse, model dan versinya tidak tercatat; tulisan AI ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: digenerate dari nol, 2048x1152, bagian dalam observatorium Maragha: al-Tusi, cendekiawan, rak buku, bola armiler, globe langit, kuadran besar di dinding; tanpa teleskop",
        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
        "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
       }
@@ -7331,8 +7331,8 @@
        "siapa": "Muse (Kowalski)",
        "tanggal": "2026-12-29, diserahkan 15:55 WIB",
        "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB); \"Perbaiki\" alat bidiknya (15:44 WIB)",
-       "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
-       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 2048x1152, versi 4: al-Tusi malam hari membidik planet dengan kuadran, alidade berhenti di tepi kuadran, lampu minyak terbuka, cemara; tanpa teleskop, tanpa lampu kaca, tanpa palem",
+       "alat": "tidak diketahui: tidak ada catatan alat untuk versi 4 di log Muse; tulisan AI ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh, seed, dan gambar acuan tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB; hanya ada ringkasan). Yang tercatat: digenerate dari nol, 2048x1152, versi 4: al-Tusi malam hari membidik planet dengan kuadran, alidade berhenti di tepi kuadran, lampu minyak terbuka, cemara; tanpa teleskop, tanpa lampu kaca, tanpa palem",
        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
        "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
       }

@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.32.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), catatan dari Muse (Kowalski, atlas-titipan 3b4e402), Skipper 2026-12-29 16:20 WIB: "Selalu record dan update repo".
+- What: Catatan sembilan gambar blok 5 diperbarui dari log Muse: alat tercatat untuk delapan gambar, prompt utuh, seed, dan gambar acuan memang tidak tersimpan.
+- Why: Alasan "tidak diserahkan" sudah tidak benar: lognya sudah dicari.
+- Tests: asset_manifest.py --cek-catatan 0 ditolak.
+
 ## [2.32.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:45 WIB: "Boleh", atas pertanyaan kata "won" dan "attacked" memunculkan pedang silang.

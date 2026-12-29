@@ -126,8 +126,8 @@ Minta dikembalikan bersama berkasnya, per berkas: sha256 berkas akhir,
 prompt atau teks yang benar-benar dikirim, alat dan versinya, seed bila
 ada, percobaan ke berapa, letak tulisan AI, yang diperiksa dan
 hasilnya. Tanpa itu pekerjaannya belum selesai. Contoh yang rugi: prompt
-sembilan gambar blok 5 tidak ikut diserahkan, jadi gambarnya tidak bisa
-dibuat ulang.
+sembilan gambar blok 5 dan perintah 15 efek suara tidak pernah disimpan,
+jadi berkasnya tidak bisa dibuat ulang persis walau lognya sudah dicari.
 
 ## Merender satu blok sampai satu episode penuh
 

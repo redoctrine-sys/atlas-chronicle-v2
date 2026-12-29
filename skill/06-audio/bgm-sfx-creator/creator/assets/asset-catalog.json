@@ -221,7 +221,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -249,7 +249,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -277,7 +277,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -305,7 +305,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -333,7 +333,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -361,7 +361,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -389,7 +389,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -417,7 +417,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -445,7 +445,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -473,7 +473,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -501,7 +501,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -529,7 +529,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -557,7 +557,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -585,7 +585,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }
@@ -613,7 +613,7 @@
         "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
         "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
         "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
-        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg, potongan, penguatan, dan versinya tidak tersimpan di log Muse (dicari 2026-12-29 16:52 WIB)",
         "versi_repo": "4368fdb",
         "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
       }

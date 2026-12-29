@@ -2,7 +2,7 @@
 
 ## [2.34.0] - 2026-12-29
 
-- Who: Claude (sesi cloud), Skipper 2026-12-29 17:34 WIB: "oh iya di trebuchet dll bisa gak dipakai? di raw asset ada"; 17:35 WIB "Boleh", atas aturan trebuchet boleh muncul di pengepungan yang sumbernya mencatat alat itu [LOCKED]. Rupa dan geraknya [UJI].
+- Who: Claude (sesi cloud), Skipper 2026-12-29 17:34 WIB: "oh iya di trebuchet dll bisa gak dipakai? di raw asset ada"; 17:35 WIB "Boleh", atas aturan trebuchet boleh muncul di pengepungan yang sumbernya mencatat alat itu [LOCKED]. Rupa dan geraknya: 17:50 WIB "boleh, kunci" [LOCKED].
 - What: gate 04 memeriksa sumber mesin-kepung terhadap kepung.kota dan tahun beat.
 - Why: satu aturan dengan adapter dan renderer.
 - Tests: kepung/review-qc/tests/test_kepung_pakai.py (sumber, waktu, letak, gambar; lulus dan gagal), test_kepung_renderer, test_gerak_peta.

@@ -78,7 +78,14 @@ furniture (kompas) in `../environment/`, labels in
   kompas terkunci di `../environment/` §1A; scale bar
   tidak dipakai [LOCKED Skipper 2026-12-26 19:57 WIB].
 
-## Mesin kepung di beat bergerak [UJI, menunggu Skipper]
+## Mesin kepung di beat bergerak [LOCKED]
+
+Tampilannya LOCKED Skipper 2026-12-29 17:50 WIB "boleh, kunci", atas
+pertanyaan "Boleh tampilan trebuchet ini dikunci dan masuk repo?".
+Acuannya klip 9 detik kepungan Baghdad (B4-12, lalu B4-15), sha256
+berawalan `f6cb677a582f`, di luar repo. Yang terkunci: mesin muncul
+bersama kalimatnya, lengannya diam, batunya melengkung ke tembok, dan
+letak yang tidak tercatat sumber ditandai skematik.
 
 Satu definisi waktu, letak, dan gambar: `creator/scripts/mesin_pakai.py`.
 Contoh: B4-12, kepungan Baghdad 1258.

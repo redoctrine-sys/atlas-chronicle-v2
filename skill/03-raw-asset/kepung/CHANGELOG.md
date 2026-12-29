@@ -2,7 +2,7 @@
 
 ## [2.3.0] - 2026-12-29
 
-- Who: Claude (sesi cloud), Skipper 2026-12-29 17:34 WIB: "oh iya di trebuchet dll bisa gak dipakai? di raw asset ada"; 17:35 WIB "Boleh", atas aturan trebuchet boleh muncul di pengepungan yang sumbernya mencatat alat itu [LOCKED]. Rupa dan geraknya [UJI].
+- Who: Claude (sesi cloud), Skipper 2026-12-29 17:34 WIB: "oh iya di trebuchet dll bisa gak dipakai? di raw asset ada"; 17:35 WIB "Boleh", atas aturan trebuchet boleh muncul di pengepungan yang sumbernya mencatat alat itu [LOCKED]. Rupa dan geraknya: 17:50 WIB "boleh, kunci" [LOCKED].
 - What: kepung_pakai.cek_sumber_mesin: mesin-kepung boleh dengan kata pengepungan bila `sumber` {kota, tahun, rujukan, kutipan} cocok. mesin_pakai.py: waktu, letak, dan gambar mesin serta batunya di beat bergerak; serpihan dan tepi keunguan dibersihkan saat digambar, berkas terkunci tidak diubah.
 - Why: naskah tidak menyebut trebuchet, jadi asetnya tidak pernah terpakai walau sumbernya mencatat.
 - Tests: kepung/review-qc/tests/test_kepung_pakai.py (sumber, waktu, letak, gambar; lulus dan gagal), test_kepung_renderer, test_gerak_peta.

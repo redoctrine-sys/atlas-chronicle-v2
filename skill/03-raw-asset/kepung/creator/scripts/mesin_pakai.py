@@ -5,7 +5,7 @@ Aturan boleh-tidaknya di kepung_pakai.py. Di sini hanya waktu, letak,
 dan gambarnya: mesin muncul bersama kalimatnya, lalu batunya melengkung
 ke tembok. Gambar mesin terkunci tidak diubah dan tidak dipotong; yang
 bergerak hanya batunya. Tanpa ledakan dan tanpa retakan tembok.
-Semua angka TEST.
+Angka tampilan LOCKED: Skipper 2026-12-29 17:50 WIB "boleh, kunci".
 """
 import functools
 import math

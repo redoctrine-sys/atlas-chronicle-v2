@@ -384,7 +384,7 @@ bila keduanya beda). LOCKED = vonis Skipper; TEST = belum.
 | Gerak peta: panah tumbuh, panah memudar, jeda antar kedatangan, jarak ke kata, keadaan akhir terlihat, detik | [0.6, 0.5, 0.4, 1.0, 0.5] | `[gerak_pakai.PANAH_TUMBUH, gerak_pakai.PANAH_PUDAR, gerak_pakai.JEDA_DATANG, gerak_pakai.KATA_DEKAT, gerak_pakai.AKHIR_TAHAN]` | TEST |
 | Blok pasukan war/micro di luar prolog: kali ukuran, kali besar titik | [1.33, 1.15] | `[troop_pakai.BESAR_PASUKAN, troop_pakai.PEKAT]` | LOCKED |
 | Pasukan berjalan: puncak kecepatan px layar per detik, lama berbelok detik | [260.0, 1.0] | `[gerak_pakai.LAJU_MAKS, gerak_pakai.BELOK]` | LOCKED |
-| Mesin kepung: muncul, lama lemparan paling cepat, detik; lemparan per adegan; tinggi mesin px | [0.35, 1.0, 2, [80, 150]] | `[mesin_pakai.PUDAR, mesin_pakai.BATU_MIN, mesin_pakai.BATU_MAKS, list(mesin_pakai.TINGGI)]` | TEST |
+| Mesin kepung: muncul, lama lemparan paling cepat, detik; lemparan per adegan; tinggi mesin px | [0.35, 1.0, 2, [80, 150]] | `[mesin_pakai.PUDAR, mesin_pakai.BATU_MIN, mesin_pakai.BATU_MAKS, list(mesin_pakai.TINGGI)]` | LOCKED |
 | Bentrok: jauh dorongan px, lama dorong, lama barisan pecah, detik | [18.0, 1.0, 0.9] | `[gerak_pakai.DORONG_PX, gerak_pakai.DORONG_MIN, gerak_pakai.PECAH_MIN]` | TEST |
 | Kota jatuh: gerbang tertandai, warna menyebar, terlihat penuh, detik | [0.5, 1.2, 0.8] | `[gerak_pakai.KOTA_GERBANG, gerak_pakai.KOTA_SEBAR_MIN, gerak_pakai.KOTA_TAHAN]` | TEST |
 

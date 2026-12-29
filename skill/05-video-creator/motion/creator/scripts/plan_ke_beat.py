@@ -479,7 +479,7 @@ class Adapter:
             for i in range(awal, len(words) - len(target) + 1):
                 if words[i:i + len(target)] == target:
                     est = kata_ts[i].get("ts_sumber") \
-                        in ("estimated", "jeda")
+                        == "estimated"
                     return (round(offset + float(
                         kata_ts[i]["mulai_s"]), 3), est)
             offset += float(unit.get("durasi_dtk") or 0) \

@@ -397,7 +397,7 @@ def _bobot(kanon, tts):
 
 
 def kata_dari_jeda(path, kanon, tts=None):
-    """kata_ts[] (ts_sumber "jeda") satu rekaman, atau None."""
+    """kata_ts[] (ts_sumber "estimated", metode A1 kontrak 02) satu rekaman, atau None."""
     kata, bobot = _bobot(kanon, tts)
     seg = _penggal(path)
     if not kata or not seg:
@@ -465,7 +465,7 @@ def kata_dari_jeda(path, kanon, tts=None):
                         "mulai_s": round(jam((kum[i] - kum[i0]) * per), 3),
                         "selesai_s": round(
                             jam((kum[i + 1] - kum[i0]) * per), 3),
-                        "ts_sumber": "jeda"})
+                        "ts_sumber": "estimated"})
     return out
 
 
@@ -483,7 +483,7 @@ def isi_kata_ts(path, vo_dir):
         n += bool(u["kata_ts"])
     m["catatan"] = [c for c in m.get("catatan") or []
                     if not c.startswith("kata_ts null")]
-    m["catatan"].insert(0, "kata_ts dari jeda rekaman (ts_sumber jeda), "
+    m["catatan"].insert(0, "kata_ts dari jeda rekaman (ts_sumber estimated, metode A1), "
                            "bukan ASR.")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(m, f, ensure_ascii=False, indent=2)

@@ -244,7 +244,8 @@ Jangan ditebak. Kalau butuh salah satunya, berhenti dan tanyakan.
 - Peta di luar Timur Tengah dan data jalan selain Baghdad: belum ada.
 - Rekaman suara: baru blok 5 yang memakai naskah v2.10. Prolog belum.
 - Waktu tiap kata diukur dari jeda rekaman, bukan dari pengenal suara.
-  Di dalam satu penggalan kalimat selisihnya bisa sampai 0,3 detik.
+  Di dalam satu penggalan kalimat selisihnya bisa sampai 0,3 detik,
+  berstatus `estimated`, dan ditolak di final sampai didengar Skipper.
 - Pop-up, inset, dan sebagian `efek[]` belum digambar renderer.
 - Tabel "Narasi ke tampilan" dan semua angka berstatus TEST.
 

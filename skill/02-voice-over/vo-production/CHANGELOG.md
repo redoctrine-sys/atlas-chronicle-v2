@@ -9,7 +9,7 @@ Canonical versioning rules: repository root `README.md`
 ## [0.11.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
-- What: vo_manifest.py mengisi kata_ts dari jeda rekaman (ts_sumber jeda), --isi-kata-ts untuk manifest yang sudah ada, waktu_kartu(); vo-manifest blok05 v1.1.0
+- What: vo_manifest.py mengisi kata_ts dari jeda rekaman (metode A1, ts_sumber estimated), --isi-kata-ts untuk manifest yang sudah ada, waktu_kartu(); vo-manifest blok05 v1.1.0
 - Why: waktu subtitle dibagi menurut jumlah huruf, sampai 0,9 detik mendahului suara
 - Tests: tests/run_fixtures.py PASS; tes_waktu_kata_dari_jeda
 

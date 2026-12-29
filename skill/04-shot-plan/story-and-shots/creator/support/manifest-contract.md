@@ -281,8 +281,8 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   `kata_pemicu_wash` kata/frasa di VO beat (adapter
   menghitung `disebut_vo_detik` dari kata_ts VO 02, dihitung sejak
   suara mulai di beat (`vo_mulai_detik`, atau kartu subtitle pertama);
-  `ts_sumber: jeda` tetap berlabel estimated; tanpa kata_ts dari
-  kartu subtitle),
+  `ts_sumber: estimated` dinyatakan; tanpa kata_ts dari kartu
+  subtitle),
   `mask_panel_ref` opsional list sepanjang `panel[]`
   (`null` = panel tanpa mask). Entri 03 tiap mask wajib
   `proyeksi: mercator` + `bbox`; bbox mask boleh beda dari

@@ -13,7 +13,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location(
-    "beat_map", os.path.join(HERE, "beat_map.py"))
+    "beat_map", os.path.join(
+        HERE, "..", "..", "creator", "scripts", "beat_map.py"))
 bm = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bm)
 

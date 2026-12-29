@@ -36,6 +36,16 @@
   "catatan": "fixture plain base (real plain tiers BELUM ADA, environment §1D)"
  },
  {
+  "attribution": "Cliopatria CC BY 4.0",
+  "id": "env/mask-abbasid",
+  "licence_status": "cc-by-4.0",
+  "path": "maps/mask-abbasid.png",
+  "sha256": "1212121212121212121212121212121212121212121212121212121212121212",
+  "status": "LOCKED",
+  "proyeksi": "mercator",
+  "bbox": [32.36, 26.8, 56.36, 39.8]
+ },
+ {
   "attribution": "own",
   "id": "env/war",
   "kind": "war-base",

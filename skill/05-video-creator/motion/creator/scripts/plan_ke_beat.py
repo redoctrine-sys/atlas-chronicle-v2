@@ -719,6 +719,11 @@ class Adapter:
             # sudah ada (lonlat di atas), mengganti font
             # teks polos negara; wilayah/laut tetap teks.
             bn = lab.get("banner_nama")
+            if _kemampuan.negara_tanpa_plakat(lab, beat.get("zoom")):
+                raise TolakBeat(
+                    f"{kode}: label negara {lab['teks']!r} tanpa "
+                    "banner_nama di zoom kontinu (juga dari "
+                    "dataset_geometri_ref; vonis 2026-12-28 17:06)")
             if bn is not None:
                 if lab["kelas"] != "negara":
                     raise TolakBeat(
@@ -1437,6 +1442,11 @@ class Adapter:
                     f"{kode}: EFEK-TAK-TERGAMBAR efek "
                     f"{e.get('jenis')!r} tidak digambar renderer sah "
                     "(kemampuan_renderer)")
+        _tr = _kemampuan.transisi_tak_tergambar(beat)
+        if _tr:
+            self.report["not_measured"].append(
+                f"{kode}: TRANSISI-TAK-TERGAMBAR transisi_masuk "
+                f"{_tr!r} jadi potong langsung (kemampuan_renderer)")
         if beat.get("popup"):
             self.report["not_measured"].append(
                 f"{kode}: POPUP-TAK-TERGAMBAR popup tidak digambar "

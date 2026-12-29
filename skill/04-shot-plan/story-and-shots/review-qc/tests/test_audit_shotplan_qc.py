@@ -6,7 +6,9 @@ import copy
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), *[".."] * 4,
+    "08-qc", "video-qa", "creator", "scripts"))
 import audit_shotplan_qc as A  # noqa: E402
 
 n = 0

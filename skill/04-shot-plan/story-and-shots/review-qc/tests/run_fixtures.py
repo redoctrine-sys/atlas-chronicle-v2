@@ -136,7 +136,7 @@ def main():
                         b["mask_ref"] = [{
                             "negara": n,
                             "ref": (lama.get(n) or {}).get(
-                                "ref", "env/world-vox"),
+                                "ref", "env/mask-abbasid"),
                             "tahun": (lama.get(n) or {}).get(
                                 "tahun", 1258),
                             "kata_pemicu_wash": (
@@ -534,12 +534,13 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-F mode_gerak != derived (highlight=stepped) WARNs, PASS",
                rc == 0 and "mode_gerak" in out and "derived" in out, out)
-        # A6: 10s beat, effects at 0s and 1s -> 9s empty tail WARNs.
+        # A6: 10s beat, effects at 0s and 1s: efek[] tidak digambar
+        # renderer sah, jadi seluruh 10s kosong (kemampuan_renderer).
         m = copy.deepcopy(good); b = m["beats"][1]; b["durasi_detik"] = 10
         b["efek"][0]["mulai"] = 0; b["efek"][1]["mulai"] = 1
         rc, out = probe(manifest=m)
-        expect("04-F jeda kosong terpanjang 9.00s WARNs item 22, PASS",
-               rc == 0 and "jeda kosong terpanjang 9.00s" in out, out)
+        expect("04-F jeda kosong terpanjang 10.00s WARNs item 22, PASS",
+               rc == 0 and "jeda kosong terpanjang 10.00s" in out, out)
         # A4: fungsi_kalimat mismatch WARNs; recorded alasan_visual
         # downgrades to INFO; data family checked.
         m = copy.deepcopy(good); m["beats"][3]["fungsi_kalimat"] = "angka-diperselisihkan"
@@ -1070,7 +1071,11 @@ def main():
         m["beats"][2]["vo"] = ("Kitbuqa crossed on a bridge "
                                "of boats.")
         m["beats"][2]["simbol"] = [dict(_ponton)]
-        rc, out = probe(manifest=m)
+        v = copy.deepcopy(vo)
+        for u in v["unit"]:
+            if u["id_baris"] in m["beats"][2]["baris"]:
+                u["teks_kanon"] = m["beats"][2]["vo"]
+        rc, out = probe(manifest=m, vo_m=v)
         expect("04-I kepung ponton war aksi VO aset terkunci PASSes",
                rc == 0 and "simbol ponton" not in out, out)
         m = copy.deepcopy(good)

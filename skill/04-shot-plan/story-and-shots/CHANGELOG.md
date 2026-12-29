@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.20.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: Urutan pembuka blok lima fase. Gate: label negara dari dataset_geometri_ref wajib plakat (R-24); WARN TRANSISI-TAK-TERGAMBAR (R-22), PASUKAN-MULAI-TAK-DIBACA dan pasukan ber-mulai tidak menutup jeda (R-42), janji.bayar/tanam yang tidak ada di plan (R-48), identitas episode kosong (R-32). Tes dan fixture yang salah jalur dibetulkan (R-13).
+- Why: Koreksi Skipper 2026-12-29 09:53 WIB persis: "jangan still framenya diperbesar, tapi zoom berhentimu ketika screeen menjadi full, atau transisikan ketika udah full diatas dan bawah dari still timeline yang berbentuk kotak cropped lalu menjadi landscape still asli". Rekap R-13, R-22, R-24, R-32, R-42, R-48.
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py: ukuran dan letak kartu relatif ke collage tetap di semua tile; akhir zoom = awal membuka piksel sama; tengah tidak bergeser; akhir = still landscape; tepi collage tidak hitam. test_sisa_aset, test_penanda_uji, test_preflight_plan PASS. test_kemampuan_renderer: tiap temuan punya kasus gagal.
+
 ## [2.19.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

@@ -2,9 +2,13 @@
 python3 -B -m unittest -v test_gabung_config   (dari folder configs-tipis)
 """
 import copy
+import os
+import sys
 import unittest
 
-import gabung_config as G
+sys.path.insert(0, os.path.join(os.path.dirname(
+    os.path.abspath(__file__)), "..", "..", "creator", "scripts"))
+import gabung_config as G  # noqa: E402
 
 LAMA = range(1, 25)
 CELAH = ('panel.pan_margin', 'fixes.terrarium')

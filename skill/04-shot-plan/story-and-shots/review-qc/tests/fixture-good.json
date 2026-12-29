@@ -136,6 +136,7 @@
    "urutan_blok": [
     "rel-timeline",
     "match-zoom-tile-blok",
+    "buka-still-landscape",
     "still-layar-penuh",
     "world-non-wash"
    ],
@@ -161,8 +162,12 @@
       "durasi_detik": 1.5
      },
      {
+      "nama": "buka-still-landscape",
+      "durasi_detik": 0.5
+     },
+     {
       "nama": "still-layar-penuh",
-      "durasi_detik": 1
+      "durasi_detik": 0.5
      },
      {
       "nama": "world-non-wash",
@@ -277,8 +282,30 @@
      "alasan": "tidak ada pin kota ditampilkan di beat ini"
     },
     "coa": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada CoA ditampilkan di beat ini"
+     "status": "dipakai",
+     "ref": "shield-abbasid-flag-coa",
+     "trigger": "plakat banner-nama ABBASID (bahan sumber CoA)",
+     "ukuran": [
+      34,
+      44
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + pin kota Baghdad"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/wilayah §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
+      }
+     },
+     "zoom_frame_km": 800
     },
     "data-sheets": {
      "status": "tidak-dipakai",
@@ -542,7 +569,19 @@
       44.9,
       35.1
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "banner_nama": {
+      "party": "abbasid",
+      "coa_id": "shield-abbasid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       45,
+       105,
+       185
+      ],
+      "lebar_px": 336,
+      "sumber_coa": "coa"
+     }
     },
     {
      "kelas": "sungai",
@@ -919,7 +958,7 @@
    "mask_ref": [
     {
      "negara": "abbasid",
-     "ref": "env/world-vox",
+     "ref": "env/mask-abbasid",
      "tahun": 1258,
      "kata_pemicu_wash": "Baghdad"
     }

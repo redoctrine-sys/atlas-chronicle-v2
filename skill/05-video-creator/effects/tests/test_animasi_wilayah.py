@@ -14,8 +14,11 @@ import sys
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from mapstyle import animasi_wilayah as AW  # noqa: E402
+_SKILL = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      '..', '..', '..')
+for _d in ('05-video-creator/effects',):
+    sys.path.insert(0, os.path.join(_SKILL, _d, 'creator', 'scripts'))
+import animasi_wilayah as AW  # noqa: E402
 
 W, H = 960, 540
 BASE = Image.new('RGB', (W, H), (240, 225, 190))

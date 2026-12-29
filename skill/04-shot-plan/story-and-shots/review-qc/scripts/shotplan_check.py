@@ -737,49 +737,7 @@ def check_furniture(k, b, fails, warns, held, stage):
     # positioning label negara yang sudah ada, mengganti
     # font teks polos negara di world map zoom kontinu;
     # label wilayah/laut/geografi tetap teks polos.
-    for _lab in b.get("labels") or []:
-        if not isinstance(_lab, dict):
-            continue
-        _bn = _lab.get("banner_nama")
-        if _bn is not None and _lab.get("kelas") != "negara":
-            fails.append(f"{k}: label {_lab.get('teks')!r} kelas "
-                         f"{_lab.get('kelas')!r} banner_nama "
-                         "ditolak; plakat hanya country label "
-                         "kelas negara, wilayah/laut tetap teks "
-                         "polos (vonis 2026-12-28 17:06)")
-        elif _bn is not None and (not isinstance(_bn, dict)
-                or not _bn.get("party") or not _bn.get("coa_id")
-                or _bn.get("checklist_coa") is not True
-                or _bn.get("sumber_coa") not in ("coa", "flag")
-                or not isinstance(_bn.get("lebar_px"),
-                                  (int, float))
-                or _bn["lebar_px"] <= 0):
-            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
-                         "banner_nama wajib {party, coa_id, "
-                         "checklist_coa: true, sumber_coa: "
-                         "coa|flag, lebar_px > 0} "
-                         "(aturan banner-CoA 2026-12-28 16:44; "
-                         "sumber_coa agar inventaris bahan "
-                         "sumber jujur, vonis 2026-12-28 17:26 "
-                         "\"Betulkan\")")
-        elif _bn is not None and validasi_coa_party(
-                _bn.get("party"), _bn.get("coa_id"),
-                _bn.get("sumber_coa")):
-            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
-                         "banner_nama " + validasi_coa_party(
-                             _bn.get("party"), _bn.get("coa_id"),
-                             _bn.get("sumber_coa"))
-                         + " (B4/C1 review Sonnet raw1-5, "
-                         "vonis Skipper 2026-12-28 18:42)")
-        elif _bn is None and _lab.get("kelas") == "negara" \
-                and zoom_jenis == "kontinu" \
-                and (b.get("zoom") or {}).get("gerak") == "zoom-in":
-            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
-                         "tanpa banner_nama di zoom kontinu; "
-                         "country label world map zoom memakai "
-                         "plakat banner-nama di positioning label "
-                         "negara yang sama, bukan font teks polos "
-                         "(vonis 2026-12-28 17:06)")
+    _cek_banner_nama(k, b.get("labels"), b, fails)
     simbol_jenis = {s.get("jenis") for s in b["simbol"]
                     if isinstance(s, dict)} \
         if isinstance(b.get("simbol"), list) else set()
@@ -1637,6 +1595,50 @@ def _cek_geo_mask(k, negara, ref, assets):
     return [f"{k}: {g}" for g in
             cek_geo(geo_dari_entri(entri), f"{negara!r} {ref!r}")]
 
+def _cek_banner_nama(k, labels, b, fails):
+    """Aturan plakat banner-nama untuk label inline maupun dataset."""
+    for _lab in labels if isinstance(labels, list) else []:
+        if not isinstance(_lab, dict):
+            continue
+        _bn = _lab.get("banner_nama")
+        if _bn is not None and _lab.get("kelas") != "negara":
+            fails.append(f"{k}: label {_lab.get('teks')!r} kelas "
+                         f"{_lab.get('kelas')!r} banner_nama "
+                         "ditolak; plakat hanya country label "
+                         "kelas negara, wilayah/laut tetap teks "
+                         "polos (vonis 2026-12-28 17:06)")
+        elif _bn is not None and (not isinstance(_bn, dict)
+                or not _bn.get("party") or not _bn.get("coa_id")
+                or _bn.get("checklist_coa") is not True
+                or _bn.get("sumber_coa") not in ("coa", "flag")
+                or not isinstance(_bn.get("lebar_px"),
+                                  (int, float))
+                or _bn["lebar_px"] <= 0):
+            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
+                         "banner_nama wajib {party, coa_id, "
+                         "checklist_coa: true, sumber_coa: "
+                         "coa|flag, lebar_px > 0} "
+                         "(aturan banner-CoA 2026-12-28 16:44; "
+                         "sumber_coa agar inventaris bahan "
+                         "sumber jujur, vonis 2026-12-28 17:26 "
+                         "\"Betulkan\")")
+        elif _bn is not None and validasi_coa_party(
+                _bn.get("party"), _bn.get("coa_id"),
+                _bn.get("sumber_coa")):
+            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
+                         "banner_nama " + validasi_coa_party(
+                             _bn.get("party"), _bn.get("coa_id"),
+                             _bn.get("sumber_coa"))
+                         + " (B4/C1 review Sonnet raw1-5, "
+                         "vonis Skipper 2026-12-28 18:42)")
+        elif _kemampuan.negara_tanpa_plakat(_lab, b.get("zoom")):
+            fails.append(f"{k}: label negara {_lab.get('teks')!r} "
+                         "tanpa banner_nama di zoom kontinu; "
+                         "country label world map zoom memakai "
+                         "plakat banner-nama di positioning label "
+                         "negara yang sama, bukan font teks polos "
+                         "(vonis 2026-12-28 17:06)")
+
 def _cek_labels_pin_jalan(k, geo, b, stage, fails, warns, held,
                           assets, sumber, mode_uji=False):
     """labels/pin/jalan bergeometri (inline atau dataset)."""
@@ -1991,6 +1993,8 @@ def check_geometri_renderer(k, b, stage, fails, warns, held,
         ds = entry.get("dataset") if isinstance(entry, dict) \
             else None
         if isinstance(ds, dict):
+            if b.get("peran") == "peta":
+                _cek_banner_nama(k, ds.get("labels"), b, fails)
             _cek_labels_pin_jalan(k, ds, b, stage, fails, warns,
                                   held, assets,
                                   f"dataset {dataset_ref}",
@@ -3062,6 +3066,28 @@ def check_hook_janji_aksi(m, beats, warns):
                              "tanpa bayar/motif tidak terbaca [TEST "
                              "Opus 2026-12-28: warns, does not hold "
                              "gate]")
+    # Kode pembayar/penanam di blok ini wajib ada di plan ini; kode
+    # blok lain tidak bisa dicek dari satu plan (R-48).
+    kode_plan = {x for b in beats for x in
+                 [b.get("kode"), *(b.get("baris") if isinstance(
+                     b.get("baris"), list) else [])]
+                 if isinstance(x, str)}
+    blok_plan = {x.rsplit("-", 1)[0] for x in kode_plan if "-" in x}
+    for j in janji or []:
+        for fld in ("tanam", "bayar"):
+            isi = j.get(fld) if isinstance(j, dict) else None
+            if not _teks_isi(isi) or isi in kode_plan:
+                continue
+            if not re.fullmatch(r"[A-Za-z]+\d*-?\d+[a-z]?", isi):
+                warns.append(f"janji {j.get('id')!r}.{fld} {isi!r} bukan "
+                             "kode beat/baris: pembayarnya tidak bisa "
+                             "dicek [TEST 2026-12-29: warns, does not "
+                             "hold gate]")
+            elif isi.rsplit("-", 1)[0] in blok_plan:
+                warns.append(f"janji {j.get('id')!r}.{fld} {isi!r} tidak "
+                             "ada di plan ini: janji tak terbayar/"
+                             "tertanam [TEST 2026-12-29: warns, does "
+                             "not hold gate]")
     janji_map = {j["id"]: j for j in janji or []
                  if isinstance(j, dict) and _teks_isi(j.get("id"))}
     for b in beats:
@@ -3190,6 +3216,12 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                 and th[0] <= th[1]):
             fails.append(f"header: tahun_episode {th!r} bukan "
                          "[awal, akhir] int")
+    elif type(m.get("episode")) is int and m["episode"] >= 2 \
+            and not m.get("episode_id"):
+        warns.append("header: tahun_episode/episode_id kosong; nomor "
+                     f"episode {m['episode']} saja tidak membuktikan "
+                     "data Rel Timeline itu milik episode ini [TEST: "
+                     "warns, does not hold gate]")
     # Pembuka blok Rel Timeline (vonis Skipper 2026-12-28 20:27);
     # blok prolog tetap diurus check_rel_prolog (model terkunci).
     blok = m.get("blok")
@@ -3546,16 +3578,19 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
             # Hanya titik TERGAMBAR mengisi jeda (kemampuan_renderer,
             # Opus 2026-12-28 + review Sonnet): efek[]/popup
             # tidak-tergambar dan pasukan wujud blok (held, belum
-            # digambar renderer sah) tidak jadi titik; pasukan
-            # beraksi ber-mulai selain blok jadi titik.
+            # digambar renderer sah) tidak jadi titik.
+            # pasukan[].mulai tidak dibaca adapter maupun renderer:
+            # pasukan hadir sejak frame pertama, jadi bukan
+            # informasi baru di detik itu (R-42, 2026-12-29).
             if dur:
                 points = sorted(mulai_list)
-                for p_ in b["pasukan"] if isinstance(b.get("pasukan"), list) else []:
-                    if (isinstance(p_, dict) and is_num(p_.get("mulai"))
-                            and 0 <= p_["mulai"] < dur
-                            and p_.get("wujud") != "blok"
-                            and (p_.get("gerak") is True or p_.get("kontak") is True)):
-                        points.append(float(p_["mulai"]))
+                if any(isinstance(p_, dict) and is_num(p_.get("mulai"))
+                       for p_ in b.get("pasukan") or []):
+                    warns.append(f"{k}: PASUKAN-MULAI-TAK-DIBACA "
+                                 "pasukan[].mulai tidak dibaca renderer "
+                                 "sah dan tidak dihitung pengisi jeda "
+                                 "kosong [TEST: warns, does not hold "
+                                 "gate]")
                 points.sort()
                 gaps = [points[0] if points else dur]
                 gaps += [y - x for x, y in zip(points, points[1:])]
@@ -3702,6 +3737,11 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         # 15 join reasons + eye-flow anchor (rel joins are locked, exempt)
         if b.get("peran") != "rel":
             tm = b.get("transisi_masuk") if isinstance(b.get("transisi_masuk"), dict) else {}
+            if _kemampuan.transisi_tak_tergambar(b):
+                warns.append(f"{k}: TRANSISI-TAK-TERGAMBAR transisi_masuk "
+                             f"{tm.get('jenis')!r} jadi potong langsung di "
+                             "video (kemampuan_renderer) [TEST: warns, does "
+                             "not hold gate]")
             if tm.get("alasan") not in ALASAN_SAMBUNGAN:
                 warns.append(f"{k}: transisi_masuk.alasan {tm.get('alasan')!r} not in "
                              f"{sorted(ALASAN_SAMBUNGAN)} [TEST item 15: warns, does not hold gate]")

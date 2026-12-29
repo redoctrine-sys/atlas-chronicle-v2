@@ -33,6 +33,13 @@ def jalan(*a):
                        text=True)
     return r.returncode, r.stdout + r.stderr
 
+# Entri uji yang lengkap: catatan kerja, sha256, dan lisensi wajib ada.
+LENGKAP = {"sha256": "0" * 64, "licence": "own code", "source": "tes",
+           "catatan_kerja": dict(
+               dict.fromkeys(("siapa", "diminta", "alat", "cara",
+                              "diperiksa"), "fixture tes"),
+               tanggal="2026-12-29", versi_repo="0000000")}
+
 
 def siapkan(d, status="LOCKED fixture"):
     Image.new("RGB", (1920, 1080), (90, 60, 30)).save(
@@ -40,8 +47,9 @@ def siapkan(d, status="LOCKED fixture"):
     plan = {"blok": "B2", "episode": 2, "fps": 24, "beats": [
         {"kode": "B2-S", "peran": "still", "mode_still": "fullscreen",
          "aset_ref": "uji/still", "durasi_detik": 0.5}]}
-    aset = [{"id": "uji/still", "path": os.path.join(d, "still.png"),
-             "status": status, "licence_status": "own-code"}]
+    aset = [dict(LENGKAP, id="uji/still",
+                 path=os.path.join(d, "still.png"),
+                 status=status, licence_status="own-code")]
     for n, isi in (("plan.json", plan), ("aset.json", aset),
                    ("bukti.json", {"gate": "G-SHOT"})):
         json.dump(isi, open(os.path.join(d, n), "w"))

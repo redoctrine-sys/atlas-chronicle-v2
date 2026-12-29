@@ -15,8 +15,8 @@
   "mask": "TEST",
   "banner": "UJI"
  },
- "naskah_sha256": "040d363931ecf5fde2b3b9223457b122f68ec3e92c73fd07796be9287cca9e09",
- "vo_manifest": "skill/02-voice-over/vo-production/result/20261229-baghdad-vo-production-vo-manifest-blok05-v1.1.0.json",
+ "naskah_sha256": "c9aff6d29aa98b7e03b2ad0d63792f4b1d67f91cc7da67f223659cbee317dfdc",
+ "vo_manifest": "skill/02-voice-over/vo-production/result/20261229-baghdad-vo-production-vo-manifest-blok05-v1.2.0.json",
  "aset_manifest": "skill/03-raw-asset/{environment,rel-timeline,banner-label,shield,city-pin,still,data-sheets}/result/MANIFEST.json",
  "baris_wajib": [
   "JN4",
@@ -76,7 +76,7 @@
    "beda_saat_bayar": "pelindung dan khalifah mati, al-Tusi mengukur planet"
   }
  ],
- "catatan": "Shot plan Blok 5 Baghdad II (air, buku, observatorium 1258-1260) dari naskah terkunci v2.10 sha 040d3639. DRAFT: still/kartu/scroll-isi/layer banner-nama Mongol masih celah create bernama, panel DEM UJI, mask TEST, collage/tile TEST. JN5 milik pembuka Blok 6, tidak masuk blok ini. v1.1.0: pembuka lima fase, durasi beat dan kartu subtitle mengikuti rekaman VO, mask Mercator UJI. v1.2.0: kota, sungai, dan jalan peta lulus cek fakta; label alam otomatis. v1.3.0: wash Mongol sesudah jatuhnya Baghdad memuat Irak; zoom B5-04 dan B5-06 sepanjang narasi; Tigris dan Efrat menyala di kata water, beat itu ditahan 0,8 detik supaya sorotnya sempat terlihat. v1.4.0: waktu subtitle, wash, jalur, dan sungai mengikuti jeda rekaman (vo-manifest v1.1.0), bukan jumlah huruf. v1.5.0 [UJI]: transisi kartu tokoh (B5-02 dan B5-12 layar penuh, B5-10 al-Tusi di peta); al-Tusi diperkenalkan layar penuh di B3-02, jadi dua kemunculannya di blok ini pengulangan; plakat MONGOL EMPIRE B5-10 ke selatan supaya kartu punya tempat. v1.6.0 [UJI]: B5-02 kartu mendatar; B5-10 kartu tegak al-Tusi; B5-11 ruang dalam observatorium; B5-12 still, bukan kartu; nyala Tigris di B5-04 padam di kata known. Tabel narasi 28 baris [LOCKED]: lihat kunci_narasi.",
+ "catatan": "Shot plan Blok 5 Baghdad II (air, buku, observatorium 1258-1260) dari naskah terkunci v2.10 sha 040d3639. DRAFT: still/kartu/scroll-isi/layer banner-nama Mongol masih celah create bernama, panel DEM UJI, mask TEST, collage/tile TEST. JN5 milik pembuka Blok 6, tidak masuk blok ini. v1.1.0: pembuka lima fase, durasi beat dan kartu subtitle mengikuti rekaman VO, mask Mercator UJI. v1.2.0: kota, sungai, dan jalan peta lulus cek fakta; label alam otomatis. v1.3.0: wash Mongol sesudah jatuhnya Baghdad memuat Irak; zoom B5-04 dan B5-06 sepanjang narasi; Tigris dan Efrat menyala di kata water, beat itu ditahan 0,8 detik supaya sorotnya sempat terlihat. v1.4.0: waktu subtitle, wash, jalur, dan sungai mengikuti jeda rekaman (vo-manifest v1.1.0), bukan jumlah huruf. v1.5.0 [UJI]: transisi kartu tokoh (B5-02 dan B5-12 layar penuh, B5-10 al-Tusi di peta); al-Tusi diperkenalkan layar penuh di B3-02, jadi dua kemunculannya di blok ini pengulangan; plakat MONGOL EMPIRE B5-10 ke selatan supaya kartu punya tempat. v1.6.0 [UJI]: B5-02 kartu mendatar; B5-10 kartu tegak al-Tusi; B5-11 ruang dalam observatorium; B5-12 still, bukan kartu; nyala Tigris di B5-04 padam di kata known. Tabel narasi 28 baris [LOCKED]: lihat kunci_narasi. Naskah v2.11 (kalimat blok 5 sama dengan v2.10).",
  "kunci_narasi": {
   "status": "LOCKED",
   "vonis": "Skipper 2026-12-29 16:09 WIB \"Oke setuju\", atas saran: tabel 28 barisnya dikunci",
@@ -507,8 +507,28 @@
    "aset_ref": null,
    "celah_aset": {
     "aset": "still pasar Baghdad dibuka lagi 1258",
-    "alasan": "still blok-05 yang ada adalah calon rel/blok UJI, bukan still pasar beat ini; still pasar belum digenerate",
-    "keputusan_fallback": "tidak ada fallback; generate still baru lalu QC, beat HELD sampai aset ada"
+    "alasan": "gambarnya sudah ada dan disetujui Skipper 2026-12-29 11:43 WIB, berkasnya di folder kerja di luar repo (lihat calon); belum masuk MANIFEST 03",
+    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya masuk MANIFEST 03",
+    "calon": [
+     {
+      "name": "B5-01-still-pasar-UJI.jpg",
+      "size": 925184,
+      "sha256": "dfd975426f953e0c2a29fb8b99bca62c5a9de61eb8dffafbf7b41049db21d196",
+      "licence": "AI generated (project)",
+      "gambar_ai": true,
+      "status": "UJI: disetujui dilihat Skipper 2026-12-29 11:43 WIB (\"Setuju semua gambar\"), masih boleh diganti",
+      "source": "Muse, media.image_gen",
+      "catatan_kerja": {
+       "siapa": "Muse (Kowalski)",
+       "tanggal": "2026-12-29, diserahkan 11:10 WIB",
+       "diminta": "\"Ninta dulu gapapa. Tapi gausah render penuh dulu.\" (Skipper 2026-12-29 10:50 WIB)",
+       "alat": "media.image_gen; tulisan \"AI generated\" ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1258, pagi, pedagang tersisa membuka toko pertama di pasar yang dijarah, kios kayu, barang sedikit, keranjang terguling; tanpa mayat, api, pasukan",
+       "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+       "diperiksa": "Muse: tanpa glif, tanpa anakronisme (review_kontinuitas); Claude: tulisan AI terbaca di klip; Skipper melihat gambarnya"
+      }
+     }
+    ]
    },
    "still": {
     "file": null,
@@ -831,7 +851,103 @@
    "celah_aset": {
     "aset": "kartu mendatar Doquz Khatun",
     "alasan": "gambar UJI dari Muse 2026-12-29 sudah ada di folder kerja, menunggu vonis Skipper sebelum masuk MANIFEST 03",
-    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya disetujui"
+    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya disetujui",
+    "calon": [
+     {
+      "name": "B5-02-kartu-doquz-khatun-mendatar-UJI.png",
+      "size": 6685490,
+      "sha256": "180dc5f3db6017555e96ac7f9eec90d536f60a76979d52e3138600cef8f6d8d5",
+      "status": "UJI: belum divonis Skipper",
+      "status_kunci": "UJI",
+      "licence": "AI generated (project)",
+      "source": "Muse zip25, 1-doquz-khatun-fullscreen-UJI.png",
+      "gambar_ai": true,
+      "label_ai": {
+       "teks": "AI generated",
+       "kotak": [
+        22,
+        22,
+        258,
+        77
+       ]
+      },
+      "kotak_kartu": {
+       "nama": [
+        1650,
+        319,
+        2490,
+        435
+       ],
+       "deskripsi": [
+        [
+         1774,
+         459,
+         2485,
+         540
+        ],
+        [
+         1319,
+         543,
+         2486,
+         624
+        ]
+       ],
+       "wajah": [
+        785,
+        225,
+        832,
+        305
+       ]
+      },
+      "tokoh_id": "doquz-khatun",
+      "catatan_kerja": {
+       "siapa": "Muse (Kowalski)",
+       "tanggal": "2026-12-29, diserahkan 15:38 WIB",
+       "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB)",
+       "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 2560x1440, wajah dan busana mengikuti kartu tegak v8, nama dan deskripsi di langit kanan atas, 160 px terbawah (skala 1080) tanpa teks",
+       "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+       "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
+      }
+     },
+     {
+      "name": "kartu-doquz-khatun-tegak-v8-UJI.png",
+      "size": 2873793,
+      "sha256": "115f563d4587f4461ec37b3b56988db137cd2187491cb74c3e9e14ed62cac4d7",
+      "status": "UJI: belum divonis Skipper",
+      "status_kunci": "UJI",
+      "licence": "AI generated (project)",
+      "source": "Muse zip25, 5-doquz-khatun-kartu-tegak-v8-UJI.png",
+      "gambar_ai": true,
+      "label_ai": {
+       "teks": "AI generated",
+       "kotak": [
+        531,
+        1922,
+        751,
+        1967
+       ]
+      },
+      "kotak_kartu": {
+       "pelat": [
+        72,
+        78,
+        698,
+        292
+       ]
+      },
+      "tokoh_id": "doquz-khatun",
+      "catatan_kerja": {
+       "siapa": "Muse (Kowalski)",
+       "tanggal": "2026-12-29, diserahkan 15:38 WIB",
+       "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB)",
+       "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 768x1984, plakat nama di atas, hadap samping, bawah bersih",
+       "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+       "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
+      }
+     }
+    ]
    }
   },
   {
@@ -3534,8 +3650,28 @@
    "aset_ref": null,
    "celah_aset": {
     "aset": "still guru mengajar lagi di Baghdad",
-    "alasan": "still perpustakaan/guru mengajar beat ini belum digenerate",
-    "keputusan_fallback": "tidak ada fallback; generate still baru lalu QC, beat HELD sampai aset ada"
+    "alasan": "gambarnya sudah ada dan disetujui Skipper 2026-12-29 11:43 WIB, berkasnya di folder kerja di luar repo (lihat calon); belum masuk MANIFEST 03",
+    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya masuk MANIFEST 03",
+    "calon": [
+     {
+      "name": "B5-05-still-guru-UJI.jpg",
+      "size": 820249,
+      "sha256": "80a2c463db74d49963986dc31de4e013e8d4ddb19856b190fb60e807f32a068f",
+      "licence": "AI generated (project)",
+      "gambar_ai": true,
+      "status": "UJI: disetujui dilihat Skipper 2026-12-29 11:43 WIB (\"Setuju semua gambar\"), masih boleh diganti",
+      "source": "Muse, media.image_gen",
+      "catatan_kerja": {
+       "siapa": "Muse (Kowalski)",
+       "tanggal": "2026-12-29, diserahkan 11:10 WIB",
+       "diminta": "\"Ninta dulu gapapa. Tapi gausah render penuh dulu.\" (Skipper 2026-12-29 10:50 WIB)",
+       "alat": "media.image_gen; tulisan \"AI generated\" ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1260, guru mengajar murid melingkar, rak perpustakaan sebagian kosong, gulungan tertutup polos; tanpa sungai hitam",
+       "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+       "diperiksa": "Muse: tanpa glif, tanpa anakronisme (review_kontinuitas); Claude: tulisan AI terbaca di klip; Skipper melihat gambarnya"
+      }
+     }
+    ]
    },
    "still": {
     "file": null,
@@ -4979,8 +5115,28 @@
    "aset_ref": null,
    "celah_aset": {
     "aset": "still menggali kanal berlumpur dengan tangan",
-    "alasan": "still gali kanal beat ini belum digenerate",
-    "keputusan_fallback": "tidak ada fallback; generate still baru lalu QC, beat HELD sampai aset ada"
+    "alasan": "gambarnya sudah ada dan disetujui Skipper 2026-12-29 11:43 WIB, berkasnya di folder kerja di luar repo (lihat calon); belum masuk MANIFEST 03",
+    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya masuk MANIFEST 03",
+    "calon": [
+     {
+      "name": "B5-07-still-gali-kanal-UJI.jpg",
+      "size": 892190,
+      "sha256": "930e0700bbbc0b9d5d20a0b59f1fb10d12348a59eb5813a033fab868162b929f",
+      "licence": "AI generated (project)",
+      "gambar_ai": true,
+      "status": "UJI: disetujui dilihat Skipper 2026-12-29 11:43 WIB (\"Setuju semua gambar\"), masih boleh diganti",
+      "source": "Muse, media.image_gen",
+      "catatan_kerja": {
+       "siapa": "Muse (Kowalski)",
+       "tanggal": "2026-12-29, diserahkan 11:10 WIB",
+       "diminta": "\"Ninta dulu gapapa. Tapi gausah render penuh dulu.\" (Skipper 2026-12-29 10:50 WIB)",
+       "alat": "media.image_gen; tulisan \"AI generated\" ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1258, warga menggali lumpur kanal dengan tangan ke keranjang anyaman; tanpa pasukan, mesin, api",
+       "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+       "diperiksa": "Muse: tanpa glif, tanpa anakronisme (review_kontinuitas); Claude: tulisan AI terbaca di klip; Skipper melihat gambarnya"
+      }
+     }
+    ]
    },
    "still": {
     "file": null,
@@ -5297,8 +5453,28 @@
    "aset_ref": null,
    "celah_aset": {
     "aset": "still ladang mulai kosong, tangan berkurang",
-    "alasan": "still ladang kosong beat ini belum digenerate",
-    "keputusan_fallback": "tidak ada fallback; generate still baru lalu QC, beat HELD sampai aset ada"
+    "alasan": "gambarnya sudah ada dan disetujui Skipper 2026-12-29 11:43 WIB, berkasnya di folder kerja di luar repo (lihat calon); belum masuk MANIFEST 03",
+    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya masuk MANIFEST 03",
+    "calon": [
+     {
+      "name": "B5-09-still-ladang-kosong-UJI.jpg",
+      "size": 943563,
+      "sha256": "cb0e1a177c9f70079de933cc5b957cd8e532cbf2eda196905b14281827d6206a",
+      "licence": "AI generated (project)",
+      "gambar_ai": true,
+      "status": "UJI: disetujui dilihat Skipper 2026-12-29 11:43 WIB (\"Setuju semua gambar\"), masih boleh diganti",
+      "source": "Muse, media.image_gen",
+      "catatan_kerja": {
+       "siapa": "Muse (Kowalski)",
+       "tanggal": "2026-12-29, diserahkan 11:10 WIB",
+       "diminta": "\"Ninta dulu gapapa. Tapi gausah render penuh dulu.\" (Skipper 2026-12-29 10:50 WIB)",
+       "alat": "media.image_gen; tulisan \"AI generated\" ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: blok gaya wajib still-rules ST-04 kata demi kata + larangan glif ST-19, 2048x1152, percobaan pertama, adegan: Baghdad 1259, ladang mulai kosong, kanal berlumpur, tanah retak, pekerja jauh sangat sedikit; tanpa mayat, api",
+       "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+       "diperiksa": "Muse: tanpa glif, tanpa anakronisme (review_kontinuitas); Claude: tulisan AI terbaca di klip; Skipper melihat gambarnya"
+      }
+     }
+    ]
    },
    "still": {
     "file": null,
@@ -6746,7 +6922,46 @@
     "celah_aset": {
      "aset": "kartu tegak al-Tusi",
      "alasan": "gambar UJI dari Muse 2026-12-29 sudah ada di folder kerja, menunggu vonis Skipper sebelum masuk MANIFEST 03",
-     "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya disetujui"
+     "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya disetujui",
+     "calon": [
+      {
+       "name": "B5-10-kartu-al-tusi-tegak-UJI.png",
+       "size": 2992637,
+       "sha256": "b04a23533e181b696604e133cee389b21dd84a8d1b32dd3530cff1d47c8bf477",
+       "status": "UJI: belum divonis Skipper",
+       "status_kunci": "UJI",
+       "licence": "AI generated (project)",
+       "source": "Muse zip25, 2-al-tusi-kartu-tegak-UJI.png",
+       "gambar_ai": true,
+       "label_ai": {
+        "teks": "AI generated",
+        "kotak": [
+         531,
+         1922,
+         751,
+         1967
+        ]
+       },
+       "kotak_kartu": {
+        "pelat": [
+         72,
+         78,
+         698,
+         292
+        ]
+       },
+       "tokoh_id": "al-tusi",
+       "catatan_kerja": {
+        "siapa": "Muse (Kowalski)",
+        "tanggal": "2026-12-29, diserahkan 15:38 WIB",
+        "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB)",
+        "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
+        "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 768x1984, model kartu Doquz Khatun v8: plakat nama di atas, hadap samping, sorban putih, jubah cokelat, bola armiler di samping",
+        "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+        "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
+       }
+      }
+     ]
     }
    }
   },
@@ -6901,7 +7116,37 @@
    "celah_aset": {
     "aset": "still ruang dalam observatorium Maragha",
     "alasan": "gambar UJI dari Muse 2026-12-29 sudah ada di folder kerja, menunggu vonis Skipper sebelum masuk MANIFEST 03",
-    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya disetujui"
+    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya disetujui",
+    "calon": [
+     {
+      "name": "B5-11-still-observatorium-UJI.png",
+      "size": 4673484,
+      "sha256": "d4afec3548ac04511c98455a05630686570e91e7b11051b13683267db3ead745",
+      "status": "UJI: belum divonis Skipper",
+      "status_kunci": "UJI",
+      "licence": "AI generated (project)",
+      "source": "Muse zip25, 3-b5-11-observatorium-maragha-UJI.png",
+      "gambar_ai": true,
+      "label_ai": {
+       "teks": "AI generated",
+       "kotak": [
+        1837,
+        1089,
+        2031,
+        1137
+       ]
+      },
+      "catatan_kerja": {
+       "siapa": "Muse (Kowalski)",
+       "tanggal": "2026-12-29, diserahkan 15:38 WIB",
+       "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB)",
+       "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 2048x1152, bagian dalam observatorium Maragha: al-Tusi, cendekiawan, rak buku, bola armiler, globe langit, kuadran besar di dinding; tanpa teleskop",
+       "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+       "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
+      }
+     }
+    ]
    }
   },
   {
@@ -7062,7 +7307,37 @@
    "celah_aset": {
     "aset": "still al-Tusi mengukur planet",
     "alasan": "gambar UJI dari Muse 2026-12-29 sudah ada di folder kerja, menunggu vonis Skipper sebelum masuk MANIFEST 03",
-    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya disetujui"
+    "keputusan_fallback": "tidak ada fallback; beat HELD sampai gambarnya disetujui",
+    "calon": [
+     {
+      "name": "B5-12-still-al-tusi-planet-UJI.png",
+      "size": 4569285,
+      "sha256": "80b763faec491c589f9ab7953d338464f2e932b0f9b16a32a5b5fedba7cc61cb",
+      "status": "UJI: belum divonis Skipper",
+      "status_kunci": "UJI",
+      "licence": "AI generated (project)",
+      "source": "Muse b5-12-al-tusi-kuadran-v4-UJI.png; salinan folder proyek (metadata ditambah), sha256 aslinya 9f08191367c3911572fa53a96cd80bdd338817a14e849e003cbdfd838cfb1f40",
+      "gambar_ai": true,
+      "label_ai": {
+       "teks": "AI generated",
+       "kotak": [
+        1837,
+        1089,
+        2031,
+        1137
+       ]
+      },
+      "catatan_kerja": {
+       "siapa": "Muse (Kowalski)",
+       "tanggal": "2026-12-29, diserahkan 15:55 WIB",
+       "diminta": "\"Kamu mjnta ke muse aja\" (Skipper 2026-12-29 15:35 WIB); \"Perbaiki\" alat bidiknya (15:44 WIB)",
+       "alat": "tidak diketahui: nama alat gambar tidak ditulis di catatan Muse; nama, deskripsi, dan tulisan AI ditambahkan dengan kode",
+       "cara": "tidak diketahui: prompt utuh tidak diserahkan. Yang tercatat: digenerate dari nol, 2048x1152, versi 4: al-Tusi malam hari membidik planet dengan kuadran, alidade berhenti di tepi kuadran, lampu minyak terbuka, cemara; tanpa teleskop, tanpa lampu kaca, tanpa palem",
+       "versi_repo": "tidak diketahui: dibuat Muse di luar clone repo ini",
+       "diperiksa": "Muse: review_kontinuitas lulus; Claude: dilihat per detik di klip blok 5, tulisan AI dan nama utuh. Belum divonis Skipper"
+      }
+     }
+    ]
    }
   }
  ]

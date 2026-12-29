@@ -33,9 +33,16 @@ verdict class: usage fails NOT MEASURED until a human classifies it.
 Per-beat raw-asset inventory schema (03 home, 04 checker enforces):
 see asset-manifest-contract.md "Skema inventaris per beat".
 """
+import argparse
+import datetime
+import glob
 import hashlib
+import json
 import os
 import re
+import shlex
+import subprocess
+import sys
 
 ALLOWED_LICENCE = {"own-code", "own-generated", "generated-ledger",
                    "ofl-1.1", "cc-by-4.0", "cc0-1.0", "pd",
@@ -289,3 +296,309 @@ def verify_asset_file(path, entry):
     if want_size is not None and len(blob) != want_size:
         return "size mismatch with file"
     return None
+
+
+# --- catatan kerja -------------------------------------------------------
+# Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan.
+# Harusnya tetap bisa di record". Bentuk dan contohnya:
+# asset-manifest-contract.md "Catatan kerja".
+
+CATATAN = {
+    "siapa": "orang atau agent yang mengerjakan",
+    "tanggal": "TTTT-BB-HH, jam bila tahu",
+    "diminta": "permintaan yang dikerjakan, kata aslinya bila ada",
+    "alat": "program, model, atau situs yang dipakai, dengan versinya",
+    "cara": "perintah atau prompt persis, utuh, supaya bisa diulang",
+    "versi_repo": "commit repo yang dipakai waktu mengerjakan",
+    "diperiksa": "siapa yang memeriksa, dengan cara apa, hasilnya",
+}
+AKAR = os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))))
+# Aset yang sudah ada sebelum aturan ini, 12 huruf awal sha256-nya.
+# Daftar ini hanya boleh mengecil.
+SEBELUM_CATATAN = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "aset-sebelum-catatan.txt")
+_SEBELUM = None
+_RE_TAK_TAHU = re.compile(r"^tidak diketahui\b[\s:,-]*(.*)$", re.I | re.S)
+
+
+def sebelum_catatan():
+    global _SEBELUM
+    if _SEBELUM is None:
+        with open(SEBELUM_CATATAN, encoding="utf-8") as fh:
+            _SEBELUM = {x for baris in fh if not baris.startswith("#")
+                        for x in baris.split()}
+    return _SEBELUM
+
+
+def tak_diketahui(nilai):
+    return bool(_RE_TAK_TAHU.match(str(nilai or "").strip()))
+
+
+def kurang_catatan(catatan):
+    """[galat] satu objek catatan_kerja. Yang tidak diketahui boleh
+    ditulis "tidak diketahui: <sebabnya>", tidak boleh dikosongkan."""
+    if not isinstance(catatan, dict):
+        return ["catatan_kerja tidak ada"]
+    out = []
+    for k, arti in CATATAN.items():
+        v = catatan.get(k)
+        t = v.strip() if isinstance(v, str) else ""
+        if not t or t.upper() in ("ISI", "TODO", "TBD", "-", "?") \
+                or re.fullmatch(r"<.*>", t, re.S):
+            out.append("catatan_kerja.%s kosong (%s)" % (k, arti))
+            continue
+        m = _RE_TAK_TAHU.match(t)
+        if m:
+            if len(m.group(1).strip()) < 8:
+                out.append('catatan_kerja.%s: tulis "tidak diketahui: '
+                           '<sebabnya>"' % k)
+        elif k == "tanggal" and not re.match(
+                r"\d{4}-\d{2}-\d{2}(?!\d)", t):
+            out.append("catatan_kerja.tanggal %r bukan TTTT-BB-HH" % t)
+        elif k == "versi_repo" and not re.match(
+                r"[0-9a-f]{7,40}(?![0-9a-z])", t):
+            out.append("catatan_kerja.versi_repo %r bukan commit" % t)
+    return out
+
+
+def kurang_entri(entry):
+    """[galat] entri manifest baru: catatan_kerja ditambah yang memang
+    milik entri itu sendiri (nama, sha256, sumber, lisensi, status).
+    Kosong untuk aset yang ada sebelum aturan ini."""
+    if str(entry.get("sha256") or "")[:12] in sebelum_catatan():
+        return []
+    out = kurang_catatan(entry.get("catatan_kerja"))
+    if not entry_id(entry):
+        out.append("name kosong")
+    if not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("sha256") or "")):
+        out.append("sha256 berkas hasil kosong")
+    if not str(entry.get("status") or "").strip():
+        out.append("status (UJI atau terkunci) kosong")
+    if not (entry.get("licence") or entry.get("license")
+            or entry.get("licence_status")):
+        out.append("licence kosong")
+    if not is_selection(entry) and not entry.get("source"):
+        out.append("source kosong")
+    return out
+
+
+def commit_repo():
+    r = subprocess.run(["git", "-C", AKAR, "rev-parse", "--short=12",
+                        "HEAD"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def catatan_skrip(siapa="", diminta="", diperiksa="", alat=None):
+    """catatan_kerja untuk skrip yang membuat aset: perintah, tanggal,
+    dan commit terisi sendiri; siapa, diminta, dan diperiksa diisi orang
+    atau agent yang menjalankannya (kosong = ditolak gate)."""
+    skrip = os.path.relpath(os.path.abspath(sys.argv[0]), AKAR)
+    return {
+        "siapa": siapa, "tanggal": datetime.date.today().isoformat(),
+        "diminta": diminta,
+        "alat": alat or "%s, Python %d.%d" % (
+            (os.path.basename(skrip),) + sys.version_info[:2]),
+        "cara": shlex.join(["python3", skrip.replace(os.sep, "/")]
+                           + sys.argv[1:]),
+        "versi_repo": commit_repo() or "tidak diketahui: bukan clone git",
+        "diperiksa": diperiksa}
+
+
+def _isi(p):
+    """Isi berkas; akhir baris teks disamakan (Windows menulis CRLF)."""
+    with open(p, "rb") as fh:
+        isi = fh.read()
+    return isi.replace(b"\r\n", b"\n") if p.lower().endswith(
+        (".json", ".md", ".txt", ".geojson", ".csv")) else isi
+
+
+def tak_didaftarkan(akar=AKAR):
+    """[(berkas, sha256)] isi result/ 03 yang tidak ada di MANIFEST."""
+    out = []
+    for f in sorted(glob.glob(os.path.join(
+            akar, "skill/03-raw-asset/*/result/**/*"), recursive=True)):
+        folder, _, nama = f.replace(os.sep, "/").rpartition("/result/")
+        if not os.path.isfile(f) or "/" + os.path.basename(f) in (
+                "/README.md", "/MANIFEST.json", "/.gitkeep") \
+                or "/result/" in folder.rpartition("03-raw-asset/")[2]:
+            continue
+        man = folder + "/result/MANIFEST.json"
+        nama_ada = set()
+        if os.path.isfile(man):
+            with open(man, encoding="utf-8") as fh:
+                nama_ada = {e.get("name") for e in json.load(fh)}
+        # .meta.json mengikuti gambarnya
+        if nama in nama_ada or (nama.endswith(".meta.json") and any(
+                nama[:-10] + x in nama_ada for x in (".png", ".jpg"))):
+            continue
+        isi = _isi(f)
+        m = re.search(rb"oid sha256:([0-9a-f]{64})", isi[:200])
+        out.append((f, m.group(1).decode() if m
+                    else hashlib.sha256(isi).hexdigest()))
+    return out
+
+
+def berkas_tercatat(akar=AKAR):
+    """(berkas, nama, entri) semua tempat hasil kerja didaftarkan."""
+    for f in sorted(glob.glob(os.path.join(
+            akar, "skill/03-raw-asset/*/result/MANIFEST.json"))):
+        with open(f, encoding="utf-8") as fh:
+            for e in json.load(fh):
+                yield f, entry_id(e), e
+    f = os.path.join(akar, "skill/06-audio/bgm-sfx-creator/creator/assets/"
+                           "asset-catalog.json")
+    if os.path.isfile(f):
+        with open(f, encoding="utf-8") as fh:
+            for e in json.load(fh)["assets"]:
+                yield f, e.get("local_file") or e.get("id"), e
+    for f in sorted(glob.glob(os.path.join(
+            akar, "skill/02-voice-over/vo-production/result/"
+                  "*vo-manifest*.json"))):
+        isi = _isi(f)
+        d = json.loads(isi)
+        # Rekaman punya nama dan sha256 sendiri per unit; catatannya satu
+        # untuk satu manifest.
+        yield f, os.path.basename(f), {
+            "name": os.path.basename(f),
+            "sha256": hashlib.sha256(isi).hexdigest(),
+            "status": d.get("naskah_status"),
+            "licence": (d.get("catatan_kerja") or {}).get("licence"),
+            "source": str(d.get("suara") or ""),
+            "catatan_kerja": d.get("catatan_kerja")}
+    # Gambar yang sudah jadi tetapi menunggu vonis: belum di repo,
+    # catatannya di celah_aset shot plan.
+    plan = {}
+    for f in sorted(glob.glob(os.path.join(
+            akar, "skill/04-shot-plan/story-and-shots/result/"
+                  "shot-manifest/*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            antre = [json.load(fh)]
+        while antre:
+            v = antre.pop()
+            if isinstance(v, dict):
+                c = v.get("celah_aset")
+                for x in (c.get("calon") or []) if isinstance(c, dict) \
+                        else []:
+                    yield f, x.get("name"), x
+                antre += v.values()
+            elif isinstance(v, list):
+                antre += v
+
+
+def cek_catatan(akar=AKAR):
+    """-> (galat[], jumlah tercatat, sebelum aturan, tak bisa diulang[])"""
+    galat, ada, lama, tak = [], 0, 0, []
+    for f, sha in tak_didaftarkan(akar):
+        if sha[:12] not in sebelum_catatan():
+            galat.append("%s: tidak ada di MANIFEST; daftarkan dengan "
+                         "asset_manifest.py --daftar"
+                         % os.path.relpath(f, akar))
+    for f, nama, e in berkas_tercatat(akar):
+        if not e.get("catatan_kerja") and \
+                str(e.get("sha256") or "")[:12] in sebelum_catatan():
+            lama += 1
+            continue
+        kurang = kurang_catatan(e.get("catatan_kerja")) \
+            if e.get("catatan_kerja") else []
+        kurang = kurang or kurang_entri(e)
+        if kurang:
+            galat.append("%s: %s: %s" % (os.path.relpath(f, akar), nama,
+                                         "; ".join(kurang)))
+            continue
+        ada += 1
+        if tak_diketahui(e["catatan_kerja"]["cara"]):
+            tak.append(str(nama))
+    return galat, ada, lama, tak
+
+
+def daftar(a):
+    """Tulis atau perbarui satu entri MANIFEST beserta catatannya."""
+    folder = os.path.dirname(os.path.abspath(a.manifest))
+    berkas = os.path.abspath(a.daftar)
+    nama = os.path.relpath(berkas, folder).replace(os.sep, "/")
+    if nama.startswith("../"):
+        return ["%s harus di dalam folder %s" % (a.daftar, folder)]
+    with open(berkas, "rb") as fh:
+        isi = fh.read()
+    if isi.startswith(b"version https://git-lfs"):
+        return ["%s masih penunjuk LFS" % a.daftar]
+    cara = a.cara
+    if a.cara_berkas:
+        with open(a.cara_berkas, encoding="utf-8") as fh:
+            cara = fh.read().strip()
+    data = []
+    if os.path.isfile(a.manifest):
+        with open(a.manifest, encoding="utf-8") as fh:
+            data = json.load(fh)
+    entri = next((e for e in data if e.get("name") == nama), None)
+    if entri is None:
+        entri = {"name": nama}
+        data.append(entri)
+    entri.update(size=len(isi), sha256=hashlib.sha256(isi).hexdigest(),
+                 licence=a.licence, status=a.status, source=a.source,
+                 catatan_kerja={
+                     "siapa": a.siapa, "tanggal": a.tanggal
+                     or datetime.date.today().isoformat(),
+                     "diminta": a.diminta, "alat": a.alat, "cara": cara,
+                     "versi_repo": a.versi_repo or commit_repo(),
+                     "diperiksa": a.diperiksa})
+    if a.gambar_ai:
+        entri["gambar_ai"] = True
+    galat = kurang_catatan(entri["catatan_kerja"]) + (
+        [] if licence_state(entri)[0] != "fail"
+        else ["licence ditolak: " + licence_state(entri)[1]])
+    if classify_status(a.status) in ("unclassified", "superseded"):
+        galat.append("status harus diawali UJI atau LOCKED")
+    if galat:
+        return galat
+    with open(a.manifest, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
+    print("TERCATAT", nama, entri["sha256"][:12])
+    return []
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description="Catatan kerja aset: siapa pun yang mengerjakan.")
+    ap.add_argument("--cek-catatan", action="store_true",
+                    help="periksa semua hasil kerja di repo")
+    ap.add_argument("--daftar", metavar="BERKAS",
+                    help="catat satu berkas hasil ke MANIFEST")
+    ap.add_argument("--manifest")
+    ap.add_argument("--siapa", default="")
+    ap.add_argument("--tanggal", default="")
+    ap.add_argument("--diminta", default="")
+    ap.add_argument("--alat", default="")
+    ap.add_argument("--cara", default="")
+    ap.add_argument("--cara-berkas", help="berkas teks berisi prompt utuh")
+    ap.add_argument("--versi-repo", default="")
+    ap.add_argument("--diperiksa", default="")
+    ap.add_argument("--source", default="")
+    ap.add_argument("--licence", default="")
+    ap.add_argument("--status", default="")
+    ap.add_argument("--gambar-ai", action="store_true")
+    a = ap.parse_args(argv)
+    if a.daftar:
+        if not (a.manifest and a.source and a.licence and a.status):
+            ap.error("--daftar butuh --manifest --source --licence --status")
+        galat = daftar(a)
+        for g in galat:
+            print("FAIL", g)
+        return 1 if galat else 0
+    if not a.cek_catatan:
+        ap.error("pilih --cek-catatan atau --daftar")
+    galat, ada, lama, tak = cek_catatan()
+    for g in galat:
+        print("FAIL", g)
+    for n in tak:
+        print("TIDAK BISA DIULANG", n)
+    print("CATATAN KERJA: %d tercatat (%d di antaranya tanpa perintah), "
+          "%d dari sebelum aturan, %d ditolak" % (ada, len(tak), lama,
+                                                 len(galat)))
+    return 1 if galat else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

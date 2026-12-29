@@ -1,5 +1,12 @@
 # Changelog — shield
 
+## [1.8.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".
+- What: Tujuh lambang UJI membawa `catatan_kerja`. Gambarnya tidak berubah.
+- Why: Catatan wajib untuk aset baru.
+- Tests: tujuh lambang dibuat ulang, sha256 sama.
+
 ## [1.8.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").

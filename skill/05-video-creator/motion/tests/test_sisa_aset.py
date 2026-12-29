@@ -94,9 +94,16 @@ def tes_modul():
     ada(still_pakai.validasi_ukuran_gambar(1000, 1000), "memotong")
     ada(still_pakai.validasi_ukuran_gambar(640, 360), "terlalu kecil")
 
+# Entri uji yang lengkap: catatan kerja, sha256, dan lisensi wajib ada.
+LENGKAP = {"sha256": "0" * 64, "licence": "own code", "source": "tes",
+           "catatan_kerja": dict(
+               dict.fromkeys(("siapa", "diminta", "alat", "cara",
+                              "diperiksa"), "fixture tes"),
+               tanggal="2026-12-29", versi_repo="0000000")}
+
 
 def aset_map(refs):
-    return {r: ({"id": r, "path": p, "status": s}, HERE)
+    return {r: (dict(LENGKAP, id=r, path=p, status=s), HERE)
             for r, (p, s) in refs.items()}
 
 

@@ -1,5 +1,12 @@
 # Changelog — effects
 
+## [1.7.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".
+- What: Jalur font `animasi_efek.py` menunjuk typography/result; tanpa scipy memakai `ndimage_np.py`; tes api kini memeriksa penolakannya (api dihapus semua [LOCKED Skipper 2026-12-27]).
+- Why: Dua tes gagal karena scipy tidak ada, font yang sudah pindah, dan tes yang masih menuntut api tergambar.
+- Tests: test_animasi_efek dan test_animasi_wilayah lulus.
+
 ## [1.7.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).

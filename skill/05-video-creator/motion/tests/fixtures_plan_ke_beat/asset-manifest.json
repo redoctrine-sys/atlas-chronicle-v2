@@ -4,21 +4,48 @@
   "path": "dummy/rel-thumbnail-gabungan.png",
   "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
   "licence_status": "own-generated",
-  "status": "LOCKED fixture dummy Lane REL — cermin status manifest rel-thumbnail gabungan terkunci"
+  "status": "LOCKED fixture dummy Lane REL — cermin status manifest rel-thumbnail gabungan terkunci",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "collage/20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png",
   "path": "dummy/rel-timeline-collage-gabungan.png",
   "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
   "licence_status": "own-generated",
-  "status": "test fixture dummy Lane REL — cermin status manifest collage gabungan v1.6.0 tile DEM Mercator (model v7 LOCKED, render menunggu vonis)"
+  "status": "test fixture dummy Lane REL — cermin status manifest collage gabungan v1.6.0 tile DEM Mercator (model v7 LOCKED, render menunggu vonis)",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
   "path": "dummy/environment-base-map-world-mercator-uji.png",
   "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
   "licence_status": "own-generated",
-  "status": "UJI fixture dummy Lane REL — cermin status manifest world DEM Mercator murni palet v4 UJI belum vonis mata"
+  "status": "UJI fixture dummy Lane REL — cermin status manifest world DEM Mercator murni palet v4 UJI belum vonis mata",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/panel-world-dummy",
@@ -27,7 +54,16 @@
   "licence_status": "own-generated",
   "status": "UJI fixture dummy Lane B — panel DEM Lane A BELUM ADA, bukan panel produksi",
   "kind": "base-map-panel-dem",
-  "jenis_base": "polos"
+  "jenis_base": "polos",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/panel-baghdad-span24-dummy",
@@ -36,7 +72,16 @@
   "licence_status": "own-generated",
   "status": "UJI fixture dummy Lane B — panel DEM Lane A BELUM ADA, bukan panel produksi",
   "kind": "base-map-panel-dem",
-  "jenis_base": "polos"
+  "jenis_base": "polos",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/panel-baghdad-span12-dummy",
@@ -45,7 +90,16 @@
   "licence_status": "own-generated",
   "status": "UJI fixture dummy Lane B — panel DEM Lane A BELUM ADA, bukan panel produksi",
   "kind": "base-map-panel-dem",
-  "jenis_base": "polos"
+  "jenis_base": "polos",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/mask-abbasid-1258-dummy",
@@ -59,43 +113,102 @@
    1.6188946576962036,
    64.984130859375,
    56.67433841615881
-  ]
+  ],
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
   "path": "dummy/20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
   "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
   "licence_status": "own-generated",
-  "status": "LOCKED fixture dummy city-pin — cermin status manifest city-pin terkunci 2026-12-26; aset_ref manifest contoh prolog ter-link ke file pin asli result/ (vonis Skipper 2026-12-28 17:20 WIB)"
+  "status": "LOCKED fixture dummy city-pin — cermin status manifest city-pin terkunci 2026-12-26; aset_ref manifest contoh prolog ter-link ke file pin asli result/ (vonis Skipper 2026-12-28 17:20 WIB)",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
   "path": "dummy/20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
   "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
   "licence_status": "own-generated",
-  "status": "LOCKED fixture dummy city-pin — cermin status manifest city-pin terkunci 2026-12-26; aset_ref manifest contoh prolog ter-link ke file pin asli result/ (vonis Skipper 2026-12-28 17:20 WIB)"
+  "status": "LOCKED fixture dummy city-pin — cermin status manifest city-pin terkunci 2026-12-26; aset_ref manifest contoh prolog ter-link ke file pin asli result/ (vonis Skipper 2026-12-28 17:20 WIB)",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/jalan-dummy",
-  "bbox": [38.0, 29.0, 50.0, 37.0],
+  "bbox": [
+   38.0,
+   29.0,
+   50.0,
+   37.0
+  ],
   "path": "dummy/jalan.png",
   "sha256": "8888888888888888888888888888888888888888888888888888888888888888",
   "licence_status": "own-generated",
-  "status": "UJI fixture dummy Lane B"
+  "status": "UJI fixture dummy Lane B",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/banner-mongol-layer1-dummy",
   "path": "dummy/banner-mongol-layer1.png",
   "sha256": "9999999999999999999999999999999999999999999999999999999999999999",
   "licence_status": "own-generated",
-  "status": "UJI fixture dummy Lane B — set banner belum dikunci"
+  "status": "UJI fixture dummy Lane B — set banner belum dikunci",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/banner-mongol-layer2-dummy",
   "path": "dummy/banner-mongol-layer2.png",
   "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "licence_status": "own-generated",
-  "status": "UJI fixture dummy Lane B — set banner belum dikunci"
+  "status": "UJI fixture dummy Lane B — set banner belum dikunci",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/dataset-geometri-baghdad-dummy",
@@ -955,6 +1068,15 @@
     ],
     "set": "bersama"
    }
+  },
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
   }
  },
  {
@@ -969,7 +1091,16 @@
    3840,
    2160
   ],
-  "span_deg": 120
+  "span_deg": 120,
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/panel-baghdad-span64-dummy",
@@ -983,7 +1114,16 @@
    2560,
    1440
   ],
-  "span_deg": 64
+  "span_deg": 64,
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/panel-baghdad-span40-dummy",
@@ -997,70 +1137,192 @@
    2560,
    1440
   ],
-  "span_deg": 40
+  "span_deg": 40,
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "fixture/sungai-panel-0-dummy",
   "path": "dummy/sungai-panel-0.png",
-  "status": "test — fixture sungai Sonnet 2"
+  "status": "test — fixture sungai Sonnet 2",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  },
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "licence": "own code"
  },
  {
   "id": "fixture/sungai-panel-1-dummy",
   "path": "dummy/sungai-panel-1.png",
-  "status": "test — fixture sungai Sonnet 2"
+  "status": "test — fixture sungai Sonnet 2",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  },
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "licence": "own code"
  },
  {
   "id": "fixture/sungai-panel-2-dummy",
   "path": "dummy/sungai-panel-2.png",
-  "status": "test — fixture sungai Sonnet 2"
+  "status": "test — fixture sungai Sonnet 2",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  },
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "licence": "own code"
  },
  {
   "id": "fixture/sungai-panel-3-dummy",
   "path": "dummy/sungai-panel-3.png",
-  "status": "test — fixture sungai Sonnet 2"
+  "status": "test — fixture sungai Sonnet 2",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  },
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "licence": "own code"
  },
  {
   "id": "fixture/sungai-panel-4-dummy",
   "path": "dummy/sungai-panel-4.png",
-  "status": "test — fixture sungai Sonnet 2"
+  "status": "test — fixture sungai Sonnet 2",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  },
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "licence": "own code"
  },
  {
   "id": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
   "name": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
   "path": "dummy/kompas.png",
-  "status": "locked fixture kompas"
+  "status": "locked fixture kompas",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  },
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "licence": "own code"
  },
  {
   "id": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
   "path": "dummy/20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
-  "status": "LOCKED fixture dummy city-pin — cermin status manifest city-pin terkunci 2026-12-26; aset_ref manifest contoh prolog ter-link ke file pin asli result/ (vonis Skipper 2026-12-28 17:20 WIB)"
+  "status": "LOCKED fixture dummy city-pin — cermin status manifest city-pin terkunci 2026-12-26; aset_ref manifest contoh prolog ter-link ke file pin asli result/ (vonis Skipper 2026-12-28 17:20 WIB)",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  },
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "licence": "own code"
  },
  {
   "id": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
   "path": "dummy/20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
   "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
   "licence_status": "own-generated",
-  "status": "LOCKED fixture dummy banner-nama country label — cermin status manifest banner-label/shield terkunci 2026-12-26"
+  "status": "LOCKED fixture dummy banner-nama country label — cermin status manifest banner-label/shield terkunci 2026-12-26",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "20261226-baghdad-shield-abbasid-flag-coa-alpha.png",
   "path": "dummy/20261226-baghdad-shield-abbasid-flag-coa-alpha.png",
   "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
   "licence_status": "own-generated",
-  "status": "LOCKED fixture dummy banner-nama country label — cermin status manifest banner-label/shield terkunci 2026-12-26"
+  "status": "LOCKED fixture dummy banner-nama country label — cermin status manifest banner-label/shield terkunci 2026-12-26",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "20261226-baghdad-shield-mongol-flag-coa-alpha.png",
   "path": "dummy/20261226-baghdad-shield-mongol-flag-coa-alpha.png",
   "sha256": "7777777777777777777777777777777777777777777777777777777777777777",
   "licence_status": "own-generated",
-  "status": "LOCKED fixture dummy banner-nama country label — cermin status manifest banner-label/shield terkunci 2026-12-26"
+  "status": "LOCKED fixture dummy banner-nama country label — cermin status manifest banner-label/shield terkunci 2026-12-26",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  },
  {
   "id": "20261226-baghdad-shield-mamluk-flag-coa-alpha.png",
   "path": "dummy/20261226-baghdad-shield-mamluk-flag-coa-alpha.png",
   "sha256": "8888888888888888888888888888888888888888888888888888888888888888",
   "licence_status": "own-generated",
-  "status": "LOCKED fixture dummy banner-nama country label — cermin status manifest banner-label/shield terkunci 2026-12-26"
+  "status": "LOCKED fixture dummy banner-nama country label — cermin status manifest banner-label/shield terkunci 2026-12-26",
+  "catatan_kerja": {
+   "siapa": "fixture tes",
+   "tanggal": "2026-12-29",
+   "diminta": "fixture tes",
+   "alat": "fixture tes",
+   "cara": "fixture tes",
+   "versi_repo": "0000000",
+   "diperiksa": "fixture tes"
+  }
  }
 ]

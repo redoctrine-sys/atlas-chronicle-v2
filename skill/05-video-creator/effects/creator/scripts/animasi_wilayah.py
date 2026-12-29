@@ -34,10 +34,18 @@ kata (movement.py sudah menggerakkan blok pasukan), pin spring,
 leader line tumbuh.
 """
 import math
+import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from scipy import ndimage as _ndi
+try:
+    from scipy import ndimage as _ndi
+except ImportError:
+    sys.path.append(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
+        "03-raw-asset", "environment", "creator", "scripts"))
+    import ndimage_np as _ndi
 
 # wash opsi C §1M: tint rata 0,20 (peak/fill lama superseded)
 GRADASI_PX = 16  # hanya lebar front reveal, bukan gaya akhir

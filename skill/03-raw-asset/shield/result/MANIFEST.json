@@ -224,7 +224,16 @@
     "source": "CK3 Genoa; asset ../coa/result/k_genoa-genoa.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
     "party": "genoa",
     "game": "ck3",
-    "asset": "k_genoa-genoa.png"
+    "asset": "k_genoa-genoa.png",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-31, tujuh keputusan: \"Setuju semua\" (Skipper 2026-12-29 10:51 WIB)",
+      "alat": "shield_flag_coa.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/shield/creator/scripts/shield_flag_coa.py --hanya genoa --alpha-dir <folder>",
+      "versi_repo": "6ee4d9d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "20261229-umum-shield-golden-horde-flag-coa-alpha.png",
@@ -235,7 +244,16 @@
     "source": "CK3 Golden Horde; asset ../coa/result/e_golden_horde-golden-horde.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
     "party": "golden-horde",
     "game": "ck3",
-    "asset": "e_golden_horde-golden-horde.png"
+    "asset": "e_golden_horde-golden-horde.png",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-31, tujuh keputusan: \"Setuju semua\" (Skipper 2026-12-29 10:51 WIB)",
+      "alat": "shield_flag_coa.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/shield/creator/scripts/shield_flag_coa.py --hanya golden-horde --alpha-dir <folder>",
+      "versi_repo": "6ee4d9d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "20261229-umum-shield-ilkhanate-flag-coa-alpha.png",
@@ -246,7 +264,16 @@
     "source": "CK3 Ilkhanate; asset ../coa/result/e_ilkhanate-ilkhanate.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
     "party": "ilkhanate",
     "game": "ck3",
-    "asset": "e_ilkhanate-ilkhanate.png"
+    "asset": "e_ilkhanate-ilkhanate.png",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-31, tujuh keputusan: \"Setuju semua\" (Skipper 2026-12-29 10:51 WIB)",
+      "alat": "shield_flag_coa.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/shield/creator/scripts/shield_flag_coa.py --hanya ilkhanate --alpha-dir <folder>",
+      "versi_repo": "6ee4d9d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "20261229-umum-shield-lithuania-flag-coa-alpha.png",
@@ -257,7 +284,16 @@
     "source": "CK3 Lithuania; asset ../coa/result/k_lithuania-lithuania.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
     "party": "lithuania",
     "game": "ck3",
-    "asset": "k_lithuania-lithuania.png"
+    "asset": "k_lithuania-lithuania.png",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-31, tujuh keputusan: \"Setuju semua\" (Skipper 2026-12-29 10:51 WIB)",
+      "alat": "shield_flag_coa.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/shield/creator/scripts/shield_flag_coa.py --hanya lithuania --alpha-dir <folder>",
+      "versi_repo": "6ee4d9d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "20261229-umum-shield-norway-flag-coa-alpha.png",
@@ -268,7 +304,16 @@
     "source": "CK3 Norway; asset ../coa/result/k_norway-norway.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
     "party": "norway",
     "game": "ck3",
-    "asset": "k_norway-norway.png"
+    "asset": "k_norway-norway.png",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-31, tujuh keputusan: \"Setuju semua\" (Skipper 2026-12-29 10:51 WIB)",
+      "alat": "shield_flag_coa.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/shield/creator/scripts/shield_flag_coa.py --hanya norway --alpha-dir <folder>",
+      "versi_repo": "6ee4d9d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "20261229-umum-shield-venice-flag-coa-alpha.png",
@@ -279,7 +324,16 @@
     "source": "CK3 Venice; asset ../coa/result/d_venice-venice.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
     "party": "venice",
     "game": "ck3",
-    "asset": "d_venice-venice.png"
+    "asset": "d_venice-venice.png",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-31, tujuh keputusan: \"Setuju semua\" (Skipper 2026-12-29 10:51 WIB)",
+      "alat": "shield_flag_coa.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/shield/creator/scripts/shield_flag_coa.py --hanya venice --alpha-dir <folder>",
+      "versi_repo": "6ee4d9d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "20261229-umum-shield-ayyubid-flag-coa-alpha.png",
@@ -290,6 +344,15 @@
     "source": "CK3 Egypt (gelar yang dipegang Ayyubiyah); asset ../coa/result/k_egypt-egypt.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
     "party": "ayyubid",
     "game": "ck3",
-    "asset": "k_egypt-egypt.png"
+    "asset": "k_egypt-egypt.png",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "Prolog versi 2: pihak Ayyubid untuk Suriah 1258 (Skipper 2026-12-29 12:29 WIB: \"boleh betulkan\")",
+      "alat": "shield_flag_coa.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/shield/creator/scripts/shield_flag_coa.py --hanya ayyubid --alpha-dir <folder>",
+      "versi_repo": "1027d0f",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   }
 ]

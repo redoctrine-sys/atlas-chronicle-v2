@@ -1,5 +1,12 @@
 # Changelog — bgm-sfx-creator
 
+## [2.7.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".
+- What: 22 entri asset-catalog membawa `catatan_kerja`; 15 efek suara jujur ditulis perintah konversinya tidak diketahui.
+- Why: Catatan wajib untuk pekerjaan luar.
+- Tests: asset_manifest.py --cek-catatan 0 ditolak; 22 berkas cocok sha256 katalog.
+
 ## [2.6.0] - 2026-12-28
 
 - Who: Kowalski Lane C, paket 1 engine komponen C. Tanpa commit/push.

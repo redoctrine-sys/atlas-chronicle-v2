@@ -11,7 +11,8 @@ yang dipanggil untuk membuat video, dan mana yang jangan dipanggil.
 | Shot plan | `04-shot-plan/story-and-shots`: `isi_field_shotplan.py`; pemeriksa `shotplan_check.py` |
 | Render | `05-video-creator/motion`: `render_blok.py`, `plan_ke_beat.py`, `render_frame_peta.py`, `grammar_temporal_30s.py`, `label_alam.py`, `kemampuan_renderer.py`, `buat_penanda_uji.py` |
 | Aset yang digambar | `03-raw-asset/*`: semua `*_pakai.py`, `rel_blok.py`, `rel_timeline_collage.py`, `fakta_peta.py`, `model_30s.py`, `wash_warna.py`, `banner_name.py`, `banner_layers.py`, `shield_flag_coa.py`, `troop.py` |
-| Peta baru | `03-raw-asset/environment`: `render_panel_dem.py`, `buat_mask_panel.py`, `fakta_peta.py jalan` |
+| Catatan kerja | `03-raw-asset/asset_manifest.py`: `--daftar`, `--cek-catatan` |
+| Peta baru | `03-raw-asset/environment`: `render_panel_dem.py`, `buat_mask_panel.py`, `fakta_peta.py jalan`; `ndimage_np.py` pengganti scipy |
 | Rakit | `07-assembly/assembly-and-delivery`: `susun_manifest.py`, `assemble_ep2.py`, `build_subtitles.py`; pemeriksa `manifest_check.py`, `assembly_qc.py` |
 | QC | `08-qc/video-qa`: `video_qc.py`, `gate_aturan.py`, `preflight.py`, `checklist_pra_tampil.py` |
 

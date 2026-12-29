@@ -110,6 +110,80 @@ dengan `environment/creator/scripts/buat_mask_panel.py`; field
 `entri_manifest` di meta-nya siap disalin ke MANIFEST. (R-14,
 2026-12-29)
 
+## Catatan kerja
+
+[Skipper 2026-12-29 16:11 WIB "Jadi walaupun muse yang mengerjakan.
+Harusnya tetap bisa di record"] Setiap berkas hasil kerja, siapa pun
+pembuatnya, membawa `catatan_kerja`. Ukurannya: orang yang tidak ikut
+bekerja bisa membuat ulang berkas itu dari catatannya saja.
+
+| Field | Isi |
+|---|---|
+| `siapa` | nama agent atau orang yang membuat; bila yang mencatat orang lain, sebut juga |
+| `tanggal` | tanggal dibuat, dengan jam WIB bila ada |
+| `diminta` | kata asli permintaannya, siapa yang meminta, kapan |
+| `alat` | nama alat atau model dan versinya, juga versi library yang menentukan hasil |
+| `cara` | perintah persis dari folder repo, atau prompt utuh yang benar-benar dikirim (teks, gambar acuan dan sha256-nya, seed, percobaan ke berapa) |
+| `versi_repo` | commit repo yang dipakai |
+| `diperiksa` | siapa memeriksa, bagaimana, hasilnya, dan apa yang belum diperiksa |
+
+Di entri yang sama tetap wajib: nama berkas, `sha256`, `licence`
+(atau `license`), dan `status` UJI atau terkunci. Gambar AI juga
+`gambar_ai: true`.
+
+- **Tidak tahu ditulis tidak tahu.** Isinya `tidak diketahui:
+  <sebabnya>`, minimal satu alasan. Kosong ditolak; mengarang dilarang.
+  Aset yang `cara`-nya tidak diketahui tetap boleh dipakai, tetapi
+  pemeriksa menyebutnya `TIDAK BISA DIULANG`.
+- **Jangan menyalin permintaan sebagai `cara`** bila yang dikirim ke
+  alat berbeda. Yang dicatat adalah yang dikirim.
+- **Rumah catatannya.** Aset di repo: MANIFEST kategorinya. Gambar yang
+  menunggu vonis dan belum masuk repo: `celah_aset.calon[]` di shot plan.
+  Suara: `catatan_kerja` di kepala vo-manifest. Musik dan efek suara:
+  `asset-catalog.json` di 06.
+- **Aset sebelum aturan ini** (3068 berkas) didaftar di
+  `aset-sebelum-catatan.txt`. Daftar itu hanya boleh menyusut: begitu
+  berkasnya dibuat ulang atau diganti, sha256-nya baru dan catatannya
+  wajib. Jangan menambah baris untuk meloloskan aset baru.
+
+```text
+# mencatat satu berkas; sha256 dan ukuran dihitung sendiri
+python3 skill/03-raw-asset/asset_manifest.py --daftar <berkas hasil> \
+    --manifest skill/03-raw-asset/<kategori>/result/MANIFEST.json \
+    --siapa "<nama>" --diminta "<kata asli permintaannya>" \
+    --alat "<alat dan versinya>" --cara "<perintah persis>" \
+    --versi-repo <commit> --diperiksa "<siapa, bagaimana, hasilnya>" \
+    --source "<asal>" --licence "<lisensi>" --status "<UJI: ...>"
+
+# memeriksa semuanya: 0 lengkap, 1 ada yang ditolak
+python3 skill/03-raw-asset/asset_manifest.py --cek-catatan
+```
+
+Prompt panjang: `--cara-berkas <prompt.txt>` menggantikan `--cara`.
+Mask wilayah: `buat_mask_panel.py --masuk-manifest` menulis catatannya
+sendiri dan menolak bila `--siapa`, `--diminta`, atau `--diperiksa`
+kosong.
+
+Contoh lengkap yang terbukti bisa diulang (sha256 sama sesudah dibuat
+lagi):
+
+```json
+"catatan_kerja": {
+  "siapa": "Claude (sesi cloud)",
+  "tanggal": "2026-12-29",
+  "diminta": "\"Tambahkan ketiganya\": Kairo, Damascus, Baghdad, dan Mekkah satu layar di prolog (Skipper 2026-12-29 12:31 WIB)",
+  "alat": "Pillow",
+  "cara": "python3 -c \"from PIL import Image; Image.open('<panel span120>').crop((1376, 439, 3680, 1735)).save('<berkas.png>')\"",
+  "versi_repo": "1027d0f",
+  "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+}
+```
+
+Yang menegakkan: `--cek-catatan` (tes `scripts/tests/test_catatan_kerja.py`)
+dan adapter `plan_ke_beat.py`: aset tanpa catatan lengkap ditahan di
+mode uji dan ditolak di final. Penanda uji dikecualikan, karena final
+memang menolaknya.
+
 ## Licence
 
 Selection entries: `licence_status` against the allowlist in

@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.41.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".
+- What: Adapter menahan aset tanpa `catatan_kerja` lengkap di mode uji dan menolaknya di final; `render_blok.py` menulis `<kerja>/catatan-render.json` (siapa lewat `--oleh`, perintah, commit, mesin, naskah, sha256 plan dan tiap segmen).
+- Why: Render dan asetnya harus bisa ditelusuri siapa pun yang mengerjakan.
+- Tests: test_catatan_kerja lulus; fixture enam tes adapter dilengkapi catatannya, gate tidak dilonggarkan.
+
 ## [1.40.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 15:30 WIB: "Aku ganti kartu tokoh pakai 2 ini". Geraknya [UJI], belum dikunci.

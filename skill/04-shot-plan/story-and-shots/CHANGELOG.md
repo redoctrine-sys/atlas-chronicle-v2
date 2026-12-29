@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.32.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".
+- What: Shot plan blok 4 v1.0.0 (24 beat, tabel narasi 34 baris dikunci Skipper 16:17 WIB "Kunci", detik masih perkiraan, gambar dan suara belum ada); plan blok 5 v1.6.0 terikat naskah v2.11 dan vo-manifest v1.2.0, `celah_aset.calon[]` mencatat sembilan gambar jadi yang belum masuk repo.
+- Why: Tabel yang sudah dikunci dan gambar yang sudah dibuat harus terbaca di repo.
+- Tests: shotplan_check: blok 5 sheet 0 FAIL/9 HELD, render 0 FAIL/45 HELD; blok 4 sheet 0 FAIL/11 HELD, render 0 FAIL/34 HELD.
+
 ## [2.31.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:09 WIB: "Oke setuju" (tabel narasi blok 5 dikunci).

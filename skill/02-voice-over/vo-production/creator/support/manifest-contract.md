@@ -19,6 +19,15 @@ partial pace-test manifest, else `null`; a partial manifest
 never overwrites a full one, and FAILs G-VO without
 `--uji-pace`).
 
+Header `catatan_kerja` (wajib untuk manifest sejak 2026-12-29): siapa
+merekam, tanggal, diminta, alat dan suara, cara (setelan lengkap: bahasa,
+speed, take, format; teks = `teks_tts` unit), versi_repo, licence,
+diperiksa. Field dan aturan "tidak diketahui":
+`skill/03-raw-asset/asset-manifest-contract.md` "Catatan kerja".
+`speed` yang tidak dilaporkan perekam ditulis tidak diketahui, bukan
+angka bawaan: manifest blok05 v1.1.0 menulis 100, padahal menurut
+perekamnya 88.
+
 Per unit: `id_unit`, `id_baris` (script-forge line ID, JN and suffixed
 codes included), `babak` (act label from the `## BABAK`/`## PROLOG`
 heading, `null` before any heading), `teks_kanon`,

@@ -45,7 +45,9 @@ PARCHMENT = AW.PARCHMENT
 INK = (58, 42, 26)
 KREM = (246, 236, 212)
 SEPIA = (122, 90, 52)
-_FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
+_FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      '..', '..', '..', '..', '03-raw-asset', 'typography',
+                      'result', 'font', 'alegreya')
 
 
 def _font(size, sc=False, italic=False):

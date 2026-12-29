@@ -84,9 +84,8 @@ git ls-files | grep -E '/(test_[^/]*|run_[^/]*fixture[^/]*)\.py$' \
     | xargs -P 4 -I{} sh -c 'python3 {} >/dev/null 2>&1 || echo GAGAL {}'
 ```
 
-Lima tes butuh `scipy` (dua `render_panel_dem`/`renderer_opsi_c`, dua
-`animasi_*`, `test_render_frame_banner`). `data-sheets/run_fixtures`
-gagal karena bingkai scroll dan pohon keluarga masih bertepi merah
+`scipy` tidak wajib: tanpa scipy, `ndimage_np.py` dipakai dan diuji
+`test_ndimage_np.py`. `data-sheets/run_fixtures` gagal karena bingkai scroll dan pohon keluarga masih bertepi merah
 muda; gambarnya akan diganti Skipper.
 
 ## Ownership map: one kind of material, one home
@@ -284,6 +283,8 @@ ulang panel/mask/road tanpanya.
 
 Baca berurutan: README ini -> README tahap -> README skill
 -> `SKILL.md` skill itu -> file aturan yang ditunjuknya.
+Contoh plan yang bisa dirender dan tabelnya terkunci: plan blok05 v1.6.0,
+ditunjuk `MULAI-DI-SINI.md` "Blok baru, episode mana pun".
 Contoh BENTUK plan prolog (bukan contoh siap render: panel/mask dummy,
 P-01 `gerak: tahan` ditahan adapter, belum bisa dirender):
 `skill/04-shot-plan/story-and-shots/result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
@@ -299,6 +300,9 @@ Perintah yang ada (dari root repo):
 ```text
 # kepemilikan satu-aturan-satu-rumah
 python3 scripts/check_ownership.py
+
+# siapa mengerjakan apa, dengan perintah atau prompt apa
+python3 skill/03-raw-asset/asset_manifest.py --cek-catatan
 
 # gate 04 shot-plan (sheet = sebelum render; render menulis bukti G-SHOT)
 python3 skill/04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py \

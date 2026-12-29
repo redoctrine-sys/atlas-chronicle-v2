@@ -20,6 +20,13 @@ copying an entry into an episode manifest must pass
 Each entry's `lisensi_url` is the licence page the ledger matches
 against `license`; `url` is only the file/download URL.
 
+Setiap entri membawa `catatan_kerja` (siapa, tanggal, diminta, alat,
+cara, versi_repo, diperiksa), diperiksa
+`skill/03-raw-asset/asset_manifest.py --cek-catatan`. Tulis perintah
+ffmpeg persis bila berkasnya dipotong atau dikonversi. Untuk 15 efek
+suara di katalog ini perintah konversinya tidak tercatat, jadi tidak
+bisa dibuat ulang persis; berkasnya dikenali dari sha256.
+
 ## Verified open sources (checked 2026-12-25)
 
 | Source | Kind | Licence | Rule for Atlas |

@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.43.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".
+- What: Catatan kerja untuk semua aset 20261229 di MANIFEST; `buat_mask_panel.py` menulis catatannya sendiri, menolak `--masuk-manifest` tanpa siapa/diminta/diperiksa, dan bisa menggabung wilayah lewat `--gabung`; mask abbasid span72 yang belum terdaftar didaftarkan; `ndimage_np.py` menggantikan scipy bila tidak terpasang.
+- Why: Aset harus bisa dibuat ulang dari catatannya; mesin tanpa scipy tidak bisa menjalankan tes dan skrip panel.
+- Tests: sha256 sama sesudah dibuat ulang: 13 mask, 3 jalan; test_ndimage_np, test_render_panel_dem, test_renderer_opsi_c lulus tanpa scipy. Bandingan terhadap scipy tidak terukur di mesin ini.
+
 ## [6.42.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 15:30 WIB: "Aku ganti kartu tokoh pakai 2 ini". Geraknya [UJI], belum dikunci.

@@ -16,17 +16,22 @@ disebut per blok lalu berhenti; tidak ada pengganti diam-diam.
 --blok boleh nomor, `prolog`, `epilog`; tanpa --blok = semua blok.
 Hasil: <kerja>/seg/<KODE>.mp4 + .deklarasi.json. Segmen yang beat, aset,
 dan kodenya tidak berubah tidak dirender ulang.
+<kerja>/catatan-render.json bertambah satu catatan tiap kali merender:
+siapa (--oleh), perintah persis, commit, mesin, naskah, dan sha256 tiap
+segmen.
 
 Keluar 0 = semua blok yang diminta lengkap; 1 = ada yang kurang atau
 gagal (disebut satu per satu); 2 = mesin/argumen belum memenuhi syarat.
 """
 import argparse
 import concurrent.futures as cf
+import datetime
 import hashlib
 import json
 import os
 import pathlib
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -46,6 +51,8 @@ BATAS_BEAT_DETIK = 3600
 sys.path.insert(0, str(ASM / "review-qc" / "scripts"))
 sys.path.append(str(SKILL / "02-voice-over" / "vo-production"
                     / "creator" / "scripts"))
+sys.path.append(str(RAW))
+import asset_manifest  # noqa: E402  siapa mengerjakan apa
 import vo_manifest  # noqa: E402  waktu kata dari jeda rekaman
 
 
@@ -360,6 +367,52 @@ def render_beat(beat_json, b, seg, sidik, tambahan):
     return kode, "jadi"
 
 
+def catat_render(a, ep, siap, hasil, belum, argv):
+    """Tambah satu catatan ke <kerja>/catatan-render.json."""
+    from importlib.metadata import PackageNotFoundError, version
+
+    def pustaka(n):
+        try:
+            return version(n)
+        except PackageNotFoundError:
+            return "?"
+    p = ep.kerja / "catatan-render.json"
+    lama = []
+    if p.is_file():
+        try:
+            lama = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:      # rusak: disisihkan, tidak ditimpa
+            os.replace(p, p.with_suffix(".rusak.json"))
+    berubah = subprocess.run(
+        ["git", "-C", str(SKILL.parent), "status", "--porcelain",
+         "--untracked-files=no"], capture_output=True, text=True).stdout
+    skrip = pathlib.Path(__file__).resolve().relative_to(SKILL.parent)
+    ff = subprocess.run(["ffmpeg", "-version"], capture_output=True,
+                        text=True).stdout.split("\n")[0][:60]
+    seg = ep.kerja / "seg"
+    lama.append({
+        "siapa": a.oleh or "tidak diketahui: --oleh tidak diisi",
+        "tanggal": datetime.datetime.now().astimezone().isoformat(
+            timespec="seconds"),
+        "cara": shlex.join(["python3", skrip.as_posix()] + list(argv)),
+        "versi_repo": asset_manifest.commit_repo()
+        or "tidak diketahui: bukan clone git",
+        "berkas_repo_berubah": [x[3:] for x in berubah.splitlines()],
+        "mesin": "%s, Python %d.%d.%d, numpy %s, Pillow %s, %s" % (
+            (sys.platform,) + sys.version_info[:3]
+            + (pustaka("numpy"), pustaka("Pillow"), ff)),
+        "mode": a.mode, "naskah_sha256": ep.sha,
+        "shot_plan": {ep.plan[n][0].name: sha(ep.plan[n][0])
+                      for n, _ in siap},
+        "blok_belum_lengkap": belum,
+        "segmen": {k: {"status": v, "sha256": sha(seg / (k + ".mp4"))}
+                   if not v.startswith("GAGAL") else {"status": v[:400]}
+                   for k, v in sorted(hasil.items())}})
+    p.write_text(json.dumps(lama, indent=1, ensure_ascii=False) + "\n",
+                 encoding="utf-8")
+    return p
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -382,6 +435,8 @@ def main(argv=None):
                     help="vo-manifest di luar folder result 02")
     ap.add_argument("--asset-manifest", action="append", default=[],
                     help="MANIFEST tambahan (aset UJI di luar repo)")
+    ap.add_argument("--oleh", default="",
+                    help="siapa yang merender, untuk catatan-render.json")
     ap.add_argument("--serentak", type=int,
                     default=max(1, (os.cpu_count() or 2) - 1))
     a = ap.parse_args(argv)
@@ -452,13 +507,16 @@ def main(argv=None):
                     sha_aset[f] = sha(f)
                 h.update(sha_aset[f].encode())
             kerjaan.append((bj, b, seg, h.hexdigest(), extra))
-    gagal = 0
+    gagal, status_seg = 0, {}
     with cf.ThreadPoolExecutor(a.serentak) as ex:
         for f in cf.as_completed([ex.submit(render_beat, *k)
                                   for k in kerjaan]):
             kode, status = f.result()
             gagal += status.startswith("GAGAL")
+            status_seg[kode] = status
             print("  %s %s" % (kode, status[:400]), flush=True)
+    print("CATATAN", catat_render(a, ep, siap, status_seg, belum,
+                                  sys.argv[1:] if argv is None else argv))
     print("HASIL RENDER: %d segmen ada, %d gagal, %d blok belum lengkap "
           "-> %s" % (len(kerjaan) - gagal, gagal, belum, seg))
     return 1 if gagal or belum else 0

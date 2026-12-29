@@ -74,9 +74,19 @@
     "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
     "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
     "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh.",
-    "speed 100 = angka tengah skala alat, bukan setelan yang dilaporkan pembuat suara; setelan rekaman v2.10 belum dilaporkan.",
+    "speed 100 di `batch` dan `param` = angka tengah skala alat manifest ini. Setelan rekaman menurut pembuatnya: speed 88 (lihat catatan_kerja).",
     "Rekaman .mp3 disimpan di luar git (README repo: audio VO tidak masuk repo); cocokkan lewat sha256 per unit."
   ],
+  "catatan_kerja": {
+    "siapa": "Muse (Kowalski) merekam; Claude mengukur dan menulis manifest",
+    "tanggal": "2026-12-29, masuk repo 10:40 WIB",
+    "diminta": "Suara blok 5 dari naskah v2.10 terkunci, satu berkas per baris",
+    "alat": "tts speak, suara Helio avocado_v2:MAI_03",
+    "cara": "Satu panggilan per baris: bahasa en, speed 88, teks = `teks_tts` unit itu persis (tahun dieja), keluaran MP3 asli tanpa konversi, take 1. Lalu: python3 skill/02-voice-over/vo-production/creator/scripts/vo_manifest.py --isi-kata-ts <vo-manifest.json> --vo-dir <rekaman>",
+    "versi_repo": "tidak diketahui: rekaman dibuat di luar repo, sebelum manifest ini",
+    "licence": "Suara dari layanan Muse; syarat pakai ulangnya tidak tercatat di sini",
+    "diperiksa": "Skipper mendengar klip blok 5; 2026-12-29 16:10 WIB atas \"Nada suara di klip blok 5 sudah pas untuk seluruh episode?\": \"Udah pas\". Durasi napas (R-51) belum dinilai"
+  },
   "unit": [
     {
       "id_unit": "u001",

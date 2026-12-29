@@ -21,7 +21,10 @@ pembandingnya, bukan bukti kunci.
 """
 import numpy as np
 from PIL import Image
-from scipy import ndimage
+try:
+    from scipy import ndimage
+except ImportError:
+    import ndimage_np as ndimage
 
 from sea_region import PALET_V4
 

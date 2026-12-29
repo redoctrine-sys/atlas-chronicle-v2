@@ -6,6 +6,13 @@ Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
 
+## [0.12.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".
+- What: Kepala vo-manifest membawa `catatan_kerja` (kontrak dan isinya); manifest blok05 v1.1.0 dan v1.2.0 (terikat naskah v2.11) mencatat perekam, suara, speed 88, dan putusan "Udah pas"; keterangan speed 100 dibetulkan.
+- Why: Rekaman dibuat di luar repo; tanpa setelannya blok berikut tidak bisa disamakan.
+- Tests: asset_manifest.py --cek-catatan 0 ditolak; gvo_check atas v1.2.0 lewat render_blok --cek.
+
 ## [0.11.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).

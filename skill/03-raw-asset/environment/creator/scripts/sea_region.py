@@ -159,7 +159,10 @@ def sea_wash_layer(land, cfg=None, scale=1.0):
     """
     import numpy as np
     from PIL import Image, ImageFilter
-    from scipy import ndimage as _ndi
+    try:
+        from scipy import ndimage as _ndi
+    except ImportError:
+        import ndimage_np as _ndi
     cfg = dict(SEA_PALET_V4, **(cfg or {}))
     land = np.asarray(land, bool)
     sea_mask = ~land

@@ -545,7 +545,16 @@
     ],
     "resep": "palet-v4",
     "jenis_base": "polos",
-    "frame_km_panel": 6696.0
+    "frame_km_panel": 6696.0,
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "\"Tambahkan ketiganya\": Kairo, Damascus, Baghdad, dan Mekkah satu layar di prolog (Skipper 2026-12-29 12:31 WIB)",
+      "alat": "Pillow",
+      "cara": "python3 -c \"from PIL import Image; Image.open('skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.png').crop((1376, 439, 3680, 1735)).save('<berkas.png>')\"",
+      "versi_repo": "1027d0f",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji-sungai-alpha.png",
@@ -593,7 +602,16 @@
     ],
     "resep": "palet-v4",
     "jenis_base": "polos",
-    "frame_km_panel": 6696.0
+    "frame_km_panel": 6696.0,
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "\"Tambahkan ketiganya\": Kairo, Damascus, Baghdad, dan Mekkah satu layar di prolog (Skipper 2026-12-29 12:31 WIB)",
+      "alat": "Pillow",
+      "cara": "python3 -c \"from PIL import Image; Image.open('skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji-sungai-alpha.png').crop((1376, 439, 3680, 1735)).save('<berkas.png>')\"",
+      "versi_repo": "1027d0f",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.meta.json",
@@ -641,7 +659,16 @@
     ],
     "resep": "palet-v4",
     "jenis_base": "polos",
-    "frame_km_panel": 6696.0
+    "frame_km_panel": 6696.0,
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "\"Tambahkan ketiganya\": Kairo, Damascus, Baghdad, dan Mekkah satu layar di prolog (Skipper 2026-12-29 12:31 WIB)",
+      "alat": "Pillow",
+      "cara": "Salin meta panel span120, ganti bbox dengan bbox entri ini, tambah turunan_dari dan potongan_px [1376, 439, 3680, 1735].",
+      "versi_repo": "1027d0f",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span64-uji.png",
@@ -873,7 +900,16 @@
       -57.98480801923986,
       180.0,
       78.38485516080925
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14: warna wilayah bergeser dari peta (daftar 52 temuan Skipper 2026-12-29)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-world-mercator-uji.meta.json --out-dir <folder>",
+      "versi_repo": "cfe2a94",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-span120-uji.png",
@@ -889,7 +925,16 @@
       -1.742437655748074,
       77.991943359375,
       54.7816821000196
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14: warna wilayah bergeser dari peta (daftar 52 temuan Skipper 2026-12-29)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.meta.json --out-dir <folder>",
+      "versi_repo": "cfe2a94",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-span64-uji.png",
@@ -905,7 +950,16 @@
       17.113886416282014,
       67.34619140625,
       46.99524110694595
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14: warna wilayah bergeser dari peta (daftar 52 temuan Skipper 2026-12-29)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span64-uji.meta.json --out-dir <folder>",
+      "versi_repo": "cfe2a94",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-span40-uji.png",
@@ -921,7 +975,16 @@
       23.43521411110719,
       64.3524169921875,
       42.187829010590825
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14: warna wilayah bergeser dari peta (daftar 52 temuan Skipper 2026-12-29)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span40-uji.meta.json --out-dir <folder>",
+      "versi_repo": "cfe2a94",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-mercator-baghdad-span24-uji.png",
@@ -937,7 +1000,16 @@
       27.495785872971293,
       56.3543701171875,
       38.76693348394694
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14: warna wilayah bergeser dari peta (daftar 52 temuan Skipper 2026-12-29)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.meta.json --out-dir <folder>",
+      "versi_repo": "cfe2a94",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span64-uji.png",
@@ -953,7 +1025,16 @@
       17.113886416282014,
       67.34619140625,
       46.99524110694595
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14 dan prolog versi 2: \"boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan\" (Skipper 2026-12-29 12:29 WIB)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak abbasid --tahun 1258 --bbox=3.350830078125,17.113886416282014,67.34619140625,46.99524110694595 --ukuran 1920x1080 --out-dir <folder>. Dengan --bbox namanya berakhiran bbox-<derajat>; isinya sama.",
+      "versi_repo": "1027d0f",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span40-uji.png",
@@ -969,7 +1050,16 @@
       23.43521411110719,
       64.3524169921875,
       42.187829010590825
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14 dan prolog versi 2: \"boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan\" (Skipper 2026-12-29 12:29 WIB)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak abbasid --tahun 1258 --bbox=24.356689453125,23.43521411110719,64.3524169921875,42.187829010590825 --ukuran 1920x1080 --out-dir <folder>. Dengan --bbox namanya berakhiran bbox-<derajat>; isinya sama.",
+      "versi_repo": "1027d0f",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span24-uji.png",
@@ -985,7 +1075,16 @@
       27.495785872971293,
       56.3543701171875,
       38.76693348394694
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14 dan prolog versi 2: \"boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan\" (Skipper 2026-12-29 12:29 WIB)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak abbasid --tahun 1258 --bbox=32.354736328125,27.495785872971293,56.3543701171875,38.76693348394694 --ukuran 1920x1080 --out-dir <folder>. Dengan --bbox namanya berakhiran bbox-<derajat>; isinya sama.",
+      "versi_repo": "1027d0f",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "road/20261229-baghdad-environment-road-zoom-luas-alpha.png",
@@ -999,7 +1098,16 @@
     "sha256": "c90728dd652af4e70ba3311942548959946ee5f31e46defba3681285033ba014",
     "licence": "own code-drawn alpha layer (project); schematic routes between checked cities, not historical-path claim",
     "status": "UJI — jalan dari data fakta peta: tidak melewati laut, tiap ruas berujung di kota yang dicek; menunggu vonis mata Skipper",
-    "source": "creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita luas"
+    "source": "creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita luas",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "\"petanya kurang lengkap\", jalan putus dan lewat laut (Skipper 2026-12-29 12:04 WIB)",
+      "alat": "fakta_peta.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita luas --bbox=30,26,60,43 --panel skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span40-uji.png --out <berkas.png>",
+      "versi_repo": "97023ff",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png",
@@ -1013,7 +1121,16 @@
     "sha256": "e256d9de46760636297b48fd2fd3ff977bb15cfc66a35c4c389ce1612cff6ee5",
     "licence": "own code-drawn alpha layer (project); schematic routes between checked cities, not historical-path claim",
     "status": "UJI — jalan dari data fakta peta: tidak melewati laut, tiap ruas berujung di kota yang dicek; menunggu vonis mata Skipper",
-    "source": "creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita menengah"
+    "source": "creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita menengah",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "\"petanya kurang lengkap\", jalan putus dan lewat laut (Skipper 2026-12-29 12:04 WIB)",
+      "alat": "fakta_peta.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita menengah --bbox=22,17,64,44 --panel skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span64-uji.png --out <berkas.png>",
+      "versi_repo": "97023ff",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "road/20261229-baghdad-environment-road-zoom-dekat-alpha.png",
@@ -1027,7 +1144,16 @@
     "sha256": "79078f08def4ab414728a4885c4f8b1db7a8f1718782eff6c646efcf3ae7af82",
     "licence": "own code-drawn alpha layer (project); schematic routes between checked cities, not historical-path claim",
     "status": "UJI — jalan dari data fakta peta: tidak melewati laut, tiap ruas berujung di kota yang dicek; menunggu vonis mata Skipper",
-    "source": "creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita dekat"
+    "source": "creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita dekat",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "\"petanya kurang lengkap\", jalan putus dan lewat laut (Skipper 2026-12-29 12:04 WIB)",
+      "alat": "fakta_peta.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita dekat --bbox=36,29,52,38 --panel skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.png --out <berkas.png>",
+      "versi_repo": "97023ff",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "kota/20261229-umum-environment-fakta-peta.json",
@@ -1035,7 +1161,16 @@
     "sha256": "098de6c8fbaaa867da5c11583652a896ee756f6411abdf09153b73be1766b8a9",
     "licence": "fakta sejarah dan koordinat kota modern; sumber per kota di dalam berkas",
     "status": "UJI — fakta kota, sungai, jalan, nama alam (Skipper 2026-12-29 12:04-12:10 WIB)",
-    "source": "halaman sumber per kota, dibaca 2026-12-29; sungai ditelusuri dari panel DEM"
+    "source": "halaman sumber per kota, dibaca 2026-12-29; sungai ditelusuri dari panel DEM",
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "\"aku sepakjat, buat aturan agar tidak diulangi yang fatal contoh tidak crosscek fakta kota\" (Skipper 2026-12-29 12:06 WIB)",
+      "alat": "pencarian dan pembacaan web, penyunting teks",
+      "cara": "Tiap kota: buka halaman di `sumber` kota itu, catat nama zaman, rentang tahun, dan statusnya; sungai dan ruas jalan ditelusuri dari panel DEM. Diisi tangan, bukan hasil perintah.",
+      "versi_repo": "97023ff",
+      "diperiksa": "Claude 2026-12-29: gate fakta_peta di shotplan_check; tiap kota bersumber. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-world-mercator-uji.png",
@@ -1051,7 +1186,16 @@
       -57.98480801923986,
       180.0,
       78.38485516080925
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "Perbaikan klip blok 5: wilayah Mongol sesudah jatuhnya Baghdad memuat Irak (Skipper 2026-12-29 13:10 WIB: \"Kamu review sendiri videomu?\")",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --gabung abbasid:1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-world-mercator-uji.meta.json --out-dir <folder>",
+      "versi_repo": "105712d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span120-uji.png",
@@ -1067,7 +1211,16 @@
       -1.742437655748074,
       77.991943359375,
       54.7816821000196
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "Perbaikan klip blok 5: wilayah Mongol sesudah jatuhnya Baghdad memuat Irak (Skipper 2026-12-29 13:10 WIB: \"Kamu review sendiri videomu?\")",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --gabung abbasid:1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.meta.json --out-dir <folder>",
+      "versi_repo": "105712d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span64-uji.png",
@@ -1083,7 +1236,16 @@
       17.113886416282014,
       67.34619140625,
       46.99524110694595
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "Perbaikan klip blok 5: wilayah Mongol sesudah jatuhnya Baghdad memuat Irak (Skipper 2026-12-29 13:10 WIB: \"Kamu review sendiri videomu?\")",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --gabung abbasid:1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span64-uji.meta.json --out-dir <folder>",
+      "versi_repo": "105712d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span40-uji.png",
@@ -1099,7 +1261,16 @@
       23.43521411110719,
       64.3524169921875,
       42.187829010590825
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "Perbaikan klip blok 5: wilayah Mongol sesudah jatuhnya Baghdad memuat Irak (Skipper 2026-12-29 13:10 WIB: \"Kamu review sendiri videomu?\")",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --gabung abbasid:1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span40-uji.meta.json --out-dir <folder>",
+      "versi_repo": "105712d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span24-uji.png",
@@ -1115,6 +1286,40 @@
       27.495785872971293,
       56.3543701171875,
       38.76693348394694
-    ]
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "Perbaikan klip blok 5: wilayah Mongol sesudah jatuhnya Baghdad memuat Irak (Skipper 2026-12-29 13:10 WIB: \"Kamu review sendiri videomu?\")",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak mongol --tahun 1258 --gabung abbasid:1258 --tanggal 20261229 --panel-meta skill/03-raw-asset/environment/result/base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.meta.json --out-dir <folder>",
+      "versi_repo": "105712d",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
+  },
+  {
+    "name": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span72-uji.png",
+    "size": 3516,
+    "sha256": "79b0fe0852bb3b6c3415bc1d4f0883bec971382d6fdeddfad55d4c17a6d543ed",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      0.99664306640625,
+      11.460537664927713,
+      72.99224853515625,
+      46.07601324694986
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude (sesi cloud)",
+      "tanggal": "2026-12-29",
+      "diminta": "R-14 dan prolog versi 2: \"boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan\" (Skipper 2026-12-29 12:29 WIB)",
+      "alat": "buat_mask_panel.py, Python 3.13, numpy, Pillow",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak abbasid --tahun 1258 --bbox=0.99664306640625,11.460537664927713,72.99224853515625,46.07601324694986 --ukuran 1920x1080 --out-dir <folder>. Dengan --bbox namanya berakhiran bbox-<derajat>; isinya sama.",
+      "versi_repo": "1027d0f",
+      "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
   }
 ]

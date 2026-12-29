@@ -175,10 +175,16 @@ cek('leader tumbuh menuju node, akhir sampai node',
 cek('api disebut berdenyut, lain redup diam',
     AE.radius_api(0.0, True) != AE.radius_api(0.4, True) and
     AE.radius_api(0.0, False) == AE.radius_api(9.0, False) == 10.0)
-api = AE.api_berdenyut(BASE, (480, 270), 0.4, disebut=True, label='BAGHDAD')
-api_redup = AE.api_berdenyut(BASE, (200, 270), 0.4, disebut=False)
-cek('api disebut tergambar berlabel, redup lebih kecil',
-    beda(api, BASE) > beda(api_redup, BASE) > 0)
+# Api dihapus semua, termasuk Baghdad [LOCKED Skipper 2026-12-27]:
+# yang diuji sekarang penolakannya, disebut atau tidak.
+for disebut in (True, False):
+    try:
+        AE.api_berdenyut(BASE, (480, 270), 0.4, disebut=disebut,
+                         label='BAGHDAD')
+        tolak = ''
+    except ValueError as e:
+        tolak = str(e)
+    cek('api ditolak (disebut=%s)' % disebut, 'dihapus semua' in tolak)
 
 # --- data sheet: wadah, highlight, counter, waterfall
 cek('wadah kosong fraksi 0, penuh fraksi 1',

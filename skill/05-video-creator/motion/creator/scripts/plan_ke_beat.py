@@ -126,7 +126,7 @@ import troop_pakai  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
 from mask_geo import cek_bbox_plan, cek_geo, geo_dari_entri  # noqa: E402
-from asset_manifest import (classify_status, entry_path,  # noqa: E402
+from asset_manifest import (classify_status, entry_path, kurang_entri,  # noqa: E402
                             entry_refs, load_manifest)
 from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
                        FRAME_KM_KAYA, JALUR_RENDERER_SAH_EP2,
@@ -306,6 +306,14 @@ class Adapter:
                 raise TolakBeat(msg + " — HELD, bukan FINAL")
             self.report["held"].append(
                 msg + "; HELD belum dikunci, jalan mode UJI berlabel saja, bukan FINAL")
+        galat = [] if entry.get("penanda") is True else \
+            kurang_entri(entry)
+        if galat:
+            msg = (f"{kode}: {ref!r} tanpa catatan kerja lengkap "
+                   f"({'; '.join(galat)[:300]})")
+            self.report["held"].append(msg + "; HELD, bukan FINAL")
+            if self.mode != "uji":
+                raise TolakBeat(msg)
         path = entry_path(entry)
         if not path:
             raise TolakBeat(f"{kode}: {label} {ref!r} tanpa "

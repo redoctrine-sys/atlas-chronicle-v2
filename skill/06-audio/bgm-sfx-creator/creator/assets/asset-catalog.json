@@ -19,7 +19,16 @@
       "format": "mp3",
       "status": "verified-provenance; ear verdict pending",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan langsung dari Incompetech",
+        "cara": "Unduh `file_url` entri ini, simpan apa adanya, cocokkan sha256.",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "bgm02",
@@ -38,7 +47,16 @@
       "format": "mp3",
       "status": "verified-provenance; ear verdict pending",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan langsung dari Incompetech",
+        "cara": "Unduh `file_url` entri ini, simpan apa adanya, cocokkan sha256.",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "bgm03",
@@ -57,7 +75,16 @@
       "format": "mp3",
       "status": "verified-provenance; ear verdict pending",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan langsung dari Incompetech",
+        "cara": "Unduh `file_url` entri ini, simpan apa adanya, cocokkan sha256.",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "bgm04",
@@ -76,7 +103,16 @@
       "format": "mp3",
       "status": "verified-provenance; ear verdict pending",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan langsung dari Incompetech",
+        "cara": "Unduh `file_url` entri ini, simpan apa adanya, cocokkan sha256.",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "bgm05",
@@ -95,7 +131,16 @@
       "format": "mp3",
       "status": "verified-provenance; ear verdict pending",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan langsung dari Incompetech",
+        "cara": "Unduh `file_url` entri ini, simpan apa adanya, cocokkan sha256.",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "bgm06",
@@ -114,7 +159,16 @@
       "format": "mp3",
       "status": "verified-provenance; ear verdict pending",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan langsung dari Incompetech",
+        "cara": "Unduh `file_url` entri ini, simpan apa adanya, cocokkan sha256.",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "bgm07",
@@ -133,7 +187,16 @@
       "format": "mp3",
       "status": "verified-provenance; ear verdict pending",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan langsung dari Incompetech",
+        "cara": "Unduh `file_url` entri ini, simpan apa adanya, cocokkan sha256.",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "slap-panel",
@@ -152,7 +215,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "panel-ganti",
@@ -171,7 +243,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "whoosh-tirai-masuk",
@@ -190,7 +271,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "whoosh-tirai-keluar",
@@ -209,7 +299,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "zoom-peta",
@@ -228,7 +327,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "wash-sapu",
@@ -247,7 +355,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "marker-titik",
@@ -266,7 +383,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "rewind-1198",
@@ -285,7 +411,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "pin-konstantinopel",
@@ -304,7 +439,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "whatif-shimmer",
@@ -323,7 +467,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "penutup-impact",
@@ -342,7 +495,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "ketik-tag",
@@ -361,7 +523,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "spidol",
@@ -380,7 +551,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "rel-tick",
@@ -399,7 +579,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     },
     {
       "id": "peel-keluar",
@@ -418,7 +607,16 @@
       "format": "wav (pcm_s16le, konversi lokal dari mp3 preview resmi Mixkit)",
       "status": "verified-provenance",
       "in_repo": false,
-      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right."
+      "note": "Audio file stays outside repo (size/licence); catalog entry only. No attribution required under the Mixkit Sound Effects Free License; 'url' is the Mixkit download page, not a standalone-redistribution right.",
+      "catatan_kerja": {
+        "siapa": "Muse (Kowalski); pengunduh pertamanya tidak tercatat",
+        "tanggal": "2026-12-25 (masuk katalog, commit 4368fdb); berkasnya diserahkan 2026-12-29 16:03 WIB",
+        "diminta": "Musik dan efek suara produksi episode 1204; dipakai lagi untuk episode 2 [LOCKED Skipper 2026-12-23]. Penyerahan berkas: \"Oke. Percepat\" (Skipper 2026-12-29 16:00 WIB)",
+        "alat": "unduhan Mixkit, lalu ffmpeg (tag berkas: Lavf62.12.102)",
+        "cara": "tidak diketahui: `file_url` dikonversi ke wav pcm_s16le (lihat `format`), tetapi perintah ffmpeg dan potongannya tidak dicatat pembuatnya",
+        "versi_repo": "4368fdb",
+        "diperiksa": "Claude 2026-12-29 16:12 WIB: sha256 berkas dari Muse (repo atlas-titipan, commit da11bbf) sama dengan entri ini. Belum didengar Skipper"
+      }
     }
   ],
   "note": "Catalogue only, not a ledger: status here is provenance/ear state, never ledger status 'jelas'. Copying an entry into an episode credits manifest must pass review-qc/scripts/ledger_check.py (the single licence judge); 'url' is the file/download URL, 'lisensi_url' is the licence page the ledger matches against 'license'."

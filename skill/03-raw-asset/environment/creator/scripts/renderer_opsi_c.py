@@ -373,7 +373,10 @@ def cek_cakupan_tint_mask(mask, nama="wash",
     if m.ndim != 2 or not m.any():
         return ["mask %r kosong/bukan 2D; cakupan tint "
                 "NOT MEASURED" % nama]
-    from scipy import ndimage
+    try:
+        from scipy import ndimage
+    except ImportError:
+        import ndimage_np as ndimage
     lab, k = ndimage.label(~m)
     tepi = set(np.unique(np.concatenate(
         [lab[0], lab[-1], lab[:, 0], lab[:, -1]])).tolist())

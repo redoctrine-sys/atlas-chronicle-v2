@@ -40,16 +40,23 @@ def rencana():
                           ("B5-05", "uji/penunjuk-lfs"))]
     return {"blok": "B5", "episode": 2, "beats": [rel] + still}
 
+# Entri uji yang lengkap: catatan kerja, sha256, dan lisensi wajib ada.
+LENGKAP = {"sha256": "0" * 64, "licence": "own code", "source": "tes",
+           "catatan_kerja": dict(
+               dict.fromkeys(("siapa", "diminta", "alat", "cara",
+                              "diperiksa"), "fixture tes"),
+               tanggal="2026-12-29", versi_repo="0000000")}
+
 
 def siapkan(d):
     Image.new("RGB", (1920, 1080), (9, 9, 9)).save(d + "/ada.png")
     with open(d + "/lfs.png", "w") as f:
         f.write("version https://git-lfs.github.com/spec/v1\n")
     with open(d + "/m03.json", "w") as f:
-        json.dump([{"id": "uji/sudah-ada", "path": d + "/ada.png",
-                    "status": "LOCKED uji"},
-                   {"id": "uji/penunjuk-lfs", "path": d + "/lfs.png",
-                    "status": "LOCKED uji"}], f)
+        json.dump([dict(LENGKAP, id="uji/sudah-ada", path=d + "/ada.png",
+                        status="LOCKED uji"),
+                   dict(LENGKAP, id="uji/penunjuk-lfs",
+                        path=d + "/lfs.png", status="LOCKED uji")], f)
     with open(d + "/plan.json", "w") as f:
         json.dump(rencana(), f)
     r = subprocess.run(

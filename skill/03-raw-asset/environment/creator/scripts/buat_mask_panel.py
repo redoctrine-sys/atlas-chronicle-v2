@@ -27,7 +27,8 @@ Contoh:
 
   # semua mask yang diminta satu shot plan (blok mana pun):
   python3 buat_mask_panel.py --plan plan.json --out-dir ../../result/mask \
-      --masuk-manifest --out-plan plan-baru.json
+      --masuk-manifest --out-plan plan-baru.json --siapa "..." \
+      --diminta "..." --diperiksa "..."
 
 --plan membaca `mask_ref[]{negara,tahun}` dan `panel[]` tiap beat,
 membuat mask yang belum ada, dan menulis plan baru yang ref-nya
@@ -58,8 +59,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from buat_mask_wilayah import (KOREKSI, LICENCE, PETA_NAMA,  # noqa: E402
                                PREFIX, fill_part, ll_parts)
 from mask_geo import _bbox_sah, _merc  # noqa: E402
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[3]))
+import asset_manifest  # noqa: E402  catatan kerja
 
 RESULT = pathlib.Path(__file__).resolve().parents[2] / "result" / "mask"
+CATATAN_KERJA = {}      # diisi main(): perintah ini sendiri
 POLIGON = RESULT / f"{PREFIX}-poligon-sumber.geojson"
 SS = 2
 LAT_MAKS = 85.05
@@ -183,7 +187,8 @@ def buat(fitur, cid, tahun, bbox, ukuran, label, out_dir, episode,
                   "belum vonis mata, belum dikunci",
         "status_kunci": "TEST",
         "source": "creator/scripts/buat_mask_panel.py dari " + sumber,
-        "proyeksi": "mercator", "bbox": [float(x) for x in bbox]}
+        "proyeksi": "mercator", "bbox": [float(x) for x in bbox],
+        "catatan_kerja": dict(CATATAN_KERJA)}
     meta = {
         "id_kanonik": cid, "tahun_irisan": tahun,
         "nama_cliopatria": p.get("nama_cliopatria") or p.get("Name"),
@@ -277,6 +282,9 @@ def main():
     ap.add_argument("--tahun", type=int)
     ap.add_argument("--poligon", default=str(POLIGON))
     ap.add_argument("--cliopatria")
+    ap.add_argument("--gabung", action="append", default=[],
+                    metavar="PIHAK:TAHUN",
+                    help="tambah wilayah yang sudah ditaklukkan --pihak")
     ap.add_argument("--panel-meta", action="append", default=[])
     ap.add_argument("--bbox")
     ap.add_argument("--ukuran", default="2560x1440")
@@ -284,7 +292,13 @@ def main():
     ap.add_argument("--tanggal", default=None,
                     help="YYYYMMDD nama file; bawaan hari ini")
     ap.add_argument("--out-dir", required=True)
+    for k in ("siapa", "diminta", "diperiksa"):
+        ap.add_argument("--" + k, default="",
+                        help="catatan_kerja: " + asset_manifest.CATATAN[k])
     a = ap.parse_args()
+    catatan = asset_manifest.catatan_skrip(a.siapa, a.diminta, a.diperiksa)
+    CATATAN_KERJA.clear()
+    CATATAN_KERJA.update(catatan)
     try:
         sumber = a.cliopatria or a.poligon
         fitur = json.loads(pathlib.Path(sumber).read_text(
@@ -294,6 +308,10 @@ def main():
                 != RESULT.resolve():
             raise ValueError("--masuk-manifest hanya untuk --out-dir "
                              "%s" % RESULT)
+        kurang = asset_manifest.kurang_catatan(catatan)
+        if a.masuk_manifest and kurang:
+            raise ValueError("; ".join(kurang) + " -> isi --siapa "
+                             "--diminta --diperiksa")
         if a.plan:
             os.makedirs(a.out_dir, exist_ok=True)
             plan, baru = dari_plan(
@@ -325,10 +343,15 @@ def main():
             cid, _, nama = ph.partition("=")
             f = pilih_fitur(fitur, cid, nama or PETA_NAMA.get(cid),
                             a.tahun)
+            ekor = ""
+            if a.gabung:
+                f, ekor = gabung_fitur(fitur, cid, a.tahun, [
+                    {"negara": x.partition(":")[0],
+                     "tahun": int(x.partition(":")[2])} for x in a.gabung])
             for b, uk, label in panel:
                 path = buat(f, cid, a.tahun, b, uk, label,
                             a.out_dir, a.episode, tanggal,
-                            pathlib.Path(sumber).name)
+                            pathlib.Path(sumber).name, ekor)
                 print("TEST", path)
                 baru.append(json.loads(path.with_suffix(
                     ".meta.json").read_text(encoding="utf-8"))

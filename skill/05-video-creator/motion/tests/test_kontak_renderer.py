@@ -29,11 +29,18 @@ SIMBOL = {"jenis": "contact", "kata_pemicu": "clashed",
 PANEL = [{"bbox": [43.9, 32.9, 44.9, 33.7],
           "proyeksi": "mercator", "frame_km": 350}]
 
+# Entri uji yang lengkap: catatan kerja, sha256, dan lisensi wajib ada.
+LENGKAP = {"sha256": "0" * 64, "licence": "own code", "source": "tes",
+           "catatan_kerja": dict(
+               dict.fromkeys(("siapa", "diminta", "alat", "cara",
+                              "diperiksa"), "fixture tes"),
+               tanggal="2026-12-29", versi_repo="0000000")}
+
 
 def assets():
     return {ASET_TERKUNCI: (
-        {"id": ASET_TERKUNCI, "path": ASET_TERKUNCI,
-         "status": "LOCKED fixture tes"}, ROOT)}
+        dict(LENGKAP, id=ASET_TERKUNCI, path=ASET_TERKUNCI,
+             status="LOCKED fixture tes"), ROOT)}
 
 
 def plan(**kw):

@@ -1,0 +1,2354 @@
+{
+  "versi_manifest": "1.0",
+  "batch": {
+    "batch_id": "batch-2026-12-29-s100",
+    "tanggal": "2026-12-29",
+    "suara": {
+      "penyedia": "helio",
+      "id": "avocado_v2:MAI_03",
+      "versi": "-"
+    },
+    "speed": 100,
+    "bahasa": "en",
+    "retake_log": []
+  },
+  "bahasa": "en",
+  "folder_vo": "vo",
+  "suara": {
+    "penyedia": "helio",
+    "id": "avocado_v2:MAI_03",
+    "versi": "-"
+  },
+  "naskah_sha256": "c9aff6d29aa98b7e03b2ad0d63792f4b1d67f91cc7da67f223659cbee317dfdc",
+  "naskah_status": "TERKUNCI v2.11 — dikunci Skipper 2026-12-29 16:15 WIB (\"Gas\"), sesudah 118 usul disetujui 16:09 WIB (\"Oke setuju\").",
+  "jeda_antarunit": {
+    "nilai": null,
+    "asal": "belum ditetapkan — tanpa jeda antarunit"
+  },
+  "napas_dtk": {
+    "nilai": 1.0,
+    "asal": "argumen --napas-dtk [TEST pending Skipper]"
+  },
+  "hanya_id": [
+    "JN4",
+    "B5-01",
+    "B5-02",
+    "B5-03",
+    "B5-04",
+    "B5-05",
+    "B5-06",
+    "B5-07",
+    "B5-08",
+    "B5-09",
+    "B5-10",
+    "B5-11",
+    "B5-12"
+  ],
+  "target_pace": {
+    "nilai": null,
+    "asal": "belum ditetapkan — pace terukur manifest ini menjadi kunci awal suara ini",
+    "pita": 0.05,
+    "satuan": "kata/dtk, basis teks_kanon (laju_naskah; G-VO item 3)"
+  },
+  "agregat": {
+    "n_unit": 13,
+    "total_kata_kanon": 247,
+    "total_kata_tts": 250,
+    "total_durasi_dtk": 109.699,
+    "pace_agregat": 2.279,
+    "laju_naskah_agregat": 2.252,
+    "total_jeda_rancang_dtk": 2.0,
+    "total_jeda_antarunit_dtk": 0.0,
+    "estimasi_durasi_film_minimum_dtk": 111.699,
+    "estimasi_wpm_film_batas_atas": 132.7,
+    "format_wav": [
+      [
+        24000,
+        1,
+        2
+      ]
+    ]
+  },
+  "catatan": [
+    "kata_ts dari jeda rekaman (metode A1, ts_sumber estimated), bukan ASR.",
+    "jeda_sesudah_terukur = hening ekor berkas (ambang -50 dBFS, lari minimum 0,3 dtk); jeda tertulis yang disisipkan pada rakitan diukur di tahap rakitan, bukan di berkas unit.",
+    "jeda antarunit tidak ditetapkan: tidak ada jeda antarunit di penggaris waktu (kandidat 0,50 dtk [TEST pending Skipper] hanya masuk lewat --jeda-antarunit).",
+    "Manifest parsial --hanya-id (uji pace), bukan manifest episode penuh.",
+    "speed 100 di `batch` dan `param` = angka tengah skala alat manifest ini. Setelan rekaman menurut pembuatnya: speed 88 (lihat catatan_kerja).",
+    "Rekaman .mp3 disimpan di luar git (README repo: audio VO tidak masuk repo); cocokkan lewat sha256 per unit.",
+    "v1.2.0: ikatan naskah dipindah dari v2.10 ke v2.11; JN4 sampai B5-12 sama persis di kedua versi, rekaman dan waktunya tidak berubah."
+  ],
+  "catatan_kerja": {
+    "siapa": "Muse (Kowalski) merekam; Claude mengukur dan menulis manifest",
+    "tanggal": "2026-12-29, masuk repo 10:40 WIB",
+    "diminta": "Suara blok 5 dari naskah v2.10 terkunci, satu berkas per baris",
+    "alat": "tts speak, suara Helio avocado_v2:MAI_03",
+    "cara": "Satu panggilan per baris: bahasa en, speed 88, teks = `teks_tts` unit itu persis (tahun dieja), keluaran MP3 asli tanpa konversi, take 1. Lalu: python3 skill/02-voice-over/vo-production/creator/scripts/vo_manifest.py --isi-kata-ts <vo-manifest.json> --vo-dir <rekaman>",
+    "versi_repo": "tidak diketahui: rekaman dibuat di luar repo, sebelum manifest ini",
+    "licence": "Suara dari layanan Muse; syarat pakai ulangnya tidak tercatat di sini",
+    "diperiksa": "Skipper mendengar klip blok 5; 2026-12-29 16:10 WIB atas \"Nada suara di klip blok 5 sudah pas untuk seluruh episode?\": \"Udah pas\". Durasi napas (R-51) belum dinilai"
+  },
+  "unit": [
+    {
+      "id_unit": "u001",
+      "id_baris": "JN4",
+      "babak": "BABAK II",
+      "teks_kanon": "In the city, the people who were left still had to eat.",
+      "teks_tts": "In the city, the people who were left still had to eat.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "JN4.mp3",
+      "sha256": "c9a93f4e1a32593faab7f96e72a3dfe4bf7ee869448315a50a35282526f333f9",
+      "durasi_dtk": 4.008,
+      "onset_dtk": 0.091,
+      "offset_dtk": 3.861,
+      "rms_dbfs": -23.09,
+      "peak_dbfs": -4.02,
+      "kata_kanon": 12,
+      "kata_tts": 12,
+      "pace": 2.994,
+      "laju_naskah": 2.994,
+      "jeda_sesudah_rancang": 1.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": "[NAPAS]",
+      "penanda_jeda_rinci": [
+        {
+          "jenis": "breath",
+          "durasi_dtk": 1.0,
+          "label": "[NAPAS]"
+        }
+      ],
+      "kata_aksen": [],
+      "jeda_jenis": "breath",
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "In",
+          "i": 0,
+          "mulai_s": 0.09,
+          "selesai_s": 0.328,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 1,
+          "mulai_s": 0.328,
+          "selesai_s": 0.583,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "city,",
+          "i": 2,
+          "mulai_s": 0.583,
+          "selesai_s": 1.06,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 3,
+          "mulai_s": 1.06,
+          "selesai_s": 1.315,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "people",
+          "i": 4,
+          "mulai_s": 1.315,
+          "selesai_s": 1.808,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "who",
+          "i": 5,
+          "mulai_s": 1.808,
+          "selesai_s": 2.063,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "were",
+          "i": 6,
+          "mulai_s": 2.063,
+          "selesai_s": 2.318,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "left",
+          "i": 7,
+          "mulai_s": 2.318,
+          "selesai_s": 2.59,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "still",
+          "i": 8,
+          "mulai_s": 2.75,
+          "selesai_s": 3.055,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "had",
+          "i": 9,
+          "mulai_s": 3.055,
+          "selesai_s": 3.325,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "to",
+          "i": 10,
+          "mulai_s": 3.325,
+          "selesai_s": 3.578,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "eat.",
+          "i": 11,
+          "mulai_s": 3.578,
+          "selesai_s": 3.83,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u002",
+      "id_baris": "B5-01",
+      "babak": "BABAK II",
+      "teks_kanon": "In a looted city, somebody has to open the first shop. Baghdad's markets reopened in 1258, on Mongol orders.",
+      "teks_tts": "In a looted city, somebody has to open the first shop. Baghdad's markets reopened in twelve fifty-eight, on Mongol orders.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-01.mp3",
+      "sha256": "caae809ab072a9f04139679ee135321e91c8686352dc7a2f8548229388f7b583",
+      "durasi_dtk": 9.599,
+      "onset_dtk": 0.109,
+      "offset_dtk": 9.554,
+      "rms_dbfs": -20.01,
+      "peak_dbfs": -1.29,
+      "kata_kanon": 19,
+      "kata_tts": 20,
+      "pace": 2.084,
+      "laju_naskah": 1.979,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "In",
+          "i": 0,
+          "mulai_s": 0.11,
+          "selesai_s": 0.311,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "a",
+          "i": 1,
+          "mulai_s": 0.311,
+          "selesai_s": 0.497,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "looted",
+          "i": 2,
+          "mulai_s": 0.497,
+          "selesai_s": 0.913,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "city,",
+          "i": 3,
+          "mulai_s": 0.913,
+          "selesai_s": 1.314,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "somebody",
+          "i": 4,
+          "mulai_s": 1.314,
+          "selesai_s": 2.117,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "has",
+          "i": 5,
+          "mulai_s": 2.117,
+          "selesai_s": 2.332,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "to",
+          "i": 6,
+          "mulai_s": 2.332,
+          "selesai_s": 2.532,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "open",
+          "i": 7,
+          "mulai_s": 2.532,
+          "selesai_s": 2.934,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 8,
+          "mulai_s": 2.934,
+          "selesai_s": 3.149,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "first",
+          "i": 9,
+          "mulai_s": 3.149,
+          "selesai_s": 3.391,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "shop.",
+          "i": 10,
+          "mulai_s": 3.391,
+          "selesai_s": 3.62,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Baghdad's",
+          "i": 11,
+          "mulai_s": 4.2,
+          "selesai_s": 4.829,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "markets",
+          "i": 12,
+          "mulai_s": 4.829,
+          "selesai_s": 5.438,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "reopened",
+          "i": 13,
+          "mulai_s": 5.438,
+          "selesai_s": 6.285,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "in",
+          "i": 14,
+          "mulai_s": 6.285,
+          "selesai_s": 6.561,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "1258,",
+          "i": 15,
+          "mulai_s": 6.561,
+          "selesai_s": 7.78,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "on",
+          "i": 16,
+          "mulai_s": 7.93,
+          "selesai_s": 8.235,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Mongol",
+          "i": 17,
+          "mulai_s": 8.235,
+          "selesai_s": 8.887,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "orders.",
+          "i": 18,
+          "mulai_s": 8.887,
+          "selesai_s": 9.54,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u003",
+      "id_baris": "B5-02",
+      "babak": "BABAK II",
+      "teks_kanon": "Some people had been spared. Hulagu's wife, Doquz Khatun, was a Christian, and she had asked for the lives of the city's Christians.",
+      "teks_tts": "Some people had been spared. Hulagu's wife, Doquz Khatun, was a Christian, and she had asked for the lives of the city's Christians.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-02.mp3",
+      "sha256": "29e72d8a49d90c31139b6390801b444472bf9554d64cab5b85c0123e68fb43d2",
+      "durasi_dtk": 10.736,
+      "onset_dtk": 0.092,
+      "offset_dtk": 10.563,
+      "rms_dbfs": -22.52,
+      "peak_dbfs": -0.99,
+      "kata_kanon": 23,
+      "kata_tts": 23,
+      "pace": 2.142,
+      "laju_naskah": 2.142,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "Some",
+          "i": 0,
+          "mulai_s": 0.09,
+          "selesai_s": 0.351,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "people",
+          "i": 1,
+          "mulai_s": 0.351,
+          "selesai_s": 0.856,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "had",
+          "i": 2,
+          "mulai_s": 0.856,
+          "selesai_s": 1.117,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "been",
+          "i": 3,
+          "mulai_s": 1.117,
+          "selesai_s": 1.378,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "spared.",
+          "i": 4,
+          "mulai_s": 1.378,
+          "selesai_s": 1.9,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Hulagu's",
+          "i": 5,
+          "mulai_s": 2.41,
+          "selesai_s": 3.137,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "wife,",
+          "i": 6,
+          "mulai_s": 3.137,
+          "selesai_s": 3.39,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Doquz",
+          "i": 7,
+          "mulai_s": 3.69,
+          "selesai_s": 4.314,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Khatun,",
+          "i": 8,
+          "mulai_s": 4.314,
+          "selesai_s": 4.959,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "was",
+          "i": 9,
+          "mulai_s": 4.959,
+          "selesai_s": 5.282,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "a",
+          "i": 10,
+          "mulai_s": 5.282,
+          "selesai_s": 5.563,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Christian,",
+          "i": 11,
+          "mulai_s": 5.563,
+          "selesai_s": 6.25,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "and",
+          "i": 12,
+          "mulai_s": 6.76,
+          "selesai_s": 7.014,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "she",
+          "i": 13,
+          "mulai_s": 7.014,
+          "selesai_s": 7.268,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "had",
+          "i": 14,
+          "mulai_s": 7.268,
+          "selesai_s": 7.521,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "asked",
+          "i": 15,
+          "mulai_s": 7.521,
+          "selesai_s": 8.012,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "for",
+          "i": 16,
+          "mulai_s": 8.012,
+          "selesai_s": 8.266,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 17,
+          "mulai_s": 8.266,
+          "selesai_s": 8.52,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "lives",
+          "i": 18,
+          "mulai_s": 8.52,
+          "selesai_s": 9.011,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "of",
+          "i": 19,
+          "mulai_s": 9.011,
+          "selesai_s": 9.248,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 20,
+          "mulai_s": 9.248,
+          "selesai_s": 9.502,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "city's",
+          "i": 21,
+          "mulai_s": 9.502,
+          "selesai_s": 9.993,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Christians.",
+          "i": 22,
+          "mulai_s": 9.993,
+          "selesai_s": 10.55,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u004",
+      "id_baris": "B5-03",
+      "babak": "BABAK II",
+      "teks_kanon": "So a Mongol queen had protected people that the caliph's walls could not.",
+      "teks_tts": "So a Mongol queen had protected people that the caliph's walls could not.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-03.mp3",
+      "sha256": "284d28a405979ea54ad92b3b4981d69cbe97e381a70e408ca296c28a84a03443",
+      "durasi_dtk": 5.599,
+      "onset_dtk": 0.091,
+      "offset_dtk": 5.458,
+      "rms_dbfs": -22.28,
+      "peak_dbfs": -1.79,
+      "kata_kanon": 13,
+      "kata_tts": 13,
+      "pace": 2.322,
+      "laju_naskah": 2.322,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "So",
+          "i": 0,
+          "mulai_s": 0.1,
+          "selesai_s": 0.376,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "a",
+          "i": 1,
+          "mulai_s": 0.376,
+          "selesai_s": 0.632,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Mongol",
+          "i": 2,
+          "mulai_s": 0.632,
+          "selesai_s": 1.222,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "queen",
+          "i": 3,
+          "mulai_s": 1.222,
+          "selesai_s": 1.517,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "had",
+          "i": 4,
+          "mulai_s": 1.517,
+          "selesai_s": 1.813,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "protected",
+          "i": 5,
+          "mulai_s": 1.813,
+          "selesai_s": 2.698,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "people",
+          "i": 6,
+          "mulai_s": 2.698,
+          "selesai_s": 3.268,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "that",
+          "i": 7,
+          "mulai_s": 3.268,
+          "selesai_s": 3.583,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 8,
+          "mulai_s": 3.583,
+          "selesai_s": 3.878,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "caliph's",
+          "i": 9,
+          "mulai_s": 3.878,
+          "selesai_s": 4.487,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "walls",
+          "i": 10,
+          "mulai_s": 4.487,
+          "selesai_s": 4.821,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "could",
+          "i": 11,
+          "mulai_s": 4.821,
+          "selesai_s": 5.135,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "not.",
+          "i": 12,
+          "mulai_s": 5.135,
+          "selesai_s": 5.43,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u005",
+      "id_baris": "B5-04",
+      "babak": "BABAK II",
+      "teks_kanon": "You may have heard that the Tigris ran black with ink from Baghdad's libraries. No known writer of the time says so.",
+      "teks_tts": "You may have heard that the Tigris ran black with ink from Baghdad's libraries. No known writer of the time says so.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-04.mp3",
+      "sha256": "27afd4aaee925cf388971a76e49e90541ef96ca44082350f03e7bc66fe62d8c0",
+      "durasi_dtk": 8.599,
+      "onset_dtk": 0.107,
+      "offset_dtk": 8.5,
+      "rms_dbfs": -21.73,
+      "peak_dbfs": -1.01,
+      "kata_kanon": 22,
+      "kata_tts": 22,
+      "pace": 2.558,
+      "laju_naskah": 2.558,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "You",
+          "i": 0,
+          "mulai_s": 0.11,
+          "selesai_s": 0.362,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "may",
+          "i": 1,
+          "mulai_s": 0.362,
+          "selesai_s": 0.634,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "have",
+          "i": 2,
+          "mulai_s": 0.634,
+          "selesai_s": 0.924,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "heard",
+          "i": 3,
+          "mulai_s": 0.924,
+          "selesai_s": 1.233,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "that",
+          "i": 4,
+          "mulai_s": 1.233,
+          "selesai_s": 1.542,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 5,
+          "mulai_s": 1.542,
+          "selesai_s": 1.833,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Tigris",
+          "i": 6,
+          "mulai_s": 1.833,
+          "selesai_s": 2.413,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "ran",
+          "i": 7,
+          "mulai_s": 2.413,
+          "selesai_s": 2.703,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "black",
+          "i": 8,
+          "mulai_s": 2.703,
+          "selesai_s": 3.031,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "with",
+          "i": 9,
+          "mulai_s": 3.031,
+          "selesai_s": 3.34,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "ink",
+          "i": 10,
+          "mulai_s": 3.34,
+          "selesai_s": 3.631,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "from",
+          "i": 11,
+          "mulai_s": 3.631,
+          "selesai_s": 3.94,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Baghdad's",
+          "i": 12,
+          "mulai_s": 3.94,
+          "selesai_s": 4.558,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "libraries.",
+          "i": 13,
+          "mulai_s": 4.558,
+          "selesai_s": 5.41,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "No",
+          "i": 14,
+          "mulai_s": 5.89,
+          "selesai_s": 6.16,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "known",
+          "i": 15,
+          "mulai_s": 6.16,
+          "selesai_s": 6.486,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "writer",
+          "i": 16,
+          "mulai_s": 6.486,
+          "selesai_s": 7.064,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "of",
+          "i": 17,
+          "mulai_s": 7.064,
+          "selesai_s": 7.334,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 18,
+          "mulai_s": 7.334,
+          "selesai_s": 7.623,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "time",
+          "i": 19,
+          "mulai_s": 7.623,
+          "selesai_s": 7.911,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "says",
+          "i": 20,
+          "mulai_s": 7.911,
+          "selesai_s": 8.2,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "so.",
+          "i": 21,
+          "mulai_s": 8.2,
+          "selesai_s": 8.47,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u006",
+      "id_baris": "B5-05",
+      "babak": "BABAK II",
+      "teks_kanon": "The libraries were looted, but the black river is a later legend. Within about two years, teachers were teaching again.",
+      "teks_tts": "The libraries were looted, but the black river is a later legend. Within about two years, teachers were teaching again.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-05.mp3",
+      "sha256": "732047c87add54bff4c5cefc747076f9755942edfd6772e6aa3b5a7813318e6f",
+      "durasi_dtk": 8.236,
+      "onset_dtk": 0.082,
+      "offset_dtk": 8.16,
+      "rms_dbfs": -21.06,
+      "peak_dbfs": -1.02,
+      "kata_kanon": 20,
+      "kata_tts": 20,
+      "pace": 2.428,
+      "laju_naskah": 2.428,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "The",
+          "i": 0,
+          "mulai_s": 0.08,
+          "selesai_s": 0.323,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "libraries",
+          "i": 1,
+          "mulai_s": 0.323,
+          "selesai_s": 1.037,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "were",
+          "i": 2,
+          "mulai_s": 1.037,
+          "selesai_s": 1.28,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "looted,",
+          "i": 3,
+          "mulai_s": 1.28,
+          "selesai_s": 1.75,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "but",
+          "i": 4,
+          "mulai_s": 1.88,
+          "selesai_s": 2.142,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 5,
+          "mulai_s": 2.142,
+          "selesai_s": 2.404,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "black",
+          "i": 6,
+          "mulai_s": 2.404,
+          "selesai_s": 2.7,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "river",
+          "i": 7,
+          "mulai_s": 2.7,
+          "selesai_s": 3.207,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "is",
+          "i": 8,
+          "mulai_s": 3.207,
+          "selesai_s": 3.452,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "a",
+          "i": 9,
+          "mulai_s": 3.452,
+          "selesai_s": 3.679,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "later",
+          "i": 10,
+          "mulai_s": 3.679,
+          "selesai_s": 4.186,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "legend.",
+          "i": 11,
+          "mulai_s": 4.186,
+          "selesai_s": 4.71,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Within",
+          "i": 12,
+          "mulai_s": 5.19,
+          "selesai_s": 5.67,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "about",
+          "i": 13,
+          "mulai_s": 5.67,
+          "selesai_s": 6.12,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "two",
+          "i": 14,
+          "mulai_s": 6.12,
+          "selesai_s": 6.36,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "years,",
+          "i": 15,
+          "mulai_s": 6.36,
+          "selesai_s": 6.6,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "teachers",
+          "i": 16,
+          "mulai_s": 6.73,
+          "selesai_s": 7.143,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "were",
+          "i": 17,
+          "mulai_s": 7.143,
+          "selesai_s": 7.343,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "teaching",
+          "i": 18,
+          "mulai_s": 7.343,
+          "selesai_s": 7.756,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "again.",
+          "i": 19,
+          "mulai_s": 7.756,
+          "selesai_s": 8.13,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u007",
+      "id_baris": "B5-06",
+      "babak": "BABAK II",
+      "teks_kanon": "The deeper wound was quieter. It was water.",
+      "teks_tts": "The deeper wound was quieter. It was water.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-06.mp3",
+      "sha256": "e08a78fa91c0a3578f9490498dea1b317fdfdd648993fb541a623f60f06bf1e9",
+      "durasi_dtk": 4.736,
+      "onset_dtk": 0.093,
+      "offset_dtk": 4.624,
+      "rms_dbfs": -25.94,
+      "peak_dbfs": -4.7,
+      "kata_kanon": 8,
+      "kata_tts": 8,
+      "pace": 1.689,
+      "laju_naskah": 1.689,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "The",
+          "i": 0,
+          "mulai_s": 0.09,
+          "selesai_s": 0.471,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "deeper",
+          "i": 1,
+          "mulai_s": 0.471,
+          "selesai_s": 1.207,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "wound",
+          "i": 2,
+          "mulai_s": 1.207,
+          "selesai_s": 1.613,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "was",
+          "i": 3,
+          "mulai_s": 1.613,
+          "selesai_s": 1.993,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "quieter.",
+          "i": 4,
+          "mulai_s": 1.993,
+          "selesai_s": 2.73,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "It",
+          "i": 5,
+          "mulai_s": 3.03,
+          "selesai_s": 3.349,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "was",
+          "i": 6,
+          "mulai_s": 3.349,
+          "selesai_s": 3.69,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "water.",
+          "i": 7,
+          "mulai_s": 3.95,
+          "selesai_s": 4.57,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u008",
+      "id_baris": "B5-07",
+      "babak": "BABAK II",
+      "teks_kanon": "The fields around Baghdad lived on canals, and canals fill with mud. People have to dig them out, by hand, again and again.",
+      "teks_tts": "The fields around Baghdad lived on canals, and canals fill with mud. People have to dig them out, by hand, again and again.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-07.mp3",
+      "sha256": "0534bbb6b5ef2175d3adb107c0b56a22171575d2b1288312e6efd1d702dc2559",
+      "durasi_dtk": 9.781,
+      "onset_dtk": 0.108,
+      "offset_dtk": 9.757,
+      "rms_dbfs": -22.93,
+      "peak_dbfs": -3.27,
+      "kata_kanon": 23,
+      "kata_tts": 23,
+      "pace": 2.351,
+      "laju_naskah": 2.351,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "The",
+          "i": 0,
+          "mulai_s": 0.1,
+          "selesai_s": 0.423,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "fields",
+          "i": 1,
+          "mulai_s": 0.423,
+          "selesai_s": 0.788,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "around",
+          "i": 2,
+          "mulai_s": 0.788,
+          "selesai_s": 1.412,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Baghdad",
+          "i": 3,
+          "mulai_s": 1.412,
+          "selesai_s": 2.078,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "lived",
+          "i": 4,
+          "mulai_s": 2.078,
+          "selesai_s": 2.703,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "on",
+          "i": 5,
+          "mulai_s": 2.703,
+          "selesai_s": 3.005,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "canals,",
+          "i": 6,
+          "mulai_s": 3.005,
+          "selesai_s": 3.65,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "and",
+          "i": 7,
+          "mulai_s": 3.8,
+          "selesai_s": 4.002,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "canals",
+          "i": 8,
+          "mulai_s": 4.002,
+          "selesai_s": 4.407,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "fill",
+          "i": 9,
+          "mulai_s": 4.407,
+          "selesai_s": 4.622,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "with",
+          "i": 10,
+          "mulai_s": 4.622,
+          "selesai_s": 4.838,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "mud.",
+          "i": 11,
+          "mulai_s": 4.838,
+          "selesai_s": 5.04,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "People",
+          "i": 12,
+          "mulai_s": 5.64,
+          "selesai_s": 6.196,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "have",
+          "i": 13,
+          "mulai_s": 6.196,
+          "selesai_s": 6.484,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "to",
+          "i": 14,
+          "mulai_s": 6.484,
+          "selesai_s": 6.753,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "dig",
+          "i": 15,
+          "mulai_s": 6.753,
+          "selesai_s": 7.04,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "them",
+          "i": 16,
+          "mulai_s": 7.26,
+          "selesai_s": 7.561,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "out,",
+          "i": 17,
+          "mulai_s": 7.561,
+          "selesai_s": 7.825,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "by",
+          "i": 18,
+          "mulai_s": 7.825,
+          "selesai_s": 8.089,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "hand,",
+          "i": 19,
+          "mulai_s": 8.089,
+          "selesai_s": 8.391,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "again",
+          "i": 20,
+          "mulai_s": 8.391,
+          "selesai_s": 8.919,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "and",
+          "i": 21,
+          "mulai_s": 8.919,
+          "selesai_s": 9.202,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "again.",
+          "i": 22,
+          "mulai_s": 9.202,
+          "selesai_s": 9.73,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u009",
+      "id_baris": "B5-08",
+      "babak": "BABAK II",
+      "teks_kanon": "Baghdad's canals had been failing before Hulagu came. How much damage Hulagu added is still argued.",
+      "teks_tts": "Baghdad's canals had been failing before Hulagu came. How much damage Hulagu added is still argued.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-08.mp3",
+      "sha256": "1336ab4085754a020f4dc74133cc6b29137141c67dd00f10f32e64e5f809a2af",
+      "durasi_dtk": 8.19,
+      "onset_dtk": 0.108,
+      "offset_dtk": 8.082,
+      "rms_dbfs": -21.19,
+      "peak_dbfs": -1.54,
+      "kata_kanon": 16,
+      "kata_tts": 16,
+      "pace": 1.954,
+      "laju_naskah": 1.954,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "Baghdad's",
+          "i": 0,
+          "mulai_s": 0.11,
+          "selesai_s": 0.701,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "canals",
+          "i": 1,
+          "mulai_s": 0.701,
+          "selesai_s": 1.257,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "had",
+          "i": 2,
+          "mulai_s": 1.257,
+          "selesai_s": 1.534,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "been",
+          "i": 3,
+          "mulai_s": 1.534,
+          "selesai_s": 1.812,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "failing",
+          "i": 4,
+          "mulai_s": 1.812,
+          "selesai_s": 2.367,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "before",
+          "i": 5,
+          "mulai_s": 2.367,
+          "selesai_s": 2.904,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Hulagu",
+          "i": 6,
+          "mulai_s": 2.904,
+          "selesai_s": 3.682,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "came.",
+          "i": 7,
+          "mulai_s": 3.682,
+          "selesai_s": 3.96,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "How",
+          "i": 8,
+          "mulai_s": 4.51,
+          "selesai_s": 4.782,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "much",
+          "i": 9,
+          "mulai_s": 4.782,
+          "selesai_s": 5.072,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "damage",
+          "i": 10,
+          "mulai_s": 5.072,
+          "selesai_s": 5.599,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Hulagu",
+          "i": 11,
+          "mulai_s": 5.599,
+          "selesai_s": 6.363,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "added",
+          "i": 12,
+          "mulai_s": 6.363,
+          "selesai_s": 6.89,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "is",
+          "i": 13,
+          "mulai_s": 7.01,
+          "selesai_s": 7.248,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "still",
+          "i": 14,
+          "mulai_s": 7.248,
+          "selesai_s": 7.537,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "argued.",
+          "i": 15,
+          "mulai_s": 7.537,
+          "selesai_s": 8.03,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u010",
+      "id_baris": "B5-09",
+      "babak": "BABAK II",
+      "teks_kanon": "But you cannot dig a canal with people who are dead. After 1258, there were far fewer hands, and the fields began to go.",
+      "teks_tts": "But you cannot dig a canal with people who are dead. After twelve fifty-eight, there were far fewer hands, and the fields began to go.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-09.mp3",
+      "sha256": "ec59ea85febadfcaf7e714878983ddc4deaf77d4db5c2d990439612e0a6684b4",
+      "durasi_dtk": 9.781,
+      "onset_dtk": 0.092,
+      "offset_dtk": 9.713,
+      "rms_dbfs": -23.71,
+      "peak_dbfs": -3.33,
+      "kata_kanon": 24,
+      "kata_tts": 25,
+      "pace": 2.556,
+      "laju_naskah": 2.454,
+      "jeda_sesudah_rancang": 1.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": "[NAPAS]",
+      "penanda_jeda_rinci": [
+        {
+          "jenis": "breath",
+          "durasi_dtk": 1.0,
+          "label": "[NAPAS]"
+        }
+      ],
+      "kata_aksen": [],
+      "jeda_jenis": "breath",
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "But",
+          "i": 0,
+          "mulai_s": 0.09,
+          "selesai_s": 0.32,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "you",
+          "i": 1,
+          "mulai_s": 0.53,
+          "selesai_s": 0.75,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "cannot",
+          "i": 2,
+          "mulai_s": 0.75,
+          "selesai_s": 1.257,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "dig",
+          "i": 3,
+          "mulai_s": 1.257,
+          "selesai_s": 1.51,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "a",
+          "i": 4,
+          "mulai_s": 1.51,
+          "selesai_s": 1.73,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "canal",
+          "i": 5,
+          "mulai_s": 1.73,
+          "selesai_s": 2.22,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "with",
+          "i": 6,
+          "mulai_s": 2.22,
+          "selesai_s": 2.49,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "people",
+          "i": 7,
+          "mulai_s": 2.61,
+          "selesai_s": 3.027,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "who",
+          "i": 8,
+          "mulai_s": 3.027,
+          "selesai_s": 3.243,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "are",
+          "i": 9,
+          "mulai_s": 3.243,
+          "selesai_s": 3.444,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "dead.",
+          "i": 10,
+          "mulai_s": 3.444,
+          "selesai_s": 3.66,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "After",
+          "i": 11,
+          "mulai_s": 4.28,
+          "selesai_s": 4.88,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "1258,",
+          "i": 12,
+          "mulai_s": 4.88,
+          "selesai_s": 6.16,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "there",
+          "i": 13,
+          "mulai_s": 6.28,
+          "selesai_s": 6.589,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "were",
+          "i": 14,
+          "mulai_s": 6.589,
+          "selesai_s": 6.88,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "far",
+          "i": 15,
+          "mulai_s": 6.88,
+          "selesai_s": 7.17,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "fewer",
+          "i": 16,
+          "mulai_s": 7.17,
+          "selesai_s": 7.732,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "hands,",
+          "i": 17,
+          "mulai_s": 7.732,
+          "selesai_s": 8.06,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "and",
+          "i": 18,
+          "mulai_s": 8.18,
+          "selesai_s": 8.392,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 19,
+          "mulai_s": 8.392,
+          "selesai_s": 8.604,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "fields",
+          "i": 20,
+          "mulai_s": 8.604,
+          "selesai_s": 8.844,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "began",
+          "i": 21,
+          "mulai_s": 8.844,
+          "selesai_s": 9.254,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "to",
+          "i": 22,
+          "mulai_s": 9.254,
+          "selesai_s": 9.452,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "go.",
+          "i": 23,
+          "mulai_s": 9.452,
+          "selesai_s": 9.65,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u011",
+      "id_baris": "B5-10",
+      "babak": "BABAK II",
+      "teks_kanon": "And the astronomer? In 1259, Hulagu gave al-Tusi a hilltop at Maragha, to the north, and the money to build an observatory.",
+      "teks_tts": "And the astronomer? In twelve fifty-nine, Hulagu gave al-Tusi a hilltop at Maragha, to the north, and the money to build an observatory.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-10.mp3",
+      "sha256": "6082602416871d5c162d635eaf6dc346fa164b3e1b97b7e0bdc7829cb5e4bef5",
+      "durasi_dtk": 10.281,
+      "onset_dtk": 0.104,
+      "offset_dtk": 10.148,
+      "rms_dbfs": -21.59,
+      "peak_dbfs": -1.31,
+      "kata_kanon": 22,
+      "kata_tts": 23,
+      "pace": 2.237,
+      "laju_naskah": 2.14,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "And",
+          "i": 0,
+          "mulai_s": 0.1,
+          "selesai_s": 0.265,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 1,
+          "mulai_s": 0.265,
+          "selesai_s": 0.431,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "astronomer?",
+          "i": 2,
+          "mulai_s": 0.431,
+          "selesai_s": 1.07,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "In",
+          "i": 3,
+          "mulai_s": 1.72,
+          "selesai_s": 1.973,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "1259,",
+          "i": 4,
+          "mulai_s": 1.973,
+          "selesai_s": 3.072,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Hulagu",
+          "i": 5,
+          "mulai_s": 3.072,
+          "selesai_s": 3.83,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "gave",
+          "i": 6,
+          "mulai_s": 3.83,
+          "selesai_s": 4.101,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "al-Tusi",
+          "i": 7,
+          "mulai_s": 4.101,
+          "selesai_s": 4.859,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "a",
+          "i": 8,
+          "mulai_s": 4.859,
+          "selesai_s": 5.094,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "hilltop",
+          "i": 9,
+          "mulai_s": 5.094,
+          "selesai_s": 5.652,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "at",
+          "i": 10,
+          "mulai_s": 5.652,
+          "selesai_s": 5.905,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Maragha,",
+          "i": 11,
+          "mulai_s": 5.905,
+          "selesai_s": 6.681,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "to",
+          "i": 12,
+          "mulai_s": 6.681,
+          "selesai_s": 6.934,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 13,
+          "mulai_s": 6.934,
+          "selesai_s": 7.204,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "north,",
+          "i": 14,
+          "mulai_s": 7.204,
+          "selesai_s": 7.51,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "and",
+          "i": 15,
+          "mulai_s": 7.94,
+          "selesai_s": 8.127,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 16,
+          "mulai_s": 8.127,
+          "selesai_s": 8.314,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "money",
+          "i": 17,
+          "mulai_s": 8.314,
+          "selesai_s": 8.664,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "to",
+          "i": 18,
+          "mulai_s": 8.664,
+          "selesai_s": 8.839,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "build",
+          "i": 19,
+          "mulai_s": 8.839,
+          "selesai_s": 9.038,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "an",
+          "i": 20,
+          "mulai_s": 9.038,
+          "selesai_s": 9.213,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "observatory.",
+          "i": 21,
+          "mulai_s": 9.213,
+          "selesai_s": 10.1,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u012",
+      "id_baris": "B5-11",
+      "babak": "BABAK II",
+      "teks_kanon": "He filled it with instruments, scholars, and books. Some of those books, later writers say, came from the looted libraries.",
+      "teks_tts": "He filled it with instruments, scholars, and books. Some of those books, later writers say, came from the looted libraries.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-11.mp3",
+      "sha256": "dc24e0466759f3a03dd9316cda97e98c48619be6a72204eefa05cda9ef63ae64",
+      "durasi_dtk": 8.781,
+      "onset_dtk": 0.095,
+      "offset_dtk": 8.67,
+      "rms_dbfs": -20.88,
+      "peak_dbfs": -2.57,
+      "kata_kanon": 20,
+      "kata_tts": 20,
+      "pace": 2.278,
+      "laju_naskah": 2.278,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "He",
+          "i": 0,
+          "mulai_s": 0.09,
+          "selesai_s": 0.342,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "filled",
+          "i": 1,
+          "mulai_s": 0.342,
+          "selesai_s": 0.88,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "it",
+          "i": 2,
+          "mulai_s": 0.88,
+          "selesai_s": 1.131,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "with",
+          "i": 3,
+          "mulai_s": 1.131,
+          "selesai_s": 1.418,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "instruments,",
+          "i": 4,
+          "mulai_s": 1.418,
+          "selesai_s": 2.261,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "scholars,",
+          "i": 5,
+          "mulai_s": 2.261,
+          "selesai_s": 2.834,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "and",
+          "i": 6,
+          "mulai_s": 2.834,
+          "selesai_s": 3.103,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "books.",
+          "i": 7,
+          "mulai_s": 3.103,
+          "selesai_s": 3.39,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Some",
+          "i": 8,
+          "mulai_s": 3.89,
+          "selesai_s": 4.174,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "of",
+          "i": 9,
+          "mulai_s": 4.174,
+          "selesai_s": 4.44,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "those",
+          "i": 10,
+          "mulai_s": 4.44,
+          "selesai_s": 4.743,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "books,",
+          "i": 11,
+          "mulai_s": 4.743,
+          "selesai_s": 5.046,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "later",
+          "i": 12,
+          "mulai_s": 5.046,
+          "selesai_s": 5.597,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "writers",
+          "i": 13,
+          "mulai_s": 5.597,
+          "selesai_s": 6.184,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "say,",
+          "i": 14,
+          "mulai_s": 6.184,
+          "selesai_s": 6.45,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "came",
+          "i": 15,
+          "mulai_s": 6.57,
+          "selesai_s": 6.831,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "from",
+          "i": 16,
+          "mulai_s": 6.831,
+          "selesai_s": 7.109,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 17,
+          "mulai_s": 7.109,
+          "selesai_s": 7.37,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "looted",
+          "i": 18,
+          "mulai_s": 7.37,
+          "selesai_s": 7.874,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "libraries.",
+          "i": 19,
+          "mulai_s": 7.874,
+          "selesai_s": 8.64,
+          "ts_sumber": "estimated"
+        }
+      ]
+    },
+    {
+      "id_unit": "u013",
+      "id_baris": "B5-12",
+      "babak": "BABAK II",
+      "teks_kanon": "Rukn al-Din, the imam who had sheltered al-Tusi, was dead, and so was the caliph whose fall al-Tusi had predicted. Al-Tusi was measuring the planets.",
+      "teks_tts": "Rukn al-Din, the imam who had sheltered al-Tusi, was dead, and so was the caliph whose fall al-Tusi had predicted. Al-Tusi was measuring the planets.",
+      "suara": {
+        "penyedia": "helio",
+        "id": "avocado_v2:MAI_03",
+        "versi": "-"
+      },
+      "param": {
+        "speed": 100,
+        "pitch": null,
+        "gaya": null
+      },
+      "batch_id": "batch-2026-12-29-s100",
+      "take": 1,
+      "berkas": "B5-12.mp3",
+      "sha256": "14bac58b507570396f1bdaa39d261c4bf3f78d4a02062f4cb01f64dbaf6e3bbc",
+      "durasi_dtk": 11.372,
+      "onset_dtk": 0.093,
+      "offset_dtk": 11.283,
+      "rms_dbfs": -21.33,
+      "peak_dbfs": -1.02,
+      "kata_kanon": 25,
+      "kata_tts": 25,
+      "pace": 2.198,
+      "laju_naskah": 2.198,
+      "jeda_sesudah_rancang": 0.0,
+      "jeda_antarunit_dtk": 0.0,
+      "jeda_sesudah_terukur": 0.0,
+      "penanda_jeda": null,
+      "penanda_jeda_rinci": [],
+      "kata_aksen": [],
+      "jeda_jenis": null,
+      "jeda_fungsi": null,
+      "kata_ts": [
+        {
+          "kata": "Rukn",
+          "i": 0,
+          "mulai_s": 0.09,
+          "selesai_s": 0.393,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "al-Din,",
+          "i": 1,
+          "mulai_s": 0.393,
+          "selesai_s": 0.944,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 2,
+          "mulai_s": 0.944,
+          "selesai_s": 1.228,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "imam",
+          "i": 3,
+          "mulai_s": 1.228,
+          "selesai_s": 1.76,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "who",
+          "i": 4,
+          "mulai_s": 1.76,
+          "selesai_s": 2.045,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "had",
+          "i": 5,
+          "mulai_s": 2.045,
+          "selesai_s": 2.329,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "sheltered",
+          "i": 6,
+          "mulai_s": 2.329,
+          "selesai_s": 3.183,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "al-Tusi,",
+          "i": 7,
+          "mulai_s": 3.183,
+          "selesai_s": 3.981,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "was",
+          "i": 8,
+          "mulai_s": 3.981,
+          "selesai_s": 4.265,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "dead,",
+          "i": 9,
+          "mulai_s": 4.265,
+          "selesai_s": 4.55,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "and",
+          "i": 10,
+          "mulai_s": 5.05,
+          "selesai_s": 5.282,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "so",
+          "i": 11,
+          "mulai_s": 5.282,
+          "selesai_s": 5.499,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "was",
+          "i": 12,
+          "mulai_s": 5.499,
+          "selesai_s": 5.731,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 13,
+          "mulai_s": 5.731,
+          "selesai_s": 5.963,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "caliph",
+          "i": 14,
+          "mulai_s": 5.963,
+          "selesai_s": 6.427,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "whose",
+          "i": 15,
+          "mulai_s": 6.427,
+          "selesai_s": 6.674,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "fall",
+          "i": 16,
+          "mulai_s": 6.674,
+          "selesai_s": 6.921,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "al-Tusi",
+          "i": 17,
+          "mulai_s": 6.921,
+          "selesai_s": 7.572,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "had",
+          "i": 18,
+          "mulai_s": 7.572,
+          "selesai_s": 7.804,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "predicted.",
+          "i": 19,
+          "mulai_s": 7.804,
+          "selesai_s": 8.5,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "Al-Tusi",
+          "i": 20,
+          "mulai_s": 9.1,
+          "selesai_s": 9.721,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "was",
+          "i": 21,
+          "mulai_s": 9.721,
+          "selesai_s": 9.942,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "measuring",
+          "i": 22,
+          "mulai_s": 9.942,
+          "selesai_s": 10.592,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "the",
+          "i": 23,
+          "mulai_s": 10.592,
+          "selesai_s": 10.813,
+          "ts_sumber": "estimated"
+        },
+        {
+          "kata": "planets.",
+          "i": 24,
+          "mulai_s": 10.813,
+          "selesai_s": 11.27,
+          "ts_sumber": "estimated"
+        }
+      ]
+    }
+  ]
+}

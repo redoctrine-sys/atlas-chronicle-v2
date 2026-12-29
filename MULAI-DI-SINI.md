@@ -13,7 +13,7 @@ bila" terpenuhi. Perintah lengkapnya ada di bawah tabel.
 |---|---|---|---|---|
 | 1. Naskah, `skill/01-script` | riset bersumber | tulis satu kalimat per baris berkode (B5-01) | `result/…script-v*.md` | Skipper mengunci katanya; kata terkunci tidak diubah |
 | 2. Suara, `skill/02-voice-over` | naskah terkunci | rekam satu berkas per baris | rekaman di luar repo, `vo-manifest` di repo | gate G-VO lulus; lama rekaman jadi penggaris semua langkah berikut |
-| 3. Aset, `skill/03-raw-asset` | daftar yang diminta shot plan | cari atau buat; catat sumber, lisensi, status di MANIFEST | `<kategori>/result/` | tiap aset punya entri; TEST/UJI tidak naik jadi terkunci tanpa vonis Skipper |
+| 3. Aset, `skill/03-raw-asset` | daftar yang diminta shot plan | cari atau buat; catat di MANIFEST, lihat "Catat setiap pekerjaan" | `<kategori>/result/` | tiap aset punya entri; TEST/UJI tidak naik jadi terkunci tanpa vonis Skipper |
 | 4. Shot plan, `skill/04-shot-plan` | naskah, vo-manifest, MANIFEST | satu kalimat jadi satu beat, pilih tampilannya dari tabel "Narasi ke tampilan" di `shot-rules.md` | `result/shot-manifest/….json` | `shotplan_check.py --stage render` tanpa baris FAIL |
 | 5. Render, `skill/05-video-creator` | shot plan, rekaman | `render_blok.py --cek`, lalu tanpa `--cek` | `<kerja>/seg/<KODE>.mp4` + deklarasi | semua beat jadi; tidak ada baris "tertolak di final" |
 | 6. Suara dan rakit, `06-audio`, `07-assembly` | segmen, rekaman, `audio.json` | susun manifest, cek, rakit; subtitle dibakar di sini | satu MP4 per blok | `manifest_check.py` keluar 0 |
@@ -33,7 +33,101 @@ WARN EFEK-/POPUP-/PERAN-TAK-TERGAMBAR).
 |---|---|
 | warna, huruf, ukuran, detik transisi, gerak still, letak nama alam, letak kotak tahun, pelat "AI generated" | renderer, dari "Angka tampilan". Agent tidak mengatur dan tidak menulis ulang di plan |
 | tampilan tiap kalimat, kota yang tampil, kata pemicu, batas dua beat | agent, memakai aturan pilih di `shot-rules.md` |
-| kata naskah, penguncian gaya dan aset, izin push, biaya | Skipper |
+| kata naskah, tabel narasi tiap blok, penguncian gaya dan aset, biaya, menghapus berkas, mengubah aturan terkunci | Skipper |
+| push paket yang lolos tes ke main | agent, tanpa bertanya lagi [Skipper 2026-12-29 16:20 WIB "Boleh langsung push"]; ada berkas dihapus atau aturan terkunci berubah = tanya dulu |
+
+### Blok baru, episode mana pun
+
+Urutan yang dipakai di blok 5 dan blok 4 Baghdad. Untuk episode lain,
+isi `CHECKLIST-EPISODE-BARU.md` lebih dulu.
+
+1. **Tabel narasi, sebelum menggambar apa pun.** Tiap kalimat satu
+   baris: tampil sebagai apa, yang terlihat, berapa detik, alasannya.
+   Pilih dari tabel "Narasi ke tampilan" di `shot-rules.md`. Suaranya
+   belum ada: detik = 0,301 x kata + 1,273 x kalimat + 0,181 x koma
+   (dari 13 rekaman blok 5; paling meleset 1,1 detik per baris).
+2. **Skipper mengoreksi lalu mengunci tabelnya.** Catat di shot plan
+   sebagai `kunci_narasi` (manifest-contract 04). Sesudah itu isinya
+   hanya berubah dengan vonis baru.
+3. **Minta gambar dan suara** dari daftar yang ditulis tabel itu,
+   dengan format di "Meminta pekerjaan ke agent lain".
+4. **Catat hasilnya**, lihat "Catat setiap pekerjaan".
+5. **Hitung ulang detik dari rekaman**, lengkapi shot plan, cek,
+   render, tonton sendiri, baru perlihatkan.
+
+Contoh yang lolos pemeriksa, untuk ditiru bentuknya, bukan isinya:
+
+| Langkah | Contoh |
+|---|---|
+| Naskah terkunci | `skill/01-script/script-forge/result/20261229-baghdad-script-forge-script-v2.11.0.md` |
+| Suara satu blok | `skill/02-voice-over/vo-production/result/20261229-baghdad-vo-production-vo-manifest-blok05-v1.2.0.json` |
+| Aset dan catatannya | entri `mask/20261229-…` di `skill/03-raw-asset/environment/result/MANIFEST.json` |
+| Shot plan sesudah ada suara, tabel terkunci | `skill/04-shot-plan/story-and-shots/result/shot-manifest/20261229-baghdad-story-and-shots-shot-manifest-blok05-v1.6.0.json` |
+| Shot plan sebelum ada suara dan gambar | `…-shot-manifest-blok04-v1.0.0.json` di folder yang sama |
+| Klip blok 5 (UJI, di luar repo) | 13 segmen, 122,6 detik, -16,1 LUFS, diam paling lama 2,7 detik |
+
+## Catat setiap pekerjaan
+
+[Skipper 2026-12-29 16:11 WIB "Jadi walaupun muse yang mengerjakan.
+Harusnya tetap bisa di record"; 16:20 WIB "Selalu record dan update repo
+sehingga nanti agent lain seperti muse bisa recreafe video dengan
+kualitas yang sama untuk episode lainnya juga"] Berlaku untuk siapa pun:
+Claude, Muse, agent lain, atau orang. Ukurannya: orang yang tidak ikut
+bekerja bisa mengulangnya dari catatan itu saja.
+
+| Yang dikerjakan | Dicatat di | Yang memeriksa |
+|---|---|---|
+| Gambar, peta, mask, lambang, font | entri `catatan_kerja` di `03-raw-asset/<kategori>/result/MANIFEST.json` | `asset_manifest.py --cek-catatan` |
+| Gambar jadi yang menunggu vonis (berkasnya belum masuk repo) | `celah_aset.calon[]` di shot plan | sama |
+| Rekaman suara | `catatan_kerja` di vo-manifest; nama berkas dan sha256 per baris | sama |
+| Musik dan efek suara | `06-audio/bgm-sfx-creator/creator/assets/asset-catalog.json` | sama, ditambah `ledger_check.py` untuk lisensi |
+| Naskah, shot plan, aturan, kode | `CHANGELOG.md` + `VERSION` skill itu: Who, What, Why, Tests, dengan kata asli Skipper | tes skill itu |
+| Render | otomatis: `<kerja>/catatan-render.json`; isi `--oleh`. Kirim bersama videonya | sha256 tiap segmen |
+| Pekerjaan luar yang belum selesai | tabel di `MANIFEST-DATA-LUAR.md` "Sedang dikerjakan di luar repo" | dibaca orang |
+
+Isi `catatan_kerja`: siapa, tanggal, diminta (kata aslinya), alat dan
+versinya, cara (perintah atau prompt utuh), versi_repo (commit), dan
+diperiksa (siapa, bagaimana). Rinciannya di
+`skill/03-raw-asset/asset-manifest-contract.md` "Catatan kerja". Satu
+perintah menghitung sha256 dan menulis entrinya:
+
+```text
+python3 skill/03-raw-asset/asset_manifest.py --daftar <berkas hasil> \
+    --manifest skill/03-raw-asset/<kategori>/result/MANIFEST.json \
+    --siapa "<nama>" --diminta "<kata asli permintaannya>" \
+    --alat "<alat dan versinya>" --cara-berkas <prompt.txt> \
+    --diperiksa "<siapa, bagaimana, hasilnya>" \
+    --source "<asal>" --licence "AI generated (project)" \
+    --status "UJI: menunggu vonis Skipper" --gambar-ai
+python3 skill/03-raw-asset/asset_manifest.py --cek-catatan
+```
+
+Yang tidak diketahui ditulis `tidak diketahui: <sebabnya>`, jangan
+dikosongkan dan jangan dikarang. Aset baru tanpa catatan: `--cek-catatan`
+keluar 1, adapter menahannya di mode uji dan menolaknya di final.
+
+### Meminta pekerjaan ke agent lain
+
+Tulis permintaannya lengkap dulu; prompt yang ditulis di permintaan
+langsung menjadi isi `cara`. Satu gambar:
+
+- nama berkas keluaran, ukuran px, baris tabel dan kalimatnya;
+- gambar acuan beserta sha256;
+- prompt utuh dalam satu kotak yang bisa disalin: blok gaya wajib
+  still-rules ST-04, tempat dan tahun, isi adegan, area subtitle tenang
+  (15% terbawah, 60% tengah), larangan;
+- yang tidak boleh ada, termasuk benda yang salah zaman;
+- tulisan "AI generated" dipasang dengan kode, letak dan ukurannya.
+
+Suara: daftar `kode` + `teks_tts` persis, suara, bahasa, speed, satu
+berkas per baris bernama `<KODE>.mp3`.
+
+Minta dikembalikan bersama berkasnya, per berkas: sha256 berkas akhir,
+prompt atau teks yang benar-benar dikirim, alat dan versinya, seed bila
+ada, percobaan ke berapa, letak tulisan AI, yang diperiksa dan
+hasilnya. Tanpa itu pekerjaannya belum selesai. Contoh yang rugi: prompt
+sembilan gambar blok 5 tidak ikut diserahkan, jadi gambarnya tidak bisa
+dibuat ulang.
 
 ## Merender satu blok sampai satu episode penuh
 
@@ -43,8 +137,9 @@ dan MANIFEST; jangan menulis pengecualian per blok di kode. Render
 episode penuh hanya atas perintah Skipper.
 
 **0. Mesin.** Python 3.9 ke atas dengan `numpy` dan `Pillow`, `ffmpeg`
-dan `ffprobe`, Git LFS, ruang kosong 5 GB. OpenCV dan scipy hanya untuk
-membuat panel peta baru. Aset diambil lewat LFS:
+dan `ffprobe`, Git LFS, ruang kosong 5 GB. OpenCV hanya untuk membuat
+panel peta baru. scipy tidak wajib: bila tidak ada, `ndimage_np.py`
+menggantikannya. Aset diambil lewat LFS:
 
 ```text
 git lfs install
@@ -111,10 +206,12 @@ Yang paling sering tertahan saat menulis plan blok baru:
 
 ```text
 python3 skill/05-video-creator/motion/creator/scripts/render_blok.py \
-    --naskah <naskah.md> --vo-dir <rekaman> --kerja <kerja> --blok <N>
+    --naskah <naskah.md> --vo-dir <rekaman> --kerja <kerja> --blok <N> \
+    --oleh "<siapa>"
 ```
 
-Hasilnya `<kerja>/seg/<KODE>.mp4` dan `<KODE>.deklarasi.json`. Bila
+Hasilnya `<kerja>/seg/<KODE>.mp4` dan `<KODE>.deklarasi.json`, dan satu
+catatan baru di `<kerja>/catatan-render.json`. Bila
 terhenti, jalankan perintah yang sama: beat yang sudah jadi dan tidak
 berubah dilewati. Catatan gagal per beat ada di `<kerja>/seg/<KODE>.log`.
 Bawaannya mode uji. `--mode final` hanya sesudah tidak ada lagi baris
@@ -169,7 +266,8 @@ Koreksi yang berlaku umum masuk ke aturan skill; koreksi untuk blok itu
 saja masuk ke shot plannya.
 
 Yang belum ada di repo dan harus disediakan pemilik produksi: layanan
-suara Helio beserta leksikonnya, panel peta wilayah di luar Timur
+suara Helio (di Muse: `tts speak`, `avocado_v2:MAI_03`, bahasa en, speed
+88) beserta daftar cara baca nama, panel peta wilayah di luar Timur
 Tengah (`MANIFEST-DATA-LUAR.md`), dan data jalan selain Baghdad.
 
 ## Angka tampilan
@@ -247,7 +345,9 @@ sering atau paling berat:
 
 Jangan ditebak. Kalau butuh salah satunya, berhenti dan tanyakan.
 
-- Gambar kartu tokoh: Doquz Khatun dan al-Tusi sudah ada sebagai UJI,
+- Gambar blok 5: empat still disetujui dilihat, lima gambar kartu dan
+  still penutup menunggu vonis; catatannya di `celah_aset.calon`. Gambar
+  kartu tokoh: Doquz Khatun dan al-Tusi sudah ada sebagai UJI,
   menunggu persetujuan Skipper. Tokoh lain belum punya. Tiap tokoh perlu
   gambar mendatar dan tegak; caranya di data-sheets-rules §9.
 - Bingkai scroll: gambar pihak ketiga, lisensinya belum terbukti, akan
@@ -256,7 +356,10 @@ Jangan ditebak. Kalau butuh salah satunya, berhenti dan tanyakan.
   Golden Horde, Ilkhanate, Ayyubid.
 - Panel peta, mask, layer jalan, dan kolase: UJI. Prolog versi 2: UJI.
 - Peta di luar Timur Tengah dan data jalan selain Baghdad: belum ada.
-- Rekaman suara: baru blok 5 yang memakai naskah v2.10. Prolog belum.
+- Rekaman suara: baru blok 5 (JN4 sampai B5-12) dari 385 baris naskah
+  v2.11. Nada suaranya disetujui untuk seluruh episode [Skipper
+  2026-12-29 16:10 WIB "Udah pas"], speed 88 menurut perekamnya. Lama
+  napas (R-51) belum dinilai.
 - Waktu tiap kata diukur dari jeda rekaman, bukan dari pengenal suara.
   Di dalam satu penggalan kalimat selisihnya bisa sampai 0,3 detik,
   berstatus `estimated`, dan ditolak di final sampai didengar Skipper.
@@ -283,6 +386,7 @@ Daftar lengkap yang menunggu vonis: `CHECKLIST-EPISODE-BARU.md`
 bagian "Menunggu vonis Skipper".
 
 - mau mengunci still/ukuran/mask/banner UJI, mengubah kata
-  terkunci, push, menghapus file/branch, mengeluarkan uang;
-- port vs pensiun `efek_beat.py`, v2.9 vs v1.1:
-  keputusan tertunda, jangan diputus sendiri.
+  terkunci, mengubah aturan terkunci, menghapus file/branch,
+  mengeluarkan uang, push yang memuat salah satunya;
+- port vs pensiun `efek_beat.py`: keputusan tertunda, jangan diputus
+  sendiri.

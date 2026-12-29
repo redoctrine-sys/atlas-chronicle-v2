@@ -19,6 +19,13 @@ import data_pakai as D  # noqa: E402
 
 RAW = os.path.normpath(os.path.join(HERE, "../../../03-raw-asset"))
 
+# Entri uji yang lengkap: catatan kerja, sha256, dan lisensi wajib ada.
+LENGKAP = {"sha256": "0" * 64, "licence": "own code", "source": "tes",
+           "catatan_kerja": dict(
+               dict.fromkeys(("siapa", "diminta", "alat", "cara",
+                              "diperiksa"), "fixture tes"),
+               tanggal="2026-12-29", versi_repo="0000000")}
+
 
 def aset(d):
     """MANIFEST uji: kartu, still scroll, lembar buatan + aset repo."""
@@ -30,7 +37,7 @@ def aset(d):
     s.save(os.path.join(d, "still.png"))
     Image.new("RGB", (1920, 1080), (9, 99, 199)).save(
         os.path.join(d, "lembar.png"))
-    man = [{"name": n, "status": "UJI", "status_kunci": "UJI"}
+    man = [dict(LENGKAP, name=n, status="UJI", status_kunci="UJI")
            for n in ("kartu.png", "still.png", "lembar.png")]
     p = os.path.join(d, "MANIFEST.json")
     json.dump(man, open(p, "w"))

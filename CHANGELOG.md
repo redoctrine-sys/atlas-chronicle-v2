@@ -1,5 +1,12 @@
 # Changelog — repository root
 
+## [2026-12-29] Setiap pekerjaan dicatat dan bisa diulang
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga" dan "Boleh langsung push".
+- What: `asset_manifest.py` `--daftar` dan `--cek-catatan`, daftar aset sebelum aturan (3068), kontrak "Catatan kerja"; MULAI-DI-SINI: urutan blok baru untuk episode mana pun, "Catat setiap pekerjaan", cara meminta pekerjaan ke agent lain; tabel "Sedang dikerjakan di luar repo" di MANIFEST-DATA-LUAR; petunjuk basi dibetulkan (naskah v2.10/v2.9, enam pihak UJI, scipy wajib, suara Helio tidak disebut).
+- Why: hasil kerja Muse masuk tanpa prompt, setelan, atau versi, jadi tidak bisa dibuat ulang.
+- Tests: `test_catatan_kerja.py` (aset tanpa catatan ditolak, dengan catatan lulus), `test_perintah_dokumen.py`, `test_angka_tampilan.py`; seluruh tes dibandingkan dengan sebelum perubahan.
+
 ## [2026-12-29] Perbaikan tanpa vonis dari review Opus
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Lane ini tanpa commit/push.

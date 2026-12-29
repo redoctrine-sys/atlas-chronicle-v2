@@ -185,6 +185,13 @@ Jalur file di tabel relatif ke root repo; `04` =
 | abh | Narasi berkata "water", sungainya tidak menyala | 2026-12-29 13:10 | Sorot hanya untuk nama yang disebut; kata terakhir jatuh tepat di potongan | `sungai_sorot` dengan kata pemicu; adapter menolak sorot yang tidak sempat 0,7 detik | tes_sungai_ditunjuk_narasi |
 | abi | Subtitle dan sorot mendahului suara sampai 0,9 detik | 2026-12-29 13:39 | Waktu kartu dibagi menurut jumlah huruf | Waktu kata dari jeda rekaman; selisih > 0,25 detik FAIL | tes_waktu_kata_dari_jeda |
 | abj | Banner Abbasid tetap tampil sesudah VO berkata menyerah | 2026-12-29 13:39 | Yang padam hanya wash-nya | Banner pihak itu padam bersama wash | tes_banner_ikut_padam |
+| abk | Denah Baghdad buatan AI tampil tanpa "AI generated" | 2026-12-29 13:56 | Pemeriksa hanya mengenal kata "AI-generated"; entri denah menulis "Generated imagery", dan peta war/micro tidak pernah diperiksa | `gambar_ai` membaca kata itu juga; renderer war/micro memasang pelat diam di layar | tes_label_ai_denah |
+| abl | Pasukan pengepung berdiri sejak awal, hanya kamera bergerak | 2026-12-29 13:56 | Gate hanya memeriksa cincin tertutup | `posisi.dari_lonlat` + `masuk` wajib; blok digambar per frame | tes_blok_masuk |
+| abm | Subtitle menutupi pasukan atau pelat nama kartu | 2026-12-29 13:56 | Letak blok dan kartu tidak dibandingkan dengan kotak subtitle | `troop_pakai.cek_subtitle`, `data_pakai.cek_nama_subtitle` | tes_subtitle_tidak_menutupi |
+| abn | Sambungan gambar terlihat di sisi kanan denah | 2026-12-29 13:56 | Kamera selalu memotret gambar base penuh | `panel.bingkai_px`; berkas terkunci tidak diubah | tes_bingkai |
+| abo | Sesudah Baghdad menyerah, tidak tampak siapa penggantinya; wash baru berlubang di Irak | 2026-12-29 13:56 | Beat hanya punya wash pihak lama; area yang sudah padam tetap melubangi area lain | Dua wash bergantian di satu beat; area padam tidak ikut digambar | tes_wilayah_berpindah |
+| abp | Tulisan AI di kartu tokoh baru terlihat di akhir geseran | 2026-12-29 13:56 | Labelnya hanya diperiksa di frame akhir | Pelat diam di layar sepanjang kartu | tes_label_ai_denah |
+| abq | Master lebih pelan dari target | 2026-12-29 13:56 | Limiter menahan puncak, gain tidak dihitung ulang | Koreksi satu gain dari master terukur | tes_master_kena_target |
 
 ## Cara pakai
 

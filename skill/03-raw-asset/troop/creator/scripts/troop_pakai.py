@@ -25,6 +25,10 @@ def validasi_blok(pasukan, vo):
 
 
 CELAH_KEPUNG_MAKS = 75.0  # derajat antarblok bersebelahan [TEST]
+KEPUNG_TAHAN = 0.8        # detik cincin tertutup sebelum potong [TEST]
+MASUK_MIN = 1.0           # detik gerak masuk paling cepat [TEST]
+SUBTITLE_KARTU = (56, 6, 51)   # tinggi, celah baris, jarak bawah (07)
+SUBTITLE_BARIS_MAKS = 42       # huruf per baris (07 cue_rules)
 
 
 def cek_kepung(beat):
@@ -57,6 +61,101 @@ def cek_kepung(beat):
         out.append("cincin pengepung terbuka %.0f derajat (maks %.0f): "
                    "terbaca serangan, bukan pengepungan"
                    % (celah, CELAH_KEPUNG_MAKS))
+    diam = [p for p in ring if not (p.get("posisi") or {}).get(
+        "dari_lonlat")]
+    if diam:
+        out.append("%d dari %d blok pengepung tanpa posisi.dari_lonlat: "
+                   "pengepungan digambar sebagai gerakan masuk dan menutup "
+                   "lingkaran, bukan pasukan yang sudah berdiri"
+                   % (len(diam), len(ring)))
+    dur = beat.get("durasi_detik")
+    for p in ring:
+        if p in diam:
+            continue
+        galat = cek_masuk(p, dur)
+        out += galat
+        if not galat and isinstance(dur, (int, float)) \
+                and p["masuk"]["selesai_detik"] > dur - KEPUNG_TAHAN + 1e-6:
+            out.append("blok %r menutup lingkaran di detik %.2f; cincin "
+                       "tertutup wajib tampil %.1f detik sebelum potong"
+                       % (p.get("unit_id") or p.get("pihak"),
+                          p["masuk"]["selesai_detik"], KEPUNG_TAHAN))
+    return out
+
+
+def cek_masuk(p, dur=None):
+    """[pesan] blok bergerak: `posisi.dari_lonlat` (titik mulai) dan
+    `masuk {mulai_detik, selesai_detik}` berpasangan dan wajar."""
+    dari, m = (p.get("posisi") or {}).get("dari_lonlat"), p.get("masuk")
+    if dari is None and m is None:
+        return []
+    nama = p.get("unit_id") or p.get("pihak")
+    if not (isinstance(dari, (list, tuple)) and len(dari) == 2
+            and isinstance(m, dict)):
+        return ["blok %r: posisi.dari_lonlat dan masuk harus ada dua-duanya"
+                % nama]
+    a, b = m.get("mulai_detik"), m.get("selesai_detik")
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool)
+               for v in (a, b)) or a < 0 or b - a < MASUK_MIN - 1e-6 \
+            or (isinstance(dur, (int, float)) and b > dur + 1e-6):
+        return ["blok %r: masuk %r tidak sah (minimal %.1f detik, di dalam "
+                "beat)" % (nama, m, MASUK_MIN)]
+    return []
+
+
+def xy_pada(it, t):
+    """Tengah blok di detik t: diam di `xy`, atau meluncur dari
+    `dari_xy` selama `masuk` (ease masuk-keluar)."""
+    if not it.get("dari_xy"):
+        return tuple(it["xy"])
+    a, b = it["masuk"]["mulai_detik"], it["masuk"]["selesai_detik"]
+    u = min(1.0, max(0.0, (t - a) / (b - a)))
+    u = u * u * (3 - 2 * u)
+    return tuple(p + (q - p) * u for p, q in zip(it["dari_xy"], it["xy"]))
+
+
+def cek_subtitle(items, kartu, level, skala_akhir=1.0, durasi=None):
+    """[pesan] blok yang tertutup kartu subtitle di layar, memakai
+    ukuran kartu 07 dan zoom pelan beat."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(str(
+        pathlib.Path(__file__).resolve().parents[3] / "typography"
+        / "result" / "font" / "alegreya" / "Alegreya.ttf"), 28)
+    w0, h0, _ = UKURAN_BLOK[level]
+    tinggi, celah, bawah = SUBTITLE_KARTU
+    out = []
+    for k in kartu or []:
+        kata, baris = str(k["teks"]).split(), [""]
+        for w in kata:
+            if len((baris[-1] + " " + w).strip()) > SUBTITLE_BARIS_MAKS:
+                baris.append(w)
+            else:
+                baris[-1] = (baris[-1] + " " + w).strip()
+        lebar = max(f.getlength(b) for b in baris) + 60
+        kx = (960 - lebar / 2, 960 + lebar / 2)
+        ky = 1080 - bawah - len(baris) * tinggi - (len(baris) - 1) * celah
+        t, akhir = float(k["mulai_detik"]), float(k["selesai_detik"])
+        kena = set()
+        while t <= akhir + 1e-6:
+            u = min(1.0, t / durasi) if durasi else 1.0
+            s = 1 + (skala_akhir - 1) * u * u * (3 - 2 * u)
+            for i, it in enumerate(items):
+                x, y = xy_pada(it, t)
+                m = float(it.get("skala") or 1.0)
+                hx, hy = w0 * m / 2 + 12, h0 * m / 2 + 8
+                if 960 + (x + hx - 960) * s > kx[0] \
+                        and 960 + (x - hx - 960) * s < kx[1] \
+                        and 540 + (y + hy - 540) * s > ky \
+                        and 540 + (y - hy - 540) * s < 1080 - bawah:
+                    kena.add(i)
+            t += 0.1
+        if kena:
+            out.append("subtitle %r menutupi %d blok pasukan (%s); geser "
+                       "blok atau rapatkan bingkai" % (
+                           k["teks"][:30], len(kena), ", ".join(
+                               "%d,%d" % tuple(round(v) for v in
+                                               items[i]["xy"])
+                               for i in sorted(kena))))
     return out
 
 
@@ -93,7 +192,41 @@ def warna_blok(p, wash_rgb=None):
         else None
 
 
-def gambar_blok(kanvas, items, level):
+def stempel_blok(items, level, ukuran):
+    """Tiap blok digambar sekali -> [(gambar kecil RGBA, dx, dy)]; dx,dy
+    = sudut kiri atas relatif tengah blok. Blok bergerak menempel gambar
+    yang sama per frame, jadi tekstur titiknya tidak berkedip."""
+    from PIL import Image
+    out = []
+    for i, it in enumerate(items):
+        lapis = Image.new("RGBA", ukuran)
+        gambar_blok(lapis, [dict(it, xy=(ukuran[0] // 2, ukuran[1] // 2))],
+                    level, seed0=i)
+        k = lapis.getbbox()
+        out.append((lapis.crop((k[0] - 2, k[1] - 2, k[2] + 2, k[3] + 2)),
+                    k[0] - 2 - ukuran[0] // 2, k[1] - 2 - ukuran[1] // 2))
+    return out
+
+
+def tempel_blok(im, items, stempel, t):
+    """Tempel semua blok di detik t ke `im` (RGB/RGBA); geser subpiksel,
+    boleh sebagian di luar layar selama masuk."""
+    from PIL import Image
+    for it, (s, dx, dy) in zip(items, stempel):
+        x, y = xy_pada(it, t)
+        x, y = x + dx, y + dy
+        ix, iy = math.floor(x), math.floor(y)
+        if ix + s.width < 0 or iy + s.height < 0 \
+                or ix >= im.width or iy >= im.height:
+            continue
+        g = s if (x, y) == (ix, iy) else s.transform(
+            (s.width + 1, s.height + 1), Image.AFFINE,
+            (1, 0, ix - x, 0, 1, iy - y), Image.BILINEAR)
+        im.paste(g, (ix, iy), g)
+    return im
+
+
+def gambar_blok(kanvas, items, level, seed0=0):
     """Gambar blok di kanvas RGBA -> [deklarasi]. item: {pihak, varian,
     warna_rgb, xy (tengah blok), skala?, label_asal?}."""
     import troop
@@ -115,7 +248,7 @@ def gambar_blok(kanvas, items, level):
                              % (it["pihak"], x, y))
         kotak = troop.wash_dot_block(
             kanvas, x, y, it["warna_rgb"], unit=unit, leader=leader,
-            bw=w0 * s, bh=h0 * s, seed=len(out) + 1, skala_logo=logo * s)
+            bw=w0 * s, bh=h0 * s, seed=seed0 + len(out) + 1, skala_logo=logo * s)
         if it.get("label_asal"):
             f = ImageFont.truetype(str(
                 pathlib.Path(__file__).resolve().parents[3] / "typography"

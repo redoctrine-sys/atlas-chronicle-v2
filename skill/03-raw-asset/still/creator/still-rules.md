@@ -183,6 +183,12 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   (`still_pakai.cap_label`), neighbour cards included. In the
   timeline card, which is a crop of the still, the renderer moves
   the picture's own label plate to the card corner.
+- [2026-12-29 13:56 WIB] Berlaku untuk semua gambar AI, bukan hanya
+  still: denah micro, peta war, dan kartu tokoh juga. Tulisannya
+  terlihat di setiap frame selama gambar itu tampil. Gambar yang
+  digeser atau diperbesar kamera memakai pelat yang diam di layar
+  (`still_pakai.pelat_layar`), dipasang renderer. Asal gambar dibaca
+  dari MANIFEST; gambar AI baru wajib ditulis `gambar_ai: true`.
 - [2026-12-29, blok 5 clip review; motion LOCKED in the prologue
   model] A fullscreen still is never frozen: it grows linearly from
   the centre for the whole beat (`model_30s.WAJIB

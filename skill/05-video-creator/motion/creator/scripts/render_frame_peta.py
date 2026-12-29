@@ -417,7 +417,7 @@ def _gambar_kontak(tanda, ukuran, path_aset, labels, frame_km):
     return np.asarray(cv)
 
 
-def render_beat_peta(beat, akar=".", mode_uji=False):
+def render_beat_peta(beat, akar=".", mode_uji=False, tanpa_troop=False):
     """Render satu beat peta; kembalikan (frame, deklarasi)."""
     # Daftar izin flag + tolak flag mentah, sebelum apa pun dibuka
     # (flag-rules, vonis 2026-12-28 20:23).
@@ -432,7 +432,11 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
     def path(p):
         return p if os.path.isabs(p) else os.path.join(akar, p)
 
-    base = np.asarray(Image.open(path(beat["base"])).convert("RGB"))
+    base = Image.open(path(beat["base"])).convert("RGB")
+    if beat.get("bingkai_px"):
+        base = base.resize((LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS,
+                           box=tuple(beat["bingkai_px"]))
+    base = np.asarray(base)
     def mask(path_mask):
         im = Image.open(path(path_mask)).convert("L")
         if im.size != (base.shape[1], base.shape[0]):
@@ -581,8 +585,11 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
             raise ValueError("blok troop hanya di war/micro, bukan %r"
                              % beat.get("zoom_jenis"))
         lapis = Image.new("RGBA", (base.shape[1], base.shape[0]))
+        # blok yang bergerak ditempel per frame oleh jalur mp4
         troop_info = troop_pakai.gambar_blok(
             lapis, beat["troop"], beat["zoom_jenis"])
+        if tanpa_troop:
+            lapis = Image.new("RGBA", lapis.size)
         # blok di bawah shield/panah/kepung satu layer §1N
         if troop_rgba is not None:
             lapis.alpha_composite(Image.fromarray(np.array(troop_rgba)))
@@ -981,8 +988,9 @@ ZOOM_PELAN_MAKS = 1.10
 def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
     """Beat war/micro -> segmen mp4: satu gambar utuh, kamera zoom
     pelan sepanjang beat (keputusan Skipper 2026-12-29 10:37 WIB).
-    Easing sama dengan zoom peta; tidak ada unsur yang bergerak
-    sendiri."""
+    Easing sama dengan zoom peta. Yang bergerak sendiri hanya blok
+    pasukan yang punya `masuk` di plan (pengepungan menutup). Gambar
+    AI: tulisan "AI generated" diam di layar di setiap frame."""
     from grammar_temporal_30s import ease_cubic
     dur = beat.get("durasi_detik")
     if not isinstance(dur, (int, float)) or isinstance(dur, bool) \
@@ -994,8 +1002,21 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
             or not 1.0 <= skala <= ZOOM_PELAN_MAKS:
         raise ValueError("zoom.skala_akhir %r di luar 1.0..%.2f"
                          % (skala, ZOOM_PELAN_MAKS))
-    frame, deklarasi = render_beat_peta(beat, akar, mode_uji=mode_uji)
+    blok = beat.get("troop") or []
+    gerak = any(b.get("masuk") for b in blok)
+    if gerak and (beat.get("kepung") or beat.get("ikon")
+                  or beat.get("kontak_tanda")):
+        raise ValueError("blok bergerak bersama kepung/ikon/contact di satu "
+                         "beat belum didukung: urutan lapisnya salah")
+    frame, deklarasi = render_beat_peta(beat, akar, mode_uji=mode_uji,
+                                        tanpa_troop=gerak)
     im = Image.fromarray(frame)
+    stempel = troop_pakai.stempel_blok(blok, beat["zoom_jenis"], im.size) \
+        if gerak else None
+    pelat = None
+    if beat.get("label_ai"):
+        pelat, kotak = still_pakai.pelat_layar((LEBAR_FRAME, TINGGI_FRAME))
+        deklarasi["label_ai_layar"] = kotak
     if abs(im.width * TINGGI_FRAME - im.height * LEBAR_FRAME) \
             > im.width * 2:
         raise ValueError("base war/micro %dx%d bukan 16:9"
@@ -1012,10 +1033,12 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
 
     def tempel(frame, t):
         """Legend = furniture: ukuran layar tetap, tidak ikut zoom."""
+        frame = frame.convert("RGB")
+        if pelat is not None:
+            frame.paste(pelat, (0, 0), pelat)
         a = legend_pakai.alpha_legend(t, mulai, lama) if legenda else 0
         if a <= 0:
             return np.asarray(frame)
-        frame = frame.convert("RGB")
         frame.paste(legenda, (0, 0), legenda.getchannel("A").point(
             lambda v: round(v * a)))
         return np.asarray(frame)
@@ -1025,7 +1048,9 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
             s = 1 + (skala - 1) * ease_cubic(i / (n - 1))
             w, h = im.width / s, im.height / s
             x, y = (im.width - w) / 2, (im.height - h) / 2
-            yield tempel(im.resize(
+            isi = im if stempel is None else troop_pakai.tempel_blok(
+                im.convert("RGB"), blok, stempel, i / FPS_KANONIK)
+            yield tempel(isi.resize(
                 (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS,
                 box=(x, y, x + w, y + h)), i / FPS_KANONIK)
     beku = _tulis_mp4(bingkai(), out_mp4, "war/micro")
@@ -1033,6 +1058,7 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
         layar_beku_detik=beku,
         durasi_detik=float(dur), subtitle_terbakar=False,
         gerak={"jenis": "zoom-pelan", "skala_akhir": skala,
+               "blok_masuk": sum(bool(b.get("masuk")) for b in blok),
                "status": "UJI"}, cue_sfx=[])
     return deklarasi
 
@@ -1493,7 +1519,7 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
         raise ValueError("data durasi_detik %r invalid" % (dur,))
     mesin = data_pakai.Data(
         d, lambda p: Image.open(_path_aset(p, akar)))
-    label = None
+    label = pelat = None
     if d.get("label_ai"):
         im, crop, rect = mesin.kotak_gambar_akhir()
         if d["label_ai"].get("cap"):
@@ -1501,6 +1527,10 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
             im, crop, rect = mesin.kotak_gambar_akhir()
         label = _cek_label_ai(im, d["label_ai"], crop, rect,
                               "data %s" % beat.get("kode"))
+        if d["jenis"] == "tokoh" and not mesin.diam:
+            # kartu bergeser: tulisan di kartunya baru tampil di akhir
+            pelat, label = still_pakai.pelat_layar(
+                (LEBAR_FRAME, TINGGI_FRAME))
     n = round(dur * FPS_KANONIK)
     persen = MODEL_30S["still_kenburns_persen"]
 
@@ -1509,6 +1539,9 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
         # diperbesar pelan seperti still.
         for i in range(n):
             im = mesin.frame_pada(i / FPS_KANONIK)
+            if pelat is not None:
+                im = im.convert("RGB")
+                im.paste(pelat, (0, 0), pelat)
             yield np.asarray(im if d["jenis"] == "tokoh"
                              and not mesin.diam else still_pakai.perbesar(
                                  im, i / max(1, n - 1), persen, label))

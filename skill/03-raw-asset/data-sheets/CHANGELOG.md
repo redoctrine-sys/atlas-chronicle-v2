@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.16.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: cek_nama_subtitle; aturan tulisan AI sepanjang kartu
+- Why: nama tokoh tertutup subtitle
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
 ## [4.15.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).

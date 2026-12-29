@@ -547,6 +547,12 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
 - Blok pasukan war/micro (`pasukan[].wujud: blok`): `varian`,
   `posisi.lonlat`, dan `warna_rgb` (atau wash pihak itu) wajib;
   vassal wajib `label_asal`. Legend: `environment-rules` §1A.
+  Blok yang masuk ke tempatnya: `posisi.dari_lonlat` dan `masuk
+  {mulai_detik, selesai_detik}`; wajib untuk `mengepung: true`.
+- `panel[0].bingkai_px [x0,y0,x1,y1]` (war/micro): bagian gambar base
+  yang dipotret kamera, 16:9, dalam piksel gambar. Untuk membuang
+  sambungan di tepi atau memberi ruang subtitle; `bbox` tetap bbox
+  gambar utuh.
 - `mode_still: fullscreen|popup|rel|scroll|artefak` — still beat
   without it WARNs. Every AI image (still, kartu tokoh, still scroll,
   still pembuka) carries the text "AI generated" inside the picture

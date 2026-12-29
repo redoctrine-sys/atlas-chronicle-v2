@@ -24,9 +24,11 @@ KOTA = [44.39, 33.34]
 
 
 def beat_kepung(sudut):
-    return {"kepung": {"kota": "Baghdad", "lonlat": KOTA,
+    return {"durasi_detik": 3.0, "kepung": {"kota": "Baghdad", "lonlat": KOTA,
                        "pihak_dikepung": "abbasid", "sumber": "uji"},
-            "pasukan": [{"pihak": "mongol", "mengepung": True, "posisi": {
+            "pasukan": [{"pihak": "mongol", "mengepung": True, "masuk": {
+                "mulai_detik": 0, "selesai_detik": 2.0}, "posisi": {
+                "dari_lonlat": [KOTA[0] + .2, KOTA[1]],
                 "lonlat": [KOTA[0] + .05 * math.cos(math.radians(a))
                            / math.cos(math.radians(KOTA[1])),
                            KOTA[1] + .05 * math.sin(math.radians(a))]}}

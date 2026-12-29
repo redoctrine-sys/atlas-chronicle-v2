@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.29.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: kontrak: posisi.dari_lonlat, masuk, panel.bingkai_px; plan prolog versi 2 diperbarui
+- Why: review klip prolog
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
 ## [2.28.2] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 13:14 WIB: "Apakah repoku sudah cukup rapi strukturnta juga?"; rencana merapikannya disampaikan 13:16 WIB.

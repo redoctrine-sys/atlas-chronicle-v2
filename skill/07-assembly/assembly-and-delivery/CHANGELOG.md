@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.16.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: gain master dikoreksi dari hasil ukur bila di luar 0,5 LU
+- Why: limiter membuat suara blok 5 berakhir -17,0 LUFS
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka; test_assembly_ep2
+
 ## [2.15.4] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).

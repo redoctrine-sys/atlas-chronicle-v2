@@ -79,6 +79,18 @@ sedang mengepung bukan garnisun diam. Tandai `mengepung: true` dan isi
 - letak pengepung tanpa sumber. Arah yang tidak bersumber: cincin
   tanpa panah;
 - pihak yang dikepung memakai tanda ini.
+- blok yang sudah berdiri sejak awal. Mengepung digambar sebagai
+  gerakan: tiap blok masuk dari luar lalu menutup lingkaran. Isi
+  `posisi.dari_lonlat` (titik mulai) dan `masuk {mulai_detik,
+  selesai_detik}`; paling cepat 1 detik, dan cincin tertutup tampil
+  0,8 detik sebelum potong [TEST];
+- blok yang tertutup kartu subtitle (`troop_pakai.cek_subtitle`,
+  adapter), dihitung dengan ukuran kartu 07 dan zoom pelan beat.
+
+Arah masuk mengikuti sumber. Baghdad 1258: Hulagu dari timur, Kitbuqa
+dari selatan, Baiju dari utara lewat tepi barat Tigris (Wikipedia
+"Siege of Baghdad"). Titik persis dan urutan blok = skema, jadi tanpa
+panah dan tanpa nama komandan di layar.
 
 ## Ukuran troop vs kastil [vonis Skipper 2026-12-28 20:23 WIB]
 

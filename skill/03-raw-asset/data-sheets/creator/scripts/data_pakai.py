@@ -48,6 +48,8 @@ KARTU_ATAS = 40
 KARTU_BAWAH = 900        # tepi atas daerah subtitle dua baris
 DIAM_AWAL = 0.8
 TURUN_PORSI = 0.9        # turun sepanjang beat, berhenti di 90%
+NAMA_KARTU = (0.905, 0.97)  # letak pelat nama, bagian tinggi kartu §9
+SUBTITLE_ATAS = (911, 1029)  # daerah kartu subtitle dua baris (07)
 TINTA = (74, 51, 32, 255)
 TEKS_MIN_PX = 40
 
@@ -92,6 +94,33 @@ def kurang_data(beat):
     if jenis == "lembar" and not beat.get("aset_ref"):
         return ["aset_ref lembar data kosong"]
     return []
+
+
+def _y_kartu(tinggi, dur, t):
+    """Tepi atas kartu tokoh di detik t (layar 1920x1080)."""
+    y1 = min(KARTU_ATAS, KARTU_BAWAH - tinggi)
+    akhir = max(DIAM_AWAL + 0.5, TURUN_PORSI * dur)
+    return KARTU_ATAS + (y1 - KARTU_ATAS) * _halus(
+        (t - DIAM_AWAL) / (akhir - DIAM_AWAL))
+
+
+def cek_nama_subtitle(ukuran_kartu, dur, subtitle, nama=NAMA_KARTU):
+    """[pesan] bila pelat nama kartu tokoh lewat di belakang subtitle
+    yang sedang tampil (review klip blok 5, 2026-12-29)."""
+    tinggi = ukuran_kartu[1] * KARTU_LEBAR / ukuran_kartu[0]
+    kena = []
+    for i in range(int(dur * 10)):
+        t = i / 10
+        y = _y_kartu(tinggi, dur, t)
+        if y + nama[0] * tinggi < SUBTITLE_ATAS[1] \
+                and y + nama[1] * tinggi > SUBTITLE_ATAS[0] and any(
+                    k["mulai_detik"] <= t <= k["selesai_detik"]
+                    for k in subtitle or []):
+            kena.append(t)
+    if not kena:
+        return []
+    return ["pelat nama tertutup subtitle di detik %.1f sampai %.1f; nama "
+            "wajib selalu di atas subtitle" % (kena[0], kena[-1])]
 
 
 def ref_scroll(border):

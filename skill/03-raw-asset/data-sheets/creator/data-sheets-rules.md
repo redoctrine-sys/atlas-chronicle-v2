@@ -349,6 +349,12 @@ across figures/episodes) and generate that figure in the chosen
 variation's form — the locked specimens below are the form
 reference, not artwork to reuse for another person.
 
+- [2026-12-29 13:56 WIB] Untuk kartu apa pun, sekarang dan sesudah
+  desainnya diganti: (1) "AI generated" terlihat sepanjang kartu
+  tampil, bukan hanya di akhir geseran; (2) pelat nama tidak pernah
+  berada di belakang subtitle yang sedang tampil
+  (`data_pakai.cek_nama_subtitle`: FAIL di final, HELD di uji). Kartu
+  panjang yang sekarang, isian sementara, masih melanggar (2).
 - [Skipper 2026-12-29 11:55 WIB] Two separate models:
   `kartu-layar-penuh` (the card is the whole screen) and
   `kartu-di-peta` (the card sits on a map beat). Skipper designs

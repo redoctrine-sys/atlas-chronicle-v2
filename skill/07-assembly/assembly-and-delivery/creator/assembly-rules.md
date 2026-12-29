@@ -336,6 +336,14 @@ hold, NOT MEASURED is never PASS.
   3 retries. The premaster stem is saved before mastering. Stereo
   BGM is preserved channel-for-channel; mono VO is duplicated, never
   downmixed away.
+- [TEST 2026-12-29] Limiter bisa membuat master lebih pelan dari
+  target: suara blok 5 dengan rumus di atas berakhir -17,0 LUFS. Bila
+  master terukur di luar -16 +/- 0,5, `assemble_ep2.py` mengoreksi gain
+  yang satu itu dari hasil ukur dan mengulang (maks 4 kali); tetap satu
+  gain untuk seluruh episode. `loudness.gain_db` = rumus terkunci,
+  `gain_db_akhir` = yang dipakai. Limiter bekerja di 192 kHz supaya
+  puncak sejati tetap di -1,5 dBTP (di 48 kHz lolos sampai -0,6). Klip potongan hasil render uji belum
+  lewat langkah ini, jadi keras suaranya bukan patokan.
 - [LOCKED 2026-12-25] VO-to-bed separation numbers (working target
   and hard floor) are owned by 06-audio
   (`06-audio/bgm-sfx-creator/creator/audio-rules.md`, VO

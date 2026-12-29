@@ -1,5 +1,12 @@
 # Changelog — still
 
+## [4.8.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: gambar_ai mengenal 'Generated imagery'; pelat_layar: tulisan AI yang diam di layar; aturan berlaku untuk denah, peta war, kartu tokoh
+- Why: denah Baghdad tampil tanpa tulisan AI
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
 ## [4.7.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).

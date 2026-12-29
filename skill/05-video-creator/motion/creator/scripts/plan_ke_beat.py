@@ -165,6 +165,11 @@ def _merc(lat):
                              + math.radians(lat) / 2))
 
 
+# Bingkai war/micro boleh membesarkan gambar base paling banyak segini
+# sebelum tampak buram [TEST].
+BINGKAI_MAKS = 1.35
+
+
 def xy_dari_lonlat(lon, lat, bbox, ukuran=UKURAN_FRAME):
     """Panel DEM Mercator — rumus sama
     grammar_temporal_30s.xy_dari_lonlat (impor grammar
@@ -566,6 +571,41 @@ class Adapter:
                             "objek {{labels,pin,jalan}}")
         return ds
 
+    def _bingkai(self, kode, beat, p, entry):
+        """panel.bingkai_px [x0,y0,x1,y1]: kamera war/micro memotret
+        sebagian gambar base (berkasnya tidak diubah), misalnya untuk
+        membuang sambungan gambar di tepi. -> panel dengan bbox bagian
+        itu, jadi kota, label, dan pasukan ikut bergeser benar."""
+        b = p["bingkai_px"]
+        W, H = entry.get("panel_px") or UKURAN_FRAME
+        if (beat.get("zoom") or {}).get("jenis") not in ("war", "micro"):
+            raise TolakBeat(f"{kode}: bingkai_px hanya untuk war/micro")
+        if not (isinstance(b, (list, tuple)) and len(b) == 4
+                and all(_num(v) for v in b)
+                and 0 <= b[0] < b[2] <= W and 0 <= b[1] < b[3] <= H) \
+                or abs((b[2] - b[0]) * 9 - (b[3] - b[1]) * 16) > 32:
+            raise TolakBeat(f"{kode}: bingkai_px {b!r} wajib 16:9 di dalam "
+                            f"gambar {W}x{H}")
+        if UKURAN_FRAME[0] / (b[2] - b[0]) > BINGKAI_MAKS:
+            raise TolakBeat(
+                f"{kode}: bingkai_px memperbesar gambar lebih dari "
+                f"{BINGKAI_MAKS} kali; akan buram")
+        if beat.get("mask") or beat.get("jalan") or p.get("sungai_ref"):
+            raise TolakBeat(f"{kode}: bingkai_px belum mendukung wash, "
+                            "jalan, atau lapis sungai")
+        x0, y0, x1, y1 = p["bbox"]
+
+        def my(lat):
+            return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+
+        def lat(py):
+            m = my(y1) + (my(y0) - my(y1)) * py / H
+            return math.degrees(2 * math.atan(math.exp(m)) - math.pi / 2)
+        lon = (x1 - x0) / W
+        bbox = [x0 + b[0] * lon, lat(b[3]), x0 + b[2] * lon, lat(b[1])]
+        return dict(p, bbox=bbox, span_deg=round(bbox[2] - bbox[0], 6),
+                    bingkai_px=[float(v) for v in b])
+
     def panel(self, kode, beat, asal):
         panel = beat.get("panel")
         if not panel or not isinstance(panel, list):
@@ -637,6 +677,9 @@ class Adapter:
                     "bukan permintaan Skipper, status TEST")
             self._asal(asal, p["base_ref"], path, status,
                        "panel-base")
+            if p.get("bingkai_px") is not None:
+                p = self._bingkai(kode, beat, p, entry)
+                span = p["span_deg"]
             sungai_path = None
             if p.get("sungai_ref"):
                 sungai_path, _se, sstatus = self.resolve(
@@ -662,6 +705,8 @@ class Adapter:
                 "lebar_px": (entry.get("panel_px") or
                              [p.get("lebar_px")])[0],
                 "anchor_lonlat": list(p["anchor_lonlat"]),
+                **({"bingkai_px": p["bingkai_px"]}
+                   if p.get("bingkai_px") else {}),
                 "anchor_xy": xy_dari_lonlat_panel(
                     p["anchor_lonlat"][0],
                     p["anchor_lonlat"][1], p),
@@ -1307,6 +1352,21 @@ class Adapter:
                                  f"{beat.get('tokoh_id')!r}",
                                  beat.get("kartu_ref"))
             data["latar"] = ambil("latar kartu", data_pakai.LATAR)
+            try:
+                from PIL import Image
+                with Image.open(data["aset"]) as im:
+                    ukuran = im.size
+            except OSError:
+                ukuran = None       # berkas belum ada: renderer menolak
+            galat = data_pakai.cek_nama_subtitle(
+                ukuran, float(dur), beat.get("subtitle_kartu")) \
+                if ukuran and not (beat.get("kartu") or {}).get(
+                    "transisi") else []
+            if galat:
+                self.report["held"].append(
+                    f"{kode}: {galat[0]}; HELD, bukan FINAL")
+                if self.mode != "uji":
+                    raise TolakBeat(f"{kode}: {galat[0]}")
         elif jenis == "quote":
             galat = data_pakai.kurang_data(beat)
             if galat:
@@ -1428,11 +1488,27 @@ class Adapter:
                 "lonlat": list(ll), "skala": p.get("skala", 1.0),
                 "label_asal": p.get("label_asal"),
                 "xy": list(xy_dari_lonlat_panel(ll[0], ll[1], panel[0]))})
+            galat = troop_pakai.cek_masuk(p, beat.get("durasi_detik"))
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            if p.get("masuk"):
+                d = p["posisi"]["dari_lonlat"]
+                out[-1].update(
+                    dari_xy=list(xy_dari_lonlat_panel(
+                        d[0], d[1], panel[0])),
+                    masuk=dict(p["masuk"]))
             # bentuk terkunci yang diikuti blok ini
             ref = ("20261226-umum-icons-tokens-troop-%s-alpha.png"
                    % p["varian"])
             path = str(SKILL / "03-raw-asset" / "troop" / "result" / ref)
             self._asal(asal, ref, path, "locked", "troop")
+        z = beat.get("zoom") or {}
+        galat = troop_pakai.cek_subtitle(
+            out, beat.get("subtitle_kartu"), z.get("jenis"),
+            z.get("skala_akhir", 1.04), beat.get("durasi_detik")) \
+            if out else []
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
         return out
 
     def legend(self, kode, beat, troop):
@@ -2002,6 +2078,9 @@ class Adapter:
                 "frame_km": beat.get("frame_km"),
                 "base": panel[0]["base"],
                 "base_bbox": panel[0]["bbox"],
+                **({"bingkai_px": panel[0]["bingkai_px"]}
+                   if panel[0].get("bingkai_px") else {}),
+                "label_ai": self._label_ai(kode, panel[0]["base_ref"]),
                 "areas": [{k: a[k] for k in
                            ("negara", "rgb", "mask", "mask_geo",
                             "status_kunci")} for a in areas],

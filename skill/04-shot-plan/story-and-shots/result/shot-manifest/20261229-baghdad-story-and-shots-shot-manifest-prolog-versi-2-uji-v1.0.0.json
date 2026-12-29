@@ -11,8 +11,8 @@
   "banner": "UJI"
  },
  "naskah_sha256": "040d363931ecf5fde2b3b9223457b122f68ec3e92c73fd07796be9287cca9e09",
- "vo_manifest": "belum ada: P01-P04 belum direkam; durasi beat = perkiraan",
- "aset_manifest": "skill/03-raw-asset/{environment,rel-timeline,rel-thumbnail,banner-label,shield,city-pin,troop}/result/MANIFEST.json",
+ "vo_manifest": "vo-estimasi",
+ "aset_manifest": "contoh",
  "baris_wajib": [
   "P01",
   "P02",
@@ -2060,7 +2060,7 @@
    "aset_ref": [
     "micro-map/20261225-baghdad-environment-micro-map-base-20-denah-baghdad.webp"
    ],
-   "durasi_detik": 2.8,
+   "durasi_detik": 3.4,
    "frame_km": 20,
    "kanvas": {
     "id": "baghdad",
@@ -2073,7 +2073,8 @@
     "gerak": "tahan",
     "kata_pemicu": "city",
     "dari_km": 20,
-    "ke_km": 20
+    "ke_km": 20,
+    "skala_akhir": 1.03
    },
    "teks_layar": [
     "Baghdad"
@@ -2113,6 +2114,11 @@
      "pihak": "abbasid",
      "cara": "banner-nama",
      "alasan": "pemilik Baghdad"
+    },
+    {
+     "pihak": "mongol",
+     "cara": "banner-nama",
+     "alasan": "penguasa Baghdad sejak 10 Feb 1258"
     }
    ],
    "catatan": "UJI prolog versi 2",
@@ -2317,9 +2323,9 @@
    ],
    "subtitle_kartu": [
     {
-     "teks": "In February 1258, its caliph came out of the city,",
-     "mulai_detik": 1.75,
-     "selesai_detik": 2.8
+     "teks": "In February 1258,",
+     "mulai_detik": 2.4,
+     "selesai_detik": 3.4
     }
    ],
    "panel": [
@@ -2338,7 +2344,13 @@
       44.39,
       33.34
      ],
-     "resep": "micro-terkunci"
+     "resep": "micro-terkunci",
+     "bingkai_px": [
+      215,
+      249,
+      1692,
+      1080
+     ]
     }
    ],
    "vo_potongan": true,
@@ -2359,7 +2371,7 @@
      "teks": "Baghdad",
      "lonlat": [
       44.39,
-      33.342994
+      33.3589
      ],
      "set": "bersama",
      "gelombang": "regional",
@@ -2380,12 +2392,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.433123,
-       33.342059
+       44.424722,
+       33.342994
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.346737
       ]
      },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.7
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2403,12 +2425,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.431443,
+       44.423042,
        33.356093
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.357964
       ]
      },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 1.8
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2426,12 +2458,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.431443,
-       33.328022
+       44.423042,
+       33.329893
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.333637
       ]
      },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 1.9
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2449,12 +2491,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.418562,
-       33.365448
+       44.412402,
+       33.364981
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.370126
       ]
      },
+     "masuk": {
+      "mulai_detik": 0.2,
+      "selesai_detik": 2.1
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2472,12 +2524,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.401761,
-       33.368723
+       44.397841,
+       33.367787
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.379479
       ]
      },
+     "masuk": {
+      "mulai_detik": 0.3,
+      "selesai_detik": 2.3
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2495,12 +2557,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.409041,
-       33.318195
+       44.39,
+       33.317914
+      ],
+      "dari_lonlat": [
+       44.466165,
+       33.29526
       ]
      },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 2.3
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2518,12 +2590,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.3928,
-       33.317259
+       44.403441,
+       33.318475
+      ],
+      "dari_lonlat": [
+       44.477366,
+       33.301813
       ]
      },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 2.0
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2541,12 +2623,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.423826,
-       33.318662
+       44.414642,
+       33.320534
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.313046
       ]
      },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.8
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2558,22 +2650,32 @@
      "negara": "mongol",
      "unit_id": "mongol-8",
      "wujud": "blok",
-     "varian": "leader",
+     "varian": "infanteri",
      "warna_rgb": [
       178,
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.340717,
-       33.342059
+       44.376559,
+       33.317914
+      ],
+      "dari_lonlat": [
+       44.457205,
+       33.292451
       ]
      },
+     "masuk": {
+      "mulai_detik": 0.2,
+      "selesai_detik": 2.4
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
-     "komandan": "baiju",
+     "komandan": null,
      "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
     },
     {
@@ -2581,22 +2683,32 @@
      "negara": "mongol",
      "unit_id": "mongol-9",
      "wujud": "blok",
-     "varian": "infanteri",
+     "varian": "leader",
      "warna_rgb": [
       178,
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
        44.343517,
-       33.356093
+       33.342994
+      ],
+      "dari_lonlat": [
+       44.330636,
+       33.386962
       ]
      },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.9
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
-     "komandan": null,
+     "komandan": "baiju",
      "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
     },
     {
@@ -2610,12 +2722,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.343517,
-       33.328022
+       44.345197,
+       33.356093
+      ],
+      "dari_lonlat": [
+       44.340717,
+       33.386962
       ]
      },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.6
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2633,12 +2755,22 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
        44.345197,
-       33.370593
+       33.329893
+      ],
+      "dari_lonlat": [
+       44.320555,
+       33.386962
       ]
      },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 2.3
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2656,12 +2788,55 @@
       46,
       40
      ],
+     "skala": 0.8,
      "posisi": {
       "lonlat": [
-       44.345197,
-       33.316323
+       44.351917,
+       33.367787
+      ],
+      "dari_lonlat": [
+       44.349677,
+       33.388832
       ]
      },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.4
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-13",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.350797,
+       33.319598
+      ],
+      "dari_lonlat": [
+       44.311594,
+       33.384156
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 2.4
+     },
+     "gerak": true,
      "mengepung": true,
      "aksi": "mengepung",
      "kata_pemicu": "surrendered",
@@ -2690,7 +2865,7 @@
     "base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.png",
     "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png"
    ],
-   "durasi_detik": 8.5,
+   "durasi_detik": 9.8,
    "frame_km": 2000,
    "kanvas": {
     "id": "baghdad",
@@ -2711,6 +2886,15 @@
      "durasi_detik": 1.5,
      "mulai": 0.487,
      "target": "wash abbasid area event",
+     "redup": [],
+     "keadaan_akhir": "wash hanya area event menyala"
+    },
+    {
+     "jenis": "wash-reveal",
+     "kata_pemicu": "Mongol",
+     "durasi_detik": 1.5,
+     "mulai": 5.67,
+     "target": "wash mongol menggantikan abbasid",
      "redup": [],
      "keadaan_akhir": "wash hanya area event menyala"
     }
@@ -2739,9 +2923,12 @@
     "border",
     "banner-nama"
    ],
-   "negara_vo": [],
+   "negara_vo": [
+    "mongol"
+   ],
    "mask": [
-    "abbasid"
+    "abbasid",
+    "mongol"
    ],
    "jenis_base": "polos",
    "rute_aset": "render-data",
@@ -2751,6 +2938,11 @@
      "pihak": "abbasid",
      "cara": "banner-nama",
      "alasan": "pemilik Baghdad"
+    },
+    {
+     "pihak": "mongol",
+     "cara": "banner-nama",
+     "alasan": "penguasa Baghdad sejak 10 Feb 1258"
     }
    ],
    "catatan": "UJI prolog versi 2",
@@ -2934,9 +3126,9 @@
      {
       "negara": "abbasid",
       "rgb": [
-       196,
-       64,
-       38
+       112,
+       58,
+       130
       ],
       "model": "opsi-c",
       "tint": 0.2,
@@ -2948,6 +3140,23 @@
       "penuh_detik": 1.987,
       "hilang_mulai_detik": 3.987,
       "kata_pemicu_hilang": "surrendered"
+     },
+     {
+      "negara": "mongol",
+      "rgb": [
+       150,
+       45,
+       35
+      ],
+      "model": "opsi-c",
+      "tint": 0.2,
+      "border": "tebal-tinta-warna-area",
+      "garis_temu": "satu-border-bersama-tinta-gelap-netral",
+      "reveal": "sesudah-kamera-settle",
+      "giliran": "bergantian-sesuai-vo",
+      "hilang_setelah_detik": 5,
+      "penuh_detik": 7.6,
+      "hilang_mulai_detik": 12.6
      }
     ]
    },
@@ -3039,14 +3248,19 @@
    },
    "subtitle_kartu": [
     {
-     "teks": "In February 1258, its caliph came out of the city,",
+     "teks": "In February 1258,",
      "mulai_detik": 0,
-     "selesai_detik": 3.8
+     "selesai_detik": 0.85
+    },
+    {
+     "teks": "its caliph came out of the city,",
+     "mulai_detik": 0.85,
+     "selesai_detik": 3.6
     },
     {
      "teks": "and surrendered it to a Mongol prince named Hulagu.",
-     "mulai_detik": 3.9,
-     "selesai_detik": 8.1
+     "mulai_detik": 3.65,
+     "selesai_detik": 7.95
     }
    ],
    "panel": [
@@ -3739,6 +3953,22 @@
      "kata_pemicu_wash": "1258",
      "mask_panel_ref": [
       "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span24-uji.png"
+     ]
+    },
+    {
+     "negara": "mongol",
+     "ref": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span24-uji.png",
+     "tahun": 1258,
+     "kata_pemicu_wash": "Mongol",
+     "mask_panel_ref": [
+      "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span24-uji.png"
+     ],
+     "gabung": [
+      {
+       "negara": "abbasid",
+       "tahun": 1258,
+       "alasan": "Irak Abbasid di bawah Mongol sejak 10 Feb 1258; lihat kekuasaan di data fakta peta"
+      }
      ]
     }
    ],

@@ -2393,6 +2393,12 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                           "penuh_detik": tw["penuh_detik"],
                           "hilang_mulai_detik":
                               tw["hilang_mulai_detik"]})
+        # Wilayah yang berpindah tangan: pihak yang sudah padam tidak
+        # boleh melubangi wash penggantinya di tanah yang sama.
+        nyala = [x for x in areas if x["alpha"] > 0]
+        areas = [x for x in areas if x["alpha"] > 0 or not any(
+            np.any(np.asarray(x["mask"]) & np.asarray(y["mask"]))
+            for y in nyala)]
         # furniture segar: label ramp + pin + jalan
         labels = []
         for lab in beat.get("labels", []):

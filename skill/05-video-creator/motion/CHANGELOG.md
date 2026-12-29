@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.38.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: blok bergerak per frame, bingkai_px, pelat AI diam, area padam tidak melubangi penggantinya
+- Why: review klip prolog
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
 ## [1.37.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).

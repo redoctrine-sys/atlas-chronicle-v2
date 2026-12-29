@@ -206,7 +206,11 @@ bila keduanya beda). LOCKED = vonis Skipper; TEST = belum.
 | Celah terlebar cincin pengepung, derajat | 75.0 | `troop_pakai.CELAH_KEPUNG_MAKS` | TEST |
 | Legend: mulai, lama, pudar, detik | [0.3, 4.0, 0.5] | `[legend_pakai.MULAI, legend_pakai.LAMA, legend_pakai.PUDAR]` | TEST |
 | Musik dan suara ruang terhadap narasi, dB | [-18.0, -36.0] | `[assemble_ep2.MUSIK_DB, assemble_ep2.RUANG_DB]` | TEST |
-| Keras suara akhir, LUFS | -16.0 | `model_30s.ASSEMBLY_TARGET_LUFS` | TEST |
+| Keras suara akhir, LUFS | -16.0 | `model_30s.ASSEMBLY_TARGET_LUFS` | LOCKED |
+| Meleset paling banyak dari angka itu, LU | 0.5 | `assemble_ep2.LOUDNESS_TOLERANSI` | LOCKED |
+| Puncak suara sebelum dikodekan, dBTP | -1.5 | `model_30s.ASSEMBLY_TP_PRE_ENCODE` | LOCKED |
+| Bingkai war/micro: gambar base dibesarkan paling banyak, kali | 1.35 | `plan_ke_beat.BINGKAI_MAKS` | TEST |
+| Blok mengepung: gerak masuk paling cepat, cincin tertutup sebelum potong, detik | [1.0, 0.8] | `[troop_pakai.MASUK_MIN, troop_pakai.KEPUNG_TAHAN]` | TEST |
 
 Warna peta, wash, dan huruf label: environment-rules §1L, §1M, §1H.
 Kurva muncul-hilang label per jarak kamera: `model_30s.RAMP_FURNITURE_30S`.
@@ -225,6 +229,11 @@ sering atau paling berat:
 | Subtitle atau sorot mendahului suara | "suaranya …" di gate 04 | `vo_manifest.py --isi-kata-ts`, lalu `isi_field_shotplan.py --waktu-subtitle`; jangan membagi waktu menurut jumlah huruf |
 | Layar beku | "layar tidak berubah … detik" | perpanjang zoom, nyalakan yang disebut narasi, atau pecah beat |
 | Sorot tidak sempat terlihat | "tidak sempat terlihat" di adapter | tambah lama beat |
+| Gambar AI tampil tanpa "AI generated" di sebagian waktu (denah kota, kartu yang bergeser) | tonton seluruh lama gambar, bukan satu frame | pelatnya dipasang renderer dan diam di layar; pastikan asal gambarnya tercatat (`gambar_ai: true`) di MANIFEST |
+| Pasukan mengepung sudah berdiri sejak awal | "tanpa posisi.dari_lonlat" di gate 04 | isi `posisi.dari_lonlat` dan `masuk`; arah menurut sumber |
+| Subtitle menutupi pasukan atau nama di kartu | "menutupi … blok pasukan", "pelat nama tertutup" | geser blok, rapatkan `panel.bingkai_px`, atau ganti kartunya |
+| Sambungan gambar terlihat di tepi peta war/micro | tonton keempat tepi | `panel.bingkai_px`; berkas terkuncinya tidak diubah |
+| Wilayah jatuh, penggantinya tidak tampil | tidak ada warna sesudah kata "surrendered" | dua `mask_ref` di beat itu: yang lama dengan `kata_pemicu_hilang`, yang baru dengan `gabung` |
 | Kotak menutupi tulisan lain | tonton frame pembuka dan frame berkartu | letaknya milik renderer; betulkan di renderer, bukan di plan |
 | Warna wilayah bergeser dari peta | mask tanpa `proyeksi: mercator` | buat ulang dengan `buat_mask_panel.py --plan` |
 | Gambar panel sudah ada, tetapi nama atau warnanya milik episode lain | "data episode" di gate | pakai data episode itu, jangan menyalin Baghdad |

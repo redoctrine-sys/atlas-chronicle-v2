@@ -275,6 +275,17 @@ def cek_jalan(labels, wilayah, pita, tahun):
     return salah
 
 
+def _berpindah(beat, k, tgl):
+    """Beat yang menggambar perpindahannya: tanggal cerita = hari jatuh,
+    wash pihak lama padam di kata VO, wash pihak baru sesudahnya."""
+    w = {x.get("negara"): x for x in
+         (beat.get("deklarasi_warna") or {}).get("wash") or []}
+    lama, baru = w.get(k["dari"]) or {}, w.get(k["ke"]) or {}
+    return tgl == k["tanggal"] and bool(lama.get("kata_pemicu_hilang")) \
+        and (baru.get("penuh_detik") or 0) > (
+            lama.get("hilang_mulai_detik") or float("inf"))
+
+
 def cek_kekuasaan(beat):
     """Wilayah yang berpindah tangan di tengah cerita (`kekuasaan` di
     data). Wash dihitung dari poligon per tahun, jadi tahun yang sama
@@ -297,6 +308,8 @@ def cek_kekuasaan(beat):
                         mr["negara"], tgl, k["kota"], batas))
                 continue
             sesudah = tgl > batas[:len(tgl)]
+            if _berpindah(beat, k, tgl):
+                sesudah = mr["negara"] == k["ke"]
             if mr["negara"] == k["dari"] and sesudah:
                 salah.append("wash %s pada %s: %s sudah jatuh ke %s "
                              "sejak %s" % (k["dari"], tgl, k["kota"],

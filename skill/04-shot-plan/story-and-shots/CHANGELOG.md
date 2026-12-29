@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.20.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: README dan shot-rules: contoh v3.0.0 disebut contoh bentuk, belum bisa dirender.
+- Why: Rekap R-07.
+- Tests: Dokumen saja.
+
 ## [2.20.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

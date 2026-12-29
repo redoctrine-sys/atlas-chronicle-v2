@@ -81,7 +81,8 @@ nothing below decides a pending verdict.
   not declare it tidak-dipakai. `pin-api` dipakai FAILs (api
   dihapus semua, Prolog section below); its honest entry is
   tidak-dipakai with that reason.
-- Worked example (labelled CONTOH, not a locked plan):
+- Shape example (labelled CONTOH, not a locked plan; panels are
+  dummies and P-01 `gerak: tahan` is HELD, so it does not render):
   `result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
   (zoom kontinu tanpa loncat, deklarasi_layer/model 30s/
   environment_overlay/subtitle_kartu lengkap, base palet

@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.10.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: Pembuka blok dicatat sebagai arahan semua blok selain prolog; buka 1 detik dan tahan 2 detik nilai awal; status UJI.
+- Why: Skipper 2026-12-29 10:05 WIB persis: "oke. lanjutkan".
+- Tests: Dokumen saja.
+
 ## [1.10.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

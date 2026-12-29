@@ -10,7 +10,8 @@ Pakai: gate_beat_gabungan.py --plan plan.json --beat beat-X.json
        [--deklarasi segmen-X.deklarasi.json] ... (pasangan per kode)
 
 --beat menerima satu beat atau keluaran adapter {"beats": [...]}.
-Beat tanpa deklarasi render = TIDAK DIUKUR (dilaporkan, bukan
+Beat tanpa deklarasi render, atau beat plan yang tidak diberikan
+lewat --beat, = TIDAK DIUKUR (dilaporkan, bukan
 lulus): exit 2 bila tidak ada temuan lain.
 """
 import argparse
@@ -122,6 +123,14 @@ def main(argv=None):
         if alasan:
             tak += 1
             print("  TIDAK DIUKUR %s: %s" % (kode, alasan))
+    # Beat plan yang tidak diberikan lewat --beat tidak boleh hilang
+    # dari hitungan (R-41): laporan parsial bukan lulus.
+    ada = {b.get("kode") for b in beats}
+    for kode in plan:
+        if kode not in ada:
+            tak += 1
+            print("TIDAK DIUKUR %s: beat plan tidak diberikan lewat "
+                  "--beat" % kode)
     print("TOTAL %d TIDAK-DIUKUR %d" % (total, tak))
     return 1 if total else (2 if tak else 0)
 

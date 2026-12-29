@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.22.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: gate_beat_gabungan: beat plan yang tidak diberikan lewat --beat = TIDAK DIUKUR; butir checklist pembuka blok memakai urutan baru.
+- Why: Rekap R-41; arahan pembuka blok 2026-12-29.
+- Tests: test_gate_beat_gabungan (kasus baru gagal di kode lama), test_checklist_pra_tampil PASS.
+
 ## [1.21.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

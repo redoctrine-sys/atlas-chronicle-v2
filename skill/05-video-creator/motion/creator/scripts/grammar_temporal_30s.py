@@ -112,7 +112,9 @@ offset anchor maks 240px.
 xy_panel = posisi di tiap panel langkah (sepanjang panel);
 posisi antar panel di-lerp mengikuti e zoom (anchor lerp).
 Mask area sejajar panel terakhir; mask panel lain opsional
-lewat "mask_panel": [path|null, ...].
+lewat "mask_panel": [path|null, ...]. Tiap mask wajib
+"mask_geo" / "mask_panel_geo" {"proyeksi": "mercator",
+"bbox"}: mask ditempel menurut koordinatnya (mask_geo.py).
 """
 import math
 import os
@@ -148,6 +150,7 @@ from model_30s import (BLEND_AKHIR_ZOOM_FRAME,  # noqa: E402
                        span_pada_e)
 from renderer_opsi_c import (buat_label_layer, render_opsi_c,  # noqa: E402
                              ukuran_label_1h)
+from mask_geo import cek_geo, warp_mask  # noqa: E402
 from warp_cakupan import (coverage_taper_dalam,  # noqa: E402
                           qc_tepi_panel, rect_panel, taper_sumbu,
                           warp_panel)
@@ -1440,6 +1443,20 @@ def _warp_membesar(im, anchor, scale, target, ukuran):
     return hasil
 
 
+def muat_mask(file, geo, bbox_panel, ukuran, negara):
+    """Mask -> kanvas panel lewat koordinatnya (mask_geo). Mask
+    tanpa proyeksi+bbox, atau panel tanpa bbox, ditolak: letak
+    wash tidak boleh ditebak dari ukuran gambar."""
+    galat = cek_geo(geo, repr(negara))
+    if not galat and not bbox_panel:
+        galat = ["panel tanpa bbox: mask %r tidak bisa "
+                 "ditempatkan" % negara]
+    if galat:
+        raise ValueError("QC mask FAIL: " + "; ".join(galat))
+    return warp_mask(Image.open(file), geo["bbox"], bbox_panel,
+                     ukuran, "mask %r" % negara)
+
+
 def haluskan_mask(im, ukuran):
     """Mask wash tanpa gerigi raster: blur lalu ambang tengah
     (batas bergeser hanya beberapa px; tint tidak diubah)."""
@@ -2008,11 +2025,14 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                    for b in bases]
     masks = []
     for a in beat.get("areas", []):
-        per = a.get("mask_panel") or [None] * (len(panel) - 1) \
-            + [a["mask"]]
-        masks.append([None if m is None else
-                      haluskan_mask(Image.open(path(m)), ukuran)
-                      for m in per])
+        n = len(panel) - 1
+        per = a.get("mask_panel") or [None] * n + [a["mask"]]
+        geo = a.get("mask_panel_geo") if a.get("mask_panel") \
+            else [None] * n + [a.get("mask_geo")]
+        masks.append([None if m is None else haluskan_mask(
+            muat_mask(path(m), g, p.get("bbox"), ukuran,
+                      a.get("negara")), ukuran)
+            for m, g, p in zip(per, geo or [None] * len(per), panel)])
     jalan_im = None
     jalan_lama, jalan_lama_im = None, None
     if beat.get("jalan"):

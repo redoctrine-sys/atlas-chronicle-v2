@@ -22,7 +22,10 @@ gate 08 membaca bukti_piksel dari deklarasi itu.
 Beat JSON:
 {"kode": "P03", "frame_km": 12000, "base": "path/base.png",
  "areas": [{"negara": "abbasid", "rgb": [196,64,38],
-            "mask": "path/mask.png"}],
+            "mask": "path/mask.png", "mask_geo":
+              {"proyeksi": "mercator", "bbox": [...]}}],
+ "base_bbox": [lon0,lat0,lon1,lat1] (wajib bila ada areas:
+   mask ditempel menurut koordinat, bukan diregangkan),
  "labels": [{"kelas": "negara", "teks": "...", "xy": [x, y]}],
  "sungai_mask": "path/sungai.png" (opsional),
  "banner": [{"pihak": "mongol", "layer1": "skill/03-raw-asset/"
@@ -136,6 +139,7 @@ from kepung_pakai import validasi_kepung  # noqa: E402
 sys.path.insert(0, _HERE)
 import ikon_gambar  # noqa: E402
 from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
+from grammar_temporal_30s import muat_mask  # noqa: E402
 _RAW = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset"))
 for _k in ("rel-timeline", "still"):
@@ -434,8 +438,12 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
 
     # areas boleh []/hilang: prolog mulai world non-wash,
     # jalur komposit §1N yang sama (P1-4/P1-8).
+    ukuran_base = (base.shape[1], base.shape[0])
     areas = [{"negara": a["negara"], "rgb": a["rgb"],
-              "mask": mask(a["mask"]),
+              "mask": np.asarray(muat_mask(
+                  path(a["mask"]), a.get("mask_geo"),
+                  beat.get("base_bbox"), ukuran_base,
+                  a["negara"])) > 127,
               "hilang_setelah_detik":
                   a.get("hilang_setelah_detik", 3),
               "penuh_detik": a.get("penuh_detik"),

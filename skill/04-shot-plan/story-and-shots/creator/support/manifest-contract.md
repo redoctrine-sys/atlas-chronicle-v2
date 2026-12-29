@@ -270,7 +270,9 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   menghitung `disebut_vo_detik` dari kata_ts VO 02;
   tanpa kata_ts proporsional + flag estimated dinyatakan),
   `mask_panel_ref` opsional list sepanjang `panel[]`
-  (`null` = panel tanpa mask). Warna/`hilang_setelah_
+  (`null` = panel tanpa mask). Entri 03 tiap mask wajib
+  `proyeksi: mercator` + `bbox`; bbox mask boleh beda dari
+  bbox panel (di-warp), asal menutup wilayahnya di panel itu. Warna/`hilang_setelah_
   detik` tetap dari `deklarasi_warna.wash` per negara.
 - `pasukan[].posisi{lonlat, tinggi}` posisi pasukan/
   banner (tinggi px layar wajib sekuens kontinu maupun

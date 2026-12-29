@@ -37,9 +37,11 @@ PIN = ('skill/03-raw-asset/city-pin/result/'
 def beat(margin=29):
     return {
         'kode': 'UJI-banner', 'frame_km': 4000,
-        'base': 'base.png',
+        'base': 'base.png', 'base_bbox': [32, 26.7, 56, 39.4],
         'areas': [{'negara': 'mongol', 'rgb': [150, 40, 60],
-                   'mask': 'mask.png'}],
+                   'mask': 'mask.png', 'mask_geo': {
+                       'proyeksi': 'mercator',
+                       'bbox': [32, 26.7, 56, 39.4]}}],
         'banner': [{'pihak': 'mongol',
                     'layer1': B + 'layer1-base-alpha-uji-v0.1.0.png',
                     'layer2': B + 'layer2-coa-alpha-uji-v0.1.0.png',

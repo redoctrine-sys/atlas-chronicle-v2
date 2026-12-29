@@ -52,7 +52,14 @@
   "path": "dummy/mask-abbasid-1258.png",
   "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
   "licence_status": "own-generated",
-  "status": "TEST fixture dummy Lane B — mask wilayah belum dikunci"
+  "status": "TEST fixture dummy Lane B — mask wilayah belum dikunci",
+  "proyeksi": "mercator",
+  "bbox": [
+   -55.008544921875,
+   1.6188946576962036,
+   64.984130859375,
+   56.67433841615881
+  ]
  },
  {
   "id": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",

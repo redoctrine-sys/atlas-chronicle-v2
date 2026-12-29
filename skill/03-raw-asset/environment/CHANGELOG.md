@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.34.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: mask_geo.py (satu rumah cek+warp georeferensi mask) dan buat_mask_panel.py (mask Mercator per panel dari poligon sumber, tahun/pihak lain lewat Cliopatria); 24 mask Robinson di MANIFEST ditandai proyeksi robinson. Tidak ada PNG baru.
+- Why: R-14: data poligonnya ada, pembuat mask Mercator yang belum ada.
+- Tests: motion/tests/test_mask_panel.py.
+
 ## [6.33.4] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

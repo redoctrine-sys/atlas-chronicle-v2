@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.23.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: R-14: mask ditempel menurut koordinatnya. Adapter membawa mask_geo (proyeksi+bbox) dari manifest 03, renderer sekuens dan still me-warp mask ke panel; mask Robinson/tanpa bbox, mask yang terpotong di tengah panel, dan bbox plan yang beda dari bbox aset ditolak. Beat still membawa base_bbox.
+- Why: mask Robinson satu dunia hanya diregangkan ke ukuran panel Mercator: wash meleset sekitar 285 px dari Baghdad di span 24 dan tidak ada gate yang menangkap.
+- Tests: test_mask_panel.py (5 wilayah, letak wash diukur dari piksel): semua gagal di kode lama. Model prolog terkunci tidak diubah; prolog perlu mask Mercator baru, jadi letak wash-nya akan berubah dan perlu mata Skipper.
+
 ## [1.22.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

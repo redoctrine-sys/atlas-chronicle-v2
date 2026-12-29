@@ -288,6 +288,7 @@ from model_30s import (FPS_KANONIK, JALUR_RENDERER_SAH_EP2,
                        SUBTITLE_DIBAKAR_DI, MASK_STATUS_KUNCI,
                        BANNER_STATUS_KUNCI)  # konstanta lima vonis terpusat model_30s (profil de facto)
 from layer_peta import cek_deklarasi_layer
+from mask_geo import cek_bbox_plan, cek_geo, geo_dari_entri
 from model_30s import (FRAME_KM_KAYA, KELAS_LABEL, LABEL_KAYA_MIN,
                        SPAN_WORLD_ROBINSON_MIN,
                        PEMETAAN_SPAN_SAH, cek_kontinuitas_zoom,
@@ -1627,6 +1628,15 @@ def _status_ref_held(k, label, ref, assets, stage, fails, warns,
         warns.append(f"{k}: {label} {ref!r} status {status} in "
                      "asset manifest: belum dikunci (sheet)")
 
+def _cek_geo_mask(k, negara, ref, assets):
+    """Mask wajib Mercator + bbox di manifest 03 (R-14); ref yang
+    tidak ada di manifest sudah ditegur _status_ref_held."""
+    entri = (assets or {}).get(ref)
+    if not isinstance(entri, dict):
+        return []
+    return [f"{k}: {g}" for g in
+            cek_geo(geo_dari_entri(entri), f"{negara!r} {ref!r}")]
+
 def _cek_labels_pin_jalan(k, geo, b, stage, fails, warns, held,
                           assets, sumber, mode_uji=False):
     """labels/pin/jalan bergeometri (inline atau dataset)."""
@@ -1746,6 +1756,9 @@ def _cek_labels_pin_jalan(k, geo, b, stage, fails, warns, held,
                                  jalan["aset_ref"], assets, stage,
                                  fails, warns, held,
                                  held_test=False, mode_uji=mode_uji)
+            fails.extend(f"{k}: {g}" for g in cek_bbox_plan(
+                jalan.get("bbox"), (assets or {}).get(
+                    str(jalan.get("aset_ref"))), "jalan"))
             if not _bbox_sah(jalan.get("bbox")):
                 fails.append(f"{k}: jalan bbox "
                              f"{jalan.get('bbox')!r} invalid; "
@@ -1804,6 +1817,8 @@ def check_geometri_renderer(k, b, stage, fails, warns, held,
                              assets, stage, fails, warns, held)
             entry = (assets or {}).get(ref)
             if isinstance(entry, dict):
+                fails.extend(f"{k}: {g}" for g in cek_bbox_plan(
+                    p.get("bbox"), entry, f"panel[{i}]"))
                 if entry.get("jenis_base") == "komposit" and i == 0 \
                         and tahan_world_komposit(b):
                     held.append(
@@ -2026,6 +2041,7 @@ def check_geometri_renderer(k, b, stage, fails, warns, held,
         else:
             _status_ref_held(k, f"mask_ref {negara}", mr["ref"],
                              assets, stage, fails, warns, held)
+            fails.extend(_cek_geo_mask(k, negara, mr["ref"], assets))
         tahun = mr.get("tahun")
         if not isinstance(tahun, int) or isinstance(tahun, bool) \
                 or not (0 < tahun < 2200):
@@ -2052,6 +2068,8 @@ def check_geometri_renderer(k, b, stage, fails, warns, held,
                         _status_ref_held(
                             k, f"mask_panel_ref {negara}", r,
                             assets, stage, fails, warns, held)
+                        fails.extend(
+                            _cek_geo_mask(k, negara, r, assets))
     if kontinu and mask and mask_ref:
         kurang = canon_mask - seen_mask
         if kurang:

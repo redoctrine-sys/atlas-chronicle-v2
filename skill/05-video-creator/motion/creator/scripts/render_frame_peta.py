@@ -950,6 +950,20 @@ def _still_penuh(im):
              (y + TINGGI_FRAME) * ky))
 
 
+def _chip_rel(beat, ep):
+    """Kotak tahun pembuka blok, sama dengan prolog: rentang tahun
+    episode dari data episode, atau chip beat (adapter)."""
+    return beat.get("chip") or [
+        {"detik": 0, "teks": rel_blok.teks_tahun(ep),
+         "tahun_berubah": False}]
+
+
+def _chip_di(im, chip, detik):
+    from grammar_temporal_30s import _gambar_chip_subtitle
+    return Image.fromarray(_gambar_chip_subtitle(
+        np.asarray(im), {"chip": chip}, detik))
+
+
 class _RelBlok:
     """Pembuka blok: collage hold -> match-zoom ke still card
     (dua layer satu kamera, rumus prolog) sampai kartu penuh
@@ -999,6 +1013,8 @@ class _RelBlok:
         self.luas = Image.fromarray(np.pad(
             np.asarray(self.timeline),
             ((self.pad,) * 2, (self.pad,) * 2, (0, 0)), "edge"))
+        self._siapkan_tetangga(ep, rel, akar)
+        self.chip = _chip_rel(beat, ep)
         self.ujung_zoom = self._zoom(1.0)
         self.world = Image.open(_path_aset(
             rel["world"], akar)).convert("RGB").resize(
@@ -1007,6 +1023,40 @@ class _RelBlok:
         for f in rel["fase"]:
             self.mulai.append(t)
             t += float(f["durasi_detik"])
+
+    def _siapkan_tetangga(self, ep, rel, akar):
+        """Still kartu lain dari `rel_blok.tetangga` {blok: path}.
+        Digambar dari still aslinya seperti kartu blok itu, karena
+        piksel collage diperbesar beberapa kali di akhir zoom."""
+        c, k = rel_blok._collage(), LEBAR_FRAME / self.geo["ukuran"][0]
+        semua = rel_blok.kartu_lain(self.geo["ubin"]["k"], ep)
+        jalur = {str(n): p for n, p in
+                 (rel.get("tetangga") or {}).items()}
+        self.tetangga, self.tetangga_tanpa_still = [], []
+        for n, g in semua.items():
+            x0, y0, x1, y1 = g["tile"]
+            if n == c.P:
+                p, crop = rel["world"], None
+            elif str(n) in jalur:
+                p, crop = jalur[str(n)], g["fokus"]
+            else:
+                self.tetangga_tanpa_still.append(n)
+                continue
+            im = Image.open(_path_aset(p, akar)).convert("RGB")
+            if crop is None:  # tile prolog: peta utuh di tengah
+                f = min((x1 - x0) / im.width, (y1 - y0) / im.height)
+                w, h = im.width * f, im.height * f
+                mx, my = (x1 - x0 - w) / 2, (y1 - y0 - h) / 2
+                kotak = (x0 + mx, y0 + my, x1 - mx, y1 - my)
+                crop = (0, 0, im.width, im.height)
+            else:
+                kotak = g["tile"]
+                crop = c.ref.kotak_crop(
+                    im.size, x1 - x0, y1 - y0, crop)
+            self.tetangga.append(dict(
+                g, still=im, crop=crop,
+                kotak=[v * k for v in kotak],
+                tile=[v * k for v in g["tile"]]))
 
     def frame_zoom(self, t):
         if t <= 0:
@@ -1026,27 +1076,55 @@ class _RelBlok:
             (a, 0, cx + self.pad - LEBAR_FRAME / 2 * a,
              0, a, cy + self.pad - TINGGI_FRAME / 2 * a),
             resample=Image.BICUBIC)
-        x0, y0, x1, y1 = bulat = [round(v) for v in rect]
+        for g in self.tetangga:
+            self._tempel_kartu(im, g, s, cx, cy)
+        for g in self.tetangga:
+            self._garis_kartu(im, g, s, cx, cy, 0.0)
+        x0, y0, x1, y1 = [round(v) for v in rect]
         if e >= 1:
             # Potongan dari still layar penuh itu sendiri: membuka
             # kartu tidak mengubah satu piksel pun di tengah.
             hi = self.penuh.crop((x0, 0, x1, TINGGI_FRAME))
             im.paste(hi, (x0, 0))
         else:
-            # Layer hi-res still card. Tepi dibulatkan ke piksel,
-            # isinya tidak: kotak sumber mengikuti pembulatan
-            # supaya gambar tidak bergetar selama zoom.
-            c = self.crop_tile
-            k = (c[3] - c[1]) / (rect[3] - rect[1])
-            kotak = [c[i % 2] + (bulat[i] - rect[i % 2]) * k
-                     for i in range(4)]
-            batas = self.still.size * 2
-            im.paste(self.still.resize(
-                (x1 - x0, y1 - y0), Image.LANCZOS,
-                box=[min(max(v, 0), b)
-                     for v, b in zip(kotak, batas)]), (x0, y0))
+            self._tempel(im, self.still, self.crop_tile, rect)
         self._tepi(im, x0, y0, x1, y1, s)
         return im, s, (cx, cy)
+
+    @staticmethod
+    def _tempel(im, still, crop, rect):
+        """Layer hi-res still card. Tepi dibulatkan ke piksel,
+        isinya tidak: kotak sumber mengikuti pembulatan supaya
+        gambar tidak bergetar selama zoom. Bagian di luar layar
+        tidak dihitung."""
+        batas_layar = (0, 0, *im.size)
+        bulat = [round(v) for v in rect]
+        for i in range(4):
+            bulat[i] = (max if i < 2 else min)(
+                bulat[i], batas_layar[i])
+        x0, y0, x1, y1 = bulat
+        if x1 <= x0 or y1 <= y0:
+            return
+        k = (crop[3] - crop[1]) / (rect[3] - rect[1])
+        kotak = [crop[i % 2] + (bulat[i] - rect[i % 2]) * k
+                 for i in range(4)]
+        batas = still.size * 2
+        im.paste(still.resize(
+            (x1 - x0, y1 - y0), Image.LANCZOS,
+            box=[min(max(v, 0), b)
+                 for v, b in zip(kotak, batas)]), (x0, y0))
+
+    def _tempel_kartu(self, im, g, s, cx, cy):
+        def layar(q):
+            return [(v - (cx, cy)[i % 2]) * s
+                    + (LEBAR_FRAME, TINGGI_FRAME)[i % 2] / 2
+                    for i, v in enumerate(q)]
+        x0, y0, x1, y1 = layar(g["tile"])
+        if x1 <= 0 or y1 <= 0 or x0 >= LEBAR_FRAME \
+                or y0 >= TINGGI_FRAME:
+            return
+        self._tempel(im, g["still"], g["crop"], layar(g["kotak"]))
+        self._tepi(im, *(round(v) for v in (x0, y0, x1, y1)), s)
 
     def _tepi(self, im, x0, y0, x1, y1, s):
         """Garis tepi kartu collage, digambar di luar still."""
@@ -1056,29 +1134,38 @@ class _RelBlok:
             outline=tuple(rel_blok._collage().INK[:3]), width=b)
 
     def _garis(self, zoom, geser):
-        """Leader line + titik ujung di atas still, bentuk dan ukuran
-        collage v7 digambar tajam pada skala kamera. geser 0..1:
-        tertarik keluar tepi kartu saat membuka."""
+        """Leader line kartu blok ini di atas salinan frame."""
         dasar, s, (cx, cy) = zoom
         im = dasar.copy()
-        if geser >= 1:
-            return im
-        c, u = rel_blok._collage(), self.geo["ubin"]
+        if geser < 1:
+            self._garis_kartu(im, dict(self.geo, tile=self.tile),
+                              s, cx, cy, geser)
+        return im
+
+    def _garis_kartu(self, im, g, s, cx, cy, geser):
+        """Leader line + titik ujung di atas still, bentuk dan ukuran
+        collage v7 digambar tajam pada skala kamera, dari titik
+        ujung sampai tepi tumpukan yang menghadap rel. geser 0..1:
+        tertarik keluar tepi kartu saat membuka."""
+        c, u = rel_blok._collage(), g["ubin"]
         k = s * LEBAR_FRAME / self.geo["ukuran"][0]  # px layar/collage
         x = (u["stem"] - 1) * k - cx * s + LEBAR_FRAME / 2
         y = (c.ujung(u) + 0.5) * k - cy * s + TINGGI_FRAME / 2
         atas = u["sisi"] == "atas"
-        tepi = (self.tile[3 if atas else 1] - cy) * s \
+        tepi = (g["tile"][3 if atas else 1] - cy) * s \
             + TINGGI_FRAME / 2
         tepi += k if atas else -k
         jauh = abs(tepi - y) + c.R_TEPI * k
+        dasar = (c.DASAR_ATAS if atas else c.DASAR_BAWAH) * k \
+            - cy * s + TINGGI_FRAME / 2 + (k if atas else -k)
         y += jauh * geser * (1 if atas else -1)
         x0, x1 = math.floor(x - 5 * k), math.ceil(x + 8 * k)
         y0, y1 = [round(v) for v in (
-            (y - c.R_TEPI * k - 1, tepi) if atas
-            else (tepi, y + c.R_TEPI * k + 1))]
-        if y1 <= y0:
-            return im
+            (y - c.R_TEPI * k - 1, dasar) if atas
+            else (dasar, y + c.R_TEPI * k + 1))]
+        y0, y1 = max(y0, 0), min(y1, im.height)
+        if y1 <= y0 or x1 <= 0 or x0 >= im.width:
+            return
         n = 3
         lapis = Image.new("RGBA", ((x1 - x0) * n, (y1 - y0) * n),
                           (*c.SCRIM[:3], 0))
@@ -1091,17 +1178,16 @@ class _RelBlok:
             d.rectangle(((a - x0) * n, (ya - y0) * n,
                          (b - x0) * n - 1, (yb - y0) * n), fill=warna)
         kotak(x, x + 3 * k, (*c.SCRIM[:3], 150))
-        kotak(x + k, x + 2 * k, (*self.geo["warna_rel"], 255))
+        kotak(x + k, x + 2 * k, (*g["warna_rel"], 255))
         px, py = (x + 1.5 * k - x0) * n, (y - y0) * n
         for r, warna in ((c.R_TEPI, c.SCRIM[:3]),
-                         (c.R_UJUNG, self.geo["warna_rel"])):
+                         (c.R_UJUNG, g["warna_rel"])):
             r *= k * n
             d.ellipse((px - r, py - r, px + r, py + r),
                       fill=(*warna, 255))
         lapis = lapis.convert("RGBa").resize(
             (x1 - x0, y1 - y0), Image.LANCZOS).convert("RGBA")
         im.paste(lapis, (x0, y0), lapis)
-        return im
 
     def frame_buka(self, t):
         """Kartu penuh atas-bawah -> still landscape layar penuh:
@@ -1121,6 +1207,10 @@ class _RelBlok:
         return self._garis((im, s, pusat), min(1.0, 2 * e))
 
     def frame_pada(self, detik):
+        """Frame jadi: gambar + kotak tahun."""
+        return _chip_di(self._gambar_pada(detik), self.chip, detik)
+
+    def _gambar_pada(self, detik):
         fase = self.rel["fase"]
         for i, f in enumerate(fase):
             akhir = self.mulai[i] + float(f["durasi_detik"])
@@ -1163,6 +1253,9 @@ def render_rel_blok_mp4(beat, akar, out_mp4, mode_uji=False):
         "tile_rect_collage": mesin.geo["tile"],
         "zoom_akhir": "still-card-penuh-atas-bawah",
         "rect_akhir_zoom": [round(v, 2) for v in mesin.akhir],
+        "chip": mesin.chip,
+        "kartu_tetangga_tajam": len(mesin.tetangga),
+        "kartu_tetangga_dari_collage": mesin.tetangga_tanpa_still,
         "still_ke_world": "potong-langsung",
         "aset": {k: rel[k] for k in ("timeline", "tile", "world")},
         "asal_aset": beat.get("asal_aset") or [],

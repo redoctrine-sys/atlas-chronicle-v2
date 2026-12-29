@@ -79,11 +79,28 @@ def geometri(n, ep):
     ubin = c.susun(ep)
     if n not in ubin or n == c.P:
         return None
-    u = ubin[n]
+    return _geometri_ubin(c, ubin[n], n, ep)
+
+
+def _geometri_ubin(c, u, n, ep):
     return {"tile": list(u["still"]), "node": [u["stem"], c.rail_y(n, ep)],
             "fokus": c.konteks(ep)[0][n].fokus, "ukuran": [c.W, c.H],
             "ubin": u,
             "warna_rel": list(ep["arcs"][c.konteks(ep)[1][n]][2])}
+
+
+def kartu_lain(n, ep):
+    """{kunci: geometri} semua kartu collage selain blok n; tile
+    prolog berkunci 'P'."""
+    c = _collage()
+    return {k: _geometri_ubin(c, u, k, ep)
+            for k, u in c.susun(ep).items() if k != n}
+
+
+def teks_tahun(ep):
+    """Kotak tahun selama Rel Timeline: rentang episode."""
+    a, b = ep["tahun"]
+    return str(a) if a == b else "%d\u2013%d" % (a, b)
 
 
 def rect_akhir_zoom(crop_tile, crop_penuh, layar):

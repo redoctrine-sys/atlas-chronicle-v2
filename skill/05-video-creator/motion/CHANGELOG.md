@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.29.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: _RelBlok: semua kartu yang terlihat di pembuka blok digambar dari still aslinya (rel_blok.tetangga dari adapter) beserta garis tepi dan leader line; kotak tahun digambar di semua fase (rentang tahun episode dari data episode, atau tahun_layar beat). plan_ke_beat: _kartu_tetangga mencari still-card tiap kartu collage di manifest 03; kurang atau belum dikunci = HELD, final menolak.
+- Why: Render uji dengan aset asli: kartu tetangga buram (piksel collage diperbesar sekitar 7 kali) dan kotak tahun hilang selama pembuka, padahal prolog menampilkannya.
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py (tetangga tajam di semua blok, kotak tahun di semua fase), test_sisa_aset.py (final menolak tetangga tanpa still).
+
 ## [1.28.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

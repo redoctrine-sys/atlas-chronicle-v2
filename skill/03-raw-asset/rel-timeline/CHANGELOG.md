@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.11.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: rel_blok: kartu_lain (geometri semua kartu selain blok itu) dan teks_tahun; aturan Pembuka blok menyebut kartu tetangga dan kotak tahun.
+- Why: Sama dengan motion: satu definisi pembuka blok.
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py
+
 ## [1.10.2] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

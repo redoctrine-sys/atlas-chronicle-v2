@@ -79,6 +79,7 @@ G-SHOT tidak cocok / final tanpa bukti.
 """
 import argparse
 import json
+import os
 import math
 import pathlib
 import re
@@ -950,12 +951,62 @@ class Adapter:
             kepala["tahun_episode"] = self.plan["tahun_episode"]
         kepala.update({
             "blok": blok, "urutan_blok": list(beat["urutan_blok"]),
-            "rel_blok": dict(rel, **path),
+            "rel_blok": dict(rel, tetangga=self._kartu_tetangga(
+                kode, rel_blok.nomor_blok(blok, ep), ep, asal),
+                **path),
             "durasi_detik": float(beat["durasi_detik"]),
             "asal_aset": asal})
+        # Kotak tahun selama Rel: rentang episode seperti prolog;
+        # tahun blok muncul merah di beat peta pertama.
         if beat.get("tahun_layar") is not None:
-            self.tahun_prev = beat["tahun_layar"]
+            kepala["chip"] = self.chip(kode, beat)
+        else:
+            kepala["chip"] = [{
+                "detik": 0, "teks": rel_blok.teks_tahun(ep),
+                "tahun_berubah": False}]
         return kepala
+
+    def _kartu_tetangga(self, kode, n, ep, asal):
+        """{blok: path} still card lain di collage, dari manifest 03.
+        Kartu tanpa still tepat satu hanya bisa digambar dari piksel
+        collage yang diperbesar: buram, jadi final menolaknya."""
+        ada, kurang, belum_kunci = {}, [], 0
+        nama = {str(ref): os.path.basename(str(ref))
+                for ref in self.assets}
+        for m in rel_blok.kartu_lain(n, ep):
+            if m == "P":
+                continue
+            akhir = "-blok%02d.png" % m
+            cocok = [ref for ref, f in nama.items()
+                     if ep["still_card_mengandung"] in f
+                     and f.endswith(akhir) and classify_status(
+                         self.assets[ref][0].get("status"))
+                     not in ("superseded", "unclassified")]
+            if len(cocok) != 1:
+                kurang.append(m)
+                continue
+            entry, folder = self.assets[cocok[0]]
+            path = entry_path(entry)
+            if "name" in entry and "id" not in entry:
+                path = str(folder / path)
+            status = classify_status(entry.get("status"))
+            belum_kunci += status != "locked"
+            ada[str(m)] = path
+            self._asal(asal, cocok[0], path, status,
+                       "rel-blok-tetangga")
+        for jumlah, teks in (
+                (len(kurang), "kartu tetangga %s tanpa tepat satu "
+                 "still-card di manifest 03: digambar buram dari "
+                 "collage" % kurang),
+                (belum_kunci, "%d still-card tetangga belum dikunci"
+                 % belum_kunci)):
+            if not jumlah:
+                continue
+            self.report["held"].append(
+                f"{kode}: {teks}; HELD, bukan FINAL")
+            if self.mode != "uji":
+                raise TolakBeat(f"{kode}: {teks} — HELD, bukan FINAL")
+        return ada
 
     def beat_still(self, beat):
         """Beat still fullscreen -> beat still renderer."""

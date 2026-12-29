@@ -232,8 +232,23 @@ def tes_blok(d):
     Image.new("RGB", (2048, 1152), (120, 20, 20)).save(tile)
     world = os.path.join(d, "world.png")
     Image.new("RGB", (1920, 1080), (20, 90, 150)).save(world)
-    refs = aset_map({"t": (col, "LOCKED"), "s": (tile, "LOCKED"),
-                     "w": (world, "LOCKED")})
+    tetangga = {}
+    for n in rel_blok.kartu_lain(2, EP):
+        if n != "P":
+            nama = "x-baghdad-rel-timeline-still-card-blok%02d.png" % n
+            Image.new("RGB", (2048, 1152), (60, 60, 60)).save(
+                os.path.join(d, nama))
+            tetangga["still-card/" + nama] = (
+                os.path.join(d, nama), "LOCKED")
+    inti = {"t": (col, "LOCKED"), "s": (tile, "LOCKED"),
+            "w": (world, "LOCKED")}
+    refs = aset_map(dict(inti, **tetangga))
+    # kartu tetangga tanpa still: buram dari collage, final menolak
+    tolak(lambda: pb.Adapter(HEAD, {}, aset_map(inti),
+                             mode="final").beat(b), "tetangga")
+    uji = pb.Adapter(HEAD, {}, aset_map(inti), mode="uji")
+    assert uji.beat(b)["rel_blok"]["tetangga"] == {}
+    ada(uji.report["held"], "tetangga")
     ad = pb.Adapter(HEAD, {}, refs, mode="final")
     beat = ad.beat(b)
     assert beat["rel_blok"]["tile"] == tile
@@ -245,8 +260,8 @@ def tes_blok(d):
                             .all(axis=2).sum())
     # kartu berakhir jadi still layar penuh, bukan berhenti di tile
     assert hitung(awal) == 0 and hitung(akhir) == 1920 * 1080
-    assert hitung(mesin.frame_pada(1.5)) == 1920 * 1080
-    assert mesin.frame_pada(1.9).getpixel((5, 5)) == (20, 90, 150)
+    assert hitung(mesin._gambar_pada(1.5)) == 1920 * 1080
+    assert mesin._gambar_pada(1.9).getpixel((5, 5)) == (20, 90, 150)
     dek = rfp.render_rel_blok_mp4(beat, d, os.path.join(d, "b.mp4"))
     assert dek["urutan_blok"] == list(rel_blok.URUTAN_BLOK)
     assert dek["subtitle_terbakar"] is False

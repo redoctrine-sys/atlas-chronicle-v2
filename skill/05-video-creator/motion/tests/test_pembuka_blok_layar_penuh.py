@@ -30,7 +30,7 @@ def still(w, h):
         -1).astype(np.uint8))
 
 
-def mesin(d, n, ukuran=(2048, 1152)):
+def mesin(d, n, ukuran=(2048, 1152), tetangga=None):
     ep = EP
     berkas = {"timeline": ep["collage"], "world": "world.png",
               "tile": "x-%s-blok%02d.png" % (
@@ -45,7 +45,7 @@ def mesin(d, n, ukuran=(2048, 1152)):
         "kode": "B%d-R" % n, "blok": "B%d" % n, "episode": 2,
         "urutan_blok": urut, "durasi_detik": sum(FASE),
         "rel_blok": dict(
-            berkas, timeline_ref="t", tile_ref="s", world_ref="w",
+            berkas, tetangga=tetangga or {}, timeline_ref="t", tile_ref="s", world_ref="w",
             tile_rect_collage=rb.geometri(n, ep)["tile"],
             world_proyeksi="mercator", world_resep="palet-v4",
             fase=[{"nama": a, "durasi_detik": b}
@@ -112,7 +112,7 @@ def tes_membuka_tanpa_geser(d):
         assert (f == penuh).all(), "akhir bukan still landscape"
         t = sum(FASE[:3])
         for x in (t - 1e-9 + 0.01, t + FASE[3] - 0.03):
-            assert (larik(m.frame_pada(x)) == penuh).all()
+            assert (larik(m._gambar_pada(x)) == penuh).all()
         # sambungan membuka -> tahan
         dekat = larik(m.frame_buka(1 - 1 / 24))
         assert np.abs(dekat - penuh).mean() < 1.0
@@ -139,6 +139,58 @@ def tes_potongan_tidak_setinggi_penuh_ditolak(_d):
         raise AssertionError("potongan sebagian lolos")
 
 
+def tes_kartu_tetangga_tajam(d):
+    """Kartu tetangga digambar dari still aslinya, bukan dari
+    piksel collage yang diperbesar."""
+    halus = np.indices((1152, 2048)).sum(0) // 6 % 2 * 255
+    Image.fromarray(np.stack([halus] * 3, -1).astype(np.uint8)).save(
+        os.path.join(d, "garis.png"))
+    for n in BLOK:
+        lain = {str(k): "garis.png"
+                for k in rb.kartu_lain(n, EP) if k != "P"}
+        polos, isi = mesin(d, n), mesin(d, n, tetangga=lain)
+        assert sorted(polos.tetangga_tanpa_still) == sorted(
+            map(int, lain)) and not isi.tetangga_tanpa_still
+        a, b = larik(polos.frame_zoom(1)), larik(isi.frame_zoom(1))
+        # kartu blok ini tidak tersentuh
+        x0, x1 = round(isi.akhir[0]), round(isi.akhir[2])
+        assert (a[:, x0:x1] == b[:, x0:x1]).all(), n
+        s, (cx, cy) = isi.ujung_zoom[1:]
+        for g in isi.tetangga:
+            if g["ubin"]["k"] == "P":
+                continue
+            t = [(g["tile"][i] - (cx, cy)[i % 2]) * s
+                 + (960, 540)[i % 2] for i in range(4)]
+            t = [max(t[0], 0), max(t[1], 0),
+                 min(t[2], 1920), min(t[3], 1080)]
+            if t[2] - t[0] < 60 or t[3] - t[1] < 60:
+                continue
+            q = b[round(t[1]) + 8:round(t[3]) - 8,
+                  round(t[0]) + 8:round(t[2]) - 8, 0]
+            assert ((q < 40) | (q > 215)).mean() > 0.5, (
+                n, g["ubin"]["k"])
+
+
+def tes_kotak_tahun_sepanjang_pembuka(d):
+    """Kotak tahun tampil di semua fase, rentang tahun dari data
+    episode (sama dengan prolog), tidak berubah posisi."""
+    m = mesin(d, 17)
+    assert m.chip[0]["teks"] == "%d\u2013%d" % tuple(EP["tahun"])
+    t, isi = 0.0, []
+    for f in FASE:
+        for x in (t + 0.02, t + f - 0.02):
+            jadi, polos = larik(m.frame_pada(x)), \
+                larik(m._gambar_pada(x))
+            beda = np.abs(jadi - polos).max(-1) > 0
+            ys, xs = np.where(beda)
+            assert len(xs), ("kotak tahun hilang", x)
+            isi.append(jadi[100:130, 130:220])
+            assert xs.min() >= 90 and ys.min() >= 80 \
+                and xs.max() < 420 and ys.max() < 160
+        t += f
+    assert all(np.abs(i - isi[0]).mean() < 6 for i in isi)
+
+
 def tes_tepi_collage_tidak_hitam(d):
     """Kartu dekat tepi collage: kamera melewati tepinya."""
     for n in (20, 25):
@@ -152,8 +204,8 @@ def tes_masuk_peta_potong_langsung(d):
     m = mesin(d, 17)
     t = sum(FASE[:4])
     penuh = np.asarray(m.penuh)
-    assert (np.asarray(m.frame_pada(t - 1 / 24)) == penuh).all()
-    assert m.frame_pada(t + 1e-6).getextrema() == (
+    assert (np.asarray(m._gambar_pada(t - 1 / 24)) == penuh).all()
+    assert m._gambar_pada(t + 1e-6).getextrema() == (
         (1, 1), (2, 2), (3, 3)), "still ke peta bukan potong langsung"
 
 

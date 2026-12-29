@@ -135,6 +135,7 @@ sys.path.insert(0, _KEPUNG)
 from kepung_pakai import validasi_kepung  # noqa: E402
 sys.path.insert(0, _HERE)
 import ikon_gambar  # noqa: E402
+from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
 _RAW = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset"))
 for _k in ("rel-timeline", "still"):
@@ -649,7 +650,6 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
 def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
     """Segmen grammar temporal 30s -> mp4 preset medium."""
     tolak_flag(beat, (akar,))
-    import subprocess
     from grammar_temporal_30s import (FPS, _font_wajib,
                                       cek_kepadatan_label,
                                       chip_pada, cue_sfx,
@@ -668,28 +668,17 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
            (0, sek["durasi_detik"])):
         _font_wajib(FONT_CHIP, "chip AlegreyaSans-Bold")
     settle = sek["zoom"]["mulai_detik"] + sek["zoom"]["durasi_detik"]
-    proc = subprocess.Popen(
-        ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-         "-s", "1920x1080", "-framerate", str(FPS), "-i", "-",
-         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
-         "-preset", "medium", out_mp4],
-        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE)
     info = []
-    try:
+    with tulis_ke_ffmpeg(
+            ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+             "-s", "1920x1080", "-framerate", str(FPS), "-i", "-",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
+             "-preset", "medium", out_mp4], "sekuens") as tulis:
         for t, frame, inf in render_sekuens(
                 sek, akar, mode_uji=bakar):
-            proc.stdin.write(frame.tobytes())
+            tulis(frame.tobytes())
             if len(info) == 0 or inf != info[-1][1]:
                 info.append((round(t, 3), inf))
-    except BaseException:
-        proc.stdin.close()
-        proc.wait()
-        raise
-    proc.stdin.close()
-    err = proc.stderr.read().decode()
-    if proc.wait() != 0:
-        raise ValueError("ffmpeg sekuens FAIL: " + err[-1500:])
     wash_timing = [timing_wash(a, settle)
                    for a in sek.get("areas", [])]
     galat_vonis = cek_lima_vonis(
@@ -925,26 +914,14 @@ class _RelProlog:
 
 
 def _tulis_mp4(frames, out_mp4, nama):
-    import subprocess
-    proc = subprocess.Popen(
-        ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-         "-s", "%dx%d" % (LEBAR_FRAME, TINGGI_FRAME),
-         "-framerate", str(FPS_KANONIK), "-i", "-",
-         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
-         "-preset", "medium", out_mp4],
-        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE)
-    try:
+    with tulis_ke_ffmpeg(
+            ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+             "-s", "%dx%d" % (LEBAR_FRAME, TINGGI_FRAME),
+             "-framerate", str(FPS_KANONIK), "-i", "-",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
+             "-preset", "medium", out_mp4], nama) as tulis:
         for frame in frames:
-            proc.stdin.write(frame.tobytes())
-    except BaseException:
-        proc.stdin.close()
-        proc.wait()
-        raise
-    proc.stdin.close()
-    err = proc.stderr.read().decode()
-    if proc.wait() != 0:
-        raise ValueError("ffmpeg %s FAIL: %s" % (nama, err[-1500:]))
+            tulis(frame.tobytes())
 
 
 class _RelBlok:

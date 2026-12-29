@@ -128,10 +128,14 @@ import json
 import math
 import pathlib
 import re
-import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "05-video-creator" / "motion" / "creator"
+                       / "scripts"))
+from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
 
 # Teks placeholder/contoh yang tidak boleh lolos sebagai small
 # description/label final (review Opus 2026-12-23 P0-1).
@@ -1574,21 +1578,19 @@ def render(cfg, dari, ke, out, contact_sheet=None, rel_out=None,
                 f"{izinkan_gagal}"]
     else:
         meta = []
-    cmd = (["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+    argumen = (["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
             "-s", f"{out_w}x{out_h}", "-r", str(fps), "-i", "-"]
            + masuk_audio + meta +
            ["-t", f"{total:.3f}", "-c:v", "libx264", "-pix_fmt", "yuv420p",
             "-crf", "18", "-preset", "veryfast", "-c:a", "aac", "-ar", "48000", "-ac", "1",
             str(out)])
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE,
-                            stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL)
     n = int(total * fps)
-    for i in range(n):
-        proc.stdin.write(frame_pada(i / fps).tobytes())
-    proc.stdin.close()
-    if proc.wait() != 0:
-        gagal("ffmpeg gagal render")
+    try:
+        with tulis_ke_ffmpeg(argumen, "rel fullscreen") as tulis:
+            for i in range(n):
+                tulis(frame_pada(i / fps).tobytes())
+    except ValueError as e:
+        gagal(str(e))
     print(f"render {dari}->{ke}: {out} {total:.1f} dtk {out_w}x{out_h} "
           f"aset lolos gate: {len(aset)}")
     for nama, a, b in batas:

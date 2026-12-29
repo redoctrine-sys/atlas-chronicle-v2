@@ -43,7 +43,6 @@ import argparse
 import json
 import os
 import pathlib
-import subprocess
 import sys
 import time
 
@@ -52,6 +51,8 @@ EB = os.path.dirname(HERE)
 sys.path.insert(0, EB)
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / '03-raw-asset' / 'environment' / 'creator' / 'scripts'))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / '05-video-creator' / 'motion' / 'creator' / 'scripts'))
+from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
 from model_30s import FPS_KANONIK as FPS  # vonis 1; terpusat model_30s
 
 
@@ -165,17 +166,17 @@ def render_segmen_visual(beat, durasi_dtk, assets_root, out_path,
         overlay = _overlay_furniture(beat, config, assets_root)
         t_overlay = time.perf_counter() - _to
     n = max(1, int(round(durasi_dtk * FPS)))
-    proc = subprocess.Popen(
-        ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo',
-         '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS),
-         '-i', '-', '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
-         '-crf', '18', '-preset', 'veryfast', out_path + '.part.mp4'],
-        stdin=subprocess.PIPE)
     bergerak = hit = 0
     t_bergerak = 0.0
     t0 = time.perf_counter()
     cache_furn = {}
-    try:
+    with tulis_ke_ffmpeg(
+            ['-y', '-f', 'rawvideo',
+             '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS),
+             '-i', '-', '-an', '-c:v', 'libx264', '-pix_fmt',
+             'yuv420p', '-crf', '18', '-preset', 'veryfast',
+             out_path + '.part.mp4'],
+            'segmen visual %s' % beat.get('id')) as tulis:
         for i in range(n):
             t = i / FPS
             ta = time.perf_counter()
@@ -196,12 +197,7 @@ def render_segmen_visual(beat, durasi_dtk, assets_root, out_path,
             else:
                 bergerak += 1
                 t_bergerak += time.perf_counter() - ta
-            proc.stdin.write(frame.convert('RGB').tobytes())
-    finally:
-        proc.stdin.close()
-        proc.wait()
-    if proc.returncode != 0:
-        raise SystemExit('GAGAL ffmpeg segmen visual %s' % beat.get('id'))
+            tulis(frame.convert('RGB').tobytes())
     os.replace(out_path + '.part.mp4', out_path)
     return {'kode': beat.get('id'), 'durasi_dtk': durasi_dtk,
             'frame_total': n, 'frame_bergerak': bergerak,
@@ -237,8 +233,11 @@ def main():
                          % a.kode)
     config = (json.load(open(a.config, encoding='utf-8'))
               if a.config else None)
-    hasil = render_segmen_visual(efek[a.kode], a.durasi, a.assets,
-                                 a.out, config=config)
+    try:
+        hasil = render_segmen_visual(efek[a.kode], a.durasi,
+                                     a.assets, a.out, config=config)
+    except ValueError as e:
+        raise SystemExit('GAGAL %s' % e)
     print(json.dumps(hasil, ensure_ascii=False))
     return 0
 

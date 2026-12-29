@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.11.3] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: penulisan frame ke ffmpeg lewat helper bersama motion/creator/scripts/ffmpeg_pipa.py.
+- Why: satu tempat untuk pencegahan render macet; sebab gagal ffmpeg kini tampil (lihat motion 1.21.2).
+- Tests: motion/tests/test_ffmpeg_pipa.py.
+
 ## [2.11.2] - 2026-12-29
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.

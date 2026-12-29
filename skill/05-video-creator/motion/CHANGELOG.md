@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.21.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: ffmpeg_pipa.py: satu helper penulis frame ke ffmpeg (stderr ke file sementara, -loglevel error -nostats), dengan batas macet 300 detik per frame (env ATLAS_FFMPEG_BATAS_DETIK; waktu membuat frame tidak dihitung). Dipakai segmen sekuens, Rel/still, bukti banner, blok_renderer, rel_fullscreen_engine, efek_assembly. ffmpeg yang mati atau macet melaporkan sebab aslinya, bukan BrokenPipe atau diam selamanya.
+- Why: render pembuka blok macet di PC Windows (temuan uji 2026-12-29): stderr=PIPE baru dibaca sesudah semua frame ditulis; pipa 4 KB (Windows) penuh di sekitar frame 68. Di Linux pipa 64 KB, jadi render video panjang juga bisa macet. Pencegahan diminta Skipper 08:55 WIB: "Preventif ini bisa diantisipasi di code?". Byte MP4 tidak berubah (dicek 6 frame, sha sama).
+- Tests: test_ffmpeg_pipa.py: ffmpeg tiruan 1 MB stderr macet di kode lama dan PASS di sini; ffmpeg diam dihentikan; frame lambat tidak dihentikan; Popen stdin=PIPE di luar helper FAIL (dikecualikan dua engine riwayat ber-stderr DEVNULL).
+
 ## [1.21.1] - 2026-12-29
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.

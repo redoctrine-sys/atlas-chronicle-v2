@@ -265,6 +265,10 @@ P-01 `gerak: tahan` ditahan adapter, belum bisa dirender):
 (v2.0.0/v1.0.0 di folder yang sama SUPERSEDED bentuk lama,
 jangan ditiru).
 
+Urutan lengkap dari clone kosong sampai video, untuk satu blok atau
+satu episode: `MULAI-DI-SINI.md` bagian "Merender satu blok sampai
+satu episode penuh". Di bawah ini perintah satuannya.
+
 Perintah yang ada (dari root repo):
 
 ```text
@@ -288,7 +292,7 @@ python3 skill/05-video-creator/motion/creator/scripts/plan_ke_beat.py \
 
 # segmen dari satu beat keluaran adapter; jalur renderer sah
 # episode 2+ [LOCKED Skipper 2026-12-28 07:03 WIB]; engine v1
-# hanya riwayat/episode 1. War/micro = PNG (belum segmen video)
+# hanya riwayat/episode 1. Semua beat keluar sebagai mp4
 python3 skill/05-video-creator/motion/creator/scripts/render_frame_peta.py \
   --beat beat.json --kode <KODE> --out seg/<KODE>.mp4
 

@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.39.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: kota Dali dan Chengdu di data fakta (87 kota); cek_peran_kota satu fungsi untuk adapter dan layer label
+- Why: Uji clone kosong dan dua blok lain (17 Konstantinopel, 2 Dali), 2026-12-29. Kota tak dikenal baru ketahuan saat render.
+- Tests: test_fakta_peta PASS
+
 ## [6.39.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.12.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: PETA_PROLOG: isi kartu prolog di collage untuk pembuka tanpa peta dunia
+- Why: Uji clone kosong dan dua blok lain (17 Konstantinopel, 2 Dali), 2026-12-29. Pembuka empat fase berhenti karena kartu prolog mencari peta dunia.
+- Tests: test_pembuka_blok_layar_penuh PASS
+
 ## [1.12.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

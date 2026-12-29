@@ -54,6 +54,32 @@ shot plan, gambar, font, atau aset yang masih penunjuk LFS. Lengkapi
 yang disebut, ulangi. Jangan mengganti barang yang kurang dengan barang
 blok lain.
 
+Gambar atau panel peta belum ada tetapi alurnya mau diuji: buat kotak
+penanda, lalu tambahkan manifestnya di perintah langkah 2 dan 3.
+
+```text
+python3 skill/05-video-creator/motion/creator/scripts/buat_penanda_uji.py \
+    --shot-plan <plan.json> \
+    --asset-manifest skill/03-raw-asset/environment/result/MANIFEST.json \
+    --out-dir <kerja>/penanda
+```
+
+`--plan <plan.json>` dan `--asset-manifest
+<kerja>/penanda/penanda-manifest.json` dipakai di `render_blok.py`.
+Penanda hanya untuk mode uji; final menolaknya. Mask wilayah tidak punya
+penanda.
+
+Yang paling sering tertahan saat menulis plan blok baru:
+
+- Kalimat jembatan (JN) lebih panjang dari pembuka: tambah durasi fase
+  `still-layar-penuh`, jangan memotong suara.
+- Beat sesudah pembuka berupa still: pakai empat fase tanpa peta dunia.
+  Berupa peta: lima fase, `world_ref` diisi (rel-timeline-rules).
+- Kota tidak dikenal: tambahkan dulu ke data fakta peta dengan sumbernya
+  (environment-rules "Cek fakta peta dan label alam").
+- "kota hilang di frame settle": kotanya terlalu rapat. Kurangi kota yang
+  tidak disebut narasi atau tukar `sisi_label`.
+
 **3. Render.** `--blok` boleh diulang; tanpa `--blok` berarti semuanya.
 
 ```text
@@ -73,21 +99,20 @@ dan aset bertanda `akan_diganti`.
 `07-assembly/assembly-and-delivery/creator/support/manifest-and-ffmpeg.md`.
 
 ```text
-A=skill/07-assembly/assembly-and-delivery
-python3 $A/creator/scripts/susun_manifest.py --naskah <naskah.md> \
+python3 skill/07-assembly/assembly-and-delivery/creator/scripts/susun_manifest.py --naskah <naskah.md> \
     --vo-manifest <vo> --vo-dir <rekaman> --plan <plan.json> \
     --segmen-dir <kerja>/seg --audio <audio.json> \
     --nama <nama>.mp4 --out <kerja>/asm.json
-python3 $A/review-qc/scripts/manifest_check.py --manifest <kerja>/asm.json \
+python3 skill/07-assembly/assembly-and-delivery/review-qc/scripts/manifest_check.py --manifest <kerja>/asm.json \
     --script <naskah.md> --vo-manifest <vo>
-python3 $A/creator/scripts/assemble_ep2.py --manifest <kerja>/asm.json \
+python3 skill/07-assembly/assembly-and-delivery/creator/scripts/assemble_ep2.py --manifest <kerja>/asm.json \
     --script <naskah.md> --vo-manifest <vo> --out <kerja>/rakit
 ```
 
 **5. QC.** 07 mengukur berkas jadi, 08 membaca laporannya.
 
 ```text
-python3 $A/review-qc/scripts/assembly_qc.py --file <kerja>/rakit/<nama>.mp4 \
+python3 skill/07-assembly/assembly-and-delivery/review-qc/scripts/assembly_qc.py --file <kerja>/rakit/<nama>.mp4 \
     --manifest <kerja>/asm.json --script <naskah.md> --detect \
     --srt <kerja>/rakit/subs.srt --report <kerja>/rakit/assembly-qc-report.txt
 python3 skill/08-qc/video-qa/review-qc/scripts/video_qc.py \

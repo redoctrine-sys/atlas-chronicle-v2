@@ -1161,8 +1161,8 @@ class _RelBlok:
         self.tetangga, self.tetangga_tanpa_still = [], []
         for n, g in semua.items():
             x0, y0, x1, y1 = g["tile"]
-            if n == c.P:
-                p, crop = rel["world"], None
+            if n == c.P and (rel.get("world") or jalur.get(c.P)):
+                p, crop = rel.get("world") or jalur[c.P], None
             elif str(n) in jalur:
                 p, crop = jalur[str(n)], g["fokus"]
             else:

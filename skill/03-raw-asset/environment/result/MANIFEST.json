@@ -895,8 +895,8 @@
   },
   {
     "name": "kota/20261229-umum-environment-fakta-peta.json",
-    "size": 37864,
-    "sha256": "3f8deecde0c44acf2bacb7fce2e90d07b0825c3712cb4377ee4a64abc586bed8",
+    "size": 38463,
+    "sha256": "1a4c4466c49443de099f261a015cdd4fbc25ed0df64fb0577cb60922257cf690",
     "licence": "fakta sejarah dan koordinat kota modern; sumber per kota di dalam berkas",
     "status": "UJI — fakta kota, sungai, jalan, nama alam (Skipper 2026-12-29 12:04-12:10 WIB)",
     "source": "halaman sumber per kota, dibaca 2026-12-29; sungai ditelusuri dari panel DEM"

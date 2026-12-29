@@ -120,6 +120,7 @@ import rel_blok  # noqa: E402
 import still_pakai  # noqa: E402
 import legend_pakai  # noqa: E402
 import fakta_peta  # noqa: E402
+from renderer_opsi_c import cek_peran_kota  # noqa: E402
 import troop_pakai  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
@@ -798,6 +799,9 @@ class Adapter:
         labels = []
         if (beat.get("data_blok") or {}).get("label_alam"):
             labels_in = self._label_fakta(kode, beat, labels_in, panel)
+        salah = cek_peran_kota(labels_in)
+        if salah:
+            raise TolakBeat(f"{kode}: " + "; ".join(salah))
         for lab in labels_in:
             if lab.get("kelas") not in KELAS_LABEL:
                 raise TolakBeat(
@@ -1081,7 +1085,7 @@ class Adapter:
         kepala.update({
             "blok": blok, "urutan_blok": list(beat["urutan_blok"]),
             "rel_blok": dict(rel, tetangga=self._kartu_tetangga(
-                kode, rel_blok.nomor_blok(blok, ep), ep, asal),
+                kode, rel_blok.nomor_blok(blok, ep), ep, asal, rel),
                 **path),
             "durasi_detik": float(beat["durasi_detik"]),
             "asal_aset": asal})
@@ -1095,7 +1099,7 @@ class Adapter:
                 "tahun_berubah": False}]
         return kepala
 
-    def _kartu_tetangga(self, kode, n, ep, asal):
+    def _kartu_tetangga(self, kode, n, ep, asal, rel):
         """{blok: path} still card lain di collage, dari manifest 03.
         Kartu tanpa still tepat satu hanya bisa digambar dari piksel
         collage yang diperbesar: buram, jadi final menolaknya."""
@@ -1103,11 +1107,14 @@ class Adapter:
         nama = {str(ref): os.path.basename(str(ref))
                 for ref in self.assets}
         for m in rel_blok.kartu_lain(n, ep):
-            if m == "P":
-                continue
-            akhir = "-blok%02d.png" % m
+            if m == "P" and "world_ref" in rel:
+                continue  # kartu prolog = peta dunia beat ini
+            # Pembuka tanpa peta dunia tetap menampilkan kartu prolog.
+            mengandung, akhir = (rel_blok.PETA_PROLOG, "-uji.png") \
+                if m == "P" else (ep["still_card_mengandung"],
+                                  "-blok%02d.png" % m)
             cocok = [ref for ref, f in nama.items()
-                     if ep["still_card_mengandung"] in f
+                     if mengandung in f
                      and f.endswith(akhir) and classify_status(
                          self.assets[ref][0].get("status"))
                      not in ("superseded", "unclassified")]

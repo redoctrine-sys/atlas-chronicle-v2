@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.35.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: pembuka empat fase tanpa world tidak gagal; kota tujuan jauh (Delhi, Dali) tetap di layar saat zoom; kota tak dikenal ditolak di --cek
+- Why: Uji clone kosong dan dua blok lain (17 Konstantinopel, 2 Dali), 2026-12-29.
+- Tests: test_kamera_panel, test_pembuka_blok_layar_penuh, run_e2e_fixture PASS; frame prolog identik dengan 06519ae
+
 ## [1.35.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

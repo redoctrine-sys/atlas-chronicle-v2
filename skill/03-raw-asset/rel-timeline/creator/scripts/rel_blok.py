@@ -112,6 +112,9 @@ def _geometri_ubin(c, u, n, ep):
             "warna_rel": list(ep["arcs"][c.konteks(ep)[1][n]][2])}
 
 
+PETA_PROLOG = "base-map-world-mercator"  # isi kartu prolog
+
+
 def kartu_lain(n, ep):
     """{kunci: geometri} semua kartu collage selain blok n; tile
     prolog berkunci 'P'."""

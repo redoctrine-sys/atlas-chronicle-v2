@@ -676,11 +676,27 @@ def target_anchor_layar(panel, e):
         if 0.01 < fx < 0.99 and 0.01 < fy < 0.99:
             w, h = af[0] / fx, af[1] / fy
             clon1, cmerc1 = _pusat_panel(b1)
-    clon = clon0 + e * (clon1 - clon0)
-    cmerc = cmerc0 + e * (cmerc1 - cmerc0)
-    return (w / 2 + (anch[0] - clon) / span * w,
-            h / 2 - (_merc(anch[1]) - cmerc)
-            / math.radians(span) * w)
+    def di(e, span):
+        clon = clon0 + e * (clon1 - clon0)
+        cmerc = cmerc0 + e * (cmerc1 - cmerc0)
+        return (w / 2 + (anch[0] - clon) / span * w,
+                h / 2 - (_merc(anch[1]) - cmerc)
+                / math.radians(span) * w)
+    # Kota jauh dari tengah peta dunia (Delhi, Dali): rumus di atas
+    # melempar kota tujuan ke luar layar, atau melompat lebih dari
+    # batas cek_jalur_kamera. Hanya untuk jalur seperti itu, kotanya
+    # berjalan lurus dari tempatnya di frame awal ke tempatnya di
+    # frame akhir. Baghdad dan jalur lain yang sah tidak berubah.
+    jalur = [di(j / 40, span_frame(panel, j / 40)) for j in range(41)]
+    awal, akhir = jalur[0], jalur[-1]
+    if 0 < awal[0] < w and 0 < awal[1] < h and (
+            any(not (0.03 * w < x < 0.97 * w
+                     and 0.03 * h < y < 0.97 * h) for x, y in jalur)
+            or any(math.dist(a, b) > w / 16
+                   for a, b in zip(jalur, jalur[1:]))):
+        return (awal[0] + e * (akhir[0] - awal[0]),
+                awal[1] + e * (akhir[1] - awal[1]))
+    return di(e, span)
 
 
 def panel_satu_anchor(panel, ukuran=(1920, 1080)):

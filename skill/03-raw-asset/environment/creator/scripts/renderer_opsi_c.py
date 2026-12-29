@@ -575,6 +575,28 @@ def kota_terkunci():
     return _kota_cache
 
 
+def cek_peran_kota(labels):
+    """[pesan] nama kota di luar data terkunci atau kelasnya tidak
+    cocok perannya. Satu fungsi untuk adapter (sebelum render) dan
+    layer label."""
+    kota, salah = kota_terkunci(), []
+    for lab in labels or []:
+        kelas = str(lab.get("kelas") or "").lower()
+        teks = str(lab.get("teks") or "").strip()
+        if not kelas.startswith("kota-"):
+            continue
+        peran = kota.get(teks)
+        if peran is None:
+            salah.append("kota %r tidak ada di data kota terkunci (%d "
+                         "entri); label kota dari raw asset terkunci saja: "
+                         "tambah dulu kotanya, dengan sumber, di data "
+                         "fakta peta" % (teks, len(kota)))
+        elif _PERAN_KELAS[peran] != kelas:
+            salah.append("kota %r peran terkunci %r, kelas label wajib %r "
+                         "(§1H)" % (teks, peran, _PERAN_KELAS[peran]))
+    return salah
+
+
 def ukuran_label_1h(kelas, frame_km):
     """Ukuran dynamic §1H: clamp(min,max,base@(2000/frame_km)^0,18)."""
     _f, base, lo, hi, _rgb, _a, _t = KELAS_LABEL_1H[kelas]
@@ -595,7 +617,6 @@ def buat_label_layer(labels, shape, frame_km):
     h, w = shape
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
-    kota = kota_terkunci()
     audit = []
     for lab in labels or []:
         kelas = str(lab.get("kelas") or "").lower()
@@ -604,17 +625,9 @@ def buat_label_layer(labels, shape, frame_km):
             raise ValueError("label %r kelas %r tidak dikenal "
                              "§1H %s" % (teks, kelas,
                                          sorted(KELAS_LABEL_1H)))
-        if kelas.startswith("kota-"):
-            peran = kota.get(teks)
-            if peran is None:
-                raise ValueError("kota %r tidak ada di data kota "
-                                 "terkunci (87 entri); label kota "
-                                 "dari raw asset terkunci saja"
-                                 % teks)
-            if _PERAN_KELAS[peran] != kelas:
-                raise ValueError("kota %r peran terkunci %r, "
-                                 "kelas label wajib %r (§1H)"
-                                 % (teks, peran, _PERAN_KELAS[peran]))
+        salah = cek_peran_kota([lab])
+        if salah:
+            raise ValueError(salah[0])
         if kelas == "sungai" and not teks.endswith(" R."):
             raise ValueError("label sungai %r wajib format "
                              "\"Nama R.\" (§1H)" % teks)

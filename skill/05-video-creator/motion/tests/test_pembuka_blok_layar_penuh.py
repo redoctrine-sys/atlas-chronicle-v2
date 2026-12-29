@@ -209,6 +209,28 @@ def tes_masuk_peta_potong_langsung(d):
         (1, 1), (2, 2), (3, 3)), "still ke peta bukan potong langsung"
 
 
+def tes_pembuka_tanpa_peta_dunia(d):
+    """Pembuka yang langsung ke still tidak membawa peta dunia; kartu
+    prolog di collage digambar dari tetangga["P"], atau dilewati."""
+    m = mesin(d, 5)
+    berkas = {"timeline": EP["collage"], "tile": "x-%s-blok05.png" % EP[
+        "still_card_mengandung"]}
+    beat = {"kode": "B5-R", "blok": "B5", "episode": 2}
+    urut = list(rb.urutan_untuk("still"))
+    rel = dict(berkas, **{
+           "timeline_ref": "t", "tile_ref": "s",
+           "tile_rect_collage": rb.geometri(5, EP)["tile"],
+           "fase": [{"nama": a, "durasi_detik": b}
+                    for a, b in zip(urut, FASE)]})
+    for tetangga in ({}, {"P": "world.png"}):
+        x = rfp._RelBlok(dict(
+            beat, urutan_blok=urut, durasi_detik=sum(FASE[:len(urut)]),
+            rel_blok=dict(rel, tetangga=tetangga)), d)
+        assert ("P" in x.tetangga_tanpa_still) is (not tetangga)
+        akhir = larik(x.frame_pada(sum(FASE[:len(urut)]) - 0.01))
+        assert abs(akhir - larik(m.penuh)).mean() < 1.5
+
+
 def tes_still_kecil_ditolak(d):
     try:
         mesin(d, 17, (1024, 1280))

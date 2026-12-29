@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.37.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: legend_pakai.py: legend sementara war/micro dari dua lapis terkunci; panduan panel wilayah baru di MANIFEST-DATA-LUAR.md.
+- Why: R-11, R-30.
+- Tests: test_sisa_aset (tes_troop_dan_legend), fixture 04, troop, environment PASS
+
 ## [6.36.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

@@ -1,5 +1,12 @@
 # Changelog — troop
 
+## [1.5.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: gambar_blok: lima varian terkunci digambar di posisi plan dengan warna pihak; kurang_blok menyebut data yang kosong.
+- Why: R-11.
+- Tests: test_sisa_aset (tes_troop_dan_legend), fixture 04, troop, environment PASS
+
 ## [1.4.0] - 2026-12-28
 
 - Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.

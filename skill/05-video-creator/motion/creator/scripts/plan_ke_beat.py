@@ -118,6 +118,8 @@ for _k in ("rel-timeline", "troop", "data-sheets", "still"):
 import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
 import still_pakai  # noqa: E402
+import legend_pakai  # noqa: E402
+import troop_pakai  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
 from mask_geo import cek_bbox_plan, cek_geo, geo_dari_entri  # noqa: E402
@@ -1209,6 +1211,48 @@ class Adapter:
                 "zoom_jenis": zoom_jenis})
         return out
 
+    def troop(self, kode, beat, panel, asal):
+        """Blok pasukan war/micro -> item troop_pakai.gambar_blok."""
+        wash_rgb = {w.get("negara"): w.get("rgb") for w in
+                    (beat.get("deklarasi_warna") or {}).get(
+                        "wash") or [] if isinstance(w, dict)}
+        out = []
+        for p in beat.get("pasukan") or []:
+            if p.get("wujud") != "blok":
+                continue
+            galat = troop_pakai.kurang_blok(p, wash_rgb)
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            ll = p["posisi"]["lonlat"]
+            out.append({
+                "pihak": p.get("pihak"), "varian": p["varian"],
+                "warna_rgb": list(troop_pakai.warna_blok(p, wash_rgb)),
+                "lonlat": list(ll), "skala": p.get("skala", 1.0),
+                "label_asal": p.get("label_asal"),
+                "xy": list(xy_dari_lonlat_panel(ll[0], ll[1], panel[0]))})
+            # bentuk terkunci yang diikuti blok ini
+            ref = ("20261226-umum-icons-tokens-troop-%s-alpha.png"
+                   % p["varian"])
+            path = str(SKILL / "03-raw-asset" / "troop" / "result" / ref)
+            self._asal(asal, ref, path, "locked", "troop")
+        return out
+
+    def legend(self, kode, beat, troop):
+        """Legend sementara war/micro -> {entri, mulai, lama}."""
+        leg = legend_pakai.entri_legend(beat)
+        if leg is None:
+            return None
+        galat = legend_pakai.kurang_legend(beat)
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        warna = {t["pihak"]: t["warna_rgb"] for t in troop}
+        return {"entri": [{"teks": e["teks"].strip(),
+                           "warna_rgb": warna[e["pihak"]]}
+                          for e in leg["entri"]],
+                "mulai_detik": leg.get("mulai_detik", legend_pakai.MULAI),
+                "durasi_detik": leg.get("durasi_detik",
+                                        legend_pakai.LAMA)}
+
     def pasukan(self, kode, beat, panel, asal, sekuens):
         """Banner kain pasukan -> beat renderer.
 
@@ -1251,13 +1295,11 @@ class Adapter:
                         "kontak: garnisun diam tidak digambar")
                 if galat:
                     raise TolakBeat(f"{kode}: " + "; ".join(galat))
-                msg = (f"{kode}: blok troop {p.get('pihak')!r} belum "
-                       "digambar renderer sah (ukuran troop dipegang "
-                       "lane paralel); TIDAK ADA di frame")
-                if self.mode != "uji":
-                    raise TolakBeat(msg)
-                self.report["unmapped"].append(msg)
-                continue
+                if sekuens:
+                    raise TolakBeat(
+                        f"{kode}: blok troop {p.get('pihak')!r} hanya di "
+                        "war/micro; di zoom kontinu pakai banner kain")
+                continue  # digambar self.troop
             pos = p.get("posisi") or {}
             if not _lonlat_sah(pos.get("lonlat")):
                 raise TolakBeat(
@@ -1752,7 +1794,10 @@ class Adapter:
                     ll[0], ll[1], panel[0]))
                     for ll in ikon_gambar.titik_ikon(it)]
             kontak_tanda = self.kontak_tanda(kode, beat, panel, asal)
+            troop = self.troop(kode, beat, panel, asal)
             kepala.update({
+                "troop": troop,
+                "legend": self.legend(kode, beat, troop),
                 "frame_km": beat.get("frame_km"),
                 "base": panel[0]["base"],
                 "base_bbox": panel[0]["bbox"],

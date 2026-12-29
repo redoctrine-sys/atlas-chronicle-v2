@@ -281,10 +281,11 @@ for _k in ("ship", "panah-gerak", "shield", "troop", "rel-timeline",
 import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
 from still_pakai import cek_label_ai  # noqa: E402
+from legend_pakai import kurang_legend  # noqa: E402
 from panah_pakai import validasi_jumlah, validasi_panah  # noqa: E402
 from shield_pakai import validasi_shield  # noqa: E402
 from ship_pakai import validasi_kapal  # noqa: E402
-from troop_pakai import validasi_blok  # noqa: E402
+from troop_pakai import kurang_blok, validasi_blok  # noqa: E402
 # Konstanta fps tunggal milik lane B di model_30s
 # (FPS_KANONIK); gate ini mengimpornya seperti cek bersama
 # lain, tidak menduplikasi angkanya sebagai konstanta baru.
@@ -851,6 +852,9 @@ def check_furniture(k, b, fails, warns, held, stage):
         if sifat.get(j) == "permanen":
             fails.append(f"{k}: permanent {j} (environment §1A locked: conditional/brief, then fade"
                          + ("; legend never permanent on continuous zoom)" if j == "legend" and zoom_jenis == "kontinu" else ")"))
+    if war_micro:
+        for g in kurang_legend(b):
+            warns.append(f"{k}: {g}; adapter 05 menolak beat ini")
     if "kompas" in present and war_micro:
         fails.append(f"{k}: kompas on {zoom_jenis} beat (environment §1A locked: compass world zoom only, then it fades)")
     if "kompas" in present and b.get("peran") != "peta":
@@ -1042,6 +1046,11 @@ def check_lane_a(k, b, stage, fails, warns, held,
         if wujud == "blok":
             for g in validasi_blok(p, b.get("vo")):
                 fails.append(f"{k}: {g} (troop-rules)")
+            for g in kurang_blok(p, {
+                    w.get("negara"): w.get("rgb") for w in
+                    (b.get("deklarasi_warna") or {}).get("wash") or []
+                    if isinstance(w, dict)}):
+                warns.append(f"{k}: {g}; adapter 05 menolak beat ini")
         if wujud is None:
             warns.append(f"{k}: pasukan {pihak!r} without wujud "
                          "banner|blok|kapal (lane A field; form NOT "
@@ -3998,11 +4007,13 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
         seen_label, seen_actor, run, run_codes, best, best_codes = set(), set(), 0.0, [], 0.0, []
         for idx, b in enumerate(beats):
             dur = b.get("durasi_detik") if isinstance(b.get("durasi_detik"), (int, float)) else 0
-            actors = {p.get("pihak") for p in (b["pasukan"] if isinstance(b.get("pasukan"), list) else []) if isinstance(p, dict) and p.get("wujud") != "blok"}
+            actors = {p.get("pihak") for p in (b["pasukan"] if isinstance(b.get("pasukan"), list) else []) if isinstance(p, dict) and (
+                p.get("wujud") != "blok" or _kemampuan.TROOP_BLOK == "tergambar")}
             label = (b.get("label_baca") or {}).get("teks") if isinstance(b.get("label_baca"), dict) else None
             # Hanya yang tergambar jadi informasi baru (review Opus
-            # S2): efek[]/popup tak-tergambar dan pasukan wujud blok
-            # (held) tidak memutus hitungan.
+            # S2): efek[]/popup tak-tergambar tidak memutus hitungan;
+            # blok pasukan hanya saat pihaknya pertama muncul, karena
+            # titiknya diam (R-11).
             gambar = [p for p in (b["pasukan"] if isinstance(b.get("pasukan"), list) else [])
                       if isinstance(p, dict) and p.get("wujud") != "blok"]
             new_info = (idx == 0 or b.get("peran") != beats[idx - 1].get("peran")

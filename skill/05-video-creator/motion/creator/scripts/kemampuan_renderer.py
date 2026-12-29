@@ -36,7 +36,8 @@ STILL_MODE = {"fullscreen": "tergambar"}
 # furniture[] -> status; yang tidak tercantum di sini tidak diklaim
 # apa pun (review Opus P4, 2026-12-29).
 FURNITURE = {
-    "legend": "tidak-tergambar",
+    # war/micro, isi dari legend_pakai.py (R-11, 2026-12-29)
+    "legend": "tergambar",
     "kartu-tanggal": "tidak-tergambar",
     "judul-act": "tidak-tergambar",
     "kartu-quote": "tidak-tergambar",
@@ -111,9 +112,9 @@ SIMBOL = {
     "ford": "held",  # belum ada aset; skematik tercatat saja
 }
 
-# pasukan wujud blok: belum digambar renderer sah; mode final
-# menolak, mode uji melaporkan tidak ada di frame.
-TROOP_BLOK = "held"
+# pasukan wujud blok di war/micro: troop_pakai.gambar_blok (R-11,
+# 2026-12-29). Titik diam; geraknya dibawa panah dan zoom pelan.
+TROOP_BLOK = "tergambar"
 
 
 def status_efek(jenis):

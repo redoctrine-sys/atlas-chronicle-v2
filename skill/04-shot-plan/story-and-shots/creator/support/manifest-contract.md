@@ -531,6 +531,9 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   same two in a row (FAIL, data-sheets scroll locked); tokoh-a/b
   must agree with `kartu_tokoh_variasi`. Data beat without
   `kartu{}` WARNs.
+- Blok pasukan war/micro (`pasukan[].wujud: blok`): `varian`,
+  `posisi.lonlat`, dan `warna_rgb` (atau wash pihak itu) wajib;
+  vassal wajib `label_asal`. Legend: `environment-rules` §1A.
 - `mode_still: fullscreen|popup|rel|scroll|artefak` — still beat
   without it WARNs. Every AI image (still, kartu tokoh, still scroll,
   still pembuka) carries the text "AI generated" inside the picture

@@ -142,10 +142,12 @@ from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
 from grammar_temporal_30s import muat_mask  # noqa: E402
 _RAW = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset"))
-for _k in ("rel-timeline", "still", "data-sheets"):
+for _k in ("rel-timeline", "still", "data-sheets", "troop"):
     sys.path.insert(0, os.path.join(_RAW, _k, "creator", "scripts"))
 import rel_blok  # noqa: E402
+import legend_pakai  # noqa: E402
 import still_pakai  # noqa: E402
+import troop_pakai  # noqa: E402
 import data_pakai  # noqa: E402
 sys.path.insert(0, os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset", "flag",
@@ -572,6 +574,18 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
             lapis, ikon, [it["xy_titik"] for it in ikon],
             ikon_gambar.muat(ikon))
         troop_rgba = np.asarray(lapis)
+    troop_info = []
+    if beat.get("troop"):
+        if beat.get("zoom_jenis") not in troop_pakai.UKURAN_BLOK:
+            raise ValueError("blok troop hanya di war/micro, bukan %r"
+                             % beat.get("zoom_jenis"))
+        lapis = Image.new("RGBA", (base.shape[1], base.shape[0]))
+        troop_info = troop_pakai.gambar_blok(
+            lapis, beat["troop"], beat["zoom_jenis"])
+        # blok di bawah shield/panah/kepung satu layer §1N
+        if troop_rgba is not None:
+            lapis.alpha_composite(Image.fromarray(np.array(troop_rgba)))
+        troop_rgba = np.asarray(lapis)
     # Tanda contact paling atas layer troop-banner §1N (di atas
     # banner dan kepung), di bawah label.
     kontak_rgba = _gambar_kontak(
@@ -644,7 +658,7 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
         # xy/tinggi/kata_pemicu/vo/zoom_jenis) untuk gate
         # 08/mata Skipper; layer troop-banner §1N.
         "kepung": kepung,
-        "ikon": ikon_info,
+        "ikon": ikon_info, "troop": troop_info,
         # Tanda contact apa adanya; xy = PUSAT; ukuran [TEST].
         "kontak_tanda": kontak_tanda,
         "provenance": hasil["provenance"],
@@ -962,15 +976,33 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
         raise ValueError("base war/micro %dx%d bukan 16:9"
                          % im.size)
     n = max(2, round(float(dur) * FPS_KANONIK))
+    leg, legenda = beat.get("legend"), None
+    if leg:
+        mulai, lama = float(leg["mulai_detik"]), float(leg["durasi_detik"])
+        if mulai + lama > float(dur) + 1e-6:
+            raise ValueError("legend %.1f-%.1f detik lebih lama dari beat "
+                             "%.1f detik" % (mulai, mulai + lama, dur))
+        legenda = legend_pakai.gambar_legend(leg["entri"])
+        deklarasi["legend"] = leg
+
+    def tempel(frame, t):
+        """Legend = furniture: ukuran layar tetap, tidak ikut zoom."""
+        a = legend_pakai.alpha_legend(t, mulai, lama) if legenda else 0
+        if a <= 0:
+            return np.asarray(frame)
+        frame = frame.convert("RGB")
+        frame.paste(legenda, (0, 0), legenda.getchannel("A").point(
+            lambda v: round(v * a)))
+        return np.asarray(frame)
 
     def bingkai():
         for i in range(n):
             s = 1 + (skala - 1) * ease_cubic(i / (n - 1))
             w, h = im.width / s, im.height / s
             x, y = (im.width - w) / 2, (im.height - h) / 2
-            yield np.asarray(im.resize(
+            yield tempel(im.resize(
                 (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS,
-                box=(x, y, x + w, y + h)))
+                box=(x, y, x + w, y + h)), i / FPS_KANONIK)
     _tulis_mp4(bingkai(), out_mp4, "war/micro")
     deklarasi.update(
         durasi_detik=float(dur), subtitle_terbakar=False,

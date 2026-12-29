@@ -109,7 +109,12 @@ is locked by this section.
   rumah font-nya (file Cormorant SC/Italianno di sana),
   aset + aturan tampil legend di environment. Beat ber-legend
   mencatat inventaris `environment` dipakai+ref, bukan
-  typography.
+  typography. Digambar renderer 05 lewat
+  `creator/scripts/legend_pakai.py` (R-11, 2026-12-29):
+  `furniture` `{jenis: legend, sifat: sementara, entri:
+  [{pihak, teks}], mulai_detik, durasi_detik}`, paling banyak
+  dua entri, tiap pihak punya blok pasukan di beat itu; warnanya
+  warna blok. Lama tampil 4 detik [TEST pending Skipper].
   Scale bar is NOT used [LOCKED Skipper 2026-12-26 19:57 WIB
   "Scalenya gausah pakai" / "Scale ga perlu"]: no scale-bar
   asset, furniture, or rule; the earlier [TEST] scale-bar proof

@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.17.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".
+- What: letak gambar scroll dihitung dari gulungan dan border, tepi melebur, judul kecil, deskripsi
+- Why: gambar masuk ke gulungan, bingkai kosong
+- Tests: test_scroll_deskripsi.py (8 border), test_beat_data, test_angka_tampilan 33 angka
+
 ## [4.16.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).

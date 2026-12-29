@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.29.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".
+- What: kontrak kartu.deskripsi; deskripsi B5-08 di plan blok 5
+- Why: bingkai scroll kosong
+- Tests: test_scroll_deskripsi.py (8 border), test_beat_data, test_angka_tampilan 33 angka
+
 ## [2.29.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).

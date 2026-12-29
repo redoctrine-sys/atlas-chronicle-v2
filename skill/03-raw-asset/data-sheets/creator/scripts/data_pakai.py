@@ -52,6 +52,10 @@ NAMA_KARTU = (0.905, 0.97)  # letak pelat nama, bagian tinggi kartu §9
 SUBTITLE_ATAS = (911, 1029)  # daerah kartu subtitle dua baris (07)
 TINTA = (74, 51, 32, 255)
 TEKS_MIN_PX = 40
+# Scroll: judul kecil, deskripsi di bawahnya [Skipper 2026-12-29 14:46
+# WIB "fontnya terlalu besar. Minta juga deskripsi"], px pada 2048 [TEST]
+JUDUL_SCROLL_PX, DESKRIPSI_PX, DESKRIPSI_MIN_PX = 50, 38, 32
+KATA_PER_DETIK = 3.0         # semua kata di scroll harus sempat dibaca
 
 
 def jenis_data(beat):
@@ -79,7 +83,7 @@ def kurang_data(beat):
             (kartu.get("still_ref"), "kartu.still_ref scroll kosong "
              "(lapis still wajib, §6)"),
             (beat.get("teks_layar"), "teks_layar scroll kosong"))
-            if not ada]
+            if not ada] + kurang_deskripsi(beat)
     if jenis == "quote":
         q = beat.get("kutipan") or {}
         out = ["kutipan.%s kosong" % k for k in ("teks", "sumber")
@@ -123,6 +127,33 @@ def cek_nama_subtitle(ukuran_kartu, dur, subtitle, nama=NAMA_KARTU):
             "wajib selalu di atas subtitle" % (kena[0], kena[-1])]
 
 
+def kurang_deskripsi(beat):
+    """[pesan] kartu.deskripsi {teks, sumber[]} scroll: ada, bersumber,
+    tidak mengulang narasi, dan sempat dibaca."""
+    d = (beat.get("kartu") or {}).get("deskripsi")
+    teks = str((d or {}).get("teks") or "").strip() \
+        if isinstance(d, dict) else ""
+    if not teks:
+        return ["kartu.deskripsi scroll kosong: isi fakta tambahan "
+                "bersumber, supaya bingkainya tidak kosong"]
+    out = []
+    if not [s for s in d.get("sumber") or [] if str(s).strip()]:
+        out.append("kartu.deskripsi tanpa sumber: fakta tidak dikarang")
+
+    def rapi(t):
+        return " ".join("".join(c if c.isalnum() else " " for c in
+                                str(t).lower()).split())
+    if rapi(teks) in rapi(beat.get("vo")):
+        out.append("kartu.deskripsi hanya mengulang narasi")
+    n = len(" ".join([str(x) for x in beat.get("teks_layar") or []]
+                     + [teks]).split())
+    dur = beat.get("durasi_detik")
+    if isinstance(dur, (int, float)) and n > KATA_PER_DETIK * dur:
+        out.append("scroll %d kata dalam %.1f detik tidak sempat dibaca; "
+                   "paling banyak %d kata" % (n, dur, KATA_PER_DETIK * dur))
+    return out
+
+
 def ref_scroll(border):
     """(ref base, ref border) terkunci §6 untuk satu kode border."""
     b = str(border or "").lower()
@@ -133,37 +164,42 @@ def ref_scroll(border):
             "scroll-fact/%s-border-%s-alpha.png" % (sp.PREFIX, b))
 
 
-def font_scroll(teks, border):
-    """Lapis font: teks dibungkus di dalam border, sebesar yang muat,
-    lalu dipusatkan mendatar ke border (§6)."""
+def font_scroll(teks, border, deskripsi=""):
+    """Lapis font: judul (Cormorant SC) dan deskripsi (Alegreya)
+    dibungkus di dalam border, lalu dipusatkan mendatar ke border (§6)."""
     x0, y0, x1, y1 = border.getchannel("A").getbbox()
-    lebar, tinggi = 0.72 * (x1 - x0), 0.6 * (y1 - y0)
-    kata = teks.split()
-    if not kata:
+    lebar, tinggi = 0.72 * (x1 - x0), 0.7 * (y1 - y0)
+    if not teks.split():
         raise ValueError("teks_layar scroll kosong")
     im = Image.new("RGBA", border.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    for px in range(76, TEKS_MIN_PX - 1, -2):
+    turun = max(JUDUL_SCROLL_PX - TEKS_MIN_PX,
+                DESKRIPSI_PX - DESKRIPSI_MIN_PX)
+    for i in range(0, turun + 1, 2):
+        px = max(TEKS_MIN_PX, JUDUL_SCROLL_PX - i)
+        qx = max(DESKRIPSI_MIN_PX, DESKRIPSI_PX - i)
         f = ImageFont.truetype(FONT_SC, px)
-        baris, kini = [], ""
-        for k in kata:
-            coba = (kini + " " + k).strip()
-            if kini and d.textlength(coba, font=f) > lebar:
-                baris.append(kini)
-                kini = k
-            else:
-                kini = coba
-        baris.append(kini)
-        jarak = round(px * 1.45)
-        if max(d.textlength(b, font=f) for b in baris) <= lebar \
-                and jarak * len(baris) <= tinggi:
+        g = ImageFont.truetype(FONT_SUMBER, qx)
+        baris = [(b, f, round(px * 1.25)) for b in
+                 _bungkus(d, teks, f, lebar)]
+        jeda = 0
+        if deskripsi.strip():
+            baris += [(b, g, round(qx * 1.32)) for b in
+                      _bungkus(d, deskripsi, g, lebar)]
+            jeda = round(px * 0.6)
+        total = sum(b[2] for b in baris) + jeda
+        if max(d.textlength(b, font=h) for b, h, _ in baris) <= lebar \
+                and total <= tinggi:
             break
     else:
-        raise ValueError("teks scroll %r tidak muat di border pada %d px;"
-                         " persingkat teks_layar" % (teks, TEKS_MIN_PX))
-    y = (y0 + y1) / 2 - jarak * (len(baris) - 1) / 2
-    for b in baris:
-        d.text(((x0 + x1) / 2, y), b, font=f, fill=TINTA, anchor="mm")
+        raise ValueError("teks scroll %r tidak muat di border; persingkat "
+                         "teks_layar atau kartu.deskripsi" % teks)
+    y = (y0 + y1 - total) / 2
+    for b, h, jarak in baris:
+        if jeda and h is g:
+            y, jeda = y + jeda, 0
+        d.text(((x0 + x1) / 2, y + jarak / 2), b, font=h, fill=TINTA,
+               anchor="mm")
         y += jarak
     return sp.centre_font(im, border)[0]
 
@@ -241,8 +277,13 @@ class Data:
         elif self.jenis == "scroll":
             lapis = {k: buka(data["lapis"][k]).convert("RGBA")
                      for k in ("base", "still", "border")}
-            lapis["font"] = font_scroll(data["teks"], lapis["border"])
+            lapis["font"] = font_scroll(data["teks"], lapis["border"],
+                                        data.get("deskripsi") or "")
             galat = sp.cek_lapis_scroll(lapis)
+            if not galat:
+                lapis["still"] = sp.atur_still(lapis["still"],
+                                               lapis["border"])
+                galat = sp.cek_letak_scroll(lapis)
             if galat:
                 raise ValueError("scroll: " + "; ".join(galat))
             self.asli = lapis["still"]

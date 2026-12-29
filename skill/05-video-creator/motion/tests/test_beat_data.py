@@ -54,7 +54,8 @@ KEPALA = {"episode": 3, "fps": 24, "jalur_renderer":
 BEATS = [
     beat("D-1", "tokoh-a", kartu_ref="kartu.png", tokoh_id="siapa-saja"),
     beat("D-2", "scroll", teks_layar=["Any two words here"],
-         kartu={"border": "r2c4", "still_ref": "still.png"}),
+         kartu={"border": "r2c4", "still_ref": "still.png",
+                "deskripsi": {"teks": "Extra.", "sumber": ["uji"]}}),
     beat("D-3", "tree", aset_ref="lembar.png"),
     beat("D-4", "quote", durasi_detik=10.0, kutipan={
         "teks": "They came.", "sumber": "Someone, a book, p. 1",

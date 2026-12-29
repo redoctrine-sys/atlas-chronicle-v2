@@ -541,7 +541,9 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   `kartu-layar-penuh` (bawaan) atau `kartu-di-peta` (slot, menunggu
   desain Skipper); `varian: t3|tokoh-a|
   tokoh-b|p3|a3|tree|rantai|scroll`; scroll border never the
-  same two in a row (FAIL, data-sheets scroll locked); tokoh-a/b
+  same two in a row (FAIL, data-sheets scroll locked);
+  `deskripsi{teks, sumber[]}` wajib untuk scroll (data-sheets §6);
+  tokoh-a/b
   must agree with `kartu_tokoh_variasi`. Data beat without
   `kartu{}` WARNs.
 - Blok pasukan war/micro (`pasukan[].wujud: blok`): `varian`,

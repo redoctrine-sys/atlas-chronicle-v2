@@ -204,6 +204,9 @@ bila keduanya beda). LOCKED = vonis Skipper; TEST = belum.
 | Kontras nama alam ke peta, paling sedikit | 4.5 | `label_alam.KONTRAS_MIN` | TEST |
 | Pelat "AI generated": huruf, jarak kanan, jarak bawah, px pada tinggi 1080 | [33, 12, 9] | `[still_pakai.PELAT_AI[k] for k in ("font_px", "kanan", "bawah")]` | TEST |
 | Celah terlebar cincin pengepung, derajat | 75.0 | `troop_pakai.CELAH_KEPUNG_MAKS` | TEST |
+| Scroll: judul, deskripsi, deskripsi paling kecil, px pada lebar 2048 | [50, 38, 32] | `[data_pakai.JUDUL_SCROLL_PX, data_pakai.DESKRIPSI_PX, data_pakai.DESKRIPSI_MIN_PX]` | TEST |
+| Scroll: tepi gulungan, jarak gambar, batas bawah gambar, px pada 2048x1152 | [200, 40, 945] | `[scroll_peletakan1.GULUNGAN_X, scroll_peletakan1.JARAK_ISI, scroll_peletakan1.STILL_BAWAH]` | TEST |
+| Scroll: kata per detik, judul dan deskripsi | 3.0 | `data_pakai.KATA_PER_DETIK` | TEST |
 | Legend: mulai, lama, pudar, detik | [0.3, 4.0, 0.5] | `[legend_pakai.MULAI, legend_pakai.LAMA, legend_pakai.PUDAR]` | TEST |
 | Musik dan suara ruang terhadap narasi, dB | [-18.0, -36.0] | `[assemble_ep2.MUSIK_DB, assemble_ep2.RUANG_DB]` | TEST |
 | Keras suara akhir, LUFS | -16.0 | `model_30s.ASSEMBLY_TARGET_LUFS` | LOCKED |
@@ -232,6 +235,7 @@ sering atau paling berat:
 | Gambar AI tampil tanpa "AI generated" di sebagian waktu (denah kota, kartu yang bergeser) | tonton seluruh lama gambar, bukan satu frame | pelatnya dipasang renderer dan diam di layar; pastikan asal gambarnya tercatat (`gambar_ai: true`) di MANIFEST |
 | Pasukan mengepung sudah berdiri sejak awal | "tanpa posisi.dari_lonlat" di gate 04 | isi `posisi.dari_lonlat` dan `masuk`; arah menurut sumber |
 | Subtitle menutupi pasukan atau nama di kartu | "menutupi … blok pasukan", "pelat nama tertutup" | geser blok, rapatkan `panel.bingkai_px`, atau ganti kartunya |
+| Isi scroll menyentuh gulungan, atau bingkainya kosong | "menyentuh gulungan", "kartu.deskripsi scroll kosong" | letak diatur renderer; tulis `kartu.deskripsi` bersumber |
 | Sambungan gambar terlihat di tepi peta war/micro | tonton keempat tepi | `panel.bingkai_px`; berkas terkuncinya tidak diubah |
 | Wilayah jatuh, penggantinya tidak tampil | tidak ada warna sesudah kata "surrendered" | dua `mask_ref` di beat itu: yang lama dengan `kata_pemicu_hilang`, yang baru dengan `gabung` |
 | Kotak menutupi tulisan lain | tonton frame pembuka dan frame berkartu | letaknya milik renderer; betulkan di renderer, bukan di plan |

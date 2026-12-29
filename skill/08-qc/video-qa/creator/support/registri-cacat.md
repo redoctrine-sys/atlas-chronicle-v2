@@ -192,6 +192,7 @@ Jalur file di tabel relatif ke root repo; `04` =
 | abo | Sesudah Baghdad menyerah, tidak tampak siapa penggantinya; wash baru berlubang di Irak | 2026-12-29 13:56 | Beat hanya punya wash pihak lama; area yang sudah padam tetap melubangi area lain | Dua wash bergantian di satu beat; area padam tidak ikut digambar | tes_wilayah_berpindah |
 | abp | Tulisan AI di kartu tokoh baru terlihat di akhir geseran | 2026-12-29 13:56 | Labelnya hanya diperiksa di frame akhir | Pelat diam di layar sepanjang kartu | tes_label_ai_denah |
 | abq | Master lebih pelan dari target | 2026-12-29 13:56 | Limiter menahan puncak, gain tidak dihitung ulang | Koreksi satu gain dari master terukur | tes_master_kena_target |
+| abr | Scroll: gambar masuk ke gulungan, judul terlalu besar, bingkai tanpa deskripsi | 2026-12-29 14:46 | Skipper: "Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi" | Letak gambar dihitung dari gulungan dan border; judul 50, deskripsi 38; `kartu.deskripsi` bersumber wajib | motion/tests/test_scroll_deskripsi.py |
 
 ## Cara pakai
 

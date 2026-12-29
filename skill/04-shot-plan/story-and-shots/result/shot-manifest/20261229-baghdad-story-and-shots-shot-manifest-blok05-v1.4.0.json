@@ -4853,7 +4853,14 @@
    "kartu": {
     "varian": "scroll",
     "border": "r1c1",
-    "peletakan": "tengah"
+    "peletakan": "tengah",
+    "deskripsi": {
+     "teks": "The Nahrawan canal fed Baghdad. Breached in 937, it had mostly silted up by the 1220s, and its farms stood empty.",
+     "sumber": [
+      "https://en.wikipedia.org/wiki/Nahrawan_Canal (Morony 1993, EI2 hlm. 912-913; Le Strange 1905 hlm. 59-60; Kennedy 2004 hlm. 197): lumbung Baghdad, jebol 937/8, tersumbat lumpur dan ditinggalkan pada masa Yaqut",
+      "https://qdl.qa/archive/81055/vdc_100037366480.0x0000a2 (gazetteer Irak dan Teluk): kanal berhenti berair pada masa Seljuk, sebelum Mongol"
+     ]
+    }
    },
    "aset_ref": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png",
    "celah_aset": {

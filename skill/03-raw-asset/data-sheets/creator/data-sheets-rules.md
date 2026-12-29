@@ -219,6 +219,27 @@ applied. No new type until status/source/renderer are consistent.
   specimen); swapping the still does not unlock base/border/font
   geometry. Other placements (panel left, still top, ...) are not
   locked by this section.
+- [Skipper 2026-12-29 14:46 WIB, "Jangan menyentuh bagian gulunagn.
+  Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian
+  deskripsi tidak terlalu kosong"] Berlaku untuk semua scroll:
+  1. Tidak ada isi yang menyentuh gulungan atau bayangannya
+     (`GULUNGAN_X`). Gambar ditaruh renderer di tengah ruang antara
+     gulungan dan border, tepinya melebur (§8), dan berhenti di atas
+     subtitle dua baris. Gambar boleh dikecilkan, border tidak.
+  2. Judul kecil di atas (`JUDUL_SCROLL_PX`), deskripsi di bawahnya
+     (`DESKRIPSI_PX`); keduanya tidak menyentuh hiasan border.
+  3. Deskripsi wajib: `kartu.deskripsi {teks, sumber[]}` di shot plan.
+     Isinya satu fakta tambahan yang menjelaskan judul, bersumber,
+     bukan ulangan narasi. Judul dan deskripsi bersama paling banyak
+     3 kata per detik lama adegan [TEST].
+  Penolaknya: `scroll_peletakan1.cek_letak_scroll` (renderer) dan
+  `data_pakai.kurang_deskripsi` (gate 04 dan adapter).
+
+  Contoh benar: judul "The canals were already failing", deskripsi
+  "The Nahrawan canal fed Baghdad. Breached in 937, it had mostly
+  silted up by the 1220s, and its farms stood empty."
+  Contoh salah: deskripsi "Baghdad's canals had been failing before
+  Hulagu came" (mengulang narasi), atau judul saja.
 
 ## §7 Border variatif + flow potong-jangan-scale [LOCKED Skipper 2026-12-26 19:48 WIB]
 

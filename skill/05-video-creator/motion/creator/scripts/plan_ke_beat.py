@@ -1386,6 +1386,14 @@ class Adapter:
                 if isinstance(x, str)).strip()
             if not data["teks"]:
                 raise TolakBeat(f"{kode}: teks_layar scroll kosong")
+            galat = data_pakai.kurang_deskripsi(beat)
+            if galat:
+                self.report["held"].append(
+                    f"{kode}: {'; '.join(galat)}; HELD, bukan FINAL")
+                if self.mode != "uji":
+                    raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            data["deskripsi"] = ((kartu.get("deskripsi") or {}).get(
+                "teks") or "").strip()
             data["lapis"] = {
                 "base": ambil("base scroll", base),
                 "border": ambil("border scroll", border),

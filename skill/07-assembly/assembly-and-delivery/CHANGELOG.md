@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.13.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: manifest_check menerima pembuka blok rel_blok sebagai pengganti rel_in bila deklarasi render 05 membuktikannya tepat di awal blok (R-25).
+- Why: Dua rumah pembuka blok: 07 mewajibkan rel_in, 04/05 mewajibkan rel_blok.
+- Tests: test_tulis_segments: 1 kasus lolos, 4 kasus FAIL (tanpa bukti, blok lain, urutan salah, detik salah); test_assembly_ep2 PASS.
+
 ## [2.12.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

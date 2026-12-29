@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.34.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: cek_data_wilayah menolak daftar kota wilayah lain mana pun yang ada di repo, bukan hanya nama baghdad.
+- Why: Rekap R-25, R-43, R-50, R-34.
+- Tests: 08 test_blok_asing_overfit PASS dengan kasus baru.
+
 ## [6.34.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

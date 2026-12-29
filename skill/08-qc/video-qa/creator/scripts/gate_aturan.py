@@ -35,8 +35,9 @@ konsekuensi gate-nya di 08-qc:
   negara modern/formable pasca-periode (USA/AUS/CAN/MEX dst,
   daftar tolak eksplisit 49 tag satu definisi flag
   flag_periode.py) = FAIL [vonis Skipper 2026-12-28 18:42
-  "Perbaiki"]; gate ini gate episode Baghdad, beat tanpa
-  tahun tetap digate, tahun di luar rentang membebaskan.
+  "Perbaiki"]; rentang dibaca dari header/data episode
+  (flag_periode.rentang_episode), bukan khusus Baghdad; beat
+  tanpa tahun tetap digate, tahun di luar rentang membebaskan.
 - tile prolog Rel Timeline = world map, bukan still.
 - environment <=5% layar, subtitle light (bukan fill hitam),
   chip tahun code §1O: blip merah 0,6 detik hanya saat tahun

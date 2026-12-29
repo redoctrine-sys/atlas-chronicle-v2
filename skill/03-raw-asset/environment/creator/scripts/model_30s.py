@@ -82,6 +82,10 @@ yang terkunci adalah keputusannya, klaim terkunci FAIL.
 Cek bersamanya cek_lima_vonis di modul ini (pola cek bersama
 existing), dipanggil gate 04 dan 08.
 """
+import glob
+import json
+import os
+
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
  "pin_hierarki": True,
@@ -1605,6 +1609,28 @@ def cek_world_furniture(deklarasi):
 
 
 
+def _wilayah_dikenal():
+    """Nama wilayah yang punya data sendiri: kunci daftar kota
+    resmi (result/kota) + slug aset jalan (result/road)."""
+    akar = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "..", "result")
+    nama = {"baghdad"}
+    for p in glob.glob(os.path.join(akar, "kota", "*.json")):
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for lv in ("region", "tactical"):
+            if isinstance(d, dict) and isinstance(d.get(lv), dict):
+                nama |= {str(k).lower() for k in d[lv]}
+    for p in glob.glob(os.path.join(akar, "road", "*-road-*.png")):
+        bagian = os.path.basename(p).split("-")
+        if len(bagian) > 1:
+            nama.add(bagian[1].lower())
+    return nama - {"umum"}
+
+
 def cek_data_wilayah(data_blok=None):
     """Jalan + daftar kota data per wilayah (Skipper
     2026-12-28 18:21): aturan tampil tetap (jalan ikut
@@ -1629,11 +1655,13 @@ def cek_data_wilayah(data_blok=None):
         for r in refs:
             # Jalan raster khas wilayah: wajib slug wilayah.
             # Daftar kota: dataset umum semua wilayah sah,
-            # daftar khas wilayah lain (mis. baghdad) FAIL.
+            # daftar khas wilayah lain (wilayah mana pun yang
+            # punya data di repo, bukan hanya baghdad) FAIL.
             sah = (wilayah in r.lower() or
                    (kunci == "sumber_daftar_kota" and
                     "umum" in r.lower() and
-                    "baghdad" not in r.lower()))
+                    not any(w in r.lower()
+                            for w in _wilayah_dikenal())))
             if not sah:
                 out.append(
                     f"data_blok.{kunci} {r!r} bukan data "

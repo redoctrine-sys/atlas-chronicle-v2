@@ -15,8 +15,8 @@ P = pathlib.Path(__file__).resolve().parents[2] / "creator/scripts/rel_timeline_
 def muat():
     """Hanya fungsi crop: modulnya membuka font LFS saat diimpor."""
     sumber = P.read_text(encoding="utf8")
-    a = sumber.index("def crop(")
-    b = sumber.index("\ndef ", a)
+    a = sumber.index("def kotak_crop(")
+    b = sumber.index("\ndef ", sumber.index("def crop("))
     ruang = {"Image": Image}
     exec(compile(sumber[a:b], str(P), "exec"), ruang)
     return ruang["crop"]

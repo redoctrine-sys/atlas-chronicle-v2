@@ -92,6 +92,13 @@ _salah = dict(DATA_ASING, sumber_jalan=[
 assert any("bukan data wilayah" in x for x in
            m.cek_data_wilayah(_salah)), _salah
 assert m.cek_data_wilayah(DATA_ASING) == []
+# Bukan hanya nama Baghdad: daftar kota wilayah lain mana pun yang
+# ada di repo ditolak, dataset umum tetap sah (R-50).
+_dali = {"wilayah": "dali", "sumber_jalan": ["dali-road.png"]}
+assert m.cek_data_wilayah(dict(
+    _dali, sumber_daftar_kota="umum-kota-konstantinopel.json"))
+assert m.cek_data_wilayah(dict(
+    _dali, sumber_daftar_kota="umum-kota-koordinat.json")) == []
 assert m.cek_data_wilayah({"subjek_kota": "X"})
 # Review Opus S6/K4: blok asing juga diuji di gate 04, adapter,
 # renderer, dan Rel Timeline (episode lain menyalin Baghdad FAIL).

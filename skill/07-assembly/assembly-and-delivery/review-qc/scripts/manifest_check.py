@@ -31,7 +31,9 @@ inputs, FINAL/ANIMATIC gate):
 - VO binding (--vo-manifest or manifest vo_manifest, required for
   FINAL): per line berkas basename, sha256 of the WAV, teks_kanon,
   durasi_dtk and jeda_sesudah_rancang against the 02 manifest unit;
-- Rel five inputs per block transition (first block exempt),
+- Rel five inputs per block transition (first block exempt), or a
+  segment whose render declaration proves the `rel_blok` opener at
+  the block's onset (ep2+; one definition with 04/05),
   peta_jenis recorded (data-sheet/still opening = WARN [TEST
   pending Skipper], never a silent decision), timed fase inside the
   block's time span, silence fase 3.0 s / quote fase 7.0 s, silence
@@ -104,6 +106,10 @@ REQUIRED_GATES = ("shotplan_check", "constraint_check", "state_check",
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset/environment/creator/scripts"))
 from model_30s import cek_format_subtitle  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset" / "rel-timeline" / "creator"
+                       / "scripts"))
+import rel_blok  # noqa: E402  satu definisi pembuka blok 04/05/07
 
 STYLE_KEYS = ("font", "font_size", "text_color", "plaque_color",
               "outline_px", "margin_lr_px", "margin_v_px", "alignment")
@@ -325,6 +331,32 @@ def episode_nomor(man):
         if isinstance(v, int) and not isinstance(v, bool):
             return v
     return None
+
+
+def pembuka_rel_blok(man, base):
+    """{blok: onset_s} segmen pembuka Rel Timeline yang terbukti dari
+    deklarasi render 05 (rel_blok.py, satu definisi 04/05/07; R-25).
+    Klaim di manifest saja tidak dihitung."""
+    out = {}
+    for seg in man.get("segments") or []:
+        if not isinstance(seg, dict) or not seg.get("deklarasi") \
+                or not finite(seg.get("onset_s")):
+            continue
+        q = pathlib.Path(seg["deklarasi"])
+        try:
+            dek = json.loads((q if q.is_absolute() else base / q)
+                             .read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(dek, dict) and dek.get("urutan_blok") \
+                == list(rel_blok.URUTAN_BLOK) and dek.get("blok"):
+            out[_kunci_blok(dek["blok"])] = float(seg["onset_s"])
+    return out
+
+
+def _kunci_blok(b):
+    n = rel_blok.nomor_blok(b)
+    return str(b).strip().lower() if n is None else n
 
 
 def masalah_segments(man, base, want_final):
@@ -891,6 +923,7 @@ def main():
                                            float(f["selesai_s"])))
     jn_ids = set(jn_ref.values())
 
+    pembuka = pembuka_rel_blok(man, base)
     seen_ids, seen_image_hash, seen_still_hash = set(), {}, {}
     all_lines, all_fase = [], []  # dicts with block id + interval
     prev_lines_info = None  # [(line id, end)] of previous block
@@ -922,10 +955,15 @@ def main():
         prev_lines_info = [(l.get("id"), iv[1])
                            for l, iv in zip(lines, intervals) if iv]
         rel = block.get("rel_in")
-        if rel is None and bi > 0:
+        buka = pembuka.get(_kunci_blok(bid))
+        if buka is not None and abs(buka - float(onset_b)) > TOL:
+            fail(f"{bid}: segmen pembuka Rel Timeline mulai {buka}s, "
+                 f"bukan di awal blok {onset_b}s")
+        if rel is None and bi > 0 and buka is None:
             fail(f"{bid}: rel_in missing (Rel at every block "
                  "transition; merging blocks to skip it FAILs the "
-                 "script-heading check)")
+                 "script-heading check) dan tidak ada segmen pembuka "
+                 "rel_blok berdeklarasi render untuk blok ini")
         quote_fase = []
         if rel is not None:
             for k in REL_FILES:

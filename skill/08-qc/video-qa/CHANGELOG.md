@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.21.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: Docstring gate_aturan: rentang flag dari header/data episode; test_blok_asing_overfit ditambah kasus wilayah lain.
+- Why: Rekap R-25, R-43, R-50, R-34.
+- Tests: test_blok_asing_overfit PASS.
+
 ## [1.21.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.10.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: test_crop_ref mengikuti pemisahan kotak_crop.
+- Why: Tes memuat fungsi crop saja.
+- Tests: PASS 2322 crop.
+
 ## [1.10.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

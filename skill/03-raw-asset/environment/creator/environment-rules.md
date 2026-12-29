@@ -1648,6 +1648,31 @@ Konstanta satu rumah: `model_30s.MODEL_PROLOG_TERKUNCI`.
 - Aset UJI/TEST di dalam bukti (panel DEM, mask, road,
   collage) TIDAK ikut terkunci; statusnya apa adanya.
 
+### Prolog versi 2 (2026-12-29, UJI menunggu vonis)
+
+[Izin Skipper 12:29 WIB "boleh betulkan, kamu review juga kalau ada
+yang lain perlu dan bisa ditambahkan" dan 12:31 WIB "Tambahkan
+ketiganya"] Konstanta: `model_30s.MODEL_PROLOG_VERSI_2`. Versi 1 di
+atas tidak dihapus dan tetap acuan gaya.
+
+- Tidak berubah: gaya, warna, huruf, transisi, match zoom 3,2 detik.
+- Data peta: beat prolog memakai `data_blok.label_alam: true`, jadi
+  tunduk penuh pada "Cek fakta peta dan label alam". Prolog tanpa
+  tanda itu (versi 1) HELD di gate render.
+- Suriah 1258 = AYYUBID SYRIA (an-Nasir Yusuf menguasai Aleppo sejak
+  1236 dan Damascus 1250-1260), bukan Mamluk.
+- Zoom menengah "the Islamic world": panel span 72 supaya Kairo,
+  Damascus, Baghdad, dan Mekkah satu layar dan tidak tertutup
+  subtitle. Kota yang harus terlihat sejak zoom itu ditandai
+  `tampil_sejak_span` pada label dan pin.
+- P04: denah kota dengan blok Mongol mengepung dulu (troop-rules
+  "Blok mengepung"), hard cut ke peta wilayah yang diam, wash Abbasid
+  menyala sebagai area event (`event_negara`), lalu memudar tepat di
+  kata "surrendered" (`deklarasi_warna.wash[].kata_pemicu_hilang`).
+  Batas tampil 2-5 detik tidak dilonggarkan.
+- P03 tanpa wash: VO v2.10 tidak menyebut Abbasid, dan mewarnai Irak
+  saja untuk "the Islamic world" salah arti.
+
 ## Preventif U/P/L — tidak terlalu spesifik (2026-12-28 15:17 WIB)
 
 Vonis Skipper persis: "Oke terapkan", sesudah pendapat Sonnet
@@ -1737,7 +1762,7 @@ tidak diubah.
 
 Cara pakai: `data_blok.label_alam: true` di beat peta zoom kontinu;
 `jalan.sorot: [{"dari": "<kota>", "ke": "<kota>"}]` bila jalurnya mau dinyalakan. Data:
-`result/kota/20261229-umum-environment-fakta-peta.json` (87 kota,
+`result/kota/20261229-umum-environment-fakta-peta.json` (89 kota,
 sungai, bentuk alam, ruas jalan). Wilayah baru: tambah kotanya di data
 itu dengan sumber, tambah ruas di `jalan.<wilayah>`, lalu gambar ulang
 dengan `creator/scripts/fakta_peta.py jalan --wilayah … --pita luas

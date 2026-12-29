@@ -291,6 +291,11 @@ def alpha_item(item, span_deg):
     alpha 1 sejak world. Negara set bersama bertahan.
     """
     gel = item.get("gelombang")
+    sejak = item.get("tampil_sejak_span")
+    if sejak and span_deg < sejak + 10:
+        # Kota yang harus terbaca sejak zoom menengah (mis. dunia
+        # Islam di prolog): muncul 10 derajat sebelum span itu.
+        return max(0.0, min(1.0, (sejak + 10 - span_deg) / 10))
     if item.get("bertahan"):
         # Kota regional yang juga simpul jalan tactical
         # (Kermanshah): nama+pin tidak padam di zoom kedua.

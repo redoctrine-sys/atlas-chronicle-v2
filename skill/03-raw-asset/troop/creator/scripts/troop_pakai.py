@@ -5,6 +5,7 @@ constraint-rules "Acting-troops law" [LOCKED 2026-12-24].
 
 Tidak mengatur ukuran (dipegang lane paralel). Label vassal,
 kontak terlihat sudah ditegakkan gate 04, tidak disalin."""
+import math
 import pathlib
 import sys
 
@@ -21,6 +22,42 @@ def validasi_blok(pasukan, vo):
     return ["pasukan %r blok kata_pemicu %r tidak ada di vo; blok "
             "hanya untuk pasukan yang aksinya dinarasikan"
             % (pasukan.get("pihak"), pasukan.get("kata_pemicu"))]
+
+
+CELAH_KEPUNG_MAKS = 75.0  # derajat antarblok bersebelahan [TEST]
+
+
+def cek_kepung(beat):
+    """[pesan] pasukan `mengepung`: cincinnya wajib tertutup mengelilingi
+    `kepung.lonlat` dan bersumber (constraint-rules: "A siege must be
+    encircled", LOCKED 2026-12-21). Bukan pintu untuk garnisun diam:
+    pihak yang dikepung tidak boleh memakai tanda ini."""
+    ring = [p for p in beat.get("pasukan") or []
+            if isinstance(p, dict) and p.get("mengepung") is True]
+    if not ring:
+        return []
+    k = beat.get("kepung") or {}
+    pusat = k.get("lonlat")
+    if not (isinstance(pusat, (list, tuple)) and len(pusat) == 2):
+        return ["pasukan mengepung tanpa kepung.lonlat (kota yang dikepung)"]
+    out = []
+    if not str(k.get("sumber") or "").strip():
+        out.append("kepung tanpa sumber: letak pengepung tidak dikarang")
+    if any(p.get("pihak") == k.get("pihak_dikepung") for p in ring) \
+            or not k.get("pihak_dikepung"):
+        out.append("kepung.pihak_dikepung kosong atau sama dengan pengepung")
+    sudut = sorted(math.degrees(math.atan2(
+        p["posisi"]["lonlat"][1] - pusat[1],
+        (p["posisi"]["lonlat"][0] - pusat[0])
+        * math.cos(math.radians(pusat[1])))) for p in ring
+        if (p.get("posisi") or {}).get("lonlat"))
+    celah = max([b - a for a, b in zip(sudut, sudut[1:])]
+                + [sudut[0] + 360 - sudut[-1]]) if sudut else 360.0
+    if celah > CELAH_KEPUNG_MAKS:
+        out.append("cincin pengepung terbuka %.0f derajat (maks %.0f): "
+                   "terbaca serangan, bukan pengepungan"
+                   % (celah, CELAH_KEPUNG_MAKS))
+    return out
 
 
 # --- menggambar blok troop terkunci di peta war/micro -------------

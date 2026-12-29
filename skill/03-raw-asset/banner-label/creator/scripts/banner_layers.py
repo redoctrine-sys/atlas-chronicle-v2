@@ -64,9 +64,8 @@ _SHIELD_RESULT = (Path(__file__).resolve().parents[3]
 
 def shield_file(party):
     """Token shield pihak dari aset shield terkunci."""
-    return _SHIELD_RESULT / (
-        "20261226-baghdad-shield-"
-        f"{party}-flag-coa-alpha.png")
+    from shield_flag_coa import out_name  # nama token dari pemiliknya
+    return _SHIELD_RESULT / out_name(party)
 
 
 def cloth_bbox(img, shape):

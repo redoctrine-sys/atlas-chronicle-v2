@@ -1,5 +1,12 @@
 # Changelog — shield
 
+## [1.8.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").
+- What: token perisai Ayyubid (UJI, belum dilihat Skipper).
+- Why: Suriah 1258 dikuasai Ayyubiyah sampai 1260
+- Tests: test_prolog_versi_2 4/4; gate 04 atas plan versi 2: 0 FAIL, sisanya HELD aset UJI
+
 ## [1.7.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

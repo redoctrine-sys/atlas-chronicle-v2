@@ -42,8 +42,9 @@ RESULT = BANNER_LABEL / "result"
 BASE = RESULT / "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png"
 FONT = (RAW / "typography/result/font/cormorant-sc"
         / "CormorantSC-SemiBold.ttf")
-SHIELD = (RAW / "shield/result"
-          / "20261226-baghdad-shield-{}-flag-coa-alpha.png")
+# Nama token dari pemiliknya: pihak UJI memakai nama file lain.
+sys.path.insert(0, str(RAW / "shield/creator/scripts"))
+from shield_flag_coa import out_name  # noqa: E402
 INK = (62, 45, 28, 255)
 COA_FACTOR = 1.30 * 1.30 * 0.90 * 0.90   # 1.3689, locked 2026-12-26
 COA_HEIGHT = 1.16 * COA_FACTOR            # x plaque height
@@ -86,7 +87,7 @@ def layers(label, party=None, line=None, w=1500):
     coa = Image.new("RGBA", size, (0, 0, 0, 0))
     shield_w = 0
     if party:
-        sh = Image.open(str(SHIELD).format(party)).convert("RGBA")
+        sh = Image.open(RAW / "shield/result" / out_name(party)).convert("RGBA")
         sh = sh.crop(sh.getbbox())
         sh_h = int(h * COA_HEIGHT)
         sh_w = int(sh.width * sh_h / sh.height)

@@ -1272,6 +1272,21 @@ MODEL_PROLOG_TERKUNCI = {
         "Aleppo", "Jerusalem"),
     "sisa_tercatat": "tepi lunak 8,83-8,96 dtk; 608 tile "
                      "z5 tidak diunduh tanpa vonis"}
+# Versi 2: grammar, gaya, warna, huruf, dan transisi versi 1 tidak
+# berubah; yang berubah hanya data peta dan tiga tambahan berizin.
+# Versi 1 di atas tetap bukti acuan gaya sampai versi 2 divonis.
+MODEL_PROLOG_VERSI_2 = {
+    "izin": ("2026-12-29 12:29 WIB: boleh betulkan, kamu review juga "
+             "kalau ada yang lain perlu dan bisa ditambahkan",
+             "2026-12-29 12:31 WIB: Tambahkan ketiganya"),
+    "status": "UJI, menunggu vonis mata Skipper",
+    "dasar_sha256": MODEL_PROLOG_TERKUNCI["bukti_sha256"],
+    "berubah": ("kota, sungai, dan jalan dari data fakta peta",
+                "label alam dan Suriah Ayyubid",
+                "pengepungan Baghdad di P04 (denah kota, tanpa panah)",
+                "judul P01 mengikuti VO",
+                "Kairo, Damascus, dan Mekkah di zoom menengah"),
+    "bbox_panel_menengah_span": 72}
 # Koordinat label wilayah model terkunci kini di
 # data_blok.label_wilayah_koordinat beat prolog (data
 # produksi shot-manifest), bukan konstanta engine.

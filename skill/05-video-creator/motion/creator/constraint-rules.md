@@ -39,7 +39,8 @@ to Skipper. Superseded/rejected items live in
   carries a legend, FAILs.
 - [LOCKED Skipper 2026-12-21] A siege must be encircled: the
   besieger ring is closed around the place. An open ring reads
-  as a raid, not a siege, and FAILs.
+  as a raid, not a siege, and FAILs. Drawn as troop blocks: rule and
+  checker in troop-rules "Blok mengepung".
 
 ## Honesty constraints
 

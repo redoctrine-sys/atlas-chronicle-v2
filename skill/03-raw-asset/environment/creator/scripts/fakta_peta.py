@@ -211,7 +211,7 @@ def tempat_sungai(n, bbox, dekat=None, ukuran=(1920, 1080), geser=26,
 # ------------------------------------------------------------- jalan
 def ruas(wilayah, pita=None):
     w = data()["jalan"].get(wilayah) or {}
-    return [r for p in ([pita] if pita else ("luas", "dekat"))
+    return [r for p in ([pita] if pita else ("menengah", "luas", "dekat"))
             for r in w.get(p) or []]
 
 
@@ -346,6 +346,9 @@ def gambar_jalan(wilayah, pita, bbox, lebar=2560):
     h = round(lebar * (_merc(bbox[3]) - _merc(bbox[1]))
               / math.radians(bbox[2] - bbox[0]))
     k = lebar / gaya.PANEL_W
+    if bbox[2] - bbox[0] > 30:  # pita lebar: kerapatan sama, bukan garis
+        besar = (bbox[2] - bbox[0]) / 30  # yang ikut menebal saat dekat
+        lebar, h = round(lebar * besar), round(h * besar)
     sorot, garis = (Image.new("RGBA", (lebar, h)) for _ in "ab")
     ds, dg = ImageDraw.Draw(sorot), ImageDraw.Draw(garis)
     for r in sorted(ruas(wilayah, pita), key=lambda r: r["kelas"] == "utama"):
@@ -367,7 +370,7 @@ def main(argv=None):
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("perintah", choices=("jalan",))
     ap.add_argument("--wilayah", required=True)
-    ap.add_argument("--pita", choices=("luas", "dekat"), required=True)
+    ap.add_argument("--pita", choices=("menengah", "luas", "dekat"), required=True)
     ap.add_argument("--bbox", required=True)
     ap.add_argument("--panel", action="append", required=True,
                     help="panel PNG ber-.meta.json (sumber laut)")

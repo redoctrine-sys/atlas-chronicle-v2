@@ -522,6 +522,30 @@
     "frame_km_panel": 11160.0
   },
   {
+    "name": "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji.png",
+    "kind": "base-map-panel-dem",
+    "size": 4063103,
+    "sha256": "e9629ca1019859f544b0f9e82bfc9b7c4b62a928f5a620312fc11adbd7213f4b",
+    "licence": "own render (own work) from AWS Terrain Tiles Terrarium DEM (atribusi di meta) + Natural Earth rivers public domain; attribution mandatory",
+    "status": "UJI prolog versi 2: potongan panel span120 supaya Kairo, Damascus, Baghdad, dan Mekkah satu layar (Skipper 2026-12-29 12:31 WIB \"Tambahkan ketiganya\"); belum vonis mata",
+    "status_kunci": "UJI",
+    "source": "dipotong dari base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.png px [1376, 439, 3680, 1735]",
+    "bbox": [
+      0.99664306640625,
+      11.460537664927713,
+      72.99224853515625,
+      46.07601324694986
+    ],
+    "span_deg": 72.0,
+    "panel_px": [
+      2304,
+      1296
+    ],
+    "resep": "palet-v4",
+    "jenis_base": "polos",
+    "frame_km_panel": 6696.0
+  },
+  {
     "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji-sungai-alpha.png",
     "kind": "base-map-panel-dem-sungai-alpha",
     "size": 1327897,
@@ -546,6 +570,30 @@
     "frame_km_panel": 11160.0
   },
   {
+    "name": "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji-sungai-alpha.png",
+    "kind": "base-map-panel-dem-sungai-alpha",
+    "size": 381873,
+    "sha256": "142b85f6f4264270a1ea26cff0ad7c5d54246be6ad8213157d7b1bb6809177fd",
+    "licence": "own render (own work) from AWS Terrain Tiles Terrarium DEM (atribusi di meta) + Natural Earth rivers public domain; attribution mandatory",
+    "status": "UJI prolog versi 2: potongan panel span120 supaya Kairo, Damascus, Baghdad, dan Mekkah satu layar (Skipper 2026-12-29 12:31 WIB \"Tambahkan ketiganya\"); belum vonis mata",
+    "status_kunci": "UJI",
+    "source": "dipotong dari base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji-sungai-alpha.png px [1376, 439, 3680, 1735]",
+    "bbox": [
+      0.99664306640625,
+      11.460537664927713,
+      72.99224853515625,
+      46.07601324694986
+    ],
+    "span_deg": 72.0,
+    "panel_px": [
+      2304,
+      1296
+    ],
+    "resep": "palet-v4",
+    "jenis_base": "polos",
+    "frame_km_panel": 6696.0
+  },
+  {
     "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.meta.json",
     "kind": "base-map-panel-dem-meta",
     "size": 6745,
@@ -568,6 +616,30 @@
     "resep": "palet-v4",
     "jenis_base": "polos",
     "frame_km_panel": 11160.0
+  },
+  {
+    "name": "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji.meta.json",
+    "kind": "base-map-panel-dem-meta",
+    "size": 6269,
+    "sha256": "d6a18f98358cc31b52a6a6bff324d5d2112d4ad5423ebacffee35752fb940861",
+    "licence": "own render (own work) from AWS Terrain Tiles Terrarium DEM (atribusi di meta) + Natural Earth rivers public domain; attribution mandatory",
+    "status": "UJI prolog versi 2: potongan panel span120 supaya Kairo, Damascus, Baghdad, dan Mekkah satu layar (Skipper 2026-12-29 12:31 WIB \"Tambahkan ketiganya\"); belum vonis mata",
+    "status_kunci": "UJI",
+    "source": "dipotong dari base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.meta.json px [1376, 439, 3680, 1735]",
+    "bbox": [
+      0.99664306640625,
+      11.460537664927713,
+      72.99224853515625,
+      46.07601324694986
+    ],
+    "span_deg": 72.0,
+    "panel_px": [
+      2304,
+      1296
+    ],
+    "resep": "palet-v4",
+    "jenis_base": "polos",
+    "frame_km_panel": 6696.0
   },
   {
     "name": "base-map/20261228-baghdad-environment-base-map-panel-dem-span64-uji.png",
@@ -866,6 +938,54 @@
     ]
   },
   {
+    "name": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span64-uji.png",
+    "size": 3777,
+    "sha256": "d12545576a1b3f1ba2d7ec5d1ba8fd72d24b5829b1c478efaad560021a46e5ad",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      3.350830078125,
+      17.113886416282014,
+      67.34619140625,
+      46.99524110694595
+    ]
+  },
+  {
+    "name": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span40-uji.png",
+    "size": 4793,
+    "sha256": "14afc3209f8a108f31ea65df053be468c516b9035a1d703f4708f3bd076c43ce",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      24.356689453125,
+      23.43521411110719,
+      64.3524169921875,
+      42.187829010590825
+    ]
+  },
+  {
+    "name": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span24-uji.png",
+    "size": 6601,
+    "sha256": "f94a35480724ea646b84b51b01d5e8811888ecc727df69c8a7d4b171d3e592f0",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      32.354736328125,
+      27.495785872971293,
+      56.3543701171875,
+      38.76693348394694
+    ]
+  },
+  {
     "name": "road/20261229-baghdad-environment-road-zoom-luas-alpha.png",
     "bbox": [
       30,
@@ -878,6 +998,20 @@
     "licence": "own code-drawn alpha layer (project); schematic routes between checked cities, not historical-path claim",
     "status": "UJI — jalan dari data fakta peta: tidak melewati laut, tiap ruas berujung di kota yang dicek; menunggu vonis mata Skipper",
     "source": "creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita luas"
+  },
+  {
+    "name": "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png",
+    "bbox": [
+      22,
+      17,
+      64,
+      44
+    ],
+    "size": 192547,
+    "sha256": "e256d9de46760636297b48fd2fd3ff977bb15cfc66a35c4c389ce1612cff6ee5",
+    "licence": "own code-drawn alpha layer (project); schematic routes between checked cities, not historical-path claim",
+    "status": "UJI — jalan dari data fakta peta: tidak melewati laut, tiap ruas berujung di kota yang dicek; menunggu vonis mata Skipper",
+    "source": "creator/scripts/fakta_peta.py jalan --wilayah baghdad --pita menengah"
   },
   {
     "name": "road/20261229-baghdad-environment-road-zoom-dekat-alpha.png",
@@ -895,8 +1029,8 @@
   },
   {
     "name": "kota/20261229-umum-environment-fakta-peta.json",
-    "size": 38463,
-    "sha256": "1a4c4466c49443de099f261a015cdd4fbc25ed0df64fb0577cb60922257cf690",
+    "size": 40954,
+    "sha256": "56232ef02c4833b8a4e50de93c7dff47fd3af9a9a48e59ceb8e6bfc9a8fd4b8e",
     "licence": "fakta sejarah dan koordinat kota modern; sumber per kota di dalam berkas",
     "status": "UJI — fakta kota, sungai, jalan, nama alam (Skipper 2026-12-29 12:04-12:10 WIB)",
     "source": "halaman sumber per kota, dibaca 2026-12-29; sungai ditelusuri dari panel DEM"

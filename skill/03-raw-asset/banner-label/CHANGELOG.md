@@ -1,5 +1,12 @@
 # Changelog — banner-label
 
+## [1.19.8] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").
+- What: nama file token perisai diambil dari shield_flag_coa.out_name, bukan ditulis ulang.
+- Why: plakat pihak UJI (Venice, Genoa, Ayyubid) gagal karena nama filenya beda
+- Tests: test_prolog_versi_2 4/4; gate 04 atas plan versi 2: 0 FAIL, sisanya HELD aset UJI
+
 ## [1.19.7] - 2026-12-28
 
 - Who: Kowalski lane A banner, review ulang Sonnet paket perbaikan (main aaddf24) R1/R2/B2/R5. Tanpa commit/push.

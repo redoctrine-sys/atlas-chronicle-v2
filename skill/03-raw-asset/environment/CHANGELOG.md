@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.40.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").
+- What: MODEL_PROLOG_VERSI_2; data fakta + Kairo, Mekkah, Laut Arab; layer jalan zoom menengah; panel span 72 dan mask Abbasid Mercator 24-72 (semua UJI); aturan 'Prolog versi 2'.
+- Why: prolog versi 1 terkunci tidak dihapus; versi 2 = data peta benar + tiga tambahan berizin
+- Tests: test_prolog_versi_2 4/4; gate 04 atas plan versi 2: 0 FAIL, sisanya HELD aset UJI; test_fakta_peta
+
 ## [6.39.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

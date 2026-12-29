@@ -285,6 +285,7 @@ from legend_pakai import kurang_legend  # noqa: E402
 from panah_pakai import validasi_jumlah, validasi_panah  # noqa: E402
 from shield_pakai import validasi_shield  # noqa: E402
 from ship_pakai import validasi_kapal  # noqa: E402
+import troop_pakai  # noqa: E402
 from troop_pakai import kurang_blok, validasi_blok  # noqa: E402
 # Konstanta fps tunggal milik lane B di model_30s
 # (FPS_KANONIK); gate ini mengimpornya seperti cek bersama
@@ -1757,6 +1758,7 @@ def _cek_labels_pin_jalan(k, geo, b, stage, fails, warns, held,
     fk = b.get("frame_km")
     if is_num(fk) and fk < FRAME_KM_KAYA \
             and len(labels) < LABEL_KAYA_MIN \
+            and (b.get("zoom") or {}).get("jenis") not in ("war", "micro") \
             and not (b.get("data_blok") or {}).get("label_alam"):
         _kurang(stage, fails, warns,
                 f"{k}: labels {len(labels)} < {LABEL_KAYA_MIN} "
@@ -2454,8 +2456,9 @@ def check_fakta_peta(k, b, m, stage, fails, warns, held, assets=None):
     """Kota pada zamannya, sungai bernama, jalan, dan nama alam di beat
     peta zoom kontinu (environment-rules "Cek fakta peta dan label
     alam", Skipper 2026-12-29). Salah fakta = FAIL; belum dicek = HELD
-    (tidak lolos final). Prolog terkunci hanya diberi peringatan:
-    mengubahnya menunggu Skipper."""
+    (tidak lolos final). Prolog versi 2 (`data_blok.label_alam: true`,
+    izin Skipper 2026-12-29 12:29 WIB) sama kerasnya; contoh prolog
+    versi 1 tetap terbaca di sheet tetapi HELD di render."""
     z = b.get("zoom") if isinstance(b.get("zoom"), dict) else {}
     if b.get("peran") != "peta" or "kontinu" not in str(z.get("jenis")):
         return
@@ -2464,11 +2467,9 @@ def check_fakta_peta(k, b, m, stage, fails, warns, held, assets=None):
         geo = ((assets or {}).get(b["dataset_geometri_ref"])
                or {}).get("dataset") or {}
     salah, belum = fakta_peta.cek_beat(b, geo)
-    if rel_blok.blok_prolog(m.get("blok")):
-        if salah or belum:
-            warns.append(f"{k}: fakta peta prolog terkunci, menunggu "
-                         "keputusan Skipper: " + "; ".join(salah + belum))
-        return
+    if (rel_blok.blok_prolog(m.get("blok"))
+            and not (b.get("data_blok") or {}).get("label_alam")):
+        belum, salah = salah + belum, []   # versi 1: jangan dipakai final
     fails.extend(f"{k}: fakta peta: {g}" for g in salah)
     (held if stage == "render" and held is not None else warns).extend(
         f"{k}: fakta peta: {g}" for g in belum)
@@ -3862,7 +3863,10 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
             if not isinstance(p, dict):
                 fails.append(f"{k}: pasukan entry must be an object, got {type(p).__name__}")
                 continue
-            if p.get("gerak") is not True and p.get("kontak") is not True:
+            if p.get("mengepung") is True and p is b["pasukan"][0]:
+                fails.extend(f"{k}: {g}" for g in troop_pakai.cek_kepung(b))
+            if p.get("gerak") is not True and p.get("kontak") is not True \
+                    and p.get("mengepung") is not True:
                 fails.append(f"{k}: troop party {p.get('pihak')!r} idle+no contact: do not draw/legend")
         for rec in check_lane_a(k, b, stage, fails, warns,
                                 held, assets):

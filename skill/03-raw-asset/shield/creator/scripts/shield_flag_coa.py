@@ -79,11 +79,13 @@ PARTIES = {
     "golden-horde": ("ck3", "e_golden_horde-golden-horde.png",
                      "CK3 Golden Horde"),
     "ilkhanate": ("ck3", "e_ilkhanate-ilkhanate.png", "CK3 Ilkhanate"),
+    "ayyubid":   ("ck3", "k_egypt-egypt.png",
+                  "CK3 Egypt (gelar Ayyubiyah); Suriah sampai 1260"),
 }
 # Pihak yang lambangnya belum dinilai Skipper: slug nama file sendiri,
 # status UJI, ditolak mode final seperti aset UJI lain.
 PIHAK_UJI = {"venice", "genoa", "norway", "lithuania", "golden-horde",
-             "ilkhanate"}
+             "ilkhanate", "ayyubid"}
 LIC = {
     "ck3": ("Game art (c) Paradox Interactive, copied from "
             "ck3db.com (unofficial fan reference; site terms: "

@@ -280,5 +280,16 @@
     "party": "venice",
     "game": "ck3",
     "asset": "d_venice-venice.png"
+  },
+  {
+    "name": "20261229-umum-shield-ayyubid-flag-coa-alpha.png",
+    "size": 19491,
+    "sha256": "ef77380632dac71d0f339e8fc5c8c6426d1e300b6e3030d390abaf7ee28f8cb6",
+    "licence": "Game art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+    "status": "UJI pending Skipper: bentuk shield terkunci, lambang pihak ini belum dilihat; credit both fan source and Paradox mention",
+    "source": "CK3 Egypt (gelar yang dipegang Ayyubiyah); asset ../coa/result/k_egypt-egypt.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
+    "party": "ayyubid",
+    "game": "ck3",
+    "asset": "k_egypt-egypt.png"
   }
 ]

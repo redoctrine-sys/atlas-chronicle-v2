@@ -1,5 +1,12 @@
 # Changelog — troop
 
+## [1.6.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").
+- What: blok mengepung: cek_kepung (cincin tertutup, bersumber), aturan 'Blok mengepung'; kalimat basi 'blok troop belum digambar' dibetulkan.
+- Why: pengepungan Baghdad di P04
+- Tests: test_prolog_versi_2 4/4; gate 04 atas plan versi 2: 0 FAIL, sisanya HELD aset UJI
+
 ## [1.5.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

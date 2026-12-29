@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.36.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").
+- What: wash padam tepat di kata VO (kata_pemicu_hilang, batas 2-5 detik tetap); satu baris VO boleh dibagi dua beat; kota sejak zoom menengah (tampil_sejak_span); blok mengepung; syarat 23 label tidak lagi mengenai war/micro; war/micro dinyatakan 'cut', sebelumnya 'still' sehingga selalu ditolak renderer.
+- Why: prolog versi 1 terkunci tidak dihapus; versi 2 = data peta benar + tiga tambahan berizin
+- Tests: test_prolog_versi_2 4/4; gate 04 atas plan versi 2: 0 FAIL, sisanya HELD aset UJI
+
 ## [1.35.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

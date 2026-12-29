@@ -448,7 +448,22 @@ class Adapter:
                 break
             kata_ts = unit.get("kata_ts") or []
             words = [norm(k.get("kata", "")) for k in kata_ts]
-            for i in range(len(words) - len(target) + 1):
+            awal = 0
+            if beat.get("vo_potongan") and offset == 0.0:
+                # Satu baris VO dibagi dua beat (`vo_potongan: true`):
+                # detik lokal dihitung dari kata pertama beat ini,
+                # bukan dari awal baris.
+                buka = [norm(w) for w in
+                        str(beat.get("vo") or "").split()][:3]
+                awal = next((i for i in range(1, len(words))
+                             if buka and words[i:i + len(buka)] == buka),
+                            None)
+                if awal is None:
+                    raise TolakBeat(
+                        f"{kode}: vo_potongan, tetapi awal vo beat tidak "
+                        f"ada di kata_ts {code}")
+                offset = -float(kata_ts[awal]["mulai_s"])
+            for i in range(awal, len(words) - len(target) + 1):
                 if words[i:i + len(target)] == target:
                     est = kata_ts[i].get("ts_sumber") \
                         == "estimated"
@@ -472,6 +487,24 @@ class Adapter:
             f"estimated proporsional {detik}s (kata_ts VO 02 "
             "tidak ada/tidak cocok)")
         return detik, True
+
+    def hilang_di_kata(self, kode, beat, area, kata):
+        """Wash mulai pudar tepat di `kata` VO (prolog P04:
+        "surrendered"). Tampil penuh 2-5 detik tetap berlaku (vonis 4):
+        di luar itu shot plan yang diatur ulang, bukan aturannya."""
+        import grammar_temporal_30s as grammar
+        z = beat.get("zoom") or {}
+        settle = 1 / FPS_KANONIK if z.get("gerak") == "tahan" else \
+            float(z.get("mulai_detik") or 0) \
+            + float(z.get("durasi_detik") or 0)
+        detik, _est = self.disebut_vo(kode, beat, kata)
+        lama = round(detik - grammar.timing_wash(area, settle)[
+            "penuh_detik"], 3)
+        if not 2 <= lama <= 5:
+            raise TolakBeat(
+                f"{kode}: wash {area['negara']!r} padam di kata {kata!r} "
+                f"= {lama} detik sesudah penuh, wajib 2-5 detik")
+        area["hilang_setelah_detik"] = lama
 
     def geometri(self, kode, beat, asal):
         """labels/pin/jalan inline atau dataset_geometri_ref."""
@@ -679,6 +712,9 @@ class Adapter:
                     "hilang_setelah_detik":
                         w["hilang_setelah_detik"],
                     "status_kunci": MASK_STATUS_KUNCI}
+            if w.get("kata_pemicu_hilang"):
+                self.hilang_di_kata(kode, beat, area,
+                                    w["kata_pemicu_hilang"])
             mpr = mr.get("mask_panel_ref")
             if mpr is not None:
                 if len(mpr) == 1 and len(panel) == 2 \
@@ -781,6 +817,10 @@ class Adapter:
                     l["skala"] = 1.2
                 l.pop("sudut_tactical", None)
             elif l["kelas"].startswith("kota-"):
+                if rel_blok.blok_prolog(self.plan.get("blok")):
+                    # plakat semua kota besar milik model prolog
+                    out.append(l)
+                    continue
                 n = fakta_peta.nama_baku(l["teks"])
                 l["sorot"] = l["teks"] == db.get("subjek_kota") \
                     or n in disebut
@@ -839,7 +879,7 @@ class Adapter:
                     "xy_panel": xy, "xy_panel_tactical": xy_t}
             for f in ("sudut", "sudut_tactical", "tinggi",
                       "tinggi_tactical", "bertahan", "sorot",
-                      "tinta", "skala"):
+                      "tinta", "skala", "tampil_sejak_span"):
                 if lab.get(f) is not None:
                     item[f] = lab[f]
             # Banner-nama country label (vonis Skipper
@@ -895,6 +935,8 @@ class Adapter:
         min_frame = min(p["frame_km"] for p in panel)
         if min_frame < FRAME_KM_KAYA \
                 and len(labels) < LABEL_KAYA_MIN \
+                and (beat.get("zoom") or {}).get("jenis") not in (
+                    "war", "micro") \
                 and not (beat.get("data_blok") or {}).get("label_alam"):
             raise TolakBeat(
                 f"{kode}: label {len(labels)} < "
@@ -922,8 +964,9 @@ class Adapter:
                     "xy_panel": xy, "xy_panel_tactical": xy}
             if p.get("tinggi_tactical") is not None:
                 item["tinggi_tactical"] = p["tinggi_tactical"]
-            if p.get("bertahan") is not None:
-                item["bertahan"] = p["bertahan"]
+            for f in ("bertahan", "tampil_sejak_span"):
+                if p.get(f) is not None:
+                    item[f] = p[f]
             pin.append(item)
         jalan = None
         if geo.get("jalan"):
@@ -1386,8 +1429,10 @@ class Adapter:
                 continue
             if p.get("wujud") == "blok":
                 galat = validasi_blok(p, beat.get("vo"))
+                galat += troop_pakai.cek_kepung(beat)
                 if p.get("gerak") is not True \
-                        and p.get("kontak") is not True:
+                        and p.get("kontak") is not True \
+                        and p.get("mengepung") is not True:
                     galat.append(
                         f"pasukan {p.get('pihak')!r} diam tanpa "
                         "kontak: garnisun diam tidak digambar")
@@ -1923,7 +1968,7 @@ class Adapter:
                 "vo": beat.get("vo") or "",
                 "kontak": bool(kontak_tanda),
                 "kontak_tanda": kontak_tanda,
-                "transisi": "still"})
+                "transisi": "cut"})
             if chip or subtitle:
                 self.report["not_measured"].append(
                     f"{kode}: chip/subtitle beat still peta "

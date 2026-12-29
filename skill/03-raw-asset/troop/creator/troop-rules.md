@@ -64,7 +64,22 @@ titik awal.
 ## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
 
 - `scripts/troop_pakai.py`: pasukan `wujud: blok` wajib `kata_pemicu` yang ada di VO (gate 04 + adapter). Adapter menolak blok diam tanpa `gerak`/`kontak` (garnisun tidak digambar).
-- Blok troop BELUM digambar renderer sah: mode final menolak beat-nya, mode uji melaporkannya "TIDAK ADA di frame". Ukuran troop war/micro tidak diubah di sini (lane terpisah).
+- Blok troop digambar renderer war/micro (`troop_pakai.gambar_blok`,
+  lima varian) sejak motion 1.34; ukurannya tidak diubah di sini.
+
+### Blok mengepung (prolog P04, 2026-12-29)
+
+[Skipper 2026-12-29 12:31 WIB "Tambahkan ketiganya"] Pasukan yang
+sedang mengepung bukan garnisun diam. Tandai `mengepung: true` dan isi
+`kepung {kota, lonlat, pihak_dikepung, sumber}` di beat-nya.
+`troop_pakai.cek_kepung` (gate 04 + adapter) menolak:
+
+- cincin terbuka: celah antarblok lebih dari 75 derajat [TEST]
+  (constraint-rules "A siege must be encircled");
+- letak pengepung tanpa sumber. Arah yang tidak bersumber: cincin
+  tanpa panah;
+- pihak yang dikepung memakai tanda ini.
+
 ## Ukuran troop vs kastil [vonis Skipper 2026-12-28 20:23 WIB]
 
 Vonis persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map".

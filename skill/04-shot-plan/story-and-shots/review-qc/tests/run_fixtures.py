@@ -858,8 +858,12 @@ def main():
         for u in v["unit"]:
             if u["id_baris"] == "B1-01": u["teks_kanon"] = teks
         rc, out = probe(manifest=m, vo_m=v)
-        expect("04-H ayyubid+france evidenced in VO PASS (alias luar 18)",
-               rc == 0 and "not evidenced" not in out, out)
+        # Perisai Ayyubid ada sejak 2026-12-29 tetapi masih UJI: nama
+        # di VO terbukti, final tetap HELD sampai Skipper melihatnya.
+        expect("04-H ayyubid+france evidenced in VO, lambang UJI HELD",
+               rc != 0 and "not evidenced" not in out
+               and "'ayyubid' masih UJI" in out
+               and "\nFAIL " not in out, (rc, out[-900:]))
         m = copy.deepcopy(good); v = copy.deepcopy(vo)
         teks = "In Baghdad, a song rose over the river."
         m["beats"][1]["vo"] = teks

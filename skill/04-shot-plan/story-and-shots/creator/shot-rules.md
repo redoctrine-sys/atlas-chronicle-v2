@@ -97,6 +97,11 @@ nothing below decides a pending verdict.
   yet (`siapkan_prolog.py` reads production data outside the
   repo), so the example is declared an example, never passed
   off as the locked prologue plan.
+  Versi 2 (UJI, P01-P04, naskah v2.10, izin Skipper 2026-12-29
+  12:29 dan 12:31 WIB):
+  `result/shot-manifest/20261229-baghdad-story-and-shots-shot-manifest-prolog-versi-2-uji-v1.0.0.json`.
+  Aturan isinya: environment-rules "Prolog versi 2"; VO P01-P04
+  belum direkam, jadi durasinya perkiraan.
 - Enforcement is the existing render path, not a new orphan:
   `shotplan_check.py` is G-SHOT, called before contact sheets
   and render; a render-stage PASS writes the hash-bound bukti

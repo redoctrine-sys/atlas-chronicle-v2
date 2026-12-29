@@ -261,7 +261,7 @@ from shield_flag_coa import (PIHAK_UJI,  # B4/C1 PARTIES
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "kepung" / "creator"
                        / "scripts"))
-from kepung_pakai import (validasi_ford_skematik,  # noqa: E402
+from kepung_pakai import (konteks_kepung, validasi_ford_skematik,  # noqa: E402
                           validasi_kepung)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "panah-contact" / "creator"
@@ -1020,8 +1020,8 @@ def check_lane_a(k, b, stage, fails, warns, held,
                     fails.append(f"{k}: {g} (kepung-rules "
                                  "Kapan dipakai)")
             else:
-                for g in validasi_kepung(s, b.get("vo"),
-                                         zoom_jenis):
+                for g in validasi_kepung(s, b.get("vo"), zoom_jenis,
+                                         konteks=konteks_kepung(b)):
                     fails.append(f"{k}: {g} (kepung-rules "
                                  "Kapan dipakai)")
         if jenis in SIMBOL_PANAH:

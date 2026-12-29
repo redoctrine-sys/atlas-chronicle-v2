@@ -100,8 +100,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
 from flag_izin import cek_flag, cek_flag_izin  # noqa: E402
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "kepung"
                        / "creator" / "scripts"))
+import mesin_pakai  # noqa: E402
 from kepung_pakai import (JENIS_KEPUNG, aset_persis_jenis,  # noqa: E402
-                          validasi_kepung)
+                          konteks_kepung, validasi_kepung)
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "panah-contact"
                        / "creator" / "scripts"))
 from contact_pakai import (UKURAN_DEFAULT, entri_manifest,  # noqa: E402
@@ -1168,8 +1169,13 @@ class Adapter:
                     or s.get("jenis") not in JENIS_KEPUNG:
                 continue
             jenis = s["jenis"]
-            galat = validasi_kepung(s, beat.get("vo"),
-                                    zoom_jenis)
+            konteks = konteks_kepung(beat)
+            galat = validasi_kepung(s, beat.get("vo"), zoom_jenis,
+                                    konteks=konteks)
+            if (s.get("muncul") or s.get("lempar")) \
+                    and not gerak_pakai.punya(beat):
+                galat.append("muncul/lempar hanya di beat bergerak "
+                             "(langkah atau gerak_peta)")
             if galat:
                 raise TolakBeat(f"{kode}: " + "; ".join(galat))
             path, _e, status = self.resolve(
@@ -1192,7 +1198,11 @@ class Adapter:
                 "tinggi": s["tinggi"],
                 "kata_pemicu": s["kata_pemicu"],
                 "vo": beat.get("vo") or "",
-                "zoom_jenis": zoom_jenis})
+                "zoom_jenis": zoom_jenis,
+                **({"sumber": s["sumber"], "konteks": konteks}
+                   if s.get("sumber") else {}),
+                **mesin_pakai.item(s, lambda q: xy_dari_lonlat_panel(
+                    q[0], q[1], panel[0]))})
         return out
 
     def ikon(self, kode, beat, asal):
@@ -1600,6 +1610,9 @@ class Adapter:
                 raise TolakBeat(f"{kode}: " + "; ".join(galat))
         self._pasang_hadap(kode, beat, panel[0], troop)
         d = self._entri_denah(panel[0])
+        if d and any(isinstance(s, dict) and s.get("jenis")
+                     == "mesin-kepung" for s in beat.get("simbol") or []):
+            out["tembok_xy"] = self._denah(kode, panel[0])[0]
         if d.get("sungai_px"):
             px, k = self._px_denah(d, panel[0])
             out["sungai"] = {"garis_xy": [[px(q) for q in g]

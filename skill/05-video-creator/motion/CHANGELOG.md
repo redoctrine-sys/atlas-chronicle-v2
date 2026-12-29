@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.43.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 17:34 WIB: "oh iya di trebuchet dll bisa gak dipakai? di raw asset ada"; 17:35 WIB "Boleh", atas aturan trebuchet boleh muncul di pengepungan yang sumbernya mencatat alat itu [LOCKED]. Rupa dan geraknya [UJI].
+- What: Adapter dan renderer menggambar mesin-kepung di beat bergerak; ponton, tanggul, ikon, dan banner tetap ditolak di sana.
+- Why: kepung-rules "Mesin kepung di beat bergerak".
+- Tests: kepung/review-qc/tests/test_kepung_pakai.py (sumber, waktu, letak, gambar; lulus dan gagal), test_kepung_renderer, test_gerak_peta.
+
 ## [1.42.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan"; 17:10 WIB "terlalu cepat pergerakannya, dan juga arah sudut miring block pasukan aneh. tidak searah menghadap target (castle) atau pasukan)"; ukuran: 17:25 WIB "oke boleh, kunci" [LOCKED]. Arah, kecepatan: 17:34 WIB "video uji mu keduanya oke" [LOCKED].

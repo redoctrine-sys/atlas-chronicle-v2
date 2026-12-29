@@ -509,7 +509,11 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   (`20261226-umum-kepung-<jenis>-alpha.png`). Adapter
   memetakannya ke beat still `kepung[]{jenis,aset,aset_ref,
   xy,tinggi,kata_pemicu,vo,zoom_jenis}` + asal_aset; beat
-  kontinu ber-simbol kepung ditolak jelas. Panah on
+  kontinu ber-simbol kepung ditolak jelas.
+  Mesin-kepung boleh ber-`kata_pemicu` pengepungan ("siege") bila punya
+  `sumber {kota, tahun, rujukan, kutipan}` dan beat-nya punya
+  `kepung.kota`; di beat bergerak ditambah `muncul {kata, geser}` dan
+  opsional `lempar [{ke_lonlat, mulai, lama}]` (kepung-rules). Panah on
   prolog/rel FAILs, on kontinu WARNs [TEST].
   Contact [vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag", satu definisi
   `03-raw-asset/panah-contact/creator/scripts/contact_pakai.py`]:

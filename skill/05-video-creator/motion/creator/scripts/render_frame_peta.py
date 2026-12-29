@@ -98,6 +98,7 @@ deklarasi_layer, bukti_piksel, provenance) dan menolak
 (exit 1) bila gate piksel/deklarasi FAIL.
 """
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -136,6 +137,7 @@ _KEPUNG = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset", "kepung",
     "creator", "scripts"))
 sys.path.insert(0, _KEPUNG)
+import mesin_pakai  # noqa: E402
 from kepung_pakai import validasi_kepung  # noqa: E402
 sys.path.insert(0, _HERE)
 import ikon_gambar  # noqa: E402
@@ -289,7 +291,8 @@ def _validasi_kepung_beat(beat):
         galat += validasi_kepung(
             it, it.get("vo") or beat.get("vo"),
             it.get("zoom_jenis") or zoom_beat,
-            aset_field="aset", cek_lonlat=False)
+            aset_field="aset", cek_lonlat=False,
+            konteks=it.get("konteks"))
         xy = it.get("xy")
         if not (isinstance(xy, (list, tuple)) and len(xy) == 2
                 and all(isinstance(v, (int, float))
@@ -550,6 +553,9 @@ def render_beat_peta(beat, akar=".", mode_uji=False, tanpa_troop=False):
                         "kepung %s alpha sudut tidak bersih "
                         "%r; aset terkunci alpha terpisah "
                         "sudut 0" % (it.get("jenis"), sudut))
+                if it.get("jenis") == "mesin-kepung":
+                    im = mesin_pakai.gambar(
+                        aset(it["aset"]), int(it.get("tinggi", im.height)))
             else:
                 im = Image.open(aset(it["aset"])).convert("RGBA")
             t = int(it.get("tinggi", im.height))
@@ -1011,14 +1017,35 @@ def kotak_label(beat):
 def cek_gerak(beat, akar="."):
     """[pesan] letak gerak di layar: sungai, nama kota, legend, tulisan
     AI, tepi layar. Dipanggil adapter dan renderer."""
-    if any(beat.get(k) for k in ("kepung", "ikon", "banner")):
+    mesin = beat.get("kepung") or []
+    if beat.get("ikon") or beat.get("banner") \
+            or any(k.get("jenis") != "mesin-kepung" for k in mesin):
         return ["beat bergerak (langkah/gerak_peta) belum bisa bersama "
-                "simbol kepung, ikon, atau banner; panahnya ditulis di "
+                "ponton, tanggul, ikon, atau banner; panahnya ditulis di "
                 "pasukan[].langkah[].panah"]
     pelat = still_pakai.pelat_layar((LEBAR_FRAME, TINGGI_FRAME))[1] \
         if beat.get("label_ai") else None
-    return gerak_pakai.cek_layar(beat, _base_beat(beat, akar),
-                                 kotak_label(beat), pelat)
+    label = kotak_label(beat)
+    galat = gerak_pakai.cek_layar(beat, _base_beat(beat, akar), label, pelat)
+    if mesin:
+        dur, level = float(beat["durasi_detik"]), beat["zoom_jenis"]
+        gp = beat.get("gerak_peta") or {}
+
+        def blok(t):
+            return None if t > dur else [
+                (it.get("unit_id") or it["pihak"],
+                 gerak_pakai._kotak(it, t, level))
+                for it in beat.get("troop") or []
+                if gerak_pakai.tampak(it, t) >= 1]
+        galat += mesin_pakai.cek_letak(
+            mesin, lambda p: _path_aset(p, akar), blok,
+            [("nama %r" % n, k) for n, k in label]
+            + ([("tulisan AI generated", pelat)] if pelat else [])
+            + ([("legend", gerak_pakai.LEGENDA)]
+               if beat.get("legend") else []),
+            gp.get("tembok_xy"), float(beat.get("skala_akhir") or 1.0),
+            gerak_pakai.air_denah(gp["sungai"]) if gp.get("sungai") else None)
+    return galat
 
 
 class _PetaGerak:
@@ -1034,7 +1061,8 @@ class _PetaGerak:
         gp = beat.get("gerak_peta") or {}
         blok = beat.get("troop") or []
         polos = {k: v for k, v in beat.items()
-                 if k not in ("troop", "labels", "kontak", "kontak_tanda")}
+                 if k not in ("troop", "labels", "kontak", "kontak_tanda",
+                              "kepung")}
         self.dasar, _ = render_beat_peta(polos, akar, mode_uji=mode_uji)
         if self.dasar.shape[:2] != (TINGGI_FRAME, LEBAR_FRAME):
             raise ValueError("base beat bergerak bukan 1920x1080; isi "
@@ -1056,6 +1084,8 @@ class _PetaGerak:
                 p, akar), beat.get("labels"), beat["frame_km"])
             self.tanda.append((it.get("muncul_detik") or 0.0,
                                Image.fromarray(lapis)))
+        self.mesin = beat.get("kepung") or []
+        self.buka = functools.partial(_path_aset, akar=akar)
         self.panah = any(s.get("panah") for b in blok
                          for s in gerak_pakai.langkah_item(b))
 
@@ -1068,6 +1098,7 @@ class _PetaGerak:
             gerak_pakai.gambar_panah(lapis, self.blok.items, t, self.level)
             im.paste(lapis, (0, 0), lapis)
         self.blok.tempel(im, t)
+        mesin_pakai.tempel(im, self.mesin, t, self.buka)
         for muncul, lapis in self.tanda:
             a = min(1.0, max(0.0, (t - muncul) / 0.15))
             if a > 0:

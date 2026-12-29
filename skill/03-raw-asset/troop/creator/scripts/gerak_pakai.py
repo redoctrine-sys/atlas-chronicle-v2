@@ -22,6 +22,7 @@ _RAW = _HERE.parents[3]
 for _k in ("kepung", "panah-gerak"):
     sys.path.insert(0, str(_RAW / _k / "creator" / "scripts"))
 sys.path.insert(0, str(_HERE.parent))
+import mesin_pakai  # noqa: E402
 import troop_pakai as tp  # noqa: E402
 from kepung_pakai import kata_di_teks, lonlat_sah  # noqa: E402
 from panah_pakai import KATA as KATA_PANAH  # noqa: E402
@@ -169,6 +170,7 @@ def siapkan(beat, waktu=None):
                      "pasukannya bertemu")
     if gp.get("kota_jatuh") is not None:
         galat += _kota_jatuh(b, gp["kota_jatuh"], pas, dur, w)
+    galat += mesin_pakai.siapkan(b, dur, w)
     if not galat:
         galat += _panah_sekaligus(pas)
         if gp.get("bertahap"):

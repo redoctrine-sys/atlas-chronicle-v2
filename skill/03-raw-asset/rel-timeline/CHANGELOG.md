@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.11.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: rel_timeline_zoom_ke_world.py ditandai RIWAYAT dan berhenti sebelum jalan.
+- Why: R-47: menunjuk collage v1.5.0 yang sudah dihapus.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [1.11.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

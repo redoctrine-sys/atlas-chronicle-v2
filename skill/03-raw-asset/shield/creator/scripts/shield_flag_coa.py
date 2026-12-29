@@ -70,7 +70,20 @@ PARTIES = {
                   "CK3 China hegemony (Song is the Chinese empire)"),
     "teutonic":  ("eu4", "TEU-teutonic-order.png",
                   "EU4 Teutonic Order (no CK3 title coat)"),
+    # Bentuk shield yang sama, disetujui Skipper 2026-12-29 10:51 WIB
+    # ("Setuju semua"); lambang tiap pihak UJI sampai dilihatnya.
+    "venice":    ("ck3", "d_venice-venice.png", "CK3 Venice"),
+    "genoa":     ("ck3", "k_genoa-genoa.png", "CK3 Genoa"),
+    "norway":    ("ck3", "k_norway-norway.png", "CK3 Norway"),
+    "lithuania": ("ck3", "k_lithuania-lithuania.png", "CK3 Lithuania"),
+    "golden-horde": ("ck3", "e_golden_horde-golden-horde.png",
+                     "CK3 Golden Horde"),
+    "ilkhanate": ("ck3", "e_ilkhanate-ilkhanate.png", "CK3 Ilkhanate"),
 }
+# Pihak yang lambangnya belum dinilai Skipper: slug nama file sendiri,
+# status UJI, ditolak mode final seperti aset UJI lain.
+PIHAK_UJI = {"venice", "genoa", "norway", "lithuania", "golden-horde",
+             "ilkhanate"}
 LIC = {
     "ck3": ("Game art (c) Paradox Interactive, copied from "
             "ck3db.com (unofficial fan reference; site terms: "
@@ -190,14 +203,16 @@ def render(party):
 
 
 def out_name(party):
+    if party in PIHAK_UJI:
+        return f"20261229-umum-shield-{party}-flag-coa-alpha.png"
     return f"20261226-baghdad-shield-{party}-flag-coa-alpha.png"
 
 
-def write_alpha(alpha_dir):
+def write_alpha(alpha_dir, hanya=None):
     alpha_dir = Path(alpha_dir)
     alpha_dir.mkdir(parents=True, exist_ok=True)
     entries = []
-    for party in sorted(PARTIES):
+    for party in sorted(hanya or PARTIES):
         game, fname, note = PARTIES[party]
         dest = alpha_dir / out_name(party)
         render(party).save(dest, "PNG")
@@ -207,7 +222,11 @@ def write_alpha(alpha_dir):
             "size": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
             "licence": LIC[game],
-            "status": ("[LOCKED Skipper 2026-12-26] shield = "
+            "status": ("UJI pending Skipper: bentuk shield terkunci, "
+                       "lambang pihak ini belum dilihat; credit both "
+                       "fan source and Paradox mention")
+            if party in PIHAK_UJI else
+                      ("[LOCKED Skipper 2026-12-26] shield = "
                        "flag/coa CK3-EU4 asset; credit both fan "
                        "source and Paradox mention"),
             "source": (f"{note}; asset "
@@ -238,7 +257,7 @@ def sheet(path):
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 19)
     except OSError:
         f_big = f_mid = f_sm = ImageFont.load_default()
-    d.text((48, 32), "SHIELD baru — flag/coa CK3-EU4 (18 pihak)",
+    d.text((48, 32), f"SHIELD baru — flag/coa CK3-EU4 ({len(parties)} pihak)",
            fill=(40, 30, 20), font=f_big)
     d.text((48, 88),
            "Shield kita diganti pakai aset flag/coa ini "
@@ -267,6 +286,8 @@ def sheet(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--alpha-dir", default="")
+    ap.add_argument("--hanya", action="append",
+                    help="pihak tertentu saja (boleh diulang)")
     ap.add_argument("--sheet", default="")
     ap.add_argument("--manifest-entries", default="",
                     help="write JSON entries for the alpha files here")
@@ -274,7 +295,7 @@ def main():
     if not args.alpha_dir and not args.sheet:
         ap.error("give --alpha-dir and/or --sheet")
     if args.alpha_dir:
-        entries = write_alpha(args.alpha_dir)
+        entries = write_alpha(args.alpha_dir, args.hanya)
         if args.manifest_entries:
             Path(args.manifest_entries).write_text(
                 json.dumps(entries, indent=1, ensure_ascii=False) + "\n")

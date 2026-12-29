@@ -256,7 +256,8 @@ import troop as _troop  # noqa: E402  batas ukuran troop vs kastil
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "shield" / "creator"
                        / "scripts"))
-from shield_flag_coa import validasi_coa_party  # B4/C1 PARTIES
+from shield_flag_coa import (PIHAK_UJI,  # B4/C1 PARTIES
+                             validasi_coa_party)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "kepung" / "creator"
                        / "scripts"))
@@ -272,10 +273,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "05-video-creator" / "motion" / "creator"
                        / "scripts"))
 import kemampuan_renderer as _kemampuan  # noqa: E402  tabel Opus 2026-12-28
-for _k in ("ship", "panah-gerak", "shield", "troop", "rel-timeline"):
+for _k in ("ship", "panah-gerak", "shield", "troop", "rel-timeline",
+           "data-sheets"):
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                            / "03-raw-asset" / _k / "creator"
                            / "scripts"))
+import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
 from panah_pakai import validasi_jumlah, validasi_panah  # noqa: E402
 from shield_pakai import validasi_shield  # noqa: E402
@@ -389,7 +392,7 @@ KREDIT_GAME = {"ck3", "eu4", "keduanya", "tidak"}
 RUTE_ASET = {"pakai-ulang", "tumpuk-kode", "render-data", "generate",
              "cari-footage", "belum-ada"}
 KARTU_VARIAN = {"t3", "tokoh-a", "tokoh-b", "p3", "a3",
-                "tree", "rantai", "scroll"}
+                "tree", "rantai", "scroll", "quote"}
 MODE_STILL = {"fullscreen", "popup", "rel", "scroll", "artefak"}
 ANCHOR_PLACEHOLDER = {"-", "—", "–", "?", "tbd", "unknown", "belum",
                       "belum ada", "none", "null", "n/a", "x", "xx"}
@@ -738,6 +741,10 @@ def check_furniture(k, b, fails, warns, held, stage):
     # font teks polos negara di world map zoom kontinu;
     # label wilayah/laut/geografi tetap teks polos.
     _cek_banner_nama(k, b.get("labels"), b, fails)
+    for _p in sorted(pihak_uji_beat(b)):
+        (held if stage == "render" else warns).append(
+            f"{k}: lambang pihak {_p!r} masih UJI (shield_flag_coa."
+            "PIHAK_UJI): HELD sampai dilihat Skipper")
     simbol_jenis = {s.get("jenis") for s in b["simbol"]
                     if isinstance(s, dict)} \
         if isinstance(b.get("simbol"), list) else set()
@@ -1207,6 +1214,10 @@ def check_lane_a(k, b, stage, fails, warns, held,
     elif b.get("peran") == "data":
         warns.append(f"{k}: data beat without kartu{{varian,border,"
                      "peletakan}} (form NOT MEASURED) [TEST: warns]")
+    if b.get("peran") == "data" and not b.get("celah_aset"):
+        # celah_aset tertulis = HELD di jalur aset, bukan dua kali
+        for g in data_pakai.kurang_data(b):
+            _kurang(stage, fails, warns, f"{k}: {g}")
     mode_still = b.get("mode_still")
     if mode_still is not None and mode_still not in MODE_STILL:
         fails.append(f"{k}: mode_still {mode_still!r} not in "
@@ -1591,6 +1602,20 @@ def _cek_geo_mask(k, negara, ref, assets):
         return []
     return [f"{k}: {g}" for g in
             cek_geo(geo_dari_entri(entri), f"{negara!r} {ref!r}")]
+
+def pihak_uji_beat(simpul):
+    """Pihak ber-lambang UJI yang disebut beat (party/pihak/negara)."""
+    out = set()
+    if isinstance(simpul, dict):
+        for kunci in ("party", "pihak", "negara"):
+            v = simpul.get(kunci)
+            if isinstance(v, str) and v.strip().lower() in PIHAK_UJI:
+                out.add(v.strip().lower())
+        simpul = list(simpul.values())
+    if isinstance(simpul, list):
+        for v in simpul:
+            out |= pihak_uji_beat(v)
+    return out
 
 def _cek_banner_nama(k, labels, b, fails):
     """Aturan plakat banner-nama untuk label inline maupun dataset."""
@@ -2381,7 +2406,8 @@ def check_deklarasi_layer(k, b, stage, fails, warns):
     for pesan in cek_deklarasi_layer(b.get("deklarasi_layer")):
         fails.append(f"{k}: {pesan}")
 
-def check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets=None):
+def check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets=None,
+                                 held=None):
     """Skema kanonik 04-08 (P0-5/P0-7), satu fungsi bersama
     gate 08 di model_30s.py. Beat peta zoom kontinu wajib
     model_acuan + deklarasi_model_30s lengkap (FAIL semua
@@ -2396,7 +2422,10 @@ def check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets=None):
                 z.get("jenis"), b.get("model_acuan"),
                 b.get("deklarasi_model_30s"), b.get("frame_km")):
             fails.append(f"{k}: {pesan}")
-        if b.get("cek_sonnet_1_9"):
+        # Tanda cek_sonnet_1_9 tidak menentukan: beat zoom kontinu
+        # tanpa tanda tetap dicek (R-42): HELD di render, WARN sheet.
+        _tanda = bool(b.get("cek_sonnet_1_9"))
+        if _tanda or "kontinu" in str(z.get("jenis")):
             _geo = b
             if b.get("dataset_geometri_ref"):
                 _entry = (assets or {}).get(b["dataset_geometri_ref"]) or {}
@@ -2410,7 +2439,9 @@ def check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets=None):
                     world_furniture=b.get("world_furniture"),
                     wajib_tanggal=bool(b.get("chip_tanggal_wajib")),
                     data_blok=b.get("data_blok")):
-                fails.append(f"{k}: Sonnet 1-9: {pesan}")
+                (fails if _tanda else held if stage == "render"
+                 and held is not None else warns
+                 ).append(f"{k}: Sonnet 1-9: {pesan}")
         if b.get("banner"):
             warns.append(f"{k}: banner[] field atas deprecated; "
                          "skema kanonik 04-08 pasukan[].banner"
@@ -3003,6 +3034,43 @@ def _teks_isi(v):
     return isinstance(v, str) and bool(v.strip())
 
 
+# {kode beat/baris: {"tanam": {id}, "bayar": {id}}} dari --plan-lain.
+JANJI_PLAN_LAIN = {}
+
+
+def muat_plan_lain(paths):
+    """Isi JANJI_PLAN_LAIN dari shot plan blok lain."""
+    JANJI_PLAN_LAIN.clear()
+    for p in paths or []:
+        with open(p, encoding="utf-8") as f:
+            for b in json.load(f).get("beats") or []:
+                payoff = b.get("payoff")
+                payoff = payoff if isinstance(payoff, dict) else {}
+                for kode in [b.get("kode"), *(b.get("baris") or [])]:
+                    if isinstance(kode, str):
+                        e = JANJI_PLAN_LAIN.setdefault(
+                            kode, {"tanam": set(), "bayar": set()})
+                        e["tanam"].add(b.get("tanam_janji"))
+                        e["bayar"].add(payoff.get("janji_id"))
+
+
+def _janji_blok_lain(jid, fld, kode):
+    """Pesan bila janji lintas blok tidak terbukti, None bila cocok."""
+    e = JANJI_PLAN_LAIN.get(kode)
+    if e is None:
+        blok = kode.rsplit("-", 1)[0]
+        ada = any(k.rsplit("-", 1)[0] == blok for k in JANJI_PLAN_LAIN)
+        return (f"janji {jid!r}.{fld} {kode!r} "
+                + (f"tidak ada di plan {blok}: janji tak terbayar/"
+                   "tertanam" if ada else
+                   f"di blok lain: plan {blok} belum diberikan "
+                   "(--plan-lain), belum dicek"))
+    if jid not in e[fld]:
+        return (f"janji {jid!r}.{fld} {kode!r} ada, tetapi beat itu tidak "
+                f"menyatakan {fld} {jid!r}")
+    return None
+
+
 def check_hook_janji_aksi(m, beats, warns):
     """WARN [TEST] hook/janji top-level + aksi_cerita/payoff beat."""
     hook = m.get("hook")
@@ -3063,7 +3131,8 @@ def check_hook_janji_aksi(m, beats, warns):
                              "Opus 2026-12-28: warns, does not hold "
                              "gate]")
     # Kode pembayar/penanam di blok ini wajib ada di plan ini; kode
-    # blok lain tidak bisa dicek dari satu plan (R-48).
+    # blok lain dicek ke --plan-lain (R-48). Tetap peringatan
+    # (keputusan Skipper 2026-12-29 10:51 WIB).
     kode_plan = {x for b in beats for x in
                  [b.get("kode"), *(b.get("baris") if isinstance(
                      b.get("baris"), list) else [])]
@@ -3084,6 +3153,11 @@ def check_hook_janji_aksi(m, beats, warns):
                              "ada di plan ini: janji tak terbayar/"
                              "tertanam [TEST 2026-12-29: warns, does "
                              "not hold gate]")
+            else:
+                pesan = _janji_blok_lain(j.get("id"), fld, isi)
+                if pesan:
+                    warns.append(pesan + " [TEST 2026-12-29: warns, "
+                                 "does not hold gate]")
     janji_map = {j["id"]: j for j in janji or []
                  if isinstance(j, dict) and _teks_isi(j.get("id"))}
     for b in beats:
@@ -3296,10 +3370,12 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
             fails.append(f"{k}: beat must be an object, got {b['_bukan_objek']}")
         if k in seen: fails.append(f"{k}: duplicate kode")
         seen.add(k)
-        for f in ("kode", "vo", "peran"):
+        quote = b.get("peran") == "data" \
+            and data_pakai.jenis_data(b) == "quote"   # tanpa VO
+        for f in ("kode", "peran") if quote else ("kode", "vo", "peran"):
             if not b.get(f): fails.append(f"{k}: mandatory field {f} missing/empty")
-        if not isinstance(b.get("baris"), list) or (not b["baris"] and b.get("peran") != "rel"):
-            fails.append(f"{k}: baris[] missing/empty (only rel beats may be empty)")
+        if not isinstance(b.get("baris"), list) or (not b["baris"] and b.get("peran") != "rel" and not quote):
+            fails.append(f"{k}: baris[] missing/empty (only rel beats and quote cards may be empty)")
         if b.get("peran") not in PERAN:
             fails.append(f"{k}: peran {b.get('peran')!r} invalid")
         elif _kemampuan.PERAN.get(b.get("peran")) == "tidak-tergambar":
@@ -3657,7 +3733,8 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
         tahun_terakhir = check_deklarasi_warna(
             k, b, stage, fails, warns, tahun_terakhir)
         check_deklarasi_layer(k, b, stage, fails, warns)
-        check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets)
+        check_model_30s_dan_subtitle(k, b, stage, fails, warns, assets,
+                                     held)
         check_lima_vonis_beat(k, b, ep2, stage, fails, warns)
         # Kartu tokoh / family-tree form vocabulary (data-sheets
         # §9/§10 locked forms; lane D2 contract entry).
@@ -4107,6 +4184,8 @@ def main():
     ap.add_argument("--stage", choices=("sheet", "render"), default="render")
     ap.add_argument("--script"); ap.add_argument("--vo-manifest")
     ap.add_argument("--asset-manifest", action="append", default=[])
+    ap.add_argument("--plan-lain", action="append", default=[],
+                    help="shot plan blok lain, untuk janji antarblok")
     ap.add_argument("--tulis-bukti", default="",
                     help="on render-stage PASS, write hash-bound "
                          "G-SHOT proof JSON here")
@@ -4125,6 +4204,7 @@ def main():
     try:
         m = json.load(open(a.manifest, encoding="utf-8"))
         script_bytes = open(a.script, "rb").read() if a.script else None
+        muat_plan_lain(a.plan_lain)
     except Exception as e:
         print(f"FAIL unreadable manifest/script: {e}")
         return 1

@@ -18,8 +18,8 @@ Two lanes (Skipper, 2026-12-25):
   `review-qc/support/` (recurring defects, open-source synthesis,
   beegnyc [TEST] review clusters), and
   `review-qc/scripts/video_qc.py` (technical QC evidence checked
-  against the 07-assembly report + sha256/bytes [TEST pending
-  Skipper ownership undecided; a missing/INCOMPLETE report
+  against the 07-assembly report + sha256/bytes [07 owns
+  and measures technical QC, 08 reads its report; a missing/INCOMPLETE report
   leaves the 07-report-only items NOT MEASURED, never PASS,
   and a measured [LOCKED] violation FAILs in 08 whoever owns
   the check]:
@@ -37,8 +37,8 @@ points at the violated item and gives the verdict.
 ## Inputs and outputs
 
 - In: rendered episode/block file **plus its `assembly_qc.py`
-  report** from `07-assembly` (technical-QC ownership [TEST
-  pending Skipper], undecided; when present the report must
+  report** from `07-assembly` (07 owns technical QC
+  [Skipper 2026-12-29]; when present the report must
   name this file by sha256 + bytes with consistent item
   lines, when absent/INCOMPLETE the 07-report-only items are
   NOT MEASURED, never PASS),

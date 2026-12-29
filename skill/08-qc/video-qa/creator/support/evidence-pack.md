@@ -68,7 +68,7 @@ those FAIL whatever the whitelist says. Without a whitelist
 file the technical script reports detector findings as WARN
 only and the gate is NOT MEASURED.
 
-## 07-assembly technical QC report [TEST pending Skipper ownership]
+## 07-assembly technical QC report [07 owns it, Skipper 2026-12-29]
 
 The pack carries the `assembly_qc.py` report for the exact file
 (`INFO sha256 ... bytes N` line, item lines, RESULT last).
@@ -77,7 +77,6 @@ this file, exactly one RESULT, and item lines consistent with
 it; RESULT FAIL or a defective/contradictory report (handwritten
 two-line PASS, PASS-then-FAIL, another file's sha256) FAILs.
 RESULT INCOMPLETE or a missing report leaves the items only
-07 holds NOT MEASURED (exit 3), never PASS — ownership stays
-[TEST pending Skipper], undecided, but unmeasured is not
+07 holds NOT MEASURED (exit 3), never PASS: unmeasured is not
 measured. A measured [LOCKED] violation FAILs in 08 whoever
 owns technical QC, even beside a PASS report.

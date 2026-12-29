@@ -189,11 +189,12 @@ tidak menurunkannya jadi WARN.
   label is readable at final size. A content defect first
   found here returns to continuity-review as a continuity finding,
   fixed in data/assets + skill, not re-judged as a new check here.
-- [TEST 2026-12-25, pending Skipper: technical-QC ownership
-  undecided] Who owns the assembled file's technical QC —
-  `07-assembly` (`assembly_qc.py` report) or video-qa — is
-  undecided and this skill does not decide it. Three things are
-  decided, because a gate that passes a damaged file is worse
+- [Skipper 2026-12-29 10:51 WIB "Setuju semua"]
+  `07-assembly` (`assembly_qc.py`) owns and measures the assembled
+  file's technical QC; video-qa reads that report and does not
+  measure the same item twice. Loudness/true peak come from a valid
+  RESULT PASS report for this exact file; they are measured in 08
+  only when no such report exists. Three things hold, because a gate that passes a damaged file is worse
   than no gate. (1) A measured violation of a [LOCKED] rule
   FAILs in 08 whoever owns the check: resolution against the
   declared episode lock, the master loudness lock owned by
@@ -208,8 +209,7 @@ tidak menurunkannya jadi WARN.
   per-segment A/V difference, 1-frame black at joins,
   designed-silence/quote exemptions, SRT vs manifest/locked
   script) are NOT MEASURED when the report is absent or RESULT
-  INCOMPLETE — never PASS; the ownership question staying
-  [TEST] does not turn unmeasured items into measured ones.
+  INCOMPLETE — never PASS.
   (3) [TEST] findings WARN and never hold the gate. The report
   itself is evidence, not confession: exactly one
   `INFO sha256 ... bytes N` line naming this file, exactly one
@@ -421,13 +421,12 @@ tidak menurunkannya jadi WARN.
   (noise floor calibrated to the episode's bed, not a universal
   number). Every detected interval is printed with its length,
   including short black intervals under the WARN threshold.
-  Loudness and true peak are measured against the master lock
+  Loudness and true peak (read from the 07 report) are judged against the master lock
   owned by `07-assembly` assembly-rules (an Atlas skill lock
   [LOCKED], not a YouTube rule; numbers pointed to there, never
   restated here); a measured
-  violation FAILs in 08 whoever owns technical QC — ownership
-  of the numbers stays with 07, enforcement of a measured
-  [LOCKED] violation does not wait for the ownership verdict. The cream/white
+  violation FAILs in 08 whoever owns technical QC — the numbers and
+  the measurement belong to 07. The cream/white
   edge-margin measurement is executed by `video_qc.py` on the
   assembled file; its numbers' one home is continuity-review
   rules, pointed to, never restated. The executor applies those

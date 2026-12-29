@@ -1678,3 +1678,10 @@ dan FAIL sumber jalan bukan slug wilayah beat / daftar kota
 khas wilayah lain. Dataset kota umum semua wilayah
 (`kota-koordinat-zoom-kontinu`) sah sebagai sumber daftar;
 daftar kota regional/lokal beat tetap milik blok itu.
+
+Wilayah yang belum punya data jalan sama sekali boleh dirender
+tanpa jalan (Skipper 2026-12-29 10:51 WIB, "Setuju semua"): beat
+menulis alasannya di `data_blok.jalan_tidak_ada` dan
+`sumber_jalan` dikosongkan. Alasan tertulis tidak menggantikan
+data yang ada: wilayah yang jalannya tersedia di road/result
+tetap wajib memakainya, dan jalan wilayah lain tetap FAIL.

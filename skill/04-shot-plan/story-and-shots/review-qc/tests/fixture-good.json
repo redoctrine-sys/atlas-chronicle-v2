@@ -542,7 +542,8 @@
       44.36,
       33.31
      ],
-     "proyeksi": "mercator"
+     "proyeksi": "mercator",
+     "sungai_ref": "env/world-vox"
     },
     {
      "base_ref": "env/world-vox",
@@ -558,7 +559,8 @@
       44.36,
       33.31
      ],
-     "proyeksi": "mercator"
+     "proyeksi": "mercator",
+     "sungai_ref": "env/world-vox"
     }
    ],
    "labels": [
@@ -637,7 +639,9 @@
      "offset_xy": [
       34,
       -20
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -646,7 +650,9 @@
       43.87,
       34.2
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -659,7 +665,9 @@
      "offset_xy": [
       -95,
       -32
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -668,7 +676,9 @@
       43.13,
       36.34
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -681,7 +691,9 @@
      "offset_xy": [
       85,
       -24
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -694,7 +706,9 @@
      "offset_xy": [
       -85,
       8
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -703,7 +717,9 @@
       45.43,
       35.56
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -716,7 +732,9 @@
      "offset_xy": [
       10,
       48
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -725,7 +743,9 @@
       48.51,
       34.8
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -734,7 +754,9 @@
       47.78,
       30.51
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -743,7 +765,9 @@
       48.67,
       31.32
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -752,7 +776,9 @@
       48.35,
       33.49
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -761,7 +787,9 @@
       46.42,
       33.64
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -774,7 +802,9 @@
      "offset_xy": [
       75,
       34
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -787,7 +817,9 @@
      "offset_xy": [
       70,
       24
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -800,7 +832,9 @@
      "offset_xy": [
       -85,
       28
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -813,7 +847,9 @@
      "offset_xy": [
       -65,
       58
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -822,7 +858,9 @@
       46.26,
       31.05
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -831,7 +869,9 @@
       47.15,
       31.84
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -840,7 +880,9 @@
       43.3,
       33.42
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -853,7 +895,9 @@
      "offset_xy": [
       -45,
       48
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -866,7 +910,9 @@
      "offset_xy": [
       -75,
       -38
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -875,7 +921,9 @@
       42.38,
       34.14
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -884,7 +932,9 @@
       43.49,
       35.03
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -897,7 +947,9 @@
      "offset_xy": [
       65,
       -38
-     ]
+     ],
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -906,7 +958,9 @@
       48.4,
       32.38
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -915,7 +969,9 @@
       40.21,
       37.91
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -924,7 +980,9 @@
       43.38,
       38.49
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -933,7 +991,9 @@
       46.29,
       38.08
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     },
     {
      "kelas": "kota-cerita",
@@ -942,7 +1002,9 @@
       47.98,
       29.38
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan"
     }
    ],
    "jalan": {
@@ -962,7 +1024,350 @@
      "tahun": 1258,
      "kata_pemicu_wash": "Baghdad"
     }
-   ]
+   ],
+   "pin": [
+    {
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "kelas": "kota-penting",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-besar.png",
+     "tinggi": 58
+    },
+    {
+     "teks": "Samarra",
+     "lonlat": [
+      43.87,
+      34.2
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Tikrit",
+     "lonlat": [
+      43.68,
+      34.61
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Mosul",
+     "lonlat": [
+      43.13,
+      36.34
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Kirkuk",
+     "lonlat": [
+      44.39,
+      35.47
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Erbil",
+     "lonlat": [
+      44.01,
+      36.19
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Sulaymaniyah",
+     "lonlat": [
+      45.43,
+      35.56
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Kermanshah",
+     "lonlat": [
+      47.06,
+      34.31
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Hamadan",
+     "lonlat": [
+      48.51,
+      34.8
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Basra",
+     "lonlat": [
+      47.78,
+      30.51
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Ahvaz",
+     "lonlat": [
+      48.67,
+      31.32
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Khorramabad",
+     "lonlat": [
+      48.35,
+      33.49
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Ilam",
+     "lonlat": [
+      46.42,
+      33.64
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Kut",
+     "lonlat": [
+      45.82,
+      32.51
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Hillah",
+     "lonlat": [
+      44.43,
+      32.48
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Karbala",
+     "lonlat": [
+      44.02,
+      32.61
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Najaf",
+     "lonlat": [
+      44.34,
+      31.99
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Nasiriyah",
+     "lonlat": [
+      46.26,
+      31.05
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Amarah",
+     "lonlat": [
+      47.15,
+      31.84
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Ramadi",
+     "lonlat": [
+      43.3,
+      33.42
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Fallujah",
+     "lonlat": [
+      43.78,
+      33.35
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Hit",
+     "lonlat": [
+      42.83,
+      33.64
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Haditha",
+     "lonlat": [
+      42.38,
+      34.14
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Baiji",
+     "lonlat": [
+      43.49,
+      35.03
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Sanandaj",
+     "lonlat": [
+      46.99,
+      35.31
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Dezful",
+     "lonlat": [
+      48.4,
+      32.38
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Diyarbakir",
+     "lonlat": [
+      40.21,
+      37.91
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Van",
+     "lonlat": [
+      43.38,
+      38.49
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Tabriz",
+     "lonlat": [
+      46.29,
+      38.08
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    },
+    {
+     "teks": "Kuwait",
+     "lonlat": [
+      47.98,
+      29.38
+     ],
+     "kelas": "kota-cerita",
+     "gelombang": "regional",
+     "aset_ref": "city-pin/pin-sedang.png",
+     "tinggi": 30
+    }
+   ],
+   "world_furniture": {
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
+   },
+   "data_blok": {
+    "wilayah": "baghdad",
+    "sumber_jalan": [
+     "baghdad-road-fixture.png"
+    ],
+    "sumber_daftar_kota": "kota-koordinat-zoom-kontinu-umum.csv",
+    "subjek_kota": "Baghdad"
+   }
   },
   {
    "kode": "B1-02",

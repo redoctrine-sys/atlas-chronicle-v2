@@ -142,10 +142,11 @@ from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
 from grammar_temporal_30s import muat_mask  # noqa: E402
 _RAW = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset"))
-for _k in ("rel-timeline", "still"):
+for _k in ("rel-timeline", "still", "data-sheets"):
     sys.path.insert(0, os.path.join(_RAW, _k, "creator", "scripts"))
 import rel_blok  # noqa: E402
 import still_pakai  # noqa: E402
+import data_pakai  # noqa: E402
 sys.path.insert(0, os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset", "flag",
     "creator", "scripts")))
@@ -1344,6 +1345,49 @@ def render_still_mp4(beat, akar, out_mp4, mode_uji=False):
                             "--out segmen.mp4 (beat berisi still)"}
 
 
+def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
+    """Beat data (kartu tokoh, scroll, lembar) -> mp4 bersih subtitle.
+    Gambar dan geraknya satu definisi di data_pakai.py (03)."""
+    tolak_flag(beat, (akar,))
+    _tolak_kepung_bukan_still(beat, "data")
+    _tolak_kontak_bukan_still(beat, "data")
+    mode_uji = _mode_uji(beat, mode_uji)
+    vonis = _validasi_lima_vonis(beat, mode_uji)
+    if beat.get("subtitle_terbakar") is True:
+        raise ValueError("segmen data bersih subtitle (burn-in 07)")
+    d = beat["data"]
+    dur = d.get("durasi_detik")
+    if not isinstance(dur, (int, float)) or isinstance(dur, bool) \
+            or not dur > 0:
+        raise ValueError("data durasi_detik %r invalid" % (dur,))
+    mesin = data_pakai.Data(
+        d, lambda p: Image.open(_path_aset(p, akar)))
+    n = round(dur * FPS_KANONIK)
+    if mesin.diam:
+        diam = np.asarray(mesin.frame_pada(0))
+        frames = (diam for _ in range(n))
+    else:
+        frames = (np.asarray(mesin.frame_pada(i / FPS_KANONIK))
+                  for i in range(n))
+    _tulis_mp4(frames, out_mp4, "data")
+    jeda = []
+    if d["jenis"] == "quote":
+        h = mesin.hening
+        jeda = [{"jenis": "silence", "mulai_detik": 0.0,
+                 "selesai_detik": h}] if h else []
+        jeda.append({"jenis": "quote", "mulai_detik": h,
+                     "selesai_detik": float(dur), "quote": d["teks"]})
+    return {"kode": beat.get("kode"), **vonis, "mode_data": d["jenis"],
+            "varian": d.get("varian"), "teks": d.get("teks"),
+            "asal_aset": beat.get("asal_aset") or [],
+            "durasi_detik": float(dur), "subtitle_terbakar": False,
+            "gerak": "turun-ke-nama" if d["jenis"] == "tokoh"
+                     and not mesin.diam else "tahan",
+            "fase_jeda": jeda,
+            "jalur_render": "render_frame_peta.py --beat beat.json "
+                            "--out segmen.mp4 (beat berisi data)"}
+
+
 def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
     """Segmen rel prolog -> mp4 1920x1080@24 bersih.
 
@@ -1572,7 +1616,8 @@ def main():
               len(deklarasi["cue_sfx"]), "cue SFX")
         return 0
     for _kunci, _fn in (("rel_blok", render_rel_blok_mp4),
-                        ("still", render_still_mp4)):
+                        ("still", render_still_mp4),
+                        ("data", render_data_mp4)):
         if not beat.get(_kunci):
             continue
         if not a.out.lower().endswith(".mp4"):

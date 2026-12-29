@@ -45,8 +45,8 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   directed gap, so directed durations (3 s silence, 7 s quote)
   stay exact. OPEN downstream (recorded 2026-12-26): 05
   adapter and 07 manifest check do not yet read
-  `jeda_antarunit_dtk`, 07 still parses plain `[NAPAS]` as
-  2.5 s, and 05 movement does not read `kata_ts.mulai_s` — a
+  `jeda_antarunit_dtk` (07 reads the plain `[NAPAS]` length from
+  this manifest's `napas_dtk` since 2026-12-29), and 05 movement does not read `kata_ts.mulai_s` — a
   manifest carrying `--jeda-antarunit` must not feed shot
   plan/assembly until those readers land. Measured
   basis: speed 92 on the episode 2 script read pace 2.315, opening

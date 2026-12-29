@@ -427,6 +427,8 @@ def main():
             b["frame_km"] = 800
             b["panel"] = copy.deepcopy(good["beats"][1]["panel"])
             b["labels"] = copy.deepcopy(good["beats"][1]["labels"])
+            for f in ("pin", "data_blok", "world_furniture"):
+                b[f] = copy.deepcopy(good["beats"][1][f])
             b.pop("mask_ref", None); b.pop("jalan", None)
             b["landmark_terrain"] = [{"jenis": "sungai",
                                       "nama": "Tigris",
@@ -905,10 +907,30 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-H engine efek belah-wilayah known, fills gap, PASS",
                rc == 0 and "does not fill" not in out, out)
+        # R-42: tanpa tanda cek_sonnet_1_9 pun cacatnya tertahan
+        m = copy.deepcopy(good)
+        assert "cek_sonnet_1_9" not in m["beats"][1]
+        m["beats"][1]["pin"] = []
+        rc, out = probe(manifest=m)
+        expect("04-H kontinu tanpa tanda Sonnet 1-9 tetap dicek",
+               "HELD B1-01: Sonnet 1-9: kota" in out, out)
+        m["beats"][1]["cek_sonnet_1_9"] = True
+        rc, out = probe(manifest=m)
+        expect("04-H bertanda = FAIL", rc == 1
+               and "FAIL B1-01: Sonnet 1-9: kota" in out, out)
+        # lambang pihak yang belum dilihat Skipper menahan render
+        sys.path.insert(0, str(CHECK.parent))
+        import shotplan_check as _g
+        expect("04-H pihak ber-lambang UJI terbaca di beat (R-31)",
+               _g.pihak_uji_beat({"labels": [{"banner_nama": {
+                   "party": "venice"}}], "pihak": "mongol"}) == {"venice"},
+               "")
         # kartu tokoh / family tree vocabulary
         m = copy.deepcopy(good); b = m["beats"][3]
         b["peran"] = "data"; b["keluarga_data"] = "tokoh"
         b["fungsi_kalimat"] = "siapa"; b["kartu_tokoh_variasi"] = "panel-lengkung"
+        b["kartu"] = {"varian": "tokoh-a"}
+        b["kartu_ref"] = "kartu-tokoh/result/uji.png"
         rc, out = probe(manifest=m)
         expect("04-H kartu tokoh panel-lengkung PASSes §9 vocab",
                rc == 0 and "kartu_tokoh" not in out, out)
@@ -920,6 +942,7 @@ def main():
         b["peran"] = "data"; b["keluarga_data"] = "relasi"
         b["fungsi_kalimat"] = "hubungan-keluarga"
         b["family_tree_model"] = "lima-layer-base-parch"
+        b["kartu"] = {"varian": "tree"}
         rc, out = probe(manifest=m)
         expect("04-H family tree lima-layer PASSes §10 vocab",
                rc == 0 and "family_tree" not in out, out)

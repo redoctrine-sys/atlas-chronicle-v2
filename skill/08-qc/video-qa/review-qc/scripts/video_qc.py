@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Technical QC evidence for a rendered Atlas file. Findings, no score.
 
-Ownership [TEST 2026-12-25, pending Skipper]: who owns the
-assembled file's technical QC (07-assembly `assembly_qc.py` or
-08 video-qa) is undecided, and this script does not decide it.
-What it does decide, because a gate that passes a damaged file
-is worse than no gate:
+Ownership [Skipper 2026-12-29 10:51 WIB "Setuju semua"]:
+07-assembly `assembly_qc.py` owns and measures the assembled
+file's technical QC; 08 reads its report. Loudness/true peak are
+read from a valid RESULT PASS report for this exact file and only
+measured here when there is no such report. What stays here,
+because a gate that passes a damaged file is worse than no gate:
 
 - A measured violation of a [LOCKED] rule FAILs here whoever
   owns the check: resolution against the declared episode lock
@@ -27,8 +28,7 @@ is worse than no gate:
   1-frame black at joins, designed-silence/quote exemptions,
   SRT against manifest/locked script) are NOT MEASURED when
   the report is absent or RESULT INCOMPLETE — never PASS, exit
-  3. The ownership question staying [TEST pending Skipper]
-  does not turn unmeasured items into measured ones.
+  3.
 - [TEST] items WARN and never hold the gate: detector trial
   thresholds, cream/white edge margin, and the digital-silence
   interval threshold 0.5 s at/below -80 dB, whose number comes
@@ -206,6 +206,15 @@ REPORT_ONLY_ITEMS = (
     "07-report-only items (pix_fmt/colour tags, per-segment A/V "
     "difference, 1-frame black at joins, designed-silence/quote "
     "exemptions, SRT vs manifest/locked script)")
+
+
+def loudness_dari_laporan(text):
+    """(I, TP) dari laporan 07 yang sudah lolos parse, atau None."""
+    i = re.findall(r"^PASS loudness-I (-?[\d.]+) LUFS", text, re.M)
+    tp = re.findall(r"^PASS true-peak (-?[\d.]+) dBTP", text, re.M)
+    if len(i) != 1 or len(tp) != 1:
+        return None
+    return float(i[0]), float(tp[0])
 
 
 def parse_assembly_report(text, file_sha, file_bytes):
@@ -556,14 +565,15 @@ def run_qc(a, src, exp_w, exp_h):
     file_sha = hasher.hexdigest()
     print(f"INFO sha256 {file_sha} bytes {nbytes}")
 
-    # Ownership [TEST pending Skipper] is not decided here, but
+    # 07 owns technical QC (Skipper 2026-12-29 10:51 WIB);
     # unmeasured is unmeasured: without a PASS report the items
     # only 07 holds are NOT MEASURED (exit 3), never PASS; a
     # defective/contradictory report FAILs as evidence; measured
     # [LOCKED] violations below FAIL whoever owns the check.
+    loud_07 = None
     if not a.assembly_report:
-        warn("no 07-assembly technical QC report: ownership "
-             "[TEST pending Skipper], undecided")
+        warn("no 07-assembly technical QC report (07 owns "
+             "technical QC, 08 reads its report)")
         not_measured.append(REPORT_ONLY_ITEMS + " — no 07 report")
         print("NOT MEASURED " + REPORT_ONLY_ITEMS
               + " (no 07-assembly report; not PASS)")
@@ -581,13 +591,15 @@ def run_qc(a, src, exp_w, exp_h):
             fail("07-assembly technical QC RESULT FAIL — 08 cannot "
                  "pass what 07 failed")
         elif state == "INCOMPLETE":
-            warn("07-assembly report RESULT INCOMPLETE: ownership "
-                 "[TEST pending Skipper], undecided")
+            warn("07-assembly report RESULT INCOMPLETE (07 owns "
+                 "technical QC, 08 reads its report)")
             not_measured.append(REPORT_ONLY_ITEMS
                                 + " — 07 report INCOMPLETE")
             print("NOT MEASURED " + REPORT_ONLY_ITEMS
                   + " (07 report INCOMPLETE; not PASS)")
         else:
+            loud_07 = loudness_dari_laporan(
+                rpath.read_text(errors="replace"))
             print("INFO 07-assembly report RESULT PASS, sha256 + "
                   "bytes match this file, item lines consistent")
 
@@ -783,13 +795,18 @@ def run_qc(a, src, exp_w, exp_h):
                      "this interval WARNs and never FAILs on the "
                      "number alone; a whitelist does not drop it "
                      "to INFO")
-        loud = loudness(src)
+            if duration and sum(e - s for s, e in ds) >= duration - 0.1:
+                # seluruh berkas sunyi: laporan 07 tidak menutupinya
+                loud_07 = None
+        loud = loud_07 or loudness(src)
         if loud is None:
             not_measured.append("loudness unmeasurable")
             print("NOT MEASURED loudness")
         else:
             i_lufs, tp = loud
-            print(f"INFO loudness I={i_lufs} LUFS TP={tp} dBFS")
+            print(f"INFO loudness I={i_lufs} LUFS TP={tp} dBFS "
+                  + ("(read from the 07 report)" if loud_07
+                     else "(measured here: no usable 07 report)"))
             if not math.isfinite(i_lufs):
                 fail("loudness -inf LUFS (whole-file digital "
                      "silence) [LOCKED]")

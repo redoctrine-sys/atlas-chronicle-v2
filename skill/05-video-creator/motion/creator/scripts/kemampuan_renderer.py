@@ -26,7 +26,7 @@ PERAN = {
     "peta": "tergambar",
     "rel": "tergambar",
     "still": "tergambar",   # hanya mode_still fullscreen (STILL_MODE)
-    "data": "tidak-tergambar",  # unmapped: scroll/family-tree/kartu
+    "data": "tergambar",    # varian di data_pakai.VARIAN (03)
 }
 
 # peran still: mode_still -> status. Mode lain (popup/inset/kosong)

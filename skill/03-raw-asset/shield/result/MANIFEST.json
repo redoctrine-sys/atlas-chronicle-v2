@@ -214,5 +214,71 @@
     "game": "eu4",
     "asset": "TEU-teutonic-order.png",
     "old_name": "20261226-baghdad-icons-tokens-shield-teutonic-flag-coa-alpha.png"
+  },
+  {
+    "name": "20261229-umum-shield-genoa-flag-coa-alpha.png",
+    "size": 21090,
+    "sha256": "d89b21f855b0c61bdcdec14678e0f6c7dc1a7e84c8e4f4494120630afae6f4d4",
+    "licence": "Game art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+    "status": "UJI pending Skipper: bentuk shield terkunci, lambang pihak ini belum dilihat; credit both fan source and Paradox mention",
+    "source": "CK3 Genoa; asset ../coa/result/k_genoa-genoa.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
+    "party": "genoa",
+    "game": "ck3",
+    "asset": "k_genoa-genoa.png"
+  },
+  {
+    "name": "20261229-umum-shield-golden-horde-flag-coa-alpha.png",
+    "size": 21193,
+    "sha256": "d7c4920ed9a54e2f2128f3afb14afa0c731e2d3aeebf7c3640acbc0633aaa0f9",
+    "licence": "Game art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+    "status": "UJI pending Skipper: bentuk shield terkunci, lambang pihak ini belum dilihat; credit both fan source and Paradox mention",
+    "source": "CK3 Golden Horde; asset ../coa/result/e_golden_horde-golden-horde.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
+    "party": "golden-horde",
+    "game": "ck3",
+    "asset": "e_golden_horde-golden-horde.png"
+  },
+  {
+    "name": "20261229-umum-shield-ilkhanate-flag-coa-alpha.png",
+    "size": 20425,
+    "sha256": "32ebba4e630fcca38e9e68899f03c931d3e75489188f3fe30b95c2f18877943c",
+    "licence": "Game art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+    "status": "UJI pending Skipper: bentuk shield terkunci, lambang pihak ini belum dilihat; credit both fan source and Paradox mention",
+    "source": "CK3 Ilkhanate; asset ../coa/result/e_ilkhanate-ilkhanate.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
+    "party": "ilkhanate",
+    "game": "ck3",
+    "asset": "e_ilkhanate-ilkhanate.png"
+  },
+  {
+    "name": "20261229-umum-shield-lithuania-flag-coa-alpha.png",
+    "size": 26915,
+    "sha256": "d700b958a498bc6559b483d8f5a67d628e573a63ed6efc047a9f7b1ae3db68aa",
+    "licence": "Game art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+    "status": "UJI pending Skipper: bentuk shield terkunci, lambang pihak ini belum dilihat; credit both fan source and Paradox mention",
+    "source": "CK3 Lithuania; asset ../coa/result/k_lithuania-lithuania.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
+    "party": "lithuania",
+    "game": "ck3",
+    "asset": "k_lithuania-lithuania.png"
+  },
+  {
+    "name": "20261229-umum-shield-norway-flag-coa-alpha.png",
+    "size": 25998,
+    "sha256": "c867da15c5f1d036768e6ff0d33624c5919af7e6000ca0fe68e59714c4ff8673",
+    "licence": "Game art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+    "status": "UJI pending Skipper: bentuk shield terkunci, lambang pihak ini belum dilihat; credit both fan source and Paradox mention",
+    "source": "CK3 Norway; asset ../coa/result/k_norway-norway.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
+    "party": "norway",
+    "game": "ck3",
+    "asset": "k_norway-norway.png"
+  },
+  {
+    "name": "20261229-umum-shield-venice-flag-coa-alpha.png",
+    "size": 23921,
+    "sha256": "dad0a6d0a48e89db7d1d386dd495400f529ae67110344dce85af70f14b8ba8cc",
+    "licence": "Game art (c) Paradox Interactive, copied from ck3db.com (unofficial fan reference; site terms: free to read and quote with a link to the page). No licence beyond that is claimed.",
+    "status": "UJI pending Skipper: bentuk shield terkunci, lambang pihak ini belum dilihat; credit both fan source and Paradox mention",
+    "source": "CK3 Venice; asset ../coa/result/d_venice-venice.png via https://ck3db.com/coat-of-arms; rendered by creator/scripts/shield_flag_coa.py --alpha-dir result",
+    "party": "venice",
+    "game": "ck3",
+    "asset": "d_venice-venice.png"
   }
 ]

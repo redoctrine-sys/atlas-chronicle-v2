@@ -155,4 +155,20 @@ _g=_sonnet(labels=_lab,pins=_pin,panel=[{}],
     subtitle_kartu=[{"teks":"Zoom toward Baghdad,"}],chip=[],
     world_furniture={},artefak=[],wajib_tanggal=True)
 assert len(_g)>=9, _g
+# Wilayah tanpa data jalan (R-34, Skipper 2026-12-29 10:51 WIB).
+from model_30s import _aset_jalan, cek_data_wilayah as _dw
+assert _aset_jalan("baghdad") and not _aset_jalan("dali")
+_kota="kota-koordinat-zoom-kontinu-umum.csv"
+_ok={"wilayah":"dali","sumber_daftar_kota":_kota,
+     "jalan_tidak_ada":"belum ada data jalan Dali di repo"}
+assert _dw(_ok)==[], _dw(_ok)
+for _rusak in ({"jalan_tidak_ada":True},{"jalan_tidak_ada":""},
+               {"jalan_tidak_ada":None},{"wilayah":"baghdad"},
+               {"sumber_jalan":"baghdad-road.png"}):
+    assert _dw(dict(_ok,**_rusak)), _rusak
+# Pihak baru lewat registri + alias (R-31): kata VO persis.
+import tier_render as _tr
+assert _tr.check_mask_gate(["Venetian"],["venice"])==[]
+assert _tr.check_mask_gate(["Genoese","Mongol"],["genoa"])==[]
+assert _tr.check_mask_gate(["Mongol"],["venice"])==["venice"]
 print("test_model_30s PASS")

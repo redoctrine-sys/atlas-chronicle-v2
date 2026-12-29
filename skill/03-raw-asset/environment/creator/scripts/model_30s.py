@@ -1217,7 +1217,8 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
     # jalan §1G: tampil di zoom menengah/dekat, kosong di dunia
     if frame_km is not None:
         jalan=deklarasi.get("jalan_tampil")
-        if frame_km<8000 and jalan is not True:
+        if frame_km<8000 and jalan is not True \
+                and not alasan_tanpa_jalan(deklarasi):
             out.append("jalan_tampil wajib true di zoom menengah/dekat (model 30s: road dashed tampil, §1G/§1O)")
         if frame_km>=8000 and jalan not in (False,None):
             out.append("jalan_tampil di level dunia wajib false/kosong (§1N sungai-jalan world road kosong)")
@@ -1653,6 +1654,24 @@ def _wilayah_dikenal():
     return nama - {"umum"}
 
 
+def alasan_tanpa_jalan(data):
+    """Alasan tertulis `jalan_tidak_ada`, atau None. Hanya untuk
+    wilayah yang belum punya aset jalan (keputusan Skipper 2026-12-29
+    10:51 WIB "Setuju semua": boleh dirender tanpa jalan, tercatat di
+    plan)."""
+    a = (data or {}).get("jalan_tidak_ada")
+    return a.strip() if isinstance(a, str) and len(a.strip()) >= 10 \
+        else None
+
+
+def _aset_jalan(wilayah):
+    """Nama aset jalan wilayah ini di result/road."""
+    akar = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "..", "result", "road")
+    return sorted(os.path.basename(p) for p in glob.glob(
+        os.path.join(akar, "*-%s-*-road-*.png" % wilayah)))
+
+
 def cek_data_wilayah(data_blok=None):
     """Jalan + daftar kota data per wilayah (Skipper
     2026-12-28 18:21): aturan tampil tetap (jalan ikut
@@ -1671,6 +1690,18 @@ def cek_data_wilayah(data_blok=None):
         nilai = d.get(kunci)
         refs = nilai if isinstance(nilai, list) else [nilai]
         refs = [str(r) for r in refs if r]
+        if kunci == "sumber_jalan" and d.get("jalan_tidak_ada") \
+                is not None:
+            ada = _aset_jalan(wilayah)
+            if not alasan_tanpa_jalan(d):
+                out.append("data_blok.jalan_tidak_ada wajib alasan "
+                           "tertulis, bukan penanda kosong")
+            if ada or refs:
+                out.append(
+                    f"data_blok.jalan_tidak_ada pada wilayah {wilayah} "
+                    f"yang punya data jalan ({', '.join(refs or ada)}); "
+                    "pakai datanya")
+            continue
         if not refs:
             out.append(f"data_blok.{kunci} hilang: data "
                        f"wilayah {wilayah} wajib dinyatakan")

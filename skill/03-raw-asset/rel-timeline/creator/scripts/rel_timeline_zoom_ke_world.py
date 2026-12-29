@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Transisi prolog: zoom in kontinu Rel Timeline tile prolog
+"""RIWAYAT: pembuat klip bukti 2026-12-27, tidak dipakai produksi.
+Collage v1.5.0 dan peta Robinson yang dipakainya sudah digantikan
+v1.6.0 + world Mercator; transisi prolog sah dirender
+motion/render_frame_peta.py (lihat rel-timeline-rules.md). Angka di
+bawah catatan asal klip itu, bukan acuan.
+
+Transisi prolog: zoom in kontinu Rel Timeline tile prolog
 world map -> world map full palet v4 non-wash (Skipper
 2026-12-27 16:02-16:03 WIB). Klip bukti pendek, label UJI,
 tanpa api, bukan prolog full.
@@ -15,6 +21,11 @@ Tile prolog rect (koordinat collage 2048x1152, dari
 rel_timeline_collage.susun()): still (284,665,408,820);
 world contain-fit 124x70 di y 665+42=707.
 """
+import sys
+if __name__ == "__main__" and "--riwayat" not in sys.argv:
+    sys.exit("RIWAYAT: script klip bukti lama, collage v1.5.0 sudah "
+             "dihapus. Transisi prolog sah: 05 motion "
+             "render_frame_peta.py")
 import json, math, os, subprocess
 from PIL import Image, ImageDraw, ImageFont
 

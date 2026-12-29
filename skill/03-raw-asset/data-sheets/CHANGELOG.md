@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.14.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: data_pakai.py: satu definisi beat data untuk gate 04, adapter, renderer (tokoh, scroll, lembar, quote).
+- Why: R-04.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [4.13.1] - 2026-12-28
 
 - Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.

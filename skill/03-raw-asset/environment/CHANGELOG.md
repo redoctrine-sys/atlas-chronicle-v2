@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.36.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: NEGARA_ALIAS enam pihak baru; data_blok.jalan_tidak_ada untuk wilayah yang belum punya data jalan.
+- Why: R-31 dan R-34, disetujui Skipper 2026-12-29 10:51 WIB.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [6.35.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

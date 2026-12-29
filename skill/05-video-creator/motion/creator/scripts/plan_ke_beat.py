@@ -69,7 +69,7 @@ warna_rgb,durasi_detik?} menjadi sekuens.banner[] —
 xy_panel per panel dari lonlat, mulai_detik jejak dari
 kata_ts kata_pemicu (estimated dinyatakan), warna jejak
 dari jejak.warna_rgb atau deklarasi_warna.wash pihak.
-Peran data dan still non-fullscreen bukan beat renderer ini: unmapped di
+Still non-fullscreen bukan beat renderer ini: unmapped di
 report.
 
 Exit: 0 semua beat peta terpetakan bersih (final), 2 output
@@ -112,9 +112,10 @@ from tier_render import canonical_negara  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import ikon_gambar  # noqa: E402
 import kemampuan_renderer as _kemampuan  # noqa: E402  satu sumber gate+adapter
-for _k in ("rel-timeline", "troop"):
+for _k in ("rel-timeline", "troop", "data-sheets"):
     sys.path.insert(0, str(SKILL / "03-raw-asset" / _k / "creator"
                            / "scripts"))
+import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
@@ -1048,6 +1049,67 @@ class Adapter:
             self.tahun_prev = beat["tahun_layar"]
         return kepala
 
+    def beat_data(self, beat):
+        """Beat data (kartu tokoh, scroll, lembar jadi) -> beat
+        renderer. Bentuk dan daftar varian: data_pakai.py (03)."""
+        kode = beat.get("kode", "?")
+        jenis = data_pakai.jenis_data(beat)
+        varian = (beat.get("kartu") or {}).get("varian")
+        if jenis is None:
+            raise TolakBeat(f"{kode}: kartu.varian {varian!r} belum "
+                            "punya render (data_pakai.VARIAN)")
+        dur = beat.get("durasi_detik")
+        if not _num(dur) or dur <= 0:
+            raise TolakBeat(f"{kode}: durasi_detik data invalid")
+        asal, data = [], {"jenis": jenis, "varian": varian,
+                          "durasi_detik": float(dur)}
+
+        def ambil(label, ref):
+            if isinstance(ref, list) and len(ref) == 1:
+                ref = ref[0]
+            path, _e, status = self.resolve(kode, label, ref,
+                                            held_test=True)
+            self._asal(asal, ref, path, status, "data-sheets")
+            return path
+
+        if jenis == "tokoh":
+            data["aset"] = ambil("kartu_ref tokoh "
+                                 f"{beat.get('tokoh_id')!r}",
+                                 beat.get("kartu_ref"))
+            data["latar"] = ambil("latar kartu", data_pakai.LATAR)
+        elif jenis == "quote":
+            galat = data_pakai.kurang_data(beat)
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            q = beat["kutipan"]
+            data.update(teks=q["teks"], sumber=q["sumber"],
+                        hening_detik=float(q.get("hening_detik", 0)),
+                        latar=ambil("latar quote", data_pakai.LATAR))
+        elif jenis == "scroll":
+            kartu = beat["kartu"]
+            try:
+                base, border = data_pakai.ref_scroll(kartu.get("border"))
+            except ValueError as e:
+                raise TolakBeat(f"{kode}: {e}")
+            data["teks"] = " ".join(
+                x for x in beat.get("teks_layar") or []
+                if isinstance(x, str)).strip()
+            if not data["teks"]:
+                raise TolakBeat(f"{kode}: teks_layar scroll kosong")
+            data["lapis"] = {
+                "base": ambil("base scroll", base),
+                "border": ambil("border scroll", border),
+                "still": ambil("kartu.still_ref scroll",
+                               kartu.get("still_ref"))}
+        else:
+            data["aset"] = ambil("lembar data aset_ref",
+                                 beat.get("aset_ref"))
+        kepala = self._kepala(kode)
+        kepala.update({"data": data, "asal_aset": asal})
+        if beat.get("tahun_layar") is not None:
+            self.tahun_prev = beat["tahun_layar"]
+        return kepala
+
     def _cek_kontak(self, kode, beat):
         """Aturan beat tanda contact (contact_pakai, sama dengan
         gate 04/renderer): ditolak jelas, tidak hilang diam-diam.
@@ -1533,6 +1595,8 @@ class Adapter:
         if beat.get("peran") == "still" \
                 and beat.get("mode_still") == "fullscreen":
             return self.beat_still(beat)
+        if beat.get("peran") == "data":
+            return self.beat_data(beat)
         if beat.get("peran") != "peta":
             self.report["unmapped"].append(
                 f"{kode}: peran {beat.get('peran')!r} bukan "
@@ -1608,18 +1672,22 @@ class Adapter:
                 self._asal(asal, wf["kompas_ref"], kpath,
                            kstatus, "world-kompas")
                 wf["kompas"] = kpath
-            if beat.get("cek_sonnet_1_9"):
-                gagal = cek_sonnet_1_9(
-                    labels=labels, pins=pin, panel=panel,
-                    wash=(beat.get("deklarasi_warna") or {}).get("wash"),
-                    subtitle_kartu=beat.get("subtitle_kartu"),
-                    chip=chip, world_furniture=wf,
-                    wajib_tanggal=bool(beat.get("chip_tanggal_wajib")),
-                    data_blok=beat.get("data_blok"))
-                if gagal:
-                    raise TolakBeat(
-                        f"{kode}: Sonnet 1-9 FAIL: "
-                        + "; ".join(gagal))
+            # Selalu dicek (R-42): tanpa tanda di plan, mode uji hanya
+            # memperingatkan, final menolak.
+            gagal = cek_sonnet_1_9(
+                labels=labels, pins=pin, panel=panel,
+                wash=(beat.get("deklarasi_warna") or {}).get("wash"),
+                subtitle_kartu=beat.get("subtitle_kartu"),
+                chip=chip, world_furniture=wf,
+                wajib_tanggal=bool(beat.get("chip_tanggal_wajib")),
+                data_blok=beat.get("data_blok"))
+            if gagal and (beat.get("cek_sonnet_1_9")
+                          or self.mode != "uji"):
+                raise TolakBeat(
+                    f"{kode}: Sonnet 1-9 FAIL: "
+                    + "; ".join(gagal))
+            self.report["warnings"] += [
+                f"{kode}: Sonnet 1-9: {g}" for g in gagal]
             ikon = self.ikon(kode, beat, asal)
             kepala["sekuens"] = {
                 "ikon": ikon,
@@ -1635,7 +1703,7 @@ class Adapter:
                          **({"gerak": "tahan"} if tahan else {})},
                 "durasi_detik": float(beat["durasi_detik"]),
                 "world_furniture": wf,
-                "cek_sonnet_1_9": bool(beat.get("cek_sonnet_1_9")),
+                "cek_sonnet_1_9": not gagal,
                 "data_blok": beat.get("data_blok"),
                 "chip_tanggal_wajib": bool(
                     beat.get("chip_tanggal_wajib")),

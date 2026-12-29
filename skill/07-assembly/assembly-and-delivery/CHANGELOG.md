@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.15.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: susun_manifest.py; pembuka blok diukur dari akhir pembuka; napas dari vo-manifest.
+- Why: R-25, R-28, R-51.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [2.14.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

@@ -59,8 +59,9 @@ and `riset-qc-opensource-beegnyc-20261225.md` (2026-12-25).
   (a damaged file exited 0 PASS without a report, Sonnet P0
   2026-12-25) -> measured [LOCKED] violations FAIL in 08
   whoever owns technical QC; 07-report-only items without a
-  PASS report are NOT MEASURED; ownership itself stays
-  [TEST pending Skipper], undecided.
+  PASS report are NOT MEASURED; ownership
+  undecided -> 07 owns and measures, 08 reads the report
+  (Skipper 2026-12-29 10:51 WIB).
 - Digital-silence 0.5 s threshold as an "aligned FAIL"
   threshold ("newer agent constant wins") -> agent-origin
   number [TEST pending Skipper], WARN in 08, never FAIL on

@@ -13,7 +13,7 @@ SKRIP = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                      "..", "review-qc", "scripts",
                      "checklist_pra_tampil.py")
 sys.path.insert(0, os.path.dirname(os.path.abspath(SKRIP)))
-from checklist_pra_tampil import (BUTIR_MANUAL, BUTIR_WAJIB,  # noqa: E402
+from checklist_pra_tampil import (BUTIR_MANUAL, BUTIR_WAJIB, REPO,  # noqa: E402
                                   periksa, sha256_berkas, templat,
                                   tulis_hasil)
 
@@ -33,8 +33,11 @@ def tulis(nama, teks):
 
 KLIP = tulis("klip.mp4", "klip uji")
 SHA = sha256_berkas(KLIP)
+# alat ukur mana pun di repo; sha-nya dihitung, bukan ditulis tangan
+_UKUR = "skill/08-qc/video-qa/creator/scripts/pixel_qc.py"
+ALAT = {"alat": _UKUR, "sha256_alat": sha256_berkas(os.path.join(REPO, _UKUR))}
 HASIL = {"sha256_klip": SHA, "butir": {
-    k: {"status": "PASS", "angka": "terukur 0"}
+    k: {"status": "PASS", "angka": "terukur 0", **ALAT}
     for k in KUNCI if k not in BUTIR_MANUAL}}
 SHA_HASIL = sha256_berkas(tulis("hasil.json", json.dumps(HASIL)))
 ASAL = "sumber=hasil.json sha256=" + SHA_HASIL
@@ -96,11 +99,24 @@ for hasil_buruk in ("PASS terukur 0", "TIDAK DIUKUR [skrip]",
 
 # tulis_hasil: butir tanpa hasil = TIDAK DIUKUR, sha dan asal terikat.
 satu = {"sha256_klip": SHA, "butir": {
-    "rasio-upscale": {"status": "PASS", "angka": "maks 1,0"}}}
+    "rasio-upscale": {"status": "PASS", "angka": "maks 1,0", **ALAT}}}
 teks = tulis_hasil(satu, {}, SHA, ("h.json", "d" * 64))
 assert "sha256-klip: " + SHA in teks
 assert "- [x] rasio-upscale: PASS [skrip] maks 1,0 sumber=h.json" in teks
 assert "- [x] anchor-proyeksi: TIDAK DIUKUR [skrip]" in teks
+# hasil karangan (tanpa alat ukur, alat tak ada, alat versi lain,
+# tanpa angka) bukan PASS walau sha klip dan berkasnya cocok (R-41)
+for rusak in ({"alat": ""}, {"alat": "skill/tidak-ada.py"},
+              {"alat": "../luar.py"}, {"sha256_alat": "e" * 64},
+              {"angka": " "}):
+    palsu = {"sha256_klip": SHA, "butir": {"rasio-upscale": dict(
+        satu["butir"]["rasio-upscale"], **rusak)}}
+    assert "PASS [skrip]" not in tulis_hasil(
+        palsu, {}, SHA, ("h.json", "d" * 64)), rusak
+    sha_p = sha256_berkas(tulis("palsu.json", json.dumps(palsu)))
+    kode, keluar = jalankan(asal_aset(hasil={
+        "rasio-upscale": "PASS [skrip] sumber=palsu.json sha256=" + sha_p}))
+    assert kode == 1 and "rasio-upscale" in keluar, (rusak, keluar)
 # hasil milik klip lain tidak menjadi PASS
 assert "PASS [skrip]" not in tulis_hasil(satu, {}, "b" * 64,
                                          ("h.json", "d" * 64))

@@ -1,5 +1,12 @@
 # Changelog — shield
 
+## [1.7.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Enam pihak baru di PARTIES (Venice, Genoa, Norway, Lithuania, Golden Horde, Ilkhanate) + token + MANIFEST, status UJI lewat PIHAK_UJI; opsi --hanya.
+- Why: R-31, bentuk shield disetujui Skipper 2026-12-29 10:51 WIB.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [1.6.0] - 2026-12-28
 
 - Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.

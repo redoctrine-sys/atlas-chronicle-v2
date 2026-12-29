@@ -43,7 +43,12 @@
   "sha256": "1212121212121212121212121212121212121212121212121212121212121212",
   "status": "LOCKED",
   "proyeksi": "mercator",
-  "bbox": [32.36, 26.8, 56.36, 39.8]
+  "bbox": [
+   32.36,
+   26.8,
+   56.36,
+   39.8
+  ]
  },
  {
   "attribution": "own",
@@ -68,8 +73,34 @@
   "slot_id": "B1-03",
   "status": "LOCKED"
  },
- {"id": "env/road-fixture", "kind": "road", "path": "maps/road.png",
+ {
+  "id": "env/road-fixture",
+  "kind": "road",
+  "path": "maps/road.png",
   "sha256": "abababababababababababababababababababababababababababababababab",
-  "licence_status": "own-generated", "status": "LOCKED",
-  "bbox": [38.0, 29.0, 50.0, 37.0]}
+  "licence_status": "own-generated",
+  "status": "LOCKED",
+  "bbox": [
+   38.0,
+   29.0,
+   50.0,
+   37.0
+  ]
+ },
+ {
+  "id": "city-pin/pin-sedang.png",
+  "licence_status": "own-code",
+  "path": "city-pin/pin-sedang.png",
+  "sha256": "9999999999999999999999999999999999999999999999999999999999999999",
+  "slot_id": "CITY-PIN-SEDANG",
+  "status": "LOCKED"
+ },
+ {
+  "id": "city-pin/pin-besar.png",
+  "licence_status": "own-code",
+  "path": "city-pin/pin-besar.png",
+  "sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+  "slot_id": "CITY-PIN-BESAR",
+  "status": "LOCKED"
+ }
 ]

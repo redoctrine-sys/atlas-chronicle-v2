@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.23.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Isi beat data dicek; cek Sonnet 1-9 jalan tanpa tanda (HELD); --plan-lain untuk janji antarblok (WARN); lambang pihak UJI menahan render.
+- Why: R-04, R-42, R-48, R-31.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [2.22.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

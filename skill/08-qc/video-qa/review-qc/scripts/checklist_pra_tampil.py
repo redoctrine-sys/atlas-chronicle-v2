@@ -28,13 +28,18 @@ Asal hasil terukur (review Opus 2026-12-29 S4/S5): PASS [skrip]
 sah hanya bila barisnya menunjuk berkas hasil pengukuran
 `sumber=<path> sha256=<hex>` yang (a) ada, (b) sha-nya cocok,
 (c) sha256_klip di dalamnya = klip bukti, (d) butir itu PASS
-di dalamnya. Teks PASS ketik tangan ditolak. --klip wajib.
-Batas jujur: gate ini memeriksa asal dan ikatan, bukan
-membuktikan berkas hasil memang dibuat alat ukur.
+di dalamnya, dan (e) menyebut `alat`: script ukur di repo ini
+beserta sha256-nya sekarang, plus `angka` yang diukurnya. Teks
+PASS ketik tangan ditolak. --klip wajib.
+Batas jujur: gate ini memeriksa asal dan ikatan; ia tidak
+menjalankan ulang alat ukurnya. Pemeriksa yang ragu menjalankan
+`alat` itu sendiri pada klip yang sama.
 
 Format hasil.json:
     {"sha256_klip": "<hex>",
-     "butir": {"<kunci>": {"status": "PASS", "angka": "..."}}}
+     "butir": {"<kunci>": {"status": "PASS", "angka": "...",
+                           "alat": "skill/.../ukur.py",
+                           "sha256_alat": "<hex>"}}}
 
 Pakai:
     checklist_pra_tampil.py <asal-aset.md> --klip klip.mp4
@@ -162,6 +167,21 @@ def templat():
     return "\n".join(baris) + "\n"
 
 
+REPO = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), *[".."] * 5))
+
+
+def alat_sah(entri):
+    """Butir menunjuk script ukur nyata di repo, versi sekarang."""
+    alat = str(entri.get("alat") or "")
+    path = os.path.normpath(os.path.join(REPO, alat))
+    return (bool(str(entri.get("angka") or "").strip())
+            and alat.endswith(".py")
+            and path.startswith(os.path.join(REPO, "skill") + os.sep)
+            and os.path.isfile(path)
+            and sha256_berkas(path) == entri.get("sha256_alat"))
+
+
 def asal_sah(hasil, kunci, sha_klip, akar):
     """True bila PASS [skrip] didukung berkas hasil terikat klip."""
     m = _ASAL.search(hasil)
@@ -173,8 +193,10 @@ def asal_sah(hasil, kunci, sha_klip, akar):
             return False
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
+        entri = data["butir"][kunci]
         return (data.get("sha256_klip") == sha_klip
-                and str(data["butir"][kunci]["status"]).upper() == "PASS")
+                and str(entri["status"]).upper() == "PASS"
+                and alat_sah(entri))
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return False
 
@@ -248,7 +270,8 @@ def tulis_hasil(hasil, manual, sha_klip, sumber=None):
         entri = ((manual or {}) if manualkah else butir).get(kunci) or {}
         status = str(entri.get("status") or "TIDAK DIUKUR").upper()
         if status not in STATUS_SAH or (
-                status == "PASS" and not manualkah and not sumber):
+                status == "PASS" and not manualkah
+                and not (sumber and alat_sah(entri))):
             status = "TIDAK DIUKUR"
         rincian = " ".join(str(entri.get(k) or "") for k in
                            ("angka", "sumber") if manualkah or k == "angka")

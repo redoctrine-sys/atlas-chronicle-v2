@@ -11,6 +11,7 @@ import copy
 import json
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -26,7 +27,7 @@ assert set(kem.EFEK) == set(gate.MODE_EFEK), (
 assert set(kem.SIMBOL) == set(gate.SIMBOL_JENIS), (
     set(kem.SIMBOL) ^ set(gate.SIMBOL_JENIS))
 assert set(kem.PERAN) == set(gate.PERAN)
-assert kem.PERAN["data"] == "tidak-tergambar"
+assert kem.PERAN["data"] == "tergambar"  # bukti: test_beat_data.py
 assert kem.FIELD["popup"] == "tidak-tergambar"
 assert not any(kem.mengisi_jeda_efek(j) for j in kem.EFEK), (
     "efek tergambar muncul tanpa bukti frame/vonis: perbarui tabel "
@@ -172,9 +173,22 @@ def janji(bayar):
 
 
 for bayar, harus in (("B1-99", True), ("nanti", True),
-                     ("B24-14", False), ("B1-01", False)):
+                     ("B24-14", True), ("B1-01", False)):
     _f, w = warn(janji(bayar))
     assert any("janji 'j'.bayar" in x for x in w) is harus, (bayar, w)
+# lintas blok: dicek ke plan blok pembayarnya (--plan-lain)
+with tempfile.TemporaryDirectory() as td:
+    p = os.path.join(td, "b24.json")
+    with open(p, "w") as f:
+        json.dump({"beats": [{"kode": "B24-14",
+                              "payoff": {"janji_id": "j"}},
+                             {"kode": "B24-15"}]}, f)
+    gate.muat_plan_lain([p])
+    for bayar, harus in (("B24-14", False), ("B24-15", True),
+                         ("B24-99", True)):
+        _f, w = warn(janji(bayar))
+        assert any("janji 'j'.bayar" in x for x in w) is harus, (bayar, w)
+    gate.muat_plan_lain([])
 print("PASS janji tak terbayar ditandai (R-48)")
 
 

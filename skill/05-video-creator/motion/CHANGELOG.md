@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.32.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Beat data digambar jadi video; render_blok.py (preflight per blok, render serentak, lanjut sesudah gagal); cek Sonnet 1-9 selalu jalan di adapter.
+- Why: R-04, R-42, R-45.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [1.31.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.24.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Loudness dibaca dari laporan 07 (07 pemilik QC teknis); hasil checklist wajib menunjuk alat ukur + sha; test_pixel_qc mengikuti aturan furniture sekarang.
+- Why: R-44 (Skipper 2026-12-29 10:51 WIB), R-41, R-40.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [1.23.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

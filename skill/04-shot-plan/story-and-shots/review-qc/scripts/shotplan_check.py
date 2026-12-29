@@ -279,6 +279,7 @@ for _k in ("ship", "panah-gerak", "shield", "troop", "rel-timeline",
                            / "03-raw-asset" / _k / "creator"
                            / "scripts"))
 import data_pakai  # noqa: E402
+import kartu_tokoh  # noqa: E402
 import rel_blok  # noqa: E402
 sys.path.append(str(pathlib.Path(__file__).resolve().parents[4]
                     / "02-voice-over" / "vo-production" / "creator"
@@ -1267,6 +1268,26 @@ def check_lane_a(k, b, stage, fails, warns, held,
         # celah_aset tertulis = HELD di jalur aset, bukan dua kali
         for g in data_pakai.kurang_data(b):
             _kurang(stage, fails, warns, f"{k}: {g}")
+    kp = b.get("kartu_peta")
+    if kp is not None:
+        # kartu tokoh model kedua, menumpang di beat peta [UJI]
+        try:
+            z = b.get("zoom") or {}
+            if b.get("peran") != "peta" or z.get("jenis") != "kontinu":
+                raise ValueError("kartu_peta hanya di beat peta zoom "
+                                 "kontinu")
+            kartu_tokoh.hitung_peta(
+                kp, float(b.get("durasi_detik") or 0),
+                float(z.get("mulai_detik") or 0)
+                + float(z.get("durasi_detik") or 0))
+            if not kp.get("kartu_ref"):
+                if not kp.get("celah_aset"):
+                    raise ValueError("kartu_peta.kartu_ref kosong tanpa "
+                                     "celah_aset")
+                held.append(f"{k}: kartu_peta.kartu_ref belum ada: "
+                            f"{kp['celah_aset']}")
+        except (ValueError, TypeError, AttributeError) as e:
+            _kurang(stage, fails, warns, f"{k}: {e}")
     mode_still = b.get("mode_still")
     if mode_still is not None and mode_still not in MODE_STILL:
         fails.append(f"{k}: mode_still {mode_still!r} not in "

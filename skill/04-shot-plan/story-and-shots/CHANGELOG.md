@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.30.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 11:55 WIB: "full kartu tokoh, dan kartu tokoh di map. Ini akan 2 model berbeda. Kamu fokus membuat transisi dan shot plannya sehingga mulus". [UJI], belum dikunci.
+- What: Field kartu.transisi dan kartu_peta di kontrak; shotplan_check menolak waktu yang tidak cukup, kota hilang, dan kartu_ref kosong tanpa celah_aset.
+- Why: Skipper mengganti desain kartunya sendiri; yang dibuat di sini hanya geraknya. Commit ini berdiri sendiri supaya mudah dilepas.
+- Tests: test_kartu_tokoh hijau.
+
 ## [2.29.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".

@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.18.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 11:55 WIB: "full kartu tokoh, dan kartu tokoh di map. Ini akan 2 model berbeda. Kamu fokus membuat transisi dan shot plannya sehingga mulus". [UJI], belum dikunci.
+- What: kartu_tokoh.py: waktu, letak, dan gerak kartu-layar-penuh dan kartu-di-peta, satu definisi; aturan di data-sheets-rules §9 [UJI]. Pelat AI kartu layar penuh memakai still_pakai.pelat_layar.
+- Why: Skipper mengganti desain kartunya sendiri; yang dibuat di sini hanya geraknya. Commit ini berdiri sendiri supaya mudah dilepas.
+- Tests: 05/motion test_kartu_tokoh, test_beat_data, test_scroll_deskripsi hijau.
+
 ## [4.17.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".

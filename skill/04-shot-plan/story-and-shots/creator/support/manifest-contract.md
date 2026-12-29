@@ -538,14 +538,27 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   cari-footage|belum-ada` — `belum-ada` without `celah_aset`
   FAILs; missing WARNs.
 - `kartu{varian, border, peletakan, model}` — `model`
-  `kartu-layar-penuh` (bawaan) atau `kartu-di-peta` (slot, menunggu
-  desain Skipper); `varian: t3|tokoh-a|
+  `kartu-layar-penuh` (bawaan); model kedua ditulis sebagai
+  `kartu_peta`, lihat bawah; `varian: t3|tokoh-a|
   tokoh-b|p3|a3|tree|rantai|scroll`; scroll border never the
   same two in a row (FAIL, data-sheets scroll locked);
   `deskripsi{teks, sumber[]}` wajib untuk scroll (data-sheets §6);
   tokoh-a/b
   must agree with `kartu_tokoh_variasi`. Data beat without
   `kartu{}` WARNs.
+- `kartu.transisi{nama, gelar, nama_detik, vo_selesai_detik, bidik}`
+  [UJI] di beat data/tokoh: kartu layar penuh bertransisi. `nama`
+  kosong bila kartunya sudah memuat nama besar. `bidik` = bagian kartu
+  (0..1) di tepi atas layar saat kartu dekat, lalu di akhir beat.
+  Tanpa `transisi`, gerak lama (turun ke plakat nama) tetap berlaku.
+- `kartu_peta{model: kartu-di-peta, tokoh_id, kartu_ref, potong, nama,
+  gelar, nama_detik, kota, kota_detik, vo_selesai_detik}` [UJI] di beat
+  peta zoom kontinu. `potong` [x0,y0,x1,y1] bagian gambar 0..1 untuk
+  bingkai lonjong; tanpa `potong` gambarnya dianggap kartu jadi. `kota`
+  harus tampil di peta itu. `kartu_ref` kosong wajib `celah_aset`.
+- Semua `*_detik` di dua field ini adalah detik beat saat kata itu
+  mulai diucapkan (awal rekaman di beat + letak kata), diukur dari jeda
+  rekaman; jangan ditebak dari jumlah huruf.
 - Blok pasukan war/micro (`pasukan[].wujud: blok`): `varian`,
   `posisi.lonlat`, dan `warna_rgb` (atau wash pihak itu) wajib;
   vassal wajib `label_asal`. Legend: `environment-rules` §1A.

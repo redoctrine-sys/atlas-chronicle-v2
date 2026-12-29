@@ -380,11 +380,31 @@ reference, not artwork to reuse for another person.
   `kartu-layar-penuh` (the card is the whole screen) and
   `kartu-di-peta` (the card sits on a map beat). Skipper designs
   both; until then variation A (panel lengkung) fills
-  `kartu-layar-penuh`, and `kartu-di-peta` is a marked slot the
-  gate refuses to draw. Plan field `kartu.model`; the picture comes
-  from `kartu_ref`, so a new design replaces the ref, not the code
-  (`scripts/data_pakai.py` MODEL_KARTU). Their transitions are
-  worked on after this package.
+  `kartu-layar-penuh`. The picture always comes from `kartu_ref`,
+  so a new design replaces the ref, not the code.
+- [UJI, menunggu nilai Skipper] Transisi kedua model, satu definisi
+  di `scripts/kartu_tokoh.py`. Shot plan hanya mencatat kapan nama
+  dan kota diucapkan (detik beat, diukur dari jeda rekaman); detik
+  masuk, tahan, dan keluar dihitung dari situ:
+
+  | Model | Masuk | Tahan | Keluar |
+  |---|---|---|---|
+  | `kartu-layar-penuh` | kartu utuh minimal 0,5 detik; lalu satu gerakan 2,4-4 detik: kartu ke sisi, zoom menyusul sebelum geserannya habis, sampai 0,2 detik sesudah nama; nama tampil saat diucapkan | minimal 2 detik, kamera turun pelan | potong langsung |
+  | `kartu-di-peta` | 0,2 detik sebelum nama, selama 0,6: membesar dari sisi arah kota; garis ke titik kota mulai 0,1 detik sebelum kota diucapkan, selama 0,5 | minimal 2 detik, sampai kalimat selesai | 0,45 detik, lalu peta kosong lagi 0,15 detik |
+
+  Kartu layar penuh tidak pernah berhenti di tengah gerakan dan tidak
+  bertumpuk dengan subtitle. Nama terlalu awal: kartu langsung dekat di
+  sisi, tanpa gerakan.
+  Kartu di peta menunggu kamera peta diam. Ukurannya satu angka
+  (`LEBAR_PETA`), mengecil sendiri hanya bila sempit. Letaknya dicari
+  sendiri: tidak menutupi kota, jalan, pasukan, panah, plakat, chip
+  tahun, atau subtitle; nama alam minggir. Garisnya sampai ke titik
+  kota, berbelok di bawah atau atas nama kotanya, dan menghindari
+  jalan. Tidak ada tempat = ditolak, bukan menutupi. Bila sisi dekat
+  kota terisi plakat negara, geser plakatnya di plan beat itu.
+- "AI generated" digambar kode di kedua model, karena potongan dan
+  zoom bisa membuang atau mengecilkan tulisan di dalam gambar. Di peta
+  letaknya di bawah plakat nama, tidak di atas tokoh.
 
 - [LOCKED Skipper 2026-12-26 20:34 WIB] Variation A — panel
   lengkung: a tall Art Nouveau arched panel; outline thin and soft

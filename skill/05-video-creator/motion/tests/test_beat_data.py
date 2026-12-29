@@ -68,7 +68,7 @@ KURANG = [
           kartu={"border": "r1c2", "still_ref": "still.png"}),
      "border scroll"),
     (beat("K-7", "tokoh-a", kartu_ref="kartu.png", tokoh_id="x",
-          kartu={"model": "kartu-di-peta"}), "menunggu desain"),
+          kartu={"model": "kartu-di-peta"}), "di beat peta"),
     (beat("K-4", "t3"), "belum punya render"),
     (beat("K-5", "quote", kutipan={"teks": "a", "sumber": "b"}),
      "durasi quote"),

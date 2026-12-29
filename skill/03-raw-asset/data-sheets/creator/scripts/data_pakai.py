@@ -3,7 +3,8 @@ renderer 05; bentuk asetnya tetap milik data-sheets-rules §6-§11.
 
   tokoh   kartu potret (§9) di atas perkamen polos terkunci; kartu lebih
           tinggi dari layar, jadi layar turun pelan dari tokoh ke plakat
-          nama dan berhenti di atas subtitle [TEST pending Skipper]
+          nama dan berhenti di atas subtitle [TEST pending Skipper];
+          dengan `kartu.transisi` geraknya dari kartu_tokoh.py [UJI]
   scroll  empat lapis peletakan 1 (§6): base + still + border + font;
           font dibuat di sini dari teks_layar dan dipusatkan ke border
   lembar  gambar jadi 16:9 (family tree §10, lembar klaim)
@@ -19,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "still",
                                 "creator", "scripts"))
+import kartu_tokoh  # noqa: E402
 try:
     from PIL import Image, ImageDraw, ImageFont
     import scroll_peletakan1 as sp  # noqa: E402
@@ -40,7 +42,8 @@ VARIAN = {"tokoh-a": "tokoh", "tokoh-b": "tokoh", "scroll": "scroll",
 # plan, jadi mengganti desain = mengganti ref, bukan kode.
 MODEL_KARTU = {
     "kartu-layar-penuh": "tergambar",   # isi sementara: panel lengkung §9
-    "kartu-di-peta": "menunggu desain Skipper"}
+    "kartu-di-peta": "ditulis di beat peta sebagai kartu_peta, bukan "
+                     "beat data (kartu_tokoh.py)"}
 HENING_DETIK, QUOTE_DETIK = 3.0, 7.0     # lama terkunci, juga di 07
 # Tata letak tokoh [TEST pending Skipper], piksel pada 1920x1080
 KARTU_LEBAR = 640
@@ -77,6 +80,12 @@ def kurang_data(beat):
             model, "bukan salah satu %s" % ", ".join(MODEL_KARTU)))]
     if jenis == "tokoh" and not beat.get("kartu_ref"):
         return ["kartu_ref tokoh %r kosong" % beat.get("tokoh_id")]
+    if jenis == "tokoh" and kartu.get("transisi") is not None:
+        try:
+            kartu_tokoh.hitung_layar(kartu["transisi"],
+                                     float(beat.get("durasi_detik") or 0))
+        except (ValueError, TypeError, AttributeError) as e:
+            return [str(e)]
     if jenis == "scroll":
         return [p for ada, p in (
             (kartu.get("border"), "kartu.border scroll kosong"),
@@ -265,6 +274,7 @@ class Data:
     def __init__(self, data, buka, ukuran=(1920, 1080)):
         self.ukuran, self.dur = ukuran, float(data["durasi_detik"])
         self.jenis, self.diam = data["jenis"], True
+        self.gerak = None
         w, h = ukuran
         if self.jenis == "lembar":
             im = buka(data["aset"]).convert("RGB")
@@ -308,6 +318,12 @@ class Data:
                 raise ValueError("kartu tokoh wajib potret (§9), bukan "
                                  "%dx%d" % kartu.size)
             self.asli = kartu
+            if data.get("transisi"):
+                self.gerak = kartu_tokoh.KartuLayar(
+                    kartu, buka(data["latar"]), data["transisi"],
+                    self.dur, ukuran)
+                self.diam = False
+                return
             self.kartu = kartu.resize(
                 (lebar, round(kartu.height * lebar / kartu.width)),
                 Image.LANCZOS)
@@ -325,6 +341,8 @@ class Data:
         dipakai memeriksa tulisan AI utuh di layar."""
         w, h = self.ukuran
         crop, rect = (0, 0, *self.asli.size), (0, 0, w, h)
+        if self.gerak is not None:      # tulisan AI digambar kode, tetap
+            return self.gerak.frame_pada(self.dur), rect, rect
         if self.jenis == "tokoh":
             x = (w - self.kartu.width) // 2
             rect = (x, self.y1, x + self.kartu.width,
@@ -345,6 +363,8 @@ class Data:
         return {"teks": still_pakai.TEKS_AI, "kotak": kotak}
 
     def frame_pada(self, t):
+        if self.gerak is not None:
+            return self.gerak.frame_pada(t)
         if self.jenis == "quote":
             return self.latar if t < self.hening - 1e-6 else self.im
         if self.jenis != "tokoh":

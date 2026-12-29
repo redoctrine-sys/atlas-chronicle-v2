@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.39.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 11:55 WIB: "full kartu tokoh, dan kartu tokoh di map. Ini akan 2 model berbeda. Kamu fokus membuat transisi dan shot plannya sehingga mulus". [UJI], belum dikunci.
+- What: Renderer peta zoom menempel kartu di peta sesudah kamera diam; kartu layar penuh pindah ke samping sebelum nama, jadi nama tidak di belakang subtitle. Tanpa field baru, hasil lama tidak berubah.
+- Why: Skipper mengganti desain kartunya sendiri; yang dibuat di sini hanya geraknya. Commit ini berdiri sendiri supaya mudah dilepas.
+- Tests: test_kartu_tokoh, test_beat_data, test_review_klip_blok5, test_review_klip_prolog hijau.
+
 ## [1.38.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".

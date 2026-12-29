@@ -116,6 +116,7 @@ for _k in ("rel-timeline", "troop", "data-sheets", "still"):
     sys.path.insert(0, str(SKILL / "03-raw-asset" / _k / "creator"
                            / "scripts"))
 import data_pakai  # noqa: E402
+import kartu_tokoh  # noqa: E402
 import rel_blok  # noqa: E402
 import still_pakai  # noqa: E402
 import legend_pakai  # noqa: E402
@@ -1352,6 +1353,8 @@ class Adapter:
                                  f"{beat.get('tokoh_id')!r}",
                                  beat.get("kartu_ref"))
             data["latar"] = ambil("latar kartu", data_pakai.LATAR)
+            if beat["kartu"].get("transisi"):
+                data["transisi"] = beat["kartu"]["transisi"]
             try:
                 from PIL import Image
                 with Image.open(data["aset"]) as im:
@@ -1407,6 +1410,26 @@ class Adapter:
         if beat.get("tahun_layar") is not None:
             self.tahun_prev = beat["tahun_layar"]
         return kepala
+
+    def kartu_peta(self, kode, beat, asal):
+        """Kartu tokoh di peta (kartu_tokoh.py, 03) -> field sekuens."""
+        kp = beat.get("kartu_peta")
+        if kp is None:
+            return {}
+        if not isinstance(kp, dict) or not kp.get("kartu_ref"):
+            raise TolakBeat(f"{kode}: kartu_peta.kartu_ref kosong")
+        path, _entri, status = self.resolve(
+            kode, "kartu_peta.kartu_ref", kp["kartu_ref"], held_test=True)
+        self._asal(asal, kp["kartu_ref"], path, status, "data-sheets")
+        self._label_ai(kode, kp["kartu_ref"])
+        try:
+            kartu_tokoh.hitung_peta(
+                kp, float(beat["durasi_detik"]),
+                float(beat["zoom"]["mulai_detik"])
+                + float(beat["zoom"]["durasi_detik"]))
+        except ValueError as e:
+            raise TolakBeat(f"{kode}: {e}")
+        return {"kartu_peta": dict(kp, aset=path)}
 
     def _cek_kontak(self, kode, beat):
         """Aturan beat tanda contact (contact_pakai, sama dengan
@@ -2047,6 +2070,7 @@ class Adapter:
             ikon = self.ikon(kode, beat, asal)
             kepala["sekuens"] = {
                 "ikon": ikon,
+                **self.kartu_peta(kode, beat, asal),
                 "sungai_sorot": self._sungai_sorot(kode, beat, labels),
                 "panel": panel, "areas": areas,
                 "labels": labels, "pin": pin, "jalan": jalan,
@@ -2070,6 +2094,9 @@ class Adapter:
                 "fps": FPS_KANONIK}
             self._cek_sebelum_render(kode, kepala["sekuens"])
         else:
+            if beat.get("kartu_peta"):
+                raise TolakBeat(f"{kode}: kartu_peta baru bisa di peta "
+                                "zoom kontinu, belum di war/micro")
             banner = self.pasukan(kode, beat, panel, asal,
                                   sekuens=False)
             kepung = self.kepung(kode, beat, panel, asal)

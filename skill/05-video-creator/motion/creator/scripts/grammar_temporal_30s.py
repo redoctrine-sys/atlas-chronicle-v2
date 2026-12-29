@@ -171,6 +171,9 @@ sys.path.insert(0, os.path.normpath(os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
     "03-raw-asset", "flag", "creator", "scripts")))
 from flag_izin import tolak_flag  # noqa: E402
+sys.path.insert(0, os.path.join(_ENV, "..", "..", "..", "data-sheets",
+                                "creator", "scripts"))
+import kartu_tokoh  # noqa: E402
 sys.path.insert(0, _HERE)
 from jejak_banner import gambar_jejak, validasi_jejak  # noqa: E402
 import ikon_gambar  # noqa: E402
@@ -2177,7 +2180,7 @@ def _gambar_jalan_sorot(im, sorot, t, bbox, ukuran, jenis="jalan"):
 
 
 def _halangan_alam(beat, panel, e, ukuran, ingatan, banners, jalan_im,
-                   sungai_ims):
+                   sungai_ims, kota=None):
     """Kotak yang sudah terpakai di posisi zoom e (kota+pin, plakat
     negara, sungai bernama, banner, furniture) dan garis yang
     dihindari bila bisa (jalan, sungai)."""
@@ -2198,7 +2201,8 @@ def _halangan_alam(beat, panel, e, ukuran, ingatan, banners, jalan_im,
         rintangan=kotak_banner(banners, panel, e, span))
     chip, _kartu, atribusi = _cadangan_frame()
     kotak = [chip, atribusi, _kotak_subtitle(beat, ukuran),
-             *kotak_banner(banners, panel, e, span)]
+             *kotak_banner(banners, panel, e, span),
+             *beat.get("_kotak_kartu", ())]
     for it in terpilih:
         (cx, cy), s = it["pusat"], it["sprite"]
         kotak.append((cx - s.width / 2, cy - s.height / 2,
@@ -2207,12 +2211,40 @@ def _halangan_alam(beat, panel, e, ukuran, ingatan, banners, jalan_im,
         r = it["pin_dia"] / 2 + 4
         if it["pin_dia"]:
             kotak.append((x - r, y - r, x + r, y + r))
+            if kota is not None:
+                kota[it["lab"]["teks"]] = kotak[-2:]
     i = min(range(len(panel)), key=lambda k: abs(math.log(
         panel[k]["span_deg"] / span)))
     if sungai_ims[i] is not None:
         garis = np.maximum(garis, np.asarray(_warp_jalan(
             sungai_ims[i], panel[i]["bbox"], bbox, ukuran))[..., 3])
     return bbox, span, _frame_km_panel(panel, e), kotak, garis
+
+
+def siapkan_kartu_peta(beat, panel, ukuran, ingatan, banners, jalan_im,
+                       xy_ikon, buka):
+    """Kartu tokoh di peta (kartu_tokoh.py, 03): letaknya dihitung dari
+    isi peta saat kamera diam. -> (KartuPeta, kotak yang dihindari nama
+    alam)."""
+    kp, zoom, kota = beat["kartu_peta"], beat["zoom"], {}
+    kartu = kartu_tokoh.KartuPeta(
+        kp, buka(kp["aset"]), beat["durasi_detik"],
+        zoom["mulai_detik"] + zoom["durasi_detik"], ukuran)
+    _b, span, _km, kotak, jalan = _halangan_alam(
+        beat, panel, 1.0, ukuran, dict(ingatan), banners, jalan_im,
+        [None] * len(panel), kota)
+    for it, titik in zip(beat.get("ikon") or [], xy_ikon):
+        q = [_xy_morph(t, 1.0, span, panel) for t in titik]
+        r = float(it.get("tinggi") or 60)
+        kotak.append((min(x for x, _y in q) - r, min(y for _x, y in q) - r,
+                      max(x for x, _y in q) + r, max(y for _x, y in q) + r))
+    k = kartu.tempatkan(kotak, jalan, kota)
+    hindari = [k]
+    if kp.get("kota"):
+        hindari += [(min(p[0], q[0]), min(p[1], q[1]) - 12,
+                     max(p[0], q[0]), max(p[1], q[1]) + 12)
+                    for p, q in zip(kartu.garis, kartu.garis[1:])]
+    return kartu, hindari
 
 
 def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
@@ -2317,6 +2349,13 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             _halangan_alam(beat, panel, e, ukuran, sisi, banners,
                            jalan_im, [None] * len(panel))
             ingatan = {**sisi, **ingatan}
+    kartu = None
+    if beat.get("kartu_peta"):
+        kartu, hindari = siapkan_kartu_peta(
+            beat, panel, ukuran, ingatan, banners, jalan_im, xy_ikon,
+            lambda p: Image.open(path(p)))
+        beat = dict(beat, _kotak_kartu=hindari)
+    if (beat.get("data_blok") or {}).get("label_alam"):
         alam = label_alam.LabelAlam(
             beat, panel, bases, ukuran, lambda e: _halangan_alam(
                 beat, panel, e, ukuran, dict(ingatan), banners, jalan_im,
@@ -2582,6 +2621,9 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             troop_rgba=banner_layer,
             furniture_rgba=furniture_layer)
         frame = hasil["frame"]
+        if kartu is not None:
+            frame = np.asarray(kartu.tempel(
+                Image.fromarray(np.asarray(frame)).convert("RGB"), t))
         frame = _gambar_chip_subtitle(frame, beat, t,
                                       mode_uji=mode_uji)
         yield t, frame, {
@@ -2635,6 +2677,10 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             # status FAIL = tepi kotak keras, wajib ditolak.
             "tepi_panel": tepi_panel,
             "chip": chip_pada(beat.get("chip"), t),
+            **({} if kartu is None else {"kartu_peta": {
+                "kotak": list(kartu.kotak), "label_ai": kartu.kotak_ai(),
+                "fase": kartu.fase,
+                "bukaan": round(kartu.bukaan(t), 3)}}),
             "fps": FPS,
             "mode_uji": bool(mode_uji),
             "subtitle_terbakar": bool(

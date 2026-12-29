@@ -755,6 +755,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
                     "warna_rgb")})}
             for b in sek.get("banner") or []],
         "cue_sfx": cue_sfx(sek, settle),
+        "kartu_peta": None if not info else info[-1][1].get("kartu_peta"),
         "info_perubahan": info,
         "jalur_render": "render_frame_peta.py --beat beat.json "
                         "--out segmen.mp4 (beat berisi sekuens) "
@@ -1520,7 +1521,11 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
     mesin = data_pakai.Data(
         d, lambda p: Image.open(_path_aset(p, akar)))
     label = pelat = None
-    if d.get("label_ai"):
+    if mesin.gerak is not None:       # tulisan AI digambar kode, tetap
+        im, crop, rect = mesin.kotak_gambar_akhir()
+        label = _cek_label_ai(im, {"kotak": mesin.gerak.kotak_ai()},
+                              crop, rect, "data %s" % beat.get("kode"))
+    elif d.get("label_ai"):
         im, crop, rect = mesin.kotak_gambar_akhir()
         if d["label_ai"].get("cap"):
             d = dict(d, label_ai=mesin.cap_label())
@@ -1558,7 +1563,10 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
             "label_ai_layar": label,
             "asal_aset": beat.get("asal_aset") or [],
             "durasi_detik": float(dur), "subtitle_terbakar": False,
-            "gerak": "turun-ke-nama" if d["jenis"] == "tokoh"
+            "fase_kartu": None if mesin.gerak is None
+                          else mesin.gerak.fase,
+            "gerak": "buka-ke-samping" if mesin.gerak is not None
+                     else "turun-ke-nama" if d["jenis"] == "tokoh"
                      and not mesin.diam else {
                          "jenis": "perbesar-linear-tengah",
                          "persen": persen},

@@ -191,7 +191,7 @@ Semua bagian di berkas ini berlaku; yang sudah diganti ada di
   | `fungsi_kalimat` | Visual |
   |---|---|
   | `di-mana-ke-mana` | peta |
-  | `siapa` | kartu tokoh: dua model, `kartu-layar-penuh` (data/tokoh) atau `kartu-di-peta` (di beat peta, menunggu desain Skipper) |
+  | `siapa` | kartu tokoh: dua model, `kartu-layar-penuh` (data/tokoh) atau `kartu-di-peta` (`kartu_peta` di beat peta); gambarnya diganti Skipper, transisinya [UJI] data-sheets-rules §9 |
   | `hubungan-keluarga` | data/relasi (family tree) |
   | `angka-diperselisihkan` | data/klaim-banding |
   | `sebab-akibat` | data/rantai |

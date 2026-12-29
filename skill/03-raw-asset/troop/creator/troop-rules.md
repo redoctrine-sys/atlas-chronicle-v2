@@ -99,7 +99,11 @@ panah dan tanpa nama komandan di layar.
 tidak rentan eror", 16:18 WIB "Boleh lakukan dan tambahkan"] Enam
 gerakan, semuanya bentuk yang sudah ada yang dipindah atau diwarnai.
 Klip ujinya disetujui [Skipper 2026-12-29 17:34 WIB "video uji mu
-keduanya oke"]; angka selain arah dan kecepatan masih TEST. Satu definisi:
+keduanya oke", atas pertanyaan "Boleh kukunci semuanya seperti di klip
+ini, lalu dipush ke main?"]: arah hadap, kecepatan, ukuran, dan panah
+biru di "rode out" LOCKED; angka lainnya masih TEST. Klip acuannya 21
+detik, lima adegan blok 4, sha256 berawalan `6528de469306`, di luar
+repo. Satu definisi:
 `scripts/gerak_pakai.py` (gate 04, adapter, renderer). Semua kolom
 opsional; plan tanpa kolom ini tidak bergerak dengan cara baru.
 

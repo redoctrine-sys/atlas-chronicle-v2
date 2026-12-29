@@ -236,12 +236,13 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   tetap.
 - `zoom.mulai_detik` + `zoom.durasi_detik` timing zoom
   detik dari awal beat, `mulai+durasi ≤ durasi_detik`
-  beat. Beat kontinu `gerak: tahan` **HELD** render:
-  grammar sekuens belum mendukung beat tahan panel
-  tunggal dan keputusan Skipper masih terbuka (panel
-  tunggal didukung vs plan wajib dua panel sama, rencana
-  paket 1 keputusan 9) — dukungan tidak dikarang di gate
-  maupun adapter.
+  beat. Beat kontinu `gerak: tahan` = peta diam
+  (keputusan Skipper 2026-12-29 10:37 WIB): tepat satu
+  `panel[]`, tanpa timing zoom; label, wash, dan chip
+  tetap berjalan. Base komposit tetap HELD.
+- `zoom.skala_akhir` (war/micro, 1.0-1.10, bawaan 1.04
+  [UJI]): beat war/micro jadi segmen video dengan kamera
+  zoom pelan sepanjang beat; `durasi_detik` wajib.
 - `labels[]{kelas, teks, lonlat, offset_xy?, set?,
   sudut?, sudut_tactical?, tinggi?, tinggi_tactical?,
   offset_xy_tactical?}`, `pin[]{aset_ref, lonlat, tinggi,
@@ -529,7 +530,8 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   must agree with `kartu_tokoh_variasi`. Data beat without
   `kartu{}` WARNs.
 - `mode_still: fullscreen|popup|rel|scroll|artefak` — still beat
-  without it WARNs; still without `label-ai` furniture WARNs.
+  without it WARNs. The AI label is not drawn on frames: it lives in
+  the credit card and the description, checked by 07.
 - Furniture vocabulary also: `label-pasukan`, `label-geografi`,
   `road` (kontinu region/tactical-equivalent only, war/micro
   FAILs), `kapal`, `judul-act`, `kartu-quote` (subtitle hidden),

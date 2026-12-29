@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.21.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Gate: peta diam satu panel tidak lagi HELD; suara lebih panjang dari beat FAIL (render) atau WARN (sheet); pembuka blok tanpa baris JN WARN; still tidak lagi diminta label-ai. Aturan: JN di atas pembuka, batas 1,4 detik dihapus.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB. Suara blok 5 terbukti lebih panjang dari durasi plan dan gate tidak melihatnya.
+- Tests: review-qc/tests/test_suara_pembuka.py, run_fixtures.py 240/240
+
 ## [2.20.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

@@ -185,8 +185,8 @@ tidak menurunkannya jadi WARN.
   claim vs rendered VO, rendered sync. Pre-render frame-content
   plausibility (period, face/glyph, still style, wash per fact) is
   continuity-review; video-qa does not repeat it — it verifies the
-  continuity verdict list is attached and the credit/AI label is
-  visible at final size in the rendered frame. A content defect first
+  continuity verdict list is attached and the credit card with the AI
+  label is readable at final size. A content defect first
   found here returns to continuity-review as a continuity finding,
   fixed in data/assets + skill, not re-judged as a new check here.
 - [TEST 2026-12-25, pending Skipper: technical-QC ownership
@@ -338,7 +338,7 @@ tidak menurunkannya jadi WARN.
   continuity-review); (4) copyright violation or missing
   AI label. Everything else is a recorded warning. Monetisation audit
   per episode (violence lines scanned, non-graphic stills,
-  documentary tone, small/subtle AI badge, Altered/synthetic label,
+  documentary tone, AI label in credits and description, Altered/synthetic label,
   Unlisted first) is pointed to in `07-assembly`; video-qa records
   that it was done and judges blockers 1–4 on the file.
 - [TEST 2026-12-25, pending Skipper] FINAL requires G-AUDIO-B:

@@ -168,14 +168,14 @@ hold, NOT MEASURED is never PASS.
 
 - [LOCKED 2026-12-23] Every block transition is Rel Fullscreen:
   zoom out -> rail moves/zooms -> next still fullscreen with the rail
-  still visible -> into the map within 1.4 s. The timeline exists
+  still visible -> into the map. The timeline exists
   only in transitions. Background is one whole parchment sheet
   generated per episode; patching or stacking backgrounds is
   forbidden — a defective background means regenerating the whole
   sheet. Motion is code-drawn without crossfade (ghosting).
   [2026-12-29] Map order here is superseded for block openings; see
-  `04-shot-plan/story-and-shots/creator/shot-rules.md` (JN and 1.4 s
-  await Skipper).
+  `04-shot-plan/story-and-shots/creator/shot-rules.md`; JN is spoken
+  over the opening and the 1.4 s limit is dropped.
 - [LOCKED 2026-12-23] Five-input checklist — Background, Rel,
   Script, original Still, Map — one failure and the final render
   refuses. Small description text comes from the script in full;
@@ -230,8 +230,10 @@ hold, NOT MEASURED is never PASS.
   interludes inside a shot (3–4 s; ep2+ some post-contact war action,
   max 3 s) remain conditional; they do not replace Rel block
   transitions (resolves K5). Subtitle stays visible; the rail
-  appears only in Rel transitions (ep1: as published). AI label
-  stays on generative stills.
+  appears only in Rel transitions (ep1: as published). The AI label
+  for generative stills is written in the closing credit card and
+  the description, not on the frame (Skipper 2026-12-29 10:37 WIB);
+  `manifest_check.py` checks both texts.
 
 ## Segment integrity and concat
 

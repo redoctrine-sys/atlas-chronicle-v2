@@ -82,7 +82,7 @@ nothing below decides a pending verdict.
   dihapus semua, Prolog section below); its honest entry is
   tidak-dipakai with that reason.
 - Shape example (labelled CONTOH, not a locked plan; panels are
-  dummies and P-01 `gerak: tahan` is HELD, so it does not render):
+  dummies, so it does not render as a real clip):
   `result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
   (zoom kontinu tanpa loncat, deklarasi_layer/model 30s/
   environment_overlay/subtitle_kartu lengkap, base palet
@@ -552,12 +552,11 @@ no stage restates another's rule.
   opens left and right into the original landscape still (09:53 WIB
   "jangan still framenya diperbesar") -> that still held -> hard cut
   -> world non-wash (rel-timeline-rules "Pembuka blok"; "rail still
-  visible" at the end of the zoom is SUPERSEDED). Whether the JN is
-  still spoken over the Rel and whether the 1.4 s limit still applies:
-  MENUNGGU VONIS SKIPPER, not decided here.
+  visible" at the end of the zoom is SUPERSEDED).
 - [LOCKED Skipper 2026-12-23] Block opening: the JN summary is spoken
-  over the Rel motion, then the destination still, then the map
-  within 1.4 s. 3 s of silence only at act boundaries and after the
+  over the opening (Rel motion into the held still), then the map.
+  The old limit "map within 1.4 s" is dropped (Skipper 2026-12-29
+  10:37 WIB); the opening lasts as long as its JN needs. 3 s of silence only at act boundaries and after the
   heaviest block; the JN list is written at the episode head. A JN
   is never a map or a data sheet.
 - [LOCKED, date unknown] Rel checklist, five inputs — Background,

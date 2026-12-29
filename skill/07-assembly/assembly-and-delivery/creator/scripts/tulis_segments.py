@@ -8,9 +8,8 @@ fps, jumlah frame, dan sha diukur dari file (ffprobe), bukan
 diketik. Hasil dinilai manifest_check.py seperti biasa; script
 ini tidak menilai PASS.
 
-PNG ditolak: beat war/micro renderer menghasilkan satu frame
-tanpa durasi. Mengganti namanya jadi video bukan jalan; gerak
-war/micro menunggu vonis Skipper.
+PNG ditolak: satu frame tanpa durasi hanya bukti. Beat war/micro
+dirender ke .mp4 oleh render_frame_peta.py (zoom pelan).
 
   python3 tulis_segments.py --manifest asm.json \\
       --segmen seg/P-R.mp4 --segmen seg/B1-01.mp4 --out asm-baru.json
@@ -78,7 +77,7 @@ def segmen(path, keluar_dir, onset, sid):
         raise ValueError(
             f"{path}: segmen wajib video .mp4 keluaran renderer; "
             "PNG war/micro satu frame tanpa durasi bukan segmen dan "
-            "tidak boleh diganti nama (gerak menunggu vonis Skipper)")
+            "tidak boleh diganti nama; render ulang ke .mp4")
     dpath = path.with_suffix(".deklarasi.json")
     if not path.is_file() or not dpath.is_file():
         raise ValueError(f"{path}: file atau {dpath.name} tidak ada")

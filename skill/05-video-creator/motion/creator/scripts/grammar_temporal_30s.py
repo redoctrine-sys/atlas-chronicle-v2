@@ -514,8 +514,9 @@ def cue_sfx(beat, settle_detik):
     """Cue SFX menempel momen visual (§1O offset +0,05)."""
     cues = []
     z = beat["zoom"]
-    cues.append({"detik": round(z["mulai_detik"] + 0.05, 3),
-                 "jenis": "zoom-peta", "momen": "zoom-mulai"})
+    if z.get("gerak") != "tahan":
+        cues.append({"detik": round(z["mulai_detik"] + 0.05, 3),
+                     "jenis": "zoom-peta", "momen": "zoom-mulai"})
     for a in beat.get("areas", []):
         _al, mulai = envelope_wash(a, 0.0, settle_detik)
         cues.append({"detik": round(mulai + 0.05, 3),

@@ -1214,10 +1214,6 @@ def check_lane_a(k, b, stage, fails, warns, held,
     elif b.get("peran") == "still" and mode_still is None:
         warns.append(f"{k}: still beat without mode_still "
                      "fullscreen|popup|rel|scroll|artefak [TEST: warns]")
-    if b.get("peran") == "still" and "label-ai" not in furn:
-        warns.append(f"{k}: still beat without label-ai furniture; "
-                     "AI stills carry a small readable AI label "
-                     "(monetisation audit) [TEST: warns]")
     return banner_forms
 
 BASE_ZOOM_LEG_WORLD = "ne-sr-grade-v4-world-ke-menengah-syarat-1o"
@@ -1247,8 +1243,8 @@ def leg_world_ne_sr_ref(b):
 
 def tahan_world_komposit(b):
     """Beat tahan world non-wash panel tunggal komposit LOCKED:
-    arah prolog terkunci, grammar sekuens belum mendukung
-    (keputusan 9 terbuka) -> HELD, bukan FAIL komposit §1D
+    arah prolog terkunci, tetapi base-nya bukan panel
+    Mercator polos -> HELD, bukan FAIL komposit §1D
     dan bukan lolos render (integrasi paket 1 2026-12-28)."""
     z = b.get("zoom") or {}
     panel = b.get("panel") or []
@@ -1460,8 +1456,9 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
         elif jenis_base == "komposit":
             if tahan_world_komposit(b):
                 held.append(f"{k}: composite world base beat tahan "
-                            "HELD grammar panel tunggal (keputusan "
-                            "9 terbuka); bukan render, bukan FINAL")
+                            "HELD: base komposit bukan Mercator polos, "
+                            "ganti ke panel DEM; bukan render, bukan "
+                            "FINAL")
             elif stage == "render":
                 fails.append(f"{k}: composite base on continuous-zoom beat "
                              "cannot enter render (environment §1D: plain "
@@ -1825,9 +1822,8 @@ def check_geometri_renderer(k, b, stage, fails, warns, held,
                         and tahan_world_komposit(b):
                     held.append(
                         f"{k}: panel[0] base_ref {ref!r} komposit "
-                        "world LOCKED beat tahan HELD (grammar "
-                        "panel tunggal belum didukung, keputusan "
-                        "9 terbuka)")
+                        "world LOCKED beat tahan HELD (bukan panel "
+                        "Mercator polos)")
                 elif entry.get("jenis_base") == "komposit" and i == 0 \
                         and ref == leg_world_ne_sr_ref(b):
                     warns.append(
@@ -1950,15 +1946,14 @@ def check_geometri_renderer(k, b, stage, fails, warns, held,
                                                _pemetaan,
                                                (b.get("zoom") or {}).get("durasi_detik")):
                     fails.append(f"{k}: {_g}")
-    # --- timing zoom + tahan HELD ---
+    # --- timing zoom; peta diam (keputusan Skipper 2026-12-29
+    # 10:37 WIB) satu panel tanpa timing zoom ---
     if kontinu and gerak == "tahan":
-        msg = (f"{k}: beat kontinu gerak=tahan HELD: grammar "
-               "sekuens belum mendukung beat tahan panel "
-               "tunggal; keputusan Skipper terbuka (dukung "
-               "panel tunggal vs plan wajib dua panel sama, "
-               "rencana paket 1 keputusan 9) — dukungan tidak "
-               "dikarang")
-        (held if stage == "render" else warns).append(msg)
+        if isinstance(panel, list) and any(
+                p != panel[0] for p in panel[1:]):
+            fails.append(f"{k}: gerak=tahan dengan {len(panel)} "
+                         "panel berbeda; peta diam memakai satu "
+                         "panel")
     elif kontinu:
         mulai, zdur = z.get("mulai_detik"), z.get("durasi_detik")
         if not is_num(mulai) or not is_num(zdur):
@@ -3174,7 +3169,8 @@ def check_hook_janji_aksi(m, beats, warns):
                     break
 
 
-def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
+def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
+          vo_durasi=None):
     fails, warns, held, infos = [], [], [], []
     if not isinstance(m, dict):
         fails.append(f"manifest must be a JSON object, got {type(m).__name__}")
@@ -3239,6 +3235,15 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
         for g in rel_blok.validasi_rel_blok(b0, m):
             fails.append(f"{k0}: {g} (pembuka blok Rel Timeline, "
                          "rel-timeline-rules)")
+        # JN diucapkan di atas pembuka (keputusan Skipper 2026-12-29
+        # 10:37 WIB); blok pertama boleh jembatan masuk lain.
+        kode_baris = b0.get("baris") \
+            if isinstance(b0.get("baris"), list) else []
+        if not any(str(c).startswith("JN") for c in kode_baris) \
+                and rel_blok.nomor_blok(blok) != 1:
+            warns.append(f"{k0}: pembuka blok tanpa baris JN; "
+                         "ringkasan JN diucapkan di atas pembuka "
+                         "(rel-transitions)")
         rel = b0.get("rel_blok")
         if isinstance(rel, dict):
             ar = b0.get("aset_ref")
@@ -3323,6 +3328,15 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None):
                               if c in vo_units)
             if (b.get("baris") and not joined) or (joined and b.get("vo") != joined):
                 fails.append(f"{k}: vo != vo-manifest teks_kanon for its baris")
+            # Suara tidak boleh melewati gambar beat-nya.
+            butuh = sum((vo_durasi or {}).get(c) or 0 for c in
+                        (b["baris"] if isinstance(b.get("baris"), list) else []))
+            if butuh and is_num(b.get("durasi_detik")) \
+                    and butuh > b["durasi_detik"] + 0.05:
+                (fails if stage == "render" else warns).append(
+                    f"{k}: suara {butuh:.2f} detik lebih panjang dari "
+                    f"durasi_detik {b['durasi_detik']}; durasi beat "
+                    "mengikuti vo-manifest")
         refs_valid = valid_refs(k, b.get("aset_ref"), fails)
         if not refs_valid and not b.get("aset_ref"):
             celah = b.get("celah_aset")
@@ -4113,7 +4127,7 @@ def main():
     except Exception as e:
         print(f"FAIL unreadable manifest/script: {e}")
         return 1
-    vo_units = assets = None
+    vo_units = vo_durasi = assets = None
     if a.vo_manifest:
         try:
             vm = json.load(open(a.vo_manifest, encoding="utf-8"))
@@ -4128,6 +4142,11 @@ def main():
         units = vm.get("unit")
         if isinstance(units, list):
             vo_units = {u.get("id_baris"): u.get("teks_kanon") or "" for u in units if isinstance(u, dict)}
+            vo_durasi = {
+                u.get("id_baris"): u["durasi_dtk"]
+                + (u.get("jeda_sesudah_rancang") or 0)
+                for u in units if isinstance(u, dict)
+                and is_num(u.get("durasi_dtk"))}
         else:
             units = vm.get("units") or vm.get("baris") or []
             vo_units = {u.get("kode") or u.get("id"): u.get("teks_kanon") or u.get("teks") or "" for u in units if isinstance(u, dict)}
@@ -4160,7 +4179,7 @@ def main():
                         return 1
                     assets.setdefault(ref, i)  # whole entry: status + jenis_base
     try:
-        fails, warns, held, infos = check(m, a.stage, script_bytes, vo_units, assets)
+        fails, warns, held, infos = check(m, a.stage, script_bytes, vo_units, assets, vo_durasi)
     except Exception as e:  # wrong-typed input: readable FAIL, no traceback
         print(f"FAIL manifest shape not checkable: {type(e).__name__}: {e}")
         return 1

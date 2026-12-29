@@ -932,6 +932,52 @@ def _tulis_mp4(frames, out_mp4, nama):
             tulis(frame.tobytes())
 
 
+# Zoom pelan war/micro: skala akhir bila plan tidak menulis
+# zoom.skala_akhir. Nilai awal [UJI], dinilai mata di klip.
+ZOOM_PELAN_WAR = 1.04
+ZOOM_PELAN_MAKS = 1.10
+
+
+def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
+    """Beat war/micro -> segmen mp4: satu gambar utuh, kamera zoom
+    pelan sepanjang beat (keputusan Skipper 2026-12-29 10:37 WIB).
+    Easing sama dengan zoom peta; tidak ada unsur yang bergerak
+    sendiri."""
+    from grammar_temporal_30s import ease_cubic
+    dur = beat.get("durasi_detik")
+    if not isinstance(dur, (int, float)) or isinstance(dur, bool) \
+            or dur <= 0:
+        raise ValueError("beat war/micro tanpa durasi_detik: segmen "
+                         "video tidak bisa dibuat")
+    skala = beat.get("skala_akhir", ZOOM_PELAN_WAR)
+    if not isinstance(skala, (int, float)) or isinstance(skala, bool) \
+            or not 1.0 <= skala <= ZOOM_PELAN_MAKS:
+        raise ValueError("zoom.skala_akhir %r di luar 1.0..%.2f"
+                         % (skala, ZOOM_PELAN_MAKS))
+    frame, deklarasi = render_beat_peta(beat, akar, mode_uji=mode_uji)
+    im = Image.fromarray(frame)
+    if abs(im.width * TINGGI_FRAME - im.height * LEBAR_FRAME) \
+            > im.width * 2:
+        raise ValueError("base war/micro %dx%d bukan 16:9"
+                         % im.size)
+    n = max(2, round(float(dur) * FPS_KANONIK))
+
+    def bingkai():
+        for i in range(n):
+            s = 1 + (skala - 1) * ease_cubic(i / (n - 1))
+            w, h = im.width / s, im.height / s
+            x, y = (im.width - w) / 2, (im.height - h) / 2
+            yield np.asarray(im.resize(
+                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS,
+                box=(x, y, x + w, y + h)))
+    _tulis_mp4(bingkai(), out_mp4, "war/micro")
+    deklarasi.update(
+        durasi_detik=float(dur), subtitle_terbakar=False,
+        gerak={"jenis": "zoom-pelan", "skala_akhir": skala,
+               "status": "UJI"}, cue_sfx=[])
+    return deklarasi
+
+
 def _still_penuh(im):
     """Still -> (gambar layar penuh, kotak sumber yang dipakai).
     Satu definisi still pembuka blok dan beat still fullscreen."""
@@ -1561,11 +1607,24 @@ def main():
               len(deklarasi["cue_sfx"]), "cue SFX")
         return 0
     if not a.out.lower().endswith(".png"):
-        print("FAIL render_frame_peta war/micro: jalur ini hanya satu "
-              "frame tanpa durasi; --out wajib .png. Bentuk gerak "
-              "war/micro menunggu vonis Skipper (R-02), jangan "
-              "mengganti nama PNG jadi video", file=sys.stderr)
-        return 1
+        if not a.out.lower().endswith(".mp4"):
+            print("FAIL render_frame_peta war/micro: --out wajib .mp4 "
+                  "(segmen) atau .png (bukti satu frame)",
+                  file=sys.stderr)
+            return 1
+        try:
+            deklarasi = render_beat_peta_mp4(
+                beat, akar, a.out, mode_uji=a.mode_uji)
+        except (ValueError, KeyError, OSError) as e:
+            print("FAIL render_frame_peta war/micro:", e,
+                  file=sys.stderr)
+            return 1
+        lengkapi_deklarasi(deklarasi, beat, a.mode_uji, bukti)
+        out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
+        with open(out_json, "w", encoding="utf8") as f:
+            json.dump(deklarasi, f, indent=1, ensure_ascii=False)
+        print("PASS", a.out, out_json, deklarasi["gerak"])
+        return 0
     try:
         frame, deklarasi = render_beat_peta(
             beat, akar, mode_uji=a.mode_uji)

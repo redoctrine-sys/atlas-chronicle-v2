@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.23.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Label AI dicek di kartu kredit dan deskripsi, bukan di frame.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB.
+- Tests: teks aturan saja
+
 ## [1.22.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

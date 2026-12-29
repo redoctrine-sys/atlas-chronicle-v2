@@ -38,8 +38,9 @@ is data; an undeclared state or transition does not render.
   plan records and G-STATE reports the conflict; neither reading
   is presented as settled. Subtitle hides only while a quote
   card shows (assembly gate).
-- [LOCKED Skipper 2026-12-23 17:40] Map entry at most 1.4 s
-  after the fullscreen still. Pending Skipper verdict, not
+- [SUPERSEDED Skipper 2026-12-29 10:37 WIB] The 1.4 s limit for
+  entering the map after the fullscreen still is dropped; order and
+  timing of block openings: rel-timeline-rules "Pembuka blok". Pending Skipper verdict, not
   decided here: map-entry style (push-in + clean cut is the
   current default), rail visible over the fullscreen still,
   non-verdict phase durations (zoom-out/hold/zoom-in/layang/

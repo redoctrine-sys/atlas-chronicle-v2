@@ -26,7 +26,7 @@ diam-diam. Jangan menyalin data Baghdad (header `episode`,
 | 10 | **Periode flag**: rentang tahun episode + daftar tolak flag anakronistik untuk periode itu | `skill/03-raw-asset/flag/creator/scripts/flag_periode.py` + `flag-rules.md` | Rentang dibaca dari header `tahun_episode` atau data episode; beat <=1264 digate di episode mana pun. Daftar tolak hanya sahih s.d. 1264: negara yang baru berdiri antara tahun episode dan 1264 belum tercakup | Periode episode ini dinyatakan di header plan dan gate membacanya; fixture flag anakronistik periode ini FAIL, flag pihak periode lolos |
 | 11 | **rel_blok / TATA / ARCS**: file data Rel Timeline episode + still-card per blok; beat pembuka tiap blok | `skill/03-raw-asset/rel-timeline/creator/scripts/episode_data.py` + `rel_blok.py` | Satu file (Baghdad) | `episode-*.json` episode ini lolos `episode_data.muat`, rect pembuka lolos gate 04; still-card tiap blok 16:9 dan lebar >= 1280 px (tampil layar penuh di pembuka) |
 | 12 | **Nomor episode** header plan | header `episode` / `episode_id` | `episode: 1` ditolak adapter dan assembly; nomor produksi ulang 1204 MENUNGGU VONIS SKIPPER (jangan memakai 2 supaya lolos) | Nomor yang diputuskan tertulis di header + data Rel |
-| 13 | **Base war/micro** wilayah episode ini | `skill/03-raw-asset/environment/result/` + MANIFEST | Fakta keadaan: base war/micro terkunci keduanya Baghdad; beat war/micro keluar PNG, belum video | Base wilayah ini ada di MANIFEST dengan statusnya apa adanya |
+| 13 | **Base war/micro** wilayah episode ini | `skill/03-raw-asset/environment/result/` + MANIFEST | Fakta keadaan: base war/micro terkunci keduanya Baghdad; beat war/micro jadi segmen zoom pelan | Base wilayah ini ada di MANIFEST dengan statusnya apa adanya |
 
 ## Contoh celah: Venice (episode 1204)
 
@@ -63,9 +63,6 @@ Rumah daftar tahan hasil review Opus 2026-12-29. Perilaku kode tidak
 diubah untuk butir ini.
 
 - Venice didaftarkan sebagai pihak (shield/CoA vs flag butuh mata).
-- War/micro menjadi video: tahan diam, Ken Burns, atau gerak lain.
-- Beat `tahan` satu panel: didukung atau tidak.
-- JN diucapkan di atas Rel pembuka blok, dan batas 1,4 detik.
 - Episode tanpa road: boleh render atau road wajib.
 - Nomor episode produksi ulang 1204.
 - Kunci panel DEM, mask, road, collage, banner kain, ukuran ikon dan

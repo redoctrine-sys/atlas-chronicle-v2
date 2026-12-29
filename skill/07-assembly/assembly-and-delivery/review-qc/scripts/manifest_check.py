@@ -354,6 +354,37 @@ def pembuka_rel_blok(man, base):
     return out
 
 
+def memuat_still_ai(man, base):
+    """True bila ada segmen still atau pembuka blok (still generatif)
+    menurut deklarasi render 05."""
+    for seg in man.get("segments") or []:
+        if not isinstance(seg, dict) or not seg.get("deklarasi"):
+            continue
+        q = pathlib.Path(seg["deklarasi"])
+        try:
+            dek = json.loads((q if q.is_absolute() else base / q)
+                             .read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(dek, dict) and (dek.get("mode_still")
+                                      or dek.get("urutan_blok")):
+            return True
+    return False
+
+
+def cek_label_ai(man, base, placement):
+    """Label AI ada di kartu kredit dan deskripsi (keputusan Skipper
+    2026-12-29 10:37 WIB: tidak digambar di frame)."""
+    if not (placement and placement[0]) \
+            or not memuat_still_ai(man, base):
+        return []
+    return ["%s tidak menyebut gambar AI: tulis kalimat berisi kata "
+            "'AI' (label AI hanya di kredit dan deskripsi)" % nama
+            for nama, p in zip(("description", "credit_card"), placement)
+            if not re.search(r"\bAI\b", pathlib.Path(p).read_text(
+                encoding="utf-8"))]
+
+
 def _kunci_blok(b):
     n = rel_blok.nomor_blok(b)
     return str(b).strip().lower() if n is None else n
@@ -1441,6 +1472,11 @@ def main():
     for msg in used["warns"]:
         print("WARN", msg)
     placement = placement_paths(a, audio, base, resolve, fail)
+    for msg in cek_label_ai(man, base, placement):
+        if want_final:
+            fail(msg)
+        else:
+            print("WARN", msg, "(ANIMATIC; FINAL would FAIL)")
     check_credits(audio, base, resolve, want_final, fail, nm,
                   used["used_files"], used["used_ids"], placement)
     if fails:

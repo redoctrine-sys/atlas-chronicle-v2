@@ -15,6 +15,6 @@ fixtures: `python3 -I tests/run_fixtures.py`.
 | 7 | Summary over rail | MANUAL | JN spoken over rail movement, not frozen still [LOCKED] |
 | 8 | One visual per beat | MANUAL | information-beat state legal, four-question test recorded [TEST] |
 | 9 | Join purpose | MANUAL | every join purpose declared (04 alasan) or reported + clean cut; Rel only at block change [TEST, beegnyc trial] |
-| 10 | Map entry | MANUAL | map enters at most 1.4 s after the fullscreen still [LOCKED 2026-12-23] |
+| 10 | Map entry | MANUAL | map enters by hard cut after the held still; no time limit [Skipper 2026-12-29] |
 | 11 | Rendered joins = declared joins | MANUAL (script concept [TEST], not in checker) | cut detection on the rendered clip (PySceneDetect BSD-3 / ffmpeg scdet concept) reconciles with the declared join list; extra, missing, or flash joins reported with timecodes [TEST]. Rel transitions are declared joins, not defects. Post-render audit surface only; final freeze/black/cut audit home is 07-assembly/08-qc — this row reports, never duplicates that gate |
 | 12 | Freeze/black audit | MANUAL (script concept [TEST], not in checker) | freezedetect/blackdetect report on the rendered clip; designed stillness and quote holds are declared exceptions, undeclared freeze/black reported [TEST]; final audit owned by 08-qc, pointer only here |

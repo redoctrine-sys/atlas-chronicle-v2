@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.14.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: manifest_check: bila ada still generatif, deskripsi dan kartu kredit wajib menyebut AI (FINAL FAIL, ANIMATIC WARN). Aturan 1,4 detik dihapus. tulis_segments menunjuk render .mp4 war/micro.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB: label AI cukup di kredit dan deskripsi.
+- Tests: tests/test_tulis_segments.py
+
 ## [2.13.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

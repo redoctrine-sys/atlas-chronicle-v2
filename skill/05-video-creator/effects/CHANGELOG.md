@@ -1,5 +1,12 @@
 # Changelog — effects
 
+## [1.7.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Batas masuk peta 1,4 detik dicabut di state-rules dan checklist.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB.
+- Tests: teks aturan saja
+
 ## [1.6.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

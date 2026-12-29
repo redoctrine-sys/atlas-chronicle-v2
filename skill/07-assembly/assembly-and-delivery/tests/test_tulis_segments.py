@@ -75,6 +75,31 @@ def main():
         assert rc == 1 and "rel_in missing" in out, out
         rc, out = cek(lambda b: {"blok": b, "urutan_blok": urut}, 0.2)
         assert rc == 1 and "bukan di awal blok" in out, out
+        # label AI: di deskripsi dan kartu kredit bila ada still
+        # generatif, tidak digambar di frame
+        def label(ubah_dek, *teks):
+            m = json.loads((td / "baru.json").read_text())
+            seg = m["segments"][0]
+            d = json.loads((td / seg["deklarasi"]).read_text())
+            d.update(ubah_dek)
+            (td / "seg/A.deklarasi.json").write_text(json.dumps(d))
+            seg["deklarasi"] = "seg/A.deklarasi.json"
+            seg.pop("deklarasi_sha256", None)
+            for nama, isi in zip(("d.txt", "k.txt"), teks):
+                (td / nama).write_text(isi)
+            m.setdefault("audio", {}).update(
+                description="d.txt", credit_card="k.txt")
+            (td / "a.json").write_text(json.dumps(m))
+            return run("review-qc/scripts/manifest_check.py",
+                       "--manifest", str(td / "a.json"),
+                       "--script", str(td / "script.md"),
+                       "--vo-manifest", str(td / "vo-manifest.json"))[1]
+        still, ai = {"mode_still": "fullscreen"}, "Images made with AI.\n"
+        assert "gambar AI" not in label(still, ai, ai)
+        assert "gambar AI" not in label({}, "x\n", "x\n")
+        out = label(still, "x\n", ai)
+        assert "description tidak menyebut gambar AI" in out \
+            and "credit_card tidak menyebut" not in out, out
         # negatif: PNG war/micro, dan PNG yang diganti nama
         (td / "seg/W.png").write_bytes(b"\x89PNG\r\n\x1a\n")
         rc, out = run(TULIS, "--manifest", str(td / "tanpa.json"),

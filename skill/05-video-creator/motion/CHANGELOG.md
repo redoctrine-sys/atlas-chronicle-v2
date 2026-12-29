@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.30.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Peta diam satu panel dirender (gerak=tahan); beat war/micro jadi segmen .mp4 dengan zoom pelan (render_beat_peta_mp4, zoom.skala_akhir 1,0-1,10, bawaan 1,04 UJI). label-ai berstatus lewat-kredit. Path aset dari manifest relatif kini mutlak, jadi beat.json bisa dirender dari folder mana pun.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB (R-18, R-02, label AI). Jebakan path ketahuan saat merender dengan --asset-manifest relatif.
+- Tests: motion/tests/test_peta_diam_zoom_pelan.py, test_plan_ke_beat.py
+
 ## [1.29.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

@@ -295,7 +295,7 @@ class Adapter:
             raise TolakBeat(f"{kode}: {label} {ref!r} tanpa "
                             "path/name di manifest 03")
         if "name" in entry and "id" not in entry:
-            path = str(manifest_dir / path)
+            path = os.path.abspath(manifest_dir / path)
         return path, entry, status
 
     def resolve_banner(self, kode, pihak, field, ref):
@@ -645,6 +645,9 @@ class Adapter:
                     "status_kunci": MASK_STATUS_KUNCI}
             mpr = mr.get("mask_panel_ref")
             if mpr is not None:
+                if len(mpr) == 1 and len(panel) == 2 \
+                        and panel[0] == panel[1]:
+                    mpr = list(mpr) * 2  # peta diam satu panel
                 if len(mpr) != len(panel):
                     raise TolakBeat(
                         f"{kode}: mask_panel_ref {negara!r} "
@@ -988,7 +991,7 @@ class Adapter:
             entry, folder = self.assets[cocok[0]]
             path = entry_path(entry)
             if "name" in entry and "id" not in entry:
-                path = str(folder / path)
+                path = os.path.abspath(folder / path)
             status = classify_status(entry.get("status"))
             belum_kunci += status != "locked"
             ada[str(m)] = path
@@ -1538,16 +1541,6 @@ class Adapter:
                 "ditolak: ponton/tanggul/mesin-kepung "
                 "war/micro saja bila aksinya dinarasikan VO "
                 "(kepung-rules; ford belum ada asetnya)")
-        if kontinu and z.get("gerak") == "tahan":
-            self.report["held"].append(
-                f"{kode}: beat kontinu gerak=tahan HELD: "
-                "grammar sekuens belum mendukung panel "
-                "tunggal; keputusan Skipper terbuka (panel "
-                "tunggal didukung vs plan wajib dua panel "
-                "sama, rencana paket 1 keputusan 9)")
-            if beat.get("tahun_layar") is not None:
-                self.tahun_prev = beat["tahun_layar"]
-            return None
         overlay = beat.get("environment_overlay")
         persen, pesan = persen_environment_overlay(overlay)
         if kontinu and persen is None:
@@ -1559,6 +1552,12 @@ class Adapter:
                 "> 5% FAIL (environment <=5% §1O)")
         asal = []
         panel = self.panel(kode, beat, asal)
+        if kontinu and z.get("gerak") == "tahan":
+            if any(p != panel[0] for p in panel[1:]):
+                raise TolakBeat(
+                    f"{kode}: gerak=tahan dengan {len(panel)} panel "
+                    "berbeda; peta diam memakai satu panel")
+            panel = [panel[0], dict(panel[0])]
         geo = self.geometri(kode, beat, asal)
         labels, pin, jalan = self.labels_pin_jalan(
             kode, beat, geo, panel, asal)
@@ -1566,6 +1565,12 @@ class Adapter:
         chip = self.chip(kode, beat)
         subtitle = self.subtitle(kode, beat)
         kepala = self._kepala(kode)
+        # Peta diam (keputusan Skipper 2026-12-29 10:37 WIB): satu
+        # panel, kamera tidak bergerak. Grammar membaca panel yang
+        # sama dua kali, jadi label, wash, dan chip tetap satu jalur.
+        tahan = kontinu and z.get("gerak") == "tahan"
+        if tahan:
+            z = dict(z, mulai_detik=0.0, durasi_detik=1 / FPS_KANONIK)
         if kontinu:
             if len(panel) < 2:
                 raise TolakBeat(
@@ -1610,7 +1615,8 @@ class Adapter:
                 "zoom": {"mulai_detik":
                              float(z["mulai_detik"]),
                          "durasi_detik":
-                             float(z["durasi_detik"])},
+                             float(z["durasi_detik"]),
+                         **({"gerak": "tahan"} if tahan else {})},
                 "durasi_detik": float(beat["durasi_detik"]),
                 "world_furniture": wf,
                 "cek_sonnet_1_9": bool(beat.get("cek_sonnet_1_9")),
@@ -1652,6 +1658,9 @@ class Adapter:
                 "kepung": kepung,
                 "ikon": ikon,
                 "zoom_jenis": z.get("jenis"),
+                "durasi_detik": beat.get("durasi_detik"),
+                **({"skala_akhir": z["skala_akhir"]}
+                   if "skala_akhir" in z else {}),
                 "vo": beat.get("vo") or "",
                 "kontak": bool(kontak_tanda),
                 "kontak_tanda": kontak_tanda,

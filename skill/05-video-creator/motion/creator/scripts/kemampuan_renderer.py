@@ -40,7 +40,9 @@ FURNITURE = {
     "kartu-tanggal": "tidak-tergambar",
     "judul-act": "tidak-tergambar",
     "kartu-quote": "tidak-tergambar",
-    "label-ai": "tidak-tergambar",
+    # keputusan Skipper 2026-12-29 10:37 WIB: cukup di kartu kredit
+    # dan deskripsi video, dicek manifest_check 07
+    "label-ai": "lewat-kredit",
     "inset": "tidak-tergambar",
     "shield-kota": "held",
 }

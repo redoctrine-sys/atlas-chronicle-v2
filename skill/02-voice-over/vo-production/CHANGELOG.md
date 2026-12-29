@@ -6,6 +6,13 @@ Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
 
+## [0.12.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 18:02 WIB "sudah".
+- What: catatan saja: jeda napas 1,8 detik di 1:29 klip blok 5 (R-51) LOCKED. Skipper 18:02 WIB "sudah", atas "apakah jeda napas 1,8 detik di menit 1:29 klip blok 5 sudah pas?". Angka napas di vo-manifest tidak diubah.
+- Why: menutup temuan R-51.
+- Tests: teks saja.
+
 ## [0.12.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".

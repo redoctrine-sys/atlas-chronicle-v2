@@ -1,5 +1,12 @@
 # Changelog — still
 
+## [4.9.0] - 2026-12-29
+
+- Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".
+- What: `perbesar` menerima `pusat`, titik tujuan kamera; bawaan tengah, hasil lama tidak berubah [UJI].
+- Why: kamera bisa mendekat ke sasaran yang disebut narator.
+- Tests: tes lengkap repo.
+
 ## [4.8.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).

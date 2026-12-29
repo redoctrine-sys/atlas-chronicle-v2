@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.44.0] - 2026-12-29
+
+- Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".
+- What: jejak banner `laju: rata` (paling cepat 260 px/detik), `henti`, `lengkung`, `busur_balik`; wash `lanjutan` diteruskan dari beat sebelumnya; still `bidik` dan `persen` [UJI]; chip tanggal di war/micro kini tergambar, kecuali di prolog yang terkunci; simbol muncul di kata pemicunya. Tanpa kolom baru, jejak, wash, dan still sama seperti sebelumnya.
+- Why: kebutuhan blok 4 baris 12 sampai 15; chip dulu hilang tanpa pesan.
+- Tests: motion/tests/test_plan_ke_beat.py (chip, prolog tetap), motion/tests/test_jejak_banner.py (bawaan tidak berubah, laju, wash lanjutan).
+
 ## [1.43.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 17:34 WIB: "oh iya di trebuchet dll bisa gak dipakai? di raw asset ada"; 17:35 WIB "Boleh", atas aturan trebuchet boleh muncul di pengepungan yang sumbernya mencatat alat itu [LOCKED]. Rupa dan geraknya: 17:50 WIB "boleh, kunci" [LOCKED].

@@ -634,7 +634,8 @@ no stage restates another's rule.
 - [UJI 2026-12-29, usulan dari blok 4] Pembuka tanpa hening panjang.
   Sebabnya vonis Skipper atas klip blok 4, 17:07 WIB: "terlalu banyak
   hening di openingnya". Yang ia kunci hanya baris 1 sampai 3 blok 4
-  (17:25 WIB: "oke boleh, kunci"). Usul untuk blok lain:
+  (17:25 WIB: "oke boleh, kunci"; ditegaskan 18:51 WIB: "Tetap versi
+  kunci"). Jeda 2,6 detik di klip blok 5 bukan acuan blok 4. Usul untuk blok lain:
   - Narator masuk sekitar detik 1 (blok 4: 0,8).
   - Sesudah kalimat JN selesai, potong dalam 0,2 detik.
   - Di batas babak: tidak ada perkamen kosong. Kutipan langsung

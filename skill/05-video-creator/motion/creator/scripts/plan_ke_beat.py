@@ -2422,10 +2422,13 @@ class Adapter:
                 "kontak": bool(kontak_tanda),
                 "kontak_tanda": kontak_tanda,
                 # Chip tanggal; dulu hilang diam-diam di war/micro.
-                "chip": [{"detik": float(c["detik"]),
-                          "teks": str(c["teks"]),
-                          "tahun_berubah": bool(c.get("tahun_berubah"))}
-                         for c in beat.get("chip_tengah") or []],
+                # Prolog terkunci tetap seperti semula, tanpa chip ini.
+                **({} if rel_blok.blok_prolog(self.plan.get("blok"))
+                   else {"chip": [
+                       {"detik": float(c["detik"]),
+                        "teks": str(c["teks"]),
+                        "tahun_berubah": bool(c.get("tahun_berubah"))}
+                       for c in beat.get("chip_tengah") or []]}),
                 "transisi": "cut"})
             if gerak:
                 kepala["gerak_peta"] = self.gerak_peta(

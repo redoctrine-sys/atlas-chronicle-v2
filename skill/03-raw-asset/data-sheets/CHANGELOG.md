@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.20.0] - 2026-12-29
+
+- Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".
+- What: `kutipan.tahan_detik`: pengecualian per beat untuk lama kutipan, wajib `vonis_tahan`, paling pendek 4 kata per detik. Bawaan 7 detik tidak berubah.
+- Why: pembuka blok 4 dipendekkan Skipper.
+- Tests: tes lengkap repo.
+
 ## [4.19.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 15:30 WIB: "Aku ganti kartu tokoh pakai 2 ini". Geraknya [UJI], belum dikunci.

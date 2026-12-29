@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.35.0] - 2026-12-29
+
+- Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".
+- What: WARN `alasan_tanpa_banner` untuk narasi pasukan bergerak jauh; suara baris yang dibagi beberapa beat (`vo_potongan`) dibanding jumlah durasinya; usul pembuka tanpa hening panjang [UJI].
+- Why: satu aturan dengan adapter; blok 4 memakai satu baris untuk beberapa gambar.
+- Tests: tes lengkap repo.
+
 ## [2.34.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 17:34 WIB: "oh iya di trebuchet dll bisa gak dipakai? di raw asset ada"; 17:35 WIB "Boleh", atas aturan trebuchet boleh muncul di pengepungan yang sumbernya mencatat alat itu [LOCKED]. Rupa dan geraknya: 17:50 WIB "boleh, kunci" [LOCKED].

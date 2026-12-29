@@ -3,6 +3,7 @@
 beat JSON renderer sekuens/still, HELD mask TEST/banner UJI/
 panel uji/tahan apa adanya, tanpa render."""
 import copy
+import glob
 import json
 import os
 import subprocess
@@ -393,6 +394,21 @@ def main():
         fails, _w, _h, _i = sc.check(
             planx, "render", None, vo_units, assets_sc)
         assert any(kata in f for f in fails), (kata, fails)
+
+    # --- chip tanggal di war/micro: tampil, kecuali prolog terkunci ---
+    plan2 = json.load(open(PLAN.replace(
+        "20261228", "20261229").replace(
+        "prolog-contoh-inventaris-v3.0.0", "prolog-versi-2-uji-v1.0.0"),
+        encoding="utf8"))
+    semua = pb.load_assets(sorted(glob.glob(os.path.join(
+        ROOT, "skill", "03-raw-asset", "*", "result", "MANIFEST.json"))))
+    for blok, harap in (("PROLOG", None), (4, "10 Feb 1258")):
+        bs, _l = pb.konversi(dict(plan2, blok=blok),
+                              {u["id_baris"]: u for u in vo["unit"]}, semua,
+                              "uji")
+        p4 = [x for x in bs if x["kode"] == "P-04"][0]
+        assert [c["teks"] for c in p4.get("chip") or []] == \
+            ([harap] if harap else []), (blok, p4.get("chip"))
 
     # --- CLI: exit code, bukti G-SHOT, deterministik ---
     cli = [sys.executable, os.path.join(

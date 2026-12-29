@@ -1,5 +1,12 @@
 # Changelog — banner-label
 
+## [1.20.0] - 2026-12-29
+
+- Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".
+- What: bagian baru "Kapan banner kain dipakai": banner di zoom peta dunia untuk pasukan yang bergerak jauh, dengan alasan tertulis bila tidak dipakai; kolom jejak `henti` dan `busur_balik` [UJI]. Contoh blok 4 baris 14 LOCKED.
+- Why: banner kain sudah ada tetapi tidak pernah dipanggil.
+- Tests: motion/tests/test_jejak_banner.py.
+
 ## [1.19.10] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 17:10 WIB "lalu logo banner kain ga pernah dipakai?", 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?", 17:14 WIB "Boleh" (mengganti pembawa banner menjadi prajurit Mongol).

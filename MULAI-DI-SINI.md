@@ -436,7 +436,8 @@ Jangan ditebak. Kalau butuh salah satunya, berhenti dan tanyakan.
 - Rekaman suara: baru blok 5 (JN4 sampai B5-12) dari 385 baris naskah
   v2.11. Nada suaranya disetujui untuk seluruh episode [Skipper
   2026-12-29 16:10 WIB "Udah pas"], speed 88 menurut perekamnya. Lama
-  napas (R-51) belum dinilai.
+  napas (R-51): jeda 1,8 detik di 1:29 klip blok 5 LOCKED [Skipper
+  2026-12-29 18:02 WIB "sudah"].
 - Waktu tiap kata diukur dari jeda rekaman, bukan dari pengenal suara.
   Di dalam satu penggalan kalimat selisihnya bisa sampai 0,3 detik,
   berstatus `estimated`, dan ditolak di final sampai didengar Skipper.

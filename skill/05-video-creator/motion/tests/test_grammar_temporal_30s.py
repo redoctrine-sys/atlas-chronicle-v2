@@ -354,11 +354,17 @@ def main():
     # 2 panel, frame tengah zoom frac~0,5 di luar jendela:
     # tidak ada inset hijau panel berikut di mana pun,
     # termasuk kanan atas tempat kotak span24 dulu muncul.
+    # Panel world benar-benar 360 derajat dan satu titik anchor di
+    # kedua panel (dulu bbox 120 derajat + dua anchor beda: panel
+    # pertama tertempel di tempat salah dan pojok frame hitam).
     beat_inset = {
         "panel": [{"base": "solid-merah.png", "span_deg": 360,
                    "frame_km": 12000, "proyeksi": "mercator", "resep": "palet-v4",
-                   "bbox": [-60, -33.75, 60, 33.75],
-                   "anchor_lonlat": [0, 0], "anchor_xy": [240, 135]},
+                   "bbox": [-180, -70.9, 180, 70.9],
+                   "anchor_lonlat": [27.5, 13.35],
+                   "anchor_xy": list(xy_dari_lonlat_panel(
+                       27.5, 13.35, {"bbox": [-180, -70.9, 180, 70.9]},
+                       (480, 270)))},
                   {"base": "solid-hijau.png", "span_deg": 120,
                    "frame_km": 9000, "proyeksi": "mercator",
                    "bbox": [-60, -33.75, 60, 33.75],

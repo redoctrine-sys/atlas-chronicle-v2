@@ -770,7 +770,9 @@ def cek_kontinuitas_zoom(panel, pemetaan=None):
                           anch[j + 1][1] - anch[j][1])
               for j in range(n)])):
         maks = max(deret) if deret else 0.0
-        if maks <= 0:
+        if maks <= 1e-6:
+            # diam (anchor tetap di tengah, atau span tetap saat
+            # pan): sisanya derau pembulatan, bukan gerak patah
             continue
         for j in range(n - 1):
             if deret[j] > 0.2 * maks and deret[j] > 0:

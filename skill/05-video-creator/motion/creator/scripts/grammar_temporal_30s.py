@@ -149,7 +149,8 @@ from model_30s import (BLEND_AKHIR_ZOOM_FRAME,  # noqa: E402
 from renderer_opsi_c import (buat_label_layer, render_opsi_c,  # noqa: E402
                              ukuran_label_1h)
 from warp_cakupan import (coverage_taper_dalam,  # noqa: E402
-                          qc_tepi_panel, rect_panel, warp_panel)
+                          qc_tepi_panel, rect_panel, taper_sumbu,
+                          warp_panel)
 _BANNER_NAMA = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset",
     "banner-label", "creator", "scripts"))
@@ -379,9 +380,36 @@ def posisi_panel(panel, e):
             i = k
             break
     denom = math.log(spans[i + 1]) - math.log(spans[i])
-    frac = 0.0 if denom == 0 else min(1.0, max(
+    if denom == 0:
+        # Pan: span panel sama, posisi dari kemajuan kamera.
+        pos = min(max(e, 0.0), 1.0) * (len(spans) - 1)
+        i = min(int(pos), len(spans) - 2)
+        return pos, i, pos - i, span
+    frac = min(1.0, max(
         0.0, (math.log(span) - math.log(spans[i])) / denom))
     return i + frac, i, frac, span
+
+
+def bobot_panel(panel, i, frac):
+    """[(indeks panel, bobot)] urut span kasar -> halus.
+
+    Panel yang span-nya >= panel kasar langkah ini jadi dasar
+    berbobot 1; panel halus tetangganya masuk sebobot
+    smoothstep. Berlaku sama untuk zoom-in, zoom-out (urutan
+    plan terbalik), dan pan (span sama: semuanya dasar), jadi
+    dasar frame tidak pernah panel terhalus.
+    """
+    s = [p["span_deg"] for p in panel]
+    urut = sorted(range(len(s)), key=lambda k: -s[k])
+    if len(s) == 1:
+        return [(0, 1.0)]
+    kasar, halus, f = i, i + 1, frac
+    if s[halus] > s[kasar]:
+        kasar, halus, f = halus, kasar, 1.0 - frac
+    hasil = [(k, 1.0) for k in urut if s[k] >= s[kasar]]
+    if s[halus] < s[kasar] and f > 0.001:
+        hasil.append((halus, f * f * (3 - 2 * f)))
+    return hasil
 
 
 def _ease_cubic_inverse(y):
@@ -627,16 +655,87 @@ def target_anchor_layar(panel, e):
     """
     span = span_frame(panel, e)
     anch = panel[-1]["anchor_lonlat"]
-    bbox0 = panel[0]["bbox"]
-    clon0 = (bbox0[0] + bbox0[2]) / 2
-    cmerc0 = (_merc(bbox0[1]) + _merc(bbox0[3])) / 2
-    clon = clon0 + e * (anch[0] - clon0)
-    cmerc = cmerc0 + e * (_merc(anch[1]) - cmerc0)
     af = panel[-1]["anchor_xy"]
-    return (af[0] + (anch[0] - clon) / span * 1920.0
-            * af[0] / 960.0,
-            af[1] - (_merc(anch[1]) - cmerc)
-            / math.radians(span) * 1920.0 * af[1] / 540.0)
+    clon0, cmerc0 = _pusat_panel(panel[0]["bbox"])
+    clon1, cmerc1 = anch[0], _merc(anch[1])
+    w, h = 2.0 * af[0], 2.0 * af[1]
+    b1 = panel[-1].get("bbox")
+    if b1:
+        # Anchor boleh tidak di tengah panel akhir: kamera
+        # berlabuh ke PUSAT panel itu, dan ukuran frame dihitung
+        # dari letak anchor di bbox. Menganggap anchor = pusat
+        # membuat awal zoom melompat dari panel pertama.
+        fx = (anch[0] - b1[0]) / (b1[2] - b1[0])
+        fy = (_merc(b1[3]) - _merc(anch[1])) \
+            / (_merc(b1[3]) - _merc(b1[1]))
+        if 0.01 < fx < 0.99 and 0.01 < fy < 0.99:
+            w, h = af[0] / fx, af[1] / fy
+            clon1, cmerc1 = _pusat_panel(b1)
+    clon = clon0 + e * (clon1 - clon0)
+    cmerc = cmerc0 + e * (cmerc1 - cmerc0)
+    return (w / 2 + (anch[0] - clon) / span * w,
+            h / 2 - (_merc(anch[1]) - cmerc)
+            / math.radians(span) * w)
+
+
+def panel_satu_anchor(panel, ukuran=(1920, 1080)):
+    """Panel dengan anchor dinyatakan di SATU titik geografis
+    (anchor panel akhir). Kontrak 04 meminta anchor tiap panel di
+    dalam bbox-nya sendiri, jadi pada pan titiknya beda; rumus
+    kamera menganggap titiknya sama, dan tanpa ini panel lain
+    ditempel di tempat salah. Anchor yang sudah sama tidak
+    disentuh."""
+    tuju = panel[-1].get("anchor_lonlat") if panel else None
+    if not tuju:
+        return panel
+    out = []
+    for p in panel:
+        a = p.get("anchor_lonlat")
+        if a and p.get("bbox") and max(
+                abs(a[0] - tuju[0]), abs(a[1] - tuju[1])) > 1e-6:
+            p = dict(p, anchor_lonlat=list(tuju), anchor_xy=list(
+                xy_dari_lonlat_panel(tuju[0], tuju[1], p, ukuran)))
+        out.append(p)
+    return out
+
+
+def _pusat_panel(bbox):
+    """(lon, merc) pusat bbox Mercator."""
+    return ((bbox[0] + bbox[2]) / 2,
+            (_merc(bbox[1]) + _merc(bbox[3])) / 2)
+
+
+def rect_pada(panel, k, span, target, ukuran):
+    """Rect panel k di frame; panel world menutup lebar penuh
+    karena komposit mengulangnya horizontal."""
+    r = rect_panel(panel[k]["anchor_xy"],
+                   panel[k]["span_deg"] / span, target, ukuran)
+    if panel[k]["span_deg"] >= 359:
+        r = (0.0, r[1], float(ukuran[0]), r[3])
+    return r
+
+
+def lubang_frame(panel, e, ukuran=(1920, 1080)):
+    """Fraksi frame yang tidak tertutup panel mana pun (hitam)
+    pada progres e, dari bobot+rect yang sama dengan
+    komposit_panel. Titik uji tiap 8 px."""
+    if e <= 0.0 or e >= 1.0 or len(panel) < 2:
+        return 0.0
+    _pos, i, frac, span = posisi_panel(panel, e)
+    target = target_anchor_layar(panel, e)
+    xs, ys = np.arange(4, ukuran[0], 8), np.arange(4, ukuran[1], 8)
+    kosong = np.ones((len(ys), len(xs)), np.float32)
+    for n, (k, b) in enumerate(bobot_panel(panel, i, frac)):
+        r = rect_pada(panel, k, span, target, ukuran)
+        if n == 0:
+            # dasar tanpa taper; 1,5 px = pembulatan warp
+            cy = (ys >= r[1] - 1.5) & (ys <= r[3] + 1.5)
+            cx = (xs >= r[0] - 1.5) & (xs <= r[2] + 1.5)
+        else:
+            cy, cx = (c[s] for c, s in zip(
+                taper_sumbu(ukuran, r), (ys, xs)))
+        kosong *= 1.0 - b * np.outer(cy, cx)
+    return float((kosong > 0.02).mean())
 
 
 def cek_jalur_kamera(beat, ukuran=(1920, 1080)):
@@ -696,6 +795,7 @@ def cek_jalur_kamera(beat, ukuran=(1920, 1080)):
                    list(anch_ll), ex, ey))
     if gagal:
         return gagal
+    panel = panel_satu_anchor(panel, ukuran)
     # Jalur anchor geografis: kontinu, tanpa lompat/detour
     # diskontinu (jarak ke tengah boleh naik dulu, itu
     # geografi zoom dari world, bukan detour Madagaskar;
@@ -713,6 +813,18 @@ def cek_jalur_kamera(beat, ukuran=(1920, 1080)):
                                  xy[1] - prev[1])))
             break
         prev = xy
+    if gagal:
+        return gagal
+    # Frame hitam: tiap titik frame wajib tertutup panel di
+    # sepanjang jalur (zoom-out/pan/anchor pinggir).
+    lubang, e_buruk = max((lubang_frame(panel, j / 40, ukuran),
+                           j / 40) for j in range(41))
+    if lubang > 0:
+        gagal.append(
+            "jalur kamera e=%.2f: %.1f%% frame di luar semua "
+            "panel (tampil hitam); tambah panel yang menutup "
+            "jalur itu: panel lebih lebar, atau panel perantara "
+            "yang saling tumpang" % (e_buruk, lubang * 100))
     return gagal
 
 
@@ -1342,16 +1454,14 @@ def komposit_panel(sumber, panel, i, frac, span, target,
     """(gambar RGBA-float, tepi) komposit panel kasar->halus.
 
     sumber: list image RGB/RGBA per panel (None = lewati).
-    Panel 0..i bobot 1, panel i+1 bobot smoothstep(frac);
+    Urutan dan bobot dari bobot_panel (span kasar -> halus);
     tiap panel di atas dasar di-taper ke dalam rectnya;
     panel world 360 derajat diulang horizontal. Menggantikan
     pengisi/feather-meluber lama (strip buram, bingkai).
     Hasil: array HxWx4 0..255.
     """
     w, h = ukuran
-    bobot = [(k, 1.0) for k in range(i + 1)]
-    if frac > 0.001 and i + 1 < len(panel):
-        bobot.append((i + 1, frac * frac * (3 - 2 * frac)))
+    bobot = bobot_panel(panel, i, frac)
     skala = [p["span_deg"] / span for p in panel]
     rect = [rect_panel(p["anchor_xy"], skala[k], target, ukuran)
             for k, p in enumerate(panel)]
@@ -1368,7 +1478,7 @@ def komposit_panel(sumber, panel, i, frac, span, target,
         if sumber[k] is None:
             continue
         ulang = (0.0,)
-        if k == 0 and panel[0]["span_deg"] >= 359:
+        if panel[k]["span_deg"] >= 359:
             ulang = (-w * skala[0], w * skala[0], 0.0)
         lapis = None
         for dx in ulang:
@@ -1389,8 +1499,6 @@ def komposit_panel(sumber, panel, i, frac, span, target,
         arr = np.asarray(lapis, np.float32)
         rgba_sumber = sumber[k].mode == "RGBA"
         if n == 0:
-            cov = np.ones((h, w), np.float32) * b
-        elif k == 0:
             cov = np.ones((h, w), np.float32) * b
         else:
             cov = coverage_taper_dalam(ukuran, rect[k]) * b
@@ -1415,14 +1523,10 @@ def upscale_frame(panel, lebar_sumber, e, ukuran=(1920, 1080)):
     if e >= 1.0:
         return ukuran[0] / lebar_sumber[-1]
     target = target_anchor_layar(panel, e)
-    rects = []
-    for k, p in enumerate(panel[:i + 2]):
-        skala = p["span_deg"] / span
-        r = rect_panel(p["anchor_xy"], skala, target, ukuran)
-        if k == 0 and p["span_deg"] >= 359:
-            r = (0, r[1], ukuran[0], r[3])  # world diulang
-        bobot = 1.0 if k <= i else frac * frac * (3 - 2 * frac)
-        rects.append((r, skala * ukuran[0] / lebar_sumber[k], bobot))
+    rects = [(rect_pada(panel, k, span, target, ukuran),
+              panel[k]["span_deg"] / span * ukuran[0]
+              / lebar_sumber[k], b)
+             for k, b in bobot_panel(panel, i, frac)]
     return upscale_wilayah_maks(rects, ukuran)
 
 
@@ -1488,7 +1592,7 @@ def jumlah_label_tergambar(beat, e):
         if gagal_sonnet:
             raise ValueError("QC Sonnet 1-9 FAIL: "
                              + "; ".join(gagal_sonnet))
-    panel = beat["panel"]
+    panel = panel_satu_anchor(beat["panel"])
     span = span_frame(panel, e)
     labels = []
     for lab in beat.get("labels", []):
@@ -1858,6 +1962,7 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
     if gagal_jalur:
         raise ValueError("QC jalur kamera FAIL: "
                          + "; ".join(gagal_jalur))
+    beat = dict(beat, panel=panel_satu_anchor(beat["panel"], ukuran))
     gagal_upscale = cek_rasio_upscale_zoom(beat["panel"])
     if gagal_upscale:
         raise ValueError("QC rasio upscale zoom FAIL: "

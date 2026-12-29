@@ -1,5 +1,12 @@
 # Changelog — motion
 
+## [1.22.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: R-17 kamera: komposit panel diurutkan span kasar ke halus (bobot_panel) untuk zoom-in, zoom-out, dan pan; posisi_panel mengikuti kemajuan kamera saat span sama; kamera berlabuh ke pusat panel akhir walau anchor tidak di tengah; anchor per panel yang beda disatukan (panel_satu_anchor); cek_jalur_kamera kini FAIL bila ada bagian frame di luar semua panel (lubang_frame).
+- Why: zoom-out memakai panel terhalus sebagai dasar dan pan hanya menggambar panel pertama: 11-30% frame hitam, sementara QC tepi PASS karena hanya mengukur gradien. Zoom-in prolog dengan bbox panel asli: beda maksimum 2 dari 255 (pergeseran sub-piksel), dicek dengan panel sintetis; belum dibandingkan dengan aset asli.
+- Tests: test_kamera_panel.py (Baghdad, Konstantinopel, Dali, Reykjavik, Delhi; piksel dibandingkan dengan geografi yang benar): 9 dari 10 kasus gagal di kode lama. Fixture test_grammar_temporal_30s: bbox panel world dibetulkan jadi benar-benar 360 derajat.
+
 ## [1.21.2] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

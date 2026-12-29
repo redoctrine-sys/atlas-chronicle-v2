@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.33.4] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: warp_cakupan.taper_sumbu dipisah dari coverage_taper_dalam (hasil sama); cek_kontinuitas_zoom mengabaikan derau pembulatan saat anchor atau span diam.
+- Why: zoom berpusat tetap di luar Baghdad dan pan ditolak palsu 'kecepatan lompat 100%' dari selisih 1e-13 px.
+- Tests: motion/tests/test_kamera_panel.py.
+
 ## [6.33.3] - 2026-12-28
 
 - Who: Sonnet, vonis Skipper 2026-12-28 20:23 WIB persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map". Tanpa commit/push.

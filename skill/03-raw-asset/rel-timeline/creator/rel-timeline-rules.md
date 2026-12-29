@@ -277,8 +277,20 @@ Tile PROLOG + world sesudah match-zoom = world DEM Mercator murni palet v4 yang 
 
 Vonis persis: "Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog."
 
-- Tiap blok bukan prolog dibuka beat `peran: rel` ber-`urutan_blok` persis `rel-timeline` -> `match-zoom-tile-blok` -> `world-non-wash`, lalu zoom kontinu di beat berikutnya. Match-zoom memakai rumus prolog (dua layer satu kamera, log-linear ease in-out), rail dan node tetap terlihat di akhir zoom.
+- Tiap blok bukan prolog dibuka beat `peran: rel` ber-`urutan_blok` persis `rel-timeline` -> `match-zoom-tile-blok` -> `buka-still-landscape` -> `still-layar-penuh` -> `world-non-wash`, lalu zoom kontinu di beat berikutnya. Match-zoom memakai rumus prolog (dua layer satu kamera, log-linear ease in-out).
+- Keputusan Skipper 2026-12-29 09:34 WIB, persis: "ketika ke still card, aku ingin sampai fullscreen, jadi awalan block tetap gambar still". Bentuknya 09:53 WIB, persis: "jangan still framenya diperbesar, tapi zoom berhentimu ketika screeen menjadi full, atau transisikan ketika udah full diatas dan bawah dari still timeline yang berbentuk kotak cropped lalu menjadi landscape still asli".
+  - Zoom hanya kamera: ukuran dan letak kartu relatif ke collage tetap, kartu tetangga tidak tertutup. Zoom berhenti saat kartu penuh dari tepi atas sampai bawah layar.
+  - `buka-still-landscape`: potongan membuka ke kiri dan kanan sampai layar penuh. Gambar di tengah tidak bergeser dan tidak berubah skala (tanpa crossfade), karena titik berhenti dihitung dari letak potongan itu di still aslinya: `fokus` kartu di `support/data-episode/episode-*.json` + rumus `rel_timeline_ref.kotak_crop` yang dipakai collage. Leader line tertarik keluar tepi atas/bawah saat membuka.
+  - Syarat data: `fokus` tercatat dan potongan setinggi penuh still landscape. Potongan sebagian ditolak renderer (`rect_akhir_zoom`).
+  - Kartu lain yang ikut terlihat digambar dari still aslinya (`rel_blok.tetangga`, diisi adapter dari manifest 03), bukan dari piksel collage yang diperbesar. Still tetangga yang tidak ada = HELD, final menolak.
+  - Kotak tahun muncul saat `buka-still-landscape` mulai, berisi `tahun_layar` pertama di plan blok itu. Selama timeline tidak ada kotak: tempatnya dipakai judul episode (`rel_blok.detik_chip`, 2026-12-29). Detik baku tiap fase: `rel_blok.FASE_DETIK`; hanya still yang boleh lebih lama.
+  - `still-layar-penuh` menahan gambar yang sama. SUPERSEDED: "rail dan node tetap terlihat di akhir zoom" dan urutan tiga fase (gate 04/08 menolak). Prolog terkunci tidak berubah.
+- Hening antara kalimat JN dan kalimat pertama blok tidak diisi gambar kosong (Skipper 2026-12-29 12:06 WIB: "jeda hening antara rel timeline ke fullscreen itu ke still toko itu kurangi 1 detik"):
+  - `world-non-wash` hanya ada bila beat sesudah pembuka `peran: peta`. Bila beat itu still atau data, fase itu beserta `world_ref` dihapus dan `still-layar-penuh` dipotong langsung ke beat itu (`rel_blok.urutan_untuk`; gate, adapter, renderer menolak pasangan yang salah).
+  - `rel-timeline` 1,3 detik; `still-layar-penuh` tetap 2 detik.
+- Still ke peta: potong langsung ke `world-non-wash` (tanpa crossfade, sama dengan aturan umum). Still card wajib lolos `still_pakai.validasi_ukuran_gambar` (crop 16:9 <= 10%, lebar >= 1280 [TEST]); nilai awal membuka 1 detik dan tahan 2 detik, diatur `fase[].durasi_detik` dan bisa diubah per blok.
+- Bentuk ini arahan Skipper 2026-12-29 10:05 WIB ("oke. lanjutkan" atas render uji blok 17) untuk pembuka semua blok selain prolog. Status tetap UJI sampai dilihat dengan gambar asli.
 - `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi: mercator, world_resep: palet-v4, fase[{nama, durasi_detik}]}`. Rect tile dari tata collage (`rel_timeline_collage.susun`), bukan diketik bebas; timeline = collage gabungan v1.6.0, tile = still-card blok itu.
 - Pengecualian hanya header `pengecualian_pembuka_rel{jenis: "blok-pertama-sesudah-prolog", tile_sama: true, alasan, vonis}` untuk blok 1.
 - Satu definisi `scripts/rel_blok.py` (gate 04, adapter, renderer `render_rel_blok_mp4`). Model prolog terkunci tidak diubah.
-- Batas: tata tile masih data Baghdad; `world_ref` diperlakukan sebagai gambar jadi (kesamaan piksel dengan panel zoom berikutnya tidak diukur); durasi fase dan margin kamera [TEST].
+- Batas: tata tile masih data Baghdad; `world_ref` diperlakukan sebagai gambar jadi (kesamaan piksel dengan panel zoom berikutnya tidak diukur); durasi fase [TEST].

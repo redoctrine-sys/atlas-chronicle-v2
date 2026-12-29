@@ -105,7 +105,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ENV = os.path.normpath(os.path.join(
@@ -113,6 +113,7 @@ _ENV = os.path.normpath(os.path.join(
     "environment", "creator", "scripts"))
 sys.path.insert(0, _ENV)
 from model_30s import (BANNER_STATUS_KUNCI, FPS_KANONIK,  # noqa: E402
+                       WAJIB as MODEL_30S, cek_layar_beku,
                        JALUR_RENDERER_SAH_EP2,
                        MASK_STATUS_KUNCI, SUBTITLE_DIBAKAR_DI,
                        cek_lima_vonis, cek_rel_satu_proyeksi)
@@ -142,10 +143,13 @@ from ffmpeg_pipa import tulis_ke_ffmpeg  # noqa: E402
 from grammar_temporal_30s import muat_mask  # noqa: E402
 _RAW = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset"))
-for _k in ("rel-timeline", "still"):
+for _k in ("rel-timeline", "still", "data-sheets", "troop"):
     sys.path.insert(0, os.path.join(_RAW, _k, "creator", "scripts"))
 import rel_blok  # noqa: E402
+import legend_pakai  # noqa: E402
 import still_pakai  # noqa: E402
+import troop_pakai  # noqa: E402
+import data_pakai  # noqa: E402
 sys.path.insert(0, os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset", "flag",
     "creator", "scripts")))
@@ -413,7 +417,7 @@ def _gambar_kontak(tanda, ukuran, path_aset, labels, frame_km):
     return np.asarray(cv)
 
 
-def render_beat_peta(beat, akar=".", mode_uji=False):
+def render_beat_peta(beat, akar=".", mode_uji=False, tanpa_troop=False):
     """Render satu beat peta; kembalikan (frame, deklarasi)."""
     # Daftar izin flag + tolak flag mentah, sebelum apa pun dibuka
     # (flag-rules, vonis 2026-12-28 20:23).
@@ -428,7 +432,11 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
     def path(p):
         return p if os.path.isabs(p) else os.path.join(akar, p)
 
-    base = np.asarray(Image.open(path(beat["base"])).convert("RGB"))
+    base = Image.open(path(beat["base"])).convert("RGB")
+    if beat.get("bingkai_px"):
+        base = base.resize((LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS,
+                           box=tuple(beat["bingkai_px"]))
+    base = np.asarray(base)
     def mask(path_mask):
         im = Image.open(path(path_mask)).convert("L")
         if im.size != (base.shape[1], base.shape[0]):
@@ -571,6 +579,21 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
             lapis, ikon, [it["xy_titik"] for it in ikon],
             ikon_gambar.muat(ikon))
         troop_rgba = np.asarray(lapis)
+    troop_info = []
+    if beat.get("troop"):
+        if beat.get("zoom_jenis") not in troop_pakai.UKURAN_BLOK:
+            raise ValueError("blok troop hanya di war/micro, bukan %r"
+                             % beat.get("zoom_jenis"))
+        lapis = Image.new("RGBA", (base.shape[1], base.shape[0]))
+        # blok yang bergerak ditempel per frame oleh jalur mp4
+        troop_info = troop_pakai.gambar_blok(
+            lapis, beat["troop"], beat["zoom_jenis"])
+        if tanpa_troop:
+            lapis = Image.new("RGBA", lapis.size)
+        # blok di bawah shield/panah/kepung satu layer §1N
+        if troop_rgba is not None:
+            lapis.alpha_composite(Image.fromarray(np.array(troop_rgba)))
+        troop_rgba = np.asarray(lapis)
     # Tanda contact paling atas layer troop-banner §1N (di atas
     # banner dan kepung), di bawah label.
     kontak_rgba = _gambar_kontak(
@@ -643,7 +666,7 @@ def render_beat_peta(beat, akar=".", mode_uji=False):
         # xy/tinggi/kata_pemicu/vo/zoom_jenis) untuk gate
         # 08/mata Skipper; layer troop-banner §1N.
         "kepung": kepung,
-        "ikon": ikon_info,
+        "ikon": ikon_info, "troop": troop_info,
         # Tanda contact apa adanya; xy = PUSAT; ukuran [TEST].
         "kontak_tanda": kontak_tanda,
         "provenance": hasil["provenance"],
@@ -682,9 +705,10 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
              "-s", "1920x1080", "-framerate", str(FPS), "-i", "-",
              "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
              "-preset", "medium", out_mp4], "sekuens") as tulis:
+        beku = LayarBeku()
         for t, frame, inf in render_sekuens(
                 sek, akar, mode_uji=bakar):
-            tulis(frame.tobytes())
+            tulis(beku(frame).tobytes())
             if len(info) == 0 or inf != info[-1][1]:
                 info.append((round(t, 3), inf))
     wash_timing = [timing_wash(a, settle)
@@ -703,7 +727,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
         **vonis,
         "subtitle_terbakar": bool(bakar
                                   and sek.get("subtitle")),
-        "wash": wash_timing,
+        "wash": wash_timing, "layar_beku_detik": beku.detik,
         "grammar_temporal": "model-30s-1o",
         # Banner kain + jejak dotted sekuens (B1): status
         # UJI apa adanya, jejak dari/ke + timing kata
@@ -921,6 +945,27 @@ class _RelProlog:
         return self.world.copy()
 
 
+class LayarBeku:
+    """Lama terpanjang layar tidak berubah, dari frame jadi. Dibanding
+    frame terakhir yang bergerak, jadi gerak sangat pelan terhitung."""
+
+    def __init__(self):
+        self.acuan, self.mulai, self.i, self.maks = None, 0, 0, 0
+
+    def __call__(self, frame):
+        kecil = np.asarray(frame)[::4, ::4].astype(np.int16)
+        if self.acuan is None or np.abs(
+                kecil - self.acuan).mean() > 0.25:
+            self.acuan, self.mulai = kecil, self.i
+        self.i += 1
+        self.maks = max(self.maks, self.i - self.mulai)
+        return frame
+
+    @property
+    def detik(self):
+        return round(self.maks / FPS_KANONIK, 3)
+
+
 def _tulis_mp4(frames, out_mp4, nama):
     with tulis_ke_ffmpeg(
             ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -928,21 +973,148 @@ def _tulis_mp4(frames, out_mp4, nama):
              "-framerate", str(FPS_KANONIK), "-i", "-",
              "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
              "-preset", "medium", out_mp4], nama) as tulis:
+        beku = LayarBeku()
         for frame in frames:
-            tulis(frame.tobytes())
+            tulis(beku(frame).tobytes())
+    return beku.detik
+
+
+# Zoom pelan war/micro: skala akhir bila plan tidak menulis
+# zoom.skala_akhir. Nilai awal [UJI], dinilai mata di klip.
+ZOOM_PELAN_WAR = 1.04
+ZOOM_PELAN_MAKS = 1.10
+
+
+def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
+    """Beat war/micro -> segmen mp4: satu gambar utuh, kamera zoom
+    pelan sepanjang beat (keputusan Skipper 2026-12-29 10:37 WIB).
+    Easing sama dengan zoom peta. Yang bergerak sendiri hanya blok
+    pasukan yang punya `masuk` di plan (pengepungan menutup). Gambar
+    AI: tulisan "AI generated" diam di layar di setiap frame."""
+    from grammar_temporal_30s import ease_cubic
+    dur = beat.get("durasi_detik")
+    if not isinstance(dur, (int, float)) or isinstance(dur, bool) \
+            or dur <= 0:
+        raise ValueError("beat war/micro tanpa durasi_detik: segmen "
+                         "video tidak bisa dibuat")
+    skala = beat.get("skala_akhir", ZOOM_PELAN_WAR)
+    if not isinstance(skala, (int, float)) or isinstance(skala, bool) \
+            or not 1.0 <= skala <= ZOOM_PELAN_MAKS:
+        raise ValueError("zoom.skala_akhir %r di luar 1.0..%.2f"
+                         % (skala, ZOOM_PELAN_MAKS))
+    blok = beat.get("troop") or []
+    gerak = any(b.get("masuk") for b in blok)
+    if gerak and (beat.get("kepung") or beat.get("ikon")
+                  or beat.get("kontak_tanda")):
+        raise ValueError("blok bergerak bersama kepung/ikon/contact di satu "
+                         "beat belum didukung: urutan lapisnya salah")
+    frame, deklarasi = render_beat_peta(beat, akar, mode_uji=mode_uji,
+                                        tanpa_troop=gerak)
+    im = Image.fromarray(frame)
+    stempel = troop_pakai.stempel_blok(blok, beat["zoom_jenis"], im.size) \
+        if gerak else None
+    pelat = None
+    if beat.get("label_ai"):
+        pelat, kotak = still_pakai.pelat_layar((LEBAR_FRAME, TINGGI_FRAME))
+        deklarasi["label_ai_layar"] = kotak
+    if abs(im.width * TINGGI_FRAME - im.height * LEBAR_FRAME) \
+            > im.width * 2:
+        raise ValueError("base war/micro %dx%d bukan 16:9"
+                         % im.size)
+    n = max(2, round(float(dur) * FPS_KANONIK))
+    leg, legenda = beat.get("legend"), None
+    if leg:
+        mulai, lama = float(leg["mulai_detik"]), float(leg["durasi_detik"])
+        if mulai + lama > float(dur) + 1e-6:
+            raise ValueError("legend %.1f-%.1f detik lebih lama dari beat "
+                             "%.1f detik" % (mulai, mulai + lama, dur))
+        legenda = legend_pakai.gambar_legend(leg["entri"])
+        deklarasi["legend"] = leg
+
+    def tempel(frame, t):
+        """Legend = furniture: ukuran layar tetap, tidak ikut zoom."""
+        frame = frame.convert("RGB")
+        if pelat is not None:
+            frame.paste(pelat, (0, 0), pelat)
+        a = legend_pakai.alpha_legend(t, mulai, lama) if legenda else 0
+        if a <= 0:
+            return np.asarray(frame)
+        frame.paste(legenda, (0, 0), legenda.getchannel("A").point(
+            lambda v: round(v * a)))
+        return np.asarray(frame)
+
+    def bingkai():
+        for i in range(n):
+            s = 1 + (skala - 1) * ease_cubic(i / (n - 1))
+            w, h = im.width / s, im.height / s
+            x, y = (im.width - w) / 2, (im.height - h) / 2
+            isi = im if stempel is None else troop_pakai.tempel_blok(
+                im.convert("RGB"), blok, stempel, i / FPS_KANONIK)
+            yield tempel(isi.resize(
+                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS,
+                box=(x, y, x + w, y + h)), i / FPS_KANONIK)
+    beku = _tulis_mp4(bingkai(), out_mp4, "war/micro")
+    deklarasi.update(
+        layar_beku_detik=beku,
+        durasi_detik=float(dur), subtitle_terbakar=False,
+        gerak={"jenis": "zoom-pelan", "skala_akhir": skala,
+               "blok_masuk": sum(bool(b.get("masuk")) for b in blok),
+               "status": "UJI"}, cue_sfx=[])
+    return deklarasi
+
+
+def _still_penuh(im):
+    """Still -> (gambar layar penuh, kotak sumber yang dipakai).
+    Satu definisi still pembuka blok dan beat still fullscreen."""
+    galat = still_pakai.validasi_ukuran_gambar(*im.size)
+    if galat:
+        raise ValueError("; ".join(galat))
+    s = max(LEBAR_FRAME / im.width, TINGGI_FRAME / im.height)
+    b = im.resize((max(LEBAR_FRAME, round(im.width * s)),
+                   max(TINGGI_FRAME, round(im.height * s))),
+                  Image.LANCZOS)
+    x = (b.width - LEBAR_FRAME) // 2
+    y = (b.height - TINGGI_FRAME) // 2
+    kx, ky = im.width / b.width, im.height / b.height
+    return (b.crop((x, y, x + LEBAR_FRAME, y + TINGGI_FRAME)),
+            (x * kx, y * ky, (x + LEBAR_FRAME) * kx,
+             (y + TINGGI_FRAME) * ky))
+
+
+def _cek_label_ai(im, label, crop, rect, nama):
+    """Tulisan "AI generated" ada di gambar dan utuh di layar ->
+    kotaknya di layar, atau None untuk gambar bukan AI."""
+    if not label:
+        return None
+    layar = still_pakai.kotak_di_layar(label["kotak"], crop, rect)
+    galat = still_pakai.label_di_gambar(im, label["kotak"], nama) \
+        or still_pakai.cek_label_layar(layar, (
+            LEBAR_FRAME, TINGGI_FRAME), nama)
+    if galat:
+        raise ValueError("; ".join(galat))
+    return [round(v, 1) for v in layar]
+
+
+def _chip_di(im, chip, detik):
+    from grammar_temporal_30s import _gambar_chip_subtitle
+    return Image.fromarray(_gambar_chip_subtitle(
+        np.asarray(im), {"chip": chip}, detik))
 
 
 class _RelBlok:
-    """Pembuka blok: collage hold -> match-zoom tile (dua layer
-    satu kamera, rumus prolog) -> world non-wash. Rail + node
-    tetap dalam frame di akhir zoom."""
+    """Pembuka blok: collage hold -> match-zoom ke still card
+    (dua layer satu kamera, rumus prolog) sampai kartu penuh
+    atas-bawah -> potongannya membuka ke kiri-kanan jadi still
+    landscape -> ditahan -> world non-wash. Keputusan Skipper
+    2026-12-29 09:34 dan 09:53 WIB (rel_blok.py)."""
 
     def __init__(self, beat, akar="."):
         blok = beat.get("blok")
         galat = rel_blok.validasi_rel_blok(
             dict(beat, peran="rel"), beat)
         rel = beat.get("rel_blok") or {}
-        for k in ("timeline", "tile", "world"):
+        self.berkas = [k[:-4] for k in rel_blok.ref_wajib(beat)]
+        for k in self.berkas:
             if not (isinstance(rel.get(k), str) and rel[k]):
                 galat.append("rel_blok.%s path kosong" % k)
         ep = rel_blok.episode_data.cari(beat)[0]
@@ -964,68 +1136,270 @@ class _RelBlok:
         self.timeline = collage.resize(
             (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
         self.tile = [v * k for v in self.geo["tile"]]
-        self.akhir = [v * k for v in rel_blok.kotak_kamera(self.geo)]
         self.still = Image.open(_path_aset(
             rel["tile"], akar)).convert("RGB")
+        label = rel.get("label_ai")
+        self.penuh, self.crop_penuh = _still_penuh(self.still)
+        if (label or {}).get("cap"):
+            self.still, kotak = still_pakai.cap_label(
+                self.still, self.crop_penuh)
+            label = {"teks": still_pakai.TEKS_AI, "kotak": kotak}
+            self.penuh, self.crop_penuh = _still_penuh(self.still)
+        x0, y0, x1, y1 = self.geo["tile"]
+        self.crop_tile = rel_blok._collage().ref.kotak_crop(
+            self.still.size, x1 - x0, y1 - y0, self.geo["fokus"])
+        self.akhir = rel_blok.rect_akhir_zoom(
+            self.crop_tile, self.crop_penuh,
+            (LEBAR_FRAME, TINGGI_FRAME))
+        self._siapkan_label(label)
+        # Kartu di tepi collage: kamera bisa melewati tepinya.
+        # Kertas dan rel diteruskan, bukan hitam.
+        self.pad = LEBAR_FRAME // 10
+        self.luas = Image.fromarray(np.pad(
+            np.asarray(self.timeline),
+            ((self.pad,) * 2, (self.pad,) * 2, (0, 0)), "edge"))
+        self._siapkan_tetangga(ep, rel, akar)
+        self.chip = beat.get("chip") or []
+        awal = rel_blok.detik_chip(rel["fase"])
+        if any(c["detik"] < awal - 1e-6 for c in self.chip):
+            raise ValueError("kotak tahun muncul sebelum detik %g: "
+                             "menutupi judul di timeline" % awal)
+        self.ujung_zoom = self._zoom(1.0)
         self.world = Image.open(_path_aset(
             rel["world"], akar)).convert("RGB").resize(
-                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
+                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS) \
+            if "world" in self.berkas else self.penuh
         self.mulai, t = [], 0.0
         for f in rel["fase"]:
             self.mulai.append(t)
             t += float(f["durasi_detik"])
 
+    def _siapkan_label(self, label):
+        """Kartu di timeline adalah potongan tengah still, jadi
+        tulisan "AI generated" di pojoknya ikut terpotong. Pelatnya
+        dipindah ke pojok kartu dan ikut tepi kanan sampai still
+        terbuka penuh, tempat pelat itu persis di posisi aslinya."""
+        self.label = None
+        self.still_kartu = self.still
+        kotak = _cek_label_ai(
+            self.still, label, self.crop_penuh,
+            (0, 0, LEBAR_FRAME, TINGGI_FRAME), "still kartu")
+        if not kotak:
+            return
+        self.label = [round(v) for v in kotak]
+        x0, y0, x1, y1 = [round(v) for v in label["kotak"]]
+        dx = self.crop_penuh[2] - self.crop_tile[2]
+        dy = self.crop_penuh[3] - self.crop_tile[3]
+        self.still_kartu = self.still.copy()
+        self.still_kartu.paste(self.still.crop((x0, y0, x1, y1)),
+                               (round(x0 - dx), round(y0 - dy)))
+
+    def _pelat(self, im, kanan):
+        """Pelat label di pojok jendela yang tepi kanannya `kanan`."""
+        if not self.label:
+            return
+        x0, y0, x1, y1 = self.label
+        if kanan > x0:  # pelat asli mulai terlihat: tutup utuh
+            x1 = LEBAR_FRAME
+        im.paste(self.penuh.crop((x0, y0, x1, y1)),
+                 (x0 - (LEBAR_FRAME - kanan), y0))
+
+    def _siapkan_tetangga(self, ep, rel, akar):
+        """Still kartu lain dari `rel_blok.tetangga` {blok: path}.
+        Digambar dari still aslinya seperti kartu blok itu, karena
+        piksel collage diperbesar beberapa kali di akhir zoom."""
+        c, k = rel_blok._collage(), LEBAR_FRAME / self.geo["ukuran"][0]
+        semua = rel_blok.kartu_lain(self.geo["ubin"]["k"], ep)
+        jalur = {str(n): p for n, p in
+                 (rel.get("tetangga") or {}).items()}
+        self.tetangga, self.tetangga_tanpa_still = [], []
+        for n, g in semua.items():
+            x0, y0, x1, y1 = g["tile"]
+            if n == c.P and (rel.get("world") or jalur.get(c.P)):
+                p, crop = rel.get("world") or jalur[c.P], None
+            elif str(n) in jalur:
+                p, crop = jalur[str(n)], g["fokus"]
+            else:
+                self.tetangga_tanpa_still.append(n)
+                continue
+            im = Image.open(_path_aset(p, akar)).convert("RGB")
+            if crop is None:  # tile prolog: peta utuh di tengah
+                f = min((x1 - x0) / im.width, (y1 - y0) / im.height)
+                w, h = im.width * f, im.height * f
+                mx, my = (x1 - x0 - w) / 2, (y1 - y0 - h) / 2
+                kotak = (x0 + mx, y0 + my, x1 - mx, y1 - my)
+                crop = (0, 0, im.width, im.height)
+            else:
+                kotak = g["tile"]
+                crop = c.ref.kotak_crop(
+                    im.size, x1 - x0, y1 - y0, crop)
+                if str(n) in (rel.get("tetangga_ai") or []):
+                    # Ukuran pelat sama dengan kartu blok ini saat
+                    # kamera berhenti (kartu itu setinggi layar).
+                    a, b = self.geo["tile"][1], self.geo["tile"][3]
+                    im, _k = still_pakai.cap_label(
+                        im, crop, (crop[3] - crop[1]) * (b - a)
+                        / (y1 - y0) / TINGGI_FRAME)
+            self.tetangga.append(dict(
+                g, still=im, crop=crop,
+                kotak=[v * k for v in kotak],
+                tile=[v * k for v in g["tile"]]))
+
     def frame_zoom(self, t):
         if t <= 0:
             return self.timeline.copy()
-        t = min(t, 1.0)
-        e = t * t * (3 - 2 * t)
-        ax0, ay0, ax1, ay1 = self.akhir
-        maks = LEBAR_FRAME / (ax1 - ax0)
-        s = math.exp(e * math.log(maks))
-        tx, ty = (ax0 + ax1) / 2, (ay0 + ay1) / 2
-        px = tx + (LEBAR_FRAME / 2 - tx) * e
-        py = ty + (TINGGI_FRAME / 2 - ty) * e
-        cx = tx - (px - LEBAR_FRAME / 2) / s
-        cy = ty - (py - TINGGI_FRAME / 2) / s
+        if t >= 1:
+            return self._garis(self.ujung_zoom, 0.0)
+        im = self._zoom(t * t * (3 - 2 * t))
+        return self._garis(im, 0.0)
+
+    def _zoom(self, e):
+        """(gambar tanpa leader line, skala, pusat): kamera saja."""
+        s, (cx, cy), rect = rel_blok.kamera_tile(
+            e, self.tile, self.akhir, (LEBAR_FRAME, TINGGI_FRAME))
         a = 1.0 / s
-        im = self.timeline.transform(
+        im = self.luas.transform(
             (LEBAR_FRAME, TINGGI_FRAME), Image.AFFINE,
-            (a, 0, cx - LEBAR_FRAME / 2 * a,
-             0, a, cy - TINGGI_FRAME / 2 * a),
+            (a, 0, cx + self.pad - LEBAR_FRAME / 2 * a,
+             0, a, cy + self.pad - TINGGI_FRAME / 2 * a),
             resample=Image.BICUBIC)
-        # Layer hi-res: still-card blok itu, crop sama dengan
-        # collage, ditempel persis di rect tile.
-        x0, y0 = [(self.tile[i] - c) * s + h / 2 for i, c, h in
-                  ((0, cx, LEBAR_FRAME), (1, cy, TINGGI_FRAME))]
-        x1, y1 = [(self.tile[i] - c) * s + h / 2 for i, c, h in
-                  ((2, cx, LEBAR_FRAME), (3, cy, TINGGI_FRAME))]
-        hi = rel_blok._collage().ref.crop(
-            self.still, max(1, round(x1) - round(x0)),
-            max(1, round(y1) - round(y0)), self.geo["fokus"])
-        # leader line + titik ujung collage tetap di atas tile.
-        dasar = im.crop((round(x0), round(y0),
-                         round(x0) + hi.width, round(y0) + hi.height))
-        im.paste(hi, (round(x0), round(y0)))
-        u = self.geo["ubin"]
-        atas = u["sisi"] == "atas"
-        stem = (u["stem"] * LEBAR_FRAME / self.geo["ukuran"][0]
-                - cx) * s + LEBAR_FRAME / 2
-        lebar = max(2, round(4 * s))
-        kiri = max(0, round(stem - lebar - round(x0)))
-        kanan = min(dasar.width, round(stem + lebar - round(x0)))
-        uy = rel_blok._collage().ujung(u) * LEBAR_FRAME \
-            / self.geo["ukuran"][0]
-        uy = (uy - cy) * s + TINGGI_FRAME / 2 - round(y0)
-        ya, yb = ((uy - lebar, dasar.height) if atas
-                  else (0, uy + lebar))
-        ya, yb = max(0, round(ya)), min(dasar.height, round(yb))
-        if kanan > kiri and yb > ya:
-            im.paste(dasar.crop((kiri, ya, kanan, yb)),
-                     (round(x0) + kiri, round(y0) + ya))
+        for g in self.tetangga:
+            self._tempel_kartu(im, g, s, cx, cy)
+        for g in self.tetangga:
+            self._garis_kartu(im, g, s, cx, cy, 0.0)
+        x0, y0, x1, y1 = [round(v) for v in rect]
+        if e >= 1:
+            # Potongan dari still layar penuh itu sendiri: membuka
+            # kartu tidak mengubah satu piksel pun di tengah.
+            hi = self.penuh.crop((x0, 0, x1, TINGGI_FRAME))
+            im.paste(hi, (x0, 0))
+            self._pelat(im, x1)
+        else:
+            self._tempel(im, self.still_kartu, self.crop_tile, rect)
+        self._tepi(im, x0, y0, x1, y1, s)
+        return im, s, (cx, cy)
+
+    @staticmethod
+    def _tempel(im, still, crop, rect):
+        """Layer hi-res still card. Tepi dibulatkan ke piksel,
+        isinya tidak: kotak sumber mengikuti pembulatan supaya
+        gambar tidak bergetar selama zoom. Bagian di luar layar
+        tidak dihitung."""
+        batas_layar = (0, 0, *im.size)
+        bulat = [round(v) for v in rect]
+        for i in range(4):
+            bulat[i] = (max if i < 2 else min)(
+                bulat[i], batas_layar[i])
+        x0, y0, x1, y1 = bulat
+        if x1 <= x0 or y1 <= y0:
+            return
+        k = (crop[3] - crop[1]) / (rect[3] - rect[1])
+        kotak = [crop[i % 2] + (bulat[i] - rect[i % 2]) * k
+                 for i in range(4)]
+        batas = still.size * 2
+        im.paste(still.resize(
+            (x1 - x0, y1 - y0), Image.LANCZOS,
+            box=[min(max(v, 0), b)
+                 for v, b in zip(kotak, batas)]), (x0, y0))
+
+    def _tempel_kartu(self, im, g, s, cx, cy):
+        def layar(q):
+            return [(v - (cx, cy)[i % 2]) * s
+                    + (LEBAR_FRAME, TINGGI_FRAME)[i % 2] / 2
+                    for i, v in enumerate(q)]
+        x0, y0, x1, y1 = layar(g["tile"])
+        if x1 <= 0 or y1 <= 0 or x0 >= LEBAR_FRAME \
+                or y0 >= TINGGI_FRAME:
+            return
+        self._tempel(im, g["still"], g["crop"], layar(g["kotak"]))
+        self._tepi(im, *(round(v) for v in (x0, y0, x1, y1)), s)
+
+    def _tepi(self, im, x0, y0, x1, y1, s):
+        """Garis tepi kartu collage, digambar di luar still."""
+        b = max(1, round(s * LEBAR_FRAME / self.geo["ukuran"][0]))
+        ImageDraw.Draw(im).rectangle(
+            (x0 - b, y0 - b, x1 + b - 1, y1 + b - 1),
+            outline=tuple(rel_blok._collage().INK[:3]), width=b)
+
+    def _garis(self, zoom, geser):
+        """Leader line kartu blok ini di atas salinan frame."""
+        dasar, s, (cx, cy) = zoom
+        im = dasar.copy()
+        if geser < 1:
+            self._garis_kartu(im, dict(self.geo, tile=self.tile),
+                              s, cx, cy, geser)
         return im
 
+    def _garis_kartu(self, im, g, s, cx, cy, geser):
+        """Leader line + titik ujung di atas still, bentuk dan ukuran
+        collage v7 digambar tajam pada skala kamera, dari titik
+        ujung sampai tepi tumpukan yang menghadap rel. geser 0..1:
+        tertarik keluar tepi kartu saat membuka."""
+        c, u = rel_blok._collage(), g["ubin"]
+        k = s * LEBAR_FRAME / self.geo["ukuran"][0]  # px layar/collage
+        x = (u["stem"] - 1) * k - cx * s + LEBAR_FRAME / 2
+        y = (c.ujung(u) + 0.5) * k - cy * s + TINGGI_FRAME / 2
+        atas = u["sisi"] == "atas"
+        tepi = (g["tile"][3 if atas else 1] - cy) * s \
+            + TINGGI_FRAME / 2
+        tepi += k if atas else -k
+        jauh = abs(tepi - y) + c.R_TEPI * k
+        dasar = (c.DASAR_ATAS if atas else c.DASAR_BAWAH) * k \
+            - cy * s + TINGGI_FRAME / 2 + (k if atas else -k)
+        y += jauh * geser * (1 if atas else -1)
+        x0, x1 = math.floor(x - 5 * k), math.ceil(x + 8 * k)
+        y0, y1 = [round(v) for v in (
+            (y - c.R_TEPI * k - 1, dasar) if atas
+            else (dasar, y + c.R_TEPI * k + 1))]
+        y0, y1 = max(y0, 0), min(y1, im.height)
+        if y1 <= y0 or x1 <= 0 or x0 >= im.width:
+            return
+        n = 3
+        lapis = Image.new("RGBA", ((x1 - x0) * n, (y1 - y0) * n),
+                          (*c.SCRIM[:3], 0))
+        d = ImageDraw.Draw(lapis)
+
+        def kotak(a, b, warna):
+            ya, yb = (y, y1 + 1) if atas else (y0 - 1, y)
+            if yb <= ya:
+                return
+            d.rectangle(((a - x0) * n, (ya - y0) * n,
+                         (b - x0) * n - 1, (yb - y0) * n), fill=warna)
+        kotak(x, x + 3 * k, (*c.SCRIM[:3], 150))
+        kotak(x + k, x + 2 * k, (*g["warna_rel"], 255))
+        px, py = (x + 1.5 * k - x0) * n, (y - y0) * n
+        for r, warna in ((c.R_TEPI, c.SCRIM[:3]),
+                         (c.R_UJUNG, g["warna_rel"])):
+            r *= k * n
+            d.ellipse((px - r, py - r, px + r, py + r),
+                      fill=(*warna, 255))
+        lapis = lapis.convert("RGBa").resize(
+            (x1 - x0, y1 - y0), Image.LANCZOS).convert("RGBA")
+        im.paste(lapis, (x0, y0), lapis)
+
+    def frame_buka(self, t):
+        """Kartu penuh atas-bawah -> still landscape layar penuh:
+        hanya tepi kiri dan kanan yang bergerak."""
+        if t <= 0:
+            return self.frame_zoom(1.0)
+        if t >= 1:
+            return self.penuh.copy()
+        e = t * t * (3 - 2 * t)
+        dasar, s, pusat = self.ujung_zoom
+        kiri, kanan = [round(v) for v in rel_blok.jendela_buka(
+            e, self.akhir, LEBAR_FRAME)]
+        im = dasar.copy()
+        im.paste(self.penuh.crop((kiri, 0, kanan, TINGGI_FRAME)),
+                 (kiri, 0))
+        self._pelat(im, kanan)
+        self._tepi(im, kiri, 0, kanan, TINGGI_FRAME, s)
+        return self._garis((im, s, pusat), min(1.0, 2 * e))
+
     def frame_pada(self, detik):
+        """Frame jadi: gambar + kotak tahun."""
+        return _chip_di(self._gambar_pada(detik), self.chip, detik)
+
+    def _gambar_pada(self, detik):
         fase = self.rel["fase"]
         for i, f in enumerate(fase):
             akhir = self.mulai[i] + float(f["durasi_detik"])
@@ -1036,6 +1410,12 @@ class _RelBlok:
                     return self.frame_zoom(
                         (detik - self.mulai[i])
                         / float(f["durasi_detik"]))
+                if f["nama"] == "buka-still-landscape":
+                    return self.frame_buka(
+                        (detik - self.mulai[i])
+                        / float(f["durasi_detik"]))
+                if f["nama"] == "still-layar-penuh":
+                    return self.penuh.copy()
                 break
         return self.world.copy()
 
@@ -1050,18 +1430,25 @@ def render_rel_blok_mp4(beat, akar, out_mp4, mode_uji=False):
     mesin = _RelBlok(beat, akar)
     rel = mesin.rel
     n_frame = round(float(beat["durasi_detik"]) * FPS_KANONIK)
-    _tulis_mp4((np.asarray(mesin.frame_pada(i / FPS_KANONIK))
-                for i in range(n_frame)), out_mp4, "rel blok")
+    beku = _tulis_mp4((np.asarray(mesin.frame_pada(i / FPS_KANONIK))
+                       for i in range(n_frame)), out_mp4, "rel blok")
     return {
+        "layar_beku_detik": beku,
         "kode": beat.get("kode"), "blok": beat.get("blok"), **vonis,
-        "urutan_blok": list(rel_blok.URUTAN_BLOK),
+        "urutan_blok": list(beat["urutan_blok"]),
         "fase": [{"nama": f["nama"],
                   "mulai_detik": round(mesin.mulai[i], 3),
                   "durasi_detik": float(f["durasi_detik"])}
                  for i, f in enumerate(rel["fase"])],
         "tile_rect_collage": mesin.geo["tile"],
-        "kamera_akhir_collage": rel_blok.kotak_kamera(mesin.geo),
-        "aset": {k: rel[k] for k in ("timeline", "tile", "world")},
+        "zoom_akhir": "still-card-penuh-atas-bawah",
+        "rect_akhir_zoom": [round(v, 2) for v in mesin.akhir],
+        "chip": mesin.chip, "label_ai_layar": mesin.label,
+        "kartu_tetangga_tajam": len(mesin.tetangga),
+        "kartu_tetangga_dari_collage": mesin.tetangga_tanpa_still,
+        "still_ke_world": "potong-langsung"
+        if "world" in mesin.berkas else "tidak-ada-world",
+        "aset": {k: rel[k] for k in mesin.berkas},
         "asal_aset": beat.get("asal_aset") or [],
         "durasi_detik": float(beat["durasi_detik"]),
         "subtitle_terbakar": False,
@@ -1089,27 +1476,96 @@ def render_still_mp4(beat, akar, out_mp4, mode_uji=False):
             or not dur > 0:
         raise ValueError("still durasi_detik %r invalid" % (dur,))
     im = Image.open(_path_aset(st["aset"], akar)).convert("RGB")
-    galat = still_pakai.validasi_ukuran_gambar(*im.size)
-    if galat:
-        raise ValueError("; ".join(galat))
-    s = max(LEBAR_FRAME / im.width, TINGGI_FRAME / im.height)
-    im = im.resize((max(LEBAR_FRAME, round(im.width * s)),
-                    max(TINGGI_FRAME, round(im.height * s))),
-                   Image.LANCZOS)
-    x = (im.width - LEBAR_FRAME) // 2
-    y = (im.height - TINGGI_FRAME) // 2
-    frame = np.asarray(im.crop((x, y, x + LEBAR_FRAME,
-                                y + TINGGI_FRAME)))
-    _tulis_mp4((frame for _ in range(round(dur * FPS_KANONIK))),
-               out_mp4, "still")
+    penuh, crop = _still_penuh(im)
+    lab = st.get("label_ai")
+    if (lab or {}).get("cap"):
+        im, kotak = still_pakai.cap_label(im, crop)
+        lab = {"teks": still_pakai.TEKS_AI, "kotak": kotak}
+        penuh, crop = _still_penuh(im)
+    label = _cek_label_ai(im, lab, crop, (
+        0, 0, LEBAR_FRAME, TINGGI_FRAME), "still %s" % beat.get("kode"))
+    n = round(dur * FPS_KANONIK)
+    persen = MODEL_30S["still_kenburns_persen"]
+    beku = _tulis_mp4((np.asarray(still_pakai.perbesar(
+        penuh, i / max(1, n - 1), persen, label)) for i in range(n)),
+        out_mp4, "still")
     return {"kode": beat.get("kode"), **vonis, "mode_still": "fullscreen",
             "aset": st["aset"], "aset_ref": st.get("aset_ref"),
+            "label_ai_layar": label,
             "asal_aset": beat.get("asal_aset") or [],
             "durasi_detik": float(dur), "subtitle_terbakar": False,
+            "gerak": {"jenis": "perbesar-linear-tengah",
+                      "persen": persen}, "layar_beku_detik": beku,
             "qc_kontinuitas": "08-qc/continuity-review (belum "
                               "dijalankan renderer)",
             "jalur_render": "render_frame_peta.py --beat beat.json "
                             "--out segmen.mp4 (beat berisi still)"}
+
+
+def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
+    """Beat data (kartu tokoh, scroll, lembar) -> mp4 bersih subtitle.
+    Gambar dan geraknya satu definisi di data_pakai.py (03)."""
+    tolak_flag(beat, (akar,))
+    _tolak_kepung_bukan_still(beat, "data")
+    _tolak_kontak_bukan_still(beat, "data")
+    mode_uji = _mode_uji(beat, mode_uji)
+    vonis = _validasi_lima_vonis(beat, mode_uji)
+    if beat.get("subtitle_terbakar") is True:
+        raise ValueError("segmen data bersih subtitle (burn-in 07)")
+    d = beat["data"]
+    dur = d.get("durasi_detik")
+    if not isinstance(dur, (int, float)) or isinstance(dur, bool) \
+            or not dur > 0:
+        raise ValueError("data durasi_detik %r invalid" % (dur,))
+    mesin = data_pakai.Data(
+        d, lambda p: Image.open(_path_aset(p, akar)))
+    label = pelat = None
+    if d.get("label_ai"):
+        im, crop, rect = mesin.kotak_gambar_akhir()
+        if d["label_ai"].get("cap"):
+            d = dict(d, label_ai=mesin.cap_label())
+            im, crop, rect = mesin.kotak_gambar_akhir()
+        label = _cek_label_ai(im, d["label_ai"], crop, rect,
+                              "data %s" % beat.get("kode"))
+        if d["jenis"] == "tokoh" and not mesin.diam:
+            # kartu bergeser: tulisan di kartunya baru tampil di akhir
+            pelat, label = still_pakai.pelat_layar(
+                (LEBAR_FRAME, TINGGI_FRAME))
+    n = round(dur * FPS_KANONIK)
+    persen = MODEL_30S["still_kenburns_persen"]
+
+    def bingkai():
+        # Kartu tokoh turun sendiri; lembar, scroll, dan kutipan
+        # diperbesar pelan seperti still.
+        for i in range(n):
+            im = mesin.frame_pada(i / FPS_KANONIK)
+            if pelat is not None:
+                im = im.convert("RGB")
+                im.paste(pelat, (0, 0), pelat)
+            yield np.asarray(im if d["jenis"] == "tokoh"
+                             and not mesin.diam else still_pakai.perbesar(
+                                 im, i / max(1, n - 1), persen, label))
+    beku = _tulis_mp4(bingkai(), out_mp4, "data")
+    jeda = []
+    if d["jenis"] == "quote":
+        h = mesin.hening
+        jeda = [{"jenis": "silence", "mulai_detik": 0.0,
+                 "selesai_detik": h}] if h else []
+        jeda.append({"jenis": "quote", "mulai_detik": h,
+                     "selesai_detik": float(dur), "quote": d["teks"]})
+    return {"kode": beat.get("kode"), **vonis, "mode_data": d["jenis"],
+            "varian": d.get("varian"), "teks": d.get("teks"),
+            "label_ai_layar": label,
+            "asal_aset": beat.get("asal_aset") or [],
+            "durasi_detik": float(dur), "subtitle_terbakar": False,
+            "gerak": "turun-ke-nama" if d["jenis"] == "tokoh"
+                     and not mesin.diam else {
+                         "jenis": "perbesar-linear-tengah",
+                         "persen": persen},
+            "layar_beku_detik": beku,
+            "fase_jeda": jeda,
+            "jalur_render": "render_frame_peta.py --beat beat.json "
+                            "--out segmen.mp4 (beat berisi data)"}
 
 
 def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
@@ -1127,8 +1583,8 @@ def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
     mesin = _RelProlog(beat, akar)
     fps = FPS_KANONIK
     n_frame = round(float(rel["durasi_detik"]) * fps)
-    _tulis_mp4((np.asarray(mesin.frame_pada(i / fps))
-                for i in range(n_frame)), out_mp4, "rel prolog")
+    beku = _tulis_mp4((np.asarray(mesin.frame_pada(i / fps))
+                       for i in range(n_frame)), out_mp4, "rel prolog")
     fase = [{"nama": f["nama"],
              "mulai_detik": round(mesin.mulai[i], 3),
              "durasi_detik": float(f["durasi_detik"])}
@@ -1136,7 +1592,7 @@ def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
     zoom_mulai = fase[2]["mulai_detik"]
     deklarasi = {
         "kode": beat.get("kode"),
-        **vonis,
+        **vonis, "layar_beku_detik": beku,
         "urutan_prolog": list(URUTAN_PROLOG),
         "fase": fase,
         "tile_prolog": rel["tile_prolog"],
@@ -1275,6 +1731,11 @@ def lengkapi_deklarasi(dek, beat, cli_uji, bukti=None):
         cli_uji or bukti is None or beat.get("mode_uji") is True
         or (beat.get("sekuens") or {}).get("mode_uji") is True
         or dek.get("mode_uji") is True)
+    beku = cek_layar_beku(dek.get("layar_beku_detik"), dek.get("kode"))
+    if beku and not dek["mode_uji"]:
+        raise SystemExit("FAIL render_frame_peta: " + beku[0])
+    for b in beku:
+        print("UJI, tertolak di final:", b)
     return dek
 
 
@@ -1340,7 +1801,8 @@ def main():
               len(deklarasi["cue_sfx"]), "cue SFX")
         return 0
     for _kunci, _fn in (("rel_blok", render_rel_blok_mp4),
-                        ("still", render_still_mp4)):
+                        ("still", render_still_mp4),
+                        ("data", render_data_mp4)):
         if not beat.get(_kunci):
             continue
         if not a.out.lower().endswith(".mp4"):
@@ -1373,6 +1835,25 @@ def main():
             json.dump(deklarasi, f, indent=1, ensure_ascii=False)
         print("PASS", a.out, out_json,
               len(deklarasi["cue_sfx"]), "cue SFX")
+        return 0
+    if not a.out.lower().endswith(".png"):
+        if not a.out.lower().endswith(".mp4"):
+            print("FAIL render_frame_peta war/micro: --out wajib .mp4 "
+                  "(segmen) atau .png (bukti satu frame)",
+                  file=sys.stderr)
+            return 1
+        try:
+            deklarasi = render_beat_peta_mp4(
+                beat, akar, a.out, mode_uji=a.mode_uji)
+        except (ValueError, KeyError, OSError) as e:
+            print("FAIL render_frame_peta war/micro:", e,
+                  file=sys.stderr)
+            return 1
+        lengkapi_deklarasi(deklarasi, beat, a.mode_uji, bukti)
+        out_json = os.path.splitext(a.out)[0] + ".deklarasi.json"
+        with open(out_json, "w", encoding="utf8") as f:
+            json.dump(deklarasi, f, indent=1, ensure_ascii=False)
+        print("PASS", a.out, out_json, deklarasi["gerak"])
         return 0
     try:
         frame, deklarasi = render_beat_peta(

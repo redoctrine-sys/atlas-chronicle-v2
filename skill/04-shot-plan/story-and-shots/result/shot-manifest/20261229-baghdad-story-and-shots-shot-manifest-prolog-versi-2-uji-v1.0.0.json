@@ -1,0 +1,4071 @@
+{
+ "blok": "PROLOG",
+ "episode": 2,
+ "fps": 24,
+ "jalur_renderer": "render_frame_peta.py",
+ "subtitle_dibakar_di": "07-assembly",
+ "subtitle_terbakar": false,
+ "mode_uji": true,
+ "status_kunci": {
+  "mask": "TEST",
+  "banner": "UJI"
+ },
+ "naskah_sha256": "040d363931ecf5fde2b3b9223457b122f68ec3e92c73fd07796be9287cca9e09",
+ "vo_manifest": "vo-estimasi",
+ "aset_manifest": "contoh",
+ "baris_wajib": [
+  "P01",
+  "P02",
+  "P03",
+  "P04"
+ ],
+ "rel_checklist": {
+  "background": "pass",
+  "rel": "pass",
+  "script": "pass",
+  "still": "pass",
+  "map": "pass"
+ },
+ "jn_hening": [],
+ "catatan": "UJI prolog versi 2, P01-P04: fakta peta dibetulkan, pengepungan Baghdad, judul lebih pendek, kota dunia Islam (Skipper 2026-12-29 12:29 dan 12:31 WIB). Durasi VO masih perkiraan.",
+ "versi_model": "prolog-2",
+ "beats": [
+  {
+   "kode": "P-R",
+   "baris": [
+    "P01"
+   ],
+   "vo": "This is the story of the years 1251 to 1264.",
+   "peran": "rel",
+   "urutan_prolog": [
+    "rel-thumbnail",
+    "rel-timeline",
+    "match-zoom-tile-prolog",
+    "world-non-wash"
+   ],
+   "rel_prolog": {
+    "thumbnail_ref": "gabungan/20261226-baghdad-rel-thumbnail-gabungan-cover-terkunci.png",
+    "timeline_ref": "collage/20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png",
+    "world_ref": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
+    "tile_prolog": "world-map",
+    "tile_rect_collage": [
+     284,
+     665,
+     408,
+     820
+    ],
+    "map_rect_collage": [
+     284,
+     707,
+     408,
+     777
+    ],
+    "fase": [
+     {
+      "nama": "rel-thumbnail",
+      "durasi_detik": 1.0
+     },
+     {
+      "nama": "rel-timeline",
+      "durasi_detik": 0.6
+     },
+     {
+      "nama": "match-zoom-tile-prolog",
+      "durasi_detik": 3.2
+     },
+     {
+      "nama": "world-non-wash",
+      "durasi_detik": 0.2
+     }
+    ],
+    "tile_world_ref": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
+    "world_proyeksi": "mercator",
+    "world_resep": "palet-v4"
+   },
+   "aset_ref": [
+    "gabungan/20261226-baghdad-rel-thumbnail-gabungan-cover-terkunci.png",
+    "collage/20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png",
+    "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png"
+   ],
+   "peta_jenis": "peta",
+   "teks_layar": [],
+   "efek": [],
+   "fallback": 0,
+   "durasi_detik": 5.0,
+   "catatan": "CONTOH inventaris prolog v3.0.0, bukan naskah terkunci. Urutan prolog terkunci: Rel Thumbnail gabungan LOCKED -> Rel Timeline collage gabungan v1.5.0 (model v7 LOCKED, status manifest test menunggu vonis render, tile prolog = world map palet v4, prolog+epilog di rel) -> match-zoom tile prolog -> world palet v4 non-wash -> zoom kontinu beat berikutnya. Beat rel tanpa urutan_prolog persis ditolak gate 04 + adapter plan_ke_beat; segmen renderer bersih subtitle/label UJI (burn-in 07). | Revisi Skipper 2026-12-28 10:37 samakan P-R ke Mercator: tile prolog + world = DEM Mercator murni palet v4 UJI sama panel awal zoom, collage v1.6.0, Robinson palet-v4-world superseded untuk P-R.",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada banner/label pasukan di beat ini"
+    },
+    "city-pin": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pin kota ditampilkan di beat ini"
+    },
+    "coa": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
+     "trigger": "world DEM Mercator murni palet v4 UJI non-wash tile prolog + frame sesudah match-zoom, sama dengan panel awal P-02",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
+    },
+    "flag": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada flag ditampilkan di beat ini"
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "dipakai",
+     "ref": "gabungan/20261226-baghdad-rel-thumbnail-gabungan-cover-terkunci.png",
+     "trigger": "layar pertama prolog Rel Thumbnail gabungan terkunci",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "rel-terkunci-dikecualikan-palet-v4"
+    },
+    "rel-timeline": {
+     "status": "dipakai",
+     "ref": "collage/20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png",
+     "trigger": "Rel Timeline collage v7 tile prolog world map, prolog+epilog di rel",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "rel-terkunci-dikecualikan-palet-v4"
+    },
+    "shield": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada leader shield di beat ini"
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "dipakai",
+     "ref": "still kolase blok Rel Timeline v7 (tile prolog sendiri world map, bukan still P02)",
+     "trigger": "beat ini memakai still",
+     "ukuran": "fullscreen",
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font Rel Thumbnail/Timeline terkunci + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "tidak-relevan"
+    }
+   },
+   "subtitle_kartu": [
+    {
+     "teks": "This is the story of the years 1251 to 1264.",
+     "mulai_detik": 0.1,
+     "selesai_detik": 4.7
+    }
+   ]
+  },
+  {
+   "kode": "P-02",
+   "baris": [
+    "P02"
+   ],
+   "vo": "One marker of that age is the fall of Baghdad.",
+   "peran": "peta",
+   "aset_ref": [
+    "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
+    "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.png",
+    "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji.png",
+    "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png"
+   ],
+   "durasi_detik": 4.9,
+   "frame_km": 4100,
+   "kanvas": {
+    "id": "baghdad",
+    "frame_km": 4100
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 1,
+    "ke": 3,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Baghdad",
+    "ke_km": 4100,
+    "dari_km": 12000,
+    "mulai_detik": 0.4,
+    "durasi_detik": 2.6
+   },
+   "efek": [],
+   "teks_layar": [
+    "Baghdad"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "zoom kontinu world ke menengah, mendarat di kata Baghdad",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "road",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border",
+    "banner-nama"
+   ],
+   "negara_vo": [],
+   "mask": [],
+   "jenis_base": "polos",
+   "rute_aset": "render-data",
+   "kredit_game": "keduanya",
+   "identitas_pihak": [],
+   "catatan": "UJI prolog versi 2",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "dipakai",
+     "ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+     "trigger": "banner-nama sebagai country label world map zoom, di-link ke positioning label negara (lonlat) mengganti font teks polos negara; lebar plakat 336/270/336px = contoh awal 560/450/560, 50% vonis 2026-12-28 16:59, +20% vonis 17:06; label wilayah/laut tetap teks polos",
+     "ukuran": [
+      336,
+      69
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 4100
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin kota penting Baghdad + kota sekitar (terkunci)",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 4100
+    },
+    "coa": {
+     "status": "dipakai",
+     "ref": [
+      "d_sunni-sunni-caliphate.png",
+      "e_mongol_empire-mongol-empire.png"
+     ],
+     "trigger": "bahan sumber token shield Abbasid+Mongol di plakat banner-nama country label (sumber_coa=coa); tampil lewat shield, bukan PNG mentah; kredit ck3db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 4100
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "render-dari-sumber base palet v4 §1L zoom menengah (dari_km 12000 = ke_km P-01, kontinu tanpa loncat) + wash abbasid area event opsi C (mask [TEST] belum dikunci) + daftar kota 87 entri + road/jalan layer alpha §1G + label penamaan kota/wilayah/sungai §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + city-pin Baghdad"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/wilayah/sungai §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita region-equivalent"
+      }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 4100
+    },
+    "flag": {
+     "status": "dipakai",
+     "ref": "MAM-mamluks.png",
+     "trigger": "bahan sumber token shield Mamluk di plakat banner-nama country label (sumber_coa=flag, EU4 karena CK3 tidak punya title Mamluk); tampil lewat shield; kredit eu4db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 4100
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "dipakai",
+     "ref": "20261226-baghdad-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
+     "trigger": "CoA terkunci di plakat banner-nama country label, checklist_coa per label negara; kredit Paradox Interactive + fan ck3db/eu4db wajib",
+     "ukuran": [
+      95,
+      110
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 4100
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah/sungai §1H dynamic + tahun pop-up merah + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 4100
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": true,
+    "tahun_fill": [
+     154,
+     44,
+     36
+    ],
+    "wash": []
+   },
+   "resep_base": "palet-v4",
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "subtitle_kartu": [
+    {
+     "teks": "One marker of that age is the fall of Baghdad.",
+     "mulai_detik": 0.3,
+     "selesai_detik": 4.6
+    }
+   ],
+   "panel": [
+    {
+     "base_ref": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
+     "bbox": [
+      -180.0,
+      -57.98480801923986,
+      180.0,
+      78.38485516080925
+     ],
+     "span_deg": 360.0,
+     "frame_km": 12000,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji.png",
+     "bbox": [
+      -42.000732421875,
+      -1.742437655748074,
+      77.991943359375,
+      54.7816821000196
+     ],
+     "span_deg": 119.99267578125,
+     "frame_km": 5801,
+     "frame_km_panel": 11160.0,
+     "lebar_px": 3840,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator",
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span120-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji.png",
+     "bbox": [
+      0.99664306640625,
+      11.460537664927713,
+      72.99224853515625,
+      46.07601324694986
+     ],
+     "span_deg": 71.99560546875,
+     "frame_km": 4100,
+     "frame_km_panel": 6696.0,
+     "lebar_px": 2304,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator",
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Damascus",
+     "lonlat": [
+      36.29,
+      33.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Cairo",
+     "lonlat": [
+      31.24,
+      30.05
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mecca",
+     "lonlat": [
+      39.83,
+      21.42
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "negara",
+     "teks": "MONGOL EMPIRE",
+     "lonlat": [
+      53.0,
+      34.6
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "mongol",
+      "coa_id": "shield-mongol-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       150,
+       45,
+       35
+      ],
+      "lebar_px": 270,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mongol-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "ABBASID CALIPHATE",
+     "lonlat": [
+      45.8,
+      35.0
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "abbasid",
+      "coa_id": "shield-abbasid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       45,
+       105,
+       185
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-abbasid-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "MAMLUK SULTANATE",
+     "lonlat": [
+      34.6,
+      29.5
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "mamluk",
+      "coa_id": "shield-mamluk-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       190,
+       150,
+       20
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mamluk-flag-coa-alpha.png",
+      "sumber_coa": "flag"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "AYYUBID SYRIA",
+     "lonlat": [
+      38.4,
+      34.5
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "ayyubid",
+      "coa_id": "shield-ayyubid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       44,
+       110,
+       62
+      ],
+      "lebar_px": 270,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261229-umum-shield-ayyubid-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Tigris R.",
+     "lonlat": [
+      45.3,
+      32.9
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Euphrates R.",
+     "lonlat": [
+      41.6,
+      34.4
+     ],
+     "set": "bersama"
+    }
+   ],
+   "pin": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
+     "tinggi": 58,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Damascus",
+     "lonlat": [
+      36.29,
+      33.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Cairo",
+     "lonlat": [
+      31.24,
+      30.05
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mecca",
+     "lonlat": [
+      39.83,
+      21.42
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    }
+   ],
+   "jalan": {
+    "aset_ref": "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png",
+    "bbox": [
+     22,
+     17,
+     64,
+     44
+    ],
+    "set": "bersama"
+   },
+   "mask_ref": [],
+   "cek_sonnet_1_9": true,
+   "world_furniture": {
+    "label-samudra": true,
+    "graticule": true,
+    "kompas": true,
+    "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0",
+    "label_samudra": [
+     [
+      "ATLANTIC OCEAN",
+      -35,
+      18
+     ],
+     [
+      "INDIAN OCEAN",
+      78,
+      -18
+     ],
+     [
+      "PACIFIC OCEAN",
+      -155,
+      8
+     ],
+     [
+      "ARCTIC OCEAN",
+      20,
+      72
+     ]
+    ]
+   },
+   "data_blok": {
+    "subjek_kota": "Baghdad",
+    "kota_regional": [
+     "Damascus",
+     "Cairo",
+     "Mecca"
+    ],
+    "kota_lokal": [],
+    "label_wilayah_wajib": [
+     "MONGOL EMPIRE",
+     "ABBASID CALIPHATE",
+     "MAMLUK SULTANATE",
+     "AYYUBID SYRIA"
+    ],
+    "label_wilayah_koordinat": {
+     "MONGOL EMPIRE": [
+      53.0,
+      34.6
+     ]
+    },
+    "sungai_wajib": [
+     "Tigris",
+     "Euphrates"
+    ],
+    "lingkup": "L",
+    "catatan": "prolog versi 2: fakta kota, sungai, jalan dari data fakta peta",
+    "wilayah": "baghdad",
+    "sumber_jalan": [
+     "20261229-baghdad-environment-road-zoom-menengah-alpha.png"
+    ],
+    "sumber_daftar_kota": "20261229-umum-environment-fakta-peta.json",
+    "label_alam": true
+   }
+  },
+  {
+   "kode": "P-03",
+   "baris": [
+    "P03"
+   ],
+   "vo": "Baghdad was the centre of learning and wealth of the Islamic world.",
+   "peran": "peta",
+   "aset_ref": [
+    "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji.png",
+    "base-map/20261228-baghdad-environment-base-map-panel-dem-span64-uji.png",
+    "base-map/20261228-baghdad-environment-base-map-panel-dem-span40-uji.png",
+    "base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.png",
+    "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png"
+   ],
+   "durasi_detik": 5.8,
+   "frame_km": 2000,
+   "kanvas": {
+    "id": "baghdad",
+    "frame_km": 2000
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 1,
+    "ke": 3,
+    "gerak": "zoom-in",
+    "kata_pemicu": "Baghdad",
+    "ke_km": 2000,
+    "dari_km": 4100,
+    "mulai_detik": 1.8,
+    "durasi_detik": 2.2
+   },
+   "efek": [],
+   "teks_layar": [
+    "Baghdad"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "zoom kontinu world ke menengah, mendarat di kata Baghdad",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "road",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border",
+    "banner-nama"
+   ],
+   "negara_vo": [],
+   "mask": [],
+   "jenis_base": "polos",
+   "rute_aset": "render-data",
+   "kredit_game": "keduanya",
+   "identitas_pihak": [],
+   "catatan": "UJI prolog versi 2",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "dipakai",
+     "ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+     "trigger": "banner-nama sebagai country label world map zoom, di-link ke positioning label negara (lonlat) mengganti font teks polos negara; lebar plakat 336/270/336px = contoh awal 560/450/560, 50% vonis 2026-12-28 16:59, +20% vonis 17:06; label wilayah/laut tetap teks polos",
+     "ukuran": [
+      336,
+      69
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin kota penting Baghdad + kota sekitar (terkunci)",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "coa": {
+     "status": "dipakai",
+     "ref": [
+      "d_sunni-sunni-caliphate.png",
+      "e_mongol_empire-mongol-empire.png"
+     ],
+     "trigger": "bahan sumber token shield Abbasid+Mongol di plakat banner-nama country label (sumber_coa=coa); tampil lewat shield, bukan PNG mentah; kredit ck3db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "render-dari-sumber base palet v4 §1L zoom menengah (dari_km 12000 = ke_km P-01, kontinu tanpa loncat) + wash abbasid area event opsi C (mask [TEST] belum dikunci) + daftar kota 87 entri + road/jalan layer alpha §1G + label penamaan kota/wilayah/sungai §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + city-pin Baghdad"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/wilayah/sungai §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita region-equivalent"
+      }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "flag": {
+     "status": "dipakai",
+     "ref": "MAM-mamluks.png",
+     "trigger": "bahan sumber token shield Mamluk di plakat banner-nama country label (sumber_coa=flag, EU4 karena CK3 tidak punya title Mamluk); tampil lewat shield; kredit eu4db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "dipakai",
+     "ref": "20261226-baghdad-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
+     "trigger": "CoA terkunci di plakat banner-nama country label, checklist_coa per label negara; kredit Paradox Interactive + fan ck3db/eu4db wajib",
+     "ukuran": [
+      95,
+      110
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah/sungai §1H dynamic + tahun pop-up merah + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "tahun_fill": [
+     248,
+     235,
+     203
+    ],
+    "wash": []
+   },
+   "resep_base": "palet-v4",
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "subtitle_kartu": [
+    {
+     "teks": "Baghdad was the centre of learning and wealth",
+     "mulai_detik": 0.3,
+     "selesai_detik": 3.3
+    },
+    {
+     "teks": "of the Islamic world.",
+     "mulai_detik": 3.3,
+     "selesai_detik": 5.5
+    }
+   ],
+   "panel": [
+    {
+     "base_ref": "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji.png",
+     "bbox": [
+      0.99664306640625,
+      11.460537664927713,
+      72.99224853515625,
+      46.07601324694986
+     ],
+     "span_deg": 71.99560546875,
+     "frame_km": 4100,
+     "frame_km_panel": 6696.0,
+     "lebar_px": 2304,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator",
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20261229-baghdad-environment-base-map-panel-dem-span72-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span64-uji.png",
+     "bbox": [
+      3.350830078125,
+      17.113886416282014,
+      67.34619140625,
+      46.99524110694595
+     ],
+     "span_deg": 63.995361328125,
+     "frame_km": 3827,
+     "frame_km_panel": 5952.0,
+     "lebar_px": 2560,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator",
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span64-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span40-uji.png",
+     "bbox": [
+      24.356689453125,
+      23.43521411110719,
+      64.3524169921875,
+      42.187829010590825
+     ],
+     "span_deg": 39.9957275390625,
+     "frame_km": 2804,
+     "frame_km_panel": 3720.0,
+     "lebar_px": 2560,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator",
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span40-uji-sungai-alpha.png"
+    },
+    {
+     "base_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.png",
+     "bbox": [
+      32.354736328125,
+      27.495785872971293,
+      56.3543701171875,
+      38.76693348394694
+     ],
+     "span_deg": 23.9996337890625,
+     "frame_km": 2000,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Damascus",
+     "lonlat": [
+      36.29,
+      33.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Basra",
+     "lonlat": [
+      47.78,
+      30.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Isfahan",
+     "lonlat": [
+      51.68,
+      32.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Antioch",
+     "lonlat": [
+      36.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mosul",
+     "lonlat": [
+      43.13,
+      36.34
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Jerusalem",
+     "lonlat": [
+      35.21,
+      31.77
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Maragha",
+     "lonlat": [
+      46.24,
+      37.39
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Kermanshah",
+     "lonlat": [
+      47.07,
+      34.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Shiraz",
+     "lonlat": [
+      52.53,
+      29.59
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Aleppo",
+     "lonlat": [
+      37.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Edessa",
+     "lonlat": [
+      38.79,
+      37.16
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Cairo",
+     "lonlat": [
+      31.24,
+      30.05
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mecca",
+     "lonlat": [
+      39.83,
+      21.42
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Raqqa",
+     "lonlat": [
+      39.01,
+      35.95
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Anah",
+     "lonlat": [
+      41.99,
+      34.37
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hit",
+     "lonlat": [
+      42.83,
+      33.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Tabriz",
+     "lonlat": [
+      46.3,
+      38.07
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hamadan",
+     "lonlat": [
+      48.51,
+      34.8
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "negara",
+     "teks": "MONGOL EMPIRE",
+     "lonlat": [
+      53.0,
+      34.6
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "mongol",
+      "coa_id": "shield-mongol-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       150,
+       45,
+       35
+      ],
+      "lebar_px": 270,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mongol-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "ABBASID CALIPHATE",
+     "lonlat": [
+      45.8,
+      35.0
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "abbasid",
+      "coa_id": "shield-abbasid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       45,
+       105,
+       185
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-abbasid-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "MAMLUK SULTANATE",
+     "lonlat": [
+      34.6,
+      29.5
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "mamluk",
+      "coa_id": "shield-mamluk-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       190,
+       150,
+       20
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mamluk-flag-coa-alpha.png",
+      "sumber_coa": "flag"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "AYYUBID SYRIA",
+     "lonlat": [
+      38.4,
+      34.5
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "ayyubid",
+      "coa_id": "shield-ayyubid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       44,
+       110,
+       62
+      ],
+      "lebar_px": 270,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261229-umum-shield-ayyubid-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Tigris R.",
+     "lonlat": [
+      45.3,
+      32.9
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Euphrates R.",
+     "lonlat": [
+      41.6,
+      34.4
+     ],
+     "set": "bersama"
+    }
+   ],
+   "pin": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
+     "tinggi": 58,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Damascus",
+     "lonlat": [
+      36.29,
+      33.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Basra",
+     "lonlat": [
+      47.78,
+      30.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Isfahan",
+     "lonlat": [
+      51.68,
+      32.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Antioch",
+     "lonlat": [
+      36.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mosul",
+     "lonlat": [
+      43.13,
+      36.34
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Jerusalem",
+     "lonlat": [
+      35.21,
+      31.77
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Maragha",
+     "lonlat": [
+      46.24,
+      37.39
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Kermanshah",
+     "lonlat": [
+      47.07,
+      34.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Shiraz",
+     "lonlat": [
+      52.53,
+      29.59
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Aleppo",
+     "lonlat": [
+      37.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Edessa",
+     "lonlat": [
+      38.79,
+      37.16
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Cairo",
+     "lonlat": [
+      31.24,
+      30.05
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mecca",
+     "lonlat": [
+      39.83,
+      21.42
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Raqqa",
+     "lonlat": [
+      39.01,
+      35.95
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Anah",
+     "lonlat": [
+      41.99,
+      34.37
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hit",
+     "lonlat": [
+      42.83,
+      33.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Tabriz",
+     "lonlat": [
+      46.3,
+      38.07
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hamadan",
+     "lonlat": [
+      48.51,
+      34.8
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    }
+   ],
+   "jalan": {
+    "aset_ref": "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png",
+    "bbox": [
+     22,
+     17,
+     64,
+     44
+    ],
+    "set": "bersama"
+   },
+   "mask_ref": [],
+   "cek_sonnet_1_9": true,
+   "world_furniture": {
+    "label-samudra": true,
+    "graticule": true,
+    "kompas": true,
+    "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0",
+    "label_samudra": [
+     [
+      "ATLANTIC OCEAN",
+      -35,
+      18
+     ],
+     [
+      "INDIAN OCEAN",
+      78,
+      -18
+     ],
+     [
+      "PACIFIC OCEAN",
+      -155,
+      8
+     ],
+     [
+      "ARCTIC OCEAN",
+      20,
+      72
+     ]
+    ]
+   },
+   "data_blok": {
+    "subjek_kota": "Baghdad",
+    "kota_regional": [
+     "Damascus",
+     "Basra",
+     "Isfahan",
+     "Angora",
+     "Iconium",
+     "Antioch",
+     "Mosul",
+     "Jerusalem",
+     "Maragha",
+     "Kermanshah",
+     "Shiraz",
+     "Aleppo",
+     "Edessa",
+     "Cairo",
+     "Mecca",
+     "Raqqa",
+     "Anah",
+     "Hit",
+     "Tabriz",
+     "Hamadan"
+    ],
+    "kota_lokal": [],
+    "label_wilayah_wajib": [
+     "MONGOL EMPIRE",
+     "ABBASID CALIPHATE",
+     "MAMLUK SULTANATE",
+     "AYYUBID SYRIA"
+    ],
+    "label_wilayah_koordinat": {
+     "MONGOL EMPIRE": [
+      53.0,
+      34.6
+     ]
+    },
+    "sungai_wajib": [
+     "Tigris",
+     "Euphrates"
+    ],
+    "lingkup": "L",
+    "catatan": "prolog versi 2: fakta kota, sungai, jalan dari data fakta peta",
+    "wilayah": "baghdad",
+    "sumber_jalan": [
+     "20261229-baghdad-environment-road-zoom-menengah-alpha.png"
+    ],
+    "sumber_daftar_kota": "20261229-umum-environment-fakta-peta.json",
+    "label_alam": true
+   }
+  },
+  {
+   "kode": "P-04",
+   "baris": [
+    "P04"
+   ],
+   "vo": "In February 1258, its caliph came out of the city, and surrendered it to a Mongol prince named Hulagu.",
+   "peran": "peta",
+   "aset_ref": [
+    "micro-map/20261225-baghdad-environment-micro-map-base-20-denah-baghdad.webp"
+   ],
+   "durasi_detik": 3.4,
+   "frame_km": 20,
+   "kanvas": {
+    "id": "baghdad",
+    "frame_km": 20
+   },
+   "zoom": {
+    "jenis": "micro",
+    "dari": 1,
+    "ke": 1,
+    "gerak": "tahan",
+    "kata_pemicu": "city",
+    "dari_km": 20,
+    "ke_km": 20,
+    "skala_akhir": 1.03
+   },
+   "teks_layar": [
+    "Baghdad"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "zoom kontinu world ke menengah, mendarat di kata Baghdad",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "pasukan",
+    "shield",
+    "subtitle",
+    "border",
+    {
+     "jenis": "legend",
+     "sifat": "sementara",
+     "durasi_detik": 2.4,
+     "entri": [
+      {
+       "pihak": "mongol",
+       "teks": "Mongols"
+      }
+     ]
+    }
+   ],
+   "negara_vo": [],
+   "rute_aset": "render-data",
+   "kredit_game": "keduanya",
+   "identitas_pihak": [
+    {
+     "pihak": "abbasid",
+     "cara": "banner-nama",
+     "alasan": "pemilik Baghdad"
+    },
+    {
+     "pihak": "mongol",
+     "cara": "banner-nama",
+     "alasan": "penguasa Baghdad sejak 10 Feb 1258"
+    }
+   ],
+   "catatan": "UJI prolog versi 2",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "dipakai",
+     "ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+     "trigger": "banner-nama sebagai country label world map zoom, di-link ke positioning label negara (lonlat) mengganti font teks polos negara; lebar plakat 336/270/336px = contoh awal 560/450/560, 50% vonis 2026-12-28 16:59, +20% vonis 17:06; label wilayah/laut tetap teks polos",
+     "ukuran": [
+      336,
+      69
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 20
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin kota penting Baghdad + kota sekitar (terkunci)",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 20
+    },
+    "coa": {
+     "status": "dipakai",
+     "ref": [
+      "d_sunni-sunni-caliphate.png",
+      "e_mongol_empire-mongol-empire.png"
+     ],
+     "trigger": "bahan sumber token shield Abbasid+Mongol di plakat banner-nama country label (sumber_coa=coa); tampil lewat shield, bukan PNG mentah; kredit ck3db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 20
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "render-dari-sumber base palet v4 §1L zoom menengah (dari_km 12000 = ke_km P-01, kontinu tanpa loncat) + wash abbasid area event opsi C (mask [TEST] belum dikunci) + daftar kota 87 entri + road/jalan layer alpha §1G + label penamaan kota/wilayah/sungai §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + city-pin Baghdad"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/wilayah/sungai §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita region-equivalent"
+      }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 20
+    },
+    "flag": {
+     "status": "dipakai",
+     "ref": "MAM-mamluks.png",
+     "trigger": "bahan sumber token shield Mamluk di plakat banner-nama country label (sumber_coa=flag, EU4 karena CK3 tidak punya title Mamluk); tampil lewat shield; kredit eu4db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 20
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "dipakai",
+     "ref": "20261226-baghdad-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
+     "trigger": "CoA terkunci di plakat banner-nama country label, checklist_coa per label negara; kredit Paradox Interactive + fan ck3db/eu4db wajib",
+     "ukuran": [
+      95,
+      110
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 20
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "dipakai",
+     "ref": "20261225-umum-troop",
+     "trigger": "blok Mongol mengepung",
+     "ukuran": [
+      36,
+      88
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 20
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah/sungai §1H dynamic + tahun pop-up merah + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 20
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "tahun_fill": [
+     248,
+     235,
+     203
+    ],
+    "wash": []
+   },
+   "resep_base": "palet-v4",
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "subtitle_kartu": [
+    {
+     "teks": "In February 1258,",
+     "mulai_detik": 2.4,
+     "selesai_detik": 3.4
+    }
+   ],
+   "panel": [
+    {
+     "base_ref": "micro-map/20261225-baghdad-environment-micro-map-base-20-denah-baghdad.webp",
+     "bbox": [
+      44.282472,
+      33.301813,
+      44.497528,
+      33.402859
+     ],
+     "span_deg": 0.215055,
+     "frame_km": 20,
+     "proyeksi": "mercator",
+     "anchor_lonlat": [
+      44.39,
+      33.34
+     ],
+     "resep": "micro-terkunci",
+     "bingkai_px": [
+      215,
+      249,
+      1692,
+      1080
+     ]
+    }
+   ],
+   "vo_potongan": true,
+   "tanggal_cerita": "1258-02-10",
+   "chip_tengah": [
+    {
+     "detik": 0.0,
+     "teks": "10 Feb 1258",
+     "tahun_berubah": false
+    }
+   ],
+   "chip_tanggal_wajib": true,
+   "mask": [],
+   "efek": [],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.39,
+      33.3589
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    }
+   ],
+   "pin": [],
+   "pasukan": [
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-0",
+     "wujud": "blok",
+     "varian": "leader",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.424722,
+       33.342994
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.346737
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.7
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": "hulagu",
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-1",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.423042,
+       33.356093
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.357964
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 1.8
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-2",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.423042,
+       33.329893
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.333637
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 1.9
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-3",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.412402,
+       33.364981
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.370126
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.2,
+      "selesai_detik": 2.1
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-4",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.397841,
+       33.367787
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.379479
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.3,
+      "selesai_detik": 2.3
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-5",
+     "wujud": "blok",
+     "varian": "leader",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.39,
+       33.317914
+      ],
+      "dari_lonlat": [
+       44.466165,
+       33.29526
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 2.3
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": "kitbuqa",
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-6",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.403441,
+       33.318475
+      ],
+      "dari_lonlat": [
+       44.477366,
+       33.301813
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 2.0
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-7",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.414642,
+       33.320534
+      ],
+      "dari_lonlat": [
+       44.482967,
+       33.313046
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.8
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-8",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.376559,
+       33.317914
+      ],
+      "dari_lonlat": [
+       44.457205,
+       33.292451
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.2,
+      "selesai_detik": 2.4
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-9",
+     "wujud": "blok",
+     "varian": "leader",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.343517,
+       33.342994
+      ],
+      "dari_lonlat": [
+       44.330636,
+       33.386962
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.9
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": "baiju",
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-10",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.345197,
+       33.356093
+      ],
+      "dari_lonlat": [
+       44.340717,
+       33.386962
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.6
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-11",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.345197,
+       33.329893
+      ],
+      "dari_lonlat": [
+       44.320555,
+       33.386962
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 2.3
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-12",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.351917,
+       33.367787
+      ],
+      "dari_lonlat": [
+       44.349677,
+       33.388832
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0,
+      "selesai_detik": 1.4
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    },
+    {
+     "pihak": "mongol",
+     "negara": "mongol",
+     "unit_id": "mongol-13",
+     "wujud": "blok",
+     "varian": "infanteri",
+     "warna_rgb": [
+      178,
+      46,
+      40
+     ],
+     "skala": 0.8,
+     "posisi": {
+      "lonlat": [
+       44.350797,
+       33.319598
+      ],
+      "dari_lonlat": [
+       44.311594,
+       33.384156
+      ]
+     },
+     "masuk": {
+      "mulai_detik": 0.1,
+      "selesai_detik": 2.4
+     },
+     "gerak": true,
+     "mengepung": true,
+     "aksi": "mengepung",
+     "kata_pemicu": "surrendered",
+     "komandan": null,
+     "sumber": "Siege of Baghdad: pagar keliling seluruh kota; Hulagu di timur, Kitbuqa di selatan, Baiju dari utara lewat tepi barat"
+    }
+   ],
+   "kepung": {
+    "kota": "Baghdad",
+    "lonlat": [
+     44.39,
+     33.34
+    ],
+    "pihak_dikepung": "abbasid",
+    "sumber": "https://en.wikipedia.org/wiki/Siege_of_Baghdad"
+   }
+  },
+  {
+   "kode": "P-04b",
+   "baris": [
+    "P04"
+   ],
+   "vo": "1258, its caliph came out of the city, and surrendered it to a Mongol prince named Hulagu.",
+   "peran": "peta",
+   "aset_ref": [
+    "base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.png",
+    "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png"
+   ],
+   "durasi_detik": 9.8,
+   "frame_km": 2000,
+   "kanvas": {
+    "id": "baghdad",
+    "frame_km": 2000
+   },
+   "zoom": {
+    "jenis": "kontinu",
+    "dari": 3,
+    "ke": 3,
+    "gerak": "tahan",
+    "ke_km": 2000,
+    "dari_km": 2000
+   },
+   "efek": [
+    {
+     "jenis": "wash-reveal",
+     "kata_pemicu": "1258",
+     "durasi_detik": 1.5,
+     "mulai": 0.487,
+     "target": "wash abbasid area event",
+     "redup": [],
+     "keadaan_akhir": "wash hanya area event menyala"
+    },
+    {
+     "jenis": "wash-reveal",
+     "kata_pemicu": "Mongol",
+     "durasi_detik": 1.5,
+     "mulai": 5.67,
+     "target": "wash mongol menggantikan abbasid",
+     "redup": [],
+     "keadaan_akhir": "wash hanya area event menyala"
+    }
+   ],
+   "teks_layar": [
+    "Baghdad"
+   ],
+   "fallback": 0,
+   "pusat": "Baghdad",
+   "alasan_zoom": "zoom kontinu world ke menengah, mendarat di kata Baghdad",
+   "fungsi_kalimat": "di-mana-ke-mana",
+   "lag_cut_detik": 0.5,
+   "jangkar_lokasi": {
+    "nama": "Baghdad",
+    "jenis": "kota-berlabel",
+    "cara_baca": "berlabel"
+   },
+   "furniture": [
+    "label-kota",
+    "label-wilayah",
+    "label-sungai",
+    "road",
+    "city-pin",
+    "tahun",
+    "subtitle",
+    "border",
+    "banner-nama"
+   ],
+   "negara_vo": [
+    "mongol"
+   ],
+   "mask": [
+    "abbasid",
+    "mongol"
+   ],
+   "jenis_base": "polos",
+   "rute_aset": "render-data",
+   "kredit_game": "keduanya",
+   "identitas_pihak": [
+    {
+     "pihak": "abbasid",
+     "cara": "banner-nama",
+     "alasan": "pemilik Baghdad"
+    },
+    {
+     "pihak": "mongol",
+     "cara": "banner-nama",
+     "alasan": "penguasa Baghdad sejak 10 Feb 1258"
+    }
+   ],
+   "catatan": "UJI prolog versi 2",
+   "inventaris_aset": {
+    "banner-label": {
+     "status": "dipakai",
+     "ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+     "trigger": "banner-nama sebagai country label world map zoom, di-link ke positioning label negara (lonlat) mengganti font teks polos negara; lebar plakat 336/270/336px = contoh awal 560/450/560, 50% vonis 2026-12-28 16:59, +20% vonis 17:06; label wilayah/laut tetap teks polos",
+     "ukuran": [
+      336,
+      69
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "city-pin": {
+     "status": "dipakai",
+     "ref": "city-pin kota penting Baghdad + kota sekitar (terkunci)",
+     "trigger": "beat ini memakai city-pin",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "coa": {
+     "status": "dipakai",
+     "ref": [
+      "d_sunni-sunni-caliphate.png",
+      "e_mongol_empire-mongol-empire.png"
+     ],
+     "trigger": "bahan sumber token shield Abbasid+Mongol di plakat banner-nama country label (sumber_coa=coa); tampil lewat shield, bukan PNG mentah; kredit ck3db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "data-sheets": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan data sheet"
+    },
+    "environment": {
+     "status": "dipakai",
+     "ref": "render-dari-sumber base palet v4 §1L zoom menengah (dari_km 12000 = ke_km P-01, kontinu tanpa loncat) + wash abbasid area event opsi C (mask [TEST] belum dikunci) + daftar kota 87 entri + road/jalan layer alpha §1G + label penamaan kota/wilayah/sungai §1H",
+     "sublayer": {
+      "kota": {
+       "status": "dipakai",
+       "ref": "daftar kota 87 entri + city-pin Baghdad"
+      },
+      "label": {
+       "status": "dipakai",
+       "ref": "label penamaan kota/wilayah/sungai §1H"
+      },
+      "jalan": {
+       "status": "dipakai",
+       "ref": "road/jalan layer alpha §1G pita region-equivalent"
+      }
+     },
+     "trigger": "beat ini memakai environment",
+     "ukuran": "fullscreen",
+     "wash_state": "wash",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "flag": {
+     "status": "dipakai",
+     "ref": "MAM-mamluks.png",
+     "trigger": "bahan sumber token shield Mamluk di plakat banner-nama country label (sumber_coa=flag, EU4 karena CK3 tidak punya title Mamluk); tampil lewat shield; kredit eu4db.com + Paradox Interactive wajib",
+     "ukuran": [
+      128,
+      128
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "footage-finder": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada footage dicari/dipakai di beat ini"
+    },
+    "kepung": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+    },
+    "panah-contact": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada contact mark di beat ini"
+    },
+    "panah-gerak": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada panah gerak di beat ini"
+    },
+    "pin-api": {
+     "status": "tidak-dipakai",
+     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+    },
+    "rel-thumbnail": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Thumbnail"
+    },
+    "rel-timeline": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan Rel Timeline"
+    },
+    "shield": {
+     "status": "dipakai",
+     "ref": "20261226-baghdad-shield-{abbasid,mongol,mamluk}-flag-coa-alpha.png",
+     "trigger": "CoA terkunci di plakat banner-nama country label, checklist_coa per label negara; kredit Paradox Interactive + fan ck3db/eu4db wajib",
+     "ukuran": [
+      95,
+      110
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    },
+    "ship": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada kapal/armada di beat ini"
+    },
+    "still": {
+     "status": "tidak-dipakai",
+     "alasan": "beat ini bukan still/pop-up still"
+    },
+    "troop": {
+     "status": "tidak-dipakai",
+     "alasan": "tidak ada pasukan beraksi di beat ini"
+    },
+    "typography": {
+     "status": "dipakai",
+     "ref": "font label kota/wilayah/sungai §1H dynamic + tahun pop-up merah + subtitle plakat",
+     "trigger": "beat ini memakai typography",
+     "ukuran": [
+      200,
+      200
+     ],
+     "wash_state": "tidak-relevan",
+     "palet": "palet-v4",
+     "zoom_frame_km": 2000
+    }
+   },
+   "transisi_masuk": {
+    "jenis": "zoom-kontinu",
+    "hubungan": "ikut-gerak",
+    "alasan": "orientasi"
+   },
+   "landmark_terrain": [
+    {
+     "jenis": "sungai",
+     "nama": "Tigris",
+     "cara_baca": "bentuk"
+    }
+   ],
+   "environment_overlay": {
+    "frame_px": [
+     1920,
+     1080
+    ],
+    "bbox_terburuk": []
+   },
+   "tahun_layar": 1258,
+   "deklarasi_warna": {
+    "subtitle_fill": [
+     250,
+     242,
+     222
+    ],
+    "tahun_berubah": false,
+    "tahun_fill": [
+     248,
+     235,
+     203
+    ],
+    "wash": [
+     {
+      "negara": "abbasid",
+      "rgb": [
+       112,
+       58,
+       130
+      ],
+      "model": "opsi-c",
+      "tint": 0.2,
+      "border": "tebal-tinta-warna-area",
+      "garis_temu": "satu-border-bersama-tinta-gelap-netral",
+      "reveal": "sesudah-kamera-settle",
+      "giliran": "bergantian-sesuai-vo",
+      "hilang_setelah_detik": 2.0,
+      "penuh_detik": 1.987,
+      "hilang_mulai_detik": 3.987,
+      "kata_pemicu_hilang": "surrendered"
+     },
+     {
+      "negara": "mongol",
+      "rgb": [
+       150,
+       45,
+       35
+      ],
+      "model": "opsi-c",
+      "tint": 0.2,
+      "border": "tebal-tinta-warna-area",
+      "garis_temu": "satu-border-bersama-tinta-gelap-netral",
+      "reveal": "sesudah-kamera-settle",
+      "giliran": "bergantian-sesuai-vo",
+      "hilang_setelah_detik": 5,
+      "penuh_detik": 7.6,
+      "hilang_mulai_detik": 12.6
+     }
+    ]
+   },
+   "resep_base": "palet-v4",
+   "deklarasi_layer": [
+    "base-map",
+    "base-wash",
+    "wash-area-aktif",
+    "sungai-jalan",
+    "pin-kota",
+    "troop-banner",
+    "label",
+    "furniture",
+    "chip-tahun",
+    "subtitle"
+   ],
+   "model_acuan": "prolog-30s-manual",
+   "deklarasi_model_30s": {
+    "pin_aset": "city-pin-terkunci",
+    "pin_hierarki": true,
+    "furniture_segar_per_frame": true,
+    "warp": false,
+    "border_frame": false,
+    "wash_reveal": "sesudah-kamera-settle",
+    "chip_merah_hanya_tahun_berubah": true,
+    "chip_tahun_model": "code-30s-merah-blip-putih",
+    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+    "chip_tahun_font": "alegreyasans-bold-38",
+    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+    "chip_c3c": false,
+    "sfx_terikat_reveal": true,
+    "encode_preset": "medium",
+    "blend_awal_zoom_frame": 7,
+    "blend_akhir_zoom_frame": 8,
+    "subtitle_timing": "detik-tetap",
+    "label_transisi": "ramp-alpha-linear-span-deg",
+    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_tactical_ramp_deg": "18.5-ke-14",
+    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+    "label_alpha_min": 0.02,
+    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+    "kamera_ease": "cubic-in-out",
+    "skala_zoom": "log-linear",
+    "anchor_zoom": "lerp-anchor-kota",
+    "proyeksi_morph": "robinson-ke-mercator-linear-e",
+    "settle_awal_zoom_frame": 6,
+    "settle_akhir_zoom_frame": 7,
+    "match_zoom_durasi_detik": 3.2,
+    "match_zoom_ease": "smoothstep",
+    "tile_border_fade_skala": "2.5-ke-6",
+    "wash_reveal_durasi_detik": 1.5,
+    "wash_reveal_ease": "cubic-in-out",
+    "chip_merah_pop_detik": 0.6,
+    "marker_kota": "pin-city-pin-terkunci-sejak-world",
+    "marker_titik_code": false,
+    "audio_satu_pass": "hanya-uji-regenerate-full",
+    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+    "sungai_masuk_e": "0.55-ke-1",
+    "label_tabrakan_pad_px": 4,
+    "label_kotak_tabrakan": "0.94w-x-0.58h",
+    "pin_ring": "dia/2+3-outline2-alpha200",
+    "jalan_dash_main": "17-11-w5-glow22-blur8",
+    "jalan_dash_sekunder": "14-11-w4",
+    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+    "still_kenburns_persen": 4,
+    "still_kenburns_arah": "linear-centre-crop",
+    "sfx_offset_event_detik": 0.05,
+    "sfx_marker_setelah_wash_detik": 0.3,
+    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+    "set_morph_span_deg": "19-ke-13.5",
+    "kepadatan_label": "kaya-30s",
+    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+    "warp_kanvas": "transparan-coverage-nol",
+    "kompas": "generatif-alpha",
+    "graticule": "alpha0.30-fade-e0-ke-0.55",
+    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+    "vignette": "tepi-9persen-90px",
+    "mask_coverage_luar_panel": 0,
+    "bingkai_pucat": false,
+    "jalan_tampil": true,
+    "jumlah_label": 23,
+    "base_sumber": "dem",
+    "plakat_subtitle": "satu-baris-30s",
+    "hold_nonwash_sebelum_reveal_detik": 0.445,
+    "hold_wash_sesudah_reveal_detik": 0.5
+   },
+   "subtitle_kartu": [
+    {
+     "teks": "In February 1258,",
+     "mulai_detik": 0,
+     "selesai_detik": 0.85
+    },
+    {
+     "teks": "its caliph came out of the city,",
+     "mulai_detik": 0.85,
+     "selesai_detik": 3.6
+    },
+    {
+     "teks": "and surrendered it to a Mongol prince named Hulagu.",
+     "mulai_detik": 3.65,
+     "selesai_detik": 7.95
+    }
+   ],
+   "panel": [
+    {
+     "base_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.png",
+     "bbox": [
+      32.354736328125,
+      27.495785872971293,
+      56.3543701171875,
+      38.76693348394694
+     ],
+     "span_deg": 23.9996337890625,
+     "frame_km": 2000,
+     "anchor_lonlat": [
+      44.36,
+      33.31
+     ],
+     "proyeksi": "mercator",
+     "lebar_px": 2560,
+     "resep": "palet-v4",
+     "sungai_ref": "base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji-sungai-alpha.png"
+    }
+   ],
+   "labels": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Damascus",
+     "lonlat": [
+      36.29,
+      33.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Basra",
+     "lonlat": [
+      47.78,
+      30.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Isfahan",
+     "lonlat": [
+      51.68,
+      32.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Antioch",
+     "lonlat": [
+      36.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mosul",
+     "lonlat": [
+      43.13,
+      36.34
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Jerusalem",
+     "lonlat": [
+      35.21,
+      31.77
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Maragha",
+     "lonlat": [
+      46.24,
+      37.39
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Kermanshah",
+     "lonlat": [
+      47.07,
+      34.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kiri",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Shiraz",
+     "lonlat": [
+      52.53,
+      29.59
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Aleppo",
+     "lonlat": [
+      37.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Edessa",
+     "lonlat": [
+      38.79,
+      37.16
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Cairo",
+     "lonlat": [
+      31.24,
+      30.05
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mecca",
+     "lonlat": [
+      39.83,
+      21.42
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "tampil_sejak_span": 74,
+     "sorot": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Raqqa",
+     "lonlat": [
+      39.01,
+      35.95
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Anah",
+     "lonlat": [
+      41.99,
+      34.37
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hit",
+     "lonlat": [
+      42.83,
+      33.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Tabriz",
+     "lonlat": [
+      46.3,
+      38.07
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hamadan",
+     "lonlat": [
+      48.51,
+      34.8
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "sisi_label": "kanan",
+     "sorot": false,
+     "tinta": "gelap"
+    },
+    {
+     "kelas": "negara",
+     "teks": "MONGOL EMPIRE",
+     "lonlat": [
+      53.0,
+      34.6
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "mongol",
+      "coa_id": "shield-mongol-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       150,
+       45,
+       35
+      ],
+      "lebar_px": 270,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mongol-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "ABBASID CALIPHATE",
+     "lonlat": [
+      45.8,
+      35.0
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "abbasid",
+      "coa_id": "shield-abbasid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       45,
+       105,
+       185
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-abbasid-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "MAMLUK SULTANATE",
+     "lonlat": [
+      34.6,
+      29.5
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "mamluk",
+      "coa_id": "shield-mamluk-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       190,
+       150,
+       20
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mamluk-flag-coa-alpha.png",
+      "sumber_coa": "flag"
+     }
+    },
+    {
+     "kelas": "negara",
+     "teks": "AYYUBID SYRIA",
+     "lonlat": [
+      38.4,
+      34.5
+     ],
+     "set": "bersama",
+     "banner_nama": {
+      "party": "ayyubid",
+      "coa_id": "shield-ayyubid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       44,
+       110,
+       62
+      ],
+      "lebar_px": 270,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261229-umum-shield-ayyubid-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Tigris R.",
+     "lonlat": [
+      45.3,
+      32.9
+     ],
+     "set": "bersama"
+    },
+    {
+     "kelas": "sungai",
+     "teks": "Euphrates R.",
+     "lonlat": [
+      41.6,
+      34.4
+     ],
+     "set": "bersama"
+    }
+   ],
+   "pin": [
+    {
+     "kelas": "kota-penting",
+     "teks": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-besar.png",
+     "tinggi": 58,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Damascus",
+     "lonlat": [
+      36.29,
+      33.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Basra",
+     "lonlat": [
+      47.78,
+      30.51
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Isfahan",
+     "lonlat": [
+      51.68,
+      32.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Angora",
+     "lonlat": [
+      32.86,
+      39.93
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Iconium",
+     "lonlat": [
+      32.48,
+      37.87
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Antioch",
+     "lonlat": [
+      36.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mosul",
+     "lonlat": [
+      43.13,
+      36.34
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Jerusalem",
+     "lonlat": [
+      35.21,
+      31.77
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Maragha",
+     "lonlat": [
+      46.24,
+      37.39
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Kermanshah",
+     "lonlat": [
+      47.07,
+      34.31
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Shiraz",
+     "lonlat": [
+      52.53,
+      29.59
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Aleppo",
+     "lonlat": [
+      37.16,
+      36.2
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-tambahan",
+     "teks": "Edessa",
+     "lonlat": [
+      38.79,
+      37.16
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-kecil.png",
+     "tinggi": 22,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Cairo",
+     "lonlat": [
+      31.24,
+      30.05
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Mecca",
+     "lonlat": [
+      39.83,
+      21.42
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true,
+     "tampil_sejak_span": 74
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Raqqa",
+     "lonlat": [
+      39.01,
+      35.95
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Anah",
+     "lonlat": [
+      41.99,
+      34.37
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hit",
+     "lonlat": [
+      42.83,
+      33.65
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Tabriz",
+     "lonlat": [
+      46.3,
+      38.07
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    },
+    {
+     "kelas": "kota-cerita",
+     "teks": "Hamadan",
+     "lonlat": [
+      48.51,
+      34.8
+     ],
+     "set": "bersama",
+     "gelombang": "regional",
+     "aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-sedang.png",
+     "tinggi": 30,
+     "bertahan": true
+    }
+   ],
+   "jalan": {
+    "aset_ref": "road/20261229-baghdad-environment-road-zoom-menengah-alpha.png",
+    "bbox": [
+     22,
+     17,
+     64,
+     44
+    ],
+    "set": "bersama"
+   },
+   "mask_ref": [
+    {
+     "negara": "abbasid",
+     "ref": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span24-uji.png",
+     "tahun": 1258,
+     "kata_pemicu_wash": "1258",
+     "mask_panel_ref": [
+      "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span24-uji.png"
+     ]
+    },
+    {
+     "negara": "mongol",
+     "ref": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span24-uji.png",
+     "tahun": 1258,
+     "kata_pemicu_wash": "Mongol",
+     "mask_panel_ref": [
+      "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span24-uji.png"
+     ],
+     "gabung": [
+      {
+       "negara": "abbasid",
+       "tahun": 1258,
+       "alasan": "Irak Abbasid di bawah Mongol sejak 10 Feb 1258; lihat kekuasaan di data fakta peta"
+      }
+     ]
+    }
+   ],
+   "cek_sonnet_1_9": true,
+   "world_furniture": {
+    "label-samudra": true,
+    "graticule": true,
+    "kompas": true,
+    "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png",
+    "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0",
+    "label_samudra": [
+     [
+      "ATLANTIC OCEAN",
+      -35,
+      18
+     ],
+     [
+      "INDIAN OCEAN",
+      78,
+      -18
+     ],
+     [
+      "PACIFIC OCEAN",
+      -155,
+      8
+     ],
+     [
+      "ARCTIC OCEAN",
+      20,
+      72
+     ]
+    ]
+   },
+   "data_blok": {
+    "subjek_kota": "Baghdad",
+    "kota_regional": [
+     "Damascus",
+     "Basra",
+     "Isfahan",
+     "Angora",
+     "Iconium",
+     "Antioch",
+     "Mosul",
+     "Jerusalem",
+     "Maragha",
+     "Kermanshah",
+     "Shiraz",
+     "Aleppo",
+     "Edessa",
+     "Cairo",
+     "Mecca",
+     "Raqqa",
+     "Anah",
+     "Hit",
+     "Tabriz",
+     "Hamadan"
+    ],
+    "kota_lokal": [],
+    "label_wilayah_wajib": [
+     "MONGOL EMPIRE",
+     "ABBASID CALIPHATE",
+     "MAMLUK SULTANATE",
+     "AYYUBID SYRIA"
+    ],
+    "label_wilayah_koordinat": {
+     "MONGOL EMPIRE": [
+      53.0,
+      34.6
+     ]
+    },
+    "sungai_wajib": [
+     "Tigris",
+     "Euphrates"
+    ],
+    "lingkup": "L",
+    "catatan": "prolog versi 2: fakta kota, sungai, jalan dari data fakta peta",
+    "wilayah": "baghdad",
+    "sumber_jalan": [
+     "20261229-baghdad-environment-road-zoom-menengah-alpha.png"
+    ],
+    "sumber_daftar_kota": "20261229-umum-environment-fakta-peta.json",
+    "label_alam": true,
+    "chip_tanggal": "10 Feb 1258"
+   },
+   "event_negara": [
+    "abbasid"
+   ],
+   "vo_potongan": true,
+   "tanggal_cerita": "1258-02-10",
+   "chip_tengah": [
+    {
+     "detik": 0.0,
+     "teks": "10 Feb 1258",
+     "tahun_berubah": false
+    }
+   ],
+   "chip_tanggal_wajib": true
+  }
+ ]
+}

@@ -1,5 +1,89 @@
 # Changelog — environment
 
+## [6.42.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: dua base generatif ditandai gambar_ai; fakta_peta mengizinkan wilayah berpindah di tengah beat
+- Why: sesudah Baghdad menyerah penggantinya tidak tampil
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
+## [6.41.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 13:14 WIB: "Apakah repoku sudah cukup rapi strukturnta juga?"; rencana merapikannya disampaikan 13:16 WIB.
+- What: daftar isi di depan environment-rules; enam bagian yang sudah diganti pindah utuh ke support/superseded.md dengan tabel letak lama dan gantinya; rujukan §1E, §1F, §1K diperbarui
+- Why: aturan berlaku dan riwayat tercampur, agent lain bisa memakai yang lama
+- Tests: tidak ada baris hilang (dibandingkan baris demi baris); run_fixtures environment PASS
+
+## [6.41.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: Hapus creator/scripts/build_region16.py, creator/scripts/build_tactical16.py, creator/scripts/build_war16.py, creator/scripts/region_v17.py, creator/scripts/tactical_v17.py, creator/scripts/war_v18.py
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
+## [6.41.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: kekuasaan kota menurut tanggal (tanggal_cerita), mask gabungan, lima mask Mongol sesudah jatuhnya Baghdad, batas layar beku
+- Why: wash Mongol sesudah Februari 1258 tidak memuat Irak; layar diam total tidak terdeteksi
+- Tests: test_fakta_peta, run_fixtures PASS
+
+## [6.40.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").
+- What: MODEL_PROLOG_VERSI_2; data fakta + Kairo, Mekkah, Laut Arab; layer jalan zoom menengah; panel span 72 dan mask Abbasid Mercator 24-72 (semua UJI); aturan 'Prolog versi 2'.
+- Why: prolog versi 1 terkunci tidak dihapus; versi 2 = data peta benar + tiga tambahan berizin
+- Tests: test_prolog_versi_2 4/4; gate 04 atas plan versi 2: 0 FAIL, sisanya HELD aset UJI; test_fakta_peta
+
+## [6.39.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: kota Dali dan Chengdu di data fakta (87 kota); cek_peran_kota satu fungsi untuk adapter dan layer label
+- Why: Uji clone kosong dan dua blok lain (17 Konstantinopel, 2 Dali), 2026-12-29. Kota tak dikenal baru ketahuan saat render.
+- Tests: test_fakta_peta PASS
+
+## [6.39.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: data fakta peta (85 kota bersumber, sungai, alam, ruas jalan), fakta_peta.py, dua layer jalan Baghdad baru, aturan butir 6-9
+- Why: Skipper 12:04-12:10 WIB: peta terasa kosong, nama alam tidak terbaca di tiap zoom, dan kota tidak dicek faktanya.
+- Tests: test_fakta_peta PASS
+
+## [6.38.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Aturan cek fakta peta (kota, sungai, jalan) dan label alam di tiap level zoom, beserta contoh kesalahannya.
+- Why: Skipper 2026-12-29 12:06-12:10 WIB: buat aturan supaya kesalahan fakta kota tidak terulang, catat di repo juga.
+- Tests: teks aturan; gate menyusul
+
+## [6.37.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: legend_pakai.py: legend sementara war/micro dari dua lapis terkunci; panduan panel wilayah baru di MANIFEST-DATA-LUAR.md.
+- Why: R-11, R-30.
+- Tests: test_sisa_aset (tes_troop_dan_legend), fixture 04, troop, environment PASS
+
+## [6.36.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: NEGARA_ALIAS enam pihak baru; data_blok.jalan_tidak_ada untuk wilayah yang belum punya data jalan.
+- Why: R-31 dan R-34, disetujui Skipper 2026-12-29 10:51 WIB.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [6.35.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: `buat_mask_panel.py --plan/--masuk-manifest` membuat semua mask Mercator yang diminta satu shot plan; lubang poligon di bawah 24/1920 lebar frame diisi dan dicatat; garis border tidak lagi digambar di tepi layar saat wilayah terpotong frame; bbox kedua aset jalan dicatat di MANIFEST dan `cek_bbox_plan(wajib=True)` menolak jalan tanpa bbox; `world_furniture_wajib` menurut lebar panel; toleransi pembulatan durasi zoom; lima mask Mercator Mongol 1258 (UJI).
+- Why: Render blok 5 dengan aset asli menunjukkan simpul jalan meleset 36 px dari pin kota, bingkai merah di tepi layar, dan bercak di dalam wash.
+- Tests: review-qc/tests/test_letak_dan_tepi.py 6/6, motion/tests/test_mask_panel.py lulus.
+
+## [6.34.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: cek_data_wilayah menolak daftar kota wilayah lain mana pun yang ada di repo, bukan hanya nama baghdad.
+- Why: Rekap R-25, R-43, R-50, R-34.
+- Tests: 08 test_blok_asing_overfit PASS dengan kasus baru.
+
 ## [6.34.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

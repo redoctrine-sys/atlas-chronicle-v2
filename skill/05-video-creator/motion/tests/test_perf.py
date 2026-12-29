@@ -5,9 +5,12 @@ import os
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+_SKILL = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      '..', '..', '..')
+for _d in ('05-video-creator/motion', '05-video-creator/scene'):
+    sys.path.insert(0, os.path.join(_SKILL, _d, 'creator', 'scripts'))
 from PIL import Image
-from mapstyle.perf import (BaseCache, VectorMask, LayerStack, SpriteStamp,
+from perf import (BaseCache, VectorMask, LayerStack, SpriteStamp,
                            composite_layers, coverage_from_washes, geom_edge_aa,
                            wash_fingerprint)
 

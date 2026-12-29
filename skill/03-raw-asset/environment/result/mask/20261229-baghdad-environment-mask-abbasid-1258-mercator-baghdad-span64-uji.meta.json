@@ -1,0 +1,31 @@
+{
+ "id_kanonik": "abbasid",
+ "tahun_irisan": 1258,
+ "nama_cliopatria": "Abbasid Caliphate",
+ "from_year": 1216,
+ "to_year": 1259,
+ "koreksi": "",
+ "ukuran_px": [
+  1920,
+  1080
+ ],
+ "panel": "bbox-64",
+ "px_penuh": 17400,
+ "lubang_kecil_diisi": 0,
+ "entri_manifest": {
+  "name": "mask/20261229-baghdad-environment-mask-abbasid-1258-mercator-baghdad-span64-uji.png",
+  "size": 3777,
+  "sha256": "d12545576a1b3f1ba2d7ec5d1ba8fd72d24b5829b1c478efaad560021a46e5ad",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   3.350830078125,
+   17.113886416282014,
+   67.34619140625,
+   46.99524110694595
+  ]
+ }
+}

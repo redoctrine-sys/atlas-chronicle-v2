@@ -1,0 +1,31 @@
+{
+ "id_kanonik": "mongol",
+ "tahun_irisan": 1258,
+ "nama_cliopatria": "Mongol Empire",
+ "from_year": 1250,
+ "to_year": 1259,
+ "koreksi": "",
+ "ukuran_px": [
+  2560,
+  1440
+ ],
+ "panel": "baghdad-span40-uji",
+ "px_penuh": 1588423,
+ "lubang_kecil_diisi": 7,
+ "entri_manifest": {
+  "name": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-span40-uji.png",
+  "size": 18479,
+  "sha256": "e83225dfcde3b6f99ea73e11879785c32b17a825bfe7d3623c5e1d24dafc60a1",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari 20261226-baghdad-environment-mask-poligon-sumber.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   24.356689453125,
+   23.43521411110719,
+   64.3524169921875,
+   42.187829010590825
+  ]
+ }
+}

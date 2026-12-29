@@ -18,8 +18,8 @@ rubric. Adopting any dependency needs its own decision.
    one narrow claim-testable question. Shipped here as
    `../scripts/video_qc.py` (probe, black/freeze/silence against a
    written whitelist, loudness and edge-margin measurement,
-   checked against the 07-assembly report + sha256/bytes [TEST
-   pending Skipper ownership undecided; missing/INCOMPLETE
+   checked against the 07-assembly report + sha256/bytes [07 owns
+   technical QC, 08 reads it; missing/INCOMPLETE
    report = 07-only items NOT MEASURED, measured [LOCKED]
    violation FAILs in 08 whoever owns the check]). Licence:
    main code LGPL-2.1-or-later, optional components can make a build

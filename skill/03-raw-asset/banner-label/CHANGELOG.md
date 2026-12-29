@@ -1,5 +1,19 @@
 # Changelog — banner-label
 
+## [1.19.9] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: banner_layers menemukan pemilik nama token perisai tanpa bergantung urutan import
+- Why: test_banner_layers gagal bila dijalankan sendiri
+- Tests: test_banner_layers PASS
+
+## [1.19.8] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").
+- What: nama file token perisai diambil dari shield_flag_coa.out_name, bukan ditulis ulang.
+- Why: plakat pihak UJI (Venice, Genoa, Ayyubid) gagal karena nama filenya beda
+- Tests: test_prolog_versi_2 4/4; gate 04 atas plan versi 2: 0 FAIL, sisanya HELD aset UJI
+
 ## [1.19.7] - 2026-12-28
 
 - Who: Kowalski lane A banner, review ulang Sonnet paket perbaikan (main aaddf24) R1/R2/B2/R5. Tanpa commit/push.

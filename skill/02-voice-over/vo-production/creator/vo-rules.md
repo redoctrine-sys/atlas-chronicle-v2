@@ -45,8 +45,8 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   directed gap, so directed durations (3 s silence, 7 s quote)
   stay exact. OPEN downstream (recorded 2026-12-26): 05
   adapter and 07 manifest check do not yet read
-  `jeda_antarunit_dtk`, 07 still parses plain `[NAPAS]` as
-  2.5 s, and 05 movement does not read `kata_ts.mulai_s` — a
+  `jeda_antarunit_dtk` (07 reads the plain `[NAPAS]` length from
+  this manifest's `napas_dtk` since 2026-12-29), and 05 movement does not read `kata_ts.mulai_s` — a
   manifest carrying `--jeda-antarunit` must not feed shot
   plan/assembly until those readers land. Measured
   basis: speed 92 on the episode 2 script read pace 2.315, opening
@@ -153,12 +153,13 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
 
 - [LOCKED, date unknown] `vo-manifest.json` (schema 1.0) is the single
   timing ruler: no downstream stage recomputes timing. Contract in
-  `support/manifest-contract.md`. One WAV per script line (unit
-  = one VO line), so a line can be retaken, re-gapped, and
+  `support/manifest-contract.md`. One recording per script line, `.wav`
+  or `.mp3` as delivered (never re-encoded; `sha256` is of that source
+  file, MP3 is decoded only to measure; unit = one VO line), so a line can be retaken, re-gapped, and
   trigger-word-timed alone. The header records
   `naskah_sha256` + `naskah_status`; a full batch refuses a
   script not `LOCKED BY SKIPPER` (pace tests use `--hanya-id`).
-- [TEST 2026-12-25] The manifest is rewritten from the real WAV files
+- [TEST 2026-12-25] The manifest is rewritten from the real recordings
   before assembly; a pre-record manifest (null durations) is never the
   ruler. Word counts follow the tokenizer basis; basis differences are
   recorded, not left silent.

@@ -232,7 +232,7 @@ def main():
         m = muat(mpath)
         units = {u["id_baris"]: u for u in m["unit"]}
         cek("V11 kata_ts unit sha sama dibawa, unit retake batal",
-            units["B1-01"]["kata_ts"] is not None and units["PA05a"]["kata_ts"] is None
+            units["B1-01"]["kata_ts"] is not None and (units["PA05a"]["kata_ts"] or [{}])[0].get("kata") != "x"
             and units["PA05a"]["take"] == 2)
         rc, out = tulis_manifest(vo_dir, mpath, ekstra=("--target-pace", "2.2"))
         m = muat(mpath)

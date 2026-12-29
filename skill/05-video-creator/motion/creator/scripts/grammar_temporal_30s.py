@@ -174,6 +174,7 @@ from flag_izin import tolak_flag  # noqa: E402
 sys.path.insert(0, _HERE)
 from jejak_banner import gambar_jejak, validasi_jejak  # noqa: E402
 import ikon_gambar  # noqa: E402
+import label_alam  # noqa: E402
 
 # Hanya Mercator: Robinson superseded, panel robinson1920
 # ditolak apa pun (Skipper 2026-12-28 19:41).
@@ -290,6 +291,11 @@ def alpha_item(item, span_deg):
     alpha 1 sejak world. Negara set bersama bertahan.
     """
     gel = item.get("gelombang")
+    sejak = item.get("tampil_sejak_span")
+    if sejak and span_deg < sejak + 10:
+        # Kota yang harus terbaca sejak zoom menengah (mis. dunia
+        # Islam di prolog): muncul 10 derajat sebelum span itu.
+        return max(0.0, min(1.0, (sejak + 10 - span_deg) / 10))
     if item.get("bertahan"):
         # Kota regional yang juga simpul jalan tactical
         # (Kermanshah): nama+pin tidak padam di zoom kedua.
@@ -466,6 +472,19 @@ def timing_wash(area, settle_detik):
                 penuh + area.get("hilang_setelah_detik", 3), 3)}
 
 
+def sisa_banner(areas, lab, t, settle_detik):
+    """1..0: banner pihak yang jatuh di tengah kalimat ikut padam
+    bersama wash-nya (`padam_di_kata`), supaya nama kekhalifahan tidak
+    tinggal sesudah VO berkata ia menyerah. Banner lain tetap 1."""
+    party = (lab.get("banner_nama") or {}).get("party")
+    for a in areas or []:
+        if party and a.get("padam_di_kata") \
+                and a.get("negara") == party:
+            mulai = timing_wash(a, settle_detik)["hilang_mulai_detik"]
+            return min(1.0, max(0.0, 1 - (t - mulai) / FADE_HILANG))
+    return 1.0
+
+
 def envelope_wash(area, t, settle_detik):
     """Alpha wash satu area: reveal sesudah settle, hilang.
 
@@ -514,8 +533,9 @@ def cue_sfx(beat, settle_detik):
     """Cue SFX menempel momen visual (§1O offset +0,05)."""
     cues = []
     z = beat["zoom"]
-    cues.append({"detik": round(z["mulai_detik"] + 0.05, 3),
-                 "jenis": "zoom-peta", "momen": "zoom-mulai"})
+    if z.get("gerak") != "tahan":
+        cues.append({"detik": round(z["mulai_detik"] + 0.05, 3),
+                     "jenis": "zoom-peta", "momen": "zoom-mulai"})
     for a in beat.get("areas", []):
         _al, mulai = envelope_wash(a, 0.0, settle_detik)
         cues.append({"detik": round(mulai + 0.05, 3),
@@ -674,11 +694,27 @@ def target_anchor_layar(panel, e):
         if 0.01 < fx < 0.99 and 0.01 < fy < 0.99:
             w, h = af[0] / fx, af[1] / fy
             clon1, cmerc1 = _pusat_panel(b1)
-    clon = clon0 + e * (clon1 - clon0)
-    cmerc = cmerc0 + e * (cmerc1 - cmerc0)
-    return (w / 2 + (anch[0] - clon) / span * w,
-            h / 2 - (_merc(anch[1]) - cmerc)
-            / math.radians(span) * w)
+    def di(e, span):
+        clon = clon0 + e * (clon1 - clon0)
+        cmerc = cmerc0 + e * (cmerc1 - cmerc0)
+        return (w / 2 + (anch[0] - clon) / span * w,
+                h / 2 - (_merc(anch[1]) - cmerc)
+                / math.radians(span) * w)
+    # Kota jauh dari tengah peta dunia (Delhi, Dali): rumus di atas
+    # melempar kota tujuan ke luar layar, atau melompat lebih dari
+    # batas cek_jalur_kamera. Hanya untuk jalur seperti itu, kotanya
+    # berjalan lurus dari tempatnya di frame awal ke tempatnya di
+    # frame akhir. Baghdad dan jalur lain yang sah tidak berubah.
+    jalur = [di(j / 40, span_frame(panel, j / 40)) for j in range(41)]
+    awal, akhir = jalur[0], jalur[-1]
+    if 0 < awal[0] < w and 0 < awal[1] < h and (
+            any(not (0.03 * w < x < 0.97 * w
+                     and 0.03 * h < y < 0.97 * h) for x, y in jalur)
+            or any(math.dist(a, b) > w / 16
+                   for a, b in zip(jalur, jalur[1:]))):
+        return (awal[0] + e * (akhir[0] - awal[0]),
+                awal[1] + e * (akhir[1] - awal[1]))
+    return di(e, span)
 
 
 def panel_satu_anchor(panel, ukuran=(1920, 1080)):
@@ -1048,7 +1084,7 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
                    span_akhir=None, ingatan=None,
                    ukuran=(1920, 1080), sudut_morph=0.0,
                    cadangan=(), jalan_alpha_frame=None,
-                   data_blok=None):
+                   data_blok=None, rintangan=()):
     """Tata nama + pin satu frame (satu sumber keduanya).
 
     Kota dulu (nama menempel pinnya: sisi shot-plan, lalu
@@ -1057,7 +1093,10 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
     Semua pin kota tampil jadi penghalang sejak awal.
     Kota tanpa tempat disembunyikan BERSAMA pinnya dan
     dicatat. ingatan (dict) menahan pilihan posisi antar
-    frame supaya nama tidak melompat-lompat.
+    frame supaya nama tidak melompat-lompat. rintangan =
+    kotak banner kain, terpenting dulu: nama dan plakat
+    menghindarinya selama ada tempat lain, tidak pernah
+    hilang karenanya (penghalang lunak, seperti jalan).
     """
     _db = data_blok or {}
     subjek = _db.get("subjek_kota")
@@ -1087,6 +1126,11 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
     peta_nama = np.zeros((gh, gw), bool)
     for kotak in cadangan:
         _isi_kotak(peta_nama, *kotak)
+    # peta_banner[n] = n kotak terpenting; [0] kosong.
+    peta_banner = [np.zeros((gh, gw), bool)]
+    for kotak in rintangan:
+        peta_banner.append(peta_banner[-1].copy())
+        _isi_kotak(peta_banner[-1], *kotak)
     # Garis jalan = penghalang LUNAK: dihindari bila ada
     # posisi lain, tidak pernah membuat nama hilang.
     peta_jalan = np.zeros((gh, gw), bool)
@@ -1120,7 +1164,7 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
         terpilih.append({"alpha": a, "lab": lab, "sprite": sprite,
                          "sorot": kota_disorot(
                              nama, lab.get("gelombang"), lab["kelas"],
-                             subjek),
+                             subjek, lab.get("sorot")),
                          "pusat": (cx, cy), "pin_dia": dia})
 
     for _p, _u, a, lab in kota + lain:
@@ -1129,8 +1173,12 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
             kelas, nama, frame_km, lab.get("tinta") or (
                 "gelap" if kelas == "kota-cerita" else None),
             sorot=kota_disorot(nama, lab.get("gelombang"), kelas,
-                               subjek),
+                               subjek, lab.get("sorot")),
             banner_nama=lab.get("banner_nama"))
+        if lab.get("skala"):   # kota yang disebut narasi
+            sprite = sprite.resize((round(sprite.width * lab["skala"]),
+                                    round(sprite.height * lab["skala"])),
+                                   Image.LANCZOS)
         sudut = lab.get("sudut", 0) + (
             lab.get("sudut_tactical", lab.get("sudut", 0))
             - lab.get("sudut", 0)) * sudut_morph
@@ -1176,11 +1224,20 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
         lintasan = (True,) if (kelas.startswith("kota-")
             and nama != subjek) \
             or nama in wilayah_wajib else (True, False)
-        for utuh, batas_jalan in [(u, bj) for u in lintasan
-                                  for bj in ((6, None)
-                                             if kelas == "kota-tambahan"
-                                             else (None,))]:
-            for k in urutan:
+        # Posisi yang sudah dipakai bertahan walau menyentuh
+        # banner: nama yang melompat lebih buruk. Kota subjek
+        # tetap di sisi shot-plan-nya, tidak digeser banner.
+        kain = peta_banner[:1] if nama == subjek \
+            else peta_banner[::-1]
+        tetap = [] if lama is None or not rintangan \
+            or nama == subjek else [
+                (u, peta_banner[0], None, [lama]) for u in lintasan]
+        for utuh, banner, batas_jalan, coba in tetap + [
+                (u, pb, bj, urutan) for u in lintasan
+                for pb in kain
+                for bj in ((6, None) if kelas == "kota-tambahan"
+                           else (None,))]:
+            for k in coba:
                 cx, cy = x + pilihan[k][0], y + pilihan[k][1]
                 if utuh and not (
                         sprite.width / 2 <= cx
@@ -1189,7 +1246,8 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
                         <= ukuran[1] - sprite.height / 2):
                     continue
                 if _tumpang(peta_pin, jejak, cx, cy) or \
-                        _tumpang(peta_nama, jejak, cx, cy):
+                        _tumpang(peta_nama, jejak, cx, cy) or \
+                        _tumpang(banner, jejak, cx, cy):
                     continue
                 if batas_jalan is not None and _tumpang(
                         peta_jalan, jejak, cx, cy) > batas_jalan:
@@ -1209,7 +1267,7 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
                 continue
         ingatan[nama] = dapat[0]
         pasang(a, lab, sprite, jejak, dapat[1], dapat[2], dia)
-    if frame_km < 8000:
+    if frame_km < 8000 and not _db.get("label_alam"):
         terpilih = terpilih[:24]
     tata = {"tabrak_label_pin": tabrak_pin,
             "tabrak_label_label": tabrak_nama,
@@ -1590,6 +1648,81 @@ def _cadangan_frame():
             (1380, 1036, 1920, 1080))
 
 
+def rencana_sisi_pan(beat, panel, ukuran=(1920, 1080),
+                     banners=()):
+    """{nama kota: posisi nama} yang utuh sepanjang pan dan,
+    selama bisa, tidak di atas banner kain.
+
+    Tanpa ini nama memakai sisi shot-plan, lalu melompat ke sisi
+    lain begitu tepi layar memotongnya di tengah gerak (render
+    uji 2026-12-29, Adrianople). Hanya pan (span panel awal =
+    akhir): sisi nama pada zoom, termasuk prolog terkunci, tidak
+    diubah. Nama yang tidak punya sisi utuh dibiarkan ke
+    tata_furniture.
+    """
+    if len(panel) < 2 or abs(panel[0]["span_deg"]
+                             - panel[-1]["span_deg"]) > 1e-6:
+        return {}
+    subjek = (beat.get("data_blok") or {}).get("subjek_kota")
+    pin = {p.get("teks") or p.get("nama"): p
+           for p in beat.get("pin") or []}
+    hasil = {}
+    for lab in beat.get("labels") or []:
+        nama = lab["teks"]
+        if not lab["kelas"].startswith("kota-") or nama == subjek:
+            continue
+        sprite = _sprite_label(
+            lab["kelas"], nama, _frame_km_panel(panel, 0.0),
+            lab.get("tinta") or ("gelap" if lab["kelas"]
+                                 == "kota-cerita" else None),
+            sorot=kota_disorot(nama, lab.get("gelombang"),
+                               lab["kelas"], subjek, lab.get("sorot")))
+        w, h = (round(v * lab.get("skala", 1)) for v in sprite.size)
+        jalur = []
+        for n in range(21):
+            span = span_frame(panel, n / 20)
+            r = _tinggi_pin_item(pin.get(nama), nama, span,
+                                 panel[-1]["span_deg"], subjek) / 2
+            x, y = _xy_morph(lab, n / 20, span, panel)
+            if -r < x < ukuran[0] + r and -r < y < ukuran[1] + r:
+                jalur.append((x, y, r, kotak_banner(
+                    banners, panel, n / 20, span)))
+
+        def utuh(k, hindari=True):
+            for x, y, r, kain in jalur:
+                dx, dy = _calon_kota(lab.get("sisi_label"), r,
+                                     w, h)[k]
+                x0, y0 = x + dx - w / 2, y + dy - h / 2
+                if x0 < 0 or y0 < 0 or x0 + w > ukuran[0] \
+                        or y0 + h > ukuran[1] or hindari and any(
+                            x0 < c and y0 < d and x0 + w > a
+                            and y0 + h > b for a, b, c, d in kain):
+                    return False
+            return True
+
+        if jalur and not utuh(0):
+            k = next((k for hindari in (True, False)
+                      for k in range(8) if utuh(k, hindari)), None)
+            if k is not None:
+                hasil[nama] = k
+    return hasil
+
+
+def kotak_banner(banners, panel, e, span):
+    """Kotak layar banner kain, terpenting dulu: tempat akhirnya,
+    lalu titik berangkat. Tetap sepanjang beat (ikut kamera),
+    bukan posisi berjalan: nama akan melompat mengikuti banner."""
+    akhir = [b if b["jejak"] is None else b["jejak"]["ke"]
+             for b in banners]
+    awal = [(b, b["jejak"]["dari"]) for b in banners if b["jejak"]]
+    out = []
+    for b, titik in [*zip(banners, akhir), *awal]:
+        w, h = b["sprite"].size
+        x, y = _xy_morph(titik, e, span, panel)
+        out.append((x - w / 2, y - h, x + w / 2, y))
+    return out
+
+
 def jumlah_label_tergambar(beat, e):
     """Label benar-benar tergambar pada posisi zoom e.
 
@@ -1634,6 +1767,8 @@ def cek_kepadatan_label(beat):
     di dalam durasi beat.
     """
     panel, zoom = beat["panel"], beat["zoom"]
+    if (beat.get("data_blok") or {}).get("label_alam"):
+        return  # diisi nama alam, bukan kota tambahan demi jumlah
     ujung = [(0.0, "awal")]
     t_terakhir = (round(beat["durasi_detik"] * FPS) - 1) / FPS
     if t_terakhir >= zoom["mulai_detik"] + zoom["durasi_detik"] \
@@ -1939,37 +2074,12 @@ def _layer_banner_jejak(banners, beat, panel, e, span, t,
     return np.asarray(layer), info
 
 
-def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
-                   mode_uji=None, hanya_frame=None):
-    """Generator (t, frame_rgb, info) grammar temporal 30s.
-
-    Panel langkah di-warp coverage-nol antar langkah;
-    furniture (label/pin/jalan) digambar segar tiap frame
-    di atas hasil warp, wash lewat renderer opsi C dengan
-    alpha envelope per area.
-    """
-    def path(p):
-        if os.path.isabs(p):
-            return p
-        if p.startswith("skill/"):
-            return os.path.join(_ROOT, p)
-        return os.path.join(akar, p)
-
-    # Daftar izin flag + tolak flag mentah (flag-rules,
-    # vonis 2026-12-28 20:23), sebelum aset dibuka.
-    tolak_flag(beat, (akar,))
-    if mode_uji is None:
-        mode_uji = beat.get("mode_uji") is True
-    if beat.get("fps", FPS) != FPS:
-        raise ValueError(
-            "fps %r bukan %d: FPS ep2+ terkunci 24 "
-            "[LOCKED Skipper 2026-12-28 07:03 vonis 1]"
-            % (beat.get("fps"), FPS))
-    if beat.get("subtitle_terbakar") is True and not mode_uji:
-        raise ValueError(
-            "subtitle_terbakar true tanpa mode_uji: segmen "
-            "05 bersih, burn-in di 07-assembly [LOCKED "
-            "Skipper 2026-12-28 07:03 vonis 3]")
+def cek_sebelum_render(beat, ukuran=(1920, 1080)):
+    """Semua syarat sekuens yang bisa diukur tanpa menggambar frame:
+    kepadatan label, georeferensi, jalur kamera, upscale, timing, dan
+    Sonnet 1-9. Satu definisi renderer dan adapter, supaya beat yang
+    pasti ditolak renderer sudah ditolak saat plan dikonversi.
+    -> beat dengan panel satu anchor; ValueError bila gagal."""
     cek_kepadatan_label(beat)
     gagal_geo = cek_georeferensi_beat(beat, ukuran)
     if gagal_geo:
@@ -2009,6 +2119,134 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         if gagal_sonnet:
             raise ValueError("QC Sonnet 1-9 FAIL: "
                              + "; ".join(gagal_sonnet))
+    return beat
+
+
+def _kotak_subtitle(beat, ukuran):
+    """Kotak kartu subtitle terlebar beat ini (dibakar 07)."""
+    g = SUBTITLE_GEOMETRI
+    font = ImageFont.truetype(FONT_SUBTITLE, g["font_px"])
+    kartu = beat.get("subtitle_kartu") or beat.get("subtitle") or []
+    w = max([font.getlength(baris) for k in kartu
+             for baris in str(k.get("teks") or "").split("\n")] or [0]) \
+        + g["lebar_tambah"] + 20
+    return (ukuran[0] / 2 - w / 2, g["y"] - 40,
+            ukuran[0] / 2 + w / 2, g["y"] + g["h"] + 12)
+
+
+WARNA_SOROT = {"jalan": ((255, 214, 92, 235), (150, 44, 28, 255), 22, 6),
+               "sungai": ((226, 246, 248, 235), (38, 104, 132, 255), 24, 9)}
+
+
+def _sibak(layer, label_im, kuat=0.88):
+    """Garis (jalan, sungai) disibak di belakang tulisan supaya nama
+    tidak pernah ditembus garis, apa pun tempatnya."""
+    if layer is None:
+        return None
+    a = label_im.getchannel("A").point(lambda v: 255 if v > 90 else 0)
+    a = a.filter(ImageFilter.MaxFilter(9)).filter(
+        ImageFilter.GaussianBlur(3))
+    out = np.array(layer)
+    out[..., 3] = (out[..., 3] * (1 - kuat * np.asarray(
+        a, np.float32) / 255)).astype(np.uint8)
+    return out
+
+
+def _gambar_jalan_sorot(im, sorot, t, bbox, ukuran, jenis="jalan"):
+    """Jalur atau sungai yang disebut narasi menyala dari
+    `mulai_detik` (kata pemicu), tumbuh selama `durasi_detik`, lalu
+    tetap."""
+    terang, inti, w1, w2 = WARNA_SOROT[jenis]
+    u = ease_cubic((t - sorot["mulai_detik"]) / sorot["durasi_detik"])
+    if u <= 0:
+        return
+    p = [xy_dari_lonlat(lo, la, bbox, ukuran) for lo, la in sorot["titik"]]
+    L = [0.0]
+    for a, b in zip(p, p[1:]):
+        L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    p = [q for q, d in zip(p, L) if d <= u * L[-1]]
+    if len(p) < 2:
+        return
+    lapis = Image.new("RGBA", ukuran)
+    ImageDraw.Draw(lapis).line(p, fill=terang, width=w1,
+                               joint="curve")
+    lapis = lapis.filter(ImageFilter.GaussianBlur(5))
+    ImageDraw.Draw(lapis).line(p, fill=inti, width=w2,
+                               joint="curve")
+    im.alpha_composite(lapis)
+
+
+def _halangan_alam(beat, panel, e, ukuran, ingatan, banners, jalan_im,
+                   sungai_ims):
+    """Kotak yang sudah terpakai di posisi zoom e (kota+pin, plakat
+    negara, sungai bernama, banner, furniture) dan garis yang
+    dihindari bila bisa (jalan, sungai)."""
+    span = span_frame(panel, e)
+    labels = [dict(l, _xy=_xy_morph(l, e, span, panel))
+              for l in beat.get("labels", [])]
+    bbox = bbox_kamera(panel, e, ukuran)
+    garis = np.zeros(ukuran[::-1], np.uint8)
+    if jalan_im is not None:
+        garis = np.asarray(_warp_jalan(
+            jalan_im, beat["jalan"]["bbox"], bbox, ukuran))[..., 3]
+    terpilih, _t = tata_furniture(
+        labels, span, _frame_km_panel(panel, e), beat.get("pin"),
+        panel[-1]["span_deg"], ingatan, ukuran,
+        faktor_morph(span), _cadangan_frame(),
+        garis if jalan_im is not None else None,
+        data_blok=beat.get("data_blok"),
+        rintangan=kotak_banner(banners, panel, e, span))
+    chip, _kartu, atribusi = _cadangan_frame()
+    kotak = [chip, atribusi, _kotak_subtitle(beat, ukuran),
+             *kotak_banner(banners, panel, e, span)]
+    for it in terpilih:
+        (cx, cy), s = it["pusat"], it["sprite"]
+        kotak.append((cx - s.width / 2, cy - s.height / 2,
+                      cx + s.width / 2, cy + s.height / 2))
+        x, y = it["lab"]["_xy"]
+        r = it["pin_dia"] / 2 + 4
+        if it["pin_dia"]:
+            kotak.append((x - r, y - r, x + r, y + r))
+    i = min(range(len(panel)), key=lambda k: abs(math.log(
+        panel[k]["span_deg"] / span)))
+    if sungai_ims[i] is not None:
+        garis = np.maximum(garis, np.asarray(_warp_jalan(
+            sungai_ims[i], panel[i]["bbox"], bbox, ukuran))[..., 3])
+    return bbox, span, _frame_km_panel(panel, e), kotak, garis
+
+
+def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
+                   mode_uji=None, hanya_frame=None):
+    """Generator (t, frame_rgb, info) grammar temporal 30s.
+
+    Panel langkah di-warp coverage-nol antar langkah;
+    furniture (label/pin/jalan) digambar segar tiap frame
+    di atas hasil warp, wash lewat renderer opsi C dengan
+    alpha envelope per area.
+    """
+    def path(p):
+        if os.path.isabs(p):
+            return p
+        if p.startswith("skill/"):
+            return os.path.join(_ROOT, p)
+        return os.path.join(akar, p)
+
+    # Daftar izin flag + tolak flag mentah (flag-rules,
+    # vonis 2026-12-28 20:23), sebelum aset dibuka.
+    tolak_flag(beat, (akar,))
+    if mode_uji is None:
+        mode_uji = beat.get("mode_uji") is True
+    if beat.get("fps", FPS) != FPS:
+        raise ValueError(
+            "fps %r bukan %d: FPS ep2+ terkunci 24 "
+            "[LOCKED Skipper 2026-12-28 07:03 vonis 1]"
+            % (beat.get("fps"), FPS))
+    if beat.get("subtitle_terbakar") is True and not mode_uji:
+        raise ValueError(
+            "subtitle_terbakar true tanpa mode_uji: segmen "
+            "05 bersih, burn-in di 07-assembly [LOCKED "
+            "Skipper 2026-12-28 07:03 vonis 3]")
+    beat = cek_sebelum_render(beat, ukuran)
     panel = beat["panel"]
     # Panel resolusi native, TIDAK resize turun ke frame:
     # detail panel perantara dipakai warp apa adanya
@@ -2063,13 +2301,26 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         for ll in ikon_gambar.titik_ikon(it)] for it in ikon]
     banners = _validasi_banner_sekuens(beat, panel, path,
                                        ukuran)
-    ingatan = {}
+    ingatan = rencana_sisi_pan(beat, panel, ukuran, banners)
     sungai_ims = [None if not p.get("sungai") else
                   Image.open(path(p["sungai"])).convert("RGBA")
                   for p in panel]
     zoom = beat["zoom"]
     settle = zoom["mulai_detik"] + zoom["durasi_detik"]
     n_frame = round(beat["durasi_detik"] * FPS)
+    alam = None
+    if (beat.get("data_blok") or {}).get("label_alam"):
+        # Sisi nama kota dipatok dari frame akhir lalu awal, supaya
+        # tidak pindah di tengah zoom dan nama alam tahu tempatnya.
+        for e in (1.0, 0.0):
+            sisi = {}
+            _halangan_alam(beat, panel, e, ukuran, sisi, banners,
+                           jalan_im, [None] * len(panel))
+            ingatan = {**sisi, **ingatan}
+        alam = label_alam.LabelAlam(
+            beat, panel, bases, ukuran, lambda e: _halangan_alam(
+                beat, panel, e, ukuran, dict(ingatan), banners, jalan_im,
+                sungai_ims))
     for fi in range(n_frame):
         if hanya_frame is not None and fi not in hanya_frame:
             continue  # pratinjau/tes frame terpilih
@@ -2142,6 +2393,12 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                           "penuh_detik": tw["penuh_detik"],
                           "hilang_mulai_detik":
                               tw["hilang_mulai_detik"]})
+        # Wilayah yang berpindah tangan: pihak yang sudah padam tidak
+        # boleh melubangi wash penggantinya di tanah yang sama.
+        nyala = [x for x in areas if x["alpha"] > 0]
+        areas = [x for x in areas if x["alpha"] > 0 or not any(
+            np.any(np.asarray(x["mask"]) & np.asarray(y["mask"]))
+            for y in nyala)]
         # furniture segar: label ramp + pin + jalan
         labels = []
         for lab in beat.get("labels", []):
@@ -2175,15 +2432,19 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                 jl.putalpha(jl.split()[3].point(
                     lambda v: int(v * a_j)))
                 gabung.alpha_composite(jl)
+            for s in beat["jalan"].get("sorot") or []:
+                _gambar_jalan_sorot(gabung, s, t, bbox_f, ukuran)
             jalan_layer = np.asarray(gabung)
         terpilih, tata = tata_furniture(
             labels, span, frame_km, beat.get("pin"),
-            panel[-1]["span_deg"], ingatan, ukuran,
+            panel[-1]["span_deg"],
+            ingatan if alam is None else dict(ingatan), ukuran,
             faktor_morph(span), _cadangan_frame(),
             None if jalan_layer is None else jalan_layer[..., 3],
-            data_blok=beat.get("data_blok"))
-        if not bergerak and _frame_km_nominal(panel, e) \
-                < FRAME_KM_KAYA \
+            data_blok=beat.get("data_blok"),
+            rintangan=kotak_banner(banners, panel, e, span))
+        if alam is None and not bergerak \
+                and _frame_km_nominal(panel, e) < FRAME_KM_KAYA \
                 and len(terpilih) < LABEL_KAYA_MIN:
             raise ValueError(
                 "kepadatan label kaya-30s FAIL §1O: t=%.3f "
@@ -2192,9 +2453,14 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         label_im = Image.new("RGBA", ukuran)
         pin_layer = Image.new("RGBA", ukuran)
         n_pin, pasangan = 0, 0
+        alam_frame = [] if alam is None else alam.pada(
+            span, bbox_kamera(panel, e, ukuran), frame_km,
+            [(it["pusat"], it["sprite"].size) for it in terpilih])
+        label_alam.tempel(label_im, alam_frame)
         for item in terpilih:
             lab, al, sprite = item["lab"], item["alpha"], \
                 item["sprite"]
+            al *= sisa_banner(beat.get("areas"), lab, t, settle)
             if al < 1:
                 sprite = sprite.copy()
                 sprite.putalpha(sprite.split()[3].point(
@@ -2283,6 +2549,16 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             sungai_layer[..., :3] = (104, 116, 112)
             sungai_layer[..., 3] = np.clip(
                 a_s * sungai_alpha, 0, 255).astype(np.uint8)
+        if beat.get("sungai_sorot"):
+            lapis = Image.new("RGBA", ukuran) if sungai_layer is None \
+                else Image.fromarray(sungai_layer)
+            for s in beat["sungai_sorot"]:
+                _gambar_jalan_sorot(lapis, s, t, bbox_kamera(
+                    panel, e, ukuran), ukuran, "sungai")
+            sungai_layer = np.asarray(lapis)
+        if alam is not None:
+            jalan_layer = _sibak(jalan_layer, label_im)
+            sungai_layer = _sibak(sungai_layer, label_im)
         furniture_layer, world_alpha = _layer_world_furniture(
             beat, panel, e, span, ukuran, path)
         # Banner kain + jejak dotted layer troop-banner
@@ -2328,6 +2604,9 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             "upscale_wilayah_maks": round(upscale_frame(
                 panel, [b.width for b in bases], e, ukuran), 3),
             "label_kota": kota_tampil,
+            **({} if alam is None else {
+                "label_alam": [a[4] for a in alam_frame],
+                "rencana_alam": alam.laporan()}),
             "label_sorot": label_sorot,
             "label_sorot_ukuran": {
                 it["lab"]["teks"]: list(it["sprite"].size)

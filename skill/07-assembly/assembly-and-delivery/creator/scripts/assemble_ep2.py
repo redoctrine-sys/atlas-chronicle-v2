@@ -66,6 +66,13 @@ class Gagal(Exception):
         self.kode = kode
 
 
+# Volume bawaan terhadap suara, dB [TEST]; audio.json boleh menulis lain.
+MUSIK_DB, RUANG_DB = -18.0, -36.0
+# Batas QC keras suara (assembly_qc TOL_I, LOCKED), LU; koreksi gain
+# paling banyak segini kali [TEST].
+LOUDNESS_TOLERANSI, LOUDNESS_ULANG_MAX = 0.5, 4
+
+
 def sha256_file(p):
     return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 
@@ -460,12 +467,12 @@ def main(argv=None):
                 selesai = span_act[1] if selesai is None else selesai
             bed_events.append((
                 resolve(b["file"]), float(mulai),
-                float(b.get("volume_db", -18.0)), True,
+                float(b.get("volume_db", MUSIK_DB)), True,
                 (float(mulai), float(selesai),
                  float(b.get("fade_in_s", 0.0)),
                  float(b.get("fade_out_s", 0.0)))))
         bed_stem = stem("bed_stem", bed_events)
-        room_vol = float(audio.get("room_tone_volume_db", -36.0))
+        room_vol = float(audio.get("room_tone_volume_db", RUANG_DB))
         room_stem = stem("room_stem", [
             (resolve(audio["room_tone"]), 0.0, room_vol, True,
              (0.0, total_s, 0.0, 0.0))])
@@ -538,11 +545,24 @@ def main(argv=None):
                        premaster])
             pre_i, pre_tp = ukur_loudness(jalur, premaster)
             master = jalur.out / "master.wav"
-            jalur.run(["ffmpeg", "-y", "-i", premaster, "-af",
-                       f"volume={gain:.3f}dB,"
-                       f"alimiter=limit={LIMITER}:level=false",
-                       "-ar", SAMPLE_RATE, "-ac", 2, master])
-            mas_i, mas_tp = ukur_loudness(jalur, master)
+            # Rumus gain terkunci dipakai lebih dulu. Limiter bisa
+            # membuat hasilnya lebih pelan dari batas QC (suara blok 5:
+            # -17,0); hanya saat itu gain yang satu ini dikoreksi dari
+            # master terukur [TEST], tetap sama untuk semua segmen.
+            for _ulang in range(LOUDNESS_ULANG_MAX):
+                jalur.run(["ffmpeg", "-y", "-i", premaster, "-af",
+                           f"volume={gain:.3f}dB,"
+                           "aresample=192000,"  # puncak sejati, bukan
+                           # puncak sampel: tanpa ini lolos sampai -0,6
+                           f"alimiter=limit={LIMITER}:level=false,"
+                           f"aresample={SAMPLE_RATE}",
+                           "-ar", SAMPLE_RATE, "-ac", 2, master])
+                mas_i, mas_tp = ukur_loudness(jalur, master)
+                if not math.isfinite(mas_i) or \
+                        abs(TARGET_LUFS - mas_i) <= LOUDNESS_TOLERANSI:
+                    break
+                gain += TARGET_LUFS - mas_i
+            report["loudness"]["gain_db_akhir"] = round(gain, 3)
             if mas_tp <= TP_PRE_ENCODE + 0.05 or \
                     retries >= SFX_RETRY_MAX:
                 break

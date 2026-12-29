@@ -1,5 +1,131 @@
 # Changelog — motion
 
+## [1.38.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".
+- What: adapter membawa kartu.deskripsi
+- Why: bingkai scroll kosong
+- Tests: test_scroll_deskripsi.py (8 border), test_beat_data, test_angka_tampilan 33 angka
+
+## [1.38.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: blok bergerak per frame, bingkai_px, pelat AI diam, area padam tidak melubangi penggantinya
+- Why: review klip prolog
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
+## [1.37.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: Hapus creator/scripts/block_engine.py, tests/test_movement.py, tests/test_rigging.py, tests/test_selera_gerak.py
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
+## [1.37.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: layar beku diukur dari frame jadi dan ditolak di final; still, scroll, lembar bergerak 4%; sungai_sorot; banner pihak yang jatuh ikut padam; pemicu dihitung sejak suara mulai; render_blok mengisi waktu kata
+- Why: lima catatan review klip blok 5 dan temuan subtitle
+- Tests: test_review_klip_blok5 7/7, test_prolog_versi_2, test_plan_ke_beat PASS
+
+## [1.36.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").
+- What: wash padam tepat di kata VO (kata_pemicu_hilang, batas 2-5 detik tetap); satu baris VO boleh dibagi dua beat; kota sejak zoom menengah (tampil_sejak_span); blok mengepung; syarat 23 label tidak lagi mengenai war/micro; war/micro dinyatakan 'cut', sebelumnya 'still' sehingga selalu ditolak renderer.
+- Why: prolog versi 1 terkunci tidak dihapus; versi 2 = data peta benar + tiga tambahan berizin
+- Tests: test_prolog_versi_2 4/4; gate 04 atas plan versi 2: 0 FAIL, sisanya HELD aset UJI
+
+## [1.35.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: pembuka empat fase tanpa world tidak gagal; kota tujuan jauh (Delhi, Dali) tetap di layar saat zoom; kota tak dikenal ditolak di --cek
+- Why: Uji clone kosong dan dua blok lain (17 Konstantinopel, 2 Dali), 2026-12-29.
+- Tests: test_kamera_panel, test_pembuka_blok_layar_penuh, run_e2e_fixture PASS; frame prolog identik dengan 06519ae
+
+## [1.35.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: label_alam.py (nama alam per level zoom), sungai dan jalur yang disebut menyala, garis disibak di bawah nama; test_penanda_uji ikut urutan pembuka baru
+- Why: Skipper 12:04-12:10 WIB: peta terasa kosong, nama alam tidak terbaca di tiap zoom, dan kota tidak dicek faktanya.
+- Tests: test_penanda_uji, test_plan_ke_beat, test_rel_prolog PASS
+
+## [1.34.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Menerima pembuka blok tanpa peta dunia bila beat berikutnya bukan peta (rel_blok.urutan_sah).
+- Why: Ikut rel-timeline.
+- Tests: test_sisa_aset, test_pembuka_blok_layar_penuh, test_preflight_plan PASS
+
+## [1.34.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Blok pasukan dan legend digambar di beat war/micro.
+- Why: R-11.
+- Tests: test_sisa_aset (tes_troop_dan_legend), fixture 04, troop, environment PASS
+
+## [1.33.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Pelat AI generated ikut pojok kartu selama pembuka; renderer menolak tulisan yang terpotong; preflight menyebutnya.
+- Why: Skipper 2026-12-29 11:44 WIB ("Itu wajib").
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [1.32.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Beat data digambar jadi video; render_blok.py (preflight per blok, render serentak, lanjut sesudah gagal); cek Sonnet 1-9 selalu jalan di adapter.
+- Why: R-04, R-42, R-45.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [1.31.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Syarat sekuens yang tidak butuh menggambar frame (kepadatan label, georeferensi, kamera, timing, Sonnet 1-9) jadi satu fungsi `cek_sebelum_render` yang dipanggil renderer dan adapter; bbox jalan wajib cocok dengan aset.
+- Why: Empat beat peta lolos gate 04 dan adapter lalu baru ditolak renderer.
+- Tests: test_plan_ke_beat, test_peta_diam_zoom_pelan, test_mask_panel lulus.
+
+## [1.30.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Peta diam satu panel dirender (gerak=tahan); beat war/micro jadi segmen .mp4 dengan zoom pelan (render_beat_peta_mp4, zoom.skala_akhir 1,0-1,10, bawaan 1,04 UJI). label-ai berstatus lewat-kredit. Path aset dari manifest relatif kini mutlak, jadi beat.json bisa dirender dari folder mana pun.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB (R-18, R-02, label AI). Jebakan path ketahuan saat merender dengan --asset-manifest relatif.
+- Tests: motion/tests/test_peta_diam_zoom_pelan.py, test_plan_ke_beat.py
+
+## [1.29.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: _RelBlok: semua kartu yang terlihat di pembuka blok digambar dari still aslinya (rel_blok.tetangga dari adapter) beserta garis tepi dan leader line; kotak tahun digambar di semua fase (rentang tahun episode dari data episode, atau tahun_layar beat). plan_ke_beat: _kartu_tetangga mencari still-card tiap kartu collage di manifest 03; kurang atau belum dikunci = HELD, final menolak.
+- Why: Render uji dengan aset asli: kartu tetangga buram (piksel collage diperbesar sekitar 7 kali) dan kotak tahun hilang selama pembuka, padahal prolog menampilkannya.
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py (tetangga tajam di semua blok, kotak tahun di semua fase), test_sisa_aset.py (final menolak tetangga tanpa still).
+
+## [1.28.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: _RelBlok: zoom kamera saja sampai kartu penuh atas-bawah, lalu frame_buka membuka potongan ke still landscape; leader line digambar tajam; tepi collage diteruskan. Penanda still card bergaris, kartu collage dipotong dari gambar itu. Beat war/micro --out selain .png FAIL jelas (R-02). plan_ke_beat menolak label negara tanpa plakat dari dataset (R-24) dan melaporkan transisi yang tidak digambar (R-22); kemampuan_renderer memuat TRANSISI dan typography/cue SFX (R-49).
+- Why: Koreksi Skipper 2026-12-29 09:53 WIB persis: "jangan still framenya diperbesar, tapi zoom berhentimu ketika screeen menjadi full, atau transisikan ketika udah full diatas dan bawah dari still timeline yang berbentuk kotak cropped lalu menjadi landscape still asli". Rekap R-02, R-22, R-24, R-49.
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py: ukuran dan letak kartu relatif ke collage tetap di semua tile; akhir zoom = awal membuka piksel sama; tengah tidak bergeser; akhir = still landscape; tepi collage tidak hitam. test_sisa_aset, test_penanda_uji, test_preflight_plan PASS. test_kemampuan_renderer PASS.
+
+## [1.27.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: _RelBlok: match-zoom sampai still card layar penuh, still yang sama ditahan, lalu potong langsung ke world. _still_penuh dipakai bersama beat still. Penanda STILL-CARD 2048x1152.
+- Why: Keputusan Skipper 2026-12-29 09:34 WIB persis: "ketika ke still card, aku ingin sampai fullscreen, jadi awalan block tetap gambar still".
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py (akhir zoom = still tahan piksel sama; rasio tidak gepeng di semua tile); test_sisa_aset, test_review_opus, test_penanda_uji, test_preflight_plan PASS.
+
+## [1.26.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: grammar_temporal_30s: sisi nama kota dipilih sekali untuk seluruh jalur pan (rencana_sisi_pan) dan banner jadi rintangan lunak bagi nama kota. Zoom dengan span berbeda (termasuk prolog) tidak memakai jalur baru.
+- Why: Render percobaan blok 17: nama kota melompat sisi di tengah pan dan menutup banner.
+- Tests: tests/test_nama_pan_banner.py 2 tes FAIL di kode lama, PASS di kode baru; B17-01 (zoom) piksel identik lama/baru.
+
+## [1.25.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: buat_penanda_uji.py: aset yang belum ada diganti kotak bertulisan jenis + ID (peta dasar = kertas dengan garis lintang/bujur). Adapter mencatatnya sebagai `penanda` di asal_aset dan mode final selalu menolaknya, walau statusnya diubah jadi LOCKED.
+- Why: perintah Skipper 2026-12-29 09:06 WIB: "Jkka butuh still atau image dll. Kamu bisa pakai frame (kebutuhan) misal frame (still) , frame kotak (banner) misalnya".
+- Tests: motion/tests/test_penanda_uji.py.
+
 ## [1.24.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

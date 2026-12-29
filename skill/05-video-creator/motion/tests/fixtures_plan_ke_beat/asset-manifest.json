@@ -77,6 +77,7 @@
  },
  {
   "id": "fixture/jalan-dummy",
+  "bbox": [38.0, 29.0, 50.0, 37.0],
   "path": "dummy/jalan.png",
   "sha256": "8888888888888888888888888888888888888888888888888888888888888888",
   "licence_status": "own-generated",
@@ -111,7 +112,21 @@
       53.0,
       34.6
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "banner_nama": {
+      "party": "mongol",
+      "coa_id": "shield-mongol-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       150,
+       45,
+       35
+      ],
+      "lebar_px": 270,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mongol-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
     },
     {
      "kelas": "negara",
@@ -120,7 +135,21 @@
       45.8,
       35.0
      ],
-     "set": "bersama"
+     "set": "bersama",
+     "banner_nama": {
+      "party": "abbasid",
+      "coa_id": "shield-abbasid-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       45,
+       105,
+       185
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-abbasid-flag-coa-alpha.png",
+      "sumber_coa": "coa"
+     }
     },
     {
      "kelas": "negara",
@@ -129,7 +158,21 @@
       36.5,
       29.8
      ],
-     "set": "region"
+     "set": "region",
+     "banner_nama": {
+      "party": "mamluk",
+      "coa_id": "shield-mamluk-flag-coa",
+      "checklist_coa": true,
+      "line": [
+       190,
+       150,
+       20
+      ],
+      "lebar_px": 336,
+      "aset_ref": "20261226-umum-banner-label-banner-nama-base-generatif-alpha.png",
+      "coa_ref": "20261226-baghdad-shield-mamluk-flag-coa-alpha.png",
+      "sumber_coa": "flag"
+     }
     },
     {
      "kelas": "geografi",

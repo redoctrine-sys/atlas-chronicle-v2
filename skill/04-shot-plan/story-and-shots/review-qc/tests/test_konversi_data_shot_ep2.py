@@ -13,6 +13,7 @@ import tempfile
 import unittest
 
 TOOL = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                    "..", "..", "creator", "scripts",
                     "konversi_data_shot_ep2.py")
 
 

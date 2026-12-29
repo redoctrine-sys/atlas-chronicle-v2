@@ -216,6 +216,32 @@ izin unduh tambahan:
   dipakai di metadata. Mask tidak butuh cv2 — jangan bangun
   mask dengan venv panel.
 
+## Panel peta wilayah baru
+
+Satu wilayah = lima panel, lebar 120, 64, 40, 24, dan 12 derajat,
+berpusat di kota utama blok itu. Unduhan tile butuh izin Skipper per
+wilayah; Dali diizinkan 2026-12-29 10:51 WIB (R-30). Dijalankan di
+mesin yang bisa mencapai `s3.amazonaws.com` dan punya OpenCV, dari
+folder repo:
+
+```text
+for S in 120 64 40 24 12; do
+  python3 skill/03-raw-asset/environment/creator/scripts/render_panel_dem.py \
+      --pusat <lon>,<lat> --span-deg $S --nama <wilayah>-span$S \
+      --out skill/03-raw-asset/environment/result/base-map/<tanggal>-<wilayah>-environment-base-map-panel-dem-span$S-uji.png \
+      --tiles-dir <folder tile> --rivers-zip <zip sungai> --izinkan-unduh
+done
+```
+
+| Wilayah | `--pusat` | Tile (sekitar 100 KB per tile) |
+|---|---|---|
+| Dali | `100.17,25.69` | 1258 |
+
+Sesudahnya: daftarkan panel dan `-sungai-alpha` di MANIFEST
+environment dengan status uji, lihat gambarnya, baru buat mask
+(`buat_mask_panel.py`) dan shot plan. Jalan wilayah itu belum ada
+sumbernya (§5): tulis `data_blok.jalan_tidak_ada`.
+
 ## Yang masih kurang untuk menutup blocker 2
 
 - Builder road + sumber datanya (§5).

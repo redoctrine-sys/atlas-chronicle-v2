@@ -69,6 +69,16 @@ def _dilasi(m, r):
 
 
 def _erosi(m, r):
+    # Tepi frame bukan batas wilayah: di luar frame dianggap
+    # lanjutan pixel tepi, supaya wilayah yang terpotong frame
+    # tidak dibingkai garis border sepanjang tepi layar.
+    if r and m.size:
+        return _erosi_dalam(np.pad(m, r, mode="edge"), r)[
+            r:-r, r:-r]
+    return m.copy()
+
+
+def _erosi_dalam(m, r):
     out = m.copy()
     for _ in range(r):
         out = out & _geser(out, 1, 0) & _geser(out, -1, 0) \
@@ -558,8 +568,33 @@ def kota_terkunci():
             for wilayah in data[level].values():
                 for nama, _lon, _lat, peran in wilayah["kota"]:
                     kota.setdefault(nama, peran)
+        import fakta_peta
+        for nama, k in fakta_peta.data()["kota"].items():
+            kota.setdefault(nama, k["peran"])
         _kota_cache = kota
     return _kota_cache
+
+
+def cek_peran_kota(labels):
+    """[pesan] nama kota di luar data terkunci atau kelasnya tidak
+    cocok perannya. Satu fungsi untuk adapter (sebelum render) dan
+    layer label."""
+    kota, salah = kota_terkunci(), []
+    for lab in labels or []:
+        kelas = str(lab.get("kelas") or "").lower()
+        teks = str(lab.get("teks") or "").strip()
+        if not kelas.startswith("kota-"):
+            continue
+        peran = kota.get(teks)
+        if peran is None:
+            salah.append("kota %r tidak ada di data kota terkunci (%d "
+                         "entri); label kota dari raw asset terkunci saja: "
+                         "tambah dulu kotanya, dengan sumber, di data "
+                         "fakta peta" % (teks, len(kota)))
+        elif _PERAN_KELAS[peran] != kelas:
+            salah.append("kota %r peran terkunci %r, kelas label wajib %r "
+                         "(§1H)" % (teks, peran, _PERAN_KELAS[peran]))
+    return salah
 
 
 def ukuran_label_1h(kelas, frame_km):
@@ -582,7 +617,6 @@ def buat_label_layer(labels, shape, frame_km):
     h, w = shape
     layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
-    kota = kota_terkunci()
     audit = []
     for lab in labels or []:
         kelas = str(lab.get("kelas") or "").lower()
@@ -591,17 +625,9 @@ def buat_label_layer(labels, shape, frame_km):
             raise ValueError("label %r kelas %r tidak dikenal "
                              "§1H %s" % (teks, kelas,
                                          sorted(KELAS_LABEL_1H)))
-        if kelas.startswith("kota-"):
-            peran = kota.get(teks)
-            if peran is None:
-                raise ValueError("kota %r tidak ada di data kota "
-                                 "terkunci (87 entri); label kota "
-                                 "dari raw asset terkunci saja"
-                                 % teks)
-            if _PERAN_KELAS[peran] != kelas:
-                raise ValueError("kota %r peran terkunci %r, "
-                                 "kelas label wajib %r (§1H)"
-                                 % (teks, peran, _PERAN_KELAS[peran]))
+        salah = cek_peran_kota([lab])
+        if salah:
+            raise ValueError(salah[0])
         if kelas == "sungai" and not teks.endswith(" R."):
             raise ValueError("label sungai %r wajib format "
                              "\"Nama R.\" (§1H)" % teks)
@@ -615,6 +641,11 @@ def buat_label_layer(labels, shape, frame_km):
             # Nama kota penting/lokal tinta gelap ala 30s;
             # warna = kelas kota-penting §1H, halo tetap.
             rgb, alpha = KELAS_LABEL_1H["kota-penting"][4:6]
+        elif lab.get("tinta") == "alam":
+            # Nama alam: kontras >= 4,5 di atas peta (label_alam).
+            rgb = (46, 62, 64) if kelas in ("laut", "danau", "sungai") \
+                else (80, 58, 32)
+            alpha = 255
         ukuran = ukuran_label_1h(kelas, frame_km)
         font = ImageFont.truetype(path, ukuran)
         x, y = lab["xy"]

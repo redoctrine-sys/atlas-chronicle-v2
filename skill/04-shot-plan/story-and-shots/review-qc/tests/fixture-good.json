@@ -1,1252 +1,1335 @@
 {
- "blok": "B1",
- "episode": 2,
- "fps": 24,
- "jalur_renderer": "render_frame_peta.py",
- "subtitle_dibakar_di": "07-assembly",
- "subtitle_terbakar": false,
- "mode_uji": false,
- "status_kunci": {
-  "mask": "TEST",
-  "banner": "UJI"
- },
- "naskah_sha256": "abc123",
- "vo_manifest": "vo-manifest.json",
- "aset_manifest": "aset.json",
- "baris_wajib": [
-  "JN1",
-  "B1-01",
-  "B1-02",
-  "B1-03"
- ],
- "rel_checklist": {
-  "background": "pass",
-  "rel": "pass",
-  "script": "pass",
-  "still": "pass",
-  "map": "pass"
- },
- "beats": [
-  {
-   "kode": "B1-R",
-   "baris": [
-    "JN1"
-   ],
-   "vo": "Summary line.",
-   "peran": "rel",
-   "aset_ref": [
-    "rel/B1-collage",
-    "rel/B1-tile",
-    "env/world-vox"
-   ],
-   "peta_jenis": "peta",
-   "teks_layar": [],
-   "efek": [],
-   "fallback": 0,
-   "durasi_detik": 4,
-   "inventaris_aset": {
-    "banner-label": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada banner/label pasukan di beat ini"
-    },
-    "city-pin": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada pin kota ditampilkan di beat ini"
-    },
-    "coa": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada CoA ditampilkan di beat ini"
-    },
-    "data-sheets": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan data sheet"
-    },
-    "environment": {
-     "status": "dipakai",
-     "ref": "env/world-vox",
-     "trigger": "world non-wash sesudah match-zoom tile",
-     "ukuran": "fullscreen",
-     "wash_state": "non-wash",
-     "palet": "palet-v4"
-    },
-    "flag": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada flag ditampilkan di beat ini"
-    },
-    "footage-finder": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada footage dicari/dipakai di beat ini"
-    },
-    "kepung": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
-    },
-    "panah-contact": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada contact mark di beat ini"
-    },
-    "panah-gerak": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada panah gerak di beat ini"
-    },
-    "pin-api": {
-     "status": "tidak-dipakai",
-     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
-    },
-    "rel-thumbnail": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan Rel Thumbnail"
-    },
-    "rel-timeline": {
-     "status": "dipakai",
-     "ref": "rel/B1-collage",
-     "trigger": "beat ini memakai rel-timeline",
-     "ukuran": "fullscreen",
-     "wash_state": "tidak-relevan",
-     "palet": "rel-terkunci-dikecualikan-palet-v4"
-    },
-    "shield": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada leader shield di beat ini"
-    },
-    "ship": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada kapal/armada di beat ini"
-    },
-    "still": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan still/pop-up still"
-    },
-    "troop": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada pasukan beraksi di beat ini"
-    },
-    "typography": {
-     "status": "dipakai",
-     "ref": "label rel + subtitle plakat (typography terkunci)",
-     "trigger": "beat ini memakai typography",
-     "ukuran": [
-      200,
-      200
-     ],
-     "wash_state": "tidak-relevan",
-     "palet": "tidak-relevan"
-    }
-   },
-   "urutan_blok": [
-    "rel-timeline",
-    "match-zoom-tile-blok",
-    "world-non-wash"
-   ],
-   "rel_blok": {
-    "timeline_ref": "rel/B1-collage",
-    "tile_ref": "rel/B1-tile",
-    "world_ref": "env/world-vox",
-    "tile_rect_collage": [
-     284,
-     363,
-     408,
-     518
-    ],
-    "world_proyeksi": "mercator",
-    "world_resep": "palet-v4",
-    "fase": [
-     {
-      "nama": "rel-timeline",
-      "durasi_detik": 1
-     },
-     {
-      "nama": "match-zoom-tile-blok",
-      "durasi_detik": 2
-     },
-     {
-      "nama": "world-non-wash",
-      "durasi_detik": 1
-     }
-    ]
-   }
+  "blok": "B1",
+  "episode": 2,
+  "fps": 24,
+  "jalur_renderer": "render_frame_peta.py",
+  "subtitle_dibakar_di": "07-assembly",
+  "subtitle_terbakar": false,
+  "mode_uji": false,
+  "status_kunci": {
+    "mask": "TEST",
+    "banner": "UJI"
   },
-  {
-   "kode": "B1-01",
-   "baris": [
-    "B1-01"
-   ],
-   "vo": "In Baghdad, the Abbasid caliph waited.",
-   "peran": "peta",
-   "deklarasi_layer": [
-    "base-map",
-    "base-wash",
-    "wash-area-aktif",
-    "sungai-jalan",
-    "pin-kota",
-    "troop-banner",
-    "label",
-    "furniture",
-    "chip-tahun",
-    "subtitle"
-   ],
-   "aset_ref": "env/world-vox",
-   "durasi_detik": 5,
-   "frame_km": 800,
-   "kanvas": {
-    "id": "world",
-    "frame_km": 800
-   },
-   "zoom": {
-    "jenis": "kontinu",
-    "dari": 1,
-    "ke": 3,
-    "gerak": "zoom-in",
-    "kata_pemicu": "Baghdad",
-    "ke_km": 800,
-    "dari_km": 2400,
-    "mulai_detik": 0.6,
-    "durasi_detik": 2.4
-   },
-   "efek": [
-    {
-     "jenis": "highlight",
-     "kata_pemicu": "Baghdad",
-     "durasi_detik": 1.2,
-     "mulai": 1.0,
-     "target": "Baghdad",
-     "redup": [
-      "wilayah lain"
-     ],
-     "keadaan_akhir": "Baghdad terang, konteks redup"
-    },
-    {
-     "jenis": "label-stagger",
-     "kata_pemicu": "caliph",
-     "durasi_detik": 0.8,
-     "mulai": 3.5,
-     "target": "label Baghdad",
-     "redup": [],
-     "keadaan_akhir": "label Baghdad terbaca penuh"
-    }
-   ],
-   "teks_layar": [
-    "Baghdad, 1258"
-   ],
-   "fallback": 0,
-   "pusat": "Baghdad",
-   "alasan_zoom": "place word landing",
-   "fungsi_kalimat": "di-mana-ke-mana",
-   "lag_cut_detik": 0.5,
-   "jangkar_lokasi": {
-    "nama": "Baghdad",
-    "jenis": "kota-berlabel",
-    "cara_baca": "berlabel"
-   },
-   "furniture": [
-    "label-kota",
-    "tahun",
-    "subtitle",
-    "border",
-    "label-wilayah",
-    "road"
-   ],
-   "negara_vo": [
-    "abbasid"
-   ],
-   "mask": [
-    "abbasid"
-   ],
-   "jenis_base": "polos",
-   "identitas_pihak": [
-    {
-     "pihak": "abbasid",
-     "cara": "label-wilayah",
-     "alasan": "wilayah disebut VO, satu nama peta"
-    }
-   ],
-   "rute_aset": "render-data",
-   "kredit_game": "tidak",
-   "inventaris_aset": {
-    "banner-label": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada banner/label pasukan di beat ini"
-    },
-    "city-pin": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada pin kota ditampilkan di beat ini"
-    },
-    "coa": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada CoA ditampilkan di beat ini"
-    },
-    "data-sheets": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan data sheet"
-    },
-    "environment": {
-     "status": "dipakai",
-     "ref": "env/world-vox base polos + wash abbasid + label penamaan kota/wilayah §1H",
-     "sublayer": {
-      "kota": {
-       "status": "dipakai",
-       "ref": "daftar kota 87 entri + pin kota Baghdad"
-      },
-      "label": {
-       "status": "dipakai",
-       "ref": "label penamaan kota/wilayah §1H"
-      },
-      "jalan": {
-       "status": "dipakai",
-       "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
-      }
-     },
-     "trigger": "beat ini memakai environment",
-     "ukuran": "fullscreen",
-     "wash_state": "wash",
-     "palet": "palet-v4",
-     "zoom_frame_km": 800
-    },
-    "flag": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada flag ditampilkan di beat ini"
-    },
-    "footage-finder": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada footage dicari/dipakai di beat ini"
-    },
-    "kepung": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
-    },
-    "panah-contact": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada contact mark di beat ini"
-    },
-    "panah-gerak": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada panah gerak di beat ini"
-    },
-    "pin-api": {
-     "status": "tidak-dipakai",
-     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
-    },
-    "rel-thumbnail": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan Rel Thumbnail"
-    },
-    "rel-timeline": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan Rel Timeline"
-    },
-    "shield": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada leader shield di beat ini"
-    },
-    "ship": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada kapal/armada di beat ini"
-    },
-    "still": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan still/pop-up still"
-    },
-    "troop": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada pasukan beraksi di beat ini"
-    },
-    "typography": {
-     "status": "dipakai",
-     "ref": "font label kota/wilayah §1H + subtitle plakat + tahun",
-     "trigger": "beat ini memakai typography",
-     "ukuran": [
-      200,
-      200
-     ],
-     "wash_state": "tidak-relevan",
-     "palet": "palet-v4",
-     "zoom_frame_km": 800
-    }
-   },
-   "landmark_terrain": [
-    {
-     "jenis": "sungai",
-     "nama": "Tigris",
-     "cara_baca": "bentuk"
-    }
-   ],
-   "environment_overlay": {
-    "frame_px": [
-     1920,
-     1080
-    ],
-    "bbox_terburuk": []
-   },
-   "model_acuan": "prolog-30s-manual",
-   "deklarasi_model_30s": {
-    "pin_aset": "city-pin-terkunci",
-    "pin_hierarki": true,
-    "furniture_segar_per_frame": true,
-    "warp": false,
-    "border_frame": false,
-    "wash_reveal": "sesudah-kamera-settle",
-    "chip_merah_hanya_tahun_berubah": true,
-    "chip_tahun_model": "code-30s-merah-blip-putih",
-    "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
-    "chip_tahun_font": "alegreyasans-bold-38",
-    "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
-    "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
-    "chip_c3c": false,
-    "sfx_terikat_reveal": true,
-    "encode_preset": "medium",
-    "blend_awal_zoom_frame": 7,
-    "blend_akhir_zoom_frame": 8,
-    "subtitle_timing": "detik-tetap",
-    "label_transisi": "ramp-alpha-linear-span-deg",
-    "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
-    "label_tactical_ramp_deg": "18.5-ke-14",
-    "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
-    "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
-    "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
-    "label_alpha_min": 0.02,
-    "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
-    "kamera_ease": "cubic-in-out",
-    "skala_zoom": "log-linear",
-    "anchor_zoom": "lerp-anchor-kota",
-    "proyeksi_morph": "robinson-ke-mercator-linear-e",
-    "settle_awal_zoom_frame": 6,
-    "settle_akhir_zoom_frame": 7,
-    "match_zoom_durasi_detik": 3.2,
-    "match_zoom_ease": "smoothstep",
-    "tile_border_fade_skala": "2.5-ke-6",
-    "wash_reveal_durasi_detik": 1.5,
-    "wash_reveal_ease": "cubic-in-out",
-    "chip_merah_pop_detik": 0.6,
-    "marker_kota": "pin-city-pin-terkunci-sejak-world",
-    "marker_titik_code": false,
-    "audio_satu_pass": "hanya-uji-regenerate-full",
-    "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
-    "sungai_masuk_e": "0.55-ke-1",
-    "label_tabrakan_pad_px": 4,
-    "label_kotak_tabrakan": "0.94w-x-0.58h",
-    "pin_ring": "dia/2+3-outline2-alpha200",
-    "jalan_dash_main": "17-11-w5-glow22-blur8",
-    "jalan_dash_sekunder": "14-11-w4",
-    "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
-    "still_kenburns_persen": 4,
-    "still_kenburns_arah": "linear-centre-crop",
-    "sfx_offset_event_detik": 0.05,
-    "sfx_marker_setelah_wash_detik": 0.3,
-    "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
-    "set_morph_span_deg": "19-ke-13.5",
-    "kepadatan_label": "kaya-30s",
-    "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
-    "warp_kanvas": "transparan-coverage-nol",
-    "kompas": "generatif-alpha",
-    "graticule": "alpha0.30-fade-e0-ke-0.55",
-    "grain_kertas": "screen-space-sigma2.2-seed-tetap",
-    "vignette": "tepi-9persen-90px",
-    "mask_coverage_luar_panel": 0,
-    "bingkai_pucat": false,
-    "jalan_tampil": true,
-    "jumlah_label": 23,
-    "base_sumber": "dem",
-    "plakat_subtitle": "satu-baris-30s",
-    "hold_nonwash_sebelum_reveal_detik": 0.445,
-    "hold_wash_sesudah_reveal_detik": 0.5
-   },
-   "subtitle_kartu": [
-    {
-     "teks": "Baghdad, 1258.",
-     "mulai_detik": 0,
-     "selesai_detik": 2
-    },
-    {
-     "teks": "The river still runs.",
-     "mulai_detik": 2,
-     "selesai_detik": 4
-    }
-   ],
-   "tahun_layar": 1258,
-   "deklarasi_warna": {
-    "subtitle_fill": [
-     250,
-     242,
-     222
-    ],
-    "tahun_berubah": true,
-    "tahun_fill": [
-     154,
-     44,
-     36
-    ],
-    "wash": [
-     {
-      "negara": "abbasid",
-      "rgb": [
-       196,
-       64,
-       38
-      ],
-      "model": "opsi-c",
-      "tint": 0.2,
-      "border": "tebal-tinta-warna-area",
-      "garis_temu": "satu-border-bersama-tinta-gelap-netral",
-      "reveal": "sesudah-kamera-settle",
-      "giliran": "bergantian-sesuai-vo",
-      "hilang_setelah_detik": 3,
-      "penuh_detik": 2.0,
-      "hilang_mulai_detik": 5.0
-     }
-    ]
-   },
-   "panel": [
-    {
-     "base_ref": "env/world-vox",
-     "bbox": [
-      32.36,
-      26.8,
-      56.36,
-      39.8
-     ],
-     "span_deg": 24,
-     "frame_km": 2400,
-     "anchor_lonlat": [
-      44.36,
-      33.31
-     ],
-     "proyeksi": "mercator"
-    },
-    {
-     "base_ref": "env/world-vox",
-     "bbox": [
-      38.36,
-      27.8,
-      50.36,
-      38.8
-     ],
-     "span_deg": 12,
-     "frame_km": 800,
-     "anchor_lonlat": [
-      44.36,
-      33.31
-     ],
-     "proyeksi": "mercator"
-    }
-   ],
-   "labels": [
-    {
-     "kelas": "negara",
-     "teks": "ABBASID",
-     "lonlat": [
-      44.9,
-      35.1
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "sungai",
-     "teks": "Tigris R.",
-     "lonlat": [
-      45.6,
-      32.7
-     ],
-     "set": "bersama",
-     "sudut": 35
-    },
-    {
-     "kelas": "sungai",
-     "teks": "Euphrates R.",
-     "lonlat": [
-      43.2,
-      32.4
-     ],
-     "set": "bersama",
-     "sudut": -30
-    },
-    {
-     "kelas": "geografi",
-     "teks": "ZAGROS MTS.",
-     "lonlat": [
-      47.9,
-      34.2
-     ],
-     "set": "bersama",
-     "sudut": -8
-    },
-    {
-     "kelas": "geografi",
-     "teks": "Mesopotamia",
-     "lonlat": [
-      44.6,
-      31.6
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      -70,
-      26
-     ]
-    },
-    {
-     "kelas": "kota-penting",
-     "teks": "Baghdad",
-     "lonlat": [
-      44.36,
-      33.31
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      34,
-      -20
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Samarra",
-     "lonlat": [
-      43.87,
-      34.2
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Tikrit",
-     "lonlat": [
-      43.68,
-      34.61
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      -95,
-      -32
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Mosul",
-     "lonlat": [
-      43.13,
-      36.34
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Kirkuk",
-     "lonlat": [
-      44.39,
-      35.47
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      85,
-      -24
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Erbil",
-     "lonlat": [
-      44.01,
-      36.19
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      -85,
-      8
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Sulaymaniyah",
-     "lonlat": [
-      45.43,
-      35.56
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Kermanshah",
-     "lonlat": [
-      47.06,
-      34.31
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      10,
-      48
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Hamadan",
-     "lonlat": [
-      48.51,
-      34.8
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Basra",
-     "lonlat": [
-      47.78,
-      30.51
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Ahvaz",
-     "lonlat": [
-      48.67,
-      31.32
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Khorramabad",
-     "lonlat": [
-      48.35,
-      33.49
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Ilam",
-     "lonlat": [
-      46.42,
-      33.64
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Kut",
-     "lonlat": [
-      45.82,
-      32.51
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      75,
-      34
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Hillah",
-     "lonlat": [
-      44.43,
-      32.48
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      70,
-      24
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Karbala",
-     "lonlat": [
-      44.02,
-      32.61
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      -85,
-      28
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Najaf",
-     "lonlat": [
-      44.34,
-      31.99
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      -65,
-      58
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Nasiriyah",
-     "lonlat": [
-      46.26,
-      31.05
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Amarah",
-     "lonlat": [
-      47.15,
-      31.84
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Ramadi",
-     "lonlat": [
-      43.3,
-      33.42
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Fallujah",
-     "lonlat": [
-      43.78,
-      33.35
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      -45,
-      48
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Hit",
-     "lonlat": [
-      42.83,
-      33.64
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      -75,
-      -38
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Haditha",
-     "lonlat": [
-      42.38,
-      34.14
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Baiji",
-     "lonlat": [
-      43.49,
-      35.03
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Sanandaj",
-     "lonlat": [
-      46.99,
-      35.31
-     ],
-     "set": "bersama",
-     "offset_xy": [
-      65,
-      -38
-     ]
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Dezful",
-     "lonlat": [
-      48.4,
-      32.38
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Diyarbakir",
-     "lonlat": [
-      40.21,
-      37.91
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Van",
-     "lonlat": [
-      43.38,
-      38.49
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Tabriz",
-     "lonlat": [
-      46.29,
-      38.08
-     ],
-     "set": "bersama"
-    },
-    {
-     "kelas": "kota-cerita",
-     "teks": "Kuwait",
-     "lonlat": [
-      47.98,
-      29.38
-     ],
-     "set": "bersama"
-    }
-   ],
-   "jalan": {
-    "aset_ref": "env/world-vox",
-    "bbox": [
-     38.0,
-     29.0,
-     50.0,
-     37.0
-    ],
-    "set": "bersama"
-   },
-   "mask_ref": [
-    {
-     "negara": "abbasid",
-     "ref": "env/world-vox",
-     "tahun": 1258,
-     "kata_pemicu_wash": "Baghdad"
-    }
-   ]
-  },
-  {
-   "kode": "B1-02",
-   "baris": [
-    "B1-02"
-   ],
-   "vo": "Kitbuqa crossed the river.",
-   "peran": "peta",
-   "deklarasi_layer": [
-    "base-map",
-    "base-wash",
-    "wash-area-aktif",
-    "sungai-jalan",
-    "pin-kota",
-    "troop-banner",
-    "label",
-    "furniture",
-    "chip-tahun",
-    "subtitle"
-   ],
-   "aset_ref": "env/war",
-   "durasi_detik": 6,
-   "frame_km": 350,
-   "zoom": {
-    "jenis": "war",
-    "dari": 1,
-    "ke": 1,
-    "gerak": "tahan",
-    "kata_pemicu": "Kitbuqa",
-    "dari_km": 350,
-    "ke_km": 350
-   },
-   "pasukan": [
-    {
-     "pihak": "Kitbuqa",
-     "gerak": true,
-     "mulai": 1.0,
-     "wujud": "blok",
-     "varian": "leader",
-     "aksi": "crossed",
-     "kata_pemicu": "crossed",
-     "posisi": {
-      "lonlat": [
-       44.0,
-       33.5
-      ],
-      "tinggi": 120
-     }
-    }
-   ],
-   "efek": [],
-   "teks_layar": [],
-   "fallback": 0,
-   "pusat": "Euphrates",
-   "alasan_zoom": "war category",
-   "fungsi_kalimat": "di-mana-ke-mana",
-   "lag_cut_detik": 0.5,
-   "jangkar_lokasi": {
-    "nama": "Euphrates",
-    "jenis": "sungai",
-    "cara_baca": "berlabel"
-   },
-   "furniture": [
-    "pasukan",
-    "shield",
-    "kartu-tanggal",
-    "subtitle",
-    "border",
-    "label-sungai"
-   ],
-   "negara_vo": [],
-   "mask": [],
-   "kredit_game": "ck3",
-   "rute_aset": "pakai-ulang",
-   "inventaris_aset": {
-    "banner-label": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada banner/label pasukan di beat ini"
-    },
-    "city-pin": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada pin kota ditampilkan di beat ini"
-    },
-    "coa": {
-     "status": "dipakai",
-     "ref": "CoA leader shield (kredit ck3)",
-     "trigger": "beat ini memakai coa",
-     "ukuran": [
-      200,
-      200
-     ],
-     "wash_state": "tidak-relevan",
-     "palet": "palet-v4",
-     "zoom_frame_km": 350
-    },
-    "data-sheets": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan data sheet"
-    },
-    "environment": {
-     "status": "dipakai",
-     "ref": "env/war base war 350km + label penamaan sungai §1H",
-     "trigger": "beat ini memakai environment",
-     "ukuran": "fullscreen",
-     "wash_state": "non-wash",
-     "palet": "palet-v4",
-     "zoom_frame_km": 350
-    },
-    "flag": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada flag ditampilkan di beat ini"
-    },
-    "footage-finder": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada footage dicari/dipakai di beat ini"
-    },
-    "kepung": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
-    },
-    "panah-contact": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada contact mark di beat ini"
-    },
-    "panah-gerak": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada panah gerak di beat ini"
-    },
-    "pin-api": {
-     "status": "tidak-dipakai",
-     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
-    },
-    "rel-thumbnail": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan Rel Thumbnail"
-    },
-    "rel-timeline": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan Rel Timeline"
-    },
-    "shield": {
-     "status": "dipakai",
-     "ref": "leader shield CoA Kitbuqa",
-     "trigger": "beat ini memakai shield",
-     "ukuran": [
-      200,
-      200
-     ],
-     "wash_state": "tidak-relevan",
-     "palet": "palet-v4",
-     "zoom_frame_km": 350
-    },
-    "ship": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada kapal/armada di beat ini"
-    },
-    "still": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan still/pop-up still"
-    },
-    "troop": {
-     "status": "dipakai",
-     "ref": "troop blok leader Kitbuqa (troop terkunci)",
-     "trigger": "beat ini memakai troop",
-     "ukuran": [
-      47,
-      103
-     ],
-     "wash_state": "tidak-relevan",
-     "palet": "palet-v4",
-     "zoom_frame_km": 350
-    },
-    "typography": {
-     "status": "dipakai",
-     "ref": "font label sungai §1H + subtitle + kartu tanggal",
-     "trigger": "beat ini memakai typography",
-     "ukuran": [
-      200,
-      200
-     ],
-     "wash_state": "tidak-relevan",
-     "palet": "palet-v4",
-     "zoom_frame_km": 350
-    }
-   },
-   "landmark_terrain": [
-    {
-     "jenis": "sungai",
-     "nama": "Euphrates",
-     "cara_baca": "berlabel"
-    }
-   ],
-   "environment_overlay": {
-    "frame_px": [
-     1920,
-     1080
-    ],
-    "bbox_terburuk": []
-   },
-   "deklarasi_warna": {
-    "subtitle_fill": [
-     250,
-     242,
-     222
-    ]
-   }
-  },
-  {
-   "kode": "B1-03",
-   "baris": [
+  "naskah_sha256": "abc123",
+  "vo_manifest": "vo-manifest.json",
+  "aset_manifest": "aset.json",
+  "baris_wajib": [
+    "JN1",
+    "B1-01",
+    "B1-02",
     "B1-03"
-   ],
-   "vo": "The library burned for days.",
-   "peran": "still",
-   "aset_ref": "still/library",
-   "still": {
-    "file": "library.png",
-    "status": "locked"
-   },
-   "efek": [],
-   "teks_layar": [
-    "Mamluk accounts say"
-   ],
-   "fallback": 0,
-   "durasi_detik": 4,
-   "fungsi_kalimat": "dampak-manusia",
-   "lag_cut_detik": 0.5,
-   "lag_detik": 0.4,
-   "mode_still": "fullscreen",
-   "rute_aset": "generate",
-   "furniture": [
-    "label-ai",
-    "subtitle",
-    "border"
-   ],
-   "inventaris_aset": {
-    "banner-label": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada banner/label pasukan di beat ini"
+  ],
+  "rel_checklist": {
+    "background": "pass",
+    "rel": "pass",
+    "script": "pass",
+    "still": "pass",
+    "map": "pass"
+  },
+  "beats": [
+    {
+      "kode": "B1-R",
+      "baris": [
+        "JN1"
+      ],
+      "vo": "Summary line.",
+      "peran": "rel",
+      "aset_ref": [
+        "rel/B1-collage",
+        "rel/B1-tile",
+        "env/world-vox"
+      ],
+      "peta_jenis": "peta",
+      "teks_layar": [],
+      "efek": [],
+      "fallback": 0,
+      "durasi_detik": 8.0,
+      "inventaris_aset": {
+        "banner-label": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada banner/label pasukan di beat ini"
+        },
+        "city-pin": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada pin kota ditampilkan di beat ini"
+        },
+        "coa": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada CoA ditampilkan di beat ini"
+        },
+        "data-sheets": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan data sheet"
+        },
+        "environment": {
+          "status": "dipakai",
+          "ref": "env/world-vox",
+          "trigger": "world non-wash sesudah match-zoom tile",
+          "ukuran": "fullscreen",
+          "wash_state": "non-wash",
+          "palet": "palet-v4"
+        },
+        "flag": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada flag ditampilkan di beat ini"
+        },
+        "footage-finder": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada footage dicari/dipakai di beat ini"
+        },
+        "kepung": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+        },
+        "panah-contact": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada contact mark di beat ini"
+        },
+        "panah-gerak": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada panah gerak di beat ini"
+        },
+        "pin-api": {
+          "status": "tidak-dipakai",
+          "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+        },
+        "rel-thumbnail": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan Rel Thumbnail"
+        },
+        "rel-timeline": {
+          "status": "dipakai",
+          "ref": "rel/B1-collage",
+          "trigger": "beat ini memakai rel-timeline",
+          "ukuran": "fullscreen",
+          "wash_state": "tidak-relevan",
+          "palet": "rel-terkunci-dikecualikan-palet-v4"
+        },
+        "shield": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada leader shield di beat ini"
+        },
+        "ship": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada kapal/armada di beat ini"
+        },
+        "still": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan still/pop-up still"
+        },
+        "troop": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada pasukan beraksi di beat ini"
+        },
+        "typography": {
+          "status": "dipakai",
+          "ref": "label rel + subtitle plakat (typography terkunci)",
+          "trigger": "beat ini memakai typography",
+          "ukuran": [
+            200,
+            200
+          ],
+          "wash_state": "tidak-relevan",
+          "palet": "tidak-relevan"
+        }
+      },
+      "urutan_blok": [
+        "rel-timeline",
+        "match-zoom-tile-blok",
+        "buka-still-landscape",
+        "still-layar-penuh",
+        "world-non-wash"
+      ],
+      "rel_blok": {
+        "timeline_ref": "rel/B1-collage",
+        "tile_ref": "rel/B1-tile",
+        "world_ref": "env/world-vox",
+        "tile_rect_collage": [
+          284,
+          363,
+          408,
+          518
+        ],
+        "world_proyeksi": "mercator",
+        "world_resep": "palet-v4",
+        "fase": [
+          {
+            "nama": "rel-timeline",
+            "durasi_detik": 1.3
+          },
+          {
+            "nama": "match-zoom-tile-blok",
+            "durasi_detik": 3.2
+          },
+          {
+            "nama": "buka-still-landscape",
+            "durasi_detik": 1.0
+          },
+          {
+            "nama": "still-layar-penuh",
+            "durasi_detik": 2.0
+          },
+          {
+            "nama": "world-non-wash",
+            "durasi_detik": 0.5
+          }
+        ]
+      }
     },
-    "city-pin": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada pin kota ditampilkan di beat ini"
+    {
+      "kode": "B1-01",
+      "baris": [
+        "B1-01"
+      ],
+      "vo": "In Baghdad, the Abbasid caliph waited.",
+      "peran": "peta",
+      "deklarasi_layer": [
+        "base-map",
+        "base-wash",
+        "wash-area-aktif",
+        "sungai-jalan",
+        "pin-kota",
+        "troop-banner",
+        "label",
+        "furniture",
+        "chip-tahun",
+        "subtitle"
+      ],
+      "aset_ref": "env/world-vox",
+      "durasi_detik": 5,
+      "frame_km": 800,
+      "kanvas": {
+        "id": "world",
+        "frame_km": 800
+      },
+      "zoom": {
+        "jenis": "kontinu",
+        "dari": 1,
+        "ke": 3,
+        "gerak": "zoom-in",
+        "kata_pemicu": "Baghdad",
+        "ke_km": 800,
+        "dari_km": 2400,
+        "mulai_detik": 0.6,
+        "durasi_detik": 2.4
+      },
+      "efek": [
+        {
+          "jenis": "highlight",
+          "kata_pemicu": "Baghdad",
+          "durasi_detik": 1.2,
+          "mulai": 1.0,
+          "target": "Baghdad",
+          "redup": [
+            "wilayah lain"
+          ],
+          "keadaan_akhir": "Baghdad terang, konteks redup"
+        },
+        {
+          "jenis": "label-stagger",
+          "kata_pemicu": "caliph",
+          "durasi_detik": 0.8,
+          "mulai": 3.5,
+          "target": "label Baghdad",
+          "redup": [],
+          "keadaan_akhir": "label Baghdad terbaca penuh"
+        }
+      ],
+      "teks_layar": [
+        "Baghdad, 1258"
+      ],
+      "fallback": 0,
+      "pusat": "Baghdad",
+      "alasan_zoom": "place word landing",
+      "fungsi_kalimat": "di-mana-ke-mana",
+      "lag_cut_detik": 0.5,
+      "jangkar_lokasi": {
+        "nama": "Baghdad",
+        "jenis": "kota-berlabel",
+        "cara_baca": "berlabel"
+      },
+      "furniture": [
+        "label-kota",
+        "tahun",
+        "subtitle",
+        "border",
+        "label-wilayah",
+        "road"
+      ],
+      "negara_vo": [
+        "abbasid"
+      ],
+      "mask": [
+        "abbasid"
+      ],
+      "jenis_base": "polos",
+      "identitas_pihak": [
+        {
+          "pihak": "abbasid",
+          "cara": "label-wilayah",
+          "alasan": "wilayah disebut VO, satu nama peta"
+        }
+      ],
+      "rute_aset": "render-data",
+      "kredit_game": "tidak",
+      "inventaris_aset": {
+        "banner-label": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada banner/label pasukan di beat ini"
+        },
+        "city-pin": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada pin kota ditampilkan di beat ini"
+        },
+        "coa": {
+          "status": "dipakai",
+          "ref": "shield-abbasid-flag-coa",
+          "trigger": "plakat banner-nama ABBASID (bahan sumber CoA)",
+          "ukuran": [
+            34,
+            44
+          ],
+          "wash_state": "tidak-relevan",
+          "palet": "tidak-relevan",
+          "sublayer": {
+            "kota": {
+              "status": "dipakai",
+              "ref": "daftar kota 87 entri + pin kota Baghdad"
+            },
+            "label": {
+              "status": "dipakai",
+              "ref": "label penamaan kota/wilayah §1H"
+            },
+            "jalan": {
+              "status": "dipakai",
+              "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
+            }
+          },
+          "zoom_frame_km": 800
+        },
+        "data-sheets": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan data sheet"
+        },
+        "environment": {
+          "status": "dipakai",
+          "ref": "env/world-vox base polos + wash abbasid + label penamaan kota/wilayah §1H",
+          "sublayer": {
+            "kota": {
+              "status": "dipakai",
+              "ref": "daftar kota 87 entri + pin kota Baghdad"
+            },
+            "label": {
+              "status": "dipakai",
+              "ref": "label penamaan kota/wilayah §1H"
+            },
+            "jalan": {
+              "status": "dipakai",
+              "ref": "road/jalan layer alpha §1G pita tactical-equivalent"
+            }
+          },
+          "trigger": "beat ini memakai environment",
+          "ukuran": "fullscreen",
+          "wash_state": "wash",
+          "palet": "palet-v4",
+          "zoom_frame_km": 800
+        },
+        "flag": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada flag ditampilkan di beat ini"
+        },
+        "footage-finder": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada footage dicari/dipakai di beat ini"
+        },
+        "kepung": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+        },
+        "panah-contact": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada contact mark di beat ini"
+        },
+        "panah-gerak": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada panah gerak di beat ini"
+        },
+        "pin-api": {
+          "status": "tidak-dipakai",
+          "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+        },
+        "rel-thumbnail": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan Rel Thumbnail"
+        },
+        "rel-timeline": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan Rel Timeline"
+        },
+        "shield": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada leader shield di beat ini"
+        },
+        "ship": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada kapal/armada di beat ini"
+        },
+        "still": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan still/pop-up still"
+        },
+        "troop": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada pasukan beraksi di beat ini"
+        },
+        "typography": {
+          "status": "dipakai",
+          "ref": "font label kota/wilayah §1H + subtitle plakat + tahun",
+          "trigger": "beat ini memakai typography",
+          "ukuran": [
+            200,
+            200
+          ],
+          "wash_state": "tidak-relevan",
+          "palet": "palet-v4",
+          "zoom_frame_km": 800
+        }
+      },
+      "landmark_terrain": [
+        {
+          "jenis": "sungai",
+          "nama": "Tigris",
+          "cara_baca": "bentuk"
+        }
+      ],
+      "environment_overlay": {
+        "frame_px": [
+          1920,
+          1080
+        ],
+        "bbox_terburuk": []
+      },
+      "model_acuan": "prolog-30s-manual",
+      "deklarasi_model_30s": {
+        "pin_aset": "city-pin-terkunci",
+        "pin_hierarki": true,
+        "furniture_segar_per_frame": true,
+        "warp": false,
+        "border_frame": false,
+        "wash_reveal": "sesudah-kamera-settle",
+        "chip_merah_hanya_tahun_berubah": true,
+        "chip_tahun_model": "code-30s-merah-blip-putih",
+        "chip_tahun_geometri": "x96-y84-h60-r6-outline2-shadow4-5",
+        "chip_tahun_font": "alegreyasans-bold-38",
+        "chip_tahun_warna_blip": "fill-179-38-30-teks-255-243-214",
+        "chip_tahun_warna_biasa": "fill-248-235-203-242-teks-tinta-62-44-28",
+        "chip_c3c": false,
+        "sfx_terikat_reveal": true,
+        "encode_preset": "medium",
+        "blend_awal_zoom_frame": 7,
+        "blend_akhir_zoom_frame": 8,
+        "subtitle_timing": "detik-tetap",
+        "label_transisi": "ramp-alpha-linear-span-deg",
+        "label_region_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+        "label_tactical_ramp_deg": "18.5-ke-14",
+        "label_kota_penting_ramp_deg": "alpha1-sejak-world-360",
+        "label_kota_cerita_ramp_deg": "32-ke-25-fadeout-17.5-ke-13.5",
+        "label_kota_tambahan_ramp_deg": "30-ke-24-fadeout-17.5-ke-13.5",
+        "label_alpha_min": 0.02,
+        "label_prioritas_tabrakan": "negara-geo-laut-sungai-penting-cerita-tambahan",
+        "kamera_ease": "cubic-in-out",
+        "skala_zoom": "log-linear",
+        "anchor_zoom": "lerp-anchor-kota",
+        "proyeksi_morph": "robinson-ke-mercator-linear-e",
+        "settle_awal_zoom_frame": 6,
+        "settle_akhir_zoom_frame": 7,
+        "match_zoom_durasi_detik": 3.2,
+        "match_zoom_ease": "smoothstep",
+        "tile_border_fade_skala": "2.5-ke-6",
+        "wash_reveal_durasi_detik": 1.5,
+        "wash_reveal_ease": "cubic-in-out",
+        "chip_merah_pop_detik": 0.6,
+        "marker_kota": "pin-city-pin-terkunci-sejak-world",
+        "marker_titik_code": false,
+        "audio_satu_pass": "hanya-uji-regenerate-full",
+        "base_zoom_leg": "ne-sr-grade-v4-world-ke-menengah-syarat-1o",
+        "sungai_masuk_e": "0.55-ke-1",
+        "label_tabrakan_pad_px": 4,
+        "label_kotak_tabrakan": "0.94w-x-0.58h",
+        "pin_ring": "dia/2+3-outline2-alpha200",
+        "jalan_dash_main": "17-11-w5-glow22-blur8",
+        "jalan_dash_sekunder": "14-11-w4",
+        "jalan_lengkung": "kuadratik-bend-0.09/-0.07-selang-seling",
+        "still_kenburns_persen": 4,
+        "still_kenburns_arah": "linear-centre-crop",
+        "sfx_offset_event_detik": 0.05,
+        "sfx_marker_setelah_wash_detik": 0.3,
+        "font_dinamis": "base*(2000/frame_km)^0.18-clamp-0.72base-1.02max",
+        "set_morph_span_deg": "19-ke-13.5",
+        "kepadatan_label": "kaya-30s",
+        "warp_panel_dem": "langkah-blend-cakupan-furniture-segar",
+        "warp_kanvas": "transparan-coverage-nol",
+        "kompas": "generatif-alpha",
+        "graticule": "alpha0.30-fade-e0-ke-0.55",
+        "grain_kertas": "screen-space-sigma2.2-seed-tetap",
+        "vignette": "tepi-9persen-90px",
+        "mask_coverage_luar_panel": 0,
+        "bingkai_pucat": false,
+        "jalan_tampil": true,
+        "jumlah_label": 23,
+        "base_sumber": "dem",
+        "plakat_subtitle": "satu-baris-30s",
+        "hold_nonwash_sebelum_reveal_detik": 0.445,
+        "hold_wash_sesudah_reveal_detik": 0.5
+      },
+      "subtitle_kartu": [
+        {
+          "teks": "In Baghdad,",
+          "mulai_detik": 0,
+          "selesai_detik": 1.667
+        },
+        {
+          "teks": "the Abbasid caliph waited.",
+          "mulai_detik": 1.667,
+          "selesai_detik": 4
+        }
+      ],
+      "tahun_layar": 1258,
+      "tanggal_cerita": "1258-01",
+      "deklarasi_warna": {
+        "subtitle_fill": [
+          250,
+          242,
+          222
+        ],
+        "tahun_berubah": true,
+        "tahun_fill": [
+          154,
+          44,
+          36
+        ],
+        "wash": [
+          {
+            "negara": "abbasid",
+            "rgb": [
+              196,
+              64,
+              38
+            ],
+            "model": "opsi-c",
+            "tint": 0.2,
+            "border": "tebal-tinta-warna-area",
+            "garis_temu": "satu-border-bersama-tinta-gelap-netral",
+            "reveal": "sesudah-kamera-settle",
+            "giliran": "bergantian-sesuai-vo",
+            "hilang_setelah_detik": 3,
+            "penuh_detik": 2.0,
+            "hilang_mulai_detik": 5.0
+          }
+        ]
+      },
+      "panel": [
+        {
+          "base_ref": "env/world-vox",
+          "bbox": [
+            32.36,
+            26.8,
+            56.36,
+            39.8
+          ],
+          "span_deg": 24,
+          "frame_km": 2400,
+          "anchor_lonlat": [
+            44.36,
+            33.31
+          ],
+          "proyeksi": "mercator",
+          "sungai_ref": "env/world-vox"
+        },
+        {
+          "base_ref": "env/world-vox",
+          "bbox": [
+            38.36,
+            27.8,
+            50.36,
+            38.8
+          ],
+          "span_deg": 12,
+          "frame_km": 800,
+          "anchor_lonlat": [
+            44.36,
+            33.31
+          ],
+          "proyeksi": "mercator",
+          "sungai_ref": "env/world-vox"
+        }
+      ],
+      "labels": [
+        {
+          "kelas": "negara",
+          "teks": "ABBASID",
+          "lonlat": [
+            44.9,
+            35.1
+          ],
+          "set": "bersama",
+          "banner_nama": {
+            "party": "abbasid",
+            "coa_id": "shield-abbasid-flag-coa",
+            "checklist_coa": true,
+            "line": [
+              45,
+              105,
+              185
+            ],
+            "lebar_px": 336,
+            "sumber_coa": "coa"
+          }
+        },
+        {
+          "kelas": "sungai",
+          "teks": "Tigris R.",
+          "lonlat": [
+            45.451,
+            32.613
+          ],
+          "set": "bersama",
+          "sudut": 35
+        },
+        {
+          "kelas": "sungai",
+          "teks": "Euphrates R.",
+          "lonlat": [
+            42.32,
+            34.194
+          ],
+          "set": "bersama",
+          "sudut": -30
+        },
+        {
+          "kelas": "geografi",
+          "teks": "ZAGROS MTS.",
+          "lonlat": [
+            47.9,
+            34.2
+          ],
+          "set": "bersama",
+          "sudut": -8
+        },
+        {
+          "kelas": "geografi",
+          "teks": "Mesopotamia",
+          "lonlat": [
+            44.6,
+            31.6
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            -70,
+            26
+          ]
+        },
+        {
+          "kelas": "kota-penting",
+          "teks": "Baghdad",
+          "lonlat": [
+            44.36,
+            33.31
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            34,
+            -20
+          ],
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Samarra",
+          "lonlat": [
+            43.87,
+            34.2
+          ],
+          "set": "bersama",
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Tikrit",
+          "lonlat": [
+            43.68,
+            34.61
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            -95,
+            -32
+          ],
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Mosul",
+          "lonlat": [
+            43.13,
+            36.34
+          ],
+          "set": "bersama",
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Kirkuk",
+          "lonlat": [
+            44.39,
+            35.47
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            85,
+            -24
+          ],
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Kermanshah",
+          "lonlat": [
+            47.06,
+            34.31
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            10,
+            48
+          ],
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Hamadan",
+          "lonlat": [
+            48.51,
+            34.8
+          ],
+          "set": "bersama",
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Basra",
+          "lonlat": [
+            47.78,
+            30.51
+          ],
+          "set": "bersama",
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Hillah",
+          "lonlat": [
+            44.43,
+            32.48
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            70,
+            24
+          ],
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Karbala",
+          "lonlat": [
+            44.02,
+            32.61
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            -85,
+            28
+          ],
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Najaf",
+          "lonlat": [
+            44.34,
+            31.99
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            -65,
+            58
+          ],
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Hit",
+          "lonlat": [
+            42.83,
+            33.64
+          ],
+          "set": "bersama",
+          "offset_xy": [
+            -75,
+            -38
+          ],
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Dezful",
+          "lonlat": [
+            48.4,
+            32.38
+          ],
+          "set": "bersama",
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        },
+        {
+          "kelas": "kota-cerita",
+          "teks": "Tabriz",
+          "lonlat": [
+            46.29,
+            38.08
+          ],
+          "set": "bersama",
+          "gelombang": "regional",
+          "sisi_label": "kanan"
+        }
+      ],
+      "jalan": {
+        "aset_ref": "env/road-fixture",
+        "bbox": [
+          38.0,
+          29.0,
+          50.0,
+          37.0
+        ],
+        "set": "bersama"
+      },
+      "mask_ref": [
+        {
+          "negara": "abbasid",
+          "ref": "env/mask-abbasid",
+          "tahun": 1258,
+          "kata_pemicu_wash": "Baghdad"
+        }
+      ],
+      "pin": [
+        {
+          "teks": "Baghdad",
+          "lonlat": [
+            44.36,
+            33.31
+          ],
+          "kelas": "kota-penting",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-besar.png",
+          "tinggi": 58
+        },
+        {
+          "teks": "Samarra",
+          "lonlat": [
+            43.87,
+            34.2
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Tikrit",
+          "lonlat": [
+            43.68,
+            34.61
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Mosul",
+          "lonlat": [
+            43.13,
+            36.34
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Kirkuk",
+          "lonlat": [
+            44.39,
+            35.47
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Kermanshah",
+          "lonlat": [
+            47.06,
+            34.31
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Hamadan",
+          "lonlat": [
+            48.51,
+            34.8
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Basra",
+          "lonlat": [
+            47.78,
+            30.51
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Hillah",
+          "lonlat": [
+            44.43,
+            32.48
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Karbala",
+          "lonlat": [
+            44.02,
+            32.61
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Najaf",
+          "lonlat": [
+            44.34,
+            31.99
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Hit",
+          "lonlat": [
+            42.83,
+            33.64
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Dezful",
+          "lonlat": [
+            48.4,
+            32.38
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        },
+        {
+          "teks": "Tabriz",
+          "lonlat": [
+            46.29,
+            38.08
+          ],
+          "kelas": "kota-cerita",
+          "gelombang": "regional",
+          "aset_ref": "city-pin/pin-sedang.png",
+          "tinggi": 30
+        }
+      ],
+      "world_furniture": {
+        "atribusi": "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
+      },
+      "data_blok": {
+        "wilayah": "baghdad",
+        "sumber_jalan": [
+          "20261229-baghdad-environment-road-zoom-dekat-alpha.png"
+        ],
+        "sumber_daftar_kota": "kota-koordinat-zoom-kontinu-umum.csv",
+        "subjek_kota": "Baghdad",
+        "label_alam": true
+      }
     },
-    "coa": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada CoA ditampilkan di beat ini"
+    {
+      "kode": "B1-02",
+      "baris": [
+        "B1-02"
+      ],
+      "vo": "Kitbuqa crossed the river.",
+      "peran": "peta",
+      "deklarasi_layer": [
+        "base-map",
+        "base-wash",
+        "wash-area-aktif",
+        "sungai-jalan",
+        "pin-kota",
+        "troop-banner",
+        "label",
+        "furniture",
+        "chip-tahun",
+        "subtitle"
+      ],
+      "aset_ref": "env/war",
+      "durasi_detik": 6,
+      "frame_km": 350,
+      "zoom": {
+        "jenis": "war",
+        "dari": 1,
+        "ke": 1,
+        "gerak": "tahan",
+        "kata_pemicu": "Kitbuqa",
+        "dari_km": 350,
+        "ke_km": 350
+      },
+      "pasukan": [
+        {
+          "pihak": "Kitbuqa",
+          "gerak": true,
+          "mulai": 1.0,
+          "wujud": "blok",
+          "varian": "leader",
+          "aksi": "crossed",
+          "kata_pemicu": "crossed",
+          "posisi": {
+            "lonlat": [
+              44.0,
+              33.5
+            ],
+            "tinggi": 120
+          }
+        }
+      ],
+      "efek": [],
+      "teks_layar": [],
+      "fallback": 0,
+      "pusat": "Euphrates",
+      "alasan_zoom": "war category",
+      "fungsi_kalimat": "di-mana-ke-mana",
+      "lag_cut_detik": 0.5,
+      "jangkar_lokasi": {
+        "nama": "Euphrates",
+        "jenis": "sungai",
+        "cara_baca": "berlabel"
+      },
+      "furniture": [
+        "pasukan",
+        "shield",
+        "kartu-tanggal",
+        "subtitle",
+        "border",
+        "label-sungai"
+      ],
+      "negara_vo": [],
+      "mask": [],
+      "kredit_game": "ck3",
+      "rute_aset": "pakai-ulang",
+      "inventaris_aset": {
+        "banner-label": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada banner/label pasukan di beat ini"
+        },
+        "city-pin": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada pin kota ditampilkan di beat ini"
+        },
+        "coa": {
+          "status": "dipakai",
+          "ref": "CoA leader shield (kredit ck3)",
+          "trigger": "beat ini memakai coa",
+          "ukuran": [
+            200,
+            200
+          ],
+          "wash_state": "tidak-relevan",
+          "palet": "palet-v4",
+          "zoom_frame_km": 350
+        },
+        "data-sheets": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan data sheet"
+        },
+        "environment": {
+          "status": "dipakai",
+          "ref": "env/war base war 350km + label penamaan sungai §1H",
+          "trigger": "beat ini memakai environment",
+          "ukuran": "fullscreen",
+          "wash_state": "non-wash",
+          "palet": "palet-v4",
+          "zoom_frame_km": 350
+        },
+        "flag": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada flag ditampilkan di beat ini"
+        },
+        "footage-finder": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada footage dicari/dipakai di beat ini"
+        },
+        "kepung": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+        },
+        "panah-contact": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada contact mark di beat ini"
+        },
+        "panah-gerak": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada panah gerak di beat ini"
+        },
+        "pin-api": {
+          "status": "tidak-dipakai",
+          "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+        },
+        "rel-thumbnail": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan Rel Thumbnail"
+        },
+        "rel-timeline": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan Rel Timeline"
+        },
+        "shield": {
+          "status": "dipakai",
+          "ref": "leader shield CoA Kitbuqa",
+          "trigger": "beat ini memakai shield",
+          "ukuran": [
+            200,
+            200
+          ],
+          "wash_state": "tidak-relevan",
+          "palet": "palet-v4",
+          "zoom_frame_km": 350
+        },
+        "ship": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada kapal/armada di beat ini"
+        },
+        "still": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan still/pop-up still"
+        },
+        "troop": {
+          "status": "dipakai",
+          "ref": "troop blok leader Kitbuqa (troop terkunci)",
+          "trigger": "beat ini memakai troop",
+          "ukuran": [
+            47,
+            103
+          ],
+          "wash_state": "tidak-relevan",
+          "palet": "palet-v4",
+          "zoom_frame_km": 350
+        },
+        "typography": {
+          "status": "dipakai",
+          "ref": "font label sungai §1H + subtitle + kartu tanggal",
+          "trigger": "beat ini memakai typography",
+          "ukuran": [
+            200,
+            200
+          ],
+          "wash_state": "tidak-relevan",
+          "palet": "palet-v4",
+          "zoom_frame_km": 350
+        }
+      },
+      "landmark_terrain": [
+        {
+          "jenis": "sungai",
+          "nama": "Euphrates",
+          "cara_baca": "berlabel"
+        }
+      ],
+      "environment_overlay": {
+        "frame_px": [
+          1920,
+          1080
+        ],
+        "bbox_terburuk": []
+      },
+      "deklarasi_warna": {
+        "subtitle_fill": [
+          250,
+          242,
+          222
+        ]
+      }
     },
-    "data-sheets": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan data sheet"
-    },
-    "environment": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan peta/environment"
-    },
-    "flag": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada flag ditampilkan di beat ini"
-    },
-    "footage-finder": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada footage dicari/dipakai di beat ini"
-    },
-    "kepung": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
-    },
-    "panah-contact": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada contact mark di beat ini"
-    },
-    "panah-gerak": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada panah gerak di beat ini"
-    },
-    "pin-api": {
-     "status": "tidak-dipakai",
-     "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
-    },
-    "rel-thumbnail": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan Rel Thumbnail"
-    },
-    "rel-timeline": {
-     "status": "tidak-dipakai",
-     "alasan": "beat ini bukan Rel Timeline"
-    },
-    "shield": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada leader shield di beat ini"
-    },
-    "ship": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada kapal/armada di beat ini"
-    },
-    "still": {
-     "status": "dipakai",
-     "ref": "still/library",
-     "trigger": "beat ini memakai still",
-     "ukuran": "fullscreen",
-     "wash_state": "tidak-relevan",
-     "palet": "tidak-relevan"
-    },
-    "troop": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada pasukan beraksi di beat ini"
-    },
-    "typography": {
-     "status": "dipakai",
-     "ref": "subtitle plakat + label-ai",
-     "trigger": "beat ini memakai typography",
-     "ukuran": [
-      200,
-      200
-     ],
-     "wash_state": "tidak-relevan",
-     "palet": "tidak-relevan"
+    {
+      "kode": "B1-03",
+      "baris": [
+        "B1-03"
+      ],
+      "vo": "The library burned for days.",
+      "peran": "still",
+      "aset_ref": "still/library",
+      "still": {
+        "file": "library.png",
+        "status": "locked"
+      },
+      "efek": [],
+      "teks_layar": [
+        "Mamluk accounts say"
+      ],
+      "fallback": 0,
+      "durasi_detik": 4,
+      "fungsi_kalimat": "dampak-manusia",
+      "lag_cut_detik": 0.5,
+      "lag_detik": 0.4,
+      "mode_still": "fullscreen",
+      "rute_aset": "generate",
+      "furniture": [
+        "label-ai",
+        "subtitle",
+        "border"
+      ],
+      "inventaris_aset": {
+        "banner-label": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada banner/label pasukan di beat ini"
+        },
+        "city-pin": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada pin kota ditampilkan di beat ini"
+        },
+        "coa": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada CoA ditampilkan di beat ini"
+        },
+        "data-sheets": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan data sheet"
+        },
+        "environment": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan peta/environment"
+        },
+        "flag": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada flag ditampilkan di beat ini"
+        },
+        "footage-finder": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada footage dicari/dipakai di beat ini"
+        },
+        "kepung": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada kepung/ponton/tanggul di beat ini"
+        },
+        "panah-contact": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada contact mark di beat ini"
+        },
+        "panah-gerak": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada panah gerak di beat ini"
+        },
+        "pin-api": {
+          "status": "tidak-dipakai",
+          "alasan": "api dihapus semua termasuk Baghdad (Skipper 2026-12-27)"
+        },
+        "rel-thumbnail": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan Rel Thumbnail"
+        },
+        "rel-timeline": {
+          "status": "tidak-dipakai",
+          "alasan": "beat ini bukan Rel Timeline"
+        },
+        "shield": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada leader shield di beat ini"
+        },
+        "ship": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada kapal/armada di beat ini"
+        },
+        "still": {
+          "status": "dipakai",
+          "ref": "still/library",
+          "trigger": "beat ini memakai still",
+          "ukuran": "fullscreen",
+          "wash_state": "tidak-relevan",
+          "palet": "tidak-relevan"
+        },
+        "troop": {
+          "status": "tidak-dipakai",
+          "alasan": "tidak ada pasukan beraksi di beat ini"
+        },
+        "typography": {
+          "status": "dipakai",
+          "ref": "subtitle plakat + label-ai",
+          "trigger": "beat ini memakai typography",
+          "ukuran": [
+            200,
+            200
+          ],
+          "wash_state": "tidak-relevan",
+          "palet": "tidak-relevan"
+        }
+      },
+      "deklarasi_warna": {
+        "subtitle_fill": [
+          250,
+          242,
+          222
+        ]
+      }
     }
-   },
-   "deklarasi_warna": {
-    "subtitle_fill": [
-     250,
-     242,
-     222
-    ]
-   }
-  }
- ],
- "jn_hening": []
+  ],
+  "jn_hening": []
 }

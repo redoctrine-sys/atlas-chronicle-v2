@@ -1,5 +1,19 @@
 # Changelog — effects
 
+## [1.7.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: Hapus creator/scripts/contoh_animasi_efek.py, creator/scripts/contoh_belah_b21_02.py, tests/test_cut_scene_uji.py, tests/test_efek_beat.py
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
+## [1.7.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Batas masuk peta 1,4 detik dicabut di state-rules dan checklist.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB.
+- Tests: teks aturan saja
+
 ## [1.6.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

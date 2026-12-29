@@ -204,13 +204,22 @@ def check_years(cards, naskah, lama):
             bad.append(f'Blok {c.blok}: {c.src} = {src.get(c.src)!r}, bukan {c.tahun_src!r}')
     return bad
 
+def kotak_crop(ukuran, w, h, fokus):
+    """Kotak sumber (x0, y0, x1, y1) crop rasio w:h di sekitar fokus."""
+    iw, ih = ukuran
+    s = min(iw / w, ih / h)
+    cw, ch = w * s, h * s
+    x = min(max(iw * fokus[0] - cw / 2, 0), iw - cw)
+    y = min(max(ih * fokus[1] - ch / 2, 0), ih - ch)
+    # Pembulatan float bisa -1e-13 / lewat tepi: Pillow menolak box itu.
+    x, y = max(x, 0), max(y, 0)
+    return x, y, min(x + cw, iw), min(y + ch, ih)
+
+
 def crop(im, w, h, fokus):
     """Crop ke rasio w:h di sekitar titik fokus, tanpa distorsi."""
-    s = min(im.width / w, im.height / h)
-    cw, ch = w * s, h * s
-    x = min(max(im.width * fokus[0] - cw / 2, 0), im.width - cw)
-    y = min(max(im.height * fokus[1] - ch / 2, 0), im.height - ch)
-    return im.resize((w, h), Image.LANCZOS, box=(x, y, x + cw, y + ch))
+    return im.resize((w, h), Image.LANCZOS,
+                     box=kotak_crop(im.size, w, h, fokus))
 
 def render_alpha(ps, stills):
     out = Image.new('RGBA', (W, H), (*INK[:3], 0))

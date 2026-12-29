@@ -64,6 +64,31 @@ skill/
   08-qc/              continuity-review, video-qa (filled)
 ```
 
+## Isi satu folder skill
+
+| Bagian | Isinya |
+|---|---|
+| `SKILL.md`, `README.md` | kapan skill ini dipakai |
+| `creator/*-rules.md` | aturan yang berlaku; aturan yang sudah diganti pindah ke `creator/support/superseded.md` |
+| `creator/scripts/` | skrip; yang dipanggil untuk membuat video ada di `skill/00-tools/ENGINE-MAP.md` bagian 1 |
+| `review-qc/` | pemeriksa dan checklist |
+| `result/` | aset atau hasil jadi, dengan `MANIFEST.json` |
+
+Tes ada di dua tempat dan keduanya sah: `tests/` menguji skrip di
+`creator/`, `review-qc/tests/` menguji pemeriksanya. Skill yang dibuat
+lebih dulu menaruh semuanya di `review-qc/tests/`. Jangan dipindah: nama
+foldernya dipakai pemeriksa struktur. Menjalankan semuanya:
+
+```text
+git ls-files | grep -E '/(test_[^/]*|run_[^/]*fixture[^/]*)\.py$' \
+    | xargs -P 4 -I{} sh -c 'python3 {} >/dev/null 2>&1 || echo GAGAL {}'
+```
+
+Lima tes butuh `scipy` (dua `render_panel_dem`/`renderer_opsi_c`, dua
+`animasi_*`, `test_render_frame_banner`). `data-sheets/run_fixtures`
+gagal karena bingkai scroll dan pohon keluarga masih bertepi merah
+muda; gambarnya akan diganti Skipper.
+
 ## Ownership map: one kind of material, one home
 
 This section is the canonical home of the ownership rule.
@@ -265,6 +290,10 @@ P-01 `gerak: tahan` ditahan adapter, belum bisa dirender):
 (v2.0.0/v1.0.0 di folder yang sama SUPERSEDED bentuk lama,
 jangan ditiru).
 
+Urutan lengkap dari clone kosong sampai video, untuk satu blok atau
+satu episode: `MULAI-DI-SINI.md` bagian "Merender satu blok sampai
+satu episode penuh". Di bawah ini perintah satuannya.
+
 Perintah yang ada (dari root repo):
 
 ```text
@@ -288,7 +317,7 @@ python3 skill/05-video-creator/motion/creator/scripts/plan_ke_beat.py \
 
 # segmen dari satu beat keluaran adapter; jalur renderer sah
 # episode 2+ [LOCKED Skipper 2026-12-28 07:03 WIB]; engine v1
-# hanya riwayat/episode 1. War/micro = PNG (belum segmen video)
+# hanya riwayat/episode 1. Semua beat keluar sebagai mp4
 python3 skill/05-video-creator/motion/creator/scripts/render_frame_peta.py \
   --beat beat.json --kode <KODE> --out seg/<KODE>.mp4
 

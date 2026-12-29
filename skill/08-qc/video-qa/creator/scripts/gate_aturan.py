@@ -35,8 +35,9 @@ konsekuensi gate-nya di 08-qc:
   negara modern/formable pasca-periode (USA/AUS/CAN/MEX dst,
   daftar tolak eksplisit 49 tag satu definisi flag
   flag_periode.py) = FAIL [vonis Skipper 2026-12-28 18:42
-  "Perbaiki"]; gate ini gate episode Baghdad, beat tanpa
-  tahun tetap digate, tahun di luar rentang membebaskan.
+  "Perbaiki"]; rentang dibaca dari header/data episode
+  (flag_periode.rentang_episode), bukan khusus Baghdad; beat
+  tanpa tahun tetap digate, tahun di luar rentang membebaskan.
 - tile prolog Rel Timeline = world map, bukan still.
 - environment <=5% layar, subtitle light (bukan fill hitam),
   chip tahun code §1O: blip merah 0,6 detik hanya saat tahun
@@ -209,9 +210,13 @@ except ImportError:  # salinan di luar layout repo: gagal tertutup
 
 try:
     from model_30s import (cek_lima_vonis as _cek_lima_vonis,
+        cek_layar_beku as _cek_layar_beku,
         FPS_KANONIK as _FPS_KANONIK)
 except ImportError:  # cek bersama lane B belum ada: gagal tertutup
     _FPS_KANONIK = None
+
+    def _cek_layar_beku(detik, nama=''):
+        return ['model_30s.cek_layar_beku tidak tersedia']
 
     def _cek_lima_vonis(deklarasi, episode=2, mask_tampil=False,
                         banner_tampil=False):
@@ -260,6 +265,10 @@ BENTUK_WASH_TERLARANG = ('elips', 'ellipse', 'elliptical',
 # [LOCKED Skipper 2026-12-27 prolog] urutan rel prolog persis;
 # tile prolog = world map supaya match-zoom natural, sesudahnya
 # world map non-wash.
+# Penutup world-non-wash hanya bila beat berikutnya peta (rel_blok.py).
+_URUTAN_PEMBUKA = ['rel-timeline', 'match-zoom-tile-blok',
+                   'buka-still-landscape', 'still-layar-penuh',
+                   'world-non-wash']
 URUTAN_REL_PROLOG = ('rel-thumbnail', 'rel-timeline',
                      'match-zoom-tile-prolog', 'world-non-wash')
 # Fase rel yang wajib termuat deklarasi bukti segmen prolog
@@ -1605,6 +1614,10 @@ def cek_beat_aturan(beat, shot=None):
                 banner_tampil=_banner_tampil_lv):
             add('lima_vonis', '%s: %s' % (bid, pesan))
 
+    _beku, _ada_beku = _ambil(beat, shot, 'layar_beku_detik')
+    for pesan in _cek_layar_beku(_beku, bid) if _ada_beku else ():
+        add('layar_beku', pesan)
+
     # --- urutan rel prolog persis --------------------------------
     # [LOCKED Skipper 2026-12-27 prolog] Rel Thumbnail ->
     # Rel Timeline (tile prolog = world map) -> match-zoom ->
@@ -1697,8 +1710,8 @@ def cek_beat_aturan(beat, shot=None):
     # urutan_blok persis = bukan rel prolog, kecuali ada penanda
     # prolog apa pun (rect/urutan-nya diperiksa rel_blok.py).
     _pembuka_blok = any(
-        s.get('urutan_blok') == ['rel-timeline', 'match-zoom-tile-blok',
-                                 'world-non-wash']
+        s.get('urutan_blok') in (
+            _URUTAN_PEMBUKA, _URUTAN_PEMBUKA[:-1])  # tanpa/dengan world
         for s in _sumber) and not (
         _dek_rel or _bukti_prolog or _blok0
         or any(re.match(r'^P\d', k) for k in _kode_rel)

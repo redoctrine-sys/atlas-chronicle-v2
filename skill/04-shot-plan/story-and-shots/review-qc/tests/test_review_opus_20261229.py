@@ -52,9 +52,9 @@ def main():
                                mode_still="fullscreen")]))
     assert not ada(warns, "STILL-TAK-TERGAMBAR"), warns
     # furniture yang tidak digambar
-    _f, warns = cek(plan([beat("F", furniture=["legend",
+    _f, warns = cek(plan([beat("F", furniture=["inset",
                                                "kartu-quote"])]))
-    assert ada(warns, "FURNITURE-TAK-TERGAMBAR", "legend")
+    assert ada(warns, "FURNITURE-TAK-TERGAMBAR", "inset")
     assert ada(warns, "FURNITURE-TAK-TERGAMBAR", "kartu-quote")
     # S9: wash-reveal ber-mask tidak WARN; tanpa mask tetap WARN
     wash = {"efek": [{"jenis": "wash-reveal", "kata_pemicu": "Cairo",

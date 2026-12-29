@@ -41,6 +41,14 @@ def main():
             rc = utama(["--plan", str(p / "plan.json"),
                         "--beat", str(p / "beat.json")])
         assert "TIDAK DIUKUR X" in out.getvalue() and rc != 0, out.getvalue()
+        # beat plan yang tidak diberikan juga bukan lulus (R-41)
+        (p / "plan.json").write_text(json.dumps(
+            {"beats": [{"kode": "X"}, {"kode": "Y"}]}))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            utama(["--plan", str(p / "plan.json"),
+                   "--beat", str(p / "beat.json")])
+        assert "TIDAK DIUKUR Y" in out.getvalue(), out.getvalue()
     print("PASS test_gate_beat_gabungan")
 
 

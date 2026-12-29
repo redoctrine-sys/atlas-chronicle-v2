@@ -64,7 +64,22 @@
    "jeda_sesudah_terukur": 0.0,
    "kata_aksen": [],
    "kata_kanon": 2,
-   "kata_ts": null,
+   "kata_ts": [
+    {
+     "i": 0,
+     "kata": "Summary",
+     "mulai_s": 0.0,
+     "selesai_s": 2.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 1,
+     "kata": "line.",
+     "mulai_s": 2.0,
+     "selesai_s": 4.0,
+     "ts_sumber": "estimated"
+    }
+   ],
    "kata_tts": 2,
    "laju_naskah": 0.5,
    "offset_dtk": 4.0,
@@ -101,7 +116,50 @@
    "jeda_sesudah_terukur": 0.0,
    "kata_aksen": [],
    "kata_kanon": 5,
-   "kata_ts": null,
+   "kata_ts": [
+    {
+     "i": 0,
+     "kata": "In",
+     "mulai_s": 0.0,
+     "selesai_s": 0.833,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 1,
+     "kata": "Baghdad,",
+     "mulai_s": 0.833,
+     "selesai_s": 1.667,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 2,
+     "kata": "the",
+     "mulai_s": 1.667,
+     "selesai_s": 2.5,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 3,
+     "kata": "Abbasid",
+     "mulai_s": 2.5,
+     "selesai_s": 3.333,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 4,
+     "kata": "caliph",
+     "mulai_s": 3.333,
+     "selesai_s": 4.167,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 5,
+     "kata": "waited.",
+     "mulai_s": 4.167,
+     "selesai_s": 5.0,
+     "ts_sumber": "estimated"
+    }
+   ],
    "kata_tts": 5,
    "laju_naskah": 1.0,
    "offset_dtk": 9.0,
@@ -138,7 +196,36 @@
    "jeda_sesudah_terukur": 0.0,
    "kata_aksen": [],
    "kata_kanon": 4,
-   "kata_ts": null,
+   "kata_ts": [
+    {
+     "i": 0,
+     "kata": "Kitbuqa",
+     "mulai_s": 0.0,
+     "selesai_s": 1.5,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 1,
+     "kata": "crossed",
+     "mulai_s": 1.5,
+     "selesai_s": 3.0,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 2,
+     "kata": "the",
+     "mulai_s": 3.0,
+     "selesai_s": 4.5,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 3,
+     "kata": "river.",
+     "mulai_s": 4.5,
+     "selesai_s": 6.0,
+     "ts_sumber": "estimated"
+    }
+   ],
    "kata_tts": 4,
    "laju_naskah": 0.667,
    "offset_dtk": 15.0,
@@ -175,7 +262,43 @@
    "jeda_sesudah_terukur": 0.0,
    "kata_aksen": [],
    "kata_kanon": 5,
-   "kata_ts": null,
+   "kata_ts": [
+    {
+     "i": 0,
+     "kata": "The",
+     "mulai_s": 0.0,
+     "selesai_s": 0.8,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 1,
+     "kata": "library",
+     "mulai_s": 0.8,
+     "selesai_s": 1.6,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 2,
+     "kata": "burned",
+     "mulai_s": 1.6,
+     "selesai_s": 2.4,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 3,
+     "kata": "for",
+     "mulai_s": 2.4,
+     "selesai_s": 3.2,
+     "ts_sumber": "estimated"
+    },
+    {
+     "i": 4,
+     "kata": "days.",
+     "mulai_s": 3.2,
+     "selesai_s": 4.0,
+     "ts_sumber": "estimated"
+    }
+   ],
    "kata_tts": 5,
    "laju_naskah": 1.25,
    "offset_dtk": 19.0,

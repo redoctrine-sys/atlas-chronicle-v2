@@ -69,3 +69,14 @@ without a new Skipper verdict.
   2026-12-26, incl. Baghdad era-marker exception] — superseded
   2026-12-27: api dihapus semua termasuk Baghdad (shot-rules
   Prolog section); pin-api folder kept, marked superseded.
+
+# Potongan yang dipindah dari shot-rules.md (2026-12-29)
+
+- Contoh plan prolog v1.0.0 dan v2.0.0 (bagian "Inventaris raw asset"):
+  bentuk lama 2026-12-28. v1 zoom loncat, regional A komposit, tanpa
+  deklarasi model 30s; v2 bentuk sebelum geometri. Jangan ditiru; file
+  dipertahankan sebagai riwayat. Penggantinya v3.0.0.
+- "rail still visible" di akhir zoom pembuka blok ("Rel transitions"):
+  diganti still layar penuh, 2026-12-29 09:34 WIB.
+- "panel world span≥180 robinson1920" ("Tangga panel zoom"): diganti
+  panel world Mercator, 2026-12-28.

@@ -4,7 +4,7 @@ tests needing absent mapstyle are NOT RUN, never counted PASS."""
 import subprocess, sys
 from pathlib import Path
 SUITES=['constraint_fixtures.py', 'keyframe-curve_fixtures.py', 'engine_fixtures.py', 'adapter_fixtures.py']
-NOT_RUN=['test_beat.py','test_movement.py','test_perf.py','test_rigging.py','test_selera_gerak.py']
+NOT_RUN=['test_beat.py','test_perf.py']
 def main():
     here=Path(__file__).resolve().parent; bad=0
     for s in SUITES:

@@ -17,22 +17,25 @@ ketat. Metadata sidecar JSON diuji juga. Log qc-pixel-blok04.json
 + pembacanya (cek_qc_log --qc-pixel --final) diuji juga. Jalur
 fallback Pillow (pakai_numpy=False) diuji juga.
 
-Jalankan: python tools/test_pixel_qc.py   (dari engine-block/)
+Jalankan: python3 skill/08-qc/video-qa/tests/test_pixel_qc.py
 """
 import json, os, subprocess, sys, tempfile
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                '..', 'creator', 'scripts'))
 from PIL import Image, ImageDraw
-from mapstyle.pixel_qc import (qc_frame, baca_metadata, FURNITURE_DEFAULT,
-                               nama_log_qc, pisah_furniture)
+from pixel_qc import (qc_frame, baca_metadata, FURNITURE_DEFAULT,
+                      nama_log_qc, pisah_furniture, furniture_rects)
 
+CEK_LOG = os.path.join(sys.path[0], 'cek_qc_log.py')
 PARCHMENT = (241, 220, 163)  # land region dosis+1 terkunci (range coklat gate); lama (228,214,182) di luar range
 CREAM = (246, 238, 218)
 LABEL = [dict(nama='Baghdad', rect=(880, 500, 1010, 532))]
 DISC = [dict(cx=600, cy=600, r=14)]
 SHIELD = [dict(nama='Abbasid', rect=(300, 300, 356, 368))]
-ELEMEN = dict(FURNITURE_DEFAULT, kompas=(70, 830, 170, 930),
-              scale_bar=(1560, 990, 1832, 1030))
+# Aturan sekarang (environment §1A): inset/legend hanya war/micro,
+# scale bar dicabut, kompas hanya world.
+ELEMEN = furniture_rects(level='war')
 
 
 def frame_bersih():
@@ -45,16 +48,9 @@ def frame_bersih():
     for box in [(0, 0, 40, 40), (1880, 0, 1919, 40),
                 (0, 1040, 40, 1079), (1880, 1040, 1919, 1079)]:
         d.rectangle(box, fill=(255, 255, 255))              # sudut putih
-    for img in (tanpa,):                                   # kompas+scale
-        d = ImageDraw.Draw(img)
-        d.ellipse([80, 840, 160, 920], outline=(62, 44, 28), width=3)
-        d.line([(120, 845), (120, 915)], fill=(62, 44, 28), width=3)
-        d.line([(85, 880), (155, 880)], fill=(62, 44, 28), width=3)
-        d.rectangle([1570, 1005, 1822, 1018], outline=(62, 44, 28), width=2)
-        d.rectangle([1570, 1005, 1696, 1018], fill=(62, 44, 28))
     jadi = tanpa.copy()
     d = ImageDraw.Draw(jadi)
-    for r in FURNITURE_DEFAULT.values():                    # furniture
+    for r in ELEMEN.values():                    # furniture
         d.rectangle([r[0], r[1], r[2] - 1, r[3] - 1], fill=CREAM)
     ix, iy = FURNITURE_DEFAULT['inset'][:2]                # isi inset peta
     d.rectangle([ix + 20, iy + 20, ix + 130, iy + 90], fill=(150, 160, 110))
@@ -71,6 +67,7 @@ def frame_bersih():
 
 
 def qc(jadi, tanpa, **kw):
+    kw.setdefault('level', 'war')
     kw.setdefault('label_rects', LABEL)
     kw.setdefault('castle_discs', DISC)
     kw.setdefault('shields_polos', SHIELD)
@@ -250,18 +247,18 @@ def main():
     # 9. blok krem panel nyasar di bawah legend (shield krem region final)
     jadi, tanpa = frame_bersih()
     for img in (jadi, tanpa):
-        ImageDraw.Draw(img).rectangle([1660, 380, 1690, 411], fill=CREAM)
+        ImageDraw.Draw(img).rectangle([1660, 440, 1690, 471], fill=CREAM)
     t = qc(jadi, tanpa)
     cek('blok krem panel bawah legend = BLOK_KREM_PANEL + bbox',
         any(x['kode'] == 'BLOK_KREM_PANEL'
-            and x['bbox'] == (1660, 380, 1691, 412) for x in t), str(t))
+            and x['bbox'] == (1660, 440, 1691, 472) for x in t), str(t))
     t = qc(jadi, tanpa, pakai_numpy=False)
     cek('blok krem panel tertangkap fallback Pillow',
         'BLOK_KREM_PANEL' in kode(t), str(t))
     # logo unit krem 25x25 di zona yang sama sah (di bawah ambang)
     jadi, tanpa = frame_bersih()
     for img in (jadi, tanpa):
-        ImageDraw.Draw(img).rectangle([1660, 380, 1684, 404], fill=CREAM)
+        ImageDraw.Draw(img).rectangle([1660, 440, 1684, 464], fill=CREAM)
     t = qc(jadi, tanpa)
     cek('POSITIF logo krem 25x25 PASS', t == [], str(t))
 
@@ -270,8 +267,8 @@ def main():
         log = os.path.join(td, 'qc-pixel-blok04.json')
         jadi, tanpa = frame_sungai()
         qc(jadi, tanpa, sungai=SUNGAI, log_path=log, frame_id='B4-01')
-        ImageDraw.Draw(jadi).rectangle([1660, 380, 1690, 411], fill=CREAM)
-        ImageDraw.Draw(tanpa).rectangle([1660, 380, 1690, 411], fill=CREAM)
+        ImageDraw.Draw(jadi).rectangle([1660, 440, 1690, 471], fill=CREAM)
+        ImageDraw.Draw(tanpa).rectangle([1660, 440, 1690, 471], fill=CREAM)
         qc(jadi, tanpa, log_path=log, frame_id='B4-02')
         qc(jadi, tanpa, log_path=log, frame_id='B4-02')   # upsert, bukan dobel
         data = json.load(open(log, encoding='utf-8'))
@@ -284,18 +281,18 @@ def main():
             str(data)[:400])
         # 11. cek_qc_log --qc-pixel --final membaca log yang sama
         here = os.path.dirname(os.path.abspath(__file__))
-        p = subprocess.run([sys.executable, os.path.join(here, 'cek_qc_log.py'),
+        p = subprocess.run([sys.executable, CEK_LOG,
                             '--qc-pixel', log, '--final'],
                            capture_output=True, text=True)
         cek('cek_qc_log --qc-pixel --final: temuan error = exit 2',
             p.returncode == 2 and 'BLOK_KREM_PANEL' in p.stdout,
             p.stdout + p.stderr)
-        p = subprocess.run([sys.executable, os.path.join(here, 'cek_qc_log.py'),
+        p = subprocess.run([sys.executable, CEK_LOG,
                             '--qc-pixel', os.path.join(td, 'tidak-ada.json'),
                             '--final'], capture_output=True, text=True)
         cek('cek_qc_log --qc-pixel hilang --final = exit 2',
             p.returncode == 2, p.stdout + p.stderr)
-        p = subprocess.run([sys.executable, os.path.join(here, 'cek_qc_log.py'),
+        p = subprocess.run([sys.executable, CEK_LOG,
                             '--qc-pixel', os.path.join(td, 'tidak-ada.json')],
                            capture_output=True, text=True)
         cek('POSITIF cek_qc_log --qc-pixel hilang tanpa --final = warn exit 0',
@@ -309,12 +306,12 @@ def main():
     t = qc(jadi, tanpa)
     cek('inset hitam = INSET_HITAM', 'INSET_HITAM' in kode(t), str(t))
     jadi, tanpa = frame_bersih()
-    t = qc(jadi, tanpa, elemen=dict(ELEMEN, inset=None))
-    cek('inset dinyatakan tidak digambar = ELEMEN_WAJIB_HILANG',
+    t = qc(jadi, tanpa, elemen=dict(ELEMEN, judul=None))
+    cek('judul dinyatakan tidak digambar = ELEMEN_WAJIB_HILANG',
         'ELEMEN_WAJIB_HILANG' in kode(t), str(t))
     t = qc(jadi, tanpa, elemen={k: v for k, v in ELEMEN.items()
-                                if k != 'inset'})
-    cek('inset tidak dinyatakan ketat = ELEMEN_WAJIB_TIDAK_TERPERIKSA error',
+                                if k != 'judul'})
+    cek('judul tidak dinyatakan ketat = ELEMEN_WAJIB_TIDAK_TERPERIKSA error',
         any(x['kode'] == 'ELEMEN_WAJIB_TIDAK_TERPERIKSA'
             and x['tingkat'] == 'error' for x in t), str(t))
     # label wajib region hilang (kasus MONGOL EMPIRE produksi)
@@ -339,22 +336,22 @@ def main():
            label_nama=None, ketat=False)
     cek('POSITIF longgar: tidak terperiksa = warn, bukan error',
         t and not any(x['tingkat'] == 'error' for x in t), str(t))
-    # war: kompas + scale bar hilang (kasus produksi war/micro)
-    t = qc(jadi, tanpa, level='war',
-           elemen=dict(ELEMEN, kompas=None, scale_bar=None))
-    cek('war tanpa kompas/scale bar = 2x ELEMEN_WAJIB_HILANG',
-        sum(1 for x in t if x['kode'] == 'ELEMEN_WAJIB_HILANG') == 2,
+    # kompas/scale bar di war ditolak bila dinyatakan ada
+    t = qc(jadi, tanpa, elemen=dict(ELEMEN, kompas=(70, 830, 170, 930),
+                                    scale_bar=(1560, 990, 1832, 1030)))
+    cek('war dengan kompas/scale bar = 2x ELEMEN_TERLARANG',
+        sum(1 for x in t if x['kode'] == 'ELEMEN_TERLARANG') == 2,
         str(t))
-    t = qc(jadi, tanpa, level='war',
-           elemen=dict(ELEMEN, kompas=(300, 830, 400, 930)))
-    cek('kompas rect kosong = ELEMEN_KOSONG',
+    t = qc(jadi, tanpa, elemen=dict(ELEMEN, legend=(300, 830, 400, 930)))
+    cek('legend rect kosong = ELEMEN_KOSONG',
         'ELEMEN_KOSONG' in kode(t), str(t))
     # banner hanya region+tactical (Skipper 2026-12-23)
     t = qc(jadi, tanpa, level='war', banner_rects=[(500, 400, 540, 480)])
     cek('banner di war = BANNER_TERLARANG_LEVEL',
         'BANNER_TERLARANG_LEVEL' in kode(t), str(t))
-    t = qc(jadi, tanpa, banner_rects=[(500, 400, 540, 480)])
-    cek('POSITIF banner di region boleh PASS', t == [], str(t))
+    t = qc(jadi, tanpa, level='kontinu', banner_rects=[(500, 400, 540, 480)])
+    cek('POSITIF banner di zoom kontinu tidak ditolak',
+        'BANNER_TERLARANG_LEVEL' not in kode(t), str(t))
     t = qc(jadi, tanpa, level='micro', banner_rects=None)
     cek('banner micro tidak dinyatakan ketat = BANNER_TIDAK_TERPERIKSA',
         'BANNER_TIDAK_TERPERIKSA' in kode(t), str(t))
@@ -370,7 +367,18 @@ def main():
     cek('polyline sungai tidak dinyatakan = SUNGAI_TIDAK_TERPERIKSA',
         'SUNGAI_TIDAK_TERPERIKSA' in kode(t), str(t))
     # metadata dict + sidecar JSON (antarmuka lane renderer)
-    meta = dict(level='region', label_rects=LABEL, label_wajib=['Baghdad'],
+    raw = os.path.normpath(os.path.join(sys.path[0], '..', '..', '..', '..',
+                                        '03-raw-asset'))
+    # aturan beat peta diuji test_gate_20261227; di sini antarmuka
+    # metadata piksel, jadi beatnya bukan beat peta
+    meta = dict(level='war', beat=dict(
+                    peran='still', visual='still', level='still',
+                    sfx_alasan_tanpa='frame uji sintetis',
+                    inventaris_aset={
+                        n: {'status': 'tidak-dipakai', 'alasan': 'frame uji'}
+                        for n in os.listdir(raw)
+                        if os.path.isfile(os.path.join(raw, n, 'SKILL.md'))}),
+                label_rects=LABEL, label_wajib=['Baghdad'],
                 elemen={k: list(v) for k, v in ELEMEN.items()},
                 banner_rects=[], sungai=[])
     t = qc_frame(jadi, tanpa, metadata=meta)
@@ -383,7 +391,7 @@ def main():
         cek('sidecar metadata terbaca utuh',
             baca_metadata(png + '.qc.json')['label_wajib'] == ['Baghdad'])
         here = os.path.dirname(os.path.abspath(__file__))
-        cli = [sys.executable, os.path.join(here, '..', 'mapstyle',
+        cli = [sys.executable, os.path.join(here, '..', 'creator', 'scripts',
                                             'pixel_qc.py')]
         p = subprocess.run(cli + [png, '--log', os.path.join(td, 'log.json')],
                            capture_output=True, text=True)

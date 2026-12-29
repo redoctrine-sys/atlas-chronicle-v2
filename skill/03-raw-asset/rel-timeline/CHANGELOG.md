@@ -1,5 +1,82 @@
 # Changelog — rel-timeline
 
+## [1.13.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: kotak tahun mulai saat kartu membuka (detik_chip); detik baku tiap fase (FASE_DETIK) dan pemeriksanya
+- Why: kotak tahun menutupi judul timeline
+- Tests: test_pembuka_blok_layar_penuh PASS
+
+## [1.12.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: PETA_PROLOG: isi kartu prolog di collage untuk pembuka tanpa peta dunia
+- Why: Uji clone kosong dan dua blok lain (17 Konstantinopel, 2 Dali), 2026-12-29. Pembuka empat fase berhenti karena kartu prolog mencari peta dunia.
+- Tests: test_pembuka_blok_layar_penuh PASS
+
+## [1.12.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Peta dunia kosong di pembuka dilewati bila beat berikutnya bukan peta; rel-timeline 1,3 detik.
+- Why: Skipper 2026-12-29 12:06 WIB: jeda hening antara rel timeline dan still pertama dikurangi 1 detik.
+- Tests: test_sisa_aset, test_pembuka_blok_layar_penuh, test_preflight_plan PASS
+
+## [1.11.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: still-card ditandai gambar_ai.
+- Why: Skipper 2026-12-29 11:44 WIB ("Itu wajib").
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [1.11.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: rel_timeline_zoom_ke_world.py ditandai RIWAYAT dan berhenti sebelum jalan.
+- Why: R-47: menunjuk collage v1.5.0 yang sudah dihapus.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [1.11.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: rel_blok: kartu_lain (geometri semua kartu selain blok itu) dan teks_tahun; aturan Pembuka blok menyebut kartu tetangga dan kotak tahun.
+- Why: Sama dengan motion: satu definisi pembuka blok.
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py
+
+## [1.10.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: Pembuka blok dicatat sebagai arahan semua blok selain prolog; buka 1 detik dan tahan 2 detik nilai awal; status UJI.
+- Why: Skipper 2026-12-29 10:05 WIB persis: "oke. lanjutkan".
+- Tests: Dokumen saja.
+
+## [1.10.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: test_crop_ref mengikuti pemisahan kotak_crop.
+- Why: Tes memuat fungsi crop saja.
+- Tests: PASS 2322 crop.
+
+## [1.10.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: rel_blok: fase buka-still-landscape; kamera_tile (kartu tidak melebar), rect_akhir_zoom (titik berhenti dari fokus kartu), jendela_buka menggantikan jendela_still.
+- Why: Koreksi Skipper 2026-12-29 09:53 WIB persis: "jangan still framenya diperbesar, tapi zoom berhentimu ketika screeen menjadi full, atau transisikan ketika udah full diatas dan bawah dari still timeline yang berbentuk kotak cropped lalu menjadi landscape still asli".
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py: ukuran dan letak kartu relatif ke collage tetap di semua tile; akhir zoom = awal membuka piksel sama; tengah tidak bergeser; akhir = still landscape; tepi collage tidak hitam. test_sisa_aset, test_penanda_uji, test_preflight_plan PASS.
+
+## [1.9.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: rel_blok: urutan_blok empat fase dengan still-layar-penuh; jendela_still (zoom tile -> layar penuh, crop melebar ke 16:9) menggantikan kotak_kamera; ref.kotak_crop dipisah dari crop (piksel crop sama). Aturan Pembuka blok diperbarui.
+- Why: Keputusan Skipper 2026-12-29 09:34 WIB persis: "ketika ke still card, aku ingin sampai fullscreen, jadi awalan block tetap gambar still".
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py (akhir zoom = still tahan piksel sama; rasio tidak gepeng di semua tile); test_sisa_aset, test_review_opus, test_penanda_uji, test_preflight_plan PASS.
+
+## [1.8.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: ref.crop: kotak crop dijepit ke tepi gambar sebelum Pillow resize.
+- Why: pembuka blok gagal di tengah match-zoom untuk still-card ber-rasio tertentu (1024x1280 di blok 17/18): pembulatan float membuat kotak mulai di -1e-13 px. Ditemukan render percobaan UJI.
+- Tests: review-qc/tests/test_crop_ref.py (gagal di kode lama, 2322 crop lulus di kode baru).
+
 ## [1.8.1] - 2026-12-29
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.

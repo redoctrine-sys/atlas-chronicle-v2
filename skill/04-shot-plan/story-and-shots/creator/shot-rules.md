@@ -10,6 +10,24 @@ Selected 2026-12-25 from the 66 classified v1 materials in
 `support/selection-ledger.md`. Taste verdicts are Skipper's eye;
 nothing below decides a pending verdict.
 
+## Cari aturan di sini
+
+Semua bagian di berkas ini berlaku; yang sudah diganti ada di
+`support/superseded.md`. Arti tiap field: `support/manifest-contract.md`.
+
+| Yang dicari | Bagian |
+|---|---|
+| Kalimat ini ditampilkan sebagai apa, berapa lama | "Narasi ke tampilan" [TEST], lalu "Visual choice" |
+| Pembuka blok | "Rel transitions", rel-timeline-rules "Pembuka blok" |
+| Prolog | "Prolog: urutan, wash, api"; isinya environment-rules "Prolog versi 2" |
+| Zoom, denah war dan micro | "Zoom", "Tangga panel zoom", "Panel wajib proyeksi" |
+| Waktu terhadap suara, subtitle | "VO trigger and timing" |
+| Pasukan dan tanda kontak | "Troops and contact", troop-rules |
+| Kota, sungai, jalan, nama alam | "Peta: fakta kota…", environment-rules |
+| Nama negara di peta | "Banner-nama country label", "Flag anakronistik" |
+| Apa yang belum digambar renderer | "Kemampuan renderer" |
+| Aset tiap beat | "Inventaris raw asset keseluruhan per beat" |
+
 ## Order of work: raw asset first
 
 - [LOCKED Skipper 2026-12-25] Stage 03 raw assets are collected
@@ -81,21 +99,23 @@ nothing below decides a pending verdict.
   not declare it tidak-dipakai. `pin-api` dipakai FAILs (api
   dihapus semua, Prolog section below); its honest entry is
   tidak-dipakai with that reason.
-- Worked example (labelled CONTOH, not a locked plan):
+- Shape example (labelled CONTOH, not a locked plan; panels are
+  dummies, so it does not render as a real clip):
   `result/shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
   (zoom kontinu tanpa loncat, deklarasi_layer/model 30s/
   environment_overlay/subtitle_kartu lengkap, base palet
-  v4; v2.0.0/v1.0.0 di folder yang sama SUPERSEDED bentuk
-  lama 2026-12-28 — v1 zoom loncat + regional A komposit +
-  tanpa deklarasi model 30s, v2 bentuk sebelum geometri —
-  jangan ditiru, file dipertahankan riwayat)
+  v4; jangan meniru v1.0.0 dan v2.0.0 di folder yang sama)
   — Rel Thumbnail/Rel Timeline (tile prolog = world map, not
   still P02, Skipper 2026-12-27 14:19) → world non-wash →
   zoom menengah → zoom dekat, kota/label/jalan dipakai on the
   zoom beats. No G-SHOT prologue manifest exists in the repo
-  yet (`siapkan_prolog.py` reads production data outside the
-  repo), so the example is declared an example, never passed
+  yet, so the example is declared an example, never passed
   off as the locked prologue plan.
+  Versi 2 (UJI, P01-P04, naskah v2.10, izin Skipper 2026-12-29
+  12:29 dan 12:31 WIB):
+  `result/shot-manifest/20261229-baghdad-story-and-shots-shot-manifest-prolog-versi-2-uji-v1.0.0.json`.
+  Aturan isinya: environment-rules "Prolog versi 2"; VO P01-P04
+  belum direkam, jadi durasinya perkiraan.
 - Enforcement is the existing render path, not a new orphan:
   `shotplan_check.py` is G-SHOT, called before contact sheets
   and render; a render-stage PASS writes the hash-bound bukti
@@ -171,7 +191,7 @@ nothing below decides a pending verdict.
   | `fungsi_kalimat` | Visual |
   |---|---|
   | `di-mana-ke-mana` | peta |
-  | `siapa` | kartu tokoh (data/tokoh, or pop-up on a map beat) |
+  | `siapa` | kartu tokoh: dua model, `kartu-layar-penuh` (data/tokoh) atau `kartu-di-peta` (di beat peta, menunggu desain Skipper) |
   | `hubungan-keluarga` | data/relasi (family tree) |
   | `angka-diperselisihkan` | data/klaim-banding |
   | `sebab-akibat` | data/rantai |
@@ -253,6 +273,59 @@ nothing below decides a pending verdict.
   not merely its duration. A route line gets a human at at least one
   end within the same block where the script supplies one; where it
   does not, the absence is recorded, not invented.
+
+## Narasi ke tampilan: aturan pilih [TEST]
+
+[Skipper 2026-12-29 11:45 WIB: "Ketika ada narasi A. Itu ditampilkan
+via still, atau acrion di map, dan berapa lama ... yang ingin aku
+kunci"] Satu kalimat narasi = satu beat. Baca tabel dari atas; baris
+pertama yang cocok yang dipakai. Isi tabel ini [TEST] sampai Skipper
+menguncinya. Angkanya tidak diulang di sini: lihat "Angka tampilan" di
+`MULAI-DI-SINI.md`. `fungsi_kalimat` di atas tetap dicatat.
+
+| # | Isi kalimat | Tampilan | Aksi | Masuk | Tahan | Keluar |
+|---|---|---|---|---|---|---|
+| 1 | Kalimat jembatan (JN), pembuka blok | Rel Timeline ke still blok | kamera masuk ke kartu, kartu membuka | awal blok | sampai kalimatnya habis | potong langsung |
+| 2 | Pasukan menyerang, mengepung, bertemu, menyerah | denah war/micro | blok pasukan; tanda kontak hanya bila VO menyebut bentrok | potong langsung | sepanjang kalimat | potong langsung |
+| 3 | Tokoh penting disebut pertama kali | kartu tokoh layar penuh | kartu turun ke plakat namanya | awal kalimat | sepanjang kalimat | potong langsung |
+| 4 | Siapa menguasai wilayah, wilayah jatuh | peta | wash pihak itu | kata nama pihak, sesudah kamera berhenti | 2-5 detik penuh | pudar, atau tepat di kata jatuhnya |
+| 5 | Pindah atau letak: "di", "ke", "dari" kota | peta | plakat kota tujuan, jalur menyala dari kota asal | kata nama kota tujuan | sampai beat habis | potong langsung |
+| 6 | Sungai, air, laut, gurun | peta | sungainya menyala | kata itu, walau namanya tidak disebut | sampai beat habis | potong langsung |
+| 7 | Klaim yang diperdebatkan, angka, daftar | scroll fact | satu kalimat pendek di bingkai | awal kalimat | sepanjang kalimat | potong langsung |
+| 8 | Orang biasa, kerja tangan, akibat, suasana | still layar penuh | gambar membesar pelan | awal kalimat | sepanjang kalimat | potong langsung |
+
+Aturan pendamping:
+
+- **Lama beat** = 0,3 detik sebelum suara + lama rekaman + 0,3 detik.
+  Sorot di kata terakhir butuh waktu dilihat: beat-nya ditambah, bukan
+  sorotnya dibuang.
+- **Kamera peta** bergerak sejak sekitar 0,5 detik dan selesai saat
+  sekitar 60-70% kalimat, supaya peta tidak membeku. Kalau kalimat itu
+  butuh wash, kamera selesai lebih awal karena wash menunggu kamera.
+- **Satu beat satu aksi utama.** Dua aksi = pecah kalimatnya jadi dua
+  beat di batas koma (`vo_potongan: true`).
+- **Dua beat berturut tidak memakai gambar yang sama.** Peta sesudah
+  peta memakai jarak kamera lain; still sesudah still memakai still lain.
+- **Tidak cocok dengan baris mana pun:** tulis `alasan_visual` dan
+  pakai baris 8. Jangan mengarang jenis tampilan baru.
+
+Contoh dari blok 5 dan prolog:
+
+| # | Narasi | Benar | Salah, dan sudah pernah terjadi |
+|---|---|---|---|
+| 1 | JN4 "In the city, the people who were left still had to eat." | kotak 1258 muncul saat kartu membuka | kotak 1251-1264 menutupi judul di timeline |
+| 2 | P04 "its caliph came out of the city" | 13 blok mengelilingi Baghdad, tanpa panah karena arahnya tidak terbukti | pasukan diam dijajarkan, atau cincin terbuka |
+| 3 | B5-02 "Hulagu's wife, Doquz Khatun, was a Christian" | kartu turun sampai 90% kalimat, berhenti di plakat nama | kartu berhenti di tengah kalimat lalu diam 4 detik |
+| 4 | B5-03 "So a Mongol queen had protected people" | wash Mongol memuat Irak, `tanggal_cerita: 1258-03` | wash Mongol 1258 tanpa Irak, Baghdad tampak di luar |
+| 5 | B5-10 "Hulagu gave al-Tusi a hilltop at Maragha, to the north" | jalur Baghdad ke Maragha menyala, plakat hanya di dua kota itu | semua kota berplakat, mata tidak tahu harus melihat ke mana |
+| 6 | B5-06 "It was water." | Tigris dan Efrat menyala di kata "water", beat ditahan 0,8 detik | peta hanya zoom, atau sorot mulai tepat saat beat dipotong |
+| 7 | B5-08 "How much damage Hulagu added is still argued." | scroll "The canals were already failing" | kerusakan digambar di peta seolah pasti |
+| 8 | B5-01 "somebody has to open the first shop" | still pedagang membuka toko, membesar 4% | still diam total 9,6 detik |
+
+Penolaknya: layar beku, sorot yang tidak sempat terlihat, wash salah
+tanggal, dan kota salah zaman ditolak `shotplan_check.py`, adapter, atau
+renderer. Yang TIDAK bisa ditolak mesin: baris mana yang cocok untuk satu
+kalimat. Itu diperiksa mata, beat demi beat.
 
 ## Zoom: continuous Vox, war/micro remain
 
@@ -503,6 +576,7 @@ Source/licence table for trial figures in this file:
   | cut | `lag_cut_detik` (cut vs VO onset) | +0.3 to +0.8 s after onset | [TEST] proposal (Fern/Vox median onset→cut 0.5/0.7 s); WARN G-SHOT 17 |
   | efek/panel entry | `lag_detik`, `konten_lag_detik` | entry −0.5 to +0.6 s of trigger word; content ≤1 s after entering | [TEST] house rule above; WARN G-SHOT 17 |
   | still/data panel | beat `lag_detik` | keyword lag −0.5…+1 s (this row only; the efek/panel row does not also judge it) | [LOCKED still ST-37] ep2+ ERROR beyond +1 s; below −0.5 s FAIL too (lane D2: a negative lag is not a pass); missing/non-numeric HELD at render |
+  | subtitle card | `subtitle_kartu[].mulai_detik` vs the first word spoken | ≤0.25 s (`vo_manifest.SUBTITLE_SELISIH_MAKS`) | [TEST] FAIL at render; times are filled by `isi_field_shotplan.py --waktu-subtitle`, never by letter count |
   | visual onset | measured in 05 | 0–300 ms after word onset, max 1 s | [TEST] 05 sync-rules, pointed to, not re-measured here |
 - [TEST 2026-12-25, Mayer pre-training/segmenting, lab context] Name
   before mechanism: a new actor/place/mechanism is named and shown
@@ -544,14 +618,17 @@ no stage restates another's rule.
   zoom out → travel the rail → next still fullscreen with the rail
   still visible → map. One whole parchment background sheet, never
   patched; the timeline appears only in transitions.
-  [2026-12-29] Order for block openings: Rel Timeline -> match-zoom block
-  tile -> world non-wash (rel-timeline-rules "Pembuka blok"; the older
-  "next still fullscreen -> map" order is SUPERSEDED). Whether the JN is
-  still spoken over the Rel and whether the 1.4 s limit still applies:
-  MENUNGGU VONIS SKIPPER, not decided here.
+  [Skipper 2026-12-29 09:34 WIB: "ketika ke still card, aku ingin
+  sampai fullscreen, jadi awalan block tetap gambar still"] Order for
+  block openings: Rel Timeline -> camera-only match-zoom into the block's
+  still card until the card fills the frame top to bottom -> the crop
+  opens left and right into the original landscape still (09:53 WIB
+  "jangan still framenya diperbesar") -> that still held -> hard cut
+  -> world non-wash (rel-timeline-rules "Pembuka blok").
 - [LOCKED Skipper 2026-12-23] Block opening: the JN summary is spoken
-  over the Rel motion, then the destination still, then the map
-  within 1.4 s. 3 s of silence only at act boundaries and after the
+  over the opening (Rel motion into the held still), then the map.
+  The old limit "map within 1.4 s" is dropped (Skipper 2026-12-29
+  10:37 WIB); the opening lasts as long as its JN needs. 3 s of silence only at act boundaries and after the
   heaviest block; the JN list is written at the episode head. A JN
   is never a map or a data sheet.
 - [LOCKED, date unknown] Rel checklist, five inputs — Background,
@@ -961,8 +1038,7 @@ Plan zoom kontinu wajib tangga panel dengan rasio langkah maks 3,2 dan
 upscale efektif maks 3,0 (angka checker, gate 04 cek_rasio_upscale_zoom);
 zoom world langsung ke region tanpa panel perantara FAIL. Panel
 perantara Mercator span<180 sah; panel world span≥180 juga
-Mercator (world DEM Mercator terkunci Skipper 2026-12-28;
-"panel world span≥180 robinson1920" SUPERSEDED).
+Mercator (world DEM Mercator terkunci Skipper 2026-12-28).
 mask_panel_ref sejajar jumlah panel. Mask dan panel ditempel
 menurut `proyeksi`/`bbox` entri manifest 03
 (asset-manifest-contract, bagian Georeferensi); mask Robinson dan
@@ -1117,3 +1193,14 @@ Opus yang tanpa vonis mata; sisanya tertunda (di bawah).
   contact/panah, aset baru (peta pecah 1264, banjir/es), tile
   blok 22, collage 24 tile, ukuran contact/ikon, pembersihan
   worktree lama.
+
+## Peta: fakta kota, sungai, jalan, nama alam (2026-12-29)
+
+Rumah aturan: environment-rules "Cek fakta peta dan label alam".
+Kewajiban planner untuk tiap beat peta zoom kontinu selain prolog:
+`data_blok.label_alam: true`; kota hanya dari data fakta peta dan
+hidup di tahun beat; kota dan sungai yang disebut VO ada di `labels`;
+`jalan` memakai aset yang terdaftar di data fakta. Salah fakta FAIL,
+belum dicek HELD. Dengan `label_alam` jumlah label tidak lagi
+diwajibkan 23: isi ditentukan oleh kota yang terbukti ada.
+Contoh lulus: shot manifest blok05 v1.2.0.

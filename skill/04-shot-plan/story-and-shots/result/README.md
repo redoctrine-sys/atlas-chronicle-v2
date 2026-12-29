@@ -27,7 +27,7 @@ reports, specs and the like).
 
 - [contoh bentuk saja: panel dummy, P-01 tahan belum bisa render]
   `shot-manifest/20261228-baghdad-story-and-shots-shot-manifest-prolog-contoh-inventaris-v3.0.0.json`
-  — contoh berlaku (CONTOH, bukan plan terkunci): zoom
+  — CONTOH BENTUK, bukan plan terkunci dan belum bisa dirender (panel dummy, P-01 `gerak: tahan` HELD): zoom
   kontinu dari_km = ke_km beat sebelumnya, deklarasi_layer,
   model_acuan + deklarasi_model_30s, environment_overlay,
   subtitle_kartu, base resep palet-v4, kontrak geometri

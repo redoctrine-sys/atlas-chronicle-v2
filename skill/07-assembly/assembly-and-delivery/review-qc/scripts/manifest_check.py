@@ -31,7 +31,9 @@ inputs, FINAL/ANIMATIC gate):
 - VO binding (--vo-manifest or manifest vo_manifest, required for
   FINAL): per line berkas basename, sha256 of the WAV, teks_kanon,
   durasi_dtk and jeda_sesudah_rancang against the 02 manifest unit;
-- Rel five inputs per block transition (first block exempt),
+- Rel five inputs per block transition (first block exempt), or a
+  segment whose render declaration proves the `rel_blok` opener at
+  the block's onset (ep2+; one definition with 04/05),
   peta_jenis recorded (data-sheet/still opening = WARN [TEST
   pending Skipper], never a silent decision), timed fase inside the
   block's time span, silence fase 3.0 s / quote fase 7.0 s, silence
@@ -92,7 +94,7 @@ Exit 0 pass, 1 validation failure (refuse, return to owner stage),
 2 cannot run, 3 incomplete (NOT MEASURED items; gate not passed).
 """
 import argparse, hashlib, importlib.util, json, math, pathlib, re
-import subprocess, sys, tempfile, wave
+import subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve()
 SKILL_ROOT = HERE.parents[4]  # skill/
 sys.path.insert(0, str(HERE.parents[2] / "creator" / "scripts"))
@@ -104,6 +106,13 @@ REQUIRED_GATES = ("shotplan_check", "constraint_check", "state_check",
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset/environment/creator/scripts"))
 from model_30s import cek_format_subtitle  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
+                       / "03-raw-asset" / "rel-timeline" / "creator"
+                       / "scripts"))
+import rel_blok  # noqa: E402  satu definisi pembuka blok 04/05/07
+sys.path.insert(0, str(SKILL_ROOT / "02-voice-over" / "vo-production"
+                       / "creator" / "scripts"))
+import audio_vo  # noqa: E402  WAV/MP3 sumber VO, satu definisi 02/07
 
 STYLE_KEYS = ("font", "font_size", "text_color", "plaque_color",
               "outline_px", "margin_lr_px", "margin_v_px", "alignment")
@@ -237,6 +246,24 @@ def parse_locked_rows(script_path, napas_dtk=2.5):
     return load_parse_naskah()(str(script_path), napas_dtk)
 
 
+def napas_manifest(man, base, vo_rel=None):
+    """Durasi [NAPAS] polos yang ditetapkan vo-manifest 02
+    (napas_dtk.nilai). Penggaris waktunya milik 02; angka 2,5 dtk hanya
+    warisan episode 1 dan dipakai bila manifest tidak menyebutnya."""
+    rel = vo_rel or (man or {}).get("vo_manifest")
+    if not rel:
+        return 2.5
+    p = pathlib.Path(rel)
+    if not p.is_absolute() and not p.exists():
+        p = pathlib.Path(base) / p
+    try:
+        n = json.loads(p.read_text(encoding="utf-8")).get("napas_dtk")
+    except (OSError, ValueError, AttributeError):
+        return 2.5
+    n = n.get("nilai") if isinstance(n, dict) else n
+    return float(n) if finite(n) and n > 0 else 2.5
+
+
 def parse_locked_script(script_path, napas_dtk=2.5):
     """-> {id_baris: teks_kanon} (kept for assembly_qc)."""
     return {r["id_baris"]: r["teks_kanon"]
@@ -290,6 +317,45 @@ def script_segments(script_path, rows):
     return [s for s in segments if s["line_ids"]], None
 
 
+JN_AKHIR = re.compile(r"JN\d+[a-z]*")
+
+
+def cakupan_naskah(man, segments, rows):
+    """-> (segments, rows) yang wajib ada di manifest ini.
+
+    Episode penuh = seluruh naskah. Klip satu atau beberapa blok
+    (cakupan klip-uji/sebagian, bukan FINAL) dinilai penuh untuk blok
+    yang disebutnya saja; baris yang hilang di dalam blok tetap FAIL.
+    Blok pertama boleh hanya berisi JN penutup blok sebelumnya, karena
+    JN itu diucapkan di atas pembuka blok sesudahnya."""
+    if man.get("cakupan") not in ("klip-uji", "sebagian") \
+            or (man.get("output") or {}).get("kind") == "FINAL" \
+            or not segments:
+        return segments, rows
+    blok = [b for a in man.get("acts") or [] for b in a.get("blocks") or []]
+    isi = {re.sub(r"\s+", " ", str(b.get("heading", ""))).strip():
+           [x.get("id") for x in b.get("lines") or []] for b in blok}
+    urut = list(isi)
+    hasil = []
+    for seg in segments:
+        if seg["heading"] not in isi:
+            continue
+        ids = seg["line_ids"]
+        if seg["heading"] == urut[0] and len(urut) > 1 \
+                and isi[urut[0]] == ids[-1:] and JN_AKHIR.fullmatch(ids[-1]):
+            ids = ids[-1:]
+        hasil.append({"heading": seg["heading"], "line_ids": ids})
+    mau = {i for seg in hasil for i in seg["line_ids"]}
+    # JN penutup blok terakhir milik pembuka blok berikutnya; klip yang
+    # berhenti sebelum pembuka itu boleh tidak memuatnya
+    if hasil and JN_AKHIR.fullmatch(hasil[-1]["line_ids"][-1]) \
+            and hasil[-1]["line_ids"][-1] not in isi[hasil[-1]["heading"]] \
+            and len(hasil[-1]["line_ids"]) > 1:
+        mau.discard(hasil[-1]["line_ids"][-1])
+        hasil[-1] = dict(hasil[-1], line_ids=hasil[-1]["line_ids"][:-1])
+    return hasil, [r for r in rows if r["id_baris"] in mau]
+
+
 def script_quotes(rows):
     """Verbatim quote texts from [QUOTE ...] markers in the script."""
     out = []
@@ -325,6 +391,87 @@ def episode_nomor(man):
         if isinstance(v, int) and not isinstance(v, bool):
             return v
     return None
+
+
+def pembuka_rel_blok(man, base):
+    """{blok: (onset_s, selesai_s)} segmen pembuka Rel Timeline yang terbukti dari
+    deklarasi render 05 (rel_blok.py, satu definisi 04/05/07; R-25).
+    Klaim di manifest saja tidak dihitung."""
+    out = {}
+    for seg in man.get("segments") or []:
+        if not isinstance(seg, dict) or not seg.get("deklarasi") \
+                or not finite(seg.get("onset_s")):
+            continue
+        q = pathlib.Path(seg["deklarasi"])
+        try:
+            dek = json.loads((q if q.is_absolute() else base / q)
+                             .read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(dek, dict) and rel_blok.urutan_sah(
+                dek.get("urutan_blok")) and dek.get("blok"):
+            mulai = float(seg["onset_s"])
+            out[_kunci_blok(dek["blok"])] = (
+                mulai, mulai + float(seg.get("durasi_s") or 0.0))
+    return out
+
+
+def fase_jeda_segmen(man, base):
+    """[{jenis,start,end,quote}] hening/kutipan yang terbukti dari
+    deklarasi render kartu quote 05 (detik episode)."""
+    out = []
+    for seg in man.get("segments") or []:
+        if not isinstance(seg, dict) or not seg.get("deklarasi") \
+                or not finite(seg.get("onset_s")):
+            continue
+        q = pathlib.Path(seg["deklarasi"])
+        try:
+            dek = json.loads((q if q.is_absolute() else base / q)
+                             .read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for f in (dek.get("fase_jeda") or []) \
+                if isinstance(dek, dict) else []:
+            out.append({"jenis": f["jenis"], "quote": f.get("quote"),
+                        "start": seg["onset_s"] + f["mulai_detik"],
+                        "end": seg["onset_s"] + f["selesai_detik"]})
+    return out
+
+
+def memuat_still_ai(man, base):
+    """True bila ada segmen still atau pembuka blok (still generatif)
+    menurut deklarasi render 05."""
+    for seg in man.get("segments") or []:
+        if not isinstance(seg, dict) or not seg.get("deklarasi"):
+            continue
+        q = pathlib.Path(seg["deklarasi"])
+        try:
+            dek = json.loads((q if q.is_absolute() else base / q)
+                             .read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(dek, dict) and (dek.get("mode_still") or dek.get("mode_data")
+                                      or dek.get("urutan_blok")):
+            return True
+    return False
+
+
+def cek_label_ai(man, base, placement):
+    """Label AI ada di kartu kredit dan deskripsi (keputusan Skipper
+    2026-12-29 10:37 WIB: tidak digambar di frame)."""
+    if not (placement and placement[0]) \
+            or not memuat_still_ai(man, base):
+        return []
+    return ["%s tidak menyebut gambar AI: tulis kalimat berisi kata "
+            "'AI' (label AI hanya di kredit dan deskripsi)" % nama
+            for nama, p in zip(("description", "credit_card"), placement)
+            if not re.search(r"\bAI\b", pathlib.Path(p).read_text(
+                encoding="utf-8"))]
+
+
+def _kunci_blok(b):
+    n = rel_blok.nomor_blok(b)
+    return str(b).strip().lower() if n is None else n
 
 
 def masalah_segments(man, base, want_final):
@@ -810,12 +957,15 @@ def main():
         elif man["script_sha256"] != sha:
             fail("script_sha256 mismatch vs locked script")
         try:
-            rows = parse_locked_rows(sp)
+            rows = parse_locked_rows(
+                sp, napas_manifest(man, base, a.vo_manifest))
         except SystemExit as e:
             fail(f"locked script unparseable by 02 parse_naskah: {e}")
         if rows:
-            quotes = script_quotes(rows)
             segments, seg_err = script_segments(sp, rows)
+            if not seg_err and not want_final:
+                segments, rows = cakupan_naskah(man, segments, rows)
+            quotes = script_quotes(rows)
             if seg_err:
                 fail(seg_err)
             elif segments is None:
@@ -889,11 +1039,28 @@ def main():
                         and finite(f.get("selesai_s")):
                     quote_fase_all.append((float(f["mulai_s"]),
                                            float(f["selesai_s"])))
+    # Pembuka Rel Timeline (R-25) membawa JN blok sebelumnya tanpa
+    # rel_in; buktinya deklarasi render segmen pembuka.
+    pembuka = pembuka_rel_blok(man, base)
+    for bi, (_, block) in enumerate(flat):
+        if bi and bi not in jn_ref and block.get("rel_in") is None \
+                and _kunci_blok(block.get("id")) in pembuka:
+            akhir = ((flat[bi - 1][1].get("lines") or [{}])[-1]).get("id")
+            if JN_AKHIR.fullmatch(str(akhir)):
+                jn_ref[bi] = akhir
     jn_ids = set(jn_ref.values())
 
     seen_ids, seen_image_hash, seen_still_hash = set(), {}, {}
     all_lines, all_fase = [], []  # dicts with block id + interval
     prev_lines_info = None  # [(line id, end)] of previous block
+    for f in fase_jeda_segmen(man, base):
+        all_fase.append(dict(f, block="segmen"))
+        if abs(f["end"] - f["start"] - FASE_DUR[f["jenis"]]) > TOL:
+            fail(f"segmen {f['jenis']} {f['end'] - f['start']:.2f}s != "
+                 f"{FASE_DUR[f['jenis']]}s")
+        if f["jenis"] == "quote" and rows and norm_text(
+                f["quote"] or "") not in [norm_text(q) for q in quotes]:
+            fail(f"kutipan segmen {f['quote']!r} != [QUOTE] naskah")
     for bi, (act_id, block) in enumerate(flat):
         bid = block.get("id", "?")
         lines = block.get("lines", [])
@@ -922,10 +1089,18 @@ def main():
         prev_lines_info = [(l.get("id"), iv[1])
                            for l, iv in zip(lines, intervals) if iv]
         rel = block.get("rel_in")
-        if rel is None and bi > 0:
+        buka, buka_akhir = pembuka.get(_kunci_blok(bid), (None, None))
+        if buka is not None and rel is None:
+            all_fase.append({"block": bid, "jenis": "jn", "start": buka,
+                             "end": buka_akhir, "quote": None})
+        if buka is not None and abs(buka - float(onset_b)) > TOL:
+            fail(f"{bid}: segmen pembuka Rel Timeline mulai {buka}s, "
+                 f"bukan di awal blok {onset_b}s")
+        if rel is None and bi > 0 and buka is None:
             fail(f"{bid}: rel_in missing (Rel at every block "
                  "transition; merging blocks to skip it FAILs the "
-                 "script-heading check)")
+                 "script-heading check) dan tidak ada segmen pembuka "
+                 "rel_blok berdeklarasi render untuk blok ini")
         quote_fase = []
         if rel is not None:
             for k in REL_FILES:
@@ -1083,8 +1258,7 @@ def main():
                 pause = 0.0
             if line.get("vo_file") and exists(line["vo_file"]):
                 try:
-                    with wave.open(str(resolve(line["vo_file"])),
-                                   "rb") as w:
+                    with audio_vo.buka(resolve(line["vo_file"])) as w:
                         real = w.getnframes() / w.getframerate()
                     if abs(real - dur) > TOL:
                         fail(f"{lid}: duration_s {dur} != real WAV "
@@ -1339,7 +1513,9 @@ def main():
                      "has no script silence marker (ordinary transition "
                      "silence is forbidden ep2+)")
     if vo_units:
-        for lid in sorted(set(vo_units) - seen_ids):
+        dinilai = set(vo_units) if not rows else \
+            set(vo_units) & {r["id_baris"] for r in rows}
+        for lid in sorted(dinilai - seen_ids):
             fail(f"{lid}: in VO manifest, missing from assembly "
                  "manifest")
     if not seen_ids:
@@ -1403,6 +1579,11 @@ def main():
     for msg in used["warns"]:
         print("WARN", msg)
     placement = placement_paths(a, audio, base, resolve, fail)
+    for msg in cek_label_ai(man, base, placement):
+        if want_final:
+            fail(msg)
+        else:
+            print("WARN", msg, "(ANIMATIC; FINAL would FAIL)")
     check_credits(audio, base, resolve, want_final, fail, nm,
                   used["used_files"], used["used_ids"], placement)
     if fails:

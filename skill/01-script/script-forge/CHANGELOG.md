@@ -5,6 +5,20 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.2.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Rumah script-forge = folder ini saja; buku janji per blok (baris tanam, baris bayar).
+- Why: R-39, disetujui Skipper 2026-12-29 10:51 WIB. Empat kegagalan pembuka §5.5 salinan lokal v3.1.1 belum dipindah: berkasnya hanya di PC Skipper.
+- Tests: teks saja
+
+## [4.1.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Naskah terkunci Baghdad v2.10.0 masuk result, salinan byte persis.
+- Why: Tahap 02, 04, dan 07 mengikat sha256 naskah; tanpa filenya rantai tidak bisa dijalankan dari repo.
+- Tests: sha256 sama dengan berkas kuncian.
+
 ## [4.1.1] - 2026-12-26
 
 - Who: Kowalski, applying Opus fix-review findings (lane B

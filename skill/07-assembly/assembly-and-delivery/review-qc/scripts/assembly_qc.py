@@ -55,7 +55,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
 from model_30s import cek_format_subtitle
 from cue_rules import (MAX_CHARS, MAX_LINES, MAX_CPS, MIN_DUR, MAX_DUR,
                        GAP_FRAMES, MIN_WORDS_LINE, norm_text)
-from manifest_check import (parse_locked_rows, audio_used,
+from manifest_check import (parse_locked_rows, script_segments,
+                            cakupan_naskah, audio_used,
                             check_credits, placement_paths,
                             FPS_KANONIK, masalah_lima_vonis)
 
@@ -231,6 +232,9 @@ def check_script(script_path, man):
                         f"!= locked script {sha[:12]}…")
     try:
         rows = parse_locked_rows(script_path)
+        segments, salah = script_segments(script_path, rows)
+        if not salah:
+            rows = cakupan_naskah(man, segments, rows)[1]
         script_lines = {r["id_baris"]: r["teks_kanon"] for r in rows}
     except SystemExit as e:
         problems.append(f"locked script unparseable by 02 parse_naskah: {e}")

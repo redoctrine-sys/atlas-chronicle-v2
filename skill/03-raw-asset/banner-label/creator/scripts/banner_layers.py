@@ -49,6 +49,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coa_placement import (check_coa_placement,  # noqa: E402
                            coa_bbox_centered, fit_coa_size)
 
+sys.path.append(str(Path(__file__).resolve().parents[3]
+                    / "shield" / "creator" / "scripts"))
+
 # Awal zona pasukan (fraksi tinggi kanvas): di bawah garis
 # ini figur pemegang bendera, di atasnya zona bendera.
 # Diukur dari base tiap bentuk (kepala pasukan mulai
@@ -64,9 +67,8 @@ _SHIELD_RESULT = (Path(__file__).resolve().parents[3]
 
 def shield_file(party):
     """Token shield pihak dari aset shield terkunci."""
-    return _SHIELD_RESULT / (
-        "20261226-baghdad-shield-"
-        f"{party}-flag-coa-alpha.png")
+    from shield_flag_coa import out_name  # nama token dari pemiliknya
+    return _SHIELD_RESULT / out_name(party)
 
 
 def cloth_bbox(img, shape):

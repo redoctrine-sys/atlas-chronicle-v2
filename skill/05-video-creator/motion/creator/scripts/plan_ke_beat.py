@@ -69,7 +69,7 @@ warna_rgb,durasi_detik?} menjadi sekuens.banner[] —
 xy_panel per panel dari lonlat, mulai_detik jejak dari
 kata_ts kata_pemicu (estimated dinyatakan), warna jejak
 dari jejak.warna_rgb atau deklarasi_warna.wash pihak.
-Peran data dan still non-fullscreen bukan beat renderer ini: unmapped di
+Still non-fullscreen bukan beat renderer ini: unmapped di
 report.
 
 Exit: 0 semua beat peta terpetakan bersih (final), 2 output
@@ -79,6 +79,7 @@ G-SHOT tidak cocok / final tanpa bukti.
 """
 import argparse
 import json
+import os
 import math
 import pathlib
 import re
@@ -111,10 +112,16 @@ from tier_render import canonical_negara  # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 import ikon_gambar  # noqa: E402
 import kemampuan_renderer as _kemampuan  # noqa: E402  satu sumber gate+adapter
-for _k in ("rel-timeline", "troop"):
+for _k in ("rel-timeline", "troop", "data-sheets", "still"):
     sys.path.insert(0, str(SKILL / "03-raw-asset" / _k / "creator"
                            / "scripts"))
+import data_pakai  # noqa: E402
 import rel_blok  # noqa: E402
+import still_pakai  # noqa: E402
+import legend_pakai  # noqa: E402
+import fakta_peta  # noqa: E402
+from renderer_opsi_c import cek_peran_kota  # noqa: E402
+import troop_pakai  # noqa: E402
 from troop_pakai import validasi_blok  # noqa: E402
 from asset_manifest import verify_asset_file  # noqa: E402
 from mask_geo import cek_bbox_plan, cek_geo, geo_dari_entri  # noqa: E402
@@ -156,6 +163,11 @@ def _num(x):
 def _merc(lat):
     return math.log(math.tan(math.pi / 4
                              + math.radians(lat) / 2))
+
+
+# Bingkai war/micro boleh membesarkan gambar base paling banyak segini
+# sebelum tampak buram [TEST].
+BINGKAI_MAKS = 1.35
 
 
 def xy_dari_lonlat(lon, lat, bbox, ukuran=UKURAN_FRAME):
@@ -245,6 +257,9 @@ def load_assets(paths):
     return assets
 
 
+SOROT_TAHAN_MIN = 0.7  # detik sorot tetap menyala sebelum potong [TEST]
+
+
 class Adapter:
     def __init__(self, plan, vo_units=None, assets=None,
                  mode="final"):
@@ -277,6 +292,8 @@ class Adapter:
             raise TolakBeat(f"{kode}: {label} {ref!r} status "
                             f"{status} di manifest 03: tidak "
                             "bisa dipakai")
+        if entry.get("penanda") is True:
+            status = "penanda"  # kotak UJI: tidak pernah final
         if status != "locked":
             msg = (f"{kode}: {label} {ref!r} status {status} "
                    f"({entry.get('status')!r}) belum dikunci")
@@ -292,7 +309,7 @@ class Adapter:
             raise TolakBeat(f"{kode}: {label} {ref!r} tanpa "
                             "path/name di manifest 03")
         if "name" in entry and "id" not in entry:
-            path = str(manifest_dir / path)
+            path = os.path.abspath(manifest_dir / path)
         return path, entry, status
 
     def resolve_banner(self, kode, pihak, field, ref):
@@ -322,6 +339,20 @@ class Adapter:
     def _asal(self, asal, ref, path, status, jenis):
         asal.append({"ref": ref, "path": path,
                      "status": status, "jenis": jenis})
+
+    def _label_ai(self, kode, ref):
+        """label_ai gambar AI dari manifest 03; None untuk gambar
+        lain. Gambar AI tanpa tulisan itu: renderer mencap pelatnya."""
+        entri = self.assets[ref][0]
+        galat = still_pakai.cek_label_ai(entri, ref)
+        if galat:
+            self.report["held"].append(
+                f"{kode}: {galat[0]}; HELD, bukan FINAL")
+            if self.mode != "uji":
+                raise TolakBeat(f"{kode}: {galat[0]}")
+            return None
+        return (entri.get("label_ai") or {"cap": True}) \
+            if still_pakai.gambar_ai(entri) else None
 
     # --- potongan terhitung ---
     def subtitle(self, kode, beat):
@@ -357,6 +388,22 @@ class Adapter:
                 f"{kode}: subtitle gap-fill {gap} kartu kosong "
                 "(jeda antar/sesudah kartu detik tetap)")
         return out
+
+    def _cek_sebelum_render(self, kode, sekuens):
+        """Syarat renderer yang tidak butuh menggambar frame, satu
+        definisi di grammar. Pustaka/font tidak ada = tidak diukur,
+        bukan lolos."""
+        try:
+            import grammar_temporal_30s as grammar
+            grammar.cek_sebelum_render(dict(sekuens, mode_uji=False))
+        except (ImportError, OSError) as e:
+            self.report["not_measured"].append(
+                f"{kode}: syarat sebelum render tidak diukur: {e}")
+        except ValueError as e:
+            if "[BELUM ADA] font" not in str(e):
+                raise TolakBeat(f"{kode}: {e}")
+            self.report["not_measured"].append(
+                f"{kode}: syarat sebelum render tidak diukur: {e}")
 
     def chip(self, kode, beat):
         furn = beat.get("furniture") or []
@@ -402,14 +449,39 @@ class Adapter:
         """(detik lokal beat, estimated) dari kata_ts 02."""
         norm = lambda w: str(w).strip(".,;:!?\"'").lower()  # noqa: E731
         target = [norm(w) for w in str(kata).split()]
-        offset = 0.0
+        # Suara mulai di `vo_mulai_detik`, atau di kartu pertama (sama
+        # dengan perakit 07), bukan di detik 0 beat.
+        kartu = beat.get("subtitle_kartu") or [{}]
+        if beat.get("vo_potongan"):  # lewati kartu beat sebelumnya
+            kartu = [k for k in kartu if str(k.get("teks"))
+                     in str(beat.get("vo"))] or kartu
+        offset = beat.get("vo_mulai_detik")
+        if offset is None:
+            offset = kartu[0].get("mulai_detik") or 0.0
+        offset, pertama = float(offset), True
         for code in beat.get("baris") or []:
             unit = self.vo_units.get(code)
             if unit is None:
                 break
             kata_ts = unit.get("kata_ts") or []
             words = [norm(k.get("kata", "")) for k in kata_ts]
-            for i in range(len(words) - len(target) + 1):
+            awal = 0
+            if beat.get("vo_potongan") and pertama and words:
+                # Satu baris VO dibagi dua beat (`vo_potongan: true`):
+                # detik lokal dihitung dari kata pertama beat ini,
+                # bukan dari awal baris.
+                buka = [norm(w) for w in
+                        str(beat.get("vo") or "").split()][:3]
+                awal = next((i for i in range(1, len(words))
+                             if buka and words[i:i + len(buka)] == buka),
+                            0 if words[:len(buka)] == buka else None)
+                if awal is None:
+                    raise TolakBeat(
+                        f"{kode}: vo_potongan, tetapi awal vo beat tidak "
+                        f"ada di kata_ts {code}")
+                offset -= float(kata_ts[awal]["mulai_s"])
+            pertama = False
+            for i in range(awal, len(words) - len(target) + 1):
                 if words[i:i + len(target)] == target:
                     est = kata_ts[i].get("ts_sumber") \
                         == "estimated"
@@ -417,8 +489,26 @@ class Adapter:
                         kata_ts[i]["mulai_s"]), 3), est)
             offset += float(unit.get("durasi_dtk") or 0) \
                 + float(unit.get("jeda_sesudah_rancang") or 0)
-        # Tanpa kata_ts: proporsional posisi kata di vo beat,
-        # dinyatakan estimated (pola adapter_04_05 bind).
+        # Tanpa kata_ts: letak kata di kartu subtitle yang memuatnya
+        # (kartu mengikuti rekaman VO), lalu proporsional di vo beat.
+        # Keduanya dinyatakan estimated.
+        for k in beat.get("subtitle_kartu") or []:
+            if beat.get("vo_potongan") and str(
+                    k.get("teks")) not in str(beat.get("vo")):
+                continue  # kartu bersambung dari beat sebelumnya
+            m = re.search(r"(?<!\w)" + re.escape(str(kata)) + r"(?!\w)",
+                          str(k.get("teks") or ""), re.I)
+            if m and _num(k.get("mulai_detik")) \
+                    and _num(k.get("selesai_detik")):
+                detik = round(k["mulai_detik"] + m.start()
+                              / max(len(k["teks"]), 1)
+                              * (k["selesai_detik"]
+                                 - k["mulai_detik"]), 3)
+                self.report["warnings"].append(
+                    f"{kode}: disebut_vo_detik kata {kata!r} estimated "
+                    f"dari kartu subtitle {detik}s (kata_ts VO 02 "
+                    "tidak ada)")
+                return detik, True
         vo = beat.get("vo") or ""
         m = re.search(r"(?<!\w)" + re.escape(str(kata))
                       + r"(?!\w)", vo, re.I)
@@ -433,6 +523,25 @@ class Adapter:
             f"estimated proporsional {detik}s (kata_ts VO 02 "
             "tidak ada/tidak cocok)")
         return detik, True
+
+    def hilang_di_kata(self, kode, beat, area, kata):
+        """Wash mulai pudar tepat di `kata` VO (prolog P04:
+        "surrendered"). Tampil penuh 2-5 detik tetap berlaku (vonis 4):
+        di luar itu shot plan yang diatur ulang, bukan aturannya."""
+        import grammar_temporal_30s as grammar
+        z = beat.get("zoom") or {}
+        settle = 1 / FPS_KANONIK if z.get("gerak") == "tahan" else \
+            float(z.get("mulai_detik") or 0) \
+            + float(z.get("durasi_detik") or 0)
+        detik, _est = self.disebut_vo(kode, beat, kata)
+        lama = round(detik - grammar.timing_wash(area, settle)[
+            "penuh_detik"], 3)
+        if not 2 <= lama <= 5:
+            raise TolakBeat(
+                f"{kode}: wash {area['negara']!r} padam di kata {kata!r} "
+                f"= {lama} detik sesudah penuh, wajib 2-5 detik")
+        area["hilang_setelah_detik"] = lama
+        area["padam_di_kata"] = kata
 
     def geometri(self, kode, beat, asal):
         """labels/pin/jalan inline atau dataset_geometri_ref."""
@@ -461,6 +570,41 @@ class Adapter:
             raise TolakBeat(f"{kode}: dataset {ref!r} bukan "
                             "objek {{labels,pin,jalan}}")
         return ds
+
+    def _bingkai(self, kode, beat, p, entry):
+        """panel.bingkai_px [x0,y0,x1,y1]: kamera war/micro memotret
+        sebagian gambar base (berkasnya tidak diubah), misalnya untuk
+        membuang sambungan gambar di tepi. -> panel dengan bbox bagian
+        itu, jadi kota, label, dan pasukan ikut bergeser benar."""
+        b = p["bingkai_px"]
+        W, H = entry.get("panel_px") or UKURAN_FRAME
+        if (beat.get("zoom") or {}).get("jenis") not in ("war", "micro"):
+            raise TolakBeat(f"{kode}: bingkai_px hanya untuk war/micro")
+        if not (isinstance(b, (list, tuple)) and len(b) == 4
+                and all(_num(v) for v in b)
+                and 0 <= b[0] < b[2] <= W and 0 <= b[1] < b[3] <= H) \
+                or abs((b[2] - b[0]) * 9 - (b[3] - b[1]) * 16) > 32:
+            raise TolakBeat(f"{kode}: bingkai_px {b!r} wajib 16:9 di dalam "
+                            f"gambar {W}x{H}")
+        if UKURAN_FRAME[0] / (b[2] - b[0]) > BINGKAI_MAKS:
+            raise TolakBeat(
+                f"{kode}: bingkai_px memperbesar gambar lebih dari "
+                f"{BINGKAI_MAKS} kali; akan buram")
+        if beat.get("mask") or beat.get("jalan") or p.get("sungai_ref"):
+            raise TolakBeat(f"{kode}: bingkai_px belum mendukung wash, "
+                            "jalan, atau lapis sungai")
+        x0, y0, x1, y1 = p["bbox"]
+
+        def my(lat):
+            return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+
+        def lat(py):
+            m = my(y1) + (my(y0) - my(y1)) * py / H
+            return math.degrees(2 * math.atan(math.exp(m)) - math.pi / 2)
+        lon = (x1 - x0) / W
+        bbox = [x0 + b[0] * lon, lat(b[3]), x0 + b[2] * lon, lat(b[1])]
+        return dict(p, bbox=bbox, span_deg=round(bbox[2] - bbox[0], 6),
+                    bingkai_px=[float(v) for v in b])
 
     def panel(self, kode, beat, asal):
         panel = beat.get("panel")
@@ -533,6 +677,9 @@ class Adapter:
                     "bukan permintaan Skipper, status TEST")
             self._asal(asal, p["base_ref"], path, status,
                        "panel-base")
+            if p.get("bingkai_px") is not None:
+                p = self._bingkai(kode, beat, p, entry)
+                span = p["span_deg"]
             sungai_path = None
             if p.get("sungai_ref"):
                 sungai_path, _se, sstatus = self.resolve(
@@ -558,6 +705,8 @@ class Adapter:
                 "lebar_px": (entry.get("panel_px") or
                              [p.get("lebar_px")])[0],
                 "anchor_lonlat": list(p["anchor_lonlat"]),
+                **({"bingkai_px": p["bingkai_px"]}
+                   if p.get("bingkai_px") else {}),
                 "anchor_xy": xy_dari_lonlat_panel(
                     p["anchor_lonlat"][0],
                     p["anchor_lonlat"][1], p),
@@ -640,8 +789,14 @@ class Adapter:
                     "hilang_setelah_detik":
                         w["hilang_setelah_detik"],
                     "status_kunci": MASK_STATUS_KUNCI}
+            if w.get("kata_pemicu_hilang"):
+                self.hilang_di_kata(kode, beat, area,
+                                    w["kata_pemicu_hilang"])
             mpr = mr.get("mask_panel_ref")
             if mpr is not None:
+                if len(mpr) == 1 and len(panel) == 2 \
+                        and panel[0] == panel[1]:
+                    mpr = list(mpr) * 2  # peta diam satu panel
                 if len(mpr) != len(panel):
                     raise TolakBeat(
                         f"{kode}: mask_panel_ref {negara!r} "
@@ -665,6 +820,114 @@ class Adapter:
             out.append(area)
         return out
 
+    def _jalan_sorot(self, kode, beat, s):
+        """{dari, ke, kata_pemicu} -> jalur menyala antarkota lewat
+        ruas data fakta; kota tujuan wajib disebut VO beat ini."""
+        db = beat.get("data_blok") or {}
+        titik = fakta_peta.rute(db.get("wilayah"), s.get("dari"),
+                                s.get("ke"))
+        if not titik:
+            raise TolakBeat(f"{kode}: jalan.sorot {s.get('dari')!r} ke "
+                            f"{s.get('ke')!r}: tidak ada ruas yang "
+                            "menghubungkannya di data fakta peta")
+        if s["ke"] not in fakta_peta.kota_disebut(beat.get("vo")):
+            raise TolakBeat(f"{kode}: jalan.sorot ke {s['ke']} yang tidak "
+                            "disebut narasi beat ini")
+        detik, _est = self.disebut_vo(kode, beat, s.get("kata_pemicu"))
+        z = beat.get("zoom") or {}
+        settle = float(z.get("mulai_detik") or 0) + float(
+            z.get("durasi_detik") or 0)
+        return {"dari": s["dari"], "ke": s["ke"], "titik": titik,
+                "mulai_detik": max(detik, settle),
+                "durasi_detik": float(s.get("durasi_detik", 1.5))}
+
+    def _sungai_sorot(self, kode, beat, labels):
+        """Sungai yang disebut VO menyala sejak namanya diucapkan.
+        VO yang menunjuk sungai tanpa nama ("It was water"):
+        `sungai_sorot: [{"sungai": "Tigris", "kata_pemicu": "water"}]`."""
+        if not (beat.get("data_blok") or {}).get("label_alam"):
+            return []
+        out = []
+        ada = {fakta_peta.nama_sungai(l["teks"]) for l in labels
+               if l["kelas"] == "sungai"}
+        for s in beat.get("sungai_sorot") or []:
+            if s.get("sungai") not in ada:
+                raise TolakBeat(f"{kode}: sungai_sorot "
+                                f"{s.get('sungai')!r} tidak berlabel di "
+                                "peta beat ini")
+            detik, _est = self.disebut_vo(kode, beat,
+                                          s.get("kata_pemicu"))
+            lama = float(s.get("durasi_detik", 1.5))
+            if detik + lama + SOROT_TAHAN_MIN > beat["durasi_detik"]:
+                raise TolakBeat(
+                    f"{kode}: sungai_sorot mulai {detik} + {lama} detik "
+                    f"tidak sempat terlihat (tahan {SOROT_TAHAN_MIN} "
+                    "detik): panjangkan beat atau percepat sorotnya")
+            out.append({"nama": s["sungai"], "mulai_detik": detik,
+                        "durasi_detik": lama,
+                        "titik": fakta_peta.data()["sungai"]
+                        [s["sungai"]]["titik"]})
+        for l in labels:
+            n = fakta_peta.nama_sungai(l["teks"])
+            if l["kelas"] == "sungai" and fakta_peta.disebut(
+                    n, beat.get("vo")):
+                detik, _est = self.disebut_vo(kode, beat, n)
+                out.append({"nama": n, "mulai_detik": detik,
+                            "durasi_detik": 1.5,
+                            "titik": fakta_peta.data()["sungai"][n]
+                            ["titik"]})
+        return out
+
+    def _label_fakta(self, kode, beat, labels, panel):
+        """Label beat ber-label_alam (environment-rules "Cek fakta
+        peta dan label alam"): nama alam dari data (label_alam.py),
+        label sungai ditaruh di garisnya, sorot hanya subjek dan kota
+        yang disebut VO, kota lain tinta gelap tanpa plakat."""
+        db, out = beat["data_blok"], []
+        salah, belum = fakta_peta.cek_kota(
+            labels, int(beat.get("tahun_layar") or 0), beat.get("vo"))
+        if salah:
+            raise TolakBeat(f"{kode}: " + "; ".join(salah))
+        if belum and self.mode != "uji":
+            raise TolakBeat(f"{kode}: " + "; ".join(belum))
+        self.report["warnings"] += [f"{kode}: {b}" for b in belum]
+        disebut = set(fakta_peta.kota_disebut(beat.get("vo")))
+        bbox = panel[-1]["bbox"]
+        for l in labels:
+            l = dict(l)
+            if l["kelas"] in ("geografi", "pegunungan", "laut", "danau"):
+                continue
+            if l["kelas"] == "sungai":
+                n = fakta_peta.nama_sungai(l["teks"])
+                t = fakta_peta.tempat_sungai(
+                    n, bbox, l.get("lonlat"), wilayah=db.get("wilayah"),
+                    kota=[k["lonlat"] for k in labels
+                          if k["kelas"].startswith("kota-")]) \
+                    if n in fakta_peta.data()["sungai"] else None
+                if t is None:
+                    self.report["warnings"].append(
+                        f"{kode}: label sungai {n} tidak digambar: garis "
+                        "bernama itu tidak ada di layar akhir")
+                    continue
+                l.update(lonlat=t[0], sudut=t[1], set="bersama",
+                         tinta="alam")
+                if fakta_peta.disebut(n, beat.get("vo")):
+                    l["skala"] = 1.2
+                l.pop("sudut_tactical", None)
+            elif l["kelas"].startswith("kota-"):
+                if rel_blok.blok_prolog(self.plan.get("blok")):
+                    # plakat semua kota besar milik model prolog
+                    out.append(l)
+                    continue
+                n = fakta_peta.nama_baku(l["teks"])
+                l["sorot"] = l["teks"] == db.get("subjek_kota") \
+                    or n in disebut
+                l["tinta"] = "gelap"
+                if n in disebut and l["teks"] != db.get("subjek_kota"):
+                    l.update(bertahan=True, skala=1.15)
+            out.append(l)
+        return out
+
     def labels_pin_jalan(self, kode, beat, geo, panel, asal):
         labels_in = geo.get("labels")
         if labels_in is None:
@@ -672,6 +935,11 @@ class Adapter:
                 f"{kode}: labels[] geometri hilang; 23 label "
                 "tidak dikarang adapter")
         labels = []
+        if (beat.get("data_blok") or {}).get("label_alam"):
+            labels_in = self._label_fakta(kode, beat, labels_in, panel)
+        salah = cek_peran_kota(labels_in)
+        if salah:
+            raise TolakBeat(f"{kode}: " + "; ".join(salah))
         for lab in labels_in:
             if lab.get("kelas") not in KELAS_LABEL:
                 raise TolakBeat(
@@ -708,7 +976,8 @@ class Adapter:
                         else "kanan"),
                     "xy_panel": xy, "xy_panel_tactical": xy_t}
             for f in ("sudut", "sudut_tactical", "tinggi",
-                      "tinggi_tactical", "bertahan"):
+                      "tinggi_tactical", "bertahan", "sorot",
+                      "tinta", "skala", "tampil_sejak_span"):
                 if lab.get(f) is not None:
                     item[f] = lab[f]
             # Banner-nama country label (vonis Skipper
@@ -717,6 +986,11 @@ class Adapter:
             # sudah ada (lonlat di atas), mengganti font
             # teks polos negara; wilayah/laut tetap teks.
             bn = lab.get("banner_nama")
+            if _kemampuan.negara_tanpa_plakat(lab, beat.get("zoom")):
+                raise TolakBeat(
+                    f"{kode}: label negara {lab['teks']!r} tanpa "
+                    "banner_nama di zoom kontinu (juga dari "
+                    "dataset_geometri_ref; vonis 2026-12-28 17:06)")
             if bn is not None:
                 if lab["kelas"] != "negara":
                     raise TolakBeat(
@@ -758,7 +1032,10 @@ class Adapter:
             labels.append(item)
         min_frame = min(p["frame_km"] for p in panel)
         if min_frame < FRAME_KM_KAYA \
-                and len(labels) < LABEL_KAYA_MIN:
+                and len(labels) < LABEL_KAYA_MIN \
+                and (beat.get("zoom") or {}).get("jenis") not in (
+                    "war", "micro") \
+                and not (beat.get("data_blok") or {}).get("label_alam"):
             raise TolakBeat(
                 f"{kode}: label {len(labels)} < "
                 f"{LABEL_KAYA_MIN} pada frame_km "
@@ -785,8 +1062,9 @@ class Adapter:
                     "xy_panel": xy, "xy_panel_tactical": xy}
             if p.get("tinggi_tactical") is not None:
                 item["tinggi_tactical"] = p["tinggi_tactical"]
-            if p.get("bertahan") is not None:
-                item["bertahan"] = p["bertahan"]
+            for f in ("bertahan", "tampil_sejak_span"):
+                if p.get(f) is not None:
+                    item[f] = p[f]
             pin.append(item)
         jalan = None
         if geo.get("jalan"):
@@ -798,7 +1076,7 @@ class Adapter:
                     "bukan ditempel statis")
             path, _e, status = self.resolve(
                 kode, "jalan aset_ref", j.get("aset_ref"))
-            beda = cek_bbox_plan(j["bbox"], _e, "jalan")
+            beda = cek_bbox_plan(j["bbox"], _e, "jalan", wajib=True)
             if beda:
                 raise TolakBeat(f"{kode}: {beda[0]}")
             self._asal(asal, j["aset_ref"], path, status,
@@ -806,6 +1084,9 @@ class Adapter:
             jalan = {"aset": path, "aset_ref": j["aset_ref"],
                      "bbox": list(j["bbox"]),
                      "set": j.get("set", "region")}
+            if j.get("sorot"):
+                jalan["sorot"] = [self._jalan_sorot(kode, beat, s)
+                                  for s in j["sorot"]]
             lama = j.get("sebelumnya")
             if lama:
                 # Jalan region yang padam saat jalan tactical
@@ -924,13 +1205,14 @@ class Adapter:
             raise TolakBeat(f"{kode}: " + "; ".join(galat))
         rel = beat["rel_blok"]
         asal, path = [], {}
-        for k in ("timeline", "tile", "world"):
+        for k in (r[:-4] for r in rel_blok.ref_wajib(beat)):
             p, _e, status = self.resolve(
                 kode, f"rel_blok {k}_ref", rel[k + "_ref"],
                 held_test=True)
             path[k] = p
             self._asal(asal, rel[k + "_ref"], p, status,
                        f"rel-blok-{k}")
+        path["label_ai"] = self._label_ai(kode, rel["tile_ref"])
         ep = rel_blok.episode_data.cari(self.plan)[0]
         galat = rel_blok.validasi_path(
             rel_blok.nomor_blok(blok, ep), path["timeline"],
@@ -938,17 +1220,74 @@ class Adapter:
         if galat:
             raise TolakBeat(f"{kode}: " + "; ".join(galat))
         kepala = self._kepala(kode)
+        tetangga = self._kartu_tetangga(
+            kode, rel_blok.nomor_blok(blok, ep), ep, asal, rel)
         kepala["episode_id"] = ep["episode_id"]
         if self.plan.get("tahun_episode") is not None:
             kepala["tahun_episode"] = self.plan["tahun_episode"]
         kepala.update({
             "blok": blok, "urutan_blok": list(beat["urutan_blok"]),
-            "rel_blok": dict(rel, **path),
+            "rel_blok": dict(rel, tetangga=tetangga,
+                             tetangga_ai=self.tetangga_ai, **path),
             "durasi_detik": float(beat["durasi_detik"]),
             "asal_aset": asal})
-        if beat.get("tahun_layar") is not None:
-            self.tahun_prev = beat["tahun_layar"]
+        # Kotak tahun: tidak ada selama timeline (di sana judul episode
+        # berada di tempat kotak itu), lalu tahun blok sejak kartu mulai
+        # membuka. Tahun = tahun_layar pertama di plan blok ini.
+        tahun = next((b["tahun_layar"] for b in self.plan.get("beats") or []
+                      if b.get("tahun_layar") is not None), None)
+        kepala["chip"] = [] if tahun is None else [{
+            "detik": rel_blok.detik_chip(rel["fase"]),
+            "teks": str(tahun), "tahun_berubah": False}]
         return kepala
+
+    def _kartu_tetangga(self, kode, n, ep, asal, rel):
+        """{blok: path} still card lain di collage, dari manifest 03.
+        Kartu tanpa still tepat satu hanya bisa digambar dari piksel
+        collage yang diperbesar: buram, jadi final menolaknya."""
+        ada, kurang, belum_kunci = {}, [], 0
+        self.tetangga_ai = []  # kartu buatan AI: renderer mencap pelat
+        nama = {str(ref): os.path.basename(str(ref))
+                for ref in self.assets}
+        for m in rel_blok.kartu_lain(n, ep):
+            if m == "P" and "world_ref" in rel:
+                continue  # kartu prolog = peta dunia beat ini
+            # Pembuka tanpa peta dunia tetap menampilkan kartu prolog.
+            mengandung, akhir = (rel_blok.PETA_PROLOG, "-uji.png") \
+                if m == "P" else (ep["still_card_mengandung"],
+                                  "-blok%02d.png" % m)
+            cocok = [ref for ref, f in nama.items()
+                     if mengandung in f
+                     and f.endswith(akhir) and classify_status(
+                         self.assets[ref][0].get("status"))
+                     not in ("superseded", "unclassified")]
+            if len(cocok) != 1:
+                kurang.append(m)
+                continue
+            entry, folder = self.assets[cocok[0]]
+            path = entry_path(entry)
+            if "name" in entry and "id" not in entry:
+                path = os.path.abspath(folder / path)
+            status = classify_status(entry.get("status"))
+            belum_kunci += status != "locked"
+            ada[str(m)] = path
+            if still_pakai.gambar_ai(entry):
+                self.tetangga_ai.append(str(m))
+            self._asal(asal, cocok[0], path, status,
+                       "rel-blok-tetangga")
+        for jumlah, teks in (
+                (len(kurang), "kartu tetangga %s tanpa tepat satu "
+                 "still-card di manifest 03: digambar buram dari "
+                 "collage" % kurang),
+                (belum_kunci, "%d still-card tetangga belum dikunci"
+                 % belum_kunci)):
+            if not jumlah:
+                continue
+            self.report["held"].append(
+                f"{kode}: {teks}; HELD, bukan FINAL")
+            if self.mode != "uji":
+                raise TolakBeat(f"{kode}: {teks} — HELD, bukan FINAL")
+        return ada
 
     def beat_still(self, beat):
         """Beat still fullscreen -> beat still renderer."""
@@ -965,8 +1304,106 @@ class Adapter:
         self._asal(asal, ref, path, status, "still")
         kepala = self._kepala(kode)
         kepala.update({"still": {"aset": path, "aset_ref": ref,
+                                 "label_ai": self._label_ai(kode, ref),
                                  "durasi_detik": float(dur)},
                        "asal_aset": asal})
+        if beat.get("tahun_layar") is not None:
+            self.tahun_prev = beat["tahun_layar"]
+        return kepala
+
+    def beat_data(self, beat):
+        """Beat data (kartu tokoh, scroll, lembar jadi) -> beat
+        renderer. Bentuk dan daftar varian: data_pakai.py (03)."""
+        kode = beat.get("kode", "?")
+        jenis = data_pakai.jenis_data(beat)
+        varian = (beat.get("kartu") or {}).get("varian")
+        if jenis is None:
+            raise TolakBeat(f"{kode}: kartu.varian {varian!r} belum "
+                            "punya render (data_pakai.VARIAN)")
+        dur = beat.get("durasi_detik")
+        if not _num(dur) or dur <= 0:
+            raise TolakBeat(f"{kode}: durasi_detik data invalid")
+        asal, data = [], {"jenis": jenis, "varian": varian,
+                          "durasi_detik": float(dur)}
+
+        def ambil(label, ref):
+            if isinstance(ref, list) and len(ref) == 1:
+                ref = ref[0]
+            path, entri, status = self.resolve(kode, label, ref,
+                                               held_test=True)
+            self._asal(asal, ref, path, status, "data-sheets")
+            lab = self._label_ai(kode, ref)
+            if lab:
+                data["label_ai"] = lab
+            if entri.get("akan_diganti"):
+                self.report["held"].append(
+                    f"{kode}: {ref} {entri['akan_diganti']}; HELD, "
+                    "bukan FINAL")
+                if self.mode != "uji":
+                    raise TolakBeat(f"{kode}: {ref} "
+                                    f"{entri['akan_diganti']}")
+            return path
+
+        if jenis == "tokoh":
+            galat = data_pakai.kurang_data(beat)
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            data["aset"] = ambil("kartu_ref tokoh "
+                                 f"{beat.get('tokoh_id')!r}",
+                                 beat.get("kartu_ref"))
+            data["latar"] = ambil("latar kartu", data_pakai.LATAR)
+            try:
+                from PIL import Image
+                with Image.open(data["aset"]) as im:
+                    ukuran = im.size
+            except OSError:
+                ukuran = None       # berkas belum ada: renderer menolak
+            galat = data_pakai.cek_nama_subtitle(
+                ukuran, float(dur), beat.get("subtitle_kartu")) \
+                if ukuran and not (beat.get("kartu") or {}).get(
+                    "transisi") else []
+            if galat:
+                self.report["held"].append(
+                    f"{kode}: {galat[0]}; HELD, bukan FINAL")
+                if self.mode != "uji":
+                    raise TolakBeat(f"{kode}: {galat[0]}")
+        elif jenis == "quote":
+            galat = data_pakai.kurang_data(beat)
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            q = beat["kutipan"]
+            data.update(teks=q["teks"], sumber=q["sumber"],
+                        hening_detik=float(q.get("hening_detik", 0)),
+                        latar=ambil("latar quote", data_pakai.LATAR))
+        elif jenis == "scroll":
+            kartu = beat["kartu"]
+            try:
+                base, border = data_pakai.ref_scroll(kartu.get("border"))
+            except ValueError as e:
+                raise TolakBeat(f"{kode}: {e}")
+            data["teks"] = " ".join(
+                x for x in beat.get("teks_layar") or []
+                if isinstance(x, str)).strip()
+            if not data["teks"]:
+                raise TolakBeat(f"{kode}: teks_layar scroll kosong")
+            galat = data_pakai.kurang_deskripsi(beat)
+            if galat:
+                self.report["held"].append(
+                    f"{kode}: {'; '.join(galat)}; HELD, bukan FINAL")
+                if self.mode != "uji":
+                    raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            data["deskripsi"] = ((kartu.get("deskripsi") or {}).get(
+                "teks") or "").strip()
+            data["lapis"] = {
+                "base": ambil("base scroll", base),
+                "border": ambil("border scroll", border),
+                "still": ambil("kartu.still_ref scroll",
+                               kartu.get("still_ref"))}
+        else:
+            data["aset"] = ambil("lembar data aset_ref",
+                                 beat.get("aset_ref"))
+        kepala = self._kepala(kode)
+        kepala.update({"data": data, "asal_aset": asal})
         if beat.get("tahun_layar") is not None:
             self.tahun_prev = beat["tahun_layar"]
         return kepala
@@ -1040,6 +1477,64 @@ class Adapter:
                 "zoom_jenis": zoom_jenis})
         return out
 
+    def troop(self, kode, beat, panel, asal):
+        """Blok pasukan war/micro -> item troop_pakai.gambar_blok."""
+        wash_rgb = {w.get("negara"): w.get("rgb") for w in
+                    (beat.get("deklarasi_warna") or {}).get(
+                        "wash") or [] if isinstance(w, dict)}
+        out = []
+        for p in beat.get("pasukan") or []:
+            if p.get("wujud") != "blok":
+                continue
+            galat = troop_pakai.kurang_blok(p, wash_rgb)
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            ll = p["posisi"]["lonlat"]
+            out.append({
+                "pihak": p.get("pihak"), "varian": p["varian"],
+                "warna_rgb": list(troop_pakai.warna_blok(p, wash_rgb)),
+                "lonlat": list(ll), "skala": p.get("skala", 1.0),
+                "label_asal": p.get("label_asal"),
+                "xy": list(xy_dari_lonlat_panel(ll[0], ll[1], panel[0]))})
+            galat = troop_pakai.cek_masuk(p, beat.get("durasi_detik"))
+            if galat:
+                raise TolakBeat(f"{kode}: " + "; ".join(galat))
+            if p.get("masuk"):
+                d = p["posisi"]["dari_lonlat"]
+                out[-1].update(
+                    dari_xy=list(xy_dari_lonlat_panel(
+                        d[0], d[1], panel[0])),
+                    masuk=dict(p["masuk"]))
+            # bentuk terkunci yang diikuti blok ini
+            ref = ("20261226-umum-icons-tokens-troop-%s-alpha.png"
+                   % p["varian"])
+            path = str(SKILL / "03-raw-asset" / "troop" / "result" / ref)
+            self._asal(asal, ref, path, "locked", "troop")
+        z = beat.get("zoom") or {}
+        galat = troop_pakai.cek_subtitle(
+            out, beat.get("subtitle_kartu"), z.get("jenis"),
+            z.get("skala_akhir", 1.04), beat.get("durasi_detik")) \
+            if out else []
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        return out
+
+    def legend(self, kode, beat, troop):
+        """Legend sementara war/micro -> {entri, mulai, lama}."""
+        leg = legend_pakai.entri_legend(beat)
+        if leg is None:
+            return None
+        galat = legend_pakai.kurang_legend(beat)
+        if galat:
+            raise TolakBeat(f"{kode}: " + "; ".join(galat))
+        warna = {t["pihak"]: t["warna_rgb"] for t in troop}
+        return {"entri": [{"teks": e["teks"].strip(),
+                           "warna_rgb": warna[e["pihak"]]}
+                          for e in leg["entri"]],
+                "mulai_detik": leg.get("mulai_detik", legend_pakai.MULAI),
+                "durasi_detik": leg.get("durasi_detik",
+                                        legend_pakai.LAMA)}
+
     def pasukan(self, kode, beat, panel, asal, sekuens):
         """Banner kain pasukan -> beat renderer.
 
@@ -1075,20 +1570,20 @@ class Adapter:
                 continue
             if p.get("wujud") == "blok":
                 galat = validasi_blok(p, beat.get("vo"))
+                galat += troop_pakai.cek_kepung(beat)
                 if p.get("gerak") is not True \
-                        and p.get("kontak") is not True:
+                        and p.get("kontak") is not True \
+                        and p.get("mengepung") is not True:
                     galat.append(
                         f"pasukan {p.get('pihak')!r} diam tanpa "
                         "kontak: garnisun diam tidak digambar")
                 if galat:
                     raise TolakBeat(f"{kode}: " + "; ".join(galat))
-                msg = (f"{kode}: blok troop {p.get('pihak')!r} belum "
-                       "digambar renderer sah (ukuran troop dipegang "
-                       "lane paralel); TIDAK ADA di frame")
-                if self.mode != "uji":
-                    raise TolakBeat(msg)
-                self.report["unmapped"].append(msg)
-                continue
+                if sekuens:
+                    raise TolakBeat(
+                        f"{kode}: blok troop {p.get('pihak')!r} hanya di "
+                        "war/micro; di zoom kontinu pakai banner kain")
+                continue  # digambar self.troop
             pos = p.get("posisi") or {}
             if not _lonlat_sah(pos.get("lonlat")):
                 raise TolakBeat(
@@ -1435,6 +1930,11 @@ class Adapter:
                     f"{kode}: EFEK-TAK-TERGAMBAR efek "
                     f"{e.get('jenis')!r} tidak digambar renderer sah "
                     "(kemampuan_renderer)")
+        _tr = _kemampuan.transisi_tak_tergambar(beat)
+        if _tr:
+            self.report["not_measured"].append(
+                f"{kode}: TRANSISI-TAK-TERGAMBAR transisi_masuk "
+                f"{_tr!r} jadi potong langsung (kemampuan_renderer)")
         if beat.get("popup"):
             self.report["not_measured"].append(
                 f"{kode}: POPUP-TAK-TERGAMBAR popup tidak digambar "
@@ -1451,6 +1951,8 @@ class Adapter:
         if beat.get("peran") == "still" \
                 and beat.get("mode_still") == "fullscreen":
             return self.beat_still(beat)
+        if beat.get("peran") == "data":
+            return self.beat_data(beat)
         if beat.get("peran") != "peta":
             self.report["unmapped"].append(
                 f"{kode}: peran {beat.get('peran')!r} bukan "
@@ -1475,16 +1977,6 @@ class Adapter:
                 "ditolak: ponton/tanggul/mesin-kepung "
                 "war/micro saja bila aksinya dinarasikan VO "
                 "(kepung-rules; ford belum ada asetnya)")
-        if kontinu and z.get("gerak") == "tahan":
-            self.report["held"].append(
-                f"{kode}: beat kontinu gerak=tahan HELD: "
-                "grammar sekuens belum mendukung panel "
-                "tunggal; keputusan Skipper terbuka (panel "
-                "tunggal didukung vs plan wajib dua panel "
-                "sama, rencana paket 1 keputusan 9)")
-            if beat.get("tahun_layar") is not None:
-                self.tahun_prev = beat["tahun_layar"]
-            return None
         overlay = beat.get("environment_overlay")
         persen, pesan = persen_environment_overlay(overlay)
         if kontinu and persen is None:
@@ -1496,6 +1988,12 @@ class Adapter:
                 "> 5% FAIL (environment <=5% §1O)")
         asal = []
         panel = self.panel(kode, beat, asal)
+        if kontinu and z.get("gerak") == "tahan":
+            if any(p != panel[0] for p in panel[1:]):
+                raise TolakBeat(
+                    f"{kode}: gerak=tahan dengan {len(panel)} panel "
+                    "berbeda; peta diam memakai satu panel")
+            panel = [panel[0], dict(panel[0])]
         geo = self.geometri(kode, beat, asal)
         labels, pin, jalan = self.labels_pin_jalan(
             kode, beat, geo, panel, asal)
@@ -1503,6 +2001,12 @@ class Adapter:
         chip = self.chip(kode, beat)
         subtitle = self.subtitle(kode, beat)
         kepala = self._kepala(kode)
+        # Peta diam (keputusan Skipper 2026-12-29 10:37 WIB): satu
+        # panel, kamera tidak bergerak. Grammar membaca panel yang
+        # sama dua kali, jadi label, wash, dan chip tetap satu jalur.
+        tahan = kontinu and z.get("gerak") == "tahan"
+        if tahan:
+            z = dict(z, mulai_detik=0.0, durasi_detik=1 / FPS_KANONIK)
         if kontinu:
             if len(panel) < 2:
                 raise TolakBeat(
@@ -1524,21 +2028,26 @@ class Adapter:
                 self._asal(asal, wf["kompas_ref"], kpath,
                            kstatus, "world-kompas")
                 wf["kompas"] = kpath
-            if beat.get("cek_sonnet_1_9"):
-                gagal = cek_sonnet_1_9(
-                    labels=labels, pins=pin, panel=panel,
-                    wash=(beat.get("deklarasi_warna") or {}).get("wash"),
-                    subtitle_kartu=beat.get("subtitle_kartu"),
-                    chip=chip, world_furniture=wf,
-                    wajib_tanggal=bool(beat.get("chip_tanggal_wajib")),
-                    data_blok=beat.get("data_blok"))
-                if gagal:
-                    raise TolakBeat(
-                        f"{kode}: Sonnet 1-9 FAIL: "
-                        + "; ".join(gagal))
+            # Selalu dicek (R-42): tanpa tanda di plan, mode uji hanya
+            # memperingatkan, final menolak.
+            gagal = cek_sonnet_1_9(
+                labels=labels, pins=pin, panel=panel,
+                wash=(beat.get("deklarasi_warna") or {}).get("wash"),
+                subtitle_kartu=beat.get("subtitle_kartu"),
+                chip=chip, world_furniture=wf,
+                wajib_tanggal=bool(beat.get("chip_tanggal_wajib")),
+                data_blok=beat.get("data_blok"))
+            if gagal and (beat.get("cek_sonnet_1_9")
+                          or self.mode != "uji"):
+                raise TolakBeat(
+                    f"{kode}: Sonnet 1-9 FAIL: "
+                    + "; ".join(gagal))
+            self.report["warnings"] += [
+                f"{kode}: Sonnet 1-9: {g}" for g in gagal]
             ikon = self.ikon(kode, beat, asal)
             kepala["sekuens"] = {
                 "ikon": ikon,
+                "sungai_sorot": self._sungai_sorot(kode, beat, labels),
                 "panel": panel, "areas": areas,
                 "labels": labels, "pin": pin, "jalan": jalan,
                 "banner": banner_sekuens,
@@ -1547,10 +2056,11 @@ class Adapter:
                 "zoom": {"mulai_detik":
                              float(z["mulai_detik"]),
                          "durasi_detik":
-                             float(z["durasi_detik"])},
+                             float(z["durasi_detik"]),
+                         **({"gerak": "tahan"} if tahan else {})},
                 "durasi_detik": float(beat["durasi_detik"]),
                 "world_furniture": wf,
-                "cek_sonnet_1_9": bool(beat.get("cek_sonnet_1_9")),
+                "cek_sonnet_1_9": not gagal,
                 "data_blok": beat.get("data_blok"),
                 "chip_tanggal_wajib": bool(
                     beat.get("chip_tanggal_wajib")),
@@ -1558,6 +2068,7 @@ class Adapter:
                 "pemetaan_span": PEMETAAN_SPAN_SAH,
                 "mode_uji": self.mode == "uji",
                 "fps": FPS_KANONIK}
+            self._cek_sebelum_render(kode, kepala["sekuens"])
         else:
             banner = self.pasukan(kode, beat, panel, asal,
                                   sekuens=False)
@@ -1568,10 +2079,16 @@ class Adapter:
                     ll[0], ll[1], panel[0]))
                     for ll in ikon_gambar.titik_ikon(it)]
             kontak_tanda = self.kontak_tanda(kode, beat, panel, asal)
+            troop = self.troop(kode, beat, panel, asal)
             kepala.update({
+                "troop": troop,
+                "legend": self.legend(kode, beat, troop),
                 "frame_km": beat.get("frame_km"),
                 "base": panel[0]["base"],
                 "base_bbox": panel[0]["bbox"],
+                **({"bingkai_px": panel[0]["bingkai_px"]}
+                   if panel[0].get("bingkai_px") else {}),
+                "label_ai": self._label_ai(kode, panel[0]["base_ref"]),
                 "areas": [{k: a[k] for k in
                            ("negara", "rgb", "mask", "mask_geo",
                             "status_kunci")} for a in areas],
@@ -1589,10 +2106,13 @@ class Adapter:
                 "kepung": kepung,
                 "ikon": ikon,
                 "zoom_jenis": z.get("jenis"),
+                "durasi_detik": beat.get("durasi_detik"),
+                **({"skala_akhir": z["skala_akhir"]}
+                   if "skala_akhir" in z else {}),
                 "vo": beat.get("vo") or "",
                 "kontak": bool(kontak_tanda),
                 "kontak_tanda": kontak_tanda,
-                "transisi": "still"})
+                "transisi": "cut"})
             if chip or subtitle:
                 self.report["not_measured"].append(
                     f"{kode}: chip/subtitle beat still peta "

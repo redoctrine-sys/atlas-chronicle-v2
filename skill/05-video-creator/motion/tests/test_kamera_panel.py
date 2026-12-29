@@ -170,6 +170,23 @@ def tes_anchor_tiap_panel_sendiri():
     cek_isi("pan anchor sendiri", G.panel_satu_anchor(sendiri, U))
 
 
+def tes_kota_tujuan_tetap_di_layar():
+    """Zoom dari peta dunia ke kota yang jauh dari tengah peta: kota
+    tujuannya tidak boleh keluar layar di tengah jalan."""
+    dunia = [-180, -57.98480801923986, 180, 78.38485516080925]
+    for nama, (lo, la) in WILAYAH.items():
+        p = [{"bbox": dunia, "span_deg": 360}] + [
+            {"bbox": bbox(lo, la, s), "span_deg": s} for s in (64, 24)]
+        p = [dict(q, anchor_lonlat=[lo, la], proyeksi="mercator",
+                  anchor_xy=list(G.xy_dari_lonlat(lo, la, q["bbox"], U)))
+             for q in p]
+        xy = [G.target_anchor_layar(p, e / 40) for e in range(41)]
+        assert all(0 < x < U[0] and 0 < y < U[1] for x, y in xy), nama
+        lompat = max(math.dist(a, b) for a, b in zip(xy, xy[1:]))
+        assert lompat < 60, (nama, lompat)
+        assert math.dist(xy[-1], (U[0] / 2, U[1] / 2)) < 1, nama
+
+
 def tes_render_sekuens_pan():
     """Jalur render utuh pada pan dan zoom-out:
     tidak ada piksel hitam."""

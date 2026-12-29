@@ -245,3 +245,13 @@
   its block. Before locking, check each flash against its paying
   block: precision must not rise ("about" stays "about") and the
   actor must not shift.
+
+### Promise book per block [TEST, warning only]
+
+Kept beside the script, one row per promise: the line that plants it
+and the line that pays it, by line code. A JN bridge line is not a
+payoff. A block that only sets the state of the world may be "no
+promise", with the reason written. A promise the prologue already
+gave away is marked as such. The shot plan carries the same promises
+in `janji[]` (`04-shot-plan` shot-rules), where a promise paid in
+another block is checked with `shotplan_check.py --plan-lain`.

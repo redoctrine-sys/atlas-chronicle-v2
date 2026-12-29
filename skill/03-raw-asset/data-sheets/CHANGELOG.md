@@ -1,6 +1,41 @@
 # Changelog — data-sheets
 
 
+## [4.17.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".
+- What: letak gambar scroll dihitung dari gulungan dan border, tepi melebur, judul kecil, deskripsi
+- Why: gambar masuk ke gulungan, bingkai kosong
+- Tests: test_scroll_deskripsi.py (8 border), test_beat_data, test_angka_tampilan 33 angka
+
+## [4.16.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: cek_nama_subtitle; aturan tulisan AI sepanjang kartu
+- Why: nama tokoh tertutup subtitle
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
+## [4.15.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: kartu turun sampai 90% beat; pelat AI di kartu
+- Why: kartu berhenti di tengah kalimat lalu diam
+- Tests: test_beat_data PASS
+
+## [4.15.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: 20 bingkai scroll ditandai akan_diganti; dua model kartu tokoh (kartu-layar-penuh, kartu-di-peta) sebagai slot.
+- Why: Skipper 2026-12-29 11:46 dan 11:55 WIB.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [4.14.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: data_pakai.py: satu definisi beat data untuk gate 04, adapter, renderer (tokoh, scroll, lembar, quote).
+- Why: R-04.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [4.13.1] - 2026-12-28
 
 - Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.

@@ -50,8 +50,11 @@ def main():
     plan, vo, assets = muat()
     # --- mapping contoh prolog v3 mode uji ---
     beats, report = pb.konversi(plan, vo, assets, mode="uji")
-    assert [b["kode"] for b in beats] == ["P-R", "P-02", "P-03"], beats
-    assert any("tahan HELD" in h for h in report["held"])
+    assert [b["kode"] for b in beats] == [
+        "P-R", "P-01", "P-02", "P-03"], beats
+    # peta diam satu panel dirender (keputusan 2026-12-29 10:37)
+    assert not any("tahan" in h for h in report["held"])
+    del beats[1]  # P-01 diuji test_peta_diam_zoom_pelan
     assert any("mask_ref" in h and "HELD" in h
                for h in report["held"]), report["held"]
     # P-R rel prolog terpetakan (lane REL), bukan unmapped;
@@ -145,7 +148,7 @@ def main():
     # --- kata_ts tidak ada: estimated dinyatakan ---
     beats4, report4 = pb.konversi(plan, None, assets,
                                   mode="uji")
-    area = beats4[1]["sekuens"]["areas"][0]
+    area = beats4[2]["sekuens"]["areas"][0]
     assert area["disebut_vo_estimated"] is True
     assert any("estimated" in w for w in report4["warnings"])
 

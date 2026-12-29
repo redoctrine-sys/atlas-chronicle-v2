@@ -75,16 +75,17 @@ def rencana(ep):
     umum = {"sfx_alasan_tanpa": "fixture tanpa audio",
             "furniture_tunggal": {"chip_tahun": 1, "subtitle": 1},
             "teks_layar": [], "efek": [], "fallback": 0}
+    # beat berikutnya still: pembuka tanpa peta dunia
+    urut = list(rel_blok.urutan_untuk("still"))
     rel = dict(umum, kode="B2-R", baris=["B2-01"], vo="In Cairo they wait.",
                peran="rel", peta_jenis="still", durasi_detik=2.0,
-               aset_ref=["uji/collage", "uji/tile", "uji/world"], urutan_blok=list(rel_blok.URUTAN_BLOK),
+               aset_ref=["uji/collage", "uji/tile"], urutan_blok=urut,
                rel_blok={"timeline_ref": "uji/collage",
-                         "tile_ref": "uji/tile", "world_ref": "uji/world",
+                         "tile_ref": "uji/tile",
                          "tile_rect_collage": rel_blok.geometri(2, ep)["tile"],
-                         "world_proyeksi": "mercator", "world_resep": "palet-v4",
                          "fase": [{"nama": n, "durasi_detik": d} for n, d in
-                                  zip(rel_blok.URUTAN_BLOK, (0.5, 1.0, 0.5))]},
-               inventaris_aset=inv(rel_timeline="uji/collage", environment="uji/world"))
+                                  zip(urut, (0.5, 0.7, 0.4, 0.4))]},
+               inventaris_aset=inv(rel_timeline="uji/collage"))
     still = dict(umum, kode="B2-S", baris=["B2-02"], vo="The city holds.",
                  peran="still", mode_still="fullscreen", aset_ref="uji/still",
                  durasi_detik=2.0, inventaris_aset=inv(still="uji/still"))

@@ -48,6 +48,68 @@ def centre_font(font_layer, border_layer):
 
 
 LAPIS_WAJIB = ("base", "still", "border", "font")
+# Letak isi [Skipper 2026-12-29 14:46 WIB "Jangan menyentuh bagian
+# gulunagn"], piksel pada 2048x1152. Berlaku untuk semua border.
+GULUNGAN_X = 200   # tepi kanan gulungan kiri beserta bayangannya [TEST]
+JARAK_ISI = 40     # jarak terkecil gambar ke gulungan dan ke border [TEST]
+STILL_BAWAH = 945  # gambar berhenti di sini, di atas subtitle dua baris
+PUDAR_STILL = (110, 60)  # tepi gambar melebur: kiri-kanan, atas-bawah
+
+
+def _pudar(still):
+    """Tepi gambar melebur ke perkamen (§8), jadi tokoh yang terpotong
+    di tepi gambar tidak tampak terpotong."""
+    import numpy as np
+    w, h = still.size
+    px, py = PUDAR_STILL
+
+    def ramp(n, p):
+        i = np.arange(n) + 0.5
+        u = np.clip(np.minimum(i, n - i) / p, 0, 1)
+        return u * u * (3 - 2 * u)
+    a = np.asarray(still.getchannel("A"), float)
+    a = a * ramp(h, py)[:, None] * ramp(w, px)[None, :]
+    out = still.copy()
+    out.putalpha(Image.fromarray(a.round().astype("uint8")))
+    return out
+
+
+def atur_still(still, border):
+    """Lapis still ditaruh di tengah ruang antara gulungan dan border;
+    dikecilkan bila tidak muat (border tidak pernah diubah, §7)."""
+    isi = _pudar(still.crop(still.getchannel("A").getbbox()))
+    kanan = border.getchannel("A").getbbox()[0]
+    ruang = kanan - GULUNGAN_X - 2 * JARAK_ISI
+    atas = border.getchannel("A").getbbox()[1] - 20
+    s = min(1.0, ruang / isi.width, (STILL_BAWAH - atas) / isi.height)
+    if s < 1:
+        isi = isi.resize((round(isi.width * s), round(isi.height * s)),
+                         Image.LANCZOS)
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.alpha_composite(isi, (
+        round((GULUNGAN_X + kanan - isi.width) / 2),
+        STILL_BAWAH - isi.height))
+    return out
+
+
+def cek_letak_scroll(layers):
+    """[pesan] isi yang menyentuh gulungan, atau lapis yang bertindih."""
+    kotak = {n: layers[n].getchannel("A").getbbox()
+             for n in ("still", "border", "font")}
+    out = ["lapis %s menyentuh gulungan (x %d < %d)" % (
+        n, k[0], GULUNGAN_X) for n, k in kotak.items()
+        if k[0] < GULUNGAN_X]
+    if kotak["still"][2] > kotak["border"][0]:
+        out.append("gambar menimpa border")
+    if kotak["still"][3] > STILL_BAWAH:
+        out.append("gambar turun ke daerah subtitle")
+    import numpy as np
+    from PIL import ImageFilter
+    f = np.asarray(layers["font"].getchannel("A").filter(
+        ImageFilter.MaxFilter(17))) > 40
+    if (f & (np.asarray(layers["border"].getchannel("A")) > 40)).any():
+        out.append("tulisan terlalu dekat ke hiasan border")
+    return out
 
 
 def cek_lapis_scroll(layers):

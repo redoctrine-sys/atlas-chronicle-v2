@@ -11,6 +11,7 @@ import copy
 import json
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -26,7 +27,7 @@ assert set(kem.EFEK) == set(gate.MODE_EFEK), (
 assert set(kem.SIMBOL) == set(gate.SIMBOL_JENIS), (
     set(kem.SIMBOL) ^ set(gate.SIMBOL_JENIS))
 assert set(kem.PERAN) == set(gate.PERAN)
-assert kem.PERAN["data"] == "tidak-tergambar"
+assert kem.PERAN["data"] == "tergambar"  # bukti: test_beat_data.py
 assert kem.FIELD["popup"] == "tidak-tergambar"
 assert not any(kem.mengisi_jeda_efek(j) for j in kem.EFEK), (
     "efek tergambar muncul tanpa bukti frame/vonis: perbarui tabel "
@@ -110,3 +111,97 @@ for frag in ("hook kosong", "bayar tanpa tanam",
 print("PASS contoh salah hook/payoff/jangkar/pemicu-ambigu")
 
 print("PASS test_kemampuan_renderer")
+
+# --- R-22: transisi yang tidak digambar bernama, bukan diam ---
+def warn(ubah):
+    m_ = copy.deepcopy(dasar)
+    ubah(m_, next(b for b in m_["beats"] if b["kode"] == "B1-01"))
+    f_, w_, _h2, _i2 = cek(m_)
+    return f_, w_
+
+
+for jenis, harus in (("geser", True), ("match-zoom", True),
+                     ("cut", False), ("zoom-kontinu", False)):
+    _f, w = warn(lambda m_, b: b.update(transisi_masuk={
+        "jenis": jenis, "alasan": "orientasi"}))
+    assert any("TRANSISI-TAK-TERGAMBAR" in x and jenis in x
+               for x in w) is harus, (jenis, w)
+print("PASS transisi tak tergambar ditandai (R-22)")
+
+# --- R-24: label negara polos lewat dataset sama ketatnya ---
+zoom = {"jenis": "kontinu", "gerak": "zoom-in"}
+negara = {"kelas": "negara", "teks": "GEORGIA", "lonlat": [44, 42]}
+assert kem.negara_tanpa_plakat(negara, zoom)
+assert not kem.negara_tanpa_plakat(dict(negara, kelas="laut"), zoom)
+assert not kem.negara_tanpa_plakat(negara, dict(zoom, gerak="tahan"))
+fails = []
+gate._cek_banner_nama("X", [negara], {"zoom": zoom}, fails)
+assert any("tanpa banner_nama" in x for x in fails), fails
+import plan_ke_beat as pb  # noqa: E402
+ad = pb.Adapter({"blok": "B1", "episode": 2}, {}, {}, mode="uji")
+panel = [{"bbox": [20, 20, 70, 48], "span_deg": 50, "frame_km": 5000,
+          "anchor_lonlat": [44, 33], "anchor_xy": [960, 540]}]
+try:
+    ad.labels_pin_jalan("X", {"kode": "X", "zoom": zoom},
+                        {"labels": [negara]}, panel, [])
+except pb.TolakBeat as e:
+    assert "tanpa banner_nama" in str(e), e
+else:
+    raise AssertionError("label negara dataset lolos adapter")
+print("PASS label negara dari dataset ditolak (R-24)")
+
+
+# --- R-32: nomor episode saja bukan bukti identitas ---
+def tanpa(m_, _b):
+    m_["episode"] = 2
+    m_.pop("tahun_episode", None)
+    m_.pop("episode_id", None)
+
+
+_f, w = warn(tanpa)
+assert any("tahun_episode/episode_id kosong" in x for x in w), w
+_f, w = warn(lambda m_, _b: m_.update(episode=2,
+                                      tahun_episode=[1251, 1264]))
+assert not any("tahun_episode/episode_id kosong" in x for x in w), w
+print("PASS identitas episode kosong ditandai (R-32)")
+
+# --- R-48: janji.bayar yang tidak ada di blok ini ---
+def janji(bayar):
+    return lambda m_, _b: m_.update(janji=[{
+        "id": "j", "tanam": "B1-01", "bayar": bayar,
+        "motif_visual": "x", "beda_saat_bayar": "y"}])
+
+
+for bayar, harus in (("B1-99", True), ("nanti", True),
+                     ("B24-14", True), ("B1-01", False)):
+    _f, w = warn(janji(bayar))
+    assert any("janji 'j'.bayar" in x for x in w) is harus, (bayar, w)
+# lintas blok: dicek ke plan blok pembayarnya (--plan-lain)
+with tempfile.TemporaryDirectory() as td:
+    p = os.path.join(td, "b24.json")
+    with open(p, "w") as f:
+        json.dump({"beats": [{"kode": "B24-14",
+                              "payoff": {"janji_id": "j"}},
+                             {"kode": "B24-15"}]}, f)
+    gate.muat_plan_lain([p])
+    for bayar, harus in (("B24-14", False), ("B24-15", True),
+                         ("B24-99", True)):
+        _f, w = warn(janji(bayar))
+        assert any("janji 'j'.bayar" in x for x in w) is harus, (bayar, w)
+    gate.muat_plan_lain([])
+print("PASS janji tak terbayar ditandai (R-48)")
+
+
+# --- R-42: pasukan[].mulai tidak mengisi jeda ---
+def pasukan(m_, b):
+    b.update(durasi_detik=10, efek=[], pasukan=[
+        {"pihak": "Mongol", "gerak": True, "mulai": 5}])
+
+
+m = copy.deepcopy(dasar)
+pasukan(m, next(b for b in m["beats"] if b["kode"] == "B1-01"))
+_f, w, _h, infos = cek(m)
+assert any("PASUKAN-MULAI-TAK-DIBACA" in x for x in w), w
+assert any("jeda kosong terpanjang [TEST item 22]: 10.00s on B1-01"
+           in i for i in infos), infos
+print("PASS pasukan ber-mulai tidak menutup jeda (R-42)")

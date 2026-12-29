@@ -1,5 +1,89 @@
 # Changelog — video-qa
 
+## [1.25.3] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".
+- What: registri abr
+- Why: revisi Skipper
+- Tests: test_scroll_deskripsi.py (8 border), test_beat_data, test_angka_tampilan 33 angka
+
+## [1.25.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: registri abk-abq
+- Why: review klip
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
+## [1.25.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: Hapus creator/scripts/accept_region_v17.py, creator/scripts/ukur_ms_frame_efek.py, creator/scripts/qa_sea_as_land.py, creator/scripts/bukti_perf_layers.py, creator/scripts/bukti_efek_blok21.py, creator/scripts/fallback_baghdad_1258.py, creator/scripts/build_asset_tree.py, creator/scripts/audit_routes.py, tests/test_gate_ep2.py
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
+## [1.25.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: gate 08 membaca layar_beku_detik; registri cacat abc-abj
+- Why: cacat klip blok 5 tidak boleh berulang
+- Tests: run_fixtures PASS
+
+## [1.24.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Menerima pembuka blok tanpa peta dunia bila beat berikutnya bukan peta (rel_blok.urutan_sah).
+- Why: Ikut rel-timeline.
+- Tests: test_sisa_aset, test_pembuka_blok_layar_penuh, test_preflight_plan PASS
+
+## [1.24.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Aturan label AI dan tes blok asing memakai panel regional berbbox.
+- Why: Skipper 2026-12-29 11:44 WIB ("Itu wajib").
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [1.24.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Loudness dibaca dari laporan 07 (07 pemilik QC teknis); hasil checklist wajib menunjuk alat ukur + sha; test_pixel_qc mengikuti aturan furniture sekarang.
+- Why: R-44 (Skipper 2026-12-29 10:51 WIB), R-41, R-40.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [1.23.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Label AI dicek di kartu kredit dan deskripsi, bukan di frame.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB.
+- Tests: teks aturan saja
+
+## [1.22.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: gate_beat_gabungan: beat plan yang tidak diberikan lewat --beat = TIDAK DIUKUR; butir checklist pembuka blok memakai urutan baru.
+- Why: Rekap R-41; arahan pembuka blok 2026-12-29.
+- Tests: test_gate_beat_gabungan (kasus baru gagal di kode lama), test_checklist_pra_tampil PASS.
+
+## [1.21.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: Docstring gate_aturan: rentang flag dari header/data episode; test_blok_asing_overfit ditambah kasus wilayah lain.
+- Why: Rekap R-25, R-43, R-50, R-34.
+- Tests: test_blok_asing_overfit PASS.
+
+## [1.21.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: gate_aturan mengenal urutan_blok lima fase; registri-cacat abb diperbarui.
+- Why: Koreksi Skipper 2026-12-29 09:53 WIB persis: "jangan still framenya diperbesar, tapi zoom berhentimu ketika screeen menjadi full, atau transisikan ketika udah full diatas dan bawah dari still timeline yang berbentuk kotak cropped lalu menjadi landscape still asli".
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py: ukuran dan letak kartu relatif ke collage tetap di semua tile; akhir zoom = awal membuka piksel sama; tengah tidak bergeser; akhir = still landscape; tepi collage tidak hitam. test_sisa_aset, test_penanda_uji, test_preflight_plan PASS.
+
+## [1.20.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: gate_aturan mengenal urutan_blok empat fase dan menolak urutan lama; registri-cacat aba, abb.
+- Why: Keputusan Skipper 2026-12-29 09:34 WIB persis: "ketika ke still card, aku ingin sampai fullscreen, jadi awalan block tetap gambar still".
+- Tests: motion/tests/test_pembuka_blok_layar_penuh.py (akhir zoom = still tahan piksel sama; rasio tidak gepeng di semua tile); test_sisa_aset, test_review_opus, test_penanda_uji, test_preflight_plan PASS.
+
 ## [1.19.19] - 2026-12-29
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.

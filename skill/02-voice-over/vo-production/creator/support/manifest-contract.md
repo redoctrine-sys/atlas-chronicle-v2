@@ -47,7 +47,12 @@ normalised from case/Indonesian synonyms, other values reported at
 G-VO; `null` when unrecorded [TEST 2026-12-25, beegnyc trial
 proposal],
 `kata_ts` (per word `{kata, i, mulai_s, selesai_s, ts_sumber}` relative
-to unit start; `null` until made; a changed WAV voids its `kata_ts`;
+to unit start; filled on every write from the recording's own pauses,
+method A1 below, `ts_sumber: estimated` [TEST 2026-12-29]: a word can
+be off by about 0.3 s inside one phrase; `listened` or `asr` replaces it
+before FINAL;
+fill an existing manifest with `vo_manifest.py --isi-kata-ts <manifest>
+--vo-dir <rekaman>`; a changed WAV voids its `kata_ts`;
 rewriting the manifest carries `kata_ts` and `retake_log` forward for
 units whose sha256 is unchanged, and a changed WAV without a declared
 `--retake` fails the rewrite).

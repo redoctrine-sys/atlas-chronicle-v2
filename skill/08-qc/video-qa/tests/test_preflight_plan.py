@@ -53,7 +53,8 @@ def tes_pembuka_blok():
     rel tanpa urutan_blok atau prolog tetap FAIL."""
     from gate_aturan import cek_beat_aturan
     buka = {"kode": "B2-R", "peran": "rel", "urutan_blok": [
-        "rel-timeline", "match-zoom-tile-blok", "world-non-wash"]}
+        "rel-timeline", "match-zoom-tile-blok", "buka-still-landscape",
+        "still-layar-penuh", "world-non-wash"]}
 
     def rel(beat):
         return [g for g, _m in cek_beat_aturan(beat) if g == "rel_prolog"]
@@ -61,6 +62,9 @@ def tes_pembuka_blok():
     assert rel(buka) == []
     assert rel({"kode": "B2-R", "peran": "rel"})
     assert rel(dict(buka, urutan_blok=["world-non-wash"]))
+    # bentuk lama (zoom berhenti di tile) tidak sah lagi
+    assert rel(dict(buka, urutan_blok=[
+        "rel-timeline", "match-zoom-tile-blok", "world-non-wash"]))
     assert rel(dict(buka, kode="P01"))
     print("PASS tes_pembuka_blok")
 

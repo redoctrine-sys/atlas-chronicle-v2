@@ -5,6 +5,10 @@ description: "Write and revise Atlas episode scripts from fact cards to numbered
 
 # script-forge
 
+This folder is the only home of script-forge (Skipper 2026-12-29 10:51
+WIB, R-39). A copy anywhere else is read-only history: a rule changed
+there does not exist until it is written here.
+
 Two lanes (Skipper, 2026-12-25):
 
 - **Creator** — making the script: `creator/script-rules.md` (the

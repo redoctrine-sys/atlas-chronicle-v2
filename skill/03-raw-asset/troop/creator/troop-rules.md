@@ -64,7 +64,34 @@ titik awal.
 ## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
 
 - `scripts/troop_pakai.py`: pasukan `wujud: blok` wajib `kata_pemicu` yang ada di VO (gate 04 + adapter). Adapter menolak blok diam tanpa `gerak`/`kontak` (garnisun tidak digambar).
-- Blok troop BELUM digambar renderer sah: mode final menolak beat-nya, mode uji melaporkannya "TIDAK ADA di frame". Ukuran troop war/micro tidak diubah di sini (lane terpisah).
+- Blok troop digambar renderer war/micro (`troop_pakai.gambar_blok`,
+  lima varian) sejak motion 1.34; ukurannya tidak diubah di sini.
+
+### Blok mengepung (prolog P04, 2026-12-29)
+
+[Skipper 2026-12-29 12:31 WIB "Tambahkan ketiganya"] Pasukan yang
+sedang mengepung bukan garnisun diam. Tandai `mengepung: true` dan isi
+`kepung {kota, lonlat, pihak_dikepung, sumber}` di beat-nya.
+`troop_pakai.cek_kepung` (gate 04 + adapter) menolak:
+
+- cincin terbuka: celah antarblok lebih dari 75 derajat [TEST]
+  (constraint-rules "A siege must be encircled");
+- letak pengepung tanpa sumber. Arah yang tidak bersumber: cincin
+  tanpa panah;
+- pihak yang dikepung memakai tanda ini.
+- blok yang sudah berdiri sejak awal. Mengepung digambar sebagai
+  gerakan: tiap blok masuk dari luar lalu menutup lingkaran. Isi
+  `posisi.dari_lonlat` (titik mulai) dan `masuk {mulai_detik,
+  selesai_detik}`; paling cepat 1 detik, dan cincin tertutup tampil
+  0,8 detik sebelum potong [TEST];
+- blok yang tertutup kartu subtitle (`troop_pakai.cek_subtitle`,
+  adapter), dihitung dengan ukuran kartu 07 dan zoom pelan beat.
+
+Arah masuk mengikuti sumber. Baghdad 1258: Hulagu dari timur, Kitbuqa
+dari selatan, Baiju dari utara lewat tepi barat Tigris (Wikipedia
+"Siege of Baghdad"). Titik persis dan urutan blok = skema, jadi tanpa
+panah dan tanpa nama komandan di layar.
+
 ## Ukuran troop vs kastil [vonis Skipper 2026-12-28 20:23 WIB]
 
 Vonis persis: "Oke minta sonnet terapkan. Lalu buat aturan ukuran troop di war and micro ukuran troop maksimal 2 kali ukuran kastil di war. Dan maksimal 0.8 ukuran kastil di micro map".
@@ -78,7 +105,8 @@ Rumah kanonik aturan ini; skill lain hanya menunjuk ke sini.
   yang sama. Troop = satu blok titik beserta badge-nya (bukan
   gugus formasi; kapal dan banner bukan troop).
 - **Kastil war** = penanda kota penting di frame war: city-pin besar
-  ring emas (`war_v18`, `F(30)`) = 76,8 px; batas troop 153,6 px.
+  ring emas (`shield_castle_banner.city_pin_icon`, setengah lebar
+  30 px) = 76,8 px; batas troop 153,6 px.
 - **Kastil micro** = dinding `denah_castle` tanpa jembatan =
   334 x 350 px pada skala 1 (ikut `denah_crop.skala`); batas troop
   280 px pada skala 1.
@@ -87,5 +115,5 @@ Rumah kanonik aturan ini; skill lain hanya menunjuk ke sini.
   1,09-1,34x; micro (0,70, logo 0,85) 88-105 px = 0,25-0,30x. Lolos.
 - Penegakan fail-closed, tidak mengecilkan diam-diam:
   `creator/scripts/troop.py` (`cek_ukuran_troop`), dipanggil
-  `block_engine` + `war_v18` sebelum blok digambar, dan gate 04 atas
+  jalur gambar `troop_pakai.py` sebelum blok digambar, dan gate 04 atas
   `ukuran`/`skala` troop yang dideklarasikan.

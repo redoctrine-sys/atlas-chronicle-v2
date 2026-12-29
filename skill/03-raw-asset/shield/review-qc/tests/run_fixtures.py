@@ -162,4 +162,13 @@ bad=copy.deepcopy(GOOD); bad["source"]="asset eu4/result/eu4/MAM-mamluks.png"
 rc,out=run([bad]); cek("source eu4/result/eu4 lama FAIL",rc==1 and "path lama" in out,out)
 bad=copy.deepcopy(GOOD); bad["source"]="asset ck3/result/ck3/e_mongol_empire-mongol-empire.png"
 rc,out=run([bad]); cek("source ck3/result/ck3 lama FAIL",rc==1 and "path lama" in out,out)
+# Registri = token + MANIFEST; pihak UJI tidak mengaku terkunci (R-31).
+SK=os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0,os.path.join(SK,"creator","scripts"))
+import hashlib, shield_flag_coa as sfc  # noqa: E402
+man={e["name"]:e for e in json.load(open(os.path.join(SK,"result","MANIFEST.json"),encoding="utf-8"))}
+beda=[p for p in sfc.PARTIES if sfc.out_name(p) not in man
+      or hashlib.sha256(open(os.path.join(SK,"result",sfc.out_name(p)),"rb").read()).hexdigest()!=man[sfc.out_name(p)]["sha256"]
+      or ("LOCKED" in man[sfc.out_name(p)]["status"])==(p in sfc.PIHAK_UJI)]
+cek("setiap pihak PARTIES punya token + entri MANIFEST berstatus jujur",not beda,beda)
+cek("lambang pihak lain di Venice FAIL",sfc.validasi_coa_party("venice","k_genoa-genoa.png","coa") and not sfc.validasi_coa_party("venice","d_venice-venice.png","coa"),"")
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

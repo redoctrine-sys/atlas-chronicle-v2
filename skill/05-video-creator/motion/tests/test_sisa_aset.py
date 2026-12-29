@@ -135,12 +135,10 @@ def tes_ikon(d):
             a, b, PANEL[0])) for a, b in ikon_gambar.titik_ikon(it)]
     tolak(lambda: ad.ikon("UJI", dict(plan, zoom={"jenis": "micro"}),
                           []), "kontinu/war")
-    # blok troop: final ditolak, uji dilaporkan tidak digambar
-    tolak(lambda: ad.pasukan("UJI", plan, PANEL, [], False),
-          "belum digambar")
+    # blok troop digambar tersendiri di war/micro, tidak di kontinu
+    assert ad.pasukan("UJI", plan, PANEL, [], False) == []
     uji = pb.Adapter({}, {}, {}, mode="uji")
-    assert uji.pasukan("UJI", plan, PANEL, [], False) == []
-    ada(uji.report["unmapped"], "TIDAK ADA di frame")
+    tolak(lambda: uji.pasukan("UJI", plan, PANEL, [], True), "war/micro")
     tolak(lambda: uji.pasukan("UJI", dict(plan, pasukan=[dict(
         BLOK, gerak=False)]), PANEL, [], False), "diam")
     tolak(lambda: uji.pasukan("UJI", dict(plan, pasukan=[{
@@ -200,6 +198,66 @@ HEAD = {"blok": "B2", "episode": 2}
 EP = rel_blok.episode_data.cari(HEAD)[0]
 
 
+def tes_troop_dan_legend(d):
+    """R-11: lima varian blok dan legend digambar renderer sah; warna,
+    varian, atau nama yang kosong ditolak, bukan dikarang."""
+    warna = {"mongol": [168, 52, 42], "abbasid": [45, 105, 185],
+             "song": [196, 138, 32]}
+    bb = PANEL[0]["bbox"]
+    ll = [[bb[0] + (bb[2] - bb[0]) * f, (bb[1] + bb[3]) / 2]
+          for f in (0.2, 0.35, 0.5, 0.65, 0.8)]
+    pas = [dict(BLOK, pihak=q, varian=v, warna_rgb=warna[q],
+                posisi={"lonlat": p}) for q, v, p in zip(
+        ("mongol", "mongol", "abbasid", "abbasid", "song"),
+        ("leader", "cav", "infanteri", "arch", "vassal"), ll)]
+    pas[4]["label_asal"] = "Mosul"
+    leg = {"jenis": "legend", "sifat": "sementara", "entri": [
+        {"pihak": "mongol", "teks": "Mongols"},
+        {"pihak": "abbasid", "teks": "Abbasids"}]}
+    plan = {"vo": VO, "zoom": {"jenis": "war"}, "pasukan": pas,
+            "furniture": [leg]}
+    ad, asal = pb.Adapter({}, {}, {}, mode="final"), []
+    troop = ad.troop("UJI", plan, PANEL, asal)
+    assert len(troop) == 5 and all(os.path.isfile(a["path"]) and
+                                   a["jenis"] == "troop" for a in asal)
+    for rusak, pesan in (({"warna_rgb": None}, "tanpa warna_rgb"),
+                         ({"varian": None}, "varian"),
+                         ({"posisi": {}}, "posisi.lonlat")):
+        tolak(lambda: ad.troop("UJI", dict(plan, pasukan=[
+            dict(pas[0], **rusak)]), PANEL, []), pesan)
+    for e in ([], [{"pihak": "venice", "teks": "x"}],
+              [{"pihak": "mongol", "teks": " "}]):
+        tolak(lambda: ad.legend("UJI", dict(plan, furniture=[
+            dict(leg, entri=e)]), troop), "legend.entri")
+    Image.new("RGB", (1920, 1080), (220, 205, 175)).save(
+        os.path.join(d, "base.png"))
+    beat = {"kode": "UJI", "frame_km": 350, "base": "base.png",
+            "areas": [], "zoom_jenis": "war", "vo": VO, "troop": troop,
+            "legend": ad.legend("UJI", plan, troop), "durasi_detik": 5.0,
+            "skala_akhir": 1.0}
+    frame, dek = rfp.render_beat_peta(beat, d)
+    for t in dek["troop"]:
+        x0, y0, x1, y1 = t["kotak"]
+        isi = frame[y0 + 30:y1, x0:x1].astype(int)
+        beda = abs(isi - np.array(t["warna_tampil"])).sum(-1)
+        assert (beda < 90).mean() > 0.15, t      # titik warna pihaknya
+    tolak(lambda: rfp.render_beat_peta(dict(beat, zoom_jenis="kontinu"), d),
+          "war/micro")
+    ambil = []
+    asli, rfp._tulis_mp4 = rfp._tulis_mp4, \
+        lambda f, *_: ambil.extend(np.array(x) for x in f)
+    try:
+        rfp.render_beat_peta_mp4(beat, d, "x.mp4")
+        tolak(lambda: rfp.render_beat_peta_mp4(
+            dict(beat, durasi_detik=3.0), d, "x.mp4"), "lebih lama")
+    finally:
+        rfp._tulis_mp4 = asli
+    pojok = [abs(f[810:1000, 45:380].astype(int) -
+                 frame[810:1000, 45:380]).mean() for f in ambil[:120]]
+    assert pojok[0] < 1 and pojok[48] > 5 and pojok[119] < 1, (
+        pojok[0], pojok[48], pojok[119])   # muncul lalu hilang
+
+
 def plan_blok():
     return {"kode": "B2-R", "peran": "rel",
             "urutan_blok": list(rel_blok.URUTAN_BLOK),
@@ -209,7 +267,7 @@ def plan_blok():
                 "tile_rect_collage": rel_blok.geometri(2, EP)["tile"],
                 "world_proyeksi": "mercator", "world_resep": "palet-v4",
                 "fase": [{"nama": n, "durasi_detik": d} for n, d in
-                         zip(rel_blok.URUTAN_BLOK, (0.5, 1.0, 0.5))]}}
+                         zip(rel_blok.URUTAN_BLOK, (0.5, 0.6, 0.3, 0.3, 0.3))]}}
 
 
 def tes_blok(d):
@@ -220,6 +278,19 @@ def tes_blok(d):
     ada(rel_blok.validasi_rel_blok(b, dict(HEAD, blok="B3")), "!= tile blok")
     ada(rel_blok.validasi_rel_blok(
         dict(b, urutan_blok=["world-non-wash"]), HEAD), "urutan_blok")
+    # penutup world hanya bila beat berikutnya peta (2026-12-29 12:06)
+    peta, still = ({"beats": [b, {"peran": p}]} for p in ("peta", "still"))
+    assert rel_blok.validasi_rel_blok(b, dict(HEAD, **peta)) == []
+    ada(rel_blok.validasi_rel_blok(b, dict(HEAD, **still)), "hapus fase")
+    lgs = copy.deepcopy(b)
+    lgs["urutan_blok"] = list(rel_blok.URUTAN_LANGSUNG)
+    lgs["durasi_detik"] = b["durasi_detik"] - lgs["rel_blok"]["fase"].pop()[
+        "durasi_detik"]
+    for k in ("world_ref", "world_proyeksi", "world_resep"):
+        lgs["rel_blok"].pop(k)
+    assert rel_blok.validasi_rel_blok(lgs, dict(HEAD, **still)) == []
+    ada(rel_blok.validasi_rel_blok(lgs, dict(HEAD, **peta)),
+        "wajib menutup")
     ok = {"jenis": rel_blok.PENGECUALIAN_SAH, "tile_sama": True,
           "alasan": "tile sama dengan prolog", "vonis": "contoh tes"}
     assert rel_blok.validasi_pengecualian(ok, "B1") == []
@@ -232,23 +303,36 @@ def tes_blok(d):
     Image.new("RGB", (2048, 1152), (120, 20, 20)).save(tile)
     world = os.path.join(d, "world.png")
     Image.new("RGB", (1920, 1080), (20, 90, 150)).save(world)
-    refs = aset_map({"t": (col, "LOCKED"), "s": (tile, "LOCKED"),
-                     "w": (world, "LOCKED")})
+    tetangga = {}
+    for n in rel_blok.kartu_lain(2, EP):
+        if n != "P":
+            nama = "x-baghdad-rel-timeline-still-card-blok%02d.png" % n
+            Image.new("RGB", (2048, 1152), (60, 60, 60)).save(
+                os.path.join(d, nama))
+            tetangga["still-card/" + nama] = (
+                os.path.join(d, nama), "LOCKED")
+    inti = {"t": (col, "LOCKED"), "s": (tile, "LOCKED"),
+            "w": (world, "LOCKED")}
+    refs = aset_map(dict(inti, **tetangga))
+    # kartu tetangga tanpa still: buram dari collage, final menolak
+    tolak(lambda: pb.Adapter(HEAD, {}, aset_map(inti),
+                             mode="final").beat(b), "tetangga")
+    uji = pb.Adapter(HEAD, {}, aset_map(inti), mode="uji")
+    assert uji.beat(b)["rel_blok"]["tetangga"] == {}
+    ada(uji.report["held"], "tetangga")
     ad = pb.Adapter(HEAD, {}, refs, mode="final")
     beat = ad.beat(b)
     assert beat["rel_blok"]["tile"] == tile
     tolak(lambda: ad.beat(dict(b, rel_blok=dict(
         b["rel_blok"], tile_ref="t"))), "still-card")
     mesin = rfp._RelBlok(beat, d)
-    awal, akhir = mesin.frame_zoom(0), mesin.frame_zoom(1)
+    awal, akhir = mesin.frame_zoom(0), mesin.frame_buka(1)
     hitung = lambda im: int((np.asarray(im) == (120, 20, 20))
                             .all(axis=2).sum())
-    assert hitung(awal) == 0 and hitung(akhir) > 200000, hitung(akhir)
-    # node rail tetap dalam frame di akhir zoom
-    k = rel_blok.kotak_kamera(mesin.geo)
-    nx, ny = mesin.geo["node"]
-    assert k[0] <= nx <= k[2] and k[1] <= ny <= k[3], (k, nx, ny)
-    assert mesin.frame_pada(1.9).getpixel((5, 5)) == (20, 90, 150)
+    # kartu berakhir jadi still layar penuh, bukan berhenti di tile
+    assert hitung(awal) == 0 and hitung(akhir) == 1920 * 1080
+    assert hitung(mesin._gambar_pada(1.5)) == 1920 * 1080
+    assert mesin._gambar_pada(1.9).getpixel((5, 5)) == (20, 90, 150)
     dek = rfp.render_rel_blok_mp4(beat, d, os.path.join(d, "b.mp4"))
     assert dek["urutan_blok"] == list(rel_blok.URUTAN_BLOK)
     assert dek["subtitle_terbakar"] is False

@@ -82,6 +82,10 @@ yang terkunci adalah keputusannya, klaim terkunci FAIL.
 Cek bersamanya cek_lima_vonis di modul ini (pola cek bersama
 existing), dipanggil gate 04 dan 08.
 """
+import glob
+import json
+import os
+
 WAJIB = {
  "pin_aset": "city-pin-terkunci",
  "pin_hierarki": True,
@@ -148,6 +152,55 @@ WAJIB = {
  "mask_coverage_luar_panel": 0,
  "bingkai_pucat": False,
 }
+# Layar tidak boleh membeku lebih lama dari ini, detik [TEST]. Asalnya
+# tahanan terlama di prolog terkunci: peta dunia P-01 5 detik (4,625
+# di bukti videonya). Diukur renderer dari frame jadi; subtitle tidak
+# dihitung sebagai gerak.
+LAYAR_BEKU_MAKS_DETIK = 5.0
+
+
+def cek_layar_beku(detik, nama=""):
+    """[pesan] dari `layar_beku_detik` deklarasi render."""
+    if not isinstance(detik, (int, float)) or isinstance(detik, bool) \
+            or detik <= LAYAR_BEKU_MAKS_DETIK:
+        return []
+    return ["%s: layar tidak berubah %.1f detik (maks %g): beri gerak, "
+            "perpanjang zoom, atau pecah adegannya" % (
+                nama, detik, LAYAR_BEKU_MAKS_DETIK)]
+
+
+def jeda_beku_rencana(beat, detik_kata):
+    """Rentang terlama tanpa gerak di beat peta zoom kontinu, dihitung
+    dari plan: kamera, wash, jalur dan sungai menyala, kotak tahun.
+    `detik_kata(kata)` -> detik kata itu diucapkan, atau None."""
+    dur = beat.get("durasi_detik")
+    z = beat.get("zoom") or {}
+    if not isinstance(dur, (int, float)):
+        return None
+    gerak = [(0.0, 0.0), (float(dur), float(dur))]
+    if z.get("gerak") != "tahan" and isinstance(
+            z.get("durasi_detik"), (int, float)):
+        a = float(z.get("mulai_detik") or 0)
+        gerak.append((a, a + z["durasi_detik"]))
+    for w in (beat.get("deklarasi_warna") or {}).get("wash") or []:
+        p, h = w.get("penuh_detik"), w.get("hilang_mulai_detik")
+        if isinstance(p, (int, float)):
+            gerak.append((p - WAJIB["wash_reveal_durasi_detik"], p))
+        if isinstance(h, (int, float)) and h < dur:
+            gerak.append((h, h + 0.5))
+    jalan = beat.get("jalan") if isinstance(
+        beat.get("jalan"), dict) else {}
+    for s in (jalan.get("sorot") or []) + (
+            beat.get("sungai_sorot") or []):
+        t = detik_kata(s.get("kata_pemicu"))
+        if t is not None:
+            gerak.append((t, t + float(s.get("durasi_detik", 1.5))))
+    beku, ujung = 0.0, 0.0
+    for a, b in sorted(gerak):
+        beku, ujung = max(beku, a - ujung), max(ujung, b)
+    return round(beku, 2)
+
+
 PLAKAT_SUBTITLE_BOLEH = ("satu-baris-30s", "terkunci-dua-baris")
 
 # --- Skema kanonik 04-08 bersama (review Opus P0-5/P0-7,
@@ -838,7 +891,7 @@ def cek_timing_furniture(panel, pemetaan=None,
             durasi_zoom_detik, (int, float)):
         lo = DURASI_ZOOM_30S * (1 - TOLERANSI_DURASI_ZOOM_30S)
         hi = DURASI_ZOOM_30S * (1 + TOLERANSI_DURASI_ZOOM_30S)
-        if durasi_zoom_detik > hi:
+        if durasi_zoom_detik > hi + 1e-6:
             gagal.append(
                 "timing furniture belakangan: durasi zoom "
                 "world->subjek %.1fs vs klip 30s %.1fs "
@@ -848,7 +901,7 @@ def cek_timing_furniture(panel, pemetaan=None,
                 "2026-12-28 label/font belakangan)"
                 % (durasi_zoom_detik, DURASI_ZOOM_30S, lo, hi,
                    durasi_zoom_detik / DURASI_ZOOM_30S))
-        elif durasi_zoom_detik < lo:
+        elif durasi_zoom_detik < lo - 1e-6:
             gagal.append(
                 "timing furniture terlalu awal: durasi zoom "
                 "world->subjek %.1fs vs klip 30s %.1fs "
@@ -1213,7 +1266,8 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
     # jalan §1G: tampil di zoom menengah/dekat, kosong di dunia
     if frame_km is not None:
         jalan=deklarasi.get("jalan_tampil")
-        if frame_km<8000 and jalan is not True:
+        if frame_km<8000 and jalan is not True \
+                and not alasan_tanpa_jalan(deklarasi):
             out.append("jalan_tampil wajib true di zoom menengah/dekat (model 30s: road dashed tampil, §1G/§1O)")
         if frame_km>=8000 and jalan not in (False,None):
             out.append("jalan_tampil di level dunia wajib false/kosong (§1N sungai-jalan world road kosong)")
@@ -1267,6 +1321,21 @@ MODEL_PROLOG_TERKUNCI = {
         "Aleppo", "Jerusalem"),
     "sisa_tercatat": "tepi lunak 8,83-8,96 dtk; 608 tile "
                      "z5 tidak diunduh tanpa vonis"}
+# Versi 2: grammar, gaya, warna, huruf, dan transisi versi 1 tidak
+# berubah; yang berubah hanya data peta dan tiga tambahan berizin.
+# Versi 1 di atas tetap bukti acuan gaya sampai versi 2 divonis.
+MODEL_PROLOG_VERSI_2 = {
+    "izin": ("2026-12-29 12:29 WIB: boleh betulkan, kamu review juga "
+             "kalau ada yang lain perlu dan bisa ditambahkan",
+             "2026-12-29 12:31 WIB: Tambahkan ketiganya"),
+    "status": "UJI, menunggu vonis mata Skipper",
+    "dasar_sha256": MODEL_PROLOG_TERKUNCI["bukti_sha256"],
+    "berubah": ("kota, sungai, dan jalan dari data fakta peta",
+                "label alam dan Suriah Ayyubid",
+                "pengepungan Baghdad di P04 (denah kota, tanpa panah)",
+                "judul P01 mengikuti VO",
+                "Kairo, Damascus, dan Mekkah di zoom menengah"),
+    "bbox_panel_menengah_span": 72}
 # Koordinat label wilayah model terkunci kini di
 # data_blok.label_wilayah_koordinat beat prolog (data
 # produksi shot-manifest), bukan konstanta engine.
@@ -1487,10 +1556,14 @@ def peran_pin(nama, gelombang, kelas, subjek=None):
     return "penting"
 
 
-def kota_disorot(nama, gelombang, kelas, subjek=None):
+def kota_disorot(nama, gelombang, kelas, subjek=None, sorot=None):
     """Kota besar ber-highlighter: subjek data_blok +
     regional penting gelombang pertama; sekunder dan
-    lokal tidak."""
+    lokal tidak. sorot (bool, dari adapter di luar prolog): subjek
+    dan kota yang disebut narasi saja (environment-rules "Cek fakta
+    peta", 2026-12-29)."""
+    if isinstance(sorot, bool):
+        return sorot and str(kelas).startswith("kota-")
     return str(kelas).startswith("kota-") and peran_pin(
         nama, gelombang, kelas, subjek) in ("subjek", "penting")
 
@@ -1508,7 +1581,7 @@ def cek_sorot_kota(labels, tergambar, disorot, subjek=None):
     for nama in tergambar or []:
         lab = info.get(nama, {})
         wajib = kota_disorot(nama, lab.get("gelombang"),
-                             lab.get("kelas"), subjek)
+                             lab.get("kelas"), subjek, lab.get("sorot"))
         if wajib and nama not in disorot:
             out.append(f"kota besar {nama!r} tanpa highlighter")
         if not wajib and nama in disorot:
@@ -1589,11 +1662,11 @@ def cek_subtitle_chip_30s(subtitle_kartu, chip,
     return out
 
 
-def cek_world_furniture(deklarasi):
+def cek_world_furniture(deklarasi, wajib=None):
     """Sonnet 9: samudra/graticule/kompas/atribusi wajib."""
     d = deklarasi if isinstance(deklarasi, dict) else {}
     out = []
-    for kunci in SONNET_WORLD_FURNITURE_WAJIB:
+    for kunci in wajib or SONNET_WORLD_FURNITURE_WAJIB:
         if not d.get(kunci):
             out.append(f"world furniture {kunci!r} hilang "
                        "(Sonnet 9)")
@@ -1603,6 +1676,68 @@ def cek_world_furniture(deklarasi):
                    "4.0 (Sonnet 9, lisensi)")
     return out
 
+
+
+# Di bawah span ini graticule, nama samudra, dan kompas sudah hilang
+# (grammar_temporal_30s._layer_world_furniture).
+SPAN_WORLD_FURNITURE_HILANG = 40.0
+
+
+def world_furniture_wajib(panel, wash=None):
+    """Unsur world_furniture yang wajib di beat ini. Peta yang tidak
+    pernah selebar dunia tidak punya samudra/graticule/kompas;
+    atribusi Cliopatria tetap wajib selama wash tampil (CC BY).
+    Panel tanpa bbox/span = dianggap world, bukan dilewati."""
+    lebar = []
+    for p in panel or []:
+        b = p.get("bbox") if isinstance(p, dict) else None
+        lebar.append(
+            b[2] - b[0] if isinstance(b, (list, tuple)) and len(b) == 4
+            else (p.get("span_deg") if isinstance(p, dict) else None)
+            or 360.0)
+    if not lebar or max(lebar) > SPAN_WORLD_FURNITURE_HILANG + 0.5:
+        return tuple(SONNET_WORLD_FURNITURE_WAJIB)
+    return ("atribusi",) if wash else ()
+
+
+def _wilayah_dikenal():
+    """Nama wilayah yang punya data sendiri: kunci daftar kota
+    resmi (result/kota) + slug aset jalan (result/road)."""
+    akar = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "..", "result")
+    nama = {"baghdad"}
+    for p in glob.glob(os.path.join(akar, "kota", "*.json")):
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for lv in ("region", "tactical"):
+            if isinstance(d, dict) and isinstance(d.get(lv), dict):
+                nama |= {str(k).lower() for k in d[lv]}
+    for p in glob.glob(os.path.join(akar, "road", "*-road-*.png")):
+        bagian = os.path.basename(p).split("-")
+        if len(bagian) > 1:
+            nama.add(bagian[1].lower())
+    return nama - {"umum"}
+
+
+def alasan_tanpa_jalan(data):
+    """Alasan tertulis `jalan_tidak_ada`, atau None. Hanya untuk
+    wilayah yang belum punya aset jalan (keputusan Skipper 2026-12-29
+    10:51 WIB "Setuju semua": boleh dirender tanpa jalan, tercatat di
+    plan)."""
+    a = (data or {}).get("jalan_tidak_ada")
+    return a.strip() if isinstance(a, str) and len(a.strip()) >= 10 \
+        else None
+
+
+def _aset_jalan(wilayah):
+    """Nama aset jalan wilayah ini di result/road."""
+    akar = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..", "..", "result", "road")
+    return sorted(os.path.basename(p) for p in glob.glob(
+        os.path.join(akar, "*-%s-*-road-*.png" % wilayah)))
 
 
 def cek_data_wilayah(data_blok=None):
@@ -1623,17 +1758,31 @@ def cek_data_wilayah(data_blok=None):
         nilai = d.get(kunci)
         refs = nilai if isinstance(nilai, list) else [nilai]
         refs = [str(r) for r in refs if r]
+        if kunci == "sumber_jalan" and d.get("jalan_tidak_ada") \
+                is not None:
+            ada = _aset_jalan(wilayah)
+            if not alasan_tanpa_jalan(d):
+                out.append("data_blok.jalan_tidak_ada wajib alasan "
+                           "tertulis, bukan penanda kosong")
+            if ada or refs:
+                out.append(
+                    f"data_blok.jalan_tidak_ada pada wilayah {wilayah} "
+                    f"yang punya data jalan ({', '.join(refs or ada)}); "
+                    "pakai datanya")
+            continue
         if not refs:
             out.append(f"data_blok.{kunci} hilang: data "
                        f"wilayah {wilayah} wajib dinyatakan")
         for r in refs:
             # Jalan raster khas wilayah: wajib slug wilayah.
             # Daftar kota: dataset umum semua wilayah sah,
-            # daftar khas wilayah lain (mis. baghdad) FAIL.
+            # daftar khas wilayah lain (wilayah mana pun yang
+            # punya data di repo, bukan hanya baghdad) FAIL.
             sah = (wilayah in r.lower() or
                    (kunci == "sumber_daftar_kota" and
                     "umum" in r.lower() and
-                    "baghdad" not in r.lower()))
+                    not any(w in r.lower()
+                            for w in _wilayah_dikenal())))
             if not sah:
                 out.append(
                     f"data_blok.{kunci} {r!r} bukan data "
@@ -1674,6 +1823,7 @@ def cek_sonnet_1_9(labels=None, pins=None, panel=None,
     out += cek_subtitle_chip_30s(
         subtitle_kartu, chip, wajib_tanggal=wajib_tanggal,
         chip_tanggal=d.get("chip_tanggal"))              # 8
-    if world_furniture is not None:
-        out += cek_world_furniture(world_furniture)      # 9
+    wajib9 = world_furniture_wajib(panel, wash)
+    if wajib9:
+        out += cek_world_furniture(world_furniture, wajib9)  # 9
     return out

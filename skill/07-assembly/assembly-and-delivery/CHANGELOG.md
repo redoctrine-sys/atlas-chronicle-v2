@@ -1,5 +1,75 @@
 # Changelog — assembly-and-delivery
 
+## [2.16.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: gain master dikoreksi dari hasil ukur bila di luar 0,5 LU
+- Why: limiter membuat suara blok 5 berakhir -17,0 LUFS
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka; test_assembly_ep2
+
+## [2.15.4] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: Hapus tests/test_rel_fullscreen_engine.py
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
+## [2.15.3] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: volume bawaan musik dan suara ruang jadi konstanta bernama
+- Why: semua angka tampilan di satu daftar
+- Tests: test_assembly_ep2 PASS
+
+## [2.15.2] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Menerima pembuka blok tanpa peta dunia bila beat berikutnya bukan peta (rel_blok.urutan_sah).
+- Why: Ikut rel-timeline.
+- Tests: test_sisa_aset, test_pembuka_blok_layar_penuh, test_preflight_plan PASS
+
+## [2.15.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Aturan label AI kembali: di dalam gambar, kredit, dan deskripsi.
+- Why: Skipper 2026-12-29 11:44 WIB ("Itu wajib").
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [2.15.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: susun_manifest.py; pembuka blok diukur dari akhir pembuka; napas dari vo-manifest.
+- Why: R-25, R-28, R-51.
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
+## [2.14.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Durasi VO dibaca lewat pembaca 02 (WAV atau MP3).
+- Why: Rekaman MP3 ditolak 07 walau 02 menerimanya.
+- Tests: run_fixtures 109.
+
+## [2.14.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: manifest_check: bila ada still generatif, deskripsi dan kartu kredit wajib menyebut AI (FINAL FAIL, ANIMATIC WARN). Aturan 1,4 detik dihapus. tulis_segments menunjuk render .mp4 war/micro.
+- Why: Keputusan Skipper 2026-12-29 10:37 WIB: label AI cukup di kredit dan deskripsi.
+- Tests: tests/test_tulis_segments.py
+
+## [2.13.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: manifest_check menerima pembuka blok rel_blok sebagai pengganti rel_in bila deklarasi render 05 membuktikannya tepat di awal blok (R-25).
+- Why: Dua rumah pembuka blok: 07 mewajibkan rel_in, 04/05 mewajibkan rel_blok.
+- Tests: test_tulis_segments: 1 kasus lolos, 4 kasus FAIL (tanpa bukti, blok lain, urutan salah, detik salah); test_assembly_ep2 PASS.
+
+## [2.12.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.
+- What: tulis_segments.py: aset `penanda` tercatat PENANDA di status_aset; segmennya tetap UJI.
+- Why: laporan segmen harus membedakan kotak penanda dari aset uji.
+- Tests: motion/tests/test_penanda_uji.py.
+
 ## [2.12.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 08:46 WIB: "aku ingin kamu perbaiki repo atlas chronicle v2. tapi tanpa menggunakan code." Tanpa render, tanpa push oleh sesi ini.

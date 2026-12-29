@@ -56,7 +56,8 @@ SEA_PALET_V4 = dict(
     pooling=0.02, pooling_px=36.0, floor=0.90, ceil=1.0)
 
 # Base map opsi B rapat [SUPERSEDED oleh §1L 2026-12-27; dulu
-# LOCKED Skipper 2026-12-26 22:01 WIB "Opsi B kunci" §1E.
+# Dulu LOCKED 2026-12-26 22:01 WIB "Opsi B kunci" §1E, sudah diganti
+# §1L (riwayat: support/superseded.md).
 # Konstanta dipertahankan hanya agar pemanggil lama tidak pecah
 # diam-diam; jangan dipakai render baru — gate shot-plan menolak
 # resep opsi-b].

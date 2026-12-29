@@ -5,8 +5,8 @@ Covers video_qc.py after the Sonnet P0/P1 fix: good media +
 realistic PASS report for this sha256/bytes + whitelist +
 subtitle sidecar + declared fps/codec/duration expectations =
 exit 0. No report / INCOMPLETE report = NOT MEASURED for the
-07-report-only items, exit 3, never PASS (ownership itself
-[TEST pending Skipper] undecided). Damaged files FAIL in 08
+07-report-only items, exit 3, never PASS (07 owns
+technical QC, 08 reads its report, Skipper 2026-12-29). Damaged files FAIL in 08
 whoever owns technical QC, with no report, an INCOMPLETE
 report, or even a PASS report: black 75% of the file,
 320x180 against a 1920x1080 lock, audio ending at 2 s of a
@@ -83,8 +83,9 @@ def report_for(td, name, media, result="PASS"):
              "checklist frame evidence owns it",
              "PASS video-stream", "PASS audio-stream",
              "PASS resolution", "PASS fps", "PASS pix_fmt yuv420p",
-             "PASS av-duration-diff", "PASS loudness-I",
-             "PASS true-peak", "PASS blackdetect none",
+             "PASS av-duration-diff",
+             "PASS loudness-I -16.0 LUFS target -16.0±0.5",
+             "PASS true-peak -1.5 dBTP max -1.0", "PASS blackdetect none",
              "PASS freezedetect none", "PASS digital-silence none"]
     if result == "PASS":
         lines.append("RESULT PASS (all items measured)")
@@ -232,11 +233,15 @@ def main():
               code == 0 and "fps 24.000" in out
               and "audio/video duration difference" in out
               and "edge margin" in out, out)
+        check("loudness dibaca dari laporan 07, tidak diukur ulang (R-44)",
+              "read from the 07 report" in out, out)
         code, out = q(good)
+        check("tanpa laporan 07 loudness diukur di sini (R-44)",
+              "measured here" in out, out)
         check("P0 no 07 report = NOT MEASURED exit 3, never PASS",
               code == 3 and "NOT MEASURED" in out
               and "07-report-only" in out
-              and "pending Skipper" in out
+              and "07 owns" in out
               and "PASS technical" not in out, out)
         rep_inc = report_for(td, "report-inc.txt", good,
                              result="INCOMPLETE")
@@ -546,7 +551,7 @@ def main():
                   and "tool missing" in r.stdout + r.stderr,
                   r.stdout + r.stderr)
     # Inventory tests needing absent mapstyle: NOT RUN, never PASS
-    for _t in ("test_pixel_qc.py", "test_gate_ep2.py"):
+    for _t in ("test_pixel_qc.py",):
         print(_t, "NOT RUN (butuh mapstyle/engine v1; bukan PASS)")
     # Gate aturan terkunci 2026-12-27: fixture FAIL/PASS mandiri
     code, out = run("tests/test_gate_20261227.py")

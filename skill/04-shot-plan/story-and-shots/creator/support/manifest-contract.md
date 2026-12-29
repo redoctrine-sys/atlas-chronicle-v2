@@ -89,6 +89,17 @@ categories. War = 350 km, micro = 20 km frame.
   `kanvas{id, frame_km}` bila disebut wajib sama, zoom-in
   `ke_km < dari_km`, zoom-out `ke_km > dari_km`, tahan sama.
   Kosong/bukan angka FAIL render (WARN sheet), beda FAIL.
+- Field peta sejak 2026-12-29 [TEST], aturannya di environment-rules
+  "Cek fakta peta dan label alam":
+  `tanggal_cerita` "YYYY-MM" atau "YYYY-MM-DD" (wajib bila penguasa
+  kota berganti di tahun beat itu); `mask_ref[].gabung[{negara, tahun,
+  alasan}]` (wilayah yang sudah direbut ikut diwarnai);
+  `sungai_sorot[{sungai, kata_pemicu, durasi_detik}]` (sungai menyala
+  walau namanya tidak disebut); `event_negara[]` (wash untuk peristiwa
+  tanpa nama pihak di VO); `deklarasi_warna.wash[].kata_pemicu_hilang`
+  (wash dan banner pihak itu padam di kata ini);
+  `labels[]/pin[].tampil_sejak_span`; `vo_potongan: true` (satu baris VO
+  dibagi dua beat).
 - `landmark_terrain[]` [LOCKED Skipper 2026-12-27]: ≥1 entri
   `{jenis: pegunungan|laut|sungai|danau|pantai, nama, cara_baca}`
   per beat peta/level zoom, nama geografi nyata; jangkar terrain
@@ -236,12 +247,13 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   tetap.
 - `zoom.mulai_detik` + `zoom.durasi_detik` timing zoom
   detik dari awal beat, `mulai+durasi ≤ durasi_detik`
-  beat. Beat kontinu `gerak: tahan` **HELD** render:
-  grammar sekuens belum mendukung beat tahan panel
-  tunggal dan keputusan Skipper masih terbuka (panel
-  tunggal didukung vs plan wajib dua panel sama, rencana
-  paket 1 keputusan 9) — dukungan tidak dikarang di gate
-  maupun adapter.
+  beat. Beat kontinu `gerak: tahan` = peta diam
+  (keputusan Skipper 2026-12-29 10:37 WIB): tepat satu
+  `panel[]`, tanpa timing zoom; label, wash, dan chip
+  tetap berjalan. Base komposit tetap HELD.
+- `zoom.skala_akhir` (war/micro, 1.0-1.10, bawaan 1.04
+  [UJI]): beat war/micro jadi segmen video dengan kamera
+  zoom pelan sepanjang beat; `durasi_detik` wajib.
 - `labels[]{kelas, teks, lonlat, offset_xy?, set?,
   sudut?, sudut_tactical?, tinggi?, tinggi_tactical?,
   offset_xy_tactical?}`, `pin[]{aset_ref, lonlat, tinggi,
@@ -267,8 +279,10 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   mask_panel_ref?}` satu entri per negara `mask[]`: `ref`
   id manifest 03 file mask, `tahun` int snapshot mask,
   `kata_pemicu_wash` kata/frasa di VO beat (adapter
-  menghitung `disebut_vo_detik` dari kata_ts VO 02;
-  tanpa kata_ts proporsional + flag estimated dinyatakan),
+  menghitung `disebut_vo_detik` dari kata_ts VO 02, dihitung sejak
+  suara mulai di beat (`vo_mulai_detik`, atau kartu subtitle pertama);
+  `ts_sumber: estimated` dinyatakan; tanpa kata_ts dari kartu
+  subtitle),
   `mask_panel_ref` opsional list sepanjang `panel[]`
   (`null` = panel tanpa mask). Entri 03 tiap mask wajib
   `proyeksi: mercator` + `bbox`; bbox mask boleh beda dari
@@ -523,13 +537,31 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
 - `rute_aset: pakai-ulang|tumpuk-kode|render-data|generate|
   cari-footage|belum-ada` — `belum-ada` without `celah_aset`
   FAILs; missing WARNs.
-- `kartu{varian, border, peletakan}` — `varian: t3|tokoh-a|
+- `kartu{varian, border, peletakan, model}` — `model`
+  `kartu-layar-penuh` (bawaan) atau `kartu-di-peta` (slot, menunggu
+  desain Skipper); `varian: t3|tokoh-a|
   tokoh-b|p3|a3|tree|rantai|scroll`; scroll border never the
-  same two in a row (FAIL, data-sheets scroll locked); tokoh-a/b
+  same two in a row (FAIL, data-sheets scroll locked);
+  `deskripsi{teks, sumber[]}` wajib untuk scroll (data-sheets §6);
+  tokoh-a/b
   must agree with `kartu_tokoh_variasi`. Data beat without
   `kartu{}` WARNs.
+- Blok pasukan war/micro (`pasukan[].wujud: blok`): `varian`,
+  `posisi.lonlat`, dan `warna_rgb` (atau wash pihak itu) wajib;
+  vassal wajib `label_asal`. Legend: `environment-rules` §1A.
+  Blok yang masuk ke tempatnya: `posisi.dari_lonlat` dan `masuk
+  {mulai_detik, selesai_detik}`; wajib untuk `mengepung: true`.
+- `panel[0].bingkai_px [x0,y0,x1,y1]` (war/micro): bagian gambar base
+  yang dipotret kamera, 16:9, dalam piksel gambar. Untuk membuang
+  sambungan di tepi atau memberi ruang subtitle; `bbox` tetap bbox
+  gambar utuh.
 - `mode_still: fullscreen|popup|rel|scroll|artefak` — still beat
-  without it WARNs; still without `label-ai` furniture WARNs.
+  without it WARNs. Every AI image (still, kartu tokoh, still scroll,
+  still pembuka) carries the text "AI generated" inside the picture
+  (ST-47); its place is `label_ai{teks, kotak}` in the stage-03
+  manifest entry. An AI image without it is stamped by the renderer; a
+  wrong text or box = FAIL at render, HELD in mode_uji. An
+  asset marked `akan_diganti` is held the same way.
 - Furniture vocabulary also: `label-pasukan`, `label-geografi`,
   `road` (kontinu region/tactical-equivalent only, war/micro
   FAILs), `kapal`, `judul-act`, `kartu-quote` (subtitle hidden),
@@ -597,7 +629,7 @@ memakai data Baghdad FAIL `cek_data_wilayah` gate 04/08.
 | Objek | Field wajib |
 |---|---|
 | header (opsional) | `pengecualian_pembuka_rel{jenis: "blok-pertama-sesudah-prolog", tile_sama: true, alasan, vonis}` |
-| beat pembuka blok | `peran: rel`, `urutan_blok[rel-timeline, match-zoom-tile-blok, world-non-wash]`, `durasi_detik`, `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi, world_resep, fase[]}`; ketiga ref ada di `aset_ref` |
+| beat pembuka blok | `peran: rel`, `urutan_blok[rel-timeline, match-zoom-tile-blok, buka-still-landscape, still-layar-penuh, world-non-wash]` (keputusan 2026-12-29 09:34 dan 09:53); `world-non-wash` dan `world_ref` hanya bila beat berikutnya `peta` (12:06), `durasi_detik`, `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi, world_resep, fase[]}`; semua ref ada di `aset_ref` |
 | simbol `kapal` | `lonlat` atau `armada[]`, `tinggi_frac`, `kata_pemicu`, `aset_ref` |
 | simbol `panah-*` | `pihak`, `rute[]`, `lebar_frac`, `warna_rgb`, `schematic` (+`sumber_rute` bila false), `kata_pemicu`, `aset_ref` |
 | simbol `shield` | `pihak`, `lonlat`, `tinggi_frac`, `sumber_coa`, `kata_pemicu`, `aset_ref` |

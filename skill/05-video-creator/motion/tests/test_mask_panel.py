@@ -230,6 +230,35 @@ def tes_buat_mask_episode_lain():
                 os.remove(os.path.join(o, f))
 
 
+def tes_mode_plan_membuat_semua_ref():
+    """--plan: satu mask per panel yang memuat wilayahnya, ref tertulis
+    di plan baru, dan panel yang tidak memuatnya jadi null."""
+    man = json.load(open(os.path.join(ENV, "result/MANIFEST.json")))
+    base = [e["name"] for e in man if e["name"].startswith("base-map/")
+            and os.path.isfile(os.path.join(
+                ENV, "result", e["name"][:-4] + ".meta.json"))]
+    pilih = [n for n in base if "span24-" in n or "span40-" in n]
+    assert len(pilih) == 2
+    plan = {"beats": [
+        {"kode": "X-1", "aset_ref": ["lama.png"],
+         "panel": [{"base_ref": n} for n in pilih],
+         "mask_ref": [{"negara": "mongol", "tahun": 1264,
+                       "ref": "lama.png"}]},
+        {"kode": "X-2", "panel": []}]}
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "p.json"), os.path.join(d, "q.json")
+        json.dump(plan, open(src, "w"))
+        rc, log = buat(d, "--plan", src, "--out-plan", out)
+        assert rc == 0, log
+        b = json.load(open(out))["beats"][0]
+        m = b["mask_ref"][0]
+        assert len(m["mask_panel_ref"]) == 2 and all(m["mask_panel_ref"])
+        assert m["ref"] == m["mask_panel_ref"][-1]
+        assert b["aset_ref"] == [m["ref"]]
+        for r in m["mask_panel_ref"]:
+            assert os.path.isfile(os.path.join(d, os.path.basename(r)))
+
+
 if __name__ == "__main__":
     gagal = 0
     for nama, fn in sorted(globals().copy().items()):

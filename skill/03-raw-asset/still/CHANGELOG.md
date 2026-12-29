@@ -1,5 +1,26 @@
 # Changelog — still
 
+## [4.8.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), dari review klip per frame oleh koordinator 2026-12-29 13:56 WIB; dasarnya aturan Skipper 11:44 WIB "Itu wajib" (tulisan AI) dan 12:31 WIB "Tambahkan ketiganya" (pengepungan).
+- What: gambar_ai mengenal 'Generated imagery'; pelat_layar: tulisan AI yang diam di layar; aturan berlaku untuk denah, peta war, kartu tokoh
+- Why: denah Baghdad tampil tanpa tulisan AI
+- Tests: test_review_klip_prolog.py 6 kelompok, test_angka_tampilan 30 angka
+
+## [4.7.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).
+- What: pelat AI generated dipasang renderer (cap_label), perbesar() 4% linear; aturan ditulis
+- Why: gambar pembuka tanpa tulisan AI; still diam total
+- Tests: review-qc/tests/run_fixtures.py PASS
+
+## [4.6.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: still_pakai.py: tulisan AI generated di dalam gambar diperiksa (ada, utuh di layar, tidak terlalu kecil); label_ai di MANIFEST.
+- Why: Skipper 2026-12-29 11:44 WIB ("Itu wajib").
+- Tests: fixture dan tes terkait PASS (rincian di LOG-KERJA)
+
 ## [4.5.1] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 persis: "Aku mau tidur habis ini. Nanti jika ada masukan opus. Kamu terapkan. Dan minta review sekali hasilnya ke sonnet lalu push". Masukan Opus analisa shotplan-vs-rawasset 2026-12-28; hanya rekomendasi tanpa vonis mata yang diterapkan, sisanya tertunda tercatat.

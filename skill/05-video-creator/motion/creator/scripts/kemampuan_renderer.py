@@ -26,7 +26,7 @@ PERAN = {
     "peta": "tergambar",
     "rel": "tergambar",
     "still": "tergambar",   # hanya mode_still fullscreen (STILL_MODE)
-    "data": "tidak-tergambar",  # unmapped: scroll/family-tree/kartu
+    "data": "tergambar",    # varian di data_pakai.VARIAN (03)
 }
 
 # peran still: mode_still -> status. Mode lain (popup/inset/kosong)
@@ -36,11 +36,15 @@ STILL_MODE = {"fullscreen": "tergambar"}
 # furniture[] -> status; yang tidak tercantum di sini tidak diklaim
 # apa pun (review Opus P4, 2026-12-29).
 FURNITURE = {
-    "legend": "tidak-tergambar",
+    # war/micro, isi dari legend_pakai.py (R-11, 2026-12-29)
+    "legend": "tergambar",
     "kartu-tanggal": "tidak-tergambar",
     "judul-act": "tidak-tergambar",
     "kartu-quote": "tidak-tergambar",
-    "label-ai": "tidak-tergambar",
+    # tulisan ada di dalam gambar AI itu sendiri, wajib (Skipper
+    # 2026-12-29 11:44 WIB); renderer menolak bila terpotong
+    # (still_pakai.py). Kartu kredit dan deskripsi tetap memuatnya.
+    "label-ai": "tergambar",
     "inset": "tidak-tergambar",
     "shield-kota": "held",
 }
@@ -62,6 +66,27 @@ EFEK = {jenis: "tidak-tergambar" for jenis in (
 # beat mendeklarasikan mask, tetap tidak mengisi jeda (efek.mulai
 # tidak dibaca).
 EFEK["wash-reveal"] = "lewat-areas"
+
+# transisi_masuk.jenis -> status. Assembly 07 menyambung segmen
+# dengan potong langsung; zoom kontinu hidup di dalam satu beat
+# sekuens, bukan di sambungan. Jenis lain (termasuk yang tidak
+# dikenal) direncanakan tetapi jadi potong langsung. Jangan tambah
+# crossfade: gate 08 melarangnya (R-22, 2026-12-29).
+TRANSISI = {"awal": "tergambar", "tanpa": "tergambar",
+            "cut": "tergambar", "zoom-kontinu": "tergambar"}
+
+# Unsur di luar beat visual (R-49, 2026-12-29). Hanya yang terbukti
+# dari kode: teks label/plakat digambar renderer 05 dari font
+# typography; subtitle dibakar 07; cue SFX hanya dicatat di
+# deklarasi segmen, suaranya dipasang 07.
+LAIN = {
+    "typography-label": "tergambar",
+    "typography-plakat-negara": "tergambar",
+    "typography-subtitle": "tergambar-07",
+    "typography-judul-act": "tidak-tergambar",
+    "typography-kartu-quote": "tidak-tergambar",
+    "cue-sfx": "catatan-saja",
+}
 
 # field beat/top-level di luar efek[]
 FIELD = {
@@ -87,9 +112,9 @@ SIMBOL = {
     "ford": "held",  # belum ada aset; skematik tercatat saja
 }
 
-# pasukan wujud blok: belum digambar renderer sah; mode final
-# menolak, mode uji melaporkan tidak ada di frame.
-TROOP_BLOK = "held"
+# pasukan wujud blok di war/micro: troop_pakai.gambar_blok (R-11,
+# 2026-12-29). Titik diam; geraknya dibawa panah dan zoom pelan.
+TROOP_BLOK = "tergambar"
 
 
 def status_efek(jenis):
@@ -100,6 +125,26 @@ def status_efek(jenis):
 def mengisi_jeda_efek(jenis):
     """Hanya efek tergambar yang boleh mengisi jeda kosong."""
     return status_efek(jenis) == "tergambar"
+
+
+def transisi_tak_tergambar(beat):
+    """Jenis transisi_masuk yang tidak digambar; None bila aman."""
+    tm = beat.get("transisi_masuk") if isinstance(beat, dict) else None
+    jenis = tm.get("jenis") if isinstance(tm, dict) else None
+    if jenis is None or TRANSISI.get(jenis) == "tergambar":
+        return None
+    return str(jenis)
+
+
+def negara_tanpa_plakat(label, zoom):
+    """Label negara teks polos di zoom-in kontinu (vonis Skipper
+    2026-12-28 17:06). Satu definisi gate 04 dan adapter supaya
+    label dari dataset_geometri_ref tidak lolos (R-24)."""
+    z = zoom if isinstance(zoom, dict) else {}
+    return (isinstance(label, dict) and label.get("kelas") == "negara"
+            and label.get("banner_nama") is None
+            and z.get("jenis") == "kontinu"
+            and z.get("gerak") == "zoom-in")
 
 
 def status_still(mode_still):

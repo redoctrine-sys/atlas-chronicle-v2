@@ -5,6 +5,29 @@ order "Langsung aja semua berurutan" (2026-12-25 16:25 WIB). Catalog
 IDs are cited per rule so every classified item has a disposition.
 One rule, one home: neighbouring folders are pointed at, not copied.
 
+## Cari aturan di sini
+
+Semua bagian di berkas ini berlaku. Aturan yang sudah diganti (§1E, §1F,
+§1K, warna per pihak lama, wash lama, laut lama) ada di
+`support/superseded.md`; jangan dipakai.
+
+| Yang dicari | Bagian |
+|---|---|
+| Kota, sungai, jalan, nama alam, siapa penguasanya | "Cek fakta peta dan label alam" |
+| Warna darat, laut, sungai, pantai | §1L |
+| Wash wilayah: warna, tebal, kapan muncul dan hilang | §1M |
+| Siapa yang boleh diwarnai, lapisan terpisah | §1D |
+| Label, pin, kompas, legend per jarak kamera | §1A, §1H, "Highlighter kota besar" |
+| Jalan | §1G, "Jalan + daftar kota per wilayah" |
+| Urutan lapis | §1N |
+| Gaya acuan prolog, semua ukuran | §1O, "Model prolog terkunci", "Prolog versi 2" |
+| Panel per tangga zoom, render dari sumber | "Panel perantara", §1I, "Tangga panel" di shot-rules |
+| Peta tidak boleh ditempeli pohon atau gunung | §1C |
+| Batas benda di atas peta, 5% layar | "Environment overlay" |
+| Bukti yang diperlihatkan ke Skipper | §1J |
+| Sumber data dan lisensi | §2, §3, §4 |
+| Cacat yang pernah terjadi di peta | "Cacat visual prolog", "Preventif U/P/L" |
+
 ## §1 Zoom model — newer wins
 
 - [LOCKED Skipper 2026-12-25 10:28-10:29] Vox continuous-zoom
@@ -109,7 +132,12 @@ is locked by this section.
   rumah font-nya (file Cormorant SC/Italianno di sana),
   aset + aturan tampil legend di environment. Beat ber-legend
   mencatat inventaris `environment` dipakai+ref, bukan
-  typography.
+  typography. Digambar renderer 05 lewat
+  `creator/scripts/legend_pakai.py` (R-11, 2026-12-29):
+  `furniture` `{jenis: legend, sifat: sementara, entri:
+  [{pihak, teks}], mulai_detik, durasi_detik}`, paling banyak
+  dua entri, tiap pihak punya blok pasukan di beat itu; warnanya
+  warna blok. Lama tampil 4 detik [TEST pending Skipper].
   Scale bar is NOT used [LOCKED Skipper 2026-12-26 19:57 WIB
   "Scalenya gausah pakai" / "Scale ga perlu"]: no scale-bar
   asset, furniture, or rule; the earlier [TEST] scale-bar proof
@@ -244,8 +272,8 @@ yang lama hapus. Sebagai preventif juga. Tulis pada dokumen yang
 berkaitan sehingga tidak miss. Contoh shot plan dokumen."] atas
 sheet v4 kurang-biru. This section is the one canonical home for
 the base-map palette recipe; it **supersedes §1E opsi B and the
-§1K [TEST] sea proposal** — both marked superseded below, never
-two active. Map lama yang digantikan resep ini dihapus dari repo
+§1K [TEST] sea proposal** — teks keduanya di
+`support/superseded.md`, never two active. Map lama yang digantikan resep ini dihapus dari repo
 pada paket yang sama (daftar di CHANGELOG environment 6.20.0):
 panel opsi-b region/tactical, rapat-sheet, plain-tier proof,
 tier-proof, world-map base 3840 lama. War/micro terkunci, rel,
@@ -318,7 +346,7 @@ here and do not restate the numbers.
   (194,184,157) wajib **>= 35**. Jujur: ambang 35 adalah
   operasionalisasi checker, **bukan angka Skipper**; yang
   diukur pigmen deklarasi, bukan hasil blend fill 0,20 di atas
-  darat (§1F) — blend di atas darat memang mendekati darat,
+  darat — blend di atas darat memang mendekati darat,
   pigmennya yang tidak boleh. Pigmen sama/nyaris sea atau
   stop darat FAIL.
 - Wash **biru laut dilarang** walau ΔE-nya jauh [LOCKED
@@ -977,127 +1005,6 @@ persen` angka jadi = alias deprecated. Renderer tidak
 mengarang angka lain. Angka 5% ini batas Skipper, bukan
 usulan checker.
 
-## §1K Sea/base wash acuan world terkunci [SUPERSEDED oleh §1L 2026-12-27]
-
-[SUPERSEDED 2026-12-27 15:03 WIB oleh §1L palet v4 terkunci —
-usulan ini tidak pernah dikunci; jangan dipakai, jangan dua
-aktif. Teks di bawah riwayat usulan 14:24 WIB.] Usulan: sea/base wash di world
-dan **semua pita zoom kontinu** disamakan ke acuan world
-terkunci 2026-12-25 22:41 WIB (regional A parchment tan/sepia
-bertekstur DEM, `result/world-map/20261225-baghdad-environment-world-map-base-3840.png`
-sha256 `d8bb5878…cbe7b1f`, MANIFEST status LOCKED; sea cream
-parchment `SEA_WORLD_MICRO` pigmen (248,219,170) opacity 0,75
-target hasil (242,215,167), wash politik versi lama saat itu),
-**bukan** sea opsi B §1E (pigmen biru (172,199,217) opacity
-rata-rata 0,525) yang menyimpang di klip zoom kontinu. §1E
-tetap terkunci untuk panel base-map region/tactical contohnya;
-yang diusulkan berubah hanya sea pada jalur zoom kontinu
-world→dekat supaya tidak ada lompatan warna laut antar pita.
-Render dari sumber per pita (§1I), bukan crop-zoom PNG dan
-bukan patch grading di atas frame jadi. Wash politik tetap
-hanya area event (§1D/shot-rules prolog), area non-event
-non-wash, tanpa api, environment ≤5% screen. Jalur uji:
-`scripts/plain_tier.py --sea palet-v4` (default sejak §1L;
-`opsi-b`/`acuan-terkunci` ditolak script). Asal aset sheet (§1J): base render
-dari sumber DEM Terrarium + Cliopatria CC BY 4.0 + Natural
-Earth public domain, acuan terkunci di atas; frame uji
-berlabel UJI di sheet, bukan vonis final.
-
-## §1E Base map opsi B rapat [SUPERSEDED oleh §1L 2026-12-27]
-
-[SUPERSEDED 2026-12-27 15:03 WIB oleh §1L palet v4: kunci opsi B
-di bawah dicabut, panel contohnya dihapus dari repo atas perintah
-Skipper "map yang lama hapus"; angka di bawah riwayat, jangan
-dipakai render. Dulu LOCKED Skipper 2026-12-26 22:01 WIB
-"Opsi B kunci", atas sheet
-`20261226-environment-base-bersih.png` (panel A/B/C region +
-tactical B). Yang dikunci adalah perlakuan wash/tekstur **base
-map** — bukan wash politik penanda wilayah, yang tidak diubah.
-This section is the one canonical home for these numbers; script
-`scripts/buat_sheet_base_bersih.py` (provenance sheet, opsi A/C
-tidak dipilih) and constant `BASE_MAP_OPSI_B` in
-`scripts/sea_region.py` carry the same values.
-
-- Wash base map dirapatkan, rata-rata tetap: tint darat 0,595
-  tetap; sea wash rata-rata (opacity) 0,525 tetap, variasi/
-  pooling sea 0,07 → 0,02, floor/ceil 0,385/0,644 → 0,46/0,59;
-  tekstur kertas (paper_texture/tex) 2,1× → 1,0×; relief sigma
-  0,9 → 1,8 (shading lebih merata/halus, gain tetap 0,72).
-  Basis render panel yang sama: kontur 250 alpha 0,52,
-  mottling 0,26, pantai alpha 0,62 — dicatat sebagai basis
-  sheet, bukan kunci baru terpisah. Nilai basis lama (tex 2,1×,
-  sigma 0,9, variasi sea 0,07, floor/ceil 0,385/0,644) dan opsi
-  A/C superseded/tidak dipilih, see `support/superseded.md`.
-- Wash politik penanda wilayah TIDAK diubah oleh kunci ini:
-  gradasi 9px, fill tengah 0,20, celah antarwilayah 6px,
-  densitas puncak asli basis sheet (T5 dose rules stand).
-  mott 0,26 hanya memodulasi alpha wash politik di kit, bukan
-  tekstur base map; tekstur base adalah paper_texture/tex.
-- Contoh jadi opsi B (panel region + tactical) DIHAPUS dari repo
-  2026-12-27 (§1L); contoh base resmi kini sheet palet v4 §1L.
-
-- Panel contoh di atas memuat overlay basis sheet yang sama —
-  road putus-putus sepia region/tactical, pin kota terkunci
-  city-pin ukuran sheet saat itu (region 53/25/18, tactical
-  50/22/17 — SUPERSEDED, ukuran pin AKTIF satu-satunya hierarki model 30s `model_30s.SONNET_PIN_TINGGI` subjek 58 / penting 30 / lokal 28 / sekunder 22 (subjek_world 14); angka sheet 53/25/18 + 50/22/17 SUPERSEDED (P1/E1 review Sonnet raw1-5, vonis Skipper 2026-12-28 18:42 "Perbaiki")), label negara/kota/sungai "R."/laut/geografi/
-  pegunungan-bukit, posisi kota data koordinat terkunci — tetapi
-  kunci §1E hanya mengunci parameter base map di atas; overlay
-  itu tidak dikunci ulang/melebihi statusnya di rumah masing-
-  masing. Font panel Cormorant SC + Italianno dynamic size
-  diterapkan atas persetujuan Skipper 21:52 — aturannya di
-  §1H, bukan dikunci oleh §1E. Label danau tidak ada di panel
-  B sheet ini dan tidak diklaim ada (kelasnya di §1H, contoh
-  belum dirender).
-- Jujur soal jalur render: panel B dirender dari workspace
-  produksi di luar repo (DEM Terrarium cache produksi-1258,
-  Cliopatria irisan 1258, Natural Earth rivers produksi-1204,
-  road/pin/label dari script sheet font-pin-kecil di luar repo;
-  celah wash politik 6px lewat salinan memori kit). Plain base
-  tier resmi §1D tetap BELUM ADA; §1E mengunci parameter base
-  map-nya, bukan mengklaim tier resmi sudah ada. Default lama
-  `SEA_WASH_EP2` di sea_region.py belum diganti global (jalur
-  render lain belum disesuaikan); pemanggil base map memakai
-  `BASE_MAP_OPSI_B` eksplisit. World sea D (T6) dan war/micro
-  generatif tidak diubah oleh kunci ini.
-
-## §1F Map rapat bertekstur + wash politik basis [SUPERSEDED wash basis oleh §1M opsi C 2026-12-27]
-
-[Divonis Skipper 2026-12-26 21:38 WIB "Nah iya ini. Bagus."]
-map rapat bertekstur (sheet-nya DIHAPUS dari repo 2026-12-27
-atas perintah Skipper "map yang lama hapus", §1L; script
-`scripts/buat_sheet_map_rapat.py` tinggal provenance). Angka
-base di section ini superseded oleh §1L palet v4; yang tetap
-basis wash politik di bawah (gradasi 9px, fill
-0,20, celah 6px) adalah RIWAYAT, digantikan §1M opsi C
-[LOCKED 2026-12-27 18:24] untuk semua wash area aktif:
-border tebal tinta warna area + tint 0,20, garis temu satu
-border bersama tinta gelap netral. Jangan render basis lama.
-
-- Relief gain 0,38 → 0,72; tint tanah 0,55 → 0,85 pada tahap
-  ini, lalu wash base world opacity diturunkan 30% (tint
-  0,85 → 0,595, sea 0,75 → 0,525), lalu §1E opsi B merapatkan
-  di atasnya — urutan ini yang berlaku, jangan revert ke
-  tint 0,85/sea 0,75. Kontur interval 500 → 250 alpha
-  0,30 → 0,52; garis pantai alpha 0,35 → 0,62; mottling
-  0,14 → 0,26; anak sungai scalerank ≤7 (region 10 → 16
-  sungai tampil, tactical 7 → 9); label geografis
-  letterspaced (§1H).
-- Superseded oleh §1E lalu §1L, jangan dua-duanya aktif: relief sigma
-  hillshade 1,4 → 0,9 pada tahap ini kini 1,8 (§1E); tekstur
-  kertas 1,30 → 2,1× pada tahap ini kini 1,0× (§1E).
-- [SUPERSEDED §1M opsi C] Wash politik basis sheet B:
-  gradasi 9px, fill tengah 0,20, celah antarwilayah 6px,
-  densitas puncak asli — riwayat, bukan model aktif.
-  Status jujur: basis ini bagian dari
-  paket map yang divonis bagus 21:38 + sheet base B yang
-  dikunci 22:01; tidak ada ucapan kunci terpisah untuk wash
-  politik, jadi tidak diklaim [LOCKED] terpisah. Wash
-  rapat-opacity (celah 6px/fill 0,12) DITOLAK/revert Skipper
-  21:43 "Washnya revert"; wash lebar 32px/0,34 juga bukan
-  pilihan akhir — keduanya superseded, see
-  `support/superseded.md`. T5 dose rules superseded §1M opsi C;
-  §1D mask VO-only tetap berlaku.
-
 ## §1G Road zoom kontinu — canonical home
 
 [Divonis Skipper 2026-12-26 21:11 WIB "Oke nice", koreksi
@@ -1176,8 +1083,8 @@ hidup di sini.
 [Koreksi Skipper 2026-12-26 21:12-21:13 WIB] panel map
 dirender dari sumber (DEM + vector) pada skala panel —
 boleh zoom, tapi bukan crop-zoom PNG world map saja (crop
-region native hanya ~260×138px, pecah). Berlaku untuk sheet
-§1F-§1H dan panel §1E.
+region native hanya ~260×138px, pecah). Berlaku untuk semua
+panel dan sheet peta.
 
 - Jujur: plain base tier resmi repo §1D tetap BELUM ADA;
   sumber render malam ini dari workspace produksi di luar
@@ -1185,7 +1092,7 @@ region native hanya ~260×138px, pecah). Berlaku untuk sheet
   produksi-1258, Natural Earth rivers produksi-1204).
   Script sheet masuk creator/scripts/ sebagai provenance;
   jalur tier resmi tidak diklaim ada.
-- Terrain tetap base map saja (§1C): relief/kontur §1F
+- Terrain tetap base map saja (§1C): relief dan kontur
   adalah base map itu sendiri, tidak ada glyph
   pohon/gunung yang kembali.
 
@@ -1399,19 +1306,10 @@ so the checker is a gate, not an orphan (review Opus
   masks + formula, never baked into base (E8) — but only the index
   is present in v1; 134 mask rasters are missing and must be
   regenerated/located before use. Gap recorded, not papered over.
-- [SUPERSEDED 2026-12-27 19:43 WIB oleh §1M] Event colours
-  (E13) locked per polity palette: warna wash per pihak bebas,
-  tidak ada daftar pigmen wajib per pihak; syaratnya hanya jauh
-  land/sea + bukan biru laut + pihak bersebelahan tidak boleh
-  warna sama/mirip (§1M, gate wash_warna.py). Palet per pihak
-  lama hanya contoh/riwayat, bukan kunci. Geometry
-  overrides/straits data are episode data, rebuilt per episode. Small-city list +
-  coordinates (region/tactical, 87 entries, locked Skipper
-  2026-12-21) live in result/kota/20261226-umum-environment-
-  kota-koordinat-zoom-kontinu.json (entered 2026-12-26; nama diganti 2026-12-28 18:17, kunci data internal tidak diubah;
-  coordinate source not recorded in v1, spot-checked). Readable faction colour rule
-  (no near-black wash/dots) is icons/textures-adjacent; palette
-  values live here.
+- Warna wash per pihak: §1M. Geometry overrides/straits data are
+  episode data, rebuilt per episode. Koordinat kota lama (87 kota) ada di
+  `result/kota/20261226-umum-environment-kota-koordinat-zoom-kontinu.json`;
+  yang dipakai peta sekarang data fakta peta ("Cek fakta peta").
 - [LOCKED Skipper, date unknown] Manual border patches only for
   named cases (E14): M1 Byzantine partition [licence route pending Skipper: GFDL/CC
   BY-SA fails the footage-finder ledger gate, so M1 use needs his
@@ -1454,30 +1352,15 @@ texture frames"); locked rules below moved unchanged, IDs kept.
   outline (8 px in + 5 px out, peak alpha 0.52, ink 116,84,50),
   no separate line/wash edge; one furniture language at all
   zooms; no timeline bar ep2+.
-- [SUPERSEDED oleh §1M opsi C 2026-12-27 18:24; dulu LOCKED 2026-12-23] Watercolour wash dose +1, strong
-  gradient, explicitly not HARD H3 (T5): pigment pooling at wash
-  edge (border was wash edge, not solid line) — model lama,
-  jangan render; model aktif §1M opsi C. Peak active
-  0.80/background 0.55/vassal 0.65/grey 0.44, centre 0.24, 16 px
-  gradient are the region/tactical-era locked numbers; under
-  continuous zoom their zoom-band application is [TEST pending
-  Skipper]. Since §1D (2026-12-26) the dose applies only to
-  VO-named polities on the wash layer; there is no background
-  wash for unnamed polities. Wash must not resemble/merge into parchment.
-  Disputed = diagonal hatching only; vassals overlord colour
-  lower opacity. Change by re-rendering base, never patch.
-  Reference wash kuat era region/tactical DIHAPUS
-  2026-12-28 18:17 vonis Skipper "Oke hapus yang basi"
-  (bertentangan wash opsi C §1M tint 0,20); jangan
-  dihidupkan, gate environment_check FAIL wash-kuat.
-- [SUPERSEDED oleh §1L 2026-12-27] Sea wash (T6) lama: sea D
-  cream world + sea biru region/tactical (172,199,217) + sea
-  opsi B §1E semuanya digantikan sea hangat palet v4
-  (204,195,169) satu resep semua zoom (§1L, canonical home);
-  sea biru ditolak. One tone to frame edge, no Robinson oval
-  border tetap. Flood wash irregular bluish
-  following terrain/canals, gradient edge — geometric
-  circle/oval flood prohibited.
+- Wash wilayah: §1M (model) dan §1D (siapa yang boleh diwarnai). Yang
+  tetap berlaku dari aturan lama: wilayah sengketa hanya arsir diagonal,
+  vassal memakai warna atasannya lebih tipis, dan perubahan dibuat
+  dengan merender ulang, bukan menambal. Berkas wash kuat lama sudah
+  dihapus; gate environment_check FAIL wash-kuat.
+- Laut: §1L. Yang tetap berlaku dari aturan lama: satu warna sampai
+  tepi frame tanpa tepi oval Robinson; genangan banjir mengikuti
+  terrain dan kanal dengan tepi bergradasi, tidak pernah lingkaran atau
+  oval.
 - [LOCKED Skipper, date unknown] War/tactical card +
   banner-ribbon furniture (T10): date card top-right, parchment
   ribbons, double thin sepia frame at close zoom. When each
@@ -1497,7 +1380,7 @@ texture frames"); locked rules below moved unchanged, IDs kept.
 
 - Peta dipakai bila kalimat VO menjawab "di mana/ke mana";
   pilihan peta/still/data-sheet mengikuti 04-shot-plan.
-- Istilah region/tactical di §1E–§1H (riwayat) hanya menunjuk pita
+- Istilah region/tactical di §1G–§1H dan di riwayat hanya menunjuk pita
   zoom panel (setara region/tactical), bukan kategori frame
   yang dihapus 2026-12-25 (§1). Angka batas pita zoom
   [TEST pending Skipper].
@@ -1643,6 +1526,31 @@ Konstanta satu rumah: `model_30s.MODEL_PROLOG_TERKUNCI`.
 - Aset UJI/TEST di dalam bukti (panel DEM, mask, road,
   collage) TIDAK ikut terkunci; statusnya apa adanya.
 
+### Prolog versi 2 (2026-12-29, UJI menunggu vonis)
+
+[Izin Skipper 12:29 WIB "boleh betulkan, kamu review juga kalau ada
+yang lain perlu dan bisa ditambahkan" dan 12:31 WIB "Tambahkan
+ketiganya"] Konstanta: `model_30s.MODEL_PROLOG_VERSI_2`. Versi 1 di
+atas tidak dihapus dan tetap acuan gaya.
+
+- Tidak berubah: gaya, warna, huruf, transisi, match zoom 3,2 detik.
+- Data peta: beat prolog memakai `data_blok.label_alam: true`, jadi
+  tunduk penuh pada "Cek fakta peta dan label alam". Prolog tanpa
+  tanda itu (versi 1) HELD di gate render.
+- Suriah 1258 = AYYUBID SYRIA (an-Nasir Yusuf menguasai Aleppo sejak
+  1236 dan Damascus 1250-1260), bukan Mamluk.
+- Zoom menengah "the Islamic world": panel span 72 supaya Kairo,
+  Damascus, Baghdad, dan Mekkah satu layar dan tidak tertutup
+  subtitle. Kota yang harus terlihat sejak zoom itu ditandai
+  `tampil_sejak_span` pada label dan pin.
+- P04: denah kota dengan blok Mongol mengepung dulu (troop-rules
+  "Blok mengepung"), hard cut ke peta wilayah yang diam, wash Abbasid
+  menyala sebagai area event (`event_negara`), lalu memudar tepat di
+  kata "surrendered" (`deklarasi_warna.wash[].kata_pemicu_hilang`).
+  Batas tampil 2-5 detik tidak dilonggarkan.
+- P03 tanpa wash: VO v2.10 tidak menyebut Abbasid, dan mewarnai Irak
+  saja untuk "the Islamic world" salah arti.
+
 ## Preventif U/P/L — tidak terlalu spesifik (2026-12-28 15:17 WIB)
 
 Vonis Skipper persis: "Oke terapkan", sesudah pendapat Sonnet
@@ -1678,3 +1586,76 @@ dan FAIL sumber jalan bukan slug wilayah beat / daftar kota
 khas wilayah lain. Dataset kota umum semua wilayah
 (`kota-koordinat-zoom-kontinu`) sah sebagai sumber daftar;
 daftar kota regional/lokal beat tetap milik blok itu.
+
+Wilayah yang belum punya data jalan sama sekali boleh dirender
+tanpa jalan (Skipper 2026-12-29 10:51 WIB, "Setuju semua"): beat
+menulis alasannya di `data_blok.jalan_tidak_ada` dan
+`sumber_jalan` dikosongkan. Alasan tertulis tidak menggantikan
+data yang ada: wilayah yang jalannya tersedia di road/result
+tetap wajib memakainya, dan jalan wilayah lain tetap FAIL.
+
+## Cek fakta peta dan label alam (Skipper 2026-12-29 12:04–12:10 WIB) — canonical home
+
+Skipper, persis: "aku merasa petanya kurang lengkap, cities list
+yang masuk frame? menuirutmu gimana? labelling juga. atau jalannya
+kurang menyambung? sehingga map terasa kosong"; "labelling laut,
+arabia, gurun, pengungunan ini ada catcat entah kurang jelas atau
+tidak muncul pada level level zoom"; "buat aturan agar tidak diulangi
+yang fatal contoh tidak crosscek fakta kota"; "catat di repo juga".
+Berlaku untuk semua wilayah dan semua blok. Model prolog terkunci
+tidak diubah.
+
+1. **Fakta kota.** Tiap kota punya nama pada zamannya, rentang tahun
+   ada sebagai kota, status (hidup / menurun / reruntuhan), dan
+   sumber. Kota di luar rentang tahun beat atau berstatus reruntuhan
+   ditolak. Kota tanpa sumber = belum-dicek: peringatan di uji, ditolak
+   di final. Satu sumber per kota, dua bila meragukan; ingatan bukan
+   sumber; yang tidak ketemu sumbernya tidak ditampilkan.
+2. **Kota yang disebut narasi** wajib ada di peta, disorot, dan paling
+   terbaca. Kota yang tidak disebut tidak boleh lebih mencolok darinya.
+   Area yang benar-benar kosong diisi kota yang sudah dicek; jangan
+   menambah kota hanya supaya ramai.
+3. **Label sungai** berada di dekat garis sungai yang bernama sama.
+   Sungai yang garisnya tidak ada di panel tidak diberi label.
+4. **Jalan** tidak melintasi laut, dan tiap ruas berujung di kota yang
+   tampil. Kota besar yang tampil tersambung ke tetangganya.
+5. **Label alam.** Laut, gurun, pegunungan, dan wilayah yang luasnya
+   cukup di frame selalu berlabel di setiap level zoom, dengan kontras
+   yang diukur, digeser ke bagian yang terlihat, tanpa menabrak kota,
+   jalan, atau subtitle.
+
+6. **Yang disebut disorot.** Hanya kota subjek dan kota yang disebut
+   narasi yang berplakat (di luar prolog terkunci). Jalur ke kota itu
+   dan sungai yang disebut menyala sejak namanya diucapkan, tumbuh
+   1,5 detik, lalu tetap; nama sungainya 1,2 kali lebih besar.
+7. **Garis di belakang tulisan disibak.** Jalan dan sungai memudar di
+   bawah nama apa pun, jadi tidak ada label yang ditembus garis. Nama
+   alam memilih tempat dengan garis paling sedikit.
+8. **Ambang luas.** Nama alam wajib bila bagiannya yang terlihat
+   minimal 2% frame [TEST]; yang di bawahnya tercatat di
+   `rencana_alam.di_bawah_ambang_luas` (contoh: Laut Merah 0,44% di
+   peta luas Baghdad).
+9. **Kotak tahun dan subtitle** boleh menutup jalan atau sungai, tidak
+   boleh menutup kota, pin, atau nama.
+10. **Penguasa kota menurut tanggal, bukan tahun.** Bila sebuah kota
+    berganti penguasa di tahun beat itu, beat wajib menulis
+    `tanggal_cerita`, dan wash mengikuti penguasa pada tanggal itu.
+    Data: `kekuasaan` di berkas fakta peta, dengan sumber. Contoh:
+    Baghdad Abbasid sampai 10 Februari 1258, sesudahnya Mongol, jadi
+    wash Mongol bulan Maret memuat Irak (`mask_ref[].gabung`).
+11. **Pihak yang jatuh di tengah kalimat** padam seluruhnya di kata itu:
+    wash dan banner namanya (`kata_pemicu_hilang`).
+
+Cara pakai: `data_blok.label_alam: true` di beat peta zoom kontinu;
+`jalan.sorot: [{"dari": "<kota>", "ke": "<kota>"}]` bila jalurnya mau dinyalakan. Data:
+`result/kota/20261229-umum-environment-fakta-peta.json` (89 kota,
+sungai, bentuk alam, ruas jalan). Wilayah baru: tambah kotanya di data
+itu dengan sumber, tambah ruas di `jalan.<wilayah>`, lalu gambar ulang
+dengan `creator/scripts/fakta_peta.py jalan --wilayah … --pita luas
+--bbox … --panel … --out …`. Penolak:
+`shotplan_check.py` di 04 (salah fakta = FAIL, belum dicek = HELD di
+render final). Baris 13:27 WIB tentang plakat semua kota besar tetap
+berlaku untuk prolog saja.
+
+Kesalahan yang melahirkan aturan ini ada di
+`review-qc/support/recurring-defects.md`.

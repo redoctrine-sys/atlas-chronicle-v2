@@ -18,8 +18,8 @@ failure at an early gate never reaches the full watch.
 
 - [ ] 07-assembly `assembly_qc.py` report attached, RESULT PASS,
       sha256 + bytes == this file, item lines consistent with
-      the RESULT, RESULT last [TEST pending Skipper:
-      technical-QC ownership undecided]. No report or RESULT
+      the RESULT, RESULT last [07 owns technical
+      QC, 08 reads the report, Skipper 2026-12-29]. No report or RESULT
       INCOMPLETE = the 07-report-only items are NOT MEASURED
       (exit 3), never PASS; a defective/contradictory report
       (handwritten two-line PASS, PASS-then-FAIL, another

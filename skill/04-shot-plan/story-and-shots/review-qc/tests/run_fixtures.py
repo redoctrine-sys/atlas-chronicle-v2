@@ -136,7 +136,7 @@ def main():
                         b["mask_ref"] = [{
                             "negara": n,
                             "ref": (lama.get(n) or {}).get(
-                                "ref", "env/world-vox"),
+                                "ref", "env/mask-abbasid"),
                             "tahun": (lama.get(n) or {}).get(
                                 "tahun", 1258),
                             "kata_pemicu_wash": (
@@ -427,6 +427,8 @@ def main():
             b["frame_km"] = 800
             b["panel"] = copy.deepcopy(good["beats"][1]["panel"])
             b["labels"] = copy.deepcopy(good["beats"][1]["labels"])
+            for f in ("pin", "data_blok", "world_furniture"):
+                b[f] = copy.deepcopy(good["beats"][1][f])
             b.pop("mask_ref", None); b.pop("jalan", None)
             b["landmark_terrain"] = [{"jenis": "sungai",
                                       "nama": "Tigris",
@@ -466,6 +468,10 @@ def main():
             b["inventaris_aset"]["still"] = {
                 "status": "tidak-dipakai",
                 "alasan": "beat diubah jadi peta di probe pacing"}
+        for b in m["beats"]:  # yang diuji jarak info, bukan layar beku
+            if isinstance(b.get("zoom"), dict):
+                b["zoom"].update(mulai_detik=0.5, durasi_detik=20,
+                                 selesai_detik=20.5)
         rc, out = probe(manifest=m)
         expect("04-E pacing monotony + >45s no-new-info WARN item 18, PASS",
                rc == 0 and "monotony candidate" in out
@@ -534,12 +540,13 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-F mode_gerak != derived (highlight=stepped) WARNs, PASS",
                rc == 0 and "mode_gerak" in out and "derived" in out, out)
-        # A6: 10s beat, effects at 0s and 1s -> 9s empty tail WARNs.
+        # A6: 10s beat, effects at 0s and 1s: efek[] tidak digambar
+        # renderer sah, jadi seluruh 10s kosong (kemampuan_renderer).
         m = copy.deepcopy(good); b = m["beats"][1]; b["durasi_detik"] = 10
         b["efek"][0]["mulai"] = 0; b["efek"][1]["mulai"] = 1
         rc, out = probe(manifest=m)
-        expect("04-F jeda kosong terpanjang 9.00s WARNs item 22, PASS",
-               rc == 0 and "jeda kosong terpanjang 9.00s" in out, out)
+        expect("04-F jeda kosong terpanjang 10.00s WARNs item 22, PASS",
+               rc == 0 and "jeda kosong terpanjang 10.00s" in out, out)
         # A4: fungsi_kalimat mismatch WARNs; recorded alasan_visual
         # downgrades to INFO; data family checked.
         m = copy.deepcopy(good); m["beats"][3]["fungsi_kalimat"] = "angka-diperselisihkan"
@@ -845,9 +852,9 @@ def main():
                rc == 0 and "label-laut" not in out, out)
         # alias outside the 18 + ambiguous bare word
         m = copy.deepcopy(good); v = copy.deepcopy(vo)
-        teks = "The Ayyubids held Damascus, and France watched."
+        teks = "The Ayyubids held Mosul, and France watched."
         m["beats"][1]["vo"] = teks
-        m["beats"][1]["zoom"]["kata_pemicu"] = "Damascus"
+        m["beats"][1]["zoom"]["kata_pemicu"] = "Mosul"
         m["beats"][1]["negara_vo"] = ["ayyubid", "france"]
         m["beats"][1]["mask"] = ["ayyubid"]
         m["beats"][1]["deklarasi_warna"]["wash"] = [
@@ -855,8 +862,12 @@ def main():
         for u in v["unit"]:
             if u["id_baris"] == "B1-01": u["teks_kanon"] = teks
         rc, out = probe(manifest=m, vo_m=v)
-        expect("04-H ayyubid+france evidenced in VO PASS (alias luar 18)",
-               rc == 0 and "not evidenced" not in out, out)
+        # Perisai Ayyubid ada sejak 2026-12-29 tetapi masih UJI: nama
+        # di VO terbukti, final tetap HELD sampai Skipper melihatnya.
+        expect("04-H ayyubid+france evidenced in VO, lambang UJI HELD",
+               rc != 0 and "not evidenced" not in out
+               and "'ayyubid' masih UJI" in out
+               and "\nFAIL " not in out, (rc, out[-900:]))
         m = copy.deepcopy(good); v = copy.deepcopy(vo)
         teks = "In Baghdad, a song rose over the river."
         m["beats"][1]["vo"] = teks
@@ -904,10 +915,30 @@ def main():
         rc, out = probe(manifest=m)
         expect("04-H engine efek belah-wilayah known, fills gap, PASS",
                rc == 0 and "does not fill" not in out, out)
+        # R-42: tanpa tanda cek_sonnet_1_9 pun cacatnya tertahan
+        m = copy.deepcopy(good)
+        assert "cek_sonnet_1_9" not in m["beats"][1]
+        m["beats"][1]["pin"] = []
+        rc, out = probe(manifest=m)
+        expect("04-H kontinu tanpa tanda Sonnet 1-9 tetap dicek",
+               "HELD B1-01: Sonnet 1-9: kota" in out, out)
+        m["beats"][1]["cek_sonnet_1_9"] = True
+        rc, out = probe(manifest=m)
+        expect("04-H bertanda = FAIL", rc == 1
+               and "FAIL B1-01: Sonnet 1-9: kota" in out, out)
+        # lambang pihak yang belum dilihat Skipper menahan render
+        sys.path.insert(0, str(CHECK.parent))
+        import shotplan_check as _g
+        expect("04-H pihak ber-lambang UJI terbaca di beat (R-31)",
+               _g.pihak_uji_beat({"labels": [{"banner_nama": {
+                   "party": "venice"}}], "pihak": "mongol"}) == {"venice"},
+               "")
         # kartu tokoh / family tree vocabulary
         m = copy.deepcopy(good); b = m["beats"][3]
         b["peran"] = "data"; b["keluarga_data"] = "tokoh"
         b["fungsi_kalimat"] = "siapa"; b["kartu_tokoh_variasi"] = "panel-lengkung"
+        b["kartu"] = {"varian": "tokoh-a"}
+        b["kartu_ref"] = "kartu-tokoh/result/uji.png"
         rc, out = probe(manifest=m)
         expect("04-H kartu tokoh panel-lengkung PASSes §9 vocab",
                rc == 0 and "kartu_tokoh" not in out, out)
@@ -919,6 +950,7 @@ def main():
         b["peran"] = "data"; b["keluarga_data"] = "relasi"
         b["fungsi_kalimat"] = "hubungan-keluarga"
         b["family_tree_model"] = "lima-layer-base-parch"
+        b["kartu"] = {"varian": "tree"}
         rc, out = probe(manifest=m)
         expect("04-H family tree lima-layer PASSes §10 vocab",
                rc == 0 and "family_tree" not in out, out)
@@ -1070,7 +1102,11 @@ def main():
         m["beats"][2]["vo"] = ("Kitbuqa crossed on a bridge "
                                "of boats.")
         m["beats"][2]["simbol"] = [dict(_ponton)]
-        rc, out = probe(manifest=m)
+        v = copy.deepcopy(vo)
+        for u in v["unit"]:
+            if u["id_baris"] in m["beats"][2]["baris"]:
+                u["teks_kanon"] = m["beats"][2]["vo"]
+        rc, out = probe(manifest=m, vo_m=v)
         expect("04-I kepung ponton war aksi VO aset terkunci PASSes",
                rc == 0 and "simbol ponton" not in out, out)
         m = copy.deepcopy(good)

@@ -285,6 +285,9 @@ Vonis persis: "Dan juga aturan rel timeleine sebagai pembuka block dengan model 
   - Kartu lain yang ikut terlihat digambar dari still aslinya (`rel_blok.tetangga`, diisi adapter dari manifest 03), bukan dari piksel collage yang diperbesar. Still tetangga yang tidak ada = HELD, final menolak.
   - Kotak tahun tampil di semua fase seperti di prolog: rentang tahun episode dari data episode, atau `tahun_layar` beat bila ditulis. Tahun blok muncul di beat peta pertama.
   - `still-layar-penuh` menahan gambar yang sama. SUPERSEDED: "rail dan node tetap terlihat di akhir zoom" dan urutan tiga fase (gate 04/08 menolak). Prolog terkunci tidak berubah.
+- Hening antara kalimat JN dan kalimat pertama blok tidak diisi gambar kosong (Skipper 2026-12-29 12:06 WIB: "jeda hening antara rel timeline ke fullscreen itu ke still toko itu kurangi 1 detik"):
+  - `world-non-wash` hanya ada bila beat sesudah pembuka `peran: peta`. Bila beat itu still atau data, fase itu beserta `world_ref` dihapus dan `still-layar-penuh` dipotong langsung ke beat itu (`rel_blok.urutan_untuk`; gate, adapter, renderer menolak pasangan yang salah).
+  - `rel-timeline` 1,3 detik; `still-layar-penuh` tetap 2 detik.
 - Still ke peta: potong langsung ke `world-non-wash` (tanpa crossfade, sama dengan aturan umum). Still card wajib lolos `still_pakai.validasi_ukuran_gambar` (crop 16:9 <= 10%, lebar >= 1280 [TEST]); nilai awal membuka 1 detik dan tahan 2 detik, diatur `fase[].durasi_detik` dan bisa diubah per blok.
 - Bentuk ini arahan Skipper 2026-12-29 10:05 WIB ("oke. lanjutkan" atas render uji blok 17) untuk pembuka semua blok selain prolog. Status tetap UJI sampai dilihat dengan gambar asli.
 - `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi: mercator, world_resep: palet-v4, fase[{nama, durasi_detik}]}`. Rect tile dari tata collage (`rel_timeline_collage.susun`), bukan diketik bebas; timeline = collage gabungan v1.6.0, tile = still-card blok itu.

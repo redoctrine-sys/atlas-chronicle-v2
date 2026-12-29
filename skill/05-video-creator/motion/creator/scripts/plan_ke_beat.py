@@ -969,7 +969,7 @@ class Adapter:
             raise TolakBeat(f"{kode}: " + "; ".join(galat))
         rel = beat["rel_blok"]
         asal, path = [], {}
-        for k in ("timeline", "tile", "world"):
+        for k in (r[:-4] for r in rel_blok.ref_wajib(beat)):
             p, _e, status = self.resolve(
                 kode, f"rel_blok {k}_ref", rel[k + "_ref"],
                 held_test=True)

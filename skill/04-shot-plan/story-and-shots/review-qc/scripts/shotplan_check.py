@@ -3368,12 +3368,15 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
                 ar if isinstance(ar, list) else []
             inv = b0.get("inventaris_aset")
             inv = inv if isinstance(inv, dict) else {}
-            for f in ("timeline_ref", "tile_ref", "world_ref"):
+            wajib = rel_blok.ref_wajib(b0)
+            for f in wajib:
                 if rel.get(f) and rel[f] not in ar:
                     fails.append(f"{k0}: aset_ref tidak memuat "
                                  f"rel_blok.{f}")
             for cat, f in (("rel-timeline", "timeline_ref"),
                            ("environment", "world_ref")):
+                if f not in wajib:
+                    continue
                 e = inv.get(cat)
                 e = e if isinstance(e, dict) else {}
                 r = e.get("ref")

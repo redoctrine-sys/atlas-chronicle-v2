@@ -278,6 +278,19 @@ def tes_blok(d):
     ada(rel_blok.validasi_rel_blok(b, dict(HEAD, blok="B3")), "!= tile blok")
     ada(rel_blok.validasi_rel_blok(
         dict(b, urutan_blok=["world-non-wash"]), HEAD), "urutan_blok")
+    # penutup world hanya bila beat berikutnya peta (2026-12-29 12:06)
+    peta, still = ({"beats": [b, {"peran": p}]} for p in ("peta", "still"))
+    assert rel_blok.validasi_rel_blok(b, dict(HEAD, **peta)) == []
+    ada(rel_blok.validasi_rel_blok(b, dict(HEAD, **still)), "hapus fase")
+    lgs = copy.deepcopy(b)
+    lgs["urutan_blok"] = list(rel_blok.URUTAN_LANGSUNG)
+    lgs["durasi_detik"] = b["durasi_detik"] - lgs["rel_blok"]["fase"].pop()[
+        "durasi_detik"]
+    for k in ("world_ref", "world_proyeksi", "world_resep"):
+        lgs["rel_blok"].pop(k)
+    assert rel_blok.validasi_rel_blok(lgs, dict(HEAD, **still)) == []
+    ada(rel_blok.validasi_rel_blok(lgs, dict(HEAD, **peta)),
+        "wajib menutup")
     ok = {"jenis": rel_blok.PENGECUALIAN_SAH, "tile_sama": True,
           "alasan": "tile sama dengan prolog", "vonis": "contoh tes"}
     assert rel_blok.validasi_pengecualian(ok, "B1") == []

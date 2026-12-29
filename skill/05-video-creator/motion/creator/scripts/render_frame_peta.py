@@ -1069,7 +1069,8 @@ class _RelBlok:
         galat = rel_blok.validasi_rel_blok(
             dict(beat, peran="rel"), beat)
         rel = beat.get("rel_blok") or {}
-        for k in ("timeline", "tile", "world"):
+        self.berkas = [k[:-4] for k in rel_blok.ref_wajib(beat)]
+        for k in self.berkas:
             if not (isinstance(rel.get(k), str) and rel[k]):
                 galat.append("rel_blok.%s path kosong" % k)
         ep = rel_blok.episode_data.cari(beat)[0]
@@ -1112,7 +1113,8 @@ class _RelBlok:
         self.ujung_zoom = self._zoom(1.0)
         self.world = Image.open(_path_aset(
             rel["world"], akar)).convert("RGB").resize(
-                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS)
+                (LEBAR_FRAME, TINGGI_FRAME), Image.LANCZOS) \
+            if "world" in self.berkas else self.penuh
         self.mulai, t = [], 0.0
         for f in rel["fase"]:
             self.mulai.append(t)
@@ -1371,7 +1373,7 @@ def render_rel_blok_mp4(beat, akar, out_mp4, mode_uji=False):
                 for i in range(n_frame)), out_mp4, "rel blok")
     return {
         "kode": beat.get("kode"), "blok": beat.get("blok"), **vonis,
-        "urutan_blok": list(rel_blok.URUTAN_BLOK),
+        "urutan_blok": list(beat["urutan_blok"]),
         "fase": [{"nama": f["nama"],
                   "mulai_detik": round(mesin.mulai[i], 3),
                   "durasi_detik": float(f["durasi_detik"])}
@@ -1382,8 +1384,9 @@ def render_rel_blok_mp4(beat, akar, out_mp4, mode_uji=False):
         "chip": mesin.chip, "label_ai_layar": mesin.label,
         "kartu_tetangga_tajam": len(mesin.tetangga),
         "kartu_tetangga_dari_collage": mesin.tetangga_tanpa_still,
-        "still_ke_world": "potong-langsung",
-        "aset": {k: rel[k] for k in ("timeline", "tile", "world")},
+        "still_ke_world": "potong-langsung"
+        if "world" in mesin.berkas else "tidak-ada-world",
+        "aset": {k: rel[k] for k in mesin.berkas},
         "asal_aset": beat.get("asal_aset") or [],
         "durasi_detik": float(beat["durasi_detik"]),
         "subtitle_terbakar": False,

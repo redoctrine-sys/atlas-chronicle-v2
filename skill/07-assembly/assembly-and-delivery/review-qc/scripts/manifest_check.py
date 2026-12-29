@@ -408,8 +408,8 @@ def pembuka_rel_blok(man, base):
                              .read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if isinstance(dek, dict) and dek.get("urutan_blok") \
-                == list(rel_blok.URUTAN_BLOK) and dek.get("blok"):
+        if isinstance(dek, dict) and rel_blok.urutan_sah(
+                dek.get("urutan_blok")) and dek.get("blok"):
             mulai = float(seg["onset_s"])
             out[_kunci_blok(dek["blok"])] = (
                 mulai, mulai + float(seg.get("durasi_s") or 0.0))

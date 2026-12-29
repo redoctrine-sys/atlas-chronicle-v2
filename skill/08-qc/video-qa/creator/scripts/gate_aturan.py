@@ -261,6 +261,10 @@ BENTUK_WASH_TERLARANG = ('elips', 'ellipse', 'elliptical',
 # [LOCKED Skipper 2026-12-27 prolog] urutan rel prolog persis;
 # tile prolog = world map supaya match-zoom natural, sesudahnya
 # world map non-wash.
+# Penutup world-non-wash hanya bila beat berikutnya peta (rel_blok.py).
+_URUTAN_PEMBUKA = ['rel-timeline', 'match-zoom-tile-blok',
+                   'buka-still-landscape', 'still-layar-penuh',
+                   'world-non-wash']
 URUTAN_REL_PROLOG = ('rel-thumbnail', 'rel-timeline',
                      'match-zoom-tile-prolog', 'world-non-wash')
 # Fase rel yang wajib termuat deklarasi bukti segmen prolog
@@ -1698,9 +1702,8 @@ def cek_beat_aturan(beat, shot=None):
     # urutan_blok persis = bukan rel prolog, kecuali ada penanda
     # prolog apa pun (rect/urutan-nya diperiksa rel_blok.py).
     _pembuka_blok = any(
-        s.get('urutan_blok') == ['rel-timeline', 'match-zoom-tile-blok',
-                                 'buka-still-landscape', 'still-layar-penuh',
-                                 'world-non-wash']
+        s.get('urutan_blok') in (
+            _URUTAN_PEMBUKA, _URUTAN_PEMBUKA[:-1])  # tanpa/dengan world
         for s in _sumber) and not (
         _dek_rel or _bukti_prolog or _blok0
         or any(re.match(r'^P\d', k) for k in _kode_rel)

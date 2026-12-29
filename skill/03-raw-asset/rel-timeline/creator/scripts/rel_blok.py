@@ -9,7 +9,8 @@ ketika prolog." Tiap blok bukan prolog dibuka: Rel Timeline
 blok itu (dua layer satu kamera log-linear ease in-out, sama
 dengan prolog) -> kartu membuka jadi still landscape aslinya ->
 still itu ditahan layar penuh -> potong langsung ke world map
-non-wash -> zoom kontinu beat berikutnya.
+non-wash -> zoom kontinu beat berikutnya. Bila beat berikutnya bukan
+peta, potongannya langsung ke beat itu (urutan_untuk).
 
 Keputusan Skipper 2026-12-29 09:34 WIB persis: "ketika ke still
 card, aku ingin sampai fullscreen, jadi awalan block tetap
@@ -47,7 +48,29 @@ import episode_data  # noqa: E402
 URUTAN_BLOK = ("rel-timeline", "match-zoom-tile-blok",
                "buka-still-landscape", "still-layar-penuh",
                "world-non-wash")
+# Beat sesudah pembuka bukan peta: still pembuka langsung dipotong ke
+# beat itu, tanpa peta dunia kosong di antaranya (Skipper 2026-12-29
+# 12:06 WIB: "jeda hening antara rel timeline ke fullscreen itu ke
+# still toko itu kurangi 1 detik").
+URUTAN_LANGSUNG = URUTAN_BLOK[:-1]
+URUTAN_SAH = (URUTAN_BLOK, URUTAN_LANGSUNG)
 PENGECUALIAN_SAH = "blok-pertama-sesudah-prolog"
+
+
+def urutan_sah(v):
+    return isinstance(v, (list, tuple)) and tuple(v) in URUTAN_SAH
+
+
+def urutan_untuk(peran_berikut):
+    """Urutan pembuka menurut peran beat sesudahnya."""
+    return URUTAN_BLOK if peran_berikut == "peta" else URUTAN_LANGSUNG
+
+
+def ref_wajib(beat):
+    """Field ref rel_blok yang wajib untuk urutan beat ini."""
+    return ("timeline_ref", "tile_ref") + (
+        () if tuple(beat.get("urutan_blok") or ()) == URUTAN_LANGSUNG
+        else ("world_ref",))
 
 
 def _collage():
@@ -193,15 +216,29 @@ def validasi_rel_blok(beat, header):
         return ["blok %r tidak dibuka Rel Timeline: beat pertama "
                 "peran %r, wajib rel ber-urutan_blok %s"
                 % (blok, beat.get("peran"), list(URUTAN_BLOK))]
-    if beat.get("urutan_blok") != list(URUTAN_BLOK):
-        galat.append("urutan_blok %r != persis %r"
-                     % (beat.get("urutan_blok"), list(URUTAN_BLOK)))
+    urutan = beat.get("urutan_blok")
+    if not urutan_sah(urutan):
+        galat.append("urutan_blok %r != persis %r atau %r"
+                     % (urutan, list(URUTAN_BLOK), list(URUTAN_LANGSUNG)))
+        urutan = list(URUTAN_BLOK)
+    lain = [b for b in header.get("beats") or [] if isinstance(b, dict)]
+    if len(lain) > 1 and urutan_sah(beat.get("urutan_blok")):
+        mau = urutan_untuk(lain[1].get("peran"))
+        if tuple(urutan) != mau:
+            galat.append(
+                "beat sesudah pembuka berperan %r: %s" % (
+                    lain[1].get("peran"),
+                    "world-non-wash wajib menutup pembuka"
+                    if mau == URUTAN_BLOK else
+                    "still pembuka langsung dipotong ke beat itu, "
+                    "hapus fase world-non-wash"))
     rel = beat.get("rel_blok")
     if not isinstance(rel, dict):
         return galat + ["rel_blok{timeline_ref,tile_ref,world_ref,"
                         "tile_rect_collage,world_proyeksi,world_resep,"
                         "fase} hilang"]
-    for k in ("timeline_ref", "tile_ref", "world_ref"):
+    dunia = "world_ref" in ref_wajib(beat)
+    for k in ref_wajib(beat):
         if not _teks(rel.get(k)):
             galat.append("rel_blok.%s kosong" % k)
     ep, galat_ep = episode_data.cari(header)
@@ -218,18 +255,18 @@ def validasi_rel_blok(beat, header):
         galat.append("rel_blok.tile_rect_collage %r != tile blok %r "
                      "di collage %r" % (rel.get("tile_rect_collage"),
                                         blok, geo["tile"]))
-    if rel.get("world_proyeksi") != "mercator" \
-            or rel.get("world_resep") != "palet-v4":
+    if dunia and (rel.get("world_proyeksi") != "mercator"
+                  or rel.get("world_resep") != "palet-v4"):
         galat.append("rel_blok world wajib world_proyeksi mercator + "
                      "world_resep palet-v4 (sama dengan prolog)")
     fase = rel.get("fase")
     if not (isinstance(fase, list)
             and [f.get("nama") if isinstance(f, dict) else None
-                 for f in fase] == list(URUTAN_BLOK)
+                 for f in fase] == list(urutan)
             and all(_num(f.get("durasi_detik"))
                     and f["durasi_detik"] > 0 for f in fase)):
         galat.append("rel_blok.fase wajib urut persis %r ber-"
-                     "durasi_detik > 0" % (list(URUTAN_BLOK),))
+                     "durasi_detik > 0" % (list(urutan),))
     elif not _num(beat.get("durasi_detik")) or abs(
             sum(f["durasi_detik"] for f in fase)
             - beat["durasi_detik"]) > 1e-6:

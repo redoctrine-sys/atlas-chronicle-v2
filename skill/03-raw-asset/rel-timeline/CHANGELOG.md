@@ -1,5 +1,12 @@
 # Changelog — rel-timeline
 
+## [1.12.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).
+- What: Peta dunia kosong di pembuka dilewati bila beat berikutnya bukan peta; rel-timeline 1,3 detik.
+- Why: Skipper 2026-12-29 12:06 WIB: jeda hening antara rel timeline dan still pertama dikurangi 1 detik.
+- Tests: test_sisa_aset, test_pembuka_blok_layar_penuh, test_preflight_plan PASS
+
 ## [1.11.2] - 2026-12-29
 
 - Who: Claude (sesi cloud), perintah Skipper 2026-12-29 10:37 WIB ("Ini udah nice" atas empat saran blok 5) dan 10:40 WIB (langkah ditanam ke repo tanpa overfit).

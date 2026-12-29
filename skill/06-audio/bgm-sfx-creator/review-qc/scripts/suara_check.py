@@ -22,7 +22,13 @@ FAIL:
 - keras suara akhir di luar -16 +/- 0,5 LUFS atau puncak di atas
   -1,0 dBTP [LOCKED, milik 07];
 - baris tabel narasi yang tidak punya adegan, atau cue musik tanpa
-  adegan.
+  adegan;
+- musik tidak mengalir [TEST 2026-12-29]: lebih dari 2 lagu per blok,
+  lebih dari 1 potongan per menit (paling sedikit boleh 2), dua potongan
+  berdekatan tanpa silang 3 detik, fade masuk di bawah 1,5 atau keluar
+  di bawah 2 detik, tepi potongan lebih dari 1 detik dari batas frasa
+  lagunya, atau volume digerakkan lebih dari 4 dB per detik;
+- efek tanpa `pemicu` tertulis, yaitu sumbernya di gambar atau cerita.
 WARN: narator kurang dari 10 LU di atas musik (usulan batas nyaman).
 
 Yang TIDAK dibuktikan: rasa. Lulus di sini bukan izin pakai; uji dengar
@@ -40,6 +46,9 @@ import campur_suara as cs  # noqa: E402
 HENING_DBFS, HENING_S = -80.0, 0.5
 KERAS_LU, NYAMAN_LU = 6.0, 10.0
 HENING_LU = 25.0
+# Musik mengalir [TEST, menunggu telinga Skipper]
+LAGU_MAKS, SILANG_S, BERDEKATAN_S = 2, 3.0, 2.0
+MASUK_MIN_S, KELUAR_MIN_S, FRASA_S, GERAK_DB = 1.5, 2.0, 1.0, 4.0
 
 
 def hening_digital(x):
@@ -71,6 +80,54 @@ def klik(x, t):
         return 0.0
     biasa = np.percentile(dekat, 99.5) + 10 ** (-70 / 20)
     return float(tepi.max() / biasa)
+
+
+def mengalir(cue, menit):
+    """(gagal, ukuran) untuk kehalusan perpindahan musik."""
+    g = []
+    lagu = {c["aset"] for c in cue}
+    boleh = max(2, round(menit))
+    if len(lagu) > LAGU_MAKS:
+        g.append(f"{len(lagu)} lagu dalam satu blok, paling banyak "
+                 f"{LAGU_MAKS}")
+    if len(cue) > boleh:
+        g.append(f"{len(cue)} potongan musik dalam {menit:.1f} menit, "
+                 f"paling banyak {boleh}")
+    silang = []
+    for c, d in zip(cue, cue[1:]):
+        lebih = c["selesai_s"] - d["mulai_s"]
+        if lebih > -BERDEKATAN_S:
+            silang.append(round(lebih, 1))
+            if lebih < SILANG_S:
+                g.append(f"{c['id']} ke {d['id']}: silang {lebih:.1f} "
+                         f"detik, paling sedikit {SILANG_S:.0f}")
+    gerak = 0.0
+    for c in cue:
+        awal = c["mulai_s"] < 0.1 and c["dari_berkas_s"] < 3
+        if c["masuk_s"] < MASUK_MIN_S and not awal:
+            g.append(f"{c['id']} masuk {c['masuk_s']} detik, paling "
+                     f"sedikit {MASUK_MIN_S}")
+        if c["keluar_s"] < KELUAR_MIN_S:
+            g.append(f"{c['id']} keluar {c['keluar_s']} detik, paling "
+                     f"sedikit {KELUAR_MIN_S}")
+        for sisi, q in zip(("awal", "akhir"), c["ke_batas_frasa_s"]):
+            tepi_klip = sisi == "akhir" and \
+                c["selesai_s"] >= menit * 60 - 0.1
+            if sisi == "awal" and c["mulai_s"] < 0.1:
+                continue            # awal klip, sama dengan akhir klip
+            if q > FRASA_S and not (sisi == "awal" and awal) \
+                    and not tepi_klip:
+                g.append(f"{c['id']} {sisi}: {q} detik dari batas frasa "
+                         "lagunya (06 ukur_lagu.py)")
+        v = np.array(c["gain_db"])
+        if len(v) > 5:
+            m = float(np.abs(v[5:] - v[:-5]).max())
+            gerak = max(gerak, m)
+            if m > GERAK_DB:
+                g.append(f"{c['id']}: volume bergerak {m:.1f} dB per "
+                         f"detik, paling banyak {GERAK_DB:.0f}")
+    return g, {"lagu": len(lagu), "potongan": len(cue),
+               "silang_s": silang, "gerak_maks_db_per_s": round(gerak, 1)}
 
 
 def main():
@@ -170,6 +227,14 @@ def main():
                 if r > 12:
                     gagal.append(f"bunyi klik di {c['id']} detik {t} "
                                  f"({r:.0f} kali sekitarnya)")
+        g, lap["mengalir"] = mengalir(
+            [c for c in L["cue"] if c["jenis"] == "musik"],
+            L["total_s"] / 60)
+        gagal += g
+        for c in peta.get("sfx", []):
+            if len(str(c.get("pemicu", "")).strip()) < 5:
+                gagal.append(f"efek {c['id']} tanpa pemicu di gambar atau "
+                             "cerita")
         ids = {z["id"] for z in peta.get("adegan", [])}
         for c in peta.get("musik", []):
             if not set(c.get("adegan") or []) or \
@@ -196,7 +261,8 @@ def main():
         print("WARN", w)
     print("READ", json.dumps({k: lap[k] for k in
                               ("lufs", "dbtp", "musik_terdengar_persen",
-                               "jarak_ringkas", "sfx") if k in lap}))
+                               "jarak_ringkas", "mengalir", "sfx")
+                              if k in lap}))
     print("suara_check:", "FAIL" if gagal else
           "lulus angka; uji dengar Skipper belum")
     return 1 if gagal else 0

@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.44.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), mengikuti Skipper 2026-12-29 17:31 WIB, "boleh" (target musik 18-22 LU diganti gaya A2).
+- What: Rujukan angka musik di catatan audio satu-pass menunjuk ke 06 audio-rules.
+- Why: Angka lamanya sudah diganti.
+- Tests: teks saja.
+
 ## [6.44.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan"; 17:10 WIB "terlalu cepat pergerakannya, dan juga arah sudut miring block pasukan aneh. tidak searah menghadap target (castle) atau pasukan)". [UJI], belum dikunci.

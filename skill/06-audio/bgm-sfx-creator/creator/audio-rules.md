@@ -65,7 +65,7 @@ bed-to-VO relations, cue density, licence completeness.
 - [LOCKED 2026-12-03] A `HENING` cue drops bed + SFX and stops VO for
   its designed duration, anchored to one line ID; one cue = one
   silence. The bed floor inside it is about -60 dB, not digital zero;
-  place ambience and room tone continue through it — the -60 dB floor
+  room tone (and ambience, when used) continues through it — the -60 dB floor
   applies to the music bed only.
 - [TEST 2026-12-25, review clarification, pending Skipper] A HENING cue
   records a silence the script / Rel `fase` already designs; it never
@@ -188,26 +188,60 @@ bed-to-VO relations, cue density, licence completeness.
   written [pending Skipper]. Episode 2+: 3 s breathing silence only at act
   boundaries and the heaviest punches, after the spoken JN summary
   over the rail movement; ordinary block transitions have no
-  silence, and the bed/ambience runs under the JN summary.
+  silence, and the bed runs under the JN summary.
+
+## Musik mengalir [Skipper 2026-12-29 17:13 WIB, "ini udah oke"]
+
+Yang diterima: klip blok 5 versi A2 sebagai acuan gaya, lalu klip uji
+blok 4 dengan gaya yang sama (Skipper 2026-12-29 17:34 WIB, "video uji
+mu keduanya oke"). Angka di bawah adalah angka kedua klip itu.
+
+Asalnya: Skipper 2026-12-29 16:57 WIB menolak versi A blok 5, "sfx dan
+bgmnya kurang halus transisinya. sfxnya juga aneh". Versi itu memakai 9
+potongan dari 5 lagu dalam 2 menit, silang 0,2-0,3 detik, volume naik
+turun dalam 0,3-0,45 detik, gema buatan, dan 3 efek panel.
+
+- Satu tema utama per blok, paling banyak dua lagu. Emosi dibentuk oleh
+  bagian lagu yang dipakai dan naik turun panjang (`lengkung`), bukan
+  oleh ganti lagu tiap adegan. Paling banyak satu potongan per menit.
+- Ukur lagunya dulu (`scripts/ukur_lagu.py`): batas frasa, puncak, nada,
+  tempo. Geser `dari_s` sampai puncak lagu jatuh di puncak cerita dan
+  napas lagu jatuh di hening. Potongan mulai dan selesai di batas frasa.
+- Dua lagu disilang 3 detik atau lebih, di jeda atau akhir frasa, dan
+  hanya bila `ukur_lagu.py` menyebutnya cocok.
+- Hening datang dari akor yang meluruh, bukan dari potongan. Paling
+  banyak satu hening penuh per blok, di kalimat terberat. Gema buatan
+  dilarang.
+- Volume bergerak paling cepat 4 dB per detik.
+- Durasi adegan masih bisa berubah sampai rakitan akhir. Pakai jangkar
+  kata dan `selaras`, lalu jalankan ulang campuran dan pemeriksanya;
+  jangan menulis detik mati.
+- Kutipan atau layar tanpa narator diisi nada rendah yang menyambung ke
+  kalimat berikutnya, tidak sunyi (Skipper 2026-12-29 17:07 WIB:
+  "terlalu banyak hening di openingnya").
+- Acuan diterima tanpa suara tempat dan tanpa efek. Blok berikutnya
+  mulai dari situ (aturan suara tempat ada di "VO protection").
+- Efek hanya bila sumbernya terlihat di gambar atau disebut cerita, dan
+  menyatu dengan suara tempat. Bunyi antarmuka (whoosh, sapuan, kertas
+  panel) tidak dipakai di adegan sejarah. Bila ragu, tanpa efek.
+- Semua butir berangka diperiksa `suara_check.py`.
 
 ## VO protection (measured here, mixed in assembly)
 
 - [LOCKED 2026-12-15] Hard gate: while VO speaks, VO sits at least
   6 LU above the bed, measured per VO window from stems; below 6 LU
-  is a render FAIL, not a warning. Working target: bed 18-22 LU
-  under VO [usul angka baru di bawah, belum diputuskan Skipper]. The
-  mechanism is free, including sidechain ducking —
-  the measured result is what is mandatory (episode 2 test measured
-  20.6 LU under VO with sidechain ducking, 2026-12-25).
-- [TEST 2026-12-29, menunggu Skipper] Usul pengganti target 18-22 LU:
-  musik 12 LU di bawah VO (rentang 10-14), naik ke 4 LU di bawah VO di
-  jeda 0,75 detik ke atas. Batas keras 6 LU tidak berubah. Sebab: di
-  20 LU musik hampir tidak terdengar di klip blok 5, dan penelitian
-  Torcoli dkk. (AES) memakai 10 LU sebagai jarak terkecil narator ke
-  musik. Hanya jalur `peta_suara` yang memakai angka ini, dan hanya
-  untuk UJI: `manifest_check.py` menolak FINAL yang musiknya kurang dari
-  18 LU di bawah VO sampai Skipper mendengar dan memutuskan. Jalur
-  `beds[]` tetap di target lama.
+  is a render FAIL, not a warning. The mechanism is free, including
+  sidechain ducking — the measured result is what is mandatory.
+- [LOCKED Skipper 2026-12-29 17:31 WIB, "boleh", atas pertanyaan "Dua
+  aturan lamamu bertentangan dengan gaya ini: suara tempat wajib ada,
+  dan musik harus jauh lebih pelan. Kalau musiknya cocok, boleh dua
+  aturan itu kuganti dengan gaya A2?"] Jarak musik ke narator memakai
+  angka klip A2: sekitar 13 LU di bawah VO, 10 LU di jeda 1,5 detik ke
+  atas, dan tidak pernah lebih dekat dari 10 LU selama narator bicara.
+  Terukur di A2: 10,1 LU terdekat, 14,4 LU di tengah. Menggantikan
+  target 18-22 LU (`support/superseded.md`). Angkanya ada di
+  `campur_suara.py`; `manifest_check.py` menolak FINAL yang petanya
+  meminta kurang dari 10 LU, `suara_check.py` mengukur hasilnya.
 - [TEST 2026-12-25, pending Skipper/assembly] One VO window = VO
   onset to VO end per line ID; the VO stem and the post-ducking bed
   stem are measured with the same meter over that window; report
@@ -222,8 +256,12 @@ bed-to-VO relations, cue density, licence completeness.
 - SFX cue gain ranges, per-cue variation, and merging identical cues
   closer than 3 frames are assembly parameters — see `07-assembly`,
   not restated here.
-- [LOCKED, date unknown] Ambience per place plus room tone runs under
-  the whole cut; digital silence is forbidden. Ambience must be
+- [LOCKED Skipper 2026-12-29 17:31 WIB, "boleh"] Suara tempat tidak
+  wajib. Bawaannya tanpa suara tempat, seperti klip A2; dipakai hanya
+  bila adegannya membutuhkan, berkasnya berlisensi, dan Skipper sudah
+  mendengarnya. Menggantikan "Ambience per place" (`support/superseded.md`).
+- [LOCKED, date unknown] Room tone runs under the whole cut; digital
+  silence is forbidden. When ambience is used, it must be
   plausible for period and place: no audible modern elements
   (traffic, engines, sirens, aircraft, caught modern speech, recorded
   music in the background); a candidate containing them is out, with

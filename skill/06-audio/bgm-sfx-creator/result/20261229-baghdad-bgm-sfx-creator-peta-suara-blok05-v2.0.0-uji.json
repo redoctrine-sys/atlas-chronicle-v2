@@ -1,0 +1,290 @@
+{
+ "skema": "peta-suara/1",
+ "episode": 2,
+ "blok": 5,
+ "versi": "A2",
+ "status": "UJI",
+ "adegan": [
+  {
+   "id": "E5-1",
+   "baris": [
+    1,
+    2,
+    3
+   ],
+   "emosi": "duka yang lelah",
+   "kekuatan": 2,
+   "alasan": "kota habis dijarah, orang tetap harus makan"
+  },
+  {
+   "id": "E5-2",
+   "baris": [
+    4,
+    5,
+    6
+   ],
+   "emosi": "belas kasih",
+   "kekuatan": 3,
+   "alasan": "ada yang diselamatkan"
+  },
+  {
+   "id": "E5-3",
+   "baris": [
+    7,
+    8
+   ],
+   "emosi": "megah dan ironis",
+   "kekuatan": 4,
+   "alasan": "ratu Mongol melindungi orang, tembok khalifah tidak"
+  },
+  {
+   "id": "E5-4",
+   "baris": [
+    9
+   ],
+   "emosi": "misteri",
+   "kekuatan": 3,
+   "alasan": "legenda sungai tinta"
+  },
+  {
+   "id": "E5-5",
+   "baris": [
+    10
+   ],
+   "emosi": "surut",
+   "kekuatan": 1,
+   "alasan": "legendanya dibantah, musiknya mengecil"
+  },
+  {
+   "id": "E5-6",
+   "baris": [
+    11,
+    12
+   ],
+   "emosi": "harapan pahit",
+   "kekuatan": 2,
+   "alasan": "rak kosong, tetapi guru mengajar lagi"
+  },
+  {
+   "id": "E5-7",
+   "baris": [
+    13
+   ],
+   "emosi": "menahan napas",
+   "kekuatan": 1,
+   "alasan": "luka yang lebih dalam itu sunyi"
+  },
+  {
+   "id": "E5-8",
+   "baris": [
+    14
+   ],
+   "emosi": "berat",
+   "kekuatan": 4,
+   "alasan": "jawabannya: air"
+  },
+  {
+   "id": "E5-9",
+   "baris": [
+    15,
+    16
+   ],
+   "emosi": "kerja berat",
+   "kekuatan": 2,
+   "alasan": "menggali lumpur lagi dan lagi"
+  },
+  {
+   "id": "E5-10",
+   "baris": [
+    17,
+    18
+   ],
+   "emosi": "netral",
+   "kekuatan": 1,
+   "alasan": "fakta di data sheet perlu dibaca"
+  },
+  {
+   "id": "E5-11",
+   "baris": [
+    19
+   ],
+   "emosi": "hening",
+   "kekuatan": 0,
+   "alasan": "kalimat paling berat di blok ini, berdiri sendiri"
+  },
+  {
+   "id": "E5-12",
+   "baris": [
+    20
+   ],
+   "emosi": "duka penuh",
+   "kekuatan": 5,
+   "alasan": "ladang mati karena orangnya mati"
+  },
+  {
+   "id": "E5-13",
+   "baris": [
+    21
+   ],
+   "emosi": "surut",
+   "kekuatan": 1,
+   "alasan": "ganti tokoh dan tempat"
+  },
+  {
+   "id": "E5-14",
+   "baris": [
+    22,
+    23
+   ],
+   "emosi": "takjub",
+   "kekuatan": 3,
+   "alasan": "observatorium dijanjikan"
+  },
+  {
+   "id": "E5-15",
+   "baris": [
+    24,
+    25
+   ],
+   "emosi": "megah tapi pahit",
+   "kekuatan": 5,
+   "alasan": "gemilang, tetapi bukunya hasil jarahan"
+  },
+  {
+   "id": "E5-16",
+   "baris": [
+    26,
+    27,
+    28
+   ],
+   "emosi": "duka yang agung",
+   "kekuatan": 4,
+   "alasan": "semua tuannya mati, ia tetap mengukur planet"
+  }
+ ],
+ "musik": [
+  {
+   "id": "M1",
+   "aset": "bgm05",
+   "adegan": [
+    "E5-1",
+    "E5-2",
+    "E5-3",
+    "E5-4",
+    "E5-5",
+    "E5-6",
+    "E5-7",
+    "E5-8",
+    "E5-9",
+    "E5-10"
+   ],
+   "mulai": "BLOK",
+   "selesai": "B5-09@you-0.0",
+   "dari_s": 1.6,
+   "masuk_s": 0.4,
+   "keluar_s": 2.6,
+   "frasa": "mulai di awal lagu; selesai saat akor penutup frasa ke-10 meluruh (detik 81 lagu)",
+   "lengkung": [
+    {
+     "titik": "BLOK",
+     "lu": 0
+    },
+    {
+     "titik": "B5-02",
+     "lu": -0.5
+    },
+    {
+     "titik": "B5-03@akhir",
+     "lu": 2
+    },
+    {
+     "titik": "B5-04@akhir",
+     "lu": -3
+    },
+    {
+     "titik": "B5-05@akhir",
+     "lu": -1.5
+    },
+    {
+     "titik": "B5-06@water#1",
+     "lu": 1.5
+    },
+    {
+     "titik": "B5-07@akhir",
+     "lu": 0
+    },
+    {
+     "titik": "B5-08",
+     "lu": -1.5
+    },
+    {
+     "titik": "B5-08@akhir",
+     "lu": -1.5
+    }
+   ]
+  },
+  {
+   "id": "M2",
+   "aset": "bgm05",
+   "adegan": [
+    "E5-12",
+    "E5-13",
+    "E5-14",
+    "E5-15",
+    "E5-16"
+   ],
+   "mulai": "B5-09@dead.akhir-0.1",
+   "selesai": "BLOK@akhir",
+   "dari_s": 84.96,
+   "masuk_s": 2.4,
+   "keluar_s": 2.2,
+   "frasa": "masuk di birama 86; lepasnya puncak lagu (detik 113) jatuh sesudah \"looted libraries\"",
+   "lengkung": [
+    {
+     "titik": "B5-09@dead.akhir",
+     "lu": 0
+    },
+    {
+     "titik": "B5-09@akhir",
+     "lu": 1.5
+    },
+    {
+     "titik": "B5-10@astronomer.akhir",
+     "lu": -1
+    },
+    {
+     "titik": "B5-10@akhir",
+     "lu": 0.5
+    },
+    {
+     "titik": "B5-11@akhir",
+     "lu": 2.5
+    },
+    {
+     "titik": "B5-12@akhir",
+     "lu": 1
+    }
+   ]
+  }
+ ],
+ "ambience": [],
+ "ruang": "sintetis-uji",
+ "sfx": [],
+ "hening": [
+  {
+   "id": "H1",
+   "mulai": "B5-09@you+0.1",
+   "selesai": "B5-09@dead.akhir-0.2",
+   "alasan": "kalimat terberat berdiri sendiri; musik sudah meluruh sebelumnya"
+  }
+ ],
+ "vonis": "Skipper 2026-12-29 17:13 WIB, \"ini udah oke\", untuk klip 20261229-blok05-UJI-suara-versi-A2.mp4. Status tetap UJI karena suara ruangnya buatan.",
+ "catatan_kerja": {
+  "siapa": "Claude (sesi cloud)",
+  "tanggal": "2026-12-29 17:10 WIB",
+  "diminta": "\"sfx dan bgmnya kurang halus transisinya. sfxnya juga aneh\" (Skipper 2026-12-29 16:57 WIB)",
+  "alat": "ukur_lagu.py, campur_suara.py, suara_check.py, kredit_suara.py",
+  "cara": "campur_suara.py --peta <berkas ini> --vo-manifest vo-manifest-blok05-v1.2.0 --vo-dir <rekaman blok 5> --cari-onset --aset-dir <musik> --video 20261229-blok05-UJI-gambar-baru.mp4",
+  "diperiksa": "suara_check lulus; -16,1 LUFS, -1,4 dBTP, 10,1 LU terdekat, 14,4 LU tengah, gerak volume 2,8 dB per detik"
+ }
+}

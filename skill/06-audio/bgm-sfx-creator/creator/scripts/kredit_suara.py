@@ -86,7 +86,9 @@ def main():
         ensure_ascii=False) + "\n", "utf-8")
     bagian = []
     if musik:
-        bagian.append("MUSIC\n\n" + "\n\n".join(musik) + "\n\n" + UBAHAN)
+        bagian.append("MUSIC\n\n" + "\n\n".join(musik) + "\n\n" + (
+            UBAHAN if any(q["jenis"] != "musik" for q in aset)
+            else UBAHAN.replace(" and sound effects", "")))
     if suara:
         bagian.append("SOUND EFFECTS\n\n" + "\n\n".join(suara) + "\n\n"
                       + UBAHAN_SUARA)

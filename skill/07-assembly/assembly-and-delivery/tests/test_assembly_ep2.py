@@ -308,7 +308,7 @@ def main():
                 "adegan": [{"id": "E1", "baris": [1, 2]}],
                 "musik": [{"id": "M1", "aset": "bgm01", "adegan": ["E1"],
                            "mulai": "BLOK", "selesai": "B2-01",
-                           "keluar_s": 0.5, "ekor_s": 0.8}],
+                           "keluar_s": 0.5}],
                 "ambience": [], "sfx": [], "hening": []}
         (td / "peta.json").write_text(json.dumps(peta))
         m = salin()
@@ -324,16 +324,16 @@ def main():
         check("peta_suara dirakit exit 3",
               code == 3 and [c["id"] for c in rep["campur_suara"]["cue"]]
               == ["M1"], out)
-        # target terkunci 18-22 LU: 12 LU hanya untuk UJI
+        # jarak musik gaya A2: tidak lebih dekat dari 10 LU
         sys.path.insert(0, str(ROOT / "review-qc" / "scripts"))
         import manifest_check
-        for lu, ditolak in ((None, True), (12, True), (18, False)):
+        for lu, ditolak in ((None, False), (9, True), (10, False)):
             peta["musik"][0].pop("bawah_vo_lu", None)
             if lu:
                 peta["musik"][0]["bawah_vo_lu"] = lu
             (td / "peta.json").write_text(json.dumps(peta))
             f = [x for x in manifest_check.audio_used(m, td)["final_problems"]
-                 if "18 LU" in x]
+                 if "10 LU" in x]
             check(f"peta_suara {lu or 'bawaan'} LU di FINAL "
                   + ("ditolak" if ditolak else "tidak ditolak"),
                   bool(f) == ditolak, f)

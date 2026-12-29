@@ -17,6 +17,7 @@ non-commercial model weights), pedalboard (GPL, mixing is
 assembly), ffmpeg-normalize as a tool (mastering is assembly;
 only its before/after summary idea), auto-editor silence cutting
 (designed silence is a cue), audio-ducking defaults 12-18 dB /
--14 LUFS (conflict with locked 18-22 LU and assembly loudness),
+-14 LUFS (conflicted with the 18-22 LU target of that date, replaced
+2026-12-29, and with assembly loudness),
 generated SFX/BGM packs (generate route locked off), QCTools
 whole (preservation scope, GPL).

@@ -884,8 +884,8 @@ sebelumnya):
     SFX 0,45, VO 1,0) HANYA uji, BUKAN aturan produksi;
     angka itu tidak dikunci. Render full: audio di-
     generate ulang mengikuti aturan audio/assembly
-    (06/07, bed 18-22 LU di bawah VO terukur, mekanisme
-    bebas termasuk ducking), bukan menyalin mix uji.
+    (06/07, jarak musik ke VO menurut 06 audio-rules,
+    mekanisme bebas termasuk ducking), bukan menyalin mix uji.
     Deklarasi audio_satu_pass:"hanya-uji-regenerate-full".
   * 14 marker pin terkunci sejak world (di atas).
   * 15 "Gapapa deh seperti 30s. Asalkan tidak rusak dan

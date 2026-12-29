@@ -1,7 +1,7 @@
 # BGM/SFX asset catalog
 
 `asset-catalog.json` is the attached inventory of assets already used
-or held: 7 BGM beds (Incompetech / Kevin MacLeod, CC BY 4.0, exact
+or held: 9 BGM beds (Incompetech / Kevin MacLeod, CC BY 4.0, exact
 attribution on closing credit card + description mandatory) and 15
 collage SFX (Mixkit/Pixabay free licences, no attribution required,
 asset page URL recorded per file). Each entry carries source,

@@ -33,3 +33,14 @@
   mood" -> musik boleh berganti di adegan mana pun; bagian aturan yang
   sama dengan "satu lagu per babak" [Skipper 2026-12-29 16:25 WIB:
   "Boleh ganti"]. Tetap berlaku: tanpa kartu babak terpisah.
+- "Working target: bed 18-22 LU under VO." (bagian dari [LOCKED
+  2026-12-15]) -> jarak musik klip A2: sekitar 13 LU, paling dekat 10 LU;
+  batas keras 6 LU tetap [Skipper 2026-12-29 17:31 WIB: "boleh"].
+- "[LOCKED, date unknown] Ambience per place plus room tone runs under
+  the whole cut; digital silence is forbidden." -> suara tempat tidak
+  wajib; room tone dan larangan hening digital tetap [Skipper 2026-12-29
+  17:31 WIB: "boleh"].
+  Ikut menyesuaikan, bukan aturan baru: "place ambience and room tone
+  continue through it" (cue `HENING`) menjadi room tone, dan ambience
+  bila dipakai; "the bed/ambience runs under the JN summary" menjadi
+  "the bed runs under the JN summary".

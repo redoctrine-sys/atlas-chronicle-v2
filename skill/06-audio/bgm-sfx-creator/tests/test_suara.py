@@ -58,6 +58,11 @@ def main():
                 {"kata": "water.", "mulai_s": 2.0, "selesai_s": 3.0}]})
         (td / "vm.json").write_text(json.dumps({"unit": unit}))
         nada(td / "aset/lagu.wav", 14, 200, 0.3)
+        x = cs.muat(td / "aset/lagu.wav")       # napas di 4 dan 8,5 detik
+        w = np.arange(len(x)) / cs.SR
+        cs.tulis(td / "aset/lagu.wav", x * (1 - 0.8 * np.exp(
+            -((w - 4) / 0.4) ** 2) - 0.8 * np.exp(
+            -((w - 8.5) / 0.4) ** 2))[:, None])
         nada(td / "aset/klik.wav", 0.4, 900, 0.3)
 
         def entri(i, kind, f, src, lic, url, at):
@@ -86,9 +91,10 @@ def main():
                 "adegan": [{"id": "E1", "baris": [1, 2]}],
                 "musik": [{"id": "M1", "aset": "lagu", "adegan": ["E1"],
                            "mulai": "BLOK", "selesai": "B1-02@akhir-1.5",
-                           "keluar_s": 0.4}],
+                           "keluar_s": 2.0}],
                 "sfx": [{"id": "S1", "aset": "klik",
-                         "titik": "B1-02@water#2"}],
+                         "titik": "B1-02@water#2",
+                         "pemicu": "gerbang tertutup"}],
                 "hening": [{"id": "H1", "mulai": "B1-02@akhir-1.3",
                             "selesai": "B1-02@akhir"}]}
 
@@ -112,7 +118,36 @@ def main():
         cek("campuran lulus angka", kode == 0, out)
         cek("musik naik saat narator berhenti",
             L["celah"][0]["musik_dari_narator_lu"]
-            > -L["jarak_ringkas"]["median"] + 3, L["celah"])
+            > -L["jarak_ringkas"]["median"] + 0.5, L["celah"])
+        cek("batas frasa lagu terbaca",
+            max(L2 := json.loads((td / "o/laporan-campur.json")
+                                 .read_text())["cue"][0]
+                ["ke_batas_frasa_s"]) <= 0.3, L2)
+        kode, out = jalan(A06 / "creator/scripts/ukur_lagu.py",
+                          td / "aset/lagu.wav")
+        cek("ukur_lagu jalan", kode == 0 and "batas frasa: 0.0 4.0 8.5"
+            in out, out)
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("sc", CEK)
+        sc = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(sc)
+        c = json.loads((td / "o/laporan-campur.json").read_text())["cue"]
+        c = next(q for q in c if q["jenis"] == "musik")
+        for nama, cue, pesan in (
+                ("tiga lagu", [c | {"aset": q, "mulai_s": 20 * i,
+                                    "selesai_s": 20 * i + 9}
+                               for i, q in enumerate("abc")], "3 lagu"),
+                ("silang pendek", [c, c | {"id": "M2", "mulai_s": 8.2,
+                                           "selesai_s": 12}], "silang 0.3"),
+                ("keluar mendadak", [c | {"keluar_s": 0.3}], "keluar 0.3"),
+                ("masuk mendadak", [c | {"mulai_s": 3, "masuk_s": 0.1}],
+                 "masuk 0.1"),
+                ("tengah frasa", [c | {"ke_batas_frasa_s": [0, 2.5]}],
+                 "batas frasa"),
+                ("volume memompa", [c | {"gain_db": [0] * 6 + [9] * 6}],
+                 "bergerak 9.0")):
+            g = sc.mengalir(cue, 1.0)[0]
+            cek(f"{nama} ditolak", any(pesan in q for q in g), g)
         kode, out = jalan(CEK, "--klip", td / "klip.mp4")
         cek("klip tanpa musik ditolak (hening digital)",
             kode == 1 and "hening digital" in out, out)
@@ -131,11 +166,21 @@ def main():
                 ("jangkar mati", ("mulai", "B7-01"), "B7-01"),
                 ("kata dobel tanpa nomor", ("selesai", "B1-02@water"),
                  "2 kali"),
+                ("gema buatan", ("ekor_s", 1), "dibuang"),
                 ("berkas habis", ("dari_s", 12), "berkas habis")):
             p = json.loads(json.dumps(peta))
             p["musik"][0][ubah[0]] = ubah[1]
             kode, out = campur(p, td / "x")
             cek(f"{nama} ditolak", kode == 1 and pesan in out, out)
+        p = json.loads(json.dumps(peta))
+        p["musik"][0] |= {"selaras": {"detik_lagu": 8.5,
+                                      "titik": "B1-02@akhir-1.5"},
+                          "mulai": "B1-01"}
+        kode, out = campur(p, td / "s")
+        q = json.loads((td / "s/laporan-campur.json").read_text())["cue"]
+        cek("selaras menaruh detik lagu di jangkar", kode == 0 and abs(
+            next(z for z in q if z["id"] == "M1")["sampai_berkas_s"]
+            - 8.5) < 0.05, out)
         # kredit
         kode, out = jalan(KREDIT, "--campur", td / "o", "--aset-dir",
                           td / "aset", "--katalog", td / "kat.json",

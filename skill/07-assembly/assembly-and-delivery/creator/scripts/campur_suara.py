@@ -7,12 +7,16 @@ ke id baris naskah, tidak pernah ke detik. Detik dihitung di sini dari
 onset suara narator yang terukur.
 
 Cara kerjanya:
-- Keras musik diatur per frasa narator: `bawah_vo_lu` di bawah suara
-  saat ia bicara, naik ke `celah_lu` saat ia berhenti cukup lama.
+- Keras musik `bawah_vo_lu` di bawah narator, naik pelan ke `celah_lu`
+  di jeda panjang. Bentuk emosinya digambar lewat `lengkung`: titik
+  jangkar dan LU, disambung landai selama beberapa detik.
+- Gerak volume dihaluskan `HALUS_S`, jadi tidak memompa. Dinamika asli
+  lagunya dibiarkan: hanya diratakan pelan (jendela `RATA_JENDELA_S`).
 - Pita 1-4 kHz musik diturunkan sedikit selama narator bicara, supaya
   kata-katanya tetap jelas walau musiknya terasa.
-- Tiap potongan musik masuk dan keluar dengan fade; `ekor_s` memberi
-  gema pendek sesudah musik dihentikan, supaya tidak terpotong mentah.
+- Musik masuk dan keluar dengan fade detik-an di batas frasa lagunya
+  (`06 ukur_lagu.py`). Tanpa gema buatan: hening datang dari akor yang
+  meluruh sendiri.
 - Suara narator tidak disentuh: hanya diletakkan pada onsetnya.
 
 Keluaran di --out: vo_stem, bed_stem, room_stem (ruang + ambience),
@@ -45,19 +49,20 @@ from model_30s import (  # noqa: E402
     ASSEMBLY_TARGET_LUFS as TARGET_LUFS)
 
 SKEMA = "peta-suara/1"
-# Jarak ke suara narator, LU [TEST 2026-12-29].
-MUSIK_BAWAH_VO, MUSIK_CELAH = 12.0, 4.0
+# Jarak musik ke narator, LU [LOCKED Skipper 2026-12-29 17:31, gaya A2].
+MUSIK_BAWAH_VO, MUSIK_CELAH = 13.0, 10.0
 RUANG_BAWAH_VO, RUANG_CELAH = 18.0, 13.0
 SFX_BAWAH_VO = 12.0
 # Musik lebih dekat dari ini ke narator diturunkan otomatis [TEST];
 # batas keras 6 LU ada di 06 audio-rules dan diperiksa suara_check.py.
 MUSIK_MIN_LU = 10.0
-CELAH_MIN_S = 0.75     # jeda lebih pendek tidak menaikkan musik
-TURUN_S, NAIK_S = 0.30, 0.45   # musik turun sebelum kata, naik sesudahnya
-RATA = 0.7             # 1 = keras musik diratakan penuh, 0 = apa adanya
+CELAH_MIN_S = 1.5      # jeda lebih pendek tidak menaikkan musik
+HALUS_S = 3.0          # gerak volume dihaluskan sepanjang ini
+RATA, RATA_JENDELA_S = 0.5, 10.0   # 1 = keras lagu diratakan penuh
+MASUK_S, KELUAR_S = 2.0, 3.0       # fade bawaan musik
 PITA_HZ, PITA_DB = (1000.0, 4000.0), -4.0
 FRASA_JEDA_S = 0.20    # jeda antarkata yang memisahkan frasa
-RUANG_TONE_DB = -52.0  # LUFS relatif 0; ruang sintetis hanya untuk UJI
+RUANG_TONE_DB = -60.0  # LUFS relatif 0; ruang sintetis hanya untuk UJI
 
 JANGKAR = re.compile(
     r"^(?P<id>[A-Z]{1,4}\d*[a-z]*(?:[-·]\d+[a-z]*)?)"
@@ -133,6 +138,22 @@ def lufs_terpadu(daya):
     return float(lufs(b.mean()))
 
 
+def batas_frasa(p):
+    """Detik lagu mengambil napas: lembah keras >= 3 LU di sekitar 8 s.
+    p = daya_k lagu utuh. Awal dan akhir berkas ikut dihitung."""
+    k = np.hanning(43)[1:-1]
+    v = lufs(np.convolve(p, k / k.sum(), "same"))[::10]
+    hasil = [0.0]
+    for i in range(5, len(v) - 5):
+        dekat = v[max(0, i - 40):i + 41]
+        if v[i] == v[max(0, i - 10):i + 11].min() \
+                and np.median(dekat) - v[i] >= 3:
+            if hasil[-1] and i / 10 - hasil[-1] < 1:
+                continue            # dasar lembah yang rata
+            hasil.append(round(i / 10, 1))
+    return hasil + [round(len(p) / 100, 1)]
+
+
 # --------------------------------------------------------------- jangkar
 def _polos(k):
     return re.sub(r"[^a-z0-9']", "", k.lower().replace("’", "'"))
@@ -205,21 +226,19 @@ def _landai(t, titik):
 
 def target_bawah(t, frasa, bawah, celah, total):
     """Berapa LU di bawah suara narator, per titik waktu."""
-    titik = []
-    sisip = [(-9e9, 0.0)] + [(a, b) for _, a, b, _ in frasa] \
-        + [(total + 0.0, 9e9)]
-    for (_, b0), (a1, _) in zip(sisip, sisip[1:]):
-        b0 = max(b0, 0.0) if b0 < 9e8 else b0
+    v = np.full_like(t, bawah)
+    tepi = [(None, 0.0)] + [(a, b) for _, a, b, _ in frasa] + [(total, None)]
+    for (_, b0), (a1, _) in zip(tepi, tepi[1:]):
         if a1 - b0 >= CELAH_MIN_S:
-            naik = min(NAIK_S, (a1 - b0) * 0.4)
-            turun = min(TURUN_S, (a1 - b0) * 0.35)
-            titik += [(b0, bawah), (b0 + naik, celah),
-                      (a1 - turun, celah), (a1, bawah)]
-    if not titik:
-        return np.full_like(t, bawah)
-    titik = [(-1.0, titik[0][1])] + titik + [(total + 1, titik[-1][1])]
-    titik.sort(key=lambda p: p[0])
-    return _landai(t, titik)
+            v[(t >= b0) & (t < a1)] = celah
+    return v
+
+
+def halus(v, detik):
+    """Rata-rata bergerak Hann pada kurva 10 ms."""
+    n = int(detik * 50) * 2 + 1
+    k = np.hanning(n + 2)[1:-1]
+    return np.convolve(np.pad(v, n // 2, "edge"), k / k.sum(), "valid")
 
 
 def bicara(t, frasa):
@@ -245,25 +264,6 @@ def pita_tengah(x):
                      for c in range(x.shape[1])], 1)
 
 
-def ekor(x, lama):
-    """Gema pendek yang meluruh, dari 1,2 detik terakhir potongan."""
-    rng = np.random.default_rng(1258)
-    m = int(lama * SR)
-    t = np.arange(m) / SR
-    h = rng.standard_normal((m, 2)) * np.exp(-6.9 * t / lama)[:, None]
-    # redam nada tinggi supaya terdengar seperti ruang batu, bukan desis
-    H = 1 / (1 + (np.fft.rfftfreq(m, 1 / SR) / 2500.0) ** 2)
-    h = np.stack([np.fft.irfft(np.fft.rfft(h[:, c]) * H, m)
-                  for c in (0, 1)], 1)
-    h /= np.sqrt((h ** 2).sum(0))
-    src = x[-int(1.2 * SR):]
-    N = 1 << int(math.ceil(math.log2(len(src) + m)))
-    y = np.stack([np.fft.irfft(np.fft.rfft(src[:, c], N)
-                               * np.fft.rfft(h[:, c], N), N)
-                  for c in (0, 1)], 1)
-    return y[len(src):len(src) + m]
-
-
 # ------------------------------------------------------------------ mesin
 def cari_aset(id_aset, katalog, aset_dir):
     e = next((a for a in katalog if a["id"] == id_aset), None)
@@ -277,17 +277,30 @@ def cari_aset(id_aset, katalog, aset_dir):
     return p
 
 
-def lapis(cue, waktu, x, vo_ref, vo_daya, jenis, laporan):
-    """Satu cue musik/ambience -> (sampel mulai, audio)."""
+def lapis(cue, waktu, x, vo_ref, vo_daya, jenis, laporan, silang=(0, 0)):
+    """Satu cue musik/ambience -> (sampel mulai, audio). silang: tepi
+    awal/akhir yang bertumpuk dengan cue lain (fade daya tetap)."""
+    if cue.get("ekor_s") or cue.get("naik"):
+        raise Tolak(f"cue {cue['id']}: ekor_s/naik sudah dibuang; pakai "
+                    "lengkung dan akhiri di batas frasa lagu")
     a = max(0.0, waktu.detik(cue["mulai"]))
     b = min(waktu.total, waktu.detik(cue["selesai"]))
     if b - a < 0.5:
         raise Tolak(f"cue {cue['id']}: panjangnya {b - a:.2f} detik")
     musik = jenis == "musik"
+    lembut = float(cue.get("halus_s", HALUS_S))
     bawah = float(cue.get("bawah_vo_lu",
                           MUSIK_BAWAH_VO if musik else RUANG_BAWAH_VO))
     celah = float(cue.get("celah_lu", MUSIK_CELAH if musik else RUANG_CELAH))
-    d0, n = int(float(cue.get("dari_s", 0)) * SR), int((b - a) * SR)
+    dari = float(cue.get("dari_s", 0))
+    if cue.get("selaras"):      # detik lagu tertentu jatuh di jangkar
+        z = cue["selaras"]
+        dari = float(z["detik_lagu"]) - (waktu.detik(z["titik"]) - a)
+        if dari < 0:
+            raise Tolak(f"cue {cue['id']}: selaras butuh lagu mulai "
+                        f"{-dari:.1f} detik sebelum awal berkas")
+    d0, n = int(dari * SR), int((b - a) * SR)
+    frasa_lagu = batas_frasa(daya_k(x))
     s = x[d0:d0 + n]
     if len(s) < n:
         if not cue.get("ulang"):
@@ -304,63 +317,58 @@ def lapis(cue, waktu, x, vo_ref, vo_daya, jenis, laporan):
     s = s.copy()
     T = np.arange(len(s) // 480) / 100.0 + a + 0.005
     p = daya_k(s)
-    # keras sesaat 1,5 detik, dibagi dua: rata-rata cue dan geraknya
-    ker = np.hanning(151) / np.hanning(151).sum()
-    m = lufs(np.convolve(np.pad(p, 75, "edge"), ker, "valid"))[:len(T)]
+    p = np.pad(p, (0, max(0, len(T) - len(p))), "edge")[:len(T)]
     rata = float(lufs(p.mean()))
-    raw = np.maximum(rata + RATA * (m - rata), rata - 10)
-    g = vo_ref - target_bawah(T, waktu.frasa, bawah, celah, waktu.total) \
-        - raw
-    for w in cue.get("naik", []):        # titik naik yang dirancang
-        c = waktu.detik(w["titik"])
-        L = float(w.get("lama_s", 1.5))
-        z = np.clip(1 - np.abs(T - c) / L, 0, 1)
-        g += float(w["tambah_lu"]) * (0.5 - 0.5 * np.cos(np.pi * z))
-    vo = bicara(T, waktu.frasa)
+    pelan = lufs(halus(p, min(RATA_JENDELA_S, len(T) / 100)))
+    raw = np.maximum(rata + RATA * (pelan - rata), rata - 10)
+    g = vo_ref - raw - target_bawah(T, waktu.frasa, bawah, celah,
+                                    waktu.total)
+    if cue.get("lengkung"):
+        titik = sorted((waktu.detik(w["titik"]), float(w["lu"]))
+                       for w in cue["lengkung"])
+        g += _landai(T, [(-1e6, titik[0][1])] + titik
+                     + [(1e6, titik[-1][1])])
+    g = halus(g, lembut)
     if musik:
-        mid = pita_tengah(s)
-        s -= mid * (ke_sampel(vo, len(s))
-                    * (1 - 10 ** (PITA_DB / 20)))[:, None]
-        p = daya_k(s)
+        s -= pita_tengah(s) * (ke_sampel(halus(bicara(T, waktu.frasa), 1.0),
+                                         len(s))
+                               * (1 - 10 ** (PITA_DB / 20)))[:, None]
+        p = np.pad(daya_k(s), (0, 9), "edge")[:len(T)]
     # penjaga: per frasa, musik tidak boleh lebih dekat dari MUSIK_MIN_LU
     batas = float(cue.get("min_lu", MUSIK_MIN_LU if musik else 12.0))
-    koreksi = np.zeros_like(T)
-    for _, fa, fb, _ in waktu.frasa:
-        i = (T >= fa) & (T <= fb)
-        if i.sum() < 10:
-            continue
-        v = float(lufs(vo_daya[int(fa * 100):int(fb * 100) + 1].mean()))
-        mm = float(lufs((p[:len(T)][i] * 10 ** (g[i] / 10)).mean()))
-        kurang = max(0.0, batas - (v - mm))
-        if kurang:      # turun 0,2 detik sebelum frasa, kembali sesudahnya
-            r = np.clip(np.minimum(T - (fa - 0.25), (fb + 0.25) - T) / 0.2,
-                        0, 1)
-            koreksi = np.maximum(koreksi, (kurang + 0.3) * r)
-    g -= koreksi
-    ker = np.hanning(21) / np.hanning(21).sum()
-    g = np.convolve(np.pad(g, 10, "edge"), ker, "valid")[:len(T)]
+    for _ in range(3):
+        koreksi = np.zeros_like(T)
+        for _, fa, fb, _ in waktu.frasa:
+            i = (T >= fa) & (T <= fb)
+            if i.sum() < 10:
+                continue
+            v = float(lufs(vo_daya[int(fa * 100):int(fb * 100) + 1].mean()))
+            mm = float(lufs((p[i] * 10 ** (g[i] / 10)).mean()))
+            k = batas + 0.2 - (v - mm)
+            if k > 0:       # penuh sepanjang frasa sesudah dihaluskan
+                tepi = lembut / 2
+                koreksi = np.maximum(koreksi, k * (
+                    (T >= fa - tepi) & (T <= fb + tepi)))
+        if not koreksi.any():
+            break
+        g -= halus(koreksi, lembut)
     y = s * (10 ** (ke_sampel(g, len(s)) / 20))[:, None]
-    fi, fo = float(cue.get("masuk_s", 0.8)), float(cue.get("keluar_s", 1.2))
+    fi, fo = float(cue.get("masuk_s", MASUK_S)), \
+        float(cue.get("keluar_s", KELUAR_S))
     L = np.arange(len(y)) / SR
-    amp = np.sin(np.pi / 2 * np.clip(L / max(fi, 0.01), 0, 1)) \
-        * np.sin(np.pi / 2 * np.clip((L[-1] - L) / max(fo, 0.01), 0, 1))
-    tail = None
-    if cue.get("ekor_s"):
-        tail = ekor(y, float(cue["ekor_s"])) \
-            * 10 ** (float(cue.get("ekor_db", -7)) / 20)
-    y *= amp[:, None]
-    if tail is not None:
-        # ekor mulai selagi musik memudar, jadi sambungannya tidak bunyi
-        k = int(fo * SR)
-        z = np.zeros((len(y) - k + len(tail), 2), y.dtype)
-        z[:len(y)] = y[:len(z)]
-        masuk = np.minimum(np.arange(len(tail)) / max(k, 1), 1)[:, None]
-        z[len(y) - k:] += (tail * masuk)[:len(z) - (len(y) - k)]
-        y = z
+    y *= (np.sin(np.pi / 2 * np.clip(L / max(fi, 0.01), 0, 1))
+          ** (1 if silang[0] else 2)
+          * np.sin(np.pi / 2 * np.clip((L[-1] - L) / max(fo, 0.01), 0, 1))
+          ** (1 if silang[1] else 2))[:, None]
     laporan.append({"id": cue["id"], "jenis": jenis, "aset": cue["aset"],
                     "mulai_s": round(a, 2), "selesai_s": round(b, 2),
                     "dari_berkas_s": round(d0 / SR, 2),
-                    "sampai_berkas_s": round((d0 + n) / SR, 2)})
+                    "sampai_berkas_s": round((d0 + n) / SR, 2),
+                    "masuk_s": fi, "keluar_s": fo,
+                    "ke_batas_frasa_s": [
+                        round(min(abs(z - q) for z in frasa_lagu), 1)
+                        for q in (d0 / SR, (d0 + n) / SR)],
+                    "gain_db": [round(float(v), 1) for v in g[::20]]})
     return int(a * SR), y
 
 
@@ -395,7 +403,8 @@ def bangun(peta, unit, onset, vo_file, katalog, aset_dir, total, out):
         for c in peta.get(bag, []):
             for k in kunci:
                 waktu.detik(c[k])
-            for w in c.get("naik", []):
+            for w in c.get("lengkung", []) + (
+                    [c["selaras"]] if c.get("selaras") else []):
                 waktu.detik(w["titik"])
     n = int(round(total * SR))
     vo = np.zeros((n, 2), np.float32)
@@ -413,6 +422,13 @@ def bangun(peta, unit, onset, vo_file, katalog, aset_dir, total, out):
     with ThreadPoolExecutor(4) as pool:
         kas = dict(zip(ids, pool.map(muat, jalur)))
 
+    def tumpuk(c, bag):
+        a, b = waktu.detik(c["mulai"]), waktu.detik(c["selesai"])
+        lain = [(waktu.detik(d["mulai"]), waktu.detik(d["selesai"]))
+                for d in peta.get(bag, []) if d is not c]
+        return (any(x < a < y for x, y in lain),
+                any(x < b < y for x, y in lain))
+
     bed = np.zeros((n, 2), np.float64)
     room = np.zeros((n, 2), np.float64)
     sfx = np.zeros((n, 2), np.float64)
@@ -420,7 +436,8 @@ def bangun(peta, unit, onset, vo_file, katalog, aset_dir, total, out):
         with ThreadPoolExecutor(4) as pool:
             for hasil in pool.map(
                     lambda c: lapis(c, waktu, kas[c["aset"]], vo_ref,
-                                    vo_daya, bag, lap), peta.get(bag, [])):
+                                    vo_daya, bag, lap, tumpuk(c, bag)),
+                    peta.get(bag, [])):
                 tempel(dasar, *hasil)
     lap.sort(key=lambda c: c["mulai_s"])
     if peta.get("ruang") == "sintetis-uji":

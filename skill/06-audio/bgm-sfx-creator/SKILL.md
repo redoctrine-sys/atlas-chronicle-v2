@@ -83,8 +83,9 @@ Skipper -> campur -> periksa -> kredit -> telinga Skipper. Gambar dan
 suara narator tidak disentuh.
 
 ```text
-C=skill/07-assembly/assembly-and-delivery/creator/scripts/campur_suara.py
 A=skill/06-audio/bgm-sfx-creator
+C=skill/07-assembly/assembly-and-delivery/creator/scripts/campur_suara.py
+python3 $A/creator/scripts/ukur_lagu.py <lagu.mp3> [<lagu2.mp3>]
 python3 $C --peta <peta-suara.json> --vo-manifest <vo-manifest.json> --vo-dir <rekaman> \
     --cari-onset --aset-dir <audio> --video <klip-blok.mp4> --nama <hasil>.mp4 --out <kerja>
 python3 $A/review-qc/scripts/suara_check.py --klip <kerja>/<hasil>.mp4 --campur <kerja> \

@@ -1,0 +1,390 @@
+{
+ "skema": "peta-suara/1",
+ "episode": 2,
+ "blok": 4,
+ "versi": "1",
+ "status": "UJI",
+ "adegan": [
+  {
+   "id": "E4-1",
+   "baris": [
+    1,
+    2
+   ],
+   "emosi": "tegang, kota yang belum tahu",
+   "kekuatan": 2
+  },
+  {
+   "id": "E4-2",
+   "baris": [
+    3
+   ],
+   "emosi": "ancaman mendekat",
+   "kekuatan": 2
+  },
+  {
+   "id": "E4-3",
+   "baris": [
+    4,
+    5
+   ],
+   "emosi": "tegang",
+   "kekuatan": 2
+  },
+  {
+   "id": "E4-4",
+   "baris": [
+    6,
+    7
+   ],
+   "emosi": "ngeri",
+   "kekuatan": 3
+  },
+  {
+   "id": "E4-5",
+   "baris": [
+    8,
+    9
+   ],
+   "emosi": "dingin, membujuk",
+   "kekuatan": 2
+  },
+  {
+   "id": "E4-6",
+   "baris": [
+    10
+   ],
+   "emosi": "netral",
+   "kekuatan": 1
+  },
+  {
+   "id": "E4-7",
+   "baris": [
+    11
+   ],
+   "emosi": "keputusan",
+   "kekuatan": 3
+  },
+  {
+   "id": "E4-8",
+   "baris": [
+    12,
+    13
+   ],
+   "emosi": "tegang menanjak",
+   "kekuatan": 3
+  },
+  {
+   "id": "E4-9",
+   "baris": [
+    14,
+    15
+   ],
+   "emosi": "megah mengancam",
+   "kekuatan": 5
+  },
+  {
+   "id": "E4-10",
+   "baris": [
+    16,
+    17
+   ],
+   "emosi": "berat",
+   "kekuatan": 3
+  },
+  {
+   "id": "E4-11",
+   "baris": [
+    18
+   ],
+   "emosi": "saksi",
+   "kekuatan": 2
+  },
+  {
+   "id": "E4-12",
+   "baris": [
+    19
+   ],
+   "emosi": "menang sesaat",
+   "kekuatan": 4
+  },
+  {
+   "id": "E4-13",
+   "baris": [
+    20,
+    21
+   ],
+   "emosi": "tenang palsu",
+   "kekuatan": 2
+  },
+  {
+   "id": "E4-14",
+   "baris": [
+    22
+   ],
+   "emosi": "tegang",
+   "kekuatan": 4
+  },
+  {
+   "id": "E4-15",
+   "baris": [
+    23
+   ],
+   "emosi": "serangan",
+   "kekuatan": 5
+  },
+  {
+   "id": "E4-16",
+   "baris": [
+    24
+   ],
+   "emosi": "terkepung",
+   "kekuatan": 4
+  },
+  {
+   "id": "E4-17",
+   "baris": [
+    25
+   ],
+   "emosi": "takluk",
+   "kekuatan": 3
+  },
+  {
+   "id": "E4-18",
+   "baris": [
+    26
+   ],
+   "emosi": "panik",
+   "kekuatan": 4
+  },
+  {
+   "id": "E4-19",
+   "baris": [
+    27
+   ],
+   "emosi": "hening",
+   "kekuatan": 0
+  },
+  {
+   "id": "E4-20",
+   "baris": [
+    28
+   ],
+   "emosi": "hancur",
+   "kekuatan": 2
+  },
+  {
+   "id": "E4-21",
+   "baris": [
+    29,
+    30,
+    31
+   ],
+   "emosi": "menghitung, tidak memihak",
+   "kekuatan": 1
+  },
+  {
+   "id": "E4-22",
+   "baris": [
+    32,
+    33
+   ],
+   "emosi": "duka",
+   "kekuatan": 2
+  },
+  {
+   "id": "E4-23",
+   "baris": [
+    34
+   ],
+   "emosi": "pahit",
+   "kekuatan": 3
+  }
+ ],
+ "musik": [
+  {
+   "id": "M1",
+   "aset": "bgm03",
+   "adegan": [
+    "E4-1",
+    "E4-2",
+    "E4-3"
+   ],
+   "mulai": "BLOK",
+   "selesai": "B4-01@Khan",
+   "selaras": {
+    "detik_lagu": 17.6,
+    "titik": "B4-01@Khan"
+   },
+   "masuk_s": 2.0,
+   "keluar_s": 4.0,
+   "bawah_vo_lu": 13,
+   "lengkung": [
+    {
+     "titik": "JN3",
+     "lu": 0
+    },
+    {
+     "titik": "JN3@akhir+1",
+     "lu": -2
+    },
+    {
+     "titik": "B4-01",
+     "lu": -2
+    }
+   ],
+   "frasa": "awal lagu, dengung rendah tanpa melodi; mengisi kutipan yang tanpa narator"
+  },
+  {
+   "id": "M2",
+   "aset": "bgm01",
+   "adegan": [
+    "E4-3",
+    "E4-4",
+    "E4-5",
+    "E4-6",
+    "E4-7",
+    "E4-8",
+    "E4-9",
+    "E4-10",
+    "E4-11",
+    "E4-12",
+    "E4-13",
+    "E4-14",
+    "E4-15",
+    "E4-16",
+    "E4-17",
+    "E4-18"
+   ],
+   "mulai": "B4-01-0.6",
+   "selesai": "B4-14@walls.akhir",
+   "selaras": {
+    "detik_lagu": 163.0,
+    "titik": "B4-14-0.3"
+   },
+   "masuk_s": 4.0,
+   "keluar_s": 4.5,
+   "halus_s": 4.5,
+   "frasa": "lagu menguat (detik 96) jatuh menjelang \"In January 1258\"; puncaknya lepas (detik 163) tepat sebelum \"By the same account\"",
+   "lengkung": [
+    {
+     "titik": "B4-01",
+     "lu": -2
+    },
+    {
+     "titik": "B4-02@akhir",
+     "lu": -1
+    },
+    {
+     "titik": "B4-03@place",
+     "lu": -3
+    },
+    {
+     "titik": "B4-04@akhir",
+     "lu": -1
+    },
+    {
+     "titik": "B4-06@akhir",
+     "lu": 0.5
+    },
+    {
+     "titik": "B4-07@Tigris",
+     "lu": 2
+    },
+    {
+     "titik": "B4-08@akhir",
+     "lu": 0
+    },
+    {
+     "titik": "B4-09@Mongols",
+     "lu": 1
+    },
+    {
+     "titik": "B4-10@eat",
+     "lu": -2
+    },
+    {
+     "titik": "B4-10@akhir",
+     "lu": -1.5
+    },
+    {
+     "titik": "B4-11@attacked.akhir",
+     "lu": 1.5
+    },
+    {
+     "titik": "B4-12@akhir",
+     "lu": 0
+    },
+    {
+     "titik": "B4-13@akhir",
+     "lu": 1.5
+    },
+    {
+     "titik": "B4-14@crowds",
+     "lu": -1
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "aset": "bgm01",
+   "adegan": [
+    "E4-20",
+    "E4-21",
+    "E4-22",
+    "E4-23"
+   ],
+   "mulai": "B4-15-0.9",
+   "selesai": "BLOK@akhir",
+   "selaras": {
+    "detik_lagu": 196.0,
+    "titik": "BLOK@akhir"
+   },
+   "masuk_s": 3.0,
+   "keluar_s": 2.0,
+   "frasa": "bagian penutup lagu yang tenang; lagu berakhir sendiri bersama bloknya",
+   "lengkung": [
+    {
+     "titik": "B4-15",
+     "lu": 0
+    },
+    {
+     "titik": "B4-16",
+     "lu": -2
+    },
+    {
+     "titik": "B4-16a@akhir",
+     "lu": -2
+    },
+    {
+     "titik": "B4-17@executed.akhir",
+     "lu": 0.5
+    },
+    {
+     "titik": "B4-18@akhir",
+     "lu": 2
+    }
+   ]
+  }
+ ],
+ "ambience": [],
+ "ruang": "sintetis-uji",
+ "sfx": [],
+ "hening": [
+  {
+   "id": "H1",
+   "mulai": "B4-14@killed",
+   "selesai": "B4-14@sight.akhir",
+   "alasan": "pembunuhan yang tidak diperlihatkan; kalimat terberat di blok ini"
+  }
+ ],
+ "catatan_kerja": {
+  "siapa": "Claude (sesi cloud)",
+  "tanggal": "2026-12-29 17:30 WIB",
+  "diminta": "Campuran blok 4 dengan gaya A2, yang diterima Skipper 2026-12-29 17:13 WIB (\"ini udah oke\")",
+  "alat": "ukur_lagu.py, campur_suara.py, suara_check.py, kredit_suara.py",
+  "cara": "campur_suara.py --peta <berkas ini> --vo-manifest <vo-manifest blok 4 berisi JN3> --vo-dir <rekaman blok 4> --cari-onset --aset-dir <musik> --video <klip blok 4>",
+  "diperiksa": "suara_check lulus di klip uji: -16,1 LUFS, 10,2 LU terdekat, 13,9 LU tengah, gerak volume 3,3 dB per detik. Diterima Skipper 17:34 WIB"
+ },
+ "vonis": "Skipper 2026-12-29 17:34 WIB, \"video uji mu keduanya oke\", untuk klip 20261229-blok04-UJI-bermusik.mp4. Status tetap UJI karena suara ruangnya buatan dan gambarnya masih berubah."
+}

@@ -1,5 +1,19 @@
 # Changelog — assembly-and-delivery
 
+## [2.19.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 17:31 WIB, "boleh" atas "Dua aturan lamamu bertentangan dengan gaya ini: suara tempat wajib ada, dan musik harus jauh lebih pelan. Kalau musiknya cocok, boleh dua aturan itu kuganti dengan gaya A2?".
+- What: `manifest_check.py` di FINAL menolak peta suara yang meminta musik lebih dekat dari 10 LU, menggantikan batas 18 LU.
+- Why: Aturan 06 berubah.
+- Tests: test_assembly_ep2 23, run_fixtures 109
+
+## [2.18.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:57 WIB: "sfx dan bgmnya kurang halus transisinya. sfxnya juga aneh".
+- What: `campur_suara.py`: gerak volume dihaluskan 3 detik, `lengkung` menggantikan `naik`, gema buatan dibuang, batas frasa lagu dicatat di laporan, `selaras` menaruh detik lagu di jangkar kata, `halus_s` per cue.
+- Why: Versi A blok 5 ditolak telinga Skipper walau lulus angka lama.
+- Tests: test_assembly_ep2 20, run_fixtures 109
+
 ## [2.17.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:25 WIB: "untuk bgm dan sfx juga kurang polesan, kurang megah, kurang sedih dan kurang membawa emosi" dan "Boleh ganti"; 16:26 WIB: "yang penting creditnya tidak melanggar youtube".

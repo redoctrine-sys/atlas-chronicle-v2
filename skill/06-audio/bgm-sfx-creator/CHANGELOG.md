@@ -1,5 +1,19 @@
 # Changelog — bgm-sfx-creator
 
+## [2.10.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 17:31 WIB, "boleh" atas "Dua aturan lamamu bertentangan dengan gaya ini: suara tempat wajib ada, dan musik harus jauh lebih pelan. Kalau musiknya cocok, boleh dua aturan itu kuganti dengan gaya A2?".
+- What: Target 18-22 LU diganti angka A2 (sekitar 13, paling dekat 10 LU); suara tempat tidak wajib. Teks lama di superseded.md. Batas keras 6 LU, room tone, dan larangan hening digital tidak berubah. Katalog ditambah bgm08 Lost Time dan bgm09 Long Road Ahead (CC BY 4.0, unduhan Muse, sha256 cocok). Awal klip dikecualikan dari cek batas frasa, sama seperti akhir klip.
+- Why: Gaya klip A2 yang diterima Skipper bertentangan dengan dua aturan itu.
+- Tests: test_suara 25, run_fixtures 73
+
+## [2.9.0] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 16:57 WIB: "sfx dan bgmnya kurang halus transisinya. sfxnya juga aneh".
+- What: Aturan "Musik mengalir" [TEST], `ukur_lagu.py`, dan tujuh pemeriksaan baru di `suara_check.py`; peta blok 5 v2.0.0 dengan satu lagu dan tanpa efek, diterima Skipper 17:13 WIB ("ini udah oke"); peta blok 4 v1.0.0 (UJI).
+- Why: Versi A blok 5 ditolak telinga Skipper walau lulus angka lama.
+- Tests: test_suara 25, run_fixtures 73
+
 ## [2.8.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:25 WIB: "untuk bgm dan sfx juga kurang polesan, kurang megah, kurang sedih dan kurang membawa emosi" dan "Boleh ganti"; 16:26 WIB: "yang penting creditnya tidak melanggar youtube".

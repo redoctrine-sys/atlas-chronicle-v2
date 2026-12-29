@@ -247,7 +247,7 @@ sumbernya (§5): tulis `data_blok.jalan_tidak_ada`.
 Pekerjaan yang hasilnya belum masuk repo, siapa pun pembuatnya. Baris
 dibuat saat diminta dan dihapus sesudah hasilnya punya `catatan_kerja`
 di rumahnya (`MULAI-DI-SINI.md` "Catat setiap pekerjaan"). Repo titipan =
-`redoctrine-sys/atlas-titipan`. Keadaan 2026-12-29 17:25 WIB.
+`redoctrine-sys/atlas-titipan`. Keadaan 2026-12-29 17:50 WIB.
 
 | Pekerjaan | Siapa | Diminta | Hasil ke | Keadaan |
 |---|---|---|---|---|
@@ -256,8 +256,8 @@ di rumahnya (`MULAI-DI-SINI.md` "Catat setiap pekerjaan"). Repo titipan =
 | 12 gambar blok 4 | Muse | tabel narasi blok 4 dikunci, Skipper 16:17 WIB "Kunci" | titipan `dari-muse/blok-4/` dengan `MANIFEST-BLOK-4.json` | 12 gambar di titipan. Dua diminta ulang dan versi 2-nya sudah masuk: kartu al-Mustasim (huruf nama salah) dan surat Hulagu (pena logam, cap mirip stiker). Belum divonis Skipper |
 | Suara blok 4, 18 baris v2.11 | Muse | Skipper 16:10 WIB "Udah pas" untuk nada suara seluruh episode | titipan `dari-muse/vo-v2.11/blok04/` | 18 rekaman dan kalimat pembuka JN3 sudah di titipan, speed 88 menurut log rekaman; belum disetujui Skipper |
 | `JN5.wav`, kalimat jembatan sesudah blok 5 | Muse | satu setelan dengan blok 5, speed 88 | di luar repo; 11,054 detik, sha256 berawalan `a8c811fc` | ada, belum didengar Skipper |
-| Musik dan efek suara Baghdad: peta emosi per adegan, calon lagu baru | Claude | Skipper 16:25 WIB "untuk bgm dan sfx juga kurang polesan, kurang megah, kurang sedih dan kurang membawa emosi"; penggantian dua aturan audio dijawab "Boleh ganti" | `06-audio/bgm-sfx-creator` | aturan, pencampur, dan pemeriksa sudah di main. Peta suara blok 5 versi A ditolak; versi A2 dijawab Skipper "ini udah oke" (17:13 WIB), belum masuk repo |
-| Pembawa banner Mongol, 2 versi prajurit Mongol 1258 | Muse | Skipper 17:14 WIB "Boleh" | titipan `dari-muse/banner-kain/`, lalu `banner-label/result/` | diminta 17:15 WIB, belum ada hasil. Teks permintaannya di `asset-manifest-contract.md` "Contoh: pembawa banner Mongol" |
+| Musik dan efek suara Baghdad: peta emosi per adegan, calon lagu baru | Claude | Skipper 16:25 WIB "untuk bgm dan sfx juga kurang polesan, kurang megah, kurang sedih dan kurang membawa emosi"; penggantian dua aturan audio dijawab "Boleh ganti" | `06-audio/bgm-sfx-creator` | aturan, pencampur, pemeriksa, dan peta suara blok 5 v2.0.0 (diterima 17:13 WIB "ini udah oke") serta blok 4 v1.0.0 sudah di main. Lost Time dan Long Road Ahead (unduhan Muse, titipan fec5fa1) masuk katalog. Belum: peta blok 5 versi B, yang dikunci Skipper 17:46 WIB "Versi B", dan blok 4 di atas gambar finalnya |
+| Pembawa banner Mongol, 2 versi prajurit Mongol 1258 | Muse | Skipper 17:14 WIB "Boleh" | titipan `dari-muse/banner-kain/`, lalu `banner-label/result/` | Skipper memilih "Versi b" (17:38 WIB); perbaikannya v0.3.0-b sudah di titipan (35efead), belum masuk repo. Teks permintaannya di `asset-manifest-contract.md` "Contoh: pembawa banner Mongol" |
 | Kota dan warna wilayah semua blok | Claude | Skipper 16:00 WIB "Oke. Percepat" | `03-raw-asset/environment` | dikerjakan |
 
 ## Yang masih kurang untuk menutup blocker 2

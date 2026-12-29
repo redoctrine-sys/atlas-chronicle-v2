@@ -138,7 +138,15 @@ dari tabel narasi yang terkunci, sebelum mencari lagu.
   suara ruang tetap ada. Ini bukan cue `HENING` di bagian 1, yang juga
   menghentikan narator; aturan tempatnya (batas babak dan pukulan
   terberat) tidak berubah.
+- `lengkung`: [{"titik": <jangkar>, "lu": <angka>}], naik turun panjang
+  terhadap `bawah_vo_lu`; beri jarak beberapa detik antar titik.
+- `masuk_s` bawaan 2, `keluar_s` bawaan 3, `halus_s` bawaan 3 (naikkan
+  bila `suara_check.py` menyebut volume bergerak terlalu cepat). `sfx` wajib punya `pemicu`.
+- `selaras`: {"detik_lagu": 163.9, "titik": <jangkar>} menggantikan
+  `dari_s`: detik itu di lagu jatuh tepat di jangkar. Dipakai supaya
+  puncak atau akhir lagu tetap kena ceritanya walau durasi adegan
+  berubah.
 - `kekuatan` 0 (hening) sampai 5 (puncak). Beri paling banyak dua
   puncak 5 per blok, dan hening tepat sebelum atau pada kalimat terberat.
-- Suara tempat harus ada berkasnya. `ruang_tone` buatan mesin hanya
+- `ambience` boleh kosong (bawaan). Bila diisi, berkasnya harus ada. `ruang_tone` buatan mesin hanya
   untuk UJI.

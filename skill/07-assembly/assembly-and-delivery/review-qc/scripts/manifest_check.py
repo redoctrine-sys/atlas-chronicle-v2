@@ -733,12 +733,12 @@ def audio_used(man, base):
                 final_problems.append("peta_suara memakai ruang sintetis; "
                                       "FINAL butuh rekaman berlisensi")
             dekat = [str(c.get("id")) for c in peta.get("musik", [])
-                     if float(c.get("bawah_vo_lu", 12)) < 18]
+                     if min(float(c.get("bawah_vo_lu", 13)),
+                            float(c.get("min_lu", 10))) < 10]
             if dekat:
                 final_problems.append(
-                    "peta_suara musik %s kurang dari 18 LU di bawah VO: "
-                    "target terkunci 18-22 LU, usul 12 LU masih TEST "
-                    "(06 audio-rules)" % ", ".join(dekat))
+                    "peta_suara musik %s kurang dari 10 LU di bawah VO "
+                    "(06 audio-rules, VO protection)" % ", ".join(dekat))
             for bag in ("musik", "ambience", "sfx"):
                 for c in peta.get(bag, []):
                     e = kat.get(c.get("aset"))

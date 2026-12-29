@@ -283,8 +283,10 @@ dari tabel narasi terkunci, lalu isi `audio.peta_suara` dan
 `audio.katalog`. Perintah campur, periksa, dan kredit ada di
 `skill/06-audio/bgm-sfx-creator/SKILL.md` "Commands"; bisa juga
 mengganti suara klip yang gambarnya sudah jadi tanpa merender ulang.
-Contoh peta yang disetujui belum ada: versi A blok 5 dinilai Skipper
-"kurang halus transisinya. sfxnya juga aneh" (2026-12-29 16:57 WIB).
+Contoh yang diterima Skipper (2026-12-29 17:13 WIB, "ini udah oke"):
+`skill/06-audio/bgm-sfx-creator/result/20261229-baghdad-bgm-sfx-creator-peta-suara-blok05-v2.0.0-uji.json`,
+satu lagu dalam dua potongan, tanpa efek. Versi sebelumnya, sembilan
+potongan dari lima lagu, ditolak: "kurang halus transisinya".
 Lagu baru dipilih Skipper, dan agen melaporkan ukuran, bukan rasa.
 
 **5. QC.** 07 mengukur berkas jadi, 08 membaca laporannya.
@@ -372,7 +374,8 @@ bila keduanya beda). LOCKED = vonis Skipper; TEST = belum.
 | Scroll: kata per detik, judul dan deskripsi | 3.0 | `data_pakai.KATA_PER_DETIK` | TEST |
 | Legend: mulai, lama, pudar, detik | [0.3, 4.0, 0.5] | `[legend_pakai.MULAI, legend_pakai.LAMA, legend_pakai.PUDAR]` | TEST |
 | Musik dan suara ruang terhadap narasi, dB | [-18.0, -36.0] | `[assemble_ep2.MUSIK_DB, assemble_ep2.RUANG_DB]` | TEST |
-| Peta suara: musik di bawah narasi, saat jeda, jarak terkecil, LU | [12.0, 4.0, 10.0] | `[campur_suara.MUSIK_BAWAH_VO, campur_suara.MUSIK_CELAH, campur_suara.MUSIK_MIN_LU]` | TEST |
+| Peta suara: musik di bawah narasi, saat jeda, jarak terkecil, LU | [13.0, 10.0, 10.0] | `[campur_suara.MUSIK_BAWAH_VO, campur_suara.MUSIK_CELAH, campur_suara.MUSIK_MIN_LU]` | LOCKED |
+| Peta suara: gerak volume dihaluskan, fade masuk, fade keluar, detik | [3.0, 2.0, 3.0] | `[campur_suara.HALUS_S, campur_suara.MASUK_S, campur_suara.KELUAR_S]` | TEST |
 | Keras suara akhir, LUFS | -16.0 | `model_30s.ASSEMBLY_TARGET_LUFS` | LOCKED |
 | Meleset paling banyak dari angka itu, LU | 0.5 | `assemble_ep2.LOUDNESS_TOLERANSI` | LOCKED |
 | Puncak suara sebelum dikodekan, dBTP | -1.5 | `model_30s.ASSEMBLY_TP_PRE_ENCODE` | LOCKED |

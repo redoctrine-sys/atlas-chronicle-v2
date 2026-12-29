@@ -1,5 +1,12 @@
 # Changelog — pin-api
 
+## [1.6.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: Hapus review-qc/tests/run_fixtures.py
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
 ## [1.6.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 17:19 WIB persis: "Denah castle, jangkar dan bintang emas ini kan emang udah dihapus. City pin ini bukannta sudah dipakai ya?"; 17:20 WIB persis: "Oke hapus. Hapus juga raw asset fire pin ini". Tanpa push, paket siap push menunggu perintah Skipper.

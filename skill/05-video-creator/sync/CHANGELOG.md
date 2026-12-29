@@ -1,5 +1,12 @@
 # Changelog — sync
 
+## [1.4.3] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: Hapus creator/scripts/apply_selingan.py, tests/test_teks_selingan.py
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
 ## [1.4.2] - 2026-12-28
 
 - Who: Kowalski Lane C, paket lima vonis terkunci Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu". Tanpa commit/push/hapus/render full.

@@ -1,5 +1,12 @@
 # Changelog — troop
 
+## [1.6.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: test_ukuran_troop tidak lagi membaca block_engine.py dan war_v18.py yang dihapus; batas dan pemeriksanya tidak berubah
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
 ## [1.6.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 12:29 WIB ("boleh betulkan, kamu review juga kalau ada yang lain perlu dan bisa ditambahkan") dan 12:31 WIB ("Tambahkan ketiganya").

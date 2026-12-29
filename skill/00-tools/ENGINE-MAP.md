@@ -1,19 +1,60 @@
-# Engine map — v1 split per v2 stage
+# Mesin yang dipakai dan sisa mesin lama
 
-**STATUS: inventory, NOT canonical [Opus review 2026-12-26].**
-The v1 split copies below do not run as one engine from v2
-(import wiring not done, modules missing — see Adjustments);
-nothing in this map may be called as the production engine.
-**SUPERSEDED 2026-12-28:** the old text here ("the executor
-stays v1 … until a running proof from v2 passes AND Skipper
-explicitly decides the migration") no longer holds. Lawful
-renderer for episode 2+ is `render_frame_peta.py`
-(`skill/05-video-creator/motion/creator/scripts/`) [LOCKED
-Skipper 2026-12-28 07:03 WIB, lima vonis]; engine v1 is
-history/episode 1 only — do not call v1 for episode 2+. The
-pin record in `skill/05-video-creator/motion/creator/support/`
-(`engine-executor.md` + `engine-pin.json`) is kept as that
-history, not as a live executor instruction.
+Mulai dari `MULAI-DI-SINI.md`. Halaman ini hanya menjawab: skrip mana
+yang dipanggil untuk membuat video, dan mana yang jangan dipanggil.
+
+## 1. Dipakai untuk membuat video
+
+| Tahap | Skrip |
+|---|---|
+| Waktu suara | `02-voice-over/vo-production`: `vo_manifest.py`, `audio_vo.py`; pemeriksa `gvo_check.py` |
+| Shot plan | `04-shot-plan/story-and-shots`: `isi_field_shotplan.py`; pemeriksa `shotplan_check.py` |
+| Render | `05-video-creator/motion`: `render_blok.py`, `plan_ke_beat.py`, `render_frame_peta.py`, `grammar_temporal_30s.py`, `label_alam.py`, `kemampuan_renderer.py`, `buat_penanda_uji.py` |
+| Aset yang digambar | `03-raw-asset/*`: semua `*_pakai.py`, `rel_blok.py`, `rel_timeline_collage.py`, `fakta_peta.py`, `model_30s.py`, `wash_warna.py`, `banner_name.py`, `banner_layers.py`, `shield_flag_coa.py`, `troop.py` |
+| Peta baru | `03-raw-asset/environment`: `render_panel_dem.py`, `buat_mask_panel.py`, `fakta_peta.py jalan` |
+| Rakit | `07-assembly/assembly-and-delivery`: `susun_manifest.py`, `assemble_ep2.py`, `build_subtitles.py`; pemeriksa `manifest_check.py`, `assembly_qc.py` |
+| QC | `08-qc/video-qa`: `video_qc.py`, `gate_aturan.py`, `preflight.py`, `checklist_pra_tampil.py` |
+
+Renderer sah satu-satunya: `render_frame_peta.py` [LOCKED Skipper
+2026-12-28 07:03 WIB, lima vonis].
+
+## 2. Masih ada, jangan dipanggil untuk video baru
+
+Bagian mesin lama yang belum bisa dihapus. Alasannya di kolom kanan.
+
+| Skrip | Kenapa masih ada |
+|---|---|
+| `05-video-creator/effects`: `efek_beat.py`, `animasi_efek.py`, `animasi_wilayah.py`, `cut_scene_uji.py`; `07-assembly`: `efek_assembly.py` | 16 efek (belah, gabung, dan arsir wilayah, border berjalan, label bertahap, lembar data, dan lain-lain) belum ada penggantinya di renderer; pindah atau pensiun menunggu Skipper |
+| `05-video-creator/scene`: `frame_beat.py`, `ep2_frame.py`, `blok_renderer.py`, `inset_anchor.py`, `landscape*.py`; `motion`: `kamera_world.py`, `beat.py`, `perf.py`, `selera_gerak.py`; `environment`: `api_world.py`, `render_peta_dunia_*.py`, `base_zoom_1258.py` | dibaca tes yang masih lulus |
+| `motion`: `movement.py`, `rigging.py`, `war_anim.py`; `scene`: `kit.py`, `frame_furniture.py`; `typography`: `label_hierarki.py` | sebagian isinya masih dipakai `troop.py`, `render_panel_dem.py`, atau `preflight.py` |
+| `panah_gerak.py`, `label_kota_negara.py`, `region_parchment.py`, `terrain_layer.py`, `partition.py` | memuat gaya atau gerak yang pernah dikunci Skipper dan belum dipindah ke renderer |
+| `rel_fullscreen_engine.py`, `buat_config_baghdad_v29.py`, `assemble_full_episode.py`, `konversi_data_shot_ep2.py`, `beat_map.py` | jalur rakitan episode 1 dan draf v2.9 |
+
+## 3. Dihapus 2026-12-29
+
+[Skipper 13:34 WIB "Boleh hapus"] Syaratnya dua-duanya terpenuhi: tidak
+diimpor atau dipanggil skrip lain, gate, tes yang lulus, maupun
+MULAI-DI-SINI; dan tidak bisa berjalan di repo ini karena modul atau data
+mesin lamanya tidak ikut dipindah. Mengambilnya lagi:
+`git show 105712d:<path>`.
+
+| Skill | Skrip |
+|---|---|
+| `03-raw-asset/environment` | `build_region16.py`, `build_tactical16.py`, `build_war16.py`, `region_v17.py`, `tactical_v17.py`, `war_v18.py` |
+| `04-shot-plan/story-and-shots` | `gabung_config.py`, `siapkan_prolog.py` |
+| `05-video-creator/effects` | `contoh_animasi_efek.py`, `contoh_belah_b21_02.py` |
+| `05-video-creator/motion` | `block_engine.py` |
+| `05-video-creator/scene` | `views.py`, `sheet_beat.py` |
+| `05-video-creator/sync` | `apply_selingan.py` |
+| `08-qc/video-qa` | `accept_region_v17.py`, `ukur_ms_frame_efek.py`, `qa_sea_as_land.py`, `bukti_perf_layers.py`, `bukti_efek_blok21.py`, `fallback_baghdad_1258.py`, `build_asset_tree.py`, `audit_routes.py` |
+
+Bersama 14 tes yang hanya menguji mesin itu atau format plan versi 1
+(rinciannya di CHANGELOG tiap skill).
+
+## 4. Riwayat pemecahan mesin v1 (2026-12-25)
+
+Catatan sejarah, bukan petunjuk kerja. Nama skrip di bawah bisa sudah
+dihapus.
 
 Who: Kowalski (subagent lane), on Skipper's order 2026-12-25
 23:21 WIB ("Oke coba pecah dulu").
@@ -47,7 +88,7 @@ specific-asset and rel-timeline rows already reflect
 data-sheets 11, typography 4, rel-timeline 4, banner-label 7,
 specific-asset folders 14.
 
-## Split
+### Split
 
 | Stage / skill | Files | What |
 |---|---|---|
@@ -67,7 +108,7 @@ specific-asset folders 14.
 | 07-assembly/assembly-and-delivery | 6 | assemble full episode, credits, effect assembly, Rel Fullscreen engine + config + test |
 | 08-qc/video-qa | 18 | pixel QC, visual/panel gates, audits, preflight, proof/measure tools, contact sheet + 2 tests |
 
-## Not migrated (25 files)
+### Not migrated (25 files)
 
 Absent from v2 but still live dependencies (see Adjustment 2):
 `render_peta_regional_uji90` (imported by `block_engine.py`),
@@ -88,19 +129,12 @@ Superseded experiments:
   since Skipper 2026-12-25 23:32 WIB), episode data stays with
   the episode.
 
-## Adjustments recorded, not yet applied
+### Adjustments recorded, not yet applied
 
 1. **Continuous zoom** [LOCKED Skipper 2026-12-25]: region and
    tactical are no longer frame categories; they are zoom
-   levels of the one locked world map. `build_region16.py` and
-   `build_tactical16.py` were deleted on Skipper's order and
-   re-entered through this split — that is a defect, not a
-   legitimate archive; they must not be called, and re-deletion
-   awaits Skipper's word in this loop (no file deleted here).
-   `region_v17.py`/`tactical_v17.py` likewise must not be
-   called as separate frame levels (their fate is open:
-   `war_v18.py` still imports `load_rivers_all` from
-   `tactical_v17`); shot plan writes continuous zoom as
+   levels of the one locked world map. The per-level drawers were deleted
+   2026-12-29 (list above); shot plan writes continuous zoom as
    `frame_km`, not a level name and not region->tactical.
    War 350 km and micro 20 km remain.
 2. **Import wiring**: v1 modules import each other by bare name

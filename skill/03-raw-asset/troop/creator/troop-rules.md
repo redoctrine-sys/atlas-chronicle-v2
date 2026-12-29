@@ -93,7 +93,8 @@ Rumah kanonik aturan ini; skill lain hanya menunjuk ke sini.
   yang sama. Troop = satu blok titik beserta badge-nya (bukan
   gugus formasi; kapal dan banner bukan troop).
 - **Kastil war** = penanda kota penting di frame war: city-pin besar
-  ring emas (`war_v18`, `F(30)`) = 76,8 px; batas troop 153,6 px.
+  ring emas (`shield_castle_banner.city_pin_icon`, setengah lebar
+  30 px) = 76,8 px; batas troop 153,6 px.
 - **Kastil micro** = dinding `denah_castle` tanpa jembatan =
   334 x 350 px pada skala 1 (ikut `denah_crop.skala`); batas troop
   280 px pada skala 1.
@@ -102,5 +103,5 @@ Rumah kanonik aturan ini; skill lain hanya menunjuk ke sini.
   1,09-1,34x; micro (0,70, logo 0,85) 88-105 px = 0,25-0,30x. Lolos.
 - Penegakan fail-closed, tidak mengecilkan diam-diam:
   `creator/scripts/troop.py` (`cek_ukuran_troop`), dipanggil
-  `block_engine` + `war_v18` sebelum blok digambar, dan gate 04 atas
+  jalur gambar `troop_pakai.py` sebelum blok digambar, dan gate 04 atas
   `ukuran`/`skala` troop yang dideklarasikan.

@@ -104,7 +104,7 @@ def tes_batas_salah_ditolak():
 
 # Engine riwayat ep1 / bukti lama ber-path mesin lama: tidak dipakai
 # ep2+, stderr-nya DEVNULL jadi tidak bisa macet.
-RIWAYAT = {"block_engine.py", "rel_timeline_zoom_ke_world.py"}
+RIWAYAT = {"rel_timeline_zoom_ke_world.py"}
 
 
 def _pipe(node):

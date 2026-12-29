@@ -44,9 +44,6 @@ def tes_acuan_kastil():
     ns = dict(GOLD=(212, 175, 55), INK=(62, 44, 28), MAROON=(128, 38, 48),
               PAPERC=(246, 239, 222))
     exec(compile(ast.Module([fn], []), "kit", "exec"), ns)
-    wv = (SKILL / "03-raw-asset/environment/creator/scripts/"
-          "war_v18.py").read_text()
-    assert "city_pin_icon(d, gx, gy, F(30), MAROON, big=True)" in wv
     im = Image.new("RGBA", (800, 800))
     ns["city_pin_icon"](ImageDraw.Draw(im), 400, 400, 60, big=True)  # 2x
     l, t, r, b = im.getbbox()
@@ -96,20 +93,8 @@ def tes_gate04():
     assert fails, "kastil 105 px: troop 92 px > 0.8x harus FAIL"
 
 
-def tes_jalur_gambar_terpasang():
-    """block_engine/war_v18 (engine inventaris, tidak bisa
-    dijalankan di repo): pemeriksaan ada sebelum gambar."""
-    be = (SKILL / "05-video-creator/motion/creator/scripts/"
-          "block_engine.py").read_text()
-    assert be.count("_boxes.append(_MD.wash_dot_block(") == 2
-    assert be.count("_cek_blok(") == 3  # def + dua pemanggil
-    wv = (SKILL / "03-raw-asset/environment/creator/scripts/"
-          "war_v18.py").read_text()
-    assert wv.index("wajib_ukuran_troop(level") < wv.index("draw_block(d,")
-
-
 if __name__ == "__main__":
     for tes in (tes_batas, tes_acuan_kastil, tes_ukuran_terkunci_lolos,
-                tes_gate04, tes_jalur_gambar_terpasang):
+                tes_gate04):
         tes()
         print("PASS", tes.__name__)

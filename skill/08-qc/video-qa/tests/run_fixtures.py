@@ -551,7 +551,7 @@ def main():
                   and "tool missing" in r.stdout + r.stderr,
                   r.stdout + r.stderr)
     # Inventory tests needing absent mapstyle: NOT RUN, never PASS
-    for _t in ("test_pixel_qc.py", "test_gate_ep2.py"):
+    for _t in ("test_pixel_qc.py",):
         print(_t, "NOT RUN (butuh mapstyle/engine v1; bukan PASS)")
     # Gate aturan terkunci 2026-12-27: fixture FAIL/PASS mandiri
     code, out = run("tests/test_gate_20261227.py")

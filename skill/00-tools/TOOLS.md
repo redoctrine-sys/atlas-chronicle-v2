@@ -112,8 +112,7 @@ All four function skills ship stdlib-Python checkers only; the
 engine-inventory code copied into their `creator/scripts/`
 (scene/motion/effects) additionally imports Pillow, NumPy and
 SciPy, scene/motion also Shapely and OpenCV (see 03 rows);
-motion `block_engine.py` also shells out to FFmpeg and does not run from
-v2 yet (ENGINE-MAP STATUS). Every open-source name in their
+the renderer in use and what is left of engine v1: ENGINE-MAP. Every open-source name in their
 synthesis files is concept/vocabulary, not an adopted runtime
 — installing them today would be bloat.
 Adopting any one needs its own decision and a row change here.
@@ -172,7 +171,7 @@ licence file is verified.
 | Skill | Tool | Version | Licence | Install | Need | VM |
 |---|---|---|---|---|---|---|
 | continuity-review | — | — | — | — | Stdlib Python only (`manifest_audit.py`) | — |
-| video-qa | Pillow + NumPy | 10.2.0 / 1.26.4 | MIT-CMU / BSD-3-Clause | `pip install Pillow numpy` | Required for copied QC code (`pixel_qc.py`); `qa_sea_as_land.py` also imports OpenCV + SciPy (visual venv) | Installed |
+| video-qa | Pillow + NumPy | 10.2.0 / 1.26.4 | MIT-CMU / BSD-3-Clause | `pip install Pillow numpy` | Required for copied QC code (`pixel_qc.py`) | Installed |
 | video-qa | FFmpeg + ffprobe | 9.1 (GPL build, external) | LGPL/GPL by build | system package (`ffmpeg`) | Required — `blackdetect`/`freezedetect`/`silencedetect`/`scdet`/`ebur128` in `video_qc.py`, contact sheets | Installed |
 | video-qa | PySceneDetect | pin at adoption | BSD-3-Clause | `pip install scenedetect` | Optional [TEST] — cut-detection comparator vs `scdet`, never cut truth | Not installed |
 | video-qa | OpenCV | 5.1.0.95 headless | Apache-2.0 | visual venv (see reference section) | Optional [TEST] — frame diff, colour histogram, label sharpness; available now | Installed (venv) |

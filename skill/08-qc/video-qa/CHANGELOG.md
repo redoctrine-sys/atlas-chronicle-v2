@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.25.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).
+- What: Hapus creator/scripts/accept_region_v17.py, creator/scripts/ukur_ms_frame_efek.py, creator/scripts/qa_sea_as_land.py, creator/scripts/bukti_perf_layers.py, creator/scripts/bukti_efek_blok21.py, creator/scripts/fallback_baghdad_1258.py, creator/scripts/build_asset_tree.py, creator/scripts/audit_routes.py, tests/test_gate_ep2.py
+- Why: tidak diimpor atau dipanggil jalur render, gate, maupun tes yang lulus, dan tidak bisa berjalan di repo ini; riwayat: git show 105712d:<path>; daftar lengkap di 00-tools/ENGINE-MAP.md
+- Tests: tes penuh: semua yang tadinya lulus tetap lulus
+
 ## [1.25.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).

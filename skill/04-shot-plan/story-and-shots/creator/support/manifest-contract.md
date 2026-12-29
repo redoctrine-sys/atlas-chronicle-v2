@@ -550,6 +550,7 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   [UJI] di beat data/tokoh: kartu layar penuh bertransisi. `nama`
   kosong bila kartunya sudah memuat nama besar. `bidik` = bagian kartu
   (0..1) di tepi atas layar saat kartu dekat, lalu di akhir beat.
+  Kepala tokoh harus utuh di kedua ujungnya; lihat frame terakhirnya.
   Tanpa `transisi`, gerak lama (turun ke plakat nama) tetap berlaku.
 - `kartu_peta{model: kartu-di-peta, tokoh_id, kartu_ref, potong, nama,
   gelar, nama_detik, kota, kota_detik, vo_selesai_detik}` [UJI] di beat
@@ -557,8 +558,9 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   bingkai lonjong; tanpa `potong` gambarnya dianggap kartu jadi. `kota`
   harus tampil di peta itu. `kartu_ref` kosong wajib `celah_aset`.
 - Semua `*_detik` di dua field ini adalah detik beat saat kata itu
-  mulai diucapkan (awal rekaman di beat + letak kata), diukur dari jeda
-  rekaman; jangan ditebak dari jumlah huruf.
+  mulai diucapkan: `subtitle_kartu[0].mulai_detik` (awal rekaman di
+  beat) + `mulai_s` kata itu di `kata_ts` vo-manifest; jangan ditebak
+  dari jumlah huruf. Contoh terpakai: plan blok05 v1.5.0.
 - Blok pasukan war/micro (`pasukan[].wujud: blok`): `varian`,
   `posisi.lonlat`, dan `warna_rgb` (atau wash pihak itu) wajib;
   vassal wajib `label_asal`. Legend: `environment-rules` §1A.

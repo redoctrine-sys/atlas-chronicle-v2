@@ -1,5 +1,12 @@
 # Changelog — story-and-shots
 
+## [2.30.1] - 2026-12-29
+
+- Who: Claude (sesi cloud), Skipper 2026-12-29 11:55 WIB: "full kartu tokoh, dan kartu tokoh di map. Ini akan 2 model berbeda. Kamu fokus membuat transisi dan shot plannya sehingga mulus". [UJI], belum dikunci.
+- What: Plan blok05 v1.5.0 [UJI]: B5-02 dan B5-12 kartu layar penuh bertransisi, B5-10 al-Tusi di peta; al-Tusi dikenalkan di B3-02 (blok 3), jadi kedua kemunculan di blok 5 ditandai pengulangan. Kontrak menjelaskan cara menghitung nama_detik dan melarang kepala tokoh terpotong.
+- Why: Nama tokoh tertutup subtitle sekitar 2 detik di kartu lama, dan al-Tusi tercatat dikenalkan dua kali.
+- Tests: shotplan_check v1.4.0 dan v1.5.0 sama, tambah satu HELD aset kartu al-Tusi di peta. Blok 5 utuh dirender dan diperiksa tiap detik.
+
 ## [2.30.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 11:55 WIB: "full kartu tokoh, dan kartu tokoh di map. Ini akan 2 model berbeda. Kamu fokus membuat transisi dan shot plannya sehingga mulus". [UJI], belum dikunci.

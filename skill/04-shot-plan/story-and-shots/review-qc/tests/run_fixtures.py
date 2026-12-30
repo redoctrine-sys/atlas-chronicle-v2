@@ -862,11 +862,10 @@ def main():
         for u in v["unit"]:
             if u["id_baris"] == "B1-01": u["teks_kanon"] = teks
         rc, out = probe(manifest=m, vo_m=v)
-        # Perisai Ayyubid ada sejak 2026-12-29 tetapi masih UJI: nama
-        # di VO terbukti, final tetap HELD sampai Skipper melihatnya.
-        expect("04-H ayyubid+france evidenced in VO, lambang UJI HELD",
-               rc != 0 and "not evidenced" not in out
-               and "'ayyubid' masih UJI" in out
+        # Perisai Ayyubid dikunci Skipper 2026-12-30: nama di VO
+        # terbukti dan lambangnya tidak lagi menahan.
+        expect("04-H ayyubid+france evidenced in VO, lambang terkunci",
+               "not evidenced" not in out and "masih UJI" not in out
                and "\nFAIL " not in out, (rc, out[-900:]))
         m = copy.deepcopy(good); v = copy.deepcopy(vo)
         teks = "In Baghdad, a song rose over the river."
@@ -929,10 +928,12 @@ def main():
         # lambang pihak yang belum dilihat Skipper menahan render
         sys.path.insert(0, str(CHECK.parent))
         import shotplan_check as _g
+        _asli, _g.PIHAK_UJI = _g.PIHAK_UJI, {"contoh"}
         expect("04-H pihak ber-lambang UJI terbaca di beat (R-31)",
                _g.pihak_uji_beat({"labels": [{"banner_nama": {
-                   "party": "venice"}}], "pihak": "mongol"}) == {"venice"},
+                   "party": "contoh"}}], "pihak": "mongol"}) == {"contoh"},
                "")
+        _g.PIHAK_UJI = _asli
         # kartu tokoh / family tree vocabulary
         m = copy.deepcopy(good); b = m["beats"][3]
         b["peran"] = "data"; b["keluarga_data"] = "tokoh"

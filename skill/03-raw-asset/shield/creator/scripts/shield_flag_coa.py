@@ -82,10 +82,13 @@ PARTIES = {
     "ayyubid":   ("ck3", "k_egypt-egypt.png",
                   "CK3 Egypt (gelar Ayyubiyah); Suriah sampai 1260"),
 }
-# Pihak yang lambangnya belum dinilai Skipper: slug nama file sendiri,
-# status UJI, ditolak mode final seperti aset UJI lain.
-PIHAK_UJI = {"venice", "genoa", "norway", "lithuania", "golden-horde",
-             "ilkhanate", "ayyubid"}
+# Tujuh pihak tahap kedua (nama berkas bertanggal 20261229). Lambangnya
+# dikunci Skipper 2026-12-30 ("lainnya kunci", sesudah melihat lembarnya).
+PIHAK_TAHAP2 = {"venice", "genoa", "norway", "lithuania", "golden-horde",
+                "ilkhanate", "ayyubid"}
+# Pihak yang lambangnya belum dinilai Skipper: status UJI, ditolak mode
+# final seperti aset UJI lain.
+PIHAK_UJI = set()
 LIC = {
     "ck3": ("Game art (c) Paradox Interactive, copied from "
             "ck3db.com (unofficial fan reference; site terms: "
@@ -219,7 +222,7 @@ def render(party):
 
 
 def out_name(party):
-    if party in PIHAK_UJI:
+    if party in PIHAK_TAHAP2 | PIHAK_UJI:
         return f"20261229-umum-shield-{party}-flag-coa-alpha.png"
     return f"20261226-baghdad-shield-{party}-flag-coa-alpha.png"
 
@@ -242,7 +245,8 @@ def write_alpha(alpha_dir, hanya=None):
                        "lambang pihak ini belum dilihat; credit both "
                        "fan source and Paradox mention")
             if party in PIHAK_UJI else
-                      ("[LOCKED Skipper 2026-12-26] shield = "
+                      (("[LOCKED Skipper 2026-12-30]" if party in PIHAK_TAHAP2
+                        else "[LOCKED Skipper 2026-12-26]") + " shield = "
                        "flag/coa CK3-EU4 asset; credit both fan "
                        "source and Paradox mention"),
             "source": (f"{note}; asset "

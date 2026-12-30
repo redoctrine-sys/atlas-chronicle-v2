@@ -1,5 +1,11 @@
 # Changelog — shield
 
+
+## [1.9.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "lainnya kunci", sesudah lembar 7 lambang dikirim.
+- What: lambang Venice, Genoa, Norway, Lithuania, Golden Horde, Ilkhanate, Ayyubid dikunci. Gambar dan nama berkas tidak berubah; PIHAK_UJI kosong.
+
 ## [1.8.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".

@@ -82,6 +82,7 @@ yang terkunci adalah keputusannya, klaim terkunci FAIL.
 Cek bersamanya cek_lima_vonis di modul ini (pola cek bersama
 existing), dipanggil gate 04 dan 08.
 """
+import pathlib
 import numpy as np
 import glob
 import json
@@ -1676,6 +1677,17 @@ def cek_world_furniture(deklarasi, wajib=None):
         if not d.get(kunci):
             out.append(f"world furniture {kunci!r} hilang "
                        "(Sonnet 9)")
+    # bentuk yang dibaca perender (A14, 2026-12-30): rencana yang lolos
+    # gate tidak boleh crash saat render
+    if (d.get("kompas") and not isinstance(d["kompas"], (str, pathlib.Path))
+            and not d.get("kompas_ref")):
+        out.append("world furniture 'kompas' tanpa 'kompas_ref' (berkas "
+                   "kompas): perender membaca berkas, bukan true")
+    ls = d.get("label_samudra")
+    if ls and not (isinstance(ls, list) and all(
+            isinstance(x, (list, tuple)) and len(x) == 3 for x in ls)):
+        out.append("world furniture 'label_samudra' harus daftar "
+                   "[teks, lon, lat]")
     if d.get("atribusi") and "Cliopatria" not in str(
             d["atribusi"]):
         out.append("atribusi world tanpa Cliopatria CC BY "

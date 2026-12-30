@@ -701,3 +701,11 @@ memakai data Baghdad FAIL `cek_data_wilayah` gate 04/08.
 | header | `hook{beat_akhir, siapa, mau_apa, penghalang, lapis{suara, visual, teks}}`, `janji[]{id, tanam, bayar, motif_visual, beda_saat_bayar}` |
 | beat | `aksi_cerita{pelaku, tindakan, sasaran, akibat}`, `payoff{janji_id, tahan_detik}`, `rusak_bila_dihapus`, `jangkar_mata{dari, ke}` sembilan wilayah layar |
 | beat | `efek[]`/`popup`/peran `data` = tidak-tergambar renderer sah (kemampuan_renderer.py); WARN bernama, tidak mengisi jeda |
+
+## world_furniture (beat peta selebar dunia)
+
+Ditulis di `beats[].world_furniture`, bukan `furniture[]` (A3,
+2026-12-30). Kunci yang dibaca gate: `label-samudra`, `graticule`,
+`kompas`, `atribusi`. Yang dibaca perender: `kompas_ref` (berkas
+kompas; wajib bila `kompas: true`), `label_samudra` (daftar
+`[teks, lon, lat]`), `atribusi`.

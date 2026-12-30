@@ -2916,7 +2916,8 @@ def check_inventaris_aset(k, b, fails, stage="render", warns=None):
             if not ok:
                 fails.append(f"{k}: inventaris_aset[{cat!r}] dipakai "
                              "tanpa ref spesifik (aset/ref wajib "
-                             "disebut, bukan kosong)")
+                             "disebut, bukan kosong; minimal 8 "
+                             "huruf)")
             if cat == "footage-finder":
                 # Footage-finder data saja (vonis Skipper
                 # 2026-12-28 19:09): daftar calon + bukti
@@ -2943,7 +2944,8 @@ def check_inventaris_aset(k, b, fails, stage="render", warns=None):
                     _kurang(stage, fails, warns if warns is not None else fails,
                             f"{k}: inventaris_aset[{cat!r}] dipakai "
                             f"tanpa {f}: field mesin wajib "
-                            "(skema inventaris raw-asset, FAIL render)")
+                            "(skema inventaris raw-asset, FAIL render; "
+                            "teks minimal 8 huruf)")
             uk = e.get("ukuran")
             if not (_teks_sah(uk) or (isinstance(uk, list)
                     and len(uk) == 2 and all(is_num(x) and x > 0

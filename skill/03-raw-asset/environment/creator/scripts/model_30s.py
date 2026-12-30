@@ -82,6 +82,7 @@ yang terkunci adalah keputusannya, klaim terkunci FAIL.
 Cek bersamanya cek_lima_vonis di modul ini (pola cek bersama
 existing), dipanggil gate 04 dan 08.
 """
+import numpy as np
 import glob
 import json
 import os
@@ -571,17 +572,18 @@ def upscale_wilayah_maks(panel_rect, ukuran=(1920, 1080), sel=10):
     satu SISI frame memakai panel dunia (sisi kanan buram).
     """
     w, h = ukuran
-    xs = [(i + 0.5) * sel for i in range(w // sel)]
-    ys = [(j + 0.5) * sel for j in range(h // sel)]
-    pakai = [(r, f) for r, f, b in panel_rect if b >= 0.5]
-    terburuk = 0.0
-    for y in ys:
-        for x in xs:
-            f = min((f for r, f in pakai
-                     if r[0] <= x <= r[2] and r[1] <= y <= r[3]),
-                    default=panel_rect[0][1])
-            terburuk = max(terburuk, f)
-    return terburuk
+    xs = (np.arange(w // sel) + 0.5) * sel
+    ys = (np.arange(h // sel) + 0.5) * sel
+    # hitungan array, hasil sama dengan perulangan per titik (dites);
+    # dipanggil tiap frame, versi perulangan ~30 ms per panggil
+    peta = np.full((len(ys), len(xs)), np.inf)
+    for r, f, b in panel_rect:
+        if b >= 0.5:
+            area = np.ix_((ys >= r[1]) & (ys <= r[3]),
+                          (xs >= r[0]) & (xs <= r[2]))
+            peta[area] = np.minimum(peta[area], f)
+    peta[np.isinf(peta)] = panel_rect[0][1]
+    return max(0.0, float(peta.max()))
 
 
 def cek_upscale_wilayah(faktor):

@@ -1,5 +1,11 @@
 # Changelog — motion
 
+## [1.45.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "perbaiki repo dan aturan ini".
+- What: aturan render (constraint-rules "Render: serentak, pratinjau, ukur"); `pratinjau.py` baru; `render_blok.py` mempratinjau beat peta sebelum render penuh (`--pratinjau`, `--tanpa-pratinjau`); info frame menambah `label_teks`.
+- Why: render blok 6 makan 30-45 menit dan cacat (label hilang, wash tidak ada, sisi buram) baru ketahuan sesudahnya.
+
 ## [1.44.0] - 2026-12-29
 
 - Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".

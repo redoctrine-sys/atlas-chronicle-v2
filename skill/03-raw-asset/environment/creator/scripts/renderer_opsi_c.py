@@ -306,8 +306,20 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
         rgba = np.asarray(layer, dtype=np.float32)
         if rgba.shape != (h, w, 4):
             raise ValueError("layer %s wajib HxWx4" % nama_layer)
-        alpha = (rgba[..., 3:4] / 255.0)
-        return frame * (1 - alpha) + rgba[..., :3] * alpha
+        # campur hanya kotak yang berisi: alpha 0 tidak mengubah piksel,
+        # dan lapisan furniture hampir seluruhnya kosong
+        isi = rgba[..., 3] != 0
+        baris = np.flatnonzero(isi.any(axis=1))
+        if not baris.size:
+            return frame
+        kolom = np.flatnonzero(isi.any(axis=0))
+        kotak = (slice(baris[0], baris[-1] + 1),
+                 slice(kolom[0], kolom[-1] + 1))
+        bagian = rgba[kotak]
+        alpha = (bagian[..., 3:4] / 255.0)
+        out = frame.copy()
+        out[kotak] = frame[kotak] * (1 - alpha) + bagian[..., :3] * alpha
+        return out
 
     frame = komposit(frame, "sungai-jalan", jalan_rgba)
     audit_label = []

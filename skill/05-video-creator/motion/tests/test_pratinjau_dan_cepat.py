@@ -1,0 +1,74 @@
+"""Pratinjau beat peta dan upscale_wilayah_maks versi array."""
+import pathlib
+import random
+import sys
+
+SKILL = pathlib.Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(SKILL / "05-video-creator/motion/creator/scripts"))
+sys.path.insert(0, str(SKILL / "03-raw-asset/environment/creator/scripts"))
+import model_30s  # noqa: E402
+import pratinjau  # noqa: E402
+
+
+def _lama(panel_rect, ukuran=(1920, 1080), sel=10):
+    """Versi perulangan sebelumnya, patokan hasil."""
+    w, h = ukuran
+    pakai = [(r, f) for r, f, b in panel_rect if b >= 0.5]
+    terburuk = 0.0
+    for j in range(h // sel):
+        for i in range(w // sel):
+            x, y = (i + 0.5) * sel, (j + 0.5) * sel
+            terburuk = max(terburuk, min(
+                (f for r, f in pakai
+                 if r[0] <= x <= r[2] and r[1] <= y <= r[3]),
+                default=panel_rect[0][1]))
+    return terburuk
+
+
+def test_upscale_sama_dengan_perulangan():
+    acak = random.Random(7)
+    for _ in range(40):
+        rect = []
+        for _k in range(acak.randint(1, 4)):
+            x, y = acak.uniform(-500, 1900), acak.uniform(-300, 1000)
+            rect.append(((x, y, x + acak.uniform(0, 2500),
+                          y + acak.uniform(0, 1500)),
+                         acak.uniform(0.2, 9.0), acak.random()))
+        assert model_30s.upscale_wilayah_maks(rect) == _lama(rect)
+
+
+def _sek(**lain):
+    sek = {"durasi_detik": 8.0, "areas": [{"negara": "england"}],
+           "zoom": {"mulai_detik": 0.5, "durasi_detik": 6.0},
+           "data_blok": {"label_wilayah_wajib": ["ENGLAND"],
+                         "subjek_kota": "London", "kota_regional": []}}
+    sek.update(lain)
+    return sek
+
+
+def _info(label, alpha, alam=()):
+    return {"label_teks": label, "label_kota": [], "label_alam": list(alam),
+            "alpha_wash": {"england": alpha}}
+
+
+def test_lolos():
+    assert pratinjau.periksa(
+        _sek(), [_info(["ENGLAND", "London"], 0.9)]) == ([], [])
+
+
+def test_nama_hilang_dan_wash_mati_fail():
+    fail, _ = pratinjau.periksa(_sek(), [_info(["ENGLAND"], 0.0)])
+    assert "London" in fail[0] and "wash england" in fail[1]
+
+
+def test_peta_diam_dan_laut_dobel_warn():
+    sek = _sek(zoom={"mulai_detik": 0.5, "durasi_detik": 2.0},
+               world_furniture={"label_samudra": [["Red Sea", 38, 20]]})
+    _, warn = pratinjau.periksa(
+        sek, [_info(["ENGLAND", "London"], 1.0, ["RED SEA"])])
+    assert "diam 5.5" in warn[0] and "Red Sea" in warn[1]
+
+
+def test_hanya_beat_peta():
+    assert pratinjau.beat_peta({"sekuens": {}, "panel": [1]})
+    assert not pratinjau.beat_peta({"still": {"a": 1}, "panel": [1]})

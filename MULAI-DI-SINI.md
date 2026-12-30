@@ -487,3 +487,7 @@ bagian "Menunggu vonis Skipper".
   diputuskan agent dan yang tidak");
 - port vs pensiun `efek_beat.py`: keputusan tertunda, jangan diputus
   sendiri.
+
+## Pratinjau sebelum render
+
+`render_blok.py ... --blok N --pratinjau` menggambar frame kecil tiap beat peta ke `<kerja>/pratinjau/` dalam hitungan menit atau kurang. Lihat PNG-nya, perbaiki plan, baru render penuh. Aturan: `skill/05-video-creator/motion/creator/constraint-rules.md`.

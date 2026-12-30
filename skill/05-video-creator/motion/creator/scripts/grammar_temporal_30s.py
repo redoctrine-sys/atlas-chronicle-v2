@@ -2698,6 +2698,7 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             "upscale_wilayah_maks": round(upscale_frame(
                 panel, [b.width for b in bases], e, ukuran), 3),
             "label_kota": kota_tampil,
+            "label_teks": [it["lab"]["teks"] for it in terpilih],
             **({} if alam is None else {
                 "label_alam": [a[4] for a in alam_frame],
                 "rencana_alam": alam.laporan()}),

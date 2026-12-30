@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.46.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "perbaiki repo dan aturan ini" (ukur lalu percepat).
+- What: `upscale_wilayah_maks` dihitung sebagai array; `renderer_opsi_c` mencampur lapisan hanya di kotak yang berisi. Hasil gambar sama (sidik 120 frame blok 6 identik; hitungan upscale diuji sama dengan versi lama). Waktu per frame turun 12-27% sesudah perubahan campur lapisan.
+- Why: dua bagian terlambat menurut profil.
+
 ## [6.45.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30 (wash blok 6: "kerjakan").

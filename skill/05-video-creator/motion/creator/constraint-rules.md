@@ -103,6 +103,26 @@ to Skipper. Superseded/rejected items live in
   A permissive code licence does not clear non-commercial weights
   or data. Unrecorded licence = concept only, in our own words.
 
+## Render: serentak, pratinjau, ukur
+
+[Skipper 2026-12-30: "perbaiki repo dan aturan ini"; alasan: VPS agen
+tidak selalu punya GPU]
+
+1. **Batasi serentak.** Jumlah beat serentak mengikuti memori yang
+   bebas, bukan hanya jumlah inti (`render_blok.serentak_bawaan`,
+   2,5 GB per beat). `--serentak` hanya untuk menurunkannya.
+2. **Pratinjau kecil dulu.** Tiap beat peta digambar frame awal,
+   tengah, akhir (dan saat wash penuh) ke `<kerja>/pratinjau/`.
+   Render penuh beat itu baru jalan sesudah lolos; `render_blok.py`
+   menjalankannya sendiri, `--pratinjau` berhenti di situ. FAIL =
+   nama negara/kota wajib tidak tergambar, wash tidak menyala, atau
+   perender menolak. WARN = kamera diam > 3 detik, nama laut dobel.
+   PNG-nya tetap dilihat mata: bingkai, label, kota yang disebut
+   narasi.
+3. **Ukur lalu percepat.** Catat waktu per bagian dulu
+   (`pratinjau.py --profil`), benahi yang paling lambat, dan buktikan
+   piksel tidak berubah (sidik frame sama sebelum dan sesudah).
+
 ## Forbidden
 
 - Drawing idle non-contact garrisons, merging named vassals,

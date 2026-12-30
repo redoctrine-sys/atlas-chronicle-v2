@@ -329,7 +329,8 @@ def sidik_kode():
     h = hashlib.sha256()
     for p in sorted([*HERE.glob("*.py"), *RAW.glob("*.py"),
                      *RAW.glob("*/creator/scripts/*.py")]):
-        if p != pathlib.Path(__file__).resolve():
+        if p != pathlib.Path(__file__).resolve() \
+                and p.name != "pratinjau.py":  # tidak mengubah piksel
             h.update(p.name.encode() + p.read_bytes())
     return h.hexdigest()
 
@@ -365,6 +366,29 @@ def render_beat(beat_json, b, seg, sidik, tambahan):
     os.replace(out, akhir)
     catat.write_text(sidik)
     return kode, "jadi"
+
+
+def pratinjau_beat(beat_json, b, out_dir):
+    """-> (kode, None bila lolos | pesan FAIL), pratinjau beat peta."""
+    r = subprocess.run(
+        [sys.executable, "-X", "utf8", str(HERE / "pratinjau.py"), "--beat",
+         str(beat_json), "--kode", b["kode"], "--out", str(out_dir)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        timeout=BATAS_BEAT_DETIK)
+    baris = (r.stdout + r.stderr).strip().splitlines()
+    for x in baris:
+        if x.startswith("WARN "):
+            print("  %s %s" % (b["kode"], x))
+    if not r.returncode:
+        return b["kode"], None
+    salah = [x for x in baris if x.startswith("FAIL")] or baris[-1:]
+    return b["kode"], "; ".join(salah) or "tanpa pesan"
+
+
+def sudah_dirender(seg, kode, sidik):
+    catat = seg / (kode + ".sidik")
+    return (seg / (kode + ".mp4")).is_file() and catat.is_file() \
+        and catat.read_text() == sidik
 
 
 def keadaan_repo():
@@ -482,6 +506,10 @@ def main(argv=None):
                     help="vo-manifest di luar folder result 02")
     ap.add_argument("--asset-manifest", action="append", default=[],
                     help="MANIFEST tambahan (aset UJI di luar repo)")
+    ap.add_argument("--pratinjau", action="store_true",
+                    help="hanya frame kecil beat peta ke <kerja>/pratinjau")
+    ap.add_argument("--tanpa-pratinjau", action="store_true",
+                    help="render penuh tanpa pratinjau lebih dulu")
     ap.add_argument("--oleh", default="",
                     help="siapa yang merender, untuk catatan-render.json")
     ap.add_argument("--serentak", type=int,
@@ -555,6 +583,26 @@ def main(argv=None):
                 h.update(sha_aset[f].encode())
             kerjaan.append((bj, b, seg, h.hexdigest(), extra))
     gagal, status_seg, repo = 0, {}, keadaan_repo()
+    # pratinjau dulu; beat peta yang FAIL tidak dirender penuh
+    if a.pratinjau or not a.tanpa_pratinjau:
+        import pratinjau
+        cek = [k for k in kerjaan if pratinjau.beat_peta(k[1])
+               and (a.pratinjau or not sudah_dirender(
+                   seg, k[1]["kode"], k[3]))]
+        ditolak = set()
+        with cf.ThreadPoolExecutor(a.serentak) as ex:
+            for kode, salah in ex.map(lambda k: pratinjau_beat(
+                    k[0], k[1], kerja / "pratinjau"), cek):
+                if salah:
+                    ditolak.add(kode)
+                    gagal += 1
+                    status_seg[kode] = "GAGAL pratinjau: " + salah
+                    print("  %s %s" % (kode, status_seg[kode][:400]))
+        print("PRATINJAU %d beat peta, %d gagal -> %s" % (
+            len(cek), len(ditolak), kerja / "pratinjau"))
+        if a.pratinjau:
+            return 1 if ditolak or belum else 0
+        kerjaan = [k for k in kerjaan if k[1]["kode"] not in ditolak]
     with cf.ThreadPoolExecutor(a.serentak) as ex:
         for f in cf.as_completed([ex.submit(render_beat, *k)
                                   for k in kerjaan]):
@@ -566,7 +614,8 @@ def main(argv=None):
                                   sys.argv[1:] if argv is None else argv,
                                   repo))
     print("HASIL RENDER: %d segmen ada, %d gagal, %d blok belum lengkap "
-          "-> %s" % (len(kerjaan) - gagal, gagal, belum, seg))
+          "-> %s" % (sum(not v.startswith("GAGAL") for v in status_seg.values()),
+                        gagal, belum, seg))
     return 1 if gagal or belum else 0
 
 

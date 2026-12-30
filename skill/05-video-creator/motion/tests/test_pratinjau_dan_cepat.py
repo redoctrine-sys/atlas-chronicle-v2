@@ -69,6 +69,24 @@ def test_peta_diam_dan_laut_dobel_warn():
     assert "diam 5.5" in warn[0] and "Red Sea" in warn[1]
 
 
+def test_wash_telat():
+    area = {"negara": "england", "disebut_vo_detik": 2.0,
+            "hilang_setelah_detik": 5}
+    lambat = _sek(durasi_detik=10.0, areas=[area])
+    fail, warn = pratinjau.wash_telat(lambat, 8.5)
+    assert "kamera baru berhenti" in fail[0] and not warn
+    assert pratinjau.wash_telat(lambat, 2.9) == ([], [])
+    akhir = _sek(durasi_detik=10.0, areas=[dict(area, disebut_vo_detik=9.0)])
+    fail, warn = pratinjau.wash_telat(akhir, 2.9)
+    assert not fail and "baru disebut" in warn[0]
+
+
+def test_nama_telat_warn():
+    _, warn = pratinjau.periksa(
+        _sek(), [_info(["ENGLAND", "London"], 0.9)], _info(["ENGLAND"], 0.0))
+    assert "sesudah detik 3.5: London" in warn[0]
+
+
 def test_hanya_beat_peta():
     assert pratinjau.beat_peta({"sekuens": {}, "panel": [1]})
     assert not pratinjau.beat_peta({"still": {"a": 1}, "panel": [1]})

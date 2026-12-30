@@ -7,6 +7,9 @@ Tanpa ffmpeg. Yang diperiksa dari frame itu:
 
   FAIL  nama negara/kota wajib beat tidak tergambar di satu pun frame
   FAIL  wash yang direncanakan tidak pernah menyala
+  FAIL  wash terlihat penuh < 2 dtk karena kamera telat berhenti
+  WARN  wash terlihat penuh < 2 dtk karena negaranya disebut di akhir
+  WARN  nama wajib baru tampil sesudah detik 3,5
   WARN  kamera diam lebih dari 3 detik
   WARN  nama laut ditulis dua kali (furniture dan label alam)
 
@@ -34,6 +37,8 @@ sys.path.insert(0, str(HERE))
 
 LEBAR, TINGGI = 640, 360
 DIAM_MAKS = 3.0
+WASH_MIN = 2.0    # batas bawah hilang_setelah_detik (environment-rules)
+NAMA_MAKS = 3.5   # [TEST pending Skipper] nama wajib sudah tampil
 
 
 def beat_peta(beat):
@@ -44,18 +49,41 @@ def beat_peta(beat):
 
 
 def frame_cek(sek, fps, settle):
-    """Indeks frame yang dirender: awal, tengah, akhir, wash penuh."""
+    """Indeks frame: awal, tengah, akhir, detik nama, wash penuh."""
     from grammar_temporal_30s import timing_wash
     n = round(sek["durasi_detik"] * fps)
-    out = {0, n // 2, n - 1}
+    out = {0, n // 2, n - 1, min(n - 1, round(NAMA_MAKS * fps))}
     for a in sek.get("areas", []):
         penuh = timing_wash(a, settle)["penuh_detik"]
         out.add(min(n - 1, round(penuh * fps) + 1))
     return sorted(out)
 
 
-def periksa(sek, infos):
-    """-> (fail[], warn[]) dari info frame yang dirender."""
+def wash_telat(sek, settle):
+    """-> (fail[], warn[]): lama wash terlihat penuh di dalam beat."""
+    from grammar_temporal_30s import HOLD_NONWASH, timing_wash
+    fail, warn = [], []
+    for a in sek.get("areas", []):
+        if a.get("lanjutan"):
+            continue
+        tw = timing_wash(a, settle)
+        lihat = min(tw["hilang_mulai_detik"],
+                    sek["durasi_detik"]) - tw["penuh_detik"]
+        if lihat >= WASH_MIN - 0.05:
+            continue
+        pesan = "wash %s cuma penuh %.1f detik" % (a["negara"], max(0, lihat))
+        if settle + HOLD_NONWASH > a["disebut_vo_detik"]:
+            fail.append(pesan + ": kamera baru berhenti detik %.1f" % settle)
+        else:
+            warn.append(pesan + ": baru disebut detik %.1f"
+                        % a["disebut_vo_detik"])
+    return fail, warn
+
+
+def periksa(sek, infos, awal=None):
+    """-> (fail[], warn[]) dari info frame yang dirender.
+
+    awal = label yang tampil sampai detik NAMA_MAKS (cek nama telat)."""
     fail, warn = [], []
     tampil = {t.upper() for i in infos
               for t in i.get("label_teks", []) + i.get("label_kota", [])}
@@ -65,6 +93,14 @@ def periksa(sek, infos):
     hilang = [w for w in wajib if w and w.upper() not in tampil]
     if hilang:
         fail.append("nama wajib tidak tergambar: " + ", ".join(hilang))
+    if awal:
+        sudah = {t.upper() for t in awal.get("label_teks", [])
+                 + awal.get("label_kota", [])}
+        telat = [w for w in wajib if w and w not in hilang
+                 and w.upper() not in sudah]
+        if telat:
+            warn.append("nama baru tampil sesudah detik %.1f: %s"
+                        % (NAMA_MAKS, ", ".join(telat)))
     for a in sek.get("areas", []):
         if not any(i["alpha_wash"].get(a["negara"], 0) > 0 for i in infos):
             fail.append("wash %s tidak pernah menyala" % a["negara"])
@@ -91,10 +127,18 @@ def pratinjau(beat, akar, out_dir):
         sek = beat["sekuens"]
         settle = sek["zoom"]["mulai_detik"] + sek["zoom"]["durasi_detik"]
         pilih = set(frame_cek(sek, FPS, settle))
-        for t, frame, info in render_sekuens(sek, akar, hanya_frame=pilih):
+        detik_nama = min(max(pilih), round(NAMA_MAKS * FPS))
+        urut = sorted(pilih)
+        for _, frame, info in render_sekuens(sek, akar, hanya_frame=pilih):
             frames.append(frame)
             infos.append(info)
-        fail, warn = periksa(sek, infos)
+        # nama yang sudah sempat tampil sampai detik itu (boleh lalu hilang)
+        dulu = infos[:urut.index(detik_nama) + 1]
+        fail, warn = periksa(sek, infos, {
+            k: [t for i in dulu for t in i.get(k, [])]
+            for k in ("label_teks", "label_kota")})
+        telat = wash_telat(sek, settle)
+        fail, warn = fail + telat[0], warn + telat[1]
     else:
         from render_frame_peta import render_beat_peta
         frames.append(render_beat_peta(beat, akar)[0])

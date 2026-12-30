@@ -115,8 +115,13 @@ tidak selalu punya GPU]
    tengah, akhir (dan saat wash penuh) ke `<kerja>/pratinjau/`.
    Render penuh beat itu baru jalan sesudah lolos; `render_blok.py`
    menjalankannya sendiri, `--pratinjau` berhenti di situ. FAIL =
-   nama negara/kota wajib tidak tergambar, wash tidak menyala, atau
-   perender menolak. WARN = kamera diam > 3 detik, nama laut dobel.
+   nama negara/kota wajib tidak tergambar, wash tidak menyala, wash
+   terlihat penuh < 2 detik karena kamera telat berhenti, atau
+   perender menolak. WARN = kamera diam > 3 detik, nama laut dobel,
+   nama wajib baru tampil sesudah detik 3,5 [TEST pending Skipper],
+   wash pendek karena negaranya disebut di akhir baris.
+   Beat ber-wash: kamera berhenti sekitar detik 3 (Skipper 2026-12-30:
+   "1"); diam sesudah zoom diterima, wash yang telat tidak.
    PNG-nya tetap dilihat mata: bingkai, label, kota yang disebut
    narasi.
 3. **Ukur lalu percepat.** Catat waktu per bagian dulu

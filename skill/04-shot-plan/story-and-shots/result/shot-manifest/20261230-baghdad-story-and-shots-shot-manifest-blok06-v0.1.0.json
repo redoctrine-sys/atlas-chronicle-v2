@@ -418,9 +418,9 @@
       "tint": 0.2,
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "penuh_detik": 7.4,
-      "hilang_mulai_detik": 9.46,
-      "hilang_setelah_detik": 2.06
+      "penuh_detik": 3.7,
+      "hilang_mulai_detik": 8.7,
+      "hilang_setelah_detik": 5.0
      }
     ],
     "tahun_fill": [
@@ -450,8 +450,8 @@
     "dari_km": 3720,
     "ke_km": 2232,
     "mulai_detik": 0.5,
-    "durasi_detik": 6.1,
-    "selesai_detik": 6.6
+    "durasi_detik": 2.4,
+    "selesai_detik": 2.9
    },
    "panel": [
     {
@@ -719,7 +719,7 @@
     "lantai_detik": 1.33,
     "tahan_detik": 2.0,
     "baru": true,
-    "mulai_detik": 6.6
+    "mulai_detik": 2.9
    },
    "aksi_cerita": {
     "pelaku": "London",
@@ -947,9 +947,9 @@
       "tint": 0.2,
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "penuh_detik": 4.9,
+      "penuh_detik": 3.7,
       "hilang_mulai_detik": 6.96,
-      "hilang_setelah_detik": 2.06
+      "hilang_setelah_detik": 3.26
      }
     ]
    },
@@ -974,8 +974,8 @@
     "dari_km": 11160,
     "ke_km": 4464,
     "mulai_detik": 0.5,
-    "durasi_detik": 3.6,
-    "selesai_detik": 4.1
+    "durasi_detik": 2.4,
+    "selesai_detik": 2.9
    },
    "panel": [
     {
@@ -1277,7 +1277,7 @@
     "lantai_detik": 1.33,
     "tahan_detik": 2.0,
     "baru": true,
-    "mulai_detik": 4.1
+    "mulai_detik": 2.9
    },
    "aksi_cerita": {
     "pelaku": "Palermo",
@@ -2546,9 +2546,9 @@
       "tint": 0.2,
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "penuh_detik": 7.3,
-      "hilang_mulai_detik": 9.37,
-      "hilang_setelah_detik": 2.07
+      "penuh_detik": 3.7,
+      "hilang_mulai_detik": 8.7,
+      "hilang_setelah_detik": 5.0
      }
     ]
    },
@@ -2574,8 +2574,8 @@
     "dari_km": 11160,
     "ke_km": 2232,
     "mulai_detik": 0.5,
-    "durasi_detik": 6.0,
-    "selesai_detik": 6.5
+    "durasi_detik": 2.4,
+    "selesai_detik": 2.9
    },
    "panel": [
     {
@@ -2843,7 +2843,7 @@
     "lantai_detik": 1.33,
     "tahan_detik": 2.0,
     "baru": true,
-    "mulai_detik": 6.5
+    "mulai_detik": 2.9
    },
    "aksi_cerita": {
     "pelaku": "Palermo",
@@ -3045,9 +3045,9 @@
       "tint": 0.2,
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "penuh_detik": 7.0,
-      "hilang_mulai_detik": 9.1,
-      "hilang_setelah_detik": 2.1
+      "penuh_detik": 3.7,
+      "hilang_mulai_detik": 8.7,
+      "hilang_setelah_detik": 5.0
      }
     ]
    },
@@ -3072,8 +3072,8 @@
     "dari_km": 2232,
     "ke_km": 1116,
     "mulai_detik": 0.5,
-    "durasi_detik": 5.7,
-    "selesai_detik": 6.2
+    "durasi_detik": 2.4,
+    "selesai_detik": 2.9
    },
    "panel": [
     {
@@ -3320,7 +3320,7 @@
     "lantai_detik": 1.33,
     "tahan_detik": 2.0,
     "baru": true,
-    "mulai_detik": 6.2
+    "mulai_detik": 2.9
    },
    "aksi_cerita": {
     "pelaku": "Palermo",
@@ -3662,9 +3662,9 @@
       "tint": 0.2,
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "penuh_detik": 7.8,
-      "hilang_mulai_detik": 9.92,
-      "hilang_setelah_detik": 2.12
+      "penuh_detik": 4.7,
+      "hilang_mulai_detik": 9.7,
+      "hilang_setelah_detik": 5.0
      },
      {
       "border": "tebal-tinta-warna-area",
@@ -3679,9 +3679,9 @@
       "tint": 0.2,
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "penuh_detik": 7.8,
-      "hilang_mulai_detik": 9.92,
-      "hilang_setelah_detik": 2.12
+      "penuh_detik": 4.7,
+      "hilang_mulai_detik": 9.7,
+      "hilang_setelah_detik": 5.0
      }
     ]
    },
@@ -3707,8 +3707,8 @@
     "dari_km": 2232,
     "ke_km": 5952,
     "mulai_detik": 1.5,
-    "durasi_detik": 5.5,
-    "selesai_detik": 7.0
+    "durasi_detik": 2.4,
+    "selesai_detik": 3.9
    },
    "panel": [
     {
@@ -4022,7 +4022,7 @@
     "lantai_detik": 1.33,
     "tahan_detik": 2.0,
     "baru": true,
-    "mulai_detik": 7.0
+    "mulai_detik": 3.9
    },
    "aksi_cerita": {
     "pelaku": "Acre",
@@ -4392,8 +4392,8 @@
     "dari_km": 2232,
     "ke_km": 5952,
     "mulai_detik": 0.5,
-    "durasi_detik": 9.3,
-    "selesai_detik": 9.8
+    "durasi_detik": 5.8,
+    "selesai_detik": 6.3
    },
    "panel": [
     {
@@ -4669,7 +4669,7 @@
     "lantai_detik": 1.33,
     "tahan_detik": 2.0,
     "baru": true,
-    "mulai_detik": 9.8
+    "mulai_detik": 6.3
    },
    "aksi_cerita": {
     "pelaku": "Acre",
@@ -4890,9 +4890,9 @@
       "tint": 0.2,
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "penuh_detik": 9.5,
-      "hilang_mulai_detik": 11.65,
-      "hilang_setelah_detik": 2.15
+      "penuh_detik": 3.7,
+      "hilang_mulai_detik": 8.7,
+      "hilang_setelah_detik": 5.0
      }
     ],
     "tahun_fill": [
@@ -4922,8 +4922,8 @@
     "dari_km": 2232,
     "ke_km": 1116,
     "mulai_detik": 0.5,
-    "durasi_detik": 8.2,
-    "selesai_detik": 8.7
+    "durasi_detik": 2.4,
+    "selesai_detik": 2.9
    },
    "panel": [
     {
@@ -5173,7 +5173,7 @@
     "lantai_detik": 1.33,
     "tahan_detik": 2.0,
     "baru": true,
-    "mulai_detik": 8.7
+    "mulai_detik": 2.9
    },
    "aksi_cerita": {
     "pelaku": "Seville",
@@ -5945,9 +5945,9 @@
       "tint": 0.2,
       "reveal": "sesudah-kamera-settle",
       "giliran": "bergantian-sesuai-vo",
-      "penuh_detik": 6.0,
+      "penuh_detik": 3.7,
       "hilang_mulai_detik": 8.05,
-      "hilang_setelah_detik": 2.05
+      "hilang_setelah_detik": 4.35
      }
     ]
    },
@@ -5972,8 +5972,8 @@
     "dari_km": 2232,
     "ke_km": 1116,
     "mulai_detik": 0.5,
-    "durasi_detik": 4.7,
-    "selesai_detik": 5.2
+    "durasi_detik": 2.4,
+    "selesai_detik": 2.9
    },
    "panel": [
     {
@@ -6247,7 +6247,7 @@
     "lantai_detik": 1.33,
     "tahan_detik": 2.0,
     "baru": true,
-    "mulai_detik": 5.2
+    "mulai_detik": 2.9
    },
    "aksi_cerita": {
     "pelaku": "Salé",

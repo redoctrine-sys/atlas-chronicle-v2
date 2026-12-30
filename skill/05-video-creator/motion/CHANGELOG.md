@@ -1,6 +1,13 @@
 # Changelog — motion
 
 
+
+## 2026-12-30 wash telat
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "cari yang lain, biar tidak terjadi", lalu "1".
+- What: pratinjau memeriksa lama wash terlihat dan nama yang telat tampil. Plan blok 6: kamera beat ber-wash (dan B6-12) berhenti di detik 2,9.
+- Why: wash blok 6 cuma terlihat penuh 0 sampai 1,1 detik; pratinjau lama hanya mengecek wash pernah menyala.
+
 ## 2026-12-30 efek_beat: tidak dipindahkan utuh
 
 - Renderer sah hanya menggambar wash (lewat areas[]). highlight dan label-stagger belum; efek_beat.py dipensiunkan setelah keduanya ada. Sumber: Skipper "lakukan semuanya sesuai rekomendasimu".

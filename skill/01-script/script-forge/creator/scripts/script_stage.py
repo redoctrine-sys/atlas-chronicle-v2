@@ -236,6 +236,43 @@ def hitungan_lampiran(isi, nyata):
     return beda
 
 
+MUNDUR = re.compile(r"\b1\d{3}\b|\b(?:years?|months?|generations?|decades?|winters?)"
+                    r" (?:earlier|before|ago)\b|\bback in\b", re.I)
+
+
+MODERN = re.compile(r"\b(Germany|Vietnam|Turkey|Indonesia|Malaysia|Thailand|Myanmar|Pakistan|"
+                    r"Uzbekistan|Kazakhstan|Ukraine|Belarus|Belgium|Switzerland|Netherlands|Saudi Arabia)\b")
+
+
+def orientasi(v):
+    """Time order and bridge variety (Skipper 2026-12-30). READ only: a
+    standing state or an epilogue can legitimately look back."""
+    hasil, lalu, blok = [], None, object()
+    for x in v:
+        if x["blok"] != blok:
+            blok, lalu = x["blok"], None
+        t = re.search(r"\d{4}", x.get("tahun_layar") or "")
+        if not t or str(x["kode"]).startswith("JN") or not str(x["blok"]).isdigit():
+            continue
+        th = int(t.group(0))
+        if lalu and th < lalu[1] and not MUNDUR.search(x["teks"]):
+            hasil.append(f"{x['kode']}: time goes back {lalu[1]} → {th} without a spoken marker")
+        lalu = (x["kode"], th)
+    n_blok = len({x["blok"] for x in v})
+    n = sum(len(re.findall(r"\bMeanwhile\b", x["teks"])) for x in v)
+    if n > max(1, n_blok // 3):
+        hasil.append(f"“Meanwhile” {n}x in {n_blok} blocks (aim: at most a third) — vary the bridge")
+    n = sum(len(re.findall(r"\bRemember\b", x["teks"])) for x in v)
+    if n > 2:
+        hasil.append(f"“Remember” {n}x (max 2) — vary the reminder")
+    for x in v:
+        m = MODERN.search(x["teks"])
+        if m and not re.search(r"today['’]s|what is now|modern", x["teks"], re.I):
+            hasil.append(f"{x['kode']}: modern country name “{m.group(0)}” — use the name of the time"
+                         " or a narrower region/city, or say “what is now …”")
+    return hasil
+
+
 def cmd_cek(a):
     u, isi = baca(a.files[0])
     v, gagal, lihat = vo(u), [], []
@@ -397,6 +434,7 @@ def cmd_cek(a):
         for th, n in Counter(TAHUN.findall(x["teks"])).items():
             if n > 1:
                 lihat.append(f"{x['kode']}: year {th} spoken {n} times in one line")
+    lihat += orientasi(v)
     satu, runtun = nama_berulang(v)
     if satu:
         lihat.append(f"name repeated inside one line on {len({s.split()[0] for s in satu})} line(s) — read aloud;"

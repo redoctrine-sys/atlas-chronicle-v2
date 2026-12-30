@@ -166,5 +166,19 @@ quiet("matching appendix counts are silent",
 case("locked script with UNVERIFIED line is READ", ["check", "s.md"],
      {"s.md": unv.replace("STATUS: DRAFT", "STATUS: LOCKED BY SKIPPER 2026-12-29")}, 0, "script is locked with 1")
 
+case("time going back without a marker is READ", ["check", "s.md"],
+     {"s.md": GOOD.replace("- **JN1**", "- **B1-02** [TAHUN: 1248] \u2014 The king had lost a ford.\n- **JN1**").replace("B1-01 JN1", "B1-01 B1-02 JN1")},
+     0, "time goes back")
+quiet("a spoken year marks the backward jump",
+      GOOD.replace("- **JN1**", "- **B1-02** [TAHUN: 1248] \u2014 In 1248, the king lost a ford.\n- **JN1**").replace("B1-01 JN1", "B1-01 B1-02 JN1"),
+      "time goes back")
+case("Remember 3 times is READ", ["check", "s.md"],
+     {"s.md": GOOD.replace(VO, "Remember the ford. Remember the king, and Remember the hill.")}, 0, "3x (max 2)")
+
+case("modern country name is READ", ["check", "s.md"],
+     {"s.md": GOOD.replace(VO, "A ship came from Germany.")}, 0, "modern country name")
+quiet("what is now is silent",
+      GOOD.replace(VO, "A ship came to what is now Vietnam."), "modern country name")
+
 print(f"\nFAILURES {len(failures)}")
 sys.exit(1 if failures else 0)

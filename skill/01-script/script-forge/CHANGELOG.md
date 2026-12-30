@@ -6,10 +6,12 @@ Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
 
-## 2026-12-30 adendum orientasi penonton
+## [4.4.0] - 2026-12-30
 
-- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "boleh ubah baris, nanti catat sebagai adendum aturan di script forge".
-- What: adendum [TEST]; naskah terkunci tidak diubah.
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "boleh ubah baris, nanti catat sebagai adendum aturan di script forge", "Bukan kata sambung. Urutan", "Minta script forge juga diupdate", "Padahal jerman belum ada saat itu".
+- What: adendum [TEST] (urutan waktu per blok, struktur kalimat, variasi jembatan, pengingat tokoh, rekap babak, nama tempat sesuai zaman). `check` menambah READ: waktu mundur tanpa penanda, "Meanwhile" melebihi sepertiga blok, "Remember" lebih dari 2, nama negara modern. Naskah terkunci tidak diubah.
+- Why: blok 6 mundur diam-diam dari 1258 ke 1254 sehingga urutan sebab-akibat terdengar terbalik.
+- Tests: `tests/run_fixtures.py` ditambah 5 kasus.
 
 ## [4.3.1] - 2026-12-29
 

@@ -284,6 +284,17 @@ another block is checked with `shotplan_check.py --plan-lain`.
 adendum"; berlaku untuk usulan v2.12, naskah terkunci tidak berubah
 sebelum disetujui]
 
+- [TEST Skipper 2026-12-30 "Bukan kata sambung. Urutan"] Dalam satu
+  blok cerita berjalan maju sesuai waktu. Lompatan mundur hanya boleh
+  bila diucapkan ("Four years earlier, in 1254, …") dan rel timeline
+  ikut menandai mundur; past perfect tanpa penanda waktu tidak cukup.
+  `check` menandainya READ.
+- [TEST Skipper 2026-12-30 "Padahal jerman belum ada saat itu"]
+  Nama tempat mengikuti zamannya (Holy Roman Empire, the German lands)
+  atau wilayah/kota yang lebih sempit; nama negara modern hanya
+  sebagai penjelas ("what is now …"). Berlaku juga untuk plakat peta.
+  Sumber yang hanya menyebut wilayah luas tidak boleh dipersempit
+  dengan tebakan. `check` menandai nama modern READ.
 - Struktur kalimat seperti cara Skipper bercerita, tetap bahasa
   Inggris: pelaku disebut dulu, satu kalimat satu gagasan, kiasan yang
   harus ditebak diganti kata biasa. Fakta, angka, dan kata keraguan
@@ -291,10 +302,11 @@ sebelum disetujui]
   contoh dari Skipper.)
 - Pindah wilayah diberi penanda waktu atau tempat. "Meanwhile" hanya
   bila waktunya memang beririsan, dan paling banyak sekitar sepertiga
-  baris jembatan; sisanya divariasikan.
+  baris jembatan; sisanya divariasikan. `check` memberi READ bila
+  jumlahnya melebihi sepertiga jumlah blok (ukuran pendekatan).
 - Tokoh yang absen dua blok atau lebih diingatkan lagi saat muncul,
   dengan bentuk kalimat yang berganti-ganti; "Remember" paling banyak
   dua kali.
-- Tiap babak boleh dibuka rekap 20-25 detik tanpa fakta baru. Durasi
-  boleh bertambah.
+- Tiap babak boleh dibuka rekap 20-25 detik tanpa fakta baru. Teks
+  layarnya berbahasa Inggris. Durasi boleh bertambah.
 - Prolog tetap seperti naskah terkunci.

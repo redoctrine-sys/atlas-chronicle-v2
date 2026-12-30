@@ -61,7 +61,7 @@ SUGGESTION only, no score, no numeric gate.
 No item in this section may suggest cutting or rewording locked prologue, JN, flash or epilogue lines.
 
 - Read the draft aloud without pictures before locking (the
-  station-8 read-aloud; no TTS before lock): stretches that only
+  station-8 read-aloud; a scratch TTS listen is allowed): stretches that only
   make sense with the image are flagged.
 - Read-aloud test for names [TEST 2026-12-29]: take the two READ
   lists of `script_stage.py check` ("name repeated inside one line",

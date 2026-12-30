@@ -7,6 +7,13 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.6.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6 dan Opus 5.6, Skipper 2026-12-30: "Boleh. Lakukan".
+- What: [TEST] cara kerja naskah baru: jalan cerita per blok dengan alasan pindah (perintah `outline`), satu blok contoh dulu, suara kasar boleh sebelum kunci, `READY TO LOCK` dengan [UNVERIFIED] = FAIL, daftar nama sesuai zaman, batas tokoh per blok, rencana gambar. Ditambah "Resep menulis satu blok" dan satu contoh rantai utuh dari episode 1. Blok 6 episode 2 v3 yang disetujui ("Ini bagus") jadi contoh blok utuh; kartu fakta wajib disimpan di repo.
+- Why: di episode 2 masalah urutan dan perpindahan baru ketahuan sesudah naskah dikunci, direkam, dan dirender.
+- Tests: `tests/run_fixtures.py` ditambah 5 kasus.
+
 ## [4.5.0] - 2026-12-30
 
 - Who: Claude Opus 5.6, Skipper 2026-12-30: "Ini strukturnya" (berkas koreksi Konstantinopel 2026-12-13).

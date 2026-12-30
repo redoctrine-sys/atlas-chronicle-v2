@@ -338,3 +338,57 @@ fakta, kejelasan, sebab-akibat, kejutan, irama.
 - Tidak dibawa karena sudah diganti aturan yang lebih baru:
   pembuka "Imagine living..." dan konsep penonton menerima berita
   (`support/superseded.md`; §2 "Series concept").
+
+### Cara kerja naskah baru
+
+[TEST Skipper 2026-12-30: "Boleh. Lakukan"] Untuk naskah episode 3
+dan sesudahnya; naskah yang sudah terkunci tidak dibuka lagi.
+
+- Jalan cerita disetujui sebelum prosa: satu baris per blok berisi
+  tahun, siapa, alasan pindah, apa yang berubah, dan rencana gambar
+  (`support/templates.md` §1; `script_stage.py outline`).
+- Alasan pindah salah satu dari lima: akibat; orang atau jalan yang
+  sama; masalah sama dengan pilihan berlawanan; menjawab pertanyaan;
+  melanjutkan yang belum selesai. "Tahun yang sama" bukan alasan.
+  Alasannya terdengar di naskah: di baris jembatan, saat pindah
+  wilayah di dalam blok, dan saat mundur waktu.
+- Satu blok contoh ditulis dan disetujui Skipper sebelum blok lain.
+- Suara kasar (TTS) boleh didengar sebelum dikunci untuk menangkap
+  kalimat yang rancu. Ia bukan VO hasil: tidak disimpan di repo dan
+  tidak dipakai merakit. VO hasil tetap hanya dari naskah terkunci.
+- Naskah `STATUS: READY TO LOCK` tidak boleh punya baris
+  [UNVERIFIED]; `check` FAIL.
+- Daftar nama sesuai zaman disusun bersama kartu fakta
+  (`support/templates.md` §2).
+- Per blok satu tokoh utama dan paling banyak dua pendukung; tokoh
+  sekali muncul disebut perannya.
+
+### Resep menulis satu blok
+
+[TEST Skipper 2026-12-30: "Apakah skill script forgenya kurang
+jelas?"; "masukan dari analisa akun youtube itu"] Aturan lain di
+berkas ini kebanyakan larangan; bagian ini urutan kerjanya.
+
+1. Isi lima bahan dari kartu fakta: siapa, dia mau apa, berapa
+   harganya, siapa menghalangi, apa yang akhirnya ia dapat. Bila ada
+   yang kosong, cari sumber dulu; jangan mulai menulis.
+2. Tulis dari kartu, bukan dari naskah lama. Menyusun ulang baris lama
+   bukan menulis ulang.
+3. Buka dengan orangnya dan keanehannya. Bila cocok, ucapkan satu
+   pertanyaan yang ada di kepala penonton, lalu jawab di baris yang
+   sama atau berikutnya (History Matters). Tidak wajib tiap blok.
+4. Tiap baris lahir dari baris sebelumnya: karena itu, tetapi, lalu
+   ia. Bila dua baris bisa ditukar tanpa terasa, sambungannya belum
+   ada. Satu tokoh dipegang sampai urusannya selesai (Ryan Chapman).
+5. Satu benda, angka, atau ucapan yang bisa dibayangkan tiap beberapa
+   baris, dari sumber (Good Times Bad Times).
+6. Tutup dengan apa yang ia dapat dibanding apa yang ia mau.
+
+Tidak diambil dari kanal itu: dialog karangan, sapaan "you" yang
+sering, kalimat 30 kata lebih, gaya kuliah. Contoh blok utuh:
+`support/golden-examples.md`. Blok 6 episode 2 v3 di
+sana sudah disetujui Skipper ("Ini bagus") dan jadi patokan bunyi.
+
+Kartu fakta disimpan di repo bersama naskahnya. Kartu episode 2 yang
+lama tidak pernah masuk repo, sehingga sumbernya harus dibuka ulang
+waktu naskah ditulis ulang.

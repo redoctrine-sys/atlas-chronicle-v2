@@ -180,5 +180,16 @@ case("modern country name is READ", ["check", "s.md"],
 quiet("what is now is silent",
       GOOD.replace(VO, "A ship came to what is now Vietnam."), "modern country name")
 
+OUT = ("| Block | Why we move here | What changes | Picture plan |\n|---|---|---|---|\n"
+       "| 1 | answers the prologue question | the khan is crowned | map, feast still |\n")
+case("filled story path passes", ["outline", "o.md"], {"o.md": OUT}, 0, "outline rows 1")
+case("empty reason fails", ["outline", "o.md"],
+     {"o.md": OUT.replace("answers the prologue question", "")}, 1, "is empty")
+case("same year is not a reason", ["outline", "o.md"],
+     {"o.md": OUT.replace("answers the prologue question", "Same year.")}, 1, "not a reason to move")
+case("outline without the table fails", ["outline", "o.md"], {"o.md": "# Outline\n"}, 1, "no outline table")
+case("READY TO LOCK with UNVERIFIED line fails", ["check", "s.md"],
+     {"s.md": unv.replace("STATUS: DRAFT", "STATUS: READY TO LOCK")}, 1, "READY TO LOCK with 1")
+
 print(f"\nFAILURES {len(failures)}")
 sys.exit(1 if failures else 0)

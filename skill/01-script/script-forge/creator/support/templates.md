@@ -20,8 +20,14 @@ Final line of the film (the punch): <…>
 Open decisions for Skipper: <…>
 ```
 
-| Act | Block | Family (visit #) | Who | Why it matters | Effect on other families | One-sentence irony | Entry bridge | Verdict |
-|---|---|---|---|---|---|---|---|---|
+| Act | Block | Years | Family (visit #) | Who | Why we move here | What changes | Why it matters | Effect on other families | One-sentence irony | Entry bridge | Picture plan | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+`Why we move here` is one of: consequence · same person or road ·
+same problem, opposite choice · answers a question · unfinished
+business. "Same year" is not a reason. The first block writes why the
+story starts there. `script_stage.py outline <outline.md>` FAILs on an
+empty `Why we move here`, `What changes` or `Picture plan` cell.
 
 Check before submitting: every cell filled (irony cell may read
 "none found — diagnosis"; arc strength is never a gate) · at most 3 visits per
@@ -44,6 +50,11 @@ One table per block. Column names exact; the stage script reads them.
 | Code | Who → action → object → order | Source 1 | Source 2 | Status | Safe wording / note |
 |---|---|---|---|---|---|
 | PA10c | Louis (wounded twice) → refuses to leave → Emperor Baldwin; after the pursuit | Villehardouin, <URL> | <second text, URL/page> | PASS | — |
+
+Era names, one table per episode, filled while the cards are made:
+
+| Modern name | Name in that year | Years | Source |
+|---|---|---|---|
 
 - **Code** = script line code; several codes may be comma-separated.
   Before the draft, use temporary codes.

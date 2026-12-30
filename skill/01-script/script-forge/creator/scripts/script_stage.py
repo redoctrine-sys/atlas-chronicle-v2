@@ -405,6 +405,8 @@ def cmd_cek(a):
             if flag == "UNVERIFIED" and re.search(r"^STATUS:\s*(?:TERKUNCI|LOCKED)", "\n".join(isi), re.M):
                 lihat.append(f"script is locked with {len(kena)} [UNVERIFIED] line(s) \u2014 open their sources"
                              " before VO is recorded (creator/script-rules.md \u00a72)")
+            if flag == "UNVERIFIED" and re.search(r"^STATUS:\s*READY TO LOCK", "\n".join(isi), re.M):
+                gagal.append(f"READY TO LOCK with {len(kena)} [UNVERIFIED] line(s): {', '.join(kena)}")
     judul = next((ln for ln in isi if ln.startswith("# Script:")), "")
     rentang_judul = re.search(r"\((\d{3,4})\s*[\u2013\u2014-]\s*(\d{3,4})\)", judul)
     if not rentang_judul:
@@ -747,9 +749,40 @@ def cmd_sinkron(a):
     return 1 if gagal else 0
 
 
+def cmd_jalan(a):
+    """Story path: every block row says why we move there, what
+    changes and which pictures it needs (creator/script-rules.md)."""
+    wajib = ("Why we move here", "What changes", "Picture plan")
+    kolom, baris, gagal = None, 0, []
+    with open(a.files[0], encoding="utf-8") as fh:
+        for ln in fh:
+            sel = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if not ln.lstrip().startswith("|"):
+                kolom = None
+            elif all(w in sel for w in wajib):
+                kolom = sel
+            elif kolom and not set(ln.strip()) <= set("|-: "):
+                baris += 1
+                isi = dict(zip(kolom, sel))
+                blok = isi.get("Block") or f"row {baris}"
+                for w in wajib:
+                    v = isi.get(w, "").strip(" .").lower()
+                    if v in ("", "-", "\u2014", "tbd", "?"):
+                        gagal.append(f"block {blok}: '{w}' is empty")
+                    elif w == wajib[0] and re.fullmatch(
+                            r"(in )?(the )?same (year|time)|meanwhile|tahun (yang )?sama|sementara itu", v):
+                        gagal.append(f"block {blok}: '{v}' is not a reason to move")
+    if not baris:
+        gagal.append("no outline table with columns " + ", ".join(wajib))
+    for g in gagal:
+        print("FAIL:", g)
+    print(f"outline rows {baris} \u00b7 FAIL {len(gagal)}")
+    return 1 if gagal else 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["check", "diff-pack", "sources", "names", "appendix", "sync"])
+    p.add_argument("command", choices=["check", "outline", "diff-pack", "sources", "names", "appendix", "sync"])
     p.add_argument("files", nargs="+")
     p.add_argument("--old", help="comparison version for `check`")
     p.add_argument("--only-new", help="`sources`: check only new/changed lines against this version")
@@ -762,7 +795,7 @@ def main():
     if a.command in ("diff-pack", "sources", "sync") and len(a.files) != 2:
         p.error(f"{a.command} needs two files")
     return {"check": cmd_cek, "diff-pack": cmd_paket, "sources": cmd_sumber, "names": cmd_tokoh,
-            "appendix": cmd_lampiran, "sync": cmd_sinkron}[a.command](a)
+            "appendix": cmd_lampiran, "sync": cmd_sinkron, "outline": cmd_jalan}[a.command](a)
 
 
 if __name__ == "__main__":

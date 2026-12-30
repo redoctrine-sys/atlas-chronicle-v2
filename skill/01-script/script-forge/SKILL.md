@@ -77,7 +77,8 @@ This file holds only procedure and gates; rules are not copied here.
    stop patching, return to the leaking station (outline or cards),
    and report to Skipper. A gate never passes because rounds ran out.
 8. **Read aloud** (names first: the read-aloud test for names in
-   `review-qc/review-checklist.md` §5; no TTS before lock; flag stretches that only
+   `review-qc/review-checklist.md` §5; a scratch TTS listen is
+   allowed, it is never a delivered VO; flag stretches that only
    make sense with the image — `review-qc/review-checklist.md` §5
    [TEST]), then **lock by Skipper**. On Skipper's verdict,
    set `STATUS: LOCKED BY SKIPPER <date>`. His verdict is the final
@@ -93,6 +94,12 @@ This file holds only procedure and gates; rules are not copied here.
    `{"baris": [{"kode", "teks", …}]}` (Indonesian keys are the
    existing data format).
 
+**New script** (from episode 3): the outline carries the story-path
+columns and passes `script_stage.py outline`; one sample block is
+approved before the rest is drafted; a scratch TTS listen is allowed
+before lock. Rules: `creator/script-rules.md`, "Cara kerja naskah
+baru".
+
 ## Commands
 
 Working draft: `script-<slug>-v<n>-stage.md`, kept with the
@@ -102,6 +109,7 @@ script result enters `result/` under the canonical naming rule
 
 ```text
 S=skill/01-script/script-forge/creator/scripts/script_stage.py
+python3 -I $S outline outline.md
 python3 -I $S check script.md [--old old.md]
 python3 -I $S sources script.md cards.md [--only-new old.md]
 python3 -I $S names script.md

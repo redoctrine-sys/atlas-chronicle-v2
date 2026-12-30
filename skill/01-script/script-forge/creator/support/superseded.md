@@ -23,3 +23,5 @@ One line each: old rule → replaced by → date. The newer rule wins
 - Motives stated only when sourced (motif may vanish) → motive
   must be stated, hedged per source, gap recorded → 2026-12-25
   (recorded 2026-12-26).
+- No TTS before lock → scratch listen allowed, delivered VO still
+  only from locked text → 2026-12-30.

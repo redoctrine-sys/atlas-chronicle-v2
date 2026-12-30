@@ -15,5 +15,5 @@ skill/03-raw-asset/*/result/**/*.tiff filter=lfs diff=lfs merge=lfs -text
 skill/03-raw-asset/*/result/**/*.psd filter=lfs diff=lfs merge=lfs -text
 skill/03-raw-asset/*/result/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 skill/03-raw-asset/*/result/**/*.wav filter=lfs diff=lfs merge=lfs -text
-skill/block-result/*.mp4 filter=lfs diff=lfs merge=lfs -text
-skill/block-result/*.png filter=lfs diff=lfs merge=lfs -text
+skill/09-block-result/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+skill/09-block-result/**/*.png filter=lfs diff=lfs merge=lfs -text

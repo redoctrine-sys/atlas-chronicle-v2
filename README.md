@@ -4,7 +4,7 @@ The v2 repository is being built in stages since 2026-12-25 because the
 old repository had too much overlap. The old repository is not deleted
 and not modified.
 
-The folder structure follows the stages of making a video: stage folders (`skill/01-script/` … `skill/08-qc/`), each with
+The folder structure follows the stages of making a video: stage folders (`skill/01-script/` … `skill/08-qc/`), lalu rak hasil `skill/09-block-result/`, each with
 its own `README.md`, holding 29 skills in total. Before those
 stages sits root `reference/`: `reference/skill/` holds the
 reference-deconstructor skill, `reference/episode/` the shelves
@@ -23,7 +23,7 @@ licence, required vs optional, VM status) live in
 root-level changes are logged in root `CHANGELOG.md`. Episode
 assets enter this repository under their owning skill (Skipper
 2026-12-25 17:05); unreleased episode MP4/VO and credentials
-never enter — kecuali proof clip block-result yang
+never enter — kecuali hasil render di 09-block-result yang
 Skipper perintahkan upload (prolog 30s UJI 2026-12-27).
 
 ```text
@@ -36,12 +36,6 @@ skill/
                       tools are used at which stage/skill and
                       the engine map (setup, before the
                       production stages; not a skill, no result/)
-  block-result/       rendered block proof clips + contact sheets
-                      (result shelf at the skill root, Skipper
-                      2026-12-27 19:33; not a stage, holds no rules;
-                      kategori eksplorasi raw asset no. 9, Skipper
-                      2026-12-28 20:10, daftar di
-                      skill/03-raw-asset/README.md)
   01-script/          script-forge (filled and approved)
   02-voice-over/      vo-production (filled)
   03-raw-asset/       still, footage-finder (filled), environment,
@@ -62,6 +56,13 @@ skill/
   06-audio/           bgm-sfx-creator (filled)
   07-assembly/        assembly-and-delivery (filled)
   08-qc/              continuity-review, video-qa (filled)
+  09-block-result/    hasil render terkirim: uji/ (klip UJI),
+                      blok-final/ (blok terkunci), episode-final/
+                      (episode final terkunci). Rak hasil, bukan
+                      tahap produksi, tidak memuat aturan;
+                      kategori eksplorasi raw asset no. 9, Skipper
+                      2026-12-28 20:10, daftar di
+                      skill/03-raw-asset/README.md
 ```
 
 ## Isi satu folder skill
@@ -111,7 +112,7 @@ fixtures in `scripts/tests/run_fixtures.py`).
 | Joining shots, whole subtitles, loudness master, encode, upload | `skill/07-assembly/assembly-and-delivery/` |
 | Continuity + final video QC gates | `skill/08-qc/continuity-review|video-qa/` |
 | Work results | producing skill's `result/` (naming below) |
-| Rendered block proof clips | `skill/block-result/` (rak root skill, bukan tahap) |
+| Hasil render (UJI / blok final / episode final) | `skill/09-block-result/uji/` · `blok-final/` · `episode-final/` (rak hasil, bukan tahap) |
 | Root structure/workflow/versioning rules | this README |
 | New-episode checklist (what must be made/filled per episode) | `CHECKLIST-EPISODE-BARU.md` (root; pointers only, rules stay in owning skills) |
 | External-data manifest (data production needs but the repo lacks) | `MANIFEST-DATA-LUAR.md` (root) |
@@ -269,7 +270,7 @@ Persiapan clone baru:
 
 ```text
 git lfs install
-git lfs pull        # binary raw-asset/block-result adalah objek LFS;
+git lfs pull        # binary raw-asset/09-block-result adalah objek LFS;
                     # tanpa ini font/peta terbaca pointer, bukan file
 ```
 

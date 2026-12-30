@@ -1,5 +1,11 @@
 # Changelog — repository root
 
+## [2026-12-30] block-result menjadi 09-block-result, tiga folder status
+
+- Who: Kowalski, perintah Skipper 2026-12-30 19:54 WIB: "edit block result menjadi 09. Block result dan update readmenya. Intinya itu adalah tempat untuk mengirim hasil render yang sudah dikunci"; tambahan Skipper: folder uji, blok-final, episode-final.
+- What: `skill/block-result/` diganti nama `skill/09-block-result/` (git mv) sesudah tahap 08-qc; di dalamnya `uji/` (klip UJI/test), `blok-final/` (blok terkunci), `episode-final/` (episode final terkunci), tiap folder README aturan masuk. Isi lama (klip prolog 30s UJI v0.1.1 + contact sheet) pindah ke `uji/`; blok-final dan episode-final mulai kosong. Rujukan aktif diperbarui: README root, .gitignore, .gitattributes (LFS), scripts/check_ownership.py (folder + binary hanya di tiga subfolder itu), skill/03-raw-asset/README.md (kategori eksplorasi no. 9 tetap), environment-rules.md. Entri changelog lama yang menyebut path lama adalah riwayat, tidak diubah.
+- Why: rak hasil render bernomor mengikuti tahap 01–08 dan status hasil terbaca dari foldernya; yang belum dikunci tidak tercampur yang final.
+
 ## [2026-12-30] Jalan di Windows, bahan blok 6, perapian
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "oke boleh" (atas usul perbaikan dan perapian dari analisis repo).

@@ -602,7 +602,7 @@ kurang"; 19:38 "Rekap. Lalu buat aturan shot plan dan
 renderer mengenai temuan ini. Kalau ada yang bertentangan
 dengan keputusanku. Tanyakan. Contoh wash model dan colour"]
 Acuan rasa shot-plan + renderer = uji prolog 30s manual
-(`skill/block-result/`, HEAD d70abb7), BUKAN prolog full jalur
+(`skill/09-block-result/uji/`, HEAD d70abb7), BUKAN prolog full jalur
 renderer. Rekap temuan: perbedaan wash/label-kota/jalan/
 base/zoom/chip/subtitle/SFX/pin/frame/warna/encode.
 

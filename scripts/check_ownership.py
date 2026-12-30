@@ -17,8 +17,8 @@ FAILs when:
      - unknown top-level entry, unknown stage, unknown skill folder
      - binary asset files outside skill/03-raw-asset/*/result/
        (migrated assets live in result/; Skipper 2026-12-25 23:32)
-       and outside skill/block-result/ (rendered block proof clips
-       + contact sheets at the skill root; Skipper 2026-12-27 19:33)
+       and outside skill/09-block-result/ (rendered results:
+       uji/, blok-final/, episode-final/; Skipper 2026-12-30)
      - a raw-asset or shot-plan skill folder other than creator/,
        result/, review-qc/ (shot-plan: Skipper 2026-12-25 23:41)
      - a raw-asset result/ folder named for status, episode or
@@ -110,8 +110,11 @@ def main(root: Path) -> int:
 
     skill_root = root / "skill"
     for stage in sorted(skill_root.iterdir()):
-        if stage.name == "block-result":
-            continue  # result shelf at skill root, not a stage
+        if stage.name == "09-block-result":
+            for sub in sorted(stage.iterdir()):
+                if sub.is_dir() and sub.name not in ("uji", "blok-final", "episode-final"):
+                    fails.append(f"wrong room: unknown 09-block-result folder {sub.name}")
+            continue  # result shelf, not a production stage
         if stage.name not in STAGES:
             fails.append(f"wrong room: unknown stage skill/{stage.name}")
             continue
@@ -239,8 +242,9 @@ def main(root: Path) -> int:
         if path.suffix.lower() in BINARY:
             ok = (len(rel.parts) >= 4 and rel.parts[0] == "skill"
                   and rel.parts[1] == "03-raw-asset" and rel.parts[3] == "result") or (
-                  len(rel.parts) == 3 and rel.parts[0] == "skill"
-                  and rel.parts[1] == "block-result")
+                  len(rel.parts) == 4 and rel.parts[0] == "skill"
+                  and rel.parts[1] == "09-block-result"
+                  and rel.parts[2] in ("uji", "blok-final", "episode-final"))
             if not ok:
                 fails.append(f"wrong room: binary asset outside raw-asset result/: {rel}")
 

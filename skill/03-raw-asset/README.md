@@ -46,8 +46,8 @@ belum terpakai produksi, dua bubble per kategori) adalah:
 6. flag
 7. footage-finder
 8. kepung
-9. **block-result** (`skill/block-result/`, rak root skill di
-   luar tahap ini)
+9. **09-block-result** (`skill/09-block-result/`, rak hasil
+   render di luar tahap ini)
 10. panah-contact (sudah dieksplorasi 2026-12-28 sebagai nomor
     9 lama; nomornya kini 10, tidak dieksplorasi ulang)
 11. panah-gerak
@@ -62,7 +62,7 @@ belum terpakai produksi, dua bubble per kategori) adalah:
 
 Nomor ini nomor urut eksplorasi saja. Inventaris raw asset per
 beat di shot-plan tetap 18 kategori folder tahap ini:
-block-result adalah rak klip bukti hasil render (output), bukan
+09-block-result adalah rak hasil render (output), bukan
 input beat, jadi tidak masuk inventaris shot-plan dan foldernya
 tidak pindah ke tahap ini.
 

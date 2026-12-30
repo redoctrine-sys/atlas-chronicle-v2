@@ -16,8 +16,10 @@ Status:
   gate memberi WARN bernama dan tidak menghitungnya pengisi jeda.
 - "catatan-saja": field rencana/QC, renderer tidak membacanya.
 
-Port vs pensiun efek_beat.py = keputusan Skipper TERTUNDA; selama
-belum diputus, semua efek[] berstatus tidak-tergambar di sini.
+efek_beat.py (Skipper 2026-12-30: ikut rekomendasi): TIDAK dipindahkan
+utuh. Pensiun menunggu highlight dan label-stagger, dua efek yang dipakai
+shot plan selain wash-reveal, ada di renderer sah. Sampai itu file lama
+tetap ada dan semua efek[] berstatus tidak-tergambar di sini.
 Jangan naikkan status tanpa bukti frame + vonis Skipper.
 """
 

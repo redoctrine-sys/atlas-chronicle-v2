@@ -1,5 +1,10 @@
 # Changelog — motion
 
+
+## 2026-12-30 efek_beat: tidak dipindahkan utuh
+
+- Renderer sah hanya menggambar wash (lewat areas[]). highlight dan label-stagger belum; efek_beat.py dipensiunkan setelah keduanya ada. Sumber: Skipper "lakukan semuanya sesuai rekomendasimu".
+
 ## [1.45.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "perbaiki repo dan aturan ini".

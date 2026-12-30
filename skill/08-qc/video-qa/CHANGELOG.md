@@ -1,5 +1,12 @@
 # Changelog — video-qa
 
+## [1.25.4] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, 2026-12-30: uji video-qa harus jalan di Windows.
+- What: contact_sheet.py meng-escape titik dua huruf drive pada path font drawtext; run_fixtures.py memakai DejaVuSans bila ada, kalau tidak Arial bawaan sistem (label fixture saja), dan mengukur puncak RSS S8 lewat WinAPI di Windows (batas 250000 KB tetap); video_qc.py membatasi thread decoder ffmpeg cek margin ke 4 supaya puncak RSS tidak naik mengikuti jumlah core (28 core: 251524 KB, lewat batas).
+- Why: font hanya dicari di /usr/share/fonts, modul `resource` tidak ada di Windows, dan lembar kontak gagal untuk path `C:/...`.
+- Tests: tests/run_fixtures.py.
+
 ## [1.25.3] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 14:46 WIB: "Revisi dikit untuk positiining dari data sheet. Jangan menyentuh bagian gulunagn. Dan fontnya terlalu besar. Minta juga deskripsi sehingga bagian deskripsi tidak terlalu kosong".

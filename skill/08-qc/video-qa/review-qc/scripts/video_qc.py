@@ -351,7 +351,10 @@ def edge_margin(path, width, height, every_s):
     frames = 0
     try:
         proc = subprocess.Popen(
-            ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path),
+            ["ffmpeg", "-nostdin", "-v", "error",
+             # decoder frame threads grow with core count and hold one
+             # frame each; capped so peak RSS does not depend on the PC
+             "-threads", "4", "-i", str(path),
              "-vf", filt, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     except FileNotFoundError as ex:

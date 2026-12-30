@@ -1,5 +1,5 @@
 # Pustaka Python yang dipakai skrip repo (pip install -r requirements.txt).
-# Di luar pip: ffmpeg/ffprobe, git-lfs. Uji video-qa butuh font DejaVuSans.
+# Di luar pip: ffmpeg/ffprobe, git-lfs. Uji video-qa butuh font DejaVuSans atau Arial.
 numpy
 Pillow
 scipy

@@ -125,6 +125,12 @@ def drawtext_escape(text):
             .replace(":", "\\:").replace("%", "\\%"))
 
 
+def drawtext_fontfile(path):
+    # Windows drive colon splits the drawtext option list, so it is
+    # escaped like the label text; backslash paths become forward slash.
+    return pathlib.Path(path).as_posix().replace(":", "\\:")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", required=True)
@@ -182,7 +188,7 @@ def main():
             vf = (f"scale={cell_w}:{cell_h},"
                   f"pad={cell_w}:{cell_h + a.label_band}:0:{a.label_band}"
                   f":color=black,"
-                  f"drawtext=fontfile='{a.font}':"
+                  f"drawtext=fontfile='{drawtext_fontfile(a.font)}':"
                   f"text='{drawtext_escape(label)}':x=8:y=8:"
                   f"fontsize={min(24, a.label_band - 12)}:fontcolor=white")
             code, _, err = run(["ffmpeg", "-nostdin", "-v", "error", "-ss",

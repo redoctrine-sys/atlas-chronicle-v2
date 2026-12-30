@@ -102,16 +102,67 @@ def report_for(td, name, media, result="PASS"):
     return p
 
 
+# Windows has no `resource` module. The script runs inside the wrapper
+# process and peak working set is read for it and for every process it
+# starts (ffmpeg/ffprobe), matching SELF+CHILDREN on Linux. A failed
+# read prints no MAXRSS_KB, so the check FAILs.
+WINDOWS_PEAK_RSS = """
+import ctypes, runpy, subprocess, sys
+from ctypes import wintypes
+kids = []
+class Tracked(subprocess.Popen):
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        kids.append(self)
+subprocess.Popen = Tracked
+class Counters(ctypes.Structure):
+    _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD)] + [
+        (n, ctypes.c_size_t) for n in
+        ("peak", "ws", "qpp", "qp", "qpnp", "qnp", "pf", "ppf")]
+kernel = ctypes.WinDLL("kernel32")
+kernel.GetCurrentProcess.restype = wintypes.HANDLE
+info = ctypes.WinDLL("psapi").GetProcessMemoryInfo
+info.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD]
+info.restype = wintypes.BOOL
+def peak_kb(handle):
+    c = Counters()
+    c.cb = ctypes.sizeof(c)
+    if not info(handle, ctypes.byref(c), c.cb):
+        raise OSError("GetProcessMemoryInfo failed")
+    return c.peak // 1024
+code = 0
+sys.argv = sys.argv[1:]
+try:
+    runpy.run_path(sys.argv[0], run_name="__main__")
+except SystemExit as e:
+    code = e.code
+print("MAXRSS_KB", max([peak_kb(kernel.GetCurrentProcess())]
+                       + [peak_kb(int(p._handle)) for p in kids]))
+sys.exit(code)
+"""
+
+
+def label_font():
+    """Font file for contact-sheet labels in these fixtures only.
+    DejaVuSans when installed (Linux), else a sans already present on
+    the system (Windows/macOS). None = NOT MEASURED, never a PASS."""
+    linux = sorted(pathlib.Path("/usr/share/fonts").rglob("DejaVuSans.ttf"))
+    win = pathlib.Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    other = [win / "DejaVuSans.ttf", win / "arial.ttf",
+             pathlib.Path("/System/Library/Fonts/Supplemental/Arial.ttf")]
+    found = linux + [p for p in other if p.is_file()]
+    return found[0].as_posix() if found else None
+
+
 def main():
     if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
         print("NOT MEASURED media fixtures (ffmpeg/ffprobe absent)")
         return 3
-    fonts = sorted(pathlib.Path("/usr/share/fonts").rglob("DejaVuSans.ttf"))
-    if not fonts:
-        print("NOT MEASURED media fixtures (no DejaVuSans.ttf for "
-              "contact-sheet labels)")
+    font = label_font()
+    if font is None:
+        print("NOT MEASURED media fixtures (no DejaVuSans.ttf or Arial "
+              "for contact-sheet labels)")
         return 3
-    font = str(fonts[0])
     with tempfile.TemporaryDirectory() as td_s:
         td = pathlib.Path(td_s)
         probe_wav = td / "probe.wav"
@@ -438,8 +489,11 @@ def main():
             "resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"
             "resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss));"
             "sys.exit(r.returncode)")
+        child = [sys.executable, "-I"]
+        if os.name == "nt":
+            wrapper, child = WINDOWS_PEAK_RSS, []
         r = subprocess.run(
-            [sys.executable, "-X", "utf8", "-I", "-c", wrapper, sys.executable, "-I",
+            [sys.executable, "-X", "utf8", "-I", "-c", wrapper, *child,
              str(ROOT / qc), "--file", str(long1080),
              "--expect", "1920x1080", "--expect-fps", "24",
              "--expect-codec", "h264", "--expect-duration-s", "12",

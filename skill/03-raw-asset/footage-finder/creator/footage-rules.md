@@ -139,7 +139,7 @@ there / in 08-qc, never re-decided or cited from v1 here. The
   needs at least 1.15x display area for push-in headroom), or a
   built 3D scene whose modelling references are REFERENCE status
   and never enter the package. Data/document beats are never
-  reconstructed. A real person as subject is faceless or silhouette.
+  reconstructed. A real person as subject is faceless, silhouette or side profile [Skipper 2026-12-30 "B"].
   Reconstruction never poses as original recording; the honesty
   label is mandatory.
 
@@ -153,7 +153,7 @@ there / in 08-qc, never re-decided or cited from v1 here. The
 
 | Asset type | First sources | Selection rules |
 |---|---|---|
-| Person photo | Commons category + national deposits, LOC, Smithsonian | Real-person photo only when licence AND context are right: correct person, correct era, no misleading crop. Episode stills of named figures stay behind/far/silhouette; a frontal real photo does not override it. [TEST pending Skipper] Whether a contemporary photo/portrait showing a named figure's face may appear as evidence is undecided; this skill does not clear it |
+| Person photo | Commons category + national deposits, LOC, Smithsonian | Real-person photo only when licence AND context are right: correct person, correct era, no misleading crop. Episode stills of named figures stay behind/far/silhouette/side profile [Skipper 2026-12-30 "B": boleh terlihat menyamping]; a frontal real photo does not override it. [TEST pending Skipper] Whether a contemporary photo/portrait showing a named figure's face may appear as evidence is undecided; this skill does not clear it |
 | Place / architecture photo | Commons, LOC, Rijksmuseum, Pexels/Pixabay for present-day | Era check on signage, vehicles, vegetation; modern photo in a period panel is `GAYA`/`ERA` unless labelled present-day |
 | Historical map | Commons, LOC, Rijksmuseum, Internet Archive scans | Original map is a data artifact: used as-is, date labelled on screen when anachronistic, never redrawn and claimed original; borders are the mapmaker's claim, narration must not over-claim them |
 | Manuscript / document | Commons, Internet Archive, LOC, museum OA | Evidence rules: original file, legible at display size, transcription claims checked against the page; generated document never poses as evidence |

@@ -69,7 +69,9 @@ exit 3 NOT MEASURED); the rest MANUAL at full size.
 
 - [ ] Period/anachronism check per still against period profile +
       visual reference sheet; style anachronism also FAIL.
-- [ ] Named figure's face not visible; no glyph anywhere; readable
+- [ ] Interacting figures face each other on one line of action.
+- [ ] Named figure shows no frontal/three-quarter face (side profile
+      allowed, consistent across images); no glyph anywhere; readable
       in-still text FAIL.
 - [ ] Anonymous group not dominantly backs-to-camera without a
       narration reason.

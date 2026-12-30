@@ -1,5 +1,11 @@
 # Changelog — continuity-review
 
+## [1.9.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "B" (tokoh bernama boleh terlihat menyamping).
+- What: aturan wajah tokoh bernama diubah (profil boleh, frontal/tiga perempat tidak); butir baru: tokoh yang berinteraksi saling menghadap. Berlaku juga di still-rules, still CATALOG ST-13, footage-rules.
+- Why: still B6-04 gagal dinilai Skipper: raja menghadap dinding, arah pemberi mahkota tidak segaris.
+
 ## [1.8.1] - 2026-12-27
 
 - Who: Kowalski, audit mendalam konflik repo 2026-12-27 (konflik jelas, vonis Skipper sudah ada; renderer lane paralel tidak disentuh).

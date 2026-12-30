@@ -1,5 +1,11 @@
 # Changelog — still
 
+## [4.10.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30 "B".
+- What: tokoh bernama boleh terlihat menyamping (frontal/tiga perempat tetap dilarang). Berkas: still-rules §2 ST-13, CATALOG ST-13, recurring-defects.
+- Why: still B6-04 gagal: raja membelakangi, tidak berhadapan dengan pemberi mahkota.
+
 ## [4.9.0] - 2026-12-29
 
 - Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".

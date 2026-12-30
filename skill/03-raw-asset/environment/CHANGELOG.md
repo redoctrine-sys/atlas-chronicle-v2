@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.45.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30 (wash blok 6: "kerjakan").
+- What: id pihak baru `hre` (VO "Germany"), `sicily`, `morocco` di NEGARA_ALIAS; PETA_NAMA Cliopatria untuk hre, sicily, venice, genoa, morocco.
+- Why: blok 6 menyebut wilayah-wilayah ini tetapi tidak bisa diberi wash.
+
 ## [6.44.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), mengikuti Skipper 2026-12-29 17:31 WIB, "boleh" (target musik 18-22 LU diganti gaya A2).

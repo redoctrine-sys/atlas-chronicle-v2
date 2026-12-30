@@ -54,8 +54,10 @@ One rule, one home: neighbouring folders are pointed at, not copied.
 
 ## §2 People and content (ST-13–ST-24)
 
-- [LOCKED Skipper 2026-12-09] Named figure from behind / far /
-  silhouette; face never visible incl. partial profile (ST-13).
+- [LOCKED Skipper 2026-12-30 "B", replaces 2026-12-09] Named figure
+  from behind / far / silhouette / side profile; frontal and
+  three-quarter face never (ST-13). A profile figure keeps the same
+  face and dress across images. Interacting figures face each other.
   Anonymous figurants may face camera only if not main subject/
   portrait close-up, not modelled on a real photo, not mistakable
   for a named figure (ST-14). "Seen from behind" is written only for
@@ -262,7 +264,7 @@ here; the rest stays in its existing rule above.
   malformed hands/fingers, broken figurant faces, fake letters,
   uncanny symmetry, 3D-render sheen. One failed category in the
   per-still QC (period profile per party, heraldry, named figure
-  faceless, AI tells, consistent style, "AI generated" label) =
+  face not frontal/three-quarter, AI tells, consistent style, "AI generated" label) =
   regenerated, not noted and kept.
 - [LOCKED Skipper 2026-12-21] Crop/inpaint is valid only if it
   passes full-size re-QC (ST-61). The ledger line per still carries

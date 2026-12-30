@@ -103,6 +103,11 @@ LICENCE = ("Derived from Cliopatria (Seshat Global History Databank), "
 # id kanonik tier_render.NEGARA_ALIAS -> Name Cliopatria (None = tidak
 # ada poligonnya pada kedua irisan; lihat docstring).
 PETA_NAMA = {
+    "hre": "Holy Roman Empire",
+    "morocco": "Marinid Sultanate",
+    "sicily": "Kingdom of Sicily",
+    "venice": "Republic of Venice",
+    "genoa": "Republic of Genoa",
     "abbasid": "Abbasid Caliphate",
     "byzantium": None,
     "castile": "Crown of Castile",

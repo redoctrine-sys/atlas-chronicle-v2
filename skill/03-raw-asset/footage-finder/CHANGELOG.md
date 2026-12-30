@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.4.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30 "B".
+- What: tokoh bernama boleh terlihat menyamping (frontal/tiga perempat tetap dilarang). Berkas: footage-rules (orang nyata sebagai subjek).
+- Why: still B6-04 gagal: raja membelakangi, tidak berhadapan dengan pemberi mahkota.
+
 ## [4.3.0] - 2026-12-28
 
 - Who: Kowalski, vonis Skipper 2026-12-28 19:09 WIB persis: "Perbaiki yang basi. Sebenarnta footage ini sebagai data aja ga sih? Jadi tidak diterapkan secara langsung ke video?". Tanpa push.

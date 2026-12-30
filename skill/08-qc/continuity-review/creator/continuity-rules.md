@@ -179,9 +179,14 @@ Skipper's eye, never silently upgraded or hidden).
   year (which is also its anachronism label); generated still =
   "AI generated"; missing = FAIL. Correctness of the credit is judged
   here; visibility at final size in the rendered frame is video-qa.
-- [LOCKED, date unknown] Named figure's face visible (including
-  partial/three-quarter profile) = FAIL; any glyph (letter, digit,
-  signature, book/scroll writing) = FAIL.
+- [LOCKED Skipper 2026-12-30 "B", replaces the older faceless rule]
+  Named figure's face frontal or three-quarter = FAIL; a side profile
+  is allowed, and the same figure keeps the same face and dress in
+  every image. Any glyph (letter, digit, signature, book/scroll
+  writing) = FAIL.
+- [Skipper 2026-12-30] Figures who interact (offering, speaking,
+  receiving) face each other on one line of action; a figure turned
+  away from the person it deals with = FAIL. Judged by eye.
 - [LOCKED 2026-12-11] A dominant anonymous group with backs to camera
   without a narration reason = FAIL (except fully hooded/helmeted or
   far and faceless): from-behind is only for named figures, anonymous

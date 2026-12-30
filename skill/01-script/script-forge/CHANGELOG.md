@@ -7,6 +7,13 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.5.0] - 2026-12-30
+
+- Who: Claude Opus 5.6, Skipper 2026-12-30: "Ini strukturnya" (berkas koreksi Konstantinopel 2026-12-13).
+- What: bagian [TEST] "Struktur bahasa Skipper" di script-rules menggantikan tafsiran agen; lima contoh sebelum/sesudah di golden-examples.
+- Why: "struktur bahasaku" di adendum 4.4.0 masih menunggu contoh dari Skipper.
+- Tests: `tests/run_fixtures.py`. Naskah terkunci tidak diubah.
+
 ## [4.4.1] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "Aku udah setuju dengan naskah".

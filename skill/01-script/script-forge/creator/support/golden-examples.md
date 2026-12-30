@@ -43,3 +43,32 @@ people to buy his son a crown in Sicily, while his people were
 starving." / "In Prussia, a conquered people rose in revolt, because
 the knights who ruled them had lost a battle at Durbe."
 (Candidate wording, not locked — see header.)
+
+## Koreksi Skipper: sebelum dan sesudah (Konstantinopel, 2026-12-13)
+
+**Orang dulu, hubungan jelas, taruhan sebelum kehilangan.**
+Sebelum: "In the west, England's royal family had torn itself apart —
+a father defeated by his sons, a warrior king dead at a petty siege.
+What was left fell to John..."
+Sesudah: "In the west, England's royal house was tearing itself apart.
+Its new king was John, younger brother of the late Richard the
+Lionheart — the brother he had once chosen over his own dying father.
+John inherited lands his family had held for over a century. Five
+years later, he lost Normandy — living up to the name his father gave
+him: John Lackland."
+
+**Mundur sekali, lalu maju.** Sebelum: dua kali "go back" (ke 1198,
+lalu mundur lagi ke Écry). Sesudah: sekali ke 1198, lalu 1199, 1200,
+1201 berurutan.
+
+**Musuh dinamai, lalu kenapa penting.** "The enemy was the Ayyubid
+sultanate — the Muslim power that had taken Jerusalem. Its heart was
+Egypt. Strike Egypt, and Jerusalem could be won back."
+
+**Kata kerja persis.** Sebelum: "had bought peace from the Jin for
+sixty years". Sesudah: "had paid the Jin for peace for most of sixty
+years".
+
+**Motif tidak dikarang.** Sebelum: "lands he had once betrayed his own
+father to claim". Sesudah: "he who had once deserted his own dying
+father for Richard".

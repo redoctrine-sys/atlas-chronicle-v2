@@ -298,8 +298,7 @@ sebelum disetujui]
 - Struktur kalimat seperti cara Skipper bercerita, tetap bahasa
   Inggris: pelaku disebut dulu, satu kalimat satu gagasan, kiasan yang
   harus ditebak diganti kata biasa. Fakta, angka, dan kata keraguan
-  tidak berubah. (Tafsiran agen atas "struktur bahasaku"; menunggu
-  contoh dari Skipper.)
+  tidak berubah. Pola rincinya di bagian berikut.
 - Pindah wilayah diberi penanda waktu atau tempat. "Meanwhile" hanya
   bila waktunya memang beririsan, dan paling banyak sekitar sepertiga
   baris jembatan; sisanya divariasikan. `check` memberi READ bila
@@ -310,3 +309,32 @@ sebelum disetujui]
 - Tiap babak boleh dibuka rekap 20-25 detik tanpa fakta baru. Teks
   layarnya berbahasa Inggris. Durasi boleh bertambah.
 - Prolog tetap seperti naskah terkunci.
+
+### Struktur bahasa Skipper (dari koreksinya sendiri)
+
+[TEST 2026-12-30: "Ini strukturnya"] Sumber: sesi koreksi kata per
+kata naskah Konstantinopel, 2026-12-13. Contoh sebelum dan sesudah:
+`support/golden-examples.md`. Bila bentrok, dahulukan berurutan:
+fakta, kejelasan, sebab-akibat, kejutan, irama.
+
+- Orang dulu, baru wilayah atau lembaganya. Nama disertai peran atau
+  hubungannya. (Kilasan prolog tetap tempat dulu, §2.1.)
+- Taruhan disebut sebelum kehilangan: berapa lama dipegang, sekaya
+  apa, atau berguna untuk apa.
+- Sebab-akibat diucapkan: siapa yang memutuskan, kenapa, dan
+  bagaimana keadaan itu lahir. Kalimat yang bagus bunyinya tetapi
+  rancu ditolak.
+- Mundur paling banyak sekali per rangkaian cerita, dengan penanda
+  terucap, lalu maju urut waktu. Tidak ada "go back" kedua.
+- Nama boleh ditaruh di ujung kalimat sebagai pukulan, bila asal-usul
+  nama atau julukannya benar.
+- Kata kerja mengikuti yang benar-benar terjadi ("paid for peace",
+  bukan "bought peace"). Frasa puitis yang bisa dibantah sejarawan
+  diganti fakta persisnya.
+- Frasa yang tidak menambah fakta atau ironi dibuang.
+- Kilasan cukup 2-3 kalimat: siapa, dan kenapa penting.
+- Kata yang sudah dikoreksi atau disetujui Skipper tidak diubah
+  diam-diam saat baris di sekitarnya direvisi.
+- Tidak dibawa karena sudah diganti aturan yang lebih baru:
+  pembuka "Imagine living..." dan konsep penonton menerima berita
+  (`support/superseded.md`; §2 "Series concept").

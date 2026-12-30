@@ -166,7 +166,7 @@ _SHIELD = os.path.normpath(os.path.join(
     _HERE, "..", "..", "..", "..", "03-raw-asset", "shield",
     "creator", "scripts"))
 sys.path.insert(0, _SHIELD)
-from shield_flag_coa import validasi_coa_party  # noqa: E402
+from shield_flag_coa import validasi_coa_party, validasi_tanpa_lambang  # noqa: E402
 sys.path.insert(0, os.path.normpath(os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..",
     "03-raw-asset", "flag", "creator", "scripts")))
@@ -1358,7 +1358,13 @@ def _sprite_banner_nama(teks, banner_nama, frame_km):
     """
     bn = banner_nama or {}
     party = bn.get("party")
-    if not party or bn.get("checklist_coa") is not True \
+    netral = bn.get("tanpa_lambang") is True
+    if netral:
+        _err = validasi_tanpa_lambang(bn, teks)
+        if _err:
+            raise ValueError("banner_nama label negara %r %s" % (teks, _err))
+        party = None
+    elif not party or bn.get("checklist_coa") is not True \
             or not bn.get("coa_id") \
             or bn.get("sumber_coa") not in ("coa", "flag"):
         raise ValueError(
@@ -1367,7 +1373,7 @@ def _sprite_banner_nama(teks, banner_nama, frame_km):
             "coa|flag (aturan banner-CoA "
             "Skipper 2026-12-28 16:44); plakat tanpa CoA "
             "terchecklist ditolak" % teks)
-    _err = validasi_coa_party(party, bn.get("coa_id"),
+    _err = None if netral else validasi_coa_party(party, bn.get("coa_id"),
                               bn.get("sumber_coa"))
     if _err:
         raise ValueError(

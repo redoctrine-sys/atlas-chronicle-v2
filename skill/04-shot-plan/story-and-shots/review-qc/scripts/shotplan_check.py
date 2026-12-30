@@ -257,7 +257,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "shield" / "creator"
                        / "scripts"))
 from shield_flag_coa import (PIHAK_UJI,  # B4/C1 PARTIES
-                             validasi_coa_party)
+                             validasi_coa_party, validasi_tanpa_lambang)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "kepung" / "creator"
                        / "scripts"))
@@ -1719,6 +1719,12 @@ def _cek_banner_nama(k, labels, b, fails):
                          "ditolak; plakat hanya country label "
                          "kelas negara, wilayah/laut tetap teks "
                          "polos (vonis 2026-12-28 17:06)")
+        elif isinstance(_bn, dict) and _bn.get("tanpa_lambang") is True:
+            # plakat netral [Skipper 2026-12-30 "A"]: hanya pihak
+            # yang lambangnya tidak ada di PARTIES
+            _err = validasi_tanpa_lambang(_bn, _lab.get("teks"))
+            if _err:
+                fails.append(f"{k}: label negara {_lab.get('teks')!r} {_err}")
         elif _bn is not None and (not isinstance(_bn, dict)
                 or not _bn.get("party") or not _bn.get("coa_id")
                 or _bn.get("checklist_coa") is not True
@@ -3025,7 +3031,7 @@ def check_inventaris_aset(k, b, fails, stage="render", warns=None):
     _sumber = []
     for _lab in b.get("labels") or []:
         _bn = _lab.get("banner_nama") if isinstance(_lab, dict) else None
-        if isinstance(_bn, dict):
+        if isinstance(_bn, dict) and _bn.get("tanpa_lambang") is not True:
             _sumber.append(("banner_nama country label",
                             _bn.get("sumber_coa")))
     for _p in pasukan:

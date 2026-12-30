@@ -428,7 +428,7 @@ def render(a, bbox, pusat, span_deg, tinggi):
             f"tile diunduh; bukan reproyeksi NE+SR "
             f"(render_world_mercator.py superseded)")
         meta["status"] = "UJI"
-    with open(meta_path, "w") as f:
+    with open(meta_path, "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=1, ensure_ascii=False)
         f.write("\n")
     meta["_meta_path"] = meta_path
@@ -502,6 +502,9 @@ def main(argv=None):
         return 1
     if kode != 0:
         return kode
+    # konsol Windows cp1252 tidak bisa mencetak nama sungai non-latin
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps({k: meta[k] for k in
                       ("nama", "status", "bbox_aktual", "span_deg",
                        "frame_km_panel", "panel_px", "statistik")},

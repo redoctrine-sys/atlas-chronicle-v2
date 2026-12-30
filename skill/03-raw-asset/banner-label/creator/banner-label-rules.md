@@ -359,6 +359,17 @@ reproduces the placement example above (max difference
 banner-nama candidate sheets are superseded by this model,
 kept in `result/` as history, not to be used.
 
+## Plakat netral tanpa lambang [vonis Skipper 2026-12-30 "A"]
+
+Negara yang lambangnya tidak ada di `PARTIES` (shield_flag_coa) memakai
+plakat banner-nama yang sama TANPA CoA. Data label:
+
+    "banner_nama": {"tanpa_lambang": true, "lebar_px": 270}
+
+Pihak yang punya lambang (England, Castile, Venice, Genoa, dan lain-lain)
+tetap WAJIB memakainya; gate dan renderer menolak `tanpa_lambang` untuk
+mereka. Lambang tidak pernah dikarang.
+
 ## Kapan dipakai (lane A + Opus review 2026-12-26)
 
 Enam benda, enam tugas — jangan tertukar: banner kain =

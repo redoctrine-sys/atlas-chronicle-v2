@@ -109,6 +109,20 @@ def sumber_coa_party(party):
     return "flag" if entri[0] == "eu4" else "coa"
 
 
+def validasi_tanpa_lambang(banner_nama, teks):
+    """None bila plakat netral sah. Pihak yang punya lambang
+    wajib memakainya; netral hanya untuk yang tidak ada."""
+    for nama in (banner_nama.get("party"), teks):
+        slug = str(nama or "").strip().lower().replace(" ", "-")
+        slug = next((w for w in [slug, *slug.split("-")] if w in PARTIES), slug)
+        if slug in PARTIES:
+            return f"tanpa_lambang ditolak: {slug!r} punya lambang di PARTIES"
+    lebar = banner_nama.get("lebar_px")
+    if not isinstance(lebar, (int, float)) or lebar <= 0:
+        return "banner_nama tanpa_lambang wajib lebar_px > 0"
+    return None
+
+
 def coa_id_sah(party):
     """Himpunan coa_id sah banner-nama party: file sumber
     PARTIES, token shield turunannya, dan bentuk pendek

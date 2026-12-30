@@ -1,5 +1,12 @@
 # Changelog — banner-label
 
+## [1.21.0] - 2026-12-30
+
+- Who: Claude Sonnet 5.6 (Claude Code), Skipper 2026-12-30: "A" (pilihan "plakat netral tanpa lambang" untuk negara yang lambangnya tidak ada).
+- What: plakat netral `banner_nama.tanpa_lambang` di gate 04, adapter, dan renderer. Sekalian dari render uji blok 6: path filter ffmpeg dan `-X utf8` di `assemble_ep2.py` (perakitan gagal di Windows), meta UTF-8 di `render_panel_dem.py` (crash pada nama sungai non-latin), `render_blok --serentak` bawaan mengikuti memori bebas.
+- Why: label Sisilia, Jerman, Maroko, Palestina, Afrika hilang; rakit dan panel gagal di Windows; 9 beat serentak menghabiskan memori.
+- Tests: motion/tests/test_plakat_netral_serentak.py.
+
 ## [1.20.0] - 2026-12-29
 
 - Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".

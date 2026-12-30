@@ -420,6 +420,46 @@ def catat_render(a, ep, siap, hasil, belum, argv, repo):
     return p
 
 
+# satu beat peta (python + ffmpeg) memakai lebih dari 1 GB; 9 beat
+# serentak menghabiskan 17 GB bebas (render blok 6, 2026-12-30)
+GB_PER_BEAT = 2.5
+
+
+def memori_bebas_gb():
+    """RAM tersedia dalam GB, None bila tidak bisa dibaca."""
+    try:
+        if os.name == "nt":
+            import ctypes
+
+            class Status(ctypes.Structure):
+                _fields_ = [("panjang", ctypes.c_ulong),
+                            ("beban", ctypes.c_ulong)] + [
+                    (n, ctypes.c_ulonglong) for n in (
+                        "total", "bebas", "total_halaman", "bebas_halaman",
+                        "total_virtual", "bebas_virtual", "ekstensi")]
+            s = Status(panjang=ctypes.sizeof(Status))
+            if not ctypes.windll.kernel32.GlobalMemoryStatusEx(
+                    ctypes.byref(s)):
+                return None
+            return s.bebas / 2 ** 30
+        for baris in pathlib.Path("/proc/meminfo").read_text().splitlines():
+            if baris.startswith("MemAvailable:"):
+                return int(baris.split()[1]) / 2 ** 20
+    except OSError:
+        return None
+    return None
+
+
+def serentak_bawaan(inti=None, bebas_gb=None):
+    """Jumlah beat serentak: dibatasi inti prosesor DAN memori bebas."""
+    inti = inti or os.cpu_count() or 2
+    bebas_gb = memori_bebas_gb() if bebas_gb is None else bebas_gb
+    batas = max(1, inti - 1)
+    if bebas_gb is None:
+        return min(batas, 2)
+    return max(1, min(batas, int(bebas_gb // GB_PER_BEAT)))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -445,7 +485,7 @@ def main(argv=None):
     ap.add_argument("--oleh", default="",
                     help="siapa yang merender, untuk catatan-render.json")
     ap.add_argument("--serentak", type=int,
-                    default=max(1, (os.cpu_count() or 2) - 1))
+                    default=serentak_bawaan())
     a = ap.parse_args(argv)
     if a.mode == "final" and a.beat_siap_saja:
         ap.error("--beat-siap-saja hanya untuk --mode uji")

@@ -94,7 +94,7 @@ sys.path.insert(0, str(SKILL / "04-shot-plan" / "story-and-shots"
                        / "review-qc" / "scripts"))
 sys.path.insert(0, str(SKILL / "03-raw-asset" / "shield"
                        / "creator" / "scripts"))
-from shield_flag_coa import validasi_coa_party  # noqa: E402
+from shield_flag_coa import validasi_coa_party, validasi_tanpa_lambang  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "flag" / "creator" / "scripts"))
 from flag_izin import cek_flag, cek_flag_izin  # noqa: E402
@@ -1056,7 +1056,12 @@ class Adapter:
                         f"{lab['kelas']!r} banner_nama ditolak; "
                         "plakat hanya country label kelas "
                         "negara, wilayah/laut tetap teks polos")
-                if not isinstance(bn, dict) or not bn.get(
+                netral = isinstance(bn, dict) and bn.get("tanpa_lambang") is True
+                if netral:
+                    _err = validasi_tanpa_lambang(bn, lab["teks"])
+                    if _err:
+                        raise TolakBeat(f"{kode}: label negara {lab['teks']!r} {_err}")
+                elif not isinstance(bn, dict) or not bn.get(
                         "party") or not bn.get("coa_id") \
                         or bn.get("checklist_coa") is not True \
                         or bn.get("sumber_coa") not in (
@@ -1071,7 +1076,7 @@ class Adapter:
                         "coa|flag, lebar_px > 0} "
                         "(aturan banner-CoA 2026-12-28 16:44; "
                         "sumber_coa vonis 17:26)")
-                _err = validasi_coa_party(
+                _err = None if netral else validasi_coa_party(
                     bn.get("party"), bn.get("coa_id"),
                     bn.get("sumber_coa"))
                 if _err:

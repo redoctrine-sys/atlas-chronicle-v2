@@ -100,6 +100,11 @@ class Jalur:
             "\n".join(self.log), encoding="utf-8")
 
 
+def jalur_filter(p):
+    """Path di dalam filtergraph ffmpeg: garis miring + titik dua di-escape (Windows)."""
+    return "'" + pathlib.Path(p).as_posix().replace(":", "\\:") + "'"
+
+
 def probe(jalur, path):
     r = jalur.run(["ffprobe", "-v", "error", "-show_streams",
                    "-show_format", "-of", "json", path])
@@ -358,14 +363,14 @@ def main(argv=None):
         jalur.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0",
                    "-i", concat, "-c", "copy", joined])
         font_dir = resolve(man["font_dir"])
-        vf = f"ass={ass}:fontsdir={font_dir}"
+        vf = f"ass={jalur_filter(ass)}:fontsdir={jalur_filter(font_dir)}"
         if kind != "FINAL":
             label = "UJI" if cakupan == "klip-uji" else "ANIMATIC"
             fonts = sorted(font_dir.rglob("*.ttf")) + \
                 sorted(font_dir.rglob("*.otf"))
             if not fonts:
                 raise Gagal("font_dir tanpa font untuk label UJI")
-            vf += (f",drawtext=fontfile={fonts[0]}:text='{label}'"
+            vf += (f",drawtext=fontfile={jalur_filter(fonts[0])}:text='{label}'"
                    ":fontsize=42:fontcolor=red:x=24:y=24:"
                    "box=1:boxcolor=white@0.85:boxborderw=8")
             report["label_frame"] = label
@@ -637,7 +642,7 @@ def main(argv=None):
              "subtitle_terbakar": bool(s.get("subtitle_terbakar")),
              "mode_uji": bool(s.get("mode_uji"))}
             for s in segs]))
-        qc = [sys.executable, "-I",
+        qc = [sys.executable, "-I", "-X", "utf8",
               SKILL / "review-qc" / "scripts" / "assembly_qc.py",
               "--file", final, "--detect", "--srt", srt,
               "--ass", ass, "--manifest", mpath, "--script",

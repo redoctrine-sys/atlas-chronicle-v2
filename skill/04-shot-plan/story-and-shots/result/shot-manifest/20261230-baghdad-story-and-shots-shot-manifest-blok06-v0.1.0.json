@@ -88,13 +88,15 @@
    "peta_jenis": "still",
    "aset_ref": [
     "collage/20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png",
-    "still-card/20261226-baghdad-rel-timeline-still-card-blok06.png"
+    "still-card/20261226-baghdad-rel-timeline-still-card-blok06.png",
+    "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png"
    ],
    "urutan_blok": [
     "rel-timeline",
     "match-zoom-tile-blok",
     "buka-still-landscape",
-    "still-layar-penuh"
+    "still-layar-penuh",
+    "world-non-wash"
    ],
    "rel_blok": {
     "timeline_ref": "collage/20261228-baghdad-rel-timeline-collage-gabungan-v1.6.0.png",
@@ -120,7 +122,40 @@
      },
      {
       "nama": "still-layar-penuh",
-      "durasi_detik": 7.654
+      "durasi_detik": 2.0
+     },
+     {
+      "nama": "world-non-wash",
+      "durasi_detik": 5.654
+     }
+    ],
+    "world_ref": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
+    "world_proyeksi": "mercator",
+    "world_resep": "palet-v4",
+    "tanda": [
+     {
+      "teks": "Baghdad",
+      "kelas": "kota-penting",
+      "lonlat": [
+       44.37,
+       33.34
+      ]
+     },
+     {
+      "teks": "ENGLAND",
+      "kelas": "negara",
+      "lonlat": [
+       -2.0,
+       53.0
+      ]
+     },
+     {
+      "teks": "SICILY",
+      "kelas": "negara",
+      "lonlat": [
+       14.3,
+       37.4
+      ]
      }
     ]
    },
@@ -146,8 +181,14 @@
      "alasan": "tidak ada unsur data-sheets di beat ini"
     },
     "environment": {
-     "status": "tidak-dipakai",
-     "alasan": "tidak ada unsur environment di beat ini"
+     "status": "dipakai",
+     "ref": [
+      "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png"
+     ],
+     "trigger": "beat: sisa narasi JN",
+     "ukuran": "fullscreen",
+     "wash_state": "non-wash",
+     "palet": "palet-v4"
     },
     "flag": {
      "status": "tidak-dipakai",

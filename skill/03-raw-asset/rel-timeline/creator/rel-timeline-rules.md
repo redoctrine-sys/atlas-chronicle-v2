@@ -286,6 +286,15 @@ Vonis persis: "Dan juga aturan rel timeleine sebagai pembuka block dengan model 
   - Kotak tahun muncul saat `buka-still-landscape` mulai, berisi `tahun_layar` pertama di plan blok itu. Selama timeline tidak ada kotak: tempatnya dipakai judul episode (`rel_blok.detik_chip`, 2026-12-29). Detik baku tiap fase: `rel_blok.FASE_DETIK`; hanya still yang boleh lebih lama.
   - `still-layar-penuh` menahan gambar yang sama. SUPERSEDED: "rail dan node tetap terlihat di akhir zoom" dan urutan tiga fase (gate 04/08 menolak). Prolog terkunci tidak berubah.
 - Hening antara kalimat JN dan kalimat pertama blok tidak diisi gambar kosong (Skipper 2026-12-29 12:06 WIB: "jeda hening antara rel timeline ke fullscreen itu ke still toko itu kurangi 1 detik"):
+  - [Skipper 2026-12-30 "Setuju"] `still-layar-penuh` persis 2 detik.
+    Sisa narasi JN tampil di atas `world-non-wash` yang bergerak pelan,
+    juga bila beat berikutnya bukan peta. Butir berikut hanya berlaku
+    bila tidak ada sisa narasi.
+  - [Skipper 2026-12-30 "Better diisi nama wilayah, wash atau titik"]
+    Peta itu diisi `rel_blok.tanda` (wilayah atau kota yang dibahas
+    sebelum atau sesudahnya) dan kamera bergerak pelan ke arahnya.
+    Lebih dari 2 detik tanpa tanda = FAIL. Wash tidak dipakai di sini:
+    wash menunggu kamera berhenti, sedangkan peta ini terus bergerak.
   - `world-non-wash` hanya ada bila beat sesudah pembuka `peran: peta`. Bila beat itu still atau data, fase itu beserta `world_ref` dihapus dan `still-layar-penuh` dipotong langsung ke beat itu (`rel_blok.urutan_untuk`; gate, adapter, renderer menolak pasangan yang salah).
   - `rel-timeline` 1,3 detik; `still-layar-penuh` tetap 2 detik.
 - Still ke peta: potong langsung ke `world-non-wash` (tanpa crossfade, sama dengan aturan umum). Still card wajib lolos `still_pakai.validasi_ukuran_gambar` (crop 16:9 <= 10%, lebar >= 1280 [TEST]); nilai awal membuka 1 detik dan tahan 2 detik, diatur `fase[].durasi_detik` dan bisa diubah per blok.

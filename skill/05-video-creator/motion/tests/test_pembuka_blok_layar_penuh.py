@@ -224,6 +224,41 @@ def tes_masuk_peta_potong_langsung(d):
         (1, 1), (2, 2), (3, 3)), "still ke peta bukan potong langsung"
 
 
+def tes_still_dua_detik_sisa_di_peta(d):
+    fase = [{"nama": n, "durasi_detik": rb.FASE_DETIK.get(n, 6.0)}
+            for n in rb.URUTAN_BLOK]
+    assert rb.cek_fase_detik(fase) == []
+    fase[3]["durasi_detik"] = 7.0
+    assert any("still-layar-penuh" in g for g in rb.cek_fase_detik(fase))
+
+
+def tes_peta_pembuka_tidak_beku(d):
+    m = mesin(d, 17)
+    m.world = still(1920, 1080)
+    t, ujung = sum(FASE[:4]), sum(FASE)
+    awal, akhir = larik(m._gambar_pada(t)), larik(m._gambar_pada(ujung - 1e-6))
+    assert np.abs(awal - akhir).mean() > 0.5, "peta beku"
+    assert np.abs(akhir - larik(m.world)).mean() < 0.5, "tidak berakhir di skala 1"
+
+
+def tes_peta_pembuka_bertanda(d):
+    assert rb.cek_tanda({"fase": [{"nama": "world-non-wash",
+                                   "durasi_detik": 5.0}]})
+    m = mesin(d, 17)
+    with open(os.path.join(d, "world.meta.json"), "w") as fh:
+        fh.write('{"bbox_aktual": [-180, -58, 180, 78]}')
+    still(2560, 1440).save(os.path.join(d, "world.png"))
+    rel = dict(m.rel, tanda=[
+        {"teks": "Baghdad", "kelas": "kota-penting", "lonlat": [44.4, 33.3]},
+        {"teks": "ENGLAND", "kelas": "negara", "lonlat": [-2.0, 53.0]}])
+    assert rb.cek_tanda(rel) == []
+    m._siapkan_tanda(rel, d)
+    awal, akhir = larik(m._peta_bertanda(0.0)), larik(m._peta_bertanda(1.0))
+    assert np.abs(awal - akhir).mean() > 2, "kamera diam"
+    polos = larik(still(2560, 1440).resize((1920, 1080), Image.BICUBIC))
+    assert (np.abs(awal - polos).max(-1) > 40).sum() > 500, "tanda tak terlihat"
+
+
 def tes_pembuka_tanpa_peta_dunia(d):
     """Pembuka yang langsung ke still tidak membawa peta dunia; kartu
     prolog di collage digambar dari tetangga["P"], atau dilewati."""

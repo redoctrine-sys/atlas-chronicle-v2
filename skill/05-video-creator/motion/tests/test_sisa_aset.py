@@ -288,7 +288,9 @@ def tes_blok(d):
     # penutup world hanya bila beat berikutnya peta (2026-12-29 12:06)
     peta, still = ({"beats": [b, {"peran": p}]} for p in ("peta", "still"))
     assert rel_blok.validasi_rel_blok(b, dict(HEAD, **peta)) == []
-    ada(rel_blok.validasi_rel_blok(b, dict(HEAD, **still)), "hapus fase")
+    # 2026-12-30: peta boleh menutup pembuka juga sebelum beat bukan
+    # peta, karena membawa sisa narasi JN
+    assert rel_blok.validasi_rel_blok(b, dict(HEAD, **still)) == []
     lgs = copy.deepcopy(b)
     lgs["urutan_blok"] = list(rel_blok.URUTAN_LANGSUNG)
     lgs["durasi_detik"] = b["durasi_detik"] - lgs["rel_blok"]["fase"].pop()[

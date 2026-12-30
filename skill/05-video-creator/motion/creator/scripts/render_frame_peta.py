@@ -148,6 +148,9 @@ _RAW = os.path.normpath(os.path.join(
 for _k in ("rel-timeline", "still", "data-sheets", "troop"):
     sys.path.insert(0, os.path.join(_RAW, _k, "creator", "scripts"))
 import rel_blok  # noqa: E402
+from grammar_temporal_30s import _sprite_label  # noqa: E402
+_PIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                    "..", "..", "03-raw-asset", "city-pin", "result")
 import legend_pakai  # noqa: E402
 import still_pakai  # noqa: E402
 import gerak_pakai  # noqa: E402
@@ -1309,6 +1312,67 @@ class _RelBlok:
         for f in rel["fase"]:
             self.mulai.append(t)
             t += float(f["durasi_detik"])
+        self._siapkan_tanda(rel, akar)
+
+    def _siapkan_tanda(self, rel, akar):
+        """Nama wilayah dan titik di peta pembuka (Skipper 2026-12-30):
+        yang dibahas sebelum atau sesudah potongan ini."""
+        self.tanda = rel.get("tanda") or []
+        if not self.tanda:
+            return
+        path = _path_aset(rel["world"], akar)
+        with open(os.path.splitext(path)[0] + ".meta.json",
+                  encoding="utf-8") as fh:
+            bbox = json.load(fh)["bbox_aktual"]
+        self.dunia = Image.open(path).convert("RGB")
+        W, H = self.dunia.size
+
+        def y_merc(lat):
+            return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+        atas, bawah = y_merc(bbox[3]), y_merc(bbox[1])
+        self.titik = [((t["lonlat"][0] - bbox[0]) / (bbox[2] - bbox[0]) * W,
+                       (atas - y_merc(t["lonlat"][1])) / (atas - bawah) * H)
+                      for t in self.tanda]
+        # tujuan kamera: kotak 16:9 berisi semua tanda, perbesaran <= 1,8x
+        xs, ys = [p[0] for p in self.titik], [p[1] for p in self.titik]
+        lebar = min(W, max(W / 1.8, (max(xs) - min(xs)) * 1.6,
+                           (max(ys) - min(ys)) * 1.6 * W / H))
+        tinggi = lebar * H / W
+        cx = min(max((min(xs) + max(xs)) / 2, lebar / 2), W - lebar / 2)
+        cy = min(max((min(ys) + max(ys)) / 2, tinggi / 2), H - tinggi / 2)
+        self.tujuan = (cx - lebar / 2, cy - tinggi / 2, lebar)
+        pin = os.path.join(_PIN, "20261226-umum-city-pin-pin-kota-bulat-"
+                                 "generatif-alpha-sedang.png")
+        ikon = Image.open(pin).convert("RGBA")
+        ikon = ikon.crop(ikon.split()[3].getbbox())
+        self.pin = ikon.resize((round(ikon.width * 40 / ikon.height), 40),
+                               Image.LANCZOS)
+
+    def _peta_bertanda(self, u):
+        """Frame peta pembuka pada kemajuan u (0..1): kamera maju pelan
+        dari peta dunia ke tanda-tandanya; tulisan tetap tajam."""
+        W, H = self.dunia.size
+        x1, y1, w1 = self.tujuan
+        lebar = W + (w1 - W) * u
+        x0, y0 = x1 * u, y1 * u
+        im = self.dunia.resize(
+            (LEBAR_FRAME, TINGGI_FRAME), Image.BICUBIC,
+            box=(x0, y0, x0 + lebar, y0 + lebar * H / W)).convert("RGBA")
+        skala = LEBAR_FRAME / lebar
+        for t, (px, py) in zip(self.tanda, self.titik):
+            x, y = (px - x0) * skala, (py - y0) * skala
+            kelas = t["kelas"]
+            teks = _sprite_label(kelas, t["teks"], 6000)
+            if kelas == "negara":
+                im.alpha_composite(teks, (round(x - teks.width / 2),
+                                          round(y - teks.height / 2)))
+            else:
+                im.alpha_composite(self.pin, (
+                    round(x - self.pin.width / 2), round(y - self.pin.height)))
+                im.alpha_composite(teks, (
+                    round(x + self.pin.width / 2 + 4),
+                    round(y - self.pin.height / 2 - teks.height / 2)))
+        return im.convert("RGB")
 
     def _siapkan_label(self, label):
         """Kartu di timeline adalah potongan tengah still, jadi
@@ -1552,7 +1616,14 @@ class _RelBlok:
                         / float(f["durasi_detik"]))
                 if f["nama"] == "still-layar-penuh":
                     return self.penuh.copy()
-                break
+                # peta membawa sisa narasi JN: tidak boleh beku. Gerak
+                # berakhir di skala 1, jadi potongan ke beat peta rapat.
+                u = (detik - self.mulai[i]) / float(f["durasi_detik"])
+                if self.tanda:
+                    return self._peta_bertanda(min(1.0, max(0.0, u)))
+                return still_pakai.perbesar(
+                    self.world, 1.0 - u,
+                    MODEL_30S["still_kenburns_persen"])
         return self.world.copy()
 
 

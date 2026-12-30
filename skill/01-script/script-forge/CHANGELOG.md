@@ -6,6 +6,14 @@ Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
 
+
+## [4.4.1] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "Aku udah setuju dengan naskah".
+- What: naskah terkunci Baghdad v2.12.0 masuk result (87 baris diubah, 13 baris baru). v2.11.0 tetap disimpan.
+- Why: urutan waktu per blok, struktur kalimat, nama sesuai zaman, rekap babak.
+- Tests: `script_stage.py check` FAIL 0; 9 baris masih [UNVERIFIED].
+
 ## [4.4.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "boleh ubah baris, nanti catat sebagai adendum aturan di script forge", "Bukan kata sambung. Urutan", "Minta script forge juga diupdate", "Padahal jerman belum ada saat itu".

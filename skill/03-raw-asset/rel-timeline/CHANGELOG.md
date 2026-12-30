@@ -1,5 +1,11 @@
 # Changelog — rel-timeline
 
+
+## 2026-12-30 still pembuka 2 detik, sisa JN di atas peta
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "Setuju".
+- What: `still-layar-penuh` persis 2 detik; `world-non-wash` membawa sisa narasi (juga sebelum beat bukan peta) dan bergerak pelan ke skala 1.
+
 ## [1.13.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), review klip blok 5 yang diminta Skipper 2026-12-29 13:10 WIB ("Kamu review sendiri videomu?") dan 13:12 WIB (repo supaya agent lain bisa menghasilkan hasil yang mirip), dijelaskan sejelas-jelasnya di repo (13:13 WIB).

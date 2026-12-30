@@ -58,6 +58,9 @@ PENGECUALIAN_SAH = "blok-pertama-sesudah-prolog"
 # Detik baku tiap fase pembuka (klip blok 5, Skipper 2026-12-29 10:05
 # dan 12:06 WIB) [TEST]. Hanya still yang boleh lebih lama, yaitu bila
 # kalimat jembatan (JN) lebih panjang dari pembukanya.
+# DIGANTI Skipper 2026-12-30 ("Setuju"): still ditahan persis 2 detik;
+# sisa narasi JN tampil di atas peta dunia (fase world-non-wash, juga
+# bila beat berikutnya bukan peta).
 FASE_DETIK = {"rel-timeline": 1.3, "match-zoom-tile-blok": 3.2,
               "buka-still-landscape": 1.0, "still-layar-penuh": 2.0}
 
@@ -69,10 +72,10 @@ def cek_fase_detik(fase):
         baku, d = FASE_DETIK.get(f.get("nama")), f.get("durasi_detik")
         if baku is None or not isinstance(d, (int, float)):
             continue
-        if d < baku - 1e-6 or (f["nama"] != "still-layar-penuh"
-                               and d > baku + 1e-6):
+        if abs(d - baku) > 1e-6:
             out.append("fase %s %g detik, baku %g%s" % (
-                f["nama"], d, baku, " atau lebih"
+                f["nama"], d, baku,
+                " (sisa narasi JN di world-non-wash)"
                 if f["nama"] == "still-layar-penuh" else ""))
     return out
 
@@ -253,14 +256,13 @@ def validasi_rel_blok(beat, header):
     lain = [b for b in header.get("beats") or [] if isinstance(b, dict)]
     if len(lain) > 1 and urutan_sah(beat.get("urutan_blok")):
         mau = urutan_untuk(lain[1].get("peran"))
-        if tuple(urutan) != mau:
+        # peta dunia boleh menutup pembuka sebelum beat bukan peta:
+        # ia membawa sisa narasi JN (2026-12-30)
+        if tuple(urutan) != mau and mau == URUTAN_BLOK:
             galat.append(
                 "beat sesudah pembuka berperan %r: %s" % (
                     lain[1].get("peran"),
-                    "world-non-wash wajib menutup pembuka"
-                    if mau == URUTAN_BLOK else
-                    "still pembuka langsung dipotong ke beat itu, "
-                    "hapus fase world-non-wash"))
+                    "world-non-wash wajib menutup pembuka"))
     rel = beat.get("rel_blok")
     if not isinstance(rel, dict):
         return galat + ["rel_blok{timeline_ref,tile_ref,world_ref,"
@@ -302,7 +304,29 @@ def validasi_rel_blok(beat, header):
         galat.append("jumlah durasi fase != durasi_detik beat")
     if beat.get("subtitle_terbakar") is True:
         galat.append("pembuka blok bersih subtitle (burn-in 07)")
-    return galat
+    return galat + cek_tanda(rel)
+
+
+TANDA_KELAS = ("negara", "kota-penting", "kota-cerita")
+
+
+def cek_tanda(rel):
+    """Peta pembuka yang tampil lebih dari 2 detik wajib menyebut
+    wilayah atau titik yang dibahas (Skipper 2026-12-30)."""
+    tanda = rel.get("tanda") or []
+    lama = sum(f.get("durasi_detik") or 0 for f in rel.get("fase") or []
+               if isinstance(f, dict) and f.get("nama") == "world-non-wash")
+    if lama > 2.0 and not tanda:
+        return ["peta pembuka %.1f detik tanpa rel_blok.tanda: isi nama "
+                "wilayah atau titik yang dibahas sebelum/sesudahnya" % lama]
+    for t in tanda:
+        if not (isinstance(t, dict) and _teks(t.get("teks"))
+                and t.get("kelas") in TANDA_KELAS
+                and isinstance(t.get("lonlat"), list)
+                and len(t["lonlat"]) == 2 and all(map(_num, t["lonlat"]))):
+            return ["rel_blok.tanda %r harus {teks, kelas %s, lonlat}"
+                    % (t, "/".join(TANDA_KELAS))]
+    return []
 
 
 def validasi_path(n, timeline, tile, header):

@@ -1218,3 +1218,21 @@ hidup di tahun beat; kota dan sungai yang disebut VO ada di `labels`;
 belum dicek HELD. Dengan `label_alam` jumlah label tidak lagi
 diwajibkan 23: isi ditentukan oleh kota yang terbukti ada.
 Contoh lulus: shot manifest blok05 v1.2.0.
+
+## Penonton tidak tersesat antarwilayah [TEST Skipper 2026-12-30]
+
+Disetujui masuk skill ("boleh"), belum pernah dirender; dinilai pada
+blok uji. Perender belum menggambar satu pun; sampai digambar, butir
+ini rencana, bukan klaim gate.
+
+1. Tiap alur cerita (misalnya Mongol, Baghdad, Mamluk, Song, Eropa)
+   punya satu warna dan ikon kecil di rel timeline.
+2. Pindah wilayah selalu dengan pola sama: tarik ke peta dunia, titik
+   tujuan berdenyut, lalu masuk.
+3. Bila blok mulai lebih awal daripada blok sebelumnya, rel terlihat
+   bergerak mundur.
+4. Tokoh lama yang muncul lagi mendapat kartu kecil di peta: siapa dan
+   terakhir terlihat di blok mana.
+5. Tiap babak dibuka rekap 20-25 detik yang dinarasikan, peta dunia
+   dengan status tiap alur berwarna, teks layar bahasa Inggris.
+6. Sambungan sebab-akibat antarwilayah digambar sebagai garis di peta.

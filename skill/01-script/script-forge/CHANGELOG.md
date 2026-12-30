@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+
+## 2026-12-30 adendum orientasi penonton
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "boleh ubah baris, nanti catat sebagai adendum aturan di script forge".
+- What: adendum [TEST]; naskah terkunci tidak diubah.
+
 ## [4.3.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), vonis Skipper 2026-12-29 16:09 WIB ("Oke setuju") dan 16:15 WIB ("Gas").

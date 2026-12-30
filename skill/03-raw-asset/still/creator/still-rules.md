@@ -90,6 +90,13 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   exterior/time; consecutive stills in one place must not repeat the
   same triple or main-figure arrangement.
 
+- [LOCKED Skipper 2026-12-30 "Aku ga suka itu"] One still enters
+  once per block: it never comes back after another picture, and is
+  not re-entered by a second cut, zoom crop, or data card. Consecutive
+  lines on the same subject hold it in one beat with a slow camera
+  move; other lines get another picture (a map, or a new still).
+  Gate: `shotplan_check.still_berulang` = FAIL.
+
 ## §3 Presentation modes (ST-25–ST-43)
 
 - [LOCKED Skipper, date unknown] CK pop-up event panel (ST-25):

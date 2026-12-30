@@ -1888,5 +1888,23 @@
       "diperiksa": "Claude: dilihat di sesi audit gambar titipan 27a7043"
     },
     "gambar_ai": true
+  },
+  {
+    "name": "scene-still/20261230-baghdad-still-episode-1258-b6-06-dewan-oxford-UJI.png",
+    "size": 4284447,
+    "sha256": "97cc9a66984cd7a240ac165c75f272c4700a2bed4885281c0b0a7ec18347759b",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan main",
+    "catatan_kerja": {
+      "siapa": "Muse (gambar); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-30",
+      "diminta": "Skipper 2026-12-30: \"iya kamu boleh request ke muse via claude chrome\"",
+      "alat": "Muse image gen, model lihat MANIFEST-BLOK06.json",
+      "cara": "prompt: atlas-titipan .../blok06/PERMINTAAN-MUSE-BLOK-06-DEWAN-OXFORD.md; hasil atlas-titipan main d9fab25f",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "Claude: dilihat utuh 2026-12-30, raja profil menghadap baron, tanpa salib/huruf"
+    },
+    "gambar_ai": true
   }
 ]

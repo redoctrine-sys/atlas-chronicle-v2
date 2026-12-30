@@ -277,3 +277,24 @@ promise", with the reason written. A promise the prologue already
 gave away is marked as such. The shot plan carries the same promises
 in `janji[]` (`04-shot-plan` shot-rules), where a promise paid in
 another block is checked with `shotplan_check.py --plan-lain`.
+
+## Adendum: orientasi penonton dan struktur kalimat (2026-12-30)
+
+[TEST Skipper 2026-12-30: "boleh ubah baris, nanti catat sebagai
+adendum"; berlaku untuk usulan v2.12, naskah terkunci tidak berubah
+sebelum disetujui]
+
+- Struktur kalimat seperti cara Skipper bercerita, tetap bahasa
+  Inggris: pelaku disebut dulu, satu kalimat satu gagasan, kiasan yang
+  harus ditebak diganti kata biasa. Fakta, angka, dan kata keraguan
+  tidak berubah. (Tafsiran agen atas "struktur bahasaku"; menunggu
+  contoh dari Skipper.)
+- Pindah wilayah diberi penanda waktu atau tempat. "Meanwhile" hanya
+  bila waktunya memang beririsan, dan paling banyak sekitar sepertiga
+  baris jembatan; sisanya divariasikan.
+- Tokoh yang absen dua blok atau lebih diingatkan lagi saat muncul,
+  dengan bentuk kalimat yang berganti-ganti; "Remember" paling banyak
+  dua kali.
+- Tiap babak boleh dibuka rekap 20-25 detik tanpa fakta baru. Durasi
+  boleh bertambah.
+- Prolog tetap seperti naskah terkunci.

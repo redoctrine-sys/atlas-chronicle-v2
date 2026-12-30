@@ -1,5 +1,11 @@
 # Changelog — still
 
+
+## 2026-12-30 satu still sekali per blok
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "still yang sama dan ber transisi berkali kali. Aku ga suka itu".
+- What: aturan baru di §2 still-rules; gate menolak still berulang.
+
 ## [4.10.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30 "B".

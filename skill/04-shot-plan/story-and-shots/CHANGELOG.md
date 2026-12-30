@@ -1,5 +1,11 @@
 # Changelog — story-and-shots
 
+
+## 2026-12-30 still berulang dan orientasi antarwilayah
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30.
+- What: gate `still_berulang` (FAIL) + uji; enam aturan visual [TEST]; plan blok 6 tanpa still ulang.
+
 ## [2.35.0] - 2026-12-29
 
 - Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".

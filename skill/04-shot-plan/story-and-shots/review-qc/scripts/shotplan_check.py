@@ -3212,6 +3212,20 @@ def _janji_blok_lain(jid, fld, kode):
     return None
 
 
+def still_berulang(beats):
+    """Still yang masuk lebih dari satu kali dalam satu blok (Skipper
+    2026-12-30). -> {nama berkas: [kode beat]}"""
+    pakai = {}
+    for b in beats:
+        ref = b.get("aset_ref")
+        ref = ref if isinstance(ref, list) else [ref]
+        kartu = b.get("kartu") if isinstance(b.get("kartu"), dict) else {}
+        for r in {str(x) for x in ref + [kartu.get("still_ref")] if x}:
+            if "scene-still/" in r:
+                pakai.setdefault(r.split("/")[-1], []).append(b.get("kode"))
+    return {k: v for k, v in pakai.items() if len(v) > 1}
+
+
 def check_hook_janji_aksi(m, beats, warns):
     """WARN [TEST] hook/janji top-level + aksi_cerita/payoff beat."""
     hook = m.get("hook")
@@ -4246,6 +4260,10 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
     elif rel.get("map") != "pass":
         fails.append(f"rel_checklist.map {rel.get('map')!r} without pending_skipper record")
     check_hook_janji_aksi(m, beats, warns)
+    for nama, kode in still_berulang(beats).items():
+        fails.append(f"still {nama} masuk {len(kode)} kali ({', '.join(kode)}): "
+                     "satu still sekali per blok; gabungkan beat yang "
+                     "berurutan atau pakai visual lain")
     return fails, warns, held, infos
 
 def _sha256_file(path):

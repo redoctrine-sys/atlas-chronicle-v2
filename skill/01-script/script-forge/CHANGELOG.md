@@ -7,6 +7,13 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.6.1] - 2026-12-30
+
+- Who: Claude Sonnet 5.6, perintah kerja malam Skipper 2026-12-30.
+- What: naskah terkunci Baghdad v3.0.0 (ditulis ulang penuh) dan catatan faktanya masuk result. v2.12.0 tetap disimpan.
+- Why: Skipper meminta naskah dibuat ulang lalu dikunci; baris yang ragu diputuskan agen dan dicatat.
+- Tests: `script_stage.py check` FAIL 0; seluruh tes repo.
+
 ## [4.6.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6 dan Opus 5.6, Skipper 2026-12-30: "Boleh. Lakukan".

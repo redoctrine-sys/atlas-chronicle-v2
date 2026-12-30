@@ -108,9 +108,9 @@ with tempfile.TemporaryDirectory() as td:
         lagi.getpixel((0, 0)) == (200, 190, 160, 255) and len(n) == 8)
     # fingerprint berubah bila isi file kode berubah
     f1 = os.path.join(td, 'kode.py')
-    open(f1, 'w').write('x = 1\n')
+    open(f1, 'w', encoding="utf-8").write('x = 1\n')
     fp1 = BaseCache.fingerprint(['gaya-b'], [f1])
-    open(f1, 'w').write('x = 2\n')
+    open(f1, 'w', encoding="utf-8").write('x = 2\n')
     cek('base cache: fingerprint peka isi file kode',
         fp1 != BaseCache.fingerprint(['gaya-b'], [f1]))
     # batas disk: file tertua dibuang
@@ -268,10 +268,10 @@ try:
                               ('hit', ['--set', 'style.perf_layers={"cache_dir":"%s"}' % os.path.join(_td, 'perf')])):
             _out = os.path.join(_td, _nama)
             _env = dict(os.environ, ONLY_SHOTS='B8-03', LANDSCAPE='1')
-            _r = _sp.run([sys.executable, os.path.join(_root, 'engine-block', 'block_engine.py'),
+            _r = _sp.run([sys.executable, "-X", "utf8", os.path.join(_root, 'engine-block', 'block_engine.py'),
                           _cfg, '--assets', os.environ.get('PERF_ASSETS', _root), '--out', _out, '--times',
                           str(_row['offset_lokal_dtk'] + _row['vo']['durasi_dtk'] * 0.62)] + _extra,
-                         capture_output=True, text=True, env=_env, timeout=900, cwd=os.path.join(_root,'engine-block'))
+                         capture_output=True, text=True, env=_env, timeout=900, cwd=os.path.join(_root,'engine-block'), encoding="utf-8")
             _f = os.path.join(_out, 'f%05d.png' % _fi)
             _md5s.append(_hl2.md5(open(_f, 'rb').read()).hexdigest()
                          if _r.returncode == 0 and os.path.exists(_f) else None)

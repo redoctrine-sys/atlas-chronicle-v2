@@ -189,5 +189,5 @@ json.dump({
   ],
   "perbedaan_dari_acuan": "subtitle light + label UJI + chip 1258 di atas frame; "
                           "perifer Rel memudar keluar frame oleh zoom, bukan dissolve",
-}, open(OUT_JSON, "w"), indent=1, ensure_ascii=False)
+}, open(OUT_JSON, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print("asal aset", OUT_JSON)

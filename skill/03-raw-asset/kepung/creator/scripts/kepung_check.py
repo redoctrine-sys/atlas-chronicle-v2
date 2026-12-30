@@ -19,7 +19,7 @@ LOCKED = {
 
 def main():
     fails = []
-    manifest = json.load(open(os.path.join(RESULT, "MANIFEST.json")))
+    manifest = json.load(open(os.path.join(RESULT, "MANIFEST.json"), encoding="utf-8"))
     by_name = {e["name"]: e for e in manifest}
     for name in sorted(LOCKED):
         path = os.path.join(RESULT, name)
@@ -54,4 +54,8 @@ def main():
     return 0
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

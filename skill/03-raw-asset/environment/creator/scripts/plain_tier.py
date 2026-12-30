@@ -136,7 +136,7 @@ def render(bbox, year, out, name, sea='palet-v4'):
     from PIL import Image, ImageDraw, ImageFilter
     from shapely.geometry import shape, box
     import engine as E, types
-    _ksrc = open(f"{SKILL}/05-video-creator/scene/creator/scripts/kit.py").read()
+    _ksrc = open(f"{SKILL}/05-video-creator/scene/creator/scripts/kit.py", encoding="utf-8").read()
     assert "(_d <= 10)" in _ksrc
     _ksrc = _ksrc.replace("(_d <= 10)", "(_d <= 6)")  # wash rapat celah 6px
     K = types.ModuleType("kit_rapat"); sys.modules["kit_rapat"] = K
@@ -170,7 +170,7 @@ def render(bbox, year, out, name, sea='palet-v4'):
     view = E.View(z, tx0, ty(lat1)-1, mosaic, (clon, clat), crop_w)
     # polities for wash layer (separate; plain base gets washes=[])
     bb = box(lon0, lat0, lon1, lat1); washes = []
-    for f in json.load(open(CLIO))["features"]:
+    for f in json.load(open(CLIO, encoding="utf-8"))["features"]:
         p = f["properties"]
         if p["Name"] not in PALETTE: continue
         if not (p["FromYear"] <= year <= p["ToYear"]): continue
@@ -216,7 +216,7 @@ def render(bbox, year, out, name, sea='palet-v4'):
             drawn.append(rname)
     rl.save(f"{out}/rivers-alpha.png")
     # labels.json from locked kota data (both levels, inside bbox)
-    kota = json.load(open(KOTA)); cities = {}
+    kota = json.load(open(KOTA, encoding="utf-8")); cities = {}
     for level in ("region", "tactical"):
         for area in kota[level].values():
             if not isinstance(area, dict) or "kota" not in area: continue
@@ -224,7 +224,7 @@ def render(bbox, year, out, name, sea='palet-v4'):
                 if lon0 <= c[1] <= lon1 and lat0 <= c[2] <= lat1:
                     cities.setdefault(c[0], dict(lon=c[1], lat=c[2], peran=c[3],
                         px=[round(v,1) for v in px_of(bbox, h, c[1], c[2])]))
-    json.dump(cities, open(f"{out}/labels.json","w"), indent=1)
+    json.dump(cities, open(f"{out}/labels.json","w", encoding="utf-8"), indent=1)
     meta = dict(name=name, bbox=bbox, year=year, panel=[PANEL_W, h],
         terrarium_z=z, crop_w_mosaic_px=round(crop_w,1),
         k_downscale=round(float(view.k),3),
@@ -243,7 +243,7 @@ def render(bbox, year, out, name, sea='palet-v4'):
         status="[TEST pending Skipper] plain tier lane E, not locked")
     for fn in ("plain.png","wash-alpha.png","rivers-alpha.png"):
         meta[fn+"_sha256"] = hashlib.sha256(open(f"{out}/{fn}","rb").read()).hexdigest()
-    json.dump(meta, open(f"{out}/meta.json","w"), indent=1)
+    json.dump(meta, open(f"{out}/meta.json","w", encoding="utf-8"), indent=1)
     print(json.dumps(meta))
 
 def main():
@@ -257,7 +257,7 @@ def main():
     a = ap.parse_args()
     if a.preset:
         level = a.preset.split("-")[-1]
-        kota = json.load(open(KOTA))
+        kota = json.load(open(KOTA, encoding="utf-8"))
         bbox = kota[level]["mesopotamia"]["bbox"]; name = a.preset
     else:
         bbox = [float(x) for x in a.bbox.split(",")]; name = a.name
@@ -265,10 +265,14 @@ def main():
     if os.environ.get("MAP_W") != str(PANEL_W):
         env = dict(os.environ, MAP_W=str(PANEL_W), MAP_H=str(h), MAP_S="1",
                    MAP_TILES=TILES, MAP_DATA="/tmp", MAP_OUT="/tmp/plain-out")
-        r = subprocess.run([sys.executable, os.path.abspath(__file__)]+sys.argv[1:],
+        r = subprocess.run([sys.executable, "-X", "utf8", os.path.abspath(__file__)]+sys.argv[1:],
                            env=env)
         sys.exit(r.returncode)
     render(bbox, a.year, a.out, name, sea=a.sea)
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

@@ -411,7 +411,7 @@ def main():
             ([harap] if harap else []), (blok, p4.get("chip"))
 
     # --- CLI: exit code, bukti G-SHOT, deterministik ---
-    cli = [sys.executable, os.path.join(
+    cli = [sys.executable, "-X", "utf8", os.path.join(
         HERE, "..", "creator", "scripts", "plan_ke_beat.py"),
         "--shot-plan", PLAN,
         "--vo-manifest", os.path.join(FX, "vo-manifest.json"),
@@ -423,26 +423,30 @@ def main():
         for out in (out1, out2):
             r = subprocess.run(cli + ["--mode", "uji",
                                       "--out", out],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, encoding="utf-8")
             assert r.returncode == 2, r.stdout + r.stderr
         assert open(out1, "rb").read() == \
             open(out2, "rb").read()  # deterministik
         r = subprocess.run(cli + ["--mode", "final",
                                   "--out", out1],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         assert r.returncode == 1  # final tanpa bukti ditolak
         bukti = os.path.join(td, "bukti.json")
         json.dump({"gate": "G-SHOT", "hasil": "PASS",
                    "stage": "render",
-                   "manifest_sha256": "0" * 64}, open(bukti, "w"))
+                   "manifest_sha256": "0" * 64}, open(bukti, "w", encoding="utf-8"))
         r = subprocess.run(cli + ["--mode", "uji",
                                   "--gshot-bukti", bukti,
                                   "--out", out1],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         assert r.returncode == 1, r.stdout + r.stderr
         assert "bukti G-SHOT ditolak" in r.stderr
     print("PASS test_plan_ke_beat")
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

@@ -64,7 +64,7 @@ TARGET_I, TOL_I, MAX_TP = -16.0, 0.5, -1.0
 
 
 def run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout, r.stderr
 
 
@@ -146,7 +146,7 @@ def parse_srt(text):
 
 def check_srt(srt_path, man, fps):
     problems = []
-    cues, problems = parse_srt(pathlib.Path(srt_path).read_text())
+    cues, problems = parse_srt(pathlib.Path(srt_path).read_text(encoding="utf-8"))
     gap = GAP_FRAMES / fps
     frame = 1.0 / fps
     # kartu detik tetap verbatim boleh kontigu (kartu berganti,
@@ -268,7 +268,7 @@ def check_ass(ass_path, man):
         return [f"ASS file not found: {ass_path}"]
     dialogues = []
     berkotak = False
-    for line in p.read_text().splitlines():
+    for line in p.read_text(encoding="utf-8").splitlines():
         if line.startswith("Style: Plaque,"):
             isi = line.split(",")
             if man.get("jalur_renderer") == "render_frame_peta.py":
@@ -337,7 +337,7 @@ def main():
     def finish(code):
         if a.report:
             pathlib.Path(a.report).write_text(
-                "\n".join(report_lines) + "\n")
+                "\n".join(report_lines) + "\n", encoding="utf-8")
         return code
     if not 0.0 <= a.aac_priming_s <= 0.1:
         emit("cannot run: --aac-priming-s must be within 0..0.1 s "
@@ -353,7 +353,7 @@ def main():
     man = None
     if a.manifest:
         try:
-            man = json.loads(pathlib.Path(a.manifest).read_text())
+            man = json.loads(pathlib.Path(a.manifest).read_text(encoding="utf-8"))
         except Exception as e:
             emit(f"cannot run: manifest unreadable: {e}")
             return finish(2)
@@ -463,7 +463,7 @@ def main():
                 nm("av-duration-diff", "stream durations absent")
             if a.segments:
                 try:
-                    segs = json.loads(pathlib.Path(a.segments).read_text())
+                    segs = json.loads(pathlib.Path(a.segments).read_text(encoding="utf-8"))
                 except Exception as e:
                     emit(f"cannot run: segments unreadable: {e}")
                     return finish(2)
@@ -724,4 +724,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

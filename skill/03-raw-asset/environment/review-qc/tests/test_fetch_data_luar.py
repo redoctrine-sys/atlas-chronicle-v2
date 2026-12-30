@@ -143,32 +143,32 @@ except F.FetchError:
 with tempfile.TemporaryDirectory() as tmp:
     env = dict(os.environ)
     hasil = subprocess.run(
-        [sys.executable, SCRIPT, "--rencana"] + argumen_tujuan(tmp),
-        capture_output=True, text=True, env=env)
+        [sys.executable, "-X", "utf8", SCRIPT, "--rencana"] + argumen_tujuan(tmp),
+        capture_output=True, text=True, env=env, encoding="utf-8")
     assert hasil.returncode == 0, hasil.stderr
     assert "BELUM ADA" in hasil.stdout and "road" in hasil.stdout
     assert "TIDAK DIMINTA" in hasil.stdout  # tile tanpa --tile
     assert os.listdir(tmp) == [], "dry-run menulis file"
 
     hasil = subprocess.run(
-        [sys.executable, SCRIPT] + argumen_tujuan(tmp),
-        capture_output=True, text=True, env=env)
+        [sys.executable, "-X", "utf8", SCRIPT] + argumen_tujuan(tmp),
+        capture_output=True, text=True, env=env, encoding="utf-8")
     assert hasil.returncode == 2, (hasil.returncode, hasil.stdout)
     assert "--izinkan-unduh" in hasil.stderr
     assert os.listdir(tmp) == [], "tanpa flag tetap menulis file"
 
     # road saja + flag: tetap ditolak, tidak ada sumber dikarang.
     hasil = subprocess.run(
-        [sys.executable, SCRIPT, "--izinkan-unduh", "--hanya", "road"]
-        + argumen_tujuan(tmp), capture_output=True, text=True, env=env)
+        [sys.executable, "-X", "utf8", SCRIPT, "--izinkan-unduh", "--hanya", "road"]
+        + argumen_tujuan(tmp), capture_output=True, text=True, env=env, encoding="utf-8")
     assert hasil.returncode == 2 and "BELUM ADA" in hasil.stderr
     assert os.listdir(tmp) == []
 
     # terrarium tanpa set eksplisit + flag: ditolak.
     hasil = subprocess.run(
-        [sys.executable, SCRIPT, "--izinkan-unduh", "--hanya",
+        [sys.executable, "-X", "utf8", SCRIPT, "--izinkan-unduh", "--hanya",
          "terrarium"] + argumen_tujuan(tmp),
-        capture_output=True, text=True, env=env)
+        capture_output=True, text=True, env=env, encoding="utf-8")
     assert hasil.returncode == 2 and "eksplisit" in hasil.stderr
     assert os.listdir(tmp) == []
 

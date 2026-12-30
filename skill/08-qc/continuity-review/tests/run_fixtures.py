@@ -167,12 +167,12 @@ def build_pack(td, sheet_width=1920):
 
 
 def run(manifest_path, script_path=None):
-    args = [sys.executable, "-I",
+    args = [sys.executable, "-X", "utf8", "-I",
             str(ROOT / "review-qc/scripts/manifest_audit.py"),
             "--manifest", str(manifest_path)]
     if script_path:
         args += ["--script", str(script_path)]
-    r = subprocess.run(args, capture_output=True, text=True)
+    r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -186,7 +186,7 @@ def main():
     with tempfile.TemporaryDirectory() as td_s:
         td = pathlib.Path(td_s)
         script = td / "script.md"
-        script.write_text(SCRIPT)
+        script.write_text(SCRIPT, encoding="utf-8", newline="\n")
         counter = [0]
 
         def case(name, expect, mutate=None, mutate_files=None,
@@ -200,7 +200,7 @@ def main():
             if mutate_files:
                 mutate_files(pack)
             p = pack / "frame-manifest.json"
-            p.write_text(json.dumps(man))
+            p.write_text(json.dumps(man), encoding="utf-8", newline="\n")
             code, out = run(p, script if use_script else None)
             ok = code == expect and (needle is None or needle in out)
             check(name, ok, f"exit {code} != {expect}\n{out}")
@@ -419,4 +419,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

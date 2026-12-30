@@ -40,7 +40,7 @@ def aset(d):
     man = [dict(LENGKAP, name=n, status="UJI", status_kunci="UJI")
            for n in ("kartu.png", "still.png", "lembar.png")]
     p = os.path.join(d, "MANIFEST.json")
-    json.dump(man, open(p, "w"))
+    json.dump(man, open(p, "w", encoding="utf-8"))
     return pb.load_assets([p] + [os.path.join(
         RAW, x, "result/MANIFEST.json")
         for x in ("data-sheets", "rel-timeline")])
@@ -167,14 +167,14 @@ def tes_mp4_dan_fase_jeda():
     with tempfile.TemporaryDirectory() as d:
         beats, _ = pb.konversi(dict(KEPALA, beats=BEATS[3:]), None,
                                aset(d), mode="uji")
-        json.dump(beats[0], open(os.path.join(d, "b.json"), "w"))
+        json.dump(beats[0], open(os.path.join(d, "b.json"), "w", encoding="utf-8"))
         out = os.path.join(d, "q.mp4")
-        r = subprocess.run([sys.executable, os.path.join(
+        r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(
             S, "render_frame_peta.py"), "--beat", os.path.join(
                 d, "b.json"), "--out", out], capture_output=True,
-            text=True)
+            text=True, encoding="utf-8")
         assert r.returncode == 0, r.stderr
-        k = json.load(open(out[:-4] + ".deklarasi.json"))
+        k = json.load(open(out[:-4] + ".deklarasi.json", encoding="utf-8"))
         assert [(f["jenis"], f["mulai_detik"], f["selesai_detik"])
                 for f in k["fase_jeda"]] == [
             ("silence", 0.0, 3.0), ("quote", 3.0, 10.0)]
@@ -182,6 +182,10 @@ def tes_mp4_dan_fase_jeda():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     gagal = 0
     for n, f in sorted(globals().copy().items()):
         if n.startswith("tes_"):

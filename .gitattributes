@@ -1,3 +1,7 @@
+# akhir baris sama di semua mesin; aset result/ dicatat sha256-nya, jadi
+# tidak pernah dikonversi
+* text=auto eol=lf
+skill/**/result/** -text
 skill/03-raw-asset/*/result/**/*.png filter=lfs diff=lfs merge=lfs -text
 skill/03-raw-asset/*/result/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 skill/03-raw-asset/*/result/**/*.jpeg filter=lfs diff=lfs merge=lfs -text

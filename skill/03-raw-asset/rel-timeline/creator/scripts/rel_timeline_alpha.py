@@ -36,6 +36,10 @@ def composite(alpha):
     return out.convert('RGB')
 
 if __name__ == '__main__':
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     alpha = render_alpha(sys.argv[1]); alpha.save(sys.argv[2])
     if len(sys.argv) > 3: composite(alpha).save(sys.argv[3])
     print('ok', sys.argv[2])

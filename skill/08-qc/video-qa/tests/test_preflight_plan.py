@@ -27,11 +27,11 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         d = pathlib.Path(tmp)
         (d / "plan.json").write_text(json.dumps(
-            {"blok": "B2", "beats": [{"kode": "X", "peran": "peta"}]}))
+            {"blok": "B2", "beats": [{"kode": "X", "peran": "peta"}]}), encoding="utf-8", newline="\n")
         rc, out = jalan(d)
         assert rc == 3 and "TIDAK DIUKUR X: tanpa deklarasi" in out, out
         assert "0 FAIL" in out, out
-        (d / "X.deklarasi.json").write_text(json.dumps({"kode": "X"}))
+        (d / "X.deklarasi.json").write_text(json.dumps({"kode": "X"}), encoding="utf-8", newline="\n")
         # cacat sengaja: laut biru superseded
         Image.new("RGB", (1920, 1080), (172, 199, 217)).save(d / "X.png")
         rc, out = jalan(d)
@@ -45,6 +45,10 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()
 
 

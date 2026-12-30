@@ -21,17 +21,17 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         td = pathlib.Path(tmp)
         write_tree(td)
-        man = json.loads((td / "assembly-manifest.json").read_text()) \
+        man = json.loads((td / "assembly-manifest.json").read_text(encoding="utf-8")) \
             if (td / "assembly-manifest.json").exists() else None
         assert man, "fixture tanpa manifest.json"
         lama = man.pop("segments")
-        (td / "tanpa.json").write_text(json.dumps(man))
+        (td / "tanpa.json").write_text(json.dumps(man), encoding="utf-8", newline="\n")
         rc, out = run(TULIS, "--manifest", str(td / "tanpa.json"),
                       "--segmen", str(td / "seg/B01.mp4"),
                       "--segmen", str(td / "seg/B02.mp4"),
                       "--out", str(td / "baru.json"))
         assert rc == 0, out
-        baru = json.loads((td / "baru.json").read_text())["segments"]
+        baru = json.loads((td / "baru.json").read_text(encoding="utf-8"))["segments"]
         for a, b in zip(lama, baru):
             for k in ("sha256", "frames", "durasi_s", "onset_s",
                       "width", "height", "fps"):
@@ -45,19 +45,19 @@ def main():
         # R-25: pembuka rel_blok dari deklarasi render menggantikan
         # rel_in; tanpa bukti render, atau di detik lain, tetap FAIL
         def cek(ubah_dek, onset=None):
-            m = json.loads((td / "baru.json").read_text())
+            m = json.loads((td / "baru.json").read_text(encoding="utf-8"))
             blok = [b for a in m["acts"] for b in a["blocks"]][1]
             blok.pop("rel_in")
             seg = next(s for s in m["segments"]
                        if abs(s["onset_s"] - blok["onset_s"]) < 0.05)
-            d = json.loads((td / seg["deklarasi"]).read_text())
+            d = json.loads((td / seg["deklarasi"]).read_text(encoding="utf-8"))
             d.update(ubah_dek(blok["id"]))
-            (td / "seg/R.deklarasi.json").write_text(json.dumps(d))
+            (td / "seg/R.deklarasi.json").write_text(json.dumps(d), encoding="utf-8", newline="\n")
             seg["deklarasi"] = "seg/R.deklarasi.json"
             seg.pop("deklarasi_sha256", None)
             if onset is not None:
                 blok["onset_s"] += onset
-            (td / "r.json").write_text(json.dumps(m))
+            (td / "r.json").write_text(json.dumps(m), encoding="utf-8", newline="\n")
             return run("review-qc/scripts/manifest_check.py",
                        "--manifest", str(td / "r.json"),
                        "--script", str(td / "script.md"),
@@ -78,18 +78,18 @@ def main():
         # label AI: di deskripsi dan kartu kredit bila ada still
         # generatif, tidak digambar di frame
         def label(ubah_dek, *teks):
-            m = json.loads((td / "baru.json").read_text())
+            m = json.loads((td / "baru.json").read_text(encoding="utf-8"))
             seg = m["segments"][0]
-            d = json.loads((td / seg["deklarasi"]).read_text())
+            d = json.loads((td / seg["deklarasi"]).read_text(encoding="utf-8"))
             d.update(ubah_dek)
-            (td / "seg/A.deklarasi.json").write_text(json.dumps(d))
+            (td / "seg/A.deklarasi.json").write_text(json.dumps(d), encoding="utf-8", newline="\n")
             seg["deklarasi"] = "seg/A.deklarasi.json"
             seg.pop("deklarasi_sha256", None)
             for nama, isi in zip(("d.txt", "k.txt"), teks):
-                (td / nama).write_text(isi)
+                (td / nama).write_text(isi, encoding="utf-8", newline="\n")
             m.setdefault("audio", {}).update(
                 description="d.txt", credit_card="k.txt")
-            (td / "a.json").write_text(json.dumps(m))
+            (td / "a.json").write_text(json.dumps(m), encoding="utf-8", newline="\n")
             return run("review-qc/scripts/manifest_check.py",
                        "--manifest", str(td / "a.json"),
                        "--script", str(td / "script.md"),
@@ -112,7 +112,7 @@ def main():
                         str(td / "seg/G.png")], check=True)
         (td / "seg/G.png").rename(td / "seg/G.mp4")
         (td / "seg/G.deklarasi.json").write_text(
-            json.dumps({"subtitle_terbakar": False}))
+            json.dumps({"subtitle_terbakar": False}), encoding="utf-8", newline="\n")
         rc, out = run(TULIS, "--manifest", str(td / "tanpa.json"),
                       "--segmen", str(td / "seg/G.mp4"),
                       "--out", str(td / "x.json"))
@@ -123,4 +123,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

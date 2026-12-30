@@ -40,7 +40,7 @@ assert abs(R.aspek_bbox(bbw) - 16 / 9) < 1e-9
 import palet_v4_grade as G
 asal = json.load(open(os.path.join(
     ENV, "result/base-map/"
-    "20261227-baghdad-environment-base-map-palet-v4-asal-aset.json")))
+    "20261227-baghdad-environment-base-map-palet-v4-asal-aset.json"), encoding="utf-8"))
 resep = asal["resep"]
 assert [list(map(float, c)) for c in PALET_V4["ramp_rgb"]] == resep["ramp_rgb"]
 assert list(map(float, PALET_V4["sea"])) == resep["sea"]
@@ -148,8 +148,8 @@ def zip_sungai_sintetis(path):
 
 def jalankan_cli(args):
     return subprocess.run(
-        [sys.executable, os.path.join(SCRIPTS, "render_panel_dem.py")]
-        + args, capture_output=True, text=True)
+        [sys.executable, "-X", "utf8", os.path.join(SCRIPTS, "render_panel_dem.py")]
+        + args, capture_output=True, text=True, encoding="utf-8")
 
 
 with tempfile.TemporaryDirectory() as td:
@@ -168,7 +168,7 @@ with tempfile.TemporaryDirectory() as td:
             "--tiles-dir", tiles_dir, "--rivers-zip", rivers]
     r = jalankan_cli(args)
     assert r.returncode == 0, r.stderr + r.stdout
-    meta = json.load(open(os.path.join(td, "panel-uji.meta.json")))
+    meta = json.load(open(os.path.join(td, "panel-uji.meta.json"), encoding="utf-8"))
     assert meta["skema"] == "panel-dem/1" and meta["status"] == "UJI"
     assert meta["jenis_base"] == "polos" and meta["resep"] == "palet-v4"
     assert meta["frame_km_panel"] == 12 * 93 and meta["panel_px"] == [512, 288]
@@ -229,7 +229,7 @@ with tempfile.TemporaryDirectory() as td:
                        "--lebar", "512", "--tiles-dir", tiles2,
                        "--rivers-zip", rivers])
     assert rk.returncode == 0, rk.stderr + rk.stdout
-    metak = json.load(open(os.path.join(td, "kaspia-uji.meta.json")))
+    metak = json.load(open(os.path.join(td, "kaspia-uji.meta.json"), encoding="utf-8"))
     assert metak["statistik"]["sea_frac"] > 0.05, metak["statistik"]
     pusat_px = np.asarray(Image.open(outk)).astype(int)[144, 256]
     assert all(abs(int(pusat_px[i]) - [204, 195, 169][i]) <= 16
@@ -250,7 +250,7 @@ with tempfile.TemporaryDirectory() as td:
          "--rivers-zip", rivers, "--kompat-world-mercator",
          "--vonis", "vonis uji sintetis"])
     assert rw.returncode == 0, rw.stderr + rw.stdout
-    metaw = json.load(open(os.path.join(td, "world-uji.meta.json")))
+    metaw = json.load(open(os.path.join(td, "world-uji.meta.json"), encoding="utf-8"))
     assert metaw["skema"] == "panel-world-mercator/1"
     assert metaw["skema_panel_dem"] == "panel-dem/1"
     assert metaw["status"] == "UJI" and metaw["span_deg"] == 360.0

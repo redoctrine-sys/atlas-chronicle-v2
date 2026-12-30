@@ -34,8 +34,8 @@ def main():
     assert tak_diukur(plan, {"cue_sfx": []}) is None
     with tempfile.TemporaryDirectory() as d:
         p = pathlib.Path(d)
-        (p / "plan.json").write_text(json.dumps({"beats": [{"kode": "X"}]}))
-        (p / "beat.json").write_text(json.dumps({"beats": [{"kode": "X"}]}))
+        (p / "plan.json").write_text(json.dumps({"beats": [{"kode": "X"}]}), encoding="utf-8", newline="\n")
+        (p / "beat.json").write_text(json.dumps({"beats": [{"kode": "X"}]}), encoding="utf-8", newline="\n")
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             rc = utama(["--plan", str(p / "plan.json"),
@@ -43,7 +43,7 @@ def main():
         assert "TIDAK DIUKUR X" in out.getvalue() and rc != 0, out.getvalue()
         # beat plan yang tidak diberikan juga bukan lulus (R-41)
         (p / "plan.json").write_text(json.dumps(
-            {"beats": [{"kode": "X"}, {"kode": "Y"}]}))
+            {"beats": [{"kode": "X"}, {"kode": "Y"}]}), encoding="utf-8", newline="\n")
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             utama(["--plan", str(p / "plan.json"),
@@ -53,4 +53,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

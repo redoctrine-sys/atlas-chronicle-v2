@@ -179,7 +179,7 @@ for bayar, harus in (("B1-99", True), ("nanti", True),
 # lintas blok: dicek ke plan blok pembayarnya (--plan-lain)
 with tempfile.TemporaryDirectory() as td:
     p = os.path.join(td, "b24.json")
-    with open(p, "w") as f:
+    with open(p, "w", encoding="utf-8") as f:
         json.dump({"beats": [{"kode": "B24-14",
                               "payoff": {"janji_id": "j"}},
                              {"kode": "B24-15"}]}, f)

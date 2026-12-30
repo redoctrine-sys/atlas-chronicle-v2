@@ -293,7 +293,7 @@ def main(polos=False):
         if not os.path.exists(dst):
             os.symlink(src_path, dst)
 
-    src = open(f"{PETA_REPO}/render_peta_dunia_1204_v4.py").read()
+    src = open(f"{PETA_REPO}/render_peta_dunia_1204_v4.py", encoding="utf-8").read()
     src = patch_renderer(src)
     cut = src.index('import sys\nif "--borderless-only"')
     for sisa in ("Byzantium partitioned", "Byzantine partition",
@@ -457,4 +457,8 @@ def main(polos=False):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main(polos="--polos" in sys.argv[1:])

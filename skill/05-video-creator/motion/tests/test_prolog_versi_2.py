@@ -104,6 +104,10 @@ def tes_nama_token_perisai():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     for nama, f in list(globals().items()):
         if nama.startswith("tes_"):
             f()

@@ -3,131 +3,5253 @@
  "_status": "UJI, dipakai semua blok selain model prolog terkunci (Skipper 2026-12-29 12:04-12:10 WIB)",
  "_baca": "zaman = rentang tahun yang dibuktikan sumber, bukan tahun berdiri. Tahun beat di dalam status reruntuhan/belum-ada ditolak; tahun yang tidak tercakup atau kota tanpa zaman = belum-dicek. alam.lingkar = batas kasar untuk menaruh nama, bukan batas wilayah. Halaman sumber dibaca 2026-12-29.",
  "kota": {
-  "Cairo": {"lonlat": [31.24, 30.05], "peran": "cerita", "zaman": [{"dari": 1171, "sampai": 1350, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Cairo", "isi": "kedudukan Ayyubiyah lalu Mamluk sejak 1250; pusat ilmu dan persimpangan dagang"}]},
-  "Mecca": {"lonlat": [39.83, 21.42], "peran": "cerita", "zaman": [{"dari": 1250, "sampai": 1349, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Abu_Numayy_I", "isi": "diperintah emir sejak 1250, haji berlangsung 1261 dan 1269"}]},
-  "Dali": {"lonlat": [100.17, 25.7], "peran": "penting", "zaman": [{"dari": 937, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Dali_Kingdom", "isi": "ibu kota kerajaan Dali 937-1253; keluarga Duan tetap berkedudukan di Dali di bawah Mongol"}]},
-  "Chengdu": {"lonlat": [104.07, 30.66], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1241, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Sichuan_anti-Mongol_fortresses", "isi": "direbut Mongol lagi 1241, pusat Sichuan pindah ke Chongqing; keadaan sesudahnya belum terbukti"}]},
-  "Baghdad": {"lonlat": [44.36, 33.31], "peran": "penting", "zaman": [{"dari": 1100, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm", "isi": "pengepungan 1258 atas kota yang dihuni"}]},
-  "Damascus": {"lonlat": [36.29, 33.51], "peran": "cerita", "zaman": [{"dari": 1250, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Damascus", "isi": "ibu kota Ayyubiyah 1250-1260, lalu ibu kota provinsi Mamluk"}]},
-  "Mosul": {"lonlat": [43.13, 36.34], "peran": "cerita", "zaman": [{"dari": 1220, "sampai": 1262, "status": "hidup"}, {"dari": 1262, "sampai": 1300, "status": "menurun", "catatan": "direbut dan dihancurkan Mongol 1262"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Mosul", "isi": "kota makmur di bawah Lu'lu', tunduk 1258, dihancurkan 1262"}]},
-  "Basra": {"lonlat": [47.78, 30.51], "peran": "cerita", "zaman": [{"dari": 1122, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Basra", "isi": "menyerah kepada Mongol 1258; situsnya di Shatt al-Arab sejak akhir abad ke-10"}]},
-  "Isfahan": {"lonlat": [51.68, 32.65], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1330, "status": "menurun", "catatan": "mundur; 1327 sebagian besar sudah rusak"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Isfahan", "isi": "'temporarily declined'; Ibnu Battuta 1327"}]},
-  "Jerusalem": {"lonlat": [35.21, 31.77], "peran": "tambahan", "zaman": [{"dari": 1244, "sampai": 1300, "status": "menurun", "catatan": "sesudah serbuan Khwarazmia 1244 tinggal sekitar 2.000 orang"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/History_of_Jerusalem_during_the_Middle_Ages", "isi": "1244 dan kota kecil di bawah Mamluk"}]},
-  "Aleppo": {"lonlat": [37.16, 36.2], "peran": "tambahan", "zaman": [{"dari": 1183, "sampai": 1260, "status": "hidup"}, {"dari": 1260, "sampai": 1300, "status": "menurun", "catatan": "direbut Mongol 24 Januari 1260"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Aleppo", "isi": "kedudukan an-Nasir Yusuf sampai 1260"}]},
-  "Edessa": {"lonlat": [38.79, 37.16], "peran": "tambahan", "zaman": [{"dari": 1100, "sampai": 1260, "status": "hidup"}, {"dari": 1260, "sampai": 1300, "status": "menurun", "catatan": "sesudah tunduk 1260 kota hampir kosong"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/History_of_Urfa", "isi": "tunduk 1260; penduduk pergi, hanya pengembara Turkmen"}]},
-  "Maragha": {"lonlat": [46.24, 37.39], "peran": "cerita", "alias": ["Maragheh"], "zaman": [{"dari": 1225, "sampai": 1306, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Maragheh", "isi": "ibu kota Ilkhan 1256-1265, observatorium al-Tusi"}]},
-  "Kermanshah": {"lonlat": [47.07, 34.31], "peran": "tambahan", "zaman": [{"dari": 1200, "sampai": 1257, "status": "hidup"}, {"dari": 1257, "sampai": 1300, "status": "menurun", "catatan": "dijarah Hulagu Desember 1257"}], "sumber": [{"url": "https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm", "isi": "'Kirmanshahan' dijarah 1257"}, {"url": "https://en.wikipedia.org/wiki/Kermanshah", "isi": "dijarah 1257"}]},
-  "Shiraz": {"lonlat": [52.53, 29.59], "peran": "tambahan", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Shiraz", "isi": "selamat dari Mongol, pusat sastra abad ke-13"}]},
-  "Tabriz": {"lonlat": [46.3, 38.07], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1330, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Tabriz", "isi": "ibu kota Ilkhan sejak 1265, kota kaya bagi pengunjung abad ke-13"}]},
-  "Hamadan": {"lonlat": [48.51, 34.8], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1221, "status": "hidup"}, {"dari": 1221, "sampai": 1300, "status": "menurun", "catatan": "hancur 1221 dan 1224; permukiman baru di utara, markas Hulagu 1257"}], "sumber": [{"url": "https://iranicaonline.org/articles/hamadan-vi", "isi": "dihancurkan 1221 dan 1224, 'New Hamadan', Hulagu berkemah 1257"}, {"url": "https://en.wikipedia.org/wiki/Hamadan", "isi": "dihancurkan 1220"}]},
-  "Raqqa": {"lonlat": [39.01, 35.95], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1259, "status": "hidup"}, {"dari": 1260, "sampai": 1300, "status": "reruntuhan", "catatan": "hancur dalam serbuan 1260-an; penghuni terakhir reruntuhan dibunuh 1288"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Raqqa", "isi": "'destroyed during the 1260s Mongol invasions'"}]},
-  "Anah": {"lonlat": [41.99, 34.37], "peran": "cerita", "zaman": [{"dari": 900, "sampai": 1400, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Anah", "isi": "kota dagang makmur selama masa Islam, abad ke-14 kedudukan katolikos"}]},
-  "Hit": {"lonlat": [42.83, 33.65], "peran": "cerita", "zaman": [{"dari": 950, "sampai": 1400, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Hit,_Iraq", "isi": "makmur di Abad Pertengahan; Mustawfi abad ke-14 mencatat 30 desa bawahannya"}]},
-  "Anbar": {"lonlat": [43.72, 33.38], "peran": "cerita", "zaman": [{"dari": 1000, "sampai": 1262, "status": "hidup"}, {"dari": 1262, "sampai": 1350, "status": "menurun", "catatan": "dijarah Mongol 1262, tetap pusat administrasi Ilkhan"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Anbar_(town)", "isi": "dijarah 1262, bertahan sampai abad ke-14"}]},
-  "Kirkuk": {"lonlat": [44.39, 35.47], "peran": "cerita", "zaman": [{"dari": 1014, "sampai": 1336, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Kirkuk", "isi": "kota di bawah Seljuk, Abbasiyah, lalu Ilkhan"}]},
-  "Tikrit": {"lonlat": [43.68, 34.6], "peran": "cerita", "zaman": [{"dari": 1089, "sampai": 1393, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Tikrit", "isi": "pusat Ortodoks Suriah sampai dihancurkan Timur 1393"}]},
-  "Samarra": {"lonlat": [43.87, 34.2], "peran": "cerita", "zaman": [{"dari": 1100, "sampai": 1300, "status": "menurun", "catatan": "kehilangan peran dagang, tetap kota ziarah"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Samarra", "isi": "'lost its importance as a trading town' abad 12-13"}]},
-  "Wasit": {"lonlat": [46.3, 32.19], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1500, "status": "hidup"}], "sumber": [{"url": "https://www.jewishvirtuallibrary.org/wasit", "isi": "'still a flourishing community in the 13th century', runtuh abad ke-16"}, {"url": "https://en.wikipedia.org/wiki/Wasit,_Iraq", "isi": "ditinggalkan abad ke-16"}]},
-  "Kufa": {"lonlat": [44.4, 32.03], "peran": "cerita", "zaman": [{"dari": 1050, "sampai": 1300, "status": "menurun", "catatan": "menyusut sejak abad ke-11; 1258 menjadi tujuan pengungsi"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Kufa", "isi": "'eventually shrank and lost its importance'"}, {"url": "https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm", "isi": "'Others fled to Hilla and Kufa'"}]},
-  "Hillah": {"lonlat": [44.43, 32.47], "peran": "cerita", "zaman": [{"dari": 1101, "sampai": 1410, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Hillah", "isi": "berdiri 1101, selamat 1258"}]},
-  "Karbala": {"lonlat": [44.02, 32.62], "peran": "cerita", "zaman": [{"dari": 1086, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Karbala", "isi": "dibangun kembali 1086, di bawah Mongol sesudah 1258"}]},
-  "Najaf": {"lonlat": [44.34, 31.99], "peran": "cerita", "zaman": [{"dari": 1050, "sampai": 1350, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Najaf", "isi": "pusat belajar sejak abad ke-11; Ibnu Battuta: 'well peopled'"}]},
-  "Shushtar": {"lonlat": [48.86, 32.05], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1430, "status": "hidup"}], "sumber": [{"url": "https://www.iranicaonline.org/articles/ahvaz/i_history/", "isi": "dikepung Jalal al-Din 1225"}, {"url": "https://en.wikipedia.org/wiki/Shushtar", "isi": "dikunjungi Ibnu Battuta; sutra dicatat sekitar 1430"}]},
-  "Dezful": {"lonlat": [48.42, 32.38], "peran": "cerita", "zaman": [{"dari": 1100, "sampai": 1400, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Dezful", "isi": "nama dipakai sejak abad ke-12, jembatannya dicatat abad ke-14"}]},
-  "Ahvaz": {"lonlat": [48.67, 31.32], "peran": "cerita", "zaman": [{"dari": 1180, "sampai": 1400, "status": "reruntuhan", "catatan": "akhir abad ke-12 sudah ditinggalkan penduduknya, kemudian tinggal desa"}], "sumber": [{"url": "https://www.iranicaonline.org/articles/ahvaz/i_history/", "isi": "'had become depopulated and Askar Mokram had supplanted it'"}]},
-  "Amarah": {"lonlat": [47.14, 31.84], "peran": "cerita", "zaman": [{"dari": 0, "sampai": 1859, "status": "belum-ada"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Amarah", "isi": "berdiri 1860-an sebagai pos militer Utsmani"}]},
-  "Kut": {"lonlat": [45.82, 32.51], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1800, "status": "reruntuhan", "catatan": "di situsnya Madharaya, sudah reruntuhan awal 1200-an"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Kut", "isi": "Yaqut: Madharaya reruntuhan"}]},
-  "Rayy": {"lonlat": [51.44, 35.59], "peran": "cerita", "zaman": [{"dari": 1220, "sampai": 1400, "status": "reruntuhan", "catatan": "hancur dan ditinggalkan sesudah serbuan Mongol"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Rey,_Iran", "isi": "'severely destructed ... abandoned'"}]},
-  "Ilam": {"lonlat": [46.42, 33.64], "peran": "cerita", "zaman": [], "sumber": [{"url": "https://en.wikipedia.org/wiki/Ilam,_Iran", "isi": "tidak memuat kota sebelum abad ke-20: belum terbukti"}]},
-  "Constantinople": {"lonlat": [28.98, 41.01], "peran": "penting", "zaman": [{"dari": 1100, "sampai": 1453, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Nicaea", "isi": "di tangan Latin sejak 1204, direbut kembali 1261"}]},
-  "Adrianople": {"lonlat": [26.56, 41.68], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1360, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Edirne", "isi": "diperebutkan 1205-1230"}]},
-  "Nicaea": {"lonlat": [29.72, 40.43], "peran": "cerita", "zaman": [{"dari": 1204, "sampai": 1330, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Nicaea", "isi": "ibu kota Kekaisaran Nicaea sampai 1261"}]},
-  "Angora": {"lonlat": [32.86, 39.93], "peran": "cerita", "zaman": [{"dari": 1143, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Ankara", "isi": "Seljuk sejak 1143, disebut Angora"}]},
-  "Iconium": {"lonlat": [32.48, 37.87], "peran": "cerita", "zaman": [{"dari": 1100, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Konya", "isi": "ibu kota Rum, dikenal sebagai Iconium"}]},
-  "Antioch": {"lonlat": [36.16, 36.2], "peran": "cerita", "zaman": [{"dari": 1098, "sampai": 1268, "status": "hidup"}, {"dari": 1269, "sampai": 1430, "status": "menurun", "catatan": "dihancurkan Baybars 1268"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Antioch", "isi": "kepangeranan Latin 1098-1268"}]},
-  "Belgrade": {"lonlat": [20.46, 44.82], "peran": "tambahan", "zaman": [{"dari": 1280, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Belgrade", "isi": "ibu kota Syrmia sejak 1284; sebelum itu belum dicek"}]},
-  "Tarnovo": {"lonlat": [25.62, 43.08], "peran": "tambahan", "zaman": [{"dari": 1185, "sampai": 1393, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Veliko_Tarnovo", "isi": "ibu kota Bulgaria 1185-1393"}]},
-  "Thessalonica": {"lonlat": [22.94, 40.64], "peran": "tambahan", "zaman": [{"dari": 1204, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Thessaloniki", "isi": "kerajaan Latin 1204, Epirus 1224, Nicaea 1246"}]},
-  "Athens": {"lonlat": [23.73, 37.98], "peran": "tambahan", "zaman": [{"dari": 1204, "sampai": 1458, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Athens", "isi": "Kadipaten Athena"}]},
-  "Trebizond": {"lonlat": [39.72, 41.0], "peran": "tambahan", "zaman": [{"dari": 1204, "sampai": 1461, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Trabzon", "isi": "ibu kota Kekaisaran Trebizond"}]},
-  "Caesarea": {"lonlat": [35.48, 38.72], "peran": "tambahan", "zaman": [{"dari": 1178, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Kayseri", "isi": "kota kedua Rum, direbut Mongol 1243"}]},
-  "Christoupolis": {"lonlat": [24.41, 40.94], "peran": "cerita", "alias": ["Kavala"], "zaman": [{"dari": 1204, "sampai": 1390, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Kavala", "isi": "nama abad ke-13; Kavala nama belakangan"}]},
-  "Didymoteicho": {"lonlat": [26.5, 41.35], "peran": "cerita", "zaman": [{"dari": 1204, "sampai": 1360, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Didymoteicho", "isi": "berpindah tangan 1205-1243"}]},
-  "Gallipoli": {"lonlat": [26.67, 40.41], "peran": "cerita", "zaman": [{"dari": 1204, "sampai": 1356, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Gallipoli", "isi": "Venezia 1204-1235, lalu Bizantium"}]},
-  "Nicomedia": {"lonlat": [29.92, 40.77], "peran": "cerita", "zaman": [{"dari": 1204, "sampai": 1330, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Nicomedia", "isi": "Latin sesudah 1204, lalu Bizantium lebih dari seabad"}]},
-  "Prusa": {"lonlat": [29.06, 40.19], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1326, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Bursa", "isi": "dikenal sebagai Prusa, direbut Utsmani 1326"}]},
-  "Anchialos": {"lonlat": [27.65, 42.56], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1366, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Pomorie", "isi": "berpindah tangan sampai direbut 1366"}]},
-  "Varna": {"lonlat": [27.91, 43.21], "peran": "cerita", "zaman": [{"dari": 1201, "sampai": 1390, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Varna,_Bulgaria", "isi": "direbut Kaloyan 1201, pelabuhan dagang sesudah 1261"}]},
-  "Philippopolis": {"lonlat": [24.75, 42.15], "peran": "cerita", "zaman": [{"dari": 1206, "sampai": 1360, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Plovdiv", "isi": "dibangun lagi sesudah 1206, ibu kota kadipaten 1219"}]},
-  "Serres": {"lonlat": [23.55, 41.09], "peran": "cerita", "zaman": [{"dari": 1205, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Serres", "isi": "direbut 1205, Nicaea 1246"}]},
-  "Dorylaeum": {"lonlat": [30.52, 39.78], "peran": "cerita", "zaman": [], "sumber": [{"url": "https://en.wikipedia.org/wiki/Dorylaeum", "isi": "keuskupan terakhir disebut abad ke-12; abad ke-13 belum terbukti"}]},
-  "Kutahya": {"lonlat": [29.98, 39.42], "peran": "cerita", "zaman": [{"dari": 1233, "sampai": 1400, "status": "hidup"}], "sumber": [{"url": "https://islamansiklopedisi.org.tr/kutahya", "isi": "direbut kembali Kayqubad I 1233, prasasti 1234"}]},
-  "Pergamon": {"lonlat": [27.18, 39.13], "peran": "cerita", "zaman": [{"dari": 1204, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Pergamon", "isi": "bagian Nicaea, dikunjungi Theodore II 1250"}]},
-  "Cyzicus": {"lonlat": [27.89, 40.39], "peran": "cerita", "zaman": [{"dari": 1063, "sampai": 1900, "status": "reruntuhan", "catatan": "rusak gempa 1063, penduduk pindah ke Artake"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Cyzicus", "isi": "ditinggalkan abad ke-11"}]},
-  "London": {"lonlat": [-0.13, 51.51], "peran": "penting", "zaman": [{"dari": 1100, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/London", "isi": "ibu kota sejak abad 12-13"}]},
-  "Paris": {"lonlat": [2.35, 48.85], "peran": "penting", "zaman": [{"dari": 1180, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Paris", "isi": "ibu kota Prancis akhir abad ke-12"}]},
-  "Bristol": {"lonlat": [-2.59, 51.45], "peran": "cerita", "zaman": [{"dari": 1100, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Bristol", "isi": "kota berkastel masa Norman"}]},
-  "Rouen": {"lonlat": [1.1, 49.44], "peran": "cerita", "zaman": [{"dari": 1150, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Rouen", "isi": "piagam 1150, makmur abad ke-13"}]},
-  "Bordeaux": {"lonlat": [-0.58, 44.84], "peran": "cerita", "zaman": [{"dari": 1150, "sampai": 1450, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Bordeaux", "isi": "berkembang abad 12-15"}]},
-  "Cologne": {"lonlat": [6.96, 50.94], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Cologne", "isi": "50.000 penduduk menjelang 1300"}]},
-  "Venice": {"lonlat": [12.34, 45.44], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Venice", "isi": "kota termakmur Eropa akhir abad ke-13"}]},
-  "Lyon": {"lonlat": [4.83, 45.76], "peran": "tambahan", "zaman": [{"dari": 1200, "sampai": 1312, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Lyon", "isi": "1269 disebut, masuk Prancis 1312"}]},
-  "Bruges": {"lonlat": [3.22, 51.21], "peran": "tambahan", "zaman": [{"dari": 1128, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Bruges", "isi": "piagam 1128"}]},
-  "Prague": {"lonlat": [14.42, 50.07], "peran": "tambahan", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Prague", "isi": "Mala Strana didirikan 1257"}]},
-  "Milan": {"lonlat": [9.19, 45.46], "peran": "tambahan", "zaman": [{"dari": 1183, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Milan", "isi": "salah satu kota terbesar Eropa sesudah 1183"}]},
-  "Amiens": {"lonlat": [2.3, 49.89], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Amiens", "isi": "katedral abad ke-13"}]},
-  "Caen": {"lonlat": [-0.37, 49.18], "peran": "cerita", "zaman": [{"dari": 1060, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Caen", "isi": "pusat istana adipati"}]},
-  "Beauvais": {"lonlat": [2.08, 49.43], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Beauvais", "isi": "katedral dimulai 1247"}]},
-  "Ghent": {"lonlat": [3.72, 51.05], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Ghent", "isi": "terbesar kedua di utara Alpen abad ke-13"}]},
-  "Lille": {"lonlat": [3.06, 50.63], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Lille", "isi": "sekitar 10.000 penduduk awal abad ke-13"}]},
-  "Reims": {"lonlat": [4.03, 49.26], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Reims", "isi": "gereja abad ke-13"}]},
-  "Troyes": {"lonlat": [4.07, 48.3], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Troyes", "isi": "masuk domain raja 1285"}]},
-  "Auxerre": {"lonlat": [3.57, 47.8], "peran": "cerita", "zaman": [{"dari": 1100, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Auxerre", "isi": "komune sejak abad ke-12"}]},
-  "Orléans": {"lonlat": [1.91, 47.9], "peran": "cerita", "zaman": [{"dari": 1108, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Orl%C3%A9ans", "isi": "penobatan 1108, jembatan 1140"}]},
-  "Chartres": {"lonlat": [1.49, 48.44], "peran": "cerita", "zaman": [{"dari": 1193, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Chartres", "isi": "katedral 1193-1250"}]},
-  "Dijon": {"lonlat": [5.04, 47.32], "peran": "cerita", "zaman": [{"dari": 1015, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Dijon", "isi": "kedudukan adipati Burgundia"}]},
-  "Metz": {"lonlat": [6.18, 49.12], "peran": "cerita", "zaman": [{"dari": 1100, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Metz", "isi": "republik sejak abad ke-12"}]},
-  "Nantes": {"lonlat": [-1.55, 47.22], "peran": "cerita", "zaman": [{"dari": 1100, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Nantes", "isi": "diperebutkan sampai awal abad ke-13"}]},
-  "Tours": {"lonlat": [0.69, 47.39], "peran": "cerita", "zaman": [{"dari": 1170, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Tours", "isi": "katedral sejak 1170"}]},
-  "Le Mans": {"lonlat": [0.2, 48.01], "peran": "cerita", "zaman": [{"dari": 1050, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Le_Mans", "isi": "diperebutkan abad ke-11, milik raja Prancis abad ke-13"}]},
-  "Bourges": {"lonlat": [2.4, 47.08], "peran": "cerita", "zaman": [{"dari": 1195, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Bourges", "isi": "katedral akhir abad ke-12"}]},
-  "Strasbourg": {"lonlat": [7.75, 48.57], "peran": "cerita", "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}], "sumber": [{"url": "https://en.wikipedia.org/wiki/Strasbourg", "isi": "kota bebas 1262"}]}
+  "Cairo": {
+   "lonlat": [
+    31.24,
+    30.05
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1171,
+     "sampai": 1350,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cairo",
+     "isi": "kedudukan Ayyubiyah lalu Mamluk sejak 1250; pusat ilmu dan persimpangan dagang"
+    }
+   ]
+  },
+  "Mecca": {
+   "lonlat": [
+    39.83,
+    21.42
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1250,
+     "sampai": 1349,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Abu_Numayy_I",
+     "isi": "diperintah emir sejak 1250, haji berlangsung 1261 dan 1269"
+    }
+   ]
+  },
+  "Dali": {
+   "lonlat": [
+    100.17,
+    25.7
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 937,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dali_Kingdom",
+     "isi": "ibu kota kerajaan Dali 937-1253; keluarga Duan tetap berkedudukan di Dali di bawah Mongol"
+    }
+   ]
+  },
+  "Chengdu": {
+   "lonlat": [
+    104.07,
+    30.66
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1241,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Sichuan_anti-Mongol_fortresses",
+     "isi": "direbut Mongol lagi 1241, pusat Sichuan pindah ke Chongqing; keadaan sesudahnya belum terbukti"
+    }
+   ]
+  },
+  "Baghdad": {
+   "lonlat": [
+    44.36,
+    33.31
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm",
+     "isi": "pengepungan 1258 atas kota yang dihuni"
+    }
+   ]
+  },
+  "Damascus": {
+   "lonlat": [
+    36.29,
+    33.51
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1250,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Damascus",
+     "isi": "ibu kota Ayyubiyah 1250-1260, lalu ibu kota provinsi Mamluk"
+    }
+   ]
+  },
+  "Mosul": {
+   "lonlat": [
+    43.13,
+    36.34
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1220,
+     "sampai": 1262,
+     "status": "hidup"
+    },
+    {
+     "dari": 1262,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "direbut dan dihancurkan Mongol 1262"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Mosul",
+     "isi": "kota makmur di bawah Lu'lu', tunduk 1258, dihancurkan 1262"
+    }
+   ]
+  },
+  "Basra": {
+   "lonlat": [
+    47.78,
+    30.51
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1122,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Basra",
+     "isi": "menyerah kepada Mongol 1258; situsnya di Shatt al-Arab sejak akhir abad ke-10"
+    }
+   ]
+  },
+  "Isfahan": {
+   "lonlat": [
+    51.68,
+    32.65
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1330,
+     "status": "menurun",
+     "catatan": "mundur; 1327 sebagian besar sudah rusak"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Isfahan",
+     "isi": "'temporarily declined'; Ibnu Battuta 1327"
+    }
+   ]
+  },
+  "Jerusalem": {
+   "lonlat": [
+    35.21,
+    31.77
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1244,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "sesudah serbuan Khwarazmia 1244 tinggal sekitar 2.000 orang"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/History_of_Jerusalem_during_the_Middle_Ages",
+     "isi": "1244 dan kota kecil di bawah Mamluk"
+    }
+   ]
+  },
+  "Aleppo": {
+   "lonlat": [
+    37.16,
+    36.2
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1183,
+     "sampai": 1260,
+     "status": "hidup"
+    },
+    {
+     "dari": 1260,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "direbut Mongol 24 Januari 1260"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Aleppo",
+     "isi": "kedudukan an-Nasir Yusuf sampai 1260"
+    }
+   ]
+  },
+  "Edessa": {
+   "lonlat": [
+    38.79,
+    37.16
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1260,
+     "status": "hidup"
+    },
+    {
+     "dari": 1260,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "sesudah tunduk 1260 kota hampir kosong"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/History_of_Urfa",
+     "isi": "tunduk 1260; penduduk pergi, hanya pengembara Turkmen"
+    }
+   ]
+  },
+  "Maragha": {
+   "lonlat": [
+    46.24,
+    37.39
+   ],
+   "peran": "cerita",
+   "alias": [
+    "Maragheh"
+   ],
+   "zaman": [
+    {
+     "dari": 1225,
+     "sampai": 1306,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Maragheh",
+     "isi": "ibu kota Ilkhan 1256-1265, observatorium al-Tusi"
+    }
+   ]
+  },
+  "Kermanshah": {
+   "lonlat": [
+    47.07,
+    34.31
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1257,
+     "status": "hidup"
+    },
+    {
+     "dari": 1257,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "dijarah Hulagu Desember 1257"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm",
+     "isi": "'Kirmanshahan' dijarah 1257"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Kermanshah",
+     "isi": "dijarah 1257"
+    }
+   ]
+  },
+  "Shiraz": {
+   "lonlat": [
+    52.53,
+    29.59
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Shiraz",
+     "isi": "selamat dari Mongol, pusat sastra abad ke-13"
+    }
+   ]
+  },
+  "Tabriz": {
+   "lonlat": [
+    46.3,
+    38.07
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1330,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tabriz",
+     "isi": "ibu kota Ilkhan sejak 1265, kota kaya bagi pengunjung abad ke-13"
+    }
+   ]
+  },
+  "Hamadan": {
+   "lonlat": [
+    48.51,
+    34.8
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1221,
+     "status": "hidup"
+    },
+    {
+     "dari": 1221,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "hancur 1221 dan 1224; permukiman baru di utara, markas Hulagu 1257"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://iranicaonline.org/articles/hamadan-vi",
+     "isi": "dihancurkan 1221 dan 1224, 'New Hamadan', Hulagu berkemah 1257"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hamadan",
+     "isi": "dihancurkan 1220"
+    }
+   ]
+  },
+  "Raqqa": {
+   "lonlat": [
+    39.01,
+    35.95
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1259,
+     "status": "hidup"
+    },
+    {
+     "dari": 1260,
+     "sampai": 1300,
+     "status": "reruntuhan",
+     "catatan": "hancur dalam serbuan 1260-an; penghuni terakhir reruntuhan dibunuh 1288"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Raqqa",
+     "isi": "'destroyed during the 1260s Mongol invasions'"
+    }
+   ]
+  },
+  "Anah": {
+   "lonlat": [
+    41.99,
+    34.37
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 900,
+     "sampai": 1400,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anah",
+     "isi": "kota dagang makmur selama masa Islam, abad ke-14 kedudukan katolikos"
+    }
+   ]
+  },
+  "Hit": {
+   "lonlat": [
+    42.83,
+    33.65
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 950,
+     "sampai": 1400,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hit,_Iraq",
+     "isi": "makmur di Abad Pertengahan; Mustawfi abad ke-14 mencatat 30 desa bawahannya"
+    }
+   ]
+  },
+  "Anbar": {
+   "lonlat": [
+    43.72,
+    33.38
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1000,
+     "sampai": 1262,
+     "status": "hidup"
+    },
+    {
+     "dari": 1262,
+     "sampai": 1350,
+     "status": "menurun",
+     "catatan": "dijarah Mongol 1262, tetap pusat administrasi Ilkhan"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Anbar_(town)",
+     "isi": "dijarah 1262, bertahan sampai abad ke-14"
+    }
+   ]
+  },
+  "Kirkuk": {
+   "lonlat": [
+    44.39,
+    35.47
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1014,
+     "sampai": 1336,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kirkuk",
+     "isi": "kota di bawah Seljuk, Abbasiyah, lalu Ilkhan"
+    }
+   ]
+  },
+  "Tikrit": {
+   "lonlat": [
+    43.68,
+    34.6
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1089,
+     "sampai": 1393,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tikrit",
+     "isi": "pusat Ortodoks Suriah sampai dihancurkan Timur 1393"
+    }
+   ]
+  },
+  "Samarra": {
+   "lonlat": [
+    43.87,
+    34.2
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "kehilangan peran dagang, tetap kota ziarah"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Samarra",
+     "isi": "'lost its importance as a trading town' abad 12-13"
+    }
+   ]
+  },
+  "Wasit": {
+   "lonlat": [
+    46.3,
+    32.19
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1500,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://www.jewishvirtuallibrary.org/wasit",
+     "isi": "'still a flourishing community in the 13th century', runtuh abad ke-16"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Wasit,_Iraq",
+     "isi": "ditinggalkan abad ke-16"
+    }
+   ]
+  },
+  "Kufa": {
+   "lonlat": [
+    44.4,
+    32.03
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1050,
+     "sampai": 1300,
+     "status": "menurun",
+     "catatan": "menyusut sejak abad ke-11; 1258 menjadi tujuan pengungsi"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kufa",
+     "isi": "'eventually shrank and lost its importance'"
+    },
+    {
+     "url": "https://www.deremilitari.org/RESOURCES/SOURCES/baghdad.htm",
+     "isi": "'Others fled to Hilla and Kufa'"
+    }
+   ]
+  },
+  "Hillah": {
+   "lonlat": [
+    44.43,
+    32.47
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1101,
+     "sampai": 1410,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Hillah",
+     "isi": "berdiri 1101, selamat 1258"
+    }
+   ]
+  },
+  "Karbala": {
+   "lonlat": [
+    44.02,
+    32.62
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1086,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Karbala",
+     "isi": "dibangun kembali 1086, di bawah Mongol sesudah 1258"
+    }
+   ]
+  },
+  "Najaf": {
+   "lonlat": [
+    44.34,
+    31.99
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1050,
+     "sampai": 1350,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Najaf",
+     "isi": "pusat belajar sejak abad ke-11; Ibnu Battuta: 'well peopled'"
+    }
+   ]
+  },
+  "Shushtar": {
+   "lonlat": [
+    48.86,
+    32.05
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1430,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://www.iranicaonline.org/articles/ahvaz/i_history/",
+     "isi": "dikepung Jalal al-Din 1225"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Shushtar",
+     "isi": "dikunjungi Ibnu Battuta; sutra dicatat sekitar 1430"
+    }
+   ]
+  },
+  "Dezful": {
+   "lonlat": [
+    48.42,
+    32.38
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1400,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dezful",
+     "isi": "nama dipakai sejak abad ke-12, jembatannya dicatat abad ke-14"
+    }
+   ]
+  },
+  "Ahvaz": {
+   "lonlat": [
+    48.67,
+    31.32
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1180,
+     "sampai": 1400,
+     "status": "reruntuhan",
+     "catatan": "akhir abad ke-12 sudah ditinggalkan penduduknya, kemudian tinggal desa"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://www.iranicaonline.org/articles/ahvaz/i_history/",
+     "isi": "'had become depopulated and Askar Mokram had supplanted it'"
+    }
+   ]
+  },
+  "Amarah": {
+   "lonlat": [
+    47.14,
+    31.84
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 0,
+     "sampai": 1859,
+     "status": "belum-ada"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Amarah",
+     "isi": "berdiri 1860-an sebagai pos militer Utsmani"
+    }
+   ]
+  },
+  "Kut": {
+   "lonlat": [
+    45.82,
+    32.51
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1800,
+     "status": "reruntuhan",
+     "catatan": "di situsnya Madharaya, sudah reruntuhan awal 1200-an"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kut",
+     "isi": "Yaqut: Madharaya reruntuhan"
+    }
+   ]
+  },
+  "Rayy": {
+   "lonlat": [
+    51.44,
+    35.59
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1220,
+     "sampai": 1400,
+     "status": "reruntuhan",
+     "catatan": "hancur dan ditinggalkan sesudah serbuan Mongol"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rey,_Iran",
+     "isi": "'severely destructed ... abandoned'"
+    }
+   ]
+  },
+  "Ilam": {
+   "lonlat": [
+    46.42,
+    33.64
+   ],
+   "peran": "cerita",
+   "zaman": [],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ilam,_Iran",
+     "isi": "tidak memuat kota sebelum abad ke-20: belum terbukti"
+    }
+   ]
+  },
+  "Constantinople": {
+   "lonlat": [
+    28.98,
+    41.01
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1453,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nicaea",
+     "isi": "di tangan Latin sejak 1204, direbut kembali 1261"
+    }
+   ]
+  },
+  "Adrianople": {
+   "lonlat": [
+    26.56,
+    41.68
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1360,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Edirne",
+     "isi": "diperebutkan 1205-1230"
+    }
+   ]
+  },
+  "Nicaea": {
+   "lonlat": [
+    29.72,
+    40.43
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1330,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nicaea",
+     "isi": "ibu kota Kekaisaran Nicaea sampai 1261"
+    }
+   ]
+  },
+  "Angora": {
+   "lonlat": [
+    32.86,
+    39.93
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1143,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ankara",
+     "isi": "Seljuk sejak 1143, disebut Angora"
+    }
+   ]
+  },
+  "Iconium": {
+   "lonlat": [
+    32.48,
+    37.87
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Konya",
+     "isi": "ibu kota Rum, dikenal sebagai Iconium"
+    }
+   ]
+  },
+  "Antioch": {
+   "lonlat": [
+    36.16,
+    36.2
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1098,
+     "sampai": 1268,
+     "status": "hidup"
+    },
+    {
+     "dari": 1269,
+     "sampai": 1430,
+     "status": "menurun",
+     "catatan": "dihancurkan Baybars 1268"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Antioch",
+     "isi": "kepangeranan Latin 1098-1268"
+    }
+   ]
+  },
+  "Belgrade": {
+   "lonlat": [
+    20.46,
+    44.82
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1280,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Belgrade",
+     "isi": "ibu kota Syrmia sejak 1284; sebelum itu belum dicek"
+    }
+   ]
+  },
+  "Tarnovo": {
+   "lonlat": [
+    25.62,
+    43.08
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1185,
+     "sampai": 1393,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Veliko_Tarnovo",
+     "isi": "ibu kota Bulgaria 1185-1393"
+    }
+   ]
+  },
+  "Thessalonica": {
+   "lonlat": [
+    22.94,
+    40.64
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Thessaloniki",
+     "isi": "kerajaan Latin 1204, Epirus 1224, Nicaea 1246"
+    }
+   ]
+  },
+  "Athens": {
+   "lonlat": [
+    23.73,
+    37.98
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1458,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Athens",
+     "isi": "Kadipaten Athena"
+    }
+   ]
+  },
+  "Trebizond": {
+   "lonlat": [
+    39.72,
+    41.0
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1461,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Trabzon",
+     "isi": "ibu kota Kekaisaran Trebizond"
+    }
+   ]
+  },
+  "Caesarea": {
+   "lonlat": [
+    35.48,
+    38.72
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1178,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kayseri",
+     "isi": "kota kedua Rum, direbut Mongol 1243"
+    }
+   ]
+  },
+  "Christoupolis": {
+   "lonlat": [
+    24.41,
+    40.94
+   ],
+   "peran": "cerita",
+   "alias": [
+    "Kavala"
+   ],
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1390,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Kavala",
+     "isi": "nama abad ke-13; Kavala nama belakangan"
+    }
+   ]
+  },
+  "Didymoteicho": {
+   "lonlat": [
+    26.5,
+    41.35
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1360,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Didymoteicho",
+     "isi": "berpindah tangan 1205-1243"
+    }
+   ]
+  },
+  "Gallipoli": {
+   "lonlat": [
+    26.67,
+    40.41
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1356,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Gallipoli",
+     "isi": "Venezia 1204-1235, lalu Bizantium"
+    }
+   ]
+  },
+  "Nicomedia": {
+   "lonlat": [
+    29.92,
+    40.77
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1330,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nicomedia",
+     "isi": "Latin sesudah 1204, lalu Bizantium lebih dari seabad"
+    }
+   ]
+  },
+  "Prusa": {
+   "lonlat": [
+    29.06,
+    40.19
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1326,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bursa",
+     "isi": "dikenal sebagai Prusa, direbut Utsmani 1326"
+    }
+   ]
+  },
+  "Anchialos": {
+   "lonlat": [
+    27.65,
+    42.56
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1366,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Pomorie",
+     "isi": "berpindah tangan sampai direbut 1366"
+    }
+   ]
+  },
+  "Varna": {
+   "lonlat": [
+    27.91,
+    43.21
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1201,
+     "sampai": 1390,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Varna,_Bulgaria",
+     "isi": "direbut Kaloyan 1201, pelabuhan dagang sesudah 1261"
+    }
+   ]
+  },
+  "Philippopolis": {
+   "lonlat": [
+    24.75,
+    42.15
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1206,
+     "sampai": 1360,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Plovdiv",
+     "isi": "dibangun lagi sesudah 1206, ibu kota kadipaten 1219"
+    }
+   ]
+  },
+  "Serres": {
+   "lonlat": [
+    23.55,
+    41.09
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1205,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Serres",
+     "isi": "direbut 1205, Nicaea 1246"
+    }
+   ]
+  },
+  "Dorylaeum": {
+   "lonlat": [
+    30.52,
+    39.78
+   ],
+   "peran": "cerita",
+   "zaman": [],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dorylaeum",
+     "isi": "keuskupan terakhir disebut abad ke-12; abad ke-13 belum terbukti"
+    }
+   ]
+  },
+  "Kutahya": {
+   "lonlat": [
+    29.98,
+    39.42
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1233,
+     "sampai": 1400,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://islamansiklopedisi.org.tr/kutahya",
+     "isi": "direbut kembali Kayqubad I 1233, prasasti 1234"
+    }
+   ]
+  },
+  "Pergamon": {
+   "lonlat": [
+    27.18,
+    39.13
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1204,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Pergamon",
+     "isi": "bagian Nicaea, dikunjungi Theodore II 1250"
+    }
+   ]
+  },
+  "Cyzicus": {
+   "lonlat": [
+    27.89,
+    40.39
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1063,
+     "sampai": 1900,
+     "status": "reruntuhan",
+     "catatan": "rusak gempa 1063, penduduk pindah ke Artake"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cyzicus",
+     "isi": "ditinggalkan abad ke-11"
+    }
+   ]
+  },
+  "London": {
+   "lonlat": [
+    -0.13,
+    51.51
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/London",
+     "isi": "ibu kota sejak abad 12-13"
+    }
+   ]
+  },
+  "Paris": {
+   "lonlat": [
+    2.35,
+    48.85
+   ],
+   "peran": "penting",
+   "zaman": [
+    {
+     "dari": 1180,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Paris",
+     "isi": "ibu kota Prancis akhir abad ke-12"
+    }
+   ]
+  },
+  "Bristol": {
+   "lonlat": [
+    -2.59,
+    51.45
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bristol",
+     "isi": "kota berkastel masa Norman"
+    }
+   ]
+  },
+  "Rouen": {
+   "lonlat": [
+    1.1,
+    49.44
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1150,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Rouen",
+     "isi": "piagam 1150, makmur abad ke-13"
+    }
+   ]
+  },
+  "Bordeaux": {
+   "lonlat": [
+    -0.58,
+    44.84
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1150,
+     "sampai": 1450,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bordeaux",
+     "isi": "berkembang abad 12-15"
+    }
+   ]
+  },
+  "Cologne": {
+   "lonlat": [
+    6.96,
+    50.94
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Cologne",
+     "isi": "50.000 penduduk menjelang 1300"
+    }
+   ]
+  },
+  "Venice": {
+   "lonlat": [
+    12.34,
+    45.44
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Venice",
+     "isi": "kota termakmur Eropa akhir abad ke-13"
+    }
+   ]
+  },
+  "Lyon": {
+   "lonlat": [
+    4.83,
+    45.76
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1312,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lyon",
+     "isi": "1269 disebut, masuk Prancis 1312"
+    }
+   ]
+  },
+  "Bruges": {
+   "lonlat": [
+    3.22,
+    51.21
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1128,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bruges",
+     "isi": "piagam 1128"
+    }
+   ]
+  },
+  "Prague": {
+   "lonlat": [
+    14.42,
+    50.07
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Prague",
+     "isi": "Mala Strana didirikan 1257"
+    }
+   ]
+  },
+  "Milan": {
+   "lonlat": [
+    9.19,
+    45.46
+   ],
+   "peran": "tambahan",
+   "zaman": [
+    {
+     "dari": 1183,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Milan",
+     "isi": "salah satu kota terbesar Eropa sesudah 1183"
+    }
+   ]
+  },
+  "Amiens": {
+   "lonlat": [
+    2.3,
+    49.89
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Amiens",
+     "isi": "katedral abad ke-13"
+    }
+   ]
+  },
+  "Caen": {
+   "lonlat": [
+    -0.37,
+    49.18
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1060,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Caen",
+     "isi": "pusat istana adipati"
+    }
+   ]
+  },
+  "Beauvais": {
+   "lonlat": [
+    2.08,
+    49.43
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Beauvais",
+     "isi": "katedral dimulai 1247"
+    }
+   ]
+  },
+  "Ghent": {
+   "lonlat": [
+    3.72,
+    51.05
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Ghent",
+     "isi": "terbesar kedua di utara Alpen abad ke-13"
+    }
+   ]
+  },
+  "Lille": {
+   "lonlat": [
+    3.06,
+    50.63
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Lille",
+     "isi": "sekitar 10.000 penduduk awal abad ke-13"
+    }
+   ]
+  },
+  "Reims": {
+   "lonlat": [
+    4.03,
+    49.26
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Reims",
+     "isi": "gereja abad ke-13"
+    }
+   ]
+  },
+  "Troyes": {
+   "lonlat": [
+    4.07,
+    48.3
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Troyes",
+     "isi": "masuk domain raja 1285"
+    }
+   ]
+  },
+  "Auxerre": {
+   "lonlat": [
+    3.57,
+    47.8
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Auxerre",
+     "isi": "komune sejak abad ke-12"
+    }
+   ]
+  },
+  "Orléans": {
+   "lonlat": [
+    1.91,
+    47.9
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1108,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Orl%C3%A9ans",
+     "isi": "penobatan 1108, jembatan 1140"
+    }
+   ]
+  },
+  "Chartres": {
+   "lonlat": [
+    1.49,
+    48.44
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1193,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Chartres",
+     "isi": "katedral 1193-1250"
+    }
+   ]
+  },
+  "Dijon": {
+   "lonlat": [
+    5.04,
+    47.32
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1015,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Dijon",
+     "isi": "kedudukan adipati Burgundia"
+    }
+   ]
+  },
+  "Metz": {
+   "lonlat": [
+    6.18,
+    49.12
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Metz",
+     "isi": "republik sejak abad ke-12"
+    }
+   ]
+  },
+  "Nantes": {
+   "lonlat": [
+    -1.55,
+    47.22
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1100,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Nantes",
+     "isi": "diperebutkan sampai awal abad ke-13"
+    }
+   ]
+  },
+  "Tours": {
+   "lonlat": [
+    0.69,
+    47.39
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1170,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Tours",
+     "isi": "katedral sejak 1170"
+    }
+   ]
+  },
+  "Le Mans": {
+   "lonlat": [
+    0.2,
+    48.01
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1050,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Le_Mans",
+     "isi": "diperebutkan abad ke-11, milik raja Prancis abad ke-13"
+    }
+   ]
+  },
+  "Bourges": {
+   "lonlat": [
+    2.4,
+    47.08
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1195,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Bourges",
+     "isi": "katedral akhir abad ke-12"
+    }
+   ]
+  },
+  "Strasbourg": {
+   "lonlat": [
+    7.75,
+    48.57
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Strasbourg",
+     "isi": "kota bebas 1262"
+    }
+   ]
+  },
+  "Oxford": {
+   "lonlat": [
+    -1.26,
+    51.75
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Oxford",
+     "isi": "guildhall sejak abad 13; koordinat Wikipedia"
+    }
+   ]
+  },
+  "Palermo": {
+   "lonlat": [
+    13.35,
+    38.11
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Palermo",
+     "isi": "ibu kota Kerajaan Sisilia abad 13; koordinat Wikipedia [isi abad 13 dari ingatan]"
+    }
+   ]
+  },
+  "Acre": {
+   "lonlat": [
+    35.08,
+    32.93
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Acre,_Israel",
+     "isi": "pelabuhan tentara salib, jatuh 1291"
+    }
+   ]
+  },
+  "Seville": {
+   "lonlat": [
+    -5.99,
+    37.39
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Seville",
+     "isi": "direbut Kastilia 23 November 1248, terus berkembang"
+    }
+   ]
+  },
+  "Salé": {
+   "lonlat": [
+    -6.82,
+    34.05
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Salé",
+     "isi": "diserbu armada Alfonso X September 1260"
+    }
+   ]
+  },
+  "Genoa": {
+   "lonlat": [
+    8.93,
+    44.41
+   ],
+   "peran": "cerita",
+   "zaman": [
+    {
+     "dari": 1200,
+     "sampai": 1300,
+     "status": "hidup"
+    }
+   ],
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Genoa",
+     "isi": "republik maritim abad 11-1797"
+    }
+   ]
+  }
  },
  "kekuasaan": [
-  {"kota": "Baghdad", "dari": "abbasid", "ke": "mongol", "tanggal": "1258-02-10", "poligon_sampai": 1259, "sumber": [{"url": "https://en.wikipedia.org/wiki/Siege_of_Baghdad", "isi": "menyerah 10 Februari 1258; aneksasi Mesopotamia oleh Mongol; Ali Ba'atar ditunjuk sebagai pengawas dan pasar diperintahkan buka"}, {"url": "https://iranicaonline.org/articles/iraq-iii-mongols-to-safavids", "isi": "1258/59 Juvayni wakil gubernur untuk Mesopotamia dan Khuzestan di bawah Hulagu"}]}
+  {
+   "kota": "Baghdad",
+   "dari": "abbasid",
+   "ke": "mongol",
+   "tanggal": "1258-02-10",
+   "poligon_sampai": 1259,
+   "sumber": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Siege_of_Baghdad",
+     "isi": "menyerah 10 Februari 1258; aneksasi Mesopotamia oleh Mongol; Ali Ba'atar ditunjuk sebagai pengawas dan pasar diperintahkan buka"
+    },
+    {
+     "url": "https://iranicaonline.org/articles/iraq-iii-mongols-to-safavids",
+     "isi": "1258/59 Juvayni wakil gubernur untuk Mesopotamia dan Khuzestan di bawah Hulagu"
+    }
+   ]
+  }
  ],
  "sungai": {
-  "Tigris": {"titik": [[41.786, 37.417], [41.842, 37.417], [41.898, 37.417], [41.955, 37.417], [42.011, 37.417], [42.067, 37.417], [42.123, 37.38], [42.18, 37.335], [42.236, 37.29], [42.292, 37.245], [42.311, 37.201], [42.311, 37.156], [42.32, 37.111], [42.339, 37.066], [42.376, 37.021], [42.433, 36.976], [42.489, 36.931], [42.545, 36.886], [42.601, 36.841], [42.658, 36.804], [42.714, 36.759], [42.77, 36.714], [42.817, 36.669], [42.817, 36.623], [42.808, 36.578], [42.826, 36.533], [42.883, 36.518], [42.939, 36.488], [42.995, 36.443], [43.051, 36.397], [43.108, 36.352], [43.136, 36.314], [43.155, 36.269], [43.173, 36.224], [43.22, 36.178], [43.258, 36.133], [43.267, 36.087], [43.295, 36.042], [43.305, 35.996], [43.305, 35.951], [43.305, 35.905], [43.305, 35.86], [43.305, 35.814], [43.305, 35.768], [43.305, 35.723], [43.305, 35.677], [43.286, 35.631], [43.286, 35.586], [43.276, 35.54], [43.276, 35.494], [43.286, 35.448], [43.305, 35.403], [43.305, 35.357], [43.323, 35.311], [43.333, 35.265], [43.351, 35.219], [43.38, 35.173], [43.436, 35.127], [43.492, 35.081], [43.539, 35.035], [43.539, 34.989], [43.539, 34.943], [43.539, 34.897], [43.539, 34.85], [43.548, 34.804], [43.586, 34.758], [43.633, 34.712], [43.651, 34.666], [43.661, 34.619], [43.68, 34.581], [43.708, 34.534], [43.745, 34.488], [43.745, 34.442], [43.745, 34.395], [43.755, 34.349], [43.792, 34.302], [43.801, 34.256], [43.858, 34.209], [43.905, 34.163], [43.961, 34.116], [44.017, 34.101], [44.073, 34.101], [44.13, 34.093], [44.186, 34.085], [44.242, 34.07], [44.298, 34.031], [44.355, 33.984], [44.411, 33.938], [44.42, 33.891], [44.42, 33.844], [44.42, 33.798], [44.42, 33.751], [44.42, 33.704], [44.42, 33.657], [44.383, 33.61], [44.345, 33.564], [44.336, 33.517], [44.336, 33.47], [44.336, 33.423], [44.336, 33.376], [44.383, 33.329], [44.401, 33.29], [44.439, 33.243], [44.495, 33.196], [44.551, 33.148], [44.608, 33.101], [44.664, 33.054], [44.72, 33.046], [44.776, 33.015], [44.833, 32.999], [44.889, 32.96], [44.945, 32.936], [45.001, 32.905], [45.058, 32.858], [45.114, 32.818], [45.17, 32.802], [45.226, 32.755], [45.283, 32.724], [45.339, 32.7], [45.395, 32.661], [45.451, 32.613], [45.508, 32.613], [45.564, 32.589], [45.62, 32.574], [45.676, 32.574], [45.733, 32.566], [45.789, 32.534], [45.836, 32.51], [45.892, 32.534], [45.948, 32.566], [46.005, 32.605], [46.061, 32.613], [46.117, 32.637], [46.173, 32.637], [46.23, 32.605], [46.286, 32.589], [46.342, 32.566], [46.398, 32.558], [46.455, 32.558], [46.511, 32.55], [46.567, 32.518], [46.623, 32.471], [46.661, 32.423], [46.698, 32.376], [46.698, 32.328], [46.708, 32.281], [46.708, 32.233], [46.708, 32.186], [46.708, 32.138], [46.764, 32.09], [46.82, 32.043], [46.867, 31.995], [46.923, 31.947], [46.98, 31.9], [47.036, 31.9], [47.092, 31.884], [47.139, 31.844], [47.139, 31.796], [47.158, 31.748], [47.167, 31.7], [47.167, 31.653], [47.195, 31.605], [47.242, 31.557], [47.298, 31.509], [47.336, 31.461], [47.345, 31.413], [47.392, 31.365], [47.392, 31.317], [47.392, 31.269], [47.401, 31.221], [47.401, 31.173], [47.401, 31.124], [47.401, 31.076], [47.401, 31.028], [47.43, 30.988], [47.458, 30.94], [47.505, 30.891], [47.561, 30.843], [47.617, 30.795], [47.673, 30.746], [47.701, 30.698], [47.73, 30.65], [47.786, 30.601], [47.842, 30.553], [47.898, 30.512], [47.954, 30.504], [48.011, 30.496], [48.067, 30.472], [48.123, 30.424], [48.179, 30.375], [48.236, 30.327], [48.283, 30.278], [48.339, 30.229], [48.367, 30.181], [48.367, 30.132], [48.386, 30.083], [48.395, 30.035], [48.404, 30.002]], "asal": "ditelusuri dari garis sungai panel DEM span24 (Natural Earth); melewati Mosul, Tikrit, Baghdad dalam 1 px"},
-  "Euphrates": {"titik": [[38.073, 36.931], [38.055, 36.886], [38.045, 36.841], [38.045, 36.796], [38.045, 36.751], [38.083, 36.706], [38.139, 36.661], [38.186, 36.616], [38.223, 36.571], [38.242, 36.526], [38.242, 36.48], [38.233, 36.435], [38.214, 36.39], [38.205, 36.344], [38.205, 36.299], [38.195, 36.254], [38.139, 36.208], [38.111, 36.163], [38.083, 36.118], [38.092, 36.072], [38.148, 36.027], [38.205, 35.989], [38.261, 35.966], [38.317, 35.943], [38.373, 35.928], [38.43, 35.905], [38.486, 35.89], [38.542, 35.89], [38.598, 35.89], [38.655, 35.883], [38.711, 35.883], [38.767, 35.883], [38.823, 35.913], [38.88, 35.913], [38.936, 35.913], [38.992, 35.936], [39.039, 35.936], [39.095, 35.92], [39.152, 35.913], [39.208, 35.898], [39.264, 35.883], [39.32, 35.86], [39.377, 35.86], [39.433, 35.837], [39.489, 35.837], [39.545, 35.822], [39.602, 35.822], [39.658, 35.807], [39.714, 35.761], [39.77, 35.715], [39.798, 35.67], [39.855, 35.624], [39.911, 35.578], [39.967, 35.532], [39.976, 35.487], [40.023, 35.441], [40.08, 35.395], [40.136, 35.349], [40.183, 35.334], [40.239, 35.303], [40.295, 35.257], [40.351, 35.211], [40.37, 35.165], [40.389, 35.119], [40.398, 35.073], [40.426, 35.027], [40.483, 34.981], [40.52, 34.935], [40.567, 34.889], [40.623, 34.843], [40.68, 34.797], [40.736, 34.75], [40.792, 34.704], [40.848, 34.658], [40.895, 34.612], [40.895, 34.565], [40.923, 34.519], [40.98, 34.473], [41.036, 34.449], [41.092, 34.419], [41.148, 34.403], [41.205, 34.403], [41.261, 34.403], [41.317, 34.419], [41.373, 34.419], [41.43, 34.419], [41.486, 34.419], [41.542, 34.419], [41.598, 34.426], [41.655, 34.449], [41.711, 34.449], [41.767, 34.473], [41.823, 34.473], [41.88, 34.473], [41.936, 34.449], [41.973, 34.403], [41.992, 34.372], [42.048, 34.349], [42.105, 34.349], [42.161, 34.326], [42.217, 34.287], [42.273, 34.24], [42.32, 34.194], [42.348, 34.147], [42.405, 34.101], [42.442, 34.054], [42.498, 34.008], [42.555, 33.961], [42.611, 33.93], [42.667, 33.899], [42.714, 33.852], [42.714, 33.805], [42.751, 33.759], [42.77, 33.712], [42.789, 33.665], [42.836, 33.642], [42.892, 33.61], [42.948, 33.571], [43.005, 33.564], [43.061, 33.548], [43.117, 33.548], [43.173, 33.548], [43.23, 33.517], [43.286, 33.478], [43.342, 33.478], [43.398, 33.478], [43.455, 33.47], [43.511, 33.446], [43.567, 33.446], [43.623, 33.423], [43.68, 33.415], [43.736, 33.384], [43.773, 33.345], [43.801, 33.298], [43.858, 33.25], [43.914, 33.203], [43.97, 33.156], [44.026, 33.109], [44.073, 33.062], [44.12, 33.015], [44.148, 32.968], [44.158, 32.921], [44.205, 32.873], [44.233, 32.826], [44.242, 32.779], [44.242, 32.732], [44.289, 32.684], [44.345, 32.637], [44.401, 32.589], [44.43, 32.542], [44.448, 32.495], [44.505, 32.455], [44.561, 32.439], [44.617, 32.431], [44.673, 32.384], [44.711, 32.336], [44.748, 32.289], [44.767, 32.241], [44.776, 32.194], [44.786, 32.146], [44.786, 32.098], [44.823, 32.051], [44.88, 32.003], [44.936, 31.955], [44.936, 31.908], [44.936, 31.86], [44.936, 31.812], [44.955, 31.764], [44.964, 31.716], [45.02, 31.669], [45.076, 31.621], [45.133, 31.573], [45.189, 31.525], [45.245, 31.477], [45.264, 31.429], [45.311, 31.381], [45.367, 31.357], [45.423, 31.341], [45.48, 31.325], [45.536, 31.277], [45.592, 31.245], [45.648, 31.213], [45.705, 31.197], [45.761, 31.197], [45.817, 31.189], [45.873, 31.173], [45.93, 31.156], [45.986, 31.148], [46.042, 31.148], [46.098, 31.116], [46.155, 31.084], [46.211, 31.076], [46.258, 31.052], [46.314, 31.028], [46.37, 31.012], [46.426, 30.98], [46.483, 30.932], [46.539, 30.915], [46.595, 30.915], [46.651, 30.915], [46.708, 30.924], [46.764, 30.932], [46.82, 30.932], [46.876, 30.932], [46.933, 30.932], [46.989, 30.94], [47.045, 30.948], [47.101, 30.948], [47.158, 30.948], [47.214, 30.948], [47.27, 30.948], [47.326, 30.972], [47.383, 30.988], [47.43, 31.004]], "asal": "ditelusuri dari garis sungai panel DEM span24 (Natural Earth); melewati Raqqa, Anah, Hit dalam 1 px"},
-  "Karkheh": {"titik": [[47.289, 34.233], [47.336, 34.186], [47.355, 34.14], [47.383, 34.093], [47.392, 34.046], [47.439, 34.0], [47.458, 33.953], [47.458, 33.907], [47.467, 33.86], [47.411, 33.813], [47.355, 33.774], [47.298, 33.766], [47.242, 33.766], [47.186, 33.759], [47.13, 33.743], [47.073, 33.72], [47.017, 33.673], [46.961, 33.626], [46.905, 33.579], [46.895, 33.532], [46.933, 33.485], [46.989, 33.438], [47.045, 33.391], [47.101, 33.368], [47.158, 33.345], [47.214, 33.305], [47.27, 33.274], [47.326, 33.25], [47.383, 33.235], [47.439, 33.196], [47.495, 33.156], [47.551, 33.117], [47.608, 33.07], [47.664, 33.054], [47.72, 33.031], [47.776, 32.999], [47.833, 32.952], [47.889, 32.905], [47.945, 32.858], [48.001, 32.81], [48.029, 32.763], [48.048, 32.716], [48.029, 32.668], [48.001, 32.621], [48.001, 32.574], [48.048, 32.526], [48.104, 32.479], [48.114, 32.431], [48.123, 32.384], [48.123, 32.336], [48.142, 32.289], [48.161, 32.241], [48.198, 32.194], [48.198, 32.154], [48.217, 32.106], [48.226, 32.059], [48.226, 32.011], [48.226, 31.963], [48.245, 31.916], [48.301, 31.868], [48.358, 31.82], [48.414, 31.772], [48.451, 31.724], [48.489, 31.676], [48.489, 31.629], [48.433, 31.581], [48.376, 31.533], [48.32, 31.533], [48.264, 31.533], [48.208, 31.533], [48.151, 31.541], [48.095, 31.541], [48.039, 31.533], [47.983, 31.533], [47.926, 31.525], [47.879, 31.509], [47.823, 31.501], [47.767, 31.477], [47.711, 31.429], [47.655, 31.381], [47.598, 31.333], [47.57, 31.309]], "asal": "ditelusuri dari garis sungai panel DEM span24 (Natural Earth); melewati Susa (48,25 T 32,19 U) dalam 1 px"}
+  "Tigris": {
+   "titik": [
+    [
+     41.786,
+     37.417
+    ],
+    [
+     41.842,
+     37.417
+    ],
+    [
+     41.898,
+     37.417
+    ],
+    [
+     41.955,
+     37.417
+    ],
+    [
+     42.011,
+     37.417
+    ],
+    [
+     42.067,
+     37.417
+    ],
+    [
+     42.123,
+     37.38
+    ],
+    [
+     42.18,
+     37.335
+    ],
+    [
+     42.236,
+     37.29
+    ],
+    [
+     42.292,
+     37.245
+    ],
+    [
+     42.311,
+     37.201
+    ],
+    [
+     42.311,
+     37.156
+    ],
+    [
+     42.32,
+     37.111
+    ],
+    [
+     42.339,
+     37.066
+    ],
+    [
+     42.376,
+     37.021
+    ],
+    [
+     42.433,
+     36.976
+    ],
+    [
+     42.489,
+     36.931
+    ],
+    [
+     42.545,
+     36.886
+    ],
+    [
+     42.601,
+     36.841
+    ],
+    [
+     42.658,
+     36.804
+    ],
+    [
+     42.714,
+     36.759
+    ],
+    [
+     42.77,
+     36.714
+    ],
+    [
+     42.817,
+     36.669
+    ],
+    [
+     42.817,
+     36.623
+    ],
+    [
+     42.808,
+     36.578
+    ],
+    [
+     42.826,
+     36.533
+    ],
+    [
+     42.883,
+     36.518
+    ],
+    [
+     42.939,
+     36.488
+    ],
+    [
+     42.995,
+     36.443
+    ],
+    [
+     43.051,
+     36.397
+    ],
+    [
+     43.108,
+     36.352
+    ],
+    [
+     43.136,
+     36.314
+    ],
+    [
+     43.155,
+     36.269
+    ],
+    [
+     43.173,
+     36.224
+    ],
+    [
+     43.22,
+     36.178
+    ],
+    [
+     43.258,
+     36.133
+    ],
+    [
+     43.267,
+     36.087
+    ],
+    [
+     43.295,
+     36.042
+    ],
+    [
+     43.305,
+     35.996
+    ],
+    [
+     43.305,
+     35.951
+    ],
+    [
+     43.305,
+     35.905
+    ],
+    [
+     43.305,
+     35.86
+    ],
+    [
+     43.305,
+     35.814
+    ],
+    [
+     43.305,
+     35.768
+    ],
+    [
+     43.305,
+     35.723
+    ],
+    [
+     43.305,
+     35.677
+    ],
+    [
+     43.286,
+     35.631
+    ],
+    [
+     43.286,
+     35.586
+    ],
+    [
+     43.276,
+     35.54
+    ],
+    [
+     43.276,
+     35.494
+    ],
+    [
+     43.286,
+     35.448
+    ],
+    [
+     43.305,
+     35.403
+    ],
+    [
+     43.305,
+     35.357
+    ],
+    [
+     43.323,
+     35.311
+    ],
+    [
+     43.333,
+     35.265
+    ],
+    [
+     43.351,
+     35.219
+    ],
+    [
+     43.38,
+     35.173
+    ],
+    [
+     43.436,
+     35.127
+    ],
+    [
+     43.492,
+     35.081
+    ],
+    [
+     43.539,
+     35.035
+    ],
+    [
+     43.539,
+     34.989
+    ],
+    [
+     43.539,
+     34.943
+    ],
+    [
+     43.539,
+     34.897
+    ],
+    [
+     43.539,
+     34.85
+    ],
+    [
+     43.548,
+     34.804
+    ],
+    [
+     43.586,
+     34.758
+    ],
+    [
+     43.633,
+     34.712
+    ],
+    [
+     43.651,
+     34.666
+    ],
+    [
+     43.661,
+     34.619
+    ],
+    [
+     43.68,
+     34.581
+    ],
+    [
+     43.708,
+     34.534
+    ],
+    [
+     43.745,
+     34.488
+    ],
+    [
+     43.745,
+     34.442
+    ],
+    [
+     43.745,
+     34.395
+    ],
+    [
+     43.755,
+     34.349
+    ],
+    [
+     43.792,
+     34.302
+    ],
+    [
+     43.801,
+     34.256
+    ],
+    [
+     43.858,
+     34.209
+    ],
+    [
+     43.905,
+     34.163
+    ],
+    [
+     43.961,
+     34.116
+    ],
+    [
+     44.017,
+     34.101
+    ],
+    [
+     44.073,
+     34.101
+    ],
+    [
+     44.13,
+     34.093
+    ],
+    [
+     44.186,
+     34.085
+    ],
+    [
+     44.242,
+     34.07
+    ],
+    [
+     44.298,
+     34.031
+    ],
+    [
+     44.355,
+     33.984
+    ],
+    [
+     44.411,
+     33.938
+    ],
+    [
+     44.42,
+     33.891
+    ],
+    [
+     44.42,
+     33.844
+    ],
+    [
+     44.42,
+     33.798
+    ],
+    [
+     44.42,
+     33.751
+    ],
+    [
+     44.42,
+     33.704
+    ],
+    [
+     44.42,
+     33.657
+    ],
+    [
+     44.383,
+     33.61
+    ],
+    [
+     44.345,
+     33.564
+    ],
+    [
+     44.336,
+     33.517
+    ],
+    [
+     44.336,
+     33.47
+    ],
+    [
+     44.336,
+     33.423
+    ],
+    [
+     44.336,
+     33.376
+    ],
+    [
+     44.383,
+     33.329
+    ],
+    [
+     44.401,
+     33.29
+    ],
+    [
+     44.439,
+     33.243
+    ],
+    [
+     44.495,
+     33.196
+    ],
+    [
+     44.551,
+     33.148
+    ],
+    [
+     44.608,
+     33.101
+    ],
+    [
+     44.664,
+     33.054
+    ],
+    [
+     44.72,
+     33.046
+    ],
+    [
+     44.776,
+     33.015
+    ],
+    [
+     44.833,
+     32.999
+    ],
+    [
+     44.889,
+     32.96
+    ],
+    [
+     44.945,
+     32.936
+    ],
+    [
+     45.001,
+     32.905
+    ],
+    [
+     45.058,
+     32.858
+    ],
+    [
+     45.114,
+     32.818
+    ],
+    [
+     45.17,
+     32.802
+    ],
+    [
+     45.226,
+     32.755
+    ],
+    [
+     45.283,
+     32.724
+    ],
+    [
+     45.339,
+     32.7
+    ],
+    [
+     45.395,
+     32.661
+    ],
+    [
+     45.451,
+     32.613
+    ],
+    [
+     45.508,
+     32.613
+    ],
+    [
+     45.564,
+     32.589
+    ],
+    [
+     45.62,
+     32.574
+    ],
+    [
+     45.676,
+     32.574
+    ],
+    [
+     45.733,
+     32.566
+    ],
+    [
+     45.789,
+     32.534
+    ],
+    [
+     45.836,
+     32.51
+    ],
+    [
+     45.892,
+     32.534
+    ],
+    [
+     45.948,
+     32.566
+    ],
+    [
+     46.005,
+     32.605
+    ],
+    [
+     46.061,
+     32.613
+    ],
+    [
+     46.117,
+     32.637
+    ],
+    [
+     46.173,
+     32.637
+    ],
+    [
+     46.23,
+     32.605
+    ],
+    [
+     46.286,
+     32.589
+    ],
+    [
+     46.342,
+     32.566
+    ],
+    [
+     46.398,
+     32.558
+    ],
+    [
+     46.455,
+     32.558
+    ],
+    [
+     46.511,
+     32.55
+    ],
+    [
+     46.567,
+     32.518
+    ],
+    [
+     46.623,
+     32.471
+    ],
+    [
+     46.661,
+     32.423
+    ],
+    [
+     46.698,
+     32.376
+    ],
+    [
+     46.698,
+     32.328
+    ],
+    [
+     46.708,
+     32.281
+    ],
+    [
+     46.708,
+     32.233
+    ],
+    [
+     46.708,
+     32.186
+    ],
+    [
+     46.708,
+     32.138
+    ],
+    [
+     46.764,
+     32.09
+    ],
+    [
+     46.82,
+     32.043
+    ],
+    [
+     46.867,
+     31.995
+    ],
+    [
+     46.923,
+     31.947
+    ],
+    [
+     46.98,
+     31.9
+    ],
+    [
+     47.036,
+     31.9
+    ],
+    [
+     47.092,
+     31.884
+    ],
+    [
+     47.139,
+     31.844
+    ],
+    [
+     47.139,
+     31.796
+    ],
+    [
+     47.158,
+     31.748
+    ],
+    [
+     47.167,
+     31.7
+    ],
+    [
+     47.167,
+     31.653
+    ],
+    [
+     47.195,
+     31.605
+    ],
+    [
+     47.242,
+     31.557
+    ],
+    [
+     47.298,
+     31.509
+    ],
+    [
+     47.336,
+     31.461
+    ],
+    [
+     47.345,
+     31.413
+    ],
+    [
+     47.392,
+     31.365
+    ],
+    [
+     47.392,
+     31.317
+    ],
+    [
+     47.392,
+     31.269
+    ],
+    [
+     47.401,
+     31.221
+    ],
+    [
+     47.401,
+     31.173
+    ],
+    [
+     47.401,
+     31.124
+    ],
+    [
+     47.401,
+     31.076
+    ],
+    [
+     47.401,
+     31.028
+    ],
+    [
+     47.43,
+     30.988
+    ],
+    [
+     47.458,
+     30.94
+    ],
+    [
+     47.505,
+     30.891
+    ],
+    [
+     47.561,
+     30.843
+    ],
+    [
+     47.617,
+     30.795
+    ],
+    [
+     47.673,
+     30.746
+    ],
+    [
+     47.701,
+     30.698
+    ],
+    [
+     47.73,
+     30.65
+    ],
+    [
+     47.786,
+     30.601
+    ],
+    [
+     47.842,
+     30.553
+    ],
+    [
+     47.898,
+     30.512
+    ],
+    [
+     47.954,
+     30.504
+    ],
+    [
+     48.011,
+     30.496
+    ],
+    [
+     48.067,
+     30.472
+    ],
+    [
+     48.123,
+     30.424
+    ],
+    [
+     48.179,
+     30.375
+    ],
+    [
+     48.236,
+     30.327
+    ],
+    [
+     48.283,
+     30.278
+    ],
+    [
+     48.339,
+     30.229
+    ],
+    [
+     48.367,
+     30.181
+    ],
+    [
+     48.367,
+     30.132
+    ],
+    [
+     48.386,
+     30.083
+    ],
+    [
+     48.395,
+     30.035
+    ],
+    [
+     48.404,
+     30.002
+    ]
+   ],
+   "asal": "ditelusuri dari garis sungai panel DEM span24 (Natural Earth); melewati Mosul, Tikrit, Baghdad dalam 1 px"
+  },
+  "Euphrates": {
+   "titik": [
+    [
+     38.073,
+     36.931
+    ],
+    [
+     38.055,
+     36.886
+    ],
+    [
+     38.045,
+     36.841
+    ],
+    [
+     38.045,
+     36.796
+    ],
+    [
+     38.045,
+     36.751
+    ],
+    [
+     38.083,
+     36.706
+    ],
+    [
+     38.139,
+     36.661
+    ],
+    [
+     38.186,
+     36.616
+    ],
+    [
+     38.223,
+     36.571
+    ],
+    [
+     38.242,
+     36.526
+    ],
+    [
+     38.242,
+     36.48
+    ],
+    [
+     38.233,
+     36.435
+    ],
+    [
+     38.214,
+     36.39
+    ],
+    [
+     38.205,
+     36.344
+    ],
+    [
+     38.205,
+     36.299
+    ],
+    [
+     38.195,
+     36.254
+    ],
+    [
+     38.139,
+     36.208
+    ],
+    [
+     38.111,
+     36.163
+    ],
+    [
+     38.083,
+     36.118
+    ],
+    [
+     38.092,
+     36.072
+    ],
+    [
+     38.148,
+     36.027
+    ],
+    [
+     38.205,
+     35.989
+    ],
+    [
+     38.261,
+     35.966
+    ],
+    [
+     38.317,
+     35.943
+    ],
+    [
+     38.373,
+     35.928
+    ],
+    [
+     38.43,
+     35.905
+    ],
+    [
+     38.486,
+     35.89
+    ],
+    [
+     38.542,
+     35.89
+    ],
+    [
+     38.598,
+     35.89
+    ],
+    [
+     38.655,
+     35.883
+    ],
+    [
+     38.711,
+     35.883
+    ],
+    [
+     38.767,
+     35.883
+    ],
+    [
+     38.823,
+     35.913
+    ],
+    [
+     38.88,
+     35.913
+    ],
+    [
+     38.936,
+     35.913
+    ],
+    [
+     38.992,
+     35.936
+    ],
+    [
+     39.039,
+     35.936
+    ],
+    [
+     39.095,
+     35.92
+    ],
+    [
+     39.152,
+     35.913
+    ],
+    [
+     39.208,
+     35.898
+    ],
+    [
+     39.264,
+     35.883
+    ],
+    [
+     39.32,
+     35.86
+    ],
+    [
+     39.377,
+     35.86
+    ],
+    [
+     39.433,
+     35.837
+    ],
+    [
+     39.489,
+     35.837
+    ],
+    [
+     39.545,
+     35.822
+    ],
+    [
+     39.602,
+     35.822
+    ],
+    [
+     39.658,
+     35.807
+    ],
+    [
+     39.714,
+     35.761
+    ],
+    [
+     39.77,
+     35.715
+    ],
+    [
+     39.798,
+     35.67
+    ],
+    [
+     39.855,
+     35.624
+    ],
+    [
+     39.911,
+     35.578
+    ],
+    [
+     39.967,
+     35.532
+    ],
+    [
+     39.976,
+     35.487
+    ],
+    [
+     40.023,
+     35.441
+    ],
+    [
+     40.08,
+     35.395
+    ],
+    [
+     40.136,
+     35.349
+    ],
+    [
+     40.183,
+     35.334
+    ],
+    [
+     40.239,
+     35.303
+    ],
+    [
+     40.295,
+     35.257
+    ],
+    [
+     40.351,
+     35.211
+    ],
+    [
+     40.37,
+     35.165
+    ],
+    [
+     40.389,
+     35.119
+    ],
+    [
+     40.398,
+     35.073
+    ],
+    [
+     40.426,
+     35.027
+    ],
+    [
+     40.483,
+     34.981
+    ],
+    [
+     40.52,
+     34.935
+    ],
+    [
+     40.567,
+     34.889
+    ],
+    [
+     40.623,
+     34.843
+    ],
+    [
+     40.68,
+     34.797
+    ],
+    [
+     40.736,
+     34.75
+    ],
+    [
+     40.792,
+     34.704
+    ],
+    [
+     40.848,
+     34.658
+    ],
+    [
+     40.895,
+     34.612
+    ],
+    [
+     40.895,
+     34.565
+    ],
+    [
+     40.923,
+     34.519
+    ],
+    [
+     40.98,
+     34.473
+    ],
+    [
+     41.036,
+     34.449
+    ],
+    [
+     41.092,
+     34.419
+    ],
+    [
+     41.148,
+     34.403
+    ],
+    [
+     41.205,
+     34.403
+    ],
+    [
+     41.261,
+     34.403
+    ],
+    [
+     41.317,
+     34.419
+    ],
+    [
+     41.373,
+     34.419
+    ],
+    [
+     41.43,
+     34.419
+    ],
+    [
+     41.486,
+     34.419
+    ],
+    [
+     41.542,
+     34.419
+    ],
+    [
+     41.598,
+     34.426
+    ],
+    [
+     41.655,
+     34.449
+    ],
+    [
+     41.711,
+     34.449
+    ],
+    [
+     41.767,
+     34.473
+    ],
+    [
+     41.823,
+     34.473
+    ],
+    [
+     41.88,
+     34.473
+    ],
+    [
+     41.936,
+     34.449
+    ],
+    [
+     41.973,
+     34.403
+    ],
+    [
+     41.992,
+     34.372
+    ],
+    [
+     42.048,
+     34.349
+    ],
+    [
+     42.105,
+     34.349
+    ],
+    [
+     42.161,
+     34.326
+    ],
+    [
+     42.217,
+     34.287
+    ],
+    [
+     42.273,
+     34.24
+    ],
+    [
+     42.32,
+     34.194
+    ],
+    [
+     42.348,
+     34.147
+    ],
+    [
+     42.405,
+     34.101
+    ],
+    [
+     42.442,
+     34.054
+    ],
+    [
+     42.498,
+     34.008
+    ],
+    [
+     42.555,
+     33.961
+    ],
+    [
+     42.611,
+     33.93
+    ],
+    [
+     42.667,
+     33.899
+    ],
+    [
+     42.714,
+     33.852
+    ],
+    [
+     42.714,
+     33.805
+    ],
+    [
+     42.751,
+     33.759
+    ],
+    [
+     42.77,
+     33.712
+    ],
+    [
+     42.789,
+     33.665
+    ],
+    [
+     42.836,
+     33.642
+    ],
+    [
+     42.892,
+     33.61
+    ],
+    [
+     42.948,
+     33.571
+    ],
+    [
+     43.005,
+     33.564
+    ],
+    [
+     43.061,
+     33.548
+    ],
+    [
+     43.117,
+     33.548
+    ],
+    [
+     43.173,
+     33.548
+    ],
+    [
+     43.23,
+     33.517
+    ],
+    [
+     43.286,
+     33.478
+    ],
+    [
+     43.342,
+     33.478
+    ],
+    [
+     43.398,
+     33.478
+    ],
+    [
+     43.455,
+     33.47
+    ],
+    [
+     43.511,
+     33.446
+    ],
+    [
+     43.567,
+     33.446
+    ],
+    [
+     43.623,
+     33.423
+    ],
+    [
+     43.68,
+     33.415
+    ],
+    [
+     43.736,
+     33.384
+    ],
+    [
+     43.773,
+     33.345
+    ],
+    [
+     43.801,
+     33.298
+    ],
+    [
+     43.858,
+     33.25
+    ],
+    [
+     43.914,
+     33.203
+    ],
+    [
+     43.97,
+     33.156
+    ],
+    [
+     44.026,
+     33.109
+    ],
+    [
+     44.073,
+     33.062
+    ],
+    [
+     44.12,
+     33.015
+    ],
+    [
+     44.148,
+     32.968
+    ],
+    [
+     44.158,
+     32.921
+    ],
+    [
+     44.205,
+     32.873
+    ],
+    [
+     44.233,
+     32.826
+    ],
+    [
+     44.242,
+     32.779
+    ],
+    [
+     44.242,
+     32.732
+    ],
+    [
+     44.289,
+     32.684
+    ],
+    [
+     44.345,
+     32.637
+    ],
+    [
+     44.401,
+     32.589
+    ],
+    [
+     44.43,
+     32.542
+    ],
+    [
+     44.448,
+     32.495
+    ],
+    [
+     44.505,
+     32.455
+    ],
+    [
+     44.561,
+     32.439
+    ],
+    [
+     44.617,
+     32.431
+    ],
+    [
+     44.673,
+     32.384
+    ],
+    [
+     44.711,
+     32.336
+    ],
+    [
+     44.748,
+     32.289
+    ],
+    [
+     44.767,
+     32.241
+    ],
+    [
+     44.776,
+     32.194
+    ],
+    [
+     44.786,
+     32.146
+    ],
+    [
+     44.786,
+     32.098
+    ],
+    [
+     44.823,
+     32.051
+    ],
+    [
+     44.88,
+     32.003
+    ],
+    [
+     44.936,
+     31.955
+    ],
+    [
+     44.936,
+     31.908
+    ],
+    [
+     44.936,
+     31.86
+    ],
+    [
+     44.936,
+     31.812
+    ],
+    [
+     44.955,
+     31.764
+    ],
+    [
+     44.964,
+     31.716
+    ],
+    [
+     45.02,
+     31.669
+    ],
+    [
+     45.076,
+     31.621
+    ],
+    [
+     45.133,
+     31.573
+    ],
+    [
+     45.189,
+     31.525
+    ],
+    [
+     45.245,
+     31.477
+    ],
+    [
+     45.264,
+     31.429
+    ],
+    [
+     45.311,
+     31.381
+    ],
+    [
+     45.367,
+     31.357
+    ],
+    [
+     45.423,
+     31.341
+    ],
+    [
+     45.48,
+     31.325
+    ],
+    [
+     45.536,
+     31.277
+    ],
+    [
+     45.592,
+     31.245
+    ],
+    [
+     45.648,
+     31.213
+    ],
+    [
+     45.705,
+     31.197
+    ],
+    [
+     45.761,
+     31.197
+    ],
+    [
+     45.817,
+     31.189
+    ],
+    [
+     45.873,
+     31.173
+    ],
+    [
+     45.93,
+     31.156
+    ],
+    [
+     45.986,
+     31.148
+    ],
+    [
+     46.042,
+     31.148
+    ],
+    [
+     46.098,
+     31.116
+    ],
+    [
+     46.155,
+     31.084
+    ],
+    [
+     46.211,
+     31.076
+    ],
+    [
+     46.258,
+     31.052
+    ],
+    [
+     46.314,
+     31.028
+    ],
+    [
+     46.37,
+     31.012
+    ],
+    [
+     46.426,
+     30.98
+    ],
+    [
+     46.483,
+     30.932
+    ],
+    [
+     46.539,
+     30.915
+    ],
+    [
+     46.595,
+     30.915
+    ],
+    [
+     46.651,
+     30.915
+    ],
+    [
+     46.708,
+     30.924
+    ],
+    [
+     46.764,
+     30.932
+    ],
+    [
+     46.82,
+     30.932
+    ],
+    [
+     46.876,
+     30.932
+    ],
+    [
+     46.933,
+     30.932
+    ],
+    [
+     46.989,
+     30.94
+    ],
+    [
+     47.045,
+     30.948
+    ],
+    [
+     47.101,
+     30.948
+    ],
+    [
+     47.158,
+     30.948
+    ],
+    [
+     47.214,
+     30.948
+    ],
+    [
+     47.27,
+     30.948
+    ],
+    [
+     47.326,
+     30.972
+    ],
+    [
+     47.383,
+     30.988
+    ],
+    [
+     47.43,
+     31.004
+    ]
+   ],
+   "asal": "ditelusuri dari garis sungai panel DEM span24 (Natural Earth); melewati Raqqa, Anah, Hit dalam 1 px"
+  },
+  "Karkheh": {
+   "titik": [
+    [
+     47.289,
+     34.233
+    ],
+    [
+     47.336,
+     34.186
+    ],
+    [
+     47.355,
+     34.14
+    ],
+    [
+     47.383,
+     34.093
+    ],
+    [
+     47.392,
+     34.046
+    ],
+    [
+     47.439,
+     34.0
+    ],
+    [
+     47.458,
+     33.953
+    ],
+    [
+     47.458,
+     33.907
+    ],
+    [
+     47.467,
+     33.86
+    ],
+    [
+     47.411,
+     33.813
+    ],
+    [
+     47.355,
+     33.774
+    ],
+    [
+     47.298,
+     33.766
+    ],
+    [
+     47.242,
+     33.766
+    ],
+    [
+     47.186,
+     33.759
+    ],
+    [
+     47.13,
+     33.743
+    ],
+    [
+     47.073,
+     33.72
+    ],
+    [
+     47.017,
+     33.673
+    ],
+    [
+     46.961,
+     33.626
+    ],
+    [
+     46.905,
+     33.579
+    ],
+    [
+     46.895,
+     33.532
+    ],
+    [
+     46.933,
+     33.485
+    ],
+    [
+     46.989,
+     33.438
+    ],
+    [
+     47.045,
+     33.391
+    ],
+    [
+     47.101,
+     33.368
+    ],
+    [
+     47.158,
+     33.345
+    ],
+    [
+     47.214,
+     33.305
+    ],
+    [
+     47.27,
+     33.274
+    ],
+    [
+     47.326,
+     33.25
+    ],
+    [
+     47.383,
+     33.235
+    ],
+    [
+     47.439,
+     33.196
+    ],
+    [
+     47.495,
+     33.156
+    ],
+    [
+     47.551,
+     33.117
+    ],
+    [
+     47.608,
+     33.07
+    ],
+    [
+     47.664,
+     33.054
+    ],
+    [
+     47.72,
+     33.031
+    ],
+    [
+     47.776,
+     32.999
+    ],
+    [
+     47.833,
+     32.952
+    ],
+    [
+     47.889,
+     32.905
+    ],
+    [
+     47.945,
+     32.858
+    ],
+    [
+     48.001,
+     32.81
+    ],
+    [
+     48.029,
+     32.763
+    ],
+    [
+     48.048,
+     32.716
+    ],
+    [
+     48.029,
+     32.668
+    ],
+    [
+     48.001,
+     32.621
+    ],
+    [
+     48.001,
+     32.574
+    ],
+    [
+     48.048,
+     32.526
+    ],
+    [
+     48.104,
+     32.479
+    ],
+    [
+     48.114,
+     32.431
+    ],
+    [
+     48.123,
+     32.384
+    ],
+    [
+     48.123,
+     32.336
+    ],
+    [
+     48.142,
+     32.289
+    ],
+    [
+     48.161,
+     32.241
+    ],
+    [
+     48.198,
+     32.194
+    ],
+    [
+     48.198,
+     32.154
+    ],
+    [
+     48.217,
+     32.106
+    ],
+    [
+     48.226,
+     32.059
+    ],
+    [
+     48.226,
+     32.011
+    ],
+    [
+     48.226,
+     31.963
+    ],
+    [
+     48.245,
+     31.916
+    ],
+    [
+     48.301,
+     31.868
+    ],
+    [
+     48.358,
+     31.82
+    ],
+    [
+     48.414,
+     31.772
+    ],
+    [
+     48.451,
+     31.724
+    ],
+    [
+     48.489,
+     31.676
+    ],
+    [
+     48.489,
+     31.629
+    ],
+    [
+     48.433,
+     31.581
+    ],
+    [
+     48.376,
+     31.533
+    ],
+    [
+     48.32,
+     31.533
+    ],
+    [
+     48.264,
+     31.533
+    ],
+    [
+     48.208,
+     31.533
+    ],
+    [
+     48.151,
+     31.541
+    ],
+    [
+     48.095,
+     31.541
+    ],
+    [
+     48.039,
+     31.533
+    ],
+    [
+     47.983,
+     31.533
+    ],
+    [
+     47.926,
+     31.525
+    ],
+    [
+     47.879,
+     31.509
+    ],
+    [
+     47.823,
+     31.501
+    ],
+    [
+     47.767,
+     31.477
+    ],
+    [
+     47.711,
+     31.429
+    ],
+    [
+     47.655,
+     31.381
+    ],
+    [
+     47.598,
+     31.333
+    ],
+    [
+     47.57,
+     31.309
+    ]
+   ],
+   "asal": "ditelusuri dari garis sungai panel DEM span24 (Natural Earth); melewati Susa (48,25 T 32,19 U) dalam 1 px"
+  }
  },
  "alam": [
-  {"teks": "Mediterranean Sea", "kelas": "laut", "jenis": "laut", "lingkar": [[11, 37], [14, 41], [20, 39], [23, 36.4], [28, 36.4], [36.6, 37], [36.2, 33], [34.6, 31], [30, 30.5], [20, 30], [10, 34]]},
-  {"teks": "Black Sea", "kelas": "laut", "jenis": "laut", "lingkar": [[27.4, 41.2], [28, 45], [33, 47], [37, 45.2], [42, 42.5], [41.5, 40.8], [36, 41], [31, 41]]},
-  {"teks": "Caspian Sea", "kelas": "laut", "jenis": "laut", "lingkar": [[47, 43], [47.5, 46], [53, 47], [54, 41], [54.6, 36.6], [50, 36.6], [48.5, 38.5], [49.2, 40.4]]},
-  {"teks": "Arabian Sea", "kelas": "laut", "jenis": "laut", "lingkar": [[53, 14.5], [57.5, 18.5], [60, 24], [66.5, 24.3], [70, 20.5], [73, 16], [74.5, 11], [66, 8], [53, 11.5]]},
-  {"teks": "Persian Gulf", "kelas": "laut", "jenis": "laut", "lingkar": [[47.6, 30.6], [50.4, 30.6], [52.5, 28], [57, 27], [56.4, 25], [54, 23.4], [50.6, 24], [48, 28]]},
-  {"teks": "Red Sea", "kelas": "laut", "jenis": "laut", "lingkar": [[32, 30], [35, 28.4], [40, 22], [43.4, 14], [43, 12.6], [41, 14], [36.5, 20.5], [33, 27]]},
-  {"teks": "Aegean Sea", "kelas": "laut", "jenis": "laut", "lingkar": [[22.6, 40.6], [26.4, 40.8], [27.6, 38], [28, 36.4], [23, 36.4], [23, 38.6]]},
-  {"teks": "Anatolia", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[27.5, 38], [28, 40], [31, 40.8], [38, 40.6], [41.5, 39.4], [41, 38.2], [37, 38.2], [32, 37.6]]},
-  {"teks": "Syria", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[36.2, 33.6], [36.4, 36.6], [39.5, 36.6], [41, 35], [38.6, 33.8]]},
-  {"teks": "Mesopotamia", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[40, 36.8], [42.5, 36.8], [44, 34.2], [46.2, 32.6], [47.4, 31.4], [46, 30.9], [43, 32.6], [41, 34.6]]},
-  {"teks": "Persia", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[49, 35.6], [56, 36], [60, 34], [58, 28.5], [52.5, 30], [50, 32.6]]},
-  {"teks": "Arabia", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[38, 30.4], [46, 29.8], [49.5, 25], [54, 20], [45, 15], [42.5, 18.5], [37.5, 26]]},
-  {"teks": "Khuzestan", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[47.7, 31.6], [48.2, 32.8], [49.6, 32], [50, 30.6], [48.6, 30.5]]},
-  {"teks": "Armenia", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[41, 38.9], [43, 40.9], [46, 39.8], [44, 38.8]]},
-  {"teks": "Azerbaijan", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[44.8, 38.8], [48.4, 39.2], [48.5, 37], [46.4, 36.4], [45.4, 37]]},
-  {"teks": "Egypt", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[29, 31], [32.3, 31], [33, 27.5], [31, 24], [27, 26]]},
-  {"teks": "Thrace", "kelas": "geografi", "jenis": "wilayah", "lingkar": [[24.6, 41.1], [26.5, 42.3], [28.3, 41.6], [27, 40.9]]},
-  {"teks": "Syrian Desert", "kelas": "geografi", "jenis": "gurun", "lingkar": [[37.6, 33.6], [40.6, 34.2], [43.2, 32], [41.4, 30.8], [38, 31.2]]},
-  {"teks": "An Nafud", "kelas": "geografi", "jenis": "gurun", "lingkar": [[39.2, 28.9], [43, 29], [43.6, 27.6], [40.2, 27.2]]},
-  {"teks": "Taurus Mts.", "kelas": "pegunungan", "jenis": "pegunungan", "lingkar": [[30, 37.2], [33, 37.1], [36, 38.2], [39, 38.5], [39, 37.8], [36, 37.4], [33.5, 36.4], [30.4, 36.6]]},
-  {"teks": "Zagros Mts.", "kelas": "pegunungan", "jenis": "pegunungan", "lingkar": [[45, 37], [47, 35.6], [49, 33.9], [51.6, 31.9], [53.4, 29.6], [52, 29.4], [49.6, 31.8], [47.2, 33.6], [44.9, 36]]},
-  {"teks": "Alborz Mts.", "kelas": "pegunungan", "jenis": "pegunungan", "lingkar": [[49, 37], [51, 36.4], [54, 36.7], [56, 37.4], [55.6, 36.4], [52.4, 35.6], [49.6, 36.2]]},
-  {"teks": "Caucasus Mts.", "kelas": "pegunungan", "jenis": "pegunungan", "lingkar": [[39, 44.3], [44, 43.3], [48.4, 41.8], [47.6, 41], [43.6, 42.4], [39.4, 43.4]]},
-  {"teks": "Balkan Mts.", "kelas": "pegunungan", "jenis": "pegunungan", "lingkar": [[22.6, 43.8], [27.6, 43], [27.6, 42.6], [22.8, 42.9]]}
+  {
+   "teks": "Mediterranean Sea",
+   "kelas": "laut",
+   "jenis": "laut",
+   "lingkar": [
+    [
+     11,
+     37
+    ],
+    [
+     14,
+     41
+    ],
+    [
+     20,
+     39
+    ],
+    [
+     23,
+     36.4
+    ],
+    [
+     28,
+     36.4
+    ],
+    [
+     36.6,
+     37
+    ],
+    [
+     36.2,
+     33
+    ],
+    [
+     34.6,
+     31
+    ],
+    [
+     30,
+     30.5
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     10,
+     34
+    ]
+   ]
+  },
+  {
+   "teks": "Black Sea",
+   "kelas": "laut",
+   "jenis": "laut",
+   "lingkar": [
+    [
+     27.4,
+     41.2
+    ],
+    [
+     28,
+     45
+    ],
+    [
+     33,
+     47
+    ],
+    [
+     37,
+     45.2
+    ],
+    [
+     42,
+     42.5
+    ],
+    [
+     41.5,
+     40.8
+    ],
+    [
+     36,
+     41
+    ],
+    [
+     31,
+     41
+    ]
+   ]
+  },
+  {
+   "teks": "Caspian Sea",
+   "kelas": "laut",
+   "jenis": "laut",
+   "lingkar": [
+    [
+     47,
+     43
+    ],
+    [
+     47.5,
+     46
+    ],
+    [
+     53,
+     47
+    ],
+    [
+     54,
+     41
+    ],
+    [
+     54.6,
+     36.6
+    ],
+    [
+     50,
+     36.6
+    ],
+    [
+     48.5,
+     38.5
+    ],
+    [
+     49.2,
+     40.4
+    ]
+   ]
+  },
+  {
+   "teks": "Arabian Sea",
+   "kelas": "laut",
+   "jenis": "laut",
+   "lingkar": [
+    [
+     53,
+     14.5
+    ],
+    [
+     57.5,
+     18.5
+    ],
+    [
+     60,
+     24
+    ],
+    [
+     66.5,
+     24.3
+    ],
+    [
+     70,
+     20.5
+    ],
+    [
+     73,
+     16
+    ],
+    [
+     74.5,
+     11
+    ],
+    [
+     66,
+     8
+    ],
+    [
+     53,
+     11.5
+    ]
+   ]
+  },
+  {
+   "teks": "Persian Gulf",
+   "kelas": "laut",
+   "jenis": "laut",
+   "lingkar": [
+    [
+     47.6,
+     30.6
+    ],
+    [
+     50.4,
+     30.6
+    ],
+    [
+     52.5,
+     28
+    ],
+    [
+     57,
+     27
+    ],
+    [
+     56.4,
+     25
+    ],
+    [
+     54,
+     23.4
+    ],
+    [
+     50.6,
+     24
+    ],
+    [
+     48,
+     28
+    ]
+   ]
+  },
+  {
+   "teks": "Red Sea",
+   "kelas": "laut",
+   "jenis": "laut",
+   "lingkar": [
+    [
+     32,
+     30
+    ],
+    [
+     35,
+     28.4
+    ],
+    [
+     40,
+     22
+    ],
+    [
+     43.4,
+     14
+    ],
+    [
+     43,
+     12.6
+    ],
+    [
+     41,
+     14
+    ],
+    [
+     36.5,
+     20.5
+    ],
+    [
+     33,
+     27
+    ]
+   ]
+  },
+  {
+   "teks": "Aegean Sea",
+   "kelas": "laut",
+   "jenis": "laut",
+   "lingkar": [
+    [
+     22.6,
+     40.6
+    ],
+    [
+     26.4,
+     40.8
+    ],
+    [
+     27.6,
+     38
+    ],
+    [
+     28,
+     36.4
+    ],
+    [
+     23,
+     36.4
+    ],
+    [
+     23,
+     38.6
+    ]
+   ]
+  },
+  {
+   "teks": "Anatolia",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     27.5,
+     38
+    ],
+    [
+     28,
+     40
+    ],
+    [
+     31,
+     40.8
+    ],
+    [
+     38,
+     40.6
+    ],
+    [
+     41.5,
+     39.4
+    ],
+    [
+     41,
+     38.2
+    ],
+    [
+     37,
+     38.2
+    ],
+    [
+     32,
+     37.6
+    ]
+   ]
+  },
+  {
+   "teks": "Syria",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     36.2,
+     33.6
+    ],
+    [
+     36.4,
+     36.6
+    ],
+    [
+     39.5,
+     36.6
+    ],
+    [
+     41,
+     35
+    ],
+    [
+     38.6,
+     33.8
+    ]
+   ]
+  },
+  {
+   "teks": "Mesopotamia",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     40,
+     36.8
+    ],
+    [
+     42.5,
+     36.8
+    ],
+    [
+     44,
+     34.2
+    ],
+    [
+     46.2,
+     32.6
+    ],
+    [
+     47.4,
+     31.4
+    ],
+    [
+     46,
+     30.9
+    ],
+    [
+     43,
+     32.6
+    ],
+    [
+     41,
+     34.6
+    ]
+   ]
+  },
+  {
+   "teks": "Persia",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     49,
+     35.6
+    ],
+    [
+     56,
+     36
+    ],
+    [
+     60,
+     34
+    ],
+    [
+     58,
+     28.5
+    ],
+    [
+     52.5,
+     30
+    ],
+    [
+     50,
+     32.6
+    ]
+   ]
+  },
+  {
+   "teks": "Arabia",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     38,
+     30.4
+    ],
+    [
+     46,
+     29.8
+    ],
+    [
+     49.5,
+     25
+    ],
+    [
+     54,
+     20
+    ],
+    [
+     45,
+     15
+    ],
+    [
+     42.5,
+     18.5
+    ],
+    [
+     37.5,
+     26
+    ]
+   ]
+  },
+  {
+   "teks": "Khuzestan",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     47.7,
+     31.6
+    ],
+    [
+     48.2,
+     32.8
+    ],
+    [
+     49.6,
+     32
+    ],
+    [
+     50,
+     30.6
+    ],
+    [
+     48.6,
+     30.5
+    ]
+   ]
+  },
+  {
+   "teks": "Armenia",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     41,
+     38.9
+    ],
+    [
+     43,
+     40.9
+    ],
+    [
+     46,
+     39.8
+    ],
+    [
+     44,
+     38.8
+    ]
+   ]
+  },
+  {
+   "teks": "Azerbaijan",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     44.8,
+     38.8
+    ],
+    [
+     48.4,
+     39.2
+    ],
+    [
+     48.5,
+     37
+    ],
+    [
+     46.4,
+     36.4
+    ],
+    [
+     45.4,
+     37
+    ]
+   ]
+  },
+  {
+   "teks": "Egypt",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     29,
+     31
+    ],
+    [
+     32.3,
+     31
+    ],
+    [
+     33,
+     27.5
+    ],
+    [
+     31,
+     24
+    ],
+    [
+     27,
+     26
+    ]
+   ]
+  },
+  {
+   "teks": "Thrace",
+   "kelas": "geografi",
+   "jenis": "wilayah",
+   "lingkar": [
+    [
+     24.6,
+     41.1
+    ],
+    [
+     26.5,
+     42.3
+    ],
+    [
+     28.3,
+     41.6
+    ],
+    [
+     27,
+     40.9
+    ]
+   ]
+  },
+  {
+   "teks": "Syrian Desert",
+   "kelas": "geografi",
+   "jenis": "gurun",
+   "lingkar": [
+    [
+     37.6,
+     33.6
+    ],
+    [
+     40.6,
+     34.2
+    ],
+    [
+     43.2,
+     32
+    ],
+    [
+     41.4,
+     30.8
+    ],
+    [
+     38,
+     31.2
+    ]
+   ]
+  },
+  {
+   "teks": "An Nafud",
+   "kelas": "geografi",
+   "jenis": "gurun",
+   "lingkar": [
+    [
+     39.2,
+     28.9
+    ],
+    [
+     43,
+     29
+    ],
+    [
+     43.6,
+     27.6
+    ],
+    [
+     40.2,
+     27.2
+    ]
+   ]
+  },
+  {
+   "teks": "Taurus Mts.",
+   "kelas": "pegunungan",
+   "jenis": "pegunungan",
+   "lingkar": [
+    [
+     30,
+     37.2
+    ],
+    [
+     33,
+     37.1
+    ],
+    [
+     36,
+     38.2
+    ],
+    [
+     39,
+     38.5
+    ],
+    [
+     39,
+     37.8
+    ],
+    [
+     36,
+     37.4
+    ],
+    [
+     33.5,
+     36.4
+    ],
+    [
+     30.4,
+     36.6
+    ]
+   ]
+  },
+  {
+   "teks": "Zagros Mts.",
+   "kelas": "pegunungan",
+   "jenis": "pegunungan",
+   "lingkar": [
+    [
+     45,
+     37
+    ],
+    [
+     47,
+     35.6
+    ],
+    [
+     49,
+     33.9
+    ],
+    [
+     51.6,
+     31.9
+    ],
+    [
+     53.4,
+     29.6
+    ],
+    [
+     52,
+     29.4
+    ],
+    [
+     49.6,
+     31.8
+    ],
+    [
+     47.2,
+     33.6
+    ],
+    [
+     44.9,
+     36
+    ]
+   ]
+  },
+  {
+   "teks": "Alborz Mts.",
+   "kelas": "pegunungan",
+   "jenis": "pegunungan",
+   "lingkar": [
+    [
+     49,
+     37
+    ],
+    [
+     51,
+     36.4
+    ],
+    [
+     54,
+     36.7
+    ],
+    [
+     56,
+     37.4
+    ],
+    [
+     55.6,
+     36.4
+    ],
+    [
+     52.4,
+     35.6
+    ],
+    [
+     49.6,
+     36.2
+    ]
+   ]
+  },
+  {
+   "teks": "Caucasus Mts.",
+   "kelas": "pegunungan",
+   "jenis": "pegunungan",
+   "lingkar": [
+    [
+     39,
+     44.3
+    ],
+    [
+     44,
+     43.3
+    ],
+    [
+     48.4,
+     41.8
+    ],
+    [
+     47.6,
+     41
+    ],
+    [
+     43.6,
+     42.4
+    ],
+    [
+     39.4,
+     43.4
+    ]
+   ]
+  },
+  {
+   "teks": "Balkan Mts.",
+   "kelas": "pegunungan",
+   "jenis": "pegunungan",
+   "lingkar": [
+    [
+     22.6,
+     43.8
+    ],
+    [
+     27.6,
+     43
+    ],
+    [
+     27.6,
+     42.6
+    ],
+    [
+     22.8,
+     42.9
+    ]
+   ]
+  }
  ],
  "jalan": {
-  "baghdad": {"catatan": "Skematik antarkota, bukan jalur historis persis (environment-rules §1G). aset = layer yang dibuat dari ruas ini oleh fakta_peta.py jalan. luas = pita zoom menengah, dekat = pita zoom dekat.", "aset": ["20261229-baghdad-environment-road-zoom-luas-alpha.png", "20261229-baghdad-environment-road-zoom-dekat-alpha.png", "20261229-baghdad-environment-road-zoom-menengah-alpha.png"], "menengah": [{"dari": "Antioch", "ke": "Aleppo", "kelas": "sekunder"}, {"dari": "Aleppo", "ke": "Mosul", "kelas": "utama"}, {"dari": "Mosul", "ke": "Baghdad", "kelas": "utama"}, {"dari": "Baghdad", "ke": "Basra", "kelas": "utama", "lewat": [[46.3, 32.19], [47.1, 31.2]]}, {"dari": "Damascus", "ke": "Aleppo", "kelas": "sekunder"}, {"dari": "Damascus", "ke": "Jerusalem", "kelas": "sekunder"}, {"dari": "Jerusalem", "ke": "Cairo", "kelas": "sekunder", "lewat": [[34.5, 31.4], [33.8, 31.0], [32.3, 30.75]]}, {"dari": "Damascus", "ke": "Mecca", "kelas": "sekunder", "lewat": [[36.0, 31.2], [36.6, 28.4], [37.95, 26.6], [39.6, 24.5]]}, {"dari": "Baghdad", "ke": "Mecca", "kelas": "sekunder", "lewat": [[44.4, 32.03], [43.5, 30.0], [42.5, 27.1], [41.3, 24.3]]}, {"dari": "Aleppo", "ke": "Edessa", "kelas": "sekunder"}, {"dari": "Edessa", "ke": "Mosul", "kelas": "sekunder"}, {"dari": "Aleppo", "ke": "Raqqa", "kelas": "sekunder"}, {"dari": "Raqqa", "ke": "Anah", "kelas": "sekunder"}, {"dari": "Anah", "ke": "Hit", "kelas": "sekunder"}, {"dari": "Hit", "ke": "Baghdad", "kelas": "sekunder"}, {"dari": "Mosul", "ke": "Maragha", "kelas": "sekunder"}, {"dari": "Maragha", "ke": "Tabriz", "kelas": "sekunder"}, {"dari": "Baghdad", "ke": "Kermanshah", "kelas": "sekunder"}, {"dari": "Kermanshah", "ke": "Hamadan", "kelas": "sekunder"}, {"dari": "Hamadan", "ke": "Isfahan", "kelas": "sekunder"}, {"dari": "Isfahan", "ke": "Shiraz", "kelas": "sekunder"}, {"dari": "Basra", "ke": "Shiraz", "kelas": "sekunder", "lewat": [[48.7, 31.0], [50.3, 30.75], [51.6, 30.0]]}, {"dari": "Iconium", "ke": "Antioch", "kelas": "sekunder", "lewat": [[34.7, 37.4], [35.7, 37.15], [36.4, 36.85]]}, {"dari": "Angora", "ke": "Iconium", "kelas": "sekunder"}], "luas": [{"dari": "Antioch", "ke": "Aleppo", "kelas": "sekunder"}, {"dari": "Aleppo", "ke": "Mosul", "kelas": "utama"}, {"dari": "Mosul", "ke": "Baghdad", "kelas": "utama"}, {"dari": "Baghdad", "ke": "Basra", "kelas": "utama", "lewat": [[46.3, 32.19], [47.1, 31.2]]}, {"dari": "Damascus", "ke": "Aleppo", "kelas": "sekunder"}, {"dari": "Aleppo", "ke": "Edessa", "kelas": "sekunder"}, {"dari": "Edessa", "ke": "Mosul", "kelas": "sekunder"}, {"dari": "Damascus", "ke": "Jerusalem", "kelas": "sekunder"}, {"dari": "Aleppo", "ke": "Raqqa", "kelas": "sekunder"}, {"dari": "Raqqa", "ke": "Anah", "kelas": "sekunder"}, {"dari": "Anah", "ke": "Hit", "kelas": "sekunder"}, {"dari": "Hit", "ke": "Baghdad", "kelas": "sekunder"}, {"dari": "Mosul", "ke": "Maragha", "kelas": "sekunder"}, {"dari": "Maragha", "ke": "Tabriz", "kelas": "sekunder"}, {"dari": "Baghdad", "ke": "Kermanshah", "kelas": "sekunder"}, {"dari": "Kermanshah", "ke": "Hamadan", "kelas": "sekunder"}, {"dari": "Hamadan", "ke": "Isfahan", "kelas": "sekunder"}, {"dari": "Isfahan", "ke": "Shiraz", "kelas": "sekunder"}, {"dari": "Basra", "ke": "Shiraz", "kelas": "sekunder", "lewat": [[48.7, 31.0], [50.3, 30.75], [51.6, 30.0]]}, {"dari": "Iconium", "ke": "Antioch", "kelas": "sekunder", "lewat": [[34.7, 37.4], [35.7, 37.15], [36.4, 36.85]]}, {"dari": "Angora", "ke": "Iconium", "kelas": "sekunder"}], "dekat": [{"dari": "Kirkuk", "ke": "Tikrit", "kelas": "utama"}, {"dari": "Tikrit", "ke": "Samarra", "kelas": "utama"}, {"dari": "Samarra", "ke": "Baghdad", "kelas": "utama"}, {"dari": "Baghdad", "ke": "Wasit", "kelas": "utama"}, {"dari": "Wasit", "ke": "Basra", "kelas": "utama", "lewat": [[47.0, 31.3]]}, {"dari": "Baghdad", "ke": "Anbar", "kelas": "sekunder"}, {"dari": "Anbar", "ke": "Hit", "kelas": "sekunder"}, {"dari": "Hit", "ke": "Anah", "kelas": "sekunder"}, {"dari": "Baghdad", "ke": "Hillah", "kelas": "sekunder"}, {"dari": "Hillah", "ke": "Karbala", "kelas": "sekunder"}, {"dari": "Hillah", "ke": "Kufa", "kelas": "sekunder"}, {"dari": "Kufa", "ke": "Najaf", "kelas": "sekunder"}, {"dari": "Baghdad", "ke": "Kermanshah", "kelas": "sekunder"}, {"dari": "Kermanshah", "ke": "Hamadan", "kelas": "sekunder"}, {"dari": "Dezful", "ke": "Shushtar", "kelas": "sekunder"}, {"dari": "Wasit", "ke": "Dezful", "kelas": "sekunder"}, {"dari": "Shushtar", "ke": "Basra", "kelas": "sekunder", "lewat": [[48.6, 31.2]]}]}
+  "baghdad": {
+   "catatan": "Skematik antarkota, bukan jalur historis persis (environment-rules §1G). aset = layer yang dibuat dari ruas ini oleh fakta_peta.py jalan. luas = pita zoom menengah, dekat = pita zoom dekat.",
+   "aset": [
+    "20261229-baghdad-environment-road-zoom-luas-alpha.png",
+    "20261229-baghdad-environment-road-zoom-dekat-alpha.png",
+    "20261229-baghdad-environment-road-zoom-menengah-alpha.png"
+   ],
+   "menengah": [
+    {
+     "dari": "Antioch",
+     "ke": "Aleppo",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Aleppo",
+     "ke": "Mosul",
+     "kelas": "utama"
+    },
+    {
+     "dari": "Mosul",
+     "ke": "Baghdad",
+     "kelas": "utama"
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Basra",
+     "kelas": "utama",
+     "lewat": [
+      [
+       46.3,
+       32.19
+      ],
+      [
+       47.1,
+       31.2
+      ]
+     ]
+    },
+    {
+     "dari": "Damascus",
+     "ke": "Aleppo",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Damascus",
+     "ke": "Jerusalem",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Jerusalem",
+     "ke": "Cairo",
+     "kelas": "sekunder",
+     "lewat": [
+      [
+       34.5,
+       31.4
+      ],
+      [
+       33.8,
+       31.0
+      ],
+      [
+       32.3,
+       30.75
+      ]
+     ]
+    },
+    {
+     "dari": "Damascus",
+     "ke": "Mecca",
+     "kelas": "sekunder",
+     "lewat": [
+      [
+       36.0,
+       31.2
+      ],
+      [
+       36.6,
+       28.4
+      ],
+      [
+       37.95,
+       26.6
+      ],
+      [
+       39.6,
+       24.5
+      ]
+     ]
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Mecca",
+     "kelas": "sekunder",
+     "lewat": [
+      [
+       44.4,
+       32.03
+      ],
+      [
+       43.5,
+       30.0
+      ],
+      [
+       42.5,
+       27.1
+      ],
+      [
+       41.3,
+       24.3
+      ]
+     ]
+    },
+    {
+     "dari": "Aleppo",
+     "ke": "Edessa",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Edessa",
+     "ke": "Mosul",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Aleppo",
+     "ke": "Raqqa",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Raqqa",
+     "ke": "Anah",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Anah",
+     "ke": "Hit",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Hit",
+     "ke": "Baghdad",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Mosul",
+     "ke": "Maragha",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Maragha",
+     "ke": "Tabriz",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Kermanshah",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Kermanshah",
+     "ke": "Hamadan",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Hamadan",
+     "ke": "Isfahan",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Isfahan",
+     "ke": "Shiraz",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Basra",
+     "ke": "Shiraz",
+     "kelas": "sekunder",
+     "lewat": [
+      [
+       48.7,
+       31.0
+      ],
+      [
+       50.3,
+       30.75
+      ],
+      [
+       51.6,
+       30.0
+      ]
+     ]
+    },
+    {
+     "dari": "Iconium",
+     "ke": "Antioch",
+     "kelas": "sekunder",
+     "lewat": [
+      [
+       34.7,
+       37.4
+      ],
+      [
+       35.7,
+       37.15
+      ],
+      [
+       36.4,
+       36.85
+      ]
+     ]
+    },
+    {
+     "dari": "Angora",
+     "ke": "Iconium",
+     "kelas": "sekunder"
+    }
+   ],
+   "luas": [
+    {
+     "dari": "Antioch",
+     "ke": "Aleppo",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Aleppo",
+     "ke": "Mosul",
+     "kelas": "utama"
+    },
+    {
+     "dari": "Mosul",
+     "ke": "Baghdad",
+     "kelas": "utama"
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Basra",
+     "kelas": "utama",
+     "lewat": [
+      [
+       46.3,
+       32.19
+      ],
+      [
+       47.1,
+       31.2
+      ]
+     ]
+    },
+    {
+     "dari": "Damascus",
+     "ke": "Aleppo",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Aleppo",
+     "ke": "Edessa",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Edessa",
+     "ke": "Mosul",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Damascus",
+     "ke": "Jerusalem",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Aleppo",
+     "ke": "Raqqa",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Raqqa",
+     "ke": "Anah",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Anah",
+     "ke": "Hit",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Hit",
+     "ke": "Baghdad",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Mosul",
+     "ke": "Maragha",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Maragha",
+     "ke": "Tabriz",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Kermanshah",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Kermanshah",
+     "ke": "Hamadan",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Hamadan",
+     "ke": "Isfahan",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Isfahan",
+     "ke": "Shiraz",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Basra",
+     "ke": "Shiraz",
+     "kelas": "sekunder",
+     "lewat": [
+      [
+       48.7,
+       31.0
+      ],
+      [
+       50.3,
+       30.75
+      ],
+      [
+       51.6,
+       30.0
+      ]
+     ]
+    },
+    {
+     "dari": "Iconium",
+     "ke": "Antioch",
+     "kelas": "sekunder",
+     "lewat": [
+      [
+       34.7,
+       37.4
+      ],
+      [
+       35.7,
+       37.15
+      ],
+      [
+       36.4,
+       36.85
+      ]
+     ]
+    },
+    {
+     "dari": "Angora",
+     "ke": "Iconium",
+     "kelas": "sekunder"
+    }
+   ],
+   "dekat": [
+    {
+     "dari": "Kirkuk",
+     "ke": "Tikrit",
+     "kelas": "utama"
+    },
+    {
+     "dari": "Tikrit",
+     "ke": "Samarra",
+     "kelas": "utama"
+    },
+    {
+     "dari": "Samarra",
+     "ke": "Baghdad",
+     "kelas": "utama"
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Wasit",
+     "kelas": "utama"
+    },
+    {
+     "dari": "Wasit",
+     "ke": "Basra",
+     "kelas": "utama",
+     "lewat": [
+      [
+       47.0,
+       31.3
+      ]
+     ]
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Anbar",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Anbar",
+     "ke": "Hit",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Hit",
+     "ke": "Anah",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Hillah",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Hillah",
+     "ke": "Karbala",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Hillah",
+     "ke": "Kufa",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Kufa",
+     "ke": "Najaf",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Baghdad",
+     "ke": "Kermanshah",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Kermanshah",
+     "ke": "Hamadan",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Dezful",
+     "ke": "Shushtar",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Wasit",
+     "ke": "Dezful",
+     "kelas": "sekunder"
+    },
+    {
+     "dari": "Shushtar",
+     "ke": "Basra",
+     "kelas": "sekunder",
+     "lewat": [
+      [
+       48.6,
+       31.2
+      ]
+     ]
+    }
+   ]
+  }
  }
 }

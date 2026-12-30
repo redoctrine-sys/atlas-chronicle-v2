@@ -20,17 +20,17 @@ def check(name, cond, detail=""):
 
 def git(repo, *args):
     r = subprocess.run(["git", "-C", str(repo), *args],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
         raise RuntimeError(f"git {args}: {r.stdout}{r.stderr}")
     return r.stdout.strip()
 
 
 def run_check(pin_path, engine_dir=None):
-    cmd = [sys.executable, "-I", str(CHECK), "--pin", str(pin_path)]
+    cmd = [sys.executable, "-X", "utf8", "-I", str(CHECK), "--pin", str(pin_path)]
     if engine_dir:
         cmd += ["--engine-dir", str(engine_dir)]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -39,7 +39,7 @@ def main():
         td = pathlib.Path(td_s)
         repo = td / "engine-v1"
         (repo / "engines").mkdir(parents=True)
-        (repo / "engines" / "block_engine.py").write_text("# engine\n")
+        (repo / "engines" / "block_engine.py").write_text("# engine\n", encoding="utf-8", newline="\n")
         git(repo, "init", "-q")
         git(repo, "config", "user.name", "fixture")
         git(repo, "config", "user.email", "fixture@example.invalid")
@@ -52,7 +52,7 @@ def main():
         pin_path = td / "engine-pin.json"
 
         def probe(name, pin_obj, expect, needle=None, engine_dir=None):
-            pin_path.write_text(json.dumps(pin_obj))
+            pin_path.write_text(json.dumps(pin_obj), encoding="utf-8", newline="\n")
             code, out = run_check(pin_path, engine_dir)
             check(name, code == expect
                   and (needle is None or needle in out),
@@ -68,16 +68,16 @@ def main():
               dict(pin, entrypoints=["engines/ghost.py"]), 1,
               "entrypoint")
         # dirty engine: modified entrypoint, HEAD still pinned
-        (repo / "engines" / "block_engine.py").write_text("# changed\n")
+        (repo / "engines" / "block_engine.py").write_text("# changed\n", encoding="utf-8", newline="\n")
         probe("dirty engines/ tree FAIL (not the pinned version)",
               pin, 1, "dirty")
         git(repo, "checkout", "--", "engines/block_engine.py")
-        (repo / "engines" / "new_engine.py").write_text("# new\n")
+        (repo / "engines" / "new_engine.py").write_text("# new\n", encoding="utf-8", newline="\n")
         probe("untracked engine file FAIL", pin, 1, "dirty")
         (repo / "engines" / "new_engine.py").unlink()
         probe("clean again PASS", pin, 0, "RESULT PASS")
         # unreadable pin = cannot run, never PASS
-        pin_path.write_text("{not json")
+        pin_path.write_text("{not json", encoding="utf-8", newline="\n")
         code, out = run_check(pin_path)
         check("unreadable pin exit 2", code == 2, out)
     if FAILURES:
@@ -89,4 +89,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

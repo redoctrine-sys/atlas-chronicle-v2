@@ -181,7 +181,7 @@ with tempfile.TemporaryDirectory() as td:
                    "origin_url": e.get("sumber"),
                    "licence_page": e.get("lisensi_url"),
                    "attribution": e.get("atribusi", "")},
-                  open(os.path.join(td, berkas + ".lisensi.json"), "w"))
+                  open(os.path.join(td, berkas + ".lisensi.json"), "w", encoding="utf-8"))
 
     def run(entries, allow=ALLOW):
         for e in entries:
@@ -282,7 +282,7 @@ with tempfile.TemporaryDirectory() as td:
     os.remove(os.path.join(td, "S06__a.jpg.lisensi.json"))
     f, w = ledg.check([entry()], td, ALLOW)
     expect("P1-5 missing sidecar fails (LOCKED)", bool(f))
-    open(os.path.join(td, "S06__a.jpg.lisensi.json"), "w").write("{}")
+    open(os.path.join(td, "S06__a.jpg.lisensi.json"), "w", encoding="utf-8").write("{}")
     f, w = ledg.check([entry()], td, ALLOW)
     expect("P1-5 empty sidecar fails", bool(f))
     open(os.path.join(td, "orphan.jpg"), "wb").write(b"x")
@@ -291,55 +291,60 @@ with tempfile.TemporaryDirectory() as td:
     os.remove(os.path.join(td, "orphan.jpg"))
     outside = os.path.join(os.path.dirname(td), "outside-fixture.jpg")
     open(outside, "wb").write(blob)
-    os.symlink(outside, os.path.join(td, "link.jpg"))
-    f, w = run([entry(catatan=f"file=link.jpg sha256={sha}")])
-    expect("P2 symlink escape fails", bool(f))
-    os.remove(os.path.join(td, "link.jpg")); os.remove(outside)
-    os.remove(os.path.join(td, "link.jpg.lisensi.json"))
+    try:  # Windows tanpa hak istimewa menolak membuat symlink
+        os.symlink(outside, os.path.join(td, "link.jpg"))
+    except OSError:
+        print("LEWAT P2 symlink: mesin tidak mengizinkan symlink")
+        os.remove(outside)
+    else:
+        f, w = run([entry(catatan=f"file=link.jpg sha256={sha}")])
+        expect("P2 symlink escape fails", bool(f))
+        os.remove(os.path.join(td, "link.jpg")); os.remove(outside)
+        os.remove(os.path.join(td, "link.jpg.lisensi.json"))
     # CLI: required inputs and bad shapes exit non-zero, never skip
     work = os.path.join(os.path.dirname(td), "footage-fixture-work")
     os.makedirs(work, exist_ok=True)
     manifest = os.path.join(work, "credits-manifest.json")
     allow_file = os.path.join(work, "allowlist.json")
-    json.dump(["CC-BY-4.0", "CC0-1.0"], open(allow_file, "w"))
+    json.dump(["CC-BY-4.0", "CC0-1.0"], open(allow_file, "w", encoding="utf-8"))
     sidecar_for(entry())
     json.dump({"skema": "credits-manifest/1", "aset": [entry()]},
-              open(manifest, "w"))
+              open(manifest, "w", encoding="utf-8"))
     ledg_cli = os.path.join(ROOT, "review-qc/scripts/footage_ledger_check.py")
-    r = subprocess.run([sys.executable, ledg_cli, manifest,
+    r = subprocess.run([sys.executable, "-X", "utf8", ledg_cli, manifest,
                         "--assets-dir", td, "--allowlist", allow_file],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     expect("CLI good manifest + allowlist exit 0", r.returncode == 0)
-    r = subprocess.run([sys.executable, ledg_cli, manifest,
-                        "--assets-dir", td], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", ledg_cli, manifest,
+                        "--assets-dir", td], capture_output=True, text=True, encoding="utf-8")
     expect("CLI without --allowlist exit non-zero", r.returncode != 0)
-    json.dump({"licences": ["CC-BY-4.0"]}, open(allow_file, "w"))
-    r = subprocess.run([sys.executable, ledg_cli, manifest,
+    json.dump({"licences": ["CC-BY-4.0"]}, open(allow_file, "w", encoding="utf-8"))
+    r = subprocess.run([sys.executable, "-X", "utf8", ledg_cli, manifest,
                         "--assets-dir", td, "--allowlist", allow_file],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     expect("CLI allowlist wrong shape exit 1", r.returncode == 1)
-    json.dump(["CC-BY-4.0", "CC0-1.0"], open(allow_file, "w"))
-    json.dump({"aset": [entry(status="belum-jelas")]}, open(manifest, "w"))
-    r = subprocess.run([sys.executable, ledg_cli, manifest,
+    json.dump(["CC-BY-4.0", "CC0-1.0"], open(allow_file, "w", encoding="utf-8"))
+    json.dump({"aset": [entry(status="belum-jelas")]}, open(manifest, "w", encoding="utf-8"))
+    r = subprocess.run([sys.executable, "-X", "utf8", ledg_cli, manifest,
                         "--assets-dir", td, "--allowlist", allow_file],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     expect("CLI bad manifest exit 1", r.returncode == 1)
     cand_file = os.path.join(work, "candidates.json")
     shot_file = os.path.join(work, "shot-list.json")
-    json.dump(cand_set(), open(cand_file, "w"))
+    json.dump(cand_set(), open(cand_file, "w", encoding="utf-8"))
     cand_cli = os.path.join(ROOT, "creator/scripts/candidate_check.py")
-    r = subprocess.run([sys.executable, cand_cli, cand_file],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", cand_cli, cand_file],
+                       capture_output=True, text=True, encoding="utf-8")
     expect("CLI without --shot-list exit non-zero", r.returncode != 0)
-    json.dump({"shot_ids": ["S06"]}, open(shot_file, "w"))
-    r = subprocess.run([sys.executable, cand_cli, cand_file,
+    json.dump({"shot_ids": ["S06"]}, open(shot_file, "w", encoding="utf-8"))
+    r = subprocess.run([sys.executable, "-X", "utf8", cand_cli, cand_file,
                         "--shot-list", shot_file],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     expect("CLI shot-list unknown shape exit 1", r.returncode == 1)
-    json.dump(["S06"], open(shot_file, "w"))
-    r = subprocess.run([sys.executable, cand_cli, cand_file,
+    json.dump(["S06"], open(shot_file, "w", encoding="utf-8"))
+    r = subprocess.run([sys.executable, "-X", "utf8", cand_cli, cand_file,
                         "--shot-list", shot_file],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     expect("CLI good candidate set exit 0", r.returncode == 0)
     # P1-2 combined manifest: one folder, footage CLI + 06 CLI both pass
     audio_blob = b"fake-mp3-bytes"
@@ -355,19 +360,19 @@ with tempfile.TemporaryDirectory() as td:
          "dipakai_di": ["S06"], "status": "jelas",
          "tanggal_baca_lisensi": "2026-12-20",
          "catatan": f"file=bgm01.mp3 sha256={audio_sha}"}]}
-    json.dump(combined, open(manifest, "w"))
+    json.dump(combined, open(manifest, "w", encoding="utf-8"))
     sidecar_for(entry())
-    r1 = subprocess.run([sys.executable, ledg_cli, manifest,
+    r1 = subprocess.run([sys.executable, "-X", "utf8", ledg_cli, manifest,
                          "--assets-dir", td, "--allowlist", allow_file],
-                        capture_output=True, text=True)
+                        capture_output=True, text=True, encoding="utf-8")
     audio_cli = os.path.normpath(os.path.join(
         ROOT, "..", "..", "06-audio", "bgm-sfx-creator",
         "review-qc", "scripts", "ledger_check.py"))
     expect("06 ledger CLI present for combined proof",
            os.path.isfile(audio_cli))
-    r2 = subprocess.run([sys.executable, audio_cli, "--manifest", manifest,
+    r2 = subprocess.run([sys.executable, "-X", "utf8", audio_cli, "--manifest", manifest,
                          "--assets-dir", td],
-                        capture_output=True, text=True)
+                        capture_output=True, text=True, encoding="utf-8")
     expect("P1-2 combined manifest passes footage CLI (audio not orphan)",
            r1.returncode == 0)
     expect("P1-2 combined manifest passes 06 CLI (visual not orphan)",

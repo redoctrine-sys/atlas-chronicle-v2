@@ -559,4 +559,8 @@ def main():
           "dtk", "VO nyata manifest" if manifest else "estimasi beat map")
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

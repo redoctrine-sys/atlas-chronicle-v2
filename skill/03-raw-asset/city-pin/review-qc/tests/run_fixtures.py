@@ -21,7 +21,7 @@ def main():
     assert licence_state({"licence": "art (c) Paradox Interactive, copied from ck3db.com; credit both"})[0] == "ok"
     assert licence_state({"licence": "art (c) Paradox Interactive"})[0] == "fail"
     path = os.path.normpath(os.path.join(HERE, "..", "..", "result", "MANIFEST.json"))
-    entries, err = load_manifest(json.load(open(path)))
+    entries, err = load_manifest(json.load(open(path, encoding="utf-8")))
     assert err is None, err
     status = collections.Counter(classify_status(e.get("status", "")) for e in entries)
     licence = collections.Counter(licence_state(e)[0] for e in entries)
@@ -44,4 +44,8 @@ def main():
     return 0
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

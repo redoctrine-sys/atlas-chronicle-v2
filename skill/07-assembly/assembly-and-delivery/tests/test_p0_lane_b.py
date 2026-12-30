@@ -117,13 +117,13 @@ class SubtitleLight(unittest.TestCase):
             'plaque_color': plaque, 'outline_px': 8,
             'margin_lr_px': 80, 'margin_v_px': 40, 'alignment': 2}}
         fmt_path = os.path.join(td, 'format.json')
-        json.dump(fmt, open(fmt_path, 'w'))
+        json.dump(fmt, open(fmt_path, 'w', encoding="utf-8"))
         man = {'format_file': fmt_path, 'output': {'fps': 24, 'width': 1920, 'height': 1080},  # tanpa default senyap paket 1
                'acts': [{'blocks': [{'lines': [
                    {'id': 'B1-01', 'onset_s': 0.0, 'duration_s': 3.0,
                     'text': 'Baghdad was the centre of learning.'}]}]}]}
         man_path = os.path.join(td, 'manifest.json')
-        json.dump(man, open(man_path, 'w'))
+        json.dump(man, open(man_path, 'w', encoding="utf-8"))
         return man_path
 
     def test_build_subtitles_tolak_plaque_hitam(self):
@@ -135,10 +135,10 @@ class SubtitleLight(unittest.TestCase):
                     ('#F6ECD4', '#3E2C1C', 0)):
                 man = self._manifest(td, plaque, teks)
                 r = subprocess.run(
-                    [sys.executable, script, '--manifest', man,
+                    [sys.executable, "-X", "utf8", script, '--manifest', man,
                      '--ass', os.path.join(td, 'o.ass'),
                      '--srt', os.path.join(td, 'o.srt')],
-                    capture_output=True, text=True)
+                    capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(r.returncode, harap,
                                  (plaque, r.stdout, r.stderr))
                 if harap:
@@ -160,4 +160,8 @@ class SubtitleLight(unittest.TestCase):
 
 
 if __name__ == '__main__':
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     unittest.main()

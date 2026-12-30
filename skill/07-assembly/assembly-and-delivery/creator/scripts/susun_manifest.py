@@ -242,7 +242,7 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
             audio[k] = ke(audio[k])
     base.mkdir(parents=True, exist_ok=True)
     fmt = out.with_suffix(".format.json")
-    fmt.write_text(json.dumps(gaya_subtitle(), indent=1) + "\n")
+    fmt.write_text(json.dumps(gaya_subtitle(), indent=1) + "\n", encoding="utf-8")
     vm = out.with_suffix(".vo.json")
     vm.write_text(json.dumps({
         "naskah_sha256": sha, "napas_dtk": {"nilai": napas},
@@ -304,4 +304,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

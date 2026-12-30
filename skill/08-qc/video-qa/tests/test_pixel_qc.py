@@ -281,20 +281,20 @@ def main():
             str(data)[:400])
         # 11. cek_qc_log --qc-pixel --final membaca log yang sama
         here = os.path.dirname(os.path.abspath(__file__))
-        p = subprocess.run([sys.executable, CEK_LOG,
+        p = subprocess.run([sys.executable, "-X", "utf8", CEK_LOG,
                             '--qc-pixel', log, '--final'],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         cek('cek_qc_log --qc-pixel --final: temuan error = exit 2',
             p.returncode == 2 and 'BLOK_KREM_PANEL' in p.stdout,
             p.stdout + p.stderr)
-        p = subprocess.run([sys.executable, CEK_LOG,
+        p = subprocess.run([sys.executable, "-X", "utf8", CEK_LOG,
                             '--qc-pixel', os.path.join(td, 'tidak-ada.json'),
-                            '--final'], capture_output=True, text=True)
+                            '--final'], capture_output=True, text=True, encoding="utf-8")
         cek('cek_qc_log --qc-pixel hilang --final = exit 2',
             p.returncode == 2, p.stdout + p.stderr)
-        p = subprocess.run([sys.executable, CEK_LOG,
+        p = subprocess.run([sys.executable, "-X", "utf8", CEK_LOG,
                             '--qc-pixel', os.path.join(td, 'tidak-ada.json')],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         cek('POSITIF cek_qc_log --qc-pixel hilang tanpa --final = warn exit 0',
             p.returncode == 0 and 'WARN' in p.stdout, p.stdout + p.stderr)
 
@@ -391,15 +391,15 @@ def main():
         cek('sidecar metadata terbaca utuh',
             baca_metadata(png + '.qc.json')['label_wajib'] == ['Baghdad'])
         here = os.path.dirname(os.path.abspath(__file__))
-        cli = [sys.executable, os.path.join(here, '..', 'creator', 'scripts',
+        cli = [sys.executable, "-X", "utf8", os.path.join(here, '..', 'creator', 'scripts',
                                             'pixel_qc.py')]
         p = subprocess.run(cli + [png, '--log', os.path.join(td, 'log.json')],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         cek('POSITIF CLI + sidecar metadata PASS exit 0',
             p.returncode == 0 and 'PASS' in p.stdout, p.stdout + p.stderr)
         os.remove(png + '.qc.json')
         p = subprocess.run(cli + [png, '--log', ''],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         cek('CLI tanpa metadata ketat FAIL exit 2 (bukan PASS palsu)',
             p.returncode == 2 and 'TIDAK_TERPERIKSA' in p.stdout,
             p.stdout + p.stderr)
@@ -444,4 +444,8 @@ def main():
 
 
 if __name__ == '__main__':
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

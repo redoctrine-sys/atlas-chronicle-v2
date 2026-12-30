@@ -26,7 +26,7 @@ def main():
     ap.add_argument("--file", help="final file; onsets checked vs duration")
     a = ap.parse_args()
     try:
-        man = json.loads(pathlib.Path(a.manifest).read_text())
+        man = json.loads(pathlib.Path(a.manifest).read_text(encoding="utf-8"))
     except Exception as e:
         print(f"cannot read manifest: {e}")
         return 2
@@ -62,7 +62,7 @@ def main():
             r = subprocess.run(
                 ["ffprobe", "-v", "error", "-show_entries",
                  "format=duration", "-of", "json", a.file],
-                capture_output=True, text=True)
+                capture_output=True, text=True, encoding="utf-8")
         except FileNotFoundError:
             print("cannot run: ffprobe missing")
             return 2
@@ -80,4 +80,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

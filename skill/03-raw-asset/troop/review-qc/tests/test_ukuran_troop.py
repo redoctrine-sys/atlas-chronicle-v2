@@ -38,7 +38,7 @@ def tes_acuan_kastil():
     # modul kit mengimpor engine produksi (tak ada di repo): ambil
     # fungsi city_pin_icon apa adanya dari sumbernya.
     src = (SKILL / "03-raw-asset/shield/creator/scripts/"
-           "shield_castle_banner.py").read_text()
+           "shield_castle_banner.py").read_text(encoding="utf-8")
     fn = next(n for n in ast.parse(src).body
               if getattr(n, "name", "") == "city_pin_icon")
     ns = dict(GOLD=(212, 175, 55), INK=(62, 44, 28), MAROON=(128, 38, 48),
@@ -147,6 +147,10 @@ def tes_diam_tidak_menumpuk():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     for tes in (tes_batas, tes_acuan_kastil, tes_ukuran_terkunci_lolos,
                 tes_gate04, tes_ukuran_tampil, tes_diam_tidak_menumpuk):
         tes()

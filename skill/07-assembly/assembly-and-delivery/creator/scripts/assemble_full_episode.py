@@ -65,13 +65,13 @@ if not a.manifest:
     sys.exit('wajib --manifest: render tanpa gerbang manifest_check '
              'dilarang [LOCKED render memanggil gate]')
 os.makedirs(a.out, exist_ok=True)
-_mc = subprocess.run([sys.executable, '-I', '-X', 'utf8',
+_mc = subprocess.run([sys.executable, "-X", "utf8", '-I', '-X', 'utf8',
                       os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                    '..', 'review-qc', 'scripts',
                                    'manifest_check.py'),
                       '--manifest', a.manifest, '--final'] +
                      (['--script', a.script] if a.script else []),
-                     capture_output=True, text=True)
+                     capture_output=True, text=True, encoding="utf-8")
 print(_mc.stdout); print(_mc.stderr, file=sys.stderr)
 if _mc.returncode != 0:
     sys.exit(f'manifest_check --final exit {_mc.returncode}: '
@@ -85,10 +85,10 @@ if not a.config:
              'default di repo)')
 print('assemble: episode', a.episode, 'config', a.config)
 if a.credits_manifest:
-    _g = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credits.py'),
+    _g = subprocess.run([sys.executable, "-X", "utf8", '-I', '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credits.py'),
                          'gate', '--manifest', a.credits_manifest, '--audio', a.config, '--final'] +
                         (['--description', a.credits_description] if a.credits_description else []),
-                        capture_output=True, text=True); print(_g.stdout)
+                        capture_output=True, text=True, encoding="utf-8"); print(_g.stdout)
     if _g.returncode: sys.exit('credits gate FAILED: final render held')
 C = json.load(open(a.config, encoding='utf8')); FPS = C['fps']; T = C['targets']
 # subtitle gate rakit final (2026-12-21): cue maks 2 baris x 42 kar, replikasi
@@ -161,11 +161,11 @@ for b in plan['blok']:
         vo.append((starts[n] + s['offset_lokal_dtk'], w))
 SF = C['sfx']; sfx = []
 pj = os.path.join(a.render_dir, 'prolog', 'sfx_events.json')
-if os.path.exists(pj): sfx += [(e['t'], e['asset'], e['gain_db']) for e in json.load(open(pj))]
+if os.path.exists(pj): sfx += [(e['t'], e['asset'], e['gain_db']) for e in json.load(open(pj, encoding="utf-8"))]
 rules = {r['event']: r for r in SF['block_rules']}
 for n in [x for x in BLOCKS if x]:
     rp = os.path.join(a.render_dir, 'blok%02d' % n, 'engine_report.json')
-    for e in json.load(open(rp)).get('audio_events', []):
+    for e in json.load(open(rp, encoding="utf-8")).get('audio_events', []):
         r = rules.get(e['event'])
         if r: sfx.append((starts[n] + e['t'], r['asset'], r['gain_db']))
 sfx = sorted(x for x in sfx if x[0] < DUR - 0.2)
@@ -230,7 +230,7 @@ for n, v in segs:
     seg_wavs.append(wav); print('seg %s %.3f s inputs %d' % (n, sd, len(labels)))
 print('events spilled across a segment boundary:', spilled)
 alist = os.path.join(a.out, 'audio-concat.txt')
-open(alist, 'w').write(''.join("file '%s'\n" % os.path.abspath(w).replace('\\', '/') for w in seg_wavs))
+open(alist, 'w', encoding="utf-8").write(''.join("file '%s'\n" % os.path.abspath(w).replace('\\', '/') for w in seg_wavs))
 mixwav = os.path.join(a.out, 'mix.wav')
 r = run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', alist, '-c', 'copy', mixwav])
 if r.returncode: sys.exit('audio concat failed:\n' + r.stderr[-1500:])
@@ -245,7 +245,7 @@ ln = ('loudnorm=I=%s:TP=%s:LRA=%s:measured_I=%s:measured_TP=%s:measured_LRA=%s:m
       % (ln0['I'], ln0['TP'], ln0['LRA'], meas['input_i'], meas['input_tp'], meas['input_lra'],
          meas['input_thresh'], meas['target_offset'], C['limiter']))
 vlist = os.path.join(a.out, 'concat.txt')
-open(vlist, 'w').write(''.join("file '%s'\n" % os.path.abspath(v).replace('\\', '/') for _, v in segs))
+open(vlist, 'w', encoding="utf-8").write(''.join("file '%s'\n" % os.path.abspath(v).replace('\\', '/') for _, v in segs))
 def vsig(v):
     r = run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,profile,level,pix_fmt,width,height,r_frame_rate,time_base,extradata', '-show_data', '-of', 'json', v])
     return json.loads(r.stdout)['streams'][0]
@@ -283,7 +283,7 @@ if TP > T['tp_max']: fails.append('true peak %.1f dBTP > %s' % (TP, T['tp_max'])
 if abs(dv - da) > T['av_tol_s']: fails.append('A/V duration differs %.3f s' % abs(dv - da))
 if blacks: fails.append('black frames at junctions: %s' % blacks)
 rep['failures'] = fails
-json.dump(rep, open(os.path.join(a.out, 'episode_report.json'), 'w'), indent=1)
+json.dump(rep, open(os.path.join(a.out, 'episode_report.json'), 'w', encoding="utf-8"), indent=1)
 print('I %.1f LUFS  LRA %.1f  TP %.1f dBTP  video %.3f s audio %.3f s  black@junction %s' % (I, LRA, TP, dv, da, blacks))
 print('QA', 'PASS' if not fails else 'FAIL'); [print('  FAIL', f) for f in fails]
 sys.exit(0 if not fails else 2)

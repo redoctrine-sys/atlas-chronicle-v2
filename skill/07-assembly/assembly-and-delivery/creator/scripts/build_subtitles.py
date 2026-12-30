@@ -189,7 +189,7 @@ def load_style(man, manifest_path):
     if not fmt_path.is_absolute():
         cand = pathlib.Path(manifest_path).resolve().parent / fmt_path
         fmt_path = cand if cand.exists() else fmt_path
-    fmt = json.loads(fmt_path.read_text())
+    fmt = json.loads(fmt_path.read_text(encoding="utf-8"))
     style = fmt.get("subtitles")
     if not isinstance(style, dict):
         raise ValueError(f"{fmt_path}: no 'subtitles' style object")
@@ -277,7 +277,7 @@ def main():
                          "(multi-word names allowed)")
     a = ap.parse_args()
     try:
-        man = json.loads(pathlib.Path(a.manifest).read_text())
+        man = json.loads(pathlib.Path(a.manifest).read_text(encoding="utf-8"))
         style, fmt_path = load_style(man, a.manifest)
         text_col = ass_colour(style["text_color"])
         plaque_col = ass_colour(style["plaque_color"])
@@ -456,7 +456,7 @@ def main():
     cues.sort(key=lambda c: c[0])
     srt = "\n".join(f"{i}\n{ts_srt(s)} --> {ts_srt(e)}\n" + "\n".join(ls) + "\n"
                     for i, (s, e, ls, _b, _id) in enumerate(cues, 1))
-    pathlib.Path(a.srt).write_text(srt)
+    pathlib.Path(a.srt).write_text(srt, encoding="utf-8")
     ass = ["[Script Info]", "ScriptType: v4.00+",
            f"PlayResX: {int(out['width'])}",
            f"PlayResY: {int(out['height'])}", "",
@@ -515,7 +515,7 @@ def main():
                        f"PlaqueBingkai,,0,0,0,,{teks}")
         ass.append(f"Dialogue: {1 if tebal_bingkai else 0},"
                    f"{ts_ass(s)},{ts_ass(e)},Plaque,,0,0,0,,{teks}")
-    pathlib.Path(a.ass).write_text("\n".join(ass) + "\n")
+    pathlib.Path(a.ass).write_text("\n".join(ass) + "\n", encoding="utf-8")
     if not any(c[3] for c in cues):
         problems.append("ASS has no Dialogue cues (every line "
                         "burn_in:false); burn-in cannot be empty")
@@ -528,4 +528,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

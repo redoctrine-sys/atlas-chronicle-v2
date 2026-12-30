@@ -182,3 +182,10 @@ Superseded experiments:
    scripts; scene layout-rules compass/scale-bar stale text.
    Home of this map itself (00-tools vs motion support) awaits
    Skipper.
+
+## Skrip bukti/alat bantu (tidak dipanggil pipeline)
+
+Dijalankan tangan untuk membuat lembar bukti; tidak ada gate yang
+memakainya (dicatat 2026-12-30): `buat_bukti_renderer_opsi_c.py`,
+`buat_sheet_bukti_panel_dem.py` (03 environment),
+`buat_contact_sheet_rel.py`, `compare_frames.py` (08 video-qa).

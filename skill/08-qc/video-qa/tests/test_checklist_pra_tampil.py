@@ -26,7 +26,7 @@ TMP = tempfile.mkdtemp(prefix="checklist-")
 
 def tulis(nama, teks):
     path = os.path.join(TMP, nama)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(teks)
     return path
 
@@ -45,9 +45,9 @@ ASAL = "sumber=hasil.json sha256=" + SHA_HASIL
 
 def jalankan(teks, klip=True):
     path = tulis("asal-aset.md", teks)
-    r = subprocess.run([sys.executable, SKRIP, path]
+    r = subprocess.run([sys.executable, "-X", "utf8", SKRIP, path]
                        + (["--klip", KLIP] if klip else []),
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -121,12 +121,12 @@ for rusak in ({"alat": ""}, {"alat": "skill/tidak-ada.py"},
 assert "PASS [skrip]" not in tulis_hasil(satu, {}, "b" * 64,
                                          ("h.json", "d" * 64))
 r = subprocess.run(
-    [sys.executable, SKRIP, "--tulis-hasil",
+    [sys.executable, "-X", "utf8", SKRIP, "--tulis-hasil",
      os.path.join(TMP, "hasil.json"), "--klip", KLIP, "--keluar",
      os.path.join(TMP, "keluar.md"), "--manual",
      tulis("manual.json", json.dumps(
          {k: {"status": "PASS", "angka": "dicek"} for k in BUTIR_MANUAL}))],
-    capture_output=True, text=True)
+    capture_output=True, text=True, encoding="utf-8")
 assert r.returncode == 0, r.stdout + r.stderr
 kurang, fail, belum = periksa(asal_aset(), "b" * 64, TMP)
 assert "sha256-klip-tidak-cocok" in kurang, kurang
@@ -155,8 +155,8 @@ kode, keluar = jalankan(asal_aset(
 assert kode == 1 and "sungai-garis" in keluar, (kode, keluar)
 
 # Template: memuat 46 butir (butir 29 jejak-banner-dotted 16:42, butir 30 banner-coa-konsistensi 16:44, butir 31 banner-nama-country-label 17:06, butir 32 inventaris-bahan-sumber-coa 17:26, butir 33 data-sheet-folder-baru 18:13, butir 34 environment-basi 18:17, butir 35 data-jalan-kota-per-wilayah 18:21, butir 36 legend-environment 18:31, butir 37 kartu-family-generate-konsisten 18:33, butir 38 flag-anakronistik-periode 18:42, butir 39 perbaiki-review-raw1-5-lane-a 18:42, butir 40 footage-data-saja 19:09, butir 41 kepung-aturan-pakai-renderer 19:26, butir 42 contact-aturan-pakai-renderer 20:07, butir 43 flag-daftar-izin-dan-mentah 20:23, butir 44 ukuran-troop-kastil 20:23, butir 45 sisa-aset-ikon-pembuka-blok 20:27, butir 46 gate-jujur-kemampuan-renderer Opus 2026-12-28) persis; template kosong belum lulus.
-r = subprocess.run([sys.executable, SKRIP, "--template"],
-                   capture_output=True, text=True)
+r = subprocess.run([sys.executable, "-X", "utf8", SKRIP, "--template"],
+                   capture_output=True, text=True, encoding="utf-8")
 assert r.returncode == 0, r.stderr
 for kunci in KUNCI:
     assert "- [ ] %s:" % kunci in r.stdout, kunci

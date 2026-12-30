@@ -29,8 +29,8 @@ import tulis_segments as ts  # noqa: E402
 
 
 def jalan(*a):
-    r = subprocess.run([sys.executable, *a], capture_output=True,
-                       text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", *a], capture_output=True,
+                       text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 # Entri uji yang lengkap: catatan kerja, sha256, dan lisensi wajib ada.
@@ -52,7 +52,7 @@ def siapkan(d, status="LOCKED fixture"):
                  status=status, licence_status="own-code")]
     for n, isi in (("plan.json", plan), ("aset.json", aset),
                    ("bukti.json", {"gate": "G-SHOT"})):
-        json.dump(isi, open(os.path.join(d, n), "w"))
+        json.dump(isi, open(os.path.join(d, n), "w", encoding="utf-8"))
     return plan
 
 
@@ -63,12 +63,12 @@ def segmen(d, *opsi):
                     "--out", mp4, *opsi)
     if rc:
         return rc, out
-    json.dump({}, open(os.path.join(d, "asm.json"), "w"))
+    json.dump({}, open(os.path.join(d, "asm.json"), "w", encoding="utf-8"))
     rc, out2 = jalan(TULIS, "--manifest", os.path.join(d, "asm.json"),
                      "--segmen", mp4, "--out",
                      os.path.join(d, "asm2.json"))
     assert rc == 0, out2
-    return 0, json.load(open(os.path.join(d, "asm2.json")))[
+    return 0, json.load(open(os.path.join(d, "asm2.json"), encoding="utf-8"))[
         "segments"][0]
 
 
@@ -82,7 +82,7 @@ def tes_beat_tangan_mengaku_locked(d):
     beat = beat_final(d, siapkan(d))
     assert beat["asal_aset"][0]["status"] == "locked"
     beat["kode"] = "KARANGAN"
-    json.dump(beat, open(os.path.join(d, "beat.json"), "w"))
+    json.dump(beat, open(os.path.join(d, "beat.json"), "w", encoding="utf-8"))
     rc, s = segmen(d)
     assert rc == 0 and s["status"] == "UJI" and s["mode_uji"], s
     rc, out = segmen(d, "--shot-plan", os.path.join(d, "plan.json"),
@@ -141,6 +141,10 @@ def tes_mask_test_terbawa(_d):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     gagal = 0
     for nama, fn in sorted(globals().copy().items()):
         if nama.startswith("tes_"):

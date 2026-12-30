@@ -36,8 +36,8 @@ COUNT = [0]
 
 
 def run(script, *args):
-    r = subprocess.run([sys.executable, "-I", str(ROOT / script), *args],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(ROOT / script), *args],
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -219,7 +219,7 @@ def write_wav(path, dur, freq=0):
 
 
 def write_tree(td):
-    (td / "script.md").write_text(SCRIPT)
+    (td / "script.md").write_text(SCRIPT, encoding="utf-8", newline="\n")
     sha = hashlib.sha256(SCRIPT.encode()).hexdigest()
     (td / "format.json").write_text(json.dumps({"subtitles": {
         "font": "Alegreya", "font_size": 41, "text_color": "#262626",
@@ -229,7 +229,7 @@ def write_tree(td):
                  "height_px": 56, "line_gap_px": 6, "radius_px": 12,
                  "pad_total_px": 60, "bottom_px": 51, "outline_px": 2,
                  "shadow_offset_px": [4, 5]},
-        "border_color": "#8A6A3B", "shadow_color": "#3E2C1C"}}))
+        "border_color": "#8A6A3B", "shadow_color": "#3E2C1C"}}), encoding="utf-8", newline="\n")
     (td / "fonts").mkdir(exist_ok=True)
     shutil.copy(ROOT.parents[1] / "03-raw-asset/typography/result/font/"
                 "alegreya/Alegreya.ttf", td / "fonts/Alegreya.ttf")
@@ -249,19 +249,19 @@ def write_tree(td):
     vo_writer = (ROOT.parents[1] / "02-voice-over" / "vo-production"
                  / "creator" / "scripts" / "vo_manifest.py")
     r = subprocess.run(
-        [sys.executable, "-I", str(vo_writer), "--naskah",
+        [sys.executable, "-X", "utf8", "-I", str(vo_writer), "--naskah",
          str(td / "script.md"), "--vo-dir", str(td / "vo"),
          "--bahasa", "en", "--speed", "92", "--napas-dtk", "2.5",  # plain [NAPAS]: explicit since vo-production 0.9.0
          "--batch-id", "fixture-batch",
          "--keluar", str(td / "vo-manifest.json")],
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
         raise RuntimeError(f"02 vo_manifest.py failed: {r.stdout}{r.stderr}")
-    vo = json.loads((td / "vo-manifest.json").read_text())
+    vo = json.loads((td / "vo-manifest.json").read_text(encoding="utf-8"))
     for u in vo["unit"]:
         if u["id_baris"] == "B1-01":
             u["kata_ts"] = kata_ts_fixture()
-    (td / "vo-manifest.json").write_text(json.dumps(vo))
+    (td / "vo-manifest.json").write_text(json.dumps(vo), encoding="utf-8", newline="\n")
     for rel, dur in (("audio/bed.wav", 2.0), ("audio/room.wav", 2.0),
                      ("audio/sfx.wav", 1.0)):
         write_wav(td / rel, dur)
@@ -286,21 +286,21 @@ def write_tree(td):
          "lisensi": "Mixkit Sound Effects Free License",
          "lisensi_url": "https://mixkit.co/free-sound-effects/",
          "atribusi": "", "dipakai_di": "B1-01", "status": "jelas",
-         "catatan": f"file=sfx.wav sha256={asha('audio/sfx.wav')}"}]}))
+         "catatan": f"file=sfx.wav sha256={asha('audio/sfx.wav')}"}]}), encoding="utf-8", newline="\n")
     (td / "cues.json").write_text(json.dumps([
         {"id": "C01", "anchor": "B1-01", "trigger": "map zoom starts",
          "kind": "SFX", "description": "soft whoosh",
-         "asset_id": "sfx01", "family": "whoosh"}]))
+         "asset_id": "sfx01", "family": "whoosh"}]), encoding="utf-8", newline="\n")
     (td / "sfx_cues.json").write_text(json.dumps(
-        {"fps": 24, "cues": [{"id": "C01", "frame": 108}]}))
+        {"fps": 24, "cues": [{"id": "C01", "frame": 108}]}), encoding="utf-8", newline="\n")
     (td / "description.txt").write_text(
-        "Fixture description.\n\n" + ATTRIBUTION + "\n")
-    (td / "credit-card.txt").write_text("Music\n" + ATTRIBUTION + "\n")
+        "Fixture description.\n\n" + ATTRIBUTION + "\n", encoding="utf-8", newline="\n")
+    (td / "credit-card.txt").write_text("Music\n" + ATTRIBUTION + "\n", encoding="utf-8", newline="\n")
     for n in GATE_NAMES:
         gp = td / f"gates/{n}.txt"; gp.parent.mkdir(parents=True, exist_ok=True)
-        gp.write_text(f"PASS {n}\n")
+        gp.write_text(f"PASS {n}\n", encoding="utf-8", newline="\n")
     man = td / "assembly-manifest.json"
-    man.write_text(json.dumps(manifest(sha)))
+    man.write_text(json.dumps(manifest(sha)), encoding="utf-8", newline="\n")
     return man, sha
 
 
@@ -354,7 +354,7 @@ def main():
 
         def probe(name, m, expect, needle=None, script_arg=True):
             p = td / "bad.json"
-            p.write_text(json.dumps(m))
+            p.write_text(json.dumps(m), encoding="utf-8", newline="\n")
             args = ["--manifest", str(p)]
             if script_arg:
                 args += ["--script", str(script)]
@@ -429,10 +429,10 @@ def main():
         del m["acts"][0]["blocks"][1]["lines"][0]["kata_ts"]
         # VO manifest still carries kata_ts; remove binding source too
         m["vo_manifest"] = "vo-manifest-nokata.json"
-        vo = json.loads((td / "vo-manifest.json").read_text())
+        vo = json.loads((td / "vo-manifest.json").read_text(encoding="utf-8"))
         for u in vo["unit"]:
             u["kata_ts"] = None
-        (td / "vo-manifest-nokata.json").write_text(json.dumps(vo))
+        (td / "vo-manifest-nokata.json").write_text(json.dumps(vo), encoding="utf-8", newline="\n")
         probe("P0-2 kata_ts missing on tagged line FINAL FAIL", m, 1,
               "tagged words")
         m = final_manifest(sha)
@@ -486,10 +486,10 @@ def main():
         del m["vo_manifest"]
         probe("P1-3 FINAL without VO manifest = exit 3", m, 3,
               "VO manifest binding")
-        vo = json.loads((td / "vo-manifest.json").read_text())
+        vo = json.loads((td / "vo-manifest.json").read_text(encoding="utf-8"))
         vo["unit"][1]["berkas"] = "P01.wav"
         vo["unit"][1]["sha256"] = vo["unit"][0]["sha256"]
-        (td / "vo-manifest-swapped.json").write_text(json.dumps(vo))
+        (td / "vo-manifest-swapped.json").write_text(json.dumps(vo), encoding="utf-8", newline="\n")
         m = final_manifest(sha)
         m["vo_manifest"] = "vo-manifest-swapped.json"
         probe("P1-3 swapped VO WAV (berkas/sha) FAIL", m, 1, "berkas")
@@ -606,7 +606,7 @@ def main():
         probe("P0-4 unknown audio key FAIL", m, 1, "not a known")
         (td / "sfx_cues-unlinked.json").write_text(json.dumps(
             {"fps": 24, "cues": [{"id": "C99", "frame": 10,
-                                  "file": "audio/unlinked.wav"}]}))
+                                  "file": "audio/unlinked.wav"}]}), encoding="utf-8", newline="\n")
         write_wav(td / "audio/unlinked.wav", 1.0)
         m = final_manifest(sha)
         m["audio"]["sfx_cues"] = "sfx_cues-unlinked.json"
@@ -614,10 +614,10 @@ def main():
               "no ledger")
         (td / "audio/unlinked.wav").unlink()
         (td / "sfx_cues-nolink.json").write_text(json.dumps(
-            {"fps": 24, "cues": [{"id": "C01", "frame": 108}]}))
+            {"fps": 24, "cues": [{"id": "C01", "frame": 108}]}), encoding="utf-8", newline="\n")
         (td / "cues-noasset.json").write_text(json.dumps([
             {"id": "C01", "anchor": "B1-01", "kind": "SFX",
-             "description": "whoosh", "empty_reason": "not searched"}]))
+             "description": "whoosh", "empty_reason": "not searched"}]), encoding="utf-8", newline="\n")
         m = final_manifest(sha)
         m["audio"]["sfx_cues"] = "sfx_cues-nolink.json"
         m["audio"]["cues"] = "cues-noasset.json"
@@ -629,13 +629,13 @@ def main():
         invented.write_text(json.dumps({"assets": [
             {"file": "audio/bed.wav", "source": "fixture",
              "url": "https://example.invalid/bed", "licence": "CC0",
-             "sha256": "0" * 64}]}))
+             "sha256": "0" * 64}]}), encoding="utf-8", newline="\n")
         m = final_manifest(sha)
         m["audio"]["credits_manifest"] = "credits-invented.json"
         probe("FINAL invented assets[] shape FAIL", m, 1)
-        unclear = json.loads((td / "credits.json").read_text())
+        unclear = json.loads((td / "credits.json").read_text(encoding="utf-8"))
         unclear["aset"][0]["status"] = "belum-jelas"
-        (td / "credits-unclear.json").write_text(json.dumps(unclear))
+        (td / "credits-unclear.json").write_text(json.dumps(unclear), encoding="utf-8", newline="\n")
         m = final_manifest(sha)
         m["audio"]["credits_manifest"] = "credits-unclear.json"
         probe("FINAL ledger status belum-jelas FAIL", m, 1,
@@ -644,7 +644,7 @@ def main():
         del m["audio"]["description"], m["audio"]["credit_card"]
         probe("P1-6 FINAL without description/credit-card = exit 3",
               m, 3, "attribution placement")
-        (td / "description-bare.txt").write_text("No credits here.\n")
+        (td / "description-bare.txt").write_text("No credits here.\n", encoding="utf-8", newline="\n")
         m = final_manifest(sha)
         m["audio"]["description"] = "description-bare.txt"
         probe("P1-6 attribution missing in description FAIL", m, 1,
@@ -654,7 +654,7 @@ def main():
         def catalog_probe(name, mutate, expect, needle=None):
             cat = catalog(td)
             mutate(cat)
-            (td / "catalog.json").write_text(json.dumps(cat))
+            (td / "catalog.json").write_text(json.dumps(cat), encoding="utf-8", newline="\n")
             m = final_manifest(sha)
             m["audio"]["credits_manifest"] = "catalog.json"
             probe(name, m, expect, needle)
@@ -699,8 +699,8 @@ def main():
                         "--manifest", str(man), "--ass", str(td / "subs.ass"),
                         "--srt", str(td / "subs.srt"))
         check("build_subtitles good exit 0", code == 0, out)
-        ass = (td / "subs.ass").read_text()
-        srt = (td / "subs.srt").read_text()
+        ass = (td / "subs.ass").read_text(encoding="utf-8")
+        srt = (td / "subs.srt").read_text(encoding="utf-8")
         check("ASS plaque colour BGR &H00C0DCE8", "&H00C0DCE8" in ass, ass)
         check("ASS OutlineColour in Format", "OutlineColour" in ass)
         check("JN line subtitled over the rail (ASS + SRT)",
@@ -711,7 +711,7 @@ def main():
                   for ln in srt.splitlines()))
         bad = manifest(sha)
         bad["acts"][0]["blocks"][1]["lines"][0]["burn_in"] = False
-        badp = td / "bad.json"; badp.write_text(json.dumps(bad))
+        badp = td / "bad.json"; badp.write_text(json.dumps(bad), encoding="utf-8", newline="\n")
         code, out = run("creator/scripts/build_subtitles.py",
                         "--manifest", str(badp),
                         "--ass", str(td / "y.ass"), "--srt", str(td / "y.srt"))
@@ -721,7 +721,7 @@ def main():
         bad["acts"][1]["blocks"][0]["lines"][0]["burn_in"] = False
         bad["acts"][1]["blocks"][0]["rel_in"]["fase"][2].update(
             mulai_s=500.0, selesai_s=507.0)
-        badp.write_text(json.dumps(bad))
+        badp.write_text(json.dumps(bad), encoding="utf-8", newline="\n")
         code, out = run("creator/scripts/build_subtitles.py",
                         "--manifest", str(badp),
                         "--ass", str(td / "y.ass"), "--srt", str(td / "y.srt"))
@@ -729,7 +729,7 @@ def main():
         nofmt = manifest(sha)
         del nofmt["format_file"]
         nofmtp = td / "nofmt.json"
-        nofmtp.write_text(json.dumps(nofmt))
+        nofmtp.write_text(json.dumps(nofmt), encoding="utf-8", newline="\n")
         code, out = run("creator/scripts/build_subtitles.py",
                         "--manifest", str(nofmtp),
                         "--ass", str(td / "x.ass"), "--srt", str(td / "x.srt"))
@@ -739,7 +739,7 @@ def main():
             for blk in act["blocks"]:
                 for ln in blk["lines"]:
                     ln["burn_in"] = False
-        badp.write_text(json.dumps(alloff))
+        badp.write_text(json.dumps(alloff), encoding="utf-8", newline="\n")
         code, out = run("creator/scripts/build_subtitles.py",
                         "--manifest", str(badp), "--ass", str(td / "y.ass"),
                         "--srt", str(td / "y.srt"))
@@ -751,7 +751,7 @@ def main():
         check("chapters good", code == 0 and out.startswith("00:00"), out)
         bad = manifest(sha)
         bad["acts"][1]["blocks"][0]["onset_s"] = 0.4
-        badp.write_text(json.dumps(bad))
+        badp.write_text(json.dumps(bad), encoding="utf-8", newline="\n")
         code, out = run("creator/scripts/chapters.py",
                         "--manifest", str(badp))
         check("chapters same-second/out-of-order FAIL", code == 1, out)
@@ -768,44 +768,44 @@ def main():
               code == 3 and "NOT MEASURED" in out, out)
         code, out = run(qc, "--srt", str(td / "subs.srt"))
         check("qc srt without manifest = exit 2", code == 2, out)
-        (td / "empty.srt").write_text("")
+        (td / "empty.srt").write_text("", encoding="utf-8", newline="\n")
         code, out = run(qc, "--srt", str(td / "empty.srt"),
                         "--manifest", str(man), "--script", str(script))
         check("qc empty SRT FAIL", code == 1, out)
-        (td / "garbage.srt").write_text("not a subtitle at all\n")
+        (td / "garbage.srt").write_text("not a subtitle at all\n", encoding="utf-8", newline="\n")
         code, out = run(qc, "--srt", str(td / "garbage.srt"),
                         "--manifest", str(man), "--script", str(script))
         check("qc garbage SRT FAIL", code == 1, out)
-        (td / "shifted.srt").write_text(shift_srt(srt, 6000))
+        (td / "shifted.srt").write_text(shift_srt(srt, 6000), encoding="utf-8", newline="\n")
         code, out = run(qc, "--srt", str(td / "shifted.srt"),
                         "--manifest", str(man), "--script", str(script))
         check("qc shifted SRT FAIL (timing vs onset)", code == 1, out)
         zero = re.sub(r"(--> )(\d\d:\d\d:\d\d,\d{3})",
                       lambda m: m.group(1) + "00:00:01,000", srt, count=1)
-        (td / "zero.srt").write_text(zero)
+        (td / "zero.srt").write_text(zero, encoding="utf-8", newline="\n")
         code, out = run(qc, "--srt", str(td / "zero.srt"),
                         "--manifest", str(man), "--script", str(script))
         check("qc zero-duration cue FAIL", code == 1, out)
         lower = srt.replace("Baghdad", "baghdad")
-        (td / "lower.srt").write_text(lower)
+        (td / "lower.srt").write_text(lower, encoding="utf-8", newline="\n")
         code, out = run(qc, "--srt", str(td / "lower.srt"),
                         "--manifest", str(man), "--script", str(script))
         check("qc lost capital FAIL (no .lower())", code == 1, out)
         bad = manifest(sha)
         bad["acts"][0]["blocks"][1]["lines"][0]["text"] = \
             "Baghdad was something else entirely."
-        badp.write_text(json.dumps(bad))
+        badp.write_text(json.dumps(bad), encoding="utf-8", newline="\n")
         code, out = run(qc, "--srt", str(td / "subs.srt"),
                         "--manifest", str(badp), "--script", str(script))
         check("qc manifest text != locked script FAIL", code == 1, out)
-        (td / "seg-empty.json").write_text("[]")
+        (td / "seg-empty.json").write_text("[]", encoding="utf-8", newline="\n")
         code, out = run(qc, "--srt", str(td / "subs.srt"),
                         "--manifest", str(man), "--script", str(script),
                         "--aac-priming-s", "100")
         check("qc priming 100s = exit 2", code == 2, out)
         trunc = re.sub(r"(--> )00:00:03,000", r"\g<1>00:00:02,000",
                        srt, count=1)
-        (td / "trunc.srt").write_text(trunc)
+        (td / "trunc.srt").write_text(trunc, encoding="utf-8", newline="\n")
         code, out = run(qc, "--srt", str(td / "trunc.srt"),
                         "--manifest", str(man), "--script", str(script))
         check("qc truncated cue FAIL", code == 1, out)
@@ -877,7 +877,7 @@ def main():
                          jn_line_id="JN1"),
                      "lines": lines[5:7]}]}]
             offp = td / "official-manifest.json"
-            offp.write_text(json.dumps(off))
+            offp.write_text(json.dumps(off), encoding="utf-8", newline="\n")
             code, out = run(mc, "--manifest", str(offp),
                             "--script", str(official))
             check("official 02 script (headings/JN/[NAPAS]/suffix/"
@@ -886,7 +886,7 @@ def main():
                 {"id": "PROLOG", "heading": "PROLOG", "onset_s": 0.0,
                  "lines": lines}]
             off["acts"] = off["acts"][:1]
-            offp.write_text(json.dumps(off))
+            offp.write_text(json.dumps(off), encoding="utf-8", newline="\n")
             code, out = run(mc, "--manifest", str(offp),
                             "--script", str(official))
             check("official script merged into one block FAIL",
@@ -912,7 +912,7 @@ def main():
                      "-color_primaries", "bt709", "-color_trc", "bt709",
                      "-colorspace", "bt709", "-r", "24",
                      "-c:a", "aac", "-b:a", "320k", str(media)],
-                    capture_output=True, text=True)
+                    capture_output=True, text=True, encoding="utf-8")
                 return media if r.returncode == 0 else None
 
             probe_wav = td / "probe.wav"
@@ -922,7 +922,7 @@ def main():
                             str(probe_wav)], capture_output=True)
             r = subprocess.run(["ffmpeg", "-nostdin", "-i", str(probe_wav),
                                 "-af", "ebur128=peak=true", "-f", "null",
-                                "-"], capture_output=True, text=True)
+                                "-"], capture_output=True, text=True, encoding="utf-8")
             m = re.search(r"I:\s*(-?[\d.]+) LUFS",
                           r.stderr[r.stderr.rfind("Summary:"):])
             gain = -16.0 - float(m.group(1)) if m else None
@@ -967,7 +967,7 @@ def main():
                  "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
                  "-color_trc", "bt709", "-colorspace", "bt709",
                  "-r", "24", "-c:a", "aac", "-b:a", "320k", str(gap)],
-                capture_output=True, text=True)
+                capture_output=True, text=True, encoding="utf-8")
             gap = gap if r.returncode == 0 else None
             if not (good and silent and black and quiet and small
                     and gap):
@@ -979,7 +979,7 @@ def main():
                 segs.write_text(json.dumps(
                     [{"id": "PROLOG", "path": str(good)},
                      {"id": "B01", "path": str(good)},
-                     {"id": "B02", "path": str(good)}]))
+                     {"id": "B02", "path": str(good)}]), encoding="utf-8", newline="\n")
                 full = ["--detect", "--srt", str(td / "subs.srt"),
                         "--manifest", str(man), "--script", str(script),
                         "--segments", str(segs),
@@ -995,14 +995,14 @@ def main():
                 report = td / "assembly-qc-report.txt"
                 check("qc report saved for 07 handover",
                       report.exists()
-                      and "RESULT PASS" in report.read_text())
+                      and "RESULT PASS" in report.read_text(encoding="utf-8"))
                 code, out = run(qc, "--file", str(good), *full,
                                 "--expect", "640x360")
                 check("P1-5 qc --expect disagreeing with manifest "
                       "FAIL", code == 1 and "expect-vs-manifest" in out,
                       out)
                 finp = td / "final-manifest.json"
-                finp.write_text(json.dumps(final_manifest(sha)))
+                finp.write_text(json.dumps(final_manifest(sha)), encoding="utf-8", newline="\n")
                 code, out = run(qc, "--file", str(small),
                                 "--expect", "640x360", "--detect",
                                 "--srt", str(td / "subs.srt"),
@@ -1048,7 +1048,7 @@ def main():
                       "governs, never WARN-pass)",
                       code == 1 and "FAIL loudness-I" in out
                       and "RESULT FAIL" in
-                      (td / "quiet-report.txt").read_text(), out)
+                      (td / "quiet-report.txt").read_text(encoding="utf-8"), out)
                 code, out = run(qc, "--file", str(gap), *full)
                 check("P2 qc 0.8s mid-file digital silence WARN "
                       "[TEST 0.5s threshold, does not hold gate]",
@@ -1092,4 +1092,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

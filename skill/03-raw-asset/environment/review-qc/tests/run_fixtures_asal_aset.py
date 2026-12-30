@@ -78,17 +78,17 @@ def run(obj):
     with tempfile.TemporaryDirectory() as td:
         with open(os.path.join(td, "frame-bukti.jpg"), "wb") as f:
             f.write(FRAME_BYTES)
-        with open(os.path.join(td, "MANIFEST.json"), "w") as f:
+        with open(os.path.join(td, "MANIFEST.json"), "w", encoding="utf-8") as f:
             json.dump(ASET_MANIFEST, f)
-        with open(os.path.join(td, "aturan-terkunci.md"), "w") as f:
+        with open(os.path.join(td, "aturan-terkunci.md"), "w", encoding="utf-8") as f:
             f.write("[LOCKED Skipper 2026-12-24] warna biru "
                     "Abbasid (45,105,185) terkunci.\n"
                     "Baris biasa tanpa penanda kunci.\n")
         path = os.path.join(td, "manifest-asal.json")
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             f.write(obj if isinstance(obj, str) else json.dumps(obj))
-        r = subprocess.run([sys.executable, "-I", CHECK, path],
-                           capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-X", "utf8", "-I", CHECK, path],
+                           capture_output=True, text=True, encoding="utf-8")
         return r.returncode, r.stdout + r.stderr
 
 
@@ -338,9 +338,9 @@ badcase("frame_sha256 salah gagal (P1-5)", bad,
 
 badcase("manifest kosong gagal, tidak skip", {}, "kosong")
 badcase("JSON rusak gagal", "{bukan json", "tidak terbaca")
-r = subprocess.run([sys.executable, "-I", CHECK,
+r = subprocess.run([sys.executable, "-X", "utf8", "-I", CHECK,
                     "/nonexistent/manifest.json"],
-                   capture_output=True, text=True)
+                   capture_output=True, text=True, encoding="utf-8")
 cek("file hilang gagal", r.returncode == 1
     and "tidak terbaca" in r.stdout + r.stderr, r.stdout + r.stderr)
 
@@ -364,33 +364,33 @@ with tempfile.TemporaryDirectory() as td:
              "def nama_log_qc(n):\n    return 'qc-pixel.json'\n"),
             ("cut_scene_uji.py",
              "def cek_cut_scene_uji(*a, **k):\n    return []\n")):
-        with open(os.path.join(stub, nama_mod), "w") as f:
+        with open(os.path.join(stub, nama_mod), "w", encoding="utf-8") as f:
             f.write(isi)
     env = dict(os.environ,
                PYTHONPATH=os.path.join(td, "stub"))
     assets = os.path.join(td, "assets")
     os.makedirs(assets)
-    with open(os.path.join(assets, "shot_plan.json"), "w") as f:
+    with open(os.path.join(assets, "shot_plan.json"), "w", encoding="utf-8") as f:
         json.dump({"proyek": "Baghdad ep2", "baris": [], "blok": []}, f)
     with open(os.path.join(td, "frame-bukti.jpg"), "wb") as f:
         f.write(FRAME_BYTES)
-    with open(os.path.join(td, "MANIFEST.json"), "w") as f:
+    with open(os.path.join(td, "MANIFEST.json"), "w", encoding="utf-8") as f:
         json.dump(ASET_MANIFEST, f)
     for nama, obj, harap_error in (
             ("buruk", dict(GOOD, api_dipakai=True), True),
             ("baik", GOOD, False)):
         asal = os.path.join(td, f"asal-{nama}.json")
-        with open(asal, "w") as f:
+        with open(asal, "w", encoding="utf-8") as f:
             json.dump(obj, f)
         out_json = os.path.join(td, f"preflight-{nama}.json")
         r = subprocess.run(
-            [sys.executable, PREFLIGHT, "--assets", assets,
+            [sys.executable, "-X", "utf8", PREFLIGHT, "--assets", assets,
              "--blocks", "1", "--asal-aset-manifest", asal,
              "--json", out_json],
-            capture_output=True, text=True, env=env)
+            capture_output=True, text=True, env=env, encoding="utf-8")
         temuan = []
         if os.path.isfile(out_json):
-            with open(out_json) as f:
+            with open(out_json, encoding="utf-8") as f:
                 temuan = [t for t in json.load(f)
                           if t.get("gate") == "asal_aset"]
         if harap_error:

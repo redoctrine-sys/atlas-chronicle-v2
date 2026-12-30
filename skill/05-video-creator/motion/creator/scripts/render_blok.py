@@ -91,7 +91,7 @@ def cek_mesin(kerja):
         for opsi, wajib in (("-filters", ("ass", "drawtext", "amix")),
                             ("-encoders", ("libx264", "aac"))):
             t = subprocess.run(["ffmpeg", "-hide_banner", opsi],
-                               capture_output=True, text=True).stdout
+                               capture_output=True, text=True, encoding="utf-8").stdout
             ada = set(re.findall(r"^\s*\S+\s+(\S+)", t, re.M))
             out += ["ffmpeg tanpa %s %s" % (opsi.strip("-")[:-1], w)
                     for w in wajib if w not in ada]
@@ -265,7 +265,7 @@ class Episode:
             + self.argumen_aset()
         if self.a.mode == "final":
             gate += ["--tulis-bukti", str(d / "bukti-gshot.json")]
-        r = subprocess.run(gate, capture_output=True, text=True)
+        r = subprocess.run(gate, capture_output=True, text=True, encoding="utf-8")
         (d / "gate-04.txt").write_text(r.stdout + r.stderr, "utf-8")
         baris = r.stdout.splitlines()
         # kalimat status penutup gate tidak menyebut beat, dilewati
@@ -285,7 +285,7 @@ class Episode:
               "--report-out", str(lapor)] + self.argumen_aset()
         if self.a.mode == "final":
             ad += ["--gshot-bukti", str(d / "bukti-gshot.json")]
-        r = subprocess.run(ad, capture_output=True, text=True)
+        r = subprocess.run(ad, capture_output=True, text=True, encoding="utf-8")
         if not beat.is_file():
             kurang.append("adapter 05: %s" % (
                 (r.stderr or r.stdout).strip().splitlines() or ["?"])[-1])
@@ -342,7 +342,7 @@ def render_beat(beat_json, b, seg, sidik, tambahan):
     catat = seg / (kode + ".sidik")
     dek = seg / (kode + ".deklarasi.json")
     if akhir.is_file() and dek.is_file() and catat.is_file() \
-            and catat.read_text() == sidik:
+            and catat.read_text(encoding="utf-8") == sidik:
         return kode, "ada"
     tmp.mkdir(exist_ok=True)
     out = tmp / (kode + ".mp4")
@@ -364,7 +364,7 @@ def render_beat(beat_json, b, seg, sidik, tambahan):
         return kode, "GAGAL " + (isi.splitlines() or ["tanpa pesan"])[-1]
     os.replace(d2, dek)
     os.replace(out, akhir)
-    catat.write_text(sidik)
+    catat.write_text(sidik, encoding="utf-8")
     return kode, "jadi"
 
 
@@ -388,7 +388,7 @@ def pratinjau_beat(beat_json, b, out_dir):
 def sudah_dirender(seg, kode, sidik):
     catat = seg / (kode + ".sidik")
     return (seg / (kode + ".mp4")).is_file() and catat.is_file() \
-        and catat.read_text() == sidik
+        and catat.read_text(encoding="utf-8") == sidik
 
 
 def keadaan_repo():
@@ -396,7 +396,7 @@ def keadaan_repo():
     repo bisa berubah selama render berjam-jam."""
     berubah = subprocess.run(
         ["git", "-C", str(SKILL.parent), "status", "--porcelain",
-         "--untracked-files=no"], capture_output=True, text=True).stdout
+         "--untracked-files=no"], capture_output=True, text=True, encoding="utf-8").stdout
     return (asset_manifest.commit_repo()
             or "tidak diketahui: bukan clone git",
             [x[3:] for x in berubah.splitlines()])
@@ -419,13 +419,13 @@ def catat_render(a, ep, siap, hasil, belum, argv, repo):
         except ValueError:      # rusak: disisihkan, tidak ditimpa
             os.replace(p, p.with_suffix(".rusak.json"))
     ff = subprocess.run(["ffmpeg", "-version"], capture_output=True,
-                        text=True).stdout.split("\n")[0][:60]
+                        text=True, encoding="utf-8").stdout.split("\n")[0][:60]
     seg = ep.kerja / "seg"
     lama.append({
         "siapa": a.oleh or "tidak diketahui: --oleh tidak diisi",
         "tanggal": datetime.datetime.now().astimezone().isoformat(
             timespec="seconds"),
-        "cara": shlex.join(["python3", str(__file__)]
+        "cara": shlex.join(["python3", pathlib.Path(__file__).as_posix()]
                            + list(argv)),
         "dari_folder": os.getcwd(),
         "versi_repo": repo[0], "berkas_repo_berubah": repo[1],
@@ -466,7 +466,7 @@ def memori_bebas_gb():
                     ctypes.byref(s)):
                 return None
             return s.bebas / 2 ** 30
-        for baris in pathlib.Path("/proc/meminfo").read_text().splitlines():
+        for baris in pathlib.Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
             if baris.startswith("MemAvailable:"):
                 return int(baris.split()[1]) / 2 ** 20
     except OSError:
@@ -620,4 +620,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

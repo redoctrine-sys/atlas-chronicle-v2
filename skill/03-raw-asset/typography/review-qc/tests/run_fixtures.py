@@ -13,7 +13,7 @@ def _exec(obj,args):
         if isinstance(obj,str): f.write(obj)
         else: json.dump(obj,f)
         path=f.name
-    r=subprocess.run([sys.executable,"-I",CHECK,path,*args],capture_output=True,text=True)
+    r=subprocess.run([sys.executable, "-X", "utf8","-I",CHECK,path,*args],capture_output=True,text=True, encoding="utf-8")
     os.unlink(path); return r.returncode, r.stdout+r.stderr
 def run(obj,extra_args=()):
     # Both measurement inputs are required (03-A): materialise real asset
@@ -61,7 +61,7 @@ badcase("unrecognised shape fails",{},"no items")
 badcase("broken JSON fails", "{not json","unreadable")
 badcase("empty file fails","","unreadable")
 _mf_slots=tempfile.NamedTemporaryFile("w",suffix=".json",delete=False); json.dump({"slot_ids":["X"]},_mf_slots); _mf_slots.close()
-r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True)
+r=subprocess.run([sys.executable, "-X", "utf8","-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True, encoding="utf-8")
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
 bad=copy.deepcopy(GOOD); bad["element"]="legend-title"; bad["font"]="Alegreya Sans"; bad["size_px_1080p"]=19
 rc,out=run([bad]); cek("Sans legend fails",rc==1 and "Sans" in out,out)
@@ -114,18 +114,18 @@ os.unlink(_slots)
 # Real repo manifest (plain list) inventory + UNSELECTED slot HELD probe.
 _real=os.path.join(os.path.dirname(os.path.dirname(HERE)),"result","MANIFEST.json")
 if os.path.isfile(_real):
-    r=subprocess.run([sys.executable,"-I",CHECK,_real,"--assets-dir",
+    r=subprocess.run([sys.executable, "-X", "utf8","-I",CHECK,_real,"--assets-dir",
                       os.path.dirname(_real),"--inventory"],
-                     capture_output=True,text=True)
+                     capture_output=True,text=True, encoding="utf-8")
     cek("real MANIFEST.json inventory passes, pending reported",
         r.returncode==0 and "PASS" in r.stdout,r.stdout+r.stderr)
-    _inv=json.load(open(_real))
+    _inv=json.load(open(_real, encoding="utf-8"))
     _uns=[x for x in _inv if "UNSELECTED" in str(x.get("status",""))]
     if _uns:
         with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
             json.dump({"slot_ids":[_uns[0]["name"]]},f); _sl=f.name
-        r=subprocess.run([sys.executable,"-I",CHECK,_real,_sl,"--assets-dir",
-                          os.path.dirname(_real)],capture_output=True,text=True)
+        r=subprocess.run([sys.executable, "-X", "utf8","-I",CHECK,_real,_sl,"--assets-dir",
+                          os.path.dirname(_real)],capture_output=True,text=True, encoding="utf-8")
         os.unlink(_sl)
         cek("slot citing UNSELECTED entry is HELD pending Skipper",
             r.returncode==2 and "HELD" in r.stdout and "pending Skipper" in r.stdout,

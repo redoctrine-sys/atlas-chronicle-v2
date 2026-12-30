@@ -10,8 +10,8 @@ SHA = hashlib.sha256(b"fixture-audio").hexdigest()
 
 
 def run(script, *args):
-    r = subprocess.run([sys.executable, "-I", str(ROOT / script), *args],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(ROOT / script), *args],
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -59,10 +59,10 @@ def main():
         (assets / "bed" / "crusade.mp3").write_bytes(b"fixture-audio")
         vo = td / "vo.json"
         vo.write_text(json.dumps({"baris": [{"id_baris": "PA05a"},
-                                            {"id_baris": "JN1"}]}))
+                                            {"id_baris": "JN1"}]}), encoding="utf-8", newline="\n")
 
         def cue_case(name, cues, want_code, want_text, extra=()):
-            p = td / f"cues-{name}.json"; p.write_text(json.dumps(cues))
+            p = td / f"cues-{name}.json"; p.write_text(json.dumps(cues), encoding="utf-8", newline="\n")
             check(f"cue/{name}", "creator/scripts/cue_check.py",
                   ["--cues", str(p), *extra], want_code, want_text)
 
@@ -95,7 +95,7 @@ def main():
         onsets = td / "onsets.json"
         onsets.write_text(json.dumps(
             [{"id": f"C{i:02d}", "seconds": s} for i, s in
-             enumerate([0, 8, 16, 24, 32, 40, 48, 900], 1)]))
+             enumerate([0, 8, 16, 24, 32, 40, 48, 900], 1)]), encoding="utf-8", newline="\n")
         many = [dict(good_cues()[0], id=f"C{i:02d}", anchor=f"PA{i:02d}a")
                 for i in range(1, 9)]
         cue_case("density-sliding-window", many, 0,
@@ -104,13 +104,13 @@ def main():
         c = good_cues(); c[0]["family"] = "impact"
         c[1]["description"] = "no impact here, designed silence"
         onsets.write_text(json.dumps([{"id": "C01", "seconds": 10},
-                                      {"id": "C02", "seconds": 20}]))
+                                      {"id": "C02", "seconds": 20}]), encoding="utf-8", newline="\n")
         cue_case("impact-by-family", c, 0, "1 impact cue(s)",
                  ["--onsets", str(onsets)])
 
         def ledger_case(name, manifest, want_code, want_text, extra=(),
                         assets_dir=None):
-            p = td / f"manifest-{name}.json"; p.write_text(json.dumps(manifest))
+            p = td / f"manifest-{name}.json"; p.write_text(json.dumps(manifest), encoding="utf-8", newline="\n")
             check(f"ledger/{name}", "review-qc/scripts/ledger_check.py",
                   ["--manifest", str(p), "--assets-dir",
                    str(assets_dir or assets), *extra], want_code, want_text)
@@ -161,13 +161,13 @@ def main():
                              "atribusi": ""})
         ledger_case("no-attribution-required", m, 0, "PASS")
         # Phase B placement: exact text must be in description + credit card.
-        desc = td / "desc.txt"; desc.write_text("Credits: Crusade Kevin MacLeod")
+        desc = td / "desc.txt"; desc.write_text("Credits: Crusade Kevin MacLeod", encoding="utf-8", newline="\n")
         card = td / "card.txt"
-        card.write_text(good_manifest()["aset"][0]["atribusi"])
+        card.write_text(good_manifest()["aset"][0]["atribusi"], encoding="utf-8", newline="\n")
         ledger_case("placement-missing-in-description", good_manifest(), 1,
                     "not found in description",
                     ["--description", str(desc), "--credit-card", str(card)])
-        desc.write_text("x " + good_manifest()["aset"][0]["atribusi"] + " y")
+        desc.write_text("x " + good_manifest()["aset"][0]["atribusi"] + " y", encoding="utf-8", newline="\n")
         ledger_case("placement-ok", good_manifest(), 0, "PASS",
                     ["--description", str(desc), "--credit-card", str(card)])
         # Sonnet P0: licence written out long must not slip NC / bare
@@ -207,15 +207,15 @@ def main():
         real = td / "sfx_cues.json"
         real.write_text(json.dumps({"fps": 30, "cues": [
             {"id": "C01", "frame": 300, "kind": "SFX"},
-            {"id": "C02", "frame": 330, "kind": "HENING"}]}))
+            {"id": "C02", "frame": 330, "kind": "HENING"}]}), encoding="utf-8", newline="\n")
         cue_case("density-frame-fps", good_cues(), 0, "1 timed SFX",
                  ["--onsets", str(real)])
-        real.write_text(json.dumps({"fps": 30, "cues": [{"id": "C01"}]}))
+        real.write_text(json.dumps({"fps": 30, "cues": [{"id": "C01"}]}), encoding="utf-8", newline="\n")
         cue_case("density-unreadable", good_cues(), 1,
                  "NOT MEASURED, not PASS", ["--onsets", str(real)])
         # asset_id is checked against the credit manifest when given.
         man = td / "credits.json"; man.write_text(json.dumps(
-            {"aset": [{"id": "sfx-thunder", "jenis": "sfx"}]}))
+            {"aset": [{"id": "sfx-thunder", "jenis": "sfx"}]}), encoding="utf-8", newline="\n")
         cue_case("asset-id-ok", good_cues(), 0, "PASS",
                  ["--manifest", str(man)])
         c = good_cues(); c[0]["asset_id"] = "tidak-ada"
@@ -349,31 +349,31 @@ def main():
         # or renamed onset ids FAIL; a subset of cues is fine.
         real.write_text(json.dumps({"fps": 30, "cues": [
             {"id": "C01", "frame": 300, "kind": "SFX"},
-            {"id": "C02", "kind": "HENING"}]}))
+            {"id": "C02", "kind": "HENING"}]}), encoding="utf-8", newline="\n")
         cue_case("density-partially-read", good_cues(), 1,
                  "NOT MEASURED, not PASS", ["--onsets", str(real)])
         real.write_text(json.dumps({"fps": 30, "cues": [
-            {"id": "k01", "frame": 300, "kind": "SFX"}]}))
+            {"id": "k01", "frame": 300, "kind": "SFX"}]}), encoding="utf-8", newline="\n")
         cue_case("density-unknown-onset-id", good_cues(), 1,
                  "is not in the cue list", ["--onsets", str(real)])
         real.write_text(json.dumps({"fps": 30, "cues": [
-            {"id": "C01", "frame": 300, "kind": "HENING"}]}))
+            {"id": "C01", "frame": 300, "kind": "HENING"}]}), encoding="utf-8", newline="\n")
         cue_case("density-kind-conflict", good_cues(), 1,
                  "contradicts the cue list kind", ["--onsets", str(real)])
-        real.write_text(json.dumps([{"id": "C01", "seconds": float("nan")}]))
+        real.write_text(json.dumps([{"id": "C01", "seconds": float("nan")}]), encoding="utf-8", newline="\n")
         cue_case("density-nan-onset", good_cues(), 1,
                  "no readable time", ["--onsets", str(real)])
         real.write_text(json.dumps({"fps": 30, "cues": [
-            {"id": "C01", "frame": 300, "kind": "SFX"}]}))
+            {"id": "C01", "frame": 300, "kind": "SFX"}]}), encoding="utf-8", newline="\n")
         cue_case("density-subset-ok", good_cues(), 0, "1 timed SFX",
                  ["--onsets", str(real)])
         # asset_id must name an audio entry, not a still.
         man.write_text(json.dumps({"aset": [
-            {"id": "sfx-thunder", "jenis": "still"}]}))
+            {"id": "sfx-thunder", "jenis": "still"}]}), encoding="utf-8", newline="\n")
         cue_case("asset-id-non-audio", good_cues(), 1,
                  "non-audio manifest entry", ["--manifest", str(man)])
         # --assets-dir is required.
-        p = td / "manifest-good.json"; p.write_text(json.dumps(good_manifest()))
+        p = td / "manifest-good.json"; p.write_text(json.dumps(good_manifest()), encoding="utf-8", newline="\n")
         check("ledger/assets-dir-required", "review-qc/scripts/ledger_check.py",
               ["--manifest", str(p)], 2, "--assets-dir")
 
@@ -383,4 +383,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

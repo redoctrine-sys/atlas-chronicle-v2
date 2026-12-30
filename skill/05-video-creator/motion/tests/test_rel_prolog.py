@@ -262,7 +262,7 @@ def main():
              "-show_entries",
              "stream=width,height,r_frame_rate,nb_frames",
              "-of", "json", out],
-            capture_output=True, text=True)
+            capture_output=True, text=True, encoding="utf-8")
         assert probe.returncode == 0, probe.stderr
         stream = json.loads(probe.stdout)["streams"][0]
         assert (stream["width"], stream["height"]) == \
@@ -274,4 +274,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

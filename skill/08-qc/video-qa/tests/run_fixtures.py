@@ -47,8 +47,8 @@ FAILURES = []
 
 
 def run(script, *args):
-    r = subprocess.run([sys.executable, "-I", str(ROOT / script), *args],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(ROOT / script), *args],
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -68,7 +68,7 @@ def gen(td, name, vsrc, asrc, dur=6, extra_vf=None, extra_af=None):
         cmd += ["-af", extra_af]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "24",
             "-c:a", "aac", "-b:a", "192k", str(media)]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     return media if r.returncode == 0 and media.exists() else None
 
 
@@ -98,7 +98,7 @@ def report_for(td, name, media, result="PASS"):
                   "fully pass on these",
                   "RESULT INCOMPLETE (nothing failed, items not "
                   "measured; gate not passed)"]
-    p.write_text("\n".join(lines) + "\n")
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return p
 
 
@@ -120,7 +120,7 @@ def main():
                         str(probe_wav)], capture_output=True)
         r = subprocess.run(["ffmpeg", "-nostdin", "-i", str(probe_wav),
                             "-af", "ebur128=peak=true", "-f", "null", "-"],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         m = re.search(r"I:\s*(-?[\d.]+) LUFS",
                       r.stderr[r.stderr.rfind("Summary:"):])
         if not m:
@@ -176,7 +176,7 @@ def main():
              f"volume={gain:.2f}dB", "-t", "6",
              "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "24",
              "-c:a", "aac", "-b:a", "192k", str(audiostop)],
-            capture_output=True, text=True)
+            capture_output=True, text=True, encoding="utf-8")
         if r.returncode != 0 or not audiostop.exists():
             audiostop = None
         long1080 = gen(td, "long1080.mp4",
@@ -190,16 +190,16 @@ def main():
             return 3
         wl_empty = td / "whitelist.json"
         wl_empty.write_text(json.dumps(
-            {"schema": "qc-whitelist/1", "ranges": []}))
+            {"schema": "qc-whitelist/1", "ranges": []}), encoding="utf-8", newline="\n")
         wl_all = td / "whitelist-all.json"
         wl_all.write_text(json.dumps({"schema": "qc-whitelist/1",
             "ranges": [{"start_s": 0, "end_s": 6, "kind": "all",
-                        "reason": "fixture: whole file declared"}]}))
+                        "reason": "fixture: whole file declared"}]}), encoding="utf-8", newline="\n")
         wl_bad = td / "whitelist-bad.json"
-        wl_bad.write_text(json.dumps({"schema": "nope", "ranges": []}))
+        wl_bad.write_text(json.dumps({"schema": "nope", "ranges": []}), encoding="utf-8", newline="\n")
         srt = td / "subs.srt"
         srt.write_text("1\n00:00:00,000 --> 00:00:05,000\n"
-                       "Baghdad was the centre of learning.\n")
+                       "Baghdad was the centre of learning.\n", encoding="utf-8", newline="\n")
         rep_good = report_for(td, "report-good.txt", good)
         rep_black = report_for(td, "report-black.txt", black)
         rep_silent = report_for(td, "report-silent.txt", silent)
@@ -361,14 +361,14 @@ def main():
         rep_two.write_text(
             f"INFO sha256 {sha360} bytes {good360.stat().st_size}\n"
             "PASS resolution\nRESULT PASS (all items measured)\n"
-            "FAIL blackdetect\nRESULT FAIL fails: blackdetect\n")
+            "FAIL blackdetect\nRESULT FAIL fails: blackdetect\n", encoding="utf-8", newline="\n")
         code, out = q360_report(good360, rep_two)
         check("P1 report PASS then FAIL RESULT refused",
               code == 1 and "defective evidence" in out, out)
         rep_hand = td / "report-handwritten.txt"
         rep_hand.write_text(
             f"INFO sha256 {sha360} bytes {good360.stat().st_size}\n"
-            "RESULT PASS\n")
+            "RESULT PASS\n", encoding="utf-8", newline="\n")
         code, out = q360_report(good360, rep_hand)
         check("P1 handwritten two-line report refused",
               code == 1 and "defective evidence" in out, out)
@@ -376,7 +376,7 @@ def main():
         broken_srt.write_text(
             "1\n00:00:00,000 --> 00:00:01,000\nGood cue.\n\n"
             "2\n00:00:XX,000 --> 00:00:03,000\nBroken cue.\n\n"
-            "3\nnot-a-timestamp\nAlso broken.\n")
+            "3\nnot-a-timestamp\nAlso broken.\n", encoding="utf-8", newline="\n")
         code, out = q360(good360,
                          extra=("--subtitle", str(broken_srt)))
         check("P1 sidecar 1 good + 2 broken cues FAIL, none dropped",
@@ -385,7 +385,7 @@ def main():
         r = subprocess.run(
             ["ffmpeg", "-nostdin", "-v", "error", "-i", str(good360),
              "-c", "copy", "-movflags", "+faststart", str(trunc_src)],
-            capture_output=True, text=True)
+            capture_output=True, text=True, encoding="utf-8")
         trunc = td / "trunc.mp4"
         if r.returncode == 0 and trunc_src.exists():
             data = trunc_src.read_bytes()
@@ -396,13 +396,13 @@ def main():
         else:
             check("P1 truncated fixture generated", False, r.stderr)
         bad_srt = td / "bad.srt"
-        bad_srt.write_text("not a cue --> not a cue\nhello\n")
+        bad_srt.write_text("not a cue --> not a cue\nhello\n", encoding="utf-8", newline="\n")
         code, out = q360(good360, extra=("--subtitle", str(bad_srt)))
         check("P2 garbage subtitle sidecar FAIL (bare -->)",
               code == 1 and "timestamp line malformed" in out, out)
         late_srt = td / "late.srt"
         late_srt.write_text("1\n00:00:30,000 --> 00:00:32,000\n"
-                            "Outside the file.\n")
+                            "Outside the file.\n", encoding="utf-8", newline="\n")
         code, out = q360(good360, extra=("--subtitle", str(late_srt)))
         check("P2 subtitle cue outside file FAIL",
               code == 1 and "outside the" in out, out)
@@ -410,7 +410,7 @@ def main():
         r = subprocess.run(
             ["ffmpeg", "-nostdin", "-v", "error", "-i", str(good360),
              "-i", str(srt), "-c", "copy", "-c:s", "mov_text",
-             str(substream)], capture_output=True, text=True)
+             str(substream)], capture_output=True, text=True, encoding="utf-8")
         if r.returncode == 0 and substream.exists():
             rep = report_for(td, "report-substream.txt", substream)
             args = ["--file", str(substream), "--expect", "640x360",
@@ -439,14 +439,14 @@ def main():
             "resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss));"
             "sys.exit(r.returncode)")
         r = subprocess.run(
-            [sys.executable, "-I", "-c", wrapper, sys.executable, "-I",
+            [sys.executable, "-X", "utf8", "-I", "-c", wrapper, sys.executable, "-I",
              str(ROOT / qc), "--file", str(long1080),
              "--expect", "1920x1080", "--expect-fps", "24",
              "--expect-codec", "h264", "--expect-duration-s", "12",
              "--subtitle", str(srt), "--whitelist", str(wl_empty),
              "--assembly-report", str(rep_long),
              "--margin-every-s", "0.25"],
-            capture_output=True, text=True)
+            capture_output=True, text=True, encoding="utf-8")
         m = re.search(r"MAXRSS_KB (\d+)", r.stdout)
         peak_kb = int(m.group(1)) if m else -1
         print(f"INFO S8 peak RSS {peak_kb} KB over 48 sampled frames")
@@ -463,7 +463,7 @@ def main():
         sidecar = sheets / "frames.json"
         ok = code == 0 and sidecar.exists()
         if ok:
-            data = json.loads(sidecar.read_text())
+            data = json.loads(sidecar.read_text(encoding="utf-8"))
             ok = (len(data["sheets"]) == 3
                   and all((sheets / s).exists() for s in data["sheets"])
                   and [f["time_s"] for f in data["frames"]]
@@ -474,14 +474,14 @@ def main():
         shots = td / "shots.json"
         shots.write_text(json.dumps(
             [{"id": "B01-01", "start_s": 0, "end_s": 4},
-             {"id": "B01-02", "start_s": 4, "end_s": 6}]))
+             {"id": "B01-02", "start_s": 4, "end_s": 6}]), encoding="utf-8", newline="\n")
         sheets = td / "sheets-shot"
         code, out = run(cs, "--file", str(good), "--out", str(sheets),
                         "--mode", "shot", "--shots", str(shots),
                         "--font", font)
         ok = code == 0 and (sheets / "frames.json").exists()
         if ok:
-            data = json.loads((sheets / "frames.json").read_text())
+            data = json.loads((sheets / "frames.json").read_text(encoding="utf-8"))
             roles = [(f["group"], f["role"]) for f in data["frames"]]
             ok = (roles == [("B01-01", "first"), ("B01-01", "tail-2s"),
                             ("B01-01", "last"), ("B01-02", "first"),
@@ -490,20 +490,20 @@ def main():
         check("shot mode first/tail/last per shot", ok, out)
 
         joins = td / "joins.json"
-        joins.write_text(json.dumps([{"id": "join-B01-B02", "at_s": 3}]))
+        joins.write_text(json.dumps([{"id": "join-B01-B02", "at_s": 3}]), encoding="utf-8", newline="\n")
         sheets = td / "sheets-join"
         code, out = run(cs, "--file", str(good), "--out", str(sheets),
                         "--mode", "join", "--joins", str(joins),
                         "--font", font)
         ok = code == 0 and (sheets / "frames.json").exists()
         if ok:
-            data = json.loads((sheets / "frames.json").read_text())
+            data = json.loads((sheets / "frames.json").read_text(encoding="utf-8"))
             ok = [f["role"] for f in data["frames"]] == \
                 ["before-1s", "last-A", "first-B", "after-1s"]
         check("join mode boundary frames labelled", ok, out)
 
         joins9999 = td / "joins9999.json"
-        joins9999.write_text(json.dumps([{"id": "join-x", "at_s": 9999}]))
+        joins9999.write_text(json.dumps([{"id": "join-x", "at_s": 9999}]), encoding="utf-8", newline="\n")
         code, out = run(cs, "--file", str(good), "--out",
                         str(td / "s-join9999"), "--mode", "join",
                         "--joins", str(joins9999), "--font", font)
@@ -511,7 +511,7 @@ def main():
               code == 2 and "never clamped" in out, out)
         shots9999 = td / "shots9999.json"
         shots9999.write_text(json.dumps(
-            [{"id": "B99", "start_s": 0, "end_s": 9999}]))
+            [{"id": "B99", "start_s": 0, "end_s": 9999}]), encoding="utf-8", newline="\n")
         code, out = run(cs, "--file", str(good), "--out",
                         str(td / "s-shot9999"), "--mode", "shot",
                         "--shots", str(shots9999), "--font", font)
@@ -523,7 +523,7 @@ def main():
         check("P2 episode --times 9999 refused exit 2",
               code == 2 and "never clamped" in out, out)
         joins_edge = td / "joins-edge.json"
-        joins_edge.write_text(json.dumps([{"id": "join-e", "at_s": 0.5}]))
+        joins_edge.write_text(json.dumps([{"id": "join-e", "at_s": 0.5}]), encoding="utf-8", newline="\n")
         code, out = run(cs, "--file", str(good), "--out",
                         str(td / "s-joinedge"), "--mode", "join",
                         "--joins", str(joins_edge), "--font", font)
@@ -544,9 +544,9 @@ def main():
                 ("contact_sheet missing ffmpeg/ffprobe exit 2", cs,
                  ["--file", str(good), "--out", str(td / "s3"),
                   "--font", font])):
-            r = subprocess.run([sys.executable, "-I", str(ROOT / script),
+            r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(ROOT / script),
                                 *args], capture_output=True, text=True,
-                               env=env)
+                               env=env, encoding="utf-8")
             check(name, r.returncode == 2
                   and "tool missing" in r.stdout + r.stderr,
                   r.stdout + r.stderr)
@@ -587,18 +587,18 @@ def main():
         td = pathlib.Path(td_s)
         plan = td / "plan.json"
         plan.write_text(json.dumps({"blok": [{"id": "B1", "beats": [
-            _beat]}]}))
+            _beat]}]}), encoding="utf-8", newline="\n")
         code, out = run("creator/scripts/audit_shotplan_qc.py", str(plan))
         check("audit beat sah non-wash exit 0", code == 0, out)
         plan.write_text(json.dumps({"blok": [{"id": "B1", "beats": [
             {"id": "B1-01", "visual": "peta", "level": "tactical",
-             "km": 1000}]}]}))
+             "km": 1000}]}]}), encoding="utf-8", newline="\n")
         code, out = run("creator/scripts/audit_shotplan_qc.py", str(plan))
         check("audit tactical superseded exit 1", code == 1
               and "level-superseded" in out, out)
         log = td / "qc-pixel-blok01.json"
         log.write_text(json.dumps({"frames": [
-            {"frame": "f1", "temuan": [], "cakupan": {"ketat": True}}]}))
+            {"frame": "f1", "temuan": [], "cakupan": {"ketat": True}}]}), encoding="utf-8", newline="\n")
         code, out = run("creator/scripts/cek_qc_log.py",
                         "--qc-pixel", str(log), "--final")
         check("cek_qc_log pixel-only coverage --final NOT MEASURED",
@@ -608,4 +608,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

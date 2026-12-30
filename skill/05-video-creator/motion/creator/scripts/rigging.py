@@ -961,6 +961,10 @@ def periksa(war, teks, durasi, kata_ts=None, level=None):
 
 
 if __name__ == "__main__":       # daftar preset, untuk penulis data-shot
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     for nama, m in MODEL.items():
         print(nama, "level", "/".join(m["level"]), "| aksi:",
               ", ".join(m["aksi"]))

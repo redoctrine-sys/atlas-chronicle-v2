@@ -1,5 +1,12 @@
 # Changelog — repository root
 
+## [2026-12-30] Jalan di Windows, bahan blok 6, perapian
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "oke boleh" (atas usul perbaikan dan perapian dari analisis repo).
+- What: `.gitattributes` menetapkan akhir baris LF dan tidak mengubah isi `result/`; semua baca/tulis teks menyebut utf-8, anak Python dipanggil `-X utf8`, keluaran skrip dipaksa utf-8; jalur di laporan memakai `/`; uji symlink dilewati bila mesin menolak. Bahan blok 6 (panel peta, mask, shot plan, vo-manifest, still UJI) masuk `result/`. `requirements.txt` baru. Nomor CHANGELOG dobel diberi akhiran `+2`.
+- Why: di Windows 20 dari 100 berkas uji gagal; blok 6 tidak bisa diulang dari repo.
+- Sisa: data-sheets menemukan satu gambar gulungan berpinggir magenta di `result/` (menghapus butuh vonis Skipper); uji video-qa TIDAK DIUKUR tanpa DejaVuSans; belum diuji di Linux sesudah perubahan ini.
+
 ## [2026-12-29] Alur kerja ikut dicatat, tidak hanya hasilnya
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 17:17 WIB: "jangan lupa setiap flowmu dicatat dan dipush ya, seperti permintaan pasukan mongol ini".

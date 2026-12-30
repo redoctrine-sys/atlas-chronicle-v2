@@ -596,7 +596,7 @@ def masalah_segments(man, base, want_final):
                         seg["deklarasi_sha256"]).lower():
                     fails.append(f"{tag}: deklarasi_sha256 != file")
                 try:
-                    dek = json.loads(dpath.read_text())
+                    dek = json.loads(dpath.read_text(encoding="utf-8"))
                 except Exception as e:
                     fails.append(f"{tag}: deklarasi unreadable: {e}")
         elif want_final or klaim_bersih:
@@ -775,7 +775,7 @@ def audio_used(man, base):
             problems.append(f"audio.cues not found: {audio['cues']}")
         else:
             try:
-                cues = json.loads(resolve(audio["cues"]).read_text())
+                cues = json.loads(resolve(audio["cues"]).read_text(encoding="utf-8"))
                 for c in cues if isinstance(cues, list) else []:
                     if isinstance(c, dict) and c.get("id"):
                         cues_by_id[c["id"]] = c
@@ -791,7 +791,7 @@ def audio_used(man, base):
         else:
             sfx_fps = None
             try:
-                data = json.loads(resolve(audio["sfx_cues"]).read_text())
+                data = json.loads(resolve(audio["sfx_cues"]).read_text(encoding="utf-8"))
                 placements = data.get("cues") if isinstance(data, dict) \
                     else data
                 if isinstance(data, dict):
@@ -893,7 +893,7 @@ def main():
     a = ap.parse_args()
     mpath = pathlib.Path(a.manifest)
     try:
-        man = json.loads(mpath.read_text())
+        man = json.loads(mpath.read_text(encoding="utf-8"))
     except Exception as e:
         print(f"cannot run: manifest unreadable: {e}")
         return 2
@@ -952,7 +952,7 @@ def main():
         fail(f"format_file not found: {man['format_file']}")
     else:
         try:
-            fmt = json.loads(resolve(man["format_file"]).read_text())
+            fmt = json.loads(resolve(man["format_file"]).read_text(encoding="utf-8"))
             style = fmt.get("subtitles", {})
             missing = [k for k in STYLE_KEYS if k not in style]
             if missing:
@@ -1025,7 +1025,7 @@ def main():
             fail(f"vo manifest not found: {vo_rel}")
         else:
             try:
-                vo = json.loads(vp.read_text())
+                vo = json.loads(vp.read_text(encoding="utf-8"))
                 if vo.get("hanya_id") and want_final:
                     fail("vo manifest is partial (--hanya-id pace "
                          "test); never a FINAL timing ruler")
@@ -1710,12 +1710,12 @@ def run_ledger_check(ledger_path, assets_dir, placement):
     """05's own judge. Returns (returncode, output lines)."""
     ledger = (SKILL_ROOT / "06-audio" / "bgm-sfx-creator"
               / "review-qc" / "scripts" / "ledger_check.py")
-    cmd = [sys.executable, "-I", str(ledger), "--manifest",
+    cmd = [sys.executable, "-X", "utf8", "-I", str(ledger), "--manifest",
            str(ledger_path), "--assets-dir", str(assets_dir)]
     if placement and placement[0]:
         cmd += ["--description", str(placement[0]),
                 "--credit-card", str(placement[1])]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     return r.returncode, (r.stdout + r.stderr).splitlines()
 
 
@@ -1755,7 +1755,7 @@ def check_credits(audio, base, resolve, want_final, fail, nm,
         return
     cpath = resolve(credits_rel)
     try:
-        credits = json.loads(cpath.read_text())
+        credits = json.loads(cpath.read_text(encoding="utf-8"))
     except Exception as e:
         fail(f"credits manifest unreadable: {e}")
         return
@@ -1914,4 +1914,8 @@ def check_credits(audio, base, resolve, want_final, fail, nm,
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

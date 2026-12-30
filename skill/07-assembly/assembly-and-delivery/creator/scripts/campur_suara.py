@@ -491,7 +491,7 @@ def bangun(peta, unit, onset, vo_file, katalog, aset_dir, total, out):
 def ukur(path):
     r = subprocess.run(["ffmpeg", "-nostdin", "-i", str(path), "-vn",
                         "-af", "ebur128=peak=true", "-f", "null", "-"],
-                       capture_output=True, text=True).stderr
+                       capture_output=True, text=True, encoding="utf-8").stderr
     r = r[r.rfind("Summary:"):]
     return (float(re.search(r"I:\s*(-?[\d.]+|-inf) LUFS", r)[1]),
             float(re.search(r"Peak:\s*(-?[\d.]+|-inf) dBFS", r)[1]))
@@ -568,14 +568,14 @@ def main():
             onset = baca(a.onset)
         elif a.cari_onset:
             onset = cari_onset(a.video, unit, vo_file)
-            (out / "onset.json").write_text(json.dumps(onset, indent=1))
+            (out / "onset.json").write_text(json.dumps(onset, indent=1), encoding="utf-8")
         else:
             print("cannot run: --onset atau --cari-onset wajib")
             return 2
         total = float(subprocess.run(
             ["ffprobe", "-v", "error", "-select_streams", "v:0",
              "-show_entries", "stream=duration", "-of", "csv=p=0",
-             a.video], capture_output=True, text=True).stdout.strip())
+             a.video], capture_output=True, text=True, encoding="utf-8").stdout.strip())
         lap = bangun(peta, unit, onset, vo_file, katalog, a.aset_dir,
                      total, out)
         mas, ker = master(out, total)
@@ -601,4 +601,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

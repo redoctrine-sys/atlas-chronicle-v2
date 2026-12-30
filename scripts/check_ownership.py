@@ -254,5 +254,9 @@ def main(root: Path) -> int:
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main(Path(sys.argv[1]).resolve() if len(sys.argv) > 1
                   else Path(__file__).resolve().parent.parent))

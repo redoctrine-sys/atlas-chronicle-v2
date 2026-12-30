@@ -47,10 +47,10 @@ def run(args, files):
         paths = {}
         for name, content in files.items():
             p = Path(td) / name
-            p.write_text(content, encoding="utf-8")
+            p.write_text(content, encoding="utf-8", newline="\n")
             paths[name] = str(p)
-        cmd = [sys.executable, "-I", str(STAGE)] + [paths.get(a, a) for a in args]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        cmd = [sys.executable, "-X", "utf8", "-I", str(STAGE)] + [paths.get(a, a) for a in args]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
         return r.returncode, r.stdout + r.stderr
 
 

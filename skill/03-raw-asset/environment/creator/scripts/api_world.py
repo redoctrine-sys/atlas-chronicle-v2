@@ -83,7 +83,7 @@ WARNA = {                       # (isi, garis, inti) — usulan, vonis mata
 
 def _proyeksi():
     """proj1 + SS dari source renderer yang dipatch ke 1258."""
-    with open(f"{world.PETA_REPO}/render_peta_dunia_1204_v4.py") as f:
+    with open(f"{world.PETA_REPO}/render_peta_dunia_1204_v4.py", encoding="utf-8") as f:
         src = world.patch_renderer(f.read())
 
     def potong(awal, akhir):
@@ -168,6 +168,10 @@ def cek_darat(mask_path=None):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     print("api_world: jalur api ditolak — api dihapus semua "
           "termasuk Baghdad [LOCKED Skipper 2026-12-27]; file "
           "ini hanya registri TEMPAT/posisi_ll", file=sys.stderr)

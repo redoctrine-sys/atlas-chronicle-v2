@@ -59,7 +59,7 @@ def main():
     assert "def wash_event_filter" in info_src
     assert "event_polities=None" in info_src
     path = os.path.normpath(os.path.join(HERE, "..", "..", "result", "MANIFEST.json"))
-    entries, err = load_manifest(json.load(open(path)))
+    entries, err = load_manifest(json.load(open(path, encoding="utf-8")))
     assert err is None, err
     status = collections.Counter(classify_status(e.get("status", "")) for e in entries)
     licence = collections.Counter(licence_state(e)[0] for e in entries)
@@ -79,11 +79,15 @@ def main():
     _bg=os.path.normpath(os.path.join(HERE,"..","..","creator","scripts","banner_generatif.py"))
     with tempfile.TemporaryDirectory() as _td:
         _out=os.path.join(_td,"alpha")
-        r=subprocess.run([sys.executable,"-I",_bg,"--alpha-dir",_out],capture_output=True,text=True)
+        r=subprocess.run([sys.executable, "-X", "utf8","-I",_bg,"--alpha-dir",_out],capture_output=True,text=True, encoding="utf-8")
         assert r.returncode!=0 and "SUPERSEDED" in (r.stdout+r.stderr), r.stdout+r.stderr
         assert not os.path.exists(_out), "guard wrote output"
     print(f"PASS {os.path.basename(os.path.normpath(os.path.join(HERE,'..','..')))} manifest fixture: {len(entries)} entries status={dict(status)} licence={dict(licence)}")
     return 0
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

@@ -338,7 +338,7 @@ def lay(base, a, e, col, dark):
 
 # ---------------- data ----------------
 log("memuat Cliopatria (177 MB)...")
-with open(os.path.join(BASE, "cliopatria.geojson")) as f:
+with open(os.path.join(BASE, "cliopatria.geojson"), encoding="utf-8") as f:
     clio = json.load(f)["features"]
 
 m4_rows = sorted(set((p["Name"], p["Type"], p["FromYear"], p["ToYear"])
@@ -359,7 +359,7 @@ log(f"polity bersih {YEAR}: {len(polities)} (target 134)")
 if len(polities) != 134:
     log("PERINGATAN: jumlah polity != 134 — cek filter/snapshot")
 
-with open(os.path.join(BASE, "ne_110m_land.geojson")) as f:
+with open(os.path.join(BASE, "ne_110m_land.geojson"), encoding="utf-8") as f:
     land_ll = []
     for ft in json.load(f)["features"]:
         land_ll.extend(ll_parts(ft["geometry"]))
@@ -1047,7 +1047,7 @@ for slug, inf in garis_info.items():
         "w": inf["w"], "h": inf["h"], "event": inf["event"],
         "neighbors": [name_to_slug[nb] for nb in neigh.get(n, [])],
     }
-with open(os.path.join(GARIS_DIR, "indeks.json"), "w") as f:
+with open(os.path.join(GARIS_DIR, "indeks.json"), "w", encoding="utf-8") as f:
     json.dump(idx, f, indent=1, ensure_ascii=False)
 log(f"  indeks tersimpan {os.path.join(GARIS_DIR, 'indeks.json')} "
     f"({len(idx['polities'])} polity)")

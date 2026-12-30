@@ -38,7 +38,7 @@ def main():
     ).convert("RGB")
     asal_v4 = json.load(open(os.path.join(
         BASE, "20261227-baghdad-environment-base-map-palet-v4-"
-              "asal-aset.json")))
+              "asal-aset.json"), encoding="utf-8"))
     pembanding = {p["panel"]: p for p in asal_v4["panel"]}
     baris = []
     for span, kunci in ((24, "ZOOM MENENGAH - wash Abbasid saja"),
@@ -50,7 +50,7 @@ def main():
             BASE, stem + "-sungai-alpha.png")).convert("RGBA")
         komposit = panel.convert("RGBA")
         komposit.alpha_composite(sungai)
-        meta = json.load(open(os.path.join(BASE, stem + ".meta.json")))
+        meta = json.load(open(os.path.join(BASE, stem + ".meta.json"), encoding="utf-8"))
         crop = sheet_v4.crop((0, PH if span == 24 else 2 * PH,
                               PW, 2 * PH if span == 24 else 3 * PH))
         baris.append((span, panel, komposit.convert("RGB"), crop,
@@ -138,10 +138,14 @@ def main():
                        "base-map-palet-v4-sheet.png + asal-aset.json "
                        "(TERKUNCI Skipper 2026-12-27 15:03 WIB)",
             daftar_asal_aset=daftar),
-            open(a.asal_aset, "w"), indent=1, ensure_ascii=False)
+            open(a.asal_aset, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print(f"asal-aset {a.asal_aset}")
     return 0
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

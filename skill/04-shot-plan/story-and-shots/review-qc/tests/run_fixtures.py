@@ -74,8 +74,8 @@ import copy, hashlib, json, pathlib, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 CHECK = HERE.parent / "scripts" / "shotplan_check.py"
 def run(name, *extra):
-    r = subprocess.run([sys.executable, "-I", str(CHECK), "--manifest", str(HERE / name), *extra],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK), "--manifest", str(HERE / name), *extra],
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout
 def load(name):
     return json.loads((HERE / name).read_text(encoding="utf-8"))
@@ -261,14 +261,14 @@ def main():
                                     inv[cat]["wash_state"] = (
                                         "wash" if b.get("mask")
                                         else "non-wash")
-            (td / "m.json").write_text(json.dumps(manifest), encoding="utf-8")
-            (td / "vo.json").write_text(json.dumps(vo_m or vo), encoding="utf-8")
-            (td / "aset.json").write_text(json.dumps(asset_m or assets), encoding="utf-8")
-            r = subprocess.run([sys.executable, "-I", str(CHECK), "--manifest", str(td / "m.json"),
+            (td / "m.json").write_text(json.dumps(manifest), encoding="utf-8", newline="\n")
+            (td / "vo.json").write_text(json.dumps(vo_m or vo), encoding="utf-8", newline="\n")
+            (td / "aset.json").write_text(json.dumps(asset_m or assets), encoding="utf-8", newline="\n")
+            r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK), "--manifest", str(td / "m.json"),
                                 "--stage", stage, "--script", str(td / "script.md"),
                                 "--vo-manifest", str(td / "vo.json"),
                                 "--asset-manifest", str(td / "aset.json")],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, encoding="utf-8")
             return r.returncode, r.stdout + r.stderr
         def expect(name, cond, out):
             nonlocal probes; probes += 1
@@ -359,9 +359,9 @@ def main():
             # (kontrak geometri paket 1 Lane B)
             for panel in m["beats"][1].get("panel") or []:
                 panel["base_ref"] = m["beats"][1]["aset_ref"]
-            (td / "m.json").write_text(json.dumps(m), encoding="utf-8")
-            (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8")
-            r = subprocess.run([sys.executable, "-I", str(CHECK),
+            (td / "m.json").write_text(json.dumps(m), encoding="utf-8", newline="\n")
+            (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8", newline="\n")
+            r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK),
                                 "--manifest", str(td / "m.json"),
                                 "--stage", "sheet",
                                 "--script", str(td / "script.md"),
@@ -369,7 +369,7 @@ def main():
                                 "--asset-manifest", str(real),
                                 "--asset-manifest",
                                 str(HERE / "fixture-asset-manifest.json")],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, encoding="utf-8")
             # Locked world PNG resolves, but it is composite (§1D):
             # a continuous-zoom sheet on it HELDs, never PASSes as a
             # plain render base.
@@ -971,56 +971,56 @@ def main():
         expect("04-H banner-nama with name text PASSes",
                rc == 0 and "banner-nama" not in out, out)
         # hash-bound G-SHOT bukti
-        (td / "m.json").write_text(json.dumps(good), encoding="utf-8")
-        (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8")
-        (td / "aset.json").write_text(json.dumps(assets), encoding="utf-8")
-        r = subprocess.run([sys.executable, "-I", str(CHECK),
+        (td / "m.json").write_text(json.dumps(good), encoding="utf-8", newline="\n")
+        (td / "vo.json").write_text(json.dumps(vo), encoding="utf-8", newline="\n")
+        (td / "aset.json").write_text(json.dumps(assets), encoding="utf-8", newline="\n")
+        r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK),
                             "--manifest", str(td / "m.json"),
                             "--stage", "render",
                             "--script", str(td / "script.md"),
                             "--vo-manifest", str(td / "vo.json"),
                             "--asset-manifest", str(td / "aset.json"),
                             "--tulis-bukti", str(td / "bukti.json")],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         expect("04-H render PASS writes hash-bound bukti",
                r.returncode == 0 and (td / "bukti.json").is_file(),
                r.stdout + r.stderr)
-        r = subprocess.run([sys.executable, "-I", str(CHECK),
+        r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK),
                             "--manifest", str(td / "m.json"),
                             "--cek-bukti", str(td / "bukti.json")],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         expect("04-H cek-bukti verifies same manifest PASS",
                r.returncode == 0 and "verified" in r.stdout, r.stdout)
         m2 = copy.deepcopy(good); m2["blok"] = "B2"
-        (td / "m2.json").write_text(json.dumps(m2), encoding="utf-8")
-        r = subprocess.run([sys.executable, "-I", str(CHECK),
+        (td / "m2.json").write_text(json.dumps(m2), encoding="utf-8", newline="\n")
+        r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK),
                             "--manifest", str(td / "m2.json"),
                             "--cek-bukti", str(td / "bukti.json")],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         expect("04-H cek-bukti rejects bukti for another manifest",
                r.returncode == 1 and "does not match" in r.stdout, r.stdout)
-        r = subprocess.run([sys.executable, "-I", str(CHECK),
+        r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK),
                             "--manifest", str(td / "m.json"),
                             "--cek-bukti", str(td / "bukti.json"),
                             "--blok", "2"],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         expect("04-I cek-bukti rejects bukti for another block",
                r.returncode == 1 and "another block" in r.stdout, r.stdout)
-        r = subprocess.run([sys.executable, "-I", str(CHECK),
+        r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK),
                             "--manifest", str(td / "m.json"),
                             "--cek-bukti", str(td / "bukti.json"),
                             "--blok", "1"],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         expect("04-I cek-bukti accepts bukti for its own block",
                r.returncode == 0 and "verified" in r.stdout, r.stdout)
         # review Opus S1: bukti mengikat hash VO/naskah/aset
         for nama in ("vo.json", "script.md", "aset.json"):
             asli = (td / nama).read_bytes()
             (td / nama).write_bytes(asli + b" ")
-            r = subprocess.run([sys.executable, "-I", str(CHECK),
+            r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(CHECK),
                                 "--manifest", str(td / "m.json"),
                                 "--cek-bukti", str(td / "bukti.json")],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, encoding="utf-8")
             expect("04-H cek-bukti rejects one byte changed " + nama,
                    r.returncode == 1 and "berubah sejak PASS" in r.stdout,
                    r.stdout)
@@ -1804,4 +1804,8 @@ def main():
     print(f"fixtures: 3/3 PASS, probes: {probes}/{probes} PASS")
     return 0
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

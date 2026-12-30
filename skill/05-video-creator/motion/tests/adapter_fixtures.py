@@ -37,12 +37,12 @@ def cek(name, cond, detail=""):
 
 def adapt(td, plan):
     p = td / "plan.json"
-    p.write_text(json.dumps(plan), encoding="utf-8")
-    r = subprocess.run([sys.executable, "-I", str(ADAPTER),
+    p.write_text(json.dumps(plan), encoding="utf-8", newline="\n")
+    r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(ADAPTER),
                         "--shot-plan", str(p), "--vo-manifest", str(VO),
                         "--asset-manifest", str(ASSETS),
                         "--out-dir", str(td / "out")],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr, td / "out"
 
 
@@ -100,9 +100,9 @@ def main():
         rc, out, odir = adapt(td, declared_plan())
         cek("declared plan adapter PASS", rc == 0, out)
         for name, (script, flag) in CHECKS.items():
-            r = subprocess.run([sys.executable, "-I", str(ROOT / script),
+            r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(ROOT / script),
                                 flag, str(odir / name)],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, encoding="utf-8")
             if name == "sync.json":
                 cek("05 sync INCOMPLETE on planned onsets (not PASS)",
                     r.returncode == 3 and "INCOMPLETE" in r.stdout,
@@ -122,10 +122,10 @@ def main():
         plan = declared_plan()
         del plan["beats"][2]["pasukan"][0]["labelled"]
         rc, out, odir = adapt(td, plan)
-        r = subprocess.run([sys.executable, "-I",
+        r = subprocess.run([sys.executable, "-X", "utf8", "-I",
                             str(ROOT / CHECKS["shots.json"][0]),
                             "--shots", str(odir / "shots.json")],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8")
         cek("undeclared party flag FAILs constraint checker",
             rc == 2 and r.returncode == 1 and "NOT MEASURED" in r.stdout,
             out + r.stdout)
@@ -147,4 +147,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

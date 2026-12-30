@@ -381,13 +381,17 @@ def main():
             "log_usage": "sesi 11:43 WIB 4 bentuk detail + figur pembawa; sesi 12:03-12:04 WIB bentuk kelima hravenian + twist shield/hravenian berhasil, swallowtail/membulat/lancip-v kena RESOURCE_EXHAUSTED 429 kuota Gemini (twist code), hasil dipakai",
             "shape": shape})
     manifest = alpha_dir / "MANIFEST.json"
-    old = json.loads(manifest.read_text()) if manifest.exists() else []
+    old = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else []
     names = {e["name"] for e in entries}
     merged = [e for e in old if e["name"] not in names] + entries
     manifest.write_text(json.dumps(merged, indent=1,
-                                   ensure_ascii=False) + "\n")
+                                   ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(entries)} entries", file=sys.stderr)
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

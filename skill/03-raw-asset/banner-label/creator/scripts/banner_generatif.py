@@ -205,11 +205,15 @@ def main():
         "log_usage": "1 generate, 2026-12-26 11:17 WIB, hasil dipakai",
     })
     manifest = alpha_dir / "MANIFEST.json"
-    old = json.loads(manifest.read_text()) if manifest.exists() else []
+    old = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else []
     names = {e["name"] for e in entries}
     merged = [e for e in old if e["name"] not in names] + entries
-    manifest.write_text(json.dumps(merged, indent=1, ensure_ascii=False) + "\n")
+    manifest.write_text(json.dumps(merged, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

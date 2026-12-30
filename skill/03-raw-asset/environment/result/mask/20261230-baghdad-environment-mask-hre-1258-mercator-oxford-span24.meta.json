@@ -1,0 +1,40 @@
+{
+ "id_kanonik": "hre",
+ "tahun_irisan": 1258,
+ "nama_cliopatria": "Holy Roman Empire",
+ "from_year": 1250,
+ "to_year": 1259,
+ "koreksi": "",
+ "ukuran_px": [
+  2560,
+  1440
+ ],
+ "panel": "oxford-span24",
+ "px_penuh": 717499,
+ "lubang_kecil_diisi": 1,
+ "entri_manifest": {
+  "name": "mask/20261230-baghdad-environment-mask-hre-1258-mercator-oxford-span24.png",
+  "size": 8487,
+  "sha256": "9c5b7c65bad27a7a562b23c4fd55ff638444d95ea1a773e9d10c65d808f4f4ae",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   -13.260498046875,
+   47.377662056635764,
+   10.7391357421875,
+   55.73948169869349
+  ],
+  "catatan_kerja": {
+   "siapa": "Claude Sonnet",
+   "tanggal": "2026-12-30",
+   "diminta": "wash blok 6 (Skipper: kerjakan)",
+   "alat": "buat_mask_panel.py, Python 3.11",
+   "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+   "versi_repo": "421f6032df6f",
+   "diperiksa": "belum dilihat"
+  }
+ }
+}

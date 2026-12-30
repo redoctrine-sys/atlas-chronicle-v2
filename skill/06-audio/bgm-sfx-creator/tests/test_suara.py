@@ -26,8 +26,8 @@ def cek(nama, ok, detail=""):
 
 
 def jalan(skrip, *a):
-    r = subprocess.run([sys.executable, "-I", str(skrip), *map(str, a)],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(skrip), *map(str, a)],
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -56,7 +56,7 @@ def main():
                 {"kata": "Water", "mulai_s": 0.0, "selesai_s": 1.4},
                 {"kata": "was", "mulai_s": 1.4, "selesai_s": 2.0},
                 {"kata": "water.", "mulai_s": 2.0, "selesai_s": 3.0}]})
-        (td / "vm.json").write_text(json.dumps({"unit": unit}))
+        (td / "vm.json").write_text(json.dumps({"unit": unit}), encoding="utf-8", newline="\n")
         nada(td / "aset/lagu.wav", 14, 200, 0.3)
         x = cs.muat(td / "aset/lagu.wav")       # napas di 4 dan 8,5 detik
         w = np.arange(len(x)) / cs.SR
@@ -77,7 +77,7 @@ def main():
             entri("klik", "SFX", "klik.wav", "Mixkit SFX",
                   "Mixkit Sound Effects Free License",
                   "https://mixkit.co/license/", "")]}
-        (td / "kat.json").write_text(json.dumps(kat))
+        (td / "kat.json").write_text(json.dumps(kat), encoding="utf-8", newline="\n")
         subprocess.run(
             ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
              "color=c=gray:s=320x180:r=24:d=12", "-i", td / "vo/B1-01.wav",
@@ -99,7 +99,7 @@ def main():
                             "selesai": "B1-02@akhir"}]}
 
         def campur(p, out):
-            (td / "peta.json").write_text(json.dumps(p))
+            (td / "peta.json").write_text(json.dumps(p), encoding="utf-8", newline="\n")
             return jalan(CAMPUR, "--peta", td / "peta.json",
                          "--vo-manifest", td / "vm.json", "--vo-dir",
                          td / "vo", "--cari-onset", "--aset-dir",
@@ -108,20 +108,20 @@ def main():
                          "--out", out)
         kode, out = campur(peta, td / "o")
         cek("campur jadi", kode == 0, out)
-        on = json.loads((td / "o/onset.json").read_text())
+        on = json.loads((td / "o/onset.json").read_text(encoding="utf-8"))
         cek("onset dicari sendiri", abs(on["B1-01"] - 1.5) < 0.03
             and abs(on["B1-02"] - 7.0) < 0.03, on)
         kode, out = jalan(CEK, "--klip", td / "o/h.mp4", "--campur",
                           td / "o", "--peta", td / "peta.json",
                           "--baris", 2, "--laporan", td / "l.json")
-        L = json.loads((td / "l.json").read_text())
+        L = json.loads((td / "l.json").read_text(encoding="utf-8"))
         cek("campuran lulus angka", kode == 0, out)
         cek("musik naik saat narator berhenti",
             L["celah"][0]["musik_dari_narator_lu"]
             > -L["jarak_ringkas"]["median"] + 0.5, L["celah"])
         cek("batas frasa lagu terbaca",
             max(L2 := json.loads((td / "o/laporan-campur.json")
-                                 .read_text())["cue"][0]
+                                 .read_text(encoding="utf-8"))["cue"][0]
                 ["ke_batas_frasa_s"]) <= 0.3, L2)
         kode, out = jalan(A06 / "creator/scripts/ukur_lagu.py",
                           td / "aset/lagu.wav")
@@ -131,7 +131,7 @@ def main():
         sp = importlib.util.spec_from_file_location("sc", CEK)
         sc = importlib.util.module_from_spec(sp)
         sp.loader.exec_module(sc)
-        c = json.loads((td / "o/laporan-campur.json").read_text())["cue"]
+        c = json.loads((td / "o/laporan-campur.json").read_text(encoding="utf-8"))["cue"]
         c = next(q for q in c if q["jenis"] == "musik")
         for nama, cue, pesan in (
                 ("tiga lagu", [c | {"aset": q, "mulai_s": 20 * i,
@@ -177,7 +177,7 @@ def main():
                                       "titik": "B1-02@akhir-1.5"},
                           "mulai": "B1-01"}
         kode, out = campur(p, td / "s")
-        q = json.loads((td / "s/laporan-campur.json").read_text())["cue"]
+        q = json.loads((td / "s/laporan-campur.json").read_text(encoding="utf-8"))["cue"]
         cek("selaras menaruh detik lagu di jangkar", kode == 0 and abs(
             next(z for z in q if z["id"] == "M1")["sampai_berkas_s"]
             - 8.5) < 0.05, out)
@@ -185,7 +185,7 @@ def main():
         kode, out = jalan(KREDIT, "--campur", td / "o", "--aset-dir",
                           td / "aset", "--katalog", td / "kat.json",
                           "--out", td / "k")
-        teks = (td / "k/kredit-deskripsi.txt").read_text()
+        teks = (td / "k/kredit-deskripsi.txt").read_text(encoding="utf-8")
         cek("kredit lulus ledger dan menyebut perubahan",
             kode == 0 and "Changes: the music was shortened" in teks, out)
         for nama, medan, nilai, pesan in (
@@ -194,7 +194,7 @@ def main():
                 ("atribusi kosong", "attribution", "", "FAIL")):
             k = json.loads(json.dumps(kat))
             k["assets"][0][medan] = nilai
-            (td / "kat2.json").write_text(json.dumps(k))
+            (td / "kat2.json").write_text(json.dumps(k), encoding="utf-8", newline="\n")
             kode, out = jalan(KREDIT, "--campur", td / "o", "--aset-dir",
                               td / "aset", "--katalog", td / "kat2.json",
                               "--out", td / "k2")
@@ -205,4 +205,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

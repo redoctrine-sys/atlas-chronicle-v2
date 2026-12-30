@@ -250,6 +250,10 @@ def write_alpha(alpha_dir):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     raise SystemExit(
         "SUPERSEDED 2026-12-27: banner varian lama baked "
         "dihapus; aktif dua layer banner_layers.py")

@@ -104,16 +104,20 @@ def main():
     for n in ("kredit-deskripsi.txt", "kredit-kartu.txt"):
         (out / n).write_text(teks, "utf-8")
     r = subprocess.run(
-        [sys.executable, "-I", str(HERE.parents[1] / "review-qc" / "scripts"
+        [sys.executable, "-X", "utf8", "-I", str(HERE.parents[1] / "review-qc" / "scripts"
                                    / "ledger_check.py"),
          "--manifest", str(out / "credits-manifest.json"),
          "--assets-dir", str(out / "aset"),
          "--description", str(out / "kredit-deskripsi.txt"),
          "--credit-card", str(out / "kredit-kartu.txt")],
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8")
     print(r.stdout + r.stderr, end="")
     return r.returncode
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

@@ -1,0 +1,40 @@
+{
+ "id_kanonik": "england",
+ "tahun_irisan": 1258,
+ "nama_cliopatria": "Kingdom of England",
+ "from_year": 1250,
+ "to_year": 1271,
+ "koreksi": "",
+ "ukuran_px": [
+  2560,
+  1440
+ ],
+ "panel": "barat-span48",
+ "px_penuh": 120715,
+ "lubang_kecil_diisi": 0,
+ "entri_manifest": {
+  "name": "mask/20261230-baghdad-environment-mask-england-1258-mercator-barat-span48.png",
+  "size": 9129,
+  "sha256": "19d6ad0de40513b2df53ba1ccc29b5f29bbe6ccbba6f942e7284d55078277aad",
+  "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+  "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+  "status_kunci": "TEST",
+  "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+  "proyeksi": "mercator",
+  "bbox": [
+   -17.0068359375,
+   35.366095728091814,
+   30.992431640625,
+   54.2588071900708
+  ],
+  "catatan_kerja": {
+   "siapa": "Claude Sonnet",
+   "tanggal": "2026-12-30",
+   "diminta": "wash blok 6 (Skipper: kerjakan)",
+   "alat": "buat_mask_panel.py, Python 3.11",
+   "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+   "versi_repo": "421f6032df6f",
+   "diperiksa": "belum dilihat"
+  }
+ }
+}

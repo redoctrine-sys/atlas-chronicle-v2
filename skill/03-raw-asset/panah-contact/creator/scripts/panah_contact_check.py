@@ -11,7 +11,7 @@ SUPERSEDED=['20261226-umum-panah-contact-panah-contact-alpha.png',
             '20261226-umum-panah-contact-x-lingkaran-alpha.png']
 def main():
     errs=[]
-    man=json.load(open(os.path.join(RESULT,'MANIFEST.json')))
+    man=json.load(open(os.path.join(RESULT,'MANIFEST.json'), encoding="utf-8"))
     ent=[e for e in man if e['name']==LOCKED]
     if len(ent)!=1: errs.append('manifest locked entry != 1')
     elif 'LOCKED' not in ent[0]['status']: errs.append('manifest status not LOCKED')

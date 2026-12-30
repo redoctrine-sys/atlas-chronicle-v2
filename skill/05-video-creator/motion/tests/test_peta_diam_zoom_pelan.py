@@ -94,14 +94,14 @@ def bingkai(mp4, i):
 
 def tes_war_jadi_segmen_zoom_pelan(d):
     b, out = beat_war(d), os.path.join(d, "w.mp4")
-    with open(os.path.join(d, "b.json"), "w") as f:
+    with open(os.path.join(d, "b.json"), "w", encoding="utf-8") as f:
         json.dump(b, f)
     r = subprocess.run(
-        [sys.executable, os.path.join(SKRIP, "render_frame_peta.py"),
+        [sys.executable, "-X", "utf8", os.path.join(SKRIP, "render_frame_peta.py"),
          "--beat", os.path.join(d, "b.json"), "--out", out],
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr[-600:]
-    dek = json.load(open(os.path.join(d, "w.deklarasi.json")))
+    dek = json.load(open(os.path.join(d, "w.deklarasi.json"), encoding="utf-8"))
     assert dek["gerak"]["skala_akhir"] == rfp.ZOOM_PELAN_WAR
     assert dek["durasi_detik"] == 1.0 and dek["mode_uji"] is True
     awal, akhir = bingkai(out, 0), bingkai(out, 23)
@@ -129,6 +129,10 @@ def tes_war_ditolak_jelas(d):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     gagal = 0
     for nama, fn in sorted(globals().copy().items()):
         if nama.startswith("tes_"):

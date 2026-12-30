@@ -13,7 +13,7 @@ def _exec(obj,args):
         if isinstance(obj,str): f.write(obj)
         else: json.dump(obj,f)
         path=f.name
-    r=subprocess.run([sys.executable,"-I",CHECK,path,*args],capture_output=True,text=True)
+    r=subprocess.run([sys.executable, "-X", "utf8","-I",CHECK,path,*args],capture_output=True,text=True, encoding="utf-8")
     os.unlink(path); return r.returncode, r.stdout+r.stderr
 def run(obj,extra_args=()):
     # Both measurement inputs are required (03-A): materialise real asset
@@ -61,7 +61,7 @@ badcase("unrecognised shape fails",{},"no items")
 badcase("broken JSON fails", "{not json","unreadable")
 badcase("empty file fails","","unreadable")
 _mf_slots=tempfile.NamedTemporaryFile("w",suffix=".json",delete=False); json.dump({"slot_ids":["X"]},_mf_slots); _mf_slots.close()
-r=subprocess.run([sys.executable,"-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True)
+r=subprocess.run([sys.executable, "-X", "utf8","-I",CHECK,"/nonexistent/manifest.json",_mf_slots.name,"--assets-dir",tempfile.mkdtemp()],capture_output=True,text=True, encoding="utf-8")
 cek("missing file fails",r.returncode==1 and "unreadable" in r.stdout+r.stderr,r.stdout+r.stderr)
 bad=copy.deepcopy(GOOD); bad["card_type"]="two-claims"
 rc,out=run([bad]); cek("test type as LOCKED fails",rc==1 and "test type" in out,out)
@@ -127,19 +127,19 @@ with tempfile.TemporaryDirectory() as _td:
 # disk == manifest (no silent extra/missing file).
 _real=os.path.join(os.path.dirname(os.path.dirname(HERE)),"result","MANIFEST.json")
 if os.path.isfile(_real):
-    r=subprocess.run([sys.executable,"-I",CHECK,_real,"--assets-dir",
+    r=subprocess.run([sys.executable, "-X", "utf8","-I",CHECK,_real,"--assets-dir",
                       os.path.dirname(_real),"--inventory"],
-                     capture_output=True,text=True)
+                     capture_output=True,text=True, encoding="utf-8")
     cek("real MANIFEST.json inventory passes locked-only",
         r.returncode==0 and "PASS" in r.stdout,r.stdout+r.stderr)
-    _inv=json.load(open(_real))
+    _inv=json.load(open(_real, encoding="utf-8"))
     cek("real MANIFEST 49 entries all locked",
         len(_inv)==49 and all(str(x.get("status","")).startswith("locked")
                               for x in _inv),str(len(_inv)))
     _disk=set()
     for _root,_dirs,_files in os.walk(os.path.dirname(_real)):
         for _f in _files:
-            _rel=os.path.relpath(os.path.join(_root,_f),os.path.dirname(_real))
+            _rel=os.path.relpath(os.path.join(_root,_f),os.path.dirname(_real)).replace(os.sep,"/")
             if _rel not in ("MANIFEST.json","README.md"): _disk.add(_rel)
     cek("result disk == manifest, no test file left",
         _disk=={x["name"] for x in _inv},
@@ -246,12 +246,12 @@ with tempfile.TemporaryDirectory() as _td:
     cek("inventory unrecorded new folder fails",
         rc==1 and "not recorded" in out,out)
     _rec="| `rantai-utang/` | 1 | Skipper 2026-12-29 WIB verdict |\n"
-    open(os.path.join(_td,"CATALOG.md"),"w").write(_rec)
+    open(os.path.join(_td,"CATALOG.md"),"w", encoding="utf-8").write(_rec)
     rc,out=_exec(_inv,("--assets-dir",_res,"--inventory"))
     cek("inventory new folder recorded in CATALOG only fails",
         rc==1 and "not recorded" in out,out)
     os.makedirs(os.path.join(_td,"creator"))
-    open(os.path.join(_td,"creator","data-sheets-rules.md"),"w").write(
+    open(os.path.join(_td,"creator","data-sheets-rules.md"),"w", encoding="utf-8").write(
         "[LOCKED Skipper 2026-12-29 WIB] `rantai-utang/` group.\n")
     rc,out=_exec(_inv,("--assets-dir",_res,"--inventory"))
     cek("inventory recorded new folder passes",rc==0,out)

@@ -31,12 +31,12 @@ def bangun(d, gaya):
            "acts": [{"blocks": [{"lines": [{
                "id": "P00", "text": TEKS, "onset_s": 0.0,
                "duration_s": 6.9}]}]}]}
-    (d / "format.json").write_text(json.dumps({"subtitles": gaya}))
-    (d / "man.json").write_text(json.dumps(man))
-    r = subprocess.run([sys.executable, str(BUILD), "--manifest",
+    (d / "format.json").write_text(json.dumps({"subtitles": gaya}), encoding="utf-8", newline="\n")
+    (d / "man.json").write_text(json.dumps(man), encoding="utf-8", newline="\n")
+    r = subprocess.run([sys.executable, "-X", "utf8", str(BUILD), "--manifest",
                         str(d / "man.json"), "--ass", str(d / "s.ass"),
                         "--srt", str(d / "s.srt")],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     return r, man
 
 
@@ -49,7 +49,7 @@ def main():
         assert gagal and "berundak" in gagal[0], gagal
         r, man = bangun(d, dict(GAYA, card=KARTU))
         assert r.returncode == 0, r.stdout + r.stderr
-        ass = (d / "s.ass").read_text()
+        ass = (d / "s.ass").read_text(encoding="utf-8")
         gambar = [x for x in ass.splitlines() if "\\p1}" in x]
         assert len(gambar) == 2, gambar  # bayangan + satu plakat
         assert " b " in gambar[1], "sudut wajib bulat"
@@ -59,11 +59,15 @@ def main():
         ep2 = dict(man, jalur_renderer="render_frame_peta.py")
         assert check_ass(d / "s.ass", ep2) == []
         (d / "s.ass").write_text(ass.replace(
-            "Style: Plaque,Alegreya,41,", "Style: Plaque,Alegreya,35,"))
+            "Style: Plaque,Alegreya,41,", "Style: Plaque,Alegreya,35,"), encoding="utf-8", newline="\n")
         gagal = check_ass(d / "s.ass", ep2)
         assert gagal and "Fontsize" in gagal[0], gagal
     print("PASS test_kartu_subtitle")
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

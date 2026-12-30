@@ -428,7 +428,7 @@ def subtitle_sidecar(path, duration):
     spath = pathlib.Path(path)
     if not spath.exists() or spath.stat().st_size == 0:
         return False, f"subtitle sidecar {path} missing/empty"
-    text = spath.read_text(errors="replace").replace("\r\n", "\n")
+    text = spath.read_text(errors="replace", encoding="utf-8").replace("\r\n", "\n")
     blocks = [b for b in re.split(r"\n[ \t]*\n", text.strip())
               if b.strip()]
     cues, prev_start = 0, -1.0
@@ -583,7 +583,7 @@ def run_qc(a, src, exp_w, exp_h):
             print(f"cannot run: assembly report not found: {rpath}")
             return 2
         state, problems = parse_assembly_report(
-            rpath.read_text(errors="replace"), file_sha, nbytes)
+            rpath.read_text(errors="replace", encoding="utf-8"), file_sha, nbytes)
         if state == "INVALID":
             fail("07-assembly report is defective evidence: "
                  + "; ".join(problems))
@@ -599,7 +599,7 @@ def run_qc(a, src, exp_w, exp_h):
                   + " (07 report INCOMPLETE; not PASS)")
         else:
             loud_07 = loudness_dari_laporan(
-                rpath.read_text(errors="replace"))
+                rpath.read_text(errors="replace", encoding="utf-8"))
             print("INFO 07-assembly report RESULT PASS, sha256 + "
                   "bytes match this file, item lines consistent")
 
@@ -718,7 +718,7 @@ def run_qc(a, src, exp_w, exp_h):
     whitelist = None
     if a.whitelist:
         try:
-            wl = json.loads(pathlib.Path(a.whitelist).read_text())
+            wl = json.loads(pathlib.Path(a.whitelist).read_text(encoding="utf-8"))
             assert isinstance(wl, dict)
             assert wl.get("schema") == "qc-whitelist/1"
             whitelist = wl.get("ranges")
@@ -859,4 +859,8 @@ def run_qc(a, src, exp_w, exp_h):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

@@ -491,7 +491,7 @@ def main(argv=None):
         env = dict(os.environ, MAP_W=str(a.lebar), MAP_H=str(tinggi),
                    MAP_S="1", MAP_TILES=a.tiles_dir, MAP_DATA="/tmp",
                    MAP_OUT="/tmp/panel-dem-out", PANEL_DEM_REEXEC="1")
-        r = subprocess.run([sys.executable, os.path.abspath(__file__)]
+        r = subprocess.run([sys.executable, "-X", "utf8", os.path.abspath(__file__)]
                            + (argv if argv is not None else sys.argv[1:]),
                            env=env)
         return r.returncode
@@ -515,4 +515,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

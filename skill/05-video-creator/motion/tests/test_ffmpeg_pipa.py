@@ -52,10 +52,10 @@ except ValueError as e:
 def jalankan(kode, **env):
     with tempfile.TemporaryDirectory() as d:
         t, a = os.path.join(d, "t.py"), os.path.join(d, "a.py")
-        open(t, "w").write(TIRUAN)
-        open(a, "w").write(ANAK)
+        open(t, "w", encoding="utf-8").write(TIRUAN)
+        open(a, "w", encoding="utf-8").write(ANAK)
         p = subprocess.Popen(
-            [sys.executable, a, SCRIPTS, t, str(kode)],
+            [sys.executable, "-X", "utf8", a, SCRIPTS, t, str(kode)],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             env=dict(os.environ, **env))
         try:
@@ -144,6 +144,10 @@ def tes_frame_hanya_lewat_helper():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     gagal = 0
     for nama, fn in sorted(globals().copy().items()):
         if nama.startswith("tes_"):

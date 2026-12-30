@@ -75,6 +75,10 @@ def tes_furniture_world_menurut_lebar():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     gagal = 0
     for n, f in sorted(globals().copy().items()):
         if n.startswith("tes_"):

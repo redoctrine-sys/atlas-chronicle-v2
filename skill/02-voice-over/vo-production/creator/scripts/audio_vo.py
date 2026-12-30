@@ -38,7 +38,7 @@ def buka(path):
         ["ffprobe", "-v", "error", "-select_streams", "a:0",
          "-show_entries", "stream=sample_rate,channels", "-of",
          "csv=p=0", path], capture_output=True, text=True,
-        stdin=subprocess.DEVNULL)
+        stdin=subprocess.DEVNULL, encoding="utf-8")
     try:
         rate, kanal = map(int, r.stdout.strip().split(","))
     except ValueError:

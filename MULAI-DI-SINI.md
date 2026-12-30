@@ -355,6 +355,10 @@ Tengah (`MANIFEST-DATA-LUAR.md`), dan data jalan selain Baghdad.
 - Label `geografi`/`laut`/`pegunungan` dari plan TIDAK digambar di beat
   ber-`label_alam` (nama alam diambil dari data).
 
+### Pratinjau sebelum render
+
+`render_blok.py ... --blok N --pratinjau` menggambar frame kecil tiap beat peta ke `<kerja>/pratinjau/` dalam hitungan menit atau kurang. Lihat PNG-nya, perbaiki plan, baru render penuh. Aturan: `skill/05-video-creator/motion/creator/constraint-rules.md`.
+
 ## Angka tampilan
 
 Satu-satunya daftar angka yang menentukan rupa video. Renderer membaca
@@ -450,9 +454,11 @@ Jangan ditebak. Kalau butuh salah satunya, berhenti dan tanyakan.
 - Lambang tujuh pihak masih UJI: Venice, Genoa, Norway, Lithuania,
   Golden Horde, Ilkhanate, Ayyubid.
 - Panel peta, mask, layer jalan, dan kolase: UJI. Prolog versi 2: UJI.
-- Peta di luar Timur Tengah dan data jalan selain Baghdad: belum ada.
-- Rekaman suara: baru blok 5 (JN4 sampai B5-12) dari 385 baris naskah
-  v2.11. Nada suaranya disetujui untuk seluruh episode [Skipper
+- Peta di luar Timur Tengah: panel blok 6 (Eropa, Mediterania, Acre) ada
+  sebagai UJI. Data jalan selain Baghdad: belum ada.
+- Rekaman suara: tidak disimpan di repo. Per 30 Des 2026 ada berkas per blok
+  di `atlas-titipan`, `dari-muse/vo-v2.11/` (belum divonis seluruhnya). Nada
+  suara blok 5 disetujui untuk seluruh episode [Skipper
   2026-12-29 16:10 WIB "Udah pas"], speed 88 menurut perekamnya. Lama
   napas (R-51): jeda 1,8 detik di 1:29 klip blok 5 LOCKED [Skipper
   2026-12-29 18:02 WIB "sudah"].
@@ -487,7 +493,3 @@ bagian "Menunggu vonis Skipper".
   diputuskan agent dan yang tidak");
 - port vs pensiun `efek_beat.py`: keputusan tertunda, jangan diputus
   sendiri.
-
-## Pratinjau sebelum render
-
-`render_blok.py ... --blok N --pratinjau` menggambar frame kecil tiap beat peta ke `<kerja>/pratinjau/` dalam hitungan menit atau kurang. Lihat PNG-nya, perbaiki plan, baru render penuh. Aturan: `skill/05-video-creator/motion/creator/constraint-rules.md`.

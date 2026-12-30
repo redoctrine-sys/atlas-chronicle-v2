@@ -140,7 +140,7 @@ def robinson1920(lon, lat):
     return x, y
 
 world_mask = np.asarray(Image.open(f"{TMP}/world-land.png").convert("L")) > 127
-geo = json.load(open(NE_LAND))
+geo = json.load(open(NE_LAND, encoding="utf-8"))
 caspian_px = 0
 for feat in geo["features"]:
     geom = feat["geometry"]
@@ -271,5 +271,5 @@ json.dump(dict(status="terkunci",
                           label_sungai_laut=list(WI)),
                kaspia_dilubangi_px=caspian_px,
                acuan=[WAR, MICRO], panel=meta),
-          open(JSON_OUT, "w"), indent=1, ensure_ascii=False, default=str)
+          open(JSON_OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
 print("saved", OUT, sheet.size)

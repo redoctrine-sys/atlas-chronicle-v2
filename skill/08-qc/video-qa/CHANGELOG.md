@@ -111,7 +111,7 @@
 - What: gate_aturan flag_izin; registri aae/aaf; checklist butir 43-44.
 - Why: preventif vonis 20:23.
 
-## [1.19.16] - 2026-12-28
+## [1.19.16+2] - 2026-12-28
 
 - Who: Sonnet, vonis Skipper 2026-12-28 20:07 WIB persis: "Oke. Minya sonnet terapkan ini dan saran penerapan flag". Tanpa commit/push.
 - What: registri cacat aad + checklist pra-tampil butir 42.

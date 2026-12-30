@@ -89,7 +89,7 @@ def finish(records):
         "status": STATUS,
     } for r in sorted(ok, key=lambda r: r["file"])]
     (RESULT / "MANIFEST.json").write_text(
-        json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"ok {len(ok)}  gagal {len(gagal)}")
     for r in gagal:
         print("GAGAL", r["game"], r["key"], r["error"])
@@ -121,4 +121,8 @@ def main():
     return finish(recs)
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

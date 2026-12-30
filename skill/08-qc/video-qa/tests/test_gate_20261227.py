@@ -972,20 +972,20 @@ def main():
                         fullscreen_still='still/B1-01.jpg',
                         resep_base='palet-v4')
             json.dump(dict(shots=[shot]), open(os.path.join(
-                assets, 'data-shot', 'blok01.json'), 'w'))
+                assets, 'data-shot', 'blok01.json'), 'w', encoding="utf-8"))
             json.dump(dict(type='FeatureCollection', features=[]),
                       open(os.path.join(
-                          assets, 'peta', 'cliopatria.geojson'), 'w'))
+                          assets, 'peta', 'cliopatria.geojson'), 'w', encoding="utf-8"))
             open(os.path.join(assets, 'still', 'B1-01.jpg'),
                  'wb').write(b'\xff\xd8\xff\xd9')
             json.dump(cfg, open(os.path.join(
-                epdir, 'engine-block', 'configs', 'blok01.json'), 'w'))
+                epdir, 'engine-block', 'configs', 'blok01.json'), 'w', encoding="utf-8"))
             json.dump(dict(entries=[]), open(os.path.join(
                 epdir, 'engine-block', 'data',
-                'label-deny-list.json'), 'w'))
+                'label-deny-list.json'), 'w', encoding="utf-8"))
             json.dump(dict(negara={}, pasukan_nama=[]), open(
                 os.path.join(epdir, 'engine-block', 'data',
-                             'shield-kinds.json'), 'w'))
+                             'shield-kinds.json'), 'w', encoding="utf-8"))
             baris = dict(kode='B1-01', teks='Baghdad falls.',
                          tahun_layar='1258', offset_global_dtk=0.0,
                          vo=dict(durasi_dtk=10.0), episode=2,
@@ -1000,15 +1000,15 @@ def main():
             json.dump(dict(proyek='Baghdad (1251-1264)',
                            blok=[dict(blok_nomor=1, babak='BABAK I')],
                            baris=[baris]),
-                      open(os.path.join(assets, 'shot_plan.json'), 'w'))
+                      open(os.path.join(assets, 'shot_plan.json'), 'w', encoding="utf-8"))
             out_json = os.path.join(td, 'out.json')
             r = subprocess.run(
-                [sys.executable, os.path.join(SCRIPTS, 'preflight.py'),
+                [sys.executable, "-X", "utf8", os.path.join(SCRIPTS, 'preflight.py'),
                  '--assets', assets, '--episode', '2',
                  '--episode-dir', epdir, '--blocks', '1',
                  '--json', out_json],
-                capture_output=True, text=True)
-            temuan = json.load(open(out_json)) \
+                capture_output=True, text=True, encoding="utf-8")
+            temuan = json.load(open(out_json, encoding="utf-8")) \
                 if os.path.exists(out_json) else []
             return r.returncode, temuan, r.stdout + r.stderr
 
@@ -1325,9 +1325,9 @@ def main():
                                dict(unit_id=u['id'], label=u['id'])
                                for u in units])])
             path = os.path.join(td, 'manifest.json')
-            json.dump(man, open(path, 'w'))
-            r = subprocess.run([sys.executable, manifest, '--manifest', path],
-                               capture_output=True, text=True)
+            json.dump(man, open(path, 'w', encoding="utf-8"))
+            r = subprocess.run([sys.executable, "-X", "utf8", manifest, '--manifest', path],
+                               capture_output=True, text=True, encoding="utf-8")
             return r.returncode, r.stdout + r.stderr
 
         rc, out = jalan([unit('P01', 'world.png'),
@@ -1351,4 +1351,8 @@ def main():
 
 
 if __name__ == '__main__':
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

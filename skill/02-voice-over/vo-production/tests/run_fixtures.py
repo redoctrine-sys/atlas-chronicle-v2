@@ -26,7 +26,7 @@ def cek(nama, kondisi, detail=""):
 
 
 def jalan(*args):
-    r = subprocess.run([sys.executable, "-I", *args], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", "-I", *args], capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -344,4 +344,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

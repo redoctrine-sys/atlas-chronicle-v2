@@ -1775,7 +1775,7 @@ def _frame_segmen(path, tmp):
     r = subprocess.run(
         ['ffprobe', '-v', 'error', '-count_frames', '-select_streams',
          'v:0', '-show_entries', 'stream=nb_read_frames', '-of',
-         'csv=p=0', path], capture_output=True, text=True)
+         'csv=p=0', path], capture_output=True, text=True, encoding="utf-8")
     n = int(r.stdout.strip() or 0) if r.returncode == 0 else 0
     out = []
     for label, i in (('awal', 0), ('tengah', n // 2), ('akhir', n - 1)):
@@ -1818,8 +1818,8 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
             'story-and-shots', 'review-qc', 'scripts',
             'shotplan_check.py'))
         r = subprocess.run(
-            [sys.executable, cek, '--manifest', plan_path,
-             '--cek-bukti', gshot_bukti], capture_output=True, text=True)
+            [sys.executable, "-X", "utf8", cek, '--manifest', plan_path,
+             '--cek-bukti', gshot_bukti], capture_output=True, text=True, encoding="utf-8")
         if r.returncode != 0:
             fail.append('gshot_bukti: %s' % r.stdout.strip()[-300:])
     else:
@@ -2164,7 +2164,7 @@ def main():
             HERE, '..', '..', '..', '..', '04-shot-plan',
             'story-and-shots', 'review-qc', 'scripts',
             'shotplan_check.py'))
-        _cmd = [sys.executable, '-I', _cek, '--manifest',
+        _cmd = [sys.executable, "-X", "utf8", '-I', _cek, '--manifest',
                 a.gshot_manifest, '--cek-bukti', a.gshot_bukti]
         if a.gshot_blok:
             _cmd += ['--blok', a.gshot_blok]
@@ -2174,7 +2174,7 @@ def main():
             allf.append(dict(block=0, shot='*', gate='gshot_bukti',
                              severity='error',
                              msg='satu bukti G-SHOT untuk %d blok: bukti terikat per blok, jalankan preflight per blok dengan --gshot-blok' % len(blocks)))
-        _r = _sp.run(_cmd, capture_output=True, text=True)
+        _r = _sp.run(_cmd, capture_output=True, text=True, encoding="utf-8")
         if _r.returncode != 0:
             allf.append(dict(block=0, shot='*', gate='gshot_bukti',
                              severity='error',
@@ -2193,9 +2193,9 @@ def main():
             HERE, '..', '..', '..', '..', '03-raw-asset',
             'environment', 'review-qc', 'scripts',
             'cek_asal_aset.py'))
-        _r = _sp.run([sys.executable, '-I', _cek_asal,
+        _r = _sp.run([sys.executable, "-X", "utf8", '-I', _cek_asal,
                       a.asal_aset_manifest],
-                     capture_output=True, text=True)
+                     capture_output=True, text=True, encoding="utf-8")
         if _r.returncode != 0:
             allf.append(dict(block=0, shot='*', gate='asal_aset',
                              severity='error',
@@ -2258,4 +2258,8 @@ def main():
 
 
 if __name__ == '__main__':
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

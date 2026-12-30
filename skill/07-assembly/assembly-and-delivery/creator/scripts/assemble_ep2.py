@@ -85,7 +85,7 @@ class Jalur:
 
     def run(self, cmd, wajib=True):
         cmd = [str(c) for c in cmd]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
         self.log.append("$ " + " ".join(cmd)
                         + f"\n[exit {r.returncode}]\n"
                         + (r.stdout or "") + (r.stderr or ""))
@@ -249,7 +249,7 @@ def main(argv=None):
     }
     try:
         # 1. gate manifest_check (perintah tidak mem-bypass)
-        mc = [sys.executable, "-I", "-X", "utf8",
+        mc = [sys.executable, "-X", "utf8", "-I", "-X", "utf8",
               SKILL / "review-qc" / "scripts" / "manifest_check.py",
               "--manifest", mpath, "--script", resolve(script)
               if not pathlib.Path(script).is_absolute()
@@ -334,11 +334,11 @@ def main(argv=None):
                 raise Gagal(f"jembatan cue_sfx: {e}")
             report["sfx_merged"] = merged
             sfx_path = jalur.out / "sfx_cues.json"
-            sfx_path.write_text(json.dumps(sfx_cues, indent=1))
+            sfx_path.write_text(json.dumps(sfx_cues, indent=1), encoding="utf-8")
             cue_check = (SKILL.parents[1] / "06-audio"
                          / "bgm-sfx-creator" / "creator" / "scripts"
                          / "cue_check.py")
-            r = jalur.run([sys.executable, "-I", cue_check,
+            r = jalur.run([sys.executable, "-X", "utf8", "-I", cue_check,
                            "--cues", resolve(audio["cues"]),
                            "--onsets", sfx_path], wajib=False)
             print(r.stdout, end="")
@@ -347,18 +347,18 @@ def main(argv=None):
                             "hasil jembatan")
         elif audio.get("sfx_cues"):
             sfx_cues = json.loads(
-                resolve(audio["sfx_cues"]).read_text())
+                resolve(audio["sfx_cues"]).read_text(encoding="utf-8"))
         report["sfx_cues"] = sfx_cues
         # 4. subtitle kartu detik tetap -> ASS+SRT
         ass, srt = jalur.out / "subs.ass", jalur.out / "subs.srt"
-        jalur.run([sys.executable, "-I",
+        jalur.run([sys.executable, "-X", "utf8", "-I",
                    HERE / "build_subtitles.py", "--manifest",
                    mpath, "--ass", ass, "--srt", srt])
         # 5. concat demuxer -> burn-in 07 preset medium
         concat = jalur.out / "concat.txt"
         concat.write_text("".join(
             f"file '{resolve(s['file']).resolve()}'\n"
-            for s in segs))
+            for s in segs), encoding="utf-8")
         joined = jalur.out / "joined.mp4"
         jalur.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0",
                    "-i", concat, "-c", "copy", joined])
@@ -515,13 +515,13 @@ def main(argv=None):
         # SFX file: cue file / cues.json file / credits catatan
         cues06 = {}
         if audio.get("cues"):
-            for c in json.loads(resolve(audio["cues"]).read_text()):
+            for c in json.loads(resolve(audio["cues"]).read_text(encoding="utf-8")):
                 if isinstance(c, dict) and c.get("id"):
                     cues06[c["id"]] = c
         credits_file = {}
         if audio.get("credits_manifest"):
             cred = json.loads(
-                resolve(audio["credits_manifest"]).read_text())
+                resolve(audio["credits_manifest"]).read_text(encoding="utf-8"))
             assets_dir = resolve(audio.get("assets_dir")
                                  or ".")
             for e in cred.get("aset", []) if isinstance(
@@ -641,8 +641,8 @@ def main(argv=None):
             {"id": s["id"], "path": str(resolve(s["file"])),
              "subtitle_terbakar": bool(s.get("subtitle_terbakar")),
              "mode_uji": bool(s.get("mode_uji"))}
-            for s in segs]))
-        qc = [sys.executable, "-I", "-X", "utf8",
+            for s in segs]), encoding="utf-8")
+        qc = [sys.executable, "-X", "utf8", "-I", "-X", "utf8",
               SKILL / "review-qc" / "scripts" / "assembly_qc.py",
               "--file", final, "--detect", "--srt", srt,
               "--ass", ass, "--manifest", mpath, "--script",
@@ -660,12 +660,12 @@ def main(argv=None):
     except Gagal as e:
         report["gagal"] = str(e)
         (jalur.out / "assembly-report.json").write_text(
-            json.dumps(report, indent=1, ensure_ascii=False))
+            json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
         jalur.tulis_log()
         print(f"FAIL assemble_ep2: {e}")
         return e.kode
     (jalur.out / "assembly-report.json").write_text(
-        json.dumps(report, indent=1, ensure_ascii=False))
+        json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     jalur.tulis_log()
     print(f"{'FINAL' if kind == 'FINAL' else kind} "
           f"{report['output_file']} sha256 "
@@ -675,4 +675,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

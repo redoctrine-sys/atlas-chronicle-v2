@@ -104,7 +104,7 @@ QUOTE_JUWAYNI = {
 def durasi_wav(path):
     out = subprocess.check_output(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(path)], text=True)
+         "-of", "csv=p=0", str(path)], text=True, encoding="utf-8")
     return round(float(out.strip()), 3)
 
 
@@ -243,4 +243,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

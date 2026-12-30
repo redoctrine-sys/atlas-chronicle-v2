@@ -137,7 +137,7 @@ def render_panel(level, variant):
     from shapely.geometry import shape, box
     import engine as E
     import types
-    _ksrc = open(f"{SKILL}/05-video-creator/scene/creator/scripts/kit.py").read()
+    _ksrc = open(f"{SKILL}/05-video-creator/scene/creator/scripts/kit.py", encoding="utf-8").read()
     assert "(_d <= 10)" in _ksrc
     _ksrc = _ksrc.replace("(_d <= 10)", "(_d <= 6)")  # celah wash politik 6px, sama basis
     K = types.ModuleType("kit_rapat"); K.__file__ = "kit.py (salinan memori, celah 6px)"
@@ -145,7 +145,7 @@ def render_panel(level, variant):
     exec(compile(_ksrc, "kit.py", "exec"), K.__dict__)
     from sea_region import SEA_WASH_EP2
 
-    kota = json.load(open(KOTA))
+    kota = json.load(open(KOTA, encoding="utf-8"))
     bbox = kota[level]["mesopotamia"]["bbox"]
     lon0, lat0, lon1, lat1 = bbox
     z = 8 if level == "region" else 9
@@ -175,7 +175,7 @@ def render_panel(level, variant):
     }
     bb = box(lon0, lat0, lon1, lat1)
     washes = []
-    for f in json.load(open(CLIO))["features"]:
+    for f in json.load(open(CLIO, encoding="utf-8"))["features"]:
         p = f["properties"]
         if p["Name"] not in palette:
             continue
@@ -225,7 +225,7 @@ def render_panel(level, variant):
                 proj_baghdad=[round(float(a), 2) for a in view.proj(44.36, 33.31)],
                 washes=[w["name"] for w in washes],
                 rivers=sorted(set(drawn)), relief=round(float(rel), 3))
-    json.dump(meta, open(f"{OUT}/base-{variant}-{level}.json", "w"), indent=1)
+    json.dump(meta, open(f"{OUT}/base-{variant}-{level}.json", "w", encoding="utf-8"), indent=1)
     print(level, variant, "relief", meta["relief"], "baghdad", meta["proj_baghdad"])
 
 
@@ -299,7 +299,7 @@ def load_fpk():
 def main():
     from PIL import Image, ImageDraw, ImageFont
     os.makedirs(OUT, exist_ok=True)
-    kota = json.load(open(KOTA))
+    kota = json.load(open(KOTA, encoding="utf-8"))
     jobs = [("region", "a"), ("region", "b"), ("region", "c"),
             ("tactical", "b"), ("tactical", "c")]
     for level, variant in jobs:
@@ -307,9 +307,9 @@ def main():
         h = panel_h(bbox)
         env = dict(os.environ, MAP_W=str(PANEL_W), MAP_H=str(h), MAP_S="1",
                    MAP_TILES=TILES, MAP_DATA="/tmp", MAP_OUT="/tmp/road-out")
-        r = subprocess.run([sys.executable, os.path.abspath(__file__),
+        r = subprocess.run([sys.executable, "-X", "utf8", os.path.abspath(__file__),
                             "--panel", level, variant],
-                           env=env, capture_output=True, text=True)
+                           env=env, capture_output=True, text=True, encoding="utf-8")
         print(level, variant, r.stdout.strip()[-300:])
         if r.returncode != 0:
             print(r.stderr[-3000:]); sys.exit(1)
@@ -386,6 +386,10 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     if len(sys.argv) > 3 and sys.argv[1] == "--panel":
         render_panel(sys.argv[2], sys.argv[3])
     else:

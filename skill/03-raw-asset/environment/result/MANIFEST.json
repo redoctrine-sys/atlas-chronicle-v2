@@ -1419,8 +1419,8 @@
   },
   {
     "name": "kota/20261229-umum-environment-fakta-peta.json",
-    "size": 41454,
-    "sha256": "098de6c8fbaaa867da5c11583652a896ee756f6411abdf09153b73be1766b8a9",
+    "size": 72672,
+    "sha256": "bfc4bf2498eacf2fd9a3c5f3bdcd2db0c4d129ea9065ec58f41c347e0f9bfcb4",
     "licence": "fakta sejarah dan koordinat kota modern; sumber per kota di dalam berkas",
     "status": "UJI — fakta kota, sungai, jalan, nama alam (Skipper 2026-12-29 12:04-12:10 WIB)",
     "source": "halaman sumber per kota, dibaca 2026-12-29; sungai ditelusuri dari panel DEM",
@@ -1432,7 +1432,8 @@
       "cara": "Tiap kota: buka halaman di `sumber` kota itu, catat nama zaman, rentang tahun, dan statusnya; sungai dan ruas jalan ditelusuri dari panel DEM. Diisi tangan, bukan hasil perintah.",
       "versi_repo": "97023ff",
       "diperiksa": "Claude 2026-12-29: gate fakta_peta di shotplan_check; tiap kota bersumber. Belum dilihat Skipper"
-    }
+    },
+    "catatan_perubahan": "2026-12-30 Claude Sonnet 5.6: tambah Genoa, Oxford, Palermo, Acre, Seville, Sale untuk blok 6 (UJI)"
   },
   {
     "name": "mask/20261229-baghdad-environment-mask-mongol-1258-sesudah-abbasid-mercator-baghdad-world-mercator-uji.png",
@@ -1582,6 +1583,774 @@
       "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --pihak abbasid --tahun 1258 --bbox=0.99664306640625,11.460537664927713,72.99224853515625,46.07601324694986 --ukuran 1920x1080 --out-dir <folder>. Dengan --bbox namanya berakhiran bbox-<derajat>; isinya sama.",
       "versi_repo": "1027d0f",
       "diperiksa": "Claude 2026-12-29 16:18 WIB: dibuat ulang dengan perintah ini, sha256 sama. Belum dilihat Skipper"
+    }
+  },
+  {
+    "name": "base-map/20261230-oxford-environment-base-map-panel-dem-span12-uji.png",
+    "size": 4439129,
+    "sha256": "3dcf9316fd544a0debfe5c52396d7997df4d335bb0415da40e36eab3f1727bb7",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-oxford-environment-base-map-panel-dem-span12-uji-sungai-alpha.png",
+    "size": 111538,
+    "sha256": "68fe18ce36d03880b6551ae862f1f60e322771fe7519bca040e58ea955f7ffe0",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-oxford-environment-base-map-panel-dem-span24-uji.png",
+    "size": 4485776,
+    "sha256": "01e90bc4445c78d4f111d2e5113b7ac2b9831fae98205ac74bec82f33856b6a3",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-oxford-environment-base-map-panel-dem-span24-uji-sungai-alpha.png",
+    "size": 285913,
+    "sha256": "7a5aadd860f7f9652951ef8763448ce31be6f6aeb3878eac9488b540b05f81c0",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-oxford-environment-base-map-panel-dem-span40-uji.png",
+    "size": 4307619,
+    "sha256": "3803ca8b9fff13a6514c251b3646c967be84ccb1041f0f170757116473bf4203",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-oxford-environment-base-map-panel-dem-span40-uji-sungai-alpha.png",
+    "size": 381289,
+    "sha256": "3ee931552eb2f08d45d7354db3195e6469390a6ea22c6c905c3e3dc9c23ce077",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-palermo-environment-base-map-panel-dem-span12-uji.png",
+    "size": 3848333,
+    "sha256": "4e08ef7e46033f2a45081b2b4872260392e6f7837c2a223e93150f05937ad572",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-palermo-environment-base-map-panel-dem-span12-uji-sungai-alpha.png",
+    "size": 14383,
+    "sha256": "7cb6c5dc2ad2058262768c4b6c3f66aa0b48b698003f107cf16ce4c9ca491cf8",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-palermo-environment-base-map-panel-dem-span24-uji.png",
+    "size": 4202173,
+    "sha256": "72369af874c4208c4ff96ffdb03d12333192ca945d340cdfe4e4e73db65b4694",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-palermo-environment-base-map-panel-dem-span24-uji-sungai-alpha.png",
+    "size": 56275,
+    "sha256": "d01dd59482b40ee4d3d750218147ea6396fb7074b8898bbc92a0b9092570fcb3",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-sale-environment-base-map-panel-dem-span12-uji.png",
+    "size": 4228479,
+    "sha256": "ef2b74eb4e19e2f834229c9524700a0fe8e915eec203346f27d3e50282994958",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-sale-environment-base-map-panel-dem-span12-uji-sungai-alpha.png",
+    "size": 41783,
+    "sha256": "96c10e23fbae364c5184bbca4e48e48c07e228658fb2c9fd9ebdc520bd801fda",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-sale-environment-base-map-panel-dem-span24-uji.png",
+    "size": 4321573,
+    "sha256": "dac153b98bc4084cf198d37b905a8521691e9efa56cd3b618389dd426a81c3de",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-sale-environment-base-map-panel-dem-span24-uji-sungai-alpha.png",
+    "size": 76028,
+    "sha256": "5d7a17b1de3bd00ed2bcaa8fde8a8d95ed67b71fc132c61e2d605b8738139e72",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI panel Eropa blok 6, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "render uji blok 6 (Skipper: Oke)",
+      "alat": "render_panel_dem.py, OpenCV 5.0.0",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-seville-environment-base-map-panel-dem-span12-uji.png",
+    "size": 4361519,
+    "sha256": "71f2d9e52d16466b7292f7ae2a5f895b3b36970fda00a9e8377b304f6afed52f",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "perbaikan bingkai blok 6 (Skipper: perbaiki list ini)",
+      "alat": "render_panel_dem.py",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-seville-environment-base-map-panel-dem-span12-uji-sungai-alpha.png",
+    "size": 111408,
+    "sha256": "0d2ce0d2c6e9d050a99b3cf52542bffca2ff028d7b101cc909ad8e819ea126e1",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "perbaikan bingkai blok 6 (Skipper: perbaiki list ini)",
+      "alat": "render_panel_dem.py",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-seville-environment-base-map-panel-dem-span24-uji.png",
+    "size": 4314198,
+    "sha256": "dd62705c3b46fc497d0e41d6894de4b5970c42ef86903d9354f0bb370c66fa1d",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "perbaikan bingkai blok 6 (Skipper: perbaiki list ini)",
+      "alat": "render_panel_dem.py",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-seville-environment-base-map-panel-dem-span24-uji-sungai-alpha.png",
+    "size": 120132,
+    "sha256": "f5600e8ad6459e0abe5200a2db9961a6fdf721db49a2ed33f80e8833ffb502f0",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "perbaikan bingkai blok 6 (Skipper: perbaiki list ini)",
+      "alat": "render_panel_dem.py",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-medi-environment-base-map-panel-dem-span64-uji.png",
+    "size": 4853080,
+    "sha256": "bda6c9196cd252bdfcdbeaf8a4f551f8f7ffc60d32ee23e4b17ea505ffd77041",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "perbaikan bingkai blok 6",
+      "alat": "render_panel_dem.py",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-medi-environment-base-map-panel-dem-span64-uji-sungai-alpha.png",
+    "size": 466888,
+    "sha256": "4db5aaf52a8a46d71e1cfd7364c2f7791196c922cfc99f67b49980ed7aeee9ca",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "perbaikan bingkai blok 6",
+      "alat": "render_panel_dem.py",
+      "cara": "render_panel_dem.py, perintah di blok6/panel.sh, tile dari atlas-titipan dari-muse/peta-mentah",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat saat didaftar"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-sicily-1258-mercator-baghdad-span120-uji.png",
+    "size": 10016,
+    "sha256": "4ec22999e8d16d1bbaf7f1cd32b35b9adfb414a11347c93b86bf35957850cd58",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -42.000732421875,
+      -1.742437655748074,
+      77.991943359375,
+      54.7816821000196
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-sicily-1258-mercator-baghdad-span64-uji.png",
+    "size": 6024,
+    "sha256": "02b719d799266776d54b6a9e4b6de15465cabb27f7bc3df24d204110ec71e677",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      3.350830078125,
+      17.113886416282014,
+      67.34619140625,
+      46.99524110694595
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-sicily-1258-mercator-palermo-span24.png",
+    "size": 9974,
+    "sha256": "08cf8b2f1d7f6b681060b6cda6b0baaf7cd33f3dca892b593c1ae98209dc1890",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      1.3458251953125,
+      32.61364074927131,
+      25.345458984375,
+      43.22919511396501
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-sicily-1258-mercator-palermo-span12.png",
+    "size": 11692,
+    "sha256": "de9f074733aaed1fe699a423926d2dd0ccf1dfe6e4c804d013ba10e7a4f4ec0b",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      7.349853515625,
+      35.40794032389532,
+      19.34967041015625,
+      40.71811937975345
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-castile-1258-mercator-seville-span24.png",
+    "size": 8291,
+    "sha256": "f9d8ab48fbd8f4adc631fe54750e23ec82dd6108062693285ae2c181062d8573",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -17.501220703125,
+      30.569060141800442,
+      6.4984130859375,
+      41.45507852101138
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-castile-1258-mercator-seville-span12.png",
+    "size": 10155,
+    "sha256": "ed44101bf602f9c9a622968ab93dd2f5c491d72841b0fd1f49ddc868f7d86803",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -11.502685546875,
+      34.25820960698692,
+      0.49713134765625,
+      39.64799732373418
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-hre-1258-mercator-oxford-span40.png",
+    "size": 11795,
+    "sha256": "f53b890ea88d7b0ba350eabb0d3e8300b219a0801d21f7c1e6b461232cd7059c",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -21.2640380859375,
+      44.24298548811548,
+      18.731689453125,
+      58.19097599302564
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-hre-1258-mercator-oxford-span24.png",
+    "size": 8487,
+    "sha256": "9c5b7c65bad27a7a562b23c4fd55ff638444d95ea1a773e9d10c65d808f4f4ae",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -13.260498046875,
+      47.377662056635764,
+      10.7391357421875,
+      55.73948169869349
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-morocco-1258-mercator-sale-span24.png",
+    "size": 9100,
+    "sha256": "4f7b03d8a359c30165c3f166764410bc506d3b316bca204bd7baa0de22a0b909",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -18.8250732421875,
+      28.28231228612417,
+      5.174560546875,
+      39.45740251427082
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-morocco-1258-mercator-sale-span12.png",
+    "size": 10163,
+    "sha256": "d4ca3f42b07e8c14064182510619d78b966128901a5955eb35da3aa03797c127",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -12.821044921875,
+      31.20913105874102,
+      -0.82122802734375,
+      36.800488165790796
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "base-map/20261230-barat-environment-base-map-panel-dem-span48-uji.png",
+    "size": 4594190,
+    "sha256": "e44273b7f50e1300d97bbc5cb55258a30d421ada74b89a922d290bf8dc2a999c",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "kamera wash B6-03 (Skipper: kameranya diubah)",
+      "alat": "render_panel_dem.py",
+      "cara": "render_panel_dem.py --pusat=7,45.6 --span-deg 48",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "base-map/20261230-barat-environment-base-map-panel-dem-span48-uji-sungai-alpha.png",
+    "size": 592464,
+    "sha256": "f6e883bd9aee67ea958e7d78b6161ae95d3678a774052b6b0d3445386b155c03",
+    "licence": "Terrarium per-constituent; Natural Earth PD",
+    "status": "test — UJI, belum vonis",
+    "source": "AWS Terrain Tiles Terrarium; Natural Earth",
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "kamera wash B6-03 (Skipper: kameranya diubah)",
+      "alat": "render_panel_dem.py",
+      "cara": "render_panel_dem.py --pusat=7,45.6 --span-deg 48",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    },
+    "jenis_base": "polos",
+    "gambar_ai": false
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-england-1258-mercator-baghdad-span120-uji.png",
+    "size": 12019,
+    "sha256": "2dfe892e2ecef89293b594548c5ff41e7ea8275dc0d9117cc99a572bc96cb30b",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -42.000732421875,
+      -1.742437655748074,
+      77.991943359375,
+      54.7816821000196
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-england-1258-mercator-barat-span48.png",
+    "size": 9129,
+    "sha256": "19d6ad0de40513b2df53ba1ccc29b5f29bbe6ccbba6f942e7284d55078277aad",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -17.0068359375,
+      35.366095728091814,
+      30.992431640625,
+      54.2588071900708
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-venice-1258-mercator-medi-span64.png",
+    "size": 5620,
+    "sha256": "eb65806dd405d4de6f298bd80d94da790cb2a66fcc1755a6ae1905692dd89243",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -6.009521484375,
+      20.204856815260083,
+      57.98583984375,
+      49.17452151806784
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
+    }
+  },
+  {
+    "name": "mask/20261230-baghdad-environment-mask-genoa-1258-mercator-medi-span64.png",
+    "size": 4246,
+    "sha256": "fcf93d28f4b5428c3cc04a1e8bf8cf75906e2df6543598de57c1675841b9e942",
+    "licence": "Derived from Cliopatria (Seshat Global History Databank), CC BY 4.0; attribution required: \"Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0 — borders approximate\"",
+    "status": "[TEST pending Skipper] mask Mercator per panel; belum vonis mata, belum dikunci",
+    "status_kunci": "TEST",
+    "source": "creator/scripts/buat_mask_panel.py dari cliopatria.geojson",
+    "proyeksi": "mercator",
+    "bbox": [
+      -6.009521484375,
+      20.204856815260083,
+      57.98583984375,
+      49.17452151806784
+    ],
+    "catatan_kerja": {
+      "siapa": "Claude Sonnet",
+      "tanggal": "2026-12-30",
+      "diminta": "wash blok 6 (Skipper: kerjakan)",
+      "alat": "buat_mask_panel.py, Python 3.11",
+      "cara": "python3 skill/03-raw-asset/environment/creator/scripts/buat_mask_panel.py --plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-plan skill/04-shot-plan/story-and-shots/result/shot-manifest/20261230-baghdad-story-and-shots-shot-manifest-blok06-v0.1.0.json --out-dir skill/03-raw-asset/environment/result/mask --cliopatria ../clio/cliopatria.geojson --masuk-manifest --siapa 'Claude Sonnet' --diminta 'wash blok 6 (Skipper: kerjakan)' --diperiksa 'belum dilihat'",
+      "versi_repo": "421f6032df6f",
+      "diperiksa": "belum dilihat"
     }
   }
 ]

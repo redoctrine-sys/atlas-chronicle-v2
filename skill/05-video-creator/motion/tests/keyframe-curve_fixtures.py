@@ -34,10 +34,10 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         for name, data, want in CASES:
             p = Path(tmp) / f"{name}.json"
-            p.write_text(json.dumps(data), encoding="utf-8")
-            got = subprocess.run([sys.executable, "-I", str(SCRIPT),
+            p.write_text(json.dumps(data), encoding="utf-8", newline="\n")
+            got = subprocess.run([sys.executable, "-X", "utf8", "-I", str(SCRIPT),
                                   "--effects", str(p)],
-                                 capture_output=True, text=True).returncode
+                                 capture_output=True, text=True, encoding="utf-8").returncode
             print(f"{name}: exit {got} want {want} "
                   f"{'ok' if got == want else 'MISMATCH'}")
             bad += got != want
@@ -46,4 +46,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

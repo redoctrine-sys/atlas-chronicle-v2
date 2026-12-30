@@ -36,8 +36,8 @@ ATTRIBUTION = ("Fixture Bed\nKevin MacLeod (incompetech.com)\n"
 
 
 def run(script, *args):
-    r = subprocess.run([sys.executable, "-I", str(ROOT / script),
-                        *args], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(ROOT / script),
+                        *args], capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -70,7 +70,7 @@ def seg_video(path, fps=24, dur=4.0):
          f"testsrc2=size=1920x1080:rate={fps}:duration={dur}",
          "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
          "-crf", "23", "-preset", "veryfast", str(path)],
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         raise RuntimeError(r.stderr)
 
@@ -81,7 +81,7 @@ def img(name):
 
 
 def write_tree(td):
-    (td / "script.md").write_text(SCRIPT)
+    (td / "script.md").write_text(SCRIPT, encoding="utf-8", newline="\n")
     script_sha = hashlib.sha256(SCRIPT.encode()).hexdigest()
     (td / "format.json").write_text(json.dumps({"subtitles": {
         "font": "Alegreya", "font_size": 41, "text_color": "#262626",
@@ -91,7 +91,7 @@ def write_tree(td):
                  "height_px": 56, "line_gap_px": 6, "radius_px": 12,
                  "pad_total_px": 60, "bottom_px": 51, "outline_px": 2,
                  "shadow_offset_px": [4, 5]},
-        "border_color": "#8A6A3B", "shadow_color": "#3E2C1C"}}))
+        "border_color": "#8A6A3B", "shadow_color": "#3E2C1C"}}), encoding="utf-8", newline="\n")
     font_src = (SKILL / "03-raw-asset" / "typography" / "result"
                 / "font" / "alegreya" / "Alegreya.ttf")
     (td / "fonts").mkdir(exist_ok=True)
@@ -106,12 +106,12 @@ def write_tree(td):
     vo_writer = (SKILL / "02-voice-over" / "vo-production"
                  / "creator" / "scripts" / "vo_manifest.py")
     r = subprocess.run(
-        [sys.executable, "-I", str(vo_writer), "--naskah",
+        [sys.executable, "-X", "utf8", "-I", str(vo_writer), "--naskah",
          str(td / "script.md"), "--vo-dir", str(td / "vo"),
          "--bahasa", "en", "--speed", "92", "--napas-dtk", "2.5",
          "--batch-id", "fixture-ep2",
          "--keluar", str(td / "vo-manifest.json")],
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         raise RuntimeError(f"02 vo_manifest.py: {r.stdout}{r.stderr}")
     write_wav(td / "audio/bed.wav", 2.0, 220, amp=0.05)
@@ -135,7 +135,7 @@ def write_tree(td):
          "lisensi": "Mixkit Sound Effects Free License",
          "lisensi_url": "https://mixkit.co/free-sound-effects/",
          "atribusi": "", "dipakai_di": "B1-01", "status": "jelas",
-         "catatan": f"file=sfx.wav sha256={sha(td/'audio/sfx.wav')}"}]}))
+         "catatan": f"file=sfx.wav sha256={sha(td/'audio/sfx.wav')}"}]}), encoding="utf-8", newline="\n")
     (td / "cues.json").write_text(json.dumps([
         {"id": "C01", "anchor": "B1-01", "trigger": "zoom starts",
          "kind": "SFX", "description": "soft whoosh",
@@ -144,10 +144,10 @@ def write_tree(td):
         {"id": "C02", "anchor": "B2-01", "trigger": "wash reveal",
          "kind": "SFX", "description": "soft sweep",
          "asset_id": "sfx01", "family": "whoosh",
-         "jenis_sfx": "wash-sapu", "gain_db": -15}]))
+         "jenis_sfx": "wash-sapu", "gain_db": -15}]), encoding="utf-8", newline="\n")
     (td / "description.txt").write_text(
-        "Fixture.\n\n" + ATTRIBUTION + "\n")
-    (td / "credit-card.txt").write_text("Music\n" + ATTRIBUTION + "\n")
+        "Fixture.\n\n" + ATTRIBUTION + "\n", encoding="utf-8", newline="\n")
+    (td / "credit-card.txt").write_text("Music\n" + ATTRIBUTION + "\n", encoding="utf-8", newline="\n")
     segments = []
     for i, (sid, onset, jenis, momen) in enumerate((
             ("B01", 0.0, "zoom-peta", "zoom-mulai"),
@@ -159,7 +159,7 @@ def write_tree(td):
                "subtitle_terbakar": False,
                "cue_sfx": [{"detik": 0.55, "jenis": jenis,
                             "momen": momen}]}
-        (td / f"seg/{sid}.deklarasi.json").write_text(json.dumps(dek))
+        (td / f"seg/{sid}.deklarasi.json").write_text(json.dumps(dek), encoding="utf-8", newline="\n")
         segments.append({
             "id": sid, "file": f"seg/{sid}.mp4",
             "sha256": sha(td / f"seg/{sid}.mp4"),
@@ -239,7 +239,7 @@ def write_tree(td):
                   "credit_card": "credit-card.txt"},
         "subtitles": {"ass": "subs.ass", "srt": "subs.srt",
                       "burn_in": True}}
-    (td / "assembly-manifest.json").write_text(json.dumps(man))
+    (td / "assembly-manifest.json").write_text(json.dumps(man), encoding="utf-8", newline="\n")
     return man
 
 
@@ -255,7 +255,7 @@ def main():
         mpath = td / "assembly-manifest.json"
 
         def tulis(m, nama="assembly-manifest.json"):
-            (td / nama).write_text(json.dumps(m))
+            (td / nama).write_text(json.dumps(m), encoding="utf-8", newline="\n")
             return td / nama
 
         def salin():
@@ -267,20 +267,20 @@ def main():
         check("klip UJI ep2 exit 3 ANIMATIC", code == 3, out)
         final = td / "out" / "fixture-ep2-mini_UJI.mp4"
         check("output berlabel _UJI ada", final.exists(), out)
-        rep = json.loads((td / "out/assembly-report.json").read_text())
+        rep = json.loads((td / "out/assembly-report.json").read_text(encoding="utf-8"))
         check("assembly_qc exit 0 di report",
               rep.get("assembly_qc_exit") == 0, json.dumps(rep))
         check("satu gain + premaster tercatat",
               "gain_db" in rep.get("loudness", {})
               and (td / "out/premaster.wav").exists(), out)
-        sfx = json.loads((td / "out/sfx_cues.json").read_text())
+        sfx = json.loads((td / "out/sfx_cues.json").read_text(encoding="utf-8"))
         check("jembatan sfx_cues fps24 global onset+detik",
               sfx["fps"] == 24 and [c["detik"] for c in sfx["cues"]]
               == [0.55, 4.55]
               and [c["cue_id"] for c in sfx["cues"]] == ["C01", "C02"]
               and len({c["id"] for c in sfx["cues"]}) == 2,
               json.dumps(sfx))
-        srt = (td / "out/subs.srt").read_text()
+        srt = (td / "out/subs.srt").read_text(encoding="utf-8")
         check("kartu detik tetap verbatim di SRT",
               "00:00:00,500 --> 00:00:02,000" in srt
               and "00:00:02,000 --> 00:00:03,500" in srt, srt)
@@ -291,26 +291,26 @@ def main():
             ["ffprobe", "-v", "error", "-select_streams", "v:0",
              "-show_entries", "stream=width,height,r_frame_rate,pix_fmt",
              "-of", "csv=p=0", str(final)],
-            capture_output=True, text=True)
+            capture_output=True, text=True, encoding="utf-8")
         check("final 1920x1080@24 yuv420p",
               r.stdout.strip() == "1920,1080,yuv420p,24/1", r.stdout)
 
         # peta_suara: musik per emosi adegan lewat campur_suara.py
         write_wav(td / "audio/bed-panjang.wav", 9.0, 220, amp=0.05)
-        cr = json.loads((td / "credits.json").read_text())
+        cr = json.loads((td / "credits.json").read_text(encoding="utf-8"))
         cr["aset"][0]["catatan"] = (
             "file=bed-panjang.wav sha256="
             + sha(td / "audio/bed-panjang.wav"))
-        (td / "credits-peta.json").write_text(json.dumps(cr))
+        (td / "credits-peta.json").write_text(json.dumps(cr), encoding="utf-8", newline="\n")
         (td / "katalog.json").write_text(json.dumps({"assets": [
-            {"id": "bgm01", "local_file": "bed-panjang.wav"}]}))
+            {"id": "bgm01", "local_file": "bed-panjang.wav"}]}), encoding="utf-8", newline="\n")
         peta = {"skema": "peta-suara/1", "status": "UJI",
                 "adegan": [{"id": "E1", "baris": [1, 2]}],
                 "musik": [{"id": "M1", "aset": "bgm01", "adegan": ["E1"],
                            "mulai": "BLOK", "selesai": "B2-01",
                            "keluar_s": 0.5}],
                 "ambience": [], "sfx": [], "hening": []}
-        (td / "peta.json").write_text(json.dumps(peta))
+        (td / "peta.json").write_text(json.dumps(peta), encoding="utf-8", newline="\n")
         m = salin()
         for k in ("beds",):
             m["audio"].pop(k)
@@ -320,7 +320,7 @@ def main():
         code, out = run(asm, "--episode", "2", "--manifest",
                         str(tulis(m, "m-peta.json")), "--out",
                         str(td / "o-peta"))
-        rep = json.loads((td / "o-peta/assembly-report.json").read_text())
+        rep = json.loads((td / "o-peta/assembly-report.json").read_text(encoding="utf-8"))
         check("peta_suara dirakit exit 3",
               code == 3 and [c["id"] for c in rep["campur_suara"]["cue"]]
               == ["M1"], out)
@@ -331,7 +331,7 @@ def main():
             peta["musik"][0].pop("bawah_vo_lu", None)
             if lu:
                 peta["musik"][0]["bawah_vo_lu"] = lu
-            (td / "peta.json").write_text(json.dumps(peta))
+            (td / "peta.json").write_text(json.dumps(peta), encoding="utf-8", newline="\n")
             f = [x for x in manifest_check.audio_used(m, td)["final_problems"]
                  if "10 LU" in x]
             check(f"peta_suara {lu or 'bawaan'} LU di FINAL "
@@ -339,14 +339,14 @@ def main():
                   bool(f) == ditolak, f)
         peta["musik"][0].pop("bawah_vo_lu")
         peta["musik"][0]["selesai"] = "B9-99"
-        (td / "peta.json").write_text(json.dumps(peta))
+        (td / "peta.json").write_text(json.dumps(peta), encoding="utf-8", newline="\n")
         code, out = run(asm, "--episode", "2", "--manifest",
                         str(td / "m-peta.json"), "--out",
                         str(td / "o-peta2"))
         check("peta_suara jangkar mati ditolak",
               code == 1 and "B9-99" in out, out)
         peta["musik"] = []
-        (td / "peta.json").write_text(json.dumps(peta))
+        (td / "peta.json").write_text(json.dumps(peta), encoding="utf-8", newline="\n")
         code, out = run(asm, "--episode", "2", "--manifest",
                         str(td / "m-peta.json"), "--out",
                         str(td / "o-peta3"))
@@ -382,9 +382,9 @@ def main():
         check("segmen 30fps ditolak", code == 1 and "30" in out, out)
 
         # negatif: ber-subtitle dinyatakan bersih
-        dek = json.loads((td / "seg/B01.deklarasi.json").read_text())
+        dek = json.loads((td / "seg/B01.deklarasi.json").read_text(encoding="utf-8"))
         dek["subtitle_terbakar"] = True
-        (td / "seg/B01-sub.deklarasi.json").write_text(json.dumps(dek))
+        (td / "seg/B01-sub.deklarasi.json").write_text(json.dumps(dek), encoding="utf-8", newline="\n")
         m = salin()
         m["segments"][0].update(
             deklarasi="seg/B01-sub.deklarasi.json",
@@ -399,7 +399,7 @@ def main():
         (td / "perintah.json").write_text(json.dumps(
             {"tanggal": "2026-12-28",
              "kutipan": "fixture sintetis, bukan perintah nyata",
-             "episode": 2}))
+             "episode": 2}), encoding="utf-8", newline="\n")
         m = salin(); m["output"]["kind"] = "FINAL"
         m["cakupan"] = "episode-penuh"
         code, out = run(asm, "--episode", "2", "--manifest",
@@ -412,7 +412,7 @@ def main():
         # negatif: sfx_cues fps30 (manifest_check)
         (td / "sfx30.json").write_text(json.dumps(
             {"fps": 30, "cues": [{"id": "C01", "frame": 30,
-                                  "detik": 1.0}]}))
+                                  "detik": 1.0}]}), encoding="utf-8", newline="\n")
         m = salin(); m["audio"]["sfx_cues"] = "sfx30.json"
         code, out = run(mc, "--manifest",
                         str(tulis(m, "m-sfx30.json")), "--script",
@@ -421,11 +421,11 @@ def main():
               code == 1 and "sfx_cues.fps 30" in out, out)
 
         # negatif: cue asing dari deklarasi 05
-        dek = json.loads((td / "seg/B01.deklarasi.json").read_text())
+        dek = json.loads((td / "seg/B01.deklarasi.json").read_text(encoding="utf-8"))
         dek["cue_sfx"] = [{"detik": 0.5, "jenis": "jenis-asing",
                            "momen": "x"}]
         (td / "seg/B01-asing.deklarasi.json").write_text(
-            json.dumps(dek))
+            json.dumps(dek), encoding="utf-8", newline="\n")
         m = salin()
         m["segments"][0].update(
             deklarasi="seg/B01-asing.deklarasi.json",
@@ -462,4 +462,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

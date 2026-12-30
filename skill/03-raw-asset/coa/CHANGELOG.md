@@ -51,7 +51,7 @@
 - Status: set candidate [UNSELECTED]; credit rule [LOCKED
   Skipper 2026-12-26].
 
-## [1.0.0] - 2026-12-26
+## [1.0.0+2] - 2026-12-26
 
 - Who: Kowalski, on Skipper's order 2026-12-26 10:53 WIB
   ("oke, flag, coa dll ini difolder sendiri sendiri, shield

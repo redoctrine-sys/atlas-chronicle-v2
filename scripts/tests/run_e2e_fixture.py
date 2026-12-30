@@ -32,8 +32,8 @@ FAILURES = []
 
 
 def run(*args):
-    r = subprocess.run([sys.executable, *[str(x) for x in args]],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-X", "utf8", *[str(x) for x in args]],
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -56,7 +56,7 @@ def aset(td):
         Image.new("RGB", ukuran, warna).save(td / nama)
         daftar.append({"id": ref, "path": str(td / nama),
                        "status": "test", "licence_status": "own-code"})
-    (td / "aset.json").write_text(json.dumps(daftar))
+    (td / "aset.json").write_text(json.dumps(daftar), encoding="utf-8", newline="\n")
     return ep
 
 
@@ -109,7 +109,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         td = pathlib.Path(tmp)
         plan = rencana(aset(td))
-        (td / "plan.json").write_text(json.dumps(plan))
+        (td / "plan.json").write_text(json.dumps(plan), encoding="utf-8", newline="\n")
         rc, out = run(GATE, "--manifest", td / "plan.json", "--stage",
                       "sheet", "--asset-manifest", td / "aset.json")
         cek("04 gate sheet tanpa FAIL (HELD item 5)", rc == 2, out)
@@ -129,7 +129,7 @@ def main():
                           b["kode"], "--out", seg, "--mode-uji")
             cek("05 render %s" % b["kode"], rc == 0 and seg.is_file(), out)
             segmen += ["--segmen", seg]
-        (td / "asm.json").write_text("{}")
+        (td / "asm.json").write_text("{}", encoding="utf-8", newline="\n")
         rc, out = run(TULIS, "--manifest", td / "asm.json", *segmen,
                       "--out", td / "asm-seg.json")
         cek("07 tulis_segments", rc == 0, out)
@@ -138,15 +138,15 @@ def main():
         cek("08 preflight: 0 FAIL, TIDAK DIUKUR dilaporkan (exit 3)",
             rc == 3 and " 0 FAIL" in out, out)
         (td / "daftar.txt").write_text("".join(
-            "file 'seg/%s.mp4'\n" % b["kode"] for b in plan["beats"]))
+            "file 'seg/%s.mp4'\n" % b["kode"] for b in plan["beats"]), encoding="utf-8", newline="\n")
         r = subprocess.run(
             ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0",
              "-i", str(td / "daftar.txt"), "-c", "copy",
-             str(td / "blok-UJI.mp4")], capture_output=True, text=True)
+             str(td / "blok-UJI.mp4")], capture_output=True, text=True, encoding="utf-8")
         cek("satu mp4 UJI", r.returncode == 0
             and (td / "blok-UJI.mp4").stat().st_size > 1000, r.stderr)
         lain = dict(plan, episode=3)
-        (td / "lain.json").write_text(json.dumps(lain))
+        (td / "lain.json").write_text(json.dumps(lain), encoding="utf-8", newline="\n")
         rc, out = run(GATE, "--manifest", td / "lain.json", "--stage",
                       "sheet")
         cek("probe episode lain: gate 04 FAIL",
@@ -161,4 +161,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

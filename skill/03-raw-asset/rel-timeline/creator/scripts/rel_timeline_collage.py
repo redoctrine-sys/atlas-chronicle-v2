@@ -469,4 +469,8 @@ def main():
           f'{SELA_JUDUL} px dari tepi kiri dan atas area aman\n{a.alpha}\n{a.gabungan}')
 
 if __name__ == '__main__':
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

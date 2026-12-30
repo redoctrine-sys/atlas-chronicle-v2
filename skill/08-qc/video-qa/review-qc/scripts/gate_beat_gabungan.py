@@ -98,15 +98,15 @@ def main(argv=None):
     ap.add_argument("--beat", action="append", required=True)
     ap.add_argument("--deklarasi", action="append", default=[])
     a = ap.parse_args(argv)
-    plan = {b["kode"]: b for b in json.load(open(a.plan))["beats"]}
+    plan = {b["kode"]: b for b in json.load(open(a.plan, encoding="utf-8"))["beats"]}
     dek = {}
     for p in a.deklarasi:
-        d = json.load(open(p))
+        d = json.load(open(p, encoding="utf-8"))
         dek[d["kode"]] = d
     total, tak = 0, 0
     beats = []
     for p in a.beat:
-        isi = json.load(open(p))
+        isi = json.load(open(p, encoding="utf-8"))
         beats += isi["beats"] if "beats" in isi else [isi]
     for b in beats:
         kode = b.get("kode")
@@ -136,4 +136,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

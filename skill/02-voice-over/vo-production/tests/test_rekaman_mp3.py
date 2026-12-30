@@ -30,11 +30,11 @@ def nada(path, detik):
 
 def jalan(td, *extra):
     return subprocess.run(
-        [sys.executable, "-I", str(VO / "creator/scripts/vo_manifest.py"),
+        [sys.executable, "-X", "utf8", "-I", str(VO / "creator/scripts/vo_manifest.py"),
          "--naskah", str(td / "n.md"), "--vo-dir", str(td / "vo"),
          "--bahasa", "en", "--speed", "100",
          "--keluar", str(td / "m.json"), *extra],
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8")
 
 
 def main():
@@ -46,21 +46,21 @@ def main():
         (td / "vo").mkdir()
         (td / "n.md").write_text(
             NASKAH % "TERKUNCI v1 — dikunci Skipper 2026-12-29",
-            encoding="utf-8")
+            encoding="utf-8", newline="\n")
         nada(td / "vo/B1-01.mp3", 1.5)
         nada(td / "vo/B1-02.wav", 2.0)
         r = jalan(td)
         assert r.returncode == 0, r.stderr
-        u = json.loads((td / "m.json").read_text())["unit"]
+        u = json.loads((td / "m.json").read_text(encoding="utf-8"))["unit"]
         assert [x["berkas"] for x in u] == ["B1-01.mp3", "B1-02.wav"]
         assert u[0]["sha256"] == hashlib.sha256(
             (td / "vo/B1-01.mp3").read_bytes()).hexdigest()
         assert abs(u[0]["durasi_dtk"] - 1.5) < 0.08, u[0]
         assert u[0]["onset_dtk"] is not None
         r = subprocess.run(
-            [sys.executable, "-I", str(VO / "review-qc/scripts/gvo_check.py"),
+            [sys.executable, "-X", "utf8", "-I", str(VO / "review-qc/scripts/gvo_check.py"),
              "--manifest", str(td / "m.json"), "--vo-dir", str(td / "vo")],
-            capture_output=True, text=True)
+            capture_output=True, text=True, encoding="utf-8")
         assert "format seragam: 24000 Hz" in r.stdout, r.stdout + r.stderr
         # dua sumber satu baris, dan MP3 rusak: galat bernama
         shutil.copy(td / "vo/B1-02.wav", td / "vo/B1-01.wav")
@@ -84,4 +84,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

@@ -59,8 +59,8 @@ def buat_episode(tmp):
 
 
 def jalan(tmp, *args):
-    return subprocess.run([sys.executable, TOOL, "--episode-dir", tmp,
-                           *args], capture_output=True, text=True)
+    return subprocess.run([sys.executable, "-X", "utf8", TOOL, "--episode-dir", tmp,
+                           *args], capture_output=True, text=True, encoding="utf-8")
 
 
 def baca(tmp, nama):
@@ -129,4 +129,8 @@ class TestKonversiAntiRevert(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     unittest.main()

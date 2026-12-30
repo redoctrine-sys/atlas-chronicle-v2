@@ -314,11 +314,15 @@ def main():
         entries = write_alpha(args.alpha_dir, args.hanya)
         if args.manifest_entries:
             Path(args.manifest_entries).write_text(
-                json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
+                json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if args.sheet:
         sheet(args.sheet)
     return 0
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

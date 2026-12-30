@@ -86,7 +86,7 @@ def px_of(bbox, pw, ph, lon, lat):
             (merc(lat1)-merc(lat))/(merc(lat1)-merc(lat0))*ph)
 def dur_wav(p):
     r = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration",
-                        "-of","csv=p=0",p], capture_output=True, text=True)
+                        "-of","csv=p=0",p], capture_output=True, text=True, encoding="utf-8")
     return float(r.stdout.strip())
 def ease(t): return t*t*(3-2*t)
 def lerp(a, b, t): return a+(b-a)*t
@@ -128,7 +128,7 @@ class PlainPanel:
     """
     def __init__(self, d):
         self.dir = d
-        self.meta = json.load(open(f"{d}/meta.json"))
+        self.meta = json.load(open(f"{d}/meta.json", encoding="utf-8"))
         if self.meta.get("resep_base") != "palet-v4":
             raise ValueError(
                 f"plain_dir {d}: meta resep_base "
@@ -144,7 +144,7 @@ class PlainPanel:
         # komposit sungai ke base sebelum wash.
         self.rivers = f"{d}/rivers-alpha.png"
         self.base = base
-        self.labels = json.load(open(f"{d}/labels.json"))
+        self.labels = json.load(open(f"{d}/labels.json", encoding="utf-8"))
     def px(self, lon, lat): return px_of(self.bbox, self.pw, self.ph, lon, lat)
     def base_untuk_beat(self, beat):
         """Base + wash HANYA mask subset negara_vo beat ini."""
@@ -299,18 +299,18 @@ def asset_manifest(cfg):
 def run_gate(cfg, out, allow_held, stage):
     man = gate_manifest(cfg)
     mp = f"{out}/{cfg['blok']}-shot-manifest.json"
-    json.dump(man, open(mp, "w"), indent=1, ensure_ascii=False)
+    json.dump(man, open(mp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     vo_man = dict(unit=[dict(id_baris=b["kode"], teks_kanon=b["teks"])
                         for b in cfg["beats"] if not b.get("_rel")])
     vp = f"{out}/{cfg['blok']}-vo-manifest.json"
-    json.dump(vo_man, open(vp, "w"), indent=1, ensure_ascii=False)
+    json.dump(vo_man, open(vp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     assets = asset_manifest(cfg)
     ap_ = f"{out}/{cfg['blok']}-asset-manifest.json"
-    json.dump(assets, open(ap_, "w"), indent=1)
-    r = subprocess.run([sys.executable, GATE, "--manifest", mp, "--stage", stage,
+    json.dump(assets, open(ap_, "w", encoding="utf-8"), indent=1)
+    r = subprocess.run([sys.executable, "-X", "utf8", GATE, "--manifest", mp, "--stage", stage,
                         "--vo-manifest", vp, "--asset-manifest", ap_],
-                       capture_output=True, text=True)
-    open(f"{out}/{cfg['blok']}-gate.txt", "w").write(
+                       capture_output=True, text=True, encoding="utf-8")
+    open(f"{out}/{cfg['blok']}-gate.txt", "w", encoding="utf-8").write(
         f"cmd: shotplan_check.py --manifest {mp} --stage {stage} "
         f"--vo-manifest {vp} --asset-manifest {ap_}\n"
         f"exit: {r.returncode}\n{r.stdout}\n{r.stderr}")
@@ -454,7 +454,7 @@ def main():
     ap.add_argument("--allow-held", action="store_true")
     ap.add_argument("--stage", choices=["sheet","render"], default="sheet")
     a = ap.parse_args()
-    cfg = json.load(open(a.config)); os.makedirs(a.out, exist_ok=True)
+    cfg = json.load(open(a.config, encoding="utf-8")); os.makedirs(a.out, exist_ok=True)
     # opening Rel beat (locked cover), no VO
     cfg["beats"] = [dict(kode="REL", teks=cfg.get("judul", cfg["blok"]),
                          tahun="", vo=None, durasi=2.2, visual="still",
@@ -508,7 +508,7 @@ def main():
             if b.get("tahun"): tahun_sebelumnya = b["tahun"]
             clock += dur
             print(b["kode"], round(dur,2), "s", "VO" if b.get("vo") else "VO BELUM ADA")
-    open(f"{a.out}/{cfg['blok']}.srt","w").write("\n".join(srt))
+    open(f"{a.out}/{cfg['blok']}.srt","w", encoding="utf-8").write("\n".join(srt))
     cols = 3; rows = math.ceil(len(sheet_frames)/cols)
     sheet = Image.new("RGB", (cols*640+40, rows*400+90), (243,233,211))
     d = ImageDraw.Draw(sheet)
@@ -526,8 +526,12 @@ def main():
                            vo=b.get("vo") or "BELUM ADA") for b in cfg["beats"]],
                bgm=cfg.get("bgm") or "tidak ada (lisensi pakai-ulang ep1 belum divonis)",
                mp4=mp4)
-    json.dump(log, open(f"{a.out}/{cfg['blok']}-render-log.json","w"), indent=1)
+    json.dump(log, open(f"{a.out}/{cfg['blok']}-render-log.json","w", encoding="utf-8"), indent=1)
     print(json.dumps(log))
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

@@ -385,7 +385,7 @@ def kurang_entri(entry):
 
 def commit_repo():
     r = subprocess.run(["git", "-C", AKAR, "rev-parse", "--short=12",
-                        "HEAD"], capture_output=True, text=True)
+                        "HEAD"], capture_output=True, text=True, encoding="utf-8")
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
@@ -606,4 +606,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

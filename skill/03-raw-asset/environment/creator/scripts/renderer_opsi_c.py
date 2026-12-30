@@ -577,7 +577,7 @@ def kota_terkunci():
             _AKAR_SKILL, "03-raw-asset", "environment", "result",
             "kota",
             "20261226-umum-environment-kota-koordinat-zoom-kontinu.json")
-        data = _json.load(open(path))
+        data = _json.load(open(path, encoding="utf-8"))
         kota = {}
         for level in ("region", "tactical"):
             for wilayah in data[level].values():
@@ -690,5 +690,6 @@ def buat_label_layer(labels, shape, frame_km):
                       stroke_fill=(248, 235, 203, 200))
         audit.append({"kelas": kelas, "teks": teks,
                       "font": font_nama, "ukuran_px": ukuran,
-                      "sumber_font": _os.path.relpath(path, _AKAR_SKILL)})
+                      "sumber_font": _os.path.relpath(path, _AKAR_SKILL)
+                      .replace(_os.sep, "/")})
     return np.asarray(layer), audit

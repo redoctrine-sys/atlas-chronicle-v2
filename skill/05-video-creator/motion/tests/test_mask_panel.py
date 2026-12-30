@@ -162,15 +162,15 @@ def tes_adapter_dan_gate04():
 
 
 def buat(d, *arg):
-    r = subprocess.run([sys.executable, BUAT, "--out-dir", d,
+    r = subprocess.run([sys.executable, "-X", "utf8", BUAT, "--out-dir", d,
                         "--tanggal", "20261229", *arg],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8")
     return r.returncode, r.stdout + r.stderr
 
 
 def nilai(d, kota):
     m, = [f for f in os.listdir(d) if f.endswith(".meta.json")]
-    e = json.load(open(os.path.join(d, m)))["entri_manifest"]
+    e = json.load(open(os.path.join(d, m), encoding="utf-8"))["entri_manifest"]
     im = Image.open(os.path.join(d, os.path.basename(e["name"])))
     assert e["proyeksi"] == "mercator" and "TEST" in e["status"]
     x, y = G.xy_dari_lonlat(*kota, e["bbox"], im.size)
@@ -210,7 +210,7 @@ def tes_buat_mask_episode_lain():
               [[170, 60], [-170, 60], [-170, 70], [170, 70], [170, 60]])]}
     with tempfile.TemporaryDirectory() as d:
         src = os.path.join(d, "c.geojson")
-        json.dump(data, open(src, "w"))
+        json.dump(data, open(src, "w", encoding="utf-8"))
         for pihak, bb, dalam, luar in (
                 ("latin=Latin Empire", "16,34.5,40,46.2",
                  [(28.98, 41.01), (24.5, 38.5)], [(26.5, 39.5), (32, 40)]),
@@ -233,11 +233,11 @@ def tes_buat_mask_episode_lain():
 def tes_mode_plan_membuat_semua_ref():
     """--plan: satu mask per panel yang memuat wilayahnya, ref tertulis
     di plan baru, dan panel yang tidak memuatnya jadi null."""
-    man = json.load(open(os.path.join(ENV, "result/MANIFEST.json")))
+    man = json.load(open(os.path.join(ENV, "result/MANIFEST.json"), encoding="utf-8"))
     base = [e["name"] for e in man if e["name"].startswith("base-map/")
             and os.path.isfile(os.path.join(
                 ENV, "result", e["name"][:-4] + ".meta.json"))]
-    pilih = [n for n in base if "span24-" in n or "span40-" in n]
+    pilih = [n for n in base if "-baghdad-" in n and ("span24-" in n or "span40-" in n)]
     assert len(pilih) == 2
     plan = {"beats": [
         {"kode": "X-1", "aset_ref": ["lama.png"],
@@ -247,10 +247,10 @@ def tes_mode_plan_membuat_semua_ref():
         {"kode": "X-2", "panel": []}]}
     with tempfile.TemporaryDirectory() as d:
         src, out = os.path.join(d, "p.json"), os.path.join(d, "q.json")
-        json.dump(plan, open(src, "w"))
+        json.dump(plan, open(src, "w", encoding="utf-8"))
         rc, log = buat(d, "--plan", src, "--out-plan", out)
         assert rc == 0, log
-        b = json.load(open(out))["beats"][0]
+        b = json.load(open(out, encoding="utf-8"))["beats"][0]
         m = b["mask_ref"][0]
         assert len(m["mask_panel_ref"]) == 2 and all(m["mask_panel_ref"])
         assert m["ref"] == m["mask_panel_ref"][-1]
@@ -260,6 +260,10 @@ def tes_mode_plan_membuat_semua_ref():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     gagal = 0
     for nama, fn in sorted(globals().copy().items()):
         if nama.startswith("tes_"):

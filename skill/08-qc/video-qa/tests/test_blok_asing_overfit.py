@@ -105,8 +105,8 @@ assert m.cek_data_wilayah({"subjek_kota": "X"})
 # renderer, dan Rel Timeline (episode lain menyalin Baghdad FAIL).
 import subprocess  # noqa: E402
 
-_r = subprocess.run([sys.executable, str(
+_r = subprocess.run([sys.executable, "-X", "utf8", str(
     SKILL / "05-video-creator/motion/tests/test_review_opus_20261229.py")],
-    capture_output=True, text=True)
+    capture_output=True, text=True, encoding="utf-8")
 assert _r.returncode == 0, _r.stdout + _r.stderr
 print("PASS test_blok_asing_overfit")

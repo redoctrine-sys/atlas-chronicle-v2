@@ -1,0 +1,146 @@
+{
+ "skema": "panel-dem/1",
+ "nama": "sale-span24",
+ "status": "UJI",
+ "status_kunci": "UJI",
+ "jenis_base": "polos",
+ "resep": "palet-v4",
+ "bbox": [
+  -18.8250732421875,
+  28.28231228612417,
+  5.174560546875,
+  39.45740251427082
+ ],
+ "bbox_aktual": [
+  -18.8250732421875,
+  28.28231228612417,
+  5.174560546875,
+  39.45740251427082
+ ],
+ "bbox_diminta": [
+  -18.82,
+  28.278336716391554,
+  5.18,
+  39.45407591894299
+ ],
+ "bbox_untuk_georeferensi": "bbox_aktual",
+ "pusat": [
+  -6.82,
+  34.05
+ ],
+ "span_deg": 24.0,
+ "frame_km_panel": 2232.0,
+ "lebar_km_geografis": 2213.6,
+ "panel_px": [
+  2560,
+  1440
+ ],
+ "aspek": "16:9",
+ "lebar_panel_keputusan": "UJI usulan rencana paket 1 (2560); keputusan tertunda Skipper 2560 vs 1920/3840",
+ "proyeksi": {
+  "nama": "Web-Mercator",
+  "rumus_px": "x=(lon-lon0)/(lon1-lon0)*lebar; y=(merc(lat1)-merc(lat))/(merc(lat1)-merc(lat0))*tinggi; merc(lat)=asinh(tan(radians(lat)))"
+ },
+ "terrarium": {
+  "z": 8,
+  "tiles_dir": "C:/Users/SOLOARSI/AppData/Local/Temp/claude/s/516127306043/scratchpad/blok6/tiles",
+  "rentang_tile": {
+   "x": [
+    114,
+    131
+   ],
+   "y": [
+    97,
+    107
+   ],
+   "jumlah": 198
+  },
+  "sha256_gabungan": "808b3c6410d935fcb982d1317e4a9243852dea57128e217ba3851c20fa181e17",
+  "sumber": "AWS Terrain Tiles (Terrarium)",
+  "atribusi": "Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.",
+  "unduh_diizinkan": false,
+  "jumlah_tile_diunduh": 0
+ },
+ "parameter_render": {
+  "gain": 0.72,
+  "palette": "beige",
+  "tint": 0.85,
+  "sigma": 0.9,
+  "contour": null,
+  "contour_alpha": 0.52,
+  "coast_alpha": 0.62,
+  "feel": {
+   "mott": 0.26,
+   "tex": 2.1,
+   "tint": 0.22
+  },
+  "gradasi_lebar_px": 9.0,
+  "gradasi_fill_tengah": 0.2,
+  "seed": 1258,
+  "relief_metric": 9.1631,
+  "seed_laut_tertutup": [],
+  "sungai_inti_lebar_px": 4
+ },
+ "keluaran": {
+  "panel": {
+   "file": "20261230-sale-environment-base-map-panel-dem-span24-uji.png",
+   "sha256": "dac153b98bc4084cf198d37b905a8521691e9efa56cd3b618389dd426a81c3de"
+  },
+  "sungai_alpha": {
+   "file": "20261230-sale-environment-base-map-panel-dem-span24-uji-sungai-alpha.png",
+   "sha256": "5d7a17b1de3bd00ed2bcaa8fde8a8d95ed67b71fc132c61e2d605b8738139e72"
+  }
+ },
+ "statistik": {
+  "sea_frac": 0.5207,
+  "river_frac_grade": 0.0,
+  "darat_q10_median_q90": [
+   [
+    204,
+    168,
+    107
+   ],
+   [
+    231,
+    200,
+    146
+   ],
+   [
+    246,
+    220,
+    171
+   ]
+  ],
+  "sea_q10_median_q90": [
+   [
+    199,
+    190,
+    165
+   ],
+   [
+    204,
+    194,
+    168
+   ],
+   [
+    207,
+    198,
+    171
+   ]
+  ],
+  "biru_dominan_frac": 0.0
+ },
+ "sungai": {
+  "sumber_vektor": "C:/Users/SOLOARSI/AppData/Local/Temp/claude/s/516127306043/scratchpad/blok6/tar/ne_10m_rivers_lake_centerlines.zip",
+  "lisensi": "Natural Earth public domain",
+  "jumlah_garis": 8,
+  "nama": [
+   "Guadalquivir",
+   "Guadiana",
+   "Oued Sebou",
+   "Tejo",
+   "Zncara"
+  ]
+ },
+ "izin": "Panel UJI paket 1 engine (rencana 2026-12-28 Komponen A); belum vonis mata Skipper, bukan aset terkunci, bukan untuk FINAL sebelum dikunci"
+}

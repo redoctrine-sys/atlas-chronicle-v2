@@ -50,20 +50,20 @@ LENGKAP = {"sha256": "0" * 64, "licence": "own code", "source": "tes",
 
 def siapkan(d):
     Image.new("RGB", (1920, 1080), (9, 9, 9)).save(d + "/ada.png")
-    with open(d + "/lfs.png", "w") as f:
+    with open(d + "/lfs.png", "w", encoding="utf-8") as f:
         f.write("version https://git-lfs.github.com/spec/v1\n")
-    with open(d + "/m03.json", "w") as f:
+    with open(d + "/m03.json", "w", encoding="utf-8") as f:
         json.dump([dict(LENGKAP, id="uji/sudah-ada", path=d + "/ada.png",
                         status="LOCKED uji"),
                    dict(LENGKAP, id="uji/penunjuk-lfs",
                         path=d + "/lfs.png", status="LOCKED uji")], f)
-    with open(d + "/plan.json", "w") as f:
+    with open(d + "/plan.json", "w", encoding="utf-8") as f:
         json.dump(rencana(), f)
     r = subprocess.run(
-        [sys.executable, os.path.join(SCRIPTS, "buat_penanda_uji.py"),
+        [sys.executable, "-X", "utf8", os.path.join(SCRIPTS, "buat_penanda_uji.py"),
          "--shot-plan", d + "/plan.json", "--asset-manifest",
          d + "/m03.json", "--out-dir", d + "/p"],
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stdout + r.stderr
     return d + "/p/penanda-manifest.json"
 
@@ -71,7 +71,7 @@ def siapkan(d):
 def main():
     with tempfile.TemporaryDirectory() as d:
         m = siapkan(d)
-        isi = {e["id"]: e for e in json.load(open(m))}
+        isi = {e["id"]: e for e in json.load(open(m, encoding="utf-8"))}
         # aset yang benar-benar ada tidak diganti
         assert "uji/sudah-ada" not in isi and len(isi) == 5, list(isi)
         assert isi["uji/penunjuk-lfs"]["status_aset_asli"] == "LOCKED uji"
@@ -87,7 +87,7 @@ def main():
         # status diubah tangan jadi LOCKED: tetap ditolak final
         for e in isi.values():
             e["status"] = "LOCKED palsu"
-        with open(m, "w") as f:
+        with open(m, "w", encoding="utf-8") as f:
             json.dump(list(isi.values()), f)
         beats, lap = pb.konversi(rencana(), None, pb.load_assets(
             [m, d + "/m03.json"]), "final")
@@ -105,4 +105,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

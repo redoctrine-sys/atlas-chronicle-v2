@@ -40,12 +40,12 @@ def tes_kode(d):
     tolak(lambda: rfp.pilih_beat(isi), "--kode")
     tolak(lambda: rfp.pilih_beat(isi, "Z"), "cocok 0 beat")
     p = os.path.join(d, "beats.json")
-    with open(p, "w") as f:
+    with open(p, "w", encoding="utf-8") as f:
         json.dump(isi, f)
     r = subprocess.run(
-        [sys.executable, os.path.join(SKRIP, "render_frame_peta.py"),
+        [sys.executable, "-X", "utf8", os.path.join(SKRIP, "render_frame_peta.py"),
          "--beat", p, "--out", os.path.join(d, "x.png")],
-        capture_output=True, text=True)
+        capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 1 and "--kode" in r.stderr \
         and "Traceback" not in r.stderr, r.stderr
 
@@ -99,7 +99,7 @@ def data_tiruan(d):
                 collage="contoh-uji-rel-timeline-collage.png",
                 still_card_mengandung="contoh-uji-rel-timeline-still-card")
     path = os.path.join(d, "episode-99-contoh-uji.json")
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(asli, f)
     ed.muat(path)
     daftar = ed.semua() + [ed.muat(path)]
@@ -171,4 +171,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

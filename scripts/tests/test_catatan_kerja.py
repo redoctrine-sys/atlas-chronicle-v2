@@ -72,29 +72,29 @@ def tes_repo_rusak():
         r = pathlib.Path(d, "skill/03-raw-asset/still/result")
         (r / "still").mkdir(parents=True)
         (r / "still/a.png").write_bytes(b"gambar")
-        (r / "MANIFEST.json").write_text("[]")
+        (r / "MANIFEST.json").write_text("[]", encoding="utf-8", newline="\n")
         galat = A.cek_catatan(d)[0]
         assert len(galat) == 1 and "tidak ada di MANIFEST" in galat[0]
 
         def daftar(*tambah):
             return subprocess.run(
-                [sys.executable, str(RAW / "asset_manifest.py"),
+                [sys.executable, "-X", "utf8", str(RAW / "asset_manifest.py"),
                  "--daftar", str(r / "still/a.png"), "--manifest",
                  str(r / "MANIFEST.json"), "--siapa", "Muse",
                  "--diminta", "still pasar", "--alat", "alat X",
                  "--versi-repo", "2c0b92d", "--source", "Muse",
                  "--licence", "AI generated (project)", "--status",
                  "UJI: belum divonis", "--gambar-ai", *tambah],
-                capture_output=True, text=True)
+                capture_output=True, text=True, encoding="utf-8")
         x = daftar("--diperiksa", "Claude, dilihat")
         assert x.returncode == 1 and "cara kosong" in x.stdout, x
-        assert json.loads((r / "MANIFEST.json").read_text()) == []
+        assert json.loads((r / "MANIFEST.json").read_text(encoding="utf-8")) == []
         (pathlib.Path(d) / "prompt.txt").write_text(
-            "A market at dawn.\nNo text.", encoding="utf-8")
+            "A market at dawn.\nNo text.", encoding="utf-8", newline="\n")
         x = daftar("--diperiksa", "Claude, dilihat", "--cara-berkas",
                    str(pathlib.Path(d) / "prompt.txt"))
         assert x.returncode == 0, x
-        e = json.loads((r / "MANIFEST.json").read_text())[0]
+        e = json.loads((r / "MANIFEST.json").read_text(encoding="utf-8"))[0]
         assert e["name"] == "still/a.png" and e["gambar_ai"] is True
         assert e["catatan_kerja"]["cara"] == "A market at dawn.\nNo text."
         assert A.cek_catatan(d)[:2] == ([], 1)
@@ -103,7 +103,7 @@ def tes_repo_rusak():
                             "shot-manifest")
         p.mkdir(parents=True)
         (p / "a.json").write_text(json.dumps({"beats": [
-            {"celah_aset": {"calon": [entri(catatan_kerja=None)]}}]}))
+            {"celah_aset": {"calon": [entri(catatan_kerja=None)]}}]}), encoding="utf-8", newline="\n")
         assert "catatan_kerja tidak ada" in A.cek_catatan(d)[0][0]
 
 
@@ -132,7 +132,7 @@ def tes_catatan_render():
         d = pathlib.Path(d)
         (d / "seg").mkdir()
         (d / "seg/B1-01.mp4").write_bytes(b"video")
-        (d / "plan.json").write_text("{}")
+        (d / "plan.json").write_text("{}", encoding="utf-8", newline="\n")
         ep = types.SimpleNamespace(kerja=d, sha="ab", plan={
             1: (d / "plan.json", {})})
         for oleh in ("Muse", ""):
@@ -152,6 +152,10 @@ def tes_catatan_render():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     os.environ.setdefault("PYTHONUTF8", "1")
     for n, f in list(globals().items()):
         if n.startswith("tes_"):

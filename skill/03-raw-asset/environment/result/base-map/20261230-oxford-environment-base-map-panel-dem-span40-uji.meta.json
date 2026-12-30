@@ -1,0 +1,186 @@
+{
+ "skema": "panel-dem/1",
+ "nama": "oxford-span40",
+ "status": "UJI",
+ "status_kunci": "UJI",
+ "jenis_base": "polos",
+ "resep": "palet-v4",
+ "bbox": [
+  -21.2640380859375,
+  44.24298548811548,
+  18.731689453125,
+  58.19097599302564
+ ],
+ "bbox_aktual": [
+  -21.2640380859375,
+  44.24298548811548,
+  18.731689453125,
+  58.19097599302564
+ ],
+ "bbox_diminta": [
+  -21.26,
+  44.24029234405443,
+  18.74,
+  58.190261254803225
+ ],
+ "bbox_untuk_georeferensi": "bbox_aktual",
+ "pusat": [
+  -1.26,
+  51.75
+ ],
+ "span_deg": 40.0,
+ "frame_km_panel": 3720.0,
+ "lebar_km_geografis": 2756.7,
+ "panel_px": [
+  2560,
+  1440
+ ],
+ "aspek": "16:9",
+ "lebar_panel_keputusan": "UJI usulan rencana paket 1 (2560); keputusan tertunda Skipper 2560 vs 1920/3840",
+ "proyeksi": {
+  "nama": "Web-Mercator",
+  "rumus_px": "x=(lon-lon0)/(lon1-lon0)*lebar; y=(merc(lat1)-merc(lat))/(merc(lat1)-merc(lat0))*tinggi; merc(lat)=asinh(tan(radians(lat)))"
+ },
+ "terrarium": {
+  "z": 8,
+  "tiles_dir": "C:/Users/SOLOARSI/AppData/Local/Temp/claude/s/516127306043/scratchpad/blok6/tiles",
+  "rentang_tile": {
+   "x": [
+    112,
+    141
+   ],
+   "y": [
+    76,
+    92
+   ],
+   "jumlah": 510
+  },
+  "sha256_gabungan": "4b5189cc830c8126a5b9465d61ccfb9b077a2eae1356d536def4422fe76d5b7c",
+  "sumber": "AWS Terrain Tiles (Terrarium)",
+  "atribusi": "Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration.",
+  "unduh_diizinkan": false,
+  "jumlah_tile_diunduh": 0
+ },
+ "parameter_render": {
+  "gain": 0.72,
+  "palette": "beige",
+  "tint": 0.85,
+  "sigma": 0.9,
+  "contour": null,
+  "contour_alpha": 0.52,
+  "coast_alpha": 0.62,
+  "feel": {
+   "mott": 0.26,
+   "tex": 2.1,
+   "tint": 0.22
+  },
+  "gradasi_lebar_px": 9.0,
+  "gradasi_fill_tengah": 0.2,
+  "seed": 1258,
+  "relief_metric": 8.1634,
+  "seed_laut_tertutup": [],
+  "sungai_inti_lebar_px": 4
+ },
+ "keluaran": {
+  "panel": {
+   "file": "20261230-oxford-environment-base-map-panel-dem-span40-uji.png",
+   "sha256": "3803ca8b9fff13a6514c251b3646c967be84ccb1041f0f170757116473bf4203"
+  },
+  "sungai_alpha": {
+   "file": "20261230-oxford-environment-base-map-panel-dem-span40-uji-sungai-alpha.png",
+   "sha256": "3ee931552eb2f08d45d7354db3195e6469390a6ea22c6c905c3e3dc9c23ce077"
+  }
+ },
+ "statistik": {
+  "sea_frac": 0.5847,
+  "river_frac_grade": 0.0,
+  "darat_q10_median_q90": [
+   [
+    208,
+    173,
+    113
+   ],
+   [
+    236,
+    206,
+    154
+   ],
+   [
+    249,
+    224,
+    175
+   ]
+  ],
+  "sea_q10_median_q90": [
+   [
+    198,
+    189,
+    164
+   ],
+   [
+    203,
+    194,
+    168
+   ],
+   [
+    207,
+    198,
+    171
+   ]
+  ],
+  "biru_dominan_frac": 0.0
+ },
+ "sungai": {
+  "sumber_vektor": "C:/Users/SOLOARSI/AppData/Local/Temp/claude/s/516127306043/scratchpad/blok6/tar/ne_10m_rivers_lake_centerlines.zip",
+  "lisensi": "Natural Earth public domain",
+  "jumlah_garis": 71,
+  "nama": [
+   "Adige",
+   "Caledonian Canal",
+   "Danube",
+   "Donau",
+   "Dordogne",
+   "Doubs",
+   "Drau",
+   "Elbe",
+   "Ems",
+   "Garonne",
+   "Göta älv",
+   "IJssel",
+   "Inn",
+   "Lek",
+   "Loire",
+   "Maas",
+   "Main",
+   "Mincio",
+   "Morava",
+   "Mosel",
+   "Mur",
+   "Nederrijn",
+   "Ness",
+   "Oder",
+   "Oich",
+   "Po",
+   "Rhein",
+   "Rhin",
+   "Rhine",
+   "Rhône",
+   "Sane",
+   "Sava",
+   "Schelde",
+   "Seine",
+   "Severn",
+   "Shannon",
+   "Sió",
+   "Thames",
+   "Ticino",
+   "Trent",
+   "Vistula",
+   "Waal",
+   "Warta",
+   "Weser",
+   "Yonne"
+  ]
+ },
+ "izin": "Panel UJI paket 1 engine (rencana 2026-12-28 Komponen A); belum vonis mata Skipper, bukan aset terkunci, bukan untuk FINAL sebelum dikunci"
+}

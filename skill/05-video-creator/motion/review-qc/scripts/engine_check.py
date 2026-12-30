@@ -27,7 +27,7 @@ DEFAULT_PIN = (HERE.parents[2] / "creator" / "support"
 
 def git(repo, *args):
     return subprocess.run(["git", "-C", str(repo), *args],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8")
 
 
 def main():
@@ -39,7 +39,7 @@ def main():
                          "a relocated checkout of the same repo)")
     a = ap.parse_args()
     try:
-        pin = json.loads(pathlib.Path(a.pin).read_text())
+        pin = json.loads(pathlib.Path(a.pin).read_text(encoding="utf-8"))
     except Exception as e:
         print(f"cannot run: pin unreadable: {e}")
         return 2
@@ -100,4 +100,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

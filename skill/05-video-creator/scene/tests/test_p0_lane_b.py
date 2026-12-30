@@ -47,10 +47,10 @@ def panel_dir(td, resep='palet-v4', sumber=True, wash_per_polity=True):
     if wash_per_polity:
         Image.new('RGBA', (2560, 1440), (45, 105, 185, 120)).save(
             f'{d}/wash-abbasid.png')
-    json.dump([], open(f'{d}/labels.json', 'w'))
+    json.dump([], open(f'{d}/labels.json', 'w', encoding="utf-8"))
     json.dump({'bbox': [30, 20, 50, 40], 'panel': [2560, 1440],
                'resep_base': resep, 'render_dari_sumber': sumber,
-               'frame_km_panel': 2000}, open(f'{d}/meta.json', 'w'))
+               'frame_km_panel': 2000}, open(f'{d}/meta.json', 'w', encoding="utf-8"))
     return d
 
 
@@ -219,8 +219,8 @@ class LayoutCheck(unittest.TestCase):
             path = f.name
         script = os.path.join(os.path.dirname(HERE), 'review-qc',
                               'scripts', 'layout_check.py')
-        r = subprocess.run([sys.executable, script, '--rects', path],
-                           capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-X", "utf8", script, '--rects', path],
+                           capture_output=True, text=True, encoding="utf-8")
         return r.returncode, r.stdout
 
     def test_date_card_world_sah_kompas_fade_wajib(self):
@@ -252,4 +252,8 @@ class LayoutCheck(unittest.TestCase):
 
 
 if __name__ == '__main__':
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     unittest.main()

@@ -33,7 +33,7 @@ class ToolMissing(Exception):
 
 def run(cmd):
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     except FileNotFoundError as e:
         raise ToolMissing(e.filename or cmd[0])
     return r.returncode, r.stdout, r.stderr
@@ -75,7 +75,7 @@ def plan_frames(a, dur):
     if not path:
         raise ValueError(f"--mode {a.mode} requires "
                          f"--{'shots' if a.mode == 'shot' else 'joins'}")
-    items = json.loads(pathlib.Path(path).read_text())
+    items = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     if not isinstance(items, list) or not items:
         raise ValueError(f"{path}: non-empty JSON list required")
     frames = []
@@ -238,11 +238,15 @@ def main():
                "rows_per_sheet": a.rows_per_sheet, "cell": a.cell,
                "label_band_px": a.label_band, "sheets": sheets,
                "frames": frames}
-    (out / "frames.json").write_text(json.dumps(sidecar, indent=2))
+    (out / "frames.json").write_text(json.dumps(sidecar, indent=2), encoding="utf-8")
     print(f"PASS contact sheets {sheets} ({len(frames)} labelled frames, "
           f"mode {a.mode}, sidecar frames.json)")
     return 0
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

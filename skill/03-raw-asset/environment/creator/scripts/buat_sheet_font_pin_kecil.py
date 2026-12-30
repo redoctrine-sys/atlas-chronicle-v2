@@ -337,7 +337,7 @@ def map_labels(comp, level, bbox, h):
 def main():
     from PIL import Image, ImageDraw, ImageFont
     os.makedirs(OUT, exist_ok=True)
-    kota = json.load(open(KOTA))
+    kota = json.load(open(KOTA, encoding="utf-8"))
     panels = {}
     for level in ("region", "tactical"):
         bbox = kota[level]["mesopotamia"]["bbox"]
@@ -410,4 +410,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     main()

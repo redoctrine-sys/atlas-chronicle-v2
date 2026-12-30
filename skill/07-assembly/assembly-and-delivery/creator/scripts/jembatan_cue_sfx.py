@@ -66,7 +66,7 @@ def bangun_sfx_cues(man, base):
     cues_path = pathlib.Path(cues_rel)
     if not cues_path.is_absolute():
         cues_path = base / cues_path
-    cues06 = json.loads(cues_path.read_text())
+    cues06 = json.loads(cues_path.read_text(encoding="utf-8"))
     per_jenis = {}
     for c in cues06 if isinstance(cues06, list) else []:
         if isinstance(c, dict) and c.get("jenis_sfx"):
@@ -87,7 +87,7 @@ def bangun_sfx_cues(man, base):
         dek_path = pathlib.Path(dek_rel)
         if not dek_path.is_absolute():
             dek_path = base / dek_path
-        dek = json.loads(dek_path.read_text())
+        dek = json.loads(dek_path.read_text(encoding="utf-8"))
         for c in dek.get("cue_sfx") or []:
             jenis = c.get("jenis")
             cue = per_jenis.get(jenis)
@@ -140,13 +140,13 @@ def main():
     a = ap.parse_args()
     mpath = pathlib.Path(a.manifest)
     try:
-        man = json.loads(mpath.read_text())
+        man = json.loads(mpath.read_text(encoding="utf-8"))
         sfx, merged = bangun_sfx_cues(man, mpath.resolve().parent)
     except (ValueError, KeyError, OSError) as e:
         print(f"FAIL jembatan_cue_sfx: {e}")
         return 1
     pathlib.Path(a.out).write_text(
-        json.dumps(sfx, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(sfx, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"PASS sfx_cues {a.out}: {len(sfx['cues'])} cue @fps "
           f"{sfx['fps']}, {len(merged)} digabung (<{MERGE_FRAME} "
           "frame)")
@@ -159,9 +159,9 @@ def main():
                      / "06-audio" / "bgm-sfx-creator" / "creator"
                      / "scripts" / "cue_check.py")
         r = subprocess.run(
-            [sys.executable, "-I", str(cue_check), "--cues",
+            [sys.executable, "-X", "utf8", "-I", str(cue_check), "--cues",
              str(cues), "--onsets", a.out],
-            capture_output=True, text=True)
+            capture_output=True, text=True, encoding="utf-8")
         print(r.stdout, end="")
         print(r.stderr, end="", file=sys.stderr)
         if r.returncode != 0:
@@ -171,4 +171,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    import sys as _sys
+    for _s in (_sys.stdout, _sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

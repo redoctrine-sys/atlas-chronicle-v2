@@ -138,6 +138,12 @@ dari tabel narasi yang terkunci, sebelum mencari lagu.
   suara ruang tetap ada. Ini bukan cue `HENING` di bagian 1, yang juga
   menghentikan narator; aturan tempatnya (batas babak dan pukulan
   terberat) tidak berubah.
+- FINAL tanpa rekaman suara ruang berlisensi [Skipper 2026-12-30:
+  suara ruang buatan mesin "Buang"; lalu "A" = musik menutup celah]:
+  setiap jeda 0,5 detik atau lebih tanpa narator harus berisi musik.
+  Di rentang `hening`, musik tidak dimatikan tetapi diturunkan lewat
+  `lengkung` sampai paling sedikit 25 LU di bawah narator (tetap di
+  atas -80 dBFS). Larangan hening digital tidak berubah.
 - `lengkung`: [{"titik": <jangkar>, "lu": <angka>}], naik turun panjang
   terhadap `bawah_vo_lu`; beri jarak beberapa detik antar titik.
 - `masuk_s` bawaan 2, `keluar_s` bawaan 3, `halus_s` bawaan 3 (naikkan

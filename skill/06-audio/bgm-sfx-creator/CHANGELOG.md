@@ -1,5 +1,11 @@
 # Changelog — bgm-sfx-creator
 
+
+## 2026-12-30 musik menutup celah di FINAL
+
+- Who: Claude Sonnet 5.6, Skipper 2026-12-30: "Buang" (suara ruang buatan mesin), lalu "A".
+- What: aturan di output-contract bagian 5; pesan `suara_check` menyebut jalan keluarnya. Aturan hening digital tidak berubah.
+
 ## [2.10.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 17:31 WIB, "boleh" atas "Dua aturan lamamu bertentangan dengan gaya ini: suara tempat wajib ada, dan musik harus jauh lebih pelan. Kalau musiknya cocok, boleh dua aturan itu kuganti dengan gaya A2?".

@@ -155,7 +155,8 @@ def main():
         gagal.append(f"hening digital di {len(diam)} tempat, total "
                      f"{sum(b - c for c, b in diam):.1f} detik: "
                      + ", ".join(f"{c}-{b}" for c, b in diam[:6])
-                     + "; klip ini belum bersuara lengkap")
+                     + "; klip ini belum bersuara lengkap: tutup celahnya "
+                     "dengan musik (output-contract bagian 5)")
     if abs(I - cs.TARGET_LUFS) > 0.5:
         gagal.append(f"keras suara {I} LUFS, harus -16 +/- 0,5")
     if tp > -1.0:

@@ -183,6 +183,25 @@ def isi(manifest, assets=None, mask_kosong=False, furniture_baku=False,
     return m, report
 
 
+def pecah_kartu(manifest, vo):
+    """Buat subtitle_kartu dari teks kanon baris VO memakai pemecah
+    resmi perakit (build_subtitles.split_cues). Hanya beat satu baris
+    yang belum punya kartu dan bukan potongan baris (vo_potongan)."""
+    sys.path.insert(0, str(
+        pathlib.Path(__file__).resolve().parents[4] / "07-assembly"
+        / "assembly-and-delivery" / "creator" / "scripts"))
+    from build_subtitles import split_cues
+    unit = {u["id_baris"]: u for u in vo["unit"]}
+    for b in manifest["beats"]:
+        baris = b.get("baris") or []
+        teks = (unit.get(baris[0]) or {}).get("teks_kanon") \
+            if len(baris) == 1 else None
+        if teks and not b.get("subtitle_kartu") and not b.get("vo_potongan"):
+            b["subtitle_kartu"] = [
+                {"teks": " ".join(c), "mulai_detik": 0.3,
+                 "selesai_detik": 0.3} for c in split_cues(teks, [])]
+
+
 def isi_waktu_subtitle(manifest, vo):
     """Waktu kartu subtitle dari waktu kata rekaman (kata_ts 02)."""
     sys.path.insert(0, str(
@@ -202,6 +221,20 @@ def isi_waktu_subtitle(manifest, vo):
                 b.get("vo_mulai_detik"))):
             k["mulai_detik"], k["selesai_detik"] = a, min(
                 z, b["durasi_detik"])
+    # assembly_qc: kartu terakhir sebuah baris bertahan sampai ujung
+    # rekaman, bukan sampai kata terakhir (render blok 6, 2026-12-30)
+    terakhir = {b["baris"][0]: b for b in manifest["beats"]
+                if b.get("subtitle_kartu") and len(b.get("baris") or []) == 1}
+    for baris, b in terakhir.items():
+        dur = (unit.get(baris) or {}).get("durasi_dtk")
+        if dur is None:
+            continue
+        mulai = b.get("vo_mulai_detik")
+        kartu = b["subtitle_kartu"][-1]
+        ujung = round(min((0.3 if mulai is None else mulai) + dur,
+                          b["durasi_detik"]), 3)
+        if ujung > kartu["selesai_detik"]:
+            kartu["selesai_detik"] = ujung
     return laporan
 
 
@@ -214,6 +247,8 @@ def main():
     ap.add_argument("--keadaan-akhir-mekanis", action="store_true")
     ap.add_argument("--waktu-subtitle", metavar="VO_MANIFEST",
                     help="hanya isi waktu subtitle_kartu dari kata_ts")
+    ap.add_argument("--pecah-kartu", action="store_true",
+                    help="bersama --waktu-subtitle: buat dulu kartu yang belum ada")
     ap.add_argument("--tulis", action="store_true",
                     help="write filled manifest back to MANIFEST path")
     a = ap.parse_args()
@@ -226,8 +261,10 @@ def main():
                     if entry.get(key):
                         assets.setdefault(entry[key], entry)
     if a.waktu_subtitle:
-        report = isi_waktu_subtitle(manifest, json.load(
-            open(a.waktu_subtitle, encoding="utf-8")))
+        vo = json.load(open(a.waktu_subtitle, encoding="utf-8"))
+        if a.pecah_kartu:
+            pecah_kartu(manifest, vo)
+        report = isi_waktu_subtitle(manifest, vo)
         filled = manifest
     else:
         filled, report = isi(manifest, assets, a.mask_kosong,

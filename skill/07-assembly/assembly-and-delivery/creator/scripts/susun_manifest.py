@@ -263,7 +263,7 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
                    "height": segmen[0]["height"],
                    "fps": segmen[0]["fps"], "kind": kind,
                    "durasi_s": round(total, 6),
-                   "nama_file": nama or out.stem},
+                   "nama_file": re.sub(r"\.mp4$", "", nama or out.stem, flags=re.I)},
         "segments": segmen, "acts": acts, "audio": audio,
         "subtitles": {"ass": "subs.ass", "srt": "subs.srt",
                       "burn_in": True}}

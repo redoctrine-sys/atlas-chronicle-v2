@@ -337,6 +337,24 @@ suara Helio (di Muse: `tts speak`, `avocado_v2:MAI_03`, bahasa en, speed
 88) beserta daftar cara baca nama, panel peta wilayah di luar Timur
 Tengah (`MANIFEST-DATA-LUAR.md`), dan data jalan selain Baghdad.
 
+
+**Alat tambahan dari render uji blok 6 (2026-12-30):**
+
+- Kartu subtitle belum ada: tambahkan `--pecah-kartu` pada perintah
+  `--waktu-subtitle` di atas (memakai pemecah yang sama dengan perakit;
+  beat `vo_potongan` tetap diisi tangan). Kartu terakhir tiap baris
+  otomatis sampai ujung rekaman. Kartu lebih dari 7 detik tetap ditolak
+  perakit: pecah di koma.
+- Panel peta baru: daftarkan PNG dan `-sungai-alpha.png` dengan
+  `skill/03-raw-asset/asset_manifest.py --daftar <png> ... --jenis-base polos`.
+  Di Windows jalankan `render_panel_dem.py` seperti biasa (meta UTF-8).
+  Wilayah yang tile-nya belum ada butuh `--izinkan-unduh`.
+- Kota yang harus terbaca di bingkai lebar: `tampil_sejak_span` pada
+  label dan pin kota itu.
+- Negara tanpa lambang: `banner_nama: {"tanpa_lambang": true, "lebar_px": 270}`.
+- Label `geografi`/`laut`/`pegunungan` dari plan TIDAK digambar di beat
+  ber-`label_alam` (nama alam diambil dari data).
+
 ## Angka tampilan
 
 Satu-satunya daftar angka yang menentukan rupa video. Renderer membaca

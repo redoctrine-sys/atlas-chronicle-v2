@@ -545,6 +545,9 @@ def daftar(a):
                      "diperiksa": a.diperiksa})
     if a.gambar_ai:
         entri["gambar_ai"] = True
+    if a.jenis_base:
+        entri["jenis_base"] = a.jenis_base
+        entri.setdefault("gambar_ai", False)
     galat = kurang_catatan(entri["catatan_kerja"]) + (
         [] if licence_state(entri)[0] != "fail"
         else ["licence ditolak: " + licence_state(entri)[1]])
@@ -579,6 +582,8 @@ def main(argv=None):
     ap.add_argument("--licence", default="")
     ap.add_argument("--status", default="")
     ap.add_argument("--gambar-ai", action="store_true")
+    ap.add_argument("--jenis-base", default="",
+                    help="wajib 'polos' untuk panel peta dasar baru")
     a = ap.parse_args(argv)
     if a.daftar:
         if not (a.manifest and a.source and a.licence and a.status):

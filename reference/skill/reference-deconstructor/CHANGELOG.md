@@ -4,6 +4,13 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.9.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; diminta user 2026-12-31.
+- What: uji membaca keluaran pemeriksa sebagai UTF-8.
+- Why: gagal di Windows.
+- Tests: run_fixtures.
+
 ## [0.9.1] - 2026-12-26
 
 - Who: Kowalski, applying Opus fix-review findings (lane B

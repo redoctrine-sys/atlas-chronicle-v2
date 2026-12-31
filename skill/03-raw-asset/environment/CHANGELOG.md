@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.47.1] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; diminta user 2026-12-31.
+- What: sha256 dan ukuran fakta-peta di MANIFEST disamakan dengan berkasnya.
+- Why: berkas diubah di 6.46.0-6.47.0 tanpa memperbarui catatannya; uji gagal.
+- Tests: run_fixtures environment.
+
 ## [6.47.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; diminta user 2026-12-31.

@@ -25,7 +25,7 @@ def run(files):
         for name,content in files.items():
             p=os.path.join(td,name); os.makedirs(os.path.dirname(p),exist_ok=True)
             open(p,"w").write(content)
-        r=subprocess.run([sys.executable,"-I",CHECK,td],capture_output=True,text=True)
+        r=subprocess.run([sys.executable,"-I","-X","utf8",CHECK,td],capture_output=True,text=True,encoding="utf-8")
         return r.returncode, r.stdout+r.stderr
 def cek(name,cond,detail=""):
     print(f"[{'PASS' if cond else 'FAIL'}] {name}"+(f" -- {detail}" if detail and not cond else ""))

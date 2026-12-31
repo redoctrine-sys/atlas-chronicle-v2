@@ -200,6 +200,13 @@ def pemicu_pihak(pihak, teks, tahun=None):
     t = " ".join(str(teks or "").replace("\u2019", "'").split()).lower()
     if pihak == "yuan" and isinstance(tahun, int) and tahun < 1271:
         return None  # "the lands later called Yuan": belum ada pihaknya
+    # "Armenia" milik seorang raja = Armenia Kilikia (Hetum I); tanpa raja =
+    # Armenia Raya yang dihitung juru tulis Mongol. Dua wilayah berbeda.
+    raja = re.search(r"\bkings? of armenia\b|armenia, whose kings", t)
+    if pihak == "armenia" and raja:
+        return None
+    if pihak == "cilicia" and raja:
+        return raja.group(0)
     for a in NEGARA_ALIAS.get(pihak, ()):
         if _ada(a, t):
             return a

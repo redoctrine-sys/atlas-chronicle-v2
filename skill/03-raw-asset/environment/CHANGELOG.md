@@ -1,5 +1,13 @@
 # Changelog — environment
 
+## [6.45.2] - 2026-12-31
+
+- Wilayah perkiraan diperbaiki menurut riset bersumber (titik TIDAK dipindah
+  atau dibuang, DIPERDEBATKAN tetap perkiraan, batas tahun per titik).
+- "raja Armenia" memicu "cilicia" (Hetum), bukan "armenia" (Armenia Raya).
+- Riset kedua: Kandahar dan Teluk Korea dibuang, Baghdad barat pindah ke
+  Anbar (Efrat), Elbrus ke Mestia; Girdkuh timur/Semnan sampai 1256.
+
 ## [6.45.1] - 2026-12-31
 
 - Wash perkiraan dipertegas (tint 0,42, `tint_perkiraan`), permintaan user.

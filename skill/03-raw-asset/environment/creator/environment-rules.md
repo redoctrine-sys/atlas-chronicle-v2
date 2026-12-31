@@ -1669,3 +1669,10 @@ berlaku untuk prolog saja.
 
 Kesalahan yang melahirkan aturan ini ada di
 `review-qc/support/recurring-defects.md`.
+
+## Dua Armenia (2026-12-31)
+
+- "cilicia" = kerajaan Hetum I (poligon Cliopatria); dipakai bila naskah
+  menyebut raja Armenia atau Hetum.
+- "armenia" = Armenia Raya yang dihitung juru tulis Mongol (luas
+  perkiraan). Titiknya tidak pernah dipindah ke Kilikia.

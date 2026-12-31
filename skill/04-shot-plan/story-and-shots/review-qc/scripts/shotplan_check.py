@@ -243,7 +243,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "environment" / "creator"
                        / "scripts"))
 from tier_render import (NEGARA_ALIAS, canonical_negara, check_mask_gate,
-                         pemicu_pihak)
+                         pemicu_pihak,
+                         pemicu_rujukan)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "flag" / "creator"
                        / "scripts"))
@@ -1481,7 +1482,9 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
                              "it to the alias table on record or remove "
                              "it (§1D mask gate)")
             elif pemicu_pihak(canon, b.get("vo"),
-                              b.get("tahun_layar")) is None:
+                              b.get("tahun_layar")) is None \
+                    and pemicu_rujukan(canon, b.get("vo"), b.get("vo_sebelum"),
+                                       b.get("tahun_layar")) is None:
                 fails.append(f"{k}: negara_vo {name!r} not evidenced "
                              "in vo by the alias table "
                              f"{NEGARA_ALIAS[canon]}; negara_vo is what "

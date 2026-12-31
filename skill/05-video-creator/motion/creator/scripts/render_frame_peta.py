@@ -1316,6 +1316,15 @@ class _RelBlok:
         self.luas = Image.fromarray(np.pad(
             np.asarray(self.timeline),
             ((self.pad,) * 2, (self.pad,) * 2, (0, 0)), "edge"))
+        # "edge" saja mengulang tiap piksel tepi jadi garis tarikan
+        # (review lembar 31 Des, B20/B24/B25-R): lajur tambahan di
+        # kiri-kanan diburamkan tegak, warnanya tetap menyambung.
+        from PIL import ImageFilter
+        buram = self.luas.filter(ImageFilter.BoxBlur((0, 60)))
+        buram = buram.filter(ImageFilter.BoxBlur((0, 60)))
+        for x0_ in (0, self.luas.width - self.pad):
+            self.luas.paste(buram.crop((x0_, 0, x0_ + self.pad,
+                                        self.luas.height)), (x0_, 0))
         self._siapkan_tetangga(ep, rel, akar)
         self.chip = beat.get("chip") or []
         awal = rel_blok.detik_chip(rel["fase"])

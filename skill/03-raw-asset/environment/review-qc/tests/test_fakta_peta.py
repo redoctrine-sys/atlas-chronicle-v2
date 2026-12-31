@@ -44,7 +44,9 @@ def main():
     salah, belum = f.cek_sungai(s, BBOX)
     ada(salah, "menempel di Karkheh")
     ada(belum, "Diyala")
-    for n in f.data()["sungai"]:
+    for n, sg in f.data()["sungai"].items():
+        if sg.get("besar"):  # sungai besar sedunia: di luar bingkai Baghdad
+            continue
         ll, _sudut = f.tempat_sungai(n, BBOX, wilayah="baghdad")
         assert f.cek_sungai([{"kelas": "sungai", "teks": n + " R.",
                               "lonlat": ll}], BBOX) == ([], [])

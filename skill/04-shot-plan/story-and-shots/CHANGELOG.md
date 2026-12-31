@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.37.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: gate negara_vo menerima pihak yang dirujuk kata ganti (`pemicu_rujukan`).
+- Why: wash "they/their army" ditolak.
+
 ## [2.36.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; keputusan user 2026-12-31.

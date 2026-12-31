@@ -217,6 +217,26 @@ def pemicu_pihak(pihak, teks, tahun=None):
     return None
 
 
+_GANTI = r"\b(they|them|their|his (?:army|men|troops))\b"
+
+
+def pemicu_rujukan(pihak, teks, sebelum="", tahun=None):
+    """Kata ganti di `teks` yang menunjuk `pihak` (user 2026-12-31): pihaknya
+    jelas dari kalimat tepat sebelumnya, hanya satu yang mungkin. None bila tidak."""
+    kal = [k for k in re.split(r"(?<=[.!?])\s+", str(teks or "").strip()) if k]
+    awal = [k for k in re.split(r"(?<=[.!?])\s+", str(sebelum or "").strip()) if k]
+    for i, k in enumerate(kal):
+        m = re.search(_GANTI, k.lower())
+        if not m:
+            continue
+        lalu = kal[i - 1] if i else (awal[-1] if awal else "")
+        ada = pihak_disebut(lalu, tahun)
+        keluarga = {"mongol" if p == "ilkhanate" else p for p in ada}
+        if pihak in ada and len(keluarga) == 1:
+            return m.group(1)
+    return None
+
+
 def pihak_disebut(teks, tahun=None):
     """Id pihak yang disebut kalimat (nama pihak atau nama penguasanya)."""
     return [c for c in NEGARA_ALIAS if pemicu_pihak(c, teks, tahun)]

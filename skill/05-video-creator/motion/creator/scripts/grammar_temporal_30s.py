@@ -2651,6 +2651,10 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         # yang sama dengan base; alpha ramp sungai.
         sungai_alpha = max(alpha_ramp("sungai", span, "region"),
                            alpha_ramp("sungai", span, "tactical"))
+        # Zoom lebar: sungai besar tetap tampil tipis (user 2026-12-31).
+        # Saklar per beat supaya model prolog terkunci tidak berubah.
+        if (beat.get("data_blok") or {}).get("sungai_lebar"):
+            sungai_alpha = max(sungai_alpha, 0.7)
         sungai_layer, sungai_fraksi = None, 0.0
         if sungai_alpha > 0 and any(sungai_ims):
             if e >= 1.0:

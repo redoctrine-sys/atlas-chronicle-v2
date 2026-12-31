@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.46.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: sungai besar dunia masuk fakta peta ("besar": true) dan tampil di zoom lebar (`data_blok.sungai_lebar`); wash mengikuti kata ganti bila pihaknya jelas dari kalimat sebelumnya; penaklukan Dali 1253 di `kekuasaan`; kartu di peta dihitung sebagai gerak.
+- Why: sungai hilang di zoom lebar; wash sering tidak muncul.
+- Tests: seluruh review-qc.
+
 ## [6.45.2] - 2026-12-31
 
 - Wilayah perkiraan diperbaiki menurut riset bersumber (titik TIDAK dipindah

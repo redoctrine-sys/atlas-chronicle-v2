@@ -201,6 +201,11 @@ def jeda_beku_rencana(beat, detik_kata):
         t = detik_kata(s.get("kata_pemicu"))
         if t is not None:
             gerak.append((t, t + 1.0))
+    kp = beat.get("kartu_peta") or {}
+    if kp:  # kartu di peta juga gerak
+        for k_, lama_ in (("nama_detik", 0.6), ("kota_detik", 0.5), ("vo_selesai_detik", 0.45)):
+            if isinstance(kp.get(k_), (int, float)):
+                gerak.append((kp[k_] - 0.2, kp[k_] - 0.2 + lama_))
     beku, ujung = 0.0, 0.0
     for a, b in sorted(gerak):
         beku, ujung = max(beku, a - ujung), max(ujung, b)

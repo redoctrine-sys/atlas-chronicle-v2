@@ -2,6 +2,11 @@
 
 
 
+## [1.46.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: perender menyalakan sungai pada beat `sungai_lebar`.
+
 ## [1.45.1] - 2026-12-31
 
 - Mask wash perkiraan: isinya penuh, hanya pinggirnya lembut (wilayah kecil tidak pudar).

@@ -7,6 +7,12 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.7.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: penutup banding mau-dapat jadi tidak wajib.
+- Why: bentrok dengan aturan terkunci soal penutup seragam (TEST tidak mengalahkan LOCKED).
+
 ## [4.7.3] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; disetujui user 2027-01-01.

@@ -401,7 +401,8 @@ berkas ini kebanyakan larangan; bagian ini urutan kerjanya.
    ada. Satu tokoh dipegang sampai urusannya selesai (Ryan Chapman).
 5. Satu benda, angka, atau ucapan yang bisa dibayangkan tiap beberapa
    baris, dari sumber (Good Times Bad Times).
-6. Tutup dengan apa yang ia dapat dibanding apa yang ia mau.
+6. Bila cocok, tutup dengan apa yang ia dapat dibanding apa yang ia mau;
+   tidak wajib tiap blok (irama penutup jangan seragam).
 
 Bukti per kanal: `reference/episode/umum/result/script/`. Calon dari
 panduan lama: `support/panduan-lama-belum-terbawa.md`.
@@ -461,7 +462,7 @@ Pilih satu cara; ganti-ganti antar blok berurutan.
 
 - Tiap rasa tanya dijawab: di blok itu, atau tercatat di buku janji dengan
   baris pembayarnya.
-- Baris penutup blok membandingkan yang ia mau dengan yang ia dapat ("Henry
+- Bila cocok (tidak wajib tiap blok), baris penutup membandingkan yang ia mau dengan yang ia dapat ("Henry
   had reached for a second crown, and lost control of his own.").
 
 **Dilarang:** pertanyaan yang tidak pernah dijawab; teka-teki yang jawabannya

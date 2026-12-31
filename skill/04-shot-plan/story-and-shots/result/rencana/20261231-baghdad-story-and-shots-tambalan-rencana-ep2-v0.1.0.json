@@ -43,7 +43,10 @@
   "tahun": 1264
  },
  "B1-12": {
-  "tahun": 1257
+  "tahun": 1257,
+  "pengecualian_model": {
+   "banner-kain": "yang bergerak para juru tulis; tidak ada asal-tujuan"
+  }
  },
  "B8-08": {
   "tahun": 1258
@@ -215,6 +218,108 @@
    "kota": "Maragha",
    "kata_nama": "al-tusi",
    "kartu_ref": "kartu-tokoh/20261231-baghdad-data-sheets-kartu-al-tusi-tegak-v2-UJI.png"
+  }
+ },
+ "B1-03": {
+  "jejak": [
+   {
+    "dari": [
+     "wilayah-naskah",
+     "western steppe",
+     [
+      50,
+      48
+     ]
+    ],
+    "ke": [
+     "kota-utama",
+     "Karakorum",
+     [
+      102.8,
+      47.2
+     ]
+    ],
+    "kata": "army",
+    "unit": "mongol"
+   }
+  ]
+ },
+ "B13-08": {
+  "jejak": [
+   {
+    "dari": [
+     "kota-utama",
+     "Shangdu",
+     [
+      116.2,
+      42.4
+     ]
+    ],
+    "ke": [
+     "wilayah-naskah",
+     "Yangtze River",
+     [
+      112,
+      30.5
+     ]
+    ],
+    "kata": "Kublai",
+    "unit": "mongol"
+   }
+  ]
+ },
+ "B16-07": {
+  "jejak": [
+   {
+    "dari": [
+     "kota-utama",
+     "Aleppo",
+     [
+      37.16,
+      36.2
+     ]
+    ],
+    "ke": [
+     "kota-utama",
+     "Tabriz",
+     [
+      46.29,
+      38.08
+     ]
+    ],
+    "kata": "taken",
+    "unit": "mongol"
+   }
+  ]
+ },
+ "B1-05": {
+  "pengecualian_model": {
+   "banner-kain": "pertanyaan soal takhta, tidak ada gerak pasukan"
+  }
+ },
+ "B2-11": {
+  "pengecualian_model": {
+   "banner-kain": "pasukan Dali disebut umum, tanpa asal-tujuan"
+  }
+ },
+ "B3-13": {
+  "pengecualian_model": {
+   "banner-kain": "Rukn al-Din berangkat sendiri, bukan pasukan"
+  }
+ },
+ "B16-12": {
+  "pengecualian_model": {
+   "banner-kain": "pasukan diam: tidak ada lapis kedua"
+  }
+ },
+ "B16-15": {
+  "pengecualian_model": {
+   "banner-kain": "pernyataan gerak yang tidak terjadi"
+  }
+ },
+ "B17-07": {
+  "pengecualian_model": {
+   "banner-kain": "armada kapal, bukan pasukan darat"
   }
  }
 }

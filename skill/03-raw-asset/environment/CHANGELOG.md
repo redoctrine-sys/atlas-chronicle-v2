@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.47.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; diminta user 2026-12-31.
+- What: data jalan `baghdad1260` (tanpa ruas Raqqa) dan lapisnya.
+- Why: Raqqa reruntuhan sejak 1260.
+- Tests: cek laut fakta_peta jalan.
+
 ## [6.46.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

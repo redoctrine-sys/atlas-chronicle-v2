@@ -18,5 +18,9 @@ perbaikan 31 Des. Diminta user 2026-12-31. Pemeriksa:
 | kartu-bergerak | perkenalan tokoh = kartu bergerak; disebut lagi dengan tempat = kartu di peta | `kartu.transisi`, `kartu_peta` |
 | data-bersumber | fakta bertanggal = gulungan data dengan sumber nyata | `kartu.varian: scroll` |
 
+Field rencana/tambalan untuk alat: `jejak` = [{dari:[jenis,nama,lonlat], ke, kata}]
+(jenis: kota-utama atau wilayah-naskah yang disebut VO), `kartu_peta`, `sungai_padam`,
+`peta.jalan_sorot`, `tanpa_kota`.
+
 Kartu tokoh tanpa halo dijaga perender. Aturan yang sengaja tidak dipakai di
 satu beat dicatat: `"pengecualian_model": {"<aturan>": "<alasan>"}`.

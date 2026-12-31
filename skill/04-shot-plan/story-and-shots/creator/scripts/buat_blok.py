@@ -732,8 +732,16 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
             tebak("%s: %s di bawah subtitle pada bingkai awal; zoom dibalik, mulai dari span %d ke %d" % (kode, subjek, dari, ke))
         else:
             tebak("%s: %s di bawah subtitle pada bingkai awal dan tidak bisa digeser" % (kode, subjek))
+    sambung = None
+    lalu = state.get("akhir")  # bingkai terakhir beat peta tepat sebelum ini
+    if lalu and lalu["span_deg"] < ke and abs(ll[0] - (lalu["bbox"][0] + lalu["bbox"][2]) / 2) < 0.25 * (lalu["bbox"][2] - lalu["bbox"][0]) \
+            and abs(ll[1] - (lalu["bbox"][1] + lalu["bbox"][3]) / 2) < 0.25 * (lalu["bbox"][3] - lalu["bbox"][1]):  # lebih jauh = jalur kamera hitam
+        dari = lalu["span_deg"]
+        sambung = dict(lalu, anchor_lonlat=list(ll))
     tangga_ = [v for v in BAKU if min(dari, ke) <= v <= max(dari, ke)]
     panels = [panel(ll, s) for s in (tangga_ if dari < ke else tangga_[::-1])]
+    if sambung and panels and all(panels):
+        panels = [sambung] + panels[1:]
     if any(x is None for x in panels):
         panels = [x for x in panels if x]
         return dasar(kode, [x[0] for x in bagian], teks, "peta", durasi, cards)
@@ -850,6 +858,7 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
     for x in re.findall(r"(?i)\b(Tigris|Euphrates)\b", teks):
         if x.title() in fakta.get("sungai", {}) and x.title() not in sungai_wajib:
             sungai_wajib.append(x.title())
+    sungai_wajib += [n_ for n_ in fakta.get("sungai", {}) if n_ not in sungai_wajib and fakta_peta.disebut(n_, teks)]
     if "Tigris" in sungai_wajib or (abs(ll[0] - 44.4) < 3 and abs(ll[1] - 33.3) < 3):
         for n_ in ("Tigris", "Euphrates"):
             if n_ not in sungai_wajib:
@@ -915,7 +924,8 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
                        (int(k["tanggal"][:4]) == th and k.get("kalimat") and re.search(k["kalimat"], teks)))]
             if gab:
                 mr["gabung"] = gab
-        b["identitas_pihak"] = [{"pihak": x, "cara": "banner-nama", "alasan": "disebut narasi baris ini"} for x in washnya]
+        b["identitas_pihak"] = [{"pihak": x, "cara": "banner-nama", "alasan": "disebut narasi baris ini"} for x in washnya
+                                if not (x == "mongol" and e.get("jejak"))]  # sudah dikenali dari banner kainnya
         kira = {x: not PETA_NAMA.get(x) for x in washnya}
         b["deklarasi_warna"]["wash"] = [{"border": WASH_BORDER_DUNIA if kira[x] else border_untuk_frame_km(ke_km),
             "garis_temu": WASH_BORDER_DUNIA if kira[x] else garis_temu_untuk_frame_km(ke_km),
@@ -966,13 +976,15 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
     q_s = dict(kota).get(subjek, ll)
     if ke <= 40 and 30 <= q_s[0] <= 60 and 26 <= q_s[1] <= 43:
         lapis, bb = ("dekat", [36, 29, 52, 38]) if ke <= 12 and 36 <= q_s[0] <= 52 and 29 <= q_s[1] <= 38 else ("luas", [30, 26, 60, 43])
-        b["jalan"] = {"aset_ref": "road/20261229-baghdad-environment-road-zoom-%s-alpha.png" % lapis, "bbox": bb, "set": "bersama"}
+        lama_ = th >= 1260  # Raqqa reruntuhan: ruas lewat sana dibuang
+        awalan_ = "20261231-baghdad1260" if lama_ else "20261229-baghdad"  # gate: nama berkas memuat slug wilayah
+        luas_, dekat_ = (awalan_ + "-environment-road-zoom-%s-alpha.png" % z_ for z_ in ("luas", "dekat"))
+        b["jalan"] = {"aset_ref": "road/" + (dekat_ if lapis == "dekat" else luas_), "bbox": bb, "set": "bersama"}
         if p.get("jalan_sorot"):
             b["jalan"]["sorot"] = [{"dari": d_, "ke": k_, "kata_pemicu": w_} for d_, k_, w_ in p["jalan_sorot"]]
         b["furniture"].append("road")
         b["data_blok"].pop("jalan_tidak_ada", None)
-        b["data_blok"].update(wilayah="baghdad", sumber_jalan=["20261229-baghdad-environment-road-zoom-luas-alpha.png",
-                                                              "20261229-baghdad-environment-road-zoom-dekat-alpha.png"])
+        b["data_blok"].update(wilayah="baghdad1260" if lama_ else "baghdad", sumber_jalan=[luas_, dekat_])
         b["inventaris_aset"]["environment"].setdefault("sublayer", {})["jalan"] = {"status": "dipakai", "ref": b["jalan"]["aset_ref"]}
     air = re.search(r"(?i)\b(water|canals?|banks?|flood(?:ed)?)\b", teks)
     if e.get("sungai_padam"):
@@ -982,6 +994,24 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
         if saat(kata_) > b["durasi_detik"] - 1.8:  # sorot harus sempat terlihat: mulai dari kata sebelumnya
             kata_ = next((w_ for w_ in reversed(re.findall(r"[A-Za-z]{5,}", teks)) if saat(w_) <= b["durasi_detik"] - 1.8), kata_)
         b["sungai_sorot"] = [{"sungai": n_, "kata_pemicu": kata_, "durasi_detik": 1.0} for n_ in ("Tigris", "Euphrates") if n_ in sungai_wajib]
+    if e.get("jejak"):  # banner-label-rules "Banner kain": pasukan bergerak jauh di peta lebar
+        B_ = "20261227-baghdad-banner-label-banner-mongol-swallowtail-layer"
+        b["pasukan"] = []
+        for i_, j_ in enumerate(e["jejak"]):
+            titik = {s_: {"jenis": j_[s_][0], "nama": j_[s_][1], "lonlat": j_[s_][2]} for s_ in ("dari", "ke")}
+            b["pasukan"].append({"gerak": True, "pihak": "mongol", "unit_id": j_.get("unit") or "mongol-%d" % i_, "wujud": "banner",
+                "banner": {"coa_id": "shield-mongol-flag-coa", "checklist_coa": True, "sumber_coa": "coa", "bentuk": "swallowtail", "coa_centered": True, "margin_px": 29,
+                           "layer1_ref": "banner-label/result/" + B_ + "1-base-alpha-uji-v0.1.0.png", "layer2_ref": "banner-label/result/" + B_ + "2-coa-alpha-uji-v0.1.0.png"},
+                "posisi": {"lonlat": titik["dari"]["lonlat"], "tinggi": 150},
+                "jejak": dict(titik, kata_pemicu=j_["kata"], warna_rgb=[150, 45, 35])})
+        # lane A §2.6: plakat nama Mongol di samping banner kainnya = dobel
+        b["labels"] = [x for x in b["labels"] if (x.get("banner_nama") or {}).get("party") != "mongol"]
+        sisa_ = [x["teks"] for x in b["labels"] if x["kelas"] == "negara"]
+        b["data_blok"]["label_wilayah_wajib"] = [x for x in b["data_blok"]["label_wilayah_wajib"] if x in sisa_]
+        b["data_blok"]["label_wilayah_koordinat"] = {k_: v_ for k_, v_ in b["data_blok"]["label_wilayah_koordinat"].items() if k_ in sisa_}
+        b["inventaris_aset"]["banner-label"] = pakai("banner kain mongol + jejak", "pasukan bergerak", ke_km)
+        b["inventaris_aset"]["coa"] = pakai("coa/result (PARTIES): mongol", "lambang banner kain", ke_km)
+        b["furniture"].append("banner")
     if e.get("kartu_peta"):
         k_ = dict(e["kartu_peta"])
         b["kartu_peta"] = {"model": "kartu-di-peta", "tokoh_id": k_["tokoh_id"], "pemakaian": "pengulangan", "kartu_ref": k_["kartu_ref"],
@@ -1283,14 +1313,17 @@ for j, (kode, e, bagian) in enumerate(gab):
         b["vo_mulai_detik"] = 0.0
     if N == 4 and b["kode"] in PERANG:
         b = pakai_perang(b, PERANG[b["kode"]])
-    # peta sesudah peta di pusat yang sama: kamera menyambung (bingkai awal = bingkai akhir sebelumnya)
+    # peta sesudah peta: kamera menyambung bila bingkai awalnya bingkai akhir sebelumnya
     s_ = beats[-1] if beats else None
-    if s_ and s_.get("panel") and b.get("panel") and s_.get("zoom", {}).get("ke") == b["zoom"]["dari"] \
-            and [x["base_ref"] for x in s_["panel"] if x["span_deg"] == b["zoom"]["dari"]] == [x["base_ref"] for x in b["panel"] if x["span_deg"] == b["zoom"]["dari"]]:
-        b["transisi_masuk"].update(jenis="zoom-kontinu", alasan="ikut-gerak")
-    elif s_ and s_.get("panel") and b.get("panel"):
-        b["pengecualian_model"] = {"transisi": "pusat peta berbeda; alat belum menyambung kamera antar pusat"}
+    if s_ and s_.get("panel") and b.get("panel"):
+        if b["panel"][0]["base_ref"] == s_["panel"][-1]["base_ref"]:
+            b["transisi_masuk"].update(jenis="zoom-kontinu", alasan="ikut-gerak")
+        else:
+            b["pengecualian_model"] = {"transisi": "tempat baru di luar bingkai sebelumnya, atau zoom masuk ke tempat lain"}
+    if e.get("pengecualian_model"):
+        b["pengecualian_model"] = dict(b.get("pengecualian_model") or {}, **e["pengecualian_model"])
     state["tahun"] = b.get("tahun_layar") or state["tahun"]
+    state["akhir"] = (b.get("panel") or [None])[-1]
     beats.append(b)
 
 # kartu scroll wajib punya lapis still (§6) dan satu still sekali per blok: pilih yang belum dipakai

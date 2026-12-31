@@ -1,6 +1,13 @@
 # Changelog — story-and-shots
 
 
+## [2.40.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; diminta user 2026-12-31.
+- What: alat: semua sungai yang disebut dinamai; sambungan kamera antar pusat; banner kain berjejak dari rencana (B1-03, B13-08, B16-07); lapis jalan 1260+ tanpa Raqqa. Pemeriksa: pengecualian dicetak, jejak di pasukan dihitung.
+- Why: tiga celah model blok; jalan lewat kota reruntuhan ditolak gate.
+- Tests: 23 blok lolos gate; review-qc.
+
 ## [2.39.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; diminta user 2026-12-31.

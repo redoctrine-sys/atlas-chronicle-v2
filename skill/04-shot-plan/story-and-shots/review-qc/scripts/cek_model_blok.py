@@ -58,6 +58,8 @@ def periksa_beat(b, sebelum=None):
         if w <= x <= e and s <= y <= n:
             ada("jalan", "peta di wilayah berdata jalan tanpa lapis jalan")
     nama = " ".join(str(l.get("teks")) for l in labels if l.get("kelas") == "sungai")
+    if _sungai_di(vo) and not (b.get("data_blok") or {}).get("label_alam"):
+        ada("sungai-menyala", "sungai disebut tetapi label_alam mati, jadi tidak menyala")
     for n in _sungai_di(vo):
         if n not in nama:
             ada("sungai", "%s disebut narasi, tidak dinamai di peta" % n)
@@ -69,7 +71,7 @@ def periksa_beat(b, sebelum=None):
         bn = l.get("banner_nama") or {}
         if l.get("teks") == "MONGOL EMPIRE" and bn.get("party") != "mongol":
             ada("banner-nama", "MONGOL EMPIRE tanpa lambang")
-    if ke and ke >= 40 and re.search(KATA_GERAK, vo, re.I) and not b.get("jejak"):
+    if ke and ke >= 40 and re.search(KATA_GERAK, vo, re.I) and not (b.get("jejak") or any(p.get("jejak") for p in b.get("pasukan") or [])):
         ada("banner-kain", "pasukan bergerak di peta lebar tanpa banner kain (jejak)")
     wf = b.get("world_furniture") or {}
     if wf.get("label-samudra") and not wf.get("label_samudra"):
@@ -78,6 +80,12 @@ def periksa_beat(b, sebelum=None):
             and (b.get("transisi_masuk") or {}).get("jenis") != "zoom-kontinu":
         ada("transisi", "peta sesudah peta masuk dengan cut, bukan zoom-kontinu")
     return out
+
+
+def dikecualikan(plan):
+    """[(kode, aturan, alasan)] pengecualian beralasan: dilaporkan, bukan disembunyikan."""
+    return [(b.get("kode"), a, s) for b in plan.get("beats") or []
+            for a, s in (b.get("pengecualian_model") or {}).items() if s]
 
 
 def periksa(plan):
@@ -96,9 +104,12 @@ def main(argv):
         return 2
     total = 0
     for f in argv:
-        hasil = periksa(json.loads(Path(f).read_text(encoding="utf-8")))
+        plan = json.loads(Path(f).read_text(encoding="utf-8"))
+        hasil, kecuali = periksa(plan), dikecualikan(plan)
         total += len(hasil)
-        print("== %s: %d pelanggaran" % (Path(f).name, len(hasil)))
+        print("== %s: %d pelanggaran, %d dikecualikan" % (Path(f).name, len(hasil), len(kecuali)))
+        for k, a, s in kecuali:
+            print("%s (dikecualikan %s) %s" % (k, a, s))
         for k, a, s in hasil:
             print("%s [%s] %s" % (k, a, s))
     return 1 if total else 0

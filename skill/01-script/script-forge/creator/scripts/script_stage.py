@@ -341,9 +341,12 @@ def cmd_cek(a):
         for s in kalimat(x["teks"]):
             if len(kata(s)) > 30:
                 lihat.append(f"{x['kode']}: sentence of {len(kata(s))} words (> 30) [TEST aim]")
-        if len(kalimat(x["teks"])) > 2:
-            gagal.append(f"{x['kode']}: more than 2 sentences in one VO line"
-                         " (creator/script-rules.md \u00a72, one VO line is 1\u20132 sentences)")
+        if len(kalimat(x["teks"])) > 3:
+            gagal.append(f"{x['kode']}: more than 3 sentences in one VO line"
+                         " (creator/script-rules.md \u00a72, one VO line is 1\u20133 sentences)")
+        if len(kata(x["teks"])) > 40:
+            gagal.append(f"{x['kode']}: more than 40 words in one VO line"
+                         " (creator/script-rules.md \u00a72)")
         if "[" in x["teks"] or "]" in x["teks"]:
             gagal.append(f"{x['kode']}: bracket marker inside VO text — it would be spoken"
                          f" (\u201c{x['teks'][:60]}\u201d)")

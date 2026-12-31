@@ -1,6 +1,8 @@
 # Script: The World When Baghdad Fell (1251–1264)
 STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja malam; isinya belum dibaca ulang Skipper
 
+> Ralat 2026-12-31: B3-15 diubah atas persetujuan Skipper (bertentangan dengan JN2 soal raja Dali menyerah).
+> Ralat 2026-12-31 (kedua): P02, P09, P12, B1-15, JN1, B4-15, B12-09, B15-11, B18-04, B20-11, B23-05 atas persetujuan Skipper.
 > v3.0.0 (2026-12-30, Claude Opus 5.6): ditulis ulang atas perintah Skipper ("recreate naskah penuhnya") dengan Script Forge 4.6.0. Prolog sama dengan v2.12 kecuali P05a (angka dibuang, Skipper 2026-12-30: "Boleh"). Bunyi Blok 1-3 disetujui Skipper 2026-12-30 ("Bagus"). Blok 6 sama persis dengan contoh yang disetujui ("Ini bagus"). Acre pindah ke Blok 17, Alfonso ke Blok 18.
 > v2.12 (terkunci) tidak diubah dan tetap jadi arsip. Kode baris v3 dinomori ulang: suara, shot plan, dan klip v2.12 tidak cocok lagi kecuali prolog.
 > Asal fakta dan pertentangan sumber: `20261230-baghdad-script-forge-fakta-v3.0.0.md`. Belum lolos verifikasi primer.
@@ -9,7 +11,7 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 ## PROLOG
 
 - **P01** [TAHUN: 1251–1264] — This is the story of the years 1251 to 1264.
-- **P02** [TAHUN: 1258] — One marker of that age is the fall of Baghdad.
+- **P02** [TAHUN: 1258] — That age is remembered above all for one event: the fall of Baghdad.
 - **P03** [TAHUN: 1258] — Baghdad was the centre of learning and wealth of the Islamic world.
 - **P04** [TAHUN: 10 Feb 1258] — In February 1258, its caliph came out of the city, and surrendered it to a Mongol prince named Hulagu.
 - **P05** [TAHUN: Feb 1258] — Did the caliph's surrender save Baghdad's people? No: for about a week, Hulagu's soldiers looted the city and killed its people.
@@ -20,10 +22,10 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 - **[NAPAS]**
 
 - **P08** [TAHUN: 1258] — On the western steppe, north of the Caucasus, the Mongol ruler Berke was a Muslim, although his cousin Hulagu had just killed Islam's caliph.
-- **P09** [TAHUN: 1258] — In England, King Henry the Third was squeezing money from his people to buy his son a crown in Sicily, while his people were starving.
+- **P09** [TAHUN: 1258] — In England, King Henry the Third was squeezing money out of his kingdom to buy his son a crown in Sicily, while his people were starving.
 - **P10** [TAHUN: 1260] — In Salé, in Morocco, Alfonso of Castile's soldiers carried off about three thousand people as slaves, although a Moroccan prince had asked Alfonso for help.
 - **P11** [TAHUN: 1260] — In Prussia, a conquered people rose in revolt, because the knights who ruled them had lost a battle at Durbe.
-- **P12** [TAHUN: 1259] — In Novgorod, Alexander Nevsky had the sons of the city's best families guard Mongol tax counters all night, because the counters feared being murdered.
+- **P12** [TAHUN: 1259] — In Novgorod, Alexander Nevsky had the sons of the city's best families guard Mongol tax clerks all night, because the clerks feared being murdered.
 - **P13** [TAHUN: 1259] — In Egypt, a general named Qutuz was taking the throne, although Qutuz had once been bought as a slave.
 - **P14** [TAHUN: 1258] — In Dai Viet, the king met the Mongols on a war elephant, although the elephants soon turned and ran back through his own army.
 - **P15** [TAHUN: 1259] — In Goryeo, the crown prince set out to surrender his kingdom to Möngke, the Mongol Great Khan, although Möngke would die before the prince arrived.
@@ -56,8 +58,8 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 
 - **B1-13** [TAHUN: 1257] — And Berke, who had put Möngke on the throne? By 1257 he had a throne of his own, the western steppe.
 - **B1-14** [TAHUN: 1257] — But he also wanted the green pastures of the Caucasus, to the south, and his cousins wanted them too.
-- **B1-15** [TAHUN: 1257] — For now, the family was at peace. Three princes of Berke's house were even riding with Hulagu's army, and if anything happened to them, Berke would have to answer.
-- **JN1** [TAHUN: 1253] — Möngke did not wait for that. Back in 1253, he had already sent two brothers to win him more land, and the first of them was Kublai.
+- **B1-15** [TAHUN: 1257] — For now, the family was at peace. Three princes of Berke's house were even riding with Hulagu's army, and if anything happened to them, Berke would not forgive it.
+- **JN1** [TAHUN: 1253] — Long before any of that, in 1253, Möngke had sent two brothers to win him more land, and the first of them was Kublai.
 
 - **[NAPAS]**
 
@@ -105,7 +107,7 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 - **B3-12** [TAHUN: 1256] — Hulagu was kind to him, and gave him presents. There were still castles left to open.
 - **B3-13** [TAHUN: 1256–1257] — So Rukn al-Din asked to meet the Great Khan himself, and rode all the way to Mongolia. Möngke only scolded him, because some of his castles were still holding out.
 - **B3-14** [TAHUN: 1256–1257] — On the way home, Rukn al-Din was killed. And the Nizaris who had come down from the mountains because he told them to were massacred, on Möngke's order.
-- **B3-15** [TAHUN: 1256–1257] — The king of Dali had fought, and he kept his throne. Rukn al-Din had surrendered, and that made his people easy to kill.
+- **B3-15** [TAHUN: 1256–1257] — Both men gave themselves up, and the king of Dali got his throne back, at least in name. Rukn al-Din was killed, and that made his people easy to kill.
 - **B3-16** [TAHUN: 1257] — But al-Tusi lived. Hulagu had a use for a man who could read the stars.
 - **JN3** [TAHUN: 1257] — And in 1257, Hulagu had a question for the stars. Should he attack Baghdad?
 
@@ -140,7 +142,7 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 - **[NAPAS]**
 
 - **B4-14** [TAHUN: Feb 1258] — Then the city was looted for about a week. Nobody counted the dead, but Hulagu boasted of a number, and later writers made it bigger.
-- **B4-15** [TAHUN: 20 Feb 1258] — On the twentieth of February, the caliph was put to death. Most accounts say he was rolled in a carpet and trampled by horses, so that no royal blood would touch the ground.
+- **B4-15** [TAHUN: 20 Feb 1258] — On the twentieth of February, the caliph was put to death. The best-known account says he was rolled in a carpet and trampled by horses, so that no royal blood would touch the ground.
 - **B4-16** [TAHUN: 21 Feb 1258] — Five hundred years ended there. The astrologer had said the sun would not rise, and the next morning, it rose.
 - **JN4** [TAHUN: 1258] — It rose on a city of the dead. But some people in Baghdad were still alive, and they had to eat.
 
@@ -280,7 +282,7 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 - **[NAPAS]**
 
 - **B12-08** [TAHUN: 1259] — Daniel, the king with the pope's crown, fled to Poland, and then to Hungary. He left Burundai to his brother, Vasylko.
-- **B12-09** [TAHUN: 1259] — In town after town, Daniel's own men pulled down the walls he had built. In Vasylko's capital they were too big to pull down, so he burned them.
+- **B12-09** [TAHUN: 1259] — In town after town, Daniel's own men pulled down the walls he had built. In Vasylko's capital they were too big to pull down, so Vasylko burned them.
 - **B12-10** [TAHUN: 1259] — Then they came to Kholm, Daniel's strongest town, and Kholm had shut its gates. Burundai sent Vasylko to talk it into surrender.
 - **B12-11** [TAHUN: 1259] — Three Mongols went with him, and an interpreter, to listen to every word. On the way, Vasylko picked up some stones.
 - **B12-12** [TAHUN: 1259] — He stood below the wall, shouted to the defenders to surrender, and threw a stone on the ground. He did it three times.
@@ -362,7 +364,7 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 
 - **B15-09** [TAHUN: 1260] — So was it safer to surrender? Damascus had opened its gates, and lived.
 - **B15-10** [TAHUN: 1256–1260] — But the Nizaris had opened theirs, and were massacred, and Baghdad had opened its own, and was looted. No city could know which one it would be.
-- **B15-11** [TAHUN: 1260] — Its sultan did not wait to find out. An-Nasir ran, and he was caught, and brought to Hulagu.
+- **B15-11** [TAHUN: 1260] — The sultan of Damascus did not wait to find out. An-Nasir ran, and he was caught, and brought to Hulagu.
 - **B15-12** [TAHUN: 1260] — Hulagu kept him alive for a while. Then bad news came from the south, and he had him killed.
 - **JN15** [TAHUN: 1260] — The bad news came from Egypt. Hulagu had sent it a letter, and the sultan who opened that letter was a man called Qutuz.
 
@@ -435,7 +437,7 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 - **B18-01** [TAHUN: 1260–1261] — Baybars had a problem that no army could solve. He had taken a murdered man's throne, and he needed somebody holy to say that it was his.
 - **B18-02** [TAHUN: Jun 1261] — The holiest name was the caliph's, and the caliph was dead. But in 1261, a man from that family turned up in Cairo, and in June, Baybars made him caliph.
 - **B18-03** [TAHUN: 1261] — The new caliph made Baybars the lawful sultan in return. Then he set out to win Baghdad back from the Mongols.
-- **B18-04** [TAHUN: Oct 1261] — Baybars gathered more than two thousand horsemen to go with him. At Damascus, he sent him on with three hundred.
+- **B18-04** [TAHUN: Oct 1261] — Baybars gathered more than two thousand horsemen to go with him. At Damascus, Baybars sent the caliph on with only three hundred.
 - **B18-05** [TAHUN: 28 Nov 1261] — The Mongols sent five thousand. In November, near the Euphrates, they killed the caliph, who had held the title for about five months.
 - **B18-06** [TAHUN: 1262] — So Baybars found another one. This one he kept in Cairo, and that line of caliphs would sit there for two and a half centuries.
 
@@ -508,7 +510,7 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 
 - **[NAPAS — hening 3 s]**
 
-- **B20-11** [TAHUN: 1258→1263] — At Baghdad, water had won a battle for Hulagu. At the Terek, it drowned his own men.
+- **B20-11** [TAHUN: 1258→1263] — At Baghdad, they say, water had won a battle for Hulagu. At the Terek, it drowned his own men.
 - **B20-12** [TAHUN: 1263] — One account has Berke looking at the dead, and saying: Mongols are killed by Mongol swords. If we were united, we would have conquered the whole world.
 - **B20-13** [TAHUN: 1263] — They were not united. Hulagu could never again go south to avenge Ain Jalut, because Berke was at his back.
 
@@ -566,7 +568,7 @@ STATUS: TERKUNCI v3.0.0 — dikunci Skipper 2026-12-30 lewat perintah kerja mala
 - **B23-02** [TAHUN: 13 Jul 1260] — Marching with the knights were the Curonians, a local people, and they could see their own families, held prisoner in the enemy camp.
 - **B23-03** [TAHUN: 13 Jul 1260] — They asked the knights one thing: if we win, will you give them back to us? The knights said no.
 - **B23-04** [TAHUN: 13 Jul 1260] — So when the battle began, the Curonians left. One chronicler of the knights says they turned around first, and attacked them from behind.
-- **B23-05** [TAHUN: 13 Jul 1260] — About a hundred and fifty knights died at Durbe. It had been a very small thing to refuse.
+- **B23-05** [TAHUN: 13 Jul 1260] — About a hundred and fifty knights died at Durbe. All the Curonians had asked for was their own families.
 - **B23-06** [TAHUN: 1260–1264] — In Prussia, which the knights had already conquered, people heard that they could be beaten. They rose in revolt, and kept it up for years.
 
 - **[NAPAS]**

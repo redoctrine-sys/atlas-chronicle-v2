@@ -195,8 +195,8 @@ def lint_pairs(pairs, bahasa, stage=False):
             if len(words(q)) >= 15:
                 print(f"{kode}\t[quote >=15 words]\t-\t{q[:80]}")
                 found += 1
-        if len(sentences(t)) > 2:
-            print(f"{kode}\t[line >2 sentences]\t{len(sentences(t))}\t{t[:80]}")
+        if len(sentences(t)) > 3:
+            print(f"{kode}\t[line >3 sentences]\t{len(sentences(t))}\t{t[:80]}")
             found += 1
         if len(words(t)) > 25:
             print(f"{kode}\t[line >25 words]\t{len(words(t))}\t{t[:80]}")

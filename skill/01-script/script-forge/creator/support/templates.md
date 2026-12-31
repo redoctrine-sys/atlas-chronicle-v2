@@ -114,8 +114,8 @@ STATUS: DRAFT | READY TO LOCK | LOCKED BY SKIPPER <date>
 Keep these Indonesian tokens; the parser reads them. The body stops
 at `## Lampiran`; `### Block n` and `[HENING]` are not recognised.
 One code = one line, never reused. Aim for ≤25 words per line;
-no sentence over 30 words [TEST, machine READ]; more than 2
-sentences in one VO line is a machine FAIL (locked rule).
+no sentence over 30 words [TEST, machine READ]; more than 3
+sentences or 40 words in one VO line is a machine FAIL (locked rule).
 
 Counts in the appendix are pasted from `script_stage.py appendix`
 after the last edit, never typed. `check` compares them with the body

@@ -162,8 +162,8 @@
   from a summary alone; a collective action is not narrowed to one
   figure without basis. A day-precise date points to a source with
   the same day precision.
-- [LOCKED Skipper 2026-12-25] One VO line is 1–2
-  sentences, one speaking breath. Names and numbers are spelled
+- [LOCKED Skipper 2026-12-25, amended 2026-12-31] One VO line is 1–3
+  sentences and at most 40 words, one speaking breath. Names and numbers are spelled
   correctly in the text; speak-spelling lives only in the
   pronunciation list. No VO span over 140 seconds without [NAPAS].
 - [LOCKED Skipper, date unknown] Every new, moved, split, or dropped
@@ -224,7 +224,8 @@
   justify (plant earlier or demote to a role), never a ban.
 - [TEST 2026-12-26, pending Skipper] Sentence length aim: no
   sentence over 30 words (machine READ, not FAIL — the locked
-  rule is 1–2 sentences per VO line, machine FAIL above 2).
+  rule is 1–3 sentences and at most 40 words per VO line, machine
+  FAIL above either).
 - [PROPOSAL Opus] Name discipline: one lead + at most two supporting
   figures per block, one-off figures become roles; one-sentence
   callback; the first 60 seconds of Block 1 go straight to stakes

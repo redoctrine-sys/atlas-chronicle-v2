@@ -88,10 +88,14 @@ case("unreadable title range fails, never skipped", ["check", "s.md"],
 case("bracket marker inside VO fails", ["check", "s.md"],
      {"s.md": GOOD.replace("So the army marched", "[JEDA NAPAS] So the army marched")},
      1, "bracket marker inside VO")
-case("three sentences in one line fails", ["check", "s.md"],
+case("four sentences in one line fails", ["check", "s.md"],
      {"s.md": GOOD.replace("The king sent his army east, because he wanted the river.",
-                           "The king sent his army east. He wanted the river. The city waited.")},
-     1, "more than 2 sentences")
+                           "The king sent his army east. He wanted the river. The city waited. It was late.")},
+     1, "more than 3 sentences")
+case("line over 40 words fails", ["check", "s.md"],
+     {"s.md": GOOD.replace("because he wanted the river.",
+                           "because he wanted the river" + " and the river" * 12 + ".")},
+     1, "more than 40 words")
 case("do-not-show quote fails", ["check", "s.md"],
      {"s.md": GOOD.replace('QUOTE 7 s — Juwayni, Tarikh, p. 1: "verbatim words"',
                            'QUOTE LAYAR — JANGAN TAMPILKAN')},

@@ -7,6 +7,13 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.7.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6, perintah Skipper 2026-12-31 ("Perbaiki sekalian").
+- What: satu baris VO kini 1–3 kalimat dan maksimal 40 kata (dulu 1–2 kalimat tanpa batas kata). Naskah Baghdad v3.0.0 diralat di 12 baris.
+- Why: hitungan kalimat tidak membatasi panjang tarikan napas; baris membingungkan diperbaiki.
+- Tests: `script_stage.py check` FAIL 0; fixture script-forge.
+
 ## [4.6.1] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, perintah kerja malam Skipper 2026-12-30.

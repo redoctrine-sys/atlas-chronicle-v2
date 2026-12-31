@@ -1,6 +1,13 @@
 # Changelog — story-and-shots
 
 
+## [2.39.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; diminta user 2026-12-31.
+- What: pembuat shot manifest (creator/scripts/buat_blok.py, ubin.py) masuk repo dengan folder sebagai argumen; tambalan per baris jadi data (result/rencana); kota padat + lapis lokal, jalan dan sorot, sungai menyala/padam, kartu di peta, gambar gulungan dari rencana, samudra, sambungan kamera.
+- Why: alat hanya ada di folder sementara satu PC dan menghilangkan fitur blok 5.
+- Tests: blok 5: gate 1 siap, cek_model_blok 0 pelanggaran, lembar kontak 0 gagal. Blok lain belum dibangun ulang. Adegan perang blok 4 masih khusus episode 2.
+
 ## [2.38.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; diminta user 2026-12-31.

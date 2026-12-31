@@ -1,0 +1,220 @@
+{
+ "B1-07": {
+  "tampil": "still",
+  "still": "scene-still/20261225-baghdad-still-episode-1258-b4-01.webp"
+ },
+ "B2-02": {
+  "tampil": "still",
+  "still": "scene-still/20261225-baghdad-still-episode-1258-b16-14.webp"
+ },
+ "B6-07": {
+  "tampil": "still",
+  "still": "scene-still/20261225-baghdad-still-episode-1258-p07b.webp"
+ },
+ "B6-08": {
+  "tampil": "still",
+  "still": "scene-still/20261231-baghdad-still-episode-1258-v3-S-B06-01.png"
+ },
+ "B8-10": {
+  "tampil": "still",
+  "still": "dari-muse/gambar-31-des/b8-10-desa-goryeo-dibakar-UJI.png"
+ },
+ "B8-12": {
+  "tampil": "still",
+  "still": "scene-still/20261231-baghdad-still-episode-1258-v3-S-B14-03.png"
+ },
+ "B21-03": {
+  "tampil": "still",
+  "still": "scene-still/20261225-baghdad-still-episode-1258-b1-10.webp"
+ },
+ "B11-06": {
+  "tampil": "still",
+  "still": "dari-muse/gambar-v3.2/blok11/S-B11-06.png",
+  "tahun": 1257
+ },
+ "B11-16": {
+  "tampil": "still",
+  "still": "dari-muse/gambar-v3.2/blok11/S-B11-16.png",
+  "tahun": 1259
+ },
+ "B24-05": {
+  "tampil": "still",
+  "still": "dari-muse/gambar-v2.11/blok14/b14-02-kartu-mendatar-ariq-boke-UJI.png",
+  "tahun": 1264
+ },
+ "B1-12": {
+  "tahun": 1257
+ },
+ "B8-08": {
+  "tahun": 1258
+ },
+ "B20-05": {
+  "tahun": 1262
+ },
+ "B25-09": {
+  "tahun": 1264
+ },
+ "B25-10": {
+  "tahun": 1260
+ },
+ "B25-11": {
+  "tahun": 1264
+ },
+ "B25-12": {
+  "tahun": 1264
+ },
+ "B5-02": {
+  "peta": {
+   "wilayah": [
+    [
+     "MONGOL EMPIRE",
+     [
+      47.6,
+      34.6
+     ]
+    ],
+    [
+     "TIGRIS",
+     [
+      43.6,
+      34.6
+     ]
+    ]
+   ]
+  }
+ },
+ "B5-05": {
+  "peta": {
+   "wilayah": [
+    [
+     "MONGOL EMPIRE",
+     [
+      47.6,
+      34.6
+     ]
+    ],
+    [
+     "TIGRIS",
+     [
+      43.6,
+      34.6
+     ]
+    ]
+   ]
+  },
+  "sungai_padam": [
+   {
+    "sungai": "Tigris",
+    "kata_pemicu": "legend"
+   }
+  ]
+ },
+ "B5-06": {
+  "peta": {
+   "wilayah": [
+    [
+     "MONGOL EMPIRE",
+     [
+      47.6,
+      34.6
+     ]
+    ],
+    [
+     "TIGRIS",
+     [
+      43.6,
+      34.6
+     ]
+    ],
+    [
+     "EUPHRATES",
+     [
+      41.5,
+      34.2
+     ]
+    ]
+   ]
+  },
+  "tanpa_kota": [
+   "Wasit"
+  ]
+ },
+ "B5-08": {
+  "tampil": "data",
+  "data": {
+   "judul": "THE NAHRAWAN CANAL",
+   "isi": "Breached in 937, it had mostly silted up by the 1220s.",
+   "sumber": [
+    "https://en.wikipedia.org/wiki/Nahrawan_Canal (Morony 1993, EI2 hlm. 912-913; Kennedy 2004 hlm. 197)",
+    "https://qdl.qa/archive/81055/vdc_100037366480.0x0000a2 (gazetteer Irak dan Teluk)"
+   ]
+  }
+ },
+ "B5-09": {
+  "peta": {
+   "wilayah": [
+    [
+     "PERSIA",
+     [
+      54,
+      33
+     ]
+    ],
+    [
+     "MONGOL EMPIRE",
+     [
+      53.5,
+      31.5
+     ]
+    ]
+   ],
+   "kota": [
+    [
+     "Maragha",
+     [
+      46.24,
+      37.39
+     ],
+     "kota-penting"
+    ],
+    [
+     "Baghdad",
+     [
+      44.36,
+      33.31
+     ],
+     "kota-penting"
+    ],
+    [
+     "Mosul",
+     [
+      43.13,
+      36.34
+     ],
+     "kota"
+    ],
+    [
+     "Tabriz",
+     [
+      46.29,
+      38.08
+     ],
+     "kota"
+    ]
+   ],
+   "jalan_sorot": [
+    [
+     "Baghdad",
+     "Maragha",
+     "1259"
+    ]
+   ]
+  },
+  "kartu_peta": {
+   "tokoh_id": "al-tusi",
+   "kota": "Maragha",
+   "kata_nama": "al-tusi",
+   "kartu_ref": "kartu-tokoh/20261231-baghdad-data-sheets-kartu-al-tusi-tegak-v2-UJI.png"
+  }
+ }
+}

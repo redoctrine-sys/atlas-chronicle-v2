@@ -58,3 +58,65 @@ diubah untuk butir ini.
 - Port atau pensiun `efek_beat.py`.
 - Border putih frame (aturan `qc_frame` asal engine v1) untuk renderer
   sah ep2+: preflight melaporkannya TIDAK DIUKUR.
+
+## Produksi blok dengan `buat_blok.py` (2026-12-31)
+
+Diminta user 2026-12-31: Muse harus bisa memproduksi (ulang) episode dari
+repo ini. **Keadaan sekarang: alat baru terbukti untuk episode 2 di satu PC.
+Untuk episode lain, termasuk produksi ulang episode 1, baris bertanda KODE di
+tabel bawah harus dipindah ke data lebih dulu; alat belum bisa dipakai apa
+adanya.**
+
+### Aturan
+
+1. Setiap blok mengikuti `skill/04-shot-plan/story-and-shots/model-blok.md`.
+2. Urutan: rencana visual + tambalan -> `creator/scripts/buat_blok.py N` ->
+   gate (`render_blok.py --cek`) -> `review-qc/scripts/cek_model_blok.py` ->
+   lembar kontak diperiksa -> video hanya atas perintah user.
+3. Perbaikan per baris ditulis di data tambalan, bukan di kode.
+4. Pengecualian model ditulis beralasan di `pengecualian_model`; pemeriksa
+   mencetaknya.
+5. Data episode lain tidak dipakai ulang (naskah, kota, jalan, wilayah,
+   kartu, banner, collage).
+
+### Menjalankan
+
+```
+python -X utf8 skill/04-shot-plan/story-and-shots/creator/scripts/buat_blok.py N \
+  --kerja FOLDER_KERJA --titipan REPO_TITIPAN --audio FOLDER_AUDIO --unduh
+```
+
+`FOLDER_KERJA` (di luar repo): `naskah-v3.md`, `clio/cliopatria.geojson`,
+`peta/dari-muse/peta-mentah/ne_10m_rivers_lake_centerlines.zip`,
+`muse-v2/micro-20-baghdad-v2-UJI.png`; alat menambah `tiles/`, `vo/`,
+`kerja-blok/`. Asal berkas: `MANIFEST-DATA-LUAR.md`.
+`FOLDER_AUDIO`: `senyap.wav` dan `masuk/`.
+
+### Yang diganti setiap episode
+
+| # | Hal | Sekarang di mana | Bentuk |
+|---|---|---|---|
+| A | Naskah terkunci (baris berkode, TAHUN, jeda) | `FOLDER_KERJA/naskah-v3.md` atau `--naskah` | data |
+| B | Rencana visual per blok | titipan `dari-claude/serah-terima-sonnet/MALAM-20261230/RENCANA-VISUAL.json` atau `--rencana` | data (jalur bawaan KODE) |
+| C | Tambalan per baris (still pengganti, tahun, sorot jalan, sungai padam, kartu di peta, banner kain, pengecualian) | `result/rencana/*tambalan-rencana-ep2*.json` | data (nama berkas KODE) |
+| D | Rekaman VO per baris | titipan `dari-muse/vo-v3.0.0`, `vo-v3.0.1` | KODE (`VO_DIR`) |
+| E | Folder gambar kiriman | titipan `dari-muse/gambar-*`, `kartu-tanpa-halo` | KODE (daftar di awal skrip) |
+| F | Identitas episode: nomor, `episode_id`, rentang tahun | `HEAD` dan `plan` | KODE |
+| G | Rel Timeline: data episode, collage, still-card | `skill/03-raw-asset/rel-timeline/...` (baris 7 dan 11) | data + nama collage KODE |
+| H | Peta dunia pembuka: basemap, kota jangkar, nama yang dibuang per blok | bagian "pembuka Rel" skrip | KODE |
+| I | Pemecahan beat khusus (B4-10b, B15-05b, B25-05/05b) dan wash Kilikia B4-07 | skrip | KODE |
+| J | Adegan perang/denah (war map, micro map, pasukan) | `PERANG`, `pakai_perang` + plan blok04 lama | KODE, khusus Baghdad |
+| K | Data fakta peta: kota + status per tahun, sungai, kekuasaan, jalan per wilayah | `environment/result/kota/*fakta-peta.json` (baris 14) | data |
+| L | Lapis jalan: wilayah, bbox cakupan, tahun pergantian (Raqqa 1260) | skrip bagian "lapis jalan"; `cek_model_blok.BBOX_JALAN` | KODE |
+| M | Pihak, alias, lambang, mask wilayah, luas perkiraan | baris 1-3; `wilayah_perkiraan.py` | data + kode gate |
+| N | Daftar nama negeri (bukan kota), titik laut, warna wash | `BUKAN_KOTA`, `LAUT`, `WARNA` | KODE |
+| O | Kartu tokoh (tanpa halo), nama berkas, `kotak_kartu` | `data-sheets/result/MANIFEST.json` | data |
+| P | Banner kain: lambang dan layer pihak | skrip (hanya Mongol) | KODE |
+| Q | Still adegan dan penamaannya (`*-baghdad-still-episode-1258-*`) | `still/result/scene-still` | data + pola nama KODE |
+| R | Slug nama berkas keluaran (`baghdad`) | skrip | KODE |
+| S | Acuan field kontrak beat | plan blok05 v1.6.0 | KODE |
+| T | Musik dan suara ruang | `peta-suara` dibuat skrip (bgm03/bgm07) | KODE |
+
+Bukti siap untuk episode baru: tidak ada baris KODE yang masih berisi data
+Baghdad, semua blok lolos gate, dan `cek_model_blok` tanpa pelanggaran yang
+tidak beralasan.

@@ -1,5 +1,11 @@
 # Changelog — repository root
 
+## 2026-12-31: aturan dan daftar per episode untuk buat_blok
+
+- Who: Claude Sonnet 5.6; diminta user 2026-12-31.
+- What: CHECKLIST-EPISODE-BARU.md bagian baru: aturan produksi blok dan 20 hal yang diganti per episode.
+- Why: Muse akan memproduksi (ulang) episode dari repo ini.
+
 ## [2026-12-30] block-result menjadi 09-block-result, tiga folder status
 
 - Who: Kowalski, perintah Skipper 2026-12-30 19:54 WIB: "edit block result menjadi 09. Block result dan update readmenya. Intinya itu adalah tempat untuk mengirim hasil render yang sudah dikunci"; tambahan Skipper: folder uji, blok-final, episode-final.

@@ -20,6 +20,9 @@ dan kodenya tidak berubah tidak dirender ulang.
 siapa (--oleh), perintah persis, commit, mesin, naskah, dan sha256 tiap
 segmen.
 
+Mode uji bawaan = lembar kontak per shot (lembar_uji.py) ke
+<kerja>/lembar; segmen video hanya dengan --video atau --mode final.
+
 Keluar 0 = semua blok yang diminta lengkap; 1 = ada yang kurang atau
 gagal (disebut satu per satu); 2 = mesin/argumen belum memenuhi syarat.
 """
@@ -241,7 +244,7 @@ class Episode:
                 for m in r.get("penanda_jeda_rinci") or []
                 if m.get("jenis") in ("silence", "quote")]
         plan_p, plan = self.plan.get(n, (None, {"beats": []}))
-        if jeda and not any((b.get("kartu") or {}).get("varian") == "quote"
+        if any(m["jenis"] == "quote" for m in jeda) and not any((b.get("kartu") or {}).get("varian") == "quote"
                             for b in plan["beats"]):
             kurang.append("batas babak: naskah meminta %s sebelum blok "
                           "ini, belum ada beatnya" % ", ".join(
@@ -506,6 +509,8 @@ def main(argv=None):
                     help="vo-manifest di luar folder result 02")
     ap.add_argument("--asset-manifest", action="append", default=[],
                     help="MANIFEST tambahan (aset UJI di luar repo)")
+    ap.add_argument("--video", action="store_true",
+                    help="mode uji: render video (bawaan uji = lembar kontak)")
     ap.add_argument("--pratinjau", action="store_true",
                     help="hanya frame kecil beat peta ke <kerja>/pratinjau")
     ap.add_argument("--tanpa-pratinjau", action="store_true",
@@ -583,6 +588,16 @@ def main(argv=None):
                 h.update(sha_aset[f].encode())
             kerjaan.append((bj, b, seg, h.hexdigest(), extra))
     gagal, status_seg, repo = 0, {}, keadaan_repo()
+    # [keputusan user 2026-12-31] uji bawaan = lembar kontak per shot
+    if a.mode == "uji" and not a.video and not a.pratinjau:
+        import lembar_uji
+        for n, bj in siap:
+            gagal += lembar_uji.main([
+                "--beat", str(bj), "--plan", str(ep.plan[n][0]), "--out",
+                str(kerja / "lembar"), "--nama", "lembar-" + kode_blok(n)]) != 0
+        print("HASIL LEMBAR: %d blok, %d gagal, %d blok belum lengkap -> %s"
+              % (len(siap), gagal, belum, kerja / "lembar"))
+        return 1 if gagal or belum else 0
     # pratinjau dulu; beat peta yang FAIL tidak dirender penuh
     if a.pratinjau or not a.tanpa_pratinjau:
         import pratinjau

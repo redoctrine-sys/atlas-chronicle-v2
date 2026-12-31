@@ -73,6 +73,13 @@ def magenta_raw(fp, name):
         return False
     mag=sum(1 for r,g,b in px if r>180 and b>180 and g<120)
     return mag/len(px) > 0.5
+def pointer_lfs(fp):
+    """True: hanya penunjuk LFS, piksel tidak bisa diukur."""
+    try:
+        with open(fp, "rb") as fh:
+            return fh.read(64).startswith(b"version https://git-lfs")
+    except OSError:
+        return False
 DELETED_STILL=re.compile(
     r"(still-kota-alpha|scroll-variasi-still-[a-f]-alpha)\.png$")
 OLD_PANEL=re.compile(
@@ -81,6 +88,8 @@ OLD_PANEL=re.compile(
 def magenta_fringe(fp, name):
     # Pink keying fringe: semi-transparent edge pixels with
     # r well above g and b ~= g (sepia edge has b well below g).
+    # r >= 130: merah tua bingkai family-tree (median 98,44,40) bukan
+    # tepi kunci magenta (2026-12-31).
     if DELETED_STILL.search(str(name or "")):
         return True
     try:
@@ -94,7 +103,7 @@ def magenta_fringe(fp, name):
     edge=(al>10)&(al<255)
     if edge.sum()<1000:
         return False
-    pink=edge&(r-g>25)&(np.abs(b-g)<=10)
+    pink=edge&(r>=130)&(r-g>25)&(np.abs(b-g)<=10)
     return pink.sum()>1000 and pink.sum()/edge.sum()>0.05
 def old_panel(name):
     return bool(OLD_PANEL.search(str(name or "")))
@@ -360,6 +369,12 @@ def main(argv):
                                      f"{entry_id(by_ref[s])}: not usable")
     for f in fails: print("FAIL",f)
     for h in held: print("HELD",h)
+    ukur=[entry_path(it) for it in items if inventory and isinstance(it,dict)
+          and str(entry_path(it) or "").lower().endswith((".png",".webp",".jpg"))
+          and pointer_lfs(os.path.join(ASSETS_DIR,str(entry_path(it))))]
+    if ukur:
+        print(f"NOT MEASURED {len(ukur)} gambar masih penunjuk LFS: piksel "
+              "(magenta) tidak diperiksa; jalankan git lfs pull")
     if any(pending.values()):
         print("PENDING "+" ".join(f"{k}={v}" for k,v in pending.items() if v)
               +" (reported, not selected/decided)")

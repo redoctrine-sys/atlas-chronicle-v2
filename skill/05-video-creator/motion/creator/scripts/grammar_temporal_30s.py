@@ -344,6 +344,15 @@ def kamera_zoom(zoom, t):
     n = max(2, round(dur * FPS))
     i = round((t - mulai) * FPS)
     settle = mulai + dur
+    total = zoom.get("hanyut_sampai_detik")
+    if total:  # peta tidak pernah diam: hanyut pelan sebelum dan sesudah zoom
+        d = 0.06
+        if i < SETTLE_AWAL:
+            return d * max(0.0, t) / max(1e-6, mulai + SETTLE_AWAL / FPS), False, settle
+        if i >= n - SETTLE_AKHIR:
+            t1 = mulai + (n - SETTLE_AKHIR) / FPS
+            return min(1.0, 1 - d + d * (t - t1) / max(1e-6, total - 1 / FPS - t1)), False, settle
+        return d + (1 - 2 * d) * ease_cubic((i - SETTLE_AWAL) / (n - SETTLE_AWAL - SETTLE_AKHIR)), True, settle
     if i <= 0:
         return 0.0, False, settle
     if i >= n:
@@ -1562,6 +1571,12 @@ def haluskan_mask(im, ukuran):
     return np.asarray(m) > 127
 
 
+def mask_lunak(im, ukuran):
+    """Mask luas perkiraan apa adanya (tepi lembut), 0..1."""
+    return np.asarray(im.convert("L").resize(ukuran, Image.LANCZOS),
+                      np.float32) / 255.0
+
+
 def komposit_panel(sumber, panel, i, frac, span, target,
                    ukuran=(1920, 1080)):
     """(gambar RGBA-float, tepi) komposit panel kasar->halus.
@@ -2063,6 +2078,14 @@ def _tempel_alpha(layer, sprite, x, y):
     layer.alpha_composite(potong, (x0, y0))
 
 
+def label_terpotong(sprite, x, y, ukuran):
+    """True bila bagian tampak sprite (kiri-atas x,y) keluar frame:
+    nama tidak pernah digambar terpotong di tepi layar (2026-12-31)."""
+    k = sprite.getbbox()
+    return k is not None and (x + k[0] < 0 or y + k[1] < 0 or
+                              x + k[2] > ukuran[0] or y + k[3] > ukuran[1])
+
+
 def _layer_banner_jejak(banners, beat, panel, e, span, t,
                         ukuran):
     """(troop_rgba|None, info) banner kain + jejak dotted.
@@ -2190,8 +2213,11 @@ def _sibak(layer, label_im, kuat=0.88):
     if layer is None:
         return None
     a = label_im.getchannel("A").point(lambda v: 255 if v > 90 else 0)
-    a = a.filter(ImageFilter.MaxFilter(9)).filter(
-        ImageFilter.GaussianBlur(3))
+    # cv2.dilate = MaxFilter(9) piksel demi piksel, ~50x lebih cepat
+    # (RankFilter PIL ~1,4 dtk per frame 1080p per lapis)
+    import cv2
+    a = Image.fromarray(cv2.dilate(np.asarray(a), np.ones((9, 9), np.uint8))
+                        ).filter(ImageFilter.GaussianBlur(3))
     out = np.array(layer)
     out[..., 3] = (out[..., 3] * (1 - kuat * np.asarray(
         a, np.float32) / 255)).astype(np.uint8)
@@ -2216,7 +2242,10 @@ def _gambar_jalan_sorot(im, sorot, t, bbox, ukuran, jenis="jalan"):
     lapis = Image.new("RGBA", ukuran)
     ImageDraw.Draw(lapis).line(p, fill=terang, width=w1,
                                joint="curve")
-    lapis = lapis.filter(ImageFilter.GaussianBlur(5))
+    k = lapis.getbbox()  # blur kanvas penuh 1920x1080 mahal, garisnya kecil
+    if k:
+        k = (max(0, k[0] - 32), max(0, k[1] - 32), min(ukuran[0], k[2] + 32), min(ukuran[1], k[3] + 32))
+        lapis.paste(lapis.crop(k).filter(ImageFilter.GaussianBlur(5)), k)
     ImageDraw.Draw(lapis).line(p, fill=inti, width=w2,
                                joint="curve")
     im.alpha_composite(lapis)
@@ -2342,7 +2371,8 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         per = a.get("mask_panel") or [None] * n + [a["mask"]]
         geo = a.get("mask_panel_geo") if a.get("mask_panel") \
             else [None] * n + [a.get("mask_geo")]
-        masks.append([None if m is None else haluskan_mask(
+        haluskan = mask_lunak if a.get("perkiraan") else haluskan_mask
+        masks.append([None if m is None else haluskan(
             muat_mask(path(m), g, p.get("bbox"), ukuran,
                       a.get("negara")), ukuran)
             for m, g, p in zip(per, geo or [None] * len(per), panel)])
@@ -2445,6 +2475,8 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         # awal + sebelum settle akhir (P1-5); di dalam settle
         # e=0/1 gambarnya sama, blend sia-sia.
         b_awal, b_awal_n, b_akhir, b_akhir_n = jendela_blend(zn)
+        if zoom.get("hanyut_sampai_detik"):
+            b_awal_n = b_akhir_n = 0  # blend ke panel ujung utuh akan berbayang karena e belum 0/1
         blend_faktor = None
         if b_awal_n and b_awal <= zi < b_awal + b_awal_n:
             blend_faktor = (zi - b_awal + 1) / (b_awal_n + 1)
@@ -2468,8 +2500,11 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             if mask is None:
                 mask = masks[ai][-1]
             tw = timing_wash(a, settle)
+            kira = bool(a.get("perkiraan"))
             areas.append({"negara": a["negara"], "rgb": a["rgb"],
-                          "mask": mask, "alpha": al,
+                          "mask": mask > 0.5 if kira else mask,
+                          **({"lunak": mask} if kira else {}),
+                          "alpha": al,
                           "hilang_setelah_detik":
                               a.get("hilang_setelah_detik", 3),
                           "penuh_detik": tw["penuh_detik"],
@@ -2548,9 +2583,11 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
                 sprite.putalpha(sprite.split()[3].point(
                     lambda v: int(v * al)))
             cx, cy = item["pusat"]
-            label_im.alpha_composite(
-                sprite, (round(cx - sprite.width / 2),
-                         round(cy - sprite.height / 2)))
+            x_l = round(cx - sprite.width / 2)
+            y_l = round(cy - sprite.height / 2)
+            if label_terpotong(sprite, x_l, y_l, ukuran):
+                continue  # nama dan pinnya sama-sama menunggu utuh
+            label_im.alpha_composite(sprite, (x_l, y_l))
             if not lab["kelas"].startswith("kota-"):
                 continue
             # Pin digambar dari keputusan tata yang sama:
@@ -2615,8 +2652,8 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         sungai_layer, sungai_fraksi = None, 0.0
         if sungai_alpha > 0 and any(sungai_ims):
             if e >= 1.0:
-                a_s = np.asarray(sungai_ims[-1].resize(
-                    ukuran, Image.LANCZOS), np.float32)[..., 3]
+                a_s = np.asarray(sungai_ims[-1].convert("RGBA").getchannel("A")
+                                 .resize(ukuran, Image.LANCZOS), np.float32)
             else:
                 a_s = komposit_panel(sungai_ims, panel, i, frac,
                                      span, anch, ukuran)[0][..., 3]

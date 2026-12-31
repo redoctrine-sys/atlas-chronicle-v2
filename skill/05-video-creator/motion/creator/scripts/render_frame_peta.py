@@ -454,11 +454,15 @@ def render_beat_peta(beat, akar=".", mode_uji=False, tanpa_troop=False):
     # areas boleh []/hilang: prolog mulai world non-wash,
     # jalur komposit §1N yang sama (P1-4/P1-8).
     ukuran_base = (base.shape[1], base.shape[0])
-    areas = [{"negara": a["negara"], "rgb": a["rgb"],
-              "mask": np.asarray(muat_mask(
-                  path(a["mask"]), a.get("mask_geo"),
-                  beat.get("base_bbox"), ukuran_base,
-                  a["negara"])) > 127,
+    def _area_mask(a):
+        m = np.asarray(muat_mask(
+            path(a["mask"]), a.get("mask_geo"), beat.get("base_bbox"),
+            ukuran_base, a["negara"]))
+        if not a.get("perkiraan"):
+            return {"mask": m > 127}
+        return {"mask": m > 127, "lunak": m.astype(np.float32) / 255.0}
+
+    areas = [{"negara": a["negara"], "rgb": a["rgb"], **_area_mask(a),
               "hilang_setelah_detik":
                   a.get("hilang_setelah_detik", 3),
               "penuh_detik": a.get("penuh_detik"),
@@ -977,7 +981,22 @@ class LayarBeku:
         return round(self.maks / FPS_KANONIK, 3)
 
 
+# Lembar uji (lembar_uji.py): bila CONTOH berupa list, perender hanya
+# menggambar frame pada CONTOH_DETIK, menaruhnya di situ, tanpa ffmpeg.
+CONTOH, CONTOH_DETIK = None, ()
+
+
+def _indeks(n):
+    if CONTOH is None:
+        return range(n)
+    return sorted({min(n - 1, max(0, round(t * FPS_KANONIK)))
+                   for t in CONTOH_DETIK})
+
+
 def _tulis_mp4(frames, out_mp4, nama):
+    if CONTOH is not None:
+        CONTOH.extend(frames)
+        return 0.0
     with tulis_ke_ffmpeg(
             ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", "%dx%d" % (LEBAR_FRAME, TINGGI_FRAME),
@@ -1178,7 +1197,7 @@ def render_beat_peta_mp4(beat, akar, out_mp4, mode_uji=False):
         return np.asarray(frame)
 
     def bingkai():
-        for i in range(n):
+        for i in _indeks(n):
             s = 1 + (skala - 1) * ease_cubic(i / (n - 1))
             w, h = im.width / s, im.height / s
             x, y = (im.width - w) / 2, (im.height - h) / 2
@@ -1638,7 +1657,7 @@ def render_rel_blok_mp4(beat, akar, out_mp4, mode_uji=False):
     rel = mesin.rel
     n_frame = round(float(beat["durasi_detik"]) * FPS_KANONIK)
     beku = _tulis_mp4((np.asarray(mesin.frame_pada(i / FPS_KANONIK))
-                       for i in range(n_frame)), out_mp4, "rel blok")
+                       for i in _indeks(n_frame)), out_mp4, "rel blok")
     return {
         "layar_beku_detik": beku,
         "kode": beat.get("kode"), "blok": beat.get("blok"), **vonis,
@@ -1696,7 +1715,7 @@ def render_still_mp4(beat, akar, out_mp4, mode_uji=False):
     pusat = tuple(st.get("bidik") or (0.5, 0.5))
     beku = _tulis_mp4((np.asarray(still_pakai.perbesar(
         penuh, i / max(1, n - 1), persen, label, pusat))
-        for i in range(n)), out_mp4, "still")
+        for i in _indeks(n)), out_mp4, "still")
     return {"kode": beat.get("kode"), **vonis, "mode_still": "fullscreen",
             "aset": st["aset"], "aset_ref": st.get("aset_ref"),
             "label_ai_layar": label,
@@ -1751,7 +1770,7 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
     def bingkai():
         # Kartu tokoh turun sendiri; lembar, scroll, dan kutipan
         # diperbesar pelan seperti still.
-        for i in range(n):
+        for i in _indeks(n):
             im = mesin.frame_pada(i / FPS_KANONIK)
             if pelat is not None:
                 im = im.convert("RGB")
@@ -1801,7 +1820,7 @@ def render_rel_prolog_mp4(beat, akar, out_mp4, mode_uji=False):
     fps = FPS_KANONIK
     n_frame = round(float(rel["durasi_detik"]) * fps)
     beku = _tulis_mp4((np.asarray(mesin.frame_pada(i / fps))
-                       for i in range(n_frame)), out_mp4, "rel prolog")
+                       for i in _indeks(n_frame)), out_mp4, "rel prolog")
     fase = [{"nama": f["nama"],
              "mulai_detik": round(mesin.mulai[i], 3),
              "durasi_detik": float(f["durasi_detik"])}

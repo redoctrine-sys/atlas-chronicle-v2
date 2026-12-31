@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.45.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; keputusan user 2026-12-31 (mengubah aturan terkunci).
+- What: nama penguasa membuka wash pihaknya sendiri per tahun (`tier_render.PENGUASA`); wilayah tak pasti di-wash dengan area perkiraan (`wilayah_perkiraan.py`, titik jangkar ditaruh agen dan BELUM diverifikasi ke sumber); peta Cliopatria untuk Norwegia, Nicaea, Kilikia, Antiokhia, Lituania.
+- Why: wash hanya terpasang 19 dari 149 yang direncanakan.
+- Tests: review-qc/tests/test_wash_perkiraan.py.
+
 ## [6.46.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "perbaiki repo dan aturan ini" (ukur lalu percepat).

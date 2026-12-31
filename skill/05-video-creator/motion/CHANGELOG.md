@@ -2,6 +2,14 @@
 
 
 
+## [1.45.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; review klip 2026-12-31.
+- What: area wash perkiraan bertepi lunak tanpa garis; nama tidak digambar bila terpotong tepi frame; chip pembuka mengikuti tahun beat.
+- Why: "Karakorum" terpotong di tepi (blok 3 2:12).
+- Juga: render uji bawaan = lembar kontak per shot (`lembar_uji.py`, `render_blok.py --video` untuk video); aturan di motion-rules (keputusan user).
+- Tests: tests/test_label_tepi.py, tests/test_lembar_uji.py.
+
 ## 2026-12-30 wash telat
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "cari yang lain, biar tidak terjadi", lalu "1".

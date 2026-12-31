@@ -34,7 +34,8 @@ Dipakai fixture environment + gate 08-qc (gate_aturan
 """
 import numpy as np
 
-from wash_warna import (WASH_DELTA_E_MIN, WASH_GILIRAN_TERKUNCI,
+from wash_warna import (WASH_BORDER_DUNIA, WASH_GARIS_TEMU_DUNIA,
+                        WASH_DELTA_E_MIN, WASH_GILIRAN_TERKUNCI,
                         WASH_MODEL_TERKUNCI,
                         WASH_REVEAL_TERKUNCI, WASH_TINT_TERKUNCI,
                         border_untuk_frame_km,
@@ -129,7 +130,15 @@ def _validasi_area(areas):
                 "belum dikunci, klaim terkunci FAIL [LOCKED "
                 "Skipper 2026-12-28 07:03 vonis 5]"
                 % (nama, a.get("status_kunci")))
+        lunak = a.get("lunak")
+        if lunak is not None:
+            lunak = np.asarray(lunak, dtype=np.float32)
+            if lunak.shape != mask.shape or lunak.min() < 0 \
+                    or lunak.max() > 1:
+                raise ValueError("wash %r lunak wajib 0..1 seukuran "
+                                 "mask (luas perkiraan)" % nama)
         bersih.append({"negara": nama, "rgb": rgb, "mask": mask,
+                       **({} if lunak is None else {"lunak": lunak}),
                        "alpha": float(alpha),
                        "hilang_setelah_detik": a.get(
                            "hilang_setelah_detik", 3),
@@ -148,11 +157,15 @@ def deklarasi_dari_areas(areas, frame_km=None):
     + hilang_setelah_detik bila hanya penuh yang ada."""
     out = []
     for a in _validasi_area(areas):
+        kira = a.get("lunak") is not None
         e = {"negara": a["negara"], "rgb": list(a["rgb"]),
              "model": WASH_MODEL_TERKUNCI,
              "tint": WASH_TINT_TERKUNCI,
-             "border": border_untuk_frame_km(frame_km),
-             "garis_temu": garis_temu_untuk_frame_km(frame_km),
+             "border": WASH_BORDER_DUNIA if kira
+             else border_untuk_frame_km(frame_km),
+             "garis_temu": WASH_GARIS_TEMU_DUNIA if kira
+             else garis_temu_untuk_frame_km(frame_km),
+             **({"perkiraan": True} if kira else {}),
              "reveal": WASH_REVEAL_TERKUNCI,
              "giliran": WASH_GILIRAN_TERKUNCI,
              "hilang_setelah_detik": a.get(
@@ -166,6 +179,20 @@ def deklarasi_dari_areas(areas, frame_km=None):
                 + e["hilang_setelah_detik"])
         out.append(e)
     return out
+
+
+def _label_area(areas, ukuran):
+    """(label semua area, label area berbatas pasti). Area berbatas
+    pasti menang atas luas perkiraan di tanah yang sama."""
+    pasti = np.zeros(ukuran, np.int16)
+    for i, a in enumerate(areas, 1):
+        if a.get("lunak") is None:
+            pasti[(pasti == 0) & a["mask"]] = i
+    lab = pasti.copy()
+    for i, a in enumerate(areas, 1):
+        if a.get("lunak") is not None:
+            lab[(lab == 0) & a["mask"]] = i
+    return lab, pasti
 
 
 def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
@@ -230,27 +257,29 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
     import hashlib as _hl
     kunci = (_hl.sha256(b"".join(
         a["mask"].tobytes() for a in areas)).hexdigest(),
-        h, w, wash_level_dunia(frame_km))
+        h, w, wash_level_dunia(frame_km),
+        tuple(a.get("lunak") is not None for a in areas))
     geo = _GEO_CACHE.get(kunci)
     r_border = max(2, round(6 * w / 1920))  # Sonnet 5 border tebal lembut opsi C
     if geo is None:
-        lab = np.zeros((h, w), np.int16)
-        for i, a in enumerate(areas, 1):
-            lab[(lab == 0) & a["mask"]] = i
+        lab, pasti = _label_area(areas, (h, w))
         border_masks, interior_masks = {}, {}
         for i, a in enumerate(areas, 1):
             m = lab == i
             interior_masks[a["negara"]] = _erosi(m, r_border + 2)
+            if a.get("lunak") is not None:  # perkiraan: tanpa border
+                border_masks[a["negara"]] = np.zeros((h, w), bool)
+                continue
             band = _dilasi(m, r_border) & ~_erosi(m, r_border)
             border_masks[a["negara"]] = band & \
-                ((lab == 0) | (lab == i))
+                ((pasti == 0) | (pasti == i))
         temu = np.zeros((h, w), bool)
-        beda = (lab[:, :-1] > 0) & (lab[:, 1:] > 0) \
-            & (lab[:, :-1] != lab[:, 1:])
+        beda = (pasti[:, :-1] > 0) & (pasti[:, 1:] > 0) \
+            & (pasti[:, :-1] != pasti[:, 1:])
         temu[:, :-1] |= beda
         temu[:, 1:] |= beda
-        beda = (lab[:-1, :] > 0) & (lab[1:, :] > 0) \
-            & (lab[:-1, :] != lab[1:, :])
+        beda = (pasti[:-1, :] > 0) & (pasti[1:, :] > 0) \
+            & (pasti[:-1, :] != pasti[1:, :])
         temu[:-1, :] |= beda
         temu[1:, :] |= beda
         temu_band = _dilasi(temu, r_border) if temu.any() \
@@ -268,6 +297,14 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
         m = lab == i
         tint = np.array(a["rgb"], np.float32)
         k = WASH_TINT_TERKUNCI * a["alpha"]
+        lunak = a.get("lunak")
+        if lunak is not None:
+            # tepi lembut; wilayah berbatas pasti tidak ditimpa
+            kena = (lunak > 0) & (_label_area(areas, (h, w))[1] == 0)
+            if k and kena.any():
+                kk = (k * lunak[kena])[:, None]
+                frame[kena] = frame[kena] * (1 - kk) + tint * kk
+            continue
         if k:
             frame[m] = frame[m] * (1 - k) + tint * k
         if not dunia and a["alpha"] > 0:
@@ -283,7 +320,8 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
     if temu_band.any():
         # garis temu ikut envelope area paling redup yang
         # menyentuhnya; alpha 0 = tidak ada border hantu
-        k_temu = min(a["alpha"] for a in areas)
+        k_temu = min(a["alpha"] for a in areas
+                     if a.get("lunak") is None)
         if k_temu > 0:
             frame[temu_band] = frame[temu_band] * (1 - k_temu) \
                 + np.array(TINTA_GARIS_TEMU, np.float32) * k_temu
@@ -430,12 +468,11 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
         areas = _validasi_area(areas)
     except ValueError as e:
         return [str(e)]
-    lab = np.zeros((h, w), np.int16)
-    for i, a in enumerate(areas, 1):
+    for a in areas:
         if a["mask"].shape != (h, w):
             return ["mask %r != frame; bukti piksel NOT MEASURED"
                     % a["negara"]]
-        lab[(lab == 0) & a["mask"]] = i
+    lab, pasti = _label_area(areas, (h, w))
     bebas = np.ones((h, w), bool)
     if sungai_mask is not None:
         bebas &= ~np.asarray(sungai_mask, dtype=bool)
@@ -447,6 +484,21 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
     galat = []
     for i, a in enumerate(areas, 1):
         m = lab == i
+        lunak = a.get("lunak")
+        if lunak is not None:  # perkiraan: tint mengikuti tepi lembut
+            isi = m & (pasti == 0) & bebas
+            if isi.sum() < 50:
+                galat.append("wash %r perkiraan terukur %d px < 50; tint "
+                             "NOT MEASURED" % (a["negara"], int(isi.sum())))
+                continue
+            k = (WASH_TINT_TERKUNCI * lunak[isi])[:, None]
+            harap = base[isi] * (1 - k) + np.array(
+                a["rgb"], np.float32) * k
+            med = float(np.median(np.abs(frame[isi] - harap)))
+            if med > 2.0:
+                galat.append("wash %r perkiraan piksel bukan tint lembut: "
+                             "median |selisih| %.1f" % (a["negara"], med))
+            continue
         galat += cek_cakupan_tint_mask(m, a["negara"])
         interior = _erosi(m, r_border + 2) & bebas
         if interior.sum() < 50:
@@ -467,7 +519,7 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
                     "dari blend deklarasi di atas base (§1M)"
                     % (a["negara"], med, p95))
         band = (_dilasi(m, r_border) & ~_erosi(m, r_border)
-                & ((lab == 0) | (lab == i)) & bebas)
+                & ((pasti == 0) | (pasti == i)) & bebas)
         if wash_level_dunia(frame_km):
             dalam = band & m
             if dalam.sum() >= 20:
@@ -500,12 +552,12 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
                        float(np.median(jarak))))
     if len(areas) >= 2 and not wash_level_dunia(frame_km):
         temu = np.zeros((h, w), bool)
-        beda = (lab[:, :-1] > 0) & (lab[:, 1:] > 0) \
-            & (lab[:, :-1] != lab[:, 1:])
+        beda = (pasti[:, :-1] > 0) & (pasti[:, 1:] > 0) \
+            & (pasti[:, :-1] != pasti[:, 1:])
         temu[:, :-1] |= beda
         temu[:, 1:] |= beda
-        beda = (lab[:-1, :] > 0) & (lab[1:, :] > 0) \
-            & (lab[:-1, :] != lab[1:, :])
+        beda = (pasti[:-1, :] > 0) & (pasti[1:, :] > 0) \
+            & (pasti[:-1, :] != pasti[1:, :])
         temu[:-1, :] |= beda
         temu[1:, :] |= beda
         if temu.any():

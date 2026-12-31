@@ -394,6 +394,11 @@ reference, not artwork to reuse for another person.
   pelat kosong di bawah. Wajah boleh terlihat dari samping, pilihan
   Skipper; tokoh yang sama memakai wajah dan busana yang sama di semua
   gambarnya. Kartu tegak layar penuh (variasi A) hanya isian sementara.
+- [LOCKED user 2026-12-31] Kartu tokoh tanpa halo: tidak ada
+  lingkaran cahaya, cakram, atau matahari di belakang kepala, di
+  model dan variasi mana pun (untuk tokoh Muslim bisa jadi bahan
+  komentar). Kartu lama yang berhalo diganti kartu baru; kartu dari
+  `dari-muse/kartu-tanpa-halo/` menang atas yang lama.
 - Menambah atau menukar kartu: simpan gambarnya tanpa diubah, lalu
   catat letaknya di MANIFEST dalam piksel gambar itu sendiri:
   `kotak_kartu.nama`, `kotak_kartu.deskripsi[]` satu kotak tiap baris,
@@ -436,8 +441,8 @@ reference, not artwork to reuse for another person.
   in light brown, deliberately NOT as firm/heavy as the first
   reference; colour kept slight — parchment cream, a dusty-rose
   wash, and faded tan only (saturated red, blue, bright gold, and
-  teal are removed, not merely muted); a pale sun halo behind the
-  figure; flowing curved lines cutting across the panel; a city
+  teal are removed, not merely muted); ~~a pale sun halo behind the
+  figure~~ (dicabut 2026-12-31, lihat di bawah); flowing curved lines cutting across the panel; a city
   skyline along the bottom; a ribbon plaque carrying the name.
   Specimen: `result/kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-panel-lengkung.png`
   (740×2448).

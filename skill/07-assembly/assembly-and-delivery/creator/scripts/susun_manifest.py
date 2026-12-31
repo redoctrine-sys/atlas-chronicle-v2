@@ -123,7 +123,7 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
           out, kind="ANIMATIC", nama=None):
     out = pathlib.Path(out).resolve()
     base = out.parent
-    rel = lambda p: os.path.relpath(pathlib.Path(p).resolve(), base)
+    rel = lambda p: pathlib.Path(os.path.relpath(pathlib.Path(p).resolve(), base)).as_posix()  # manifest_check membaca nama berkas gaya posix
     kurang = []
     sha = hashlib.sha256(pathlib.Path(naskah).read_bytes()).hexdigest()
     rows = mc.parse_locked_rows(pathlib.Path(naskah), 1.0)

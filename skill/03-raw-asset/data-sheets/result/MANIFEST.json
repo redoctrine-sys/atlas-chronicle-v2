@@ -1,11 +1,20 @@
 [
  {
   "name": "scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png",
-  "size": 3957796,
-  "sha256": "bef3a6348f143de01a4fde0d6c20d5ea70e64d4a8ba8faa919bc5b94988b46e1",
+  "size": 3758023,
+  "sha256": "6de2d7e4cf17c8a4c2c0c943f0ec3f1d98252a37f7f5f7c759fbff8ab9bc59c5",
   "licence": "Project-proprietary (generative artwork made for Atlas; font OFL 1.1 where rendered text appears)",
   "status": "locked — scroll peletakan 1 [LOCKED Skipper 2026-12-26 19:42 WIB]",
-  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/base-scroll-alpha.png"
+  "source": "~/workspace/your_files/data-sheet-scroll-border-geser80/base-scroll-alpha.png",
+  "catatan_kerja": {
+   "siapa": "Claude Sonnet",
+   "tanggal": "2026-12-31",
+   "diminta": "despill tepi pink aset terkunci (disetujui user 2026-12-31)",
+   "alat": "numpy + Pillow",
+   "cara": "piksel tepi semi-transparan dengan r-g>25 dan |b-g|<=10 (1978 piksel): r=g+25, b=g-15; alpha dan piksel lain tidak diubah. sha256 sebelumnya bef3a6348f143de01a4fde0d6c20d5ea70e64d4a8ba8faa919bc5b94988b46e1",
+   "versi_repo": "f1eb9cd20630",
+   "diperiksa": "detektor magenta_fringe + run_fixtures data-sheets"
+  }
  },
  {
   "name": "scroll-fact/20261226-baghdad-data-sheets-scroll-still-contoh-kota.png",

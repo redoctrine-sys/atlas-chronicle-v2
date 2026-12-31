@@ -77,6 +77,10 @@ One rule, one home: neighbouring folders are pointed at, not copied.
   carries "no text, no numerals, no writing, no signature, no
   letters, no inscriptions"; readable/pseudo text = FAIL;
   books/scrolls/letters closed, rolled, or too far.
+- [LOCKED user 2026-12-31] Permintaan gambar still disusun dengan
+  `creator/scripts/still_prompt.py` (`susun`), tidak diketik bebas;
+  `cek` menolak prompt tanpa kalimat wajib ST-04, daerah dan tahun,
+  daftar ST-19, atau yang memaksa semua orang dari belakang.
 - [LOCKED Skipper, date unknown] Per-still visual reference sheet
   before generation, each item sourced, unsourced items stay out of
   the prompt; one scene, one place, one time per still (ST-20).

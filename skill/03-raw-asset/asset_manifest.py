@@ -555,7 +555,14 @@ def daftar(a):
         galat.append("status harus diawali UJI atau LOCKED")
     if galat:
         return galat
-    with open(a.manifest, "w", encoding="utf-8") as fh:
+    # akhir baris berkas yang ada dipertahankan (Windows menulis CRLF
+    # dan seluruh manifest tampak berubah, 2026-12-31)
+    try:
+        with open(a.manifest, "rb") as fh:
+            akhir = "\r\n" if b"\r\n" in fh.read() else "\n"
+    except OSError:
+        akhir = "\n"
+    with open(a.manifest, "w", encoding="utf-8", newline=akhir) as fh:
         json.dump(data, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
     print("TERCATAT", nama, entri["sha256"][:12])

@@ -289,7 +289,9 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
                     "2026-12-28)" % (negara,
                                      hilang_mulai - penuh,
                                      hilang))
-        border_wajib = border_untuk_frame_km(frame_km)
+        # luas perkiraan selalu tint saja (tanpa garis batas tegas)
+        border_wajib = WASH_BORDER_DUNIA if entri.get("perkiraan") is True \
+            else border_untuk_frame_km(frame_km)
         if entri.get("border") != border_wajib:
             galat.append(
                 "wash %r border %r bukan %r untuk frame_km %r: "
@@ -356,7 +358,9 @@ def cek_deklarasi_wash(deklarasi, negara_wash, normalisasi=None,
     # bersama tinta gelap netral, bukan dua tinta berdampingan.
     if len(wajib) >= 2 or len(deklarasi) >= 2:
         for entri in deklarasi:
-            temu_wajib = garis_temu_untuk_frame_km(frame_km)
+            temu_wajib = WASH_GARIS_TEMU_DUNIA \
+                if isinstance(entri, dict) and entri.get("perkiraan") is True \
+                else garis_temu_untuk_frame_km(frame_km)
             if isinstance(entri, dict) and entri.get(
                     "garis_temu") != temu_wajib:
                 galat.append(

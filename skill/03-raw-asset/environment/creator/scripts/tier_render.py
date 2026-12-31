@@ -24,6 +24,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -112,8 +113,8 @@ NEGARA_ALIAS = {
     "georgia": ("georgia", "georgian", "georgians",
                 "kingdom of georgia"),
     "golden-horde": ("golden horde", "ulus of jochi"),
-    "goryeo": ("goryeo", "samhan"),
-    "iceland": ("iceland",),
+    "goryeo": ("goryeo", "samhan", "korea", "korean"),
+    "iceland": ("iceland", "icelanders"),
     "ilkhanate": ("ilkhanate", "il-khanate", "ilkhan", "ilkhans"),
     "latin": ("latin empire", "latin emperor", "latins"),
     "lithuania": ("lithuania", "lithuanian", "lithuanians"),
@@ -127,14 +128,91 @@ NEGARA_ALIAS = {
     "rum": ("sultanate of rum", "seljuk rum", "rum sultanate",
             "seljuks of rum"),
     "sicily": ("sicily", "kingdom of sicily"),
-    "song": ("song dynasty", "southern song", "song empire"),
+    "song": ("song dynasty", "southern song", "song empire", "song china",
+             "the song", "song city"),
     "teutonic": ("teutonic", "teutonic order"),
     "venice": ("venice", "venetian", "venetians",
                "republic of venice"),
+    # pihak naskah v3 (keputusan pengguna 2026-12-31: wash juga untuk
+    # wilayah yang batasnya perkiraan; wilayah_perkiraan.py)
+    "antioch": ("antioch", "principality of antioch"),
+    "armenia": ("armenia", "armenians"),
+    "bengal": ("bengal",),
+    "chagatai": ("chagatai", "chagatai khanate"),
+    "cilicia": ("cilicia", "cilician armenia",
+                "armenian kingdom of cilicia"),
+    "galicia": ("galicia", "galicia-volhynia"),
+    "kamarupa": ("kamarupa",),
+    "nicaea": ("nicaea", "nicaean empire"),
+    "poland": ("poland",),
+    "samogitia": ("samogitia", "samogitians", "samogitian"),
+    "yuan": ("yuan",),
 }
 _ALIAS_TO_CANON = {a: canon for canon, names in NEGARA_ALIAS.items()
                    for a in names}
 _ALIAS_TO_CANON.update({canon: canon for canon in NEGARA_ALIAS})
+
+
+# Nama penguasa = menyebut pihaknya (keputusan pengguna 2026-12-31).
+# (nama di kalimat, pihak, tahun awal, tahun akhir). Hanya pihak
+# penguasa itu sendiri dan hanya pada tahun ia memegangnya; kota dan
+# "his army" tidak dihitung.
+PENGUASA = (
+    ("genghis khan", "mongol", 1206, 1227),
+    ("great khan", "mongol", 1206, 1294),
+    ("möngke", "mongol", 1251, 1259),
+    ("kublai", "mongol", 1251, 1294),
+    ("ariq böke", "mongol", 1259, 1264),
+    ("hulagu", "mongol", 1251, 1265),
+    ("hulagu", "ilkhanate", 1260, 1265),
+    ("berke", "golden-horde", 1257, 1266),
+    ("alghu", "chagatai", 1260, 1266),
+    ("rukn al-din", "nizari", 1255, 1256),
+    ("al-musta'sim", "abbasid", 1242, 1258),
+    ("the caliph", "abbasid", 1242, 1258),
+    ("qutuz", "mamluk", 1259, 1260),
+    ("baybars", "mamluk", 1260, 1277),
+    ("an-nasir", "ayyubid", 1236, 1260),
+    ("henry iii", "england", 1216, 1272),
+    ("alfonso", "castile", 1252, 1284),
+    ("manfred", "sicily", 1250, 1266),
+    ("alexander nevsky", "novgorod", 1252, 1263),
+    ("daniel", "galicia", 1238, 1264),
+    ("david", "georgia", 1245, 1293),
+    ("mindaugas", "lithuania", 1236, 1263),
+    ("michael", "nicaea", 1259, 1282),
+    ("baldwin", "latin", 1228, 1261),
+    ("balban", "delhi", 1249, 1287),
+    ("hetum", "cilicia", 1226, 1270),
+    ("bohemond", "antioch", 1252, 1275),
+    ("yuzbak", "bengal", 1251, 1257),
+)
+
+
+def _ada(frasa, teks):
+    return re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(frasa), teks) is not None
+
+
+def pemicu_pihak(pihak, teks, tahun=None):
+    """Kata di `teks` yang menyebut `pihak` (alias, atau penguasanya
+    pada `tahun`); None bila tidak disebut. Tanpa tahun, nama penguasa
+    tidak berlaku."""
+    t = " ".join(str(teks or "").replace("\u2019", "'").split()).lower()
+    if pihak == "yuan" and isinstance(tahun, int) and tahun < 1271:
+        return None  # "the lands later called Yuan": belum ada pihaknya
+    for a in NEGARA_ALIAS.get(pihak, ()):
+        if _ada(a, t):
+            return a
+    if isinstance(tahun, int):
+        for nama, p, a0, a1 in PENGUASA:
+            if p == pihak and a0 <= tahun <= a1 and _ada(nama, t):
+                return nama
+    return None
+
+
+def pihak_disebut(teks, tahun=None):
+    """Id pihak yang disebut kalimat (nama pihak atau nama penguasanya)."""
+    return [c for c in NEGARA_ALIAS if pemicu_pihak(c, teks, tahun)]
 
 
 def canonical_negara(name):

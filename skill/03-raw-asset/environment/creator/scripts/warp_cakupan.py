@@ -52,10 +52,18 @@ def warp_panel(im, anchor, scale, target_anchor, size):
     """Warp panel ke kanvas transparan; luar panel alpha=0."""
     w, h = size
     nw, nh = max(1, round(w * scale)), max(1, round(h * scale))
-    big = im.convert("RGBA").resize((nw, nh), Image.LANCZOS)
     canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    canvas.paste(big, (round(target_anchor[0] - anchor[0] * scale),
-                       round(target_anchor[1] - anchor[1] * scale)))
+    ox = round(target_anchor[0] - anchor[0] * scale)
+    oy = round(target_anchor[1] - anchor[1] * scale)
+    x0, y0, x1, y1 = max(0, ox), max(0, oy), min(w, ox + nw), min(h, oy + nh)
+    if x1 > x0 and y1 > y0:
+        # hanya bagian yang tampil yang diperbesar (box=), bukan seluruh
+        # panel lalu dipotong: hasil sama, piksel dihitung 2 bukan 20 juta
+        sx, sy = im.width / nw, im.height / nh
+        canvas.paste(im.convert("RGBA").resize(
+            (x1 - x0, y1 - y0), Image.LANCZOS,
+            box=((x0 - ox) * sx, (y0 - oy) * sy,
+                 (x1 - ox) * sx, (y1 - oy) * sy)), (x0, y0))
     return canvas
 
 

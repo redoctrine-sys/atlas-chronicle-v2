@@ -107,8 +107,9 @@ hold, NOT MEASURED is never PASS.
   "Kunci kelimanya sesuai saranmu" vonis 1] Episode 2+ final:
   1920x1080, 16:9, **24 fps** (`fps` wajib 24, konstanta
   tunggal `model_30s.FPS_KANONIK` environment; 30 fps lama
-  superseded), rendered natively at 1080p. Test/QC renders:
-  960x540 only. Jalur renderer sah ep2+ `jalur_renderer:
+  superseded), rendered natively at 1080p. Test (UJI)
+  renders: 1920x1080 like final; no downscaled test renders (decided
+  by the user 2026-12-31, replaces "960x540 only"). Jalur renderer sah ep2+ `jalur_renderer:
   "render_frame_peta.py"` [vonis 2]; engine v1 hanya
   riwayat/episode 1, segmen ep2+ dari jalur v1 ditolak
   assembly (gate `manifest_check.py`/`assembly_qc.py` item
@@ -566,3 +567,16 @@ subtitle burn-in kartu berbingkai berbayang dari format: `border_px` + `border_c
   "satu kartu utuh rata seperti 30s", bukan kunci yang sudah ada.
 
 Model prolog terkunci 2026-12-28 15:13 WIB ("Kunci ini. Perbaiki reponya juga jika ada", sha 18b48f32): kartu subtitle 28 px satu kesatuan di assembly 07 terkunci. Canonical: environment-rules.
+
+## Render uji = lembar kontak [LOCKED user 2026-12-31]
+
+- Uji bawaan adalah lembar kontak per blok, bukan video
+  (`creator/scripts/lembar_uji.py`, dipakai `render_blok.py` mode
+  uji). Video hanya bila diminta (`--video`) atau `--mode final`.
+- Frame dipilih menurut shot, bukan jarak waktu: tiap gambar, peta,
+  kartu, atau grafik baru, dan tiap perubahan di dalam beat (wash
+  menyala, nama atau kutipan muncul, kamera berhenti) punya frame
+  sesudah perubahannya, plus frame akhir. Shot pendek tidak dilewati.
+- Digambar kode yang sama pada 1920x1080, dikecilkan saat dijajarkan.
+  Tiap beat memuat kode, detik, teks VO, dan tanda mesin (BEKU, WASH
+  DIBUANG, LABEL HILANG, TIDAK DIGAMBAR).

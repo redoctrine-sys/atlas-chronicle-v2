@@ -1,6 +1,13 @@
 # Changelog — story-and-shots
 
 
+## [2.36.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; keputusan user 2026-12-31.
+- What: gate membandingkan wash rencana dengan yang terpasang (FAIL bila hilang tanpa alasan, PERINGATAN berhitung di atas laporan bila beralasan); mask perkiraan wajib cocok dengan deklarasinya; chip tahun wajib di dalam TAHUN baris naskah.
+- Why: wash hilang diam-diam dan chip 1251 muncul di baris 1258.
+- Tests: review-qc/tests/test_wash_dan_tahun.py.
+
 ## 2026-12-30 still berulang dan orientasi antarwilayah
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30.

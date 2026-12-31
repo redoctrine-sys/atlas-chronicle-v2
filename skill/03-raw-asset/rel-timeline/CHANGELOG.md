@@ -1,6 +1,12 @@
 # Changelog — rel-timeline
 
 
+## [1.14.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; keputusan user 2026-12-31 (termasuk ubah aturan terkunci).
+- What: label layar PROLOGUE / PART n / EPILOGUE; kartu blok 7 (Tunis) dan 9 (Sri Lanka) dibuang dari data karena tidak ada di naskah v3.0.0; tahun sumber disamakan dengan v3.0.0; collage v1.7.0; v1.6.0 dipertahankan (`collage_lama`) untuk plan naskah lama.
+- Why: "BLOK" adalah istilah produksi berbahasa Indonesia.
+
 ## 2026-12-30 still pembuka 2 detik, sisa JN di atas peta
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "Setuju".

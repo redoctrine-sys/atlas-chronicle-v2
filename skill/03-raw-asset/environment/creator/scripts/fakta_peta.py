@@ -374,8 +374,9 @@ def peta_laut(panel_rgb):
         ImageFilter.GaussianBlur(2)), float)
     m = np.abs(a - np.array(WARNA_LAUT)).max(axis=2) < 14
     m = Image.fromarray((m * 255).astype("uint8"))
-    return np.asarray(m.filter(ImageFilter.MinFilter(9))
-                      .filter(ImageFilter.MaxFilter(9))) > 0
+    import cv2  # sama dengan MinFilter(9) lalu MaxFilter(9), ~50x lebih cepat
+    inti = np.ones((9, 9), np.uint8)
+    return cv2.dilate(cv2.erode(np.asarray(m), inti), inti) > 0
 
 
 def laut_di_ruas(r, panels, tepi=0.02):

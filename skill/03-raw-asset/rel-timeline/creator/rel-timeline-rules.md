@@ -119,7 +119,7 @@ and `...-collage-gabungan-v1.2.0.png`.
 - [LOCKED 2026-12-26; tile prolog diperbarui Skipper
   2026-12-27 14:19 WIB] One tile per script part: prologue +
   blocks + epilogue ("sesuai dengan blok+epilog+prolog"), each
-  labelled PROLOG / BLOK n / EPILOG; parts deleted from the
+  labelled PROLOGUE / PART n / EPILOGUE (changed 2026-12-31, approved by the user; arcs stay as rail colours and arc names); parts deleted from the
   script get no still. Baghdad v2.9: 1 + 22 + 1 = 24 entri (23 still + 1 tile peta prolog)
   (Blok 7 and 9 deleted, numbering jumps 6 to 8 to 10). The
   script reads the parts from the script file and refuses to

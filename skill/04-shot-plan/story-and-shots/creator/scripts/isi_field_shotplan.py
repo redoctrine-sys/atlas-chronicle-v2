@@ -39,7 +39,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "environment" / "creator"
                        / "scripts"))
-from tier_render import NEGARA_ALIAS
+from tier_render import pihak_disebut
 
 FUNGSI_DARI_KELUARGA = {"tokoh": "siapa", "relasi": "hubungan-keluarga",
                         "klaim-banding": "angka-diperselisihkan",
@@ -145,8 +145,7 @@ def isi(manifest, assets=None, mask_kosong=False, furniture_baku=False,
                 report.append(f"{k}: jangkar_lokasi BELUM TERISI "
                               "(jenis jangkar pilihan perencana §1B)")
         if b.get("negara_vo") is None:
-            found = [canon for canon, names in NEGARA_ALIAS.items()
-                     if any(word_in(a, b.get("vo")) for a in names)]
+            found = pihak_disebut(b.get("vo"), b.get("tahun_layar"))
             b["negara_vo"] = found
             report.append(f"{k}: negara_vo <- pindai alias VO ({found})")
         if b.get("mask") is None:

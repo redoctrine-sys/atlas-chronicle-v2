@@ -381,7 +381,7 @@
   "size": 1169610,
   "sha256": "543c14f0a4cb468e4d22f80b4684defcda83ea0dd29dd90af2116c4e49735847",
   "licence": "Project-proprietary (own generated artwork); tile prolog panel world DEM Mercator murni palet v4 UJI own render from AWS Terrain Tiles Terrarium DEM (atribusi Terrarium: Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration) + Natural Earth rivers public domain, attribution mandatory (environment MANIFEST/meta panel)",
-  "status": "test — render collage v7 tile PROLOG panel world DEM Mercator murni palet v4 UJI yang sama dengan P-02 (bukan still P02, Skipper 2026-12-27 14:19; samakan P-R ke Mercator, Skipper 2026-12-28 10:37), menunggu vonis Skipper; model v7 LOCKED tidak berubah; panel tile UJI belum vonis mata, bukan aset terkunci",
+  "status": "test: digantikan v1.7.0 untuk naskah v3.0.0 (label BLOK n, masih memuat blok 7 dan 9); dipertahankan untuk plan naskah lama, penghapusan menunggu user",
   "source": "rel_timeline_collage.py --world-map environment/result/base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png (DEM Terrarium murni palet v4 UJI, sha256 a8cb1d9c4c94fe55110f7a3e8236696832ee29a800a61756d8809aedab5f7a69; menggantikan Robinson palet-v4-world lama khusus tile prolog P-R, aset environment terkunci itu tidak dihapus), layer terkunci result/, still-card blok+epilog"
  },
  {
@@ -389,7 +389,41 @@
   "size": 4926573,
   "sha256": "f9f9b8f8182fce74c1a852c3e17f6f2ac1e5b01d085a572b2d4e20569e8eb1a7",
   "licence": "Project-proprietary (own generated artwork); tile prolog panel world DEM Mercator murni palet v4 UJI own render from AWS Terrain Tiles Terrarium DEM (atribusi Terrarium: Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration) + Natural Earth rivers public domain, attribution mandatory (environment MANIFEST/meta panel)",
-  "status": "test — render collage v7 tile PROLOG panel world DEM Mercator murni palet v4 UJI yang sama dengan P-02 (bukan still P02, Skipper 2026-12-27 14:19; samakan P-R ke Mercator, Skipper 2026-12-28 10:37), menunggu vonis Skipper; model v7 LOCKED tidak berubah; panel tile UJI belum vonis mata, bukan aset terkunci",
+  "status": "test: digantikan v1.7.0 untuk naskah v3.0.0 (label BLOK n, masih memuat blok 7 dan 9); dipertahankan untuk plan naskah lama, penghapusan menunggu user",
   "source": "rel_timeline_collage.py --world-map environment/result/base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png (DEM Terrarium murni palet v4 UJI, sha256 a8cb1d9c4c94fe55110f7a3e8236696832ee29a800a61756d8809aedab5f7a69; menggantikan Robinson palet-v4-world lama khusus tile prolog P-R, aset environment terkunci itu tidak dihapus), layer terkunci result/, still-card blok+epilog"
+ },
+ {
+  "name": "collage/20261231-baghdad-rel-timeline-collage-alpha-v1.7.0.png",
+  "size": 1199150,
+  "sha256": "2d1566a4e55032156af99acc1f2399d569cb505ca939a38a03586834c84053a9",
+  "licence": "Project-proprietary (own generated artwork); tile prolog panel world DEM Mercator murni palet v4 UJI own render from AWS Terrain Tiles Terrarium DEM (atribusi Terrarium: Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration) + Natural Earth rivers public domain, attribution mandatory (environment MANIFEST/meta panel)",
+  "status": "test: label PROLOGUE/PART n/EPILOGUE, kartu blok 7 dan 9 dibuang (naskah v3.0.0), menunggu vonis user; model v7 tidak berubah",
+  "source": "rel_timeline_collage.py, naskah v3.0.0, data episode-02 2026-12-31; menggantikan v1.6.0",
+  "catatan_kerja": {
+   "siapa": "Claude Sonnet",
+   "tanggal": "2026-12-31",
+   "diminta": "label timeline PROLOGUE / PART n / EPILOGUE",
+   "alat": "rel_timeline_collage.py",
+   "cara": "rel_timeline_collage.py --naskah <naskah v3.0.0> --stills result/still-card --bg result/rel-background/20261226-*.webp --wash result/wash/*.webp --judul result/title/*.webp",
+   "versi_repo": "f1eb9cd20630",
+   "diperiksa": "gambar gabungan dilihat: 24 entri, label benar"
+  }
+ },
+ {
+  "name": "collage/20261231-baghdad-rel-timeline-collage-gabungan-v1.7.0.png",
+  "size": 4783188,
+  "sha256": "067a91bfe05d40b1a4c11b3e7ef0af82debc5464039d4bc7ef7befa0af4d9939",
+  "licence": "Project-proprietary (own generated artwork); tile prolog panel world DEM Mercator murni palet v4 UJI own render from AWS Terrain Tiles Terrarium DEM (atribusi Terrarium: Mapzen; Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers; United States 3DEP and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration) + Natural Earth rivers public domain, attribution mandatory (environment MANIFEST/meta panel)",
+  "status": "test: label PROLOGUE/PART n/EPILOGUE, kartu blok 7 dan 9 dibuang (naskah v3.0.0), menunggu vonis user; model v7 tidak berubah",
+  "source": "rel_timeline_collage.py, naskah v3.0.0, data episode-02 2026-12-31; menggantikan v1.6.0",
+  "catatan_kerja": {
+   "siapa": "Claude Sonnet",
+   "tanggal": "2026-12-31",
+   "diminta": "label timeline PROLOGUE / PART n / EPILOGUE",
+   "alat": "rel_timeline_collage.py",
+   "cara": "rel_timeline_collage.py --naskah <naskah v3.0.0> --stills result/still-card --bg result/rel-background/20261226-*.webp --wash result/wash/*.webp --judul result/title/*.webp",
+   "versi_repo": "f1eb9cd20630",
+   "diperiksa": "gambar gabungan dilihat: 24 entri, label benar"
+  }
  }
 ]

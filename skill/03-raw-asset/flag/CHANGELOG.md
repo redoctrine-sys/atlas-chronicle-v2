@@ -1,5 +1,11 @@
 # Changelog — flag
 
+## [2.4.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6.
+- What: gate flag anakronistik tidak menilai `wash_rencana`/`wash_dibuang` (catatan pihak yang tidak digambar).
+- Why: B24-08 ditolak karena mencatat wash Yuan yang dibuang.
+
 ## [2.4.1] - 2026-12-29
 
 - Who: Claude Sonnet, perintah Skipper 2026-12-29 03:31 WIB: "Terapkan perbaikan tanpa vonis, review Sonnet sekali, lalu push". Tanpa commit/push oleh lane ini.

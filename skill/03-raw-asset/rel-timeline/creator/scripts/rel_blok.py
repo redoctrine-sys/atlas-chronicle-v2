@@ -214,7 +214,9 @@ def cek_nama_ref(ep, n, timeline=None, tile=None):
     """Ref/path berupa nama file wajib milik data episode ep."""
     galat = []
     if _teks(timeline) and timeline.lower().endswith(".png") \
-            and os.path.basename(timeline) != ep["collage"]:
+            and os.path.basename(timeline) != ep["collage"] \
+            and os.path.basename(timeline) not in ep.get("collage_lama", []):
+        # collage_lama: plan naskah lama tetap bisa dinilai ulang
         galat.append("timeline %r bukan collage %s episode %s"
                      % (timeline, ep["collage"], ep["episode_id"]))
     if _teks(tile) and tile.lower().endswith(".png"):

@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; keputusan user 2026-12-31.
+- What: render uji tetap 1920x1080 seperti final (aturan "960x540 only" dicabut). Label pojok UJI pindah ke kanan atas. `vo_file` ditulis bergaya posix sehingga manifest_check lolos di Windows.
+- Why: cap UJI menimpa tag "AI generated"; susun_manifest selalu FAIL di Windows.
+- Tests: tests/test_assembly_ep2.py.
+
 ## [2.19.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 17:31 WIB, "boleh" atas "Dua aturan lamamu bertentangan dengan gaya ini: suara tempat wajib ada, dan musik harus jauh lebih pelan. Kalau musiknya cocok, boleh dua aturan itu kuganti dengan gaya A2?".

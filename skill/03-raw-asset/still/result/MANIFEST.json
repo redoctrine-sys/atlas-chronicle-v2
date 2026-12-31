@@ -1906,5 +1906,680 @@
       "diperiksa": "Claude: dilihat utuh 2026-12-30, raja profil menghadap baron, tanpa salib/huruf"
     },
     "gambar_ai": true
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b1-03-kartu-mendatar-berke-tanpa-halo-UJI.png",
+    "size": 4534264,
+    "sha256": "1d3ed2e84ba6c5f18a8ed1fe15aac1d88061d821a98b61d4260a4a976634d6d2",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b1-03-kartu-mendatar-berke-UJI.png sha256 8353dbcaa2f1bccf18bf187b2c4c34d4c6c40c39210ce4c91c69cc45743f93de",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b1-05-kartu-mendatar-mongke-tanpa-halo-UJI.png",
+    "size": 4195352,
+    "sha256": "12748ddbb04d7d7d1051782c6e747f36f5b95d0cc81ed0595809aae91c9e51ec",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b1-05-kartu-mendatar-mongke-UJI.png sha256 6b74f6486342ea0cdad1ec882bcaecfee4a48aa482d8bcb7bb716c5d8446c517",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b10-01-kartu-mendatar-balban-v2-tanpa-halo-UJI.png",
+    "size": 4348953,
+    "sha256": "c76c5e0e6cd8386642067d7f6aee12fbcfab50c92bf503c5caeaf65bf14cca32",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b10-01-kartu-mendatar-balban-v2-UJI.png sha256 641650089675bb9645a9b68c969af5277fa48c166ad38c6ca0e8201673bb50fb",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b10-08-kartu-mendatar-yuzbak-tanpa-halo-UJI.png",
+    "size": 4210487,
+    "sha256": "d5cf3014449dd4fa623b58fc40fda2fa099f9d3065c3e6e430010bb4a240814f",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b10-08-kartu-mendatar-yuzbak-UJI.png sha256 f745b931a620df6a006089f17bf8b7f7f1f79d2e44893b802c8a87298820346d",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b11-04-kartu-mendatar-vasili-v2-tanpa-halo-UJI.png",
+    "size": 4324793,
+    "sha256": "efd19ed30f7705267db54176409334f5854d03cf9416cbb6b06d38863d4b29e9",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b11-04-kartu-mendatar-vasili-v2-UJI.png sha256 d14812bc7a4e260616e6fa481d00a670d4eb5c5eaae8f7562d9bcb439ac6d595",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b11-05-kartu-mendatar-alexander-nevsky-tanpa-halo-UJI.png",
+    "size": 4135431,
+    "sha256": "8163cdda69eb6ba22517f8d98428f308fd4edfd0846fbc02d2c3c9631aab77dd",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b11-05-kartu-mendatar-alexander-nevsky-UJI.png sha256 bce65fb858190cfa4ffc228455f4fad340b3682b8c54099a63dbd4b286043b1a",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b12-02-kartu-mendatar-mindaugas-tanpa-halo-UJI.png",
+    "size": 4340901,
+    "sha256": "a7cfeecd8bc2411e3298d330c9eda879008c5d03e9e136d4b61a186bc2bd7049",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b12-02-kartu-mendatar-mindaugas-UJI.png sha256 ead68e4d7d6e9d09a4caf78615763aaaf60c2262a990f3cd73bef26e2ed18ae4",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b12-04-kartu-mendatar-daniel-galicia-v2-tanpa-halo-UJI.png",
+    "size": 4073018,
+    "sha256": "2621ddcf92f59025d5946695b385d52bf773cbce46f6882da24b955c633d932b",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b12-04-kartu-mendatar-daniel-galicia-v2-UJI.png sha256 35c44c98e7154068fa3554fc47a4460850afa5f984334158210c0623f135fda4",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b14-02-kartu-mendatar-ariq-boke-tanpa-halo-UJI.png",
+    "size": 3893565,
+    "sha256": "a70491b4d5968e3ee4c8479eb0a11df0433440e48b92ed4ac3433b86a00e554f",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b14-02-kartu-mendatar-ariq-boke-UJI.png sha256 5ff57e6e841a884c5e298953d240dacb755365f5721e1c1d4cabba5a11b633ef",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b14-04-kartu-mendatar-jia-sidao-tanpa-halo-UJI.png",
+    "size": 4190967,
+    "sha256": "20b3d52f63de15c42de3462d16a9f02c8ac07cce892f8807e82f7cd80afb0f43",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b14-04-kartu-mendatar-jia-sidao-UJI.png sha256 9871c2a3f4e368b7f3e569f4c797963260953b9a579ce8b72bf750335f926ecb",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b15-01-kartu-mendatar-an-nasir-yusuf-tanpa-halo-UJI.png",
+    "size": 4206859,
+    "sha256": "da7a5620fba23240debdbdfe1fd34b978bc00c87fab7d9dfffa92930097e19f0",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b15-01-kartu-mendatar-an-nasir-yusuf-UJI.png sha256 3d29d98150bc69dd98648e7da5ab24bdb716614d2420c80940be5cd4321f3d95",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b15-04a-kartu-mendatar-hetum-tanpa-halo-UJI.png",
+    "size": 4237205,
+    "sha256": "2996b04e4ed0a84d087105108f2cacb53d901557c568668bbfeb9ac71acd09a4",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b15-04a-kartu-mendatar-hetum-UJI.png sha256 68293f64c785f831e3b8e07568134edaf5e924b6439496e4c0afd8b276fa38ad",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b15-04b-kartu-mendatar-bohemond-tanpa-halo-UJI.png",
+    "size": 4354112,
+    "sha256": "6299f5aac2c23135ee353ef356041451e376dd5c21a6debe6b2b120074367384",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b15-04b-kartu-mendatar-bohemond-UJI.png sha256 7e8e36bd5f1d13d26ae4fe0eca338e31910a93f26ca38e0cce015ff352391d83",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b16-09-kartu-mendatar-kitbuqa-tanpa-halo-UJI.png",
+    "size": 4170693,
+    "sha256": "8b23b127803c4cb69a654d71345921bcb6928aea0d4f1e1fdbda409df0c73c07",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b16-09-kartu-mendatar-kitbuqa-UJI.png sha256 427e8e7628f386a418f7864b95a7b06611045636521a7ed43529777edb4e73c1",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b16-10a-kartu-mendatar-baybars-v2-tanpa-halo-UJI.png",
+    "size": 4338433,
+    "sha256": "b7d7d476215041d0e40c15ade392a189cee7e9252b119b87f4d51b6c4e51776e",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b16-10a-kartu-mendatar-baybars-v2-UJI.png sha256 735eb979fa09a2e7cc8b4b7fc7df17260a39be91c6935105b00ba68b211850aa",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b17-01-kartu-mendatar-strategopoulos-tanpa-halo-UJI.png",
+    "size": 4606580,
+    "sha256": "3eb7aba927b32c03366b8658bf43a13a6c1bfd7bbf05582d399a8b68dc5ab5be",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b17-01-kartu-mendatar-strategopoulos-UJI.png sha256 1a23446f606806a2745ae3dae6546014d127b25397702d7a89d30c40587acc5d",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b17-15-kartu-mendatar-john-iv-tanpa-halo-UJI.png",
+    "size": 4253911,
+    "sha256": "c5586f25cb48e0d2400ee494740fe66358b3c1919461bf1ee49422807c264dbe",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b17-15-kartu-mendatar-john-iv-UJI.png sha256 cc8162874d1bd1bb5e0417ab596b9962ce9914953a616cda558726c2b8e04138",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b19-04-kartu-mendatar-orghana-tanpa-halo-UJI.png",
+    "size": 4514405,
+    "sha256": "6d738afe287cae5a69a54a75bb3f688a18d6deea773ba5d1a7b486d7089aa638",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b19-04-kartu-mendatar-orghana-UJI.png sha256 2d221fd8f6b07ef05ab6cea05ad9a510623f51b1c700f101b5913f25f0624fe2",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b19-05-kartu-mendatar-alghu-tanpa-halo-UJI.png",
+    "size": 4507681,
+    "sha256": "5727ff917ca0add6693356c55786ab8ffc3ec5422b21bc0e64a148acd809a614",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b19-05-kartu-mendatar-alghu-UJI.png sha256 3f6e131fe04d79ce41f42c164cc3df6bd1be66a8aefcc6a579a8a571a6f112ba",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b2-05-kartu-mendatar-kublai-tanpa-halo-UJI.png",
+    "size": 4407797,
+    "sha256": "e64c1a4de3fe148b82dbdbcbbca848e7a2fa6312e88609aec88fbe51e6cdd57a",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b2-05-kartu-mendatar-kublai-UJI.png sha256 1833a734dc34950bd3844c9eea995e83fc80413449931e6f34ca784c70ce9a9c",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b22-03-kartu-mendatar-bocca-abati-tanpa-halo-UJI.png",
+    "size": 4557669,
+    "sha256": "820a98a01ca3b72e4d14124d596e3c33b88acc608ecd6d4df64d19842fd7cb3e",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b22-03-kartu-mendatar-bocca-abati-UJI.png sha256 b73f287d1208c1d8dea1d46f887d0f3878bc3d4a09aeb7035849a54b7061b4e4",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b22-08-kartu-mendatar-charles-anjou-tanpa-halo-UJI.png",
+    "size": 4468424,
+    "sha256": "213a5ca092243da541c40cff9a2ee4b50af5c99a6407ad5d84550d98c0251923",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b22-08-kartu-mendatar-charles-anjou-UJI.png sha256 2cb675f149dc4044541bdf6f3188bc08972fc6bafa98af9225820851e9220c66",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b3-02-kartu-mendatar-al-tusi-v2-tanpa-halo-UJI.png",
+    "size": 4407047,
+    "sha256": "002d31382f64cd2ea8056c9f95f492c25cea4dbf8a864a0451cf01b419acc496",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b3-02-kartu-mendatar-al-tusi-v2-UJI.png sha256 fab30f9f979197f2db2d7ad882ed56d1f4bd2f7ef2d99e750ea8a469b7b5b170",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b3-04-kartu-mendatar-rukn-al-din-tanpa-halo-UJI.png",
+    "size": 4521557,
+    "sha256": "055f5ea8b1bf67bbdec5c17d2a96466412b9339a624edb9decc5ef07f6e6f9d9",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b3-04-kartu-mendatar-rukn-al-din-UJI.png sha256 16262746a1022df86487cd2892ea3c570240012e14e93b65caa6688a2f0977a5",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
+  },
+  {
+    "name": "scene-still/20261231-baghdad-still-episode-1258-v3-b8-03-kartu-mendatar-uriyangkhadai-tanpa-halo-UJI.png",
+    "size": 4601806,
+    "sha256": "3477d5bd7bddfecda2d067d886263a9697d9197ee145a5b7770502edbb6c1185",
+    "licence": "AI generated (project)",
+    "status": "UJI: menunggu vonis Skipper",
+    "source": "atlas-titipan dari-muse/kartu-tanpa-halo",
+    "catatan_kerja": {
+      "siapa": "Muse (edit lokal); Claude Sonnet (daftar)",
+      "tanggal": "2026-12-31",
+      "diminta": "hapus halo belakang kepala (keputusan user)",
+      "alat": "inpainting lokal pada PNG lama, tanpa generate ulang",
+      "cara": "hanya area halo berubah (diperiksa koordinator dengan mata dan selisih piksel); asal scene-still/20261231-baghdad-still-episode-1258-v3-b8-03-kartu-mendatar-uriyangkhadai-UJI.png sha256 c06655c77ba257e1aec70c65cd899c4621da63605ea483d5e343f8bcbce9b0a5",
+      "versi_repo": "f1eb9cd20630",
+      "diperiksa": "koordinator: mata + selisih piksel"
+    },
+    "gambar_ai": true,
+    "label_ai": {
+      "teks": "AI generated",
+      "kotak": [
+        1740,
+        1085,
+        2040,
+        1145
+      ]
+    }
   }
 ]

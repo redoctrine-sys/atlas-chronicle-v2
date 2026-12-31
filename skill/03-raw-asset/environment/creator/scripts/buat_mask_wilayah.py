@@ -16,7 +16,10 @@ dibuang (koreksi render world 1258, render_peta_dunia_1258.py).
 Pemetaan id kanonik (tier_render.NEGARA_ALIAS, 18 pihak Baghdad)
 ke Name Cliopatria ada di PETA_NAMA di bawah. Pihak tanpa poligon
 pada irisan itu TIDAK dibuatkan mask dan dicatat BELUM ADA di
-metadata (jangan karang poligon):
+metadata. Skrip ini hanya memakai poligon Cliopatria; pihak yang
+belum ada diberi area PERKIRAAN oleh wilayah_perkiraan.py lewat
+buat_mask_panel.py (keputusan user 2026-12-31, mengganti "jangan
+karang poligon"):
 - byzantium: "Byzantine Empire" tidak ada 1227-1278 di Cliopatria;
   "Nicaean Empire" adalah polity terpisah dan render world 1258
   melarang label Byzantine tampil 1258, jadi tidak diganti nama.
@@ -126,6 +129,11 @@ PETA_NAMA = {
     "rum": "Sultanate of Rum",
     "song": "Southern Song",
     "teutonic": "Teutonic Order",
+    "antioch": "Principality of Antioch",
+    "cilicia": "Armenian Kingdom of Cilicia",
+    "lithuania": "Grand Duchy of Lithuania",
+    "nicaea": "Nicaean Empire",
+    "norway": "Old Kingdom of Norway",
 }
 BELUM_ADA_ALASAN = {
     "byzantium": "\"Byzantine Empire\" absent 1227-1278 in Cliopatria; "

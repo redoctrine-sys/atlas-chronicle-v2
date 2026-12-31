@@ -248,7 +248,10 @@ wording below (episode-1 v4 lock stands for ep1 only).
   (`tier_render.check_mask_gate`, alias table of the 18 locked
   Baghdad parties in the same script; wired into the shot-plan
   gate 2026-12-26: map beats declare `negara_vo[]`/`mask[]`,
-  undeclared HELDs at render). Subject/vassal named in VO
+  undeclared HELDs at render). [LOCKED user 2026-12-31] A ruler's
+  name counts as naming that ruler's own polity, in the years of
+  their rule only (one table: `tier_render.PENGUASA`); cities and
+  "his army" do not count. Subject/vassal named in VO
   still must have mask + colour + label (§3). Baghdad masks
   entered `result/mask/` 2026-12-26, status `TEST`
   (`status_kunci:"TEST"`) — keputusan statusnya terkunci
@@ -1289,10 +1292,16 @@ so the checker is a gate, not an orphan (review Opus
   vonis 5); snapshot polygons
   are not exact-year borders. Attribution required wherever the
   masks are used: "Map data: Cliopatria (Seshat Global History
-  Databank), CC BY 4.0 — borders approximate". A BELUM ADA polity
-  gets no invented mask or wash (label power tidak mengarang
-  batas, §1M); the gap is declared, not
-  papered over. Contoh hasil (sheet bukti builder, grid mask
+  Databank), CC BY 4.0 — borders approximate". [LOCKED user
+  2026-12-31, replaces "a BELUM ADA polity gets no invented mask or
+  wash"] A territory whose extent is uncertain is still washed,
+  using an approximate area: `scripts/wilayah_perkiraan.py` states
+  the anchors, source and years per polity; the mask and the shot
+  plan are marked `perkiraan`, the area is clipped to land, and it
+  has a soft edge with no border line. A planned wash that is not
+  installed fails the shot-plan gate, or is counted and printed at
+  the top of the report when the plan records why
+  (`wash_rencana` / `wash_dibuang`). Contoh hasil (sheet bukti builder, grid mask
   irisan 1258) dilampirkan atas perintah Skipper 2026-12-26
   22:16–22:17 WIB ("Ini lampirkan juga" / "Iya push"):
 

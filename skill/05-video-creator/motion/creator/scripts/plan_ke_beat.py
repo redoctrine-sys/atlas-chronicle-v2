@@ -800,6 +800,9 @@ class Adapter:
             area = {"negara": negara, "rgb": list(w["rgb"]),
                     "mask": path, "mask_ref": mr["ref"],
                     "mask_geo": geo,
+                    **({"perkiraan": True}
+                       if isinstance(_e, dict) and _e.get("perkiraan")
+                       else {}),
                     "tahun_mask": mr.get("tahun"),
                     "kata_pemicu_wash":
                         mr.get("kata_pemicu_wash"),
@@ -1305,9 +1308,13 @@ class Adapter:
             "asal_aset": asal})
         # Kotak tahun: tidak ada selama timeline (di sana judul episode
         # berada di tempat kotak itu), lalu tahun blok sejak kartu mulai
-        # membuka. Tahun = tahun_layar pertama di plan blok ini.
-        tahun = next((b["tahun_layar"] for b in self.plan.get("beats") or []
-                      if b.get("tahun_layar") is not None), None)
+        # membuka. Tahun = tahun_layar kartu ini; tanpa itu, tahun_layar
+        # pertama di plan blok ini.
+        tahun = beat.get("tahun_layar")
+        if tahun is None:
+            tahun = next((b["tahun_layar"]
+                          for b in self.plan.get("beats") or []
+                          if b.get("tahun_layar") is not None), None)
         kepala["chip"] = [] if tahun is None else [{
             "detik": rel_blok.detik_chip(rel["fase"]),
             "teks": str(tahun), "tahun_berubah": False}]
@@ -2365,7 +2372,9 @@ class Adapter:
                              float(z["mulai_detik"]),
                          "durasi_detik":
                              float(z["durasi_detik"]),
-                         **({"gerak": "tahan"} if tahan else {})},
+                         **({"gerak": "tahan"} if tahan else {}),
+                         **({"hanyut_sampai_detik": float(z["hanyut_sampai_detik"])}
+                            if z.get("hanyut_sampai_detik") else {})},
                 "durasi_detik": float(beat["durasi_detik"]),
                 "world_furniture": wf,
                 "cek_sonnet_1_9": not gagal,

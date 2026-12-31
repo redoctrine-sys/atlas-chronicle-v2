@@ -1,6 +1,14 @@
 # Changelog — still
 
 
+## [4.11.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; keputusan user 2026-12-31.
+- What: `creator/scripts/still_prompt.py` menyusun permintaan gambar dari aturan dan menolak prompt tanpa kalimat wajib ST-04, daerah+tahun, daftar tanpa-teks ST-19, atau yang memaksa semua orang dari belakang. Profil samping tetap boleh (ST-13, tidak berubah).
+- Why: perspektif still sering aneh karena prompt selalu "from behind".
+- Tests: review-qc/tests/test_still_prompt.py.
+- Juga: 25 kartu tokoh tanpa halo dipasang (`-tanpa-halo-UJI.png`) di samping yang lama; berkas lama disimpan, statusnya ditandai digantikan.
+
 ## 2026-12-30 satu still sekali per blok
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "still yang sama dan ber transisi berkali kali. Aku ga suka itu".

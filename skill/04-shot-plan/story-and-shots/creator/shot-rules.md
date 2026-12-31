@@ -419,7 +419,15 @@ kalimat. Itu diperiksa mata, beat demi beat.
   bukan angka Skipper, pigmen deklarasi yang diukur bukan
   tint 0,20 opsi C; biru laut dilarang sebagai wash).
   Label power/city/river boleh tampil saat zoom (§1M/§1A/§1H)
-  tanpa membuka wash negara tak disebut VO. Model wash area
+  tanpa membuka wash negara tak disebut VO. [LOCKED user
+  2026-12-31] Nama penguasa terhitung menyebut pihaknya sendiri,
+  hanya pada tahun berkuasanya (`tier_render.PENGUASA`); kota dan
+  "pasukannya" tidak. Wilayah yang batasnya tidak pasti tetap
+  di-wash dengan area perkiraan (environment §1M; mask dan
+  deklarasi bertanda `perkiraan`, tanpa garis batas). Wash rencana
+  yang tidak terpasang wajib tercatat di `wash_dibuang` beserta
+  alasannya, selain itu gate FAIL. `tahun_layar` wajib di dalam
+  TAHUN baris naskahnya. Model wash area
   aktif opsi C [LOCKED Skipper 2026-12-27 18:24, canonical
   home environment §1M]: border tebal tinta warna area +
   tint 0,20, garis temu dua area satu border bersama tinta

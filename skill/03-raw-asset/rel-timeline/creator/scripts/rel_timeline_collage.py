@@ -51,7 +51,8 @@ Daftar bagian dan tahun dicocokkan ke naskah, tata letak dicek; bila gagal
 tidak ada file ditulis dan exit code 1.
 
 CATATAN DATA
-- Blok 25 di naskah berjudul "Epilog", jadi berlabel EPILOG, bukan BLOK 25.
+- Label layar bahasa Inggris: PROLOGUE, PART n, EPILOGUE (keputusan
+  pengguna 2026-12-31). Blok 25 berjudul "Epilog" = EPILOGUE, bukan PART 25.
 - Tile PROLOG = world map, bukan still (Skipper 2026-12-27 14:19 WIB:
   "prolog better di prolog ga pakai still tapi pakai world map. Sehingga
   ketika zoom itu natural"): tile prolog memakai panel world DEM
@@ -134,7 +135,7 @@ TICKS = arc.EPISODE['tahun_x_collage']
 FASE = tuple(arc.EPISODE['tahun_pemisah_fase'])  # tahun bergaris pemisah vertikal
 
 def nama(k):
-    return {P: 'PROLOG', E: 'EPILOG'}.get(k, f'BLOK {k}')
+    return {P: 'PROLOGUE', E: 'EPILOGUE'}.get(k, f'PART {k}')
 
 def rail_y(k, ep=None):
     idx = ARC if ep is None else konteks(ep)[1]

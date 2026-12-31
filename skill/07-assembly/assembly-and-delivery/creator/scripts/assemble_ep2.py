@@ -371,7 +371,7 @@ def main(argv=None):
             if not fonts:
                 raise Gagal("font_dir tanpa font untuk label UJI")
             vf += (f",drawtext=fontfile={jalur_filter(fonts[0])}:text='{label}'"
-                   ":fontsize=42:fontcolor=red:x=24:y=24:"
+                   ":fontsize=42:fontcolor=red:x=w-tw-24:y=24:"
                    "box=1:boxcolor=white@0.85:boxborderw=8")
             report["label_frame"] = label
         vf += (",setparams=color_primaries=bt709:"

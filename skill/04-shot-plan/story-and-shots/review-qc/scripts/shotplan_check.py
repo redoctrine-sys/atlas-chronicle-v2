@@ -242,7 +242,8 @@ from asset_manifest import (classify_status, entry_path,
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "environment" / "creator"
                        / "scripts"))
-from tier_render import NEGARA_ALIAS, canonical_negara, check_mask_gate
+from tier_render import (NEGARA_ALIAS, canonical_negara, check_mask_gate,
+                         pemicu_pihak)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "flag" / "creator"
                        / "scripts"))
@@ -452,6 +453,75 @@ PASUKAN_JAUH = re.compile(
     r"riding|advanced|besieged|closed on|led (?:his|her|their) army|"
     r"sent an army|came with an army|(?:an?|his|main) army "
     r"(?:came|reached|back|toward))\b", re.IGNORECASE)
+
+
+def tahun_baris(script_bytes):
+    """{id_baris: (tahun awal, tahun akhir)} dari tanda [TAHUN: ...]."""
+    out = {}
+    teks = (script_bytes or b"").decode("utf-8", "replace")
+    for lid, isi in re.findall(
+            r"\*\*([A-Z]{1,4}\d+[a-z]*(?:-\d+[a-z]*)?)\*\*\s*"
+            r"\[TAHUN:([^\]]*)\]", teks):
+        th = [int(x) for x in re.findall(r"(?<!\d)1\d{3}(?!\d)", isi)]
+        if th:
+            out[lid] = (min(th), max(th))
+    return out
+
+
+def cek_tahun_naskah(beats, script_bytes):
+    """[pesan FAIL] chip tahun = tahun_layar wajib di dalam TAHUN baris
+    naskah beat itu; kartu rel wajib menyatakannya (tanpa itu adapter
+    memakai tahun beat lain: chip 1251 pada baris 1257, 2026-12-31)."""
+    naskah, out = tahun_baris(script_bytes), []
+    for b in beats:
+        baris = b.get("baris") if isinstance(b.get("baris"), list) else []
+        rentang = [naskah[c] for c in baris if c in naskah]
+        if not rentang:
+            continue
+        lo, hi = min(r[0] for r in rentang), max(r[1] for r in rentang)
+        th = b.get("tahun_layar")
+        if th is None:
+            if b.get("peran") == "rel":
+                out.append(f"{b.get('kode')}: kartu rel tanpa tahun_layar; "
+                           f"naskah menyatakan TAHUN {lo}-{hi}")
+        elif type(th) is int and not lo <= th <= hi:
+            out.append(f"{b.get('kode')}: tahun_layar {th} di luar TAHUN "
+                       f"naskah baris {baris} ({lo}-{hi})")
+    return out
+
+
+def ringkas_wash_rencana(beats, fails, warns):
+    """Wash yang direncanakan (`wash_rencana`) wajib terpasang di mask[],
+    atau dibuang dengan alasan tertulis (`wash_dibuang`). Mengembalikan
+    baris hitungan untuk bagian atas laporan."""
+    rencana = hilang = 0
+    for b in beats:
+        ingin = b.get("wash_rencana")
+        if not ingin:
+            continue
+        k = b.get("kode")
+        ada = {canonical_negara(str(x)) or str(x)
+               for x in b.get("mask") or []}
+        alasan = {canonical_negara(str(x.get("pihak"))) or str(x.get("pihak")):
+                  str(x.get("alasan") or "").strip()
+                  for x in b.get("wash_dibuang") or []
+                  if isinstance(x, dict)}
+        for nama in ingin:
+            c = canonical_negara(str(nama)) or str(nama)
+            rencana += 1
+            if c in ada:
+                continue
+            hilang += 1
+            if alasan.get(c):
+                warns.append(f"{k}: wash rencana {nama!r} dibuang: "
+                             f"{alasan[c]}")
+            else:
+                fails.append(f"{k}: wash rencana {nama!r} tidak ada di mask[] "
+                             "dan tidak ada alasan di wash_dibuang")
+    if not hilang:
+        return None
+    return (f"PERINGATAN WASH: {hilang} dari {rencana} wash yang "
+            "direncanakan TIDAK terpasang")
 
 
 def word_in(phrase, text):
@@ -1410,7 +1480,8 @@ def check_mask_dan_base(k, b, assets, stage, fails, warns, held, refs=()):
                              "polity cannot be declared VO-named — add "
                              "it to the alias table on record or remove "
                              "it (§1D mask gate)")
-            elif not any(word_in(a, b.get("vo")) for a in NEGARA_ALIAS[canon]):
+            elif pemicu_pihak(canon, b.get("vo"),
+                              b.get("tahun_layar")) is None:
                 fails.append(f"{k}: negara_vo {name!r} not evidenced "
                              "in vo by the alias table "
                              f"{NEGARA_ALIAS[canon]}; negara_vo is what "
@@ -2164,6 +2235,19 @@ def check_geometri_renderer(k, b, stage, fails, warns, held,
         else:
             _status_ref_held(k, f"mask_ref {negara}", mr["ref"],
                              assets, stage, fails, warns, held)
+            aset = (assets or {}).get(mr["ref"])
+            if isinstance(aset, dict):
+                nyata = bool(aset.get("perkiraan"))
+                dinyatakan = any(
+                    isinstance(w, dict) and w.get("perkiraan") is True
+                    and canonical_negara(str(w.get("negara"))) == canon
+                    for w in (b.get("deklarasi_warna") or {}).get("wash")
+                    or [])
+                if nyata != dinyatakan:
+                    fails.append(
+                        f"{k}: wash {negara!r} perkiraan={dinyatakan} tetapi "
+                        f"mask-nya perkiraan={nyata}; luas perkiraan wajib "
+                        "dinyatakan, dan hanya luas perkiraan yang boleh")
             fails.extend(_cek_geo_mask(k, negara, mr["ref"], assets))
         tahun = mr.get("tahun")
         if not isinstance(tahun, int) or isinstance(tahun, bool) \
@@ -4234,6 +4318,10 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
                     and max(td) <= min(td) * 1.10):
                 warns.append(f"pacing: 3 same-role near-equal beats {[b.get('kode') for b in trio]} "
                              f"{td}s monotony candidate [TEST item 18: warns, does not hold gate]")
+    fails.extend(cek_tahun_naskah(beats, script_bytes))
+    baris_wash = ringkas_wash_rencana(beats, fails, warns)
+    if baris_wash:
+        warns.insert(0, baris_wash)
     orphans = [c for c in wajib if c not in covered]
     if orphans: fails.append(f"orphan VO lines not covered: {orphans}")
     foreign = [c for c in covered if wajib and c not in wajib]

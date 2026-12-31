@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.21.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; keputusan user 2026-12-31.
+- What: kartu tokoh tanpa halo. Detektor `magenta_fringe` hanya menghitung piksel r >= 130 (bingkai merah tua family-tree bukan tepi magenta); tepi pink aset terkunci dasar gulungan di-despill (sha256 dan catatan_kerja diperbarui, disetujui user); gambar yang masih penunjuk LFS dilaporkan NOT MEASURED.
+- Why: tes data-sheets gagal; review klip 2026-12-31.
+- Tests: review-qc/tests/test_magenta_fringe.py, run_fixtures.py.
+
 ## [4.20.0] - 2026-12-29
 
 - Who: Claude (sesi cloud, blok 4), Skipper 2026-12-29: 17:07 WIB "terlalu banyak hening di openingnya"; 17:13 WIB "ini gak lebih baik menggunakannya pada map world zoomed?"; 17:25 WIB "oke boleh, kunci" (baris 1 sampai 3 blok 4); 17:52 WIB "Kunci banner"; masuk main atas 18:48 WIB "Setuju semua".

@@ -188,6 +188,8 @@ def _kumpul_ref(v, kunci=None, keluar=None, konteks_wash=False):
     elif isinstance(v, dict):
         for k, x in v.items():
             ks = str(k).lower()
+            if ks in ("wash_rencana", "wash_dibuang"):
+                continue  # catatan yang TIDAK digambar, bukan flag
             _kumpul_ref(x, k, keluar, konteks_wash or any(
                 c in ks for c in _KUNCI_KONTEKS_WASH))
     elif isinstance(v, (list, tuple)):

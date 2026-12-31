@@ -1531,6 +1531,9 @@ class Adapter:
         path, _entri, status = self.resolve(
             kode, "kartu_peta.kartu_ref", kp["kartu_ref"], held_test=True)
         self._asal(asal, kp["kartu_ref"], path, status, "data-sheets")
+        if not (_entri or {}).get("tanpa_halo"):
+            raise TolakBeat(f"{kode}: kartu_peta.kartu_ref belum ditandai tanpa_halo di MANIFEST 03; "
+                            "kartu berhalo dilarang [LOCKED user 2026-12-31]")
         self._label_ai(kode, kp["kartu_ref"])
         try:
             kartu_tokoh.hitung_peta(

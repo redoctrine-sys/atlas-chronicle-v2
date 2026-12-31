@@ -2,6 +2,13 @@
 
 
 
+## [1.47.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: perender menolak kartu di peta yang tidak ditandai `tanpa_halo` di MANIFEST 03.
+- Why: kartu berhalo berulang kali terpakai.
+- Tests: tests/test_kartu_tanpa_halo.py.
+
 ## [1.46.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

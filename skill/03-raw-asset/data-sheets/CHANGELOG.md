@@ -1,6 +1,12 @@
 # Changelog — data-sheets
 
 
+## [4.22.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: kartu tegak al-Tusi tanpa halo v2 (Muse 257cc43), ditandai `tanpa_halo`.
+- Why: kartu lama berhalo, dilarang.
+
 ## [4.21.1] - 2026-12-31
 
 - Kartu kutipan: selama hening, baris sumber sudah tampil (tidak ada perkamen kosong). Test: test_quote_hening.py.

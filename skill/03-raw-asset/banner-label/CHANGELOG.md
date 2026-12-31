@@ -1,5 +1,11 @@
 # Changelog — banner-label
 
+## [1.20.1] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: perbaikan bug audit kode kelompok E di skill ini.
+- Why: audit penuh menemukan jalur yang crash, lolos diam, atau memakai data basi.
+
 ## [1.21.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6 (Claude Code), Skipper 2026-12-30: "A" (pilihan "plakat netral tanpa lambang" untuk negara yang lambangnya tidak ada).

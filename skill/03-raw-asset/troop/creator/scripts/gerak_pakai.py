@@ -114,7 +114,8 @@ def waktu_dari_kartu(beat, kata):
             return k["mulai_detik"] + m.start() / max(
                 len(k["teks"]), 1) * (k["selesai_detik"]
                                       - k["mulai_detik"])
-    m = re.search(re.escape(str(kata)), beat["vo"], re.I)
+    m = re.search(r"(?<!\w)" + re.escape(str(kata)) + r"(?!\w)",
+                  beat["vo"], re.I)
     return m.start() / len(beat["vo"]) * float(beat["durasi_detik"])
 
 

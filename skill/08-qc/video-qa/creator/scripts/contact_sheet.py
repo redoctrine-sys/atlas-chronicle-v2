@@ -227,8 +227,10 @@ def main():
                         + "|".join(f"{(j % a.cols) * cell_w}_"
                                    f"{(j // a.cols) * panel_h}"
                                    for j in range(len(chunk))))
+                # xstack minimal 2 masukan; sisa satu frame disalin
+                gabung = ["-filter_complex", filt] if len(chunk) > 1 else []
                 code, _, err = run(["ffmpeg", "-nostdin", "-v", "error",
-                                    *inputs, "-filter_complex", filt,
+                                    *inputs, *gabung,
                                     "-frames:v", "1", str(sheet)])
                 if code != 0 or not sheet.exists():
                     print(f"cannot run: sheet tile failed: {err.strip()}")

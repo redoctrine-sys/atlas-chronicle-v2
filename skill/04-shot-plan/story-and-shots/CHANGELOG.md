@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.41.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: perbaikan bug audit kode kelompok E di skill ini.
+- Why: audit penuh menemukan jalur yang crash, lolos diam, atau memakai data basi.
+
 ## [2.41.1] - 2026-12-31
 
 - Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).

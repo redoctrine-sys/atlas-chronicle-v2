@@ -279,6 +279,14 @@ def main():
             encoding="utf-8")
     else:
         print(json.dumps(filled, indent=1, ensure_ascii=False))
+    # kartu pecah_kartu yang waktunya belum terisi (0.3-0.3) tidak boleh lolos
+    kosong = [b.get("kode") for b in filled.get("beats", [])
+              if any(k.get("mulai_detik") == k.get("selesai_detik")
+                     for k in b.get("subtitle_kartu") or [])]
+    if a.waktu_subtitle and kosong:
+        print("FAIL kartu subtitle tanpa waktu: %s" % ", ".join(map(str, kosong)),
+              file=sys.stderr)
+        return 1
     return 0
 
 

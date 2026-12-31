@@ -172,6 +172,7 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
     awal = {b["kode"]: g["onset_s"] for b, g in zip(beats, segmen)}
     urut, baris = waktu_baris(beats, awal, vo)
     pilih = [g for g in segmen]
+    tier = {b["kode"]: b.get("fallback") or 0 for b in beats}
 
     def entri(lid):
         u, d = vo[lid], baris[lid]
@@ -188,7 +189,7 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
                                       if g["id"] == k),
                          "kind": "segmen", "display": "fullscreen",
                          "owner": "05", "potong_kata": None,
-                         "fallback_tier": 0} for k in d["beat"]]}
+                         "fallback_tier": tier.get(k, 0)} for k in d["beat"]]}
         if len(e["images"]) > 1:
             e["potong_alasan"] = "beat berurutan di shot plan 04"
         if u.get("kata_ts"):
@@ -231,15 +232,25 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
     a_path = pathlib.Path(audio_path).resolve()
     audio = json.loads(a_path.read_text(encoding="utf-8"))
     ke = lambda f: f if os.path.isabs(f) else rel(a_path.parent / f)
+
+    def pindah(x):
+        """Path di dalam bagian audio ikut pindah ke folder manifest."""
+        if isinstance(x, str):
+            return ke(x)
+        if isinstance(x, list):
+            return [pindah(y) for y in x]
+        if isinstance(x, dict) and isinstance(x.get("file"), str):
+            return dict(x, file=ke(x["file"]))
+        return x
     ada = {a["id"] for a in acts}
     if audio.get("beds"):
-        audio["beds"] = [dict(b, file=ke(b["file"]))
-                         for b in audio["beds"] if b.get("act") in ada]
-    if isinstance(audio.get("bed"), dict):
-        audio["bed"] = dict(audio["bed"], file=ke(audio["bed"]["file"]))
+        audio["beds"] = [pindah(b) for b in audio["beds"]
+                         if b.get("act") in ada]
+    if audio.get("bed"):
+        audio["bed"] = pindah(audio["bed"])
     for k in BERKAS_AUDIO:
         if audio.get(k):
-            audio[k] = ke(audio[k])
+            audio[k] = pindah(audio[k])
     base.mkdir(parents=True, exist_ok=True)
     fmt = out.with_suffix(".format.json")
     fmt.write_text(json.dumps(gaya_subtitle(), indent=1) + "\n", encoding="utf-8")

@@ -1,5 +1,11 @@
 # Changelog — troop
 
+## [1.8.1] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: perbaikan bug audit kode kelompok E di skill ini.
+- Why: audit penuh menemukan jalur yang crash, lolos diam, atau memakai data basi.
+
 ## [1.8.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan"; 17:10 WIB "terlalu cepat pergerakannya, dan juga arah sudut miring block pasukan aneh. tidak searah menghadap target (castle) atau pasukan)"; ukuran: 17:25 WIB "oke boleh, kunci" [LOCKED]. Arah, kecepatan: 17:34 WIB "video uji mu keduanya oke" [LOCKED].

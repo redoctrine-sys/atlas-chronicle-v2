@@ -292,6 +292,10 @@ def verify_asset_file(path, entry):
             return "size mismatch with file (LFS size)"
         return None
     if hashlib.sha256(blob).hexdigest() != want_sha:
+        # checkout Windows memberi CRLF pada berkas teks; bandingkan isi repo (LF)
+        lf = blob.replace(b"\r\n", b"\n")
+        if b"\0" not in blob[:4096] and hashlib.sha256(lf).hexdigest() == want_sha:
+            return None
         return "sha256 mismatch with file"
     if want_size is not None and len(blob) != want_size:
         return "size mismatch with file"

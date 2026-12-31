@@ -96,11 +96,19 @@ JEDA = [m for m in (ROW[prev_last].get("penanda_jeda_rinci") or [] if prev_last 
 
 # ---------- ambil VO dan gambar dari titipan (origin/main) ----------
 if not a.tanpa_fetch:
-    subprocess.run(["git", "-C", str(TITIPAN), "fetch", "-q", "origin", "main"], capture_output=True)
-pohon = git("ls-tree", "-r", "--name-only", "origin/main", "--",
+    _f = subprocess.run(["git", "-C", str(TITIPAN), "fetch", "-q", "origin", "main"], capture_output=True)
+    if _f.returncode:
+        sys.exit("KURANG fetch titipan gagal (data bisa basi): %s\n  pakai --tanpa-fetch bila sengaja"
+                 % _f.stderr.decode("utf-8", "replace").strip()[-300:])
+_ls = git("ls-tree", "-r", "origin/main", "--",
             "dari-muse/vo-v3.0.0", "dari-muse/vo-v3.0.1", "dari-muse/kartu-tanpa-halo", "dari-muse/gambar-v3.2", "dari-muse/gambar-v3.1", "dari-muse/gambar-v3", "dari-muse/gambar-v2.11").decode("utf-8").splitlines()
+BLOB = {x.split("\t", 1)[1]: x.split()[2] for x in _ls}
+pohon = list(BLOB)
+def _sama(ke, blob):
+    d = ke.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(d) + d).hexdigest() == blob
 def ambil(path, ke):
-    if not ke.exists() or ke.stat().st_size == 0:
+    if not ke.exists() or (path in BLOB and not _sama(ke, BLOB[path])):
         ke.parent.mkdir(parents=True, exist_ok=True)
         ke.write_bytes(git("show", "origin/main:" + path))
     return ke
@@ -173,7 +181,7 @@ ENT = [tambal(e) for e in ENT]
 # wash Armenia Kilikia untuk kalimat "raja Armenia" (rencana visual belum memuatnya)
 ENT = [dict(e, peta=dict(e["peta"], wash=e["peta"]["wash"] + ["cilicia"])) if e["kode"] == "B4-07" else e for e in ENT]
 for _i, _e in enumerate(ENT):  # B15-05: kartu Hetum dulu, peta saat "king of Armenia" diucapkan (still tidak bisa di-wash)
-    if _e["kode"] == "B15-05":
+    if _e["kode"] == "B15-05" and any(x["kode"] == "B15-04" for x in ENT):
         _p = next(x for x in ENT if x["kode"] == "B15-04")["peta"]
         ENT[_i+1:_i+1] = [{"kode": "B15-05b", "tampil": "peta", "tahun": 1259, "peta": dict(_p, wash=["cilicia"])}]
         break
@@ -186,7 +194,7 @@ ENT = [y for e in ENT for y in ([
     _peta("B25-05b", "ENGLAND", [-1.5, 52.8], [40, 24], [["ENGLAND", [-1.5, 52.8]]], ["england"], [["London", [-0.13, 51.51], "kota"]]),
 ] if e["kode"] == "B25-05" else [e])]
 # B4-10: kalimat kanal tetap lukisan, "At daybreak..." jadi peta perang (user 2026-12-31)
-ENT = [y for e in ENT for y in ([e, dict(next(x for x in ENT if x["kode"] == "B4-07"), kode="B4-10b")] if e["kode"] == "B4-10" else [e])]
+ENT = [y for e in ENT for y in ([e, dict(next(x for x in ENT if x["kode"] == "B4-07"), kode="B4-10b")] if e["kode"] == "B4-10" and any(x["kode"] == "B4-07" for x in ENT) else [e])]
 per = {}
 for e in ENT:
     k = baris_dari(e["kode"])
@@ -375,6 +383,11 @@ def kunci():
             d.mkdir()
             break
         except (FileExistsError, PermissionError):
+            try:  # kunci sisa proses yang mati: lewat 30 menit dianggap basi
+                if time.time() - d.stat().st_mtime > 1800:
+                    d.rmdir()
+            except OSError:
+                pass
             time.sleep(0.3)
     try:
         yield
@@ -603,6 +616,8 @@ def beat_data(kode, bagian, teks, e, durasi, cards, hub, lid):
     if len(isi.split()) > 15:
         tebak("data %s: isi %d kata, dipotong ke 15" % (kode, len(isi.split())))
         isi = " ".join(isi.split()[:15]).rstrip(",;:") + "."
+    if not d.get("sumber"):
+        tebak("data %s: fakta kartu belum punya sumber; yang dikutip hanya naskahnya sendiri" % kode)
     rapi = lambda t: " ".join("".join(c if c.isalnum() else " " for c in str(t).lower()).split())
     if rapi(isi) in rapi(teks):
         # gate: kartu yang hanya mengulang narasi ditolak; fakta baru tidak boleh dikarang -> jadi still
@@ -1346,8 +1361,11 @@ for b in beats:
     # kartu tokoh bukan isi gulungan; still blok ini dulu, lalu still lain
     calon = [f for f in calon + [f for f in semua if "-b%d-" % N in f.name] + semua
              if "kartu" not in f.name and _I.open(f).size == (2048, 1152)]
-    f = next(f for f in calon if "scene-still/" + f.name not in dipakai)
+    f = next((f for f in calon if "scene-still/" + f.name not in dipakai), None)
     ref = gambar_gulung.get(b["kode"])
+    if not ref and f is None:
+        KURANG.append("%s: tidak ada still 2048x1152 tersisa untuk gulungan" % b["kode"])
+        continue
     if ref:
         f = RAW / "still/result" / ref
         # gulungan menggambar tag AI-nya sendiri dan wajib 2048x1152: salinan tanpa sudut bertag
@@ -1366,7 +1384,9 @@ for b in beats:  # aturan visual: peta hanyut pelan sepanjang beat, tidak pernah
     if isinstance(b.get("zoom"), dict) and b["zoom"].get("jenis") == "kontinu":
         b["zoom"]["hanyut_sampai_detik"] = b["durasi_detik"]
 sha_n = sha(NASKAH)
-beats[0]["peta_jenis"] = beats[1]["peran"]
+if not beats:
+    sys.exit("KURANG blok %d: rencana visual tidak menghasilkan satu beat pun" % N)
+beats[0]["peta_jenis"] = beats[min(1, len(beats) - 1)]["peran"]
 vom_repo = SK / "02-voice-over/vo-production/result" / ("%s-baghdad-vo-production-vo-manifest-v3-blok%02d-v0.1.0.json" % (TGL, N))
 plan = {"blok": "B%d" % N, "episode": 2, "episode_id": "baghdad-1251-1264", "tahun_episode": [1251, 1264], "fps": 24,
         "jalur_renderer": "render_frame_peta.py", "subtitle_dibakar_di": "07-assembly", "subtitle_terbakar": False, "mode_uji": True,

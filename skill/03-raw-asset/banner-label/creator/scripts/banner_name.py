@@ -112,12 +112,15 @@ def layers(label, party=None, line=None, w=1500):
     avail = zone_r - zone_l
     d = ImageDraw.Draw(font_layer)
     fsize = int(h * 0.44)
-    while fsize > 24:
+    while True:
         f = ImageFont.truetype(str(FONT), fsize)
-        if _text_w(d, label, f, fsize * 0.055) <= avail:
+        tw = _text_w(d, label, f, fsize * 0.055)
+        if tw <= avail or fsize <= 24:
             break
         fsize -= 3
-    tw = _text_w(d, label, f, fsize * 0.055)
+    if tw > avail:
+        raise ValueError("label %r tidak muat di banner (%d px, tersedia %d); "
+                         "pendekkan atau lebarkan banner" % (label, tw, avail))
     cx = (zone_l + zone_r) / 2
     y = pad_y + h / 2 - fsize * 0.60 - (fsize * 0.16 if line else 0)
     _draw_track(d, (cx - tw / 2, y), label, f, INK, fsize * 0.055)

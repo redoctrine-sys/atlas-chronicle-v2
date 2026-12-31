@@ -35,6 +35,9 @@ def main():
     ap.add_argument("--katalog", default=str(HERE.parent / "assets"
                                              / "asset-catalog.json"))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--tambah", action="append", default=[], metavar="ID",
+                    help="aset yang masuk lewat jalur perakit (room tone, "
+                         "bed, SFX jembatan), bukan lewat campur_suara")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     (out / "aset").mkdir(parents=True, exist_ok=True)
@@ -46,6 +49,8 @@ def main():
                        .read_text("utf-8"))
         for i in L["aset_dipakai"]:
             pakai.setdefault(i, []).append(L.get("hasil") or c)
+    for i in a.tambah:
+        pakai.setdefault(i, []).append("perakit")
     tak = [i for i in pakai if i not in kat]
     if tak:
         print("FAIL aset dipakai tanpa entri katalog:", ", ".join(tak))

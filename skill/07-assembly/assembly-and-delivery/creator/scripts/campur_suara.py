@@ -597,7 +597,19 @@ def main():
         return 1
     print(f"jadi {hasil}: {i} LUFS, {tp} dBTP, {len(lap['cue'])} cue, "
           f"aset {', '.join(lap['aset_dipakai'])}")
-    return 0
+    # suara_check ikut dijalankan; yang menggagalkan hanya batas keras
+    # terkunci 6 LU narator di atas musik, temuan lain dilaporkan
+    cek = HERE.parents[3] / "06-audio/bgm-sfx-creator/review-qc/scripts/suara_check.py"
+    lapcek = out / "laporan-cek.json"
+    subprocess.run([sys.executable, "-X", "utf8", str(cek), "--klip", str(hasil),
+                    "--campur", str(out), "--peta", a.peta,
+                    "--laporan", str(lapcek)])
+    if not lapcek.is_file():
+        print("WARN suara_check tidak menghasilkan laporan")
+        return 0
+    keras = [g for g in json.loads(lapcek.read_text(encoding="utf-8"))["gagal"]
+             if g.startswith("narator hanya")]
+    return 1 if keras else 0
 
 
 if __name__ == "__main__":

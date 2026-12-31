@@ -356,7 +356,7 @@ def main(argv=None):
         # 5. concat demuxer -> burn-in 07 preset medium
         concat = jalur.out / "concat.txt"
         concat.write_text("".join(
-            f"file '{resolve(s['file']).resolve()}'\n"
+            "file '%s'\n" % str(resolve(s["file"]).resolve()).replace("'", "'\\''")
             for s in segs), encoding="utf-8")
         joined = jalur.out / "joined.mp4"
         jalur.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0",

@@ -69,6 +69,11 @@ def periksa(plan_beat, beat_adapter, deklarasi=None):
                                     cue.get("detik"))))
     # highlighter kota besar diperiksa dari frame yang dirender
     labels = (beat_adapter.get("sekuens") or {}).get("labels")
+    if deklarasi is not None and not deklarasi.get("info_perubahan") and any(
+            str(x.get("kelas", "")).startswith("kota-") for x in labels or []):
+        out.append(("sorot_kota", "%s: deklarasi render tanpa info_perubahan; "
+                    "sorot kota dan tepi panel tidak terukur"
+                    % plan_beat.get("kode")))
     for t, inf in (deklarasi or {}).get("info_perubahan") or []:
         _db = (beat_adapter.get("sekuens") or {}).get(
             "data_blok") or plan_beat.get("data_blok") or {}

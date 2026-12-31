@@ -139,9 +139,11 @@ def kode_blok(n):
 
 
 def cari_json(berkas, naskah_sha, isi):
-    """JSON ber-field `isi` yang dibuat dari naskah ini, versi naik."""
+    """JSON ber-field `isi` yang dibuat dari naskah ini, tanggal lalu versi
+    naik (manifest baru v0.1.0 tidak kalah oleh manifest lama v1.x)."""
     out = []
-    for p in sorted(set(berkas), key=lambda p: (versi(p), p.name)):
+    for p in sorted(set(berkas), key=lambda p: (
+            p.name[:8] if p.name[:8].isdigit() else "", versi(p), p.name)):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -520,6 +522,7 @@ def main(argv=None):
     ap.add_argument("--serentak", type=int,
                     default=serentak_bawaan())
     a = ap.parse_args(argv)
+    a.serentak = max(1, a.serentak)
     if a.mode == "final" and a.beat_siap_saja:
         ap.error("--beat-siap-saja hanya untuk --mode uji")
     kerja = pathlib.Path(a.kerja).resolve()

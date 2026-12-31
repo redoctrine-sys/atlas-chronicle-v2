@@ -61,7 +61,12 @@ def validasi(data):
         # merah hanya konflik: konsisten, tidak memihak
         if list(r.get("warna", [])) == list(RED) and not r.get("konflik"):
             galat.append("relasi %s: merah tanpa konflik" % i)
+    if not isinstance(data.get("header"), dict):
+        galat.append("data pohon: header wajib dict (boleh kosong)")
     for nama, k in data["keadaan"].items():
+        for kunci in ("judul", "subjudul", "tahun", "warna_rumah", "sorot"):
+            if kunci not in k:
+                galat.append("keadaan %s: %s wajib" % (nama, kunci))
         for a in k.get("kartu", []):
             if a not in data["kartu"]:
                 galat.append("keadaan %s: kartu tak dikenal %s" % (nama, a))

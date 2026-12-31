@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Cek shot manifest satu blok terhadap model blok (../../model-blok.md).
+
+  python -X utf8 cek_model_blok.py PLAN.json [...]
+
+Satu baris per pelanggaran: KODE [aturan] sebab. Keluar 1 bila ada pelanggaran.
+Pengecualian yang disengaja dicatat di beat: "pengecualian_model": {"aturan": "alasan"}.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+KOTA_MIN = 12              # peta regional (span <= 24 derajat)
+SPAN_REGIONAL = 24
+BBOX_JALAN = (30, 26, 60, 43)  # cakupan lapis jalan yang ada
+SUNGAI = ("Tigris", "Euphrates", "Karkheh", "Nile", "Volga", "Danube", "Yangtze",
+          "Yellow River", "Red River", "Indus", "Ganges", "Oxus", "Don", "Vistula")
+KATA_AIR = r"\b(water|river|canals?|banks?|flood(?:ed)?)\b"
+KATA_GERAK = r"\b(march(?:ed|ing)?|rode|army|armies|advanced|invaded|moved (?:east|west|north|south))\b"
+
+
+def _sungai_di(teks):
+    return [n for n in SUNGAI if re.search(r"\b%s\b" % n, teks or "")]
+
+
+def peta_dasar(b):
+    return b.get("peran") == "peta" and bool(b.get("panel")) \
+        and (b.get("zoom") or {}).get("jenis", "kontinu") == "kontinu"
+
+
+def periksa_beat(b, sebelum=None):
+    """[(aturan, sebab)] untuk satu beat; `sebelum` = beat sebelumnya."""
+    out = []
+    ada = lambda a, s: out.append((a, s))
+    vo = b.get("vo") or ""
+    ref = str(b.get("aset_ref") or "")
+    if b.get("peran") == "still" and "kartu-mendatar" in ref:
+        ada("kartu-bergerak", "kartu tokoh dipasang sebagai still diam; pakai kartu.transisi")
+    kp = b.get("kartu_peta")
+    if kp and kp.get("kota") and not (b.get("jalan") or {}).get("sorot"):
+        ada("sorot", "kartu di peta di %s tanpa jalan yang disorot" % kp["kota"])
+    if (b.get("kartu") or {}).get("varian") == "scroll" \
+            and not (b["kartu"].get("deskripsi") or {}).get("sumber"):
+        ada("data-bersumber", "gulungan data tanpa sumber")
+    if not peta_dasar(b):
+        return out
+    spans = [p.get("span_deg") for p in b.get("panel") or [] if p.get("span_deg")]
+    ke = (b.get("zoom") or {}).get("ke") or (min(spans) if spans else None)
+    pins = b.get("pin") or []
+    labels = b.get("labels") or []
+    if ke and ke <= SPAN_REGIONAL and len(pins) < KOTA_MIN:
+        ada("kota", "%d kota, minimal %d" % (len(pins), KOTA_MIN))
+    pusat = next((p for p in pins if p.get("teks") == (b.get("data_blok") or {}).get("subjek_kota")), None)
+    if ke and ke <= 40 and pusat and not b.get("jalan"):
+        x, y = pusat["lonlat"]
+        w, s, e, n = BBOX_JALAN
+        if w <= x <= e and s <= y <= n:
+            ada("jalan", "peta di wilayah berdata jalan tanpa lapis jalan")
+    nama = " ".join(str(l.get("teks")) for l in labels if l.get("kelas") == "sungai")
+    for n in _sungai_di(vo):
+        if n not in nama:
+            ada("sungai", "%s disebut narasi, tidak dinamai di peta" % n)
+    wil_sungai = (b.get("data_blok") or {}).get("sungai_wajib")
+    if re.search(KATA_AIR, vo, re.I) and wil_sungai and not _sungai_di(vo) \
+            and not (b.get("sungai_sorot") or b.get("sungai_padam")):
+        ada("sungai-menyala", "narasi bicara air, tidak ada sungai_sorot/sungai_padam")
+    for l in labels:
+        bn = l.get("banner_nama") or {}
+        if l.get("teks") == "MONGOL EMPIRE" and bn.get("party") != "mongol":
+            ada("banner-nama", "MONGOL EMPIRE tanpa lambang")
+    if ke and ke >= 40 and re.search(KATA_GERAK, vo, re.I) and not b.get("jejak"):
+        ada("banner-kain", "pasukan bergerak di peta lebar tanpa banner kain (jejak)")
+    wf = b.get("world_furniture") or {}
+    if wf.get("label-samudra") and not wf.get("label_samudra"):
+        ada("samudra", "label_samudra kosong")
+    if sebelum is not None and peta_dasar(sebelum) \
+            and (b.get("transisi_masuk") or {}).get("jenis") != "zoom-kontinu":
+        ada("transisi", "peta sesudah peta masuk dengan cut, bukan zoom-kontinu")
+    return out
+
+
+def periksa(plan):
+    """[(kode, aturan, sebab)] untuk satu plan, pengecualian beralasan dibuang."""
+    out, sebelum = [], None
+    for b in plan.get("beats") or []:
+        kecuali = b.get("pengecualian_model") or {}
+        out += [(b.get("kode"), a, s) for a, s in periksa_beat(b, sebelum) if not kecuali.get(a)]
+        sebelum = b
+    return out
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    total = 0
+    for f in argv:
+        hasil = periksa(json.loads(Path(f).read_text(encoding="utf-8")))
+        total += len(hasil)
+        print("== %s: %d pelanggaran" % (Path(f).name, len(hasil)))
+        for k, a, s in hasil:
+            print("%s [%s] %s" % (k, a, s))
+    return 1 if total else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.38.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; diminta user 2026-12-31.
+- What: model-blok.md dan pemeriksa cek_model_blok.py (+uji).
+- Why: fitur blok 5 (kota padat, jalan, sorot, sungai menyala, banner, transisi, kartu) hilang di blok baru tanpa ada yang menahan.
+
 ## [2.37.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

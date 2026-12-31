@@ -77,3 +77,8 @@ python3 -I $S/review-qc/scripts/shotplan_check.py --manifest block.json \
   # and preflight --final
 python3 -I $S/review-qc/tests/run_fixtures.py
 ```
+
+## Model blok
+
+Setiap blok mengikuti [model-blok.md](model-blok.md); jalankan
+`review-qc/scripts/cek_model_blok.py` pada shot manifest sebelum render.

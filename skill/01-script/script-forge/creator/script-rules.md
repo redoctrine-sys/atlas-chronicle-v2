@@ -385,6 +385,9 @@ berkas ini kebanyakan larangan; bagian ini urutan kerjanya.
    baris, dari sumber (Good Times Bad Times).
 6. Tutup dengan apa yang ia dapat dibanding apa yang ia mau.
 
+Bukti per kanal: `reference/episode/umum/result/script/`. Calon dari
+panduan lama: `support/panduan-lama-belum-terbawa.md`.
+
 Tidak diambil dari kanal itu: dialog karangan, sapaan "you" yang
 sering, kalimat 30 kata lebih, gaya kuliah. Contoh blok utuh:
 `support/golden-examples.md`. Blok 6 episode 2 v3 di

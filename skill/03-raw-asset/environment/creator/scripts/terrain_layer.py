@@ -116,7 +116,10 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
                     d.line(pts, fill=HILL + (alpha,), width=max(3, int(4 * S)))
                     for i in range(len(pts) - 1):
                         (x1, y1), (x2, y2) = pts[i], pts[i + 1]
-                        seg = math.hypot(x2 - x1, y2 - y1); nx, ny = -(y2 - y1) / seg, (x2 - x1) / seg
+                        seg = math.hypot(x2 - x1, y2 - y1)
+                        if seg == 0:
+                            continue
+                        nx, ny = -(y2 - y1) / seg, (x2 - x1) / seg
                         t = 6 * S
                         while t < seg:
                             x = x1 + (x2 - x1) * t / seg; y = y1 + (y2 - y1) * t / seg

@@ -257,6 +257,19 @@ def buat(fitur, cid, tahun, bbox, ukuran, label, out_dir, episode,
     return path
 
 
+def _mask_cocok(nama, bbox, ukuran):
+    """Mask lama hanya dipakai ulang bila bbox dan ukurannya sama;
+    nama panel yang sama bisa berarti bidang lain di episode lain."""
+    meta = RESULT.parent / (nama[:-4] + ".meta.json")
+    if not meta.is_file():
+        return False
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    lama = (m.get("entri_manifest") or {}).get("bbox")
+    return bool(lama) and list(m.get("ukuran_px") or []) == list(ukuran) \
+        and all(abs(float(a) - float(b)) < 1e-6
+                for a, b in zip(lama, bbox))
+
+
 def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
               masuk_manifest):
     """Buat mask semua beat plan; -> (plan baru, daftar entri)."""
@@ -278,7 +291,8 @@ def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
         tanda = "-perkiraan" if f["properties"].get("perkiraan") else ""
         akhir = "-mask-%s-%d%s%s-mercator-%s.png" % (
             cid, tahun, ekor, tanda, label)
-        ada = [n for n in base if n.endswith(akhir)]
+        ada = [n for n in base if n.endswith(akhir)
+               and _mask_cocok(n, bbox, uk)]
         if ada:
             jadi[kunci] = ada[0]
             return ada[0]

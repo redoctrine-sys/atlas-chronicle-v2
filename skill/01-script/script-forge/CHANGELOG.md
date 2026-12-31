@@ -7,6 +7,12 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.7.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31.
+- What: Bukti analisa naskah empat kanal disimpan di reference; calon aturan dari panduan lama dicatat (belum berlaku).
+- Why: pelajaran resep tidak bisa dilacak buktinya.
+
 ## [4.7.1] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

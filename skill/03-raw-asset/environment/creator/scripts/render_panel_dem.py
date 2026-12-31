@@ -159,8 +159,9 @@ def unduh_tile(tiles_dir, z, x, y):
     data = urllib.request.urlopen(req, timeout=30).read()
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise RuntimeError(f"unduhan tile {z}/{x}/{y} bukan PNG")
-    with open(p, "wb") as f:
+    with open(p + ".part", "wb") as f:
         f.write(data)
+    os.replace(p + ".part", p)
 
 
 def baca_mosaic(tiles_dir, z, tiles):

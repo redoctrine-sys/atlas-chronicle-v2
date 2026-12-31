@@ -72,7 +72,7 @@ NEGASI_API = re.compile(
     re.I)
 POLA_API = re.compile(
     r"(pin[-_ ]?api|api[-_ ]?berdenyut|kota[-_ ]?terbakar|terbakar|"
-    r"flame|fire|burning|api[-_ ](generatif|kota|terbakar)|"
+    r"(?<![a-z])(?:flame|fire|burning)(?![a-z])|api[-_ ](generatif|kota|terbakar)|"
     r"(^|[-_/ ])api($|[-_/ ]))", re.I)
 NEGASI_IZIN = re.compile(r"\b(belum|tidak|tanpa|no|pending)\b", re.I)
 IZIN_OK = re.compile(r"\b(ya|tercatat)\b", re.I)

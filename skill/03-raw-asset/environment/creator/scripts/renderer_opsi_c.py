@@ -260,7 +260,8 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
     kunci = (_hl.sha256(b"".join(
         a["mask"].tobytes() for a in areas)).hexdigest(),
         h, w, wash_level_dunia(frame_km),
-        tuple(a.get("lunak") is not None for a in areas))
+        tuple((a["negara"], a.get("lunak") is not None)
+              for a in areas))
     geo = _GEO_CACHE.get(kunci)
     r_border = max(2, round(6 * w / 1920))  # Sonnet 5 border tebal lembut opsi C
     if geo is None:
@@ -275,24 +276,30 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
             band = _dilasi(m, r_border) & ~_erosi(m, r_border)
             border_masks[a["negara"]] = band & \
                 ((pasti == 0) | (pasti == i))
-        temu = np.zeros((h, w), bool)
-        beda = (pasti[:, :-1] > 0) & (pasti[:, 1:] > 0) \
-            & (pasti[:, :-1] != pasti[:, 1:])
-        temu[:, :-1] |= beda
-        temu[:, 1:] |= beda
-        beda = (pasti[:-1, :] > 0) & (pasti[1:, :] > 0) \
-            & (pasti[:-1, :] != pasti[1:, :])
-        temu[:-1, :] |= beda
-        temu[1:, :] |= beda
-        temu_band = _dilasi(temu, r_border) if temu.any() \
-            else temu
-        if wash_level_dunia(frame_km):
-            temu_band = np.zeros((h, w), bool)
-        geo = (lab, border_masks, interior_masks, temu_band)
+        # garis temu per pasangan area, supaya redupnya satu area
+        # tidak menghapus garis pasangan lain
+        pasangan = {}
+        for kiri, kanan, di_kiri, di_kanan in (
+                (pasti[:, :-1], pasti[:, 1:],
+                 np.s_[:, :-1], np.s_[:, 1:]),
+                (pasti[:-1, :], pasti[1:, :],
+                 np.s_[:-1, :], np.s_[1:, :])):
+            beda = (kiri > 0) & (kanan > 0) & (kiri != kanan)
+            lo, hi = np.minimum(kiri, kanan), np.maximum(kiri, kanan)
+            for p, q in set(zip(lo[beda].tolist(), hi[beda].tolist())):
+                temu = pasangan.setdefault((p, q), np.zeros((h, w), bool))
+                kena = beda & (lo == p) & (hi == q)
+                temu[di_kiri] |= kena
+                temu[di_kanan] |= kena
+        temu_band = {} if wash_level_dunia(frame_km) else {
+            k: _dilasi(m, r_border) for k, m in pasangan.items()}
+        tak_bertuan = lab == 0
+        geo = (lab, border_masks, interior_masks, temu_band,
+               tak_bertuan)
         if len(_GEO_CACHE) > 8:
             _GEO_CACHE.clear()
         _GEO_CACHE[kunci] = geo
-    lab, border_masks, interior_masks, temu_band = geo
+    lab, border_masks, interior_masks, temu_band, tak_bertuan = geo
     frame = base.copy()
     dunia = wash_level_dunia(frame_km)
     for i, a in enumerate(areas, 1):
@@ -303,7 +310,7 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
              else WASH_TINT_PERKIRAAN) * a["alpha"]
         if lunak is not None:
             # tepi lembut; wilayah berbatas pasti tidak ditimpa
-            kena = (lunak > 0) & (_label_area(areas, (h, w))[1] == 0)
+            kena = (lunak > 0) & tak_bertuan
             if k and kena.any():
                 kk = (k * lunak[kena])[:, None]
                 frame[kena] = frame[kena] * (1 - kk) + tint * kk
@@ -320,14 +327,21 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
                 a["negara"]]
             k_l = 0.5 * a["alpha"]
             frame[luar] = frame[luar] * (1 - k_l) + tinta * k_l
-    if temu_band.any():
-        # garis temu ikut envelope area paling redup yang
-        # menyentuhnya; alpha 0 = tidak ada border hantu
-        k_temu = min(a["alpha"] for a in areas
-                     if a.get("lunak") is None)
-        if k_temu > 0:
-            frame[temu_band] = frame[temu_band] * (1 - k_temu) \
-                + np.array(TINTA_GARIS_TEMU, np.float32) * k_temu
+    temu_gabung = np.zeros((h, w), bool)
+    for band in temu_band.values():
+        temu_gabung |= band
+    if temu_band:
+        # garis temu ikut area paling redup dari DUA area yang
+        # bersentuhan; alpha 0 = tidak ada border hantu
+        kuat = np.zeros((h, w), np.float32)
+        for (p, q), band in temu_band.items():
+            a_p, a_q = areas[p - 1], areas[q - 1]
+            kuat[band] = np.maximum(kuat[band],
+                                    min(a_p["alpha"], a_q["alpha"]))
+        kena = kuat > 0
+        kk = kuat[kena][:, None]
+        frame[kena] = frame[kena] * (1 - kk) \
+            + np.array(TINTA_GARIS_TEMU, np.float32) * kk
     # Layer 4 sungai-jalan di atas wash, di bawah pin (§1N).
     if sungai_rgba is not None:
         sr = np.asarray(sungai_rgba, dtype=np.float32)
@@ -385,7 +399,7 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
         "deklarasi_layer": list(URUTAN_LAYER),
         "border_masks": border_masks,
         "interior_masks": interior_masks,
-        "garis_temu_mask": temu_band,
+        "garis_temu_mask": temu_gabung,
         "provenance": {
             "renderer": "renderer_opsi_c",
             "resep_base": resep, "frame_km": frame_km,
@@ -401,7 +415,7 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
             "subtitle_dibakar_di": "07-assembly",
             "mode_uji": bool(mode_uji),
             "mask_status_kunci": "TEST",
-            "piksel_garis_temu": int(temu_band.sum()),
+            "piksel_garis_temu": int(temu_gabung.sum()),
             "audit_label": audit_label,
         },
     }
@@ -661,6 +675,9 @@ def cek_peran_kota(labels):
                          "entri); label kota dari raw asset terkunci saja: "
                          "tambah dulu kotanya, dengan sumber, di data "
                          "fakta peta" % (teks, len(kota)))
+        elif peran not in _PERAN_KELAS:
+            salah.append("kota %r: peran %r di data kota tidak dikenal "
+                         "(isi penting/cerita/tambahan)" % (teks, peran))
         elif _PERAN_KELAS[peran] != kelas:
             salah.append("kota %r peran terkunci %r, kelas label wajib %r "
                          "(§1H)" % (teks, peran, _PERAN_KELAS[peran]))

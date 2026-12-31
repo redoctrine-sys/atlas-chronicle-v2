@@ -161,8 +161,9 @@ def cek_sungai(labels, bbox, ukuran=(1920, 1080)):
         p = ke_px(*l["lonlat"], bbox, ukuran)
         d = _jarak_garis(p, garis[n])[0]
         if d > JARAK_SUNGAI_PX * ukuran[0] / 1920:
-            lain = min((_jarak_garis(p, g)[0], m)
-                       for m, g in garis.items() if m != n)
+            lain = min(((_jarak_garis(p, g)[0], m)
+                        for m, g in garis.items() if m != n),
+                       default=(d, n))
             salah.append("label %s berjarak %.0f px dari sungainya%s" % (
                 l["teks"], d, " dan menempel di %s" % lain[1]
                 if lain[0] < d else ""))
@@ -261,7 +262,8 @@ def rute(wilayah, dari, ke, pita=None):
 
 
 def cek_jalan(labels, wilayah, pita, tahun):
-    """Kota besar yang tampil tersambung; ruas berujung kota yang sah."""
+    """Ujung ruas harus kota yang sah pada tahunnya. Kota tampil yang
+    tidak tersambung dilaporkan pemanggil (cek_beat)."""
     salah = []
     R = ruas(wilayah, pita)
     if not R:

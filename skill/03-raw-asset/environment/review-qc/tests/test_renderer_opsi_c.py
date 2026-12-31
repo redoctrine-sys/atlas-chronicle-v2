@@ -226,5 +226,24 @@ try:
 except ValueError as e:
     cek("klaim mask terkunci FAIL", "TEST" in str(e), str(e))
 
+# cache geometri tidak boleh tertukar antarnama negara
+lain = [dict(areas[0], negara="kilikia"), dict(areas[1], negara="antiokhia")]
+render_opsi_c(base, areas, frame_km=1800)
+try:
+    render_opsi_c(base, lain, frame_km=1800)
+    cek("mask sama nama beda tidak KeyError", True)
+except KeyError as e:
+    cek("mask sama nama beda tidak KeyError", False, str(e))
+
+# satu area alpha 0 tidak menghapus garis temu pasangan lain
+mask_c = (xx >= 200) & (xx < 840) & (yy >= 440) & (yy < 520)
+tiga = [dict(areas[0], alpha=1.0), dict(areas[1], alpha=1.0),
+        {"negara": "ayyubid", "rgb": [40, 90, 60], "mask": mask_c,
+         "alpha": 0.0}]
+dua = render_opsi_c(base, tiga[:2], frame_km=1800)["frame"]
+tri = render_opsi_c(base, tiga, frame_km=1800)["frame"]
+cek("garis temu tetap ada saat area ketiga alpha 0",
+    np.array_equal(dua[200:300, 516:524], tri[200:300, 516:524]))
+
 print("FAILURES:", fails if fails else "none")
 sys.exit(1 if fails else 0)

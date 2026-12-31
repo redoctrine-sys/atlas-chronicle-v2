@@ -27,6 +27,10 @@ Rules: `skill/reference-deconstructor/`.
 | [Laporan panjang empat gaya](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-laporan-panjang-empat-gaya-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |
 | [Opus+Gemini map classic](episode/umum/raw/shot-plan/20261225-umum-shot-plan-text-opus-gemini-map-classic-reference.md) | umum | shot-plan | text | [TEST pending Skipper] |
 | [History Matters](episode/umum/raw/shot-plan/20261230-umum-shot-plan-video-history-matters-reference.md) | umum | shot-plan | video | [TEST pending Skipper] |
+| [History Matters (naskah)](episode/umum/raw/script/20261231-umum-script-text-history-matters-reference.md) | umum | script | text | [TEST pending Skipper] |
+| [OverSimplified (naskah)](episode/umum/raw/script/20261231-umum-script-text-oversimplified-reference.md) | umum | script | text | [TEST pending Skipper] |
+| [Good Times Bad Times (naskah)](episode/umum/raw/script/20261231-umum-script-text-good-times-bad-times-reference.md) | umum | script | text | [TEST pending Skipper] |
+| [Ryan Chapman (naskah)](episode/umum/raw/script/20261231-umum-script-text-ryan-chapman-reference.md) | umum | script | text | [TEST pending Skipper] |
 | [OverSimplified](episode/umum/raw/shot-plan/20261230-umum-shot-plan-video-oversimplified-reference.md) | umum | shot-plan | video | [TEST pending Skipper] |
 | [Ryan Chapman](episode/umum/raw/shot-plan/20261230-umum-shot-plan-video-ryan-chapman-reference.md) | umum | shot-plan | video | [TEST pending Skipper] |
 | [Good Times Bad Times](episode/umum/raw/shot-plan/20261230-umum-shot-plan-video-good-times-bad-times-reference.md) | umum | shot-plan | video | [TEST pending Skipper] |

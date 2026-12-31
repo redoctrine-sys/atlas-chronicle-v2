@@ -13,7 +13,7 @@ appear at all is judged in constraint (G-CONSTRAINT).
 | 2 | Source or schematic | MANUAL | every route/time sourced or `[BELUM VERIFIED] schematic` [LOCKED] |
 | 3 | VO word binding | MANUAL | each phase bound to its verb/word; estimated word timing declared as estimate |
 | 4 | End frame truth | MANUAL | last phase returns to `pos_frac` locked frame, except rout/boarding still moving |
-| 5 | Upright units | MANUAL | blocks upright, morph only contact/rout, ships whole/unrotated/never points |
+| 5 | Upright units | MANUAL | blocks upright (war/micro with `langkah`/`gerak_peta` face their target, troop-rules "Arah hadap"), morph only contact/rout, ships whole/unrotated/never points |
 | 6 | Obstacles honoured | MANUAL | walls only gate/breach, rivers only drawn bridge/ford, ring closed in siege, no ship on land |
 | 7 | Arrow discipline | MANUAL | gradient-A types correct, at most 2 arrows per side at once [TEST], arrows precede movement |
 | 8 | Anti-stiff honesty | MANUAL | anti-stiff off unless verdicted; squash on spacing only, head/tail still on VO word [TEST] |

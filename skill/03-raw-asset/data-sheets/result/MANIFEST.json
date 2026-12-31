@@ -419,41 +419,5 @@
   "licence": "Generative/code artwork made for Atlas after a Queen Victoria genealogical-tree reference layout supplied by Skipper (general layout only); reference licence NOT verified — do not claim as own artwork or licence-clean; text Cormorant SC + Italianno SIL OFL 1.1 (typography/result/font); base parchment = locked Rel Thumbnail parchment (rel-thumbnail/result/background, sha256 d9bf14a4...)",
   "status": "locked — family tree visual model lima layer, rules §10 [LOCKED Skipper 2026-12-26 23:02 WIB]",
   "source": "~/workspace/your_files/20261226-family-tree-layer.png (contact sheet layer, creator/scripts/buat_family_tree_layer.py)"
- },
- {
-  "name": "kartu-tokoh/20261231-baghdad-data-sheets-kartu-al-tusi-tegak-v2-UJI.png",
-  "size": 3117643,
-  "sha256": "3207454cdd05e52c90f892538b5a82bb569c86bdcd5ee61d05b5c18d8a591ddc",
-  "licence": "AI generated (project)",
-  "status": "test — UJI, belum vonis",
-  "source": "atlas-titipan 257cc43",
-  "catatan_kerja": {
-   "siapa": "Muse",
-   "tanggal": "2026-12-31",
-   "diminta": "kartu tegak al-Tusi tanpa halo (user 2026-12-31)",
-   "alat": "media.image_gen",
-   "cara": "Muse atlas-titipan 257cc43, dari-muse/kartu-tanpa-halo/kartu-al-tusi-tegak-v2-UJI.png",
-   "versi_repo": "8980b5ca420e",
-   "diperiksa": "dilihat: tanpa halo"
-  },
-  "gambar_ai": true,
-  "tanpa_halo": true,
-  "kotak_kartu": {
-   "pelat": [
-    72,
-    78,
-    698,
-    292
-   ]
-  },
-  "label_ai": {
-   "teks": "AI generated",
-   "kotak": [
-    531,
-    1918,
-    751,
-    1968
-   ]
-  }
  }
 ]

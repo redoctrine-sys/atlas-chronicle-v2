@@ -85,7 +85,7 @@ punished for its king's marriage."
 
 Perhatikan: siapa mau apa, dengan alat apa, apa penghalangnya, apa
 akibatnya bagi orang lain. Tidak ada dua baris yang bisa ditukar.
-(Baris lama boleh lebih dari dua kalimat; aturan sekarang 1-2.)
+(Baris lama boleh lebih dari dua kalimat; aturan sekarang 1-3 kalimat, maks 40 kata.)
 
 ## Satu blok utuh yang disetujui (episode 2 v3, blok 6)
 

@@ -26,8 +26,8 @@ This file holds only procedure and gates; rules are not copied here.
   entry per asset, in the exact shapes of
   `creator/support/output-contract.md`. Assembly places cues from
   measured VO onsets; cue anchors are script line IDs, never seconds.
-- Until 04 (story-and-shots) is migrated, the manifest schema lives
-  in the v1 repo skill of that name (read-only). Master loudness
+- Credit manifest schema home: `04-shot-plan/story-and-shots`
+  (`credits-manifest/1`). Master loudness
   lives in `07-assembly/assembly-and-delivery/creator/assembly-rules.md`.
 - Not here: VO production, voice casting, final mixing/mastering and
   the master loudness number (owned by `07-assembly`), tier-1
@@ -48,7 +48,7 @@ This file holds only procedure and gates; rules are not copied here.
 4. Library first: every cue and bed need is searched in the verified
    library table (`creator/support/library-sources.md`) before any
    generate/synthesise idea; those routes are locked off.
-5. Bed choice per act: one track per act, mood follows the beat, no
+5. Bed choice per scene (audio-rules, 2026-12-29): mood follows the beat, no
    competing vocals, Content ID marker checked before a track is
    called chosen.
 6. Licence audit: every asset gets a credit-manifest entry

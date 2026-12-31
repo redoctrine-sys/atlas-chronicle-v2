@@ -93,8 +93,8 @@ hold, NOT MEASURED is never PASS.
   including sample/test scripts, reads the episode's locked format
   file and the fonts named by typography rules (Alegreya family;
   AlegreyaSans-Bold only as the §1O year-chip exception in
-  environment-rules, its font file not yet back in the repo —
-  typography-rules §1) from the episode font folder explicitly;
+  environment-rules, file in typography
+  `result/font/alegreya-sans/`) from the episode font folder explicitly;
   no new style/layout/font, no silent system-font fallback,
   missing font = stop. The gate reads whatever format
   version the active episode locks; assembly does not freeze episode
@@ -115,7 +115,8 @@ hold, NOT MEASURED is never PASS.
   assembly (gate `manifest_check.py`/`assembly_qc.py` item
   lima-vonis, cek bersama `model_30s.cek_lima_vonis`).
   Episode 1 stays 1280x720 as published; no re-render, no upscale
-  (no 720p->1080p transcode presented as 1080p).
+  (no 720p->1080p transcode presented as 1080p). Producing the 1204
+  story again is a new episode number (3), not a re-render of 1.
 - [LOCKED 2026-12-21] No 9:16 / 1:1 derivatives and no watermark
   without a Skipper decision; the locked layout fills every corner.
 - [TEST 2026-12-25, per machine] Serial rendering with cache kept,

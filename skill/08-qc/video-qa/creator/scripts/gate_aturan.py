@@ -56,7 +56,7 @@ konsekuensi gate-nya di 08-qc:
 - label_font [Skipper 2026-12-27 17:19]: beat peta zoom
   dekat/label tampil wajib deklarasi_label per kelas §1H
   (font Cormorant SC/Italianno + ukuran px dynamic, kota
-  kecil ref daftar 87/koordinat+peran, sungai "Nama R.");
+  kecil ref daftar kota terkunci/koordinat+peran, sungai "Nama R.");
   chip sans kecil = FAIL.
 - empat gate prolog cacat [LOCKED Skipper 2026-12-27 16:31
   WIB] ("Perbaiki dong. Buat aturan qc juga tentang ini.
@@ -850,7 +850,7 @@ def cek_beat_aturan(beat, shot=None):
                 'dinyatakan; label/font/kota kecil wajib '
                 'dideklarasikan per kelas environment §1H '
                 '(Cormorant SC+Italianno, ukuran dynamic, '
-                'kota ref daftar 87) [Skipper 2026-12-27 '
+                'kota ref daftar kota terkunci) [Skipper 2026-12-27 '
                 '17:19]' % bid)
         elif ada_dl:
             if not isinstance(dl, list) or not dl:
@@ -898,7 +898,7 @@ def cek_beat_aturan(beat, shot=None):
                         add('label_font', '%s: kota kecil %r '
                             'tanpa ref_daftar87 atau '
                             'koordinat+peran; kota tampil dari '
-                            'daftar 87 terkunci (§1G/§1H)'
+                            'daftar kota terkunci terkunci (§1G/§1H)'
                             % (bid, teks))
                     if kelas == 'sungai' and not teks.endswith(' R.'):
                         add('label_font', '%s: label sungai %r '

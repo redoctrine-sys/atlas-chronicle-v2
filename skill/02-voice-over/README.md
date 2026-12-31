@@ -30,7 +30,7 @@ go in the producing skill's `result/` folder.
 YYYYMMDD-<episode-or-project>-<skill>-<result-type>-v<major.minor.patch>.<ext>
 ```
 
-Example: `20261225-baghdad-vo-production-vo-manifest-v0.7.1.json` (in `vo-production/result/`).
+Naming example (not a file in the repo): `20261225-baghdad-vo-production-vo-manifest-v0.7.1.json` (in `vo-production/result/`).
 
 Episode assets enter this repository under their owning skill
 (Skipper 2026-12-25 17:05); unreleased episode MP4 and VO audio

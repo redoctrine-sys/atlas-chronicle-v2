@@ -30,8 +30,8 @@ to Skipper. Superseded/rejected items live in
   base at least 3840 px wide. These figures are agent proposals:
   G-CAMERA WARNs and the upscale is declared, never hidden; it
   does not hold the gate until Skipper locks a number.
-- [TEST 2026-12-25] The Vox world base is flat (no contour/relief,
-  no rivers) unlike the deleted tactical frame; relief fade-in
+- [TEST 2026-12-25, superseded in part] The world base is now palet
+  v4 DEM with rivers (environment §1L); relief fade-in
   on deep zoom is a test route owned with `../../scene`, from
   a clean DEM layer, never extracted from an old frame.
 

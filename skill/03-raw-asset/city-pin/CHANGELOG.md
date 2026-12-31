@@ -1,6 +1,13 @@
 # Changelog — city-pin (formerly castle)
 
 
+## [1.6.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Jumlah kota: daftar terkunci (116), bukan 87.
+- Why: aturan basi atau saling bertentangan.
+
 ## [1.6.1] - 2026-12-28
 
 - Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.

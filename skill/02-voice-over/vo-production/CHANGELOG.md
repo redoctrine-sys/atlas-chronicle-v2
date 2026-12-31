@@ -6,6 +6,13 @@ Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
 
+## [0.12.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Speed 88 dicatat disetujui; contoh nama manifest ditandai bukan berkas.
+- Why: aturan basi atau saling bertentangan.
+
 ## [0.12.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 18:02 WIB "sudah".

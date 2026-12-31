@@ -34,7 +34,7 @@ Aturan pakai script:
 - Zip divalidasi sebelum dipasang: member traversal (`../`,
   absolut, backslash, symlink) ditolak, ukuran unduhan/ekstrak
   dibatasi `--maks-unduh-mb` (default 1024).
-- Road tidak diunduh: builder dan sumbernya BELUM ADA (§5).
+- Road tidak diunduh: lapisnya dibuat dari data di repo (§5).
 
 Contoh satu perintah (sesudah izin unduh diberikan):
 
@@ -166,22 +166,15 @@ janji untuk clone lain; ganti lewat argumen/env yang disebut.
 - Snapshot bukan batas persis tahun irisan; rentang
   FromYear–ToYear dicatat per mask di metadata.
 
-## 5. Road — builder BELUM ADA
+## 5. Road
 
-- Yang ada di repo: dua hasil alpha Baghdad saja,
-  `result/road/20261226-baghdad-environment-road-zoom-dekat-alpha.png`
-  dan `…-zoom-luas-alpha.png` (status belum terkunci).
-- **Script pembuat road BELUM ADA** di repo (review Sonnet §3:
-  pencarian nama keluaran hanya menemukan pemakai dan uji;
-  daftar `environment/creator/scripts/` tidak memuat builder
-  road). Sumber data jalan, URL, sha256, lisensi: **BELUM
-  TERBUKTI** — jangan karang (mis. jangan tulis OpenStreetMap
-  tanpa bukti file).
-- Script fetch melaporkan road sebagai BELUM ADA dan tidak
-  mengunduh apa pun untuknya (`--hanya road --izinkan-unduh`
-  ditolak exit 2).
-- Akibat: road episode/wilayah lain tidak bisa dibuat ulang dari
-  repo; lihat `CHECKLIST-EPISODE-BARU.md` baris 4.
+- Layer jalan alpha wilayah Baghdad ada di `environment/result/road/`.
+- Pembuatnya `environment/creator/scripts/buat_sheet_font_pin_kecil.py`
+  (`road_layer`, daftar rute `ROADS`); ruas jalan bersumber ada di data
+  fakta peta (`fakta_peta.py`, kunci `jalan`).
+- Wilayah lain belum punya daftar rute. Fetch otomatisnya juga belum ada
+  (`--hanya road --izinkan-unduh` ditolak exit 2). Sumber dan lisensi
+  data jalan baru wajib dicatat saat dibuat; jangan dikarang.
 
 ## Bukti fetch + uji HOME kosong 2026-12-28
 
@@ -219,8 +212,11 @@ izin unduh tambahan:
 ## Panel peta wilayah baru
 
 Satu wilayah = lima panel, lebar 120, 64, 40, 24, dan 12 derajat,
-berpusat di kota utama blok itu. Unduhan tile butuh izin Skipper per
-wilayah; Dali diizinkan 2026-12-29 10:51 WIB (R-30). Dijalankan di
+berpusat di kota utama blok itu. Daftar panel episode 2 (pusat, lebar, rentang tile):
+`skill/03-raw-asset/environment/creator/support/daftar-peta-ep2.md`.
+Tile untuk baris di daftar itu boleh diunduh tanpa bertanya [LOCKED
+user 2026-12-31]; di luar daftar tetap minta izin user. Dali diizinkan
+2026-12-29 10:51 WIB (R-30). Dijalankan di
 mesin yang bisa mencapai `s3.amazonaws.com` dan punya OpenCV, dari
 folder repo:
 
@@ -239,10 +235,10 @@ done
 
 Sesudahnya: daftarkan panel dan `-sungai-alpha` di MANIFEST
 environment dengan status uji, lihat gambarnya, baru buat mask
-(`buat_mask_panel.py`) dan shot plan. Jalan wilayah itu belum ada
-sumbernya (§5): tulis `data_blok.jalan_tidak_ada`.
+(`buat_mask_panel.py`) dan shot plan. Jalan wilayah di luar Timur Tengah
+belum punya data (§5): tulis `data_blok.jalan_tidak_ada`.
 
-## Sedang dikerjakan di luar repo
+## Sedang dikerjakan di luar repo (potret 2026-12-29, tidak diperbarui)
 
 Pekerjaan yang hasilnya belum masuk repo, siapa pun pembuatnya. Baris
 dibuat saat diminta dan dihapus sesudah hasilnya punya `catatan_kerja`

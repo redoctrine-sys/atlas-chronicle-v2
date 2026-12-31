@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.48.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Kepadatan label minimum 12 (dulu 23); pengecualian tint 0,42 area perkiraan; jumlah kota 116; tier-render-plan ditandai basi. Tambah daftar_peta.py + daftar-peta-ep2 (pusat, lebar, tile per panel) dan izin tetap unduh tile untuk isi daftar (user 2026-12-31 "Boleh tambahkan").
+- Why: aturan basi atau saling bertentangan.
+
 ## [6.47.1] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; diminta user 2026-12-31.

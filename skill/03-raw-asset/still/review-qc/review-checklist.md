@@ -8,7 +8,7 @@ reviewer does not regenerate; the creator does.
 |---|---|---|---|
 | 1 | Route + licence | ledger route; originals carry footage-finder proof | no unproven original |
 | 2 | One style | batch sheet vs style anchor | no style break / `GAYA` |
-| 3 | Named faces | full-size inspection, brief figure list | no named face/profile |
+| 3 | Named faces | full-size inspection, brief figure list | no frontal/three-quarter named face; side profile allowed, same face and dress across images |
 | 4 | Period + glyphs | episode period profile (ST-57) per party; heraldry ST-58; boundary ST-59; glyph + AI-tell scan ST-60 | FAIL = regenerate |
 | 5 | Non-graphic + violence IDs | violence-line list exists before generation | consequence, not wound |
 | 6 | Artefact honesty | ST-08/ST-09 | no faked artefact/glyph/seal |

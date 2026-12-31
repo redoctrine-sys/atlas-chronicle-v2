@@ -2,6 +2,13 @@
 
 
 
+## [1.48.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Kepadatan label minimum 12; aturan wajah ikut 30 Des; checklist label ramp, blok menghadap sasaran, base palet v4.
+- Why: aturan basi atau saling bertentangan.
+
 ## [1.47.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

@@ -1,6 +1,13 @@
 # Changelog — bgm-sfx-creator
 
 
+## [2.10.1] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Lagu per adegan; skema kredit di story-and-shots.
+- Why: aturan basi atau saling bertentangan.
+
 ## 2026-12-30 musik menutup celah di FINAL
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "Buang" (suara ruang buatan mesin), lalu "A".

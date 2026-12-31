@@ -47,7 +47,7 @@ proporsional + flag estimated, dinyatakan), resolusi path
 dari manifest 03, persen environment_overlay (model_30s).
 
 Yang ditolak jelas (beat tidak dikeluarkan, report menyebut
-alasan): field geometri wajib hilang, label <23 pada
+alasan): field geometri wajib hilang, label <12 pada
 frame_km<8000, environment_overlay >5%, base komposit/plain
 tier, aset superseded/unclassified/tidak ada di manifest,
 kata pemicu wash tidak di VO, bukti G-SHOT render tidak
@@ -993,7 +993,7 @@ class Adapter:
         labels_in = geo.get("labels")
         if labels_in is None:
             raise TolakBeat(
-                f"{kode}: labels[] geometri hilang; 23 label "
+                f"{kode}: labels[] geometri hilang; label "
                 "tidak dikarang adapter")
         labels = []
         if (beat.get("data_blok") or {}).get("label_alam"):

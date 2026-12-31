@@ -59,9 +59,10 @@ to Skipper. Superseded/rejected items live in
   flag-rules); use without both credits fails review. No other
   Paradox original assets/icons/fonts beyond the locked CoA/flag
   sets.
-- [LOCKED, date unknown] Named historical figures appear from
-  behind, far, or in silhouette; anonymous figurants may face
-  camera. Stills are non-graphic: no blood, battle shown by
+- [LOCKED user 2026-12-30, replaces the older behind/far rule] Named
+  historical figures show no frontal or three-quarter face (side
+  profile, from behind, far, or silhouette); anonymous figurants may
+  face camera. Stills are non-graphic: no blood, battle shown by
   consequence after contact, not gore. (Still production home:
   03-raw-asset/still; the constraint binds at shot use.)
 - [LOCKED, date unknown] No production from an unlocked script,

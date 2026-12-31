@@ -1,0 +1,7324 @@
+{
+ "episode": 2,
+ "panel": [
+  {
+   "blok": [
+    0,
+    6
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    6.34,
+    45.15
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     22,
+     43
+    ],
+    "y": [
+     16,
+     28
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B6-10",
+    "CB3"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    21.41,
+    45.92
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     25,
+     46
+    ],
+    "y": [
+     16,
+     28
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "RK3a"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    101.57,
+    36.46
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     39,
+     60
+    ],
+    "y": [
+     19,
+     31
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "RK2a"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    109.98,
+    33.01
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     40,
+     62
+    ],
+    "y": [
+     19,
+     31
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "RK3b"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0,
+    6
+   ],
+   "jenis": "regional",
+   "pusat": [
+    6.34,
+    45.16
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     54,
+     77
+    ],
+    "y": [
+     39,
+     52
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B6-10",
+    "CB3"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "regional",
+   "pusat": [
+    21.42,
+    45.92
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     60,
+     82
+    ],
+    "y": [
+     39,
+     51
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "RK3a"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "regional",
+   "pusat": [
+    22.71,
+    35.54
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     60,
+     83
+    ],
+    "y": [
+     44,
+     56
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "RK4a"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "regional",
+   "pusat": [
+    44.36,
+    33.32
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     68,
+     91
+    ],
+    "y": [
+     45,
+     57
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "RK2c"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "regional",
+   "pusat": [
+    48.29,
+    42.23
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     69,
+     92
+    ],
+    "y": [
+     41,
+     53
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "RK2b"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "regional",
+   "pusat": [
+    101.57,
+    36.45
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     88,
+     111
+    ],
+    "y": [
+     43,
+     56
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "RK2a"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "regional",
+   "pusat": [
+    109.51,
+    42.36
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     91,
+     114
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "RK4b"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0,
+    2
+   ],
+   "jenis": "regional",
+   "pusat": [
+    109.99,
+    33.01
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     91,
+     114
+    ],
+    "y": [
+     45,
+     57
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "B2-04",
+    "RK3b"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "regional",
+   "pusat": [
+    22.72,
+    35.53
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     129,
+     158
+    ],
+    "y": [
+     92,
+     108
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "RK4a"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0,
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    44.35,
+    33.31
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     173
+    ],
+    "y": [
+     94,
+     110
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B20-11",
+    "RK2c"
+   ],
+   "panel_di_repo": "base-map/20261228-baghdad-environment-base-map-panel-dem-span40-uji.png"
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "regional",
+   "pusat": [
+    48.29,
+    42.22
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     148,
+     176
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "RK2b"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0,
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    109.51,
+    42.35
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     191,
+     220
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B14-14",
+    "RK4b"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    22.6,
+    55.7
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     135,
+     152
+    ],
+    "y": [
+     75,
+     84
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "CB4"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    0,
+    4,
+    5,
+    20
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    44.35,
+    33.31
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     151,
+     168
+    ],
+    "y": [
+     98,
+     107
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B4-11",
+    "B4-14",
+    "B5-02",
+    "B5-05",
+    "B5-06",
+    "B20-11",
+    "RK2c"
+   ],
+   "panel_di_repo": "base-map/20261228-baghdad-environment-base-map-panel-dem-span24-uji.png"
+  },
+  {
+   "blok": [
+    0
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    22.6,
+    55.7
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     279,
+     296
+    ],
+    "y": [
+     155,
+     164
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "CB4"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    73.66,
+    40.67
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     34,
+     55
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B1-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    74.41,
+    47.61
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     34,
+     55
+    ],
+    "y": [
+     16,
+     28
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B1-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    74.48,
+    46.76
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     34,
+     55
+    ],
+    "y": [
+     16,
+     28
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B1-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    115.06,
+    42.12
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     41,
+     63
+    ],
+    "y": [
+     17,
+     29
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B1-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "regional",
+   "pusat": [
+    37.0,
+    56.0
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     65,
+     88
+    ],
+    "y": [
+     33,
+     46
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B1-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "regional",
+   "pusat": [
+    45.99,
+    48.0
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     68,
+     91
+    ],
+    "y": [
+     38,
+     50
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "B1-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "regional",
+   "pusat": [
+    73.67,
+    40.66
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     78,
+     101
+    ],
+    "y": [
+     41,
+     54
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B1-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "regional",
+   "pusat": [
+    74.42,
+    47.6
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     79,
+     101
+    ],
+    "y": [
+     38,
+     51
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B1-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "regional",
+   "pusat": [
+    74.49,
+    46.75
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     79,
+     101
+    ],
+    "y": [
+     38,
+     51
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B1-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "regional",
+   "pusat": [
+    115.07,
+    42.1
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     93,
+     116
+    ],
+    "y": [
+     41,
+     53
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "B1-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "regional",
+   "pusat": [
+    36.99,
+    56.0
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     140,
+     168
+    ],
+    "y": [
+     71,
+     87
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B1-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1,
+    21
+   ],
+   "jenis": "regional",
+   "pusat": [
+    44.79,
+    40.1
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     174
+    ],
+    "y": [
+     88,
+     104
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B1-10",
+    "B21-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "regional",
+   "pusat": [
+    46.0,
+    48.0
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     146,
+     174
+    ],
+    "y": [
+     80,
+     96
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B1-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1,
+    21
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    44.8,
+    40.1
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     151,
+     168
+    ],
+    "y": [
+     92,
+     101
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B1-10",
+    "B21-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    46.89,
+    40.44
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     152,
+     169
+    ],
+    "y": [
+     91,
+     101
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B1-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    1
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    46.89,
+    40.44
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     314,
+     331
+    ],
+    "y": [
+     188,
+     197
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B1-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    2
+   ],
+   "jenis": "regional",
+   "pusat": [
+    106.08,
+    26.86
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     90,
+     113
+    ],
+    "y": [
+     47,
+     60
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B2-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    2
+   ],
+   "jenis": "regional",
+   "pusat": [
+    100.15,
+    25.7
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     184,
+     213
+    ],
+    "y": [
+     101,
+     117
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B2-11",
+    "B2-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    2
+   ],
+   "jenis": "regional",
+   "pusat": [
+    106.08,
+    26.85
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     189,
+     217
+    ],
+    "y": [
+     100,
+     116
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B2-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    2
+   ],
+   "jenis": "regional",
+   "pusat": [
+    110.0,
+    33.01
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     192,
+     220
+    ],
+    "y": [
+     95,
+     111
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B2-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    2
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    100.16,
+    25.7
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     190,
+     207
+    ],
+    "y": [
+     104,
+     113
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B2-07",
+    "B2-11",
+    "B2-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    2
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    106.08,
+    26.85
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     194,
+     211
+    ],
+    "y": [
+     103,
+     112
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B2-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    2
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    100.16,
+    25.7
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     389,
+     406
+    ],
+    "y": [
+     213,
+     222
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B2-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3,
+    24
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    67.99,
+    43.01
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     33,
+     54
+    ],
+    "y": [
+     17,
+     29
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B3-13",
+    "B24-09",
+    "B24-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    75.36,
+    30.83
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     34,
+     56
+    ],
+    "y": [
+     20,
+     32
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B3-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3,
+    24
+   ],
+   "jenis": "regional",
+   "pusat": [
+    67.99,
+    43.0
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     76,
+     99
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B3-13",
+    "B24-09",
+    "B24-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "regional",
+   "pusat": [
+    75.37,
+    30.82
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     79,
+     102
+    ],
+    "y": [
+     46,
+     58
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "B3-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "regional",
+   "pusat": [
+    50.58,
+    36.44
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     149,
+     178
+    ],
+    "y": [
+     92,
+     108
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B3-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "regional",
+   "pusat": [
+    54.0,
+    33.01
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     152,
+     180
+    ],
+    "y": [
+     95,
+     111
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B3-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    50.59,
+    36.44
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     155,
+     172
+    ],
+    "y": [
+     95,
+     104
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B3-03",
+    "B3-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    51.5,
+    36.2
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     156,
+     173
+    ],
+    "y": [
+     95,
+     105
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B3-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    54.0,
+    33.0
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     157,
+     174
+    ],
+    "y": [
+     98,
+     107
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B3-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    50.59,
+    36.44
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     319,
+     336
+    ],
+    "y": [
+     195,
+     205
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B3-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    3
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    51.5,
+    36.2
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     320,
+     337
+    ],
+    "y": [
+     195,
+     205
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B3-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    4,
+    21
+   ],
+   "jenis": "regional",
+   "pusat": [
+    43.98,
+    37.71
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     173
+    ],
+    "y": [
+     91,
+     107
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B4-07",
+    "B21-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    4
+   ],
+   "jenis": "regional",
+   "pusat": [
+    44.89,
+    35.19
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     174
+    ],
+    "y": [
+     93,
+     109
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B4-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    4
+   ],
+   "jenis": "regional",
+   "pusat": [
+    45.33,
+    35.69
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     146,
+     174
+    ],
+    "y": [
+     92,
+     108
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B4-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    4,
+    21
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    43.98,
+    37.71
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     150,
+     167
+    ],
+    "y": [
+     94,
+     103
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B4-07",
+    "B21-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    4
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    44.9,
+    35.19
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     151,
+     168
+    ],
+    "y": [
+     96,
+     106
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B4-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    4
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    45.33,
+    35.69
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     151,
+     168
+    ],
+    "y": [
+     95,
+     105
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B4-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    4,
+    5
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    44.36,
+    33.31
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     310,
+     327
+    ],
+    "y": [
+     200,
+     210
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B4-11",
+    "B4-14",
+    "B5-02",
+    "B5-05",
+    "B5-06"
+   ],
+   "panel_di_repo": "base-map/20261228-baghdad-environment-base-map-panel-dem-span12-uji.png"
+  },
+  {
+   "blok": [
+    5
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    73.14,
+    35.21
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     34,
+     55
+    ],
+    "y": [
+     19,
+     31
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B5-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    5
+   ],
+   "jenis": "regional",
+   "pusat": [
+    73.14,
+    35.2
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     78,
+     101
+    ],
+    "y": [
+     44,
+     57
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B5-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    5
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    45.3,
+    35.35
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     151,
+     168
+    ],
+    "y": [
+     96,
+     105
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B5-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    5
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    45.3,
+    35.35
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     311,
+     328
+    ],
+    "y": [
+     197,
+     206
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B5-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "regional",
+   "pusat": [
+    2.49,
+    47.01
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     53,
+     76
+    ],
+    "y": [
+     38,
+     51
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B6-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "regional",
+   "pusat": [
+    12.89,
+    43.15
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     57,
+     79
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B6-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "regional",
+   "pusat": [
+    2.5,
+    47.0
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     115,
+     144
+    ],
+    "y": [
+     82,
+     98
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B6-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "regional",
+   "pusat": [
+    4.24,
+    51.9
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     116,
+     145
+    ],
+    "y": [
+     76,
+     92
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B6-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "regional",
+   "pusat": [
+    12.9,
+    43.15
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     122,
+     151
+    ],
+    "y": [
+     85,
+     101
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B6-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    -0.13,
+    51.51
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     119,
+     136
+    ],
+    "y": [
+     80,
+     89
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B6-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    4.25,
+    51.9
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     122,
+     139
+    ],
+    "y": [
+     79,
+     89
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B6-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    13.36,
+    38.12
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     128,
+     146
+    ],
+    "y": [
+     93,
+     103
+    ],
+    "jumlah": 209
+   },
+   "beat": [
+    "B6-12"
+   ],
+   "panel_di_repo": "base-map/20261230-palermo-environment-base-map-panel-dem-span24-uji.png"
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    14.25,
+    39.7
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     129,
+     146
+    ],
+    "y": [
+     92,
+     101
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B6-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    -0.13,
+    51.51
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     247,
+     264
+    ],
+    "y": [
+     165,
+     175
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B6-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    13.36,
+    38.12
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     266,
+     283
+    ],
+    "y": [
+     192,
+     202
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B6-12"
+   ],
+   "panel_di_repo": "base-map/20261230-palermo-environment-base-map-panel-dem-span12-uji.png"
+  },
+  {
+   "blok": [
+    6
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    14.25,
+    39.7
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     267,
+     284
+    ],
+    "y": [
+     189,
+     199
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B6-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "regional",
+   "pusat": [
+    105.5,
+    20.51
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     90,
+     112
+    ],
+    "y": [
+     50,
+     62
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B8-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "regional",
+   "pusat": [
+    115.89,
+    33.5
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     93,
+     116
+    ],
+    "y": [
+     44,
+     57
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B8-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "regional",
+   "pusat": [
+    116.49,
+    29.41
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     94,
+     116
+    ],
+    "y": [
+     46,
+     59
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B8-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "regional",
+   "pusat": [
+    105.49,
+    20.51
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     188,
+     217
+    ],
+    "y": [
+     105,
+     121
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B8-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "regional",
+   "pusat": [
+    105.85,
+    21.03
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     189,
+     217
+    ],
+    "y": [
+     104,
+     120
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B8-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "regional",
+   "pusat": [
+    106.3,
+    29.99
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     189,
+     217
+    ],
+    "y": [
+     97,
+     113
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B8-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "regional",
+   "pusat": [
+    115.9,
+    33.5
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     196,
+     224
+    ],
+    "y": [
+     94,
+     110
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B8-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "regional",
+   "pusat": [
+    116.5,
+    29.4
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     196,
+     225
+    ],
+    "y": [
+     98,
+     114
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B8-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    105.85,
+    21.03
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     194,
+     211
+    ],
+    "y": [
+     107,
+     117
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B8-01",
+    "B8-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8,
+    13
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    106.3,
+    29.99
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     195,
+     212
+    ],
+    "y": [
+     100,
+     110
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B8-13",
+    "B13-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    121.84,
+    39.68
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     206,
+     223
+    ],
+    "y": [
+     92,
+     102
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B8-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    105.85,
+    21.03
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     398,
+     415
+    ],
+    "y": [
+     220,
+     230
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B8-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    8
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    121.84,
+    39.68
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     420,
+     437
+    ],
+    "y": [
+     189,
+     199
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B8-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "regional",
+   "pusat": [
+    73.5,
+    31.0
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     166,
+     194
+    ],
+    "y": [
+     96,
+     112
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B10-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "regional",
+   "pusat": [
+    77.2,
+    28.61
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     168,
+     197
+    ],
+    "y": [
+     98,
+     114
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B10-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "regional",
+   "pusat": [
+    83.25,
+    26.31
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     172,
+     201
+    ],
+    "y": [
+     100,
+     116
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B10-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    73.5,
+    31.0
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     171,
+     188
+    ],
+    "y": [
+     99,
+     109
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B10-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    77.21,
+    28.61
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     174,
+     191
+    ],
+    "y": [
+     101,
+     111
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B10-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    83.25,
+    26.31
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     178,
+     195
+    ],
+    "y": [
+     103,
+     113
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B10-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    90.9,
+    25.15
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     184,
+     201
+    ],
+    "y": [
+     104,
+     114
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B10-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    92.5,
+    26.3
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     185,
+     202
+    ],
+    "y": [
+     103,
+     113
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B10-09",
+    "B10-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    90.9,
+    25.15
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     376,
+     393
+    ],
+    "y": [
+     214,
+     223
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B10-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    10
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    92.5,
+    26.3
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     379,
+     396
+    ],
+    "y": [
+     212,
+     222
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B10-09",
+    "B10-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    11
+   ],
+   "jenis": "regional",
+   "pusat": [
+    23.49,
+    55.76
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     60,
+     83
+    ],
+    "y": [
+     33,
+     46
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B11-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    11
+   ],
+   "jenis": "regional",
+   "pusat": [
+    23.5,
+    55.75
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     130,
+     158
+    ],
+    "y": [
+     72,
+     88
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B11-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    11,
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    31.26,
+    58.52
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     136,
+     164
+    ],
+    "y": [
+     68,
+     84
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B11-10",
+    "B25-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    11
+   ],
+   "jenis": "regional",
+   "pusat": [
+    34.13,
+    57.26
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     138,
+     166
+    ],
+    "y": [
+     70,
+     86
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B11-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    11
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    31.26,
+    58.52
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     141,
+     158
+    ],
+    "y": [
+     71,
+     81
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B11-10",
+    "B11-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    11
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    34.13,
+    57.26
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     143,
+     160
+    ],
+    "y": [
+     73,
+     82
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B11-03",
+    "B11-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    11
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    31.27,
+    58.52
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     291,
+     309
+    ],
+    "y": [
+     148,
+     157
+    ],
+    "jumlah": 190
+   },
+   "beat": [
+    "B11-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    11
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    34.13,
+    57.26
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     296,
+     313
+    ],
+    "y": [
+     151,
+     160
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B11-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "regional",
+   "pusat": [
+    24.49,
+    49.3
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     61,
+     84
+    ],
+    "y": [
+     37,
+     50
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B12-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "regional",
+   "pusat": [
+    22.0,
+    49.5
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     129,
+     157
+    ],
+    "y": [
+     79,
+     95
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B12-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "regional",
+   "pusat": [
+    24.5,
+    49.3
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     131,
+     159
+    ],
+    "y": [
+     79,
+     95
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B12-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    21.74,
+    50.68
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     134,
+     151
+    ],
+    "y": [
+     81,
+     90
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B12-15",
+    "B12-18"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    22.0,
+    49.5
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     135,
+     152
+    ],
+    "y": [
+     82,
+     92
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B12-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    22.0,
+    50.65
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     135,
+     152
+    ],
+    "y": [
+     81,
+     90
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B12-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    22.15,
+    55.35
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     135,
+     152
+    ],
+    "y": [
+     75,
+     85
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B12-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    23.47,
+    51.14
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     136,
+     153
+    ],
+    "y": [
+     80,
+     90
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B12-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    24.02,
+    49.84
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     136,
+     153
+    ],
+    "y": [
+     82,
+     91
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B12-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    24.5,
+    49.3
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     136,
+     153
+    ],
+    "y": [
+     82,
+     92
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B12-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    21.75,
+    50.68
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     278,
+     295
+    ],
+    "y": [
+     167,
+     176
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B12-15",
+    "B12-18"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    22.0,
+    50.65
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     278,
+     295
+    ],
+    "y": [
+     167,
+     176
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B12-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    22.15,
+    55.35
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     278,
+     296
+    ],
+    "y": [
+     156,
+     165
+    ],
+    "jumlah": 190
+   },
+   "beat": [
+    "B12-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    23.47,
+    51.14
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     280,
+     297
+    ],
+    "y": [
+     166,
+     175
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B12-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    12
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    24.03,
+    49.84
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     281,
+     298
+    ],
+    "y": [
+     169,
+     178
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B12-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    77.16,
+    31.66
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     35,
+     56
+    ],
+    "y": [
+     20,
+     32
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B13-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    104.64,
+    38.26
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     39,
+     61
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B13-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    116.88,
+    34.16
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     42,
+     63
+    ],
+    "y": [
+     19,
+     31
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B13-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "regional",
+   "pusat": [
+    77.17,
+    31.66
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     80,
+     102
+    ],
+    "y": [
+     45,
+     58
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B13-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "regional",
+   "pusat": [
+    104.64,
+    38.25
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     89,
+     112
+    ],
+    "y": [
+     42,
+     55
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B13-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "regional",
+   "pusat": [
+    116.89,
+    34.15
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     94,
+     116
+    ],
+    "y": [
+     44,
+     57
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B13-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    108.25,
+    29.5
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     196,
+     213
+    ],
+    "y": [
+     101,
+     110
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B13-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    106.3,
+    29.99
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     398,
+     415
+    ],
+    "y": [
+     206,
+     216
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B13-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    13
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    108.25,
+    29.5
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     401,
+     418
+    ],
+    "y": [
+     207,
+     216
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B13-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    114.09,
+    35.19
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     93,
+     115
+    ],
+    "y": [
+     44,
+     57
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B14-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    115.16,
+    42.75
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     93,
+     116
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B14-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    102.85,
+    47.2
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     186,
+     215
+    ],
+    "y": [
+     81,
+     97
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B14-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    114.08,
+    35.18
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     194,
+     223
+    ],
+    "y": [
+     93,
+     109
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B14-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    114.08,
+    39.93
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     194,
+     223
+    ],
+    "y": [
+     88,
+     104
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B14-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    114.89,
+    30.39
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     195,
+     223
+    ],
+    "y": [
+     97,
+     113
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B14-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    115.17,
+    42.75
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     195,
+     224
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B14-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    119.74,
+    39.93
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     198,
+     227
+    ],
+    "y": [
+     88,
+     104
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B14-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "regional",
+   "pusat": [
+    127.3,
+    37.0
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     204,
+     232
+    ],
+    "y": [
+     91,
+     107
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B14-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    102.85,
+    47.2
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     192,
+     209
+    ],
+    "y": [
+     85,
+     94
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B14-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    109.51,
+    42.35
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     197,
+     214
+    ],
+    "y": [
+     89,
+     99
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B14-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    114.08,
+    39.93
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     200,
+     217
+    ],
+    "y": [
+     92,
+     101
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B14-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    114.89,
+    30.39
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     201,
+     218
+    ],
+    "y": [
+     100,
+     110
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B14-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    119.75,
+    39.93
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     204,
+     221
+    ],
+    "y": [
+     92,
+     101
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B14-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    14
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    127.3,
+    37.0
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     209,
+     227
+    ],
+    "y": [
+     94,
+     104
+    ],
+    "jumlah": 209
+   },
+   "beat": [
+    "B14-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15,
+    16
+   ],
+   "jenis": "regional",
+   "pusat": [
+    38.0,
+    35.01
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     66,
+     88
+    ],
+    "y": [
+     44,
+     57
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B15-04",
+    "B15-05b",
+    "B15-10",
+    "B16-03",
+    "B16-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15,
+    16
+   ],
+   "jenis": "regional",
+   "pusat": [
+    34.99,
+    31.8
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     138,
+     167
+    ],
+    "y": [
+     96,
+     112
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B15-12",
+    "B16-05",
+    "B16-12",
+    "B16-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15,
+    18
+   ],
+   "jenis": "regional",
+   "pusat": [
+    36.3,
+    33.51
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     139,
+     168
+    ],
+    "y": [
+     94,
+     110
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B15-03",
+    "B18-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15,
+    16
+   ],
+   "jenis": "regional",
+   "pusat": [
+    37.99,
+    35.0
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     140,
+     169
+    ],
+    "y": [
+     93,
+     109
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B15-02",
+    "B15-04",
+    "B15-05b",
+    "B15-10",
+    "B16-03",
+    "B16-07",
+    "B16-16"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15,
+    16
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    35.0,
+    31.8
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     144,
+     161
+    ],
+    "y": [
+     99,
+     108
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B15-12",
+    "B16-05",
+    "B16-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15,
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    36.3,
+    33.51
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     162
+    ],
+    "y": [
+     97,
+     107
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B15-03",
+    "B15-11",
+    "B18-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15,
+    16
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    37.16,
+    36.2
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     162
+    ],
+    "y": [
+     95,
+     105
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B15-07",
+    "B16-17"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15,
+    16
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    38.0,
+    35.0
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     146,
+     163
+    ],
+    "y": [
+     96,
+     106
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B15-02",
+    "B15-04",
+    "B15-05b",
+    "B16-07",
+    "B16-16"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    36.3,
+    33.51
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     299,
+     316
+    ],
+    "y": [
+     200,
+     210
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B15-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    15
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    37.16,
+    36.2
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     300,
+     317
+    ],
+    "y": [
+     195,
+     205
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B15-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    16
+   ],
+   "jenis": "regional",
+   "pusat": [
+    35.0,
+    31.81
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     65,
+     87
+    ],
+    "y": [
+     45,
+     58
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B16-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    16,
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    31.24,
+    30.04
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     135,
+     164
+    ],
+    "y": [
+     97,
+     113
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B16-19",
+    "B25-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    16
+   ],
+   "jenis": "regional",
+   "pusat": [
+    37.15,
+    36.21
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     140,
+     168
+    ],
+    "y": [
+     92,
+     108
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B16-17"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    16,
+    18,
+    25
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    31.24,
+    30.04
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     141,
+     158
+    ],
+    "y": [
+     100,
+     110
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B16-19",
+    "B18-06",
+    "B25-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    16
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    35.07,
+    32.93
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     144,
+     161
+    ],
+    "y": [
+     98,
+     107
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B16-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    16
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    35.36,
+    32.55
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     144,
+     161
+    ],
+    "y": [
+     98,
+     108
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B16-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    16
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    35.07,
+    32.93
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     297,
+     314
+    ],
+    "y": [
+     201,
+     211
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B16-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    16
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    35.36,
+    32.55
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     297,
+     314
+    ],
+    "y": [
+     202,
+     211
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B16-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "regional",
+   "pusat": [
+    19.32,
+    42.42
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     59,
+     82
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B17-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "regional",
+   "pusat": [
+    22.0,
+    39.19
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     60,
+     83
+    ],
+    "y": [
+     42,
+     55
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B17-01",
+    "B17-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "regional",
+   "pusat": [
+    23.7,
+    39.19
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     61,
+     83
+    ],
+    "y": [
+     42,
+     55
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B17-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "regional",
+   "pusat": [
+    19.32,
+    42.42
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     127,
+     155
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B17-07",
+    "B17-16"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "regional",
+   "pusat": [
+    22.0,
+    39.19
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     129,
+     157
+    ],
+    "y": [
+     89,
+     105
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B17-01",
+    "B17-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "regional",
+   "pusat": [
+    23.71,
+    39.19
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     130,
+     159
+    ],
+    "y": [
+     89,
+     105
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B17-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    19.32,
+    42.42
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     133,
+     150
+    ],
+    "y": [
+     89,
+     99
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B17-16"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17,
+    25
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    28.97,
+    41.01
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     140,
+     157
+    ],
+    "y": [
+     91,
+     100
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B17-10",
+    "B17-14",
+    "B17-15",
+    "B25-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    29.72,
+    40.43
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     140,
+     157
+    ],
+    "y": [
+     91,
+     101
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B17-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    28.97,
+    41.01
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     288,
+     305
+    ],
+    "y": [
+     187,
+     196
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B17-10",
+    "B17-14",
+    "B17-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    17
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    29.72,
+    40.43
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     289,
+     306
+    ],
+    "y": [
+     188,
+     197
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B17-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    1.99,
+    40.01
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     21,
+     43
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B18-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "regional",
+   "pusat": [
+    1.99,
+    40.01
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     53,
+     76
+    ],
+    "y": [
+     42,
+     54
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "B18-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "regional",
+   "pusat": [
+    12.61,
+    31.29
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     57,
+     79
+    ],
+    "y": [
+     45,
+     58
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B18-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "regional",
+   "pusat": [
+    12.62,
+    31.28
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     122,
+     151
+    ],
+    "y": [
+     96,
+     112
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B18-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "regional",
+   "pusat": [
+    37.8,
+    31.68
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     140,
+     169
+    ],
+    "y": [
+     96,
+     112
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B18-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "regional",
+   "pusat": [
+    41.49,
+    34.2
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     143,
+     171
+    ],
+    "y": [
+     94,
+     110
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B18-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    -6.8,
+    34.04
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     114,
+     131
+    ],
+    "y": [
+     97,
+     107
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B18-15"
+   ],
+   "panel_di_repo": "base-map/20261230-sale-environment-base-map-panel-dem-span24-uji.png"
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    -6.41,
+    34.95
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     114,
+     131
+    ],
+    "y": [
+     96,
+     106
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B18-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    -5.41,
+    37.03
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     115,
+     132
+    ],
+    "y": [
+     94,
+     104
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B18-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    37.8,
+    31.68
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     146,
+     163
+    ],
+    "y": [
+     99,
+     109
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B18-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    41.5,
+    34.2
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     148,
+     166
+    ],
+    "y": [
+     97,
+     106
+    ],
+    "jumlah": 190
+   },
+   "beat": [
+    "B18-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    -6.8,
+    34.04
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     237,
+     254
+    ],
+    "y": [
+     199,
+     209
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B18-15"
+   ],
+   "panel_di_repo": "base-map/20261230-sale-environment-base-map-panel-dem-span12-uji.png"
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    -6.41,
+    34.95
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     238,
+     255
+    ],
+    "y": [
+     198,
+     207
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B18-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    -5.41,
+    37.03
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     239,
+     256
+    ],
+    "y": [
+     194,
+     204
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B18-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    18
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    31.24,
+    30.04
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     291,
+     308
+    ],
+    "y": [
+     206,
+     215
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B18-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    19
+   ],
+   "jenis": "regional",
+   "pusat": [
+    85.41,
+    45.1
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     82,
+     105
+    ],
+    "y": [
+     39,
+     52
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B19-02",
+    "B19-08",
+    "B19-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    19
+   ],
+   "jenis": "regional",
+   "pusat": [
+    74.45,
+    43.5
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     166,
+     195
+    ],
+    "y": [
+     85,
+     101
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B19-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    19
+   ],
+   "jenis": "regional",
+   "pusat": [
+    85.42,
+    45.1
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     174,
+     202
+    ],
+    "y": [
+     83,
+     99
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B19-02",
+    "B19-08",
+    "B19-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    19
+   ],
+   "jenis": "regional",
+   "pusat": [
+    107.42,
+    42.35
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     190,
+     218
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B19-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    19
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    74.45,
+    43.5
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     172,
+     189
+    ],
+    "y": [
+     88,
+     98
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B19-05",
+    "B19-09",
+    "B19-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    19
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    107.42,
+    42.35
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     195,
+     212
+    ],
+    "y": [
+     89,
+     99
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B19-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    19
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    74.45,
+    43.5
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     353,
+     370
+    ],
+    "y": [
+     182,
+     191
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B19-09",
+    "B19-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    37.47,
+    39.03
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     27,
+     49
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B20-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    38.59,
+    39.03
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     28,
+     49
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B20-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    37.48,
+    39.03
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     65,
+     88
+    ],
+    "y": [
+     42,
+     55
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B20-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    38.61,
+    39.03
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     66,
+     89
+    ],
+    "y": [
+     42,
+     55
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B20-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    40.68,
+    40.28
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     67,
+     89
+    ],
+    "y": [
+     41,
+     54
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B20-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    45.17,
+    40.66
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     68,
+     91
+    ],
+    "y": [
+     41,
+     54
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B20-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    45.49,
+    42.8
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     68,
+     91
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B20-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    46.88,
+    43.04
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     69,
+     92
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B20-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    40.67,
+    40.28
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     142,
+     171
+    ],
+    "y": [
+     88,
+     104
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B20-13"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    45.17,
+    40.66
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     174
+    ],
+    "y": [
+     88,
+     104
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B20-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    45.5,
+    42.8
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     146,
+     174
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B20-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "regional",
+   "pusat": [
+    46.89,
+    43.04
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     147,
+     175
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B20-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    45.8,
+    43.6
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     152,
+     169
+    ],
+    "y": [
+     88,
+     98
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B20-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    48.29,
+    42.06
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     153,
+     170
+    ],
+    "y": [
+     90,
+     99
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B20-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    45.8,
+    43.6
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     312,
+     329
+    ],
+    "y": [
+     182,
+     191
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B20-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    20
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    48.29,
+    42.06
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     316,
+     333
+    ],
+    "y": [
+     185,
+     194
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B20-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    21
+   ],
+   "jenis": "regional",
+   "pusat": [
+    44.8,
+    40.11
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     68,
+     91
+    ],
+    "y": [
+     42,
+     54
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "B21-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    21
+   ],
+   "jenis": "regional",
+   "pusat": [
+    44.79,
+    45.05
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     174
+    ],
+    "y": [
+     84,
+     100
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B21-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    21
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    42.7,
+    42.3
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     149,
+     166
+    ],
+    "y": [
+     89,
+     99
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B21-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    21
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    43.6,
+    42.1
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     150,
+     167
+    ],
+    "y": [
+     90,
+     99
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B21-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    21
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    44.8,
+    45.05
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     151,
+     168
+    ],
+    "y": [
+     87,
+     96
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B21-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    21
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    42.7,
+    42.3
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     308,
+     325
+    ],
+    "y": [
+     184,
+     194
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B21-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    21
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    43.6,
+    42.1
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     309,
+     326
+    ],
+    "y": [
+     185,
+     194
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B21-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "regional",
+   "pusat": [
+    23.18,
+    37.98
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     60,
+     83
+    ],
+    "y": [
+     42,
+     55
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B22-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22,
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    6.9,
+    42.45
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     118,
+     147
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B22-10",
+    "B25-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "regional",
+   "pusat": [
+    12.8,
+    43.0
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     122,
+     151
+    ],
+    "y": [
+     86,
+     102
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B22-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "regional",
+   "pusat": [
+    23.17,
+    37.98
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     130,
+     158
+    ],
+    "y": [
+     90,
+     106
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B22-03"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    6.9,
+    42.45
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     124,
+     141
+    ],
+    "y": [
+     89,
+     99
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B22-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    10.99,
+    43.4
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     127,
+     144
+    ],
+    "y": [
+     88,
+     98
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B22-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    11.42,
+    43.33
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     127,
+     144
+    ],
+    "y": [
+     88,
+     98
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B22-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    12.8,
+    43.0
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     128,
+     145
+    ],
+    "y": [
+     89,
+     98
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B22-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    11.0,
+    43.4
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     263,
+     280
+    ],
+    "y": [
+     182,
+     192
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B22-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    22
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    11.42,
+    43.33
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     263,
+     280
+    ],
+    "y": [
+     182,
+     192
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B22-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    -9.9,
+    58.33
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     19,
+     40
+    ],
+    "y": [
+     13,
+     25
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B23-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    -4.76,
+    58.33
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     20,
+     41
+    ],
+    "y": [
+     13,
+     25
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B23-16"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "regional",
+   "pusat": [
+    -9.89,
+    58.33
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     49,
+     71
+    ],
+    "y": [
+     31,
+     44
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B23-14"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "regional",
+   "pusat": [
+    -4.76,
+    58.33
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     50,
+     73
+    ],
+    "y": [
+     31,
+     44
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B23-16"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "regional",
+   "pusat": [
+    1.42,
+    60.75
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     53,
+     75
+    ],
+    "y": [
+     30,
+     43
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B23-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "regional",
+   "pusat": [
+    2.04,
+    60.3
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     53,
+     76
+    ],
+    "y": [
+     30,
+     43
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B23-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "regional",
+   "pusat": [
+    1.43,
+    60.75
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     114,
+     143
+    ],
+    "y": [
+     65,
+     81
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B23-15"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "regional",
+   "pusat": [
+    2.05,
+    60.3
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     115,
+     143
+    ],
+    "y": [
+     65,
+     81
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B23-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "regional",
+   "pusat": [
+    20.29,
+    54.1
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     128,
+     156
+    ],
+    "y": [
+     74,
+     90
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B23-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    20.29,
+    54.1
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     133,
+     150
+    ],
+    "y": [
+     77,
+     86
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B23-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    21.37,
+    56.59
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     134,
+     151
+    ],
+    "y": [
+     74,
+     83
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B23-01",
+    "B23-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    24.0,
+    55.4
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     136,
+     153
+    ],
+    "y": [
+     75,
+     85
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B23-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    21.37,
+    56.59
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     277,
+     294
+    ],
+    "y": [
+     153,
+     162
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B23-01",
+    "B23-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    23
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    24.0,
+    55.4
+   ],
+   "span_deg": 12,
+   "tile": {
+    "z": 9,
+    "x": [
+     281,
+     298
+    ],
+    "y": [
+     156,
+     165
+    ],
+    "jumlah": 180
+   },
+   "beat": [
+    "B23-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    81.07,
+    43.04
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     35,
+     57
+    ],
+    "y": [
+     17,
+     29
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B24-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    109.5,
+    37.62
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     40,
+     62
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B24-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    109.57,
+    44.44
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     40,
+     62
+    ],
+    "y": [
+     17,
+     29
+    ],
+    "jumlah": 299
+   },
+   "beat": [
+    "B24-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "regional",
+   "pusat": [
+    43.49,
+    32.3
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     68,
+     90
+    ],
+    "y": [
+     45,
+     58
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B24-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "regional",
+   "pusat": [
+    81.08,
+    43.04
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     81,
+     104
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B24-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "regional",
+   "pusat": [
+    109.51,
+    37.6
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     91,
+     114
+    ],
+    "y": [
+     43,
+     55
+    ],
+    "jumlah": 312
+   },
+   "beat": [
+    "B24-08"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "regional",
+   "pusat": [
+    109.58,
+    44.43
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     91,
+     114
+    ],
+    "y": [
+     39,
+     52
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B24-07"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "regional",
+   "pusat": [
+    43.5,
+    32.3
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     144,
+     173
+    ],
+    "y": [
+     95,
+     111
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B24-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "regional",
+   "pusat": [
+    109.51,
+    44.78
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     191,
+     220
+    ],
+    "y": [
+     84,
+     100
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B24-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    24
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    109.51,
+    44.78
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     197,
+     214
+    ],
+    "y": [
+     87,
+     97
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B24-01"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    18.38,
+    38.08
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     24,
+     45
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B25-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    49.91,
+    36.93
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     30,
+     51
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B25-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    57.12,
+    38.5
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     31,
+     52
+    ],
+    "y": [
+     18,
+     30
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B25-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "dunia",
+   "pusat": [
+    62.87,
+    44.9
+   ],
+   "span_deg": 120,
+   "tile": {
+    "z": 6,
+    "x": [
+     32,
+     53
+    ],
+    "y": [
+     17,
+     29
+    ],
+    "jumlah": 286
+   },
+   "beat": [
+    "B25-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    6.89,
+    42.45
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     55,
+     77
+    ],
+    "y": [
+     40,
+     53
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B25-06"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    18.39,
+    38.08
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     59,
+     81
+    ],
+    "y": [
+     42,
+     55
+    ],
+    "jumlah": 322
+   },
+   "beat": [
+    "B25-10"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    31.26,
+    58.52
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     63,
+     86
+    ],
+    "y": [
+     31,
+     44
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B25-12"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    49.92,
+    36.92
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     70,
+     93
+    ],
+    "y": [
+     43,
+     56
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B25-11"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    57.11,
+    38.49
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     72,
+     95
+    ],
+    "y": [
+     42,
+     55
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B25-09"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    62.89,
+    44.91
+   ],
+   "span_deg": 64,
+   "tile": {
+    "z": 7,
+    "x": [
+     74,
+     97
+    ],
+    "y": [
+     39,
+     52
+    ],
+    "jumlah": 336
+   },
+   "beat": [
+    "B25-05"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    28.96,
+    41.01
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     134,
+     162
+    ],
+    "y": [
+     87,
+     103
+    ],
+    "jumlah": 493
+   },
+   "beat": [
+    "B25-04"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "regional",
+   "pusat": [
+    44.87,
+    34.85
+   ],
+   "span_deg": 40,
+   "tile": {
+    "z": 8,
+    "x": [
+     145,
+     174
+    ],
+    "y": [
+     93,
+     109
+    ],
+    "jumlah": 510
+   },
+   "beat": [
+    "B25-02"
+   ],
+   "panel_di_repo": ""
+  },
+  {
+   "blok": [
+    25
+   ],
+   "jenis": "dekat",
+   "pusat": [
+    44.87,
+    34.85
+   ],
+   "span_deg": 24,
+   "tile": {
+    "z": 8,
+    "x": [
+     151,
+     168
+    ],
+    "y": [
+     96,
+     106
+    ],
+    "jumlah": 198
+   },
+   "beat": [
+    "B25-02"
+   ],
+   "panel_di_repo": ""
+  }
+ ]
+}

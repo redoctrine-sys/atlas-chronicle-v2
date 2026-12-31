@@ -34,8 +34,9 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
 - [LOCKED Skipper 2026-12-11] Gate G-VO item 3 tests aggregate
   `script_rate` (canonical basis), not TTS-basis pace, because spelled
   years inflate the TTS word count by about 6%.
-- [TEST 2026-12-25] Episode 2 candidate: `speed` 88 plus 0.50 s
-  between units. Not locked; Skipper's ear verdict is pending.
+- [TEST 2026-12-25; suara disetujui user 2026-12-29] Episode 2:
+  `speed` 88 plus 0.50 s between units. Nada suara blok 5 disetujui
+  untuk seluruh episode; speed 88 menurut perekamnya.
   The 0.50 enters the timing ruler only via `--jeda-antarunit`
   (recorded per unit as `jeda_antarunit_dtk`, in the aggregate
   and minimum-film estimate); unset means no inter-unit gap in

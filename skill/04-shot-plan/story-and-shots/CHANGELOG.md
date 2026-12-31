@@ -1,6 +1,13 @@
 # Changelog — story-and-shots
 
 
+## [2.41.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Aturan wajah ikut 30 Des; kepadatan min 12; frame_km FAIL; butir model blok di G-SHOT; kontak di kontinu FAIL; rail tidak tampil di still layar penuh.
+- Why: aturan basi atau saling bertentangan.
+
 ## [2.40.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; diminta user 2026-12-31.

@@ -18,5 +18,5 @@ which FAIL as NOT MEASURED / false claim. Feel is Skipper's eye.
 | 9 | Not-in-engine honesty | MANUAL | push-through / punch-in / parallax marked [NOT IN ENGINE] or verdicted test, never claimed as rendered |
 | 10 | Zoom path declared | MANUAL | start/end viewport + curvature in shot data; centre and width interpolate as one path [TEST] |
 | 11 | Speed report | MANUAL | peak zoom/pan rate printed per move; no threshold claimed [TEST] |
-| 12 | Label after settle | MANUAL | labels enter at camera settle, not mid-zoom [TEST] |
+| 12 | Label ramp | MANUAL | labels/roads ramp with frame span during the zoom (camera-rules, model 30s); not held until settle on model-30s beats |
 | 13 | Zoom anchor readable | MANUAL | `jangkar_lokasi` named in shot plan (§1B) is readable in the stopped frame [LOCKED 2026-12-26] |

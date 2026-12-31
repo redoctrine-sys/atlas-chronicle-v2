@@ -17,7 +17,7 @@ dan 2"], rules in `../creator/flag-rules.md`.
   MSG, NAK, NEH, SHU); alpha neither invented nor stripped.
   Fixture FAILs if counts/RGBA names drift from this line
   (vonis Skipper 2026-12-28 18:42 "Perbaiki").
-- Flag anakronistik: beat episode 2 semua tahun ≤1264
+- Flag anakronistik: beat periode (episode mana pun) dengan tahun ≤1264
   (kilas balik ikut; R4 review Sonnet ulang 2026-12-28)
   tidak memakai flag negara modern/formable pasca-periode;
   daftar tolak eksplisit 49 tag (USA, AUS, CAN, MEX, dst)

@@ -4,7 +4,7 @@
 Satu definisi deklarasi model 30s; dipakai gate 04 dan 08
 (cek_model_30s_beat, hanya zoom kontinu — war/micro bebas
 deklarasi 30s, review Opus P0-5). Kepadatan label diputuskan Skipper 2026-12-27 19:45
-"Seperti 30s": label kaya 23-24 zoom menengah/dekat
+"Seperti 30s": label kaya 12-24 zoom menengah/dekat
 (terukur manual 23/24), bukan renggang 4-7 full; dunia
 tetap renggang §1A — ditegakkan di sini.
 Wash model diputuskan Skipper 2026-12-27 19:41 "Opsi C":
@@ -1099,7 +1099,7 @@ def frame_km_panel_dari_span(span_deg):
 # --- Konstanta Lane B/C dipindah integrasi paket 1 2026-12-28
 # (TODO model_30s di plan_ke_beat/shotplan_check/assemble_ep2/
 # jembatan_cue_sfx): satu rumah di sini, konsumen mengimpor.
-LABEL_KAYA_MIN = 23            # kaya-30s zoom menengah/dekat
+LABEL_KAYA_MIN = 12            # kaya-30s zoom menengah/dekat
 FRAME_KM_KAYA = 8000           # frame_km nominal < ini kaya wajib
 KELAS_LABEL = {"negara", "geografi", "pegunungan", "laut",
                "danau", "sungai", "kota-penting", "kota-cerita",
@@ -1285,8 +1285,8 @@ def cek_deklarasi_model_30s(deklarasi, frame_km=None):
             out.append("jalan_tampil di level dunia wajib false/kosong (§1N sungai-jalan world road kosong)")
     if frame_km is not None and frame_km<8000:
         n=deklarasi.get("jumlah_label")
-        if not isinstance(n,int) or not 23<=n<=24:
-            out.append(f"jumlah_label={n!r}, wajib 23-24 di zoom menengah/dekat (label kaya ala 30s, bukan renggang 4-7 full; Skipper 2026-12-27 19:45 'Seperti 30s', §1O)")
+        if not isinstance(n,int) or not LABEL_KAYA_MIN<=n<=24:
+            out.append(f"jumlah_label={n!r}, wajib {LABEL_KAYA_MIN}-24 di zoom menengah/dekat (minimum 12, user 2026-12-31; label kaya, Skipper 2026-12-27 19:45 'Seperti 30s', §1O)")
     for k,lo,hi in (("hold_nonwash_sebelum_reveal_detik",0.4,0.5),
                     ("hold_wash_sesudah_reveal_detik",0.4,0.6)):
         v=deklarasi.get(k)

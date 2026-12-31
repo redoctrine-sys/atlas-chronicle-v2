@@ -65,7 +65,10 @@ Span set and motion feel stay [TEST pending Skipper]
 until he verdicts the 1,500 km proof still and a tier-rendered still
 at the same span. No proposal number here is locked.
 
-## Inputs — BELUM ADA in this repository (2026-12-26)
+## Inputs — keadaan 2026-12-26, basi sebagian
+
+Panel DEM sekarang dirender (`render_panel_dem.py`, environment-rules).
+Daftar di bawah berlaku untuk `tier_render.py` lama saja.
 
 `tier_render.py render` refuses (exit 2) while any of these is
 missing; nothing is fabricated or downloaded by the script:

@@ -239,3 +239,4 @@ border bersama tinta gelap netral. Jangan render basis lama.
   border tetap. Flood wash irregular bluish
   following terrain/canals, gradient edge — geometric
   circle/oval flood prohibited.
+- Label kaya 23-24 di zoom menengah/dekat → 12-24 → 2026-12-31.

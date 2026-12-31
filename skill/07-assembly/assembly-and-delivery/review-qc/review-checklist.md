@@ -128,7 +128,7 @@ never hold this technical gate.
       (`--report assembly-qc-report.txt`) for the 07 pointer.
 - [ ] FINAL only with complete verified licence ledger for every
       used BGM/SFX/room-tone asset (ledger and catalog shapes both
-      judged by 05 `ledger_check.py`; exact verified status;
+      judged by 06 `ledger_check.py`; exact verified status;
       `attribution_required` never trusted), zero placeholders,
       and G-AUDIO-B = PASS (USABLE) recorded in the decision
       document [TEST pending: code vs checklist; gate owned by

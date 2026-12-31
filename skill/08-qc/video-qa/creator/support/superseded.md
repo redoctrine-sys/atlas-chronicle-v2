@@ -66,3 +66,5 @@ and `riset-qc-opensource-beegnyc-20261225.md` (2026-12-25).
   threshold ("newer agent constant wins") -> agent-origin
   number [TEST pending Skipper], WARN in 08, never FAIL on
   the number alone; the prohibition stays [LOCKED].
+- Render uji 960x540 → lembar kontak 1920x1080 → 2026-12-31.
+- Span dunia wajib robinson1920 → Robinson ditolak (2026-12-28) → dicatat 2026-12-31.

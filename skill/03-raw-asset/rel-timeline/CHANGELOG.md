@@ -1,6 +1,13 @@
 # Changelog — rel-timeline
 
 
+## [1.14.1] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Label PROLOGUE/PART/EPILOGUE di checklist; versi kolase berlaku v1.6.0.
+- Why: aturan basi atau saling bertentangan.
+
 ## [1.14.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; keputusan user 2026-12-31 (termasuk ubah aturan terkunci).

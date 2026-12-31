@@ -66,3 +66,4 @@
   → dihapus 2026-12-28 atas vonis Skipper 18:08 WIB "Hapus",
   digantikan scroll sepia. Kartu tokoh §9 tetap. Gate inventory
   FAIL file panel lama. `result/` sesudahnya 49 file terkunci.
+- Cakram cokelat bersayap di belakang tokoh (variasi B, 26 Des) → tanpa halo → 2026-12-31.

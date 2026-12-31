@@ -213,12 +213,7 @@
     ]
    ]
   },
-  "kartu_peta": {
-   "tokoh_id": "al-tusi",
-   "kota": "Maragha",
-   "kata_nama": "al-tusi",
-   "kartu_ref": "kartu-tokoh/20261231-baghdad-data-sheets-kartu-al-tusi-tegak-v2-UJI.png"
-  }
+  "celah_kartu_peta": "kartu al-Tusi di Maragha (kata al-tusi) belum ada gambar tanpa halo; lihat data-sheets/uji/README.md"
  },
  "B1-03": {
   "jejak": [

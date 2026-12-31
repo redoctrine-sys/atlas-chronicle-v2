@@ -23,7 +23,7 @@ Rules live in `../../creator/assembly-rules.md`.
    `asset_id` link, a bed list under an unknown audio key, or a
    status that merely starts with "verified".
    Test: `manifest_check.py --final` with description + credit
-   card; ledger and catalog both judged by 05 `ledger_check.py`,
+   card; ledger and catalog both judged by 06 `ledger_check.py`,
    every used asset entered, attribution in both places
    clean — else `_ANIMATIC` name + reasons in manifest.
 6. **Black joins / edge strips.** Black frames at block joins; cream/

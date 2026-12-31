@@ -19,7 +19,7 @@ fix in data/layout, never a check to weaken.
   shifted up about 20% as one unit (`GESER`), at least 20 px
   clear of the title's letter pixels.
 - Still count equals prologue + blocks + epilogue in the current
-  script, labelled PROLOG / BLOK n / EPILOG; deleted parts have
+  script, labelled PROLOGUE / PART n / EPILOGUE; deleted parts have
   no still; dates and captions from the script.
 - Collage: upright or square stills, never landscape, crop still
   shows the block's subject; stacks rise and fall irregularly,
@@ -40,6 +40,6 @@ fix in data/layout, never a check to weaken.
 - Alpha PNG and composite both rendered by
   `creator/scripts/rel_timeline_collage.py`; rerun reproduces
   the same files; placeholder or borrowed stills named in the
-  report (Baghdad: PROLOG borrows Blok 5, Blok 22 still outdated).
+  report (PROLOG = world map, rel-timeline-rules).
 - Skipper eye verdict on proof clip before production use; rail
   travel checked against the locked design, not v1 habit.

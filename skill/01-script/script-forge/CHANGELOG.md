@@ -7,6 +7,13 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.7.1] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Golden examples: batas baris 1-3 kalimat maks 40 kata.
+- Why: aturan basi atau saling bertentangan.
+
 ## [4.7.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6, perintah Skipper 2026-12-31 ("Perbaiki sekalian").

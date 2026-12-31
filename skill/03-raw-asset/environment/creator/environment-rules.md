@@ -80,8 +80,9 @@ is locked by this section.
   they fade out. A permanent inset/legend column fails review.
 - Labels: territory labels sparse at world zoom, at most
   2-3 territory labels at close zoom (kelas wilayah saja;
-  total label kaya 23-24 zoom menengah/dekat §1O vonis 3);
-  important-city labels appear at close zoom. Label power
+  total label kaya 12-24 zoom menengah/dekat §1O vonis 3);
+  important-city labels stay from world zoom (alpha 1,
+  see the model-30s label ramp), lesser city labels at close zoom. Label power
   (wilayah/negara), city, dan river boleh tampil saat zoom
   [LOCKED Skipper 2026-12-27 15:55 WIB, §1M]: highlight wilayah
   adalah wash, label bukan highlight — hierarki/kerenggangan
@@ -474,7 +475,7 @@ here and do not restate the numbers.
   satu entri per negara mask/wash (`garis_temu` wajib bila
   >=2 area wash berdampingan). Kosong/hilang, entri bukan
   bentuk itu, model bukan opsi-c (motif D FAIL), tint bukan
-  0,20, border bukan tebal-tinta-warna-area, reveal bukan
+  0,20 (kecuali area `perkiraan`: 0,42), border bukan tebal-tinta-warna-area, reveal bukan
   sesudah-kamera-settle, giliran bukan
   bergantian-sesuai-vo, hilang_setelah_detik bukan 2-5,
   garis temu
@@ -531,7 +532,7 @@ Urutan kanonik terbawah -> teratas, sama di semua beat peta
 | 2 | `base-wash` | tint parchment/sea palet v4 (§1L) | menyatukan warna base jadi satu keluarga micro/war; di atas base supaya tint-nya merata, di bawah wash aktif supaya highlight tidak diredam tint |
 | 3 | `wash-area-aktif` | highlight wilayah event opsi C border tebal tinta warna area + tint 0,20, garis temu satu border bersama tinta gelap netral (§1M), hanya negara VO/area event | highlight harus terbaca di atas base+base wash; di bawah garis/label supaya sungai, jalan, dan teks di dalam wilayah tetap terbaca |
 | 4 | `sungai-jalan` | garis sungai + road (§1G, road hanya pita zoom menengah/dekat) | garis hidrografi/route tidak boleh ikut menggelap wash (mask poligon sumber, §1M) dan jadi jangkar baca sebelum pin |
-| 5 | `pin-kota` | pin kota hierarki besar/sedang/kecil terkunci, daftar kota 87 | penanda titik di atas garis yang dilewatinya; di bawah pasukan supaya unit beraksi tidak tertutup pin |
+| 5 | `pin-kota` | pin kota hierarki besar/sedang/kecil terkunci, daftar kota terkunci | penanda titik di atas garis yang dilewatinya; di bawah pasukan supaya unit beraksi tidak tertutup pin |
 | 6 | `troop-banner` | pasukan/banner/kapal/kepung/panah-gerak/contact (§1A: banner kontinu, troop+shield war/micro, tidak bersamaan) | objek beraksi adalah subjek beat; di atas pin/garis, di bawah label supaya nama pihak/kota tidak tertutup blok pasukan |
 | 7 | `label` | label power/city/river/geografi/pegunungan/laut/danau (§1H font dynamic; power/city/river boleh tampil §1M) | teks tidak pernah di bawah wash/objek; label di atas pasukan/pin supaya selalu terbaca |
 | 8 | `furniture` | inset/legend kondisional war/micro, kompas world, plakat, border (§1A) | furniture frame, bukan isi peta; di atas label peta supaya panelnya utuh, kondisional lalu fade |
@@ -612,7 +613,7 @@ base/zoom/chip/subtitle/SFX/pin/frame/warna/encode.
 Aturan mengikuti model 30s (tidak bertentangan keputusan
 sebelumnya):
 - Pin kota = aset city-pin terkunci berhierarki besar/sedang/
-  kecil daftar 87, marker membesar mengikuti zoom; titik code
+  kecil daftar kota terkunci, marker membesar mengikuti zoom; titik code
   r=8px full dilarang sebagai pengganti aset.
 - Jalan dashed tampil zoom menengah/dekat (§1G), sungai tipis
   palet v4 + label sungai; jalan hilang di full = cacat.
@@ -689,13 +690,14 @@ sebelumnya):
   `model_30s.py` FAIL nilai lain.
 - Kepadatan label kaya ala 30s [SELESAI Skipper
   2026-12-27 19:45 WIB "Seperti 30s", vonis pertanyaan 3
-  §1O]: zoom menengah/dekat **23-24 label** (terukur manual
-  23 menengah, 24 dekat: wilayah + kota daftar 87 + sungai
+  §1O]: zoom menengah/dekat **12-24 label** (minimum 12, user 2026-12-31,
+  menggantikan 23; terukur manual
+  23 menengah, 24 dekat: wilayah + kota daftar terkunci + sungai
   "Nama R." + geografi §1H, di atas wash §1N), bukan
   renggang 4-7 label full. Level dunia tetap renggang §1A.
   Batas maks 2-3 label wilayah zoom dekat (§1M) tetap untuk
   kelas wilayah saja, bukan total label. Deklarasi wajib
-  kepadatan_label:"kaya-30s" + jumlah_label 23-24
+  kepadatan_label:"kaya-30s" + jumlah_label 12-24
   (frame_km<8000), gate model_30s FAIL di luar rentang/
   hilang. Rentang = operasionalisasi checker dari angka
   terukur 30s.
@@ -770,7 +772,7 @@ sebelumnya):
     agar konsisten"]: titik code manual (r7 cream + pusat
     merah r3, label 30->40px, handoff span 125) TIDAK
     dipakai; sejak world marker = pin city-pin terkunci
-    berhierarki daftar 87 + labelnya, konsisten antar pita
+    berhierarki daftar kota terkunci + labelnya, konsisten antar pita
     zoom, tanpa handoff bentuk. Deklarasi
     marker_kota:"pin-city-pin-terkunci-sejak-world" +
     marker_titik_code:false, gate FAIL titik code.
@@ -961,7 +963,7 @@ dan tidak menunggu vonis baru:
    pihak bebas, tidak ada daftar pigmen wajib; bersebelahan
    tidak boleh warna sama/mirip. Aturan + gate di §1M.
 3. [SELESAI Skipper 2026-12-27 19:45 "Seperti 30s"]
-   Kepadatan label kaya 23-24 zoom menengah/dekat ala 30s,
+   Kepadatan label kaya 12-24 zoom menengah/dekat ala 30s,
    dunia renggang. Aturan + gate di atas (§1O).
 4. [SELESAI Skipper 2026-12-27 19:43 "DEM dong"] Base
    flash wajib DEM tiap lokasi; NE+SR grade v4 ditolak.
@@ -1024,7 +1026,7 @@ dan `...-road-zoom-dekat-alpha.png`; implementasi di
   dash, rute sekunder tanpa glow; node lingkaran kecil di
   kota yang disinggahi.
 - Rute skematik antar kota dari koordinat terkunci
-  (result/kota/, 87 entri) — bukan klaim jalur historis
+  (result/kota/, 116 entri) — bukan klaim jalur historis
   persis; jangan ditulis/dinarasikan sebagai jalur persis.
 
 ## §1H Font style map dynamic + label + pin tampil — canonical home
@@ -1658,7 +1660,7 @@ tidak diubah.
 
 Cara pakai: `data_blok.label_alam: true` di beat peta zoom kontinu;
 `jalan.sorot: [{"dari": "<kota>", "ke": "<kota>"}]` bila jalurnya mau dinyalakan. Data:
-`result/kota/20261229-umum-environment-fakta-peta.json` (89 kota,
+`result/kota/20261229-umum-environment-fakta-peta.json` (116 kota,
 sungai, bentuk alam, ruas jalan). Wilayah baru: tambah kotanya di data
 itu dengan sumber, tambah ruas di `jalan.<wilayah>`, lalu gambar ulang
 dengan `creator/scripts/fakta_peta.py jalan --wilayah … --pita luas

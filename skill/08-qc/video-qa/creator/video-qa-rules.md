@@ -31,7 +31,7 @@ dekat (<3000 km) atau ber-label wajib `deklarasi_label`
 [{kelas,teks,font,ukuran_px}] per environment §1H —
 negara/kota-penting/geografi/laut Cormorant SC, kota
 cerita/tambahan + sungai Italianno, ukuran px dynamic
-§1H, kota ref daftar 87 atau koordinat+peran, sungai
+§1H, kota ref daftar kota terkunci atau koordinat+peran, sungai
 "Nama R.", label bentuk chip/kotak sans FAIL. Wash biru
 laut juga FAIL gate wash_warna [LOCKED 17:18]. Model wash
 area aktif opsi C [LOCKED Skipper 2026-12-27 18:24,
@@ -293,7 +293,9 @@ tidak menurunkannya jadi WARN.
   an uninterrupted full watch. Timestamps come from the tool, offsets
   are reported measured, never rounded into a pass.
 - [LOCKED 2026-12-21; fps LOCKED Skipper 2026-12-28 07:03
-  vonis 1] Resolution: test/QC renders 960x540; episode 1
+  vonis 1; test resolution LOCKED user 2026-12-31] Resolution:
+  test renders are contact sheets drawn at 1920x1080, test video
+  only on request at 1920x1080 (home assembly-rules); episode 1
   final stays 1280x720 as published; episode 2+ final is native
   1920x1080 at **24 fps** (`fps` wajib 24, konstanta tunggal
   `model_30s.FPS_KANONIK`), upscale forbidden. The technical script judges against
@@ -524,12 +526,11 @@ tanpa pengulangan beat dinilai gate 04/manifest 07.
 
 ## Gate jalur kamera anchor (cacat Madagaskar, Skipper 2026-12-28)
 
-- Gate 08 `jalur_kamera`: panel terdeklarasi wajib proyeksi sah
-  (robinson1920/mercator), span >60 wajib robinson1920, anchor_lonlat
-  wajib ada, anchor_xy dalam 12px proyeksi anchor_lonlat (angka
-  pemeriksa), dan posisi layar anchor monoton mendekati anchor akhir
-  sepanjang zoom. Anchor lama Madagaskar (1196.59,599.84 untuk Baghdad
-  di world Robinson) FAIL; Robinson (1173.89,348.32) PASS.
+- Gate 08 `jalur_kamera`: panel terdeklarasi wajib `proyeksi`
+  `mercator` (Robinson superseded 2026-12-28, ditolak),
+  anchor_lonlat wajib ada, anchor_xy dalam 12px proyeksi
+  anchor_lonlat (angka pemeriksa), dan posisi layar anchor monoton
+  mendekati anchor akhir sepanjang zoom.
 
 ## Registri cacat + checklist pra-tampil (preventif, Skipper 2026-12-28 08:39 WIB)
 
@@ -541,7 +542,7 @@ adanya) hidup di `support/registri-cacat.md`; cacat baru yang
 Skipper tangkap wajib masuk registri itu beserta gate/cek
 pencegahnya. Bukti (klip/frame/contact sheet) tidak boleh diklaim
 selesai atau ditunjukkan ke Skipper sebelum checklist pra-tampil
-lulus: sembilan butir wajib tertulis ber-hasil (PASS/FAIL/angka)
+lulus: semua butir wajib di `BUTIR_WAJIB` skripnya tertulis ber-hasil (PASS/FAIL/angka)
 di file asal-aset bukti dan
 `../review-qc/scripts/checklist_pra_tampil.py <asal-aset.md> --klip <klip.mp4>`
 exit 0 (templat: `--template`). Hasil cek dilampirkan di

@@ -65,7 +65,7 @@ live in `../flag/` and `../coa/`, shield tokens in
   code dilarang, tidak ada handoff bentuk marker di span
   tertentu. Pin+labelnya satu alpha ramp §1O, label di
   layer atas pin (§1N). "Hanya kota disebut VO" di atas
-  dibaca: pin yang tampil mengikuti daftar 87 + fungsi
+  dibaca: pin yang tampil mengikuti daftar kota terkunci + fungsi
   beat, bentuknya selalu pin terkunci ini.
 
 

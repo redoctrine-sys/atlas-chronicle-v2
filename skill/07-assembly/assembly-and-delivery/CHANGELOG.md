@@ -1,5 +1,12 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.1] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Produksi ulang 1204 = episode 3; ledger_check milik 06; font chip tahun sudah ada.
+- Why: aturan basi atau saling bertentangan.
+
 ## [2.20.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; keputusan user 2026-12-31.

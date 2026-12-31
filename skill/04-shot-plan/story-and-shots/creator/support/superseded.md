@@ -80,3 +80,6 @@ without a new Skipper verdict.
   diganti still layar penuh, 2026-12-29 09:34 WIB.
 - "panel world span≥180 robinson1920" ("Tangga panel zoom"): diganti
   panel world Mercator, 2026-12-28.
+- Still tokoh hanya dari belakang/jauh/siluet → profil samping boleh (2026-12-30) → dicatat 2026-12-31.
+- Label <23 FAIL → minimum 12 → 2026-12-31.
+- Rail tetap terlihat di still layar penuh → pembuka blok Rel Timeline (2026-12-29) → dicatat 2026-12-31.

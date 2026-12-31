@@ -1,6 +1,13 @@
 # Changelog — data-sheets
 
 
+## [4.23.0] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Tanpa halo menang atas cakram 26 Des; checklist memeriksa halo; kartu al-Tusi v2 keluar dari result/ ke uji/ (halo samar).
+- Why: aturan basi atau saling bertentangan.
+
 ## [4.22.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

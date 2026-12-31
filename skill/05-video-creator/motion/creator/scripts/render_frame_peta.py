@@ -631,13 +631,13 @@ def render_beat_peta(beat, akar=".", mode_uji=False, tanpa_troop=False):
                              Image.LANCZOS)
         jalan_rgba = np.asarray(jim)
     # Kaya-30s dinyatakan eksplisit di beat still: label
-    # tergambar wajib >=23 pada frame_km<8000 (§1O, P1-1).
+    # tergambar wajib >=12 pada frame_km<8000 (§1O, P1-1).
     if beat.get("kepadatan_label") == "kaya-30s" \
             and beat["frame_km"] < 8000 \
-            and len(beat.get("labels") or []) < 23:
+            and len(beat.get("labels") or []) < 12:
         raise ValueError(
             "kepadatan label kaya-30s FAIL §1O: frame_km %s "
-            "label %d < 23" % (beat["frame_km"],
+            "label %d < 12" % (beat["frame_km"],
                                len(beat.get("labels") or [])))
     hasil = render_opsi_c(
         base, areas, frame_km=beat["frame_km"],

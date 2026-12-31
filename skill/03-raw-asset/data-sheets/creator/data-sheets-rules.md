@@ -388,8 +388,8 @@ reference, not artwork to reuse for another person.
   | `kartu-layar-penuh` | mendatar 16:9, minimal 1920x1080 (2560x1440 lebih tajam) | tokoh di kiri; nama dan deskripsi di langit kanan atas; 160 px terbawah (pada tinggi 1080) tanpa teks untuk subtitle; "AI generated" |
   | `kartu-di-peta` | tegak 768x1984 | pelat nama di atas, tokoh dari samping, "AI generated" di kanan bawah |
 
-  Gambarnya masih UJI: Doquz Khatun dan al-Tusi sudah dibuat, belum
-  masuk `result/` sampai Skipper menyetujui. Nama dan deskripsi sudah
+  Gambarnya masih UJI dan belum divonis: kartu tegak al-Tusi v2
+  sudah di `result/` berstatus UJI. Nama dan deskripsi sudah
   tercetak, jadi kode tidak menulis teks kedua; ini pengecualian aturan
   pelat kosong di bawah. Wajah boleh terlihat dari samping, pilihan
   Skipper; tokoh yang sama memakai wajah dan busana yang sama di semua
@@ -436,6 +436,10 @@ reference, not artwork to reuse for another person.
   menjulur keluar kartu, tidak menutupi tokoh. Kartu sementara memakai
   pelat dari kode.
 
+- Model yang dipakai shot plan sekarang: `kartu-layar-penuh` dan
+  `kartu-di-peta` (tabel di atas, 2026-12-29). Variasi A/B di bawah
+  adalah gaya gambar lama (2026-12-26), acuan gaya saja.
+
 - [LOCKED Skipper 2026-12-26 20:34 WIB] Variation A — panel
   lengkung: a tall Art Nouveau arched panel; outline thin and soft
   in light brown, deliberately NOT as firm/heavy as the first
@@ -448,8 +452,10 @@ reference, not artwork to reuse for another person.
   (740×2448).
 - [LOCKED Skipper 2026-12-26 20:34 WIB] Variation B — sketsa sepia
   samping: a sepia handbook sketch — fine sepia ink on cream
-  parchment; filigree in all four corners; a brown disc with a wing
-  emblem behind the figure; an ornamented plaque carrying the name;
+  parchment; filigree in all four corners; an ornamented plaque
+  carrying the name; (the brown disc with a wing emblem behind the
+  figure is SUPERSEDED by the no-halo lock of 2026-12-31: draw no
+  disc; the specimen still shows one and is no reference for it)
   the figure turned somewhat to the side (body three-quarter, head
   almost in profile). Specimen:
   `result/kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png`
@@ -607,7 +613,8 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   §9 (variasi A panel lengkung / B sketsa sepia samping,
   spesimen di `result/kartu-tokoh/`), family tree baru di-QC
   terhadap style terkunci §10 (lima layer base-parch, spesimen
-  di `result/family-tree/`). Style menyimpang dari acuan
+  di `result/family-tree/`). Cakram/halo pada spesimen lama bukan
+  acuan (tanpa halo, 2026-12-31). Style menyimpang dari acuan
   terkunci gagal QC, bukan variasi baru diam-diam.
 - Manifest selection entry kartu tokoh wajib menyatakan
   `tokoh_id`, `kartu_ref` (identitas kartu hasil generate

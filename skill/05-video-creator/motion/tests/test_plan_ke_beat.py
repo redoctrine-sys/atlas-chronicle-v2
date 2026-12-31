@@ -99,7 +99,7 @@ def main():
     for b in beats[1:]:
         s = b["sekuens"]
         assert cek_georeferensi_beat(s) == [], b["kode"]
-        cek_kepadatan_label(s)  # label tergambar >=23 settle
+        cek_kepadatan_label(s)  # label tergambar >=12 settle
         lab = s["labels"][5]
         gx, gy = xy_grammar(lab["lonlat"][0], lab["lonlat"][1],
                             s["panel"][1]["bbox"])
@@ -174,7 +174,7 @@ def main():
             (lambda b: b["panel"][1].update(span_deg=99),
              "span_deg"),
             (lambda b: b.update(labels=b["labels"][:5]),
-             "label 5 < 23"),
+             "label 5 < 12"),
             (lambda b: b.update(environment_overlay={
                 "frame_px": [1920, 1080],
                 "bbox_terburuk": [{"jenis": "inset",

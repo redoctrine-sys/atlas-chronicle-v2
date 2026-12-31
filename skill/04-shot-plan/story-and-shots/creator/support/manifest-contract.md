@@ -273,7 +273,7 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   region|tactical|bersama`. Furniture `city-pin` mewajibkan
   `pin[]`, furniture `road` mewajibkan `jalan` ber-bbox
   (di-warp per frame, tidak ditempel statis). Label
-  <23 pada `frame_km<8000` FAIL render sebelum render
+  <12 pada `frame_km<8000` FAIL render sebelum render
   (kepadatan kaya-30s §1O; label tergambar tetap dicek
   renderer, deklarasi saja tidak cukup). Field lama
   `label_renderer_contoh` superseded bentuk ini (WARN).

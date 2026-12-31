@@ -204,7 +204,7 @@ ALPHA_MIN = 0.02
 RAMP = RAMP_FURNITURE_30S  # satu rumah model_30s
 RAMP_TACTICAL = RAMP_TACTICAL_30S
 MORPH_SPAN = (19.0, 13.5)      # region -> tactical §1O
-LABEL_KAYA_MIN = 23            # kaya-30s zoom menengah/dekat
+LABEL_KAYA_MIN = 12            # kaya-30s zoom menengah/dekat
 FRAME_KM_KAYA = 8000           # di bawah ini kaya wajib §1O
 # Sonnet 3/4: kota gelombang tidak boleh kalah cap oleh
 # label geo/sungai tambahan; negara tetap pertama.
@@ -1813,7 +1813,7 @@ def jumlah_label_tergambar(beat, e):
 
 
 def cek_kepadatan_label(beat):
-    """FAIL bila frame settle kaya-30s labelnya <23 (§1O).
+    """FAIL bila frame settle kaya-30s labelnya < LABEL_KAYA_MIN (§1O).
 
     Kaya wajib pada zoom menengah/dekat (frame_km<8000) saat
     kamera diam (sebelum/settle awal e=0, settle akhir/

@@ -160,7 +160,7 @@ onsets (assembly-rules, VO placement).
 Credits: `credits_manifest` is the real 06 ledger
 (`credits-manifest/1`, `aset[]` with `file=`/`sha256=` in
 `catatan`, resolved under `audio.assets_dir`) or the 06 asset
-catalog (`assets[]`, kind BGM/SFX). Both are judged by 05's
+catalog (`assets[]`, kind BGM/SFX). Both are judged by 06's
 `ledger_check.py` — catalog entries actually used are converted to
 ledger shape and run through the same judge (exact
 `verified-provenance` status only; `attribution_required` never
@@ -277,7 +277,8 @@ shot_plan.json/--assets/--render-dir/--config di jalur ep2+.
 - Hold: FINAL atau `cakupan: "episode-penuh"` (default) wajib
   `--skipper-order perintah.json` berbentuk
   `{"tanggal": "YYYY-MM-DD", "kutipan": "<kata Skipper>",
-  "episode": 2}` [bentuk file keputusan Skipper tertunda].
+  "episode": 2}` [bentuk file keputusan Skipper tertunda]; `episode` diisi nomor
+  episode yang dirakit, 2 atau lebih.
   Tanggal+kutipan+sha256 masuk `assembly-report.json`; perintah
   tidak mem-bypass `manifest_check`/QC. Klip ANIMATIC/UJI
   `cakupan: "klip-uji"` tanpa perintah, nama `_UJI`/`_ANIMATIC`

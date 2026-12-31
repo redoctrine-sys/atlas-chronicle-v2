@@ -1,6 +1,13 @@
 # Changelog — shield
 
 
+## [1.8.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Recurring defects: tanda kontak pedang silang.
+- Why: aturan basi atau saling bertentangan.
+
 ## [1.9.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "lainnya kunci", sesudah lembar 7 lambang dikirim.

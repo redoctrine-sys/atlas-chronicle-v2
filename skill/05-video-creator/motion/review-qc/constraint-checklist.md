@@ -15,6 +15,6 @@ fixtures: `python3 -I tests/run_fixtures.py`.
 | 6 | Encircled siege | script + MANUAL | ring closed in declaration and frame [LOCKED 2026-12-21] |
 | 7 | Schematic honesty | script + MANUAL | route/pin sourced or marked schematic; uncertainty dashed/hatched [LOCKED] |
 | 8 | Manifest anti-revert | MANUAL | frames diffed vs one locked-asset manifest; withdrawn assets absent; no patched locked background [LOCKED 2026-12-23] |
-| 9 | Figure/graphic limits | MANUAL | named figures behind/far/silhouette; non-graphic stills [LOCKED] |
+| 9 | Figure/graphic limits | MANUAL | named figures: no frontal/three-quarter face (side profile, behind, far, silhouette); non-graphic stills [LOCKED] |
 | 10 | Seek reproducibility | MANUAL | start/middle/end frames reproducible from data + fraction [TEST] |
 | 11 | Licence record | MANUAL | every donor concept/tool in the shot declares code/model/data licence separately; NC weights absent from monetised production [TEST] |

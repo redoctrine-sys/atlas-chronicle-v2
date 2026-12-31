@@ -1841,7 +1841,7 @@ def _cek_labels_pin_jalan(k, geo, b, stage, fails, warns, held,
                 f"{k}: labels[] geometri hilang ({sumber}): beat "
                 "kontinu wajib labels ber-lonlat atau "
                 "dataset_geometri_ref (adapter tidak mengarang "
-                "23 label)")
+                "label)")
         labels = []
     if not isinstance(labels, list):
         fails.append(f"{k}: labels must be a list ({sumber})")

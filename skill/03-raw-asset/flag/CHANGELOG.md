@@ -1,5 +1,12 @@
 # Changelog — flag
 
+## [2.4.3] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Checklist flag anakronistik berlaku semua episode.
+- Why: aturan basi atau saling bertentangan.
+
 ## [2.4.2] - 2026-12-31
 
 - Who: Claude Sonnet 5.6.

@@ -15,8 +15,8 @@ bila" terpenuhi. Perintah lengkapnya ada di bawah tabel.
 | 2. Suara, `skill/02-voice-over` | naskah terkunci | rekam satu berkas per baris | rekaman di luar repo, `vo-manifest` di repo | gate G-VO lulus; lama rekaman jadi penggaris semua langkah berikut |
 | 3. Aset, `skill/03-raw-asset` | daftar yang diminta shot plan | cari atau buat; catat di MANIFEST, lihat "Catat setiap pekerjaan" | `<kategori>/result/` | tiap aset punya entri; TEST/UJI tidak naik jadi terkunci tanpa vonis Skipper |
 | 4. Shot plan, `skill/04-shot-plan` | naskah, vo-manifest, MANIFEST | satu kalimat jadi satu beat, pilih tampilannya dari tabel "Narasi ke tampilan" di `shot-rules.md` | `result/shot-manifest/….json` | `shotplan_check.py --stage render` tanpa baris FAIL |
-| 5. Render, `skill/05-video-creator` | shot plan, rekaman | `render_blok.py --cek`, lalu tanpa `--cek` | `<kerja>/seg/<KODE>.mp4` + deklarasi | semua beat jadi; tidak ada baris "tertolak di final" |
-| 6. Suara dan rakit, `06-audio`, `07-assembly` | segmen, rekaman, `audio.json` | susun manifest, cek, rakit; subtitle dibakar di sini | satu MP4 per blok | `manifest_check.py` keluar 0 |
+| 5. Render, `skill/05-video-creator` | shot plan, rekaman | `render_blok.py --cek`, lalu tanpa `--cek` | uji: lembar kontak `<kerja>/lembar`; final atau `--video`: `<kerja>/seg/<KODE>.mp4` + deklarasi | semua beat jadi; tidak ada baris "tertolak di final" |
+| 6. Suara dan rakit, `06-audio`, `07-assembly` | segmen (`--video` atau final), rekaman, `audio.json` | susun manifest, cek, rakit; subtitle dibakar di sini | satu MP4 per blok | `manifest_check.py` keluar 0 |
 | 7. QC, `skill/08-qc` | MP4 | ukur berkas, lalu tonton sendiri frame demi frame | laporan QC, checklist pra-tampil | QC keluar 0 dan daftar di "Tonton sendiri" beres |
 | 8. Skipper | MP4 satu blok | perlihatkan | vonis | koreksi umum masuk aturan skill, koreksi blok masuk shot plan |
 
@@ -59,7 +59,7 @@ Contoh yang lolos pemeriksa, untuk ditiru bentuknya, bukan isinya:
 
 | Langkah | Contoh |
 |---|---|
-| Naskah terkunci | `skill/01-script/script-forge/result/20261229-baghdad-script-forge-script-v2.11.0.md` |
+| Naskah terkunci | `skill/01-script/script-forge/result/20261230-baghdad-script-forge-script-v3.0.0.md` |
 | Suara satu blok | `skill/02-voice-over/vo-production/result/20261229-baghdad-vo-production-vo-manifest-blok05-v1.2.0.json` |
 | Aset dan catatannya | entri `mask/20261229-…` di `skill/03-raw-asset/environment/result/MANIFEST.json` |
 | Shot plan sesudah ada suara, tabel terkunci | `skill/04-shot-plan/story-and-shots/result/shot-manifest/20261229-baghdad-story-and-shots-shot-manifest-blok05-v1.6.0.json` |
@@ -255,13 +255,21 @@ python3 skill/05-video-creator/motion/creator/scripts/render_blok.py \
     --oleh "<siapa>"
 ```
 
-Hasilnya `<kerja>/seg/<KODE>.mp4` dan `<KODE>.deklarasi.json`, dan satu
+Mode uji menghasilkan lembar kontak di `<kerja>/lembar` (keputusan
+2026-12-31). Tambahkan `--video` (atau `--mode final`) untuk
+`<kerja>/seg/<KODE>.mp4` dan `<KODE>.deklarasi.json`, dan satu
 catatan baru di `<kerja>/catatan-render.json`. Bila
 terhenti, jalankan perintah yang sama: beat yang sudah jadi dan tidak
 berubah dilewati. Catatan gagal per beat ada di `<kerja>/seg/<KODE>.log`.
 Bawaannya mode uji. `--mode final` hanya sesudah tidak ada lagi baris
 HELD; mode itu menolak aset UJI, gambar AI tanpa tulisan "AI generated",
 dan aset bertanda `akan_diganti`.
+
+**Satu blok dari rencana visual.** `04-shot-plan/story-and-shots/`
+`creator/scripts/buat_blok.py <blok> --kerja <kerja> --titipan <repo
+atlas-titipan>` menyusun plan dan lembar kontak sesuai
+`story-and-shots/model-blok.md`; cek plan dengan
+`review-qc/scripts/cek_model_blok.py PLAN.json`.
 
 **4. Rakit.** `<vo>` = `<kerja>/vo-manifest.json` (dibuat langkah 2);
 `--plan` diulang untuk tiap blok yang dirakit; bentuk `audio.json` ada di
@@ -451,8 +459,6 @@ Jangan ditebak. Kalau butuh salah satunya, berhenti dan tanyakan.
   gambar mendatar dan tegak; caranya di data-sheets-rules §9.
 - Bingkai scroll: gambar pihak ketiga, lisensinya belum terbukti, akan
   diganti. Final menolaknya.
-- Lambang tujuh pihak masih UJI: Venice, Genoa, Norway, Lithuania,
-  Golden Horde, Ilkhanate, Ayyubid.
 - Panel peta, mask, layer jalan, dan kolase: UJI. Prolog versi 2: UJI.
 - Peta di luar Timur Tengah: panel blok 6 (Eropa, Mediterania, Acre) ada
   sebagai UJI. Data jalan selain Baghdad: belum ada.

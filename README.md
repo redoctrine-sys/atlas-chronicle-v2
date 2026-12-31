@@ -86,9 +86,7 @@ git ls-files | grep -E '/(test_[^/]*|run_[^/]*fixture[^/]*)\.py$' \
 ```
 
 `scipy` tidak wajib: tanpa scipy, `ndimage_np.py` dipakai dan diuji
-`test_ndimage_np.py`. `data-sheets/run_fixtures` gagal karena bingkai scroll dan pohon keluarga masih bertepi merah
-muda; gambarnya akan diganti Skipper.
-
+`test_ndimage_np.py`. 
 ## Ownership map: one kind of material, one home
 
 This section is the canonical home of the ownership rule.

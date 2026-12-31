@@ -165,10 +165,8 @@ failure at an early gate never reaches the full watch.
 
 - [ ] Checklist pra-tampil lulus atas file asal-aset bukti:
       `scripts/checklist_pra_tampil.py <asal-aset.md> --klip <klip.mp4>` exit 0,
-      sembilan butir (claim-test-frame, asal-aset-frame,
-      status-uji-terkunci, urutan-terkunci, anchor-proyeksi,
-      rasio-upscale, georeferensi-pin-road, cakupan-tint,
-      layer-label-wash) tertulis ber-hasil PASS/angka di
+      semua butir `BUTIR_WAJIB` skripnya tertulis ber-hasil
+      PASS/angka di asal-aset. Exit 1 / butir hilang / tanpa hasil / FAIL =
       asal-aset. Exit 1 / butir hilang / tanpa hasil / FAIL =
       bukti belum boleh diklaim selesai atau ditunjukkan
       (preventif cacat, Skipper 2026-12-28 08:39 WIB; registri

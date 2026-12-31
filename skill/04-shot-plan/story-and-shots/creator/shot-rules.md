@@ -49,8 +49,9 @@ Semua bagian di berkas ini berlaku; yang sudah diganti ada di
   hand. A folder named "locked" is not proof of a lock.
 - [LOCKED, date unknown] Data artifacts are the original file, never
   redrawn. Archive footage is used as collected in stage 03.
-- [LOCKED, date unknown] Named-figure stills hide the face (from
-  behind, far, or silhouette); anonymous figurants may face camera.
+- [LOCKED user 2026-12-30] Named-figure stills show no frontal or
+  three-quarter face: side profile, from behind, far, or silhouette
+  (home still-rules); anonymous figurants may face camera.
   A pop-up asset used fullscreen requires a recorded
   `vonis_fullscreen` [TEST 2026-12-25].
 
@@ -287,7 +288,7 @@ menguncinya. Angkanya tidak diulang di sini: lihat "Angka tampilan" di
 |---|---|---|---|---|---|---|
 | 1 | Kalimat jembatan (JN), pembuka blok | Rel Timeline ke still blok | kamera masuk ke kartu, kartu membuka | awal blok | sampai kalimatnya habis | potong langsung |
 | 2 | Pasukan menyerang, mengepung, bertemu, menyerah | denah war/micro | blok pasukan; tanda kontak hanya bila VO menyebut bentrok | potong langsung | sepanjang kalimat | potong langsung |
-| 3 | Tokoh penting disebut pertama kali | kartu tokoh layar penuh | kartu turun ke plakat namanya | awal kalimat | sepanjang kalimat | potong langsung |
+| 3 | Tokoh penting disebut pertama kali | kartu tokoh layar penuh (disebut lagi bersama tempat: kartu di peta) | kartu turun ke plakat namanya | awal kalimat | sepanjang kalimat | potong langsung |
 | 4 | Siapa menguasai wilayah, wilayah jatuh | peta | wash pihak itu | kata nama pihak, sesudah kamera berhenti | 2-5 detik penuh | pudar, atau tepat di kata jatuhnya |
 | 5 | Pindah atau letak: "di", "ke", "dari" kota | peta | plakat kota tujuan, jalur menyala dari kota asal | kata nama kota tujuan | sampai beat habis | potong langsung |
 | 6 | Sungai, air, laut, gurun | peta | sungainya menyala | kata itu, walau namanya tidak disebut | sampai beat habis | potong langsung |
@@ -623,9 +624,9 @@ no stage restates another's rule.
 
 - [LOCKED Skipper 2026-12-23] Every block transition is Rel
   Fullscreen: coloured rail per arc, still cards with leader lines,
-  zoom out → travel the rail → next still fullscreen with the rail
-  still visible → map. One whole parchment background sheet, never
-  patched; the timeline appears only in transitions.
+  zoom out → travel the rail → the block opening below. One whole
+  parchment background sheet, never patched; the timeline appears
+  only in transitions.
   [Skipper 2026-12-29 09:34 WIB: "ketika ke still card, aku ingin
   sampai fullscreen, jadi awalan block tetap gambar still"] Order for
   block openings: Rel Timeline -> camera-only match-zoom into the block's
@@ -758,8 +759,8 @@ regeneration.
   supersedes the pin-api lock [LOCKED Skipper 2026-12-26,
   generative stop-motion fire at 70% opacity over the
   important-city pin] and the earlier Baghdad-only fire
-  exception; newer wins. The pin-api folder and its frames
-  are kept and marked superseded there, not deleted, and no
+  exception; newer wins. The pin-api folder and its frames were
+  deleted (pin-api-rules), and no
   replacement fire marker is invented without a new Skipper
   verdict. A burning/sacked city is told by the VO, still,
   and map state the beat already carries — not by flame.
@@ -957,7 +958,7 @@ regeneration.
   (pratinjau UJI); subtitle terbakar di 05 non-UJI FAIL
   gate 04.
 - Kepadatan label selesai [Skipper 2026-12-27 19:45
-  "Seperti 30s"]: kaya 23-24 label zoom menengah/dekat,
+  "Seperti 30s"]: kaya 12-24 label zoom menengah/dekat (minimum 12, user 2026-12-31, menggantikan 23),
   dinyatakan kepadatan_label+jumlah_label di
   deklarasi_model_30s (§1O); dunia renggang.
 - Transisi label selesai [Skipper 2026-12-27 19:46
@@ -1142,8 +1143,9 @@ per wilayah. Canonical: environment-rules.
 
 ## Flag anakronistik beat periode (Skipper 2026-12-28 18:42 WIB)
 
-Vonis persis: "Perbaiki". Beat periode 1251–1264 (episode 2;
-`tahun_layar` di rentang, atau beat episode 2 tanpa tahun)
+Vonis persis: "Perbaiki". Beat periode 1251–1264 (semua
+episode, flag-rules; kode juga memakai `tahun_layar` di rentang,
+atau beat episode 2 tanpa tahun)
 tidak boleh mereferensi flag negara modern/formable
 pasca-periode — USA, AUS Australia, CAN Kanada, MEX Meksiko
 dan 45 tag lain daftar tolak eksplisit satu definisi
@@ -1223,8 +1225,8 @@ Kewajiban planner untuk tiap beat peta zoom kontinu selain prolog:
 `data_blok.label_alam: true`; kota hanya dari data fakta peta dan
 hidup di tahun beat; kota dan sungai yang disebut VO ada di `labels`;
 `jalan` memakai aset yang terdaftar di data fakta. Salah fakta FAIL,
-belum dicek HELD. Dengan `label_alam` jumlah label tidak lagi
-diwajibkan 23: isi ditentukan oleh kota yang terbukti ada.
+belum dicek HELD. Dengan `label_alam` jumlah label minimum tidak
+ditagih: isi ditentukan oleh kota yang terbukti ada.
 Contoh lulus: shot manifest blok05 v1.2.0.
 
 ## Penonton tidak tersesat antarwilayah [TEST Skipper 2026-12-30]

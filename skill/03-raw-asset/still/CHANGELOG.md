@@ -1,6 +1,13 @@
 # Changelog — still
 
 
+## [4.11.1] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
+  atas review penuh aturan).
+- What: Profil samping boleh di checklist; still layar penuh sudah bergerak.
+- Why: aturan basi atau saling bertentangan.
+
 ## [4.11.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; keputusan user 2026-12-31.

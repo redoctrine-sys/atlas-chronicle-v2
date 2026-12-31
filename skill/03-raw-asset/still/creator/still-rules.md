@@ -328,4 +328,4 @@ here; the rest stays in its existing rule above.
 
 - Beat `peran: still` ber-`mode_still: fullscreen` kini dirender jalur sah: adapter `beat_still` -> `render_still_mp4` (1920x1080@24, bersih subtitle). Aturan ukuran `scripts/still_pakai.py`: potongan cover-crop 16:9 maks 10%, lebar minimal 1280 [TEST].
 - Leader-line rel ada di pembuka blok (`../../rel-timeline/`). Kontinuitas dinilai `08-qc/continuity-review`; renderer tidak menjalankannya.
-- BELUM ADA jalur render: `mode_still` popup/rel/scroll/artefak dan beat data sheet (tetap dilaporkan unmapped). Gerak kamera pada still belum ada.
+- BELUM ADA jalur render: `mode_still` popup/rel/scroll/artefak dan beat data sheet (tetap dilaporkan unmapped). Still layar penuh sudah bergerak sendiri (Ken Burns, di atas).

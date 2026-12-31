@@ -106,8 +106,7 @@ document table above. Assembly turns them into seconds and fades.
 ## 4. Credit-manifest entries
 
 One `credits-manifest/1` entry per asset (schema home:
-story-and-shots; until 04 is migrated, the v1 skill of that name,
-read-only): `id`, `jenis` (`musik`/`sfx`/…), `nama`, `sumber`,
+story-and-shots): `id`, `jenis` (`musik`/`sfx`/…), `nama`, `sumber`,
 `lisensi`, `lisensi_url`, `atribusi` (exact text), `dipakai_di`,
 `status: jelas`, and in `catatan` until the schema decision lands
 [TEST pending Skipper]: `file=<relative/path under assets-dir>` and

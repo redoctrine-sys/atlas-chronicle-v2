@@ -44,7 +44,7 @@ mesin lamanya tidak ikut dipindah. Mengambilnya lagi:
 | `03-raw-asset/environment` | `build_region16.py`, `build_tactical16.py`, `build_war16.py`, `region_v17.py`, `tactical_v17.py`, `war_v18.py` |
 | `04-shot-plan/story-and-shots` | `gabung_config.py`, `siapkan_prolog.py` |
 | `05-video-creator/effects` | `contoh_animasi_efek.py`, `contoh_belah_b21_02.py` |
-| `05-video-creator/motion` | `grammar_temporal_30s.py`, `render_blok.py`, `render_frame_peta.py` (block_engine sudah dihapus) |
+| `05-video-creator/motion` | `block_engine.py` |
 | `05-video-creator/scene` | `views.py`, `sheet_beat.py` |
 | `05-video-creator/sync` | `apply_selingan.py` |
 | `08-qc/video-qa` | `accept_region_v17.py`, `ukur_ms_frame_efek.py`, `qa_sea_as_land.py`, `bukti_perf_layers.py`, `bukti_efek_blok21.py`, `fallback_baghdad_1258.py`, `build_asset_tree.py`, `audit_routes.py` |
@@ -111,8 +111,9 @@ specific-asset folders 14.
 
 ### Not migrated (25 files)
 
-Absent from v2 (history; `block_engine.py` that imported them was deleted):
-`render_peta_regional_uji90`, `mapstyle/__init__.py`.
+Absent from v2: `render_peta_regional_uji90` (only `block_engine.py`, now
+deleted, imported it) and the `mapstyle` package (still imported by older
+code such as `scene/frame_beat.py`; those paths fail until it is homed).
 
 Superseded experiments:
 

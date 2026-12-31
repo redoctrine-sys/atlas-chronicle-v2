@@ -388,8 +388,8 @@ reference, not artwork to reuse for another person.
   | `kartu-layar-penuh` | mendatar 16:9, minimal 1920x1080 (2560x1440 lebih tajam) | tokoh di kiri; nama dan deskripsi di langit kanan atas; 160 px terbawah (pada tinggi 1080) tanpa teks untuk subtitle; "AI generated" |
   | `kartu-di-peta` | tegak 768x1984 | pelat nama di atas, tokoh dari samping, "AI generated" di kanan bawah |
 
-  Gambarnya masih UJI dan belum divonis: kartu tegak al-Tusi v2
-  sudah di `result/` berstatus UJI. Nama dan deskripsi sudah
+  Gambarnya masih UJI dan belum ada di `result/`; kartu tegak
+  al-Tusi v2 ada di `uji/` (halo samar). Nama dan deskripsi sudah
   tercetak, jadi kode tidak menulis teks kedua; ini pengecualian aturan
   pelat kosong di bawah. Wajah boleh terlihat dari samping, pilihan
   Skipper; tokoh yang sama memakai wajah dan busana yang sama di semua
@@ -453,10 +453,9 @@ reference, not artwork to reuse for another person.
 - [LOCKED Skipper 2026-12-26 20:34 WIB] Variation B — sketsa sepia
   samping: a sepia handbook sketch — fine sepia ink on cream
   parchment; filigree in all four corners; an ornamented plaque
-  carrying the name; (the brown disc with a wing emblem behind the
-  figure is SUPERSEDED by the no-halo lock of 2026-12-31: draw no
-  disc; the specimen still shows one and is no reference for it)
-  the figure turned somewhat to the side (body three-quarter, head
+  carrying the name; no disc behind the figure (the brown winged disc
+  is SUPERSEDED by the no-halo lock of 2026-12-31; the specimen still
+  shows one and is no reference for it); the figure turned somewhat to the side (body three-quarter, head
   almost in profile). Specimen:
   `result/kartu-tokoh/20261226-baghdad-data-sheets-t3-kartu-tokoh-sketsa-sepia-samping.png`
   (1216×1904).

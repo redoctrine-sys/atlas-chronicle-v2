@@ -5,7 +5,7 @@
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"
   atas review penuh aturan).
-- What: Label PROLOGUE/PART/EPILOGUE di checklist; versi kolase berlaku v1.6.0.
+- What: Label PROLOGUE/PART/EPILOGUE di checklist; naskah v3.0.0 memakai kolase v1.7.0.
 - Why: aturan basi atau saling bertentangan.
 
 ## [1.14.0] - 2026-12-31

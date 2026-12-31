@@ -46,8 +46,9 @@ locked. Canvas 2048x1152. Two outputs: an alpha PNG (rails,
 stills, descriptions, leader lines, years — no background, wash
 or title) and the composite (alpha over parchment + wash +
 title). Baghdad locked result:
-`result/collage/` (versi berlaku: v1.6.0, lihat "Pembuka blok" dan
-MANIFEST).
+`result/collage/20261226-baghdad-rel-timeline-collage-alpha-v1.2.0.png`
+and `...-collage-gabungan-v1.2.0.png`. Naskah v3.0.0 memakai v1.7.0
+(20261231, status test); v1.6.0 hanya untuk plan naskah lama.
 
 ### How to make it (cara membuat)
 

@@ -167,7 +167,6 @@ failure at an early gate never reaches the full watch.
       `scripts/checklist_pra_tampil.py <asal-aset.md> --klip <klip.mp4>` exit 0,
       semua butir `BUTIR_WAJIB` skripnya tertulis ber-hasil
       PASS/angka di asal-aset. Exit 1 / butir hilang / tanpa hasil / FAIL =
-      asal-aset. Exit 1 / butir hilang / tanpa hasil / FAIL =
       bukti belum boleh diklaim selesai atau ditunjukkan
       (preventif cacat, Skipper 2026-12-28 08:39 WIB; registri
       `../creator/support/registri-cacat.md`).

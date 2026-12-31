@@ -483,6 +483,27 @@ yang masih ada di folder `creator/scripts/` tetapi tidak dipakai jalur
 ini didaftar di `skill/00-tools/ENGINE-MAP.md`. Jangan memanggil atau
 menirunya.
 
+## Bahan episode: ambil di mana [user 2026-12-31]
+
+**Episode 2 (Baghdad):** ambil di `redoctrine-sys/atlas-titipan`, cabang
+`main`. Yang dibaca `buat_blok.py --titipan <clone>`:
+
+| Folder di titipan | Isi |
+|---|---|
+| `dari-muse/vo-v3.0.0/`, `vo-v3.0.1/` | rekaman VO (ralat di v3.0.1 menang) |
+| `dari-muse/gambar-v3*/`, `kartu-tanpa-halo/` | still dan kartu |
+| `dari-claude/serah-terima-sonnet/MALAM-20261230/RENCANA-VISUAL.json` | rencana visual per blok |
+| `dari-muse/peta-mentah/` | tile dan sungai mentah |
+
+Jangan buat ulang bahan yang sudah ada di sana: suara dan wajah bisa
+berubah.
+
+**Episode lain:** bahan episode 2 hanya **contoh** susunan dan mutu,
+jangan dipakai sebagai isi. Buat rekaman, gambar, dan rencana visual
+sendiri. Belum jalan otomatis: `buat_blok.py` masih menuntut
+`--titipan` dan memuat data Baghdad, jadi episode lain masih perlu
+perubahan kode.
+
 ## Episode baru
 Ikuti `CHECKLIST-EPISODE-BARU.md` + `MANIFEST-DATA-LUAR.md`.
 Data episode lama (Baghdad: collage, tahun, periode flag) tidak

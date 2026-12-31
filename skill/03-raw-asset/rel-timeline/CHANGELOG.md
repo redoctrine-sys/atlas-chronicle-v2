@@ -1,6 +1,12 @@
 # Changelog — rel-timeline
 
 
+## [1.14.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F07 versi collage per naskah; F08 perintah render lengkap.
+- Why: deep review.
+
 ## [1.14.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

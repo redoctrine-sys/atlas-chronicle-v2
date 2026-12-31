@@ -1,6 +1,12 @@
 # Changelog — data-sheets
 
 
+## [4.23.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F01 guard --timpa di buat_family_tree_layer.py; F13 README menunjuk rumah aturan; F14 acuan still scroll.
+- Why: deep review.
+
 ## [4.23.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

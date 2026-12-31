@@ -666,7 +666,7 @@ def main():
                 nm("burn-in-frame-evidence",
                    "--burnin-evidence not given; burned pixels "
                    "unproven, never INFO-pass")
-        # attribution placement in code, judged by 05 ledger_check
+        # attribution placement in code, judged by 06 ledger_check
         if man:
             base = pathlib.Path(a.manifest).resolve().parent
 

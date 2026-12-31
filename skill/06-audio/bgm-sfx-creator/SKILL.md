@@ -61,9 +61,10 @@ This file holds only procedure and gates; rules are not copied here.
    CANDIDATE, may be placed in an ANIMATIC premix only.
 8. Hand decision document + `cues.json` + manifest entries to
    assembly for a premix and separate VO/bed/SFX stems. Assembly
-   writes `sfx_cues.json` from measured VO onsets, keeping each cue
-   `id` unchanged so density and asset links stay traceable. Scope
-   (all cues vs key moments only) is [TEST pending Skipper]: 06
+   writes `sfx_cues.json` from measured VO onsets, keeping the original
+   cue id in field `cue_id` (row `id` = unique instance) so density
+   and asset links stay traceable. Scope
+   (all cues vs key moments only) is [TEST pending Skipper]: 07
    assembly rules currently state key moments, this skill does not
    settle the conflict; a subset of cue ids in `sfx_cues.json` is
    readable either way, an unknown/renamed id FAILs `cue_check.py`.

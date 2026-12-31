@@ -20,14 +20,15 @@ Selects and proves the raw material an episode is built from: stills, footage, m
 | [`pin-api/`](pin-api/README.md) | [SUPERSEDED Skipper 2026-12-27; raw dihapus 2026-12-28] Api dihapus semua termasuk Baghdad; 6 frame fire pin dihapus atas vonis Skipper 2026-12-28 17:20 WIB, folder tinggal tombstone tanpa frame, bukan material produksi. |
 | [`banner-label/`](banner-label/README.md) | Banner pasukan (kain + bearer, 5 bentuk, zoom jauh) dan banner-nama (plakat nama 3 layer) [LOCKED Skipper 2026-12-26]; bukan label wilayah/font (`typography/`). |
 | [`kepung/`](kepung/README.md) | Siege symbols ponton/tanggul/mesin kepung, generative alpha PNG, general not story-specific [LOCKED Skipper 2026-12-26 19:56 WIB]. |
-| [`still/`](still/README.md) | Select, brief, generate and prove episode stills (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder). |
+| [`still/`](still/README.md) | Select, brief, generate and prove episode stills (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures never frontal/three-quarter (side profile allowed), period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder). |
 | [`rel-thumbnail/`](rel-thumbnail/README.md) | Rel Thumbnail episode thumbnail surface: locked plain parchment + locked blurred-brush wash map + generative gradient old-style font centred large, multiply composite; per episode only the font layer is regenerated (Skipper locked 2026-12-26). |
 | [`rel-timeline/`](rel-timeline/README.md) | Rel Timeline collage model locked Skipper 2026-12-26: per-arc rails, still collage prolog+blocks+epilog, descriptions without border, leader lines ending in round dots. |
 | [`flag/`](flag/README.md) | Every EU4 country flag copied, full set [LOCKED Skipper 2026-12-26 11:02] with dual credit (eu4db.com + Paradox mention), per-file source and licence in its MANIFEST. Shield tokens live in `shield/`. |
 | [`coa/`](coa/README.md) | Every CK3 coat of arms copied, full set [LOCKED Skipper 2026-12-26 11:02] with dual credit (ck3db.com + Paradox mention), per-file source and licence in its MANIFEST. Shield tokens live in `shield/`. |
 | [`typography/`](typography/README.md) | Select and prove Atlas type: Cormorant SC + Italianno (utama, permukaan plakat/label) dan Alegreya (SIL OFL 1.1), subtitle plaque, map label hierarchy, inset type, date chip, act title, year corner and AI label. Legend aset+aturan tampil di `environment/` (pindah vonis Skipper 2026-12-28 18:31); typography tetap rumah file font-nya. This folder owns fonts and text rules. |
 
-Each skill folder carries `SKILL.md` (the rules), `VERSION`,
+Aturan ada di `creator/<skill>-rules.md`; `SKILL.md` = prosedur
+dan gate. Each skill folder also carries `VERSION`,
 `CHANGELOG.md`, its own `README.md`, and a `result/` folder for
 work results. One rule, one home: this stage README points to the
 skills, it does not restate their rules.

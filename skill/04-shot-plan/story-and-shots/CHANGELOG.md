@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.41.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: perbaikan dokumen: frame_km FAIL, peran data tergambar, pengecualian label_alam, zoom-kontinu antar peta, varian kartu, perintah buat_blok/waktu subtitle/cek model.
+- Why: deep review.
+
 ## [2.41.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

@@ -215,8 +215,7 @@ applied. No new type until status/source/renderer are consistent.
   marked `akan_diganti` in MANIFEST; test clips may use it, final
   render is refused until the marked files are replaced. Do not
   make a substitute border on your own.
-- Still layer is per-episode (Baghdad city still is the locked
-  specimen); swapping the still does not unlock base/border/font
+- Still layer is per-episode (acuan gaya: contoh sepia §8); swapping the still does not unlock base/border/font
   geometry. Other placements (panel left, still top, ...) are not
   locked by this section.
 - [Skipper 2026-12-29 14:46 WIB, "Jangan menyentuh bagian gulunagn.

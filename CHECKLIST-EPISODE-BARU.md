@@ -22,7 +22,7 @@ diam-diam. Jangan menyalin data Baghdad (header `episode`,
 | 6 | **`data_blok`** per beat: subjek kota, kota regional/lokal, label wilayah + koordinatnya, sungai wajib, chip tanggal, prioritas label | beat shot-plan 04; cek di `environment/creator/scripts/model_30s.py` (Daftar Sonnet 1–9) | Nama/daftar sudah pindah dari engine ke `data_blok`, tetapi contoh yang ada data Baghdad; gate Sonnet 1–9 hanya jalan bila beat menulis `cek_sonnet_1_9` | Tiap beat zoom episode ini mengisi `data_blok`-nya sendiri + flag ceknya; tidak ada nama Baghdad tersisa di data blok |
 | 7 | **Collage Rel Timeline**: kartu peristiwa episode ini (tahun, caption, still, posisi) | `skill/03-raw-asset/rel-timeline/creator/support/data-episode/episode-*.json` (collage, arc, kartu, tata; dipilih lewat header `episode_id`/`episode`/`tahun_episode`) | Hanya data Baghdad yang ada; header tanpa data sendiri ditolak gate 04, adapter, renderer | Collage episode ini ter-render dari datanya sendiri; still tiap kartu ada; tidak ada kartu/tahun Baghdad tersisa |
 | 8 | **Thumbnail (Rel Thumbnail)**: layer font judul episode ini saja | `skill/03-raw-asset/rel-thumbnail/creator/rel-thumbnail-rules.md` | Terkunci: per episode hanya font digenerate ulang, background+wash tetap; script komposit multiply belum tersimpan, render ulang gabungan BELUM TERBUKTI | Font judul baru terverifikasi huruf per huruf + gabungan ter-render dengan script multiply di `creator/scripts/` + catatan sha256 layer vs MANIFEST |
-| 9 | **Leksikon VO**: daftar kata/nama sulit episode ini + cara bacanya | `skill/02-voice-over/` | Review Sonnet: file leksikon `.tsv` yang dirujuk SKILL 02 tidak ada; suara terkunci "Helio" = `tts speak` di Muse, `avocado_v2:MAI_03`, bahasa en, speed 88 (vo-manifest blok05 v1.2.0); versi layanannya tidak diketahui | Leksikon episode ini ada di rumahnya dan dirujuk plan VO; nama pihak/kota episode ini tercakup. Layanan/ID suara: catat apa adanya bila sudah diketahui, jangan karang |
+| 9 | **Leksikon VO**: daftar kata/nama sulit episode ini + cara bacanya | `skill/02-voice-over/` | Review Sonnet: file leksikon `.tsv` yang dirujuk SKILL 02 tidak ada; suara terkunci "Helio" = `tts speak` di Muse, `avocado_v2:MAI_03`, bahasa en, speed 88 (menurut `catatan_kerja` vo-manifest blok05 v1.2.0; field `speed`-nya masih 100, salah); versi layanannya tidak diketahui | Leksikon episode ini ada di rumahnya dan dirujuk plan VO; nama pihak/kota episode ini tercakup. Layanan/ID suara: catat apa adanya bila sudah diketahui, jangan karang |
 | 10 | **Periode flag**: rentang tahun episode + daftar tolak flag anakronistik untuk periode itu | `skill/03-raw-asset/flag/creator/scripts/flag_periode.py` + `flag-rules.md` | Rentang dibaca dari header `tahun_episode` atau data episode; beat <=1264 digate di episode mana pun. Daftar tolak hanya sahih s.d. 1264: negara yang baru berdiri antara tahun episode dan 1264 belum tercakup | Periode episode ini dinyatakan di header plan dan gate membacanya; fixture flag anakronistik periode ini FAIL, flag pihak periode lolos |
 | 11 | **rel_blok / TATA / ARCS**: file data Rel Timeline episode + still-card per blok; beat pembuka tiap blok | `skill/03-raw-asset/rel-timeline/creator/scripts/episode_data.py` + `rel_blok.py` | Satu file (Baghdad) | `episode-*.json` episode ini lolos `episode_data.muat`, rect pembuka lolos gate 04; still-card tiap blok 16:9 dan lebar >= 1280 px (tampil layar penuh di pembuka) |
 | 12 | **Nomor episode** header plan | header `episode` / `episode_id` | 1 = riwayat engine lama (ditolak adapter dan assembly), 2 = Baghdad 1251–1264, 3 = produksi ulang 1204 (keputusan Skipper 2026-12-29 10:51 WIB: nomor baru yang belum dipakai). Episode berikutnya memakai nomor berikutnya | Nomor yang diputuskan tertulis di header + data Rel |
@@ -52,7 +52,6 @@ lain (3 dan 4), bukan baris checklist ini.
 Rumah daftar tahan hasil review Opus 2026-12-29. Perilaku kode tidak
 diubah untuk butir ini.
 
-- Lambang tujuh pihak UJI (baris 1).
 - Kunci panel DEM, mask, road, collage, banner kain, ukuran ikon dan
   contact.
 - Port atau pensiun `efek_beat.py`.
@@ -63,9 +62,9 @@ diubah untuk butir ini.
 
 Diminta user 2026-12-31: Muse harus bisa memproduksi (ulang) episode dari
 repo ini. **Keadaan sekarang: alat baru terbukti untuk episode 2 di satu PC.
-Untuk episode lain, termasuk produksi ulang episode 1, baris bertanda KODE di
-tabel bawah harus dipindah ke data lebih dulu; alat belum bisa dipakai apa
-adanya.**
+Untuk episode lain, termasuk produksi ulang episode 1, data di tabel bawah
+diisi lewat profil episode; baris yang masih bertanda KODE harus dipindah ke
+data lebih dulu.**
 
 ### Aturan
 
@@ -83,38 +82,40 @@ adanya.**
 
 ```
 python -X utf8 skill/04-shot-plan/story-and-shots/creator/scripts/buat_blok.py N \
-  --kerja FOLDER_KERJA --titipan REPO_TITIPAN --audio FOLDER_AUDIO --unduh
+  --profil BERKAS_PROFIL --kerja FOLDER_KERJA --titipan REPO_TITIPAN --audio FOLDER_AUDIO --unduh
 ```
 
 `FOLDER_KERJA` (di luar repo): `naskah-v3.md`, `clio/cliopatria.geojson`,
 `peta/dari-muse/peta-mentah/ne_10m_rivers_lake_centerlines.zip`,
 `muse-v2/micro-20-baghdad-v2-UJI.png`; alat menambah `tiles/`, `vo/`,
 `kerja-blok/`. Asal berkas: `MANIFEST-DATA-LUAR.md`.
-`FOLDER_AUDIO`: `senyap.wav` dan `masuk/`.
+`FOLDER_AUDIO`: `senyap.wav` dan `masuk/`. Buat `senyap.wav`:
+`ffmpeg -f lavfi -i anullsrc=r=48000:cl=stereo -t 60 senyap.wav`
+(assembly mengulang berkas ini sepanjang video).
 
 ### Yang diganti setiap episode
 
 | # | Hal | Sekarang di mana | Bentuk |
 |---|---|---|---|
 | A | Naskah terkunci (baris berkode, TAHUN, jeda) | `FOLDER_KERJA/naskah-v3.md` atau `--naskah` | data |
-| B | Rencana visual per blok | titipan `dari-claude/serah-terima-sonnet/MALAM-20261230/RENCANA-VISUAL.json` atau `--rencana` | data (jalur bawaan KODE) |
-| C | Tambalan per baris (still pengganti, tahun, sorot jalan, sungai padam, kartu di peta, banner kain, pengecualian) | `result/rencana/*tambalan-rencana-ep2*.json` | data (nama berkas KODE) |
-| D | Rekaman VO per baris | titipan `dari-muse/vo-v3.0.0`, `vo-v3.0.1` | KODE (`VO_DIR`) |
-| E | Folder gambar kiriman | titipan `dari-muse/gambar-*`, `kartu-tanpa-halo` | KODE (daftar di awal skrip) |
-| F | Identitas episode: nomor, `episode_id`, rentang tahun | `HEAD` dan `plan` | KODE |
-| G | Rel Timeline: data episode, collage, still-card | `skill/03-raw-asset/rel-timeline/...` (baris 7 dan 11) | data + nama collage KODE |
-| H | Peta dunia pembuka: basemap, kota jangkar, nama yang dibuang per blok | bagian "pembuka Rel" skrip | KODE |
-| I | Pemecahan beat khusus (B4-10b, B15-05b, B25-05/05b) dan wash Kilikia B4-07 | skrip | KODE |
-| J | Adegan perang/denah (war map, micro map, pasukan) | `PERANG`, `pakai_perang` + plan blok04 lama | KODE, khusus Baghdad |
+| B | Rencana visual per blok | profil `result/episode/*.json`, kunci `titipan_serah`, `rencana_visual`; atau `--rencana` | data |
+| C | Tambalan per baris (still pengganti, tahun, sorot jalan, sungai padam, kartu di peta, banner kain, pengecualian) | profil `result/episode/*.json`, kunci `tambalan` | data |
+| D | Rekaman VO per baris | profil `result/episode/*.json`, kunci `titipan_vo` | data |
+| E | Folder gambar kiriman | profil `result/episode/*.json`, kunci `titipan_gambar`, `titipan_kartu`, `titipan_gambar_blok` | data |
+| F | Identitas episode: nomor, `episode_id`, rentang tahun | profil `result/episode/*.json`, kunci `episode`, `episode_id`, `tahun_episode` | data |
+| G | Rel Timeline: data episode, collage, still-card | `skill/03-raw-asset/rel-timeline/...` (baris 7 dan 11); profil `result/episode/*.json`, kunci `rel_timeline` | data |
+| H | Peta dunia pembuka: basemap, kota jangkar, nama yang dibuang per blok | profil `result/episode/*.json`, kunci `rel_peta_dunia`, `tanda_dunia_baku`, `buang_tanda_dunia` | data |
+| I | Pemecahan beat khusus (B4-10b, B15-05b, B25-05/05b) dan wash Kilikia B4-07 | profil `result/episode/*.json`, kunci `sisipan` | data |
+| J | Adegan perang/denah (war map, micro map, pasukan) | profil `result/episode/*.json`, kunci `perang`; posisi di `pakai_perang` | data + KODE, khusus Baghdad |
 | K | Data fakta peta: kota + status per tahun, sungai, kekuasaan, jalan per wilayah | `environment/result/kota/*fakta-peta.json` (baris 14) | data |
-| L | Lapis jalan: wilayah, bbox cakupan, tahun pergantian (Raqqa 1260) | skrip bagian "lapis jalan"; `cek_model_blok.BBOX_JALAN` | KODE |
+| L | Lapis jalan: wilayah, bbox cakupan, tahun pergantian (Raqqa 1260) | profil `result/episode/*.json`, kunci `jalan`, `cek.bbox_jalan` | data |
 | M | Pihak, alias, lambang, mask wilayah, luas perkiraan | baris 1-3; `wilayah_perkiraan.py` | data + kode gate |
-| N | Daftar nama negeri (bukan kota), titik laut, warna wash | `BUKAN_KOTA`, `LAUT`, `WARNA` | KODE |
+| N | Daftar nama negeri (bukan kota), titik laut, warna wash | profil `result/episode/*.json`, kunci `bukan_kota`, `laut`; warna wash di `WARNA` | data + warna KODE |
 | O | Kartu tokoh (tanpa halo), nama berkas, `kotak_kartu` | `data-sheets/result/MANIFEST.json` | data |
-| P | Banner kain: lambang dan layer pihak | skrip (hanya Mongol) | KODE |
-| Q | Still adegan dan penamaannya (`*-baghdad-still-episode-1258-*`) | `still/result/scene-still` | data + pola nama KODE |
-| R | Slug nama berkas keluaran (`baghdad`) | skrip | KODE |
-| S | Acuan field kontrak beat | plan blok05 v1.6.0 | KODE |
+| P | Banner kain: lambang dan layer pihak | profil `result/episode/*.json`, kunci `banner_jejak` | data |
+| Q | Still adegan dan penamaannya (`*-baghdad-still-episode-1258-*`) | `still/result/scene-still`; profil `result/episode/*.json`, kunci `slug_still` | data |
+| R | Slug nama berkas keluaran (`baghdad`) | profil `result/episode/*.json`, kunci `slug` | data |
+| S | Acuan field kontrak beat | profil `result/episode/*.json`, kunci `acuan_kontrak` | data |
 | T | Musik dan suara ruang | `peta-suara` dibuat skrip (bgm03/bgm07) | KODE |
 
 Bukti siap untuk episode baru: tidak ada baris KODE yang masih berisi data

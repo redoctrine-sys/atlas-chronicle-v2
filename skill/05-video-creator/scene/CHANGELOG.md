@@ -1,6 +1,12 @@
 # Changelog — scene
 
 
+## [1.11.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: perbaikan dokumen: perintah layout_check, checklist warna mengikuti palet v4.
+- Why: deep review.
+
 ## [1.11.5] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).

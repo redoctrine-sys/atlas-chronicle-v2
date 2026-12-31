@@ -47,7 +47,7 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   stay exact. OPEN downstream (recorded 2026-12-26): 05
   adapter and 07 manifest check do not yet read
   `jeda_antarunit_dtk` (07 reads the plain `[NAPAS]` length from
-  this manifest's `napas_dtk` since 2026-12-29), and 05 movement does not read `kata_ts.mulai_s` — a
+  this manifest's `napas_dtk` since 2026-12-29) — a
   manifest carrying `--jeda-antarunit` must not feed shot
   plan/assembly until those readers land. Measured
   basis: speed 92 on the episode 2 script read pace 2.315, opening
@@ -184,8 +184,9 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   ```
 
   Keys: `jeda=<seconds>`, `jeda_jenis=`, `jeda_fungsi=`,
-  `aksen=<word>[,<word>...]`, plus the `TAHUN:` year marker. A second
-  bracket group is read the same way; a trailing bracket carrying
+  `aksen=<word>[,<word>...]`, plus the `TAHUN:` year marker. Keep all
+  notes in one bracket together with `TAHUN:`: `script_stage.py check`
+  rejects a second bracket group before the dash. A trailing bracket carrying
   `key=` tokens is parsed as a note, while trailing ALL-CAPS editorial
   flags (e.g. `[CHECK-PRONUNCIATION]`) are stripped and never enter
   canonical or TTS text. Unknown keys, duplicate keys, and free-text

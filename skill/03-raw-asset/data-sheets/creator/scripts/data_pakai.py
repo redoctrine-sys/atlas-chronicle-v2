@@ -35,8 +35,7 @@ FONT_SUMBER = os.path.join(_FONT, "alegreya", "Alegreya.ttf")
 LATAR = "rel-background/20261226-umum-rel-timeline-rel-background-" \
         "parchment-polos.webp"
 VARIAN = {"tokoh-a": "tokoh", "tokoh-b": "tokoh", "scroll": "scroll",
-          "tree": "lembar", "rantai": "lembar", "a3": "lembar",
-          "p3": "lembar", "quote": "quote"}
+          "tree": "lembar", "rantai": "lembar", "quote": "quote"}
 # Dua model kartu tokoh yang berbeda (Skipper 2026-12-29 11:55 WIB);
 # contoh desainnya kartu Doquz Khatun kiriman Skipper. Gambarnya selalu dari `kartu_ref` di
 # plan, jadi mengganti desain = mengganti ref, bukan kode.

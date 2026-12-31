@@ -2,8 +2,8 @@
 
 Run on placed rects + contact sheet before assembly. [TEST] rows
 report and never hold the gate; overlap/out-of-frame are data
-defects and FAIL. Script: `scripts/layout_check.py` (commands in
-`../SKILL.md`); fixtures: `python3 -I tests/run_fixtures.py`.
+defects and FAIL. Script:
+`python3 -I scripts/layout_check.py --rects <rects.json>`; fixtures: `python3 -I tests/run_fixtures.py`.
 
 | # | Item | Runner | Pass condition |
 |---|---|---|---|

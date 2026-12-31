@@ -39,7 +39,7 @@ label saat vonis, dipertahankan apa adanya sebagai bukti).
 Dependensi di luar repo (jujur): frame sumber /tmp/prolog-gerak,
 script furniture your_files/20261227-prolog-gerak-zoom-kontinu.py,
 NE land produksi-1204; acuan war/micro terkunci environment."""
-import importlib.util, json, math, os
+import importlib.util, json, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
@@ -50,6 +50,10 @@ REPO = f"{HOME}/workspace/atlas-v2-clone-bersih/skill/03-raw-asset/environment/r
 OUT = f"{REPO}/20261227-baghdad-environment-base-map-palet-v4-sheet.png"
 WORLD_OUT = f"{REPO}/20261227-baghdad-environment-base-map-palet-v4-world.png"
 JSON_OUT = f"{REPO}/20261227-baghdad-environment-base-map-palet-v4-asal-aset.json"
+ada = [os.path.basename(p) for p in (OUT, WORLD_OUT, JSON_OUT) if os.path.exists(p)]
+if ada and "--timpa" not in sys.argv:
+    raise SystemExit("keluaran sudah ada (terkunci), tidak ditimpa: %s. "
+                     "Pakai --timpa hanya bila user memintanya." % ", ".join(ada))
 WAR = f"{HOME}/workspace/your_files/20261225-baghdad-environment-war-micro-terrain-base-war-350-baghdad.webp"
 MICRO = f"{HOME}/workspace/your_files/20261225-baghdad-environment-war-micro-terrain-base-micro-20-denah-baghdad.webp"
 NE_LAND = f"{HOME}/workspace/produksi-1204/peta/ne_110m_land.geojson"

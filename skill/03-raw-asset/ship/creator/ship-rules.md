@@ -34,7 +34,7 @@ live in `../flag/` and `../coa/`, shield tokens in
   [TEST pending Skipper]; identitas
   pihak lewat label pasukan/banner-nama di dekat kapal
   [TEST pending Skipper untuk bentuk penanda pihak].
-- War/micro [TEST pending Skipper]; pemakaian di zoom
+- War [TEST pending Skipper]; micro ditolak; pemakaian di zoom
   kontinu world-to-theatre juga [TEST pending Skipper].
 
 ## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)

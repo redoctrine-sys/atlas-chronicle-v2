@@ -1,5 +1,11 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: Rujukan output contract dan ledger_check dibetulkan ke 06; field cue_id di daftar sfx_cues; verdict visual 05/08; pesan resolusi FINAL di manifest_check dibetulkan.
+- Why: deep review
+
 ## [2.20.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

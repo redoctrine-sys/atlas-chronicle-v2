@@ -2,6 +2,12 @@
 
 
 
+## [1.48.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: perbaikan dokumen: kapan pratinjau jalan, batas --serentak, perintah constraint_check.
+- Why: deep review.
+
 ## [1.48.5] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

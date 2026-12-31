@@ -59,12 +59,15 @@ Contoh yang lolos pemeriksa, untuk ditiru bentuknya, bukan isinya:
 
 | Langkah | Contoh |
 |---|---|
-| Naskah terkunci | `skill/01-script/script-forge/result/20261230-baghdad-script-forge-script-v3.0.0.md` |
+| Naskah terkunci | `skill/01-script/script-forge/result/20261229-baghdad-script-forge-script-v2.11.0.md` |
 | Suara satu blok | `skill/02-voice-over/vo-production/result/20261229-baghdad-vo-production-vo-manifest-blok05-v1.2.0.json` |
 | Aset dan catatannya | entri `mask/20261229-…` di `skill/03-raw-asset/environment/result/MANIFEST.json` |
 | Shot plan sesudah ada suara, tabel terkunci | `skill/04-shot-plan/story-and-shots/result/shot-manifest/20261229-baghdad-story-and-shots-shot-manifest-blok05-v1.6.0.json` |
 | Shot plan sebelum ada suara dan gambar | `…-shot-manifest-blok04-v1.0.0.json` di folder yang sama |
 | Klip blok 5 (UJI, di luar repo) | 13 segmen, 122,6 detik, -16,1 LUFS, diam paling lama 2,7 detik |
+
+Naskah terbaru v3.0.0 belum punya shot plan di repo; plannya dibuat
+`buat_blok.py`.
 
 ## Catat setiap pekerjaan
 
@@ -197,6 +200,15 @@ vo-manifest di `02-voice-over/vo-production/result/`, berisi nama
 berkas, durasi, dan sha256 tiap rekaman. Folder kerja (`<kerja>`) juga
 di luar repo. Musik dan efek suara mengikuti `06-audio`.
 
+Buat vo-manifest dari rekaman (opsi lain: `02-voice-over/vo-production/SKILL.md`):
+
+```text
+python3 skill/02-voice-over/vo-production/creator/scripts/vo_manifest.py \
+    --naskah <naskah.md> --vo-dir <rekaman> --bahasa en --speed <speed> \
+    --napas-dtk <detik> \
+    --keluar skill/02-voice-over/vo-production/result/<nama>-vo-manifest-<…>.json
+```
+
 **2. Cek dulu, belum merender.**
 
 ```text
@@ -267,9 +279,16 @@ dan aset bertanda `akan_diganti`.
 
 **Satu blok dari rencana visual.** `04-shot-plan/story-and-shots/`
 `creator/scripts/buat_blok.py <blok> --kerja <kerja> --titipan <repo
-atlas-titipan>` menyusun plan dan lembar kontak sesuai
+atlas-titipan>` menyusun plan (dan `audio.json`) sesuai
 `story-and-shots/model-blok.md`; cek plan dengan
-`review-qc/scripts/cek_model_blok.py PLAN.json`.
+`review-qc/scripts/cek_model_blok.py PLAN.json`. Lembar kontak dibuat
+sesudahnya (`<plan>` = isi `<kerja>/kerja-blok/B<NN>/plan.path`):
+
+```text
+python3 skill/05-video-creator/motion/creator/scripts/render_blok.py \
+    --naskah <naskah.md> --vo-dir <kerja>/kerja-blok/B<NN>/rekaman \
+    --kerja <kerja> --plan <plan> --blok <N>
+```
 
 **4. Rakit.** `<vo>` = `<kerja>/vo-manifest.json` (dibuat langkah 2);
 `--plan` diulang untuk tiap blok yang dirakit; bentuk `audio.json` ada di
@@ -300,18 +319,26 @@ Lagu baru dipilih Skipper, dan agen melaporkan ukuran, bukan rasa.
 **5. QC.** 07 mengukur berkas jadi, 08 membaca laporannya.
 
 ```text
-python3 skill/07-assembly/assembly-and-delivery/review-qc/scripts/assembly_qc.py --file <kerja>/rakit/<nama>.mp4 \
-    --manifest <kerja>/asm.json --script <naskah.md> --detect \
-    --srt <kerja>/rakit/subs.srt --report <kerja>/rakit/assembly-qc-report.txt
 python3 skill/08-qc/video-qa/review-qc/scripts/video_qc.py \
-    --file <kerja>/rakit/<nama>.mp4 --expect 1920x1080 --expect-fps 24 \
+    --file <kerja>/rakit/<nama>_UJI.mp4 --expect 1920x1080 --expect-fps 24 \
+    --expect-codec h264 --expect-duration-s <detik = output.durasi_s di asm.json> \
+    --subtitle <kerja>/rakit/subs.srt --whitelist <kerja>/whitelist.json \
     --assembly-report <kerja>/rakit/assembly-qc-report.txt
 ```
+
+`assemble_ep2.py` sudah menjalankan assembly_qc; laporannya
+`<kerja>/rakit/assembly-qc-report.txt`. Nama berkas: FINAL `<nama>.mp4`;
+klip sebagian `_UJI`; episode penuh ANIMATIC `_ANIMATIC`. Bentuk
+`whitelist.json` ada di
+`skill/08-qc/video-qa/creator/support/evidence-pack.md`.
 
 Arti kode keluar: `render_blok.py` 0 lengkap, 1 ada yang kurang atau
 gagal, 2 mesin atau perintah belum benar. Gate dan QC: 0 lulus, 1 gagal,
 2 tertahan atau tidak bisa jalan, 3 ada yang tidak terukur. Selain 0
 bukan lulus; laporkan apa adanya.
+`assemble_ep2.py`: 0 FINAL, 3 ANIMATIC/UJI jadi (qc PASS), 1 gagal,
+2 ditahan (episode penuh atau FINAL tanpa
+`--skipper-order {tanggal,kutipan,episode}`) atau tidak bisa jalan.
 
 **6. Tonton sendiri** sebelum menunjukkan. Buka satu frame tiap detik
 dan jawab semuanya; satu "tidak" berarti dibetulkan dulu.
@@ -462,8 +489,9 @@ Jangan ditebak. Kalau butuh salah satunya, berhenti dan tanyakan.
 - Panel peta, mask, layer jalan, dan kolase: UJI. Prolog versi 2: UJI.
 - Peta di luar Timur Tengah: panel blok 6 (Eropa, Mediterania, Acre) ada
   sebagai UJI. Data jalan selain Baghdad: belum ada.
-- Rekaman suara: tidak disimpan di repo. Per 30 Des 2026 ada berkas per blok
-  di `atlas-titipan`, `dari-muse/vo-v2.11/` (belum divonis seluruhnya). Nada
+- Rekaman suara: tidak disimpan di repo. Rekaman terbaru di
+  `atlas-titipan`: `dari-muse/vo-v3.0.0/` dan `vo-v3.0.1/` (ralat menang);
+  `dari-muse/vo-v2.11/` untuk naskah v2.11 (belum divonis seluruhnya). Nada
   suara blok 5 disetujui untuk seluruh episode [Skipper
   2026-12-29 16:10 WIB "Udah pas"], speed 88 menurut perekamnya. Lama
   napas (R-51): jeda 1,8 detik di 1:29 klip blok 5 LOCKED [Skipper

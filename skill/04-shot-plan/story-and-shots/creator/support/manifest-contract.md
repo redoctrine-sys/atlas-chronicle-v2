@@ -275,7 +275,9 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   (di-warp per frame, tidak ditempel statis). Label
   <12 pada `frame_km<8000` FAIL render sebelum render
   (kepadatan kaya-30s §1O; label tergambar tetap dicek
-  renderer, deklarasi saja tidak cukup). Field lama
+  renderer, deklarasi saja tidak cukup), kecuali beat
+  ber-`data_blok.label_alam: true` (isi ditentukan kota yang
+  terbukti ada). Field lama
   `label_renderer_contoh` superseded bentuk ini (WARN).
 - `mask_ref[]{negara, ref, tahun, kata_pemicu_wash,
   mask_panel_ref?}` satu entri per negara `mask[]`: `ref`
@@ -342,7 +344,7 @@ Lane A kini ADA berstatus UJI di 03 environment MANIFEST).
   HELD berlabel (pratinjau UJI), bukan PASS. Adapter mode
   final wajib bukti G-SHOT render hash-bound dan menolak
   beat beraset belum terkunci; mode uji mengeluarkan beat
-  berlabel `mode_uji` + `asal_aset[]` per beat. Peran data dan still non-fullscreen bukan beat renderer ini (unmapped di report
+  berlabel `mode_uji` + `asal_aset[]` per beat. Still non-fullscreen, dan beat data di luar varian `data_pakai.VARIAN`, bukan beat renderer ini (unmapped di report
   adapter, tidak dikarang); still `mode_still: fullscreen`, rel prolog, dan
   pembuka blok Rel Timeline (`rel_blok`) dipetakan adapter [vonis 2026-12-28
   20:27; teks lama "still unmapped, rel antarblok milik 07" SUPERSEDED].
@@ -553,8 +555,9 @@ Lane A fields (raw-asset kapan-pakai, Opus 2026-12-26 23:05):
   FAILs; missing WARNs.
 - `kartu{varian, border, peletakan, model}` — `model`
   `kartu-layar-penuh` (bawaan); model kedua ditulis sebagai
-  `kartu_peta`, lihat bawah; `varian: t3|tokoh-a|
-  tokoh-b|p3|a3|tree|rantai|scroll`; scroll border never the
+  `kartu_peta`, lihat bawah; `varian: tokoh-a|
+  tokoh-b|tree|rantai|scroll|quote` (`t3|p3|a3` dihapus
+  2026-12-28, jangan dipakai); scroll border never the
   same two in a row (FAIL, data-sheets scroll locked);
   `deskripsi{teks, sumber[]}` wajib untuk scroll (data-sheets §6);
   tokoh-a/b
@@ -700,7 +703,7 @@ memakai data Baghdad FAIL `cek_data_wilayah` gate 04/08.
 |---|---|
 | header | `hook{beat_akhir, siapa, mau_apa, penghalang, lapis{suara, visual, teks}}`, `janji[]{id, tanam, bayar, motif_visual, beda_saat_bayar}` |
 | beat | `aksi_cerita{pelaku, tindakan, sasaran, akibat}`, `payoff{janji_id, tahan_detik}`, `rusak_bila_dihapus`, `jangkar_mata{dari, ke}` sembilan wilayah layar |
-| beat | `efek[]`/`popup`/peran `data` = tidak-tergambar renderer sah (kemampuan_renderer.py); WARN bernama, tidak mengisi jeda |
+| beat | `efek[]`/`popup` = tidak-tergambar renderer sah (kemampuan_renderer.py); WARN bernama, tidak mengisi jeda; peran `data` tergambar untuk varian `data_pakai.VARIAN` |
 
 ## world_furniture (beat peta selebar dunia)
 

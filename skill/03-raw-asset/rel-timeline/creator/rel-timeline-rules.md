@@ -68,10 +68,19 @@ and `...-collage-gabungan-v1.2.0.png`. Naskah v3.0.0 memakai v1.7.0
    in a round dot 10 px inside the rail-facing border (rule
    below).
 7. Render with the code, never by hand:
-   `python3 creator/scripts/rel_timeline_collage.py` from the
-   `rel-timeline/` folder (options `--alpha`, `--gabungan`,
-   `--stills`, `--bg`, `--wash`, `--judul`, `--naskah`). The
-   script reads arcs, dates and captions from
+   from the `rel-timeline/` folder (the script defaults point
+   outside the repo, so give the paths; outputs are new files,
+   never the locked ones):
+   `python3 creator/scripts/rel_timeline_collage.py
+   --bg result/rel-background/20261226-umum-rel-timeline-rel-background-parchment-polos.webp
+   --wash result/wash/20261226-umum-rel-timeline-wash-map-kuas-kabur.webp
+   --judul result/title/20261226-baghdad-rel-timeline-title-font.webp
+   --naskah <naskah> --alpha <out-alpha.png> --gabungan <out-gabungan.png>
+   --episode <nomor> --world-map <world.png>`
+   (`--plan <shot-plan>` or `--data <file>` instead of
+   `--episode`; `--stills` defaults to `result/still-card`;
+   another episode needs its own title layer and world map).
+   The script reads arcs, dates and captions from
    `rel_timeline_per_arc.py`, checks the part list against the
    script file, and refuses to write on any deviation from the
    locked constants below. A refused render is fixed in the
@@ -220,7 +229,7 @@ and `...-collage-gabungan-v1.2.0.png`. Naskah v3.0.0 memakai v1.7.0
   (`urutan_prolog` + `rel_prolog{thumbnail_ref,
   timeline_ref, world_ref, tile_prolog: world-map,
   tile_rect_collage, map_rect_collage, fase}`; Baghdad
-  timeline_ref collage gabungan v1.6.0 (v1.5.0 SUPERSEDED), tile rect
+  timeline_ref collage sesuai naskah plan (v3.0.0: v1.7.0; plan lama: v1.6.0) (v1.5.0 SUPERSEDED), tile rect
   [284,665,408,820], map rect [284,707,408,777] koordinat
   collage), gate 04 menolak hilang/tertukar, adapter
   `05-video-creator/motion/creator/scripts/
@@ -303,7 +312,7 @@ Vonis persis: "Dan juga aturan rel timeleine sebagai pembuka block dengan model 
   - `rel-timeline` 1,3 detik; `still-layar-penuh` tetap 2 detik.
 - Still ke peta: potong langsung ke `world-non-wash` (tanpa crossfade, sama dengan aturan umum). Still card wajib lolos `still_pakai.validasi_ukuran_gambar` (crop 16:9 <= 10%, lebar >= 1280 [TEST]); nilai awal membuka 1 detik dan tahan 2 detik, diatur `fase[].durasi_detik` dan bisa diubah per blok.
 - Bentuk ini arahan Skipper 2026-12-29 10:05 WIB ("oke. lanjutkan" atas render uji blok 17) untuk pembuka semua blok selain prolog. Status tetap UJI sampai dilihat dengan gambar asli.
-- `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi: mercator, world_resep: palet-v4, fase[{nama, durasi_detik}]}`. Rect tile dari tata collage (`rel_timeline_collage.susun`), bukan diketik bebas; timeline = collage gabungan v1.6.0, tile = still-card blok itu.
+- `rel_blok{timeline_ref, tile_ref, world_ref, tile_rect_collage, world_proyeksi: mercator, world_resep: palet-v4, fase[{nama, durasi_detik}]}`. Rect tile dari tata collage (`rel_timeline_collage.susun`), bukan diketik bebas; timeline = collage sesuai naskah plan (v3.0.0: v1.7.0; plan lama: v1.6.0), tile = still-card blok itu.
 - Pengecualian hanya header `pengecualian_pembuka_rel{jenis: "blok-pertama-sesudah-prolog", tile_sama: true, alasan, vonis}` untuk blok 1.
 - Satu definisi `scripts/rel_blok.py` (gate 04, adapter, renderer `render_rel_blok_mp4`). Model prolog terkunci tidak diubah.
 - Batas: tata tile masih data Baghdad; `world_ref` diperlakukan sebagai gambar jadi (kesamaan piksel dengan panel zoom berikutnya tidak diukur); durasi fase [TEST].

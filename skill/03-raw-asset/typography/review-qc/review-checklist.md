@@ -2,7 +2,7 @@
 
 | # | Check | Pass |
 |---|---|---|
-| 1 | Font files + OFL licence present; no Alegreya Sans in ep2+ furniture | yes |
+| 1 | Font files + OFL licence present; no Alegreya Sans in ep2+ furniture kecuali AlegreyaSans-Bold chip tahun §1O | yes |
 | 2 | Sizes at 1080p: subtitle 28, inset tab 15, title SC 31; legend font Cormorant SC + Italianno (aset di environment sejak 2026-12-28 18:31, Alegreya 19/18 + 272 px superseded), ukuran px legend [TEST] | exact or declared [TEST] |
 | 3 | Subtitle ≤2×42 chars, hidden only on quote cards; dibakar di 07-assembly (`subtitle_dibakar_di`), segmen 05 bersih kecuali mode_uji [LOCKED 2026-12-28 vonis 3] | yes |
 | 4 | Legend lists only drawn symbols, no Shield entry | yes |

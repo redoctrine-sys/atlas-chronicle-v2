@@ -52,8 +52,9 @@ missing either credit fails review here too.
 ## How to refresh
 
 Run `python3 creator/scripts/ambil_coa.py` from this
-folder. It re-fetches ck3db.com, rewrites `result/` and
-`result/MANIFEST.json`, and prints the total plus every
+folder. It re-fetches ck3db.com, downloads only missing images into
+`result/` and merges `result/MANIFEST.json` (a re-fetched
+entry is replaced; only its old `status` is kept), and prints the total plus every
 failure by title key. A failed fetch is reported, never
 filled from another party.
 

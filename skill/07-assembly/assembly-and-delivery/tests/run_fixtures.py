@@ -12,7 +12,7 @@ and quote fase then cover their own sub-gaps in marker order. The
 VO manifest is written by the real 02 vo_manifest.py from the
 script + WAVs (kata_ts injected after, as the ASR step would).
 05 credits ledger aset[] and 06 asset catalog assets[] are both
-judged by 05 ledger_check.py; 05 cues.json asset_id link.
+judged by 06 ledger_check.py; 06 cues.json asset_id link.
 Probes break exactly one thing from a FINAL manifest that passes:
 fake quote fase hiding subtitles, kata_ts estimated/missing on a
 tagged line, catalog GPL / All rights reserved / CC BY without

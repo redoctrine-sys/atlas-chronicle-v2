@@ -1,5 +1,11 @@
 # Changelog — continuity-review
 
+## [1.9.1] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: VERSION disamakan dengan CHANGELOG.
+- Why: review mendalam.
+
 ## [1.9.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30: "B" (tokoh bernama boleh terlihat menyamping).

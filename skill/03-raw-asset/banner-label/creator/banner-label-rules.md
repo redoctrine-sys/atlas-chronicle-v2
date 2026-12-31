@@ -120,7 +120,7 @@ live in `../flag/` and `../coa/`, shield tokens in
   generator; cloth colour passes the anti-collision rule
   below. White background lifted by flood-fill from the
   edge, banner not patched. Render:
-  `creator/scripts/banner_gemini.py --alpha-dir result`.
+  `creator/scripts/banner_gemini.py --alpha-dir result` (SUPERSEDED, jangan dijalankan; set aktif: banner_layers.py).
 - Detailed Gemini banner set with bearer [LOCKED Skipper
   2026-12-26 11:43 WIB]: "kurang detail cek ulang" with
   reference image attached, then "nanti beri gambar
@@ -148,7 +148,7 @@ live in `../flag/` and `../coa/`, shield tokens in
   in `result/20261226-umum-banner-label-banner-base-
   gemini-detail-<shape>.webp`; render
   `creator/scripts/banner_gemini_detail.py --alpha-dir
-  result`. Older Gemini set kept, not deleted.
+  result` (SUPERSEDED, jangan dijalankan; set aktif: banner_layers.py). Older Gemini set kept, not deleted.
 - Clean bearer alpha + five forms + twist [LOCKED Skipper
   2026-12-26 12:02, 12:03 and 12:04 WIB]: "fill
   colournya belum bersih di pasukan, ada warna putihnya,
@@ -204,7 +204,7 @@ live in `../flag/` and `../coa/`, shield tokens in
   flag set, as mapped in `../shield/`). Credit follows
   the locked credit rule in `../flag/creator/flag-rules.md`:
   attach the fan web source and the Paradox mention.
-  Render: `creator/scripts/banner_coa.py --alpha-dir result`
+  Render: `creator/scripts/banner_coa.py --alpha-dir result` (SUPERSEDED, jangan dijalankan; set aktif: banner_layers.py)
   (example alpha PNGs for 8 parties in `result/`).
 - Generative base, variant-3 shape [SUPERSEDED 2026-12-26 by gonfalon above; LOCKED Skipper 2026-12-26 11:17 and
   11:18 WIB]: "buat dengan generatif aja", "base
@@ -527,7 +527,7 @@ flag/coa (`../flag/`, `../coa/`) = bahan sumber token.
   (RADIUS_TITIK/JARAK_TITIK/LENGKUNG); mengubahnya = vonis baru.
 - Sambungan renderer [lane B 2026-12-28, review Sonnet B1]:
   model terkunci ini digambar jalur sah zoom kontinu —
-  adapter `05-motion/creator/scripts/plan_ke_beat.py`
+  adapter `05-video-creator/motion/creator/scripts/plan_ke_beat.py`
   meneruskan `pasukan[].banner+jejak` shot-plan menjadi
   `sekuens.banner[]` (xy_panel per panel, mulai_detik dari
   kata_ts kata_pemicu, warna_rgb wajib), renderer

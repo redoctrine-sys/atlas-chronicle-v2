@@ -1,6 +1,6 @@
 # banner-label
 
-Banners, party tags, legend and place labels. Specific folder directly in `03-raw-asset/` —
+Banner kain pasukan dan banner-nama (plakat nama pihak). Specific folder directly in `03-raw-asset/` —
 Skipper deleted the icons-tokens container 2026-12-26
 10:56 WIB ("atau malah dihapus aja icon token, langsung
 spesifik, flag, troop dll"); this asset kind is its own

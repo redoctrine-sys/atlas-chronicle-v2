@@ -5,7 +5,7 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 ## What this folder is
 
-Select, brief, generate and prove episode stills — generated per episode, the asset set is not locked as a reusable library (LOCKED Skipper 2026-12-26 12:49 WIB); the rules + G-STILL QC gate are what carry over. Episode stills: (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures faceless, period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder).
+Select, brief, generate and prove episode stills — generated per episode, the asset set is not locked as a reusable library (LOCKED Skipper 2026-12-26 12:49 WIB); the rules + G-STILL QC gate are what carry over. Episode stills: (original painting, AI Delacroix-style, artefact, pop-up, Rel and interlude stills) for Atlas: one style per episode, named figures never frontal/three-quarter (side profile allowed), period/glyph/non-graphic gates, ledger and credits manifest. It does not write the shot plan, build maps, or verify original-image licences (footage-finder).
 
 Aturan ada di `creator/still-rules.md` (rumah tunggal); `SKILL.md` hanya
 memuat prosedur dan gate. README ini hanya menunjuk.
@@ -15,7 +15,7 @@ memuat prosedur dan gate. README ini hanya menunjuk.
 - `CATALOG.md` — catalogue of the material this skill selects from
 - `CHANGELOG.md` — dated record of every version: who changed what, and why
 - `README.md` — this file
-- `SKILL.md` — the skill itself: rules, lanes and gates (canonical; this README only points to it)
+- `SKILL.md` — prosedur dan gate; aturan ada di `creator/still-rules.md`
 - `VERSION` — current version, kept in sync with the top entry of `CHANGELOG.md`
 - `creator/` — creator lane: how the work is produced (incl. `creator/support/`)
 - `result/` — migrated asset files + work results (see Results below)

@@ -307,6 +307,9 @@ Aturan pendamping:
   beat di batas koma (`vo_potongan: true`).
 - **Dua beat berturut tidak memakai gambar yang sama.** Peta sesudah
   peta memakai jarak kamera lain; still sesudah still memakai still lain.
+- **Peta kontinu sesudah peta kontinu** tidak dipotong:
+  `transisi_masuk.jenis: zoom-kontinu` (model-blok). "Potong
+  langsung" di tabel berlaku ke/dari jenis tampilan lain.
 - **Tidak cocok dengan baris mana pun:** tulis `alasan_visual` dan
   pakai baris 8. Jangan mengarang jenis tampilan baru.
 
@@ -1185,8 +1188,9 @@ hasilnya ke sonnet lalu push". Yang diterapkan hanya rekomendasi
 Opus yang tanpa vonis mata; sisanya tertunda (di bawah).
 
 - **Gate jujur:** renderer sah tidak membaca `efek[]`, `popup`,
-  `redup[]`, `keadaan_akhir`, `jangkar_mata`, dan peran `data`
-  unmapped di adapter. Tabel satu sumber gate+adapter:
+  `redup[]`, `keadaan_akhir`, `jangkar_mata`. Peran `data`
+  tergambar hanya untuk varian di `data_pakai.VARIAN`; varian lain
+  unmapped. Tabel satu sumber gate+adapter:
   `05-video-creator/motion/creator/scripts/kemampuan_renderer.py`.
   Efek/popup/peran-data memberi WARN bernama
   EFEK-/POPUP-/PERAN-TAK-TERGAMBAR dan **tidak dihitung pengisi

@@ -7,15 +7,15 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 Select and prove Atlas type: Alegreya family (SIL OFL 1.1), Opus generative frame layered plaque/inset/label model (legend assets moved to environment 2026-12-28 18:31 WIB, font Cormorant SC + Italianno stays here) with Cormorant SC + Italianno (SIL OFL 1.1, LOCKED Skipper 2026-12-26), subtitle plaque, map label hierarchy, inset type, date chip, act title, year corner and AI label. Plaque shapes live here (T8, superseded for those surfaces by the Opus model); this folder owns fonts and text rules.
 
-The rules themselves live in `SKILL.md` (one rule, one home); this
-README only explains the folder and points to them.
+Aturan ada di `creator/typography-rules.md`; `SKILL.md` = prosedur dan gate.
+README ini hanya menjelaskan folder dan menunjuk.
 
 ## Contents
 
 - `CATALOG.md` — catalogue of the material this skill selects from
 - `CHANGELOG.md` — dated record of every version: who changed what, and why
 - `README.md` — this file
-- `SKILL.md` — the skill itself: rules, lanes and gates (canonical; this README only points to it)
+- `SKILL.md` — prosedur dan gate; aturan ada di `creator/typography-rules.md`
 - `VERSION` — current version, kept in sync with the top entry of `CHANGELOG.md`
 - `creator/` — creator lane: how the work is produced (incl. `creator/support/`)
 - `result/` — migrated asset files + work results (see Results below)

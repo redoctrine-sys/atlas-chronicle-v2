@@ -5,6 +5,16 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## 0.12.3 — 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: docs only. Contract: WAV or MP3 measured; `speed` field wording
+  (blok05 v1.1.0 and v1.2.0 say 100, recorder says 88); notes go in one
+  bracket with `TAHUN:`. vo-rules: same bracket rule; removed the stale
+  claim that 05 does not read `kata_ts.mulai_s`. SKILL: `--leksikon` is
+  optional.
+- Why: deep review.
+
 
 ## [0.12.2] - 2026-12-31
 

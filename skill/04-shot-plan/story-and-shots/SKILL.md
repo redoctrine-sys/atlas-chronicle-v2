@@ -76,6 +76,11 @@ python3 -I $S/review-qc/scripts/shotplan_check.py --manifest block.json \
   # [LOCKED Skipper 2026-12-28 07:03 WIB "Kunci kelimanya sesuai saranmu"; engine v1 history/ep1 only]
   # and preflight --final
 python3 -I $S/review-qc/tests/run_fixtures.py
+
+# susun plan + lembar kontak satu blok, waktu subtitle, cek model blok
+python3 $S/creator/scripts/buat_blok.py <blok> --kerja <kerja> --titipan <clone> [--profil <profil.json>]
+python3 $S/creator/scripts/isi_field_shotplan.py <plan.json> --waktu-subtitle <vo-manifest.json> --tulis
+python3 -X utf8 $S/review-qc/scripts/cek_model_blok.py <plan.json>
 ```
 
 ## Model blok

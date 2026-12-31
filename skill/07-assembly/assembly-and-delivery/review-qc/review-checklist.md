@@ -60,7 +60,7 @@ never hold this technical gate.
 - [ ] Builder read the locked format file + Alegreya fonts from the
       episode font folder (evidence: file names in log/manifest);
       no silent font fallback.
-- [ ] Stills/panels/maps passed their stage gates (07 verdicts
+- [ ] Stills/panels/maps passed their stage gates (05/08 verdicts
       pointed to; assembly does not re-judge visuals).
       Monetisation audit recorded per assembly-rules (missing
       audit refuses FINAL).

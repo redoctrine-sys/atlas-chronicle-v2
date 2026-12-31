@@ -161,7 +161,7 @@ there / in 08-qc, never re-decided or cited from v1 here. The
 | Satellite / terrain | NASA, Commons, DVIDS | Date of imagery recorded; terrain that decides an event must be true terrain, representative terrain labelled schematic |
 | Painting | Commons, museum OA | Original only for the event it actually depicts; other-subject painting is not "atmosphere", it is unlabelled anachronism; flat scan, not museum-wall photo |
 | Illustration | Commons, Pixabay, own graphics | Period illustration labelled with its real date; style-transferring a photo makes a labelled AI still, not an illustration pass |
-| Generative (fallback) | own generation under the still rules (`03-raw-asset/still`, pointed to here) | Only after original routes for the type are exhausted or unfit, with `original_search_evidence` + `generative_brief` written in the candidate set, `AI generated` label from handover, named figures behind/far/silhouette, non-graphic |
+| Generative (fallback) | own generation under the still rules (`03-raw-asset/still`, pointed to here) | Only after original routes for the type are exhausted or unfit, with `original_search_evidence` + `generative_brief` written in the candidate set, `AI generated` label from handover, named figures behind/far/silhouette/side profile, non-graphic |
 
 - [LOCKED Skipper 2026-12-25] A candidate set that only searched
   paintings for a shot whose type is person/place/map/document/

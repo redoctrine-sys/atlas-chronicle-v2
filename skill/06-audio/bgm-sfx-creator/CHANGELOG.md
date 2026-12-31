@@ -1,6 +1,12 @@
 # Changelog — bgm-sfx-creator
 
 
+## [2.10.3] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: SKILL: id asal cue SFX disimpan di field cue_id; aturan assembly disebut tahap 07.
+- Why: deep review
+
 ## [2.10.2] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

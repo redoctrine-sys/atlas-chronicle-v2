@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.48.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F02 guard --timpa di base_map_palet_v4.py + catatan provenance; F13 README; F15/F16 checklist; F18 nama file kota.
+- Why: deep review.
+
 ## [6.48.5] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

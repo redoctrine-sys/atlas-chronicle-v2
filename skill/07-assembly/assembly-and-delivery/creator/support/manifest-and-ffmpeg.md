@@ -155,7 +155,7 @@ onsets (assembly-rules, VO placement).
   decision, or `peta_suara` (JSON `peta-suara/1`) plus `katalog`
   (asset-catalog.json) replaces `beds[]`: `campur_suara.py` then mixes
   music, ambience, SFX and silences per scene. `sfx_cues.json` cue ids link through `cues.json`
-  `asset_id` to the credits entry id (05 output contract).
+  `asset_id` to the credits entry id (06 output contract).
 
 Credits: `credits_manifest` is the real 06 ledger
 (`credits-manifest/1`, `aset[]` with `file=`/`sha256=` in
@@ -304,9 +304,9 @@ shot_plan.json/--assets/--render-dir/--config di jalur ep2+.
   sha256 input). ANIMATIC masih membaca `gates[]` bila ditulis.
 - Jembatan SFX: deklarasi segmen `cue_sfx[] {detik,jenis,momen}`
   -> `jembatan_cue_sfx.py` -> `sfx_cues.json {fps:24, cues:[{id,
-  frame, detik, jenis, momen, asset_id, gain_db, kind}]}` lewat
+  cue_id, frame, detik, jenis, momen, asset_id, gain_db, kind}]}` lewat
   cues.json `jenis_sfx`; detik global = onset segmen + detik
-  lokal; jenis asing ditolak; gain band -18..-14 dB; cue id sama
+  lokal; jenis asing ditolak; gain band -18..-14 dB; `cue_id` sama
   <3 frame @24 digabung; divalidasi `cue_check.py --onsets`.
   `sfx_cues.fps` wajib == manifest fps, frame konsisten detik,
   id ada di cues.json.

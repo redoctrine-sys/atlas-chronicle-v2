@@ -1,5 +1,11 @@
 # Changelog — typography
 
+## [4.11.3] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F13 README menunjuk rumah aturan; F17 pengecualian chip tahun di checklist.
+- Why: deep review.
+
 ## [4.11.2] - 2026-12-31
 
 - Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).

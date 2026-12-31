@@ -26,6 +26,12 @@ its own `README.md`, `creator/`, `review-qc/`, `tests/` and a
 `result/` folder. This stage README points; it does not restate
 rules.
 
+Render: `python3 skill/05-video-creator/motion/creator/scripts/render_blok.py
+--naskah <naskah.md> --vo-dir <rekaman> --kerja <kerja di luar repo>
+--cek`, lalu tanpa `--cek` (`--blok N`, `--video`, `--mode final`).
+Full steps: `MULAI-DI-SINI.md`. `adapter_04_05.py` feeds the
+checkers only, not the render.
+
 Input adapter: `motion/creator/scripts/adapter_04_05.py` converts the real 04
 shot plan + 02 vo-manifest + 03 asset manifest (plain list) into
 the JSON each 05 checker reads, plus the combined per-unit
@@ -67,11 +73,7 @@ root `README.md` (`../../README.md`).
 
 ## Pending Skipper verdicts (not decided here)
 
-- Zoom-frame furniture: inset parent chain, legend, banner,
-  parchment at depth (scene/layout).
 - Vox zoom grammar feel on a voiced clip; base-resolution
   numbers; empty-map 3 s/6 s numbers (motion/camera).
-- Sea tone per continuous-zoom band (scene/color-pipeline).
-- Rel: map-entry style, rail over fullscreen still, phase
-  durations, block opens on sheet or still (effects/state-machine).
+- Rel: phase durations still TEST (effects/state-machine).
 - Movement/rig feel, terrain model names, wake (motion/rigging).

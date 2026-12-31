@@ -2,7 +2,7 @@
 
 Run on shot declarations + frames before assembly. Locked
 violations FAIL; [TEST] rows report only. Script:
-`scripts/constraint_check.py` (commands in `../SKILL.md`);
+`python3 -I scripts/constraint_check.py --shots <shots.json>`;
 fixtures: `python3 -I tests/run_fixtures.py`.
 
 | # | Item | Runner | Pass condition |

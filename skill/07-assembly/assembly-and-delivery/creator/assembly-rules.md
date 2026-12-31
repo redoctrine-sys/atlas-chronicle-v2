@@ -369,7 +369,7 @@ hold, NOT MEASURED is never PASS.
   key moments only, as recorded here, vs all cues) awaits Skipper's
   verdict and is not decided in this file. Whatever its scope,
   every placed cue is licence-checked in code: `sfx_cues[].id` ->
-  `cues.json` `asset_id` -> credits entry id (05 output contract),
+  `cues.json` `asset_id` -> credits entry id (06 output contract),
   and a cue file or unchosen asset (`empty_reason`) never ships
   FINAL.
 - [LOCKED, date unknown] A VO-less opening must not be near-silent:

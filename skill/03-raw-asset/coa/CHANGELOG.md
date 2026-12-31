@@ -1,6 +1,12 @@
 # Changelog — coa
 
 
+## [1.2.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F04 'How to refresh': hanya mengunduh yang belum ada, MANIFEST digabung.
+- Why: deep review.
+
 ## [1.2.3] - 2026-12-31
 
 - Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).

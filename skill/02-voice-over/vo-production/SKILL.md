@@ -84,3 +84,6 @@ python3 -I $V/review-qc/scripts/gvo_check.py --manifest vo-manifest.json \
 python3 -I $V/review-qc/scripts/asr_diff.py --manifest vo-manifest.json \
   --transcripts transcripts.json --leksikon lexicon-<series>.tsv
 ```
+
+`--leksikon` is optional; leave it out while no lexicon file exists (none
+is in the repo yet).

@@ -7,15 +7,15 @@ Stage: `skill/03-raw-asset/` · Version: see `VERSION` (history in
 
 Maps + map furniture (Skipper 2026-12-25 23:15 WIB maps only; legend joined compass here vonis Skipper 2026-12-28 18:31 WIB persis: "Pindahkan legend ke environment"): the locked world map, the generative war map, and the generative micro map, plus their supporting data in `result/` (`kota/` 116 city coordinates, mask GeoJSON, `reference/` locked-reference manifest) and `furniture/` (kompas + legend plakat/isi terkunci). Code only in `creator/scripts/`.
 
-The rules themselves live in `SKILL.md` (one rule, one home); this
-README only explains the folder and points to them.
+Aturan ada di `creator/environment-rules.md`; `SKILL.md` = prosedur dan gate.
+README ini hanya menjelaskan folder dan menunjuk.
 
 ## Contents
 
 - `CATALOG.md` — catalogue of the material this skill selects from
 - `CHANGELOG.md` — dated record of every version: who changed what, and why
 - `README.md` — this file
-- `SKILL.md` — the skill itself: rules, lanes and gates (canonical; this README only points to it)
+- `SKILL.md` — prosedur dan gate; aturan ada di `creator/environment-rules.md`
 - `VERSION` — current version, kept in sync with the top entry of `CHANGELOG.md`
 - `creator/` — creator lane: how the work is produced (incl. `creator/support/`)
 - `result/` — migrated asset files + work results (see Results below)

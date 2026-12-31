@@ -91,5 +91,4 @@ gate 04, adapter `plan_ke_beat`, renderer `render_frame_peta`.
   bertemu. Pasukan ber-`masuk` tanpa bentrok tetap ditolak renderer.
 - Armada laut: tanda sama (pendapat Kowalski) — **menunggu
   vonis Skipper**.
-- Belum dibangun: animasi pop/fade, timing kata, troop blok di
-  renderer.
+- Belum dibangun: animasi pop/fade, timing kata.

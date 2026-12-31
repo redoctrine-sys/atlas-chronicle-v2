@@ -42,7 +42,7 @@ piksel-per-piksel dengan sheet revisi2 asli, lalu membuat contact sheet
 KHUSUS EPISODE 2 (silsilah Mongol 1257 tertanam): --episode/--plan episode
 lain ditolak. Episode lain: pohon_keluarga.py + JSON.
 """
-import math, os, random
+import math, os, random, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -63,6 +63,14 @@ CONTACT = DATA_SHEETS / "result/family-tree/20261226-umum-data-sheets-contact-sh
 CROWN_ASSET = SRC / "family-tree-crown-border/result/media-generation-single-ornate-antique-gold-roy-0-b8d96b16-2cdf-4359-b7e9-a98c521c808d.webp"
 CORNER_ASSET = SRC / "family-tree-crown-border/result/media-generation-single-ornate-baroque-corner-o-0-49f3a682-b71b-4a22-98be-399f76e26ffb.webp"
 FONTDIR = REPO / "skill/03-raw-asset/typography/result/font"
+
+# ---------- jaga aset: keluaran yang sudah ada (terkunci) tidak ditimpa ----------
+KELUARAN = [OUTDIR / f"20261226-baghdad-data-sheets-family-tree-layer-{n}.png"
+            for n in ("border", "tree", "portrait", "name-border")] + [CONTACT]
+ada = [p.name for p in KELUARAN if p.exists()]
+if ada and "--timpa" not in sys.argv:
+    raise SystemExit("keluaran sudah ada (bisa terkunci), tidak ditimpa: %s. "
+                     "Pakai --timpa hanya bila user memintanya." % ", ".join(ada))
 
 CREAM = (244, 235, 216)
 INK = (92, 66, 40)

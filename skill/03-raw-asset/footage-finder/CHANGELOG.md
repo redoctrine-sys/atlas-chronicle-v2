@@ -5,6 +5,12 @@ changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`
 (`../../../README.md`).
 
+## [4.4.1] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F12 side profile pada baris generative; F13 README menunjuk rumah aturan.
+- Why: deep review.
+
 ## [4.4.0] - 2026-12-30
 
 - Who: Claude Sonnet 5.6, Skipper 2026-12-30 "B".

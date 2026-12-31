@@ -15,9 +15,9 @@ WARN/manual only until Skipper locks them. What holds the gate
 is locked rules and data integrity (coverage, fallback = 0,
 asset status from the stage-03 manifest, zoom trigger words in
 VO, `jangkar_lokasi` §1B, `furniture[]` §1A item 23, mask gate +
-composite base §1D item 25, still/data lag ≤1 s ST-37 item 17, inventaris raw asset keseluruhan per beat item 26, lima vonis terkunci item 29). Effect trigger words,
-`teks_layar` codes, and `frame_km`
-mismatch WARN only [TEST] — see items 3, 4, 8.
+composite base §1D item 25, still/data lag ≤1 s ST-37 item 17, inventaris raw asset keseluruhan per beat item 26, lima vonis terkunci item 29). Effect trigger words and `teks_layar`
+codes WARN only [TEST] — see items 3, 8. A `frame_km` mismatch
+FAILs (item 4).
 No numeric score: no rubric is locked.
 
 | # | Item | Runner | Pass condition |

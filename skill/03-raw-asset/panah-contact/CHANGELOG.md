@@ -1,5 +1,11 @@
 # Changelog — panah-contact
 
+## [2.4.2] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F06 hapus 'troop blok di renderer' dari daftar belum dibangun.
+- Why: deep review.
+
 ## [2.4.1] - 2026-12-31
 
 - Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).

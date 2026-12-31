@@ -1,5 +1,11 @@
 # Changelog — banner-label
 
+## [1.20.3] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F03 perintah render lama ditandai SUPERSEDED; F09 path plan_ke_beat; F10 deskripsi SKILL/README.
+- Why: deep review.
+
 ## [1.20.2] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

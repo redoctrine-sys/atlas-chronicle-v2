@@ -2,7 +2,8 @@
 
 Written by `creator/scripts/vo_manifest.py` from the locked script plus
 the VO folder (plus the exact TTS texts when available). Deterministic,
-stdlib only; durations and tail silence measured from WAV.
+stdlib only; durations and tail silence measured from the
+WAV or MP3 (MP3 decoded with ffmpeg).
 
 Header `batch`: `batch_id`, `tanggal`, `suara{penyedia,id,versi}`,
 `speed`, `bahasa`, `retake_log[]` (`{id_baris, alasan, tanggal,
@@ -24,9 +25,9 @@ merekam, tanggal, diminta, alat dan suara, cara (setelan lengkap: bahasa,
 speed, take, format; teks = `teks_tts` unit), versi_repo, licence,
 diperiksa. Field dan aturan "tidak diketahui":
 `skill/03-raw-asset/asset-manifest-contract.md` "Catatan kerja".
-`speed` yang tidak dilaporkan perekam ditulis tidak diketahui, bukan
-angka bawaan: manifest blok05 v1.1.0 menulis 100, padahal menurut
-perekamnya 88.
+Field `speed` wajib bilangan bulat (`--speed`): isi speed yang dipakai
+perekam, bukan angka bawaan. Manifest blok05 v1.1.0 dan v1.2.0 menulis
+100, padahal menurut perekamnya 88.
 
 Per unit: `id_unit`, `id_baris` (script-forge line ID, JN and suffixed
 codes included), `babak` (act label from the `## BABAK`/`## PROLOG`
@@ -74,7 +75,8 @@ Director-note syntax (filled in before the script locks):
 - **[NAPAS — hening 3 s]**     -> 3.0 s silence after the unit above
 ```
 
-Bracket groups between code and dash (a second group reads the same),
+One bracket group between code and dash, with every note together with
+`TAHUN:` (`script_stage.py check` rejects a second group there);
 semicolon-separated tokens, comma only inside `aksen=` or before the
 next key. A trailing bracket with `key=` tokens parses as a note;
 trailing whitelisted flags (`[CHECK-PRONUNCIATION]`,

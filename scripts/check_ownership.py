@@ -68,7 +68,9 @@ STAGES = {
 SPECIFIC_ASSET = {"flag", "coa", "troop", "panah-gerak",
                   "panah-contact", "shield", "ship", "city-pin",
                   "pin-api", "banner-label", "kepung"}
-TOP_OK = {"README.md", "CHANGELOG.md", "LICENSE", ".gitignore",
+TOP_OK = {
+    "CHECKLIST-EPISODE-BARU.md", "MANIFEST-DATA-LUAR.md", "MULAI-DI-SINI.md",
+    "requirements.txt", "requirements-mask.txt","README.md", "CHANGELOG.md", "LICENSE", ".gitignore",
           ".gitattributes", "reference", "skill", "scripts"}
 BINARY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".zip",
           ".ttf", ".otf", ".tif", ".tiff", ".psd", ".mp4", ".wav"}

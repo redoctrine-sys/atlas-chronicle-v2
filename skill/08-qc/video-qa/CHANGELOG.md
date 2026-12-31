@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.26.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: SKILL: placeholder --expect-duration-s ditulis sebagai angka detik dari shot plan.
+- Why: deep review
+
 ## [1.26.5] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

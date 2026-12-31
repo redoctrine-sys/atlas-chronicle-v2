@@ -300,7 +300,8 @@ still episode, mask, road, kota TIDAK dihapus.
   (proyeksi Robinson sama renderer world).
 - Script resmi `creator/scripts/base_map_palet_v4.py` (angka di
   atas persis konstanta script; dependensi luar repo dicatat di
-  header script). Sheet terkunci
+  header script; provenance only: tidak bisa jalan dari clone
+  bersih, jangan dijalankan ulang). Sheet terkunci
   `result/base-map/20261227-baghdad-environment-base-map-palet-v4-sheet.png`
   (byte-identik sheet yang divonis; label UJI di sheet adalah
   label saat vonis) + frame world v4
@@ -1026,7 +1027,7 @@ dan `...-road-zoom-dekat-alpha.png`; implementasi di
   dash, rute sekunder tanpa glow; node lingkaran kecil di
   kota yang disinggahi.
 - Rute skematik antar kota dari koordinat terkunci
-  (result/kota/, 116 entri) — bukan klaim jalur historis
+  (result/kota/20261229-umum-environment-fakta-peta.json, 116 entri) — bukan klaim jalur historis
   persis; jangan ditulis/dinarasikan sebagai jalur persis.
 
 ## §1H Font style map dynamic + label + pin tampil — canonical home

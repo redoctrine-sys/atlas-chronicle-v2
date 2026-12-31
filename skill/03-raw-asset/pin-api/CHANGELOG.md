@@ -1,5 +1,11 @@
 # Changelog — pin-api
 
+## [1.6.2] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: F11 SKILL/README: tombstone tanpa frame, MANIFEST, atau skrip.
+- Why: deep review.
+
 ## [1.6.1] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).

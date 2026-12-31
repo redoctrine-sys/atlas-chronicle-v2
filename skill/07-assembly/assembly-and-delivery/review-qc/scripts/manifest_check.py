@@ -1080,8 +1080,8 @@ def main():
     want_final = a.final or kind == "FINAL"
     if want_final and (out.get("width"), out.get("height")) != (1920, 1080):
         fail(f"FINAL output {out.get('width')}x{out.get('height')} != "
-             "1920x1080 (ep2+ final native 1080p; 960x540/1280x720 "
-             "are test/ep1, never FINAL)")
+             "1920x1080 (ep2+ final native 1080p; 1280x720 "
+             "is ep1; UJI is also 1920x1080)")
     if want_final and out.get("fps") != FPS_KANONIK:
         fail(f"FINAL fps {out.get('fps')!r} != {FPS_KANONIK} "
              "(fps ep2+ terkunci 24, model_30s.FPS_KANONIK "

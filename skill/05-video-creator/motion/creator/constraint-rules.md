@@ -111,11 +111,15 @@ tidak selalu punya GPU]
 
 1. **Batasi serentak.** Jumlah beat serentak mengikuti memori yang
    bebas, bukan hanya jumlah inti (`render_blok.serentak_bawaan`,
-   2,5 GB per beat). `--serentak` hanya untuk menurunkannya.
+   2,5 GB per beat). `--serentak` dipakai untuk menurunkannya;
+   kode tidak membatasi ke atas, jangan dinaikkan.
 2. **Pratinjau kecil dulu.** Tiap beat peta digambar frame awal,
    tengah, akhir (dan saat wash penuh) ke `<kerja>/pratinjau/`.
    Render penuh beat itu baru jalan sesudah lolos; `render_blok.py`
-   menjalankannya sendiri, `--pratinjau` berhenti di situ. FAIL =
+   menjalankannya sendiri pada `--video` atau `--mode final`; uji
+   bawaan hanya membuat lembar kontak (`<kerja>/lembar`) tanpa
+   pratinjau, jadi jalankan `--pratinjau` sendiri (berhenti di
+   situ). FAIL =
    nama negara/kota wajib tidak tergambar, wash tidak menyala, wash
    terlihat penuh < 2 detik karena kamera telat berhenti, atau
    perender menolak. WARN = kamera diam > 3 detik, nama laut dobel,

@@ -8,8 +8,9 @@ laut) urut keliling, tahun berlakunya, dan rujukan untuk dicek. Ini
 PERKIRAAN, bukan batas negara: mask-nya ditandai `perkiraan`, dipotong
 ke darat, tepinya lembut, dan digambar tint saja tanpa border.
 
-Status jangkar: ditaruh agen dari pengetahuan umum, BELUM diverifikasi
-ke atlas/rujukan. Pihak yang punya poligon Cliopatria pada tahun itu
+Status jangkar (dicek 2026-12-31 ke Wikipedia bahasa Inggris, bukan ke
+atlas): sebagian titik terkonfirmasi, sebagian hanya sewilayah atau
+belum terkonfirmasi; tiap titik tetap PERKIRAAN. Pihak yang punya poligon Cliopatria pada tahun itu
 selalu memakai poligonnya, bukan tabel ini.
 """
 _W = "https://en.wikipedia.org/wiki/"
@@ -38,20 +39,22 @@ PERKIRAAN = {
         ("Baghdad barat", 42.5, 32.5), ("Jazira", 40.5, 36.8),
         ("Erzurum", 41.3, 39.9)]),
     "chagatai": _e((1260, 1266), "Chagatai_Khanate", [
-        ("Danau Balkhash", 74.0, 46.5), ("Almaliq", 81.5, 44.3),
-        ("Turfan barat", 86.0, 43.0), ("Kashgar", 77.0, 38.8),
+        ("Danau Balkhash", 74.0, 46.5), ("Almaliq", 80.6, 44.1),
+        ("Turfan barat", 86.0, 43.0), ("Kashgar", 76.0, 39.47),
         ("Badakhshan", 70.5, 37.2), ("Amu Darya", 66.9, 37.3),
         ("Bukhara", 63.8, 39.8), ("Syr Darya", 68.0, 43.3)]),
     "nizari": _e((1251, 1257), "Nizari_Ismaili_state", [
-        ("Rudbar barat", 49.6, 36.7), ("Alamut", 50.6, 36.9),
-        ("Alburz timur", 51.6, 36.3), ("Qazvin utara", 50.0, 36.2)], [
-        ("Turshiz", 58.3, 35.2), ("Qa'in", 59.9, 34.0),
-        ("Birjand", 59.8, 32.6), ("Tabas", 57.0, 33.4)]),
+        ("Rudbar barat", 49.3, 36.95), ("Alamut utara", 50.6, 36.75),
+        ("Alburz timur", 51.4, 36.3), ("Qazvin utara", 49.9, 36.25)], [
+        ("Girdkuh barat", 53.7, 36.35), ("Girdkuh timur", 54.4, 36.35),
+        ("Damghan", 54.3, 36.0), ("Semnan timur", 53.6, 35.95)], [
+        ("Turshiz", 58.3, 35.2), ("Qa'in", 59.18, 33.73),
+        ("Birjand", 59.22, 32.87), ("Tabas", 57.0, 33.4)]),
     "novgorod": _e((1251, 1264), "Novgorod_Republic", [
         ("Pskov", 28.0, 57.6), ("Narva", 28.2, 59.4), ("Neva", 30.3, 60.2),
         ("Danau Onega", 35.0, 62.5), ("Laut Putih", 36.0, 64.6),
         ("Dvina Utara", 42.0, 64.6), ("Pechora", 56.0, 66.0),
-        ("Ural", 58.0, 62.0), ("Vyatka", 48.0, 60.0),
+        ("Ural", 58.0, 62.0), ("Vyatka", 49.66, 58.6),
         ("Vologda", 39.9, 59.4), ("Torzhok", 35.0, 57.0),
         ("Velikiye Luki", 30.5, 56.3)]),
     "samogitia": _e((1251, 1264), "Samogitia", [
@@ -69,7 +72,7 @@ PERKIRAAN = {
         ("Julfa", 45.6, 38.9), ("timur Danau Van", 44.2, 38.4),
         ("selatan Van", 42.8, 38.0), ("Mush", 41.3, 38.8)]),
     "bengal": _e((1251, 1264), "Lakhnauti", [
-        ("Rajmahal", 87.2, 25.3), ("utara Gaur", 88.2, 26.5),
+        ("Rajmahal", 87.84, 25.05), ("utara Gaur", 88.2, 26.5),
         ("Rangpur", 89.6, 25.9), ("Meghna", 90.5, 24.2),
         ("delta", 89.4, 22.2), ("muara Hooghly", 88.0, 21.9),
         ("Birbhum", 87.2, 23.6)]),
@@ -81,7 +84,7 @@ PERKIRAAN = {
     "galicia": _e((1251, 1264), "Kingdom_of_Galicia%E2%80%93Volhynia", [
         ("Przemysl", 22.6, 49.8), ("Chelm", 23.3, 51.2),
         ("Brest", 23.7, 52.2), ("Pripyat", 26.0, 51.8),
-        ("Kremenets", 26.6, 50.1), ("Dniester", 26.3, 48.6),
+        ("Kremenets", 25.73, 50.1), ("Dniester", 26.3, 48.6),
         ("Karpatia", 24.0, 48.4)]),
     "poland": _e((1251, 1264), "History_of_Poland_during_the_Piast_dynasty", [
         ("Oder", 14.8, 52.3), ("Poznan", 16.8, 52.9), ("Kujawy", 18.7, 53.1),
@@ -101,7 +104,7 @@ PERKIRAAN = {
         ("Hauran", 36.4, 32.3), ("Yordan", 35.6, 32.7),
         ("Homs", 36.4, 34.7)]),
     "goryeo": _e((1260, 1264), "Goryeo", [
-        ("muara Yalu", 124.4, 40.0), ("Hamhung", 127.6, 40.0),
+        ("muara Yalu", 124.4, 40.0), ("batas Ssangseong (Tokwon)", 127.4, 39.1),
         ("pantai timur", 129.4, 37.8), ("Busan", 129.3, 35.1),
         ("barat daya", 126.3, 34.4), ("Ganghwa", 126.3, 37.6),
         ("Teluk Korea", 124.7, 38.2)]),

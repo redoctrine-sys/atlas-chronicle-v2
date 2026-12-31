@@ -40,6 +40,9 @@ WASH_CONTOH_VERMILION = (196, 64, 38)
 # motif D fill gradasi+parch (font tenggelam di fill).
 WASH_MODEL_TERKUNCI = "opsi-c"
 WASH_TINT_TERKUNCI = 0.20
+# luas perkiraan tanpa border: tint lebih pekat supaya tetap terbaca
+# (user 2026-12-31: wash perkiraan terlalu samar)
+WASH_TINT_PERKIRAAN = 0.42
 WASH_BORDER_TERKUNCI = "tebal-tinta-warna-area"
 WASH_GARIS_TEMU_TERKUNCI = "satu-border-bersama-tinta-gelap-netral"
 # [LOCKED Skipper 2026-12-27 18:41] level dunia tint saja,

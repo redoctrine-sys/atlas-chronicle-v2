@@ -1,5 +1,10 @@
 # Changelog — environment
 
+## [6.45.1] - 2026-12-31
+
+- Wash perkiraan dipertegas (tint 0,42, `tint_perkiraan`), permintaan user.
+- Titik jangkar dicek ke Wikipedia: koordinat Kashgar, Almaliq, Qa'in, Birjand, Vyatka, Rajmahal, Kremenets diperbaiki; batas utara Goryeo ke Tokwon (Ssangseong 1258); Nizari ditambah kelompok Girdkuh.
+
 ## [6.45.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; keputusan user 2026-12-31 (mengubah aturan terkunci).

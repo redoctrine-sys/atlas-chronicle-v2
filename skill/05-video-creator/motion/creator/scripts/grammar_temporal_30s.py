@@ -1573,8 +1573,10 @@ def haluskan_mask(im, ukuran):
 
 def mask_lunak(im, ukuran):
     """Mask luas perkiraan apa adanya (tepi lembut), 0..1."""
-    return np.asarray(im.convert("L").resize(ukuran, Image.LANCZOS),
-                      np.float32) / 255.0
+    m = np.asarray(im.convert("L").resize(ukuran, Image.LANCZOS),
+                   np.float32) / 255.0
+    # isi penuh, hanya pinggirnya yang lembut: wilayah kecil tidak pudar
+    return np.clip(m * 1.6, 0.0, 1.0)
 
 
 def komposit_panel(sumber, panel, i, frac, span, target,

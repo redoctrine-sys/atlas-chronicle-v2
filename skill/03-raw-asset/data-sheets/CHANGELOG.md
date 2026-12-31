@@ -1,6 +1,10 @@
 # Changelog — data-sheets
 
 
+## [4.21.1] - 2026-12-31
+
+- Kartu kutipan: selama hening, baris sumber sudah tampil (tidak ada perkamen kosong). Test: test_quote_hening.py.
+
 ## [4.21.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; keputusan user 2026-12-31.

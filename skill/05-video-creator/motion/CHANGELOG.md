@@ -2,6 +2,10 @@
 
 
 
+## [1.45.1] - 2026-12-31
+
+- Mask wash perkiraan: isinya penuh, hanya pinggirnya lembut (wilayah kecil tidak pudar).
+
 ## [1.45.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; review klip 2026-12-31.

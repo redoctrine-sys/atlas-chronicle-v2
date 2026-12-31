@@ -38,6 +38,7 @@ from wash_warna import (WASH_BORDER_DUNIA, WASH_GARIS_TEMU_DUNIA,
                         WASH_DELTA_E_MIN, WASH_GILIRAN_TERKUNCI,
                         WASH_MODEL_TERKUNCI,
                         WASH_REVEAL_TERKUNCI, WASH_TINT_TERKUNCI,
+                        WASH_TINT_PERKIRAAN,
                         border_untuk_frame_km,
                         garis_temu_untuk_frame_km, rgb_sah,
                         wash_delta_e_min, wash_level_dunia)
@@ -165,7 +166,8 @@ def deklarasi_dari_areas(areas, frame_km=None):
              else border_untuk_frame_km(frame_km),
              "garis_temu": WASH_GARIS_TEMU_DUNIA if kira
              else garis_temu_untuk_frame_km(frame_km),
-             **({"perkiraan": True} if kira else {}),
+             **({"perkiraan": True, "tint_perkiraan": WASH_TINT_PERKIRAAN}
+                if kira else {}),
              "reveal": WASH_REVEAL_TERKUNCI,
              "giliran": WASH_GILIRAN_TERKUNCI,
              "hilang_setelah_detik": a.get(
@@ -296,8 +298,9 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
     for i, a in enumerate(areas, 1):
         m = lab == i
         tint = np.array(a["rgb"], np.float32)
-        k = WASH_TINT_TERKUNCI * a["alpha"]
         lunak = a.get("lunak")
+        k = (WASH_TINT_TERKUNCI if lunak is None
+             else WASH_TINT_PERKIRAAN) * a["alpha"]
         if lunak is not None:
             # tepi lembut; wilayah berbatas pasti tidak ditimpa
             kena = (lunak > 0) & (_label_area(areas, (h, w))[1] == 0)
@@ -491,7 +494,7 @@ def cek_piksel_opsi_c(frame_rgb, base_rgb, areas,
                 galat.append("wash %r perkiraan terukur %d px < 50; tint "
                              "NOT MEASURED" % (a["negara"], int(isi.sum())))
                 continue
-            k = (WASH_TINT_TERKUNCI * lunak[isi])[:, None]
+            k = (WASH_TINT_PERKIRAAN * lunak[isi])[:, None]
             harap = base[isi] * (1 - k) + np.array(
                 a["rgb"], np.float32) * k
             med = float(np.median(np.abs(frame[isi] - harap)))

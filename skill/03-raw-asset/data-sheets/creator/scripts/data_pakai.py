@@ -239,8 +239,9 @@ def _bungkus(d, teks, font, lebar):
     return baris + [kini]
 
 
-def kartu_quote(latar, teks, sumber):
-    """Kutipan di tengah perkamen, sumbernya di bawah."""
+def kartu_quote(latar, teks, sumber, hanya_sumber=False):
+    """Kutipan di tengah perkamen, sumbernya di bawah. hanya_sumber:
+    frame masa hening, baris sumber sudah tampil di tempatnya."""
     im = latar.copy()
     d = ImageDraw.Draw(im)
     w, h = im.size
@@ -258,7 +259,8 @@ def kartu_quote(latar, teks, sumber):
         raise ValueError("kutipan terlalu panjang untuk satu kartu")
     y = (h - tinggi) / 2 + px * 0.7
     for t in a:
-        d.text((w / 2, y), t, font=f, fill=TINTA[:3], anchor="mm")
+        if not hanya_sumber:
+            d.text((w / 2, y), t, font=f, fill=TINTA[:3], anchor="mm")
         y += px * 1.4
     y += px * 0.35
     for t in b:
@@ -320,6 +322,9 @@ class Data:
             self.hening = float(data["hening_detik"])
             self.im = kartu_quote(self.latar, data["teks"],
                                   data["sumber"])
+            # hening tidak boleh perkamen kosong (user 2026-12-31)
+            self.tunggu = kartu_quote(self.latar, data["teks"],
+                                      data["sumber"], hanya_sumber=True)
             self.diam = not self.hening
         elif self.jenis == "tokoh":
             k = w / 1920
@@ -390,7 +395,7 @@ class Data:
         if self.gerak is not None:
             return self.gerak.frame_pada(t)
         if self.jenis == "quote":
-            return self.latar if t < self.hening - 1e-6 else self.im
+            return self.tunggu if t < self.hening - 1e-6 else self.im
         if self.jenis != "tokoh":
             return self.im
         akhir = max(DIAM_AWAL + 0.5, TURUN_PORSI * self.dur)

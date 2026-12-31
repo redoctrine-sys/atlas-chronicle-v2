@@ -662,3 +662,8 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   bukti lambang periode untuk pihak BELUM VERIFIED.
 - Quote card: hanya kutipan terverifikasi; teks Juwayni
   belum ada di folder ini, jangan karang.
+
+## Kartu kutipan: masa hening tidak kosong (2026-12-31)
+
+- Selama hening sebelum kutipan, baris sumbernya sudah tampil di
+  tempatnya; kalimat kutipan menyusul. Perkamen kosong tidak boleh.

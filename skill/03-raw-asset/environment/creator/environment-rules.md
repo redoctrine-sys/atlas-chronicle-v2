@@ -1298,7 +1298,8 @@ so the checker is a gate, not an orphan (review Opus
   using an approximate area: `scripts/wilayah_perkiraan.py` states
   the anchors, source and years per polity; the mask and the shot
   plan are marked `perkiraan`, the area is clipped to land, and it
-  has a soft edge with no border line. A planned wash that is not
+  has a soft edge with no border line. Its tint is stronger than a
+  surveyed wash (0.42 instead of 0.20) so it stays clearly visible. A planned wash that is not
   installed fails the shot-plan gate, or is counted and printed at
   the top of the report when the plan records why
   (`wash_rencana` / `wash_dibuang`). Contoh hasil (sheet bukti builder, grid mask

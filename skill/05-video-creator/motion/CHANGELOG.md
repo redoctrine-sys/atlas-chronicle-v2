@@ -2,6 +2,12 @@
 
 
 
+## [1.48.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).
+- What: movement dan war_anim memakai nama baru modul (micro_dot -> troop, symbols -> banner_troop; dulu blok pasukan war/micro tidak bisa digambar); kamera_world tidak crash karena api_world warisan.
+- Why: skrip gagal di clone bersih.
+
 ## [1.48.1] - 2026-12-31
 
 - Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).

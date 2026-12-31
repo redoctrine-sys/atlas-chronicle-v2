@@ -1,6 +1,12 @@
 # Changelog — rel-timeline
 
 
+## [1.14.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).
+- What: Font caption punya kandidat Windows.
+- Why: skrip gagal di clone bersih.
+
 ## [1.14.1] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

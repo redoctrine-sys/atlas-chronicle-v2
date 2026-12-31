@@ -28,6 +28,7 @@ dari properti name data itu sendiri, tidak dikarang.
 import json
 import math
 import os
+import sys
 
 # Ambang km busur per level (region terkunci 120 km; tactical/war
 # setara kasar ambang derajat lama, ikut satuan km supaya adil
@@ -75,10 +76,18 @@ def _muat(data_dir):
         from shapely.geometry import shape
         path = os.path.join(
             data_dir, 'ne_10m_rivers_lake_centerlines.geojson')
-        d = json.load(open(path, encoding='utf8'))
-        _NE[data_dir] = [(f['properties'].get('name'),
-                          shape(f['geometry']))
-                         for f in d['features']]
+        if os.path.exists(path):
+            d = json.load(open(path, encoding='utf8'))
+            _NE[data_dir] = [(f['properties'].get('name'),
+                              shape(f['geometry']))
+                             for f in d['features']]
+        else:  # fetch_data_luar memasang ZIP shapefile apa adanya
+            from shapely.geometry import LineString
+            sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+            from render_panel_dem import baca_sungai  # scalerank <= 8
+            _NE[data_dir] = [
+                (nama or None, LineString(pts)) for nama, _, pts in baca_sungai(
+                    path[:-len('geojson')] + 'zip', (-180, -90, 180, 90))]
     return _NE[data_dir]
 
 

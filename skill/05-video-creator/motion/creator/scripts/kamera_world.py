@@ -20,12 +20,16 @@ menyampel gerak kamera per beat; durasi gerak dari data beat
 """
 import math
 import os
+import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+    '..', '..', '..', 'scene', 'creator', 'scripts')))  # rumah paket mapstyle
+
 try:
     import api_world  # warisan; base lama tidak lagi dipakai
-except ImportError:
+except (ImportError, OSError):  # data warisan tidak ada di repo
     api_world = None
 
 W, H = 1920, 1080

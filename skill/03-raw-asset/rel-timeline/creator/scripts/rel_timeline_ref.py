@@ -90,7 +90,8 @@ CARDS = [
 FONT_CANDIDATES = [os.environ.get('REL_CAPTION_FONT'),
     WS / 'map-collage/fonts/elite.ttf',   # Special Elite, mirip mesin tik referensi
     '/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf',
-    '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf']
+    '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',
+    'C:/Windows/Fonts/cour.ttf']  # Windows
 
 def font(size):
     for f in FONT_CANDIDATES:

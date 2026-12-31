@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.48.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).
+- What: river_route membaca ZIP Natural Earth hasil fetch bila GeoJSON tidak ada; test_sungai_zip.
+- Why: skrip gagal di clone bersih.
+
 ## [6.48.1] - 2026-12-31
 
 - Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).

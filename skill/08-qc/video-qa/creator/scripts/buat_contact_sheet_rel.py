@@ -21,7 +21,8 @@ import tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-FONT = ROOT / "engines/atlas-chronicle-1204/peta/fonts/Alegreya.ttf"
+FONT = (pathlib.Path(__file__).resolve().parents[4] / "03-raw-asset/typography"
+        / "result/font/alegreya/Alegreya.ttf")
 PANEL_W, PANEL_H, LABEL_H, KOLOM = 640, 360, 34, 4
 INK = (74, 52, 32)
 BG = (243, 226, 188)

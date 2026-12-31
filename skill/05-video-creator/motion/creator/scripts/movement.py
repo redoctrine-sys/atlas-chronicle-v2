@@ -68,18 +68,26 @@ sama: rute = path, waktu bawaan ketukan war_anim, breaks = pecah,
 war.contact = kontak.
 """
 import math
+import os
 import random
 import re
+import sys
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+sys.path.append(os.path.normpath(os.path.join(  # rumah paket mapstyle
+    os.path.dirname(os.path.abspath(__file__)),
+    '..', '..', '..', 'scene', 'creator', 'scripts')))
+
 try:
-    from mapstyle import micro_dot as MD
     from mapstyle.war_anim import _chaikin, _draw_arrow_gradasi
 except ImportError:  # dipanggil dari dalam mapstyle/
-    import micro_dot as MD
     from war_anim import _chaikin, _draw_arrow_gradasi
+try:
+    from mapstyle import troop as MD  # dulu micro_dot (ganti nama 2026-12-26)
+except ImportError:
+    import troop as MD
 
 KOLOM, BARIS = 5, 13          # grid blok terkunci micro_dot
 SELA_KOLOM = 1.18             # jarak antarblok dalam kolom, x ukuran blok

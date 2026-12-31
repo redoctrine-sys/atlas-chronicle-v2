@@ -65,8 +65,12 @@ mengklaim gerak yang datanya tidak ada (skill animasi-code-peta §8).
 import json
 import math
 import os
+import sys
 
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+    '..', '..', '..', 'scene', 'creator', 'scripts')))  # rumah paket mapstyle
 
 from mapstyle import animasi_efek as AE
 from mapstyle import animasi_wilayah as AW

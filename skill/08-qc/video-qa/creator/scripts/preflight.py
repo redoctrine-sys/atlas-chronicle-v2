@@ -154,6 +154,8 @@ except ImportError:
         sys.path.insert(0, _cut_dir)
     from cut_scene_uji import cek_cut_scene_uji as _cek_cut_scene_uji
 from gate_aturan import cek_beat_aturan as _cek_beat_aturan
+sys.path.append(os.path.normpath(os.path.join(  # rumah paket mapstyle (impor malas)
+    HERE, '..', '..', '..', '..', '05-video-creator', 'scene', 'creator', 'scripts')))
 
 
 def _temuan_qc_pixel(path, final, blok=None):

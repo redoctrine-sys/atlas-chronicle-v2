@@ -1,6 +1,12 @@
 # Changelog — scene
 
 
+## [1.11.5] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).
+- What: Paket penghubung `mapstyle`: impor lama menemukan modul di rumah barunya (dulu ModuleNotFoundError di clone bersih); test_mapstyle.
+- Why: skrip gagal di clone bersih.
+
 ## [1.11.4] - 2026-12-29
 
 - Who: Claude (sesi cloud), izin Skipper 2026-12-29 13:34 WIB: "Boleh hapus" (mesin lama yang terbukti tidak dipakai dan 14 tesnya, di branch perbaikan).

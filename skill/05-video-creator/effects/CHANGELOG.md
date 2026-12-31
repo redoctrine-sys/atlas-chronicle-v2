@@ -1,5 +1,11 @@
 # Changelog — effects
 
+## [1.7.3] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).
+- What: efek_beat menambahkan rumah paket mapstyle ke sys.path.
+- Why: skrip gagal di clone bersih.
+
 ## [1.7.2] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:11 WIB: "Jadi walaupun muse yang mengerjakan. Harusnya tetap bisa di record"; 16:20 WIB: "Selalu record dan update repo sehingga nanti agent lain seperti muse bisa recreafe video dengan kualitas yang sama untuk episode lainnya juga".

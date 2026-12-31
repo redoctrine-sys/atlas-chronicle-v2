@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.26.2] - 2026-12-31
+
+- Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).
+- What: preflight menambahkan rumah paket mapstyle; buat_contact_sheet_rel memakai Alegreya dari repo.
+- Why: skrip gagal di clone bersih.
+
 ## [1.26.1] - 2026-12-31
 
 - Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).

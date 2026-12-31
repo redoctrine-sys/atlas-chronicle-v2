@@ -170,10 +170,10 @@ def draw(frame, sp, lt, to_px):
             dv = np.array([pos[0] / S - cx_[0], pos[1] / S - cx_[1]]); dv /= np.hypot(*dv) + 1e-9
         c, s = math.cos(ang), math.sin(ang)
         if sp.get('pasukan') == 'banner-shield':   # satu banner per unit bergerak; pecah = banner bergeser + memudar
-            try:
-                from symbols import draw_banner, banner_size
+            try:  # dulu symbols (ganti nama 2026-12-26)
+                from banner_troop import draw_banner, banner_size
             except ImportError:
-                from mapstyle.symbols import draw_banner, banner_size
+                from mapstyle.banner_troop import draw_banner, banner_size
             bx, by, al = pos[0], pos[1] + T / 2, 255
             if brk > 0 and cx_:
                 off = dv * rng.uniform(34, 96) * S / 2 + rng.normal(0, 16 * S / 2, 2)

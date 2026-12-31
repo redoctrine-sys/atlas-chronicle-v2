@@ -7,6 +7,12 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.7.3] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; disetujui user 2027-01-01.
+- What: bagian rasa tanya dan alasan pindah [TEST]; pendalaman di luar perang; lima butir bahasa dan orientasi dari panduan lama masuk lagi ke aturan naskah.
+- Why: hilang saat aturan ditulis ulang; menjaga penonton tidak bingung.
+
 ## [4.7.2] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

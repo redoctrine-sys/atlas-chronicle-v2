@@ -340,6 +340,24 @@ fakta, kejelasan, sebab-akibat, kejutan, irama.
   pembuka "Imagine living..." dan konsep penonton menerima berita
   (`support/superseded.md`; §2 "Series concept").
 
+### Butir panduan lama yang dihidupkan lagi (user setuju 2027-01-01)
+
+Berlaku untuk naskah baru; naskah terkunci tidak diubah.
+
+- **Pendalaman bukan hanya perang:** perjalanan, pernikahan, dan diplomasi
+  diperdalam bila itu yang mengubah keputusan atau takhta. Bila itu penggerak
+  family, itulah adegan utamanya; kesepakatan diceritakan urut: tawaran,
+  harga, imbalan.
+- **Angka diberi pembanding** yang bisa dibayangkan penonton (mis. "nearly
+  six times the debt to Venice"). Pembandingnya juga wajib bersumber.
+- **Satu kalimat satu langkah:** pelaku di depan, anak kalimat paling banyak
+  satu.
+- **Istilah dan tempat asing dijelaskan saat pertama muncul**, tidak dibiarkan
+  sebagai nama telanjang.
+- **Tokoh yang kembali:** cek di pihak dan keadaan mana penonton terakhir
+  melihatnya; bila berubah, ucapkan perubahannya.
+- **Satu nama satu ejaan** di narasi, subtitle, label peta, dan rail.
+
 ### Cara kerja naskah baru
 
 [TEST Skipper 2026-12-30: "Boleh. Lakukan"] Untuk naskah episode 3
@@ -396,3 +414,66 @@ sana sudah disetujui Skipper ("Ini bagus") dan jadi patokan bunyi.
 Kartu fakta disimpan di repo bersama naskahnya. Kartu episode 2 yang
 lama tidak pernah masuk repo, sehingga sumbernya harus dibuka ulang
 waktu naskah ditulis ulang.
+
+### Rasa tanya dan alasan penonton dibawa ke sini
+
+[TEST 2027-01-01, permintaan user: "memberi rasa tanya, penonton tau kenapa
+dibawa ke cerita ini"] Belum diperiksa mesin. Tidak mengubah prolog, epilog,
+atau naskah terkunci. Contoh berbahasa Inggris diambil dari episode 2 v3
+blok 6 yang sudah disetujui (`support/golden-examples.md`).
+
+**1. Tiga hal terdengar di tiga baris pertama blok**
+
+1. Kenapa di sini: sambungan ke yang baru saja didengar.
+2. Siapa, dan dia mau apa.
+3. Apa taruhannya.
+
+Bila salah satunya baru muncul di tengah blok, pindahkan ke depan.
+
+**2. Alasan pindah diucapkan, bukan ditunjuk peta**
+
+| Alasan | Gerak kalimat |
+|---|---|
+| Akibat | "Because of <peristiwa>, <orang lain di tempat baru> now had to <apa>." |
+| Orang atau jalan yang sama | "<Orang/jalur> did not stop there. It reached <tempat>." |
+| Masalah sama, pilihan lain | "Around Baghdad, the fields were failing. In England they had failed too, and the king was busy buying a crown." |
+| Menjawab pertanyaan | "So who paid for it? <Orang>, in <tempat>." |
+| Melanjutkan yang belum selesai | "And Sicily? That summer, a rumour said ..." |
+
+"Tahun yang sama" atau "meanwhile" saja bukan alasan.
+
+**3. Membuka rasa tanya**
+
+Pilih satu cara; ganti-ganti antar blok berurutan.
+
+- **Keanehan:** fakta yang tidak cocok dengan dugaan penonton ("the crown was
+  not for himself").
+- **Pertanyaan diucapkan:** pertanyaan yang memang ada di kepala penonton,
+  dijawab di baris itu atau berikutnya ("Why would an English boy be king of
+  Sicily? Because the pope had a war there ..."). Paling banyak satu per blok.
+- **Harga atau syarat:** sebutkan apa yang dijanjikan sebelum tahu sanggup
+  atau tidak ("Henry said yes. He promised the pope an army ...").
+- **Rencana:** ceritakan rencananya dulu, supaya kegagalannya punya ukuran.
+- **Benda atau orang yang ditanam:** disebut sekarang, dibayar nanti; catat di
+  buku janji.
+
+**4. Membayar**
+
+- Tiap rasa tanya dijawab: di blok itu, atau tercatat di buku janji dengan
+  baris pembayarnya.
+- Baris penutup blok membandingkan yang ia mau dengan yang ia dapat ("Henry
+  had reached for a second crown, and lost control of his own.").
+
+**Dilarang:** pertanyaan yang tidak pernah dijawab; teka-teki yang jawabannya
+tidak ada di sumber; "you won't believe" dan sejenisnya; menahan nama atau
+fakta dasar supaya terasa misterius; membocorkan hasil di prolog.
+
+**Uji tiap blok sebelum diserahkan**
+
+1. Setelah baris ketiga, bisakah penonton bilang kenapa ia ada di sini?
+2. Apa pertanyaan di kepalanya sekarang? Tulis satu kalimat.
+3. Di baris mana dijawab?
+4. Bila blok ini dibuang, adakah yang sesudahnya jadi tidak masuk akal?
+
+Jawaban kosong pada salah satunya: blok ditulis ulang, bukan ditambah
+penjelasan.

@@ -52,6 +52,10 @@ This file holds only procedure and gates; rules are not copied here.
    The prologue and flashes follow
    `skill/01-script/script-forge/creator/script-rules.md` §2.1
    (stage format `creator/support/templates.md` §5).
+   Each block is written by `creator/script-rules.md` "Resep menulis
+   satu blok" and passes the four-question test in "Rasa tanya dan
+   alasan penonton dibawa ke sini" [TEST] before the draft is handed
+   over.
 5. **Machine check**: `creator/scripts/script_stage.py check` FAIL 0 and
    `script_stage.py sources` FAIL 0; run
    `review-qc/scripts/script_check.py lint` for stage directions, long

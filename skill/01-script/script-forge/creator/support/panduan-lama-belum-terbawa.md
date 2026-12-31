@@ -18,5 +18,10 @@ baca sekilas, belum baris per baris.
 | G1 | Satu ejaan yang sama di VO, subtitle, label peta, dan rail |
 | G3 | Epilog ditutup rekap keadaan dunia lalu satu kalimat jembatan ke episode berikut |
 
+Sudah dihidupkan lagi (2027-01-01, ada di `script-rules.md`): F6, F11,
+F14, D5, G1, D/F15. Baris lain masih calon.
+
+Ditolak user (2027-01-01): G3 (rekap dunia dan jembatan sesudah epilog).
+
 Sengaja tidak dibawa (sudah diganti): tempo 110-120 kata per menit dan lima
 hening besar (`superseded.md`), skor, pembuka "Imagine living".

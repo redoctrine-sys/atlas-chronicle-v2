@@ -38,11 +38,17 @@ Urutan tumpuk: base -> border -> tree -> portrait -> name-border
 Bukti: script mengomposit kelima layer dalam urutan itu dan membandingkannya
 piksel-per-piksel dengan sheet revisi2 asli, lalu membuat contact sheet
 20261226-family-tree-layer.png (komposit + tiap layer di atas checker).
+
+KHUSUS EPISODE 2 (silsilah Mongol 1257 tertanam): --episode/--plan episode
+lain ditolak. Episode lain: pohon_keluarga.py + JSON.
 """
 import math, os, random
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+from khusus_episode2 import tolak_episode_lain
+tolak_episode_lain()
 
 W, H = 1920, 1080
 REPO = Path(__file__).resolve().parents[5]

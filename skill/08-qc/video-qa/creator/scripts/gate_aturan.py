@@ -241,13 +241,47 @@ except ImportError:  # gagal tertutup
         return ['flag_izin.py tidak ditemukan; NOT MEASURED, beat '
                 'tidak lolos tanpa cek bersama']
 try:
+    from flag_periode import BATAS_DAFTAR as _BATAS_FLAG
     from flag_periode import cek_flag_anakronistik as _cek_flag_anakronistik
+    from flag_periode import rentang_episode as _rentang_episode
 except ImportError:  # salinan di luar layout repo: gagal tertutup
     def _cek_flag_anakronistik(beat, header=None,
                                anggapan_periode=False):
         return ['flag_periode.py (flag anakronistik periode '
                 '1251-1264) tidak ditemukan; NOT MEASURED, '
                 'beat tidak lolos tanpa cek bersama']
+
+    _BATAS_FLAG = 1264
+
+    def _rentang_episode(beat, header=None):
+        return None
+
+# Rentang tahun episode dari profil episode (buat_blok), bukan
+# anggapan episode Baghdad.
+sys.path.insert(0, os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..',
+    '04-shot-plan', 'story-and-shots', 'review-qc', 'scripts')))
+from aturan_episode import profil_episode as _profil_episode  # noqa: E402
+
+
+def _flag_periode_beat(beat, shot, plan=None):
+    """Temuan flag anakronistik menurut episode beat/shot/plan
+    (tanpa "episode" = episode 2)."""
+    nyata = {}
+    for sumber in (plan, shot, beat):
+        if isinstance(sumber, dict):
+            nyata.update({k: sumber[k] for k in (
+                'episode', 'episode_id', 'tahun_episode')
+                if sumber.get(k) is not None})
+    header = dict(nyata)
+    th = _profil_episode(nyata).get('tahun_episode')
+    if th:
+        header.setdefault('tahun_episode', th)
+    rentang = _rentang_episode(beat, header)
+    # rentang tidak diketahui = tetap digate (gagal tertutup)
+    return _cek_flag_anakronistik(
+        beat, header,
+        anggapan_periode=rentang is None or rentang[1] <= _BATAS_FLAG)
 
 SEA_PALET_V4 = (204, 195, 169)
 SEA_BIRU_SUPERSEDED = (172, 199, 217)
@@ -604,10 +638,11 @@ def _tile_norm(v):
     return _norm_token(v)
 
 
-def cek_beat_aturan(beat, shot=None):
+def cek_beat_aturan(beat, shot=None, plan=None):
     """[(gate, pesan)] temuan FAIL aturan 2026-12-27 untuk satu
     beat. shot = shot induk bila beat bersarang (field shot
-    menjadi cadangan deklarasi beat)."""
+    menjadi cadangan deklarasi beat). plan = header plan, hanya untuk
+    episode cek flag."""
     if not isinstance(beat, dict):
         return [('inventaris_aset', 'beat bukan objek: %r' % (beat,))]
     shot = shot if isinstance(shot, dict) else {}
@@ -1119,8 +1154,7 @@ def cek_beat_aturan(beat, shot=None):
                             % (bid, nama, status))
 
     # --- flag anakronistik beat periode ---------------------------
-    for _pesan in _cek_flag_anakronistik(
-            beat, anggapan_periode=True):
+    for _pesan in _flag_periode_beat(beat, shot, plan):
         add('flag_anakronistik', '%s: %s' % (bid, _pesan))
 
     # --- daftar izin flag + flag mentah (vonis 2026-12-28 20:23) ----

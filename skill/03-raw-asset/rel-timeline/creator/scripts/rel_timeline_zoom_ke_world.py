@@ -5,6 +5,9 @@ v1.6.0 + world Mercator; transisi prolog sah dirender
 motion/render_frame_peta.py (lihat rel-timeline-rules.md). Angka di
 bawah catatan asal klip itu, bukan acuan.
 
+KHUSUS EPISODE 2 (Baghdad): aset, subtitle, chip tahun tertanam. Dengan
+--data/--plan/--episode episode lain, script menolak jalan.
+
 Transisi prolog: zoom in kontinu Rel Timeline tile prolog
 world map -> world map full palet v4 non-wash (Skipper
 2026-12-27 16:02-16:03 WIB). Klip bukti pendek, label UJI,
@@ -26,6 +29,19 @@ if __name__ == "__main__" and "--riwayat" not in sys.argv:
     sys.exit("RIWAYAT: script klip bukti lama, collage v1.5.0 sudah "
              "dihapus. Transisi prolog sah: 05 motion "
              "render_frame_peta.py")
+if __name__ == "__main__":
+    import argparse
+    import episode_data
+    _a = argparse.ArgumentParser()
+    episode_data.argumen(_a)
+    _a = _a.parse_known_args()[0]
+    try:
+        _ep = episode_data.pilih(_a.data, _a.plan, _a.episode)
+    except (ValueError, OSError) as x:
+        sys.exit(f"GAGAL: {x}")
+    if not episode_data.bawaan(_ep):
+        sys.exit("GAGAL: script riwayat ini khusus episode 2 (Baghdad), "
+                 "bukan untuk %s" % _ep["episode_id"])
 import json, math, os, subprocess
 from PIL import Image, ImageDraw, ImageFont
 

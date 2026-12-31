@@ -506,9 +506,11 @@ berubah.
 
 **Episode lain:** bahan episode 2 hanya **contoh** susunan dan mutu,
 jangan dipakai sebagai isi. Buat rekaman, gambar, dan rencana visual
-sendiri. Belum jalan otomatis: `buat_blok.py` masih menuntut
-`--titipan` dan memuat data Baghdad, jadi episode lain masih perlu
-perubahan kode.
+sendiri. Data episode dibaca dari profil
+`skill/04-shot-plan/story-and-shots/result/episode/` (`--profil` atau
+`ATLAS_PROFIL`); `--titipan` boleh lewat `ATLAS_TITIPAN`. Yang masih di
+kode: tata posisi adegan perang blok 4 (khusus episode 2) dan daftar nama
+negara umum, yang bisa ditambah lewat data.
 
 ## Episode baru
 Ikuti `CHECKLIST-EPISODE-BARU.md` + `MANIFEST-DATA-LUAR.md`.

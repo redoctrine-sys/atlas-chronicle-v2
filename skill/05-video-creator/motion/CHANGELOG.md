@@ -2,6 +2,12 @@
 
 
 
+## [1.48.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: catatan render tambahan untuk QC (piksel tidak berubah).
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [1.48.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

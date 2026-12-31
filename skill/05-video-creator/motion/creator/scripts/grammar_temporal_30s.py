@@ -2854,6 +2854,13 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             "ikon": ikon_info,
             "banner": banner_info,
             "jumlah_pin": n_pin,
+            # Ukuran untuk gate 08 (pengganti deklarasi tulisan).
+            "jumlah_label_digambar": len(kotak_label),
+            "jalan_piksel": 0 if jalan_layer is None else int(
+                np.count_nonzero(jalan_layer[..., 3])),
+            "frame_km_nominal": round(_frame_km_nominal(panel, e))
+                if "frame_km" in panel[0] and "frame_km" in panel[-1]
+                else None,
             "pasangan_label_pin": pasangan,
             "tata": tata,
             "simpang_jalan_px": round(simpang, 2),

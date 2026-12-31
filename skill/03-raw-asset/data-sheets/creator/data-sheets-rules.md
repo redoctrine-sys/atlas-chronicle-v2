@@ -565,6 +565,12 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   portrait/name-border) and
   `creator/scripts/buat_family_tree_base_parch.py` (base-parch +
   composite + proof sheet).
+  **KHUSUS EPISODE 2:** kedua builder menanam silsilah Mongol
+  1257 dan menolak `--episode`/`--plan` episode lain
+  (`creator/scripts/khusus_episode2.py`). Episode lain: JSON
+  silsilah sendiri, dirender `creator/scripts/pohon_keluarga.py
+  DATA.json --keadaan NAMA --out pohon.png` (format:
+  `creator/support/contoh-pohon-keluarga.json`, data sintetis).
 - [LOCKED Skipper 2026-12-26 23:02 WIB] Masking/labelling: oval
   portrait masking clean (supersample + feather, no ragged or
   fringed edge), name plaques and relation pills neat and aligned

@@ -1,6 +1,11 @@
 # Profil episode untuk buat_blok.py
 
-`buat_blok.py N --profil <berkas>.json --kerja ... --titipan ...`
+`buat_blok.py N [--profil <berkas>.json] [--kerja ...] [--titipan ...]`
+
+Tanpa argumen: profil dari env `ATLAS_PROFIL`, folder kerja dari env
+`ATLAS_KERJA`, repo titipan dari env `ATLAS_TITIPAN` lalu kunci
+`titipan_repo` (jalur relatif dari akar repo).
+
 Bawaan: `baghdad-1251-1264.json` (episode 2). Episode baru: salin berkas
 itu, ganti nilainya, hapus `khusus`.
 
@@ -16,8 +21,25 @@ itu, ganti nilainya, hapus `khusus`.
 | rel_timeline, rel_peta_dunia | aset pembuka blok |
 | tanda_dunia_baku, buang_tanda_dunia | tanda di peta dunia pembuka |
 | cek | aturan checker khusus episode: `bbox_jalan`, `banner_nama_wajib`, `warna_pihak` (`cek_model_blok.py`, `audit_shotplan_qc.py`); tanpa kunci ini aturan itu tidak diterapkan |
-| khusus | `ep2-baghdad` menyalakan tambalan khusus Baghdad di dalam kode (adegan perang blok 4, jalan Baghdad, sisipan beat). Episode lain: hapus |
+| versi_naskah | versi yang ditulis di catatan plan dan sumber kartu |
+| titipan_kartu, titipan_gambar_blok | folder kartu tanpa halo; pola folder gambar yang punya subfolder `blokNN` |
+| aset | nama berkas aset: fakta_peta, kapal, pin_kota (`%s` = ukuran), gulungan, kompas, latar_kutipan |
+| bukan_kota | nama negeri: label wilayah, tidak pernah pin kota |
+| alias_wash, wilayah_ganda | alias id wash; label yang dibuang bila padanannya ada |
+| pusat_baku | pusat peta bila rencana tidak memberi apa pun |
+| laut, samudra | nama laut dan samudra beserta `lon, lat` |
+| sungai_utama | sungai yang digambar bersama di sekitar `pusat` (nama pertama = pemicu) |
+| jalan | lapis jalan: bbox, batas span, berkas per tahun; hapus bila tidak ada data jalan |
+| banner_jejak | banner kain untuk `jejak` di rencana |
+| sumber_kutipan | atribusi kartu kutipan, dipilih dari kata di label |
+| still_bertag_lama, kotak_tag_khusus | pengecualian kotak tag "AI generated" |
+| sisipan | ubahan rencana visual: wash_tambah, salin_peta, ganti_entri, salin_entri |
+| perang | adegan perang dari manifest lama; hanya aktif bersama `khusus` |
+| khusus | `ep2-baghdad` menyalakan `perang` (posisi pasukan dan labelnya masih di kode). Episode lain: hapus `khusus` dan `perang` |
 
-Yang BELUM bisa diatur dari sini dan masih tertanam di kode: daftar nama
-bukan kota, alias pihak, data wash/luas perkiraan, `PARTIES` lambang, dan
-data Rel Timeline (`rel-timeline/creator/scripts/episode_data.py`).
+Alias pihak, penguasa, nama Cliopatria, tahun berdiri, dan luas perkiraan:
+`skill/03-raw-asset/environment/creator/support/wilayah/episode-*.json`.
+
+Yang BELUM bisa diatur dari sini dan masih tertanam di kode: penyesuaian
+posisi di `pakai_perang`, `PARTIES` lambang, dan data Rel Timeline
+(`rel-timeline/creator/scripts/episode_data.py`).

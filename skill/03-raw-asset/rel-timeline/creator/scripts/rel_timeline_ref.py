@@ -5,12 +5,16 @@ Satu sumbu tipis berpanah, tahun di sepanjang sumbu, still beragam rasio di
 atas/bawah sumbu, garis vertikal tipis ke titik tahun, caption kecil, bar
 periode. Hanya Pillow. Versi lama rel_timeline_alpha.py tidak disentuh.
 
-  python3 rel_timeline_ref.py [--stills DIR] [--alpha OUT.png]
+  python3 rel_timeline_ref.py [--data F | --plan F | --episode N]
+      [--stills DIR] [--alpha OUT.png]
       [--gabungan OUT.png] [--bg F] [--wash F] [--judul F]
       [--naskah F.md] [--naskah-lama F.md] [--tanpa 7,9]
 
 Env setara: REL_STILLS REL_ALPHA REL_OUT REL_BG REL_WASH REL_FONT REL_NASKAH
 REL_NASKAH_LAMA; font caption: REL_CAPTION_FONT.
+Tahun, periode, dan kartu tinggal di kunci "referensi" data episode
+(../support/data-episode/episode-*.json). Episode selain Baghdad wajib
+memberi --alpha --gabungan --judul --naskah.
 
 Layer terkunci (background, wash, judul) hanya dibaca dan di-multiply.
 Tata letak dicek dulu (tabrakan, judul, batas kertas, garis menembus kartu);
@@ -30,6 +34,7 @@ CATATAN DATA
 import argparse, os, pathlib, re, sys
 from collections import namedtuple
 from PIL import Image, ImageChops, ImageDraw, ImageFont
+import episode_data
 
 W, H = 2048, 1152
 HERE = pathlib.Path(__file__).resolve()
@@ -46,46 +51,22 @@ BAR_Y0, BAR_Y1 = 566, 592
 JUDUL_XY, JUDUL_W = (60, 40), 700  # posisi judul: pojok kiri atas
 FS_DATE, FS_CAP, FS_YEAR, FS_BAR, LEAD = 19, 15, 17, 15, 17
 
-TICKS = {1251: 104, 1252: 196, 1253: 246, 1254: 338, 1255: 390, 1256: 442,
-         1257: 522, 1258: 602, 1259: 1040, 1260: 1290, 1261: 1540, 1262: 1660,
-         1263: 1754, 1264: 1842}
-# Nama periode = judul BABAK I-IV di naskah v2.9.
-PERIODS = [(1251, 1258, 'CRACKS IN THE FAMILY'),
-           (1258, 1260, 'FIRE AFTER FIRE'),
-           (1260, 1262, 'WHO RISES'),
-           (1262, None, 'THE EMPIRE COMES APART')]
-
 # sisi : 'atas'/'bawah'; stem: x titik di sumbu; x,w,h: still;
 # y    : tepi sel terdekat ke sumbu (atas = bawah tanggal, bawah = atas tanggal)
 # fokus: pusat crop 0..1; src : baris naskah; tahun_src: penanda [TAHUN: ...]
 C = namedtuple('C', 'blok sisi stem x w h y fokus tanggal caption src tahun_src')
-CARDS = [
- C(1,'atas',150,82,262,150,532,(.42,.6),'1251','A new Great Khan is crowned','B1-01','1251'),
- C(3,'atas',482,372,190,132,532,(.28,.4),'NOV 1256','The Nizari imam walks out','B3-08','19 Nov 1256'),
- C(10,'atas',642,586,146,136,532,(.42,.55),'1258','Delhi: Balban does the ruling','B10-03','1258'),
- C(4,'atas',750,660,300,176,292,(.45,.5),'FEB 1258','Baghdad opens its gates, and is looted','B4-15','Feb 1258'),
- C(6,'atas',872,776,216,136,532,(.3,.6),'JUN 1258',"Oxford: barons bind England's king",'B6-06','Jun 1258'),
- C(9,'atas',1010,980,170,156,276,(.40,.5),'1258',"Pandya's army crosses to Sri Lanka",'B9-08','1258'),
- C(13,'atas',1104,1030,170,176,532,(.55,.4),'AUG 1259','Möngke dies below Diaoyu','B13-04','11 Aug 1259'),
- C(14,'atas',1218,1172,226,128,262,(.25,.6),'1259','Kublai besieges Ezhou','B14-01','1259'),
- C(15,'atas',1320,1236,196,150,532,(.62,.5),'JAN 1260','Aleppo fights, and is sacked','B15-06','Jan 1260'),
- C(16,'atas',1450,1420,264,164,284,(.35,.6),'3 SEP 1260','Ain Jalut: the Mongol line breaks','B16-11','3 Sep 1260'),
- C(18,'atas',1572,1504,142,152,532,(.72,.5),'JUN 1261','A refugee becomes caliph in Cairo','B18-02','13 Jun 1261'),
- C(19,'atas',1702,1696,256,146,274,(.45,.6),'1262',"Alghu keeps Ariq Böke's taxes",'B19-09','1262'),
- C(20,'atas',1790,1712,258,146,532,(.42,.6),'JAN 1263','The ice of the Terek breaks','B20-11','Jan 1263'),
- C(2,'bawah',292,82,308,206,664,(.55,.5),'1253',"Dali's capital falls to Kublai",'B2-07','1253'),
- C(11,'bawah',560,410,196,262,664,(.42,.6),'1257','The Mongol tax list reaches Novgorod','B11-01','1257'),
- C(8,'bawah',704,624,190,128,664,(.5,.5),'JAN 1258','A Mongol army enters Thăng Long','B8-06','Jan 1258'),
- C(5,'bawah',828,628,248,146,892,(.35,.55),'1258',"Baghdad's markets reopen",'B5-01','1258'),
- C(7,'bawah',930,842,226,150,664,(.6,.5),'1258',"Tunis's caliph has no rival left",'B7-02','1258'),
- C(12,'bawah',1080,888,198,148,892,(.45,.45),'1259',"Daniel's men pull down their own walls",'B12-09','1259'),
- C(21,'bawah',1180,1110,140,164,664,(.80,.65),'1259','A Georgian king flees west','B21-06','1259'),
- C(23,'bawah',1340,1136,218,138,904,(.35,.6),'JUL 1260','Samogitians break the knights at Durbe','B23-06','13 Jul 1260'),
- C(22,'bawah',1462,1392,150,146,664,(.66,.5),'4 SEP 1260','Montaperti: a flag goes down','B22-05','4 Sep 1260'),
- C(17,'bawah',1594,1376,252,146,896,(.5,.5),'JUL 1261','A secret way into Constantinople','B17-09','Jul 1261'),
- C(24,'bawah',1878,1612,284,156,664,(.36,.6),'1264','Ariq Böke surrenders to Kublai','B24-01','1264'),
- C(25,'bawah',1914,1760,184,134,908,(.42,.5),'1251–1264','The names stay on the tax lists','B25-12','1251–1264'),
-]
+
+def pakai(ep):
+    """Ikat modul ke bagian "referensi" data episode `ep` (tahun_x, periode,
+    cards). Episode tanpa bagian itu: kosong, dan main() menolak."""
+    global EPISODE, TICKS, PERIODS, CARDS
+    EPISODE = ep
+    r = ep.get('referensi') or {}
+    TICKS = {int(k): v for k, v in r.get('tahun_x', {}).items()}
+    PERIODS = [tuple(p) for p in r.get('periode', [])]
+    CARDS = [C(**{**c, 'fokus': tuple(c['fokus'])}) for c in r.get('cards', [])]
+
+pakai(episode_data.aktif())
 
 FONT_CANDIDATES = [os.environ.get('REL_CAPTION_FONT'),
     WS / 'map-collage/fonts/elite.ttf',   # Special Elite, mirip mesin tik referensi
@@ -249,7 +230,9 @@ def render_alpha(ps, stills):
     for p in ps:
         c = p['c']
         d.ellipse([c.stem - 3, AXIS_Y - 3, c.stem + 3, AXIS_Y + 3], fill=INK)
-        hits = sorted(pathlib.Path(stills).glob(f'*blok{c.blok:02d}.png'))
+        awal = ('' if episode_data.bawaan(EPISODE)
+                else f"*{EPISODE['still_card_mengandung']}")
+        hits = sorted(pathlib.Path(stills).glob(f'{awal}*blok{c.blok:02d}.png'))
         if len(hits) != 1:
             sys.exit(f'Still Blok {c.blok}: ketemu {len(hits)} file di {stills}')
         with Image.open(hits[0]) as im:
@@ -277,15 +260,33 @@ def main():
     e = os.environ.get
     a = argparse.ArgumentParser(description='Rel Timeline gaya referensi')
     a.add_argument('--stills', default=e('REL_STILLS', SKILL / 'result/still-card'))
-    a.add_argument('--alpha', default=e('REL_ALPHA', YF / '20261226-baghdad-rel-timeline-alpha-referensi.png'))
-    a.add_argument('--gabungan', default=e('REL_OUT', YF / '20261226-baghdad-rel-timeline-gabungan-referensi.png'))
+    a.add_argument('--alpha', default=e('REL_ALPHA'))
+    a.add_argument('--gabungan', default=e('REL_OUT'))
     a.add_argument('--bg', default=e('REL_BG', YF / '20261226-umum-textures-frames-rel-background-parchment-polos.webp'))
     a.add_argument('--wash', default=e('REL_WASH', YF / '20261226-umum-textures-frames-wash-rel-thumbnail-map-kuas-kabur-v2.webp'))
-    a.add_argument('--judul', default=e('REL_FONT', YF / '20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp'))
-    a.add_argument('--naskah', default=e('REL_NASKAH', YF / 'naskah-kandidat-v2.9-baghdad-20261225.md'))
-    a.add_argument('--naskah-lama', default=e('REL_NASKAH_LAMA', YF / 'naskah-kandidat-v2.2-baghdad-20261224.md'))
+    a.add_argument('--judul', default=e('REL_FONT'))
+    a.add_argument('--naskah', default=e('REL_NASKAH'))
+    a.add_argument('--naskah-lama', default=e('REL_NASKAH_LAMA'))
     a.add_argument('--tanpa', default='', help='nomor blok yang tidak ditampilkan, mis. 7,9')
+    episode_data.argumen(a)
     a = a.parse_args()
+    try:
+        ep = episode_data.pilih(a.data, a.plan, a.episode)
+        if not ep.get('referensi'):
+            raise ValueError('episode %s: data episode tanpa kunci "referensi" '
+                             '(tahun_x, periode, cards)' % ep['episode_id'])
+        if not episode_data.bawaan(ep):
+            # naskah lama hanya ada pada riwayat Baghdad (Blok 7 dan 9)
+            a.naskah_lama = a.naskah_lama or a.naskah
+        episode_data.isi_bawaan(a, ep, {
+            'alpha': YF / '20261226-baghdad-rel-timeline-alpha-referensi.png',
+            'gabungan': YF / '20261226-baghdad-rel-timeline-gabungan-referensi.png',
+            'judul': YF / '20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp',
+            'naskah': YF / 'naskah-kandidat-v2.9-baghdad-20261225.md',
+            'naskah_lama': YF / 'naskah-kandidat-v2.2-baghdad-20261224.md'})
+    except (ValueError, OSError) as x:
+        sys.exit(f'GAGAL: {x}')
+    pakai(ep)
     skip = {int(x) for x in a.tanpa.split(',') if x.strip()}
     cards = [c for c in CARDS if c.blok not in skip]
     ps = [place(c) for c in cards]

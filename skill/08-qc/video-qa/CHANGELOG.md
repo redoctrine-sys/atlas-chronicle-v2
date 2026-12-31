@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.26.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: rentang flag dari profil episode; angka tertulis diganti hasil ukur dari render.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [1.26.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

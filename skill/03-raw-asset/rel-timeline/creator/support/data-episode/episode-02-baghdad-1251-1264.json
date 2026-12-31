@@ -70,5 +70,36 @@
   "17": ["bawah", 10, [3, 4], 1648, "luar"],
   "19": ["bawah", 11, [5, 6], 1765, "luar"],
   "20": ["bawah", 12, [2, 3], 1874, "luar"]
+ },
+ "referensi": {
+  "tahun_x": {"1251": 104, "1252": 196, "1253": 246, "1254": 338, "1255": 390, "1256": 442, "1257": 522, "1258": 602, "1259": 1040, "1260": 1290, "1261": 1540, "1262": 1660, "1263": 1754, "1264": 1842},
+  "periode": [[1251, 1258, "CRACKS IN THE FAMILY"], [1258, 1260, "FIRE AFTER FIRE"], [1260, 1262, "WHO RISES"], [1262, null, "THE EMPIRE COMES APART"]],
+  "cards": [
+   {"blok": 1, "sisi": "atas", "stem": 150, "x": 82, "w": 262, "h": 150, "y": 532, "fokus": [0.42, 0.6], "tanggal": "1251", "caption": "A new Great Khan is crowned", "src": "B1-01", "tahun_src": "1251"},
+   {"blok": 3, "sisi": "atas", "stem": 482, "x": 372, "w": 190, "h": 132, "y": 532, "fokus": [0.28, 0.4], "tanggal": "NOV 1256", "caption": "The Nizari imam walks out", "src": "B3-08", "tahun_src": "19 Nov 1256"},
+   {"blok": 10, "sisi": "atas", "stem": 642, "x": 586, "w": 146, "h": 136, "y": 532, "fokus": [0.42, 0.55], "tanggal": "1258", "caption": "Delhi: Balban does the ruling", "src": "B10-03", "tahun_src": "1258"},
+   {"blok": 4, "sisi": "atas", "stem": 750, "x": 660, "w": 300, "h": 176, "y": 292, "fokus": [0.45, 0.5], "tanggal": "FEB 1258", "caption": "Baghdad opens its gates, and is looted", "src": "B4-15", "tahun_src": "Feb 1258"},
+   {"blok": 6, "sisi": "atas", "stem": 872, "x": 776, "w": 216, "h": 136, "y": 532, "fokus": [0.3, 0.6], "tanggal": "JUN 1258", "caption": "Oxford: barons bind England's king", "src": "B6-06", "tahun_src": "Jun 1258"},
+   {"blok": 9, "sisi": "atas", "stem": 1010, "x": 980, "w": 170, "h": 156, "y": 276, "fokus": [0.4, 0.5], "tanggal": "1258", "caption": "Pandya's army crosses to Sri Lanka", "src": "B9-08", "tahun_src": "1258"},
+   {"blok": 13, "sisi": "atas", "stem": 1104, "x": 1030, "w": 170, "h": 176, "y": 532, "fokus": [0.55, 0.4], "tanggal": "AUG 1259", "caption": "Möngke dies below Diaoyu", "src": "B13-04", "tahun_src": "11 Aug 1259"},
+   {"blok": 14, "sisi": "atas", "stem": 1218, "x": 1172, "w": 226, "h": 128, "y": 262, "fokus": [0.25, 0.6], "tanggal": "1259", "caption": "Kublai besieges Ezhou", "src": "B14-01", "tahun_src": "1259"},
+   {"blok": 15, "sisi": "atas", "stem": 1320, "x": 1236, "w": 196, "h": 150, "y": 532, "fokus": [0.62, 0.5], "tanggal": "JAN 1260", "caption": "Aleppo fights, and is sacked", "src": "B15-06", "tahun_src": "Jan 1260"},
+   {"blok": 16, "sisi": "atas", "stem": 1450, "x": 1420, "w": 264, "h": 164, "y": 284, "fokus": [0.35, 0.6], "tanggal": "3 SEP 1260", "caption": "Ain Jalut: the Mongol line breaks", "src": "B16-11", "tahun_src": "3 Sep 1260"},
+   {"blok": 18, "sisi": "atas", "stem": 1572, "x": 1504, "w": 142, "h": 152, "y": 532, "fokus": [0.72, 0.5], "tanggal": "JUN 1261", "caption": "A refugee becomes caliph in Cairo", "src": "B18-02", "tahun_src": "13 Jun 1261"},
+   {"blok": 19, "sisi": "atas", "stem": 1702, "x": 1696, "w": 256, "h": 146, "y": 274, "fokus": [0.45, 0.6], "tanggal": "1262", "caption": "Alghu keeps Ariq Böke's taxes", "src": "B19-09", "tahun_src": "1262"},
+   {"blok": 20, "sisi": "atas", "stem": 1790, "x": 1712, "w": 258, "h": 146, "y": 532, "fokus": [0.42, 0.6], "tanggal": "JAN 1263", "caption": "The ice of the Terek breaks", "src": "B20-11", "tahun_src": "Jan 1263"},
+   {"blok": 2, "sisi": "bawah", "stem": 292, "x": 82, "w": 308, "h": 206, "y": 664, "fokus": [0.55, 0.5], "tanggal": "1253", "caption": "Dali's capital falls to Kublai", "src": "B2-07", "tahun_src": "1253"},
+   {"blok": 11, "sisi": "bawah", "stem": 560, "x": 410, "w": 196, "h": 262, "y": 664, "fokus": [0.42, 0.6], "tanggal": "1257", "caption": "The Mongol tax list reaches Novgorod", "src": "B11-01", "tahun_src": "1257"},
+   {"blok": 8, "sisi": "bawah", "stem": 704, "x": 624, "w": 190, "h": 128, "y": 664, "fokus": [0.5, 0.5], "tanggal": "JAN 1258", "caption": "A Mongol army enters Thăng Long", "src": "B8-06", "tahun_src": "Jan 1258"},
+   {"blok": 5, "sisi": "bawah", "stem": 828, "x": 628, "w": 248, "h": 146, "y": 892, "fokus": [0.35, 0.55], "tanggal": "1258", "caption": "Baghdad's markets reopen", "src": "B5-01", "tahun_src": "1258"},
+   {"blok": 7, "sisi": "bawah", "stem": 930, "x": 842, "w": 226, "h": 150, "y": 664, "fokus": [0.6, 0.5], "tanggal": "1258", "caption": "Tunis's caliph has no rival left", "src": "B7-02", "tahun_src": "1258"},
+   {"blok": 12, "sisi": "bawah", "stem": 1080, "x": 888, "w": 198, "h": 148, "y": 892, "fokus": [0.45, 0.45], "tanggal": "1259", "caption": "Daniel's men pull down their own walls", "src": "B12-09", "tahun_src": "1259"},
+   {"blok": 21, "sisi": "bawah", "stem": 1180, "x": 1110, "w": 140, "h": 164, "y": 664, "fokus": [0.8, 0.65], "tanggal": "1259", "caption": "A Georgian king flees west", "src": "B21-06", "tahun_src": "1259"},
+   {"blok": 23, "sisi": "bawah", "stem": 1340, "x": 1136, "w": 218, "h": 138, "y": 904, "fokus": [0.35, 0.6], "tanggal": "JUL 1260", "caption": "Samogitians break the knights at Durbe", "src": "B23-06", "tahun_src": "13 Jul 1260"},
+   {"blok": 22, "sisi": "bawah", "stem": 1462, "x": 1392, "w": 150, "h": 146, "y": 664, "fokus": [0.66, 0.5], "tanggal": "4 SEP 1260", "caption": "Montaperti: a flag goes down", "src": "B22-05", "tahun_src": "4 Sep 1260"},
+   {"blok": 17, "sisi": "bawah", "stem": 1594, "x": 1376, "w": 252, "h": 146, "y": 896, "fokus": [0.5, 0.5], "tanggal": "JUL 1261", "caption": "A secret way into Constantinople", "src": "B17-09", "tahun_src": "Jul 1261"},
+   {"blok": 24, "sisi": "bawah", "stem": 1878, "x": 1612, "w": 284, "h": 156, "y": 664, "fokus": [0.36, 0.6], "tanggal": "1264", "caption": "Ariq Böke surrenders to Kublai", "src": "B24-01", "tahun_src": "1264"},
+   {"blok": 25, "sisi": "bawah", "stem": 1914, "x": 1760, "w": 184, "h": 134, "y": 908, "fokus": [0.42, 0.5], "tanggal": "1251–1264", "caption": "The names stay on the tax lists", "src": "B25-12", "tahun_src": "1251–1264"}
+  ]
  }
 }

@@ -1,6 +1,12 @@
 # Changelog — data-sheets
 
 
+## [4.23.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: pembuat family tree episode 2 menolak episode lain.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [4.23.3] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

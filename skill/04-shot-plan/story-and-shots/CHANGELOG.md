@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.41.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: data episode pindah dari buat_blok ke profil; --kerja/--titipan/--profil lewat env.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [2.41.3] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

@@ -423,14 +423,14 @@ def _teks_tampil_beat(beat):
     return hasil
 
 
-def _cek_beat(beat, blok_id, temuan, warna_pihak):
+def _cek_beat(beat, blok_id, temuan, warna_pihak, plan=None):
     bid = beat.get('id') or beat.get('kode') or blok_id
     # Gate aturan terkunci 2026-12-27: ERROR, bukan WARN [TEST].
     _beat_gate = dict(beat)
     _beat_gate.setdefault('kode', bid)
     if str(blok_id or '').upper().startswith('PROLOG'):
         _beat_gate.setdefault('peran', 'rel-prolog')
-    for _gate, _msg in _cek_beat_aturan(_beat_gate):
+    for _gate, _msg in _cek_beat_aturan(_beat_gate, plan=plan):
         _temuan(temuan, 'ERROR', _gate, None, bid, _msg,
                 'Aturan terkunci mana yang dilanggar beat ini?')
     visual = beat.get('visual') or beat.get('jenis_visual')
@@ -787,7 +787,8 @@ def audit(plan):
         transisi_list = []
         for beat in beats:
             try:
-                transisi_list.append(_cek_beat(beat, bid, temuan, warna_pihak))
+                transisi_list.append(_cek_beat(beat, bid, temuan,
+                                                warna_pihak, plan))
             except Exception as e:
                 transisi_list.append(None)
                 _temuan(temuan, 'ERROR', 'audit-crash', None,

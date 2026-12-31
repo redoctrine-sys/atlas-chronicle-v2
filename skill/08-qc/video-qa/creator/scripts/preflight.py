@@ -498,7 +498,8 @@ def cek_beat(shots, pertanyaan=None, basis=1, prolog=True):
         # light, tahun merah saat berganti, landmark, kompas
         # world saja, inset/legend kondisional war/micro,
         # palet v4 sea hangat tolak sea biru/opsi B.
-        for _gate, _msg in _cek_beat_aturan(b, s):
+        for _gate, _msg in _cek_beat_aturan(
+                b, s, plan={'episode': EPISODE[0]}):
             add(kode, _gate, _msg, 'error')
         # aset
         if vis in ('still', 'data_sheet'):
@@ -1855,11 +1856,12 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
                            % (k, segmen_dir))
                 continue
             if k in adapter:
-                fail += ['%s %s' % g for g in periksa(beat, adapter[k], dek)]
+                fail += ['%s %s' % g for g in periksa(
+                    beat, adapter[k], dek, plan)]
             else:
                 tak.append('%s: tanpa beat adapter (--beat): gate aturan '
                            'tidak dijalankan' % k)
-            alasan = tak_diukur(beat, dek)
+            alasan = tak_diukur(beat, dek, adapter.get(k))
             if alasan:
                 tak.append('%s: %s' % (k, alasan))
             frames = _frame_segmen(seg, tmp)

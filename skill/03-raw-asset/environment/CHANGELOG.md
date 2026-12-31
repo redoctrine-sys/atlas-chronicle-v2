@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.48.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: penguasa dan aturan wilayah khusus dibaca dari berkas data episode.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [6.48.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

@@ -16,10 +16,16 @@ Base polos lama hanya dibaca dari luar repo (~/workspace/your_files/
 family-tree-layer/result/base.png) untuk panel perbandingan sheet; ia
 superseded dan tidak masuk repo sebagai model terkunci.
 Urutan tumpuk tetap: base-parch -> border -> tree -> portrait -> name-border.
+
+KHUSUS EPISODE 2 (silsilah Mongol 1257 tertanam): --episode/--plan episode
+lain ditolak. Episode lain: pohon_keluarga.py + JSON.
 """
 import hashlib, os, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+
+from khusus_episode2 import tolak_episode_lain
+tolak_episode_lain()
 
 W, H = 1920, 1080
 REPO = Path(__file__).resolve().parents[5]

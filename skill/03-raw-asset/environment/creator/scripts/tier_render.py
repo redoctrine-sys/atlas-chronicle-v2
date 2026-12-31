@@ -164,38 +164,15 @@ _ALIAS_TO_CANON.update({canon: canon for canon in NEGARA_ALIAS})
 # (nama di kalimat, pihak, tahun awal, tahun akhir). Hanya pihak
 # penguasa itu sendiri dan hanya pada tahun ia memegangnya; kota dan
 # "his army" tidak dihitung.
-PENGUASA = (
-    ("genghis khan", "mongol", 1206, 1227),
-    ("great khan", "mongol", 1206, 1294),
-    ("möngke", "mongol", 1251, 1259),
-    ("kublai", "mongol", 1251, 1294),
-    ("ariq böke", "mongol", 1259, 1264),
-    ("hulagu", "mongol", 1251, 1265),
-    ("hulagu", "ilkhanate", 1260, 1265),
-    ("berke", "golden-horde", 1257, 1266),
-    ("alghu", "chagatai", 1260, 1266),
-    ("rukn al-din", "nizari", 1255, 1256),
-    ("al-musta'sim", "abbasid", 1242, 1258),
-    ("the caliph", "abbasid", 1242, 1258),
-    ("qutuz", "mamluk", 1259, 1260),
-    ("baybars", "mamluk", 1260, 1277),
-    ("an-nasir", "ayyubid", 1236, 1260),
-    ("henry iii", "england", 1216, 1272),
-    ("alfonso", "castile", 1252, 1284),
-    ("manfred", "sicily", 1250, 1266),
-    ("alexander nevsky", "novgorod", 1252, 1263),
-    ("daniel", "galicia", 1238, 1264),
-    ("david", "georgia", 1245, 1293),
-    ("mindaugas", "lithuania", 1236, 1263),
-    ("michael", "nicaea", 1259, 1282),
-    ("baldwin", "latin", 1228, 1261),
-    ("balban", "delhi", 1249, 1287),
-    ("hetum", "cilicia", 1226, 1270),
-    ("bohemond", "antioch", 1252, 1275),
-    ("yuzbak", "bengal", 1251, 1257),
-)
-PENGUASA += tuple(tuple(x) for _ep, _isi in wilayah_perkiraan.tambahan(
+# Datanya di support/wilayah/episode-*.json (kunci "penguasa"), begitu juga
+# "berdiri" {pihak: tahun} dan "alih" [[pola, dari, ke]] (frasa yang
+# memindahkan sebutan satu pihak ke pihak lain).
+PENGUASA = tuple(tuple(x) for _ep, _isi in wilayah_perkiraan.tambahan(
     "penguasa") for x in _isi)
+BERDIRI = {c: t for _ep, _isi in wilayah_perkiraan.tambahan("berdiri")
+           for c, t in _isi.items()}
+ALIH = tuple(tuple(x) for _ep, _isi in wilayah_perkiraan.tambahan("alih")
+             for x in _isi)
 
 
 def _ada(frasa, teks):
@@ -207,15 +184,12 @@ def pemicu_pihak(pihak, teks, tahun=None):
     pada `tahun`); None bila tidak disebut. Tanpa tahun, nama penguasa
     tidak berlaku."""
     t = " ".join(str(teks or "").replace("\u2019", "'").split()).lower()
-    if pihak == "yuan" and isinstance(tahun, int) and tahun < 1271:
+    if isinstance(tahun, int) and tahun < BERDIRI.get(pihak, tahun):
         return None  # "the lands later called Yuan": belum ada pihaknya
-    # "Armenia" milik seorang raja = Armenia Kilikia (Hetum I); tanpa raja =
-    # Armenia Raya yang dihitung juru tulis Mongol. Dua wilayah berbeda.
-    raja = re.search(r"\bkings? of armenia\b|armenia, whose kings", t)
-    if pihak == "armenia" and raja:
-        return None
-    if pihak == "cilicia" and raja:
-        return raja.group(0)
+    for pola, dari, ke in ALIH:
+        m = re.search(pola, t) if pihak in (dari, ke) else None
+        if m:
+            return m.group(0) if pihak == ke else None
     for a in NEGARA_ALIAS.get(pihak, ()):
         if _ada(a, t):
             return a

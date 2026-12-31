@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Shot plan generik: RENCANA-VISUAL.json + VO -> shot manifest satu blok.
 
-  python -X utf8 buat_blok.py N --kerja FOLDER --titipan REPO-TITIPAN [--mode klip|uji] [--unduh]
+  python -X utf8 buat_blok.py N [--kerja FOLDER] [--titipan REPO-TITIPAN] [--mode klip|uji] [--unduh]
 
-FOLDER berisi naskah-v3.md, clio/cliopatria.geojson, peta/ (Natural Earth), dan
+Bawaan dari env: ATLAS_PROFIL, ATLAS_KERJA, ATLAS_TITIPAN (lalu kunci profil
+"titipan_repo"). Data episode: result/episode/README.md.
+
+FOLDER berisi naskah (kunci profil "naskah"), clio/cliopatria.geojson, peta/ (Natural Earth), dan
 menampung tiles/, vo/, gambar/, kerja-blok/. Aturan hasil: ../../model-blok.md.
 Catatan: adegan perang blok 4 (PERANG) masih khusus episode 2.
 
@@ -20,9 +23,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("blok", type=int)
 ap.add_argument("--mode", choices=("klip", "uji"), default="klip")
 ap.add_argument("--rencana")
-ap.add_argument("--profil", help="JSON profil episode (result/episode/); bawaan: Baghdad")
-ap.add_argument("--kerja", required=True)
-ap.add_argument("--titipan", required=True)
+ap.add_argument("--profil", help="JSON profil episode (result/episode/); bawaan: env ATLAS_PROFIL, lalu Baghdad")
+ap.add_argument("--kerja", help="folder kerja; bawaan: env ATLAS_KERJA")
+ap.add_argument("--titipan", help="clone repo titipan; bawaan: env ATLAS_TITIPAN, lalu profil titipan_repo")
 ap.add_argument("--repo", help="akar repo atlas yang ditulisi; bawaan: repo tempat skrip ini")
 ap.add_argument("--naskah")
 ap.add_argument("--audio", help="folder berisi senyap.wav dan masuk/")
@@ -30,12 +33,17 @@ ap.add_argument("--unduh", action="store_true", help="unduh tile DEM yang kurang
 ap.add_argument("--tanpa-fetch", action="store_true")
 a = ap.parse_args()
 
-M = pathlib.Path(a.kerja).resolve()
-REPO = pathlib.Path(a.repo).resolve() if a.repo else pathlib.Path(__file__).resolve().parents[5]
-TITIPAN = pathlib.Path(a.titipan).resolve()
-P = json.loads(pathlib.Path(a.profil or pathlib.Path(__file__).resolve().parents[2]
+P = json.loads(pathlib.Path(a.profil or os.environ.get("ATLAS_PROFIL") or pathlib.Path(__file__).resolve().parents[2]
                             / "result/episode/baghdad-1251-1264.json").read_text(encoding="utf-8"))
-KHUSUS = P.get("khusus") == "ep2-baghdad"  # tambalan yang hanya sah untuk episode 2
+REPO = pathlib.Path(a.repo).resolve() if a.repo else pathlib.Path(__file__).resolve().parents[5]
+_kerja = a.kerja or os.environ.get("ATLAS_KERJA")
+_titipan = a.titipan or os.environ.get("ATLAS_TITIPAN") or P.get("titipan_repo")
+if not _kerja or not _titipan:
+    ap.error("butuh --kerja (atau env ATLAS_KERJA) dan --titipan (atau env ATLAS_TITIPAN / profil titipan_repo)")
+M = pathlib.Path(_kerja).resolve()
+TITIPAN = (REPO / _titipan).resolve() if not a.titipan and not os.environ.get("ATLAS_TITIPAN") else pathlib.Path(_titipan).resolve()
+ASET = P["aset"]  # nama berkas aset dan data fakta
+KHUSUS = P.get("khusus") == "ep2-baghdad"  # adegan perang di kode ini hanya sah untuk episode 2
 SERAH = TITIPAN / P["titipan_serah"]
 NASKAH = pathlib.Path(a.naskah).resolve() if a.naskah else M / P["naskah"]
 TGL = P["tanggal_berkas"]
@@ -61,6 +69,7 @@ import render_panel_dem as rpd  # noqa: E402
 from buat_mask_wilayah import PETA_NAMA  # noqa: E402
 from tier_render import NEGARA_ALIAS, canonical_negara, pemicu_pihak, pemicu_rujukan  # noqa: E402
 import wilayah_perkiraan  # noqa: E402
+from tier_render import BERDIRI  # noqa: E402
 # luas perkiraan hanya dari file episode ini
 WILAYAH = wilayah_perkiraan.pilih({"episode_id": P["episode_id"]})
 import fakta_peta  # noqa: E402
@@ -143,7 +152,7 @@ for i in ids:
     if i in vo_src and not basi:
         ext = pathlib.PurePosixPath(vo_src[i]).suffix
         akar = pathlib.PurePosixPath(vo_src[i]).parts[1]  # folder versi (vo-v3.0.x), bukan folder blok: ralat tidak tertutup cache lama
-        src = ambil(vo_src[i], M / "vo" / ("" if akar == "vo-v3.0.0" else akar) / (i + ext))
+        src = ambil(vo_src[i], M / "vo" / ("" if akar == pathlib.PurePosixPath(P["titipan_vo"][0]).name else akar) / (i + ext))
         shutil.copy(src, rekam / (i + ext))
     elif basi and a.mode != "uji":
         pass  # sudah dicatat KURANG di atas
@@ -153,7 +162,7 @@ for i in ids:
              "anoisesrc=r=24000:a=0.004:d=%s" % d, "-ac", "1", "-b:a", "128k", str(rekam / (i + ".mp3"))])
         tebak("VO %s: PENGGANTI hening/desis %s dtk (uji)" % (i, d))
     else:
-        KURANG.append("VO %s belum ada di dari-muse/vo-v3.0.0" % i)
+        KURANG.append("VO %s belum ada di %s" % (i, P["titipan_vo"][0]))
 
 # ---------- rencana visual ----------
 RP = pathlib.Path(a.rencana) if a.rencana else SERAH / P["rencana_visual"]
@@ -184,24 +193,20 @@ def tambal(e):
         out["peta"] = dict(e.get("peta") or {}, **t["peta"])
     return out
 ENT = [tambal(e) for e in ENT]
-if KHUSUS:
-    # wash Armenia Kilikia untuk kalimat "raja Armenia" (rencana visual belum memuatnya)
-    ENT = [dict(e, peta=dict(e["peta"], wash=e["peta"]["wash"] + ["cilicia"])) if e["kode"] == "B4-07" else e for e in ENT]
-    for _i, _e in enumerate(ENT):  # B15-05: kartu Hetum dulu, peta saat "king of Armenia" diucapkan (still tidak bisa di-wash)
-        if _e["kode"] == "B15-05" and any(x["kode"] == "B15-04" for x in ENT):
-            _p = next(x for x in ENT if x["kode"] == "B15-04")["peta"]
-            ENT[_i+1:_i+1] = [{"kode": "B15-05b", "tampil": "peta", "tahun": 1259, "peta": dict(_p, wash=["cilicia"])}]
+# sisipan rencana dari profil, urutannya tetap: wash, salin peta, ganti entri, salin entri
+SIS = P.get("sisipan") or {}
+for _k, _w in (SIS.get("wash_tambah") or {}).items():
+    ENT = [dict(e, peta=dict(e["peta"], wash=e["peta"]["wash"] + _w)) if e["kode"] == _k else e for e in ENT]
+for _s in SIS.get("salin_peta") or []:  # entri peta baru memakai peta entri lain
+    for _i, _e in enumerate(ENT):
+        if _e["kode"] == _s["sesudah"] and any(x["kode"] == _s["dari"] for x in ENT):
+            _p = next(x for x in ENT if x["kode"] == _s["dari"])["peta"]
+            ENT[_i+1:_i+1] = [{"kode": _s["kode"], "tampil": "peta", "tahun": _s["tahun"], "peta": dict(_p, wash=list(_s["wash"]))}]
             break
-    # B25-05: Korea dan Inggris 129 derajat bujur terpisah, lebih lebar dari panel terbesar (120); satu peta per kalimat
-    def _peta(kode, pusat, ll, span, wil, wash, kota):
-        return {"kode": kode, "tampil": "peta", "tahun": 1260, "alasan": "Korea lalu Inggris",
-                "peta": {"pusat": pusat, "lonlat": ll, "span": span, "kota": kota, "wilayah": wil, "kapal": [], "wash": wash}}
-    ENT = [y for e in ENT for y in ([
-        _peta("B25-05", "KOREA", [127.3, 37], [64, 40], [["KOREA", [127.3, 37]]], ["goryeo"], []),
-        _peta("B25-05b", "ENGLAND", [-1.5, 52.8], [40, 24], [["ENGLAND", [-1.5, 52.8]]], ["england"], [["London", [-0.13, 51.51], "kota"]]),
-    ] if e["kode"] == "B25-05" else [e])]
-    # B4-10: kalimat kanal tetap lukisan, "At daybreak..." jadi peta perang (user 2026-12-31)
-    ENT = [y for e in ENT for y in ([e, dict(next(x for x in ENT if x["kode"] == "B4-07"), kode="B4-10b")] if e["kode"] == "B4-10" and any(x["kode"] == "B4-07" for x in ENT) else [e])]
+for _k, _baru in (SIS.get("ganti_entri") or {}).items():
+    ENT = [y for e in ENT for y in (json.loads(json.dumps(_baru)) if e["kode"] == _k else [e])]
+for _s in SIS.get("salin_entri") or []:
+    ENT = [y for e in ENT for y in ([e, dict(next(x for x in ENT if x["kode"] == _s["dari"]), kode=_s["kode"])] if e["kode"] == _s["sesudah"] and any(x["kode"] == _s["dari"] for x in ENT) else [e])]
 per = {}
 for e in ENT:
     k = baris_dari(e["kode"])
@@ -287,13 +292,10 @@ def kartu_baris(lid):
     return out
 
 # ---------- kota ----------
-FP = ENV / "kota/20261229-umum-environment-fakta-peta.json"
+FP = ENV / ASET["fakta_peta"]
 fakta = json.loads(FP.read_text(encoding="utf-8"))
 # nama negeri: label wilayah, tidak pernah pin kota
-BUKAN_KOTA = {"armenia", "korea", "bengal", "galicia", "samogitia", "lithuania", "norway", "iceland",
-              "georgia", "persia", "china", "iraq", "egypt", "syria", "poland", "england", "sicily",
-              "castile", "morocco", "mongolia", "russia", "kamarupa", "anatolia", "india", "tibet",
-              "caucasus", "western steppe", "assam (kamarupa)", "assam", "imereti"}
+BUKAN_KOTA = set(P["bukan_kota"])
 def kota_terdekat(ll, cerita):
     cerita = cerita.lower()
     calon = [(math.hypot((v["lonlat"][0] - ll[0]) * math.cos(math.radians(ll[1])), v["lonlat"][1] - ll[1]), n)
@@ -426,12 +428,14 @@ def daftar(f, manifest, siapa, alat, source, licence, status, jenis=None, gambar
 
 # tag "AI generated" bawaan gambar Muse (dilihat per pojok 2026-12-31); tanpa
 # deklarasi ini perender mencap pelat kedua di atasnya
-BERTAG_LAMA = ("b6-06-dewan-oxford", "b6-14-galangan")  # still bertag di luar penamaan -v3-
+BERTAG_LAMA = tuple(P.get("still_bertag_lama") or [])  # still bertag di luar penamaan -v3-
 KOTAK_LAMA = [1740, 1085, 2040, 1145]  # terlalu sempit untuk pelat gelap: sisa pelat tertinggal saat gerak
 sys.path.insert(0, str(RAW / "still/creator/scripts"))
+KOTAK_STILL = P.get("kotak_tag_khusus") or []
 def kotak_tag(nama, ukuran):
-    if "doquz-khatun-fullscreen" in nama and ukuran == (2560, 1440):
-        return [20, 14, 258, 78]
+    for x in KOTAK_STILL:
+        if x["nama"] in nama and ukuran == tuple(x["ukuran"]):
+            return list(x["kotak"])
     return [1720, 1062, 2040, 1145] if ukuran == (2048, 1152) else None
 
 @kunci()
@@ -442,7 +446,7 @@ def tandai_tag(manifest, f):
     if not k:
         return
     baku = k
-    if baku != [20, 14, 258, 78]:  # tag rendah tidak terbaca di kotak tinggi: pakai kotak sempit
+    if baku not in [x["kotak"] for x in KOTAK_STILL]:  # tag rendah tidak terbaca di kotak tinggi: pakai kotak sempit
         from still_pakai import label_di_gambar
         if label_di_gambar(im, baku):
             k = KOTAK_LAMA
@@ -470,13 +474,14 @@ def cari_still(nama, kode):
             return TITIPAN / nama
         if subprocess.run(["git", "-C", str(TITIPAN), "cat-file", "-e", "origin/main:" + nama], capture_output=True).returncode == 0:
             return ambil(nama, M / "gambar" / pathlib.PurePosixPath(nama).name)
+    KARTU = P["titipan_kartu"]
     # kartu tanpa halo (keputusan 2026-12-31) menang atas kartu lama
-    for p in sorted([p for p in pohon if p.startswith("dari-muse/kartu-tanpa-halo/")], reverse=True):
+    for p in sorted([p for p in pohon if p.startswith(KARTU + "/")], reverse=True):
         s_ = re.sub(r"-?tanpa-?halo", "", norm(p))
         if k and p.lower().endswith(EXT) and (s_ == k or s_.endswith(k) or k in s_):
             return ambil(p, M / "gambar" / ("tanpahalo-" + pathlib.PurePosixPath(p).name))
-    urut = [p for d in ("v3.2", "v3.1", "v3", "v2.11")
-            for p in sorted([p for p in pohon if p.startswith("dari-muse/gambar-%s/" % d)
+    urut = [p for d in P["titipan_gambar"] if d != KARTU
+            for p in sorted([p for p in pohon if p.startswith(d + "/")
                              and "/raw/" not in p], reverse=True)]
     def lokal_nama(p):  # nama lokal membedakan versi still bernama sama
         m = re.search(r"gambar-v3\.(\d)/", p)
@@ -491,7 +496,7 @@ def cari_still(nama, kode):
                 return f
     # nama diawali kode baris di folder gambar-v3.x blok ini
     for p in urut:
-        if re.search(r"gambar-v3(\.\d)?/blok%02d/" % N, p) and p.lower().endswith(EXT) and re.match(r"(?i)%s(?![0-9a-z])" % re.escape(kode), norm(p)):
+        if re.search(r"%s/blok%02d/" % (P["titipan_gambar_blok"], N), p) and p.lower().endswith(EXT) and re.match(r"(?i)%s(?![0-9a-z])" % re.escape(kode), norm(p)):
             return ambil(p, M / "gambar" / lokal_nama(p))
     return None
 def still_aset(nama, kode):
@@ -546,11 +551,12 @@ def cut(hub, alasan="info-baru"):
     return {"transisi_masuk": {"jenis": "cut", "hubungan": hub[:80], "alasan": alasan},
             "jangkar_mata": {"dari": "tengah", "ke": "tengah"}}
 
-SHIP = "20261226-umum-ship-single-generatif-alpha.png"
-LAUT = [("Mediterranean Sea", 18, 35), ("North Sea", 3, 56), ("Black Sea", 34, 43), ("Caspian Sea", 50.5, 42),
-        ("Persian Gulf", 51, 27), ("Red Sea", 38, 20), ("Arabian Sea", 65, 16), ("Bay of Bengal", 89, 15),
-        ("South China Sea", 114, 16), ("Yellow Sea", 123, 36), ("East Sea", 132, 39), ("Baltic Sea", 19, 57),
-        ("Atlantic Ocean", -15, 40), ("Atlantic Ocean", -20, 62)]
+SHIP = ASET["kapal"]
+LAUT = [tuple(x) for x in P["laut"]]
+BJ = P.get("banner_jejak") or {}
+SU = P.get("sungai_utama") or {}
+def sungai_utama_disebut(teks):
+    return re.findall(r"(?i)\b(%s)\b" % "|".join(map(re.escape, SU["nama"])), teks) if SU else []
 def laut_dekat(p):
     return min(LAUT, key=lambda l: math.hypot((l[1] - p[0]) * math.cos(math.radians(p[1])), l[2] - p[1]))[0]
 
@@ -634,8 +640,8 @@ def beat_data(kode, bagian, teks, e, durasi, cards, hub, lid):
     border = ["r1c1", "r1c5", "r2c1", "r2c3", "r2c4", "r2c5", "r3c3", "r3c4"][(N + len(kode)) % 8]
     return dasar(kode, [x[0] for x in bagian], teks, "data", durasi, cards, keluarga_data="peristiwa",
         kartu={"varian": "scroll", "border": border, "peletakan": "tengah",
-               "deskripsi": {"teks": isi, "sumber": d.get("sumber") or ["skill/01-script/script-forge/result/naskah v3.0.0 " + lid + " (kalimat naskah terkunci)"]}},
-        aset_ref="scroll-fact/20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png",
+               "deskripsi": {"teks": isi, "sumber": d.get("sumber") or ["skill/01-script/script-forge/result/naskah v%s " % P["versi_naskah"] + lid + " (kalimat naskah terkunci)"]}},
+        aset_ref=ASET["gulungan"],
         rute_aset="generate", furniture=["subtitle", "border"], fungsi_kalimat="peristiwa",
         inventaris_aset=inventaris({"data-sheets": pakai("scroll-fact " + border, "isi data"), "typography": pakai("judul+isi+subtitle", "scroll")}),
         catatan=(e.get("alasan") or "")[:300], teks_layar=[judul], **cut(hub))
@@ -679,15 +685,16 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
         else:
             wil.append((t, w[1]))
     nama_pin = {n.upper() for n, _ in kota}
-    if any(t == "GORYEO" for t, _ in wil):
-        wil = [w for w in wil if w[0] != "KOREA"]
+    for _pakai, _buang in (P.get("wilayah_ganda") or {}).items():
+        if any(t == _pakai for t, _ in wil):
+            wil = [w for w in wil if w[0] != _buang]
     wil = [w for w in wil if w[0] not in nama_pin]
     pusat_nama = p.get("pusat")
     if pusat_nama and str(pusat_nama).lower() in BUKAN_KOTA:
         pusat_nama = None
     ll = p.get("lonlat")
     if not ll:
-        ll = dict(kota).get(pusat_nama) or (kota[0][1] if kota else (p.get("wilayah") or [[0, [44.36, 33.31]]])[0][1])
+        ll = dict(kota).get(pusat_nama) or (kota[0][1] if kota else (p.get("wilayah") or [[0, P["pusat_baku"]]])[0][1])
     if pusat_nama and pusat_nama in fakta["kota"] and pusat_nama not in dict(kota):
         kota.append((pusat_nama, fakta["kota"][pusat_nama]["lonlat"]))
     if not kota:
@@ -784,13 +791,13 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
         (ROW[ids[ids.index(lid) - 1]] if lid in ids and ids.index(lid) else ROW.get(prev_last) or {}).get("teks_kanon") or "")
     for w in p.get("wash") or []:
         pid = str(w[0] if isinstance(w, list) else (w.get("pihak") if isinstance(w, dict) else w)).strip().lower().replace(" ", "-")
-        pid = {"horde": "golden-horde", "daiviet": "dai-viet", "marinid": "morocco"}.get(pid, pid)
+        pid = (P.get("alias_wash") or {}).get(pid, pid)
         rencana.append(pid)
         kata = pemicu_pihak(pid, teks, th_wash) or pemicu_rujukan(pid, teks, sebelum, th_wash)
         if not (PETA_NAMA.get(pid) or wilayah_perkiraan.fitur(pid, th_wash, WILAYAH)):
             dibuang.append({"pihak": pid, "alasan": "tidak ada poligon atau luas perkiraan untuk %d" % th_wash})
-        elif pid == "yuan" and th_wash < 1271:
-            dibuang.append({"pihak": pid, "alasan": "Yuan belum berdiri pada %d (1271)" % th_wash})
+        elif th_wash < BERDIRI.get(pid, th_wash):
+            dibuang.append({"pihak": pid, "alasan": "%s belum berdiri pada %d (%d)" % (pid.title(), th_wash, BERDIRI[pid])})
         elif durasi < 4.9:  # zoom 1,5 + tampil penuh 2 detik tidak muat
             dibuang.append({"pihak": pid, "alasan": "beat %.1f detik terlalu pendek untuk wash 2 detik" % durasi})
         elif kata is None:
@@ -837,7 +844,7 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
     labels[:] = [x for x in labels if x.get("teks") not in buang]
     for n, q in kota:
         uk, tinggi = ("besar", 58) if n == subjek else ("sedang", 30)
-        pins.append({"aset_ref": "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-%s.png" % uk, "teks": n, "lonlat": q,
+        pins.append({"aset_ref": ASET["pin_kota"] % uk, "teks": n, "lonlat": q,
                      "tinggi": tinggi, "kelas": kelas_kota(n), "set": "bersama", "gelombang": "regional", "bertahan": True})
     q_s = dict(kota)[subjek] if subjek in dict(kota) else ll
     lokal = {n for n, q in kota if ke <= 24 and n != subjek and n in isian and math.hypot(q[0] - q_s[0], q[1] - q_s[1]) < 3.2}
@@ -857,7 +864,7 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
         subjek = next((n for n, q in kota if di_semua(q)), subjek)
     for x in pins:  # tier pin mengikuti subjek akhir (Sonnet 7)
         uk, x["tinggi"] = ("besar", 58) if x["teks"] == subjek else ("sedang", 28) if x["teks"] in lokal else ("kecil", 22) if x["kelas"] == "kota-tambahan" else ("sedang", 30)
-        x["aset_ref"] = "20261226-umum-city-pin-pin-kota-bulat-generatif-alpha-%s.png" % uk
+        x["aset_ref"] = ASET["pin_kota"] % uk
     furn = ["label-kota", "label-wilayah", "label-sungai", "label-geografi", "city-pin", "tahun", "subtitle", "border"]
     if wil:
         furn.append("banner-nama")
@@ -880,19 +887,20 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
     pemicu = kata_pemicu(teks_l, [subjek, pusat_nama] + [n for n, _ in kota] + [t.title() for t, _ in wil])
     pn = pusat_nama or subjek
     bbox_akhir = panels[-1]["bbox"]
-    for x in re.findall(r"(?i)\b(Tigris|Euphrates)\b", teks):
+    for x in sungai_utama_disebut(teks):
         if x.title() in fakta.get("sungai", {}) and x.title() not in sungai_wajib:
             sungai_wajib.append(x.title())
     sungai_wajib += [n_ for n_ in fakta.get("sungai", {}) if n_ not in sungai_wajib and fakta_peta.disebut(n_, teks)]
-    if "Tigris" in sungai_wajib or (abs(ll[0] - 44.4) < 3 and abs(ll[1] - 33.3) < 3):
-        for n_ in ("Tigris", "Euphrates"):
+    if SU and (SU["nama"][0] in sungai_wajib or (abs(ll[0] - SU["pusat"][0]) < SU["radius"] and abs(ll[1] - SU["pusat"][1]) < SU["radius"])):
+        for n_ in SU["nama"]:
             if n_ not in sungai_wajib:
                 sungai_wajib.append(n_)
     for n_ in sungai_wajib:
         titik = fakta["sungai"][n_]["titik"]
         w_, s_, e_, n2 = bbox_akhir
         dalam = [t for t in titik if w_ + (e_ - w_) * .12 < t[0] < e_ - (e_ - w_) * .12 and s_ + (n2 - s_) * .2 < t[1] < n2 - (n2 - s_) * .15] or titik
-        sasaran = (ll[0] + (e_ - w_) * .14, ll[1] - (n2 - s_) * .1) if n_ == "Tigris" else (ll[0] - (e_ - w_) * .2, ll[1] + (n2 - s_) * .08)
+        gx, gy = (SU.get("geser_label") or {}).get(n_, (-.2, .08))
+        sasaran = (ll[0] + (e_ - w_) * gx, ll[1] + (n2 - s_) * gy)
         q_ = min(dalam, key=lambda t: math.hypot(t[0] - sasaran[0], t[1] - sasaran[1]))
         labels.append({"kelas": "sungai", "teks": n_ + " R.", "lonlat": q_, "set": "bersama"})
     w_, s_, e_, n2 = bbox_akhir
@@ -936,7 +944,7 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
     atribusi = "Map data: Cliopatria (Seshat Global History Databank), CC BY 4.0"
     if max(x["span_deg"] for x in panels) > SPAN_WORLD_FURNITURE_HILANG + 0.5:
         b["world_furniture"] = {"label-samudra": True, "graticule": True, "kompas": True,
-            "kompas_ref": "furniture/20261226-umum-environment-furniture-kompas-alpha.png", "label_samudra": [["ATLANTIC OCEAN", -35, 18], ["INDIAN OCEAN", 78, -18], ["PACIFIC OCEAN", -155, 8], ["ARCTIC OCEAN", 20, 72]], "atribusi": atribusi}
+            "kompas_ref": ASET["kompas"], "label_samudra": [list(x) for x in P["samudra"]], "atribusi": atribusi}
         b["furniture"] += ["kompas"]
     if washnya:
         penuh = round(mulai + lama + 0.8, 2)
@@ -950,7 +958,7 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
             if gab:
                 mr["gabung"] = gab
         b["identitas_pihak"] = [{"pihak": x, "cara": "banner-nama", "alasan": "disebut narasi baris ini"} for x in washnya
-                                if not (x == "mongol" and e.get("jejak"))]  # sudah dikenali dari banner kainnya
+                                if not (x == BJ.get("pihak") and e.get("jejak"))]  # sudah dikenali dari banner kainnya
         kira = {x: not PETA_NAMA.get(x) for x in washnya}
         b["deklarasi_warna"]["wash"] = [{"border": WASH_BORDER_DUNIA if kira[x] else border_untuk_frame_km(ke_km),
             "garis_temu": WASH_BORDER_DUNIA if kira[x] else garis_temu_untuk_frame_km(ke_km),
@@ -999,43 +1007,47 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
         i = next(i for i, w in enumerate(semua) if kata.lower() in w)
         return round(kt[i]["mulai_s"] if i < len(kt) else UNIT[lid]["durasi_dtk"] * i / len(semua), 2)
     q_s = dict(kota).get(subjek, ll)
-    if KHUSUS and ke <= 40 and 30 <= q_s[0] <= 60 and 26 <= q_s[1] <= 43:
-        lapis, bb = ("dekat", [36, 29, 52, 38]) if ke <= 12 and 36 <= q_s[0] <= 52 and 29 <= q_s[1] <= 38 else ("luas", [30, 26, 60, 43])
-        lama_ = th >= 1260  # Raqqa reruntuhan: ruas lewat sana dibuang
-        awalan_ = "20261231-baghdad1260" if lama_ else "20261229-baghdad"  # gate: nama berkas memuat slug wilayah
-        luas_, dekat_ = (awalan_ + "-environment-road-zoom-%s-alpha.png" % z_ for z_ in ("luas", "dekat"))
+    J = P.get("jalan")
+    def di_dalam(q, k):
+        return k[0] <= q[0] <= k[2] and k[1] <= q[1] <= k[3]
+    if J and ke <= J["maks_span"] and di_dalam(q_s, J["cakupan"]):
+        lapis, bb = ("dekat", J["dekat"]["bbox"]) if ke <= J["dekat"]["maks_span"] and di_dalam(q_s, J["dekat"]["cakupan"]) else ("luas", J["luas_bbox"])
+        v_ = next(v for v in J["versi"] if th >= v["sejak"])  # urut dari yang terbaru
+        luas_, dekat_ = (v_["awalan"] + "-environment-road-zoom-%s-alpha.png" % z_ for z_ in ("luas", "dekat"))
         b["jalan"] = {"aset_ref": "road/" + (dekat_ if lapis == "dekat" else luas_), "bbox": bb, "set": "bersama"}
         if p.get("jalan_sorot"):
             b["jalan"]["sorot"] = [{"dari": d_, "ke": k_, "kata_pemicu": w_} for d_, k_, w_ in p["jalan_sorot"]]
         b["furniture"].append("road")
         b["data_blok"].pop("jalan_tidak_ada", None)
-        b["data_blok"].update(wilayah="baghdad1260" if lama_ else "baghdad", sumber_jalan=[luas_, dekat_])
+        b["data_blok"].update(wilayah=v_["wilayah"], sumber_jalan=[luas_, dekat_])
         b["inventaris_aset"]["environment"].setdefault("sublayer", {})["jalan"] = {"status": "dipakai", "ref": b["jalan"]["aset_ref"]}
     air = re.search(r"(?i)\b(water|canals?|banks?|flood(?:ed)?)\b", teks)
     if e.get("sungai_padam"):
         b["sungai_padam"] = e["sungai_padam"]
-    elif air and not re.search(r"(?i)\b(Tigris|Euphrates)\b", teks) and "Tigris" in sungai_wajib:
+    elif air and SU and not sungai_utama_disebut(teks) and SU["nama"][0] in sungai_wajib:
         kata_ = air.group(0)
         if saat(kata_) > b["durasi_detik"] - 1.8:  # sorot harus sempat terlihat: mulai dari kata sebelumnya
             kata_ = next((w_ for w_ in reversed(re.findall(r"[A-Za-z]{5,}", teks)) if saat(w_) <= b["durasi_detik"] - 1.8), kata_)
-        b["sungai_sorot"] = [{"sungai": n_, "kata_pemicu": kata_, "durasi_detik": 1.0} for n_ in ("Tigris", "Euphrates") if n_ in sungai_wajib]
-    if e.get("jejak"):  # banner-label-rules "Banner kain": pasukan bergerak jauh di peta lebar
-        B_ = "20261227-baghdad-banner-label-banner-mongol-swallowtail-layer"
+        b["sungai_sorot"] = [{"sungai": n_, "kata_pemicu": kata_, "durasi_detik": 1.0} for n_ in SU["nama"] if n_ in sungai_wajib]
+    if e.get("jejak") and not BJ:
+        KURANG.append("%s: rencana memakai jejak tetapi profil tidak punya banner_jejak" % kode)
+    elif e.get("jejak"):  # banner-label-rules "Banner kain": pasukan bergerak jauh di peta lebar
+        PJ = BJ["pihak"]
         b["pasukan"] = []
         for i_, j_ in enumerate(e["jejak"]):
             titik = {s_: {"jenis": j_[s_][0], "nama": j_[s_][1], "lonlat": j_[s_][2]} for s_ in ("dari", "ke")}
-            b["pasukan"].append({"gerak": True, "pihak": "mongol", "unit_id": j_.get("unit") or "mongol-%d" % i_, "wujud": "banner",
-                "banner": {"coa_id": "shield-mongol-flag-coa", "checklist_coa": True, "sumber_coa": "coa", "bentuk": "swallowtail", "coa_centered": True, "margin_px": 29,
-                           "layer1_ref": "banner-label/result/" + B_ + "1-base-alpha-uji-v0.1.0.png", "layer2_ref": "banner-label/result/" + B_ + "2-coa-alpha-uji-v0.1.0.png"},
+            b["pasukan"].append({"gerak": True, "pihak": PJ, "unit_id": j_.get("unit") or "%s-%d" % (PJ, i_), "wujud": "banner",
+                "banner": {"coa_id": BJ["coa_id"], "checklist_coa": True, "sumber_coa": "coa", "bentuk": "swallowtail", "coa_centered": True, "margin_px": 29,
+                           "layer1_ref": BJ["layer1_ref"], "layer2_ref": BJ["layer2_ref"]},
                 "posisi": {"lonlat": titik["dari"]["lonlat"], "tinggi": 150},
                 "jejak": dict(titik, kata_pemicu=j_["kata"], warna_rgb=[150, 45, 35])})
-        # lane A §2.6: plakat nama Mongol di samping banner kainnya = dobel
-        b["labels"] = [x for x in b["labels"] if (x.get("banner_nama") or {}).get("party") != "mongol"]
+        # lane A §2.6: plakat nama pihak di samping banner kainnya = dobel
+        b["labels"] = [x for x in b["labels"] if (x.get("banner_nama") or {}).get("party") != PJ]
         sisa_ = [x["teks"] for x in b["labels"] if x["kelas"] == "negara"]
         b["data_blok"]["label_wilayah_wajib"] = [x for x in b["data_blok"]["label_wilayah_wajib"] if x in sisa_]
         b["data_blok"]["label_wilayah_koordinat"] = {k_: v_ for k_, v_ in b["data_blok"]["label_wilayah_koordinat"].items() if k_ in sisa_}
-        b["inventaris_aset"]["banner-label"] = pakai("banner kain mongol + jejak", "pasukan bergerak", ke_km)
-        b["inventaris_aset"]["coa"] = pakai("coa/result (PARTIES): mongol", "lambang banner kain", ke_km)
+        b["inventaris_aset"]["banner-label"] = pakai("banner kain %s + jejak" % PJ, "pasukan bergerak", ke_km)
+        b["inventaris_aset"]["coa"] = pakai("coa/result (PARTIES): " + PJ, "lambang banner kain", ke_km)
         b["furniture"].append("banner")
     if e.get("kartu_peta"):
         k_ = dict(e["kartu_peta"])
@@ -1178,13 +1190,13 @@ if JEDA:
     if q:
         m = re.search(r'"([^"]+)"', q["label"])
         teks_q = m.group(1) if m else q["label"]
-        sumber_q = "A survivor of Bukhara, on the Mongol attack of 1220. Recorded by Juvayni." if "Bukhara" in q["label"] else q["label"].split(":")[0].strip("[")
+        sumber_q = next((v for k, v in (P.get("sumber_kutipan") or {}).items() if k in q["label"]), q["label"].split(":")[0].strip("["))
         hening = sum(m_["durasi_dtk"] for m_ in JEDA if m_["jenis"] == "silence")
         # gate menghitung jeda hening+kutipan sebagai bagian durasi baris JN: kartu kutipan ikut memakai baris itu
         beats[0]["vo_potongan"] = True
         beats.append({"kode": "B%d-Q" % N, "baris": [lid0], "vo": T[lid0].split()[-1], "vo_potongan": True, "peran": "data", "keluarga_data": "peristiwa", "kartu": {"varian": "quote"},
             "durasi_detik": hening + q["durasi_dtk"], "kutipan": {"teks": teks_q, "sumber": sumber_q, "hening_detik": hening},
-            "aset_ref": "rel-background/20261226-umum-rel-timeline-rel-background-parchment-polos.webp", "rute_aset": "pakai-ulang",
+            "aset_ref": ASET["latar_kutipan"], "rute_aset": "pakai-ulang",
             "fallback": 0, "efek": [], "teks_layar": [], "subtitle_kartu": [], "deklarasi_warna": {}, "furniture": ["border"],
             "fungsi_kalimat": "peristiwa", "lag_cut_detik": 0.5, "lag_detik": 0,
             "aksi_cerita": {"pelaku": "saksi", "tindakan": "bersaksi", "sasaran": "serangan", "akibat": "jeda babak"},
@@ -1238,28 +1250,28 @@ for u in gab:
     run_still = run_still + 1 if u[1].get("tampil") == "still" else 0
     if run_still > 3:
         tebak("%s: still ke-%d berturut-turut (batas 3)" % (u[0], run_still))
-# adegan perang blok 4 (user 2026-12-31): denah war/micro + blok pasukan dari manifest blok04 v1.0.0
-PERANG = {"B4-10b": "B4-11b", "B4-07": "B4-07", "B4-08": "B4-09b", "B4-11": "B4-12", "B4-14": "B4-15"}
-_PERANG_FILE = SK / "04-shot-plan/story-and-shots/result/shot-manifest/20261229-baghdad-story-and-shots-shot-manifest-blok04-v1.0.0.json"
+# adegan perang (user 2026-12-31): denah war/micro + blok pasukan dari manifest lama
+WAR = (P.get("perang") or {}) if KHUSUS else {}
+PERANG = WAR.get("adegan") or {}
 def pakai_perang(baru, lama_kode):
-    d = json.loads(_PERANG_FILE.read_text(encoding="utf-8"))
+    d = json.loads((SK / WAR["manifest"]).read_text(encoding="utf-8"))
     lama = next(x for x in (d.get("beats") or d.get("beat")) if x["kode"] == lama_kode)
     for k in ("kode", "baris", "vo", "vo_potongan", "durasi_detik", "subtitle_kartu", "vo_mulai_detik", "vo_sebelum"):
         if k in baru:
             lama[k] = baru[k]
         elif k == "vo_potongan":
             lama.pop(k, None)
-    ganti_kata = {"B4-11b": ("attacked", "destroyed"), "B4-12": ("siege", "walls"), "B4-15": ("opened its gates", "looted")}.get(lama_kode)
+    ganti_kata = WAR["ganti_kata"].get(lama_kode)
     teks_ = json.dumps(lama, ensure_ascii=False).replace("'not Mongol'", "'Christians'").replace('"not Mongol"', '"Christians"')
     if ganti_kata:  # kata pemicu pasukan harus ada di VO naskah v3
         teks_ = teks_.replace('"%s"' % ganti_kata[0], '"%s"' % ganti_kata[1])
-    perang_ = "war-map/20261225-baghdad-environment-war-map-base-350-baghdad"
+    perang_ = WAR["peta_perang"]
     if perang_ + ".webp" in teks_:  # 1920x1088 bukan 16:9: potong 4 px atas-bawah
         hasil_ = ENV / (perang_ + "-169.webp")
         if not hasil_.is_file():
             from PIL import Image as _I
             _I.open(ENV / (perang_ + ".webp")).crop((0, 4, 1920, 1084)).save(hasil_, lossless=True)
-        daftar(hasil_, MANI_ENV, "Claude Sonnet", "potong 16:9", "war map Baghdad 350 km", "potongan UJI", "test — potongan 16:9, belum vonis", jenis="polos")
+        daftar(hasil_, MANI_ENV, "Claude Sonnet", "potong 16:9", WAR["sumber_peta_perang"], "potongan UJI", "test — potongan 16:9, belum vonis", jenis="polos")
         teks_ = teks_.replace(perang_ + ".webp", perang_ + "-169.webp")
     lama = json.loads(teks_.replace('"Georgians and Armenians"', '"Christians"'))  # nama legend harus muat di plakat
     for u in lama.get("pasukan") or []:
@@ -1276,13 +1288,13 @@ def pakai_perang(baru, lama_kode):
             u["posisi"] = {"lonlat": [44.402, 33.3505], "dari_lonlat": [44.426, 33.3505]}
         if lama_kode == "B4-09b" and u["pihak"] == "abbasid":  # keluar kota dari barat laut, tidak menimpa nama
             u["posisi"] = {"lonlat": [44.02, 33.6], "dari_lonlat": [44.1, 33.54]}
-    mikro_ = "micro-map/20261225-baghdad-environment-micro-map-base-20-denah-baghdad"
+    mikro_ = WAR["denah_mikro"]
     if lama["zoom"]["jenis"] == "micro":  # versi Muse v2: sisi kanan yang ditarik sudah dilukis ulang
         v2_ = ENV / (mikro_ + "-v2.webp")
         if not v2_.is_file():
             from PIL import Image as _I
-            _I.open(M / "muse-v2/micro-20-baghdad-v2-UJI.png").convert("RGB").save(v2_, lossless=True)
-        daftar(v2_, MANI_ENV, "Muse", "media.image_gen", "micro map Baghdad 20 km v2", "atlas-titipan 455d9aa", "test — UJI, belum vonis", jenis="polos")
+            _I.open(M / WAR["denah_mikro_v2"]).convert("RGB").save(v2_, lossless=True)
+        daftar(v2_, MANI_ENV, "Muse", "media.image_gen", WAR["sumber_denah_mikro"], WAR["asal_denah_mikro"], "test — UJI, belum vonis", jenis="polos")
         lama = json.loads(json.dumps(lama, ensure_ascii=False).replace(mikro_ + ".webp", mikro_ + "-v2.webp"))
     if lama["zoom"]["jenis"] == "war":
         for u in lama.get("pasukan") or []:
@@ -1336,7 +1348,7 @@ for j, (kode, e, bagian) in enumerate(gab):
     # potongan kedua tanpa vo_mulai_detik: gate dan renderer membacanya dari kartu pertama
     if lead != 0.3 and not b.get("vo_potongan"):
         b["vo_mulai_detik"] = 0.0
-    if KHUSUS and N == 4 and b["kode"] in PERANG:
+    if N == WAR.get("blok") and b["kode"] in PERANG:
         b = pakai_perang(b, PERANG[b["kode"]])
     # peta sesudah peta: kamera menyambung bila bingkai awalnya bingkai akhir sebelumnya
     s_ = beats[-1] if beats else None
@@ -1402,7 +1414,7 @@ plan = {**HEAD, "fps": 24,
         "vo_manifest": vom_repo.relative_to(REPO).as_posix(), "aset_manifest": ref5["aset_manifest"], "baris_wajib": ids,
         "rel_checklist": dict(ref5["rel_checklist"], **({"map": "pending", "pending_skipper": True}
                                                     if any(x.get("peran") == "rel" and x.get("peta_jenis") in ("still", "data") for x in beats)
-                                                    else {"map": "pass"})), "jn_hening": [], "catatan": "UJI v3.0.0, dari RENCANA-VISUAL.json", "beats": beats}
+                                                    else {"map": "pass"})), "jn_hening": [], "catatan": "UJI v%s, dari RENCANA-VISUAL.json" % P["versi_naskah"], "beats": beats}
 (KB / "tebakan.txt").write_text("\n".join(TEBAK) + "\n", encoding="utf-8")
 for t in TEBAK:
     print("TEBAK", t)
@@ -1464,7 +1476,7 @@ if r.returncode:
 shutil.copy(vom, vom_repo)
 # suara [UJI]: satu lagu tenang menutup seluruh blok
 idx = list(range(1, len(ids) + 1))
-json.dump({"skema": "peta-suara/1", "episode": 2, "blok": N, "versi": "uji-1", "status": "UJI",
+json.dump({"skema": "peta-suara/1", "episode": P["episode"], "blok": N, "versi": "uji-1", "status": "UJI",
     "adegan": [{"id": "E1", "baris": idx, "emosi": "tenang, waspada", "kekuatan": 2, "alasan": "UJI: satu adegan"}],
     "musik": [{"id": "M1", "aset": "bgm07" if N % 2 else "bgm03", "adegan": ["E1"], "mulai": "BLOK", "selesai": "BLOK@akhir",
                "masuk_s": 1.5, "keluar_s": 3.0, "frasa": "dari awal lagu", "lengkung": [{"titik": "BLOK", "lu": 0}, {"titik": "BLOK@akhir", "lu": 0}]}],

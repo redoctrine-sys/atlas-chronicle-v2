@@ -263,6 +263,9 @@ and `...-collage-gabungan-v1.2.0.png`. Naskah v3.0.0 memakai v1.7.0
   --gabungan eksplisit. Segmen video prolog (hold +
   match-zoom) dirender jalur 05 di atas, bukan script
   bukti zoom lama.
+  `ref` dan `alpha` memilih episode lewat `--data`/`--plan`/
+  `--episode` (`ref` butuh kunci `referensi` di data episode);
+  script zoom riwayat KHUSUS EPISODE 2, menolak episode lain.
 - Acuan gaya awal Behance "Urban Lab. Millenium Mills";
   lisensinya NOT verified, hanya inspirasi tata letak.
 - Still-card Baghdad [TEST pending Skipper] gambarnya

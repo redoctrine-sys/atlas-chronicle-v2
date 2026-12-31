@@ -1,6 +1,12 @@
 # Changelog — rel-timeline
 
 
+## [1.14.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: ref, alpha, dan zoom_ke_world menerima --data/--plan/--episode.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [1.14.3] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

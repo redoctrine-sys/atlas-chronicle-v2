@@ -374,7 +374,10 @@ KODE_LOCKED = {'garnisun-diam-digambar', 'inset-di-atas-still',
                'environment_persen', 'subtitle_light',
                'tahun_merah', 'landmark', 'furniture_zoom',
                'palet_v4', 'panel-region-superseded',
-               'wash-tidak-terbaca', 'sonnet_1_9'}
+               'wash-tidak-terbaca', 'sonnet_1_9',
+               # [LOCKED 2026-12-27] video-qa-rules; sebelumnya turun jadi WARN
+               'wash_bentuk', 'furniture_tunggal', 'sfx_terpasang',
+               'transisi_timing_vo', 'wash_warna'}
 WARNA_PIHAK = {'mongol': (168, 52, 42), 'abbasid': (45, 105, 185)}
 
 

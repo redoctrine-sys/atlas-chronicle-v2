@@ -718,7 +718,7 @@ def audio_used(man, base):
             problems.append("audio.bed object lacks file")
         else:
             used_files.append(("bed", bed_file))
-    elif audio.get("peta_suara"):
+    if audio.get("peta_suara"):  # ikut dicampur walau ada bed/beds
         # musik per emosi adegan (campur_suara.py) [TEST 2026-12-29]
         try:
             peta = json.loads(resolve(audio["peta_suara"]).read_text(
@@ -754,7 +754,7 @@ def audio_used(man, base):
                     used_files.append((f"peta_suara {c['id']}", str(q)))
         except (OSError, KeyError, ValueError, TypeError) as e:
             problems.append(f"audio.peta_suara/katalog tidak terbaca: {e}")
-    elif not gate0_ok:
+    elif beds is None and not bed and not gate0_ok:
         problems.append("no audio bed (audio.bed / audio.beds[]) and "
                         "no written Gate 0 decision; bed is required "
                         "or its absence is decided in writing")

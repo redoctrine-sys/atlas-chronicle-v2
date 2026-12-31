@@ -1,6 +1,12 @@
 # Changelog — coa
 
 
+## [1.2.3] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: ambil_coa tidak membuang entri MANIFEST lama saat unduhan gagal.
+- Why: audit kode 2026-12-31.
+
 ## [1.2.2] - 2026-12-28
 
 - Who: Kowalski lane A, review Sonnet raw asset 1-5 (main 2f541d0), vonis Skipper 2026-12-28 18:42 WIB "Perbaiki". Tanpa push.

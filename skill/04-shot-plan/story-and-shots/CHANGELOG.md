@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.41.1] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: buat_blok: rekaman VO basi ditolak di mode klip (dulu diganti desis); kota baru ditulis belum-dicek.
+- Why: audit kode 2026-12-31.
+
 ## [2.41.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

@@ -1,5 +1,11 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.2] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: Musik peta_suara diperiksa lisensinya walau ada bed; perintah rakit wajib menyebut episode; credits.py --video tidak lagi crash.
+- Why: audit kode 2026-12-31.
+
 ## [2.20.1] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

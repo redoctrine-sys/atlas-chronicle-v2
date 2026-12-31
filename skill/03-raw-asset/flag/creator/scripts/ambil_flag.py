@@ -88,7 +88,20 @@ def finish(records):
         "source_page": r["source_page"], "licence": r["licence"],
         "status": STATUS,
     } for r in sorted(ok, key=lambda r: r["file"])]
-    (RESULT / "MANIFEST.json").write_text(
+    path = RESULT / "MANIFEST.json"
+    if not ok:
+        print("tidak ada unduhan yang berhasil; MANIFEST tidak diubah")
+        return 1
+    # entri lama tidak pernah dibuang: yang gagal/hilang di sumber tetap,
+    # dan status (mis. locked) entri lama dipertahankan
+    lama = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+    gabung = {m["name"]: m for m in lama}
+    for m in manifest:
+        if m["name"] in gabung and gabung[m["name"]].get("status"):
+            m["status"] = gabung[m["name"]]["status"]
+        gabung[m["name"]] = m
+    manifest = [gabung[n] for n in sorted(gabung)]
+    path.write_text(
         json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"ok {len(ok)}  gagal {len(gagal)}")
     for r in gagal:

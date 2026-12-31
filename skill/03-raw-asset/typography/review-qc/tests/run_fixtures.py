@@ -3,7 +3,7 @@
 import copy, json, os, subprocess, sys, tempfile
 HERE=os.path.dirname(os.path.abspath(__file__))
 CHECK=os.path.join(os.path.dirname(os.path.dirname(HERE)),"review-qc","scripts","typography_check.py")
-GOOD={'id': 'TYPO-001', 'element': 'subtitle', 'font': 'Alegreya', 'status': 'LOCKED', 'licence_status': 'ofl-1.1', 'size_px_1080p': 24, 'path': 'fonts/Alegreya-VF.ttf', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+GOOD={'id': 'TYPO-001', 'element': 'subtitle', 'font': 'Alegreya', 'status': 'LOCKED', 'licence_status': 'ofl-1.1', 'size_px_1080p': 28, 'path': 'fonts/Alegreya-VF.ttf', 'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
 SECOND=None
 ITEMS=[GOOD]+([SECOND] if SECOND else [])
 fails=[]
@@ -76,7 +76,7 @@ rc,out=run([bad]); cek("Cormorant Garamond is not Cormorant SC",rc==1,out)
 bad=copy.deepcopy(GOOD); bad["path"]="plaque/20261226-umum-typography-plaque-opus-isi-legend-alpha.png"
 rc,out=run([bad]); cek("aset legend di typography FAIL pindah environment",rc==1 and "rumahnya environment" in out,out)
 bad=copy.deepcopy(GOOD); bad["size_px_1080p"]=40
-rc,out=run([bad]); cek("locked subtitle size enforced",rc==1 and "24px" in out,out)
+rc,out=run([bad]); cek("locked subtitle size enforced",rc==1 and "28px" in out,out)
 # slots coverage + assets-dir hash proof
 with tempfile.NamedTemporaryFile("w",suffix=".json",delete=False) as f:
     json.dump({"slot_ids":["NOPE-404"]},f); slots=f.name

@@ -34,7 +34,7 @@ def main():
         if not entry["status"].startswith("locked"):
             fails.append(f"{name}: status not locked")
         if open(path, "rb").read(64).startswith(b"version https://git-lfs"):
-            print(f"NOT MEASURED alpha {name}: file masih pointer LFS")
+            fails.append(f"{name}: NOT MEASURED, file masih pointer LFS (git lfs pull)")
             continue
         from PIL import Image
         im = Image.open(path)

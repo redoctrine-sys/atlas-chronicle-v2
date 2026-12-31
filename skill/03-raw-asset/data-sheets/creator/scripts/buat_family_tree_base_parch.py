@@ -17,7 +17,7 @@ family-tree-layer/result/base.png) untuk panel perbandingan sheet; ia
 superseded dan tidak masuk repo sebagai model terkunci.
 Urutan tumpuk tetap: base-parch -> border -> tree -> portrait -> name-border.
 """
-import hashlib, os
+import hashlib, os, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -47,6 +47,19 @@ def ital(size):
 
 def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()[:12]
+
+# ---------- jaga aset: semua masukan ada dan keluaran belum ada ----------
+KELUARAN = (LAYERDIR / f"{PREFIX}-layer-base-parch.png",
+            LAYERDIR / f"{PREFIX}-hasil-akhir.png", SHEET)
+MASUKAN = [PARCH, OLD_BASE] + [LAYERDIR / f"{PREFIX}-layer-{n}.png"
+                              for n in ("border", "tree", "portrait", "name-border")]
+hilang = [str(p) for p in MASUKAN if not p.is_file()]
+if hilang:
+    raise SystemExit("masukan tidak ada, tidak menulis apa pun: " + ", ".join(hilang))
+ada = [p.name for p in KELUARAN if p.exists()]
+if ada and "--timpa" not in sys.argv:
+    raise SystemExit("keluaran sudah ada (bisa terkunci), tidak ditimpa: %s. "
+                     "Pakai --timpa hanya bila user memintanya." % ", ".join(ada))
 
 # ---------- base parch: satu lembar utuh, resize saja ----------
 parch = Image.open(PARCH).convert("RGB")

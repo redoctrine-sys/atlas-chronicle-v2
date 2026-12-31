@@ -8,7 +8,10 @@ import numpy as np
 from PIL import Image
 ap = argparse.ArgumentParser(); ap.add_argument('ref'); ap.add_argument('new'); ap.add_argument('--mean-max', type=float, default=0.5); ap.add_argument('--px-share', type=float, default=0.2); ap.add_argument('--shift-tol', type=int, default=0, help='cross-environment mode: a pixel counts as different only if NO pixel within +-N px in the other image is within 24 levels (absorbs font hinting / anti-alias shifts; a missing or moved label still shows)')
 a = ap.parse_args(); bad = 0
-for f in sorted(glob.glob(os.path.join(a.ref, 'f*.png'))):
+acuan = sorted(glob.glob(os.path.join(a.ref, 'f*.png')))
+if not acuan:
+    print('RESULT FAIL: tidak ada f*.png di', a.ref); sys.exit(2)
+for f in acuan:
     n = os.path.join(a.new, os.path.basename(f))
     if not os.path.exists(n): print('MISSING', os.path.basename(f)); bad += 1; continue
     A = np.asarray(Image.open(f).convert('RGB'), np.int16); B = np.asarray(Image.open(n).convert('RGB'), np.int16)

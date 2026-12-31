@@ -100,7 +100,7 @@ def main(argv):
                 fails.append(f"{ident} font outside locked families (Alegreya/Cormorant SC/Italianno)")
             if "sans" in str(it.get("font","")).lower() and (el.startswith("legend") or el.startswith("inset") or el.startswith("subtitle")):
                 fails.append(f"{ident} Alegreya Sans superseded for ep2+ legend/inset")
-            sizes={"subtitle":24,"legend-title":19,"legend-label":18,"inset-tab":15,"act-title":31}
+            sizes={"subtitle":28,"legend-title":19,"legend-label":18,"inset-tab":15,"act-title":31}
             if el in sizes and it.get("size_px_1080p")!=sizes[el]:
                 fails.append(f"{ident} locked size for {el} is {sizes[el]}px")
 

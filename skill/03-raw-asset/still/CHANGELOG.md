@@ -1,6 +1,12 @@
 # Changelog — still
 
 
+## [4.11.2] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: Pemeriksa menerima label_ai{teks} sesuai aturan.
+- Why: audit kode 2026-12-31.
+
 ## [4.11.1] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

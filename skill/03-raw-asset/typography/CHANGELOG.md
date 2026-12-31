@@ -1,5 +1,11 @@
 # Changelog — typography
 
+## [4.11.2] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: Pemeriksa subtitle 28 px sesuai aturan (dulu 24).
+- Why: audit kode 2026-12-31.
+
 ## [4.11.1] - 2026-12-28
 
 - Who: Claude Sonnet, vonis Skipper 2026-12-28 20:27 WIB persis: "Untuknsisa asset. Aku minta sonnet terapkan saja sesuai rekomendasinya. Pastikan ukuran dari asset yang berupa icon seperti ship itu proporsional terhadsp frame. Dan juga aturan rel timeleine sebagai pembuka block dengan model transisi sama dengan ketika prolog." Tanpa commit/push.

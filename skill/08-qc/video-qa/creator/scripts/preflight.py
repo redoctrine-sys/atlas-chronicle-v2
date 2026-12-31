@@ -1863,7 +1863,11 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
                             fail.append('%s@%s UKURAN_FRAME: %s'
                                         % (k, label, im.size))
                     continue
-                for t in qc_frame(f, level=level, blok=blok,
+                # label wajib bawaan (Baghdad) hanya milik episode 2
+                wajib = beat.get('label_wajib')
+                if wajib is None and plan.get('episode', 2) != 2:
+                    wajib = []
+                for t in qc_frame(f, level=level, blok=blok, label_wajib=wajib,
                                   frame_id='%s@%s' % (k, label),
                                   log_path=os.path.join(
                                       segmen_dir, nama_log_qc(blok))):

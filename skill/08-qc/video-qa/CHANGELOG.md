@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.26.1] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: Empat gate terkunci dan wash_warna tidak lagi turun jadi WARN; compare_frames tanpa frame acuan = FAIL; label Baghdad hanya wajib di episode 2.
+- Why: audit kode 2026-12-31.
+
 ## [1.26.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

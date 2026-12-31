@@ -1,5 +1,11 @@
 # Changelog — flag
 
+## [2.4.4] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: ambil_flag tidak membuang entri MANIFEST lama saat unduhan gagal; test_ambil_manifest.
+- Why: audit kode 2026-12-31.
+
 ## [2.4.3] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

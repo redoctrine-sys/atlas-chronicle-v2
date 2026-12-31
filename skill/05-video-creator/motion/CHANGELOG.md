@@ -2,6 +2,12 @@
 
 
 
+## [1.48.1] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: render_blok --mode final menolak pelanggaran model blok.
+- Why: audit kode 2026-12-31.
+
 ## [1.48.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

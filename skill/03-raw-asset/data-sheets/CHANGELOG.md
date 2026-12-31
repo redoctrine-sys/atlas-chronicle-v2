@@ -1,6 +1,12 @@
 # Changelog — data-sheets
 
 
+## [4.23.1] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: Pemeriksa: gambar penunjuk LFS = HELD, bukan PASS. buat_family_tree_base_parch tidak menimpa keluaran tanpa --timpa. Letak kartu al-Tusi v2 di aturan dibetulkan.
+- Why: audit kode 2026-12-31.
+
 ## [4.23.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

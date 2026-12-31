@@ -569,6 +569,15 @@ def main(argv=None):
     if a.cek or not siap:
         print("HASIL CEK: %d siap, %d belum" % (len(minta) - belum, belum))
         return 1 if belum else 0
+    if a.mode == "final":  # model blok menahan final (story-and-shots/model-blok.md)
+        sys.path.insert(0, str(HERE.parents[3] / "04-shot-plan/story-and-shots/review-qc/scripts"))
+        import cek_model_blok
+        salah = [(n, x) for n, _ in siap for x in cek_model_blok.periksa(
+            json.loads(ep.plan[n][0].read_text(encoding="utf-8")))]
+        for n, (kode, aturan, sebab) in salah:
+            print("FAIL MODEL BLOK %s %s [%s] %s" % (kode_blok(n), kode, aturan, sebab))
+        if salah:
+            return 1
     seg = kerja / "seg"
     seg.mkdir(exist_ok=True)
     kode_sidik, sha_aset, kerjaan = sidik_kode(), {}, []

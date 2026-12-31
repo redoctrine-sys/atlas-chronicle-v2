@@ -22,7 +22,7 @@ def main():
             verr=verify_asset_file(f,ent[0])  # LFS pointer via oid/size
             if verr: errs.append(verr)
         if open(f,'rb').read(64).startswith(b'version https://git-lfs'):
-            print('NOT MEASURED alpha: file masih pointer LFS')
+            errs.append('NOT MEASURED alpha: file masih pointer LFS (git lfs pull)')
         else:
             from PIL import Image
             im=Image.open(f)

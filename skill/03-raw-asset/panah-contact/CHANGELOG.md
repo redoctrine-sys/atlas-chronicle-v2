@@ -1,5 +1,11 @@
 # Changelog — panah-contact
 
+## [2.4.1] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: Berkas penunjuk LFS = FAIL, bukan lulus tanpa diukur.
+- Why: audit kode 2026-12-31.
+
 ## [2.4.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 16:17 WIB: "Aku ingin pada map micro dan map war diperdalam animasi codenya. Tapi yang tidak rentan eror" dan 16:18 WIB "Boleh lakukan dan tambahkan". [UJI], belum dikunci.

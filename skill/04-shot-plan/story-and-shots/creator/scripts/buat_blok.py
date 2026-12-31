@@ -122,7 +122,7 @@ for akar in VO_DIR:
 rekam = KB / "rekaman"
 for i in ids:
     basi = i in vo_src and vo_teks.get(i) not in (None, T[i])
-    if basi and a.mode != "uji" and a.mode != "klip":
+    if basi and a.mode != "uji":
         KURANG.append("VO %s: teks rekaman beda dari naskah" % i)
     elif basi:
         tebak("PERINGATAN VO %s: rekaman masih teks lama, dipakai desis pengganti sampai rekaman baru ada" % i)
@@ -131,7 +131,9 @@ for i in ids:
         akar = pathlib.PurePosixPath(vo_src[i]).parts[1]  # folder versi (vo-v3.0.x), bukan folder blok: ralat tidak tertutup cache lama
         src = ambil(vo_src[i], M / "vo" / ("" if akar == "vo-v3.0.0" else akar) / (i + ext))
         shutil.copy(src, rekam / (i + ext))
-    elif a.mode == "uji" or basi:
+    elif basi and a.mode != "uji":
+        pass  # sudah dicatat KURANG di atas
+    elif a.mode == "uji":
         d = round(len(T[i].split()) / 2.35, 2)
         run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
              "anoisesrc=r=24000:a=0.004:d=%s" % d, "-ac", "1", "-b:a", "128k", str(rekam / (i + ".mp3"))])
@@ -287,7 +289,7 @@ def kota_terdekat(ll, cerita):
 def kota_fakta(nama, lonlat, tier):
     if nama not in fakta["kota"]:
         fakta["kota"][nama] = {"lonlat": lonlat, "peran": "cerita",
-            "zaman": [{"dari": 1200, "sampai": 1300, "status": "hidup"}],
+            "zaman": [{"dari": 1200, "sampai": 1300, "status": "belum-dicek"}],  # rentang sementara: HELD sampai ada sumber
             "sumber": [{"url": "https://en.wikipedia.org/wiki/" + nama.replace(" ", "_"),
                         "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"}]}
         tmp = FP.with_suffix(".tmp"); tmp.write_text(json.dumps(fakta, ensure_ascii=False, indent=1), encoding="utf-8"); os.replace(tmp, FP)

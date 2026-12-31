@@ -140,10 +140,9 @@ def cek_perintah_skipper(path, episode):
                     "{tanggal: YYYY-MM-DD, kutipan: kata Skipper} "
                     "[bentuk file keputusan tertunda, format "
                     "sederhana terdokumentasi]", 2)
-    if data.get("episode") is not None and \
-            data["episode"] != episode:
+    if data.get("episode") != episode:
         raise Gagal(f"RENDER DITAHAN: perintah untuk episode "
-                    f"{data['episode']!r}, bukan {episode}", 2)
+                    f"{data.get('episode')!r}, bukan {episode}", 2)
     return {"tanggal": tanggal, "kutipan": kutipan,
             "sha256": sha256_file(p), "file": str(p)}
 

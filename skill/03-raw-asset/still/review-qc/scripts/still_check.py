@@ -90,7 +90,8 @@ def main(argv):
                 fails.append(f"{ident} route outside ladder")
             if it.get("route")=="original" and not it.get("licence_proof"):
                 fails.append(f"{ident} original without licence_proof")
-            if it.get("route")=="generate" and it.get("ai_label") is not True:
+            if it.get("route")=="generate" and it.get("ai_label") is not True \
+                    and not (it.get("label_ai") or {}).get("teks"):
                 fails.append(f"{ident} generated still without ai_label")
             for f in ("qc_glif","qc_wajah_bernama","qc_anakronisme"):
                 if it.get(f) not in ("PASS","FAIL"):

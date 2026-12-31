@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.48.1] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: 21 kota tanpa sumber terperiksa ditandai belum-dicek (final menahannya).
+- Why: audit kode 2026-12-31.
+
 ## [6.48.0] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

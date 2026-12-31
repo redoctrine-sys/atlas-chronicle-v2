@@ -378,9 +378,9 @@ def main(argv):
     if any(pending.values()):
         print("PENDING "+" ".join(f"{k}={v}" for k,v in pending.items() if v)
               +" (reported, not selected/decided)")
-    verdict="FAIL" if fails else ("HELD" if held else "PASS")
+    verdict="FAIL" if fails else ("HELD" if held or ukur else "PASS")  # tak terukur bukan PASS
     print(f"{verdict} {len(items)} items, {len(fails)} failures")
-    return 1 if fails else (2 if held else 0)
+    return 1 if fails else (2 if held or ukur else 0)
 if __name__=="__main__":
     # Windows: keluaran yang dialihkan jangan cp1252
     import sys as _sys

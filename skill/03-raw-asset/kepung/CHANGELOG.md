@@ -1,5 +1,11 @@
 # Changelog — kepung
 
+## [2.3.1] - 2026-12-31
+
+- Who: Claude Opus 5.6; permintaan user 2026-12-31 (audit kode, kelompok A dan B).
+- What: Berkas penunjuk LFS = FAIL, bukan lulus tanpa diukur.
+- Why: audit kode 2026-12-31.
+
 ## [2.3.0] - 2026-12-29
 
 - Who: Claude (sesi cloud), Skipper 2026-12-29 17:34 WIB: "oh iya di trebuchet dll bisa gak dipakai? di raw asset ada"; 17:35 WIB "Boleh", atas aturan trebuchet boleh muncul di pengepungan yang sumbernya mencatat alat itu [LOCKED]. Rupa dan geraknya: 17:50 WIB "boleh, kunci" [LOCKED].

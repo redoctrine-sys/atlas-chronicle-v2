@@ -140,7 +140,8 @@ for k, pg in enumerate(PAGES):
 print('cards', len(paths), 'font', sz, 'px:', ', '.join(os.path.basename(x) for x in paths))
 if a.video:
     import subprocess
-    fps = 24; fade = 1.0  # ep2+ terkunci 24 (vonis 1 2026-12-28); segs = []
+    fps = 24; fade = 1.0  # ep2+ terkunci 24 (vonis 1 2026-12-28)
+    segs = []
     _w = [max(h_ - int(H * 0.07), 1) for h_ in heights]; _min = 6.0   # reading time follows the amount of text (min 6 s per page), total stays a.seconds
     _rest = max(a.seconds - _min * len(paths), 0); durs = [_min + _rest * w_ / sum(_w) for w_ in _w]
     for k, pth in enumerate(paths):

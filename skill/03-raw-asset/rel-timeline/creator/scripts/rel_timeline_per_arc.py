@@ -10,12 +10,14 @@ Revisi Skipper 2026-12-26 08:34: dirapatkan sedikit, still tegak/persegi
 (RASIO_MAX), proporsi ikut rel Baghdad lama: kartu dekat rel di kedua sisi,
 sepertiga atas dibiarkan kosong (TOP_ATAS).
 
-  python3 rel_timeline_per_arc.py [--stills DIR] [--alpha OUT.png]
+  python3 rel_timeline_per_arc.py [--data F | --plan F | --episode N]
+      [--stills DIR] [--alpha OUT.png]
       [--gabungan OUT.png] [--bg F] [--wash F] [--judul F]
       [--naskah F.md] [--naskah-lama F.md] [--tanpa 7,9]
 
 Env setara: REL_STILLS REL_ALPHA REL_OUT REL_BG REL_WASH REL_FONT REL_NASKAH
 REL_NASKAH_LAMA; font: REL_FONT_DATE (tegak), REL_FONT_CAP (miring).
+Episode selain Baghdad wajib memberi --alpha --gabungan --judul --naskah.
 Fungsi umum (multiply, crop, cek tahun) dipakai dari rel_timeline_ref.py.
 
 Layer terkunci (background, wash, judul) hanya dibaca dan di-multiply.
@@ -42,16 +44,11 @@ W, H, INK, PAPER, WS, YF = ref.W, ref.H, ref.INK, ref.PAPER, ref.WS, ref.YF
 # Isi episode (arc, kartu, tahun) tinggal di ../support/data-episode/episode-*.json
 # (episode_data.py); modul ini hanya model tata letak.
 EPISODE = episode_data.aktif()
-ARCS = EPISODE['arcs']   # (kunci, label, warna, blok) dari atas ke bawah
+# Nilai per episode di bawah ini diisi pakai(); saat impor memakai bawaan.
 RAIL_Y0, RAIL_GAP, RAIL_W = 662, 17, 2
 RAIL_X0, RAIL_X1, LABEL_X = 284, 1962, 84
-RAIL_END = RAIL_Y0 + RAIL_GAP * (len(ARCS) - 1)
-YEAR_Y = RAIL_END + 12                    # tepi atas baris tahun
 FS_DATE, FS_CAP, FS_YEAR, FS_LABEL, LEAD = 18, 16, 17, 14, 17
 SCRIM = (247, 229, 190)
-ARC = {b: i for i, a in enumerate(ARCS) for b in a[3]}
-
-TICKS = EPISODE['tahun_x_per_arc']
 TOP_ATAS = 330           # di atas garis ini hanya judul dan parchment kosong
 RASIO_MAX = 1.0          # still tegak atau persegi (lebar/tinggi), bukan landscape
 
@@ -64,7 +61,23 @@ def kartu(d):
     """Dict kartu data episode -> C."""
     return C(**{**d, 'fokus': tuple(d['fokus'])})
 
-CARDS = [kartu(d) for d in EPISODE['cards']]
+def pakai(ep):
+    """Ikat modul ke data episode `ep`."""
+    global EPISODE, ARCS, ARC, TICKS, CARDS, RAIL_END, YEAR_Y
+    EPISODE = ep
+    ARCS = ep['arcs']   # (kunci, label, warna, blok) dari atas ke bawah
+    ARC = {b: i for i, a in enumerate(ARCS) for b in a[3]}
+    TICKS = ep['tahun_x_per_arc']
+    CARDS = [kartu(d) for d in ep['cards']]
+    RAIL_END = RAIL_Y0 + RAIL_GAP * (len(ARCS) - 1)
+    YEAR_Y = RAIL_END + 12                # tepi atas baris tahun
+
+pakai(EPISODE)
+
+def pola_still(blok):
+    """Glob still card; episode lain wajib memuat penanda episodenya."""
+    awal = '' if episode_data.bawaan(EPISODE) else f"*{EPISODE['still_card_mengandung']}"
+    return f'{awal}*blok{blok:02d}.png'
 
 # Font repo (Alegreya) lebih dulu: gate 04 menghitung tata lewat
 # susun(), jadi tidak boleh bergantung font sistem/luar repo.
@@ -179,7 +192,7 @@ def render_alpha(ps, stills):
         dd.ellipse([2 * k, 2 * k, 11 * k, 11 * k], fill=(*rgb, 255))
         dd.ellipse([4.5 * k, 4.5 * k, 8.5 * k, 8.5 * k], fill=(*SCRIM, 255))
         out.alpha_composite(dot.resize((13, 13), Image.LANCZOS), (c.stem - 6, rail_y(c.blok) - 6))
-        hits = sorted(pathlib.Path(stills).glob(f'*blok{c.blok:02d}.png'))
+        hits = sorted(pathlib.Path(stills).glob(pola_still(c.blok)))
         if len(hits) != 1:
             sys.exit(f'Still Blok {c.blok}: ketemu {len(hits)} file di {stills}')
         with Image.open(hits[0]) as im:
@@ -195,15 +208,30 @@ def main():
     e = os.environ.get
     a = argparse.ArgumentParser(description='Rel Timeline per arc')
     a.add_argument('--stills', default=e('REL_STILLS', ref.SKILL / 'result/still-card'))
-    a.add_argument('--alpha', default=e('REL_ALPHA', YF / '20261226-baghdad-rel-timeline-alpha-per-arc-rapat.png'))
-    a.add_argument('--gabungan', default=e('REL_OUT', YF / '20261226-baghdad-rel-timeline-gabungan-per-arc-rapat.png'))
+    a.add_argument('--alpha', default=e('REL_ALPHA'))
+    a.add_argument('--gabungan', default=e('REL_OUT'))
     a.add_argument('--bg', default=e('REL_BG', YF / '20261226-umum-textures-frames-rel-background-parchment-polos.webp'))
     a.add_argument('--wash', default=e('REL_WASH', YF / '20261226-umum-textures-frames-wash-rel-thumbnail-map-kuas-kabur-v2.webp'))
-    a.add_argument('--judul', default=e('REL_FONT', YF / '20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp'))
-    a.add_argument('--naskah', default=e('REL_NASKAH', YF / 'naskah-kandidat-v2.9-baghdad-20261225.md'))
-    a.add_argument('--naskah-lama', default=e('REL_NASKAH_LAMA', YF / 'naskah-kandidat-v2.2-baghdad-20261224.md'))
+    a.add_argument('--judul', default=e('REL_FONT'))
+    a.add_argument('--naskah', default=e('REL_NASKAH'))
+    a.add_argument('--naskah-lama', default=e('REL_NASKAH_LAMA'))
     a.add_argument('--tanpa', default='', help='nomor blok yang tidak ditampilkan, mis. 7,9')
+    episode_data.argumen(a)
     a = a.parse_args()
+    try:
+        ep = episode_data.pilih(a.data, a.plan, a.episode)
+        if not episode_data.bawaan(ep):
+            # naskah lama hanya ada pada riwayat Baghdad (Blok 7 dan 9)
+            a.naskah_lama = a.naskah_lama or a.naskah
+        episode_data.isi_bawaan(a, ep, {
+            'alpha': YF / '20261226-baghdad-rel-timeline-alpha-per-arc-rapat.png',
+            'gabungan': YF / '20261226-baghdad-rel-timeline-gabungan-per-arc-rapat.png',
+            'judul': YF / '20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp',
+            'naskah': YF / 'naskah-kandidat-v2.9-baghdad-20261225.md',
+            'naskah_lama': YF / 'naskah-kandidat-v2.2-baghdad-20261224.md'})
+    except (ValueError, OSError) as x:
+        sys.exit(f'GAGAL: {x}')
+    pakai(ep)
     skip = {int(x) for x in a.tanpa.split(',') if x.strip()}
     cards = [c for c in CARDS if c.blok not in skip]
     ps = [place(c) for c in cards]

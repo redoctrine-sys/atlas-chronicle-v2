@@ -1,5 +1,11 @@
 # Changelog — banner-label
 
+## [1.20.2] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: membaca pihak tambahan dari data shield.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [1.20.1] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

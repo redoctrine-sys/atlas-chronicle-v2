@@ -280,6 +280,32 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
                       "burn_in": True}}
 
 
+def isi_gate_inputs(out, plan, tambahan):
+    """gate_inputs untuk `manifest_check --final`: shot plan diisi sendiri,
+    sisanya dari --gate-input NAMA=FILE (boleh diulang per nama). Yang tidak
+    disebut dilaporkan pemeriksa sebagai "belum lengkap"."""
+    dasar = pathlib.Path(out).resolve().parent
+
+    def rel(f):
+        f = pathlib.Path(f).resolve()
+        if not f.is_file():
+            raise ValueError("berkas gate tidak ada: %s" % f)
+        try:
+            return pathlib.Path(os.path.relpath(f, dasar)).as_posix()
+        except ValueError:  # beda drive
+            return f.as_posix()
+
+    hasil = {"shotplan_check": [rel(f) for f in plan]}
+    for isi in tambahan:
+        nama, sama, f = isi.partition("=")
+        if not sama:
+            raise ValueError("--gate-input harus NAMA=FILE: %s" % isi)
+        if nama == "shotplan_check":
+            raise ValueError("shotplan_check sudah diisi dari --plan")
+        hasil.setdefault(nama, []).append(rel(f))
+    return hasil
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -294,10 +320,15 @@ def main(argv=None):
     ap.add_argument("--kind", choices=("ANIMATIC", "FINAL"),
                     default="ANIMATIC")
     ap.add_argument("--nama", help="nama file video keluaran")
+    ap.add_argument("--gate-input", action="append", default=[],
+                    metavar="NAMA=FILE",
+                    help="masukan pemeriksa untuk --kind FINAL, mis. "
+                         "asset_manifest=aset.json, sync_check=sync.json")
     a = ap.parse_args(argv)
     try:
         man = susun(a.naskah, a.vo_manifest, a.vo_dir, a.plan,
                     a.segmen_dir, a.audio, a.out, a.kind, a.nama)
+        man["gate_inputs"] = isi_gate_inputs(a.out, a.plan, a.gate_input)
     except (Kurang, ValueError, OSError, KeyError) as e:
         print("FAIL susun_manifest: belum bisa disusun:\n  %s" % (
             e if not isinstance(e, KeyError) else "field %s hilang" % e),

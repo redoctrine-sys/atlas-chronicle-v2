@@ -1,5 +1,11 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: manifest_check --final menjalankan sendiri pemeriksanya; susun_manifest menulis gate_inputs; kredit lagu dan sfx.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [2.20.3] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

@@ -62,6 +62,48 @@ def aktif():
     return muat(os.environ.get("REL_DATA") or DATA_DIR / BAWAAN_CLI)
 
 
+def pilih(data=None, plan=None, episode=None):
+    """Pilihan CLI: file data, header plan, atau nomor/episode_id.
+    Tanpa pilihan = aktif()."""
+    if sum(x is not None for x in (data, plan, episode)) > 1:
+        raise ValueError("pilih salah satu: --data, --plan, atau --episode")
+    if data is not None:
+        return muat(data)
+    if plan is not None:
+        header = json.loads(pathlib.Path(plan).read_text(encoding="utf-8"))
+    elif episode is not None:
+        header = ({"episode": int(episode)} if str(episode).isdigit()
+                  else {"episode_id": episode})
+    else:
+        return aktif()
+    d, galat = cari(header)
+    if galat:
+        raise ValueError("; ".join(galat))
+    return d
+
+
+def bawaan(d):
+    """True bila d episode yang punya berkas bawaan CLI (Baghdad)."""
+    return d["episode_id"] == muat(DATA_DIR / BAWAAN_CLI)["episode_id"]
+
+
+def argumen(parser):
+    parser.add_argument("--data", help="file data episode")
+    parser.add_argument("--plan", help="shot plan: episode dari headernya")
+    parser.add_argument("--episode", help="nomor atau episode_id")
+
+
+def isi_bawaan(args, ep, wajib):
+    """`wajib`: {atribut: bawaan Baghdad}. Episode lain tidak pernah
+    memakai berkas Baghdad: yang tidak diberi = galat."""
+    kurang = [k for k in wajib if getattr(args, k) is None]
+    if kurang and not bawaan(ep):
+        raise ValueError("episode %s: beri %s" % (ep["episode_id"], ", ".join(
+            "--" + k.replace("_", "-") for k in kurang)))
+    for k in kurang:
+        setattr(args, k, wajib[k])
+
+
 def semua():
     return [muat(p) for p in sorted(DATA_DIR.glob("episode-*.json"))]
 

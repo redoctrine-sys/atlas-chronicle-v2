@@ -17,8 +17,11 @@ never hold this technical gate.
 - [ ] Manifest single input: `segments[]` sha/deklarasi/onset/
       durasi gabungan validated, probe 1920x1080@24 yuv420p
       FINAL, segment clean claim vs deklarasi 05, TEST/UJI
-      status blocks FINAL only [usulan tertunda]; gates[]
-      FINAL ep2+ bound input_sha256+perintah+tanggal.
+      status blocks FINAL only [usulan tertunda].
+- [ ] Upstream gates run by `manifest_check --final` itself from
+      `gate_inputs` + `audio.cues`; every gate PASS in
+      `<manifest>.gate-results.json` ("belum lengkap" is not a
+      pass; a hand-written gates[] is not evidence).
 - [ ] Jembatan cue_sfx 05 -> sfx_cues fps24 (cue_check
       --onsets PASS, unknown jenis refused, gain band, merge
       <3 frame); subtitle kartu detik tetap verbatim ASS+SRT;

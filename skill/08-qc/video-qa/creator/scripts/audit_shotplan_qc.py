@@ -86,6 +86,10 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gate_aturan import cek_beat_aturan as _cek_beat_aturan
+sys.path.insert(0, os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..',
+    '04-shot-plan', 'story-and-shots', 'review-qc', 'scripts')))
+from aturan_episode import aturan_episode  # noqa: E402
 
 # ------------------------------------------------------------ kosakata
 # Menu konsep blok (bang-motion 19 konsep opener dipadatkan ke yang
@@ -378,7 +382,7 @@ KODE_LOCKED = {'garnisun-diam-digambar', 'inset-di-atas-still',
                # [LOCKED 2026-12-27] video-qa-rules; sebelumnya turun jadi WARN
                'wash_bentuk', 'furniture_tunggal', 'sfx_terpasang',
                'transisi_timing_vo', 'wash_warna'}
-WARNA_PIHAK = {'mongol': (168, 52, 42), 'abbasid': (45, 105, 185)}
+# warna pihak terkunci per episode: "cek".warna_pihak di profil episode
 
 
 def _teks_tampil_beat(beat):
@@ -419,7 +423,7 @@ def _teks_tampil_beat(beat):
     return hasil
 
 
-def _cek_beat(beat, blok_id, temuan):
+def _cek_beat(beat, blok_id, temuan, warna_pihak):
     bid = beat.get('id') or beat.get('kode') or blok_id
     # Gate aturan terkunci 2026-12-27: ERROR, bukan WARN [TEST].
     _beat_gate = dict(beat)
@@ -606,9 +610,9 @@ def _cek_beat(beat, blok_id, temuan):
                 continue
             nama = str(e.get('teks') or e.get('nama') or '').lower()
             warna = e.get('warna') or e.get('warna_rgb')
-            for pihak, wajib in WARNA_PIHAK.items():
+            for pihak, wajib in warna_pihak.items():
                 if pihak in nama and isinstance(warna, (list, tuple)) \
-                        and tuple(warna[:3]) != wajib:
+                        and tuple(warna[:3]) != tuple(wajib):
                     _temuan(temuan, 'ERROR', 'warna-pihak', None, bid,
                             'blok %r warna %s, terkunci %s'
                             % (e.get('teks'), list(warna[:3]),
@@ -768,6 +772,7 @@ def audit(plan):
                 'Bentuk plan apa ini, dan beatnya di mana?')
         blok = []
     n_beat = 0
+    warna_pihak = aturan_episode(plan).get('warna_pihak') or {}
     for b in blok:
         bid = b.get('id') or b.get('kode') or '-'
         try:
@@ -782,7 +787,7 @@ def audit(plan):
         transisi_list = []
         for beat in beats:
             try:
-                transisi_list.append(_cek_beat(beat, bid, temuan))
+                transisi_list.append(_cek_beat(beat, bid, temuan, warna_pihak))
             except Exception as e:
                 transisi_list.append(None)
                 _temuan(temuan, 'ERROR', 'audit-crash', None,

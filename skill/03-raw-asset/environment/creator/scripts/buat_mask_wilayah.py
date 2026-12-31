@@ -91,6 +91,9 @@ import numpy as np
 import PIL
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wilayah_perkiraan  # noqa: E402
+
 # Pin reproduce byte-identik mask repo (lihat docstring).
 VERSI_REPRODUCE = {"numpy": "1.26.4", "Pillow": "10.2.0"}
 
@@ -135,6 +138,11 @@ PETA_NAMA = {
     "nicaea": "Nicaean Empire",
     "norway": "Old Kingdom of Norway",
 }
+for _ep, _isi in wilayah_perkiraan.tambahan("peta_nama"):
+    for _c, _n in _isi.items():
+        if PETA_NAMA.setdefault(_c, _n) != _n:
+            raise ValueError("data wilayah %s: peta_nama %r bertentangan "
+                             "dengan %r" % (_ep, _c, PETA_NAMA[_c]))
 BELUM_ADA_ALASAN = {
     "byzantium": "\"Byzantine Empire\" absent 1227-1278 in Cliopatria; "
                  "\"Nicaean Empire\" is a separate polity and the 1258 "

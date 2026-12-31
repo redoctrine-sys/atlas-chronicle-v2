@@ -182,6 +182,22 @@ def isi(manifest, assets=None, mask_kosong=False, furniture_baku=False,
     return m, report
 
 
+def nama_utuh(teks):
+    """Nama diri lebih dari satu kata (mis. "Nasir al-Din Tusi") yang tidak
+    boleh terpotong antar kartu subtitle."""
+    kapital = r"(?:al-)?[A-Z][\w'\u2019-]*"
+    awal = {"A", "An", "The", "Then", "But", "And", "So", "In", "At", "On", "When",
+            "After", "Before", "Now", "That", "This", "His", "Her", "Their", "By"}
+    nama = []
+    for f in re.findall(r"\b%s(?:\s+(?:al-\s*)?%s)+" % (kapital, kapital), teks):
+        kata = f.split()
+        while kata and kata[0] in awal:
+            kata = kata[1:]
+        if len(kata) > 1:
+            nama.append(" ".join(kata))
+    return nama
+
+
 def pecah_kartu(manifest, vo):
     """Buat subtitle_kartu dari teks kanon baris VO memakai pemecah
     resmi perakit (build_subtitles.split_cues). Hanya beat satu baris
@@ -198,7 +214,7 @@ def pecah_kartu(manifest, vo):
         if teks and not b.get("subtitle_kartu") and not b.get("vo_potongan"):
             b["subtitle_kartu"] = [
                 {"teks": " ".join(c), "mulai_detik": 0.3,
-                 "selesai_detik": 0.3} for c in split_cues(teks, [])]
+                 "selesai_detik": 0.3} for c in split_cues(teks, nama_utuh(teks))]
 
 
 def isi_waktu_subtitle(manifest, vo):

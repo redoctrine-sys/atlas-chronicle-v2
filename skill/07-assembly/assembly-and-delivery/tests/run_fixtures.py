@@ -200,8 +200,77 @@ def gate_entries():
 def final_manifest(script_sha):
     m = manifest(script_sha)
     m["output"]["kind"] = "FINAL"
-    m["gates"] = gate_entries()
+    m["gate_inputs"] = {n: f"gates/{n}.txt" for n in GATE_NAMES
+                        if n != "cue_check"}
+    m["gate_inputs"]["asset_manifest"] = "gates/assets.json"
     return m
+
+
+# Matriks lama menguji manifest_check sendiri, bukan delapan pemeriksa
+# hulu: pemeriksa diganti stub exit 0 lewat pembungkus khusus tes.
+# Pemeriksa asli diuji di bagian "gate dijalankan sendiri".
+def tulis_pembungkus(td):
+    (td / "stub_gate.py").write_text("print('stub PASS')\n",
+                                     encoding="utf-8", newline="\n")
+    w = td / "mc_stub.py"
+    w.write_text(
+        "import pathlib, sys\n"
+        f"sys.path.insert(0, {str(ROOT / 'review-qc' / 'scripts')!r})\n"
+        "import manifest_check as mc\n"
+        "stub = str(pathlib.Path(__file__).with_name('stub_gate.py'))\n"
+        "mc.GATE_SCRIPTS = {n: stub for n in mc.GATE_SCRIPTS}\n"
+        "sys.exit(mc.main())\n", encoding="utf-8", newline="\n")
+    return str(w)
+
+
+def uji_gate_asli(td, sha, probe_asli):
+    """Gate FINAL dijalankan dengan pemeriksa ASLI."""
+    def hasil():
+        d = json.loads((td / "bad.gate-results.json").read_text(
+            encoding="utf-8"))
+        return {g["nama"]: g["hasil"] for g in d["gates"]}
+
+    def palsu():
+        m = final_manifest(sha)
+        del m["gate_inputs"]
+        m["gates"] = gate_entries()
+        return m
+
+    probe_asli("gates[] palsu semua PASS tetap gagal --final", palsu(), 3,
+               "belum lengkap")
+    h = hasil()
+    check("gates[] palsu: cue_check jalan sendiri, sisanya BELUM LENGKAP",
+          h.pop("cue_check") == "PASS"
+          and set(h.values()) == {"BELUM LENGKAP"}, str(h))
+    m = palsu(); m["gate_inputs"] = {"state_check": "gates/tak-ada.json"}
+    probe_asli("input gate hilang = belum lengkap", m, 3,
+               "gate_inputs.state_check tidak ada")
+    (td / "gates/effects.json").write_text(json.dumps({"effects": [
+        {"id": "e1", "kind": "route-draw", "trigger_word": "Baghdad",
+         "duration_s": 1.6, "data": {"route": "x"}}]}), encoding="utf-8")
+    (td / "gates/states-bad.json").write_text(json.dumps(
+        {"states": [{"id": "s1", "kind": "bukan", "block": "B1"}]}),
+        encoding="utf-8")
+    (td / "gates/rects.json").write_text(json.dumps(
+        {"frame": [1920, 1080], "rects": [
+            {"id": "a", "kind": "label", "x": 200, "y": 200, "w": 50,
+             "h": 20}]}), encoding="utf-8")
+    m = palsu(); m["gate_inputs"] = {
+        "effect_check": "gates/effects.json",
+        "state_check": "gates/states-bad.json",
+        "layout_check": "gates/rects.json"}
+    probe_asli("pemeriksa asli FAIL menahan --final", m, 1,
+               "gate state_check FAIL")
+    h = hasil()
+    check("hasil direkam: PASS / FAIL / NOT MEASURED dibedakan",
+          h["effect_check"] == "PASS" and h["state_check"] == "FAIL"
+          and h["layout_check"] == "BELUM LENGKAP", str(h))
+    m = manifest(sha)
+    m["gates"] = gate_entries(); m["gates"][0]["hasil"] = "FAIL"
+    probe_asli("ANIMATIC tetap membaca gates[] tertulis", m, 1,
+               "hasil FAIL")
+
+
 
 
 def write_wav(path, dur, freq=0):
@@ -296,6 +365,8 @@ def write_tree(td):
     (td / "description.txt").write_text(
         "Fixture description.\n\n" + ATTRIBUTION + "\n", encoding="utf-8", newline="\n")
     (td / "credit-card.txt").write_text("Music\n" + ATTRIBUTION + "\n", encoding="utf-8", newline="\n")
+    (td / "gates").mkdir(exist_ok=True)
+    (td / "gates/assets.json").write_text("[]", encoding="utf-8")
     for n in GATE_NAMES:
         gp = td / f"gates/{n}.txt"; gp.parent.mkdir(parents=True, exist_ok=True)
         gp.write_text(f"PASS {n}\n", encoding="utf-8", newline="\n")
@@ -350,17 +421,21 @@ def main():
         td = pathlib.Path(td_s)
         man, sha = write_tree(td)
         script = td / "script.md"
-        mc = "review-qc/scripts/manifest_check.py"
+        mc = tulis_pembungkus(td)
+        mc_asli = "review-qc/scripts/manifest_check.py"
 
-        def probe(name, m, expect, needle=None, script_arg=True):
+        def probe(name, m, expect, needle=None, script_arg=True,
+                  skrip=None):
             p = td / "bad.json"
             p.write_text(json.dumps(m), encoding="utf-8", newline="\n")
             args = ["--manifest", str(p)]
             if script_arg:
                 args += ["--script", str(script)]
-            code, out = run(mc, *args)
+            code, out = run(skrip or mc, *args)
             ok = code == expect and (needle is None or needle in out)
             check(name, ok, f"exit {code} want {expect}\n{out}")
+
+        uji_gate_asli(td, sha, lambda *a: probe(*a, skrip=mc_asli))
 
         # --- good paths
         code, out = run(mc, "--manifest", str(man),
@@ -387,13 +462,6 @@ def main():
         m["status_kunci"] = {"mask": "terkunci", "banner": "locked"}
         probe("vonis5 mask/banner klaim terkunci FAIL", m, 1,
               "lima_vonis")
-        m = final_manifest(sha); del m["gates"]
-        probe("FINAL no gates evidence = exit 3 NOT MEASURED", m, 3,
-              "gates[] upstream evidence missing")
-        m = final_manifest(sha); m["gates"][0]["hasil"] = "FAIL"
-        probe("FINAL gate FAIL holds", m, 1, "hasil FAIL")
-        m = final_manifest(sha); m["gates"][0]["sha256"] = "0" * 64
-        probe("FINAL gate sha mismatch FAIL", m, 1, "sha256 mismatch")
         m = final_manifest(sha)
         m["acts"][1]["blocks"][0]["rel_in"]["fase"].append(
             {"nama": "hening liar", "mulai_s": 25.0, "selesai_s": 28.0,

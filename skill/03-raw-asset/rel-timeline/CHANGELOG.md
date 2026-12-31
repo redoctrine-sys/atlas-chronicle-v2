@@ -1,6 +1,12 @@
 # Changelog — rel-timeline
 
 
+## [1.14.3] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: data episode dipilih lewat --data/--plan/--episode.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [1.14.2] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).

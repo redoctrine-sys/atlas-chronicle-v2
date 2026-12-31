@@ -1,6 +1,12 @@
 # Changelog — data-sheets
 
 
+## [4.23.3] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: CLI dan format JSON pohon keluarga.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [4.23.2] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

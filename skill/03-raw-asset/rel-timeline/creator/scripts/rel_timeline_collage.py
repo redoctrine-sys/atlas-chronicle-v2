@@ -38,10 +38,13 @@ tinggi still yang berbeda, bukan dari lebar.
 Deskripsi hanya teks langsung di parchment: tanpa bingkai, isian, atau takik.
 Satu still per bagian naskah: prolog + tiap blok + epilog.
 
-  python3 rel_timeline_collage.py [--stills DIR] [--alpha OUT.png]
+  python3 rel_timeline_collage.py [--data F | --plan F | --episode N]
+      [--stills DIR] [--alpha OUT.png]
       [--gabungan OUT.png] [--bg F] [--wash F] [--judul F] [--naskah F.md]
       [--world-map F]  (default: panel world DEM Mercator UJI di atas)
 
+Episode selain Baghdad wajib memberi --alpha --gabungan --judul --naskah
+--world-map.
 Env setara sama dengan rel_timeline_per_arc.py. Arc, tanggal, caption dan
 fokus crop blok tetap satu sumber di rel_timeline_per_arc.py; file ini
 memegang tata letak kolase dan bagian PROLOG.
@@ -80,11 +83,12 @@ import argparse, os, pathlib, re, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import rel_timeline_ref as ref
 import rel_timeline_per_arc as arc
+import episode_data
 from rel_timeline_per_arc import (ARCS, INK, LABEL_X, PAPER, RAIL_GAP,
                                   RAIL_W, RAIL_X0, RAIL_X1, RASIO_MAX, SCRIM, YF, font)
 
 W, H = ref.W, ref.H
-P, E = 'P', arc.EPISODE['epilog_blok']    # kunci prolog; epilog = blok akhir naskah
+P = 'P'    # kunci prolog; E (epilog = blok akhir naskah) diisi pakai()
 
 # GESERAN VERTIKAL: satu-satunya angka yang menaikkan komposisi. Semua posisi-y
 # di bawah ini = posisi v4 - GESER; judul, wash dan background tidak ikut.
@@ -94,8 +98,6 @@ JUDUL_X, JUDUL_Y = PAPER[0] + SELA_JUDUL, PAPER[1] + SELA_JUDUL  # huruf paling 
 JARAK_JUDUL = 20                          # jarak aman minimum ke piksel huruf judul
 TINTA = 240                               # judul lebih gelap dari ini = huruf/ornamen
 RAIL_Y0 = arc.RAIL_Y0 - GESER             # rel teratas
-RAIL_END = arc.RAIL_END - GESER           # rel terbawah
-YEAR_Y = arc.YEAR_Y - GESER
 TOP_ATAS = arc.TOP_ATAS - GESER           # batas ruang kosong atas, ujung garis tahun
 BAWAH = PAPER[3] - GESER                  # batas bawah komposisi
 DASAR_ATAS, DASAR_BAWAH = 650 - GESER, 797 - GESER  # tepi tumpukan yang menghadap rel
@@ -114,7 +116,6 @@ def konteks(ep):
     idx[P] = idx[ep['epilog_blok']]  # prolog dan epilog satu rel
     return data, idx
 
-DATA, ARC = konteks(arc.EPISODE)
 
 # ACUAN KERAPIAN: dua angka ini berlaku untuk semua still, tidak ada pengecualian.
 LEBAR = 124                               # lebar seragam; jangan diatur per still
@@ -129,10 +130,19 @@ KOLOM = [RAIL_X0 + i * (LEBAR + CELAH) for i in range(13)]
 # atas still; 'kiri-bawah' = di kiri, rata bawah still.
 # Still di dalamnya = still yang ditumpangi, sekolom dan lebih dekat ke rel.
 # Isinya per episode: ../support/data-episode/episode-*.json.
-TATA = arc.EPISODE['tata']
+def pakai(ep):
+    """Ikat modul (dan rel_timeline_per_arc) ke data episode `ep`."""
+    global ARCS, E, DATA, ARC, TATA, TICKS, FASE, RAIL_END, YEAR_Y
+    arc.pakai(ep)
+    ARCS, E = arc.ARCS, ep['epilog_blok']
+    DATA, ARC = konteks(ep)
+    TATA = ep['tata']
+    TICKS = ep['tahun_x_collage']
+    FASE = tuple(ep['tahun_pemisah_fase'])  # tahun bergaris pemisah vertikal
+    RAIL_END = arc.RAIL_END - GESER         # rel terbawah
+    YEAR_Y = arc.YEAR_Y - GESER
 
-TICKS = arc.EPISODE['tahun_x_collage']
-FASE = tuple(arc.EPISODE['tahun_pemisah_fase'])  # tahun bergaris pemisah vertikal
+pakai(arc.EPISODE)
 
 def nama(k):
     return {P: 'PROLOGUE', E: 'EPILOGUE'}.get(k, f'PART {k}')
@@ -390,7 +400,7 @@ def render_alpha(ubin, stills, world_map=WORLD_MAP):
                 sys.exit(f'Tile PROLOG world map tidak ada: {world_map}')
             out.paste(tile_world_map(world_map, x1 - x0, y1 - y0), (x0, y0))
         else:
-            hits = sorted(pathlib.Path(stills).glob(f'*blok{k:02d}.png'))
+            hits = sorted(pathlib.Path(stills).glob(arc.pola_still(k)))
             if len(hits) != 1:
                 sys.exit(f'Still {nama(k)}: ketemu {len(hits)} file di {stills}')
             with Image.open(hits[0]) as im:
@@ -429,14 +439,26 @@ def main():
     e = os.environ.get
     a = argparse.ArgumentParser(description='Rel Timeline collage')
     a.add_argument('--stills', default=e('REL_STILLS', ref.SKILL / 'result/still-card'))
-    a.add_argument('--alpha', default=e('REL_ALPHA', YF / '20261226-baghdad-rel-timeline-alpha-collage-v7.png'))
-    a.add_argument('--gabungan', default=e('REL_OUT', YF / '20261226-baghdad-rel-timeline-gabungan-collage-v7.png'))
+    a.add_argument('--alpha', default=e('REL_ALPHA'))
+    a.add_argument('--gabungan', default=e('REL_OUT'))
     a.add_argument('--bg', default=e('REL_BG', YF / '20261226-umum-textures-frames-rel-background-parchment-polos.webp'))
     a.add_argument('--wash', default=e('REL_WASH', YF / '20261226-umum-textures-frames-wash-rel-thumbnail-map-kuas-kabur-v2.webp'))
-    a.add_argument('--judul', default=e('REL_FONT', YF / '20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp'))
-    a.add_argument('--world-map', default=e('REL_WORLD_MAP', WORLD_MAP))
-    a.add_argument('--naskah', default=e('REL_NASKAH', YF / 'naskah-kandidat-v2.9-baghdad-20261225.md'))
+    a.add_argument('--judul', default=e('REL_FONT'))
+    a.add_argument('--world-map', default=e('REL_WORLD_MAP'))
+    a.add_argument('--naskah', default=e('REL_NASKAH'))
+    episode_data.argumen(a)
     a = a.parse_args()
+    try:
+        ep = episode_data.pilih(a.data, a.plan, a.episode)
+        episode_data.isi_bawaan(a, ep, {
+            'alpha': YF / '20261226-baghdad-rel-timeline-alpha-collage-v7.png',
+            'gabungan': YF / '20261226-baghdad-rel-timeline-gabungan-collage-v7.png',
+            'judul': YF / '20261226-umum-typography-title-font-rel-thumbnail-terkunci.webp',
+            'naskah': YF / 'naskah-kandidat-v2.9-baghdad-20261225.md',
+            'world_map': WORLD_MAP})
+    except (ValueError, OSError) as x:
+        sys.exit(f'GAGAL: {x}')
+    pakai(ep)
     ubin = susun()
     asal = ref.title_layer(a.judul)
     judul, dx, dy = geser_judul(asal)

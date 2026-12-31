@@ -16,13 +16,13 @@ a = ap.parse_args()
 M = json.load(open(a.manifest, encoding='utf8')); E = {x['id']: x for x in M['aset']}
 ALWAYS = ['data-cliopatria', 'dem-terrarium', 'font-alegreya', 'ikon-shield', 'still-ai', 'vo-helio', 'sfx', 'tirai-babak']
 PROLOG = ['data-natural-earth', 'peta-dunia-v4']
-GROUP = [('musik', 'Music'), ('data peta', 'Map data'), ('DEM/elevasi', 'Elevation'), ('font', 'Fonts'), ('still', 'Images'), ('aset lain', 'Other')]
+GROUP = [('musik', 'Music'), ('data peta', 'Map data'), ('DEM/elevasi', 'Elevation'), ('font', 'Fonts'), ('still', 'Images'), ('sfx', 'Sound effects'), ('ambience', 'Ambience'), ('aset lain', 'Other')]
 def used_ids():
     u = list(ALWAYS) + ([] if a.no_prolog else PROLOG)
     if a.audio:
         C = json.load(open(a.audio, encoding='utf8'))
         for b in C.get('bgm', []):
-            m = re.search(r'1204_(bgm\d\d)_', b['file'])
+            m = re.search(r'(?:^|/)\d{4}_(bgm\d\d)_', b['file'])
             u.append('musik-' + m.group(1) if m else 'MISSING-ID:' + b['file'])
         if 21 in C.get('blocks', []): u.append('musik-bgm07')   # closing what-if segment after Block 21
     return list(dict.fromkeys(u))

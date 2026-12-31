@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.48.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: data wilayah perkiraan per episode dibaca dari berkas.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [6.48.3] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

@@ -58,6 +58,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from banner_layers import shield_file  # noqa: F401  (rumah aktif B6; re-export nama lama)
 from banner_troop import draw_banner
 from coa_placement import place_coa
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "shield" / "creator" / "scripts"))
+from pihak_data import muat  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]          # banner-label/
 RAW = ROOT.parent                                    # 03-raw-asset/
@@ -80,6 +82,12 @@ PARTIES = {
 # Pihak yang shield-nya dari flag EU4, sisanya CoA CK3
 # (pemetaan kanonik: shield/creator/scripts/shield_flag_coa.py).
 EU4 = {"mamluk", "teutonic"}
+# aset yang terlanjur bernama "baghdad"; pihak dari data bernama umum
+ASAL_BAGHDAD = frozenset(PARTIES)
+for _p, _e in muat(PARTIES).items():
+    PARTIES[_p] = tuple(_e["field"])
+    if _e["game"] == "eu4":
+        EU4.add(_p)
 LIC = {
     "ck3": ("Banner cloth/pole own work (PIL); shield art "
             "(c) Paradox Interactive, copied from ck3db.com "
@@ -209,6 +217,8 @@ def render_info(party):
 
 
 def out_name(party):
+    if party not in ASAL_BAGHDAD:
+        return f"20261229-umum-banner-label-banner-{party}-coa-alpha.png"
     return f"20261226-baghdad-banner-label-banner-{party}-coa-alpha.png"
 
 

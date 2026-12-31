@@ -1,5 +1,11 @@
 # Changelog — video-qa
 
+## [1.26.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: preflight --plan memakai metadata render; jalur kamera diukur dari render; warna pihak dari profil episode.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [1.26.3] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

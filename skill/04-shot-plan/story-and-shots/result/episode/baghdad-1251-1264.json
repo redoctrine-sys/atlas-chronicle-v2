@@ -1,0 +1,26 @@
+{
+ "episode": 2,
+ "episode_id": "baghdad-1251-1264",
+ "tahun_episode": [1251, 1264],
+ "tahun_baku": 1258,
+ "slug": "baghdad",
+ "slug_still": "baghdad-still-episode-1258-v3",
+ "tanggal_berkas": "20261231",
+ "naskah": "naskah-v3.md",
+ "titipan_serah": "dari-claude/serah-terima-sonnet",
+ "rencana_visual": "MALAM-20261230/RENCANA-VISUAL.json",
+ "tambalan": "skill/04-shot-plan/story-and-shots/result/rencana/20261231-baghdad-story-and-shots-tambalan-rencana-ep2-v0.1.0.json",
+ "titipan_vo": ["dari-muse/vo-v3.0.0", "dari-muse/vo-v3.0.1"],
+ "titipan_gambar": ["dari-muse/kartu-tanpa-halo", "dari-muse/gambar-v3.2", "dari-muse/gambar-v3.1", "dari-muse/gambar-v3", "dari-muse/gambar-v2.11"],
+ "acuan_kontrak": {"manifest": "*blok05-v1.6.0.json", "beat": "B5-10"},
+ "rel_timeline": "collage/20261231-baghdad-rel-timeline-collage-gabungan-v1.7.0.png",
+ "rel_peta_dunia": "base-map/20261228-baghdad-environment-base-map-world-mercator-uji.png",
+ "tanda_dunia_baku": [{"teks": "Baghdad", "kelas": "kota-penting", "lonlat": [44.37, 33.34]}],
+ "buang_tanda_dunia": {"14": ["ENGLAND", "Baghdad"], "19": ["EGYPT"]},
+ "khusus": "ep2-baghdad",
+ "cek": {
+  "bbox_jalan": [30, 26, 60, 43],
+  "banner_nama_wajib": {"MONGOL EMPIRE": "mongol"},
+  "warna_pihak": {"mongol": [168, 52, 42], "abbasid": [45, 105, 185]}
+ }
+}

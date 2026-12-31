@@ -1904,8 +1904,6 @@ def cek_beat_aturan(beat, shot=None):
                     add('satu_proyeksi_zoom',
                         '%s: %s' % (bid, _g))
             continue
-        _akhir = _panel[-1].get('anchor_xy')
-        _jarak_prev = None
         for _i, _p in enumerate(_panel):
             _proy = _p.get('proyeksi', 'mercator')
             if _proy != 'mercator':
@@ -1951,31 +1949,9 @@ def cek_beat_aturan(beat, shot=None):
             add('satu_proyeksi_zoom', '%s: %s' % (bid, _g))
         for _g in _cek_timing_furniture(_panel, _pemetaan, _zdur):
             add('timing_furniture', '%s: %s' % (bid, _g))
-        if isinstance(_akhir, (list, tuple)) and len(_akhir) == 2 \
-                and all(isinstance(x.get('anchor_xy'),
-                                   (list, tuple))
-                        for x in _panel):
-            for _j in range(41):
-                _e = _j / 40
-                # Jalur target anchor awal->akhir (panel
-                # perantara berpusat geser tidak membuat
-                # detour; renderer target_anchor_layar).
-                _a = _panel[0]['anchor_xy']
-                _b = _panel[-1]['anchor_xy']
-                _f = _e
-                _x = _a[0] + (_b[0] - _a[0]) * _f
-                _y = _a[1] + (_b[1] - _a[1]) * _f
-                _jarak = ((_x - _akhir[0]) ** 2
-                          + (_y - _akhir[1]) ** 2) ** 0.5
-                if _jarak_prev is not None \
-                        and _jarak > _jarak_prev + 1e-6:
-                    add('jalur_kamera',
-                        '%s: jalur kamera e=%.2f menjauh dari '
-                        'anchor tujuan (%.0fpx > %.0fpx): zoom '
-                        'wajib monoton mendekati anchor, tanpa '
-                        'detour' % (bid, _e, _jarak, _jarak_prev))
-                    break
-                _jarak_prev = _jarak
+        # jalur kamera antar-frame diukur dari render: gate_beat_gabungan
+        # jalur_kamera_terukur. Interpolasi buatan sendiri di sini dulu
+        # selalu monoton, jadi tidak pernah bisa gagal.
     return out
 
 

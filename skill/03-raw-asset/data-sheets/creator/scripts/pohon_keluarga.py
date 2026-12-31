@@ -3,11 +3,31 @@
 Isi dan keadaan per tahun/shot dari data JSON. Keadaan yang memuat kartu
 atau relasi dari masa depan ditolak (ValueError), bukan diam-diam dibuang.
 render_pohon() mengembalikan (gambar 1920x1080, galat_tata_letak).
+
+  python3 pohon_keluarga.py DATA.json --daftar
+  python3 pohon_keluarga.py DATA.json --keadaan NAMA --out pohon.png
+      [--font alegreya]
+Galat skema/isi/tata letak = exit 1 tanpa file.
+
+Format JSON (contoh sintetis, bukan data sejarah:
+../support/contoh-pohon-keluarga.json):
+  header  {id: {teks, x, y, warna, dari}}; boleh {}
+  kartu   {id: {nama, warna, sub: [baris], tampil: [{dari, ...ubahan}],
+          x, y, w, h?, rumah?, generasi?, redup?, warna_sub?}}
+  relasi  {id: {kartu: [id], kartu_lain?, dari, sampai?, warna, tebal,
+          putus, jalur: [[[x, y], ...]], konflik?, retak?: [x, y0, y1],
+          label?: {x, y, teks, ukuran, warna, sampai?}}}
+  keadaan {nama: {tahun, judul, subjudul, warna_rumah, sorot: [id],
+          kartu: [id], relasi: [id], plakat?}}
+x/y boleh dikosongkan (tata otomatis per generasi); jalur relasi tetap
+ditulis dengan koordinat. Warna [r, g, b]; merah hanya untuk konflik.
 """
+import argparse
 import json
 import math
 import os
 import random
+import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -314,3 +334,39 @@ def render_pohon(nama, berkas=None, kembalikan_tata=False,
              k["plakat"], 27, INK)
     galat = periksa_tata_letak(tata)
     return (img, galat, tata) if kembalikan_tata else (img, galat)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Render pohon keluarga")
+    ap.add_argument("data", help="JSON pohon episode")
+    ap.add_argument("--keadaan", help="nama keadaan yang dirender")
+    ap.add_argument("--out", help="PNG keluaran")
+    ap.add_argument("--daftar", action="store_true",
+                    help="tampilkan nama keadaan")
+    ap.add_argument("--font", default="cormorant-italianno")
+    a = ap.parse_args(argv)
+    try:
+        if a.daftar:
+            data = muat(a.data)
+            galat = validasi(data)
+            if not galat:
+                print("\n".join(data["keadaan"]))
+        else:
+            if not a.keadaan or not a.out:
+                raise ValueError("beri --keadaan dan --out, atau --daftar")
+            img, galat = render_pohon(a.keadaan, a.data, font_opsi=a.font)
+            if not galat:
+                img.save(a.out)
+                print(a.out)
+    except (ValueError, OSError, KeyError, TypeError) as e:
+        galat = ["%s: %s" % (type(e).__name__, e)]
+    for g in galat:
+        print("FAIL pohon_keluarga:", g, file=sys.stderr)
+    return 1 if galat else 0
+
+
+if __name__ == "__main__":
+    # Windows: keluaran yang dialihkan jangan cp1252
+    for _s in (sys.stdout, sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    sys.exit(main())

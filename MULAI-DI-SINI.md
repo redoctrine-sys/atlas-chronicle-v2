@@ -483,6 +483,12 @@ yang masih ada di folder `creator/scripts/` tetapi tidak dipakai jalur
 ini didaftar di `skill/00-tools/ENGINE-MAP.md`. Jangan memanggil atau
 menirunya.
 
+## Episode baru: profil episode
+
+`buat_blok.py` membaca data episode dari satu berkas profil
+(`--profil`, lihat `skill/04-shot-plan/story-and-shots/result/episode/README.md`).
+Episode baru: salin profil Baghdad, ganti nilainya, hapus `khusus`.
+
 ## Bahan episode: ambil di mana [user 2026-12-31]
 
 **Episode 2 (Baghdad):** ambil di `redoctrine-sys/atlas-titipan`, cabang

@@ -1,6 +1,12 @@
 # Changelog — shield
 
 
+## [1.8.3] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: pihak baru cukup satu entri JSON; cek_pihak.py melaporkan yang belum lengkap.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [1.8.2] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

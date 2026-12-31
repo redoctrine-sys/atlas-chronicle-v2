@@ -72,7 +72,12 @@ inputs, FINAL/ANIMATIC gate):
   sfx_cues.fps wajib == output.fps (24 ep2+), frame konsisten
   detik, id ada di cues.json, gain band -18..-14 dB (WARN);
   beds[] anchor/fade/volume + room_tone + vo_ref_lufs;
-  gates[] FINAL ep2+ terikat input_sha256+perintah+tanggal;
+- upstream gates: FINAL runs every REQUIRED_GATES checker itself
+  on inputs the manifest names (gate_inputs; cue_check from
+  audio.cues) and writes <manifest>.gate-results.json; a hand-written
+  gates[] is not evidence. Missing inputs or a checker that cannot
+  run = "belum lengkap" (NOT MEASURED, exit 3), never PASS.
+  ANIMATIC still reads gates[] as declared;
 - credits gate judged by 06's own ledger_check.py in both shapes:
   the real ledger (credits-manifest/1 aset[]) directly, and the 06
   asset catalog (assets[] kind BGM/SFX) by converting the USED
@@ -93,7 +98,7 @@ audio.assets_dir names the folder ledger file= paths resolve under
 Exit 0 pass, 1 validation failure (refuse, return to owner stage),
 2 cannot run, 3 incomplete (NOT MEASURED items; gate not passed).
 """
-import argparse, hashlib, importlib.util, json, math, pathlib, re
+import argparse, datetime, hashlib, importlib.util, json, math, pathlib, re
 import subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve()
 SKILL_ROOT = HERE.parents[4]  # skill/
@@ -103,6 +108,23 @@ from cue_rules import masalah_warna_subtitle, norm_text
 REQUIRED_GATES = ("shotplan_check", "constraint_check", "state_check",
                   "sync_check", "layout_check", "effect_check",
                   "cue_check", "manifest_audit")
+# Skrip pemeriksa tiap gate (relatif skill/) dan flag inputnya.
+# shotplan_check dan cue_check punya argumen sendiri di perintah_gate.
+GATE_SCRIPTS = {
+    "shotplan_check": "04-shot-plan/story-and-shots/review-qc/scripts/shotplan_check.py",
+    "constraint_check": "05-video-creator/motion/review-qc/scripts/constraint_check.py",
+    "state_check": "05-video-creator/effects/review-qc/scripts/state_check.py",
+    "sync_check": "05-video-creator/sync/review-qc/scripts/sync_check.py",
+    "layout_check": "05-video-creator/scene/review-qc/scripts/layout_check.py",
+    "effect_check": "05-video-creator/motion/review-qc/scripts/effect_check.py",
+    "cue_check": "06-audio/bgm-sfx-creator/creator/scripts/cue_check.py",
+    "manifest_audit": "08-qc/continuity-review/review-qc/scripts/manifest_audit.py",
+}
+GATE_FLAG = {"constraint_check": "--shots", "state_check": "--states",
+             "sync_check": "--sync", "layout_check": "--rects",
+             "effect_check": "--effects", "manifest_audit": "--manifest"}
+GATE_INPUT_KEYS = (set(GATE_FLAG) | {"shotplan_check", "asset_manifest"})
+GATE_TIMEOUT_S = 900
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset/environment/creator/scripts"))
 from model_30s import cek_format_subtitle  # noqa: E402
@@ -878,6 +900,132 @@ def audio_used(man, base):
             "warns": warns}
 
 
+def perintah_gate(nama, man, base, args):
+    """Susun perintah satu gate dari input yang disebut manifest.
+
+    Returns (daftar [(argv, [file input])], daftar kekurangan). Ada
+    kekurangan = gate belum lengkap, tidak dijalankan."""
+    kurang, inputs = [], man.get("gate_inputs")
+    inputs = inputs if isinstance(inputs, dict) else {}
+    audio = man.get("audio") or {}
+
+    def berkas(label, rel):
+        if not isinstance(rel, str) or not rel.strip():
+            kurang.append(f"{label} tidak disebut")
+            return None
+        p = pathlib.Path(rel)
+        if not p.is_absolute():
+            p = base / p
+        if not p.is_file():
+            kurang.append(f"{label} tidak ada: {rel}")
+            return None
+        return p.resolve()
+
+    def daftar(key):
+        v = inputs.get(key)
+        v = v if isinstance(v, list) else [v]
+        return [berkas(f"gate_inputs.{key}", x) for x in v or [None]]
+
+    def cli(label, rel):
+        # path dari baris perintah: relatif cwd dulu, lalu manifest
+        if rel and pathlib.Path(rel).is_file():
+            return pathlib.Path(rel).resolve()
+        return berkas(label, rel)
+
+    skrip = SKILL_ROOT / GATE_SCRIPTS[nama]
+    if not skrip.is_file():
+        kurang.append(f"skrip pemeriksa tidak ada: {GATE_SCRIPTS[nama]}")
+    head = [sys.executable, "-X", "utf8", "-I", str(skrip)]
+    vo_rel = args.vo_manifest or man.get("vo_manifest")
+    runs = []
+    if nama == "shotplan_check":
+        plans = daftar(nama)
+        assets = daftar("asset_manifest")
+        script = cli("--script (naskah terkunci)", args.script)
+        vo = cli("vo_manifest", vo_rel)
+        if not kurang:
+            for plan in plans:
+                argv = head + ["--manifest", str(plan), "--stage", "render",
+                               "--script", str(script),
+                               "--vo-manifest", str(vo)]
+                for x in assets:
+                    argv += ["--asset-manifest", str(x)]
+                for x in plans:
+                    if x != plan:
+                        argv += ["--plan-lain", str(x)]
+                runs.append((argv, [plan, script, vo, *assets]))
+    elif nama == "cue_check":
+        cues = berkas("audio.cues", audio.get("cues"))
+        vo = cli("vo_manifest", vo_rel)
+        ledger = berkas("audio.credits_manifest",
+                        audio.get("credits_manifest"))
+        onsets = (berkas("audio.sfx_cues", audio["sfx_cues"])
+                  if audio.get("sfx_cues") else None)
+        if not kurang:
+            argv = head + ["--cues", str(cues), "--vo-manifest", str(vo),
+                           "--episode",
+                           "1" if episode_nomor(man) == 1 else "2"]
+            files = [cues, vo, ledger]
+            if onsets:
+                argv += ["--onsets", str(onsets)]
+                files.append(onsets)
+            try:
+                isi = json.loads(ledger.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                kurang.append("audio.credits_manifest tidak terbaca")
+            else:
+                # cue_check hanya membaca bentuk ledger aset[]; bentuk
+                # katalog asset_id-nya dinilai check_credits di sini
+                if isinstance(isi, dict) and "aset" in isi:
+                    argv += ["--manifest", str(ledger)]
+                runs.append((argv, files))
+    else:
+        files = daftar(nama)
+        script = (cli("--script (naskah terkunci)", args.script)
+                  if nama == "manifest_audit" else None)
+        if not kurang:
+            for f in files:
+                argv = head + [GATE_FLAG[nama], str(f)]
+                if script:
+                    argv += ["--script", str(script)]
+                runs.append((argv, [f, script] if script else [f]))
+    return runs, kurang
+
+
+def jalankan_gate(man, base, args):
+    """Jalankan semua REQUIRED_GATES; hasil PASS | FAIL | BELUM LENGKAP.
+
+    PASS hanya bila setiap jalan exit 0; exit 1 = FAIL; exit lain
+    (2 tak bisa jalan/HELD, 3 NOT MEASURED, timeout) = BELUM LENGKAP."""
+    hasil = []
+    for nama in REQUIRED_GATES:
+        runs, kurang = perintah_gate(nama, man, base, args)
+        jalan, kode = [], []
+        for argv, files in runs:
+            try:
+                r = subprocess.run(argv, capture_output=True, text=True,
+                                   encoding="utf-8", errors="replace",
+                                   timeout=GATE_TIMEOUT_S)
+                rc, out = r.returncode, (r.stdout + r.stderr).strip()
+            except (OSError, subprocess.TimeoutExpired) as e:
+                rc, out = 2, str(e)
+            kode.append(rc)
+            jalan.append({"perintah": argv, "exit": rc, "keluaran": out,
+                          "input": {str(f): sha256_file(f) for f in files}})
+        if 1 in kode:
+            status = "FAIL"
+        elif kurang or not kode or any(kode):
+            status = "BELUM LENGKAP"
+        else:
+            status = "PASS"
+        alasan = "; ".join(kurang) or "; ".join(
+            f"exit {j['exit']}: " + " | ".join(j["keluaran"].splitlines()[-3:])
+            for j in jalan if j["exit"] != 0)
+        hasil.append({"nama": nama, "hasil": status, "alasan": alasan,
+                      "jalan": jalan})
+    return hasil
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
@@ -1558,51 +1706,57 @@ def main():
         fail("manifest has no lines")
 
     # Upstream gate evidence [LOCKED render calls its gates]: FINAL
-    # manifest carries gates[] {nama, laporan, sha256, hasil}; a
-    # missing required gate is NOT MEASURED (exit 3), FAIL/sha
-    # mismatch FAILs. ANIMATIC may omit, reported WARN.
-    gates = man.get("gates")
-    if not isinstance(gates, list):
-        gates = []
-        if want_final:
-            nm("gates[] upstream evidence missing (required: "
-               + ", ".join(REQUIRED_GATES) + ")")
-    seen_gates = {}
-    for g in gates:
-        if not isinstance(g, dict) or not g.get("nama"):
-            fail(f"gates entry unreadable: {g!r}")
-            continue
-        seen_gates[g["nama"]] = g
-        hasil = str(g.get("hasil", "")).upper()
-        if hasil == "FAIL":
-            fail(f"gate {g['nama']} hasil FAIL (upstream gate holds)")
-        elif hasil in ("INCOMPLETE", "NOT MEASURED", "NOT_MEASURED"):
-            nm(f"gate {g['nama']} hasil {hasil}")
-        elif hasil != "PASS":
-            fail(f"gate {g['nama']} hasil {g.get('hasil')!r} not PASS/FAIL")
-        lap = g.get("laporan")
-        if not lap or not exists(lap):
-            fail(f"gate {g['nama']} laporan {lap!r} missing")
-        elif g.get("sha256") != sha256_file(resolve(lap)):
-            fail(f"gate {g['nama']} laporan sha256 mismatch")
-        _ep = episode_nomor(man)
-        if want_final and _ep is not None and _ep >= 2:
-            if not re.fullmatch(r"[0-9a-f]{64}",
-                                 str(g.get("input_sha256") or "")):
-                fail(f"gate {g['nama']}: input_sha256 missing/"
-                     "bukan 64hex (bukti gate terikat hash input "
-                     "paket 1)")
-            if not str(g.get("perintah") or "").strip():
-                fail(f"gate {g['nama']}: perintah missing (bukti "
-                     "gate terikat perintah)")
-            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",
-                                 str(g.get("tanggal") or "")):
-                fail(f"gate {g['nama']}: tanggal missing/bukan "
-                     "YYYY-MM-DD (bukti gate terikat tanggal)")
+    # runs the checkers itself; a hand-written gates[] is not evidence.
+    # ANIMATIC still reads the declared gates[] as before.
     if want_final:
-        for req in REQUIRED_GATES:
-            if req not in seen_gates:
-                nm(f"required upstream gate {req} evidence missing")
+        if man.get("gates"):
+            warn("gates[] tulisan tangan diabaikan: FINAL menjalankan "
+                 "pemeriksa sendiri")
+        gi = man.get("gate_inputs")
+        if gi is not None and not isinstance(gi, dict):
+            fail("gate_inputs harus objek {nama_gate: path | [path]}")
+        elif gi:
+            for k in sorted(set(gi) - GATE_INPUT_KEYS):
+                fail(f"gate_inputs.{k} tidak dikenal "
+                     f"{sorted(GATE_INPUT_KEYS)}")
+        results = jalankan_gate(man, base, a)
+        for g in results:
+            print(f"GATE {g['nama']}: {g['hasil']}")
+            if g["hasil"] == "FAIL":
+                fail(f"gate {g['nama']} FAIL: {g['alasan']}")
+            elif g["hasil"] != "PASS":
+                nm(f"gate {g['nama']} belum lengkap: {g['alasan']}")
+        rekaman = base / f"{mpath.stem}.gate-results.json"
+        try:
+            rekaman.write_text(json.dumps({
+                "manifest_sha256": sha256_file(mpath),
+                "tanggal": datetime.date.today().isoformat(),
+                "gates": results}, indent=1, ensure_ascii=False) + "\n",
+                encoding="utf-8")
+        except OSError as e:
+            fail(f"hasil gate tidak bisa direkam: {e}")
+    else:
+        gates = man.get("gates")
+        if not isinstance(gates, list):
+            gates = []
+        seen_gates = {}
+        for g in gates:
+            if not isinstance(g, dict) or not g.get("nama"):
+                fail(f"gates entry unreadable: {g!r}")
+                continue
+            seen_gates[g["nama"]] = g
+            hasil = str(g.get("hasil", "")).upper()
+            if hasil == "FAIL":
+                fail(f"gate {g['nama']} hasil FAIL (upstream gate holds)")
+            elif hasil in ("INCOMPLETE", "NOT MEASURED", "NOT_MEASURED"):
+                nm(f"gate {g['nama']} hasil {hasil}")
+            elif hasil != "PASS":
+                fail(f"gate {g['nama']} hasil {g.get('hasil')!r} not PASS/FAIL")
+            lap = g.get("laporan")
+            if not lap or not exists(lap):
+                fail(f"gate {g['nama']} laporan {lap!r} missing")
+            elif g.get("sha256") != sha256_file(resolve(lap)):
+                fail(f"gate {g['nama']} laporan sha256 mismatch")
     audio = man.get("audio", {}) or {}
     used = audio_used(man, base)
     for msg in used["problems"]:

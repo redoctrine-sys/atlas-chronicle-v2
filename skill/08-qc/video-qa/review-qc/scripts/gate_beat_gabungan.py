@@ -47,6 +47,26 @@ def gabung(plan_beat, beat_adapter, deklarasi=None):
     return m
 
 
+def jalur_kamera_terukur(deklarasi, toleransi=2.0):
+    """[pesan] dari posisi anchor yang benar-benar dipakai renderer
+    (info_perubahan[].anchor_layar): jarak ke posisi akhir tidak boleh
+    membesar. Tanpa deret = tidak ada yang bisa diukur."""
+    deret = [(t, i["anchor_layar"]) for t, i in
+             (deklarasi or {}).get("info_perubahan") or []
+             if i.get("anchor_layar")]
+    if len(deret) < 3:
+        return []
+    ax, ay = deret[-1][1]
+    terdekat = None
+    for t, (x, y) in deret:
+        d = ((x - ax) ** 2 + (y - ay) ** 2) ** 0.5
+        if terdekat is not None and d > terdekat + toleransi:
+            return ["jalur kamera detik %.2f menjauh dari posisi tujuan "
+                    "(%.0f px sesudah sempat %.0f px)" % (t, d, terdekat)]
+        terdekat = d if terdekat is None else min(terdekat, d)
+    return []
+
+
 def periksa(plan_beat, beat_adapter, deklarasi=None):
     """[(gate, pesan)] temuan; kosong = lulus."""
     out = []
@@ -82,6 +102,8 @@ def periksa(plan_beat, beat_adapter, deklarasi=None):
                 inf.get("label_sorot"), _db.get("subjek_kota")):
             out.append(("sorot_kota", "%s: %s"
                         % (plan_beat.get("kode"), pesan)))
+    out += [("jalur_kamera", "%s: %s" % (plan_beat.get("kode"), p))
+            for p in jalur_kamera_terukur(deklarasi)]
     out += cek_beat_aturan(beat_adapter)
     out += cek_beat_aturan(gabung(plan_beat, beat_adapter, deklarasi))
     return list(dict.fromkeys(out))

@@ -2,6 +2,12 @@
 
 
 
+## [1.48.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6 (dan sub-agen).
+- What: kunci_blok.py mengirim blok terkunci ke 09-block-result; metadata piksel per frame dicatat di deklarasi render.
+- Why: audit kode kelompok C dan rancangan QC.
+
 ## [1.48.3] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

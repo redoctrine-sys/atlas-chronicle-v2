@@ -78,6 +78,16 @@ PARTIES = {
     "teutonic": dict(field=(245, 240, 228), charge="black-cross", verified=True,
                      source="EU4 TEU / CK3 Teutonic Order; black cross on white from 12th c."),
 }
+# Pihak episode baru dari data (pihak_data.py); polos, tanpa charge.
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pihak_data import muat  # noqa: E402
+
+for _p, _e in muat(PARTIES).items():
+    PARTIES[_p] = dict(field=tuple(_e["field"]), charge="plain",
+                       verified=False, source=_e.get("note") or _p)
 
 
 def shield_mask(scale=4):

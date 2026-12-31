@@ -288,8 +288,20 @@ shot_plan.json/--assets/--render-dir/--config di jalur ep2+.
   `output.durasi_s`, klaim bersih vs deklarasi 05, status
   TEST/UJI menolak FINAL saja [usulan tertunda]) lalu di-probe
   assembler (FINAL 1920x1080@24 yuv420p; durasi probe ==
-  frames/fps). `gates[]` FINAL ep2+ wajib terikat
-  `input_sha256`+`perintah`+`tanggal` selain laporan+sha256.
+  frames/fps).
+- Gate hulu: `manifest_check --final` menjalankan sendiri semua
+  `REQUIRED_GATES`; `gates[]` tulisan tangan bukan bukti (diabaikan,
+  WARN). Input disebut di manifest (path relatif folder manifest):
+  `gate_inputs {asset_manifest, shotplan_check, constraint_check,
+  state_check, sync_check, layout_check, effect_check,
+  manifest_audit}`, tiap nilai satu path atau daftar path.
+  `shotplan_check` juga memakai `--script` + `vo_manifest`;
+  `manifest_audit` juga `--script`; `cue_check` otomatis dari
+  `audio.cues`/`sfx_cues`/`credits_manifest` + `vo_manifest`.
+  Input tak disebut/tak ada, atau pemeriksa exit selain 0/1 =
+  "belum lengkap" (exit 3); exit 1 = FAIL. Hasil direkam di
+  `<nama-manifest>.gate-results.json` (perintah, exit, keluaran,
+  sha256 input). ANIMATIC masih membaca `gates[]` bila ditulis.
 - Jembatan SFX: deklarasi segmen `cue_sfx[] {detik,jenis,momen}`
   -> `jembatan_cue_sfx.py` -> `sfx_cues.json {fps:24, cues:[{id,
   frame, detik, jenis, momen, asset_id, gain_db, kind}]}` lewat

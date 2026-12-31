@@ -1457,7 +1457,65 @@ def _font_wajib(path, nama):
     return path
 
 
-def _gambar_chip_subtitle(frame, beat, t, mode_uji=False):
+def _kotak_gambar(sprite, x, y, alpha=1.0):
+    """Kotak piksel yang benar-benar tertempel (alpha > 0) bila sprite
+    ditempel di (x, y) dengan alpha; None bila tidak ada."""
+    a = sprite.getchannel("A")
+    if alpha < 1:
+        a = a.point(lambda v: int(v * alpha))
+    b = a.getbbox()
+    return None if b is None else [x + b[0], y + b[1], x + b[2], y + b[3]]
+
+
+def _metadata_piksel(label, atribusi, chip, banner, sungai, lengkap,
+                     merah):
+    """Deklarasi satu frame untuk QC piksel (skema docstring
+    pixel_qc). Kunci yang daftarnya tidak lengkap tidak ditulis.
+
+    judul tidak digambar di sini dan bisa ditempel tahap lain: tidak
+    dinyatakan."""
+    elemen = {"inset": None, "legend": None, "scale_bar": None,
+              "kompas": atribusi.get("kompas"),
+              "tahun_pojok": chip.get("tahun_pojok"),
+              "subtitle": chip.get("subtitle")}
+    furniture = {"inset": None, "legend": None}
+    for nama, r in (("tahun_pojok", chip.get("tahun_pojok")),
+                    ("subtitle", chip.get("subtitle")),
+                    ("atribusi", atribusi.get("atribusi"))):
+        if r:
+            furniture[nama] = r
+    out = {"furniture": furniture, "elemen": elemen,
+           "banner_rects": banner}
+    if lengkap:
+        out["label_rects"] = label
+    if sungai is not None:
+        out["sungai"] = sungai
+    if merah:
+        out["tahun_berganti"] = True
+    return out
+
+
+def _sungai_sorot_tergambar(sorot, t, bbox, ukuran):
+    """Polyline sungai_sorot yang tergambar pada t; None bila ada titik
+    di luar frame (daftar tidak bisa dinyatakan utuh)."""
+    out = []
+    for s in sorot:
+        if s.get("padam_detik") is not None \
+                and t >= s["padam_detik"] + s["padam_durasi"]:
+            continue
+        p = _titik_sorot(s, t, bbox, ukuran)
+        if len(p) < 2:
+            continue
+        if not all(0 <= x < ukuran[0] and 0 <= y < ukuran[1]
+                   for x, y in p):
+            return None
+        out.append({"nama": s.get("nama") or "", "lebar_px":
+                    WARNA_SOROT["sungai"][3],
+                    "titik": [[round(x, 1), round(y, 1)] for x, y in p]})
+    return out
+
+
+def _gambar_chip_subtitle(frame, beat, t, mode_uji=False, kotak=None):
     im = Image.fromarray(frame).convert("RGB")
     d = ImageDraw.Draw(im, "RGBA")
     s = im.height / 1080.0      # geometri §1O pada 1920x1080
@@ -1473,6 +1531,11 @@ def _gambar_chip_subtitle(frame, beat, t, mode_uji=False):
         d.rounded_rectangle(
             [x + dx * s, y + dy * s, x + dx * s + lebar,
              y + dy * s + h], r, fill=(62, 44, 28, 80))
+        if kotak is not None:
+            kotak["tahun_pojok"] = [
+                math.floor(x), math.floor(y),
+                math.ceil(x + lebar + max(0, dx * s)) + 1,
+                math.ceil(y + h + max(0, dy * s)) + 1]
         fill = CHIP_MERAH if merah else CHIP_PARCH
         d.rounded_rectangle(
             [x, y, x + lebar, y + h], r, fill=fill,
@@ -1495,6 +1558,11 @@ def _gambar_chip_subtitle(frame, beat, t, mode_uji=False):
         x0 = (im.width - lebar) / 2
         y0 = g["y"] * s
         dx, dy = g.get("shadow_offset", (5, 6))
+        if kotak is not None:
+            kotak["subtitle"] = [
+                math.floor(x0), math.floor(y0),
+                math.ceil(x0 + lebar + max(0, dx * s)) + 1,
+                math.ceil(y0 + g["h"] * s + max(0, dy * s)) + 1]
         d.rounded_rectangle([x0 + dx * s, y0 + dy * s,
                              x0 + lebar + dx * s,
                              y0 + g["h"] * s + dy * s],
@@ -1843,7 +1911,8 @@ def cek_kepadatan_label(beat):
                 % (nama, frame_km, n, LABEL_KAYA_MIN))
 
 
-def _layer_world_furniture(beat, panel, e, span, ukuran, path):
+def _layer_world_furniture(beat, panel, e, span, ukuran, path,
+                           kotak=None):
     """Sonnet 9: graticule+samudra+kompas+atribusi world.
 
     Alpha penuh di world, fade span 120->40; atribusi
@@ -1875,16 +1944,23 @@ def _layer_world_furniture(beat, panel, e, span, ukuran, path):
                 spr = _sprite_label("laut", teks, span * 93.0)
                 spr = spr.copy(); spr.putalpha(
                     spr.split()[3].point(lambda v: int(v * a)))
-                im.alpha_composite(spr, (round(x - spr.width / 2),
-                                         round(y - spr.height / 2)))
+                di = (round(x - spr.width / 2),
+                      round(y - spr.height / 2))
+                im.alpha_composite(spr, di)
+                r = _kotak_gambar(spr, *di)
+                if kotak is not None and r:
+                    kotak.setdefault("label", []).append(
+                        {"nama": teks, "jenis": "laut", "rect": r})
         if wf.get("kompas"):
             kom = Image.open(path(wf["kompas"])).convert("RGBA")
             kom.thumbnail((150, 150), Image.LANCZOS)
             if a < 1:
                 kom.putalpha(kom.split()[3].point(
                     lambda v: int(v * a)))
-            im.alpha_composite(kom, (ukuran[0] - kom.width - 54,
-                                     54))
+            di = (ukuran[0] - kom.width - 54, 54)
+            im.alpha_composite(kom, di)
+            if kotak is not None:
+                kotak["kompas"] = _kotak_gambar(kom, *di)
     if wf.get("atribusi"):
         font = ImageFont.truetype(_font_wajib(
             FONT_SUBTITLE, "atribusi Alegreya"), 19)
@@ -1893,6 +1969,10 @@ def _layer_world_furniture(beat, panel, e, span, ukuran, path):
         d.rectangle([ukuran[0] - lebar - 28, ukuran[1] - 38,
                      ukuran[0] - 12, ukuran[1] - 10],
                     fill=(248, 235, 203, 205))
+        if kotak is not None:
+            kotak["atribusi"] = [math.floor(ukuran[0] - lebar - 28),
+                                 ukuran[1] - 38, ukuran[0] - 11,
+                                 ukuran[1] - 9]
         d.text((ukuran[0] - 20, ukuran[1] - 24), teks,
                font=font, fill=(62, 44, 28, 235), anchor="rm")
     return np.asarray(im), round(a, 3)
@@ -2089,7 +2169,7 @@ def label_terpotong(sprite, x, y, ukuran):
 
 
 def _layer_banner_jejak(banners, beat, panel, e, span, t,
-                        ukuran):
+                        ukuran, kotak=None):
     """(troop_rgba|None, info) banner kain + jejak dotted.
 
     Jejak digambar dulu (gambar_jejak), banner di atasnya
@@ -2125,6 +2205,12 @@ def _layer_banner_jejak(banners, beat, panel, e, span, t,
         x = round(ujung[0] - sprite.width / 2)
         y = round(ujung[1] - sprite.height)
         _tempel_alpha(layer, sprite, x, y)
+        r = _kotak_gambar(sprite, x, y)
+        if kotak is not None and r:
+            r = [max(0, r[0]), max(0, r[1]),
+                 min(ukuran[0], r[2]), min(ukuran[1], r[3])]
+            if r[0] < r[2] and r[1] < r[3]:
+                kotak.append(r)
         info.append({
             "pihak": b["pihak"], "unit_id": b["unit_id"],
             "status_kunci": "UJI",
@@ -2226,6 +2312,18 @@ def _sibak(layer, label_im, kuat=0.88):
     return out
 
 
+def _titik_sorot(sorot, t, bbox, ukuran):
+    """Titik layar jalur sorot yang sudah tumbuh pada t."""
+    u = ease_cubic((t - sorot["mulai_detik"]) / sorot["durasi_detik"])
+    if u <= 0:
+        return []
+    p = [xy_dari_lonlat(lo, la, bbox, ukuran) for lo, la in sorot["titik"]]
+    L = [0.0]
+    for a, b in zip(p, p[1:]):
+        L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    return [q for q, d in zip(p, L) if d <= u * L[-1]]
+
+
 def _gambar_jalan_sorot(im, sorot, t, bbox, ukuran, jenis="jalan"):
     """Jalur atau sungai yang disebut narasi menyala dari
     `mulai_detik` (kata pemicu), tumbuh selama `durasi_detik`, lalu
@@ -2234,11 +2332,7 @@ def _gambar_jalan_sorot(im, sorot, t, bbox, ukuran, jenis="jalan"):
     u = ease_cubic((t - sorot["mulai_detik"]) / sorot["durasi_detik"])
     if u <= 0:
         return
-    p = [xy_dari_lonlat(lo, la, bbox, ukuran) for lo, la in sorot["titik"]]
-    L = [0.0]
-    for a, b in zip(p, p[1:]):
-        L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-    p = [q for q, d in zip(p, L) if d <= u * L[-1]]
+    p = _titik_sorot(sorot, t, bbox, ukuran)
     if len(p) < 2:
         return
     lapis = Image.new("RGBA", ukuran)
@@ -2576,6 +2670,13 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             span, bbox_kamera(panel, e, ukuran), frame_km,
             [(it["pusat"], it["sprite"].size) for it in terpilih])
         label_alam.tempel(label_im, alam_frame)
+        kotak_label = []
+        for im_a, x_a, y_a, al_a, teks_a in alam_frame:
+            r = _kotak_gambar(im_a, max(0, round(x_a - im_a.width / 2)),
+                              max(0, round(y_a - im_a.height / 2)), al_a)
+            if r:
+                kotak_label.append(
+                    {"nama": teks_a, "jenis": "wilayah", "rect": r})
         for item in terpilih:
             lab, al, sprite = item["lab"], item["alpha"], \
                 item["sprite"]
@@ -2590,6 +2691,13 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             if label_terpotong(sprite, x_l, y_l, ukuran):
                 continue  # nama dan pinnya sama-sama menunggu utuh
             label_im.alpha_composite(sprite, (x_l, y_l))
+            r = _kotak_gambar(sprite, x_l, y_l)
+            if r:
+                kelas = lab["kelas"]
+                kotak_label.append({
+                    "nama": lab["teks"], "rect": r, "jenis":
+                    "kota" if kelas.startswith("kota-") else
+                    kelas if kelas in ("sungai", "laut") else "wilayah"})
             if not lab["kelas"].startswith("kota-"):
                 continue
             # Pin digambar dari keputusan tata yang sama:
@@ -2693,12 +2801,13 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
         if alam is not None:
             jalan_layer = _sibak(jalan_layer, label_im)
             sungai_layer = _sibak(sungai_layer, label_im)
+        kotak_dunia, kotak_kain, kotak_chip = {}, [], {}
         furniture_layer, world_alpha = _layer_world_furniture(
-            beat, panel, e, span, ukuran, path)
+            beat, panel, e, span, ukuran, path, kotak_dunia)
         # Banner kain + jejak dotted layer troop-banner
         # §1N: di atas pin, di bawah label (B1).
         banner_layer, banner_info = _layer_banner_jejak(
-            banners, beat, panel, e, span, t, ukuran)
+            banners, beat, panel, e, span, t, ukuran, kotak_kain)
         ikon_info = []
         if ikon:
             lapis = (Image.new("RGBA", ukuran) if banner_layer is None
@@ -2720,8 +2829,22 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             frame = np.asarray(kartu.tempel(
                 Image.fromarray(np.asarray(frame)).convert("RGB"), t))
         frame = _gambar_chip_subtitle(frame, beat, t,
-                                      mode_uji=mode_uji)
+                                      mode_uji=mode_uji,
+                                      kotak=kotak_chip)
+        # Sungai hanya dinyatakan bila base terpisah dari sungai (tiap
+        # panel punya lapisan sungai) dan lapisan raster itu, yang
+        # tanpa polyline, tidak ikut digambar frame ini.
+        sungai_qc = None
+        if all(sungai_ims) and sungai_alpha <= 0:
+            sungai_qc = _sungai_sorot_tergambar(
+                beat.get("sungai_sorot") or [], t,
+                bbox_kamera(panel, e, ukuran), ukuran)
         yield t, frame, {
+            # Kartu tokoh memuat tulisan yang tidak dikotaki.
+            "metadata_piksel": _metadata_piksel(
+                kotak_label + kotak_dunia.get("label", []),
+                kotak_dunia, kotak_chip, kotak_kain, sungai_qc,
+                kartu is None, chip_pada(beat.get("chip"), t)[1]),
             "e": round(e, 4), "bergerak": bergerak,
             "span_deg": round(span, 2),
             "frame_km": round(frame_km),

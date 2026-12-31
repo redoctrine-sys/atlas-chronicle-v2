@@ -25,4 +25,19 @@ assert c.periksa_beat({"peran": "peta", "kartu_peta": {"kota": "Maragha"}})[0][0
 assert c.dikecualikan({"beats": [dict(kartu, pengecualian_model={"transisi": "x"})]}) == [("K", "transisi", "x")]
 assert ("sungai-menyala" in {a for a, _ in c.periksa_beat(dict(peta, data_blok={}))})
 assert "banner-kain" not in {a for a, _ in c.periksa_beat(dict(peta, pasukan=[{"jejak": {"dari": 1}}]))}
+# aturan khusus episode hanya berlaku untuk episode pemilik profilnya
+def aturan(plan):
+    return {a for _, a, _ in c.periksa(plan)}
+
+
+assert "banner-nama" in aturan({"episode": 2, "beats": [peta]})
+assert "banner-nama" not in aturan({"episode": 99, "beats": [peta]})
+assert "jalan" not in aturan({"episode": 99, "beats": [dekat]})
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "08-qc/video-qa/creator/scripts"))
+import audit_shotplan_qc as q  # noqa: E402
+
+salah = {"beats": [{"id": "B1-1", "el": [{"t": "blok", "teks": "mongol", "warna": [0, 0, 0]}]}]}
+assert "warna-pihak" in {t["kode"] for t in q.audit(salah)}
+assert "warna-pihak" in {t["kode"] for t in q.audit(dict(salah, episode=2))}
+assert "warna-pihak" not in {t["kode"] for t in q.audit(dict(salah, episode=99))}
 print("PASS test_model_blok")

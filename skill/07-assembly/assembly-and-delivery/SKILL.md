@@ -65,7 +65,9 @@ copied here — they live in `creator/assembly-rules.md`.
    script via the official 02 parser, blocks == script headings,
    Rel five inputs, kata_ts per word, VO binding, every used
    BGM/SFX/room-tone asset judged by 06's ledger_check.py in both
-   ledger and catalog shapes, attribution in two places). Exit 1 =
+   ledger and catalog shapes, attribution in two places; `--final`
+   also runs the upstream checkers itself on the manifest's
+   `gate_inputs`, "belum lengkap" when inputs are missing). Exit 1 =
    refuse to start, return to the owning stage; exit 3 = NOT
    MEASURED, gate not passed.
 3. Assemble per block: VO lines placed from the manifest (JN lines

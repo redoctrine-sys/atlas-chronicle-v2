@@ -1,0 +1,180 @@
+{
+ "header": {},
+ "kartu": {
+  "a": {
+   "nama": "Alpha",
+   "x": 480,
+   "y": 420,
+   "w": 300,
+   "warna": [
+    90,
+    110,
+    140
+   ],
+   "sub": [
+    "fixture"
+   ],
+   "tampil": [
+    {
+     "dari": 1200
+    }
+   ]
+  },
+  "b": {
+   "nama": "Beta",
+   "x": 960,
+   "y": 420,
+   "w": 300,
+   "warna": [
+    90,
+    110,
+    140
+   ],
+   "sub": [
+    "fixture"
+   ],
+   "tampil": [
+    {
+     "dari": 1200
+    }
+   ]
+  },
+  "c": {
+   "nama": "Gamma",
+   "x": 1440,
+   "y": 420,
+   "w": 300,
+   "warna": [
+    90,
+    110,
+    140
+   ],
+   "sub": [
+    "fixture"
+   ],
+   "tampil": [
+    {
+     "dari": 1200
+    }
+   ]
+  },
+  "d": {
+   "nama": "Delta",
+   "x": 960,
+   "y": 420,
+   "w": 300,
+   "warna": [
+    90,
+    110,
+    140
+   ],
+   "sub": [
+    "fixture"
+   ],
+   "tampil": [
+    {
+     "dari": 1300
+    }
+   ]
+  }
+ },
+ "relasi": {
+  "r-ab": {
+   "kartu": [
+    "a",
+    "b"
+   ],
+   "dari": 1200,
+   "warna": [
+    90,
+    110,
+    140
+   ],
+   "tebal": 3,
+   "putus": false,
+   "jalur": [
+    [
+     [
+      630,
+      420
+     ],
+     [
+      810,
+      420
+     ]
+    ]
+   ]
+  },
+  "r-bc": {
+   "kartu": [
+    "b",
+    "c"
+   ],
+   "dari": 1200,
+   "warna": [
+    90,
+    110,
+    140
+   ],
+   "tebal": 3,
+   "putus": true,
+   "jalur": [
+    [
+     [
+      1110,
+      420
+     ],
+     [
+      1290,
+      420
+     ]
+    ]
+   ]
+  },
+  "r-depan": {
+   "kartu": [
+    "a",
+    "b"
+   ],
+   "dari": 1300,
+   "warna": [
+    154,
+    44,
+    36
+   ],
+   "konflik": true,
+   "tebal": 3,
+   "putus": false,
+   "jalur": [
+    [
+     [
+      630,
+      460
+     ],
+     [
+      810,
+      460
+     ]
+    ]
+   ]
+  }
+ },
+ "keadaan": {
+  "dasar": {
+   "tahun": 1250,
+   "judul": "Fixture Tree",
+   "subjudul": "synthetic test data",
+   "warna_rumah": true,
+   "sorot": [],
+   "kartu": [
+    "a",
+    "b",
+    "c"
+   ],
+   "relasi": [
+    "r-ab",
+    "r-bc"
+   ]
+  }
+ }
+}

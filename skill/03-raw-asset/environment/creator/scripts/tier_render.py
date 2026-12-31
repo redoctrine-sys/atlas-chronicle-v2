@@ -26,6 +26,8 @@ import math
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wilayah_perkiraan  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENV_DIR = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -148,6 +150,11 @@ NEGARA_ALIAS = {
     "samogitia": ("samogitia", "samogitians", "samogitian"),
     "yuan": ("yuan",),
 }
+# Episode lain menambah alias/penguasa lewat data wilayah (hanya menambah).
+for _ep, _isi in wilayah_perkiraan.tambahan("alias"):
+    for _c, _n in _isi.items():
+        NEGARA_ALIAS[_c] = tuple(dict.fromkeys(
+            NEGARA_ALIAS.get(_c, ()) + tuple(x.lower() for x in _n)))
 _ALIAS_TO_CANON = {a: canon for canon, names in NEGARA_ALIAS.items()
                    for a in names}
 _ALIAS_TO_CANON.update({canon: canon for canon in NEGARA_ALIAS})
@@ -187,6 +194,8 @@ PENGUASA = (
     ("bohemond", "antioch", 1252, 1275),
     ("yuzbak", "bengal", 1251, 1257),
 )
+PENGUASA += tuple(tuple(x) for _ep, _isi in wilayah_perkiraan.tambahan(
+    "penguasa") for x in _isi)
 
 
 def _ada(frasa, teks):

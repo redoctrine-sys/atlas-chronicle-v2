@@ -36,6 +36,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pihak_data import muat  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]          # shield/
 RAW = ROOT.parent                                    # 03-raw-asset/
 COA = RAW / "coa" / "result"
@@ -89,6 +92,12 @@ PIHAK_TAHAP2 = {"venice", "genoa", "norway", "lithuania", "golden-horde",
 # Pihak yang lambangnya belum dinilai Skipper: status UJI, ditolak mode
 # final seperti aset UJI lain.
 PIHAK_UJI = set()
+# Pihak episode baru dari data (pihak_data.py).
+TAMBAHAN = muat(PARTIES)
+for _p, _e in TAMBAHAN.items():
+    PARTIES[_p] = (_e["game"], _e["file"], _e.get("note") or _p)
+    if not _e.get("kunci"):
+        PIHAK_UJI.add(_p)
 LIC = {
     "ck3": ("Game art (c) Paradox Interactive, copied from "
             "ck3db.com (unofficial fan reference; site terms: "
@@ -221,10 +230,33 @@ def render(party):
     return canvas
 
 
+# aset yang terlanjur bernama "baghdad" (episode 2); pihak baru bernama umum
+ASAL_BAGHDAD = frozenset((
+    "abbasid",
+    "byzantium",
+    "castile",
+    "dai-viet",
+    "dali",
+    "delhi",
+    "england",
+    "georgia",
+    "goryeo",
+    "iceland",
+    "latin",
+    "mamluk",
+    "mongol",
+    "nizari",
+    "novgorod",
+    "rum",
+    "song",
+    "teutonic",
+))
+
+
 def out_name(party):
-    if party in PIHAK_TAHAP2 | PIHAK_UJI:
-        return f"20261229-umum-shield-{party}-flag-coa-alpha.png"
-    return f"20261226-baghdad-shield-{party}-flag-coa-alpha.png"
+    if party in ASAL_BAGHDAD:
+        return f"20261226-baghdad-shield-{party}-flag-coa-alpha.png"
+    return f"20261229-umum-shield-{party}-flag-coa-alpha.png"
 
 
 def write_alpha(alpha_dir, hanya=None):
@@ -245,6 +277,7 @@ def write_alpha(alpha_dir, hanya=None):
                        "lambang pihak ini belum dilihat; credit both "
                        "fan source and Paradox mention")
             if party in PIHAK_UJI else
+                      TAMBAHAN[party]["kunci"] if party in TAMBAHAN else
                       (("[LOCKED Skipper 2026-12-30]" if party in PIHAK_TAHAP2
                         else "[LOCKED Skipper 2026-12-26]") + " shield = "
                        "flag/coa CK3-EU4 asset; credit both fan "

@@ -1770,10 +1770,11 @@ PIKSEL_TAK_TERUKUR = ('_TIDAK_TERPERIKSA',)
 
 
 def _frame_segmen(path, tmp):
-    """[(label, path png)] frame awal/tengah/akhir segmen."""
+    """[(label, path png, indeks frame)] awal/tengah/akhir segmen;
+    indeks None untuk segmen .png."""
     import subprocess
     if path.endswith('.png'):
-        return [('frame', path)]
+        return [('frame', path, None)]
     r = subprocess.run(
         ['ffprobe', '-v', 'error', '-count_frames', '-select_streams',
          'v:0', '-show_entries', 'stream=nb_read_frames', '-of',
@@ -1788,8 +1789,21 @@ def _frame_segmen(path, tmp):
              'select=eq(n\\,%d)' % i, '-frames:v', '1', f],
             capture_output=True)
         if n > 0 and os.path.isfile(f):
-            out.append((label, f))
+            out.append((label, f, i))
     return out
+
+
+def _metadata_frame(dek, i):
+    """Deklarasi piksel renderer untuk frame ke-i segmen: entri
+    info_perubahan terakhir yang t-nya <= t frame. {} bila tidak ada."""
+    md = {}
+    if i is None:
+        return md
+    for t, info in dek.get('info_perubahan') or []:
+        if t > round(i / (info.get('fps') or 24), 3):
+            break
+        md = info.get('metadata_piksel') or {}
+    return md
 
 
 def preflight_plan(plan_path, segmen_dir, beat_paths=(),
@@ -1857,7 +1871,7 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
                            % (k, beat.get('peran')))
             level = str(beat.get('zoom_jenis') or '')
             level = level if level in ('war', 'micro') else 'kontinu'
-            for label, f in frames:
+            for label, f, i in frames:
                 if beat.get('peran') != 'peta':
                     from PIL import Image
                     with Image.open(f) as im:
@@ -1869,7 +1883,17 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
                 wajib = beat.get('label_wajib')
                 if wajib is None and plan.get('episode', 2) != 2:
                     wajib = []
+                # Parameter eksplisit, bukan metadata=: qc_frame menilai
+                # dict metadata juga sebagai deklarasi beat (gate aturan),
+                # yang di sini sudah dijalankan periksa() di atas.
+                md = _metadata_frame(dek, i)
+                if md.get('tahun_berganti'):
+                    tak.append('%s@%s: tahun berganti, warna merah tahun '
+                               'tidak diukur' % (k, label))
                 for t in qc_frame(f, level=level, blok=blok, label_wajib=wajib,
+                                  **{n: md.get(n) for n in (
+                                      'furniture', 'elemen', 'label_rects',
+                                      'banner_rects', 'sungai')},
                                   frame_id='%s@%s' % (k, label),
                                   log_path=os.path.join(
                                       segmen_dir, nama_log_qc(blok))):
@@ -1941,7 +1965,10 @@ def main():
                          'cek_asal_aset.py, FAIL = ERROR asal_aset')
     a = ap.parse_args()
     plan = jload(os.path.join(a.assets, 'shot_plan.json'))
-    EPISODE[0] = a.episode or (1 if re.search(r'1204|Constantinople|1198', str(plan.get('proyek', ''))) else 2)
+    proyek = str(plan.get('proyek', ''))
+    # yang tidak dikenali dianggap episode 3+: wajib menunjuk datanya sendiri
+    EPISODE[0] = a.episode or (1 if re.search(r'1204|Constantinople|1198', proyek)
+                               else 2 if re.search(r'1258|1251|Baghdad', proyek, re.I) else 3)
     _namespace(a)
     _over_p = a.overrides or os.path.join(DATA_DIR[0], 'preflight-overrides.json')
     _deny_p = a.deny or os.path.join(DATA_DIR[0], 'label-deny-list.json')

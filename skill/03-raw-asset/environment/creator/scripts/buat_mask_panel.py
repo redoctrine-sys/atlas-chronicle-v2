@@ -34,7 +34,7 @@ Contoh:
 membuat mask yang belum ada, dan menulis plan baru yang ref-nya
 sudah Mercator. Panel yang tidak disentuh wilayahnya = null.
 Pihak yang tidak punya poligon Cliopatria pada tahun itu memakai luas
-perkiraan dari wilayah_perkiraan.py (keputusan pengguna 2026-12-31):
+perkiraan dari ../support/wilayah/ (keputusan pengguna 2026-12-31):
 dipotong ke darat panel, tepi lembut, ditandai `perkiraan`. Pihak yang
 tidak ada di keduanya = galat bernama.
 
@@ -154,13 +154,13 @@ def panel_dari_meta(path):
 LEMBUT_PERKIRAAN = 0.008
 
 
-def pilih_atau_perkiraan(features, cid, nama, tahun):
+def pilih_atau_perkiraan(features, cid, nama, tahun, data=None):
     """Poligon sumber untuk pihak+tahun; bila sumber tidak punya, luas
     perkiraan. Tidak ada di keduanya = galat pilih_fitur."""
     try:
         return pilih_fitur(features, cid, nama, tahun)
     except ValueError:
-        f = wilayah_perkiraan.fitur(cid, tahun)
+        f = wilayah_perkiraan.fitur(cid, tahun, data)
         if f is None:
             raise
         return f
@@ -176,11 +176,12 @@ def lembutkan_ke_darat(im, dasar):
     return Image.fromarray(a)
 
 
-def gabung_fitur(features, cid, tahun, gabung):
+def gabung_fitur(features, cid, tahun, gabung, data=None):
     """Poligon pihak + poligon pihak yang sudah ia taklukkan sesudah
     tanggal tertentu. Batasnya tetap batas Cliopatria kedua poligon;
     dasar sejarahnya `kekuasaan` di data fakta peta."""
-    f = pilih_atau_perkiraan(features, cid, PETA_NAMA.get(cid), tahun)
+    f = pilih_atau_perkiraan(features, cid, PETA_NAMA.get(cid), tahun,
+                             data)
     if not gabung:
         return f, ""
     luar, nama = list(ll_koordinat(f["geometry"])), []
@@ -201,9 +202,10 @@ def ll_koordinat(geometri):
 
 
 def buat(fitur, cid, tahun, bbox, ukuran, label, out_dir, episode,
-         tanggal, sumber, akhiran="", dasar=None):
-    # Suriah dilepas dari mamluk 1258 (sama dengan mask Robinson).
-    potong = (33.5, 31.6) if (cid, tahun) == ("mamluk", 1258) else None
+         tanggal, sumber, akhiran="", dasar=None, data_wilayah=None):
+    # potongan dari data episode (Suriah dilepas dari mamluk 1258,
+    # sama dengan mask Robinson)
+    potong = wilayah_perkiraan.potong(cid, tahun, data_wilayah)
     catatan = {}
     im = raster(fitur["geometry"], bbox, ukuran, potong, catatan)
     p = fitur["properties"]
@@ -271,7 +273,7 @@ def _mask_cocok(nama, bbox, ukuran):
 
 
 def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
-              masuk_manifest):
+              masuk_manifest, data_wilayah=None):
     """Buat mask semua beat plan; -> (plan baru, daftar entri)."""
     base = {e["name"]: e for e in json.loads(
         (RESULT.parent / "MANIFEST.json").read_text(encoding="utf-8"))}
@@ -287,7 +289,7 @@ def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
             raise ValueError("panel %r tidak ada di MANIFEST atau tanpa "
                              ".meta.json" % ref)
         bbox, uk, label = panel_dari_meta(meta)
-        f, ekor = gabung_fitur(fitur, cid, tahun, gabung)
+        f, ekor = gabung_fitur(fitur, cid, tahun, gabung, data_wilayah)
         tanda = "-perkiraan" if f["properties"].get("perkiraan") else ""
         akhir = "-mask-%s-%d%s%s-mercator-%s.png" % (
             cid, tahun, ekor, tanda, label)
@@ -299,7 +301,7 @@ def dari_plan(plan, fitur, out_dir, episode, tanggal, sumber,
         try:
             path = buat(f, cid, tahun, bbox, uk, label, out_dir,
                         episode, tanggal, sumber, ekor,
-                        RESULT.parent / ref)
+                        RESULT.parent / ref, data_wilayah)
         except ValueError as e:
             if "tidak menyentuh panel" not in str(e):
                 raise
@@ -357,7 +359,10 @@ def main():
     ap.add_argument("--panel-meta", action="append", default=[])
     ap.add_argument("--bbox")
     ap.add_argument("--ukuran", default="2560x1440")
-    ap.add_argument("--episode", default="baghdad")
+    ap.add_argument("--episode", help="nama episode di nama file; bawaan "
+                                      "slug data wilayah")
+    ap.add_argument("--perkiraan", help="data wilayah episode (JSON); "
+                                        "bawaan dipilih dari header plan")
     ap.add_argument("--tanggal", default=None,
                     help="YYYYMMDD nama file; bawaan hari ini")
     ap.add_argument("--out-dir", required=True)
@@ -381,12 +386,19 @@ def main():
         if a.masuk_manifest and kurang:
             raise ValueError("; ".join(kurang) + " -> isi --siapa "
                              "--diminta --diperiksa")
+        isi_plan = json.loads(pathlib.Path(a.plan).read_text(
+            encoding="utf-8")) if a.plan else None
+        wilayah = wilayah_perkiraan.pilih(isi_plan, a.perkiraan)
+        episode = a.episode or (wilayah[0].get("slug")
+                                if len(wilayah) == 1 else None)
+        if not episode:
+            raise ValueError("data wilayah episode ini tidak tunggal: beri "
+                             "--episode (dan --perkiraan)")
         if a.plan:
             os.makedirs(a.out_dir, exist_ok=True)
             plan, baru = dari_plan(
-                json.loads(pathlib.Path(a.plan).read_text(
-                    encoding="utf-8")), fitur, a.out_dir, a.episode,
-                tanggal, pathlib.Path(sumber).name, a.masuk_manifest)
+                isi_plan, fitur, a.out_dir, episode, tanggal,
+                pathlib.Path(sumber).name, a.masuk_manifest, wilayah)
             if a.out_plan:
                 pathlib.Path(a.out_plan).write_text(json.dumps(
                     plan, indent=1, ensure_ascii=False) + "\n",
@@ -413,17 +425,19 @@ def main():
         for ph in a.pihak:
             cid, _, nama = ph.partition("=")
             f = pilih_atau_perkiraan(fitur, cid,
-                                     nama or PETA_NAMA.get(cid), a.tahun)
+                                     nama or PETA_NAMA.get(cid), a.tahun,
+                                     wilayah)
             ekor = ""
             if a.gabung:
                 f, ekor = gabung_fitur(fitur, cid, a.tahun, [
                     {"negara": x.partition(":")[0],
-                     "tahun": int(x.partition(":")[2])} for x in a.gabung])
+                     "tahun": int(x.partition(":")[2])} for x in a.gabung],
+                    wilayah)
             for b, uk, label in panel:
                 path = buat(f, cid, a.tahun, b, uk, label,
-                            a.out_dir, a.episode, tanggal,
+                            a.out_dir, episode, tanggal,
                             pathlib.Path(sumber).name, ekor,
-                            dasar.get(label))
+                            dasar.get(label), wilayah)
                 print("TEST", path)
                 baru.append(json.loads(path.with_suffix(
                     ".meta.json").read_text(encoding="utf-8"))

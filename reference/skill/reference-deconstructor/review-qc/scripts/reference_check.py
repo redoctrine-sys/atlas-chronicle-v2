@@ -115,6 +115,10 @@ def main():
             fails.append(f"{p}: Licence field empty: NOT MEASURED")
         lic=field(t,"Licence").lower()
         open_lic=re.search(r"\b(public domain|own work|karya sendiri|cc0|cc by|mit|apache|bsd|ofl|not copyrighted)\b",lic)
+        # NC/ND dan "not public domain" bukan lisensi terbuka: hanya boleh study-only
+        if re.search(r"\b(nc|nd)\b|non[- ]?(commercial|komersial)|no[- ]?deriv|"
+                     r"\bnot (in the |a )?public domain",lic):
+            open_lic=None
         if lic and not open_lic and not re.search(
                 r"study.only|study proposal|trial proposal only|usulan studi",lic):
             fails.append(f"{p}: licence not clearly open and without study-only mark (rules section 4)")

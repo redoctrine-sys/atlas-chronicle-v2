@@ -128,4 +128,10 @@ cek("public domain licence passes without study-only",rc==0,out)
 rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace(
     "- Licence: study only","- Licence: All rights reserved")})
 cek("all-rights-reserved without study-only fails",rc==1 and "study-only" in out,out)
+for lic in ("CC BY-NC 4.0","CC BY-ND 4.0","CC BY-NC-SA 3.0","Creative Commons Attribution-NonCommercial (CC BY)",
+            "CC BY, no derivatives","not public domain"):
+    rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- Licence: study only","- Licence: "+lic)})
+    cek("NC/ND/negated without study-only fails: "+lic,rc==1 and "study-only" in out,out)
+    rc,out=run({"episode/umum/raw/qc/20261225-umum-qc-text-x-reference.md":GOOD.replace("- Licence: study only","- Licence: "+lic+"; study only")})
+    cek("NC/ND/negated with study-only passes: "+lic,rc==0,out)
 print("FAILURES",len(fails)); sys.exit(1 if fails else 0)

@@ -236,8 +236,9 @@ if not vom.is_file():
 VO = json.loads(vom.read_text(encoding="utf-8"))
 UNIT = {u["id_baris"]: u for u in VO["unit"]}
 
-# ---------- acuan field kontrak (blok 5 v1.6.0 di repo) ----------
-ref5 = json.load(open(glob.glob(str(SM / P["acuan_kontrak"]["manifest"]))[0], encoding="utf-8"))
+# ---------- acuan field kontrak (profil: templat netral atau contoh blok 5 Baghdad) ----------
+_acuan = P["acuan_kontrak"]["manifest"]  # "skill/..." = dari akar repo; selain itu dari shot-manifest
+ref5 = json.load(open(glob.glob(str((REPO if _acuan.startswith("skill/") else SM) / _acuan))[0], encoding="utf-8"))
 MAP5 = {x["kode"]: x for x in ref5["beats"]}[P["acuan_kontrak"]["beat"]]
 CAT = sorted(MAP5["inventaris_aset"])
 def inventaris(dipakai):

@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.48.10] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: `api_world.py` bisa diimpor tanpa `data-shot/prolog.json` dan mesin lama; gagal baru saat dipakai, dengan nama berkas dan asalnya. Tes `test_api_world_impor.py`.
+- Why: audit D2.
+
 ## [6.48.9] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

@@ -27,6 +27,19 @@ ffmpeg persis bila berkasnya dipotong atau dikonversi. Untuk 15 efek
 suara di katalog ini perintah konversinya tidak tercatat, jadi tidak
 bisa dibuat ulang persis; berkasnya dikenali dari sha256.
 
+Perintah pengganti untuk wav baru (DITURUNKAN dari kode 2027-01-01,
+bukan perintah asli, belum disetujui pemilik):
+
+```text
+ffmpeg -i unduhan.mp3 -ar 48000 -ac 2 -c:a pcm_s16le keluaran.wav
+```
+
+Dasarnya: `campur_suara.py` membaca aset lewat ffmpeg ke 2 kanal 48000 Hz
+(`ASSEMBLY_SAMPLE_RATE`), jadi rate dan kanal sumber apa pun diterima;
+`pcm_s16le` mengikuti kolom `format` katalog. Hasilnya tidak akan cocok
+dengan sha256 lama: untuk 15 berkas lama tetap ambil dari titipan. Rekaman
+VO tidak perlu dikonversi (`audio_vo.py` membuka mp3 langsung).
+
 ## Verified open sources (checked 2026-12-25)
 
 | Source | Kind | Licence | Rule for Atlas |

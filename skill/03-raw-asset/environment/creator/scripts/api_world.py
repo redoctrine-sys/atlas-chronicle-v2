@@ -37,7 +37,6 @@ from PIL import Image, ImageDraw
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
-import render_peta_dunia_1258 as world  # noqa: E402
 
 # (id, nama, lat, lon)
 TEMPAT = [
@@ -58,19 +57,44 @@ IDS = [t[0] for t in TEMPAT]
 ALIAS = {"stepa-barat": "stepa", "india-selatan": "india"}
 
 
+PROLOG_JSON = os.path.normpath(os.path.join(SCRIPT_DIR, "..", "data-shot",
+                                            "prolog.json"))
+
+
 def _beat_dari_data():
     """[(id beat, tempat nyala)] dari data-shot/prolog.json (satu sumber)."""
-    with open(os.path.join(SCRIPT_DIR, "..", "data-shot", "prolog.json"),
-              encoding="utf-8") as f:
+    if not os.path.isfile(PROLOG_JSON):
+        raise FileNotFoundError(
+            "data-shot/prolog.json (data beat prolog episode 2) belum ada: "
+            "%s. Berkas ini tidak ikut repo v2; asalnya mesin v1 (akar "
+            "~/workspace/engine-lanjut-20261218/, environment/CATALOG.md E10), "
+            "letak persisnya tidak tercatat. Minta ke pemilik repo; jangan "
+            "dikarang." % PROLOG_JSON)
+    with open(PROLOG_JSON, encoding="utf-8") as f:
         baris = json.load(f)["baris"]
     return [(t["id"], IDS if t["api_nyala"] == "semua"
              else [ALIAS.get(a, a) for a in t["api_nyala"]])
             for b in baris for t in b["beats"]]
 
 
-# urutan beat -> tempat yang nyala. P01b tidak menampilkan world.
-BEAT = _beat_dari_data()
-BEAT_IDS = [b for b, _ in BEAT]
+def _world():
+    """Renderer world ep2, dimuat saat dipakai (mesin lama bisa tidak ada)."""
+    try:
+        import render_peta_dunia_1258
+    except SystemExit as e:      # renderer keluar bila engines/ tidak ada
+        raise ImportError(str(e))
+    return render_peta_dunia_1258
+
+
+def __getattr__(nama):
+    """world, BEAT, BEAT_IDS: baru dibaca saat diminta."""
+    if nama == "world":
+        return _world()
+    if nama in ("BEAT", "BEAT_IDS"):
+        beat = _beat_dari_data()   # urutan beat -> tempat yang nyala
+        return beat if nama == "BEAT" else [b for b, _ in beat]
+    raise AttributeError("module %r has no attribute %r" % (__name__, nama))
+
 
 R_PIN = 7                       # radius pin redup
 R_NYALA = 16                    # vonis Skipper 2026-12-24 12:01: api beat dibesarkan + label
@@ -83,6 +107,7 @@ WARNA = {                       # (isi, garis, inti) — usulan, vonis mata
 
 def _proyeksi():
     """proj1 + SS dari source renderer yang dipatch ke 1258."""
+    world = _world()
     with open(f"{world.PETA_REPO}/render_peta_dunia_1204_v4.py", encoding="utf-8") as f:
         src = world.patch_renderer(f.read())
 
@@ -97,13 +122,17 @@ def _proyeksi():
     return ns["proj1"], ns["SS"]
 
 
-_PROJ1, _SS = _proyeksi()
+_PROJ = None
 
 
 def posisi_ll(lat, lon):
     """(x, y) piksel di frame world 1920x1080."""
-    x, y = _PROJ1(lon, lat)
-    return x / _SS, y / _SS
+    global _PROJ
+    if _PROJ is None:
+        _PROJ = _proyeksi()
+    proj1, ss = _PROJ
+    x, y = proj1(lon, lat)
+    return x / ss, y / ss
 
 
 def posisi(id_tempat):
@@ -113,12 +142,14 @@ def posisi(id_tempat):
 
 def status(beat, belum_disebut="mati"):
     """{id: keadaan} untuk beat (id "P03b" atau indeks langkah)."""
-    i = beat if isinstance(beat, int) else BEAT_IDS.index(beat)
-    nama, nyala = BEAT[i]
+    urutan = _beat_dari_data()
+    ids = [b for b, _ in urutan]
+    i = beat if isinstance(beat, int) else ids.index(beat)
+    nama, nyala = urutan[i]
     if nama == "P01a":          # pembuka: 11 titik redup belum bernama
         return dict.fromkeys(IDS, "redup")
-    disebut = {t for _, n in BEAT[:i] if len(n) < len(IDS) for t in n}
-    if i >= BEAT_IDS.index("P12"):
+    disebut = {t for _, n in urutan[:i] if len(n) < len(IDS) for t in n}
+    if i >= ids.index("P12"):
         disebut = set(IDS)
     return {t: "nyala" if t in nyala
             else "redup" if t in disebut else belum_disebut
@@ -156,7 +187,7 @@ def gambar_api(base, beat, belum_disebut="mati"):
 
 def cek_darat(mask_path=None):
     """{id: (darat di pusat, porsi darat di bawah pin)}."""
-    m = np.asarray(Image.open(mask_path or world.OUT_POLOS_DARAT)) > 127
+    m = np.asarray(Image.open(mask_path or _world().OUT_POLOS_DARAT)) > 127
     assert m.shape == (1080, 1920), m.shape
     hasil = {}
     for t in IDS:

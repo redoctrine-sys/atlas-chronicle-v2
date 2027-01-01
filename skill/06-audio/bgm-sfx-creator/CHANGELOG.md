@@ -1,6 +1,12 @@
 # Changelog — bgm-sfx-creator
 
 
+## [2.10.8] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: `creator/assets/README.md`: perintah ffmpeg ke wav, diturunkan dari kode, belum disetujui pemilik.
+- Why: audit D8.
+
 ## [2.10.7] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

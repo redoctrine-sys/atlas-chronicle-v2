@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.41.10] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: templat kontrak beat netral `creator/support/kontrak-beat-templat.json`; `buat_blok.py` menerima `acuan_kontrak.manifest` berawalan `skill/`; contoh Baghdad tetap bawaan.
+- Why: audit C2.
+
 ## [2.41.9] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; diminta user 2027-01-01.

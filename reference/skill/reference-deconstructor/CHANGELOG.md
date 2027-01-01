@@ -4,6 +4,12 @@ Every version records the date, the version, who changed it, what
 changed and why. `VERSION` always matches the top entry here.
 Canonical versioning rules: repository root `README.md`.
 
+## [0.9.3] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: `reference_check.py`: lisensi NC, ND, dan "not public domain" hanya lulus dengan tanda study-only; fixture ditambah.
+- Why: audit B18.
+
 ## [0.9.2] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; diminta user 2026-12-31.

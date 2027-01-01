@@ -526,6 +526,8 @@ def main():
             font = ImageFont.truetype(
                 "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
         except OSError:
+            print("PERINGATAN: font DejaVuSans-Bold.ttf tidak ada; "
+                  "label sheet memakai font bawaan PIL", file=sys.stderr)
             font = ImageFont.load_default()
         for i, (cid, mask) in enumerate(sheet_masks):
             # panel = crop bbox mask (+pad), skala dunia terlalu kecil

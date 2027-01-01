@@ -208,7 +208,8 @@ and `...-collage-gabungan-v1.2.0.png`. Naskah v3.0.0 memakai v1.7.0
   zoom-in mode is NOT built by this rule (14:03 note stays a
   note) — only the tile is zoom-ready.
 - Arc grouping for Baghdad (which block belongs to which arc
-  rail) is the arrangement in `rel_timeline_per_arc.py`, made
+  rail) is the arrangement under `arcs` in that episode's
+  `support/data-episode/episode-*.json`, made
   because the script has no official arc list; it is data for
   this episode, not a series rule.
 

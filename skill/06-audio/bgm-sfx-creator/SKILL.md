@@ -91,7 +91,8 @@ python3 $C --peta <peta-suara.json> --vo-manifest <vo-manifest.json> --vo-dir <r
     --cari-onset --aset-dir <audio> --video <klip-blok.mp4> --nama <hasil>.mp4 --out <kerja>
 python3 $A/review-qc/scripts/suara_check.py --klip <kerja>/<hasil>.mp4 --campur <kerja> \
     --peta <peta-suara.json> --baris <jumlah baris tabel> --laporan <kerja>/periksa.json
-python3 $A/creator/scripts/kredit_suara.py --campur <kerja> --aset-dir <audio> --out <kerja>/kredit
+python3 $A/creator/scripts/kredit_suara.py --campur <kerja> --aset-dir <audio> --out <kerja>/kredit \
+    --manifest-rakit <manifest rakit>   # tanpa ini exit 3, TIDAK DIUKUR
 python3 $A/tests/test_suara.py
 ```
 

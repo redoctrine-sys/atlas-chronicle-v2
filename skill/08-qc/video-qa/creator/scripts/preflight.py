@@ -1808,8 +1808,9 @@ def _metadata_frame(dek, i):
 
 
 def preflight_plan(plan_path, segmen_dir, beat_paths=(),
-                   gshot_bukti=''):
-    """-> (fail, tak_diukur): list baris temuan."""
+                   gshot_bukti='', catatan=None):
+    """-> (fail, tak_diukur): list baris temuan. catatan (list) diisi
+    baris informasi: TIDAK BERLAKU dan deklarasi yang tidak diperiksa."""
     import subprocess
     import tempfile
     try:
@@ -1818,8 +1819,10 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
         from pixel_qc import qc_frame
     sys.path.insert(0, os.path.normpath(os.path.join(
         HERE, '..', '..', 'review-qc', 'scripts')))
-    from gate_beat_gabungan import periksa, tak_diukur
+    from gate_beat_gabungan import periksa, tak_diukur, tidak_diperiksa
+    from gate_aturan import flag_tak_terukur
     fail, tak = [], []
+    catatan = [] if catatan is None else catatan
     plan = jload(plan_path)
     beats = plan.get('beats') or []
     if not beats:
@@ -1855,9 +1858,16 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
                 tak.append('%s: tanpa deklarasi render/segmen di %s'
                            % (k, segmen_dir))
                 continue
+            tua = flag_tak_terukur(beat, plan)
+            if tua:
+                tak.append('%s: %s' % (k, tua))
             if k in adapter:
                 fail += ['%s %s' % g for g in periksa(
                     beat, adapter[k], dek, plan)]
+                tulisan = tidak_diperiksa(beat, adapter[k])
+                if tulisan:
+                    catatan.append('DEKLARASI, TIDAK DIPERIKSA %s: %s'
+                                   % (k, ', '.join(tulisan)))
             else:
                 tak.append('%s: tanpa beat adapter (--beat): gate aturan '
                            'tidak dijalankan' % k)
@@ -1868,8 +1878,9 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
             if not frames:
                 tak.append('%s: frame segmen tidak terbaca' % k)
             if beat.get('peran') != 'peta':
-                tak.append('%s: peran %r: gate piksel hanya untuk frame '
-                           'peta; hanya ukuran frame diperiksa'
+                catatan.append('TIDAK BERLAKU %s: peran %r: gate piksel '
+                           'hanya untuk frame peta; hanya ukuran frame '
+                           'diperiksa'
                            % (k, beat.get('peran')))
             level = str(beat.get('zoom_jenis') or '')
             level = level if level in ('war', 'micro') else 'kontinu'
@@ -1921,7 +1932,11 @@ def main_plan(argv):
                     help='keluaran adapter plan_ke_beat.py')
     ap.add_argument('--gshot-bukti', default='')
     a = ap.parse_args(argv)
-    fail, tak = preflight_plan(a.plan, a.segmen_dir, a.beat, a.gshot_bukti)
+    catatan = []
+    fail, tak = preflight_plan(a.plan, a.segmen_dir, a.beat, a.gshot_bukti,
+                               catatan)
+    for x in catatan:
+        print(x)
     for x in fail:
         print('FAIL', x)
     for x in tak:

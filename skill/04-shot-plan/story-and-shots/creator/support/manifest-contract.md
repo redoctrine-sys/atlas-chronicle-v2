@@ -14,6 +14,7 @@ stays readable.
 | `aset_manifest` | path/id of the stage-03 asset manifest; plain list per `03-raw-asset/asset-manifest-contract.md` (inventory `name`/`status` or selection `id`/`status`), the only source of asset status class |
 | `baris_wajib[]` | every VO line code this block must cover (orphan check) |
 | `jn_hening[]` | JN codes allowed 3 s silence (act boundary / heaviest) |
+| `beats[].tag_vo` | opsional [TEST]: tag baris VO (shot-rules "Beat grammar"), teks atau daftar; di luar daftar WARN, tanpa tag dilaporkan TIDAK DIUKUR |
 | `rel_checklist` | five inputs background/rel/script/still/map, each `pass|fail|pending`; item 5 conflict recorded HELD + `pending_skipper: true` (see rules) |
 | `grammar_sambungan` | optional [TEST 2026-12-25]: non-Rel join kind → device → duration, one device per join kind per episode; Rel joins exempt (locked) |
 | `episode` | int nomor episode; kontrak ini kontrak episode 2+ (episode 1 = legacy schema-2 di bawah, tidak diperluas), jadi header tanpa `episode` dinilai episode 2+; `episode: 1` hanya untuk riwayat |

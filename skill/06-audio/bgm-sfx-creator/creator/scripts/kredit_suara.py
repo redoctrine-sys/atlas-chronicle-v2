@@ -15,7 +15,7 @@ Sesudah itu `ledger_check.py` dijalankan atas hasilnya: berkas tanpa
 kredit, kredit tanpa berkas, sha beda, lisensi NC/ND/SA, atau teks
 atribusi yang tidak persis = FAIL. Kredit yang benar memenuhi lisensi;
 ia TIDAK mencegah klaim Content ID otomatis, jadi jangan pernah ditulis
-"bebas klaim". Exit 0 lulus, 1 FAIL.
+"bebas klaim". Exit 0 lulus, 1 FAIL, 3 aset perakit tidak diukur.
 """
 import argparse, hashlib, json, pathlib, shutil, subprocess, sys
 
@@ -25,6 +25,54 @@ UBAHAN = ("Changes: the music was shortened, its volume was adjusted, "
           "and it was mixed with narration and sound effects.")
 UBAHAN_SUARA = ("Changes: the sounds were shortened, their volume was "
                 "adjusted, and they were mixed with narration and music.")
+
+
+def aset_perakit(path, kat):
+    """Id aset yang dipakai perakit 07 menurut manifest rakit: room tone,
+    bed (bila tanpa peta_suara) dan SFX jembatan. -> (ids, tak_dikenal)."""
+    path = pathlib.Path(path).resolve()
+    base = path.parent
+    man = json.loads(path.read_text("utf-8"))
+    audio = man.get("audio") or {}
+    di = lambda f: base / f
+    sha = {e.get("sha256"): i for i, e in kat.items()}
+    ids, tak = [], []
+
+    def berkas(f):
+        i = sha.get(hashlib.sha256(di(f).read_bytes()).hexdigest())
+        (ids if i else tak).append(i or str(f))
+
+    if audio.get("room_tone"):
+        berkas(audio["room_tone"])
+    if not audio.get("peta_suara"):
+        for b in audio.get("beds") or ([audio["bed"]]
+                                       if audio.get("bed") else []):
+            berkas(b if isinstance(b, str) else b["file"])
+    cues06 = {}
+    if audio.get("cues"):
+        for c in json.loads(di(audio["cues"]).read_text("utf-8")):
+            cues06[c.get("id")] = c
+    cues = []
+    if audio.get("cues") and any(s.get("deklarasi")
+                                 for s in man.get("segments") or []):
+        sys.path.insert(0, str(HERE.parents[3] / "07-assembly"
+                               / "assembly-and-delivery" / "creator"
+                               / "scripts"))
+        from jembatan_cue_sfx import bangun_sfx_cues
+        cues = bangun_sfx_cues(man, base)[0]["cues"]
+    elif audio.get("sfx_cues"):
+        cues = json.loads(di(audio["sfx_cues"]).read_text("utf-8"))["cues"]
+    for c in cues:
+        asal = cues06.get(c.get("cue_id") or c.get("id"), {})
+        f = c.get("file") or asal.get("file")
+        i = c.get("asset_id") or asal.get("asset_id")
+        if f:
+            berkas(f)
+        elif i:
+            ids.append(i)
+        else:
+            tak.append("cue " + str(c.get("id")))
+    return ids, tak
 
 
 def main():
@@ -38,6 +86,9 @@ def main():
     ap.add_argument("--tambah", action="append", default=[], metavar="ID",
                     help="aset yang masuk lewat jalur perakit (room tone, "
                          "bed, SFX jembatan), bukan lewat campur_suara")
+    ap.add_argument("--manifest-rakit",
+                    help="assembly-manifest.json; tanpa ini aset perakit "
+                         "TIDAK DIUKUR (exit 3)")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     (out / "aset").mkdir(parents=True, exist_ok=True)
@@ -51,6 +102,18 @@ def main():
             pakai.setdefault(i, []).append(L.get("hasil") or c)
     for i in a.tambah:
         pakai.setdefault(i, []).append("perakit")
+    if a.manifest_rakit:
+        try:
+            ids, asing = aset_perakit(a.manifest_rakit, kat)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            print("FAIL manifest rakit tidak terbaca:", e)
+            return 1
+        if asing:
+            print("FAIL suara perakit tanpa entri katalog:",
+                  ", ".join(asing))
+            return 1
+        for i in ids:
+            pakai.setdefault(i, []).append("perakit")
     tak = [i for i in pakai if i not in kat]
     if tak:
         print("FAIL aset dipakai tanpa entri katalog:", ", ".join(tak))
@@ -117,6 +180,10 @@ def main():
          "--credit-card", str(out / "kredit-kartu.txt")],
         capture_output=True, text=True, encoding="utf-8")
     print(r.stdout + r.stderr, end="")
+    if r.returncode == 0 and not a.manifest_rakit:
+        print("TIDAK DIUKUR room tone/bed/SFX jembatan: jalankan dengan "
+              "--manifest-rakit; kredit belum terbukti lengkap")
+        return 3
     return r.returncode
 
 

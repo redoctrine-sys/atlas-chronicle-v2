@@ -77,6 +77,11 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", ".."))
 PETA_REPO = f"{REPO}/engines/atlas-chronicle-1204/peta"
 ENGINE_BLOCK = f"{REPO}/engines/atlas-chronicle-1204/engine-block"
+# Mesin lama: engines/ tidak ikut repo v2.
+if not os.path.isdir(PETA_REPO) or not os.path.isdir(ENGINE_BLOCK):
+    sys.exit("BELUM ADA: mesin lama engines/atlas-chronicle-1204 "
+             f"(peta/ dan engine-block/) di {REPO}; renderer ini tidak "
+             "bisa jalan di repo ini")
 PETA_PROD = os.environ.get("PETA_PROD_1204",
                            f"{HOME}/workspace/produksi-1204/peta")
 OUT = os.environ.get(

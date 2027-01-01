@@ -297,6 +297,80 @@ def check_ass(ass_path, man):
     return []
 
 
+def waktu_bukti(blok):
+    """Detik episode saat subtitle blok ini tampil: tengah kartu pertama,
+    atau tengah baris pertama; None bila manifest tidak menyebutnya."""
+    for line in blok.get("lines") or []:
+        for k in line.get("subtitle_kartu") or []:
+            return (float(k["mulai_detik"]) + float(k["selesai_detik"])) / 2
+        if line.get("onset_s") is not None and line.get("duration_s"):
+            return float(line["onset_s"]) + float(line["duration_s"]) / 2
+    return None
+
+
+def cek_bukti_frame(video, ev, man, base):
+    """Bukti burn-in diukur: gambar bukti = frame file final saat subtitle
+    blok itu tampil, dan warna plak ada di sepertiga bawahnya.
+    -> (masalah, tidak_terukur)."""
+    def rgb(args):
+        r = subprocess.run(
+            ["ffmpeg", "-nostdin", "-v", "error", *args, "-frames:v", "1",
+             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+            capture_output=True)
+        return r.stdout if r.returncode == 0 else b""
+
+    def ukuran(p):
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=width,height", "-of", "csv=p=0",
+             str(p)], capture_output=True, text=True, encoding="utf-8")
+        return r.stdout.strip()
+
+    try:
+        fmt = pathlib.Path(man["format_file"])
+        hex6 = json.loads((fmt if fmt.is_absolute() else base / fmt)
+                          .read_text(encoding="utf-8")
+                          )["subtitles"]["plaque_color"].lstrip("#")
+        plak = [int(hex6[i:i + 2], 16) for i in (0, 2, 4)]
+        w, h = (int(x) for x in ukuran(video).split(",")[:2])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return [], ["warna plak format_file atau ukuran video tak terbaca"]
+    masalah, tak = [], []
+    for blok in (b for act in man.get("acts", [])
+                 for b in act.get("blocks", [])):
+        bid = blok.get("id")
+        files = [f for f in ev.glob(f"{bid}.*") if f.is_file()]
+        t = waktu_bukti(blok)
+        if not files:
+            masalah.append(f"{bid}: no frame evidence")
+            continue
+        if t is None:
+            tak.append(f"{bid}: manifest tanpa waktu subtitle")
+            continue
+        asli = rgb(["-ss", f"{t:.3f}", "-i", str(video)])
+        if len(asli) != w * h * 3:
+            tak.append(f"{bid}: frame detik {t:.2f} tak terbaca dari file")
+            continue
+        bukti = rgb(["-i", str(files[0])])
+        if ukuran(files[0]) != f"{w},{h}" or len(bukti) != len(asli):
+            masalah.append(f"{bid}: evidence bukan gambar {w}x{h}")
+            continue
+        sampel = range(0, len(asli), 97)
+        if sum(abs(asli[i] - bukti[i]) for i in sampel) > 3 * len(sampel):
+            masalah.append(f"{bid}: evidence bukan frame file ini pada "
+                           f"detik {t:.2f}")
+            continue
+        bawah = bukti[w * 3 * (h * 2 // 3):]
+        kena = sum(1 for r, g, b in zip(bawah[0::3], bawah[1::3],
+                                        bawah[2::3])
+                   if abs(r - plak[0]) <= 16 and abs(g - plak[1]) <= 16
+                   and abs(b - plak[2]) <= 16)
+        if kena < 0.004 * len(bawah) / 3:
+            masalah.append(f"{bid}: warna plak subtitle tidak ada di frame "
+                           f"detik {t:.2f}")
+    return masalah, tak
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", help="assembled media file")
@@ -652,16 +726,17 @@ def main():
                 nm("burn-in-ass-text", "--ass not given")
             if a.burnin_evidence and man:
                 ev = pathlib.Path(a.burnin_evidence)
-                block_ids = [b.get("id") for act in man.get("acts", [])
-                             for b in act.get("blocks", [])]
-                missing = [bid for bid in block_ids
-                           if not any(f.is_file() and f.stat().st_size
-                                      for f in ev.glob(f"{bid}.*"))]
-                item("burn-in-frame-evidence", not missing,
-                     f"missing frame evidence for block(s) {missing} "
-                     f"in {ev}" if missing else
-                     f"one frame file per block in {ev} (plaque "
-                     "content is the checklist/HUMAN item)")
+                salah, tak = cek_bukti_frame(
+                    a.file, ev, man,
+                    pathlib.Path(a.manifest).resolve().parent)
+                if tak and not salah:
+                    nm("burn-in-frame-evidence", "; ".join(tak[:5]))
+                else:
+                    item("burn-in-frame-evidence", not salah,
+                         "; ".join(salah[:5]) if salah else
+                         f"frame per block in {ev} matches the file and "
+                         "shows the plaque colour (plaque text is the "
+                         "checklist/HUMAN item)")
             else:
                 nm("burn-in-frame-evidence",
                    "--burnin-evidence not given; burned pixels "

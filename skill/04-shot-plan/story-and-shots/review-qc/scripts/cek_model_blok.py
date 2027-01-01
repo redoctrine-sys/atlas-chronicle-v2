@@ -14,6 +14,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from aturan_episode import aturan_episode  # noqa: E402
 
+# dipasang builder sendiri (buat_blok); hanya sah bila base peta memang
+# berganti, dan pemeriksa ini yang mengukurnya
+ALASAN_TRANSISI_OTOMATIS = "tempat baru di luar bingkai sebelumnya, atau zoom masuk ke tempat lain"
 KOTA_MIN = 12              # peta regional (span <= 24 derajat)
 SPAN_REGIONAL = 24
 SUNGAI = ("Tigris", "Euphrates", "Karkheh", "Nile", "Volga", "Danube", "Yangtze",
@@ -99,6 +102,10 @@ def periksa(plan):
     out, sebelum, cek = [], None, aturan_episode(plan)
     for b in plan.get("beats") or []:
         kecuali = b.get("pengecualian_model") or {}
+        if kecuali.get("transisi") == ALASAN_TRANSISI_OTOMATIS and sebelum is not None \
+                and sebelum.get("panel") and b.get("panel") \
+                and b["panel"][0].get("base_ref") == sebelum["panel"][-1].get("base_ref"):
+            kecuali = dict(kecuali, transisi=None)  # alasannya tidak benar
         out += [(b.get("kode"), a, s) for a, s in periksa_beat(b, sebelum, cek) if not kecuali.get(a)]
         sebelum = b
     return out

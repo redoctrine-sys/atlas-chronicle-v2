@@ -33,4 +33,17 @@ with tempfile.TemporaryDirectory() as d:
         raise AssertionError("data tanpa rujukan diterima")
     except ValueError:
         pass
+
+# seed laut tertutup dan anchor panel DEM dari data episode
+import render_panel_dem as R  # noqa: E402
+assert R.seed_laut_tertutup() == [(50.5, 42.5)]
+assert R.anchor_peta(2) == {"baghdad": (44.36, 33.31)}
+assert R.seed_laut_tertutup([]) == []
+for arg in ({"episode": 98}, {"data": [
+        {"anchor_peta": {"x": [1, 1]}}, {"anchor_peta": {"x": [2, 2]}}]}):
+    try:
+        R.anchor_peta(**arg)
+        raise AssertionError("anchor tanpa data / bertentangan diterima")
+    except ValueError:
+        pass
 print("PASS test_wilayah_per_episode")

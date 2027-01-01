@@ -55,4 +55,24 @@ with tempfile.TemporaryDirectory() as t:
     assert all(h["frame"] for h in hasil if h["kode"] != "B1-05")
     assert hasil[5]["gagal"] and hasil[5]["tanda"] == ["TIDAK DIGAMBAR"]
     assert len(berkas) == 2 and Image.open(berkas[0]).size[0] == 1920
+    # B15: label hilang = exit 1 walau semua beat tergambar
+    import json
+    import os
+    bj = os.path.join(t, "beat.json")
+    with open(bj, "w", encoding="utf-8") as f:
+        json.dump({"beats": [beats[0]]}, f)
+    asli, L.tanda = L.tanda, lambda *a: ["LABEL HILANG BASRA"]
+    assert L.main(["--beat", bj, "--out", t]) == 1
+    L.tanda = lambda *a: []
+    assert L.main(["--beat", bj, "--out", t]) == 0
+    L.tanda = asli
+
+# B15: cek pratinjau tetap jalan di jalur lembar
+import pratinjau  # noqa: E402
+import render_blok  # noqa: E402
+pratinjau.beat_peta = lambda b: b["peran"] == "peta"
+render_blok.pratinjau_beat = lambda bj, b, out: (b["kode"], "FAIL x")
+assert render_blok.cek_peta(
+    [("j", {"kode": "A", "peran": "peta"}), ("j", {"kode": "B", "peran": "data"})],
+    pathlib.Path("."), 2) == 1
 print("PASS test_lembar_uji")

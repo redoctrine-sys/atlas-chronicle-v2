@@ -14,7 +14,7 @@ from collections import deque
 import sys
 _HERE=os.path.dirname(os.path.abspath(__file__))
 SRC=sys.argv[1] if len(sys.argv)>1 else os.path.join(_HERE,'../../result/contact-sheet/20261226-umum-typography-contact-sheet-opus-frame-asli.png')
-OUT=sys.argv[2] if len(sys.argv)>2 else '/tmp/typography-opus-asli-layer'
+OUT=sys.argv[2] if len(sys.argv)>2 else os.path.join(tempfile.gettempdir(),'typography-opus-asli-layer')
 os.makedirs(OUT,exist_ok=True)
 orig=Image.open(SRC).convert('RGB'); W,H=orig.size
 a=np.asarray(orig).astype(np.float32); lum=a.mean(axis=2)

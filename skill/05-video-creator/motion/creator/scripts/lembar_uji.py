@@ -13,7 +13,8 @@ dibuat bila diminta (render_blok.py --video).
 
 Tanda: BEKU (semua frame sama padahal harus bergerak), WASH DIBUANG,
 LABEL HILANG, TIDAK DIGAMBAR (beat plan tanpa frame).
-Keluar 0 = semua beat tergambar; 1 = ada beat gagal digambar.
+Keluar 0 = semua beat tergambar dan label wajibnya ada; 1 = ada beat
+gagal digambar atau LABEL HILANG.
 """
 import argparse
 import json
@@ -266,7 +267,8 @@ def main(argv=None):
     for h in hasil:
         for x in h["tanda"]:
             print("%s %s" % (h["kode"], x))
-    gagal = sum(h["gagal"] for h in hasil)
+    gagal = sum(h["gagal"] or any(
+        x.startswith("LABEL HILANG") for x in h["tanda"]) for h in hasil)
     print("LEMBAR UJI: %d beat, %d frame, %d halaman, %d beat gagal -> %s"
           % (len(hasil), sum(len(h["frame"]) for h in hasil), len(berkas),
              gagal, a.out))

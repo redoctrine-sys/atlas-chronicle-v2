@@ -262,6 +262,7 @@ sys.path.insert(0, os.path.normpath(os.path.join(
     os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..',
     '04-shot-plan', 'story-and-shots', 'review-qc', 'scripts')))
 from aturan_episode import profil_episode as _profil_episode  # noqa: E402
+from aturan_episode import flag_tak_terukur  # noqa: E402,F401
 
 
 def _flag_periode_beat(beat, shot, plan=None):

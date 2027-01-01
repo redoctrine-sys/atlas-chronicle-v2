@@ -197,6 +197,12 @@ def gate_entries():
              "hasil": "PASS"} for n in GATE_NAMES]
 
 
+def waktu_bukti(blok):
+    sys.path.insert(0, str(ROOT / "review-qc" / "scripts"))
+    from assembly_qc import waktu_bukti as w
+    return w(blok)
+
+
 def final_manifest(script_sha):
     m = manifest(script_sha)
     m["output"]["kind"] = "FINAL"
@@ -1014,16 +1020,18 @@ def main():
                           r.stderr[r.stderr.rfind("Summary:"):])
             gain = -16.0 - float(m.group(1)) if m else None
             sine = f"sine=frequency=440:sample_rate=48000"
-            good = gen("good.mp4", "testsrc2=size=1920x1080:rate=24",
+            BERPLAK = ("testsrc2=size=1920x1080:rate=24,drawbox=x=660:y=940:"
+                       "w=600:h=56:color=0xE8DCC0:t=fill")
+            good = gen("good.mp4", BERPLAK,
                        f"{sine},volume={gain:.2f}dB") \
                 if gain is not None else None
-            silent = gen("silent.mp4", "testsrc2=size=1920x1080:rate=24",
+            silent = gen("silent.mp4", BERPLAK,
                          "anullsrc=channel_layout=stereo:"
                          "sample_rate=48000")
             black = gen("black.mp4", "color=c=black:size=1920x1080:rate=24",
                         f"{sine},volume={gain:.2f}dB") \
                 if gain is not None else None
-            quiet = gen("quiet.mp4", "testsrc2=size=1920x1080:rate=24",
+            quiet = gen("quiet.mp4", BERPLAK,
                         f"{sine},volume={gain - 14:.2f}dB") \
                 if gain is not None else None
             small = gen("small.mp4", "testsrc2=size=640x360:rate=24",
@@ -1046,7 +1054,7 @@ def main():
             gap = td / "gap.mp4"
             r = subprocess.run(
                 ["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi",
-                 "-i", "testsrc2=size=1920x1080:rate=24",
+                 "-i", BERPLAK,
                  "-i", str(gap_wav), "-t", "32", "-vf",
                  "format=yuv420p,setparams=range=tv:"
                  "color_primaries=bt709:color_trc=bt709:colorspace=bt709",
@@ -1062,6 +1070,14 @@ def main():
                       "(ffmpeg generate failed)")
                 incomplete = True
             else:
+                # bukti burn-in = frame file final saat subtitle tampil
+                for act in json.loads(man.read_text(encoding="utf-8"))["acts"]:
+                    for b in act["blocks"]:
+                        subprocess.run(
+                            ["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss",
+                             f"{waktu_bukti(b):.3f}", "-i", str(good),
+                             "-frames:v", "1",
+                             str(td / f"evidence/{b['id']}.png")], check=True)
                 segs = td / "segments.json"
                 segs.write_text(json.dumps(
                     [{"id": "PROLOG", "path": str(good)},

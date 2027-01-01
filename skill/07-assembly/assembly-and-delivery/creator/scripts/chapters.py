@@ -19,6 +19,13 @@ def fmt(s):
     return f"{h:02d}:{m:02d}:{s:02d}" if h else f"{m:02d}:{s:02d}"
 
 
+def onset_blok(b):
+    try:
+        return float(b["onset_s"])
+    except (KeyError, TypeError, ValueError):
+        sys.exit(f"block {b.get('id', '?')}: onset_s missing or not a number")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
@@ -38,10 +45,10 @@ def main():
             return 1
         if a.per_block:
             for b in blocks:
-                chapters.append((float(b["onset_s"]),
+                chapters.append((onset_blok(b),
                                  b.get("chapter_title") or b.get("heading", b["id"])))
         else:
-            chapters.append((float(blocks[0]["onset_s"]),
+            chapters.append((onset_blok(blocks[0]),
                              act.get("chapter_title") or act.get("title", act["id"])))
     if not chapters:
         print("no chapters: manifest has no acts/blocks")
@@ -54,7 +61,7 @@ def main():
             print("chapter onsets not strictly increasing "
                   "(manifest order kept; not re-sorted)")
             return 1
-        if int(chapters[i][0]) == int(chapters[i - 1][0]):
+        if fmt(chapters[i][0]) == fmt(chapters[i - 1][0]):
             print("two chapter onsets in the same second")
             return 1
     if a.file:

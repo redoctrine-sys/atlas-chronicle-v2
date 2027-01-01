@@ -1,6 +1,12 @@
 # Changelog — bgm-sfx-creator
 
 
+## [2.10.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: kredit_suara --manifest-rakit menghitung room tone, bed, SFX jembatan; tanpa itu exit 3 TIDAK DIUKUR.
+- Why: audit E21.
+
 ## [2.10.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

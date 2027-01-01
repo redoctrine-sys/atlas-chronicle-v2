@@ -68,6 +68,7 @@ STATUS_SAH = {"terkunci", "uji"}
 # sedangkan nama aset api sungguhan tetap tertolak (P1-6 dua arah).
 NEGASI_API = re.compile(
     r"(tanpa|no|bukan|non)[-_ ]?(api|flame|fire|terbakar)\b|"
+    r"(?<![a-z])cease[-_ ]?fire(?![a-z])|"  # gencatan senjata
     r"\b(api|flame|fire)[-_ ]?(dihapus|dilarang|removed|superseded)\b",
     re.I)
 POLA_API = re.compile(
@@ -179,7 +180,12 @@ def cek_manifest_entri(nama, entri, status, manifest_dir, fails):
                      f"MANIFEST berstatus beda {sorted(kelas)}: "
                      "nyatakan field manifest untuk membedakan")
         return False, True
-    kelas = kelas.pop()
+    # beberapa kelas (manifest dinyatakan): ambil yang paling ketat,
+    # bukan set.pop() yang berubah antar run
+    kelas = min(kelas, key=lambda k: (
+        ("superseded", "unclassified").index(k)
+        if k in ("superseded", "unclassified")
+        else 3 if k == "locked" else 2, k))
     if kelas in ("superseded", "unclassified"):
         fails.append(f"{nama} aset {aset!r} status MANIFEST "
                      f"{kelas}: aset superseded/tak terklasifikasi "

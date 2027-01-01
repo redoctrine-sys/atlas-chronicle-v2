@@ -52,6 +52,8 @@ def tulis_manifest(vo_dir, keluar, naskah=FIXTURE, ekstra=()):
 
 
 def gvo(manifest, vo_dir, ekstra=()):
+    if "--naskah" not in ekstra:
+        ekstra = ("--naskah", FIXTURE, *ekstra)
     return jalan(GVO_PY, "--manifest", manifest, "--vo-dir", vo_dir, *ekstra)
 
 
@@ -210,10 +212,25 @@ def main():
         tr = os.path.join(tmp, "tr.json"); simpan({}, tr)
         rc, out = jalan(ASR_PY, "--manifest", nol, "--transcripts", tr)
         cek("V10 asr_diff 0 unit: exit 1", rc == 1, out)
-        tr_ok = {"_model": "fixture-whisperx", **{u["id_baris"]: {"text": u["teks_kanon"]} for u in m["unit"]}}
+        tr_ok = {"_model": "fixture-whisperx", **{u["id_baris"]: {"text": u["teks_kanon"], "sha256": u["sha256"]} for u in m["unit"]}}
         simpan(tr_ok, tr)
-        rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr)
+        rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr, "--naskah", FIXTURE)
         cek("asr_diff fixture resmi: exit 0", rc == 0, out)
+        rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr)
+        cek("asr_diff tanpa --naskah: TIDAK DIUKUR", rc == 1 and "TIDAK DIUKUR" in out, out)
+        basi = json.loads(json.dumps(tr_ok)); basi[m["unit"][0]["id_baris"]]["sha256"] = "0" * 64
+        simpan(basi, tr)
+        rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr, "--naskah", FIXTURE)
+        cek("asr_diff transkrip basi: exit 1", rc == 1 and "basi" in out, out)
+        kurang = dict(m, unit=m["unit"][1:])
+        mk = os.path.join(tmp, "m-kurang.json"); simpan(kurang, mk)
+        simpan(tr_ok, tr)
+        rc, out = jalan(ASR_PY, "--manifest", mk, "--transcripts", tr, "--naskah", FIXTURE)
+        cek("asr_diff baris hilang: exit 1", rc == 1 and "tidak ada di manifest" in out, out)
+        rc, out = gvo(mk, vo_dir)
+        cek("gvo baris naskah hilang: exit 1", rc == 1 and "baris naskah tidak ada" in out, out)
+        rc, out = jalan(GVO_PY, "--manifest", mpath, "--vo-dir", vo_dir)
+        cek("gvo tanpa --naskah: TIDAK DIUKUR", rc == 1 and "TIDAK DIUKUR" in out, out)
 
         # --- V10 mixed batch + V11 carry-over
         m = muat(mpath)
@@ -327,7 +344,7 @@ def main():
                                  ekstra=("--target-pace", "2.2", "--jeda-antarunit", "0.5"))
         cek("teks berubah + WAV lama gagal (suara basi)",
             rc != 0 and "teks naskah berubah" in out, out)
-        tr_kosong = {"_model": "fixture", **{u["id_baris"]: {"text": ""} for u in m["unit"]}}
+        tr_kosong = {"_model": "fixture", **{u["id_baris"]: {"text": "", "sha256": u["sha256"]} for u in m["unit"]}}
         simpan(tr_kosong, tr)
         rc, out = jalan(ASR_PY, "--manifest", mpath, "--transcripts", tr)
         cek("asr_diff transkrip kosong: exit 1", rc == 1 and "kosong" in out, out)

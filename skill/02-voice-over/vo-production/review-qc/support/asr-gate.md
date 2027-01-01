@@ -16,9 +16,12 @@ stays with Skipper's ear, and there is no score.
 - Record tool name, model, and version in the production log; a
   transcript without its model identity is not evidence.
 - Out: transcripts JSON `{"_model": "<tool+model+version>",
-  id_baris: {text, words[{word,start,end}]}}` plus VAD spans,
+  id_baris: {sha256, text, words[{word,start,end}]}}` (`sha256` = the
+  audio file transcribed, as in the VO manifest) plus VAD spans,
   fed to `scripts/asr_diff.py`, which FAILs without `_model`
-  and on an empty transcript for a text unit. VAD spans are
+  on an empty transcript for a text unit, on a missing or different
+  `sha256` (not measured / stale), and without `--naskah` (line
+  coverage not measured). VAD spans are
   recorded in the production log; `asr_diff.py` does not read
   them.
 

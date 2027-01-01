@@ -167,8 +167,8 @@ case("stale appendix counts are READ", ["check", "s.md"],
      {"s.md": GOOD.replace("## Lampiran A\n", hit.format(4))}, 0, "VO lines written 4, body 3")
 quiet("matching appendix counts are silent",
       GOOD.replace("## Lampiran A\n", hit.format(3)), "appendix counts stale")
-case("locked script with UNVERIFIED line is READ", ["check", "s.md"],
-     {"s.md": unv.replace("STATUS: DRAFT", "STATUS: LOCKED BY SKIPPER 2026-12-29")}, 0, "script is locked with 1")
+case("locked script with UNVERIFIED line fails", ["check", "s.md"],
+     {"s.md": unv.replace("STATUS: DRAFT", "STATUS: LOCKED BY SKIPPER 2026-12-29")}, 1, "script is locked with 1")
 
 case("time going back without a marker is READ", ["check", "s.md"],
      {"s.md": GOOD.replace("- **JN1**", "- **B1-02** [TAHUN: 1248] \u2014 The king had lost a ford.\n- **JN1**").replace("B1-01 JN1", "B1-01 B1-02 JN1")},

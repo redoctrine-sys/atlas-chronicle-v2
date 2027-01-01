@@ -1,6 +1,11 @@
 # Changelog — story-and-shots
 
 
+## [2.41.7] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: audit B13 (pengecualian transisi buatan builder diukur), B20 (ref flag sesudah 1264 dilaporkan TIDAK DIUKUR), F3 (beats[].tag_vo diperiksa, WARN), A1 (tulis fakta peta terkunci).
+
 ## [2.41.6] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

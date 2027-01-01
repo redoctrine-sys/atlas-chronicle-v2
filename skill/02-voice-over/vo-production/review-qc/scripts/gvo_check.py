@@ -5,6 +5,7 @@ import argparse, hashlib, json, math, os, re, statistics, struct, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "..", "creator", "scripts"))
 import audio_vo  # noqa: E402
+from vo_manifest import parse_naskah  # noqa: E402
 
 GAGAL = []
 
@@ -86,6 +87,19 @@ def main():
         else:
             baris("LOLOS", "naskah cocok dengan naskah_sha256 manifest")
     ids = [u["id_baris"] for u in units]
+    if a.naskah:
+        try:
+            wajib = [r["id_baris"] for r in parse_naskah(a.naskah, 2.5)]
+        except (Exception, SystemExit) as e:
+            wajib = None
+            baris("GAGAL", f"kelengkapan baris TIDAK DIUKUR: naskah tak terbaca ({e})")
+        kurang = [i for i in wajib or [] if i not in ids]
+        if kurang and not a.uji_pace:
+            baris("GAGAL", f"{len(kurang)} baris naskah tidak ada di manifest: " + ", ".join(kurang[:20]))
+        elif wajib == []:
+            baris("GAGAL", "kelengkapan baris TIDAK DIUKUR: 0 baris terbaca dari naskah")
+    elif not a.uji_pace:
+        baris("GAGAL", "kelengkapan baris TIDAK DIUKUR: --naskah tidak diberikan")
     ganda = sorted({i for i in ids if ids.count(i) > 1})
     if ganda:
         baris("GAGAL", "id_baris ganda di manifest: " + ", ".join(ganda))
@@ -168,7 +182,10 @@ def main():
     if minimum is None:
         baris("GAGAL", "estimasi durasi film minimum tidak ada di manifest — manifest lama; tulis ulang dengan vo_manifest.py")
     elif a.jendela_film:
-        lo, hi = (float(x) for x in a.jendela_film.split(","))
+        try:
+            lo, hi = (float(x) for x in a.jendela_film.split(","))
+        except ValueError:
+            sys.exit(f"--jendela-film harus 'min,max' angka, bukan {a.jendela_film!r}")
         anggaran = (round(lo - minimum, 1), round(hi - minimum, 1))
         if anggaran[1] < 0:
             baris("GAGAL", f"durasi total: bicara {tot_bicara} + jeda rancang {tot_jeda} + jeda antarunit {ag.get('total_jeda_antarunit_dtk', 0)} = {minimum} dtk sudah melewati jendela film {lo}-{hi} dtk "

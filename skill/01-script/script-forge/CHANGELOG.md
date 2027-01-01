@@ -7,6 +7,12 @@ Canonical versioning rules: repository root `README.md`
 
 
 
+## [4.7.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: naskah LOCKED dengan baris [UNVERIFIED] sekarang FAIL, bukan READ.
+- Why: audit F4.
+
 ## [4.7.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

@@ -29,6 +29,8 @@ STATUS: LOCKED BY SKIPPER 2026-12-28
 ## BABAK II — 1258–1264 · Closing
 ### Blok 2 — Cairo · visit I (1260)
 - **B2-01** [TAHUN: 1260] — In Cairo, the riders gathered for the storm.
+### Blok 3 — Damascus · visit I (1261)
+- **B3-01** [TAHUN: 1261] — In Damascus, the gates stayed shut.
 """
 ATTRIBUTION = ("Fixture Bed\nKevin MacLeod (incompetech.com)\n"
                "Licensed under Creative Commons: By Attribution 4.0\n"
@@ -101,7 +103,7 @@ def write_tree(td):
         p = td / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(b"fixture-" + rel.encode())
-    for lid in ("B1-01", "B2-01"):
+    for lid in ("B1-01", "B2-01", "B3-01"):
         write_wav(td / f"vo/{lid}.wav", 3.0, 440, amp=0.25)
     vo_writer = (SKILL / "02-voice-over" / "vo-production"
                  / "creator" / "scripts" / "vo_manifest.py")
@@ -294,6 +296,16 @@ def main():
             capture_output=True, text=True, encoding="utf-8")
         check("final 1920x1080@24 yuv420p",
               r.stdout.strip() == "1920,1080,yuv420p,24/1", r.stdout)
+
+        # klip-uji yang memuat seluruh naskah = render penuh: perlu perintah
+        (td / "script-2blok.md").write_text(
+            SCRIPT.split("### Blok 3")[0], encoding="utf-8", newline="\n")
+        m = salin(); m["script_file"] = "script-2blok.md"
+        code, out = run(asm, "--episode", "2", "--manifest",
+                        str(tulis(m, "m-penuh.json")), "--out",
+                        str(td / "o-penuh"))
+        check("klip-uji seluruh naskah tanpa perintah ditahan",
+              code == 2 and "seluruh naskah" in out, out)
 
         # tanpa room tone [Skipper 2027-01-01] tetap terakit
         m = salin(); del m["audio"]["room_tone"]

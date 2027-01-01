@@ -1,5 +1,11 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.9] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: manifest klip yang memuat seluruh naskah (atau cakupannya tak terukur) wajib --skipper-order; bukti burn-in diukur (frame file final saat subtitle + warna plak); path manifest tidak lagi dibaca dari folder kerja; gain akhir yang dicetak; apostrof concat; bab di detik tampil yang sama ditolak.
+- Why: audit B16, B17, E30.
+
 ## [2.20.8] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; disetujui user 2027-01-01.

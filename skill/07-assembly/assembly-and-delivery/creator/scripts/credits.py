@@ -149,7 +149,7 @@ if a.video:
         r = subprocess.run(['ffmpeg', '-y', '-loop', '1', '-framerate', str(fps), '-i', pth, '-t', '%.3f' % per, '-vf', 'fade=t=in:st=0:d=%s,fade=t=out:st=%.2f:d=%s,format=yuv420p' % (fade, per - fade, fade),
                             '-c:v', 'libx264', '-crf', '18', '-r', str(fps), o], capture_output=True, text=True, encoding="utf-8")
         if r.returncode: sys.exit(r.stderr[-800:])
-    lst = os.path.join(a.out, 'seg.txt'); open(lst, 'w', encoding="utf-8").write(''.join("file '%s'\n" % os.path.abspath(x).replace('\\', '/') for x in segs))
+    lst = os.path.join(a.out, 'seg.txt'); open(lst, 'w', encoding="utf-8").write(''.join("file '%s'\n" % os.path.abspath(x).replace('\\', '/').replace("'", "'\\''") for x in segs))
     r = subprocess.run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', os.path.join(a.out, 'credits-silent.mp4')], capture_output=True, text=True, encoding="utf-8")
     if r.returncode: sys.exit(r.stderr[-800:])
     print('video', os.path.join(a.out, 'credits-silent.mp4'), a.seconds, 's')

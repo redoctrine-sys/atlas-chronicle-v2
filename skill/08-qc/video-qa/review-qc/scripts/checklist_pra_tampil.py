@@ -45,8 +45,12 @@ Pakai:
     checklist_pra_tampil.py <asal-aset.md> --klip klip.mp4
     checklist_pra_tampil.py --tulis-hasil hasil.json \
         --klip klip.mp4 --keluar asal-aset.md \
-        [--manual manual.json]
+        [--manual manual.json] [--plan plan.json]
     checklist_pra_tampil.py --template
+
+TIDAK BERLAKU hanya untuk butir di KUNCI_BERLAKU, dibuktikan dari
+shot plan (`plan=<path> sha256=<hex>`) yang diperiksa ulang tiap kali.
+Batas jujur: gate ini tidak membuktikan klip dirender dari plan itu.
 """
 import hashlib
 import json
@@ -147,7 +151,47 @@ _SHA = re.compile(r"^sha256-klip:\s*([0-9a-f]{64})\s*$", re.M)
 BUTIR_MANUAL = frozenset((
     "claim-test-frame", "asal-aset-frame",
     "status-uji-terkunci", "urutan-terkunci"))
-STATUS_SAH = ("PASS", "FAIL", "TIDAK DIUKUR", "WARISAN")
+STATUS_SAH = ("PASS", "FAIL", "TIDAK DIUKUR", "TIDAK BERLAKU", "WARISAN")
+# Butir yang boleh TIDAK BERLAKU: teksnya sendiri berkata "tanpa X
+# nyatakan dari gate 04", dan X bisa dibaca dari plan. Nilai = kunci plan;
+# satu saja terisi di mana pun = butir berlaku.
+KUNCI_BERLAKU = {
+    "kepung-aturan-pakai-renderer": ("kepung",),
+    "contact-aturan-pakai-renderer": ("kontak", "kontak_tanda"),
+    "legend-environment": ("legend", "legend_symbols"),
+    "jejak-banner-dotted": ("banner", "banner_nama", "jejak"),
+    "banner-coa-konsistensi": ("banner", "banner_nama", "jejak"),
+}
+_PLAN = re.compile(r"\bplan=(?P<path>\S+)\s+sha256=(?P<sha>[0-9a-f]{64})\b")
+
+
+def _terisi(v, kunci):
+    if isinstance(v, dict):
+        return any((k in kunci and x) or _terisi(x, kunci)
+                   for k, x in v.items())
+    return isinstance(v, list) and any(_terisi(x, kunci) for x in v)
+
+
+def tak_berlaku(plan, kunci):
+    """True bila plan (punya beats) tidak memakai hal yang diatur butir."""
+    return (kunci in KUNCI_BERLAKU and isinstance(plan, dict)
+            and bool(plan.get("beats"))
+            and not _terisi(plan["beats"], KUNCI_BERLAKU[kunci]))
+
+
+def na_sah(hasil, kunci, akar):
+    """TIDAK BERLAKU sah hanya bila plan yang ditunjuk membuktikannya."""
+    m = _PLAN.search(hasil)
+    if not m:
+        return False
+    path = os.path.join(akar, m.group("path"))
+    try:
+        if sha256_berkas(path) != m.group("sha"):
+            return False
+        with open(path, encoding="utf-8") as f:
+            return tak_berlaku(json.load(f), kunci)
+    except (OSError, ValueError):
+        return False
 _ASAL = re.compile(r"\bsumber=(?P<path>\S+)\s+sha256=(?P<sha>[0-9a-f]{64})\b")
 
 
@@ -231,6 +275,9 @@ def periksa(teks, sha_klip=None, akar="."):
                        if hasil.upper().startswith(s)), None)
         if not centang or status is None:
             kurang.append(kunci)
+        elif status == "TIDAK BERLAKU":
+            if "[skrip]" not in hasil or not na_sah(hasil, kunci, akar):
+                kurang.append(kunci)
         elif status == "FAIL" or " FAIL" in hasil.upper():
             fail.append(kunci)
         elif status in ("TIDAK DIUKUR", "WARISAN"):
@@ -252,13 +299,15 @@ def sha256_berkas(path):
     return h.hexdigest()
 
 
-def tulis_hasil(hasil, manual, sha_klip, sumber=None):
+def tulis_hasil(hasil, manual, sha_klip, sumber=None, plan=None):
     """Asal-aset checklist ditulis skrip dari hasil ukur.
 
     hasil: isi berkas hasil.json ({"sha256_klip", "butir"});
     sumber: (path relatif asal-aset, sha256) berkas itu.
     Butir tanpa hasil, atau hasil yang tidak terikat klip ini,
-    ditulis TIDAK DIUKUR, bukan PASS karangan.
+    ditulis TIDAK DIUKUR, bukan PASS karangan. plan: (path relatif,
+    sha256, isi) shot plan; butir yang terbukti tidak dipakai plan itu
+    dan tanpa hasil ukur ditulis TIDAK BERLAKU.
     """
     terikat = bool(hasil) and hasil.get("sha256_klip") == sha_klip
     butir = (hasil or {}).get("butir") or {} if terikat else {}
@@ -278,6 +327,8 @@ def tulis_hasil(hasil, manual, sha_klip, sumber=None):
         if status == "PASS" and not manualkah:
             rincian += " sumber=%s sha256=%s" % sumber
         rincian = rincian.strip()
+        if not entri and plan and tak_berlaku(plan[2], kunci):
+            status, rincian = "TIDAK BERLAKU", "plan=%s sha256=%s" % plan[:2]
         centang = "x"  # status tercatat, termasuk TIDAK DIUKUR
         baris.append("- [%s] %s: %s [%s]%s" % (
             centang, kunci, status, "manual" if manualkah else "skrip",
@@ -304,10 +355,22 @@ def main(argv):
         sumber = (os.path.relpath(
             berkas_hasil, os.path.dirname(os.path.abspath(keluar))),
             sha256_berkas(berkas_hasil))
-        if " " in sumber[0]:
+        plan = None
+        if "--plan" in argv:
+            try:
+                p = argv[argv.index("--plan") + 1]
+                with open(p, encoding="utf-8") as f:
+                    plan = (os.path.relpath(p, os.path.dirname(
+                        os.path.abspath(keluar))), sha256_berkas(p),
+                        json.load(f))
+            except (ValueError, IndexError, OSError) as e:
+                print("FAIL tulis-hasil: %s" % e)
+                return 1
+        if " " in sumber[0] or (plan and " " in plan[0]):
             print("FAIL tulis-hasil: path hasil tidak boleh berspasi")
             return 1
-        teks = tulis_hasil(hasil, manual, sha256_berkas(klip), sumber)
+        teks = tulis_hasil(hasil, manual, sha256_berkas(klip), sumber,
+                           plan)
         with open(keluar, "w", encoding="utf-8") as f:
             f.write(teks)
         print("checklist ditulis skrip ke %s (sha256-klip %s)"
@@ -317,7 +380,7 @@ def main(argv):
         print("pakai: checklist_pra_tampil.py <asal-aset.md> "
               "--klip klip.mp4 (wajib) | --tulis-hasil hasil.json "
               "--klip klip.mp4 --keluar asal-aset.md "
-              "[--manual manual.json] | --template",
+              "[--manual manual.json] [--plan plan.json] | --template",
               file=sys.stderr)
         return 2
     try:
@@ -340,9 +403,10 @@ def main(argv):
             print("- butir TIDAK DIUKUR/WARISAN (bukan "
                   "lulus): %s" % kunci)
         return 1
-    print("PASS checklist pra-tampil: %d/%d butir PASS "
+    na = len(re.findall(r":\s*TIDAK BERLAKU \[skrip\]", teks))
+    print("PASS checklist pra-tampil: %d/%d butir PASS, %d TIDAK BERLAKU, "
           "berpenanda skrip/manual terikat sha klip di %s"
-          % (len(BUTIR_WAJIB), len(BUTIR_WAJIB), argv[0]))
+          % (len(BUTIR_WAJIB) - na, len(BUTIR_WAJIB), na, argv[0]))
     return 0
 
 

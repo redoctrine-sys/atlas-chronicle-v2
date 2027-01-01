@@ -406,7 +406,7 @@ def cmd_cek(a):
         if kena:
             lihat.append(f"[{flag}] on {len(kena)} line(s): {', '.join(kena)}")
             if flag == "UNVERIFIED" and re.search(r"^STATUS:\s*(?:TERKUNCI|LOCKED)", "\n".join(isi), re.M):
-                lihat.append(f"script is locked with {len(kena)} [UNVERIFIED] line(s) \u2014 open their sources"
+                gagal.append(f"script is locked with {len(kena)} [UNVERIFIED] line(s) \u2014 open their sources"
                              " before VO is recorded (creator/script-rules.md \u00a72)")
             if flag == "UNVERIFIED" and re.search(r"^STATUS:\s*READY TO LOCK", "\n".join(isi), re.M):
                 gagal.append(f"READY TO LOCK with {len(kena)} [UNVERIFIED] line(s): {', '.join(kena)}")

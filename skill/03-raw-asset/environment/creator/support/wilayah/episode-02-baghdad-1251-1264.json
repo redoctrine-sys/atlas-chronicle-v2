@@ -1,8 +1,10 @@
 {
- "_catatan": "Luas PERKIRAAN dan potongan mask episode Baghdad. Episode lain = file baru di folder ini (episode-*.json) dengan jangkar bersumber sendiri; jangan salin data episode lain. Opsional: alias {pihak: [nama]}, penguasa [[nama, pihak, awal, akhir]], berdiri {pihak: tahun}, alih [[pola, dari, ke]] (Armenia milik raja = Kilikia), peta_nama {pihak: Name Cliopatria|null} (hanya menambah).",
+ "_catatan": "Luas PERKIRAAN dan potongan mask episode Baghdad. Episode lain = file baru di folder ini (episode-*.json) dengan jangkar bersumber sendiri; jangan salin data episode lain. Opsional: alias {pihak: [nama]}, penguasa [[nama, pihak, awal, akhir]], berdiri {pihak: tahun}, alih [[pola, dari, ke]] (Armenia milik raja = Kilikia), peta_nama {pihak: Name Cliopatria|null} (hanya menambah), laut_tertutup [[lon, lat]] (seed laut tertutup untuk panel DEM), anchor_peta {nama: [lon, lat]} (jadi anchor_<nama>_xy di meta panel world).",
  "episode_id": "baghdad-1251-1264",
  "episode": 2,
  "slug": "baghdad",
+ "laut_tertutup": [[50.5, 42.5]],
+ "anchor_peta": {"baghdad": [44.36, 33.31]},
  "penguasa": [
   ["genghis khan", "mongol", 1206, 1227],
   ["great khan", "mongol", 1206, 1294],

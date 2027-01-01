@@ -4,7 +4,11 @@
 from PIL import Image, ImageDraw, ImageFont
 import os
 import sys
-OUT=sys.argv[1] if len(sys.argv)>1 else '/tmp/typography-opus-asli-layer'
+import tempfile
+OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(tempfile.gettempdir(),'typography-opus-asli-layer')
+DJ='/usr/share/fonts/truetype/dejavu/'
+for _f in ('DejaVuSans-Bold.ttf','DejaVuSans.ttf'):
+    if not os.path.isfile(DJ+_f): sys.exit('BELUM ADA: font '+DJ+_f)
 orig=Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../result/contact-sheet/20261226-umum-typography-contact-sheet-opus-frame-asli.png')).convert('RGB')
 gab=Image.open(f'{OUT}/gabungan.png').convert('RGB')
 names=['plakat-judul-kosong-alpha','teks-judul-alpha','label-kota-alpha','plakat-legend-kosong-alpha',
@@ -32,5 +36,5 @@ for i,n in enumerate(names):
     lay=Image.open(f'{OUT}/{n}.png')
     bg=checker(cell_w-16,cell_h-48); bg.paste(lay.resize((cell_w-16,cell_h-48)),(0,0),lay.resize((cell_w-16,cell_h-48)))
     sheet.paste(bg,(cx+6,cy+42))
-sheet.save(sys.argv[2] if len(sys.argv)>2 else '/tmp/20261226-typography-opus-asli-layer.png')
+sheet.save(sys.argv[2] if len(sys.argv)>2 else os.path.join(tempfile.gettempdir(),'20261226-typography-opus-asli-layer.png'))
 print(sheet.size)

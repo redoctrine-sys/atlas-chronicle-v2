@@ -147,6 +147,28 @@ def cek_perintah_skipper(path, episode):
             "sha256": sha256_file(p), "file": str(p)}
 
 
+def seluruh_naskah(man, script):
+    """True bila manifest memuat semua baris atau semua judul blok naskah,
+    False bila tidak, None bila tidak bisa diukur."""
+    sys.path.insert(0, str(SKILL / "review-qc" / "scripts"))
+    import manifest_check as mc
+    try:
+        rows = mc.parse_locked_rows(pathlib.Path(script), 1.0)
+        segmen, _ = mc.script_segments(script, rows)
+        blok = [b for a in man.get("acts") or []
+                for b in a.get("blocks") or [] if b.get("lines")]
+        ada = {x.get("id") for b in blok for x in b["lines"]}
+        judul = {re.sub(r"\s+", " ", str(b.get("heading", ""))).strip()
+                 for b in blok}
+    except (Exception, SystemExit):
+        return None
+    if not rows:
+        return None
+    if {r["id_baris"] for r in rows} <= ada:
+        return True
+    return bool(segmen) and {s["heading"] for s in segmen} <= judul
+
+
 def nama_keluaran(nama, kind, cakupan):
     """Nama video: _UJI / _ANIMATIC untuk non-FINAL, _BLOK untuk FINAL
     blok (satu-satunya yang diterima 05 kunci_blok.py)."""
@@ -243,7 +265,9 @@ def main(argv=None):
         except Gagal as e:
             print(e)
             return e.kode
-    script = a.script or man.get("script_file")
+    # path dari manifest relatif ke folder manifest, bukan folder kerja
+    script = a.script or (str(resolve(man["script_file"]))
+                          if man.get("script_file") else None)
     if not script:
         print("cannot run: --script / manifest script_file wajib "
               "(manifest_check tanpa naskah = NOT MEASURED)")
@@ -253,6 +277,16 @@ def main(argv=None):
               "input render tunggal, segmen renderer wajib "
               "dideklarasikan (bukan shot_plan.json/render-dir)")
         return 1
+    if perintah is None:
+        # label klip-uji bukan bukti klip: isi manifest yang diukur
+        penuh = seluruh_naskah(man, script)
+        if penuh is not False:
+            sebab = ("memuat seluruh naskah" if penuh else
+                     "cakupan terhadap naskah TIDAK DIUKUR (naskah tak "
+                     "terbaca)")
+            print(f"RENDER DITAHAN ep>=2 [LOCKED]: manifest {cakupan} "
+                  f"{sebab}; wajib --skipper-order")
+            return 2
 
     jalur = Jalur(a.out)
     report = {
@@ -273,9 +307,7 @@ def main(argv=None):
         # 1. gate manifest_check (perintah tidak mem-bypass)
         mc = [sys.executable, "-X", "utf8", "-I", "-X", "utf8",
               SKILL / "review-qc" / "scripts" / "manifest_check.py",
-              "--manifest", mpath, "--script", resolve(script)
-              if not pathlib.Path(script).is_absolute()
-              and not pathlib.Path(script).exists() else script]
+              "--manifest", mpath, "--script", script]
         vo_rel = a.vo_manifest or man.get("vo_manifest")
         if vo_rel:
             mc += ["--vo-manifest", resolve(vo_rel)]
@@ -649,10 +681,13 @@ def main(argv=None):
         # bukti plaque dari file final: satu frame per blok
         evidence = jalur.out / "evidence"
         evidence.mkdir(exist_ok=True)
+        sys.path.insert(0, str(SKILL / "review-qc" / "scripts"))
+        from assembly_qc import waktu_bukti
         for act in acts:
             for b in act.get("blocks", []):
-                t = min(total_s - 0.1,
-                        float(b.get("onset_s", 0.0)) + 1.0)
+                t = waktu_bukti(b)
+                if t is None:
+                    continue  # assembly_qc melaporkan NOT MEASURED
                 jalur.run(["ffmpeg", "-y", "-ss", f"{t:.3f}", "-i",
                            final, "-frames:v", 1,
                            evidence / f"{b['id']}.png"])
@@ -665,9 +700,7 @@ def main(argv=None):
         qc = [sys.executable, "-X", "utf8", "-I", "-X", "utf8",
               SKILL / "review-qc" / "scripts" / "assembly_qc.py",
               "--file", final, "--detect", "--srt", srt,
-              "--ass", ass, "--manifest", mpath, "--script",
-              resolve(script) if not pathlib.Path(
-                  script).exists() else script,
+              "--ass", ass, "--manifest", mpath, "--script", script,
               "--segments", seg_json, "--burnin-evidence",
               evidence, "--report",
               jalur.out / "assembly-qc-report.txt"]
@@ -690,7 +723,7 @@ def main(argv=None):
     print(f"{'FINAL' if kind == 'FINAL' else kind} "
           f"{report['output_file']} sha256 "
           f"{report['output_sha256'][:12]} gain "
-          f"{report['loudness']['gain_db']}dB qc PASS")
+          f"{report['loudness']['gain_db_akhir']}dB qc PASS")
     return 0 if kind == "FINAL" else 3
 
 

@@ -1,5 +1,10 @@
 # Changelog — environment
 
+## [6.48.7] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: Audit E8 (seed laut tertutup dan anchor panel DEM pindah ke support/wilayah, opsi --episode), E9 (cek_asal_aset deterministik; cease-fire bukan api), D5 (folder sementara sistem; peringatan font), D6 (render_peta_dunia_1258 berhenti dengan nama mesin yang tidak ada).
+
 ## [6.48.6] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

@@ -1,6 +1,11 @@
 # Changelog — rel-timeline
 
 
+## [1.14.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: Audit F2: aturan menunjuk data episode sebagai tempat pengelompokan arc.
+
 ## [1.14.5] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

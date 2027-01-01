@@ -278,7 +278,8 @@ def napas_manifest(man, base, vo_rel=None):
     if not rel:
         return 2.5
     p = pathlib.Path(rel)
-    if not p.is_absolute() and not p.exists():
+    # vo_rel = argumen baris perintah; path manifest relatif ke manifest
+    if not p.is_absolute() and not (vo_rel and p.exists()):
         p = pathlib.Path(base) / p
     try:
         n = json.loads(p.read_text(encoding="utf-8")).get("napas_dtk")

@@ -19,6 +19,11 @@ Semua tebakan dicatat ke kerja-blok/BNN/tebakan.txt.
 import contextlib, time
 import argparse, glob, hashlib, json, math, os, pathlib, re, shutil, subprocess, sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "review-qc/scripts"))
+from cek_model_blok import ALASAN_TRANSISI_OTOMATIS  # noqa: E402
+from fakta_kota import tambah_kota  # noqa: E402
+
 ap = argparse.ArgumentParser()
 ap.add_argument("blok", type=int)
 ap.add_argument("--mode", choices=("klip", "uji"), default="klip")
@@ -305,12 +310,12 @@ def kota_terdekat(ll, cerita):
 
 def kota_fakta(nama, lonlat, tier):
     if nama not in fakta["kota"]:
-        fakta["kota"][nama] = {"lonlat": lonlat, "peran": "cerita",
+        entri = {"lonlat": lonlat, "peran": "cerita",
             "zaman": [{"dari": P["tahun_episode"][0] // 100 * 100,
                       "sampai": P["tahun_episode"][1] // 100 * 100 + 100, "status": "belum-dicek"}],  # rentang sementara: HELD sampai ada sumber
             "sumber": [{"url": "https://en.wikipedia.org/wiki/" + nama.replace(" ", "_"),
                         "isi": "BELUM DIVERIFIKASI: koordinat dari rencana visual"}]}
-        tmp = FP.with_suffix(".tmp"); tmp.write_text(json.dumps(fakta, ensure_ascii=False, indent=1), encoding="utf-8"); os.replace(tmp, FP)
+        fakta["kota"].update(tambah_kota(FP, nama, entri)["kota"])
         tebak("kota baru %s %s ditambah ke fakta-peta lokal, sumber belum diperiksa" % (nama, lonlat))
     return fakta["kota"][nama]
 def kelas_kota(nama):
@@ -1356,7 +1361,7 @@ for j, (kode, e, bagian) in enumerate(gab):
         if b["panel"][0]["base_ref"] == s_["panel"][-1]["base_ref"]:
             b["transisi_masuk"].update(jenis="zoom-kontinu", alasan="ikut-gerak")
         else:
-            b["pengecualian_model"] = {"transisi": "tempat baru di luar bingkai sebelumnya, atau zoom masuk ke tempat lain"}
+            b["pengecualian_model"] = {"transisi": ALASAN_TRANSISI_OTOMATIS}
     if e.get("pengecualian_model"):
         b["pengecualian_model"] = dict(b.get("pengecualian_model") or {}, **e["pengecualian_model"])
     state["tahun"] = b.get("tahun_layar") or state["tahun"]

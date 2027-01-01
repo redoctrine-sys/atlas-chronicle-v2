@@ -1,6 +1,11 @@
 # Changelog — shield
 
 
+## [1.8.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: Audit D5: peringatan bila font label sheet tidak ada.
+
 ## [1.8.3] - 2027-01-01
 
 - Who: Claude Sonnet 5.6 (dan sub-agen).

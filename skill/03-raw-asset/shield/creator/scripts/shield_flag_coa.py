@@ -309,6 +309,8 @@ def sheet(path):
         f_sm = ImageFont.truetype(
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 19)
     except OSError:
+        print("PERINGATAN: font DejaVuSans(-Bold).ttf tidak ada; "
+              "label sheet memakai font bawaan PIL", file=sys.stderr)
         f_big = f_mid = f_sm = ImageFont.load_default()
     d.text((48, 32), f"SHIELD baru — flag/coa CK3-EU4 ({len(parties)} pihak)",
            fill=(40, 30, 20), font=f_big)

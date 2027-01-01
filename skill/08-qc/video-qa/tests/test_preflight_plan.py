@@ -41,6 +41,17 @@ def main():
         Image.new("RGB", (1280, 720), (204, 195, 169)).save(d / "X.png")
         rc, out = jalan(d)
         assert rc == 2 and "UKURAN_FRAME" in out, out
+        # B1: beat non-peta = gate piksel TIDAK BERLAKU, bukan tak terukur
+        (d / "plan.json").write_text(json.dumps(
+            {"blok": "B2", "beats": [{"kode": "X", "peran": "data",
+             "tahun_layar": 1400, "aset_ref": "ENG-england.png"}]}),
+            encoding="utf-8", newline="\n")
+        Image.new("RGB", (1920, 1080), (204, 195, 169)).save(d / "X.png")
+        rc, out = jalan(d)
+        assert "TIDAK BERLAKU X: peran 'data'" in out, out
+        assert "TIDAK DIUKUR X: peran" not in out, out
+        # B20
+        assert "TIDAK DIUKUR X: flag anakronistik" in out, out
     print("PASS test_preflight_plan")
 
 

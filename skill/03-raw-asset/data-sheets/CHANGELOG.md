@@ -1,6 +1,11 @@
 # Changelog — data-sheets
 
 
+## [4.23.7] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: Audit D9: scroll_border_variatif menyebut semua berkas masukan yang belum ada lalu berhenti (exit 2) sebelum menulis.
+
 ## [4.23.6] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

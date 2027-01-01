@@ -96,6 +96,20 @@ def _frasa_cocok(t, frasa):
                      + r"(?![a-z0-9])", t) is not None
 
 
+_RE_CELAH_PROVENANCE = re.compile(
+    r"\b(prompt|model|seed|versi|tanggal|parameter)\b.*"
+    r"\bbelum (di|ter)(catat|rekam)")
+
+
+def _tanpa_celah_provenance(t):
+    """"prompt belum dicatat" itu celah catatan, bukan soal lisensi.
+    Klausa yang menyebut lisensi/izin tetap dinilai."""
+    return ";".join(
+        k for k in re.split(r"[;,.()]", t)
+        if not _RE_CELAH_PROVENANCE.search(k)
+        or re.search(r"licen[cs]|lisensi|izin", k))
+
+
 def _ada_frasa(t, frasa_list):
     return any(_frasa_cocok(t, f) for f in frasa_list)
 
@@ -243,7 +257,7 @@ def licence_state(entry):
     # ("emblems not verified fact") is not a licence statement.
     if "licence not verified" in t or "license not verified" in t:
         return "pending", text
-    if _ada_frasa(t, _LICENCE_BAD) and not _ada_frasa(
+    if _ada_frasa(_tanpa_celah_provenance(t), _LICENCE_BAD) and not _ada_frasa(
             t, _LICENCE_OK_OVERRIDE):
         return "fail", f"licence not in allowlist: {text}"
     if "verify before reuse" in t:
@@ -523,8 +537,8 @@ def daftar(a):
     nama = os.path.relpath(berkas, folder).replace(os.sep, "/")
     if nama.startswith("../"):
         return ["%s harus di dalam folder %s" % (a.daftar, folder)]
-    with open(berkas, "rb") as fh:
-        isi = fh.read()
+    # teks dicatat dengan akhir baris LF (isi repo), bukan CRLF Windows
+    isi = _isi(berkas)
     if isi.startswith(b"version https://git-lfs"):
         return ["%s masih penunjuk LFS" % a.daftar]
     cara = a.cara

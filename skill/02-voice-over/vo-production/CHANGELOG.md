@@ -16,6 +16,12 @@ Canonical versioning rules: repository root `README.md`
 - Why: deep review.
 
 
+## [0.12.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: gvo_check dan asr_diff menuntut semua baris naskah (--naskah); transkrip wajib membawa sha256 audio; yang tak terbukti TIDAK DIUKUR dan gagal.
+- Why: audit B19.
+
 ## [0.12.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; persetujuan Skipper 2027-01-01.

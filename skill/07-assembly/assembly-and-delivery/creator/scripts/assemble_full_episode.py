@@ -230,7 +230,7 @@ for n, v in segs:
     seg_wavs.append(wav); print('seg %s %.3f s inputs %d' % (n, sd, len(labels)))
 print('events spilled across a segment boundary:', spilled)
 alist = os.path.join(a.out, 'audio-concat.txt')
-open(alist, 'w', encoding="utf-8").write(''.join("file '%s'\n" % os.path.abspath(w).replace('\\', '/') for w in seg_wavs))
+open(alist, 'w', encoding="utf-8").write(''.join("file '%s'\n" % os.path.abspath(w).replace('\\', '/').replace("'", "'\\''") for w in seg_wavs))
 mixwav = os.path.join(a.out, 'mix.wav')
 r = run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', alist, '-c', 'copy', mixwav])
 if r.returncode: sys.exit('audio concat failed:\n' + r.stderr[-1500:])
@@ -245,7 +245,7 @@ ln = ('loudnorm=I=%s:TP=%s:LRA=%s:measured_I=%s:measured_TP=%s:measured_LRA=%s:m
       % (ln0['I'], ln0['TP'], ln0['LRA'], meas['input_i'], meas['input_tp'], meas['input_lra'],
          meas['input_thresh'], meas['target_offset'], C['limiter']))
 vlist = os.path.join(a.out, 'concat.txt')
-open(vlist, 'w', encoding="utf-8").write(''.join("file '%s'\n" % os.path.abspath(v).replace('\\', '/') for _, v in segs))
+open(vlist, 'w', encoding="utf-8").write(''.join("file '%s'\n" % os.path.abspath(v).replace('\\', '/').replace("'", "'\\''") for _, v in segs))
 def vsig(v):
     r = run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,profile,level,pix_fmt,width,height,r_frame_rate,time_base,extradata', '-show_data', '-of', 'json', v])
     return json.loads(r.stdout)['streams'][0]

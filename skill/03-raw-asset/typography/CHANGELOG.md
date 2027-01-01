@@ -1,5 +1,10 @@
 # Changelog — typography
 
+## [4.11.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: Audit D5: folder sementara sistem; font yang tidak ada disebut namanya.
+
 ## [4.11.3] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

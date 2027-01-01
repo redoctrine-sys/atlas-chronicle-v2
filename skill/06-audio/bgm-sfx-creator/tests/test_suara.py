@@ -188,7 +188,23 @@ def main():
         # kredit
         kode, out = jalan(KREDIT, "--campur", td / "o", "--aset-dir",
                           td / "aset", "--katalog", td / "kat.json",
-                          "--out", td / "k")
+                          "--out", td / "k0")
+        cek("kredit tanpa manifest rakit = TIDAK DIUKUR (exit 3)",
+            kode == 3 and "TIDAK DIUKUR" in out, out)
+        (td / "rakit.json").write_text('{"audio": {}}', encoding="utf-8")
+        (td / "asing.wav").write_bytes(b"suara tak terdaftar")
+        (td / "rakit-asing.json").write_text(
+            '{"audio": {"room_tone": "asing.wav"}}', encoding="utf-8")
+        kode, out = jalan(KREDIT, "--campur", td / "o", "--aset-dir",
+                          td / "aset", "--katalog", td / "kat.json",
+                          "--out", td / "k1", "--manifest-rakit",
+                          td / "rakit-asing.json")
+        cek("kredit: room tone tak terkatalog ditolak",
+            kode == 1 and "asing.wav" in out, out)
+        kode, out = jalan(KREDIT, "--campur", td / "o", "--aset-dir",
+                          td / "aset", "--katalog", td / "kat.json",
+                          "--out", td / "k", "--manifest-rakit",
+                          td / "rakit.json")
         teks = (td / "k/kredit-deskripsi.txt").read_text(encoding="utf-8")
         cek("kredit lulus ledger dan menyebut perubahan",
             kode == 0 and "Changes: the music was shortened" in teks, out)
@@ -201,7 +217,8 @@ def main():
             (td / "kat2.json").write_text(json.dumps(k), encoding="utf-8", newline="\n")
             kode, out = jalan(KREDIT, "--campur", td / "o", "--aset-dir",
                               td / "aset", "--katalog", td / "kat2.json",
-                              "--out", td / "k2")
+                              "--out", td / "k2", "--manifest-rakit",
+                              td / "rakit.json")
             cek(f"kredit: {nama} ditolak", kode == 1 and pesan in out, out)
     print(f"{'FAIL' if GAGAL else 'PASS'} test_suara ({JUMLAH[0]} cek)",
           ", ".join(GAGAL))

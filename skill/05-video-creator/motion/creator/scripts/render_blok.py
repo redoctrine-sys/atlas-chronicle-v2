@@ -390,6 +390,20 @@ def pratinjau_beat(beat_json, b, out_dir):
     return b["kode"], "; ".join(salah) or "tanpa pesan"
 
 
+def cek_peta(kerjaan, kerja, serentak):
+    """Jumlah beat peta yang FAIL cek pratinjau (dicetak)."""
+    import pratinjau
+    cek = [k for k in kerjaan if pratinjau.beat_peta(k[1])]
+    gagal = 0
+    with cf.ThreadPoolExecutor(serentak) as ex:
+        for kode, salah in ex.map(lambda k: pratinjau_beat(
+                k[0], k[1], kerja / "pratinjau"), cek):
+            if salah:
+                gagal += 1
+                print("  %s GAGAL pratinjau: %s" % (kode, salah[:400]))
+    return gagal
+
+
 def sudah_dirender(seg, kode, sidik):
     catat = seg / (kode + ".sidik")
     return (seg / (kode + ".mp4")).is_file() and catat.is_file() \
@@ -607,6 +621,9 @@ def main(argv=None):
             gagal += lembar_uji.main([
                 "--beat", str(bj), "--plan", str(ep.plan[n][0]), "--out",
                 str(kerja / "lembar"), "--nama", "lembar-" + kode_blok(n)]) != 0
+        # lembar bukan cek: gate pratinjau beat peta tetap dijalankan
+        if not a.tanpa_pratinjau:
+            gagal += cek_peta(kerjaan, kerja, a.serentak)
         print("HASIL LEMBAR: %d blok, %d gagal, %d blok belum lengkap -> %s"
               % (len(siap), gagal, belum, kerja / "lembar"))
         return 1 if gagal or belum else 0

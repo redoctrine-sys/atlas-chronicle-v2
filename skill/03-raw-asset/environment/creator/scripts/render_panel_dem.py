@@ -39,7 +39,8 @@ Dependensi: venv dengan PIL/numpy/scipy/cv2/shapely (engine/kit 05);
 path tile + sungai di luar repo dicatat persis di meta (jujur: clone
 belum bisa recreate panel tanpa cache itu).
 """
-import argparse, hashlib, json, math, os, struct, subprocess, sys, zipfile
+import argparse, hashlib, json, math, os, struct, subprocess, sys
+import tempfile, zipfile
 
 HOME = os.path.expanduser("~")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -50,6 +51,7 @@ from model_30s import (PANEL_DEM_ASPEK_UJI, PANEL_DEM_JENIS_BASE,
                        PANEL_DEM_LEBAR_UJI, PANEL_DEM_RESEP,
                        PANEL_DEM_STATUS, FRAME_KM_PER_SPAN_DEG,
                        TILE_DENSITAS_MIN)
+import wilayah_perkiraan as wp
 
 TILES_DEFAULT = os.environ.get(
     "TERRARIUM_TILES_DIR",
@@ -70,7 +72,30 @@ ATRIBUSI_TERRARIUM = (
 # jadi seed eksplisit di dalam airnya. Laut Mati (-430 m) tertangkap
 # aturan deep-sea engine. Danau tawar elevasi >0 (Aral, Van, Great
 # Lakes) tetap warna darat — keterbatasan tercatat, bukan dikarang.
-SEED_LAUT_TERTUTUP = [(50.5, 42.5)]  # Laut Kaspia
+# Titik seed dan anchor adalah data: ../support/wilayah/episode-*.json.
+
+
+def seed_laut_tertutup(data=None):
+    """Seed semua file episode (geografi, bukan milik satu episode)."""
+    return sorted({tuple(s) for d in (wp.semua() if data is None else data)
+                   for s in d.get("laut_tertutup") or []})
+
+
+def anchor_peta(episode=None, data=None):
+    """{nama: (lon, lat)} episode `episode`, atau gabungan semua file."""
+    if data is None:
+        data = wp.semua() if episode is None else wp.pilih(
+            {"episode": episode})
+    if episode is not None and not data:
+        raise ValueError("tidak ada data episode %s di %s"
+                         % (episode, wp.DATA_DIR))
+    out = {}
+    for d in data:
+        for nama, xy in (d.get("anchor_peta") or {}).items():
+            if out.setdefault(nama, tuple(xy)) != tuple(xy):
+                raise ValueError("anchor %r berbeda antar file episode; "
+                                 "pakai --episode" % nama)
+    return out
 # Parameter render kit basis sheet (plain_tier/§1E basis, contour MATI
 # usulan rencana paket 1: kontur kit dobel tekstur grade v4; dibuktikan
 # sheet bukti, vonis mata Skipper yang memutuskan).
@@ -312,7 +337,7 @@ def render(a, bbox, pusat, span_deg, tinggi):
         raise RuntimeError(
             f"bbox aktual {bbox_aktual} menyimpang dari diminta {bbox} "
             f"(geser {geser}); clamp View tertangkap, panel ditolak")
-    seeds = [(lo, la) for lo, la in SEED_LAUT_TERTUTUP
+    seeds = [(lo, la) for lo, la in seed_laut_tertutup()
              if bbox[0] <= lo <= bbox[2] and bbox[1] <= la <= bbox[3]]
     feel = dict(K.FEEL_EP2, **PARAM_RENDER["feel"])
     img, land, rel, _fac = K.render_base(
@@ -421,8 +446,10 @@ def render(a, bbox, pusat, span_deg, tinggi):
         meta["proyeksi_detail"] = meta["proyeksi"]
         meta["proyeksi"] = "mercator"
         meta["sha256"] = sha_panel
-        meta["anchor_baghdad_xy"] = list(xy_dari_lonlat(
-            44.36, 33.31, bbox_aktual, (a.lebar, tinggi)))
+        for nama, (lon, lat) in anchor_peta(
+                getattr(a, "episode", None)).items():
+            meta[f"anchor_{nama}_xy"] = list(xy_dari_lonlat(
+                lon, lat, bbox_aktual, (a.lebar, tinggi)))
         meta["sumber"] = (
             f"DEM Terrarium murni (AWS Terrain Tiles) z{z} via "
             f"render_panel_dem.py palet v4; {jumlah_tile_diunduh} "
@@ -457,8 +484,15 @@ def main(argv=None):
                          "panel-world-mercator/1 (proyeksi string, "
                          "sha256, anchor_baghdad_xy)")
     ap.add_argument("--vonis", help="teks vonis Skipper dicatat di meta")
+    ap.add_argument("--episode", type=int,
+                    help="anchor meta diambil dari file episode ini")
     a = ap.parse_args(argv)
     a.aspek = parse_aspek(a.aspek)
+    if a.kompat_world_mercator:
+        try:  # sebelum render: gagal tanpa berkas setengah jadi
+            anchor_peta(a.episode)
+        except ValueError as e:
+            ap.error(str(e))
     if bool(a.bbox) == bool(a.pusat and a.span_deg):
         ap.error("pilih tepat satu: --bbox atau --pusat + --span-deg")
     if a.bbox:
@@ -490,8 +524,11 @@ def main(argv=None):
             os.environ.get("MAP_W") != str(a.lebar)
             or os.environ.get("MAP_H") != str(tinggi)):
         env = dict(os.environ, MAP_W=str(a.lebar), MAP_H=str(tinggi),
-                   MAP_S="1", MAP_TILES=a.tiles_dir, MAP_DATA="/tmp",
-                   MAP_OUT="/tmp/panel-dem-out", PANEL_DEM_REEXEC="1")
+                   MAP_S="1", MAP_TILES=a.tiles_dir,
+                   MAP_DATA=tempfile.gettempdir(),
+                   MAP_OUT=os.path.join(tempfile.gettempdir(),
+                                        "panel-dem-out"),
+                   PANEL_DEM_REEXEC="1")
         r = subprocess.run([sys.executable, "-X", "utf8", os.path.abspath(__file__)]
                            + (argv if argv is not None else sys.argv[1:]),
                            env=env)

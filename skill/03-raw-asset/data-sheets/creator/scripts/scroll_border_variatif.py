@@ -87,7 +87,28 @@ VARIANTS = [
 ]
 
 
+def masukan_kurang():
+    """Berkas masukan yang belum ada (tidak dibuat/dikarang di sini)."""
+    perlu = [os.path.join(SCROLL, '20261226-umum-data-sheets-scroll-'
+                          'peletakan1-base-gulungan-alpha.png')]
+    for idx, (_l, _p, code, sumber, _f) in enumerate(VARIANTS):
+        h = chr(97 + idx)
+        perlu.append(os.path.join(
+            SCROLL, '20261226-umum-data-sheets-scroll-peletakan1-'
+            f'border-{code}-alpha.png') if sumber == 'terkunci' else
+            os.path.join(RES, f'{P}generate-{h}-{code}.webp'))
+        perlu += [os.path.join(RES, f'{P}still-{h}-alpha.png'),
+                  os.path.join(RES, f'{P}font-{h}-alpha.png')]
+    perlu.append(os.path.join(FONTDIR,
+                              'cormorant-sc/CormorantSC-SemiBold.ttf'))
+    return [p for p in perlu if not os.path.isfile(p)]
+
+
 def main():
+    kurang = masukan_kurang()
+    if kurang:  # sebelum menulis apa pun
+        print('BELUM ADA, berkas masukan:', *kurang, sep='\n  ')
+        return 2
     base = Image.open(os.path.join(
         SCROLL,
         '20261226-umum-data-sheets-scroll-peletakan1-base-gulungan-alpha.png')

@@ -1,5 +1,10 @@
 # Changelog — video-qa
 
+## [1.26.8] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: audit B1 (gate piksel beat non-peta TIDAK BERLAKU), B9 (checklist TIDAK BERLAKU dibuktikan dari plan), B14 (preflight menyebut deklarasi yang tidak diperiksa), B20 (flag sesudah 1264 TIDAK DIUKUR).
+
 ## [1.26.7] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; disetujui user 2027-01-01.

@@ -249,6 +249,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
                        / "03-raw-asset" / "flag" / "creator"
                        / "scripts"))
 from flag_periode import cek_flag_anakronistik
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from aturan_episode import cek_tag_vo, flag_tak_terukur
 from flag_izin import (KUNCI_CATATAN, cek_flag,  # noqa: E402
                        cek_ref_sumber_flag)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4]
@@ -3741,6 +3743,9 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
         # flag_periode.py, aturan flag-rules.md).
         for _pesan in cek_flag_anakronistik(b, m):
             fails.append(f"{k}: {_pesan}")
+        _tak = flag_tak_terukur(b, m)
+        if _tak:
+            warns.append(f"{k}: {_tak}")
         # Daftar izin flag + tolak flag mentah di slot tampil
         # (flag-rules, vonis Skipper 2026-12-28 20:23), semua tahun.
         _cek_flag_beat(k, b, assets, fails)
@@ -4322,6 +4327,7 @@ def check(m, stage="render", script_bytes=None, vo_units=None, assets=None,
                 warns.append(f"pacing: 3 same-role near-equal beats {[b.get('kode') for b in trio]} "
                              f"{td}s monotony candidate [TEST item 18: warns, does not hold gate]")
     fails.extend(cek_tahun_naskah(beats, script_bytes))
+    warns.extend(cek_tag_vo(beats))
     baris_wash = ringkas_wash_rencana(beats, fails, warns)
     if baris_wash:
         warns.insert(0, baris_wash)

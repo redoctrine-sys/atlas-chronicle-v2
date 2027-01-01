@@ -125,6 +125,9 @@ tidak selalu punya GPU]
    perender menolak. WARN = kamera diam > 3 detik, nama laut dobel,
    nama wajib baru tampil sesudah detik 3,5 [TEST pending Skipper],
    wash pendek karena negaranya disebut di akhir baris.
+   Negara yang disebut di akhir baris: adapter memajukan wash supaya
+   terlihat penuh 2 detik, durasi beat tetap, tidak mendahului kamera
+   berhenti (Skipper 2027-01-01).
    Beat ber-wash: kamera berhenti sekitar detik 3 (Skipper 2026-12-30:
    "1"); diam sesudah zoom diterima, wash yang telat tidak.
    PNG-nya tetap dilihat mata: bingkai, label, kota yang disebut

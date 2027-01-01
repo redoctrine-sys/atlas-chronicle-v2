@@ -107,6 +107,32 @@ def test_samudra_mengalah_pada_nama_alam():
     assert nama == []
 
 
+def test_wash_akhir_kalimat_dimajukan():
+    import plan_ke_beat as p
+
+    def area(negara, detik, **lain):
+        return dict(negara=negara, disebut_vo_detik=detik,
+                    hilang_setelah_detik=3, **lain)
+
+    a = [area("jin", 6.5)]
+    pesan = p.majukan_wash(a, 7.6, 1.9)
+    assert a[0]["disebut_vo_detik"] == 4.1 and "jin" in pesan[0]
+    assert pratinjau.wash_telat(
+        {"durasi_detik": 7.6, "areas": a}, 1.9) == ([], [])
+
+    a = [area("aragon", 6.11), area("navarre", 7.93)]  # urutan VO tetap
+    p.majukan_wash(a, 8.836, 3.1)
+    assert a[0]["disebut_vo_detik"] < a[1]["disebut_vo_detik"] <= 5.336
+
+    a = [area("england", 2.0), area("lama", 9.0, lanjutan={"sisa": 1})]
+    assert p.majukan_wash(a, 10.0, 1.9) == []
+    assert [x["disebut_vo_detik"] for x in a] == [2.0, 9.0]
+
+    a = [area("song", 9.0)]  # kamera telat: tidak pernah di tengah gerak
+    p.majukan_wash(a, 10.0, 8.0)
+    assert a[0]["disebut_vo_detik"] == 8.445
+
+
 def test_wash_telat():
     area = {"negara": "england", "disebut_vo_detik": 2.0,
             "hilang_setelah_detik": 5}

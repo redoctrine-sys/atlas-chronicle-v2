@@ -154,6 +154,36 @@ URUTAN_PROLOG = ("rel-thumbnail", "rel-timeline",
                  "match-zoom-tile-prolog", "world-non-wash")
 
 
+WASH_PENUH_MIN = 2.0    # sama dengan pratinjau.WASH_MIN
+JARAK_GILIRAN = 0.4     # wash bergantian tetap berurutan sesudah dimajukan
+
+
+def majukan_wash(areas, durasi, settle):
+    """Negara yang disebut di akhir baris: wash mulai lebih awal supaya
+    terlihat penuh 2 detik [Skipper 2027-01-01]. Durasi beat tidak
+    berubah, dan wash tidak pernah mendahului kamera berhenti.
+
+    Mengubah disebut_vo_detik di tempat; -> pesan tiap yang dimajukan.
+    """
+    import grammar_temporal_30s as grammar
+    lantai = settle + grammar.HOLD_NONWASH
+    batas = durasi - WASH_PENUH_MIN - grammar.REVEAL_DURASI
+    atas, pesan = batas, []
+    for a in sorted(areas, key=lambda x: x["disebut_vo_detik"],
+                    reverse=True):
+        # lanjutan sudah menyala; padam_di_kata punya batasnya sendiri
+        if a.get("lanjutan") or a.get("padam_di_kata"):
+            continue
+        asli = a["disebut_vo_detik"]
+        baru = round(max(lantai, atas), 3)
+        if asli > atas and baru < asli:
+            a["disebut_vo_detik"] = baru
+            pesan.append("wash %s dimajukan dari detik %.2f ke %.2f"
+                         % (a["negara"], asli, baru))
+        atas = min(batas, a["disebut_vo_detik"] - JARAK_GILIRAN)
+    return pesan
+
+
 class TolakBeat(Exception):
     """Beat ditolak jelas; alasan masuk report ditolak/held."""
 
@@ -860,6 +890,14 @@ class Adapter:
                 area["mask_panel"] = per
                 area["mask_panel_geo"] = per_geo
             out.append(area)
+        z = beat.get("zoom") or {}
+        if z.get("jenis") == "kontinu":
+            settle = 1 / FPS_KANONIK if z.get("gerak") == "tahan" else \
+                float(z.get("mulai_detik") or 0) \
+                + float(z.get("durasi_detik") or 0)
+            self.report["warnings"] += [
+                f"{kode}: {m}" for m in majukan_wash(
+                    out, float(beat["durasi_detik"]), settle)]
         return out
 
     def _wash_lanjutan(self, kode, negara, lanjut):

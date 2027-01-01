@@ -2,6 +2,13 @@
 
 
 
+## [1.48.15] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; disetujui user 2027-01-01.
+- What: wash negara yang disebut di akhir baris VO menyala lebih awal (plan_ke_beat.majukan_wash) supaya terlihat penuh 2 detik; urutan bergantian tetap.
+- Why: pada shot plan episode 1, banyak wash tampil penuh di bawah 2 detik, sebagian tidak sempat penuh.
+- Cara: tes di test_pratinjau_dan_cepat.py. Wash kini bisa muncul sebelum namanya diucapkan.
+
 ## [1.48.14] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; diminta user 2027-01-01.

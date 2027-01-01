@@ -1,0 +1,10927 @@
+{
+ "blok": {
+  "5": [
+   {
+    "kode": "B5-01",
+    "tampil": "still",
+    "still": "dari-claude/serah-terima-sonnet/MALAM-20261230/still-uji-blok5/B5-01-still-pasar-UJI.jpg",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "toko pertama dibuka di pasar terjarah"
+   },
+   {
+    "kode": "B5-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ],
+      [
+       "TIGRIS",
+       [
+        43.6,
+        34.6
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "orang Kristen kota: peta Baghdad"
+   },
+   {
+    "kode": "B5-03",
+    "tampil": "still",
+    "still": "dari-claude/serah-terima-sonnet/MALAM-20261230/still-uji-blok5/1-doquz-khatun-fullscreen-UJI.png",
+    "bidik": [
+     0.35,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "kartu nama Doquz Khatun"
+   },
+   {
+    "kode": "B5-04",
+    "tampil": "still",
+    "still": "dari-claude/serah-terima-sonnet/MALAM-20261230/still-uji-blok5/B5-05-still-guru-UJI.jpg",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1258,
+    "alasan": "guru mengajar lagi"
+   },
+   {
+    "kode": "B5-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ],
+      [
+       "TIGRIS",
+       [
+        43.6,
+        34.6
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "Tigris dan Baghdad"
+   },
+   {
+    "kode": "B5-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ],
+      [
+       "TIGRIS",
+       [
+        43.6,
+        34.6
+       ]
+      ],
+      [
+       "EUPHRATES",
+       [
+        41.5,
+        34.2
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "kerusakan ada di air: sungai dan lahan"
+   },
+   {
+    "kode": "B5-07",
+    "tampil": "still",
+    "still": "dari-claude/serah-terima-sonnet/MALAM-20261230/still-uji-blok5/B5-07-still-gali-kanal-UJI.jpg",
+    "bidik": [
+     0.35,
+     0.65
+    ],
+    "tahun": 1258,
+    "alasan": "menggali lumpur kanal dengan tangan"
+   },
+   {
+    "kode": "B5-08",
+    "tampil": "still",
+    "still": "dari-claude/serah-terima-sonnet/MALAM-20261230/still-uji-blok5/B5-09-still-ladang-kosong-UJI.jpg",
+    "bidik": [
+     0.55,
+     0.65
+    ],
+    "tahun": 1258,
+    "alasan": "kanal rusak, tak ada yang menggali"
+   },
+   {
+    "kode": "B5-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Maragha",
+     "lonlat": [
+      46.24,
+      37.39
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Maragha",
+       [
+        46.24,
+        37.39
+       ],
+       "kota-penting"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "Maragha di utara Baghdad"
+   },
+   {
+    "kode": "B5-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PERSIA",
+     "lonlat": [
+      54,
+      33
+     ],
+     "span": [
+      40,
+      120
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ],
+      [
+       "Maragha",
+       [
+        46.24,
+        37.39
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CHINA",
+       [
+        110,
+        33
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "ahli datang dari Damaskus dan Tiongkok"
+   },
+   {
+    "kode": "B5-11",
+    "tampil": "still",
+    "still": "dari-muse/b5-12-al-tusi-kuadran-v4-UJI.png",
+    "bidik": [
+     0.35,
+     0.4
+    ],
+    "tahun": 1256,
+    "alasan": "al-Tusi memandang langit"
+   },
+   {
+    "kode": "JN5",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "BLACK SEA",
+     "lonlat": [
+      34,
+      43.3
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ],
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "dari Baghdad ke Inggris"
+   }
+  ],
+  "4": [
+   {
+    "kode": "RK2a",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CHINA",
+     "lonlat": [
+      110,
+      33
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1251,
+    "alasan": "rekap: Möngke dan Kublai di Dali"
+   },
+   {
+    "kode": "RK2b",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CAUCASUS",
+     "lonlat": [
+      45.5,
+      42.8
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "rekap: Nizari dan stepa Berke"
+   },
+   {
+    "kode": "RK2c",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "abbasid"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "Baghdad, hadiah terbesar"
+   },
+   {
+    "kode": "B4-01",
+    "tampil": "still",
+    "still": "S-B04-01",
+    "bidik": [
+     0.5,
+     0.45
+    ],
+    "tahun": 1257,
+    "alasan": "khalifah al-Musta'sim, hitam Abbasiyah"
+   },
+   {
+    "kode": "B4-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Tabriz",
+       [
+        46.29,
+        38.08
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "abbasid",
+      "mongol"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "perintah tunduk ditolak"
+   },
+   {
+    "kode": "B4-03",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b4-01.webp",
+    "bidik": [
+     0.65,
+     0.5
+    ],
+    "tahun": 1257,
+    "alasan": "ahli bintang yang takut di depan Hulagu"
+   },
+   {
+    "kode": "B4-04",
+    "tampil": "still",
+    "still": "dari-muse/blok-4/b4-02-ramalan-fajar-gelap-UJI.png",
+    "bidik": [
+     0.6,
+     0.45
+    ],
+    "tahun": 1257,
+    "alasan": "matahari tidak terbit"
+   },
+   {
+    "kode": "B4-05",
+    "tampil": "still",
+    "still": "dari-muse/blok-4/b4-03-al-tusi-menjawab-hulagu-v2-UJI.png",
+    "bidik": [
+     0.7,
+     0.4
+    ],
+    "tahun": 1257,
+    "alasan": "al-Tusi menjawab"
+   },
+   {
+    "kode": "B4-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PERSIA",
+     "lonlat": [
+      54,
+      33
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Tabriz",
+       [
+        46.29,
+        38.08
+       ],
+       "kota"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "ilkhanate"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "istana Mongol di Persia menceritakan"
+   },
+   {
+    "kode": "B4-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "TIGRIS",
+       [
+        43.6,
+        34.6
+       ]
+      ],
+      [
+       "GEORGIA",
+       [
+        43.6,
+        42.1
+       ]
+      ],
+      [
+       "ARMENIA",
+       [
+        44.8,
+        40.1
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "abbasid"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "pasukan mendekat dari dua tepi Tigris"
+   },
+   {
+    "kode": "B4-08",
+    "tampil": "still",
+    "still": "dari-muse/blok-4/b4-09-pangeran-armenia-bercerita-UJI.png",
+    "bidik": [
+     0.4,
+     0.55
+    ],
+    "tahun": 1258,
+    "alasan": "pangeran Armenia bercerita"
+   },
+   {
+    "kode": "B4-09",
+    "tampil": "still",
+    "still": "dari-muse/blok-4/b4-10-panglima-di-tenda-medan-UJI.png",
+    "bidik": [
+     0.35,
+     0.6
+    ],
+    "tahun": 1258,
+    "alasan": "panglima makan malam di tenda"
+   },
+   {
+    "kode": "B4-10",
+    "tampil": "still",
+    "still": "dari-muse/blok-4/b4-11-kanal-dijebol-malam-UJI.png",
+    "bidik": [
+     0.4,
+     0.65
+    ],
+    "tahun": 1258,
+    "alasan": "kanal dijebol malam hari"
+   },
+   {
+    "kode": "B4-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "TIGRIS",
+       [
+        43.6,
+        34.6
+       ]
+      ],
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "tinggal tembok; kota menyerah"
+   },
+   {
+    "kode": "B4-12",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b4-13.webp",
+    "bidik": [
+     0.6,
+     0.45
+    ],
+    "tahun": 1258,
+    "alasan": "berdesakan di gerbang"
+   },
+   {
+    "kode": "B4-13",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b4-14.webp",
+    "bidik": [
+     0.65,
+     0.7
+    ],
+    "tahun": 1258,
+    "alasan": "dibawa keluar tembok; tanpa mayat"
+   },
+   {
+    "kode": "B4-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ],
+      [
+       "TIGRIS",
+       [
+        43.6,
+        34.6
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "penjarahan: peta kota"
+   },
+   {
+    "kode": "B4-15",
+    "tampil": "still",
+    "still": "dari-muse/blok-4/b4-12-khalifah-keluar-gerbang-UJI.png",
+    "bidik": [
+     0.3,
+     0.55
+    ],
+    "tahun": 1258,
+    "alasan": "khalifah hitam di depan pasukan; eksekusi tidak digambar"
+   },
+   {
+    "kode": "B4-16",
+    "tampil": "still",
+    "still": "dari-muse/blok-4/b4-18-matahari-terbit-UJI.png",
+    "bidik": [
+     0.5,
+     0.4
+    ],
+    "tahun": 1258,
+    "alasan": "matahari terbit (pasangan B4-04)"
+   },
+   {
+    "kode": "JN4",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-p02.webp",
+    "bidik": [
+     0.5,
+     0.65
+    ],
+    "tahun": 1258,
+    "alasan": "kota rusak, orang harus makan"
+   }
+  ],
+  "3": [
+   {
+    "kode": "B3-01",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok03/b3-04-kartu-mendatar-rukn-al-din-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1255,
+    "alasan": "kemunculan Rukn al-Din"
+   },
+   {
+    "kode": "B3-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PERSIA",
+     "lonlat": [
+      54,
+      33
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "ALBORZ MOUNTAINS",
+       [
+        51.5,
+        36.2
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "nizari"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "Nizari di Persia"
+   },
+   {
+    "kode": "B3-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Alamut",
+     "lonlat": [
+      50.59,
+      36.44
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota-penting"
+      ],
+      [
+       "Maymun-Diz",
+       [
+        50.5,
+        36.42
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ALBORZ MOUNTAINS",
+       [
+        51.5,
+        36.2
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "nizari"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "rantai kastel gunung"
+   },
+   {
+    "kode": "B3-04",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok03/b3-02-kartu-mendatar-al-tusi-v2-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1256,
+    "alasan": "kemunculan al-Tusi"
+   },
+   {
+    "kode": "B3-05",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok03/b3-05a-utusan-di-gerbang-maymun-diz-UJI.png",
+    "bidik": [
+     0.65,
+     0.35
+    ],
+    "tahun": 1256,
+    "alasan": "perintah di gerbang kastel"
+   },
+   {
+    "kode": "B3-06",
+    "tampil": "still",
+    "still": "S-B03-01",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1256,
+    "alasan": "putra dikirim, menara dibongkar"
+   },
+   {
+    "kode": "B3-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Alamut",
+     "lonlat": [
+      50.59,
+      36.44
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Maymun-Diz",
+       [
+        50.5,
+        36.42
+       ],
+       "kota"
+      ],
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ALBORZ MOUNTAINS",
+       [
+        51.5,
+        36.2
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "nizari"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "anak dikirim pulang: jalan Hulagu ke kastel"
+   },
+   {
+    "kode": "B3-08",
+    "tampil": "still",
+    "still": "S-B03-02",
+    "bidik": [
+     0.45,
+     0.6
+    ],
+    "tahun": 1256,
+    "alasan": "mesin kepung melempar batu"
+   },
+   {
+    "kode": "B3-09",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok03/b3-07-imam-di-jendela-kastel-UJI.png",
+    "bidik": [
+     0.55,
+     0.45
+    ],
+    "tahun": 1256,
+    "alasan": "dua pilihan di jendela"
+   },
+   {
+    "kode": "B3-10",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok03/b3-08-imam-dan-al-tusi-keluar-kastel-UJI.png",
+    "bidik": [
+     0.4,
+     0.65
+    ],
+    "tahun": 1256,
+    "alasan": "keluar bersama al-Tusi"
+   },
+   {
+    "kode": "B3-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ALBORZ MOUNTAINS",
+     "lonlat": [
+      51.5,
+      36.2
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ],
+      [
+       "Maymun-Diz",
+       [
+        50.5,
+        36.42
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ALBORZ MOUNTAINS",
+       [
+        51.5,
+        36.2
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "kastel-kastel lain membuka gerbang"
+   },
+   {
+    "kode": "B3-12",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok03/b3-10-hulagu-menerima-imam-UJI.png",
+    "bidik": [
+     0.45,
+     0.45
+    ],
+    "tahun": 1256,
+    "alasan": "Hulagu memberi hadiah"
+   },
+   {
+    "kode": "B3-13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ],
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "berkuda sampai Mongolia"
+   },
+   {
+    "kode": "B3-14",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b3-12.webp",
+    "bidik": [
+     0.45,
+     0.75
+    ],
+    "tahun": 1256,
+    "alasan": "desa kosong sesudah pembantaian"
+   },
+   {
+    "kode": "B3-15",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota"
+      ],
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "DALI",
+       [
+        100,
+        25.2
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1256,
+    "alasan": "Dali dan Nizari di satu peta"
+   },
+   {
+    "kode": "B3-16",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b3-14.webp",
+    "bidik": [
+     0.3,
+     0.45
+    ],
+    "tahun": 1257,
+    "alasan": "al-Tusi dan bintang"
+   },
+   {
+    "kode": "JN3",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "abbasid"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "sasaran berikut: Baghdad"
+   }
+  ],
+  "6": [
+   {
+    "kode": "B6-01",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261230-baghdad-still-episode-1258-b6-04-utusan-paus-v2-UJI.png",
+    "bidik": [
+     0.7,
+     0.55
+    ],
+    "tahun": 1254,
+    "alasan": "raja, anak, mahkota yang ditawarkan"
+   },
+   {
+    "kode": "B6-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "FRANCE",
+     "lonlat": [
+      2.5,
+      47
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "London",
+       [
+        -0.13,
+        51.51
+       ],
+       "kota"
+      ],
+      [
+       "Rome",
+       [
+        12.5,
+        41.9
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ],
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "sicily"
+     ]
+    },
+    "tahun": 1254,
+    "alasan": "Inggris, Roma, Sisilia"
+   },
+   {
+    "kode": "B6-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SICILY",
+     "lonlat": [
+      14.2,
+      37.5
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Palermo",
+       [
+        13.36,
+        38.12
+       ],
+       "kota"
+      ],
+      [
+       "Rome",
+       [
+        12.5,
+        41.9
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ],
+      [
+       "SOUTHERN ITALY",
+       [
+        16,
+        40.6
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "sicily"
+     ]
+    },
+    "tahun": 1252,
+    "alasan": "Manfred memegang Sisilia"
+   },
+   {
+    "kode": "B6-04",
+    "tampil": "still",
+    "still": "S-B06-01",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1254,
+    "alasan": "Henry berjanji uang dan pasukan"
+   },
+   {
+    "kode": "B6-05",
+    "tampil": "still",
+    "still": "S-B06-02",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1257,
+    "alasan": "Edmund diperlihatkan di parlemen"
+   },
+   {
+    "kode": "B6-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "London",
+     "lonlat": [
+      -0.13,
+      51.51
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "London",
+       [
+        -0.13,
+        51.51
+       ],
+       "kota"
+      ],
+      [
+       "Oxford",
+       [
+        -1.26,
+        51.75
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1257,
+    "alasan": "harga gandum di London"
+   },
+   {
+    "kode": "B6-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "NORTH SEA",
+     "lonlat": [
+      3,
+      56
+     ],
+     "span": [
+      24,
+      24
+     ],
+     "kota": [
+      [
+       "London",
+       [
+        -0.13,
+        51.51
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "THE GERMAN LANDS",
+       [
+        10,
+        51
+       ]
+      ],
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ],
+      [
+       "NORTH SEA",
+       [
+        3,
+        56
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       3.0,
+       52.6
+      ],
+      [
+       3.6,
+       53.4
+      ],
+      [
+       2.2,
+       52.0
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "kapal gandum dari tanah Jerman"
+   },
+   {
+    "kode": "B6-08",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-p07b.webp",
+    "bidik": [
+     0.4,
+     0.55
+    ],
+    "tahun": 1258,
+    "alasan": "kelaparan: keluarga di ladang gagal"
+   },
+   {
+    "kode": "B6-09",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261230-baghdad-still-episode-1258-b6-06-dewan-oxford-UJI.png",
+    "bidik": [
+     0.4,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "dewan baron di Oxford"
+   },
+   {
+    "kode": "B6-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "FRANCE",
+     "lonlat": [
+      2.5,
+      47
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Oxford",
+       [
+        -1.26,
+        51.75
+       ],
+       "kota"
+      ],
+      [
+       "Palermo",
+       [
+        13.36,
+        38.12
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ],
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "Sisilia dan Inggris"
+   },
+   {
+    "kode": "B6-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ITALY",
+     "lonlat": [
+      12.8,
+      43
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Palermo",
+       [
+        13.36,
+        38.12
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ],
+      [
+       "BAVARIA",
+       [
+        11.6,
+        48.8
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "desas-desus dari Bavaria"
+   },
+   {
+    "kode": "B6-12",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Palermo",
+     "lonlat": [
+      13.36,
+      38.12
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Palermo",
+       [
+        13.36,
+        38.12
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "sicily"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "Manfred dimahkotai di Palermo"
+   },
+   {
+    "kode": "B6-13",
+    "tampil": "still",
+    "still": "S-B06-03",
+    "bidik": [
+     0.5,
+     0.4
+    ],
+    "tahun": 1258,
+    "alasan": "mahkota di kepala Manfred"
+   },
+   {
+    "kode": "JN6",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Dali",
+     "lonlat": [
+      100.16,
+      25.7
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota"
+      ],
+      [
+       "Thăng Long",
+       [
+        105.85,
+        21.03
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "DAI VIET",
+       [
+        105.5,
+        20.5
+       ]
+      ],
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "daiviet"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "jalan dari Dali ke Dai Viet"
+   }
+  ],
+  "1": [
+   {
+    "kode": "B1-01",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b1-02.webp",
+    "bidik": [
+     0.6,
+     0.6
+    ],
+    "tahun": 1251,
+    "alasan": "pesta dan ribuan domba"
+   },
+   {
+    "kode": "B1-02",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok01/b1-03-kartu-mendatar-berke-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1251,
+    "alasan": "Berke diperkenalkan"
+   },
+   {
+    "kode": "B1-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "WESTERN STEPPE",
+     "lonlat": [
+      46,
+      48
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ],
+      [
+       "BLACK SEA",
+       [
+        34,
+        43.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "horde"
+     ]
+    },
+    "tahun": 1251,
+    "alasan": "stepa barat milik keluarga Berke"
+   },
+   {
+    "kode": "B1-04",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok01/b1-05-kartu-mendatar-mongke-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1251,
+    "alasan": "Möngke diperkenalkan"
+   },
+   {
+    "kode": "B1-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ],
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1251,
+    "alasan": "takhta dan cabang keluarga lain"
+   },
+   {
+    "kode": "B1-06",
+    "tampil": "still",
+    "still": "S-B01-01",
+    "bidik": [
+     0.35,
+     0.5
+    ],
+    "tahun": 1251,
+    "alasan": "pemburu elang membongkar rencana"
+   },
+   {
+    "kode": "B1-07",
+    "tampil": "data",
+    "data": {
+     "judul": "Trials, 1251–1252",
+     "isi": "Between seventy-seven and three hundred were put to death, by modern estimates."
+    },
+    "tahun": 1251,
+    "alasan": "angka perkiraan"
+   },
+   {
+    "kode": "B1-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "KOREA",
+       [
+        127.3,
+        37
+       ]
+      ],
+      [
+       "BLACK SEA",
+       [
+        34,
+        43.3
+       ]
+      ],
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1251,
+    "alasan": "luas kekuasaan Möngke"
+   },
+   {
+    "kode": "B1-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "RUS",
+       [
+        37,
+        56
+       ]
+      ],
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ],
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1252,
+    "alasan": "juru tulis disebar ke tiap negeri"
+   },
+   {
+    "kode": "B1-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ARMENIA",
+     "lonlat": [
+      44.8,
+      40.1
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "ARMENIA",
+       [
+        44.8,
+        40.1
+       ]
+      ],
+      [
+       "CAUCASUS",
+       [
+        45.5,
+        42.8
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "armenia"
+     ]
+    },
+    "tahun": 1254,
+    "alasan": "Armenia 1254"
+   },
+   {
+    "kode": "B1-11",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b1-10.webp",
+    "bidik": [
+     0.25,
+     0.5
+    ],
+    "tahun": 1254,
+    "alasan": "nelayan, pandai besi, juru pajak"
+   },
+   {
+    "kode": "B1-12",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "RUS",
+     "lonlat": [
+      37,
+      56
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "RUS",
+       [
+        37,
+        56
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1254,
+    "alasan": "menuju kota yang belum ditaklukkan"
+   },
+   {
+    "kode": "B1-13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "WESTERN STEPPE",
+     "lonlat": [
+      46,
+      48
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ],
+      [
+       "CASPIAN SEA",
+       [
+        50.8,
+        42
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "horde"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "takhta Berke di stepa barat"
+   },
+   {
+    "kode": "B1-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CAUCASUS",
+     "lonlat": [
+      45.5,
+      42.8
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Derbent",
+       [
+        48.29,
+        42.06
+       ],
+       "kota"
+      ],
+      [
+       "Tabriz",
+       [
+        46.29,
+        38.08
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CAUCASUS",
+       [
+        45.5,
+        42.8
+       ]
+      ],
+      [
+       "CASPIAN SEA",
+       [
+        50.8,
+        42
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1257,
+    "alasan": "padang hijau Kaukasus"
+   },
+   {
+    "kode": "B1-15",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b1-13.webp",
+    "bidik": [
+     0.3,
+     0.55
+    ],
+    "tahun": 1257,
+    "alasan": "pangeran berkuda bersama Hulagu"
+   },
+   {
+    "kode": "JN1",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "CHINA",
+       [
+        110,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "dua saudara dikirim: Kublai ke timur, Hulagu ke barat"
+   }
+  ],
+  "2": [
+   {
+    "kode": "B2-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Dali",
+     "lonlat": [
+      100.16,
+      25.7
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "dali"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "Dali di barat daya Tiongkok"
+   },
+   {
+    "kode": "B2-02",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok02/b2-01-utusan-di-gerbang-dali-UJI.png",
+    "bidik": [
+     0.35,
+     0.55
+    ],
+    "tahun": 1253,
+    "alasan": "utusan Möngke di gerbang"
+   },
+   {
+    "kode": "B2-03",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b2-02.webp",
+    "bidik": [
+     0.7,
+     0.45
+    ],
+    "tahun": 1253,
+    "alasan": "menteri yang berkuasa di aula"
+   },
+   {
+    "kode": "B2-04",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CHINA",
+     "lonlat": [
+      110,
+      33
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ],
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "song"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "Song dapat diserang dari selatan dan utara"
+   },
+   {
+    "kode": "B2-05",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok02/b2-05-kartu-mendatar-kublai-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1253,
+    "alasan": "Kublai dan sungai penjaga"
+   },
+   {
+    "kode": "B2-06",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b2-06.webp",
+    "bidik": [
+     0.4,
+     0.65
+    ],
+    "tahun": 1253,
+    "alasan": "menyeberang malam dengan rakit kulit"
+   },
+   {
+    "kode": "B2-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Dali",
+     "lonlat": [
+      100.16,
+      25.7
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "DALI",
+       [
+        100,
+        25.2
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "ibu kota jatuh"
+   },
+   {
+    "kode": "B2-08",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok02/b2-08-raja-dali-di-pegunungan-UJI.png",
+    "bidik": [
+     0.25,
+     0.6
+    ],
+    "tahun": 1253,
+    "alasan": "raja terus berjuang di gunung"
+   },
+   {
+    "kode": "B2-09",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok02/b2-09-raja-dali-tiba-di-perkemahan-mongke-UJI.png",
+    "bidik": [
+     0.45,
+     0.65
+    ],
+    "tahun": 1256,
+    "alasan": "datang di hadapan Möngke"
+   },
+   {
+    "kode": "B2-10",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok02/b2-10-gulungan-peta-dali-UJI.png",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1256,
+    "alasan": "peta negerinya; takhta dikembalikan"
+   },
+   {
+    "kode": "B2-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Dali",
+     "lonlat": [
+      100.16,
+      25.7
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "DALI",
+       [
+        100,
+        25.2
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "dali",
+      "mongol"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "upeti, gubernur, pasukan"
+   },
+   {
+    "kode": "B2-12",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b2-12.webp",
+    "bidik": [
+     0.7,
+     0.65
+    ],
+    "tahun": 1256,
+    "alasan": "pejabat Mongol mengawasi"
+   },
+   {
+    "kode": "B2-13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Dali",
+     "lonlat": [
+      100.16,
+      25.7
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota"
+      ],
+      [
+       "Thăng Long",
+       [
+        105.85,
+        21.03
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "DAI VIET",
+       [
+        105.5,
+        20.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "daiviet"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "jalan ke selatan"
+   },
+   {
+    "kode": "JN2",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PERSIA",
+     "lonlat": [
+      54,
+      33
+     ],
+     "span": [
+      120,
+      40
+     ],
+     "kota": [
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota"
+      ],
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "nizari"
+     ]
+    },
+    "tahun": 1256,
+    "alasan": "Persia: Hulagu dan Rukn al-Din"
+   }
+  ],
+  "8": [
+   {
+    "kode": "B8-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Thăng Long",
+     "lonlat": [
+      105.85,
+      21.03
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Thăng Long",
+       [
+        105.85,
+        21.03
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "DAI VIET",
+       [
+        105.5,
+        20.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "daiviet"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "utusan meminta jalan"
+   },
+   {
+    "kode": "B8-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "DAI VIET",
+     "lonlat": [
+      105.5,
+      20.5
+     ],
+     "span": [
+      24,
+      64
+     ],
+     "kota": [
+      [
+       "Thăng Long",
+       [
+        105.85,
+        21.03
+       ],
+       "kota"
+      ],
+      [
+       "Dali",
+       [
+        100.16,
+        25.7
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ],
+      [
+       "DAI VIET",
+       [
+        105.5,
+        20.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "song"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "jalan ke Song dari selatan"
+   },
+   {
+    "kode": "B8-03",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok08/b8-03-kartu-mendatar-uriyangkhadai-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "Uriyangkhadai diperkenalkan"
+   },
+   {
+    "kode": "B8-04",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b8-04.webp",
+    "bidik": [
+     0.45,
+     0.65
+    ],
+    "tahun": 1258,
+    "alasan": "raja di atas gajah; panah ke kaki"
+   },
+   {
+    "kode": "B8-05",
+    "tampil": "still",
+    "still": "S-B08-01",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1258,
+    "alasan": "gajah berbalik"
+   },
+   {
+    "kode": "B8-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Thăng Long",
+     "lonlat": [
+      105.85,
+      21.03
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Thăng Long",
+       [
+        105.85,
+        21.03
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "DAI VIET",
+       [
+        105.5,
+        20.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "Thăng Long dan penjaranya"
+   },
+   {
+    "kode": "B8-07",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok08/b8-08-raja-dai-viet-ibu-kota-rusak-UJI.png",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1258,
+    "alasan": "raja pulang ke ibu kota rusak"
+   },
+   {
+    "kode": "B8-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CHINA",
+     "lonlat": [
+      110,
+      33
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Thăng Long",
+       [
+        105.85,
+        21.03
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "DAI VIET",
+       [
+        105.5,
+        20.5
+       ]
+      ],
+      [
+       "GORYEO",
+       [
+        127.5,
+        38.3
+       ]
+      ],
+      [
+       "KOREA",
+       [
+        127.3,
+        37
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "goryeo"
+     ]
+    },
+    "tahun": 1231,
+    "alasan": "dari Dai Viet ke Korea"
+   },
+   {
+    "kode": "B8-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "KOREA",
+     "lonlat": [
+      127.3,
+      37
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "KOREA",
+       [
+        127.3,
+        37
+       ]
+      ],
+      [
+       "GORYEO",
+       [
+        127.5,
+        38.3
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       125.2,
+       37.2
+      ]
+     ],
+     "wash": [
+      "goryeo"
+     ]
+    },
+    "tahun": 1231,
+    "alasan": "istana di pulau lepas pantai"
+   },
+   {
+    "kode": "B8-10",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b8-10.webp",
+    "bidik": [
+     0.3,
+     0.65
+    ],
+    "tahun": 1254,
+    "alasan": "ladang dibakar, tawanan"
+   },
+   {
+    "kode": "B8-11",
+    "tampil": "still",
+    "still": "S-B08-02",
+    "bidik": [
+     0.55,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "jenderal terakhir dibunuh"
+   },
+   {
+    "kode": "B8-12",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b13-09.webp",
+    "bidik": [
+     0.2,
+     0.55
+    ],
+    "tahun": 1259,
+    "alasan": "putra mahkota berangkat"
+   },
+   {
+    "kode": "B8-13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Diaoyu",
+     "lonlat": [
+      106.3,
+      29.99
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Diaoyu",
+       [
+        106.3,
+        29.99
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SICHUAN",
+       [
+        104.5,
+        31
+       ]
+      ],
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "song"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "Möngke di Sichuan, di bawah Diaoyu"
+   },
+   {
+    "kode": "B8-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CHINA",
+     "lonlat": [
+      110,
+      33
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Diaoyu",
+       [
+        106.3,
+        29.99
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "KOREA",
+       [
+        127.3,
+        37
+       ]
+      ],
+      [
+       "SICHUAN",
+       [
+        104.5,
+        31
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "pangeran menyeberangi Tiongkok"
+   },
+   {
+    "kode": "JN8",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CHINA",
+     "lonlat": [
+      110,
+      33
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Delhi",
+       [
+        77.21,
+        28.61
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GORYEO",
+       [
+        127.5,
+        38.3
+       ]
+      ],
+      [
+       "SULTANATE OF DELHI",
+       [
+        79,
+        26
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "dari Korea ke Delhi"
+   }
+  ],
+  "10": [
+   {
+    "kode": "B10-01",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok10/b10-01-kartu-mendatar-balban-v2-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "Balban diperkenalkan"
+   },
+   {
+    "kode": "B10-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Delhi",
+     "lonlat": [
+      77.21,
+      28.61
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Delhi",
+       [
+        77.21,
+        28.61
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SULTANATE OF DELHI",
+       [
+        79,
+        26
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "delhi"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "kesultanan Delhi"
+   },
+   {
+    "kode": "B10-03",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b10-03.webp",
+    "bidik": [
+     0.35,
+     0.6
+    ],
+    "tahun": 1258,
+    "alasan": "sultan menyalin Quran"
+   },
+   {
+    "kode": "B10-04",
+    "tampil": "still",
+    "still": "S-B10-01",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1253,
+    "alasan": "Balban diusir lalu kembali"
+   },
+   {
+    "kode": "B10-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PUNJAB",
+     "lonlat": [
+      73.5,
+      31
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Delhi",
+       [
+        77.21,
+        28.61
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PUNJAB",
+       [
+        73.5,
+        31
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "Mongol di Punjab"
+   },
+   {
+    "kode": "B10-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "BENGAL",
+     "lonlat": [
+      89.3,
+      24.0
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Delhi",
+       [
+        77.21,
+        28.61
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "BENGAL",
+       [
+        89.3,
+        24.0
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "bengal"
+     ]
+    },
+    "tahun": 1255,
+    "alasan": "Bengal berhenti membayar"
+   },
+   {
+    "kode": "B10-07",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok10/b10-08-kartu-mendatar-yuzbak-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1257,
+    "alasan": "Yuzbak diperkenalkan"
+   },
+   {
+    "kode": "B10-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "BENGAL",
+     "lonlat": [
+      89.3,
+      24.0
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "BENGAL",
+       [
+        89.3,
+        24.0
+       ]
+      ],
+      [
+       "ASSAM (KAMARUPA)",
+       [
+        92.5,
+        26.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "bengal",
+      "kamarupa"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "raja Kamarupa menawarkan tunduk"
+   },
+   {
+    "kode": "B10-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ASSAM (KAMARUPA)",
+     "lonlat": [
+      92.5,
+      26.3
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "ASSAM (KAMARUPA)",
+       [
+        92.5,
+        26.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "bengal"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "negeri dan ibu kota dikuasai"
+   },
+   {
+    "kode": "B10-10",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b10-13.webp",
+    "bidik": [
+     0.4,
+     0.55
+    ],
+    "tahun": 1257,
+    "alasan": "agen raja membeli gandum"
+   },
+   {
+    "kode": "B10-11",
+    "tampil": "still",
+    "still": "S-B10-02",
+    "bidik": [
+     0.45,
+     0.6
+    ],
+    "tahun": 1257,
+    "alasan": "pasukan menjual semua"
+   },
+   {
+    "kode": "B10-12",
+    "tampil": "still",
+    "still": "S-B10-03",
+    "bidik": [
+     0.5,
+     0.65
+    ],
+    "tahun": 1257,
+    "alasan": "tanggul dibuka"
+   },
+   {
+    "kode": "B10-13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ASSAM (KAMARUPA)",
+     "lonlat": [
+      92.5,
+      26.3
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "ASSAM (KAMARUPA)",
+       [
+        92.5,
+        26.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "kamarupa"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "pasukan terkurung tanpa makanan"
+   },
+   {
+    "kode": "B10-14",
+    "tampil": "still",
+    "still": "S-B10-04",
+    "bidik": [
+     0.5,
+     0.45
+    ],
+    "tahun": 1257,
+    "alasan": "terjebak di celah"
+   },
+   {
+    "kode": "B10-15",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b10-17.webp",
+    "bidik": [
+     0.3,
+     0.65
+    ],
+    "tahun": 1257,
+    "alasan": "ditandu ke hadapan raja"
+   },
+   {
+    "kode": "B10-16",
+    "tampil": "still",
+    "still": "S-B10-05",
+    "bidik": [
+     0.45,
+     0.6
+    ],
+    "tahun": 1257,
+    "alasan": "wajah menempel wajah anaknya"
+   },
+   {
+    "kode": "JN10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ASSAM (KAMARUPA)",
+       [
+        92.5,
+        26.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "novgorod"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "dari Assam ke Novgorod"
+   }
+  ],
+  "11": [
+   {
+    "kode": "B11-01",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok11/b11-05-kartu-mendatar-alexander-nevsky-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1257,
+    "alasan": "Nevsky diperkenalkan"
+   },
+   {
+    "kode": "B11-02",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b11-02.webp",
+    "bidik": [
+     0.45,
+     0.5
+    ],
+    "tahun": 1257,
+    "alasan": "lonceng dan rapat kota"
+   },
+   {
+    "kode": "B11-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "RUS",
+     "lonlat": [
+      37,
+      56
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "RUS",
+       [
+        37,
+        56
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol",
+      "novgorod"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "utusan meminta sepersepuluh"
+   },
+   {
+    "kode": "B11-04",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok11/b11-06-alexander-dan-utusan-UJI.png",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1257,
+    "alasan": "Alexander berkuda bersama utusan"
+   },
+   {
+    "kode": "B11-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "RUS",
+     "lonlat": [
+      37,
+      56
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "RUS",
+       [
+        37,
+        56
+       ]
+      ],
+      [
+       "SWEDEN",
+       [
+        15,
+        60.5
+       ]
+      ],
+      [
+       "THE GERMAN LANDS",
+       [
+        10,
+        51
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1257,
+    "alasan": "ksatria dari barat, Mongol dari timur"
+   },
+   {
+    "kode": "B11-06",
+    "tampil": "data",
+    "data": {
+     "judul": "Novgorod, 1257",
+     "isi": "It gave the envoys presents for Möngke, and sent them home."
+    },
+    "tahun": 1257,
+    "alasan": "jawaban tidak"
+   },
+   {
+    "kode": "B11-07",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok11/b11-04-kartu-mendatar-vasili-v2-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1257,
+    "alasan": "Vasili diperkenalkan"
+   },
+   {
+    "kode": "B11-08",
+    "tampil": "still",
+    "still": "S-B11-01",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1257,
+    "alasan": "Vasili dikirim pergi; hukuman tidak digambar"
+   },
+   {
+    "kode": "B11-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Novgorod",
+     "lonlat": [
+      31.27,
+      58.52
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "RUS",
+       [
+        37,
+        56
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "novgorod"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "desas-desus pasukan menunggu"
+   },
+   {
+    "kode": "B11-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Novgorod",
+     "lonlat": [
+      31.27,
+      58.52
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "RUS",
+       [
+        37,
+        56
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "novgorod"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "pencatat datang ke kota"
+   },
+   {
+    "kode": "B11-11",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b11-12.webp",
+    "bidik": [
+     0.5,
+     0.5
+    ],
+    "tahun": 1259,
+    "alasan": "bersumpah di depan Saint Sophia"
+   },
+   {
+    "kode": "B11-12",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-p09b.webp",
+    "bidik": [
+     0.4,
+     0.55
+    ],
+    "tahun": 1259,
+    "alasan": "pencatat ketakutan"
+   },
+   {
+    "kode": "B11-13",
+    "tampil": "still",
+    "still": "S-B11-02",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1259,
+    "alasan": "anak keluarga terkaya berjaga"
+   },
+   {
+    "kode": "B11-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Novgorod",
+     "lonlat": [
+      31.27,
+      58.52
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "RUS",
+       [
+        37,
+        56
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "novgorod"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "kota yang membayar"
+   },
+   {
+    "kode": "B11-15",
+    "tampil": "still",
+    "still": "S-B11-03",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1259,
+    "alasan": "juru tulis mencatat rumah"
+   },
+   {
+    "kode": "B11-16",
+    "tampil": "data",
+    "data": {
+     "judul": "Novgorod, 1259",
+     "isi": "The city was not burned, and it paid."
+    },
+    "tahun": 1259,
+    "alasan": "vonis sejarawan"
+   },
+   {
+    "kode": "JN11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "RUS",
+     "lonlat": [
+      37,
+      56
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "RUS",
+       [
+        37,
+        56
+       ]
+      ],
+      [
+       "GALICIA",
+       [
+        24.5,
+        49.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1253,
+    "alasan": "ke selatan: Galicia"
+   }
+  ],
+  "12": [
+   {
+    "kode": "B12-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "GALICIA",
+     "lonlat": [
+      24.5,
+      49.3
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "GALICIA",
+       [
+        24.5,
+        49.3
+       ]
+      ],
+      [
+       "POLAND",
+       [
+        19.5,
+        52
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "galicia"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "tanah Daniel di jalan pasukan"
+   },
+   {
+    "kode": "B12-02",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok12/b12-04-kartu-mendatar-daniel-galicia-v2-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1253,
+    "alasan": "Daniel dan mahkota"
+   },
+   {
+    "kode": "B12-03",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok12/b12-02-kartu-mendatar-mindaugas-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1253,
+    "alasan": "Mindaugas diperkenalkan"
+   },
+   {
+    "kode": "B12-04",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SAMOGITIA",
+     "lonlat": [
+      22.6,
+      55.7
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "SAMOGITIA",
+       [
+        22.6,
+        55.7
+       ]
+      ],
+      [
+       "LITHUANIA",
+       [
+        24,
+        55.4
+       ]
+      ],
+      [
+       "PRUSSIA",
+       [
+        20.3,
+        54.1
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "samogitia"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "Samogitia diserahkan"
+   },
+   {
+    "kode": "B12-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Lviv",
+     "lonlat": [
+      24.03,
+      49.84
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Lviv",
+       [
+        24.03,
+        49.84
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GALICIA",
+       [
+        24.5,
+        49.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "galicia"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "benteng Daniel"
+   },
+   {
+    "kode": "B12-06",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b12-06.webp",
+    "bidik": [
+     0.65,
+     0.5
+    ],
+    "tahun": 1259,
+    "alasan": "pasukan tiba di tengah pesta nikah"
+   },
+   {
+    "kode": "B12-07",
+    "tampil": "data",
+    "data": {
+     "judul": "Burundai, 1259",
+     "isi": "If you are on our side, tear down the walls of all your cities."
+    },
+    "tahun": 1259,
+    "alasan": "pesan Burundai"
+   },
+   {
+    "kode": "B12-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "POLAND",
+     "lonlat": [
+      19.5,
+      52
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Lviv",
+       [
+        24.03,
+        49.84
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "POLAND",
+       [
+        19.5,
+        52
+       ]
+      ],
+      [
+       "HUNGARY",
+       [
+        19.5,
+        47
+       ]
+      ],
+      [
+       "GALICIA",
+       [
+        24.5,
+        49.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "Daniel lari ke Polandia dan Hungaria"
+   },
+   {
+    "kode": "B12-09",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b12-09.webp",
+    "bidik": [
+     0.4,
+     0.65
+    ],
+    "tahun": 1259,
+    "alasan": "tembok dirobohkan sendiri"
+   },
+   {
+    "kode": "B12-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Kholm",
+     "lonlat": [
+      23.47,
+      51.14
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Kholm",
+       [
+        23.47,
+        51.14
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GALICIA",
+       [
+        24.5,
+        49.3
+       ]
+      ],
+      [
+       "POLAND",
+       [
+        19.5,
+        52
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "Kholm menutup gerbang"
+   },
+   {
+    "kode": "B12-11",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b12-11.webp",
+    "bidik": [
+     0.25,
+     0.7
+    ],
+    "tahun": 1259,
+    "alasan": "memungut batu di jalan"
+   },
+   {
+    "kode": "B12-12",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b12-12.webp",
+    "bidik": [
+     0.35,
+     0.65
+    ],
+    "tahun": 1259,
+    "alasan": "berteriak dan melempar batu"
+   },
+   {
+    "kode": "B12-13",
+    "tampil": "still",
+    "still": "S-B12-01",
+    "bidik": [
+     0.5,
+     0.4
+    ],
+    "tahun": 1259,
+    "alasan": "komandan di atas tembok"
+   },
+   {
+    "kode": "B12-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Kholm",
+     "lonlat": [
+      23.47,
+      51.14
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Kholm",
+       [
+        23.47,
+        51.14
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GALICIA",
+       [
+        24.5,
+        49.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "Kholm tetap bertembok"
+   },
+   {
+    "kode": "B12-15",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Sandomierz",
+     "lonlat": [
+      21.75,
+      50.68
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Sandomierz",
+       [
+        21.75,
+        50.68
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "POLAND",
+       [
+        19.5,
+        52
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "poland"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "ke Polandia: Sandomierz"
+   },
+   {
+    "kode": "B12-16",
+    "tampil": "still",
+    "still": "S-B12-02",
+    "bidik": [
+     0.5,
+     0.45
+    ],
+    "tahun": 1260,
+    "alasan": "dua orang dengan panji"
+   },
+   {
+    "kode": "B12-17",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b12-17.webp",
+    "bidik": [
+     0.4,
+     0.6
+    ],
+    "tahun": 1260,
+    "alasan": "orang bertombak tanpa zirah"
+   },
+   {
+    "kode": "B12-18",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Sandomierz",
+     "lonlat": [
+      21.75,
+      50.68
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Sandomierz",
+       [
+        21.75,
+        50.68
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "POLAND",
+       [
+        19.5,
+        52
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "kota jatuh"
+   },
+   {
+    "kode": "B12-19",
+    "tampil": "still",
+    "still": "S-B12-03",
+    "bidik": [
+     0.4,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "kronik yang mengingatnya"
+   },
+   {
+    "kode": "JN12",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Kholm",
+       [
+        23.47,
+        51.14
+       ],
+       "kota"
+      ],
+      [
+       "Diaoyu",
+       [
+        106.3,
+        29.99
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CHINA",
+       [
+        110,
+        33
+       ]
+      ],
+      [
+       "KOREA",
+       [
+        127.3,
+        37
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "dari Kholm ke Diaoyu"
+   }
+  ],
+  "13": [
+   {
+    "kode": "B13-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CHINA",
+     "lonlat": [
+      110,
+      33
+     ],
+     "span": [
+      120,
+      40
+     ],
+     "kota": [
+      [
+       "Diaoyu",
+       [
+        106.3,
+        29.99
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "satu bukit dalam kekaisaran"
+   },
+   {
+    "kode": "B13-02",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/prolog/p16-benteng-diaoyu-UJI.png",
+    "bidik": [
+     0.25,
+     0.4
+    ],
+    "tahun": 1259,
+    "alasan": "benteng di atas tiga sungai"
+   },
+   {
+    "kode": "B13-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Diaoyu",
+     "lonlat": [
+      106.3,
+      29.99
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Diaoyu",
+       [
+        106.3,
+        29.99
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ],
+      [
+       "SICHUAN",
+       [
+        104.5,
+        31
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "song"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "mengepung Diaoyu"
+   },
+   {
+    "kode": "B13-04",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b13-03.webp",
+    "bidik": [
+     0.5,
+     0.65
+    ],
+    "tahun": 1259,
+    "alasan": "perkemahan dan penyakit"
+   },
+   {
+    "kode": "B13-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Diaoyu",
+     "lonlat": [
+      106.3,
+      29.99
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Diaoyu",
+       [
+        106.3,
+        29.99
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SICHUAN",
+       [
+        104.5,
+        31
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "Möngke wafat di Sichuan"
+   },
+   {
+    "kode": "B13-06",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b13-05.webp",
+    "bidik": [
+     0.3,
+     0.4
+    ],
+    "tahun": 1257,
+    "alasan": "ahli bintang: ramalan separuh benar"
+   },
+   {
+    "kode": "B13-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Diaoyu",
+       [
+        106.3,
+        29.99
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CHINA",
+       [
+        110,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "bukan Baghdad"
+   },
+   {
+    "kode": "B13-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Diaoyu",
+       [
+        106.3,
+        29.99
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "YANGTZE RIVER",
+       [
+        112,
+        30.3
+       ]
+      ],
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ],
+      [
+       "GORYEO",
+       [
+        127.5,
+        38.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "kabar mencapai dua pasukan"
+   },
+   {
+    "kode": "B13-09",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b13-09.webp",
+    "bidik": [
+     0.2,
+     0.55
+    ],
+    "tahun": 1259,
+    "alasan": "putra mahkota di jalan"
+   },
+   {
+    "kode": "JN13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "NORTHERN CHINA",
+     "lonlat": [
+      112,
+      37.5
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ],
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "Kublai dan Ariq Böke"
+   }
+  ],
+  "14": [
+   {
+    "kode": "RK3a",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "BLACK SEA",
+     "lonlat": [
+      34,
+      43.3
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "rekap: Baghdad, Inggris, Novgorod"
+   },
+   {
+    "kode": "RK3b",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CHINA",
+     "lonlat": [
+      110,
+      33
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Delhi",
+       [
+        77.21,
+        28.61
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GORYEO",
+       [
+        127.5,
+        38.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "rekap: Goryeo dan Delhi"
+   },
+   {
+    "kode": "RK3c",
+    "tampil": "still",
+    "still": "S-B14-01",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1259,
+    "alasan": "takhta kosong, daftar"
+   },
+   {
+    "kode": "B14-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Ezhou",
+     "lonlat": [
+      114.89,
+      30.39
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Ezhou",
+       [
+        114.89,
+        30.39
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "YANGTZE RIVER",
+       [
+        112,
+        30.3
+       ]
+      ],
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "song"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "menyeberangi Yangtze, mengepung Ezhou"
+   },
+   {
+    "kode": "B14-02",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok14/b14-02-kartu-mendatar-ariq-boke-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1259,
+    "alasan": "Ariq Böke diperkenalkan"
+   },
+   {
+    "kode": "B14-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CHINA",
+     "lonlat": [
+      110,
+      33
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Ezhou",
+       [
+        114.89,
+        30.39
+       ],
+       "kota"
+      ],
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ],
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "song"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "Kublai berbalik ke utara"
+   },
+   {
+    "kode": "B14-04",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok14/b14-04-kartu-mendatar-jia-sidao-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1259,
+    "alasan": "Jia Sidao diperkenalkan"
+   },
+   {
+    "kode": "B14-05",
+    "tampil": "still",
+    "still": "S-B14-02",
+    "bidik": [
+     0.4,
+     0.6
+    ],
+    "tahun": 1259,
+    "alasan": "perak dan sutra (tuduhan)"
+   },
+   {
+    "kode": "B14-06",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b14-08.webp",
+    "bidik": [
+     0.65,
+     0.45
+    ],
+    "tahun": 1260,
+    "alasan": "Hao Jing dikurung"
+   },
+   {
+    "kode": "B14-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "NORTHERN CHINA",
+     "lonlat": [
+      112,
+      37.5
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ],
+      [
+       "GORYEO",
+       [
+        127.5,
+        38.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "bertemu di jalan pulang"
+   },
+   {
+    "kode": "B14-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "NORTHERN CHINA",
+     "lonlat": [
+      112,
+      37.5
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ],
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GORYEO",
+       [
+        127.5,
+        38.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "goryeo"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "dua pilihan"
+   },
+   {
+    "kode": "B14-09",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok14/b14-12-kublai-menerima-putra-mahkota-v2-UJI.png",
+    "bidik": [
+     0.55,
+     0.65
+    ],
+    "tahun": 1259,
+    "alasan": "pangeran memilih Kublai"
+   },
+   {
+    "kode": "B14-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "KOREA",
+     "lonlat": [
+      127.3,
+      37
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GORYEO",
+       [
+        127.5,
+        38.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "goryeo"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "ayah wafat: kirim pulang sebagai raja"
+   },
+   {
+    "kode": "B14-11",
+    "tampil": "still",
+    "still": "S-B14-03",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "pulang sebagai raja"
+   },
+   {
+    "kode": "B14-12",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Kaiping",
+     "lonlat": [
+      116.18,
+      42.36
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Kaiping, Mei 1260"
+   },
+   {
+    "kode": "B14-13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Karakorum",
+     "lonlat": [
+      102.85,
+      47.2
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Karakorum, majelis kedua"
+   },
+   {
+    "kode": "B14-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MONGOLIA",
+     "lonlat": [
+      103,
+      46.5
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ],
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "dua Khan Agung"
+   },
+   {
+    "kode": "JN14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ],
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "saudara ketiga di Suriah"
+   }
+  ],
+  "15": [
+   {
+    "kode": "B15-01",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok15/b15-01-kartu-mendatar-an-nasir-yusuf-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "an-Nasir diperkenalkan"
+   },
+   {
+    "kode": "B15-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SYRIA",
+     "lonlat": [
+      38,
+      35
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ],
+      [
+       "Aleppo",
+       [
+        37.16,
+        36.2
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ],
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "ayyubid"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "menawar bantuan melawan Mesir"
+   },
+   {
+    "kode": "B15-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Damascus",
+     "lonlat": [
+      36.3,
+      33.51
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ],
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "berbalik minta bantuan Mesir"
+   },
+   {
+    "kode": "B15-04",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SYRIA",
+     "lonlat": [
+      38,
+      35
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [
+      [
+       "Aleppo",
+       [
+        37.16,
+        36.2
+       ],
+       "kota"
+      ],
+      [
+       "Antioch",
+       [
+        36.16,
+        36.2
+       ],
+       "kota"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ],
+      [
+       "ARMENIA (CILICIA)",
+       [
+        35.3,
+        37.4
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "Hulagu berhenti menunggu"
+   },
+   {
+    "kode": "B15-05",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok15/b15-04a-kartu-mendatar-hetum-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1259,
+    "alasan": "Hetum diperkenalkan"
+   },
+   {
+    "kode": "B15-06",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok15/b15-04b-kartu-mendatar-bohemond-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1259,
+    "alasan": "Bohemond diperkenalkan"
+   },
+   {
+    "kode": "B15-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Aleppo",
+     "lonlat": [
+      37.16,
+      36.2
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Aleppo",
+       [
+        37.16,
+        36.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Aleppo, Januari 1260"
+   },
+   {
+    "kode": "B15-08",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok15/b15-07-damaskus-menyerahkan-kota-UJI.png",
+    "bidik": [
+     0.4,
+     0.65
+    ],
+    "tahun": 1260,
+    "alasan": "Damaskus menyerahkan kota"
+   },
+   {
+    "kode": "B15-09",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b15-08.webp",
+    "bidik": [
+     0.3,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "kota yang selamat"
+   },
+   {
+    "kode": "B15-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SYRIA",
+     "lonlat": [
+      38,
+      35
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Alamut",
+       [
+        50.59,
+        36.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1256,
+    "alasan": "tiga nasib sesudah menyerah"
+   },
+   {
+    "kode": "B15-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Damascus",
+     "lonlat": [
+      36.3,
+      33.51
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "an-Nasir lari dan tertangkap"
+   },
+   {
+    "kode": "B15-12",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PALESTINE",
+     "lonlat": [
+      35.0,
+      31.8
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PALESTINE",
+       [
+        35.0,
+        31.8
+       ]
+      ],
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "kabar buruk dari selatan"
+   },
+   {
+    "kode": "JN15",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok16/b16-02-kartu-mendatar-qutuz-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1260,
+    "alasan": "Qutuz diperkenalkan"
+   }
+  ],
+  "16": [
+   {
+    "kode": "B16-01",
+    "tampil": "still",
+    "still": "S-B16-01",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1260,
+    "alasan": "budak waktu kecil"
+   },
+   {
+    "kode": "B16-02",
+    "tampil": "still",
+    "still": "S-B16-02",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "anak dibeli dan dilatih"
+   },
+   {
+    "kode": "B16-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SYRIA",
+     "lonlat": [
+      38,
+      35
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ],
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "surat ancaman ke Mesir"
+   },
+   {
+    "kode": "B16-04",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b16-03.webp",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "gerbang Kairo; kepala tidak digambar"
+   },
+   {
+    "kode": "B16-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PALESTINE",
+     "lonlat": [
+      35.0,
+      31.8
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Acre",
+       [
+        35.07,
+        32.93
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PALESTINE",
+       [
+        35.0,
+        31.8
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "maju ke Palestina; Acre di jalan"
+   },
+   {
+    "kode": "B16-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Acre",
+     "lonlat": [
+      35.07,
+      32.93
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Acre",
+       [
+        35.07,
+        32.93
+       ],
+       "kota-penting"
+      ],
+      [
+       "Sidon",
+       [
+        35.37,
+        33.56
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PALESTINE",
+       [
+        35.0,
+        31.8
+       ]
+      ],
+      [
+       "MEDITERRANEAN SEA",
+       [
+        18,
+        34.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "Sidon dijarah, Acre membuka jalan"
+   },
+   {
+    "kode": "B16-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SYRIA",
+     "lonlat": [
+      38,
+      35
+     ],
+     "span": [
+      24,
+      64
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Hulagu mundur ke timur"
+   },
+   {
+    "kode": "B16-08",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok16/b16-09-kartu-mendatar-kitbuqa-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1260,
+    "alasan": "Kitbuqa diperkenalkan"
+   },
+   {
+    "kode": "B16-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Ain Jalut",
+     "lonlat": [
+      35.36,
+      32.55
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Ain Jalut",
+       [
+        35.36,
+        32.55
+       ],
+       "kota-penting"
+      ],
+      [
+       "Acre",
+       [
+        35.07,
+        32.93
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PALESTINE",
+       [
+        35.0,
+        31.8
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk",
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Ain Jalut"
+   },
+   {
+    "kode": "B16-10",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok16/b16-10a-kartu-mendatar-baybars-v2-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1260,
+    "alasan": "Baybars diperkenalkan"
+   },
+   {
+    "kode": "B16-11",
+    "tampil": "still",
+    "still": "S-B16-03",
+    "bidik": [
+     0.35,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "satu sayap jebol"
+   },
+   {
+    "kode": "B16-12",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PALESTINE",
+     "lonlat": [
+      35.0,
+      31.8
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Aleppo",
+       [
+        37.16,
+        36.2
+       ],
+       "kota"
+      ],
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "di belakangnya tak ada pasukan lain"
+   },
+   {
+    "kode": "B16-13",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b16-10d.webp",
+    "bidik": [
+     0.55,
+     0.4
+    ],
+    "tahun": 1260,
+    "alasan": "Qutuz melepas helm dan maju"
+   },
+   {
+    "kode": "B16-14",
+    "tampil": "still",
+    "still": "S-B16-04",
+    "bidik": [
+     0.45,
+     0.65
+    ],
+    "tahun": 1260,
+    "alasan": "Mongol pecah"
+   },
+   {
+    "kode": "B16-15",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PALESTINE",
+     "lonlat": [
+      35.0,
+      31.8
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Ain Jalut",
+       [
+        35.36,
+        32.55
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ],
+      [
+       "PALESTINE",
+       [
+        35.0,
+        31.8
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "tak pernah lebih jauh ke Mesir"
+   },
+   {
+    "kode": "B16-16",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SYRIA",
+     "lonlat": [
+      38,
+      35
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ],
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Damaskus dan Suriah ke Mamluk"
+   },
+   {
+    "kode": "B16-17",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Aleppo",
+     "lonlat": [
+      37.16,
+      36.2
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Aleppo",
+       [
+        37.16,
+        36.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Aleppo yang diminta"
+   },
+   {
+    "kode": "B16-18",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b16-14.webp",
+    "bidik": [
+     0.25,
+     0.75
+    ],
+    "tahun": 1260,
+    "alasan": "jalan pulang, berburu"
+   },
+   {
+    "kode": "B16-19",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Cairo",
+     "lonlat": [
+      31.24,
+      30.04
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Baybars masuk Kairo"
+   },
+   {
+    "kode": "JN16",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Genoa",
+       [
+        8.93,
+        44.41
+       ],
+       "kota"
+      ],
+      [
+       "Acre",
+       [
+        35.07,
+        32.93
+       ],
+       "kota"
+      ],
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MEDITERRANEAN SEA",
+       [
+        18,
+        34.5
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       8.9,
+       44.0
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "Genoa kehilangan bagian kota"
+   }
+  ],
+  "17": [
+   {
+    "kode": "B17-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Genoa",
+       [
+        8.93,
+        44.41
+       ],
+       "kota"
+      ],
+      [
+       "Venice",
+       [
+        12.33,
+        45.44
+       ],
+       "kota"
+      ],
+      [
+       "Acre",
+       [
+        35.07,
+        32.93
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MEDITERRANEAN SEA",
+       [
+        18,
+        34.5
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       34.3,
+       33.0
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1256,
+    "alasan": "Genoa lawan Venesia di Acre"
+   },
+   {
+    "kode": "B17-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [
+      [
+       "Acre",
+       [
+        35.07,
+        32.93
+       ],
+       "kota-penting"
+      ],
+      [
+       "Genoa",
+       [
+        8.93,
+        44.41
+       ],
+       "kota"
+      ],
+      [
+       "Venice",
+       [
+        12.33,
+        45.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MEDITERRANEAN SEA",
+       [
+        18,
+        34.5
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       34.6,
+       32.95
+      ],
+      [
+       34.4,
+       33.1
+      ],
+      [
+       34.7,
+       33.15
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "armada Genoa dihancurkan di luar pelabuhan Acre"
+   },
+   {
+    "kode": "B17-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [
+      [
+       "Acre",
+       [
+        35.07,
+        32.93
+       ],
+       "kota"
+      ],
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ],
+      [
+       "Venice",
+       [
+        12.33,
+        45.44
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MEDITERRANEAN SEA",
+       [
+        18,
+        34.5
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       29.5,
+       34.0
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "sasaran balasan: Konstantinopel"
+   },
+   {
+    "kode": "B17-04",
+    "tampil": "still",
+    "still": "S-B17-01",
+    "bidik": [
+     0.5,
+     0.45
+    ],
+    "tahun": 1258,
+    "alasan": "kota direbut dua generasi lalu"
+   },
+   {
+    "kode": "B17-05",
+    "tampil": "still",
+    "still": "S-B17-02",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1258,
+    "alasan": "Baldwin menggadaikan mahkota duri"
+   },
+   {
+    "kode": "B17-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Nicaea",
+     "lonlat": [
+      29.72,
+      40.43
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Nicaea",
+       [
+        29.72,
+        40.43
+       ],
+       "kota-penting"
+      ],
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "BLACK SEA",
+       [
+        34,
+        43.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1259,
+    "alasan": "Nikaia di seberang air"
+   },
+   {
+    "kode": "B17-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Genoa",
+       [
+        8.93,
+        44.41
+       ],
+       "kota"
+      ],
+      [
+       "Nicaea",
+       [
+        29.72,
+        40.43
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MEDITERRANEAN SEA",
+       [
+        18,
+        34.5
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       8.9,
+       43.9
+      ],
+      [
+       18.5,
+       36.0
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1261,
+    "alasan": "traktat Genoa dan Michael"
+   },
+   {
+    "kode": "B17-08",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok17/b17-01-kartu-mendatar-strategopoulos-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1261,
+    "alasan": "Strategopoulos diperkenalkan"
+   },
+   {
+    "kode": "B17-09",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b17-06.webp",
+    "bidik": [
+     0.3,
+     0.55
+    ],
+    "tahun": 1261,
+    "alasan": "petani membawa kabar"
+   },
+   {
+    "kode": "B17-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Constantinople",
+     "lonlat": [
+      28.97,
+      41.01
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "BLACK SEA",
+       [
+        34,
+        43.3
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       29.9,
+       41.6
+      ],
+      [
+       30.3,
+       41.7
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1261,
+    "alasan": "garnisun berlayar; kota kosong"
+   },
+   {
+    "kode": "B17-11",
+    "tampil": "still",
+    "still": "S-B17-03",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1261,
+    "alasan": "petani tahu jalan"
+   },
+   {
+    "kode": "B17-12",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok17/b17-10-lorong-rahasia-di-bawah-tembok-v2-UJI.png",
+    "bidik": [
+     0.55,
+     0.7
+    ],
+    "tahun": 1261,
+    "alasan": "masuk lewat lorong"
+   },
+   {
+    "kode": "B17-13",
+    "tampil": "still",
+    "still": "S-B17-04",
+    "bidik": [
+     0.5,
+     0.75
+    ],
+    "tahun": 1261,
+    "alasan": "mahkota tertinggal"
+   },
+   {
+    "kode": "B17-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Constantinople",
+     "lonlat": [
+      28.97,
+      41.01
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "BLACK SEA",
+       [
+        34,
+        43.3
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       28.8,
+       40.9
+      ],
+      [
+       29.0,
+       40.88
+      ],
+      [
+       28.6,
+       40.88
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1261,
+    "alasan": "armada Venesia kembali"
+   },
+   {
+    "kode": "B17-15",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Constantinople",
+     "lonlat": [
+      28.97,
+      41.01
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MEDITERRANEAN SEA",
+       [
+        18,
+        34.5
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       27.6,
+       40.75
+      ],
+      [
+       28.0,
+       40.78
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1261,
+    "alasan": "berlayar pergi"
+   },
+   {
+    "kode": "B17-16",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Constantinople",
+     "lonlat": [
+      28.97,
+      41.01
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ],
+      [
+       "Nicaea",
+       [
+        29.72,
+        40.43
+       ],
+       "kota"
+      ],
+      [
+       "Genoa",
+       [
+        8.93,
+        44.41
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "BLACK SEA",
+       [
+        34,
+        43.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "nicaea"
+     ]
+    },
+    "tahun": 1261,
+    "alasan": "57 tahun rencana para kaisar"
+   },
+   {
+    "kode": "B17-17",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b17-14a.webp",
+    "bidik": [
+     0.45,
+     0.65
+    ],
+    "tahun": 1261,
+    "alasan": "Michael masuk dengan kemenangan"
+   },
+   {
+    "kode": "B17-18",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok17/b17-15-kartu-mendatar-john-iv-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "John IV diperkenalkan"
+   },
+   {
+    "kode": "B17-19",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b17-16-john-iv-natal-1261.webp",
+    "bidik": [
+     0.5,
+     0.65
+    ],
+    "tahun": 1261,
+    "alasan": "hari Natal; kekerasan tidak digambar"
+   },
+   {
+    "kode": "JN17",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Cairo",
+     "lonlat": [
+      31.24,
+      30.04
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1261,
+    "alasan": "ke Kairo"
+   }
+  ],
+  "18": [
+   {
+    "kode": "B18-01",
+    "tampil": "still",
+    "still": "S-B18-01",
+    "bidik": [
+     0.5,
+     0.5
+    ],
+    "tahun": 1260,
+    "alasan": "butuh pengesah"
+   },
+   {
+    "kode": "B18-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Cairo",
+     "lonlat": [
+      31.24,
+      30.04
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1261,
+    "alasan": "keluarga khalifah muncul di Kairo"
+   },
+   {
+    "kode": "B18-03",
+    "tampil": "still",
+    "still": "S-B18-02",
+    "bidik": [
+     0.5,
+     0.5
+    ],
+    "tahun": 1261,
+    "alasan": "saling mengesahkan"
+   },
+   {
+    "kode": "B18-04",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Damascus",
+     "lonlat": [
+      36.3,
+      33.51
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ],
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1261,
+    "alasan": "berangkat lewat Damaskus"
+   },
+   {
+    "kode": "B18-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "EUPHRATES",
+     "lonlat": [
+      41.5,
+      34.2
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Damascus",
+       [
+        36.3,
+        33.51
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EUPHRATES",
+       [
+        41.5,
+        34.2
+       ]
+      ],
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1261,
+    "alasan": "tewas dekat Efrat"
+   },
+   {
+    "kode": "B18-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Cairo",
+     "lonlat": [
+      31.24,
+      30.04
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1262,
+    "alasan": "khalifah baru menetap di Kairo"
+   },
+   {
+    "kode": "B18-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MOROCCO",
+       [
+        -6,
+        32.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "marinid"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "ke Maroko"
+   },
+   {
+    "kode": "B18-08",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b18-08-marinid-bertengkar.webp",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "pangeran bertengkar dengan pamannya"
+   },
+   {
+    "kode": "B18-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "FRANCE",
+     "lonlat": [
+      2.5,
+      47
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Seville",
+       [
+        -5.99,
+        37.39
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CASTILE",
+       [
+        -4,
+        40
+       ]
+      ],
+      [
+       "THE GERMAN LANDS",
+       [
+        10,
+        51
+       ]
+      ],
+      [
+       "AFRICA",
+       [
+        8,
+        29
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "castile"
+     ]
+    },
+    "tahun": 1257,
+    "alasan": "Alfonso dan mahkota di tanah Jerman"
+   },
+   {
+    "kode": "B18-10",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261230-baghdad-still-episode-1258-b6-14-galangan-UJI.png",
+    "bidik": [
+     0.45,
+     0.65
+    ],
+    "tahun": 1252,
+    "alasan": "galangan Seville"
+   },
+   {
+    "kode": "B18-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MOROCCO",
+     "lonlat": [
+      -6,
+      32.5
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Salé",
+       [
+        -6.8,
+        34.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Seville",
+       [
+        -5.99,
+        37.39
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MOROCCO",
+       [
+        -6,
+        32.5
+       ]
+      ],
+      [
+       "ATLANTIC OCEAN",
+       [
+        -18,
+        50
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       -7.2,
+       36.4
+      ],
+      [
+       -7.6,
+       35.4
+      ],
+      [
+       -7.4,
+       34.3
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "armada ke Salé"
+   },
+   {
+    "kode": "B18-12",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b18-12-sale-masjid-agung.webp",
+    "bidik": [
+     0.6,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "digiring ke masjid agung"
+   },
+   {
+    "kode": "B18-13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MOROCCO",
+     "lonlat": [
+      -6,
+      32.5
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Salé",
+       [
+        -6.8,
+        34.04
+       ],
+       "kota"
+      ],
+      [
+       "Seville",
+       [
+        -5.99,
+        37.39
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CASTILE",
+       [
+        -4,
+        40
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       -7.3,
+       34.4
+      ],
+      [
+       -7.4,
+       35.6
+      ],
+      [
+       -6.8,
+       36.6
+      ]
+     ],
+     "wash": [
+      "castile"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "diangkut ke Seville"
+   },
+   {
+    "kode": "B18-14",
+    "tampil": "still",
+    "still": "S-B18-03",
+    "bidik": [
+     0.45,
+     0.6
+    ],
+    "tahun": 1260,
+    "alasan": "tembok di tepi sungai"
+   },
+   {
+    "kode": "B18-15",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Salé",
+     "lonlat": [
+      -6.8,
+      34.04
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Salé",
+       [
+        -6.8,
+        34.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MOROCCO",
+       [
+        -6,
+        32.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "marinid"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Salé"
+   },
+   {
+    "kode": "JN18",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Salé",
+       [
+        -6.8,
+        34.04
+       ],
+       "kota"
+      ],
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "pertanyaan kembali ke timur"
+   }
+  ],
+  "19": [
+   {
+    "kode": "RK4a",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ],
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "rekap tiga takhta"
+   },
+   {
+    "kode": "RK4b",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MONGOLIA",
+     "lonlat": [
+      103,
+      46.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "dua orang di takhta terbesar"
+   },
+   {
+    "kode": "RK4c",
+    "tampil": "still",
+    "still": "S-B19-01",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1261,
+    "alasan": "ibu kota tak bisa dimakan"
+   },
+   {
+    "kode": "B19-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MONGOLIA",
+     "lonlat": [
+      103,
+      46.5
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ],
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "gerobak dihentikan"
+   },
+   {
+    "kode": "B19-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CENTRAL ASIA",
+       [
+        68,
+        43
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "mencari negeri pemberi makan"
+   },
+   {
+    "kode": "B19-03",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok19/b19-04-kartu-mendatar-orghana-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1252,
+    "alasan": "Orghana diperkenalkan"
+   },
+   {
+    "kode": "B19-04",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok19/b19-05-kartu-mendatar-alghu-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1261,
+    "alasan": "Alghu diperkenalkan"
+   },
+   {
+    "kode": "B19-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Almaliq",
+     "lonlat": [
+      80.9,
+      44.0
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CENTRAL ASIA",
+       [
+        68,
+        43
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "chagatai"
+     ]
+    },
+    "tahun": 1261,
+    "alasan": "Alghu menguasai negeri"
+   },
+   {
+    "kode": "B19-06",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b19-09-alghu-bagi-barang.webp",
+    "bidik": [
+     0.5,
+     0.7
+    ],
+    "tahun": 1262,
+    "alasan": "tumpukan barang dikumpulkan"
+   },
+   {
+    "kode": "B19-07",
+    "tampil": "still",
+    "still": "S-B19-02",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1262,
+    "alasan": "pejabat ditangkap"
+   },
+   {
+    "kode": "B19-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota"
+      ],
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CENTRAL ASIA",
+       [
+        68,
+        43
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "chagatai"
+     ]
+    },
+    "tahun": 1262,
+    "alasan": "jadi khan saingan"
+   },
+   {
+    "kode": "B19-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Almaliq",
+     "lonlat": [
+      80.9,
+      44.0
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CENTRAL ASIA",
+       [
+        68,
+        43
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1262,
+    "alasan": "merebut Almaliq"
+   },
+   {
+    "kode": "B19-10",
+    "tampil": "still",
+    "still": "S-B19-03",
+    "bidik": [
+     0.4,
+     0.65
+    ],
+    "tahun": 1263,
+    "alasan": "kuda makan gandum"
+   },
+   {
+    "kode": "B19-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Almaliq",
+     "lonlat": [
+      80.9,
+      44.0
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CENTRAL ASIA",
+       [
+        68,
+        43
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1263,
+    "alasan": "makanan orang lain"
+   },
+   {
+    "kode": "B19-12",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b19-13.webp",
+    "bidik": [
+     0.55,
+     0.35
+    ],
+    "tahun": 1264,
+    "alasan": "angin puyuh merobek tenda"
+   },
+   {
+    "kode": "B19-13",
+    "tampil": "still",
+    "still": "S-B19-04",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1264,
+    "alasan": "perwira pergi"
+   },
+   {
+    "kode": "B19-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota"
+      ],
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CENTRAL ASIA",
+       [
+        68,
+        43
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1263,
+    "alasan": "Orghana diutus ke Alghu"
+   },
+   {
+    "kode": "B19-15",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b19-16.webp",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1263,
+    "alasan": "pernikahan dengan Alghu"
+   },
+   {
+    "kode": "JN19",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CAUCASUS",
+     "lonlat": [
+      45.5,
+      42.8
+     ],
+     "span": [
+      120,
+      40
+     ],
+     "kota": [
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "horde"
+     ]
+    },
+    "tahun": 1262,
+    "alasan": "sepupu lain di barat"
+   }
+  ],
+  "20": [
+   {
+    "kode": "CB2",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b1-02.webp",
+    "bidik": [
+     0.45,
+     0.5
+    ],
+    "tahun": 1251,
+    "alasan": "kembali ke pesta 1251"
+   },
+   {
+    "kode": "B20-01",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok01/b1-03-kartu-mendatar-berke-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1258,
+    "alasan": "Berke marah soal Baghdad"
+   },
+   {
+    "kode": "B20-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      24,
+      64
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1258,
+    "alasan": "empat tahun kemudian"
+   },
+   {
+    "kode": "B20-03",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b1-13.webp",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "pangeran pergi bersama Hulagu"
+   },
+   {
+    "kode": "B20-04",
+    "tampil": "still",
+    "still": "S-B20-01",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1261,
+    "alasan": "sisa pasukan lari"
+   },
+   {
+    "kode": "B20-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CAUCASUS",
+     "lonlat": [
+      45.5,
+      42.8
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Tabriz",
+       [
+        46.29,
+        38.08
+       ],
+       "kota"
+      ],
+      [
+       "Derbent",
+       [
+        48.29,
+        42.06
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CAUCASUS",
+       [
+        45.5,
+        42.8
+       ]
+      ],
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "ilkhanate"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "padang selatan Kaukasus"
+   },
+   {
+    "kode": "B20-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CAUCASUS",
+     "lonlat": [
+      45.5,
+      42.8
+     ],
+     "span": [
+      24,
+      64
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Tabriz",
+       [
+        46.29,
+        38.08
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "ilkhanate",
+      "horde"
+     ]
+    },
+    "tahun": 1262,
+    "alasan": "ringkasan sebab"
+   },
+   {
+    "kode": "B20-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Derbent",
+     "lonlat": [
+      48.29,
+      42.06
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Derbent",
+       [
+        48.29,
+        42.06
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CASPIAN SEA",
+       [
+        50.8,
+        42
+       ]
+      ],
+      [
+       "TEREK RIVER",
+       [
+        45.8,
+        43.6
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "horde"
+     ]
+    },
+    "tahun": 1262,
+    "alasan": "ke selatan lewat Derbent, dikejar ke Terek"
+   },
+   {
+    "kode": "B20-08",
+    "tampil": "still",
+    "still": "S-B20-02",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1262,
+    "alasan": "kemah kosong"
+   },
+   {
+    "kode": "B20-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "TEREK RIVER",
+     "lonlat": [
+      45.8,
+      43.6
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Derbent",
+       [
+        48.29,
+        42.06
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "TEREK RIVER",
+       [
+        45.8,
+        43.6
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "horde"
+     ]
+    },
+    "tahun": 1263,
+    "alasan": "pertempuran di Terek"
+   },
+   {
+    "kode": "B20-10",
+    "tampil": "still",
+    "still": "S-B20-03",
+    "bidik": [
+     0.5,
+     0.7
+    ],
+    "tahun": 1263,
+    "alasan": "es pecah"
+   },
+   {
+    "kode": "B20-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CAUCASUS",
+     "lonlat": [
+      45.5,
+      42.8
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "TEREK RIVER",
+       [
+        45.8,
+        43.6
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "ilkhanate"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "air: Baghdad dan Terek"
+   },
+   {
+    "kode": "B20-12",
+    "tampil": "still",
+    "still": "S-B20-04",
+    "bidik": [
+     0.4,
+     0.45
+    ],
+    "tahun": 1263,
+    "alasan": "Berke memandang korban"
+   },
+   {
+    "kode": "B20-13",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SYRIA",
+     "lonlat": [
+      38,
+      35
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Ain Jalut",
+       [
+        35.36,
+        32.55
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "horde",
+      "ilkhanate"
+     ]
+    },
+    "tahun": 1263,
+    "alasan": "Hulagu tak bisa ke selatan"
+   },
+   {
+    "kode": "B20-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "BLACK SEA",
+     "lonlat": [
+      34,
+      43.3
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ],
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk",
+      "horde"
+     ]
+    },
+    "tahun": 1261,
+    "alasan": "utusan Kairo ke Berke"
+   },
+   {
+    "kode": "B20-15",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "BLACK SEA",
+     "lonlat": [
+      34,
+      43.3
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ],
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       34.0,
+       43.4
+      ],
+      [
+       26.0,
+       37.5
+      ],
+      [
+       30.0,
+       33.0
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1261,
+    "alasan": "budak dari stepa dibawa lewat laut"
+   },
+   {
+    "kode": "JN20",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "GEORGIA",
+     "lonlat": [
+      43.6,
+      42.1
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "GEORGIA",
+       [
+        43.6,
+        42.1
+       ]
+      ],
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "georgia"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "Georgia: semua sudah terdaftar"
+   }
+  ],
+  "21": [
+   {
+    "kode": "B21-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "GEORGIA",
+     "lonlat": [
+      43.6,
+      42.1
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "GEORGIA",
+       [
+        43.6,
+        42.1
+       ]
+      ],
+      [
+       "ARMENIA",
+       [
+        44.8,
+        40.1
+       ]
+      ],
+      [
+       "IMERETI",
+       [
+        42.7,
+        42.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "georgia"
+     ]
+    },
+    "tahun": 1254,
+    "alasan": "dua raja David"
+   },
+   {
+    "kode": "B21-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ARMENIA",
+     "lonlat": [
+      44.8,
+      40.1
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GEORGIA",
+       [
+        43.6,
+        42.1
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "georgia"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "orang dikirim ke Baghdad"
+   },
+   {
+    "kode": "B21-03",
+    "tampil": "data",
+    "data": {
+     "judul": "Tax per name",
+     "isi": "For every name: grain, wine, rice, a silver coin, and one arrow."
+    },
+    "tahun": 1258,
+    "alasan": "pajak baru"
+   },
+   {
+    "kode": "B21-04",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok21/b21-05-pajak-per-nama-anak-panah-UJI.png",
+    "bidik": [
+     0.5,
+     0.65
+    ],
+    "tahun": 1258,
+    "alasan": "anak dan anak panah"
+   },
+   {
+    "kode": "B21-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "IMERETI",
+     "lonlat": [
+      42.7,
+      42.3
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "IMERETI",
+       [
+        42.7,
+        42.3
+       ]
+      ],
+      [
+       "GEORGIA",
+       [
+        43.6,
+        42.1
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "georgia"
+     ]
+    },
+    "tahun": 1259,
+    "alasan": "lari ke Imereti"
+   },
+   {
+    "kode": "B21-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ARMENIA",
+     "lonlat": [
+      44.8,
+      40.1
+     ],
+     "span": [
+      24,
+      64
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "GEORGIA",
+       [
+        43.6,
+        42.1
+       ]
+      ],
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "georgia"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "diminta lagi untuk Suriah"
+   },
+   {
+    "kode": "B21-07",
+    "tampil": "still",
+    "still": "S-B21-01",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "lari tanpa ratu dan bayi"
+   },
+   {
+    "kode": "B21-08",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b21-10b.webp",
+    "bidik": [
+     0.45,
+     0.65
+    ],
+    "tahun": 1260,
+    "alasan": "makam raja dirusak"
+   },
+   {
+    "kode": "B21-09",
+    "tampil": "still",
+    "still": "S-B21-02",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1262,
+    "alasan": "kembali dan tunduk"
+   },
+   {
+    "kode": "B21-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CAUCASUS",
+     "lonlat": [
+      45.5,
+      42.8
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "GEORGIA",
+       [
+        43.6,
+        42.1
+       ]
+      ],
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "ilkhanate",
+      "horde"
+     ]
+    },
+    "tahun": 1262,
+    "alasan": "perang dengan Berke butuh orang Georgia"
+   },
+   {
+    "kode": "JN21",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Palermo",
+       [
+        13.36,
+        38.12
+       ],
+       "kota"
+      ],
+      [
+       "Rome",
+       [
+        12.5,
+        41.9
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ITALY",
+       [
+        12.8,
+        43
+       ]
+      ],
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "sicily"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "di Italia: Manfred"
+   }
+  ],
+  "22": [
+   {
+    "kode": "CB3",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "FRANCE",
+     "lonlat": [
+      2.5,
+      47
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Palermo",
+       [
+        13.36,
+        38.12
+       ],
+       "kota"
+      ],
+      [
+       "London",
+       [
+        -0.13,
+        51.51
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ],
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "sicily"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "mahkota Sisilia: Inggris dan Manfred"
+   },
+   {
+    "kode": "B22-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "TUSCANY",
+     "lonlat": [
+      11.0,
+      43.4
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Siena",
+       [
+        11.33,
+        43.32
+       ],
+       "kota-penting"
+      ],
+      [
+       "Florence",
+       [
+        11.25,
+        43.77
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "TUSCANY",
+       [
+        11.0,
+        43.4
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "Florence maju ke Siena"
+   },
+   {
+    "kode": "B22-02",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b22-03b.webp",
+    "bidik": [
+     0.5,
+     0.45
+    ],
+    "tahun": 1260,
+    "alasan": "ksatria Jerman pinjaman Manfred"
+   },
+   {
+    "kode": "B22-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Montaperti",
+       [
+        11.42,
+        43.33
+       ],
+       "kota-penting"
+      ],
+      [
+       "Ain Jalut",
+       [
+        35.36,
+        32.55
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "TUSCANY",
+       [
+        11.0,
+        43.4
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "sehari sesudah Ain Jalut"
+   },
+   {
+    "kode": "B22-04",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok22/b22-03-kartu-mendatar-bocca-abati-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1260,
+    "alasan": "Bocca diperkenalkan"
+   },
+   {
+    "kode": "B22-05",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b22-04.webp",
+    "bidik": [
+     0.6,
+     0.5
+    ],
+    "tahun": 1260,
+    "alasan": "tangan pemegang panji ditebas"
+   },
+   {
+    "kode": "B22-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Montaperti",
+     "lonlat": [
+      11.42,
+      43.33
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Montaperti",
+       [
+        11.42,
+        43.33
+       ],
+       "kota-penting"
+      ],
+      [
+       "Siena",
+       [
+        11.33,
+        43.32
+       ],
+       "kota"
+      ],
+      [
+       "Florence",
+       [
+        11.25,
+        43.77
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "TUSCANY",
+       [
+        11.0,
+        43.4
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "panji jatuh, Florence lari"
+   },
+   {
+    "kode": "B22-07",
+    "tampil": "still",
+    "still": "S-B22-02",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "tiap rumah kehilangan"
+   },
+   {
+    "kode": "B22-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ITALY",
+     "lonlat": [
+      12.8,
+      43
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Rome",
+       [
+        12.5,
+        41.9
+       ],
+       "kota"
+      ],
+      [
+       "Siena",
+       [
+        11.33,
+        43.32
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ITALY",
+       [
+        12.8,
+        43
+       ]
+      ],
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "sicily"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "mahkota dijual kedua kali"
+   },
+   {
+    "kode": "B22-09",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok22/b22-08-kartu-mendatar-charles-anjou-UJI.png",
+    "bidik": [
+     0.3,
+     0.5
+    ],
+    "tahun": 1263,
+    "alasan": "Charles diperkenalkan"
+   },
+   {
+    "kode": "B22-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "FRANCE",
+     "lonlat": [
+      2.5,
+      47
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [
+      [
+       "Palermo",
+       [
+        13.36,
+        38.12
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ANJOU",
+       [
+        -0.4,
+        47.4
+       ]
+      ],
+      [
+       "FRANCE",
+       [
+        2.5,
+        47
+       ]
+      ],
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1263,
+    "alasan": "dari Prancis ke Sisilia"
+   },
+   {
+    "kode": "JN22",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SAMOGITIA",
+     "lonlat": [
+      22.6,
+      55.7
+     ],
+     "span": [
+      64,
+      24
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "LITHUANIA",
+       [
+        24,
+        55.4
+       ]
+      ],
+      [
+       "SAMOGITIA",
+       [
+        22.6,
+        55.7
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "samogitia"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "ke utara: Samogitia"
+   }
+  ],
+  "23": [
+   {
+    "kode": "CB4",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "SAMOGITIA",
+     "lonlat": [
+      22.6,
+      55.7
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "SAMOGITIA",
+       [
+        22.6,
+        55.7
+       ]
+      ],
+      [
+       "LITHUANIA",
+       [
+        24,
+        55.4
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "samogitia"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "tanah yang diserahkan 1253"
+   },
+   {
+    "kode": "B23-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Durbe",
+     "lonlat": [
+      21.37,
+      56.59
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [
+      [
+       "Durbe",
+       [
+        21.37,
+        56.59
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SAMOGITIA",
+       [
+        22.6,
+        55.7
+       ]
+      ],
+      [
+       "COURLAND",
+       [
+        22,
+        56.9
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "samogitia"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "ksatria ke danau Durbe"
+   },
+   {
+    "kode": "B23-02",
+    "tampil": "still",
+    "still": "S-B23-01",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1260,
+    "alasan": "keluarga tertawan"
+   },
+   {
+    "kode": "B23-03",
+    "tampil": "still",
+    "still": "S-B23-02",
+    "bidik": [
+     0.45,
+     0.5
+    ],
+    "tahun": 1260,
+    "alasan": "permintaan ditolak"
+   },
+   {
+    "kode": "B23-04",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Durbe",
+     "lonlat": [
+      21.37,
+      56.59
+     ],
+     "span": [
+      12,
+      24
+     ],
+     "kota": [
+      [
+       "Durbe",
+       [
+        21.37,
+        56.59
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "COURLAND",
+       [
+        22,
+        56.9
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "samogitia"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Curonia berbalik"
+   },
+   {
+    "kode": "B23-05",
+    "tampil": "still",
+    "still": "S-B23-03",
+    "bidik": [
+     0.5,
+     0.65
+    ],
+    "tahun": 1260,
+    "alasan": "seratus lima puluh ksatria"
+   },
+   {
+    "kode": "B23-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "PRUSSIA",
+     "lonlat": [
+      20.3,
+      54.1
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Durbe",
+       [
+        21.37,
+        56.59
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PRUSSIA",
+       [
+        20.3,
+        54.1
+       ]
+      ],
+      [
+       "SAMOGITIA",
+       [
+        22.6,
+        55.7
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1260,
+    "alasan": "Prusia bangkit"
+   },
+   {
+    "kode": "B23-07",
+    "tampil": "still",
+    "still": "S-B23-04",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1263,
+    "alasan": "mengambil adik ratu"
+   },
+   {
+    "kode": "B23-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "LITHUANIA",
+     "lonlat": [
+      24,
+      55.4
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "LITHUANIA",
+       [
+        24,
+        55.4
+       ]
+      ],
+      [
+       "SAMOGITIA",
+       [
+        22.6,
+        55.7
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "lithuania"
+     ]
+    },
+    "tahun": 1263,
+    "alasan": "Mindaugas dibunuh"
+   },
+   {
+    "kode": "B23-09",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b23-09.webp",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1263,
+    "alasan": "aula kosong"
+   },
+   {
+    "kode": "B23-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "NORWAY",
+     "lonlat": [
+      9,
+      61.5
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "ICELAND",
+       [
+        -18.5,
+        64.9
+       ]
+      ],
+      [
+       "SAMOGITIA",
+       [
+        22.6,
+        55.7
+       ]
+      ],
+      [
+       "ATLANTIC OCEAN",
+       [
+        -18,
+        50
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       -8.0,
+       63.0
+      ]
+     ],
+     "wash": [
+      "iceland"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "jauh ke Atlantik"
+   },
+   {
+    "kode": "B23-11",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b23-11.webp",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1253,
+    "alasan": "pesta pernikahan"
+   },
+   {
+    "kode": "B23-12",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b23-12-rumah-pernikahan-terbakar.webp",
+    "bidik": [
+     0.55,
+     0.5
+    ],
+    "tahun": 1253,
+    "alasan": "rumah dibakar malam"
+   },
+   {
+    "kode": "B23-13",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b23-13-gissur-tong-whey.webp",
+    "bidik": [
+     0.5,
+     0.5
+    ],
+    "tahun": 1253,
+    "alasan": "tong whey"
+   },
+   {
+    "kode": "B23-14",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ICELAND",
+     "lonlat": [
+      -18.5,
+      64.9
+     ],
+     "span": [
+      24,
+      12
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "ICELAND",
+       [
+        -18.5,
+        64.9
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "iceland"
+     ]
+    },
+    "tahun": 1253,
+    "alasan": "Islandia tanpa penguasa"
+   },
+   {
+    "kode": "B23-15",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "NORWAY",
+     "lonlat": [
+      9,
+      61.5
+     ],
+     "span": [
+      40,
+      64
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "NORWAY",
+       [
+        9,
+        61.5
+       ]
+      ],
+      [
+       "ICELAND",
+       [
+        -18.5,
+        64.9
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       -6.0,
+       63.5
+      ]
+     ],
+     "wash": [
+      "norway"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "raja Norwegia menawarkan diri"
+   },
+   {
+    "kode": "B23-16",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ICELAND",
+     "lonlat": [
+      -18.5,
+      64.9
+     ],
+     "span": [
+      24,
+      40
+     ],
+     "kota": [],
+     "wilayah": [
+      [
+       "ICELAND",
+       [
+        -18.5,
+        64.9
+       ]
+      ],
+      [
+       "NORWAY",
+       [
+        9,
+        61.5
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       -9.0,
+       63.6
+      ],
+      [
+       -5.0,
+       63.2
+      ]
+     ],
+     "wash": [
+      "norway"
+     ]
+    },
+    "tahun": 1262,
+    "alasan": "sumpah distrik demi distrik; enam kapal"
+   },
+   {
+    "kode": "JN23",
+    "tampil": "still",
+    "still": "dari-muse/gambar-v2.11/blok14/b14-02-kartu-mendatar-ariq-boke-UJI.png",
+    "bidik": [
+     0.3,
+     0.45
+    ],
+    "tahun": 1264,
+    "alasan": "Ariq Böke"
+   }
+  ],
+  "24": [
+   {
+    "kode": "B24-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MONGOLIA",
+     "lonlat": [
+      103,
+      46.5
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1264,
+    "alasan": "menuju istana Kublai"
+   },
+   {
+    "kode": "B24-02",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b24-02.webp",
+    "bidik": [
+     0.4,
+     0.55
+    ],
+    "tahun": 1264,
+    "alasan": "berdiri di pintu tenda"
+   },
+   {
+    "kode": "B24-03",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-b24-03-dua-saudara-menangis.webp",
+    "bidik": [
+     0.5,
+     0.6
+    ],
+    "tahun": 1264,
+    "alasan": "dua saudara menangis"
+   },
+   {
+    "kode": "B24-04",
+    "tampil": "still",
+    "still": "S-B24-01",
+    "bidik": [
+     0.45,
+     0.5
+    ],
+    "tahun": 1264,
+    "alasan": "Kublai bertanya"
+   },
+   {
+    "kode": "B24-05",
+    "tampil": "data",
+    "data": {
+     "judul": "Ariq Böke's answer",
+     "isi": "We were right then. You are right today."
+    },
+    "tahun": 1264,
+    "alasan": "jawaban dikutip"
+   },
+   {
+    "kode": "B24-06",
+    "tampil": "still",
+    "still": "S-B24-02",
+    "bidik": [
+     0.45,
+     0.55
+    ],
+    "tahun": 1264,
+    "alasan": "sejarawan Persia"
+   },
+   {
+    "kode": "B24-07",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1264,
+    "alasan": "Khan Agung atas apa"
+   },
+   {
+    "kode": "B24-08",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "NORTHERN CHINA",
+     "lonlat": [
+      112,
+      37.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ],
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "MONGOLIA",
+       [
+        103,
+        46.5
+       ]
+      ],
+      [
+       "NORTHERN CHINA",
+       [
+        112,
+        37.5
+       ]
+      ],
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "yuan",
+      "song"
+     ]
+    },
+    "tahun": 1264,
+    "alasan": "Mongolia dan Tiongkok utara"
+   },
+   {
+    "kode": "B24-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "CENTRAL ASIA",
+       [
+        68,
+        43
+       ]
+      ],
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "chagatai",
+      "horde"
+     ]
+    },
+    "tahun": 1264,
+    "alasan": "Alghu dan Berke"
+   },
+   {
+    "kode": "B24-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "IRAQ",
+     "lonlat": [
+      43.5,
+      32.3
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ],
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ],
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ],
+      [
+       "SYRIA",
+       [
+        38,
+        35
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "ilkhanate",
+      "mamluk"
+     ]
+    },
+    "tahun": 1264,
+    "alasan": "Hulagu dan Baybars"
+   },
+   {
+    "kode": "B24-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ],
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota"
+      ],
+      [
+       "Tabriz",
+       [
+        46.29,
+        38.08
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "chagatai",
+      "horde",
+      "ilkhanate"
+     ]
+    },
+    "tahun": 1264,
+    "alasan": "undangan ke tiga sepupu"
+   },
+   {
+    "kode": "B24-12",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      120,
+      64
+     ],
+     "kota": [
+      [
+       "Almaliq",
+       [
+        80.9,
+        44.0
+       ],
+       "kota"
+      ],
+      [
+       "Tabriz",
+       [
+        46.29,
+        38.08
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "WESTERN STEPPE",
+       [
+        46,
+        48
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1264,
+    "alasan": "ketiganya wafat"
+   },
+   {
+    "kode": "B24-13",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b24-14b.webp",
+    "bidik": [
+     0.45,
+     0.65
+    ],
+    "tahun": 1251,
+    "alasan": "meja pesta kosong"
+   }
+  ],
+  "25": [
+   {
+    "kode": "B25-01",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ],
+      [
+       "Karakorum",
+       [
+        102.85,
+        47.2
+       ],
+       "kota-penting"
+      ],
+      [
+       "London",
+       [
+        -0.13,
+        51.51
+       ],
+       "kota"
+      ],
+      [
+       "Kaiping",
+       [
+        116.18,
+        42.36
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "SONG CHINA",
+       [
+        112,
+        28
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1251,
+    "alasan": "peta terakhir"
+   },
+   {
+    "kode": "B25-02",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Baghdad",
+     "lonlat": [
+      44.36,
+      33.31
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Maragha",
+       [
+        46.24,
+        37.39
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "IRAQ",
+       [
+        43.5,
+        32.3
+       ]
+      ],
+      [
+       "PERSIA",
+       [
+        54,
+        33
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "ilkhanate"
+     ]
+    },
+    "tahun": 1258,
+    "alasan": "Baghdad dan bukit di utara"
+   },
+   {
+    "kode": "B25-03",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Cairo",
+     "lonlat": [
+      31.24,
+      30.04
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Cairo",
+       [
+        31.24,
+        30.04
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "EGYPT",
+       [
+        30,
+        27
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mamluk"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Kairo"
+   },
+   {
+    "kode": "B25-04",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "Constantinople",
+     "lonlat": [
+      28.97,
+      41.01
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ],
+      [
+       "Nicaea",
+       [
+        29.72,
+        40.43
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "BLACK SEA",
+       [
+        34,
+        43.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "nicaea"
+     ]
+    },
+    "tahun": 1261,
+    "alasan": "Konstantinopel"
+   },
+   {
+    "kode": "B25-05",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "London",
+       [
+        -0.13,
+        51.51
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "KOREA",
+       [
+        127.3,
+        37
+       ]
+      ],
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "goryeo",
+      "england"
+     ]
+    },
+    "tahun": 1260,
+    "alasan": "Korea dan Inggris"
+   },
+   {
+    "kode": "B25-06",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "ITALY",
+     "lonlat": [
+      12.8,
+      43
+     ],
+     "span": [
+      40,
+      24
+     ],
+     "kota": [
+      [
+       "Palermo",
+       [
+        13.36,
+        38.12
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "FRANCE",
+       [
+        2.5,
+        47
+       ]
+      ],
+      [
+       "SICILY",
+       [
+        14.2,
+        37.5
+       ]
+      ],
+      [
+       "ANJOU",
+       [
+        -0.4,
+        47.4
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "sicily"
+     ]
+    },
+    "tahun": 1264,
+    "alasan": "Charles ke Sisilia"
+   },
+   {
+    "kode": "B25-07",
+    "tampil": "still",
+    "still": "S-B25-01",
+    "bidik": [
+     0.5,
+     0.5
+    ],
+    "tahun": 1251,
+    "alasan": "nama penguasa, rakyat tanpa nama"
+   },
+   {
+    "kode": "B25-08",
+    "tampil": "still",
+    "still": "skill/03-raw-asset/still/result/scene-still/20261225-baghdad-still-episode-1258-still-b25-07.webp",
+    "bidik": [
+     0.5,
+     0.55
+    ],
+    "tahun": 1257,
+    "alasan": "tiga orang biasa"
+   },
+   {
+    "kode": "B25-09",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "BLACK SEA",
+     "lonlat": [
+      34,
+      43.3
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Sandomierz",
+       [
+        21.75,
+        50.68
+       ],
+       "kota"
+      ],
+      [
+       "Constantinople",
+       [
+        28.97,
+        41.01
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ASSAM (KAMARUPA)",
+       [
+        92.5,
+        26.3
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1251,
+    "alasan": "tiga tempat itu di peta"
+   },
+   {
+    "kode": "B25-10",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "MEDITERRANEAN SEA",
+     "lonlat": [
+      18,
+      34.5
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Salé",
+       [
+        -6.8,
+        34.04
+       ],
+       "kota"
+      ],
+      [
+       "Seville",
+       [
+        -5.99,
+        37.39
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "GEORGIA",
+       [
+        43.6,
+        42.1
+       ]
+      ]
+     ],
+     "kapal": [
+      [
+       -7.3,
+       34.6
+      ],
+      [
+       -7.2,
+       36.2
+      ]
+     ],
+     "wash": []
+    },
+    "tahun": 1251,
+    "alasan": "Georgia dan Salé"
+   },
+   {
+    "kode": "B25-11",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "CENTRAL ASIA",
+     "lonlat": [
+      68,
+      43
+     ],
+     "span": [
+      64,
+      120
+     ],
+     "kota": [
+      [
+       "Baghdad",
+       [
+        44.36,
+        33.31
+       ],
+       "kota-penting"
+      ],
+      [
+       "Aleppo",
+       [
+        37.16,
+        36.2
+       ],
+       "kota"
+      ],
+      [
+       "Thăng Long",
+       [
+        105.85,
+        21.03
+       ],
+       "kota"
+      ],
+      [
+       "Sandomierz",
+       [
+        21.75,
+        50.68
+       ],
+       "kota"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ENGLAND",
+       [
+        -1.5,
+        52.8
+       ]
+      ],
+      [
+       "MOROCCO",
+       [
+        -6,
+        32.5
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": []
+    },
+    "tahun": 1251,
+    "alasan": "banyak api"
+   },
+   {
+    "kode": "B25-12",
+    "tampil": "peta",
+    "peta": {
+     "pusat": "BLACK SEA",
+     "lonlat": [
+      34,
+      43.3
+     ],
+     "span": [
+      64,
+      40
+     ],
+     "kota": [
+      [
+       "Novgorod",
+       [
+        31.27,
+        58.52
+       ],
+       "kota-penting"
+      ]
+     ],
+     "wilayah": [
+      [
+       "ARMENIA",
+       [
+        44.8,
+        40.1
+       ]
+      ]
+     ],
+     "kapal": [],
+     "wash": [
+      "mongol"
+     ]
+    },
+    "tahun": 1251,
+    "alasan": "daftar pajak masih ada"
+   }
+  ]
+ }
+}

@@ -538,6 +538,21 @@ def cari_onset(video, unit, vo_file):
     return hasil
 
 
+def periksa(hasil, folder, peta_path):
+    """suara_check atas hasil campur: daftar pelanggaran batas keras narator,
+    atau None bila tidak terukur (tidak pernah dianggap lulus)."""
+    cek = HERE.parents[3] / "06-audio/bgm-sfx-creator/review-qc/scripts/suara_check.py"
+    lapcek = pathlib.Path(folder) / "laporan-cek.json"
+    lapcek.unlink(missing_ok=True)  # laporan basi tidak boleh terbaca
+    subprocess.run([sys.executable, "-X", "utf8", str(cek), "--klip", str(hasil),
+                    "--campur", str(folder), "--peta", str(peta_path),
+                    "--laporan", str(lapcek)])
+    if not lapcek.is_file():
+        return None
+    return [g for g in json.loads(lapcek.read_text(encoding="utf-8"))["gagal"]
+            if g.startswith("narator hanya")]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--peta", required=True)
@@ -599,16 +614,10 @@ def main():
           f"aset {', '.join(lap['aset_dipakai'])}")
     # suara_check ikut dijalankan; yang menggagalkan hanya batas keras
     # terkunci 10 LU narator di atas musik, temuan lain dilaporkan
-    cek = HERE.parents[3] / "06-audio/bgm-sfx-creator/review-qc/scripts/suara_check.py"
-    lapcek = out / "laporan-cek.json"
-    subprocess.run([sys.executable, "-X", "utf8", str(cek), "--klip", str(hasil),
-                    "--campur", str(out), "--peta", a.peta,
-                    "--laporan", str(lapcek)])
-    if not lapcek.is_file():
-        print("WARN suara_check tidak menghasilkan laporan")
-        return 0
-    keras = [g for g in json.loads(lapcek.read_text(encoding="utf-8"))["gagal"]
-             if g.startswith("narator hanya")]
+    keras = periksa(hasil, out, a.peta)
+    if keras is None:
+        print("TIDAK DIUKUR: suara_check tidak menghasilkan laporan")
+        return 3
     return 1 if keras else 0
 
 

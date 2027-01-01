@@ -255,6 +255,22 @@ def masalah_lima_vonis(man):
     return pesan
 
 
+def ada_alegreya(folder):
+    """True bila folder memuat font yang nama keluarganya Alegreya."""
+    try:
+        from PIL import ImageFont
+    except ImportError:
+        return False
+    for p in folder.rglob("*"):
+        if p.suffix.lower() in (".ttf", ".otf"):
+            try:
+                if ImageFont.truetype(str(p), 20).getname()[0] == "Alegreya":
+                    return True
+            except OSError:
+                pass
+    return False
+
+
 def load_parse_naskah():
     """The one official script parser, owned by 02-voice-over."""
     path = (SKILL_ROOT / "02-voice-over" / "vo-production" / "creator"
@@ -653,6 +669,9 @@ def masalah_segments(man, base, want_final):
                         dpath) != str(
                         seg["deklarasi_sha256"]).lower():
                     fails.append(f"{tag}: deklarasi_sha256 != file")
+                elif want_final and not seg.get("deklarasi_sha256"):
+                    fails.append(f"{tag}: deklarasi_sha256 missing (deklarasi "
+                                 "tidak terverifikasi, tidak lolos FINAL)")
                 try:
                     dek = json.loads(dpath.read_text(encoding="utf-8"))
                 except Exception as e:
@@ -686,6 +705,15 @@ def masalah_segments(man, base, want_final):
         tampil = []
         if status in STATUS_BLOKIR_FINAL:
             tampil.append(f"status segmen {status}")
+        if isinstance(dek, dict):  # status diperiksa ulang ke deklarasi 05
+            s_dek = str(dek.get("status") or "").upper()
+            if s_dek in STATUS_BLOKIR_FINAL and s_dek != status:
+                tampil.append(f"status deklarasi {s_dek}")
+            if isinstance(aset, dict) and isinstance(
+                    dek.get("status_aset"), dict):
+                aset = dict(aset, **{
+                    k: v for k, v in dek["status_aset"].items()
+                    if str(v).upper() in STATUS_BLOKIR_FINAL})
         if isinstance(aset, dict):
             for nama, nilai in aset.items():
                 if str(nilai).upper() in STATUS_BLOKIR_FINAL:
@@ -1202,6 +1230,9 @@ def main():
                  for p in resolve(man["font_dir"]).rglob("*")
                  if p.is_file()):
         fail(f"font_dir {man['font_dir']} holds no .ttf/.otf font file")
+    elif want_final and not ada_alegreya(resolve(man["font_dir"])):
+        fail(f"font_dir {man['font_dir']}: tidak ada font keluarga Alegreya "
+             "yang terbaca (FINAL tidak boleh jatuh ke font sistem)")
     if (man.get("subtitles") or {}).get("burn_in") is not True:
         fail("subtitles.burn_in must be true (burn-in mandatory)")
 

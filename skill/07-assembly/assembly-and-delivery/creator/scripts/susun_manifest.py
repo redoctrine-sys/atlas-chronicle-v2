@@ -259,7 +259,7 @@ def susun(naskah, vo_manifest, vo_dir, plans, segmen_dir, audio_path,
     ada = {a["id"] for a in acts}
     if audio.get("beds"):
         audio["beds"] = [pindah(b) for b in audio["beds"]
-                         if b.get("act") in ada]
+                         if isinstance(b, str) or b.get("act") in ada]
     if audio.get("bed"):
         audio["bed"] = pindah(audio["bed"])
     for k in BERKAS_AUDIO:

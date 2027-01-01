@@ -678,6 +678,15 @@ def main(argv=None):
                    "-ar", SAMPLE_RATE, final])
         report["output_file"] = str(final)
         report["output_sha256"] = sha256_file(final)
+        if campur:  # batas keras narator, sama seperti campur_suara.py
+            (jalur.out / "ruang_stem.wav").replace(
+                jalur.out / "room_stem.wav")
+            keras = campur_suara.periksa(
+                final, jalur.out, resolve(audio["peta_suara"]))
+            if keras is None:
+                raise Gagal("suara_check TIDAK DIUKUR (tanpa laporan)", 3)
+            if keras:
+                raise Gagal("suara_check: " + "; ".join(keras[:3]))
         # bukti plaque dari file final: satu frame per blok
         evidence = jalur.out / "evidence"
         evidence.mkdir(exist_ok=True)

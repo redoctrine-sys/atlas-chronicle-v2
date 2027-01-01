@@ -1,0 +1,310 @@
+{
+ "skema": "peta-wilayah/1",
+ "slug": "baghdad",
+ "belum_ada_pusat": ["gangdo", "tiflis", "islandia"],
+ "status": "TEST",
+ "asal": "reference/alat-contoh-episode-02/percepatan/kota-dan-warna/alat-pembuat-peta/contoh_data.py; pusat dari data kota",
+ "span": [
+  120,
+  64,
+  40,
+  24,
+  12
+ ],
+ "wilayah": {
+  "baghdad": {
+   "pusat": [44.36, 33.31],
+   "span_akhir": 12,
+   "pihak": []
+  },
+  "dali": {
+   "pusat": [100.17, 25.7],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "dali",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258
+    },
+    {
+     "id": "song",
+     "tahun": 1258
+    }
+   ]
+  },
+  "karakorum": {
+   "pusat": [102.85, 47.2],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "mongol",
+     "tahun": 1258
+    }
+   ]
+  },
+  "alamut": {
+   "pusat": [50.59, 36.44],
+   "span_akhir": 12,
+   "pihak": [
+    {
+     "id": "mongol",
+     "tahun": 1258
+    },
+    {
+     "id": "abbasid",
+     "tahun": 1258
+    }
+   ]
+  },
+  "thang-long": {
+   "pusat": [105.85, 21.03],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "dai-viet",
+     "tahun": 1258
+    },
+    {
+     "id": "song",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258,
+     "gabung": [
+      {
+       "id": "dali",
+       "tahun": 1258
+      }
+     ]
+    }
+   ]
+  },
+  "delhi": {
+   "pusat": [77.21, 28.61],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "delhi",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258
+    }
+   ]
+  },
+  "akka": {
+   "pusat": [35.08, 32.93],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "mamluk",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258,
+     "gabung": [
+      {
+       "id": "abbasid",
+       "tahun": 1258
+      }
+     ]
+    }
+   ]
+  },
+  "oxford": {
+   "pusat": [-1.26, 51.75],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "england",
+     "tahun": 1258
+    }
+   ]
+  },
+  "konstantinopel": {
+   "pusat": [28.98, 41.01],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "latin",
+     "tahun": 1258
+    },
+    {
+     "id": "rum",
+     "tahun": 1258
+    }
+   ]
+  },
+  "kairo": {
+   "pusat": [31.24, 30.05],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "mamluk",
+     "tahun": 1261
+    },
+    {
+     "id": "mongol",
+     "tahun": 1261
+    }
+   ]
+  },
+  "diaoyu": {
+   "pusat": [106.3, 29.99],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "song",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258,
+     "gabung": [
+      {
+       "id": "dali",
+       "tahun": 1258
+      }
+     ]
+    }
+   ]
+  },
+  "kholm": {
+   "pusat": [23.47, 51.14],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "teutonic",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258
+    }
+   ]
+  },
+  "ezhou": {
+   "pusat": [114.89, 30.39],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "song",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258,
+     "gabung": [
+      {
+       "id": "dali",
+       "tahun": 1258
+      }
+     ]
+    }
+   ]
+  },
+  "sale": {
+   "pusat": [-6.82, 34.05],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "castile",
+     "tahun": 1258
+    }
+   ]
+  },
+  "almaliq": {
+   "pusat": [80.9, 44.0],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "mongol",
+     "tahun": 1261
+    }
+   ]
+  },
+  "siena": {
+   "pusat": [11.33, 43.32],
+   "span_akhir": 24,
+   "pihak": []
+  },
+  "terek": {
+   "pusat": [45.5, 43.6],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "mongol",
+     "tahun": 1261
+    }
+   ]
+  },
+  "durbe": {
+   "pusat": [21.37, 56.59],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "teutonic",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258
+    }
+   ]
+  },
+  "kaiping": {
+   "pusat": [116.18, 42.36],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "mongol",
+     "tahun": 1258
+    }
+   ]
+  },
+  "kamarupa": {
+   "pusat": [91.74, 26.18],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "delhi",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258
+    }
+   ]
+  },
+  "novgorod": {
+   "pusat": [31.27, 58.52],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "teutonic",
+     "tahun": 1258
+    },
+    {
+     "id": "mongol",
+     "tahun": 1258
+    }
+   ]
+  },
+  "palermo": {
+   "pusat": [13.35, 38.11],
+   "span_akhir": 24,
+   "pihak": [
+    {
+     "id": "latin",
+     "tahun": 1258
+    }
+   ]
+  }
+ }
+}

@@ -1,5 +1,11 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.10] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: assemble_ep2 memeriksa batas narator (suara_check; tanpa laporan = tidak diukur); bed string tidak crash; FINAL memverifikasi deklarasi_sha256, status deklarasi dan font Alegreya; credits tidak lagi menambah bgm07 sendiri (wajib tercantum di daftar bgm).
+- Why: audit C12, E20, E22, E29.
+
 ## [2.20.9] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

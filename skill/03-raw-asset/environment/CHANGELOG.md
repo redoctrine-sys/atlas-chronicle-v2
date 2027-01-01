@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.48.9] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: `creator/scripts/peta_wilayah.py` (panel + mask banyak wilayah dari data episode, memakai skrip resmi yang ada), data episode 2 di `creator/support/peta/`, tes sintetis; status TEST.
+- Why: pemilik meminta alat contoh episode 2 dijadikan alat resmi.
+
 ## [6.48.8] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

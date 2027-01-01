@@ -12,9 +12,9 @@ Ini catatan format, bukan aturan baru.
 Letaknya: `<titipan>/<titipan_serah>/<rencana_visual>` (kunci profil),
 atau berkas mana pun lewat `--rencana`.
 
-Contoh nyata (episode 2) ada di repo ini:
-`reference/alat-contoh-episode-02/MALAM-20261230/RENCANA-VISUAL.json`.
-Baca sebelum menulis yang baru.
+Rencana episode 2 (dipakai builder, sekaligus contoh; baca sebelum menulis
+yang baru):
+`skill/04-shot-plan/story-and-shots/result/rencana/20261231-baghdad-story-and-shots-rencana-visual-ep2-v0.1.0.json`.
 
 ## Cara menulisnya
 

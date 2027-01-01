@@ -154,6 +154,14 @@ def cari_json(berkas, naskah_sha, isi):
     return out
 
 
+def tolak_ambigu(lama, baru):
+    """Tanggal sama, satu seri 0.x dan satu seri 1.x+: nama berkas tidak bisa
+    menentukan mana yang baru, jadi tidak ditebak."""
+    if lama.name[:8] == baru.name[:8] and (versi(lama)[0] == 0) != (versi(baru)[0] == 0):
+        raise ValueError("dua shot-manifest untuk blok yang sama: %s dan %s; "
+                         "pilih dengan --plan" % (lama.name, baru.name))
+
+
 class Episode:
     def __init__(self, a):
         import manifest_check as mc
@@ -174,7 +182,10 @@ class Episode:
                 list(PLAN_DIR.glob("*.json"))
                 if not a.plan else map(pathlib.Path, a.plan),
                 self.sha, "beats"):
-            self.plan[nomor(d.get("blok"))] = (p.resolve(), d)
+            n = nomor(d.get("blok"))
+            if not a.plan and n in self.plan:
+                tolak_ambigu(self.plan[n][0], p)
+            self.plan[n] = (p.resolve(), d)
         self.aset = [p for p in sorted(RAW.glob("*/result/MANIFEST.json"))
                      ] + [pathlib.Path(x).resolve()
                           for x in a.asset_manifest]

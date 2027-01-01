@@ -1,6 +1,12 @@
 # Changelog — scene
 
 
+## [1.11.7] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: frame_beat menunjuk folder skrip nyata dan menolak jelas bila data world tidak ada; engine/landscape membaca sungai dari GeoJSON atau ZIP; tile ditulis atomik; impor engine tidak membuat folder.
+- Why: audit D2, D3, E7, E30.
+
 ## [1.11.6] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

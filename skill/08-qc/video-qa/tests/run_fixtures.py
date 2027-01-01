@@ -636,7 +636,16 @@ def main():
                  {"cue": "whoosh-zoom", "detik": 1.2,
                   "file": "sfx/whoosh-zoom.wav"}],
                  "terpasang": True},
-             "inventaris_aset": _inv}
+             "inventaris_aset": _inv,
+             # aturan terkunci §1N dan §1H kini menahan
+             "deklarasi_layer": [
+                 "base-map", "base-wash", "wash-area-aktif",
+                 "sungai-jalan", "pin-kota", "troop-banner", "label",
+                 "furniture", "chip-tahun", "subtitle"],
+             "deklarasi_label": [
+                 {"kelas": "kota-penting", "teks": "Baghdad",
+                  "font": "Cormorant SC SemiBold",
+                  "ukuran_px": 44, "ref_daftar87": True}]}
     with tempfile.TemporaryDirectory() as td_s:
         td = pathlib.Path(td_s)
         plan = td / "plan.json"

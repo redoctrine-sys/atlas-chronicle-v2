@@ -44,15 +44,16 @@ LV = {
     'micro':    dict(peak=700,  hill=300, g=16, sp=48, a_m=0.42, a_t=0.34, a_g=0.28, riv=3.0, tsp=44),   # micro resmi ep2+ 30 km (Skipper 2026-12-22 16:05 memilih B zoom 30 sungai Cannae khusus micro, menggantikan 60 km): parameter tenang war, BUKAN jatuh default region; pohon/marsh/gunung micro tetap terbuka (tidak digambar sampai vonis)
 }
 _RIV = None
+import sys
 
 
 def _rivers(data_dir):
     global _RIV
     if _RIV is None:
-        from shapely.geometry import shape
-        p = os.path.join(data_dir, 'ne_10m_rivers_lake_centerlines.geojson')
-        d = json.load(open(p, encoding='utf8'))
-        _RIV = [shape(f['geometry']) for f in d['features']]
+        sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..',
+                                     '03-raw-asset', 'environment', 'creator', 'scripts'))
+        from river_route import _muat   # GeoJSON atau ZIP Natural Earth
+        _RIV = [g for _, g in _muat(data_dir)]
     return _RIV
 
 

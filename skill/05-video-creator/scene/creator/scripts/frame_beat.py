@@ -42,8 +42,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PETA_EP2 = os.path.normpath(os.path.join(
-    HERE, '..', '..', 'atlas-chronicle-1258', 'peta'))
+API_DIR = os.path.normpath(os.path.join(
+    HERE, '..', '..', '..', '..', '03-raw-asset', 'environment', 'creator', 'scripts'))
 W, H = 1920, 1080
 INSET_W, INSET_H = 272, 154
 # id pin di data beat -> id api_world.TEMPAT (hanya yang beda nama)
@@ -132,10 +132,14 @@ def fraksi_gerak(beat, detik_dalam_beat, durasi_beat_dtk=None):
 
 
 def _impor_peta_ep2():
-    if PETA_EP2 not in sys.path:
-        sys.path.insert(0, PETA_EP2)
-    import api_world
-    import inset_anchor
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    try:
+        import mapstyle  # noqa: F401  (memasang sys.path rumah modul)
+        import api_world
+        import inset_anchor
+    except (ImportError, OSError) as e:
+        raise AsetBeatBelumAda('modul/data peta world belum ada: %s' % e)
     return api_world, inset_anchor
 
 
@@ -480,8 +484,8 @@ def sidik_keadaan(beat, konteks=None):
         _hash_config[id(config)] = config_hash
     kode = [os.path.join(HERE, 'frame_beat.py')]
     jenis = pilih_visual(beat)
-    kode += {'world': [os.path.join(PETA_EP2, 'api_world.py')],
-             'still': [os.path.join(PETA_EP2, 'inset_anchor.py')],
+    kode += {'world': [os.path.join(API_DIR, 'api_world.py')],
+             'still': [os.path.join(HERE, 'inset_anchor.py')],
              'data_sheet': [os.path.join(HERE, 'mapstyle',
                                          'panel_datasheet.py')],
              'pohon': [os.path.join(HERE, 'mapstyle',

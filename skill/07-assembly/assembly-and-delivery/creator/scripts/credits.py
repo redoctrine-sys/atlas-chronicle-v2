@@ -2,7 +2,7 @@
     python tools/credits.py gate  --manifest <credits-manifest.json> [--audio configs/episode_audio_1204_full.json] [--no-prolog] [--final]
     python tools/credits.py card  --manifest <credits-manifest.json> --out <dir> [--audio ...] [--w 1920 --h 1080] [--seconds 14] [--video]
 Used assets = what the render uses: always map data (Cliopatria), DEM, font, shield icons, stills, VO, SFX; Natural Earth + world map when the prolog is included;
-BGM = every bgmNN file named in the audio config. python tools/credits.py description --manifest <m> --audio <cfg> --out description_credits.txt   (YouTube description block, same attributions; YouTube wants CC music credit in the description too)
+BGM = every bgmNN file named in the audio config `bgm` list (list the closing segment's music there too). python tools/credits.py description --manifest <m> --audio <cfg> --out description_credits.txt   (YouTube description block, same attributions; YouTube wants CC music credit in the description too)
 Rules (credits-manifest.README.md):
   1 used asset without a manifest entry   2 used entry status belum-jelas   3 attribution-required licence with empty attribution
   4 attribution text missing from the closing card (checked on the card's own text lines; whitespace-insensitive)
@@ -24,7 +24,6 @@ def used_ids():
         for b in C.get('bgm', []):
             m = re.search(r'(?:^|/)\d{4}_(bgm\d\d)_', b['file'])
             u.append('musik-' + m.group(1) if m else 'MISSING-ID:' + b['file'])
-        if 21 in C.get('blocks', []): u.append('musik-bgm07')   # closing what-if segment after Block 21
     return list(dict.fromkeys(u))
 def card_lines(ids):
     """[(heading, [attribution paragraphs])] in GROUP order; identical texts shown once."""

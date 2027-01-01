@@ -435,6 +435,7 @@ def compose(map_img_rgb, caption, year=1204, name='out'):
         d.text((1160, ty), str(y), font=font(17 if on else 14, bold=on), fill=(244, 232, 204) if on else (170, 154, 128), anchor='lm')
     d.text((1118, 712), CREDIT, font=font(10), fill=(150, 136, 116), anchor='rd')
     d.text((560, MH + 44), caption, font=font(24), fill=(240, 230, 208), anchor='mm')
+    os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name)
     im.save(path, quality=95, subsampling=0)
     return im

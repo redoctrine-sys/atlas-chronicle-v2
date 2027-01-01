@@ -802,7 +802,10 @@ def main():
     plan_sah = {'blok': [{'id': 'B1', 'beats': [
         dict(beat_sah(id='B1-01', kode='B1-01', visual='peta',
                       level='kontinu', frame_km=1500,
-                      furniture=['subtitle', 'border']))]}],
+                      furniture=['subtitle', 'border'],
+                      deklarasi_label=[{'kelas': 'kota-penting', 'teks': 'Baghdad',
+                                        'font': 'Cormorant SC SemiBold',
+                                        'ukuran_px': 44, 'ref_daftar87': True}]))]}],
         'panel': [{'id': 'P01', 'beat': 'B1-01', 'isi_jenis': 'peta',
                    'label_jenis': 'peta', 'lebar_px': 640,
                    'wash_terbaca': False}]}  # non-wash sah

@@ -2,6 +2,12 @@
 
 
 
+## [1.48.12] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: render_blok menolak dua shot-manifest blok sama bertanggal sama (seri 0.x lawan 1.x); pilih dengan --plan.
+- Why: audit E16.
+
 ## [1.48.11] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

@@ -55,6 +55,16 @@ python3 review-qc/tests/run_fixtures.py
 CLIOPATRIA_GEOJSON=<path cliopatria.geojson> python3 creator/scripts/buat_mask_wilayah.py [--out-dir <dir>] [--sheet <path>]
 ```
 
+Banyak wilayah sekaligus [TEST]: panel dan mask dari satu data episode
+(contoh `creator/support/peta/episode-02-peta-wilayah.json`), tidak
+menimpa tanpa `--timpa`, tidak mendaftar ke MANIFEST; `--rencana` dulu.
+
+```text
+python3 creator/scripts/peta_wilayah.py --data <data.json> --out-dir <folder> \
+    [--wilayah alamut] --tiles-dir <tile> --rivers-zip <zip> --cliopatria <geojson>
+python3 review-qc/tests/test_peta_wilayah.py
+```
+
 Gate G-ENVIRONMENT does not pass on missing, empty, or unrecognised-shape
 input, and does not pass on BELUM/undecided items presented as done.
 Taste verdicts are Skipper's; this skill marks them

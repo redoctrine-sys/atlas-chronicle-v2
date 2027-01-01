@@ -19,7 +19,7 @@ folder kerja: `MULAI-DI-SINI.md` "Bahan episode".
 | slug, slug_still, tanggal_berkas | dipakai di nama berkas keluaran |
 | napas_dtk | lama `[NAPAS]` dalam detik (episode 2: 1.8) |
 | naskah | berkas naskah di folder `--kerja` |
-| titipan_serah, rencana_visual | folder serah terima dan rencana visual di repo titipan |
+| titipan_serah, rencana_visual | folder serah titipan; rencana visual (`skill/...` = berkas di repo ini, selain itu relatif folder serah) |
 | tambalan | JSON tambalan rencana, atau `null` |
 | titipan_vo, titipan_gambar | folder rekaman dan gambar; VO yang belakang menang |
 | acuan_kontrak | manifest dan beat yang dipakai sebagai contoh bentuk field |

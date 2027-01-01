@@ -1,6 +1,18 @@
 # Changelog — bgm-sfx-creator
 
 
+## [2.10.7] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: `review-qc/scripts/periksa_suara.py` (periksa rekaman VO kiriman luar terhadap lembar rekam), tes sintetis; ambang TEST.
+- Why: pemilik meminta alat contoh episode 2 dijadikan alat resmi.
+
+## [2.10.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: SKILL.md menyebut unduh_audio.py; konversi wav tetap tidak tercatat.
+- Why: audit D8.
+
 ## [2.10.5] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

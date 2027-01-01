@@ -1,5 +1,5 @@
 """Engine: Terrarium DEM -> flat watercolour relief on parchment. Sea = paper (world v4 rule)."""
-import json, math, os
+import json, math, os, sys, tempfile
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
@@ -11,7 +11,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get('MAP_DATA', os.path.join(HERE, 'data'))
 TILES = os.environ.get('MAP_TILES', os.path.join(HERE, 'terrarium'))
 OUT = os.environ.get('MAP_OUT', os.path.join(HERE, 'out'))
-os.makedirs(OUT, exist_ok=True)
 
 MW, MH = 1120, 622          # map area in final frame
 S = int(os.environ.get('MAP_S', 2))   # supersample
@@ -45,7 +44,13 @@ def fetch_tile(z, x, y):
     for k in range(12):
         try:
             data = urllib.request.urlopen(urllib.request.Request(TILE_URL.format(z=z, x=x, y=y), headers={'User-Agent': 'atlas-engine-tile-fetch'}), timeout=30).read()
-            open(p, 'wb').write(data); return p
+            fd, tmp = tempfile.mkstemp(dir=os.path.dirname(p), suffix='.part')   # atomik, nama unik per proses
+            try:
+                with os.fdopen(fd, 'wb') as f: f.write(data)
+                os.replace(tmp, p)
+            finally:
+                if os.path.exists(tmp): os.remove(tmp)
+            return p
         except Exception:
             import time; time.sleep(2+k)
     # fallback: JANGAN cache tile kosong (korup permanen + darat jadi laut); mosaic mengisi dari tetangga
@@ -84,6 +89,7 @@ def sea_as_land(land, elev, S_=None):
 
 class View:
     def __init__(self, z, x0, y0, mosaic, center_lonlat, crop_w):
+        os.makedirs(OUT, exist_ok=True)   # dibuat saat dipakai, bukan saat impor
         self.z, self.x0, self.y0, self.mos = z, x0, y0, mosaic
         cw = crop_w
         ch = cw * H / W
@@ -308,13 +314,9 @@ def load_clio():
     return out
 
 def load_rivers(names):
-    d = json.load(open(os.path.join(DATA, 'ne_10m_rivers_lake_centerlines.geojson'), encoding='utf8'))
-    out = []
-    for f in d['features']:
-        n = (f['properties'].get('name') or '')
-        if n in names:
-            out.append((n, shape(f['geometry'])))
-    return out
+    sys.path.append(os.path.join(HERE, '..', '..', '..', '..', '03-raw-asset', 'environment', 'creator', 'scripts'))
+    from river_route import _muat   # GeoJSON, atau ZIP Natural Earth hasil fetch_data_luar
+    return [(n or '', g) for n, g in _muat(DATA) if (n or '') in names]
 
 def normandy_geom():
     d = json.load(open(os.path.join(DATA, 'ne_10m_admin_1_states_provinces.geojson'), encoding='utf8'))

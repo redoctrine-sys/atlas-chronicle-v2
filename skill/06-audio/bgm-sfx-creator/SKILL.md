@@ -83,6 +83,12 @@ Urutan musik satu blok: tabel narasi terkunci -> peta emosi
 Skipper -> campur -> periksa -> kredit -> telinga Skipper. Gambar dan
 suara narator tidak disentuh.
 
+Berkas audio tidak ada di repo. Siapkan dulu, diverifikasi sha256:
+`python3 -X utf8 skill/06-audio/bgm-sfx-creator/creator/scripts/unduh_audio.py
+--keluar <audio> [--titipan <repo atlas-titipan>]`. Tanpa `--titipan` (repo
+privat) hanya sebagian musik yang bisa diunduh; efek suara wav tidak bisa
+direproduksi karena perintah konversinya tidak tercatat.
+
 ```text
 A=skill/06-audio/bgm-sfx-creator
 C=skill/07-assembly/assembly-and-delivery/creator/scripts/campur_suara.py
@@ -98,6 +104,16 @@ python3 $A/tests/test_suara.py
 
 `--cari-onset` untuk klip yang sudah jadi; saat merakit dari segmen,
 isi `audio.peta_suara` dan `audio.katalog` di manifest rakit.
+
+Rekaman VO kiriman luar, sebelum jadi vo-manifest: periksa per folder
+blok terhadap lembar rekam (ambang [TEST]; kata yang diucapkan tetap
+perlu ASR atau telinga). Acuan = minimal 5 rekaman yang sudah diterima.
+
+```text
+python3 -I skill/06-audio/bgm-sfx-creator/review-qc/scripts/periksa_suara.py \
+    lembar.json <acuan>[,<acuan2>] <folder-blok> [...] --json hasil.json
+python3 skill/06-audio/bgm-sfx-creator/tests/test_periksa_suara.py
+```
 
 ```text
 A=skill/06-audio/bgm-sfx-creator

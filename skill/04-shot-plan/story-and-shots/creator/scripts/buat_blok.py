@@ -170,7 +170,10 @@ for i in ids:
         KURANG.append("VO %s belum ada di %s" % (i, P["titipan_vo"][0]))
 
 # ---------- rencana visual ----------
-RP = pathlib.Path(a.rencana) if a.rencana else SERAH / P["rencana_visual"]
+# "skill/..." = berkas di repo ini; selain itu di folder serah titipan
+_rv = P["rencana_visual"]
+RP = pathlib.Path(a.rencana) if a.rencana else (
+    REPO if _rv.startswith("skill/") else SERAH) / _rv
 if not RP.is_file():
     KURANG.append("RENCANA-VISUAL.json belum ada: %s" % RP)
 if KURANG:

@@ -105,13 +105,21 @@ def periksa(sek, infos, awal=None):
         if not any(i["alpha_wash"].get(a["negara"], 0) > 0 for i in infos):
             fail.append("wash %s tidak pernah menyala" % a["negara"])
     z, dur = sek["zoom"], sek["durasi_detik"]
-    diam = max(z["mulai_detik"],
-               dur - (z["mulai_detik"] + z["durasi_detik"]))
+    # hanyut_sampai_detik: kamera tetap bergerak pelan sebelum dan sesudah
+    # zoom (kamera_zoom), yang diam hanya sisa sesudah hanyut habis
+    if z.get("hanyut_sampai_detik"):
+        diam = dur - z["hanyut_sampai_detik"]
+    else:
+        diam = max(z["mulai_detik"],
+                   dur - (z["mulai_detik"] + z["durasi_detik"]))
     if diam > DIAM_MAKS + 0.05:
         warn.append("kamera diam %.1f detik (batas %.0f)" % (diam, DIAM_MAKS))
     laut = ((sek.get("world_furniture") or {}).get("label_samudra") or [])
-    alam = {t.upper() for i in infos for t in i.get("label_alam", [])}
-    dobel = [x[0] for x in laut if x[0].upper() in alam]
+    bentrok = set()  # dobel = tergambar dua kali di frame yang sama
+    for i in infos:
+        bentrok |= {t.upper() for t in i.get("label_alam", [])} \
+            & {t.upper() for t in i.get("label_samudra", [])}
+    dobel = [x[0] for x in laut if x[0].upper() in bentrok]
     if dobel:
         warn.append("nama laut dobel: " + ", ".join(dobel))
     return fail, warn

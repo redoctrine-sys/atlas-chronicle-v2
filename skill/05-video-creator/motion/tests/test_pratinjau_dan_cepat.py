@@ -46,8 +46,9 @@ def _sek(**lain):
     return sek
 
 
-def _info(label, alpha, alam=()):
+def _info(label, alpha, alam=(), samudra=()):
     return {"label_teks": label, "label_kota": [], "label_alam": list(alam),
+            "label_samudra": list(samudra),
             "alpha_wash": {"england": alpha}}
 
 
@@ -65,8 +66,45 @@ def test_peta_diam_dan_laut_dobel_warn():
     sek = _sek(zoom={"mulai_detik": 0.5, "durasi_detik": 2.0},
                world_furniture={"label_samudra": [["Red Sea", 38, 20]]})
     _, warn = pratinjau.periksa(
-        sek, [_info(["ENGLAND", "London"], 1.0, ["RED SEA"])])
+        sek, [_info(["ENGLAND", "London"], 1.0, ["RED SEA"], ["Red Sea"])])
     assert "diam 5.5" in warn[0] and "Red Sea" in warn[1]
+
+
+def test_kamera_hanyut_bukan_diam():
+    sek = _sek(durasi_detik=12.0, zoom={
+        "mulai_detik": 0.5, "durasi_detik": 2.0, "hanyut_sampai_detik": 12.0})
+    assert pratinjau.periksa(sek, [_info(["ENGLAND", "London"], 1.0)])[1] == []
+    sek["zoom"]["hanyut_sampai_detik"] = 6.0
+    _, warn = pratinjau.periksa(sek, [_info(["ENGLAND", "London"], 1.0)])
+    assert "diam 6.0" in warn[0]
+
+
+def test_laut_dobel_hanya_bila_sama_sama_tergambar():
+    sek = _sek(world_furniture={"label_samudra": [["RED SEA", 38, 20]]})
+    assert pratinjau.periksa(
+        sek, [_info(["ENGLAND", "London"], 1.0, ["Red Sea"])])[1] == []
+
+
+def test_samudra_mengalah_pada_nama_alam():
+    import grammar_temporal_30s as g
+    panel = [{"span_deg": 130.0, "bbox": [-65, -40, 65, 60],
+              "anchor_lonlat": [0, 10], "anchor_xy": [960, 540]}]
+    beat = {"world_furniture": {
+        "label_samudra": [["ATLANTIC OCEAN", -30, 20]]}}
+
+    def gambar(**lain):
+        kotak = {}
+        im, _a = g._layer_world_furniture(
+            beat, panel, 0.0, 130.0, (1920, 1080), None, kotak, **lain)
+        return int(im[..., 3].max()), [
+            x["nama"] for x in kotak.get("label", [])]
+
+    penuh, nama = gambar()
+    assert nama == ["ATLANTIC OCEAN"]
+    separuh, _ = gambar(alam={"ATLANTIC OCEAN": 0.4})
+    assert 0 < separuh < penuh
+    _, nama = gambar(alam={"ATLANTIC OCEAN": 1.0})
+    assert nama == []
 
 
 def test_wash_telat():

@@ -1962,11 +1962,14 @@ def cek_kepadatan_label(beat):
 
 
 def _layer_world_furniture(beat, panel, e, span, ukuran, path,
-                           kotak=None):
+                           kotak=None, alam=None):
     """Sonnet 9: graticule+samudra+kompas+atribusi world.
 
     Alpha penuh di world, fade span 120->40; atribusi
     Cliopatria tetap terbaca selama wash/mask tampil.
+
+    alam = {NAMA: alpha} label alam frame ini: nama samudra yang
+    sama memudar sebanding, supaya tidak ditulis dua kali.
     """
     wf = beat.get("world_furniture") or {}
     if not wf:
@@ -1989,11 +1992,13 @@ def _layer_world_furniture(beat, panel, e, span, ukuran, path,
                 d.line([(0, y), (ukuran[0], y)],
                        fill=(92, 96, 82, int(76 * a)), width=1)
         for teks, lon, lat in wf.get("label_samudra") or []:
-            if bbox[0] <= lon <= bbox[2] and bbox[1] <= lat <= bbox[3]:
+            a_nama = a * (1 - (alam or {}).get(teks.upper(), 0.0))
+            if a_nama > 0.02 and bbox[0] <= lon <= bbox[2] \
+                    and bbox[1] <= lat <= bbox[3]:
                 x, y = xy_dari_lonlat(lon, lat, bbox, ukuran)
                 spr = _sprite_label("laut", teks, span * 93.0)
                 spr = spr.copy(); spr.putalpha(
-                    spr.split()[3].point(lambda v: int(v * a)))
+                    spr.split()[3].point(lambda v: int(v * a_nama)))
                 di = (round(x - spr.width / 2),
                       round(y - spr.height / 2))
                 im.alpha_composite(spr, di)
@@ -2859,8 +2864,9 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             jalan_layer = _sibak(jalan_layer, label_im)
             sungai_layer = _sibak(sungai_layer, label_im)
         kotak_dunia, kotak_kain, kotak_chip = {}, [], {}
+        alpha_alam = {a[4].upper(): a[3] for a in alam_frame}
         furniture_layer, world_alpha = _layer_world_furniture(
-            beat, panel, e, span, ukuran, path, kotak_dunia)
+            beat, panel, e, span, ukuran, path, kotak_dunia, alpha_alam)
         # Banner kain + jejak dotted layer troop-banner
         # §1N: di atas pin, di bawah label (B1).
         banner_layer, banner_info = _layer_banner_jejak(
@@ -2933,6 +2939,9 @@ def render_sekuens(beat, akar=".", ukuran=(1920, 1080),
             "label_teks": [it["lab"]["teks"] for it in terpilih],
             **({} if alam is None else {
                 "label_alam": [a[4] for a in alam_frame],
+                "label_samudra": [
+                    k["nama"] for k in kotak_dunia.get("label", [])
+                    if alpha_alam.get(k["nama"].upper(), 0) < 0.5],
                 "rencana_alam": alam.laporan()}),
             "label_sorot": label_sorot,
             "label_sorot_ukuran": {

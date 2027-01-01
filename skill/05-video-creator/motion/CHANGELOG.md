@@ -2,6 +2,13 @@
 
 
 
+## [1.48.14] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; diminta user 2027-01-01.
+- What: nama samudra memudar saat label alam menulis nama yang sama; pratinjau hanya memperingatkan dobel bila keduanya tergambar di frame yang sama. Peringatan "kamera diam" menghitung `hanyut_sampai_detik`.
+- Why: "Atlantic Ocean" dan "Indian Ocean" bisa tertulis dua kali; kamera yang masih hanyut dilaporkan diam 5,7 detik.
+- Cara: tes di test_pratinjau_dan_cepat.py. Pratinjau penuh 191 beat belum diulang (rekaman VO tidak ada di PC ini).
+
 ## [1.48.13] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; diminta user 2027-01-01.

@@ -132,6 +132,14 @@ tidak selalu punya GPU]
    "1"); diam sesudah zoom diterima, wash yang telat tidak.
    PNG-nya tetap dilihat mata: bingkai, label, kota yang disebut
    narasi.
+   **Label uji bukan izin melewati fail QC** [Skipper 2027-01-01
+   17:02 WIB: "Aku meloloskan label uji tapi bukan berarti semua
+   fail dibiarkan begitu saja"]. Meloloskan status UJI/UJI aset
+   atau perintah auto/langsung final tidak mengizinkan render
+   tanpa pratinjau melewati fail QC. Pratinjau wajib bersih
+   (fail material nol, atau sisa fail terbukti bukan cacat
+   penonton dengan bukti per beat) sebelum render final; fail
+   diperbaiki akarnya, bukan dicatat lalu dilewati.
 3. **Ukur lalu percepat.** Catat waktu per bagian dulu
    (`pratinjau.py --profil`), benahi yang paling lambat, dan buktikan
    piksel tidak berubah (sidik frame sama sebelum dan sesudah).

@@ -629,7 +629,7 @@ ditulis tangan tetap berlaku untuk selain itu.
 `claude/cadangan-20270101`, folder `dari-claude/cadangan-20270101/` (isi dan
 susunannya di `README.md` folder itu). Berisi draf dan bahan UJI episode 2 yang
 belum masuk repo ini: mask, shot manifest, VO manifest, peta suara. Belum
-divonis; jangan dipakai sebagai hasil jadi. PNG panel peta tidak ikut.
+divonis; jangan dipakai sebagai hasil jadi. PNG panel peta ikut (752 berkas, 1,8 GB).
 
 **Episode lain:** bahan episode 2 hanya **contoh** susunan dan mutu,
 jangan dipakai sebagai isi. Buat rekaman, gambar, dan rencana visual

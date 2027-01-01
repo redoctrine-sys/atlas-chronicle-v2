@@ -2,6 +2,13 @@
 
 
 
+## [1.48.16] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; diminta user 2027-01-01.
+- What: test_mask_panel menyebut episode; test_beat_data memasang `akan_diganti` di aset ujinya sendiri.
+- Why: data wilayah episode 3 membuat episode tidak lagi tunggal; penguncian 2027-01-01 mengganti nama tanda `akan_diganti` di manifest data-sheets.
+- Cara: kedua tes dijalankan ulang, lolos.
+
 ## [1.48.15] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; disetujui user 2027-01-01.

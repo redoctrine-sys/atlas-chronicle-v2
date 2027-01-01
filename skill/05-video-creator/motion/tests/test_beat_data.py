@@ -141,7 +141,8 @@ def tes_label_ai_dan_aset_akan_diganti():
             (0, {"gambar_ai": True, "label_ai": dict(lab, teks="AI")},
              "label_ai.teks"),
             (0, {"gambar_ai": True, "label_ai": lab}, None),
-            (1, {}, "akan diganti")):
+            (1, {"akan_diganti": "bingkai akan diganti"},
+             "akan diganti")):
         with tempfile.TemporaryDirectory() as d:
             a = aset(d)
             for ref in ("kartu.png", "still.png"):

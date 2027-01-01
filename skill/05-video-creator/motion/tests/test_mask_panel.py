@@ -179,7 +179,8 @@ def nilai(d, kota):
 
 def tes_buat_mask_dari_poligon_repo():
     with tempfile.TemporaryDirectory() as d:
-        rc, out = buat(d, "--pihak", "abbasid", "--tahun", "1258",
+        rc, out = buat(d, "--episode", "baghdad",
+                       "--pihak", "abbasid", "--tahun", "1258",
                        "--panel-meta", os.path.join(
                            ENV, "result/base-map/20261228-baghdad-"
                            "environment-base-map-panel-dem-span24-uji"
@@ -188,7 +189,8 @@ def tes_buat_mask_dari_poligon_repo():
         assert nilai(d, (44.36, 33.31)) and nilai(d, (47.3, 30.8))
         assert not nilai(d, (36.3, 33.5))  # Damaskus
         # tahun tanpa poligon: gagal, bukan tahun terdekat
-        rc, out = buat(d, "--pihak", "abbasid", "--tahun", "1204",
+        rc, out = buat(d, "--episode", "baghdad",
+                       "--pihak", "abbasid", "--tahun", "1204",
                        "--bbox", "32,27,56,39")
         assert rc == 1 and "tidak dikarang" in out, out
 
@@ -239,7 +241,7 @@ def tes_mode_plan_membuat_semua_ref():
                 ENV, "result", e["name"][:-4] + ".meta.json"))]
     pilih = [n for n in base if "-baghdad-" in n and ("span24-" in n or "span40-" in n)]
     assert len(pilih) == 2
-    plan = {"beats": [
+    plan = {"episode": 2, "beats": [
         {"kode": "X-1", "aset_ref": ["lama.png"],
          "panel": [{"base_ref": n} for n in pilih],
          "mask_ref": [{"negara": "mongol", "tahun": 1264,

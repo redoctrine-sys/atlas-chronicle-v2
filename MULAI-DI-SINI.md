@@ -209,6 +209,8 @@ python3 skill/02-voice-over/vo-production/creator/scripts/vo_manifest.py \
     --keluar skill/02-voice-over/vo-production/result/<nama>-vo-manifest-<…>.json
 ```
 
+`--napas-dtk` episode 2: `1.8` untuk semua `[NAPAS]`.
+
 **2. Cek dulu, belum merender.**
 
 ```text

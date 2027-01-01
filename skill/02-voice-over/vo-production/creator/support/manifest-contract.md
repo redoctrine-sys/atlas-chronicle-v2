@@ -10,8 +10,8 @@ Header `batch`: `batch_id`, `tanggal`, `suara{penyedia,id,versi}`,
 batch_id}` per single-line retake). [TEST 2026-12-25]
 Header also records `napas_dtk{nilai,asal}` (plain `[NAPAS]`
 duration and where it came from; NO default — 2.5 s was episode
-1 only, `--napas-dtk` required when plain `[NAPAS]` appears
-[TEST pending Skipper]), `jeda_antarunit{nilai,asal}` (inter-unit
+1 only, `--napas-dtk` required when plain `[NAPAS]` appears;
+episode 2 = 1.8 [LOCKED, disetujui Skipper 2027-01-01]), `jeda_antarunit{nilai,asal}` (inter-unit
 gap candidate in the ruler [TEST pending Skipper]; `null` nilai
 = no inter-unit gap recorded, assembly inserts none),
 `naskah_sha256` + `naskah_status` (full batch refuses a script

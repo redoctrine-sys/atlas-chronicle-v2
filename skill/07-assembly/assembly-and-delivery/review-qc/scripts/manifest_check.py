@@ -1727,14 +1727,13 @@ def main():
         rail = sorted((f["start"], f["end"]) for f in all_fase
                       if f["block"] == bid
                       and f["jenis"] in ("jn", "gerak"))
-        cursor = jl["onset"]
-        for fs, fe in rail:
-            if fs <= cursor + TOL:
-                cursor = max(cursor, fe)
-        if cursor < jl["end"] - TOL:
+        # [user 2027-01-01] JN boleh berlanjut di atas gambar diam asal
+        # didahului gerak rel/match-zoom: gerak menyentuh awal JN.
+        if not any(fs <= jl["onset"] + TOL and fe >= jl["onset"] - TOL
+                   for fs, fe in rail):
             fail(f"{bid}: JN {jn_id} {jl['onset']}-{jl['end']}s is "
-                 "not spoken over rail movement (jn/gerak fase "
-                 f"covers only to {cursor:.2f}s) [LOCKED 2026-12-23]")
+                 "not preceded by rail movement (no jn/gerak fase at "
+                 "its start) [2027-01-01]")
     if segments:
         for si, seg in enumerate(segments[:-1]):
             if not (seg["heading"] or "").lower().startswith("blok") \

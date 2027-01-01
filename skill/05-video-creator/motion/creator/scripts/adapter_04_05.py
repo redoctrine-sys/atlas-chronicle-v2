@@ -131,7 +131,9 @@ def main():
                 "act_boundary": q.get("act_boundary") is True,
                 "heaviest": b.get("heaviest") is True,
                 "quote_hold_s": q.get("hold_s"),
-                "quote_verified": q.get("verified") is True})
+                "quote_verified": q.get("verified") is True,
+                # vonis tahan kutipan per blok (state_check)
+                "kutipan": b.get("kutipan")})
 
     # --- effects + sync bindings (05 motion / sync) ---
     effects, bindings = [], []

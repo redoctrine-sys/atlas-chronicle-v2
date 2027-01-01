@@ -46,11 +46,13 @@ lalu tambah 1 folder yaitu gabungan"). The same copies also sit in rel-timeline/
   (`../still/`), atau peta. Tidak dipicu baris VO.
 - Per episode hanya layer font digenerate ulang;
   background + wash tetap terkunci, tidak dipatch.
-- Script komposit belum tersimpan di folder ini; cover
-  Baghdad hasil terkunci, render ulangnya BELUM TERBUKTI.
-  Episode baru wajib menyertakan script multiply di
-  `creator/scripts/` dan catatan sha256 layer vs MANIFEST;
-  tanpa catatan = NOT MEASURED, bukan PASS.
+- [Disetujui pemilik 2027-01-01] Script multiply:
+  `python3 skill/03-raw-asset/rel-thumbnail/creator/scripts/gabung_cover.py --font LAYER_FONT.webp --out COVER.png`
+  (menolak menimpa tanpa `--timpa`; menulis
+  `COVER.png.sha256.json`, catatan sha256 layer vs MANIFEST).
+  Geometri font dari cover terkunci: 1700x850 BICUBIC di
+  (174,111); dengan layer terkunci hasilnya sama piksel demi
+  piksel. Tanpa catatan sha256 = NOT MEASURED, bukan PASS.
 - Jalur render prolog kini ada (lane REL, 2026-12-28):
   gabungan terkunci `result/gabungan/20261226-baghdad-
   rel-thumbnail-gabungan-cover-terkunci.png` adalah fase
@@ -63,9 +65,8 @@ lalu tambah 1 folder yaitu gabungan"). The same copies also sit in rel-timeline/
   UJI oleh `render_frame_peta.py` (burn-in assembly 07).
   Batas jujur: jalur ini mengonsumsi gabungan terkunci
   apa adanya (hold fullscreen 1920x1080); ia BUKAN script
-  komposit multiply di atas — render ulang gabungan dari
-  layer tetap BELUM TERBUKTI dan episode baru tetap wajib
-  script + catatan sha256 itu.
+  komposit multiply di atas; episode baru menjalankan script
+  itu dan menyimpan catatan sha256-nya.
 
 ## Jalur produksi (vonis Skipper 2026-12-28 20:27 WIB)
 

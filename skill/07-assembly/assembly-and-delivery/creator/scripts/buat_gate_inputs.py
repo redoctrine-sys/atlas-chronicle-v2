@@ -106,7 +106,8 @@ def buat_states(man, segmen, folder):
                     "--gate-input state_check=states.json" % s["id"])
             state["quote_hold_s"] = round(tahan[0], 3)
             state.update({k: dek[k] for k in (
-                "quote_verified", "act_boundary", "heaviest") if k in dek})
+                "quote_verified", "act_boundary", "heaviest", "kutipan")
+                if k in dek})
         states.append(state)
     return [tulis(folder / "states.json", {"states": states})]
 

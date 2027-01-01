@@ -67,3 +67,5 @@
   digantikan scroll sepia. Kartu tokoh §9 tetap. Gate inventory
   FAIL file panel lama. `result/` sesudahnya 49 file terkunci.
 - Cakram cokelat bersayap di belakang tokoh (variasi B, 26 Des) → tanpa halo → 2026-12-31.
+- Kartu tokoh §9 "generated with an EMPTY plaque; the name and title are set in code ... never letters invented by the generator" berlaku tanpa pengecualian untuk kartu baru → kartu tokoh baru boleh membawa nama dan deskripsi tercetak → disetujui pemilik 2027-01-01.
+- Family tree §10/§11 "family tree baru di-QC terhadap style terkunci §10 (lima layer)" tanpa jalan lain → episode baru boleh memakai satu gambar `pohon_keluarga.py` berstatus TEST sampai ada versi lima layer → disetujui pemilik 2027-01-01.

@@ -40,13 +40,9 @@ is data; an undeclared state or transition does not render.
   card shows (assembly gate).
 - [SUPERSEDED Skipper 2026-12-29 10:37 WIB] The 1.4 s limit for
   entering the map after the fullscreen still is dropped; order and
-  timing of block openings: rel-timeline-rules "Pembuka blok". Pending Skipper verdict, not
-  decided here: map-entry style (push-in + clean cut is the
-  current default), rail visible over the fullscreen still,
-  non-verdict phase durations (zoom-out/hold/zoom-in/layang/
-  zoom-still), and whether a block opens on a data sheet or a
-  still (Rel checklist item 5, 04-shot-plan shot-rules, PENDING; G-STATE warns
-  on rel -> data-sheet until verdicted).
+  timing of block openings: rel-timeline-rules "Pembuka blok".
+- [LOCKED, disetujui Skipper 2027-01-01] Opener order follows rel-timeline-rules "Pembuka
+  blok": timeline first, then still. Phase durations stay [TEST].
 
 ## Information-beat states
 
@@ -102,9 +98,12 @@ is data; an undeclared state or transition does not render.
 - Block change without Rel; hard-cut picture + fading text card
   as block transition (superseded); silence at ordinary
   transitions; quote cards away from boundaries/heaviest
-  boundaries; quote hold other than 7 s; unverified quote.
+  boundaries; quote hold other than 7 s, except a block carrying
+  Skipper's verdict (`kutipan.vonis_tahan` with
+  `kutipan.tahan_detik`) [LOCKED, disetujui Skipper 2027-01-01]; unverified quote.
 - Patching the Rel background; year numbers on the rail;
-  summary spoken over a frozen still instead of rail movement.
+  summary spoken over a frozen still frame, unless preceded by rail
+  (timeline) or match-zoom movement [LOCKED, disetujui Skipper 2027-01-01].
 - Engine render phases claimed as state rules: executor phases
   are recorded in
   `../../motion/creator/support/engine-executor.md`,

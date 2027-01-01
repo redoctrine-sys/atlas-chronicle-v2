@@ -1864,7 +1864,7 @@ def render_data_mp4(beat, akar, out_mp4, mode_uji=False):
                      "selesai_detik": float(dur), "quote": d["teks"]})
     return {"kode": beat.get("kode"), **vonis, "mode_data": d["jenis"],
             "varian": d.get("varian"), "teks": d.get("teks"),
-            **{k: d[k] for k in ("quote_verified", "act_boundary",
+            **{k: d[k] for k in ("kutipan", "quote_verified", "act_boundary",
                                  "heaviest") if k in d},
             "label_ai_layar": label,
             "asal_aset": beat.get("asal_aset") or [],

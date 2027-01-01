@@ -16,6 +16,12 @@ Canonical versioning rules: repository root `README.md`
 - Why: deep review.
 
 
+## [0.12.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; persetujuan Skipper 2027-01-01.
+- What: episode 2: setiap [NAPAS] polos = 1,8 dtk (`--napas-dtk 1.8`); tetap tanpa default.
+- Why: nilai episode 2 sebelumnya tertulis TEST pending.
+
 ## [0.12.2] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 ("Perbaiki semua"

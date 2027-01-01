@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.41.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: tambalan rencana ep2 menunjuk catatan kartu al-Tusi di `09-block-result/uji/`.
+- Why: berkas dipindah 2027-01-01.
+
 ## [2.41.5] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

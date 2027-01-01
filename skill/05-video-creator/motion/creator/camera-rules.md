@@ -12,12 +12,13 @@ to Skipper. Superseded/rejected items live in
 - [LOCKED Skipper 2026-12-25 10:28-10:29] Vox continuous zoom,
   region/tactical deleted as frame categories, war/micro remain:
   home `04-shot-plan` shot-rules, pointed to here, never
-  restated. Camera consequence only: moves are declared as zoom
-  factor + move kind on the one world base; no region/tactical
+  restated. Camera consequence only: moves are declared as
+  numeric zoom km (`zoom.dari_km`/`ke_km`) + move kind on the one
+  world base [LOCKED, disetujui Skipper 2027-01-01]; no region/tactical
   category may appear in new shot data.
 - [TEST 2026-12-25] Zoom grammar, awaiting Skipper's eye on a
-  sounded clip: zoom factor named per beat (readability proposal,
-  not Skipper's numbers — about 1x whole world, 2–3x region,
+  sounded clip: rough zoom depth per beat (readability proposal,
+  not Skipper's numbers, not the declared unit — about 1x whole world, 2–3x region,
   5–8x local only when the base is large enough); continuous
   zoom-in lands on the place word; zoom-out for flashes of other
   areas; pan traces a route/region; hold still on the punch;
@@ -174,7 +175,7 @@ to Skipper. Superseded/rejected items live in
 - Oversized cursor as eye-carrier (another channel's house
   style; rejected for Atlas).
 - Declaring region/tactical as frame categories in new shot
-  data; old data is migrated to a zoom factor or marked legacy
+  data; old data is migrated to numeric zoom km or marked legacy
   episode-1/2 data, never silently reinterpreted.
 
 - [LOCKED Skipper 2026-12-26] Every stopped zoom frame carries a

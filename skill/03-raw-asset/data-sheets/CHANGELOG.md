@@ -1,6 +1,12 @@
 # Changelog — data-sheets
 
 
+## [4.23.6] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: pengecualian teks tercetak pada kartu tokoh baru; pohon_keluarga satu gambar diterima [TEST] untuk episode baru; `uji/` dipindah (git mv) ke `09-block-result/uji/`.
+- Why: disetujui pemilik 2027-01-01; check_ownership menolak gambar di luar `result/`.
+
 ## [4.23.5] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

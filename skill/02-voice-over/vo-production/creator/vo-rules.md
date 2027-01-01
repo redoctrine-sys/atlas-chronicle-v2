@@ -75,8 +75,8 @@ rules; [TEST] and [PROPOSAL] never override [LOCKED].
   `[NAPAS — hening <n> s]` → `<n>` s silence; `[QUOTE <n> s — ...]` →
   `<n>` s quote hold; plain `[NAPAS]` → the `--napas-dtk`
   argument, **required, no default** (2.5 s was episode 1 only
-  [LOCKED 2026-12-23 in 06-audio]; episode 2's value is [TEST
-  pending Skipper]). A plain `[NAPAS]` without `--napas-dtk`
+  [LOCKED 2026-12-23 in 06-audio]; episode 2: every plain
+  `[NAPAS]` is 1.8 s, pass `--napas-dtk 1.8` [LOCKED, disetujui Skipper 2027-01-01]). A plain `[NAPAS]` without `--napas-dtk`
   fails the manifest write. Marker lines with trailing text
   and gap words used as editorial flags (`[JEDA NAPAS]`,
   `[HENING]`) fail hard — nothing is skipped silently; stripped

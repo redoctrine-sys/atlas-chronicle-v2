@@ -388,7 +388,8 @@ reference, not artwork to reuse for another person.
   | `kartu-di-peta` | tegak 768x1984 | pelat nama di atas, tokoh dari samping, "AI generated" di kanan bawah |
 
   Gambarnya masih UJI dan belum ada di `result/`; kartu tegak
-  al-Tusi v2 ada di `uji/` (halo samar). Nama dan deskripsi sudah
+  al-Tusi v2 ada di
+  `skill/09-block-result/uji/` (halo samar). Nama dan deskripsi sudah
   tercetak, jadi kode tidak menulis teks kedua; ini pengecualian aturan
   pelat kosong di bawah. Wajah boleh terlihat dari samping, pilihan
   Skipper; tokoh yang sama memakai wajah dan busana yang sama di semua
@@ -480,6 +481,10 @@ reference, not artwork to reuse for another person.
   lock) — never letters invented by the generator baked into the
   artwork. In the specimens "QUTUZ / Sultan of Egypt" is that code
   text over the generated empty plaque.
+  **Exception [Disetujui pemilik 2027-01-01]:** new character cards may carry a printed
+  name and description in the picture; code then writes no second
+  text (the two card models of 2026-12-29 15:30 above). Old wording:
+  `support/superseded.md`.
 - The Qutuz specimens are examples of the two forms only, not a
   face or costume template for other figures: the next figure's
   dress, headgear, and attributes follow that figure's own sourced
@@ -570,6 +575,9 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   silsilah sendiri, dirender `creator/scripts/pohon_keluarga.py
   DATA.json --keadaan NAMA --out pohon.png` (format:
   `creator/support/contoh-pohon-keluarga.json`, data sintetis).
+  **[Disetujui pemilik 2027-01-01]:** untuk episode baru, family tree satu gambar dari
+  `pohon_keluarga.py` diterima dengan status TEST sampai ada versi
+  lima layer. Bunyi lama: `support/superseded.md`.
 - [LOCKED Skipper 2026-12-26 23:02 WIB] Masking/labelling: oval
   portrait masking clean (supersample + feather, no ragged or
   fringed edge), name plaques and relation pills neat and aligned
@@ -617,7 +625,8 @@ reproduces it pixel-for-pixel (max diff 0/255, verified 2026-12-26).
   §9 (variasi A panel lengkung / B sketsa sepia samping,
   spesimen di `result/kartu-tokoh/`), family tree baru di-QC
   terhadap style terkunci §10 (lima layer base-parch, spesimen
-  di `result/family-tree/`). Cakram/halo pada spesimen lama bukan
+  di `result/family-tree/`;
+  pengecualian episode baru, status TEST: §10, disetujui pemilik 2027-01-01). Cakram/halo pada spesimen lama bukan
   acuan (tanpa halo, 2026-12-31). Style menyimpang dari acuan
   terkunci gagal QC, bukan variasi baru diam-diam.
 - Manifest selection entry kartu tokoh wajib menyatakan

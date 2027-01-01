@@ -1,8 +1,11 @@
-# data-sheets/uji
+# Kartu tegak al-Tusi v2 [UJI]
+
+Gambar: `20261231-baghdad-block-result-kartu-al-tusi-tegak-uji-v0.2.0.png`. Dipindah 2027-01-01 (disetujui pemilik) dari
+`skill/03-raw-asset/data-sheets/uji/`; nama lama dan entri asal tercatat di bawah.
 
 Gambar uji di luar `result/`. Tidak dipakai shot plan.
 
-- `20261231-baghdad-data-sheets-kartu-al-tusi-tegak-v2-UJI.png`: dikeluarkan dari `result/` 2026-12-31. Ada lingkaran terang
+- `20261231-baghdad-block-result-kartu-al-tusi-tegak-uji-v0.2.0.png`: dikeluarkan dari `result/` 2026-12-31. Ada lingkaran terang
   samar di belakang kepala (halo), melanggar kunci tanpa halo. Perlu
   kartu al-Tusi baru tanpa halo; sesudah ada, pasang lagi `kartu_peta`
   di tambalan rencana beat B1.

@@ -29,3 +29,6 @@ One line each.
   (2026-12-25 morning) -> SUPERSEDED same day for the world map
   by the Vox world-map decision; locked-asset furniture on zoom
   frames remains pending Skipper verdict (layout).
+
+- Moves declared as zoom factor + move kind -> SUPERSEDED 2027-01-01
+  (Skipper): numeric zoom km (dari_km/ke_km) + move kind.

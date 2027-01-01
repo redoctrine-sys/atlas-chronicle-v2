@@ -19,3 +19,10 @@ One line each.
   DOWNGRADED to [TEST] record; G-STATE is the gate.
 - Engine block render phases as state rules -> POINTER to
   executor record; phases are implementation, not sequence law.
+- "Summary spoken over a frozen still instead of rail movement" as
+  forbidden outright -> SUPERSEDED 2027-01-01 (Skipper): allowed when
+  preceded by rail or match-zoom movement.
+- Quote hold other than 7 s forbidden without exception -> SUPERSEDED
+  2027-01-01 (Skipper): owner-verdict block may differ.
+- "Pending: data sheet or still as block opener; Rel item 5 HELD" ->
+  SUPERSEDED 2027-01-01 (Skipper): timeline first, then still.

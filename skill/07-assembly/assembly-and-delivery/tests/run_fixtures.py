@@ -638,13 +638,13 @@ def main():
         m = final_manifest(sha)
         m["acts"][1]["blocks"][0]["rel_in"]["fase"][0].update(
             jenis="zoom")
-        probe("JN not spoken over rail movement FAIL", m, 1,
-              "over rail movement")
+        probe("JN not preceded by rail movement FAIL", m, 1,
+              "not preceded by rail movement")
         m = final_manifest(sha)
         m["acts"][1]["blocks"][0]["rel_in"]["fase"][0].update(
             selesai_s=13.5)
-        probe("rail fase ends mid-JN FAIL", m, 1,
-              "over rail movement")
+        # [user 2027-01-01] boleh berlanjut di atas gambar diam
+        probe("rail movement then held still mid-JN PASS", m, 0, "")
         m = final_manifest(sha)
         m["acts"][1]["blocks"][0]["onset_s"] = 13.0
         probe("destination onset after JN onset FAIL", m, 1,

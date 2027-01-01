@@ -4,12 +4,14 @@
 Input JSON: {"states": [{"id": str, "kind": "map|still|data-sheet|rel|quote",
   "block": str, "act_boundary": bool, "heaviest": bool,
   "quote_hold_s": 7.0,
+  "kutipan": {"vonis_tahan": str, "tahan_detik": number} (optional),
   "silence_s": number (optional), "quote_verified": bool (quote only)}]}
 FAIL: unknown kind, missing block, block change without an
 intervening rel state, quote away from an act boundary, quote
-unverified or hold other than 7s, silence other than exactly 3s
+unverified or hold other than 7s (or than kutipan.tahan_detik when
+kutipan.vonis_tahan is filled [Skipper 2027-01-01]), silence other than exactly 3s
 or away from boundary/heaviest, mistyped flags, empty sequence.
-WARN [TEST]: rel -> data-sheet (block-opening verdict pending).
+WARN: rel -> data-sheet (opener order is timeline then still).
 Exit 0 pass (WARN allowed), 1 FAIL, 2 cannot run. Quote at heaviest
 punch only = [TEST pending Skipper] WARN, never holds the gate.
 """
@@ -55,8 +57,8 @@ def main() -> int:
             if flag in st and not isinstance(st[flag], bool):
                 fails.append(f"{sid}: flag {flag} not boolean")
         if prev_kind == "rel" and kind == "data-sheet":
-            warns.append(f"{sid}: rel -> data-sheet; block-opening "
-                         "verdict pending [TEST]")
+            warns.append(f"{sid}: rel -> data-sheet; opener order is timeline "
+                         "then still (rel-timeline-rules)")
         prev_kind = kind
         if kind == "rel":
             rel_since = True
@@ -79,10 +81,20 @@ def main() -> int:
             if st.get("quote_verified") is not True:
                 fails.append(f"{sid}: unverified quote on screen")
             hold = st.get("quote_hold_s")
+            want = 7.0
+            kut = st.get("kutipan")
+            if isinstance(kut, dict):
+                vonis = kut.get("vonis_tahan")
+                tahan = kut.get("tahan_detik")
+                if isinstance(vonis, str) and vonis.strip() \
+                        and isinstance(tahan, (int, float)) \
+                        and not isinstance(tahan, bool) \
+                        and math.isfinite(tahan) and tahan > 0:
+                    want = tahan
             if not isinstance(hold, (int, float)) \
                     or isinstance(hold, bool) or not math.isfinite(hold) \
-                    or abs(hold - 7.0) > 0.05:
-                fails.append(f"{sid}: quote hold {hold!r} != locked 7s")
+                    or abs(hold - want) > 0.05:
+                fails.append(f"{sid}: quote hold {hold!r} != {want:g}s")
         silence = st.get("silence_s") or 0
         if not isinstance(silence, (int, float)) or isinstance(silence, bool) or not math.isfinite(silence) \
                 or silence < 0:

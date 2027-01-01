@@ -1,5 +1,11 @@
 # Changelog — assembly-and-delivery
 
+## [2.20.8] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; disetujui user 2027-01-01.
+- What: JN boleh berlanjut di atas gambar diam bila didahului gerak rel; kutipan diteruskan ke states.
+- Why: keputusan 10 dan 13.
+
 ## [2.20.7] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

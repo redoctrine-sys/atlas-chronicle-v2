@@ -201,8 +201,10 @@ hold, NOT MEASURED is never PASS.
   never overlaps VO, and a quote `fase` overlaps only the hidden
   quote-card line. A script without Blok headings leaves block/Rel
   mapping NOT MEASURED.
-- [LOCKED 2026-12-23 17:40] The block summary (JN) is spoken over
-  rail movement, not over a still. JN lines are ordinary manifest
+- [LOCKED 2026-12-23 17:40; revised by the user 2027-01-01] The block
+  summary (JN) starts on rail or match-zoom movement; after that
+  movement it may continue over the held still. A summary over a still
+  with no preceding movement is refused. JN lines are ordinary manifest
   `lines` entries (text, VO file, onset, duration) and are
   subtitled like any line. Placement (01 template, enforced in
   code): the JN summary stays the **last line of the finished

@@ -7,7 +7,7 @@ which FAIL as NOT MEASURED / false claim. Feel is Skipper's eye.
 
 | # | Item | Runner | Pass condition |
 |---|---|---|---|
-| 1 | Move declared per beat | MANUAL | centre, zoom factor, move kind, trigger word in shot data; no region/tactical category in new data [LOCKED 2026-12-25] |
+| 1 | Move declared per beat | MANUAL | centre, numeric `zoom.dari_km`/`ke_km` [disetujui Skipper 2027-01-01], move kind, trigger word in shot data; no region/tactical category in new data [LOCKED 2026-12-25] |
 | 2 | Zoom depth vs base | MANUAL | upscale softness declared, not hidden; 5–8x/3840 px figures WARN only [TEST] |
 | 3 | Empty map duration | MANUAL | principle [LOCKED 2026-12-24]; >3 s warn, >6 s written reason [TEST numbers pending Skipper] |
 | 4 | One slow move | MANUAL | one move per transition, zoom on place word, still on event word [TEST] |

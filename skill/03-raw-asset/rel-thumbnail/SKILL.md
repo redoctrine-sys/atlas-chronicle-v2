@@ -9,6 +9,7 @@ Two lanes:
 
 - **Creator** — `creator/rel-thumbnail-rules.md`, the single
   canonical home for Rel Thumbnail rules.
+  Komposit: `creator/scripts/gabung_cover.py` (`--font`, `--out`).
 - **Review/QC** — `review-qc/review-checklist.md`.
 - `result/` grouped specific: `background/`, `wash/`, `font/`
   hold the locked working layers, `gabungan/` the multiplied

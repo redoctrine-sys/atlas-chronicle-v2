@@ -37,6 +37,18 @@ CASES = [
         {"id": "q", "kind": "quote", "block": "B1",
          "act_boundary": True, "quote_hold_s": 7.0, "quote_verified": True,
          "quote_hold_s": 4.0}]}, 1),
+    *[(name, {"states": [
+        {"id": "q", "kind": "quote", "block": "B1", "act_boundary": True,
+         "quote_verified": True, "quote_hold_s": hold, "kutipan": kut}]}, want)
+      for name, hold, kut, want in (
+          ("quote-hold-verdict", 5.0,
+           {"vonis_tahan": "Skipper", "tahan_detik": 5.0}, 0),
+          ("quote-hold-no-verdict", 5.0, {"tahan_detik": 5.0}, 1),
+          ("quote-hold-blank-verdict", 5.0,
+           {"vonis_tahan": " ", "tahan_detik": 5.0}, 1),
+          ("quote-hold-verdict-mismatch", 4.0,
+           {"vonis_tahan": "Skipper", "tahan_detik": 5.0}, 1),
+          ("quote-hold-verdict-only", 5.0, {"vonis_tahan": "Skipper"}, 1))],
     ("silence-wrong-length", {"states": [
         {"id": "a", "kind": "rel", "block": "B1",
          "act_boundary": True, "silence_s": 10.0}]}, 1),

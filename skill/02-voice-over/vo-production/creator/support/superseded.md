@@ -11,3 +11,5 @@
 - "Rel gives ~4.2 s after a JN summary" inside the lock → JN
   spoken over the rail move; measured durations re-taken after
   the batch, not locked (2026-12-26).
+- Episode 2 plain `[NAPAS]` value "TEST pending Skipper" → 1.8 s for
+  every plain `[NAPAS]` (2027-01-01, approved by Skipper).

@@ -1,5 +1,11 @@
 # Changelog — effects
 
+## [1.7.4] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; persetujuan Skipper 2027-01-01.
+- What: state-rules/checklist: rangkuman di atas still beku sah bila didahului gerak rail/match-zoom; urutan pembuka blok timeline lalu still (durasi TEST); tahan kutipan 7 dtk kecuali vonis blok; state_check.py menghormati `kutipan.vonis_tahan` + `kutipan.tahan_detik`, dengan fixture.
+- Why: menutup konflik dengan aturan 04/03.
+
 ## [1.7.3] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31 (audit kode, kelompok D).

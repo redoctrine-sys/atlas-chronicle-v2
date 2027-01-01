@@ -139,7 +139,7 @@ def baca_penanda(isi, napas_dtk):
             return float(m.group(1).replace(",", ".")), "silence"
         if napas_dtk is None:
             sys.exit("[NAPAS] polos tanpa --napas-dtk: durasi napas polos tidak punya default "
-                     "(2,5 dtk hanya milik episode 1) — tetapkan --napas-dtk eksplisit [TEST pending Skipper]")
+                     "(2,5 dtk hanya milik episode 1) — tetapkan --napas-dtk eksplisit (episode 2 = 1,8)")
         return napas_dtk, "breath"
     if re.match(r"(?i)^NAPAS\b", s):
         sys.exit(f"penanda tidak terbaca: [{s}] — bentuk sah: [NAPAS] atau [NAPAS — hening <n> s]")
@@ -557,7 +557,7 @@ def main():
     ap.add_argument("--bahasa", required=True, help="episode language, explicit (e.g. en); no default")
     ap.add_argument("--speed", type=int, required=True, help="locked speed on the tts CLI scale 1-200; explicit, no default")
     ap.add_argument("--napas-dtk", type=float,
-                    help="duration of a plain [NAPAS] marker, seconds; NO default (2.5 was episode 1 only) — required when plain [NAPAS] appears [TEST pending Skipper]")
+                    help="duration of a plain [NAPAS] marker, seconds; NO default (2.5 was episode 1 only) — required when plain [NAPAS] appears; episode 2 = 1.8 [LOCKED Skipper 2027-01-01]")
     ap.add_argument("--jeda-antarunit", type=float,
                     help="designed gap between units, seconds [TEST pending Skipper, e.g. 0.50 candidate]; no default — unset means no inter-unit gap in the timing ruler")
     ap.add_argument("--jeda-antarunit-asal", default="")
@@ -783,7 +783,7 @@ def main():
                                                              else "belum ditetapkan — tanpa jeda antarunit")},
         "napas_dtk": {"nilai": napas_dtk,
                       "asal": "tidak ditetapkan (tanpa [NAPAS] polos, atau belum dipilih) [TEST pending Skipper]"
-                              if napas_default else "argumen --napas-dtk [TEST pending Skipper]"},
+                              if napas_default else "argumen --napas-dtk"},
         "hanya_id": hanya_id,
         "target_pace": {
             "nilai": a.target_pace,

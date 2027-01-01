@@ -2,6 +2,18 @@
 
 
 
+## [1.48.10] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; disetujui user 2027-01-01.
+- What: deklarasi data mencatat kutipan.
+- Why: keputusan 10 dan 13.
+
+## [1.48.9] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; persetujuan Skipper 2027-01-01.
+- What: camera-rules/checklist: gerak dideklarasikan sebagai zoom km (`dari_km`/`ke_km`) + jenis gerak; adapter_04_05 meneruskan `kutipan` ke state kutipan.
+- Why: selaras `frame_km` wajib numerik dan state_check.
+
 ## [1.48.8] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

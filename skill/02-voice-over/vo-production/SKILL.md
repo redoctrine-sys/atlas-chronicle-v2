@@ -61,7 +61,8 @@ This file holds only procedure and gates; rules are not copied here.
 
 `--bahasa` and `--speed` are required and explicit (no defaults).
 `--napas-dtk` has no default (2.5 s was episode 1 only) and is
-required when plain `[NAPAS]` appears [TEST pending Skipper].
+required when plain `[NAPAS]` appears; episode 2 = 1.8
+[LOCKED, disetujui Skipper 2027-01-01].
 `--jeda-antarunit <s>` records the inter-unit gap candidate in
 the ruler [TEST pending Skipper]; unset = no inter-unit gap.
 

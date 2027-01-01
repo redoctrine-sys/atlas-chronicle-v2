@@ -61,7 +61,7 @@ def warp_panel(im, anchor, scale, target_anchor, size):
         # panel lalu dipotong: hasil sama, piksel dihitung 2 bukan 20 juta
         sx, sy = im.width / nw, im.height / nh
         canvas.paste(im.convert("RGBA").resize(
-            (x1 - x0, y1 - y0), Image.LANCZOS,
+            (x1 - x0, y1 - y0), Image.BILINEAR,
             box=((x0 - ox) * sx, (y0 - oy) * sy,
                  (x1 - ox) * sx, (y1 - oy) * sy)), (x0, y0))
     return canvas

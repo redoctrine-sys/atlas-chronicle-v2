@@ -372,9 +372,8 @@ def render_opsi_c(base_rgb, areas, frame_km, resep=RESEP_TERKUNCI,
                  slice(kolom[0], kolom[-1] + 1))
         bagian = rgba[kotak]
         alpha = (bagian[..., 3:4] / 255.0)
-        out = frame.copy()
-        out[kotak] = frame[kotak] * (1 - alpha) + bagian[..., :3] * alpha
-        return out
+        frame[kotak] = frame[kotak] * (1 - alpha) + bagian[..., :3] * alpha
+        return frame
 
     frame = komposit(frame, "sungai-jalan", jalan_rgba)
     audit_label = []

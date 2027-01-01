@@ -783,7 +783,7 @@ def render_sekuens_mp4(beat, akar, out_mp4, mode_uji=False):
             ["-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
              "-s", "1920x1080", "-framerate", str(FPS), "-i", "-",
              "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
-             "-preset", "medium", out_mp4], "sekuens") as tulis:
+             "-preset", "veryfast", out_mp4], "sekuens") as tulis:
         beku = LayarBeku()
         for t, frame, inf in render_sekuens(
                 sek, akar, mode_uji=bakar):
@@ -1069,7 +1069,7 @@ def _tulis_mp4(frames, out_mp4, nama):
              "-s", "%dx%d" % (LEBAR_FRAME, TINGGI_FRAME),
              "-framerate", str(FPS_KANONIK), "-i", "-",
              "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
-             "-preset", "medium", out_mp4], nama) as tulis:
+             "-preset", "veryfast", out_mp4], nama) as tulis:
         beku = LayarBeku()
         for frame in frames:
             tulis(beku(frame).tobytes())

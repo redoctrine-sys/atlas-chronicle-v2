@@ -1374,6 +1374,12 @@ def tata_furniture(labels, span_deg, frame_km, pins=None,
 
 
 _SPRITE_CACHE = {}
+_BUKA_CACHE = {}
+
+def _buka_rgba(path):
+    if path not in _BUKA_CACHE:
+        _BUKA_CACHE[path] = Image.open(path).convert("RGBA")
+    return _BUKA_CACHE[path].copy()
 
 
 def _sorot(im):
@@ -1649,7 +1655,7 @@ def _warp_membesar(im, anchor, scale, target, ukuran):
     y0 = anchor[1] * r - target[1] / scale * r
     kotak = (round(x0), round(y0),
              round(x0 + cw), round(y0 + ch))
-    crop = im.crop(kotak).resize(ukuran, Image.LANCZOS)
+    crop = im.crop(kotak).resize(ukuran, Image.BILINEAR)  # Kowalski auto: Lanczos per frame terlalu lambat render penuh
     sumber = im.getchannel("A") if im.mode == "RGBA" \
         else Image.new("L", im.size, 255)
     # Coverage: crop keluar panel = alpha 0, BUKAN padding
@@ -1660,7 +1666,7 @@ def _warp_membesar(im, anchor, scale, target, ukuran):
     # Alpha sumber DIPERTAHANKAN (garis sungai); menimpanya
     # dengan cakupan = layer penuh selayar (frame abu-biru
     # detik 23, cacat Skipper 2026-12-28).
-    alpha = sumber.crop(kotak).resize(ukuran, Image.LANCZOS)
+    alpha = sumber.crop(kotak).resize(ukuran, Image.BILINEAR)
     hasil = crop.convert("RGBA")
     hasil.putalpha(alpha)
     return hasil
@@ -1753,11 +1759,11 @@ def komposit_panel(sumber, panel, i, frac, span, target,
             tepi = qc_tepi_panel(cov)
         al = cov[..., None]
         if rgba_sumber:
-            hasil = hasil * (1 - al) + arr * al
+            hasil *= (1 - al); hasil += arr * al
         else:
             a = al * (arr[..., 3:4] / 255.0)
-            hasil[..., :3] = hasil[..., :3] * (1 - a) \
-                + arr[..., :3] * a
+            hasil[..., :3] *= (1 - a)
+            hasil[..., :3] += arr[..., :3] * a
             hasil[..., 3:4] = 255.0
     return hasil, tepi
 
@@ -2007,7 +2013,7 @@ def _layer_world_furniture(beat, panel, e, span, ukuran, path,
                     kotak.setdefault("label", []).append(
                         {"nama": teks, "jenis": "laut", "rect": r})
         if wf.get("kompas"):
-            kom = Image.open(path(wf["kompas"])).convert("RGBA")
+            kom = _buka_rgba(path(wf["kompas"]))
             kom.thumbnail((150, 150), Image.LANCZOS)
             if a < 1:
                 kom.putalpha(kom.split()[3].point(
@@ -2118,8 +2124,8 @@ def _validasi_banner_sekuens(beat, panel, path, ukuran):
             raise ValueError(
                 "banner %r wajib layer1+layer2 dua layer "
                 "[LOCKED 2026-12-27 19:24]" % pihak)
-        l1 = Image.open(path(b["layer1"])).convert("RGBA")
-        l2 = Image.open(path(b["layer2"])).convert("RGBA")
+        l1 = _buka_rgba(path(b["layer1"]))
+        l2 = _buka_rgba(path(b["layer2"]))
         if l1.size != l2.size:
             raise ValueError(
                 "banner %r layer1/layer2 kanvas beda "

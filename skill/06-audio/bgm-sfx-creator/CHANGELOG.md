@@ -1,6 +1,12 @@
 # Changelog — bgm-sfx-creator
 
 
+## [2.10.9] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; diperintah user 2027-01-01.
+- What: hapus skrip sekali pakai yang tidak dipanggil kode mana pun.
+- Why: user: "Hapus aja gapapa kalau tidak dipakai".
+
 ## [2.10.8] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

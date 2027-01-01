@@ -1679,3 +1679,5 @@ Kesalahan yang melahirkan aturan ini ada di
   menyebut raja Armenia atau Hetum.
 - "armenia" = Armenia Raya yang dihitung juru tulis Mongol (luas
   perkiraan). Titiknya tidak pernah dipindah ke Kilikia.
+
+> Catatan 2027-01-01: skrip sekali pakai yang disebut di berkas ini (`buat_sheet_font_style_map.py`, `buat_sheet_map_rapat.py`) sudah dihapus atas perintah Skipper; ambil dari riwayat git bila perlu.

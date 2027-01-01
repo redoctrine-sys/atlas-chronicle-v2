@@ -269,3 +269,5 @@ Tabel penunjuk, tidak membuat kunci baru.
 | Label peta T-02/T-03 | gugur atau tidak: [TEST pending Skipper] | §1 |
 
 [SUPERSEDED] Alegreya untuk legend (T-10) dan permukaan model Opus; ukuran subtitle 24 px/40 px di `scripts/subtitle_plakat.py` (skrip bentuk plakat v1, bukan jalur burn-in ep2+). Alegreya sendiri TIDAK basi: masih dipakai subtitle dan chip.
+
+> Catatan 2027-01-01: skrip sekali pakai yang disebut di berkas ini (`buat_sheet_opus.py`) sudah dihapus atas perintah Skipper; ambil dari riwayat git bila perlu.

@@ -194,3 +194,5 @@ measurements and degrade to NOT MEASURED under plain python3.
 Everything else missing is Optional [TEST] and installs only when
 its trial runs — the heavy ones (WhisperX/Silero pull torch) are
 deliberately not pre-installed.
+
+> Catatan 2027-01-01: skrip sekali pakai yang disebut di berkas ini (`buat_sheet_base_bersih.py`, `buat_sheet_map_rapat.py`, `build_audio_v4.py`) sudah dihapus atas perintah Skipper; ambil dari riwayat git bila perlu.

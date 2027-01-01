@@ -189,3 +189,5 @@ Dijalankan tangan untuk membuat lembar bukti; tidak ada gate yang
 memakainya (dicatat 2026-12-30): `buat_bukti_renderer_opsi_c.py`,
 `buat_sheet_bukti_panel_dem.py` (03 environment),
 `buat_contact_sheet_rel.py`, `compare_frames.py` (08 video-qa).
+
+> Catatan 2027-01-01: skrip sekali pakai yang disebut di berkas ini (`buat_sheet_bukti_panel_dem.py`, `build_audio_v4.py`) sudah dihapus atas perintah Skipper; ambil dari riwayat git bila perlu.

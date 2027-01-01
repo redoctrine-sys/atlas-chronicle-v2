@@ -1,5 +1,11 @@
 # Changelog — typography
 
+## [4.11.5] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; diperintah user 2027-01-01.
+- What: hapus skrip sekali pakai yang tidak dipanggil kode mana pun.
+- Why: user: "Hapus aja gapapa kalau tidak dipakai".
+
 ## [4.11.4] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

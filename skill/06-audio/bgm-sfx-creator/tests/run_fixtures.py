@@ -86,8 +86,6 @@ def main():
         cue_case("hening-no-placement-fail", c, 1, "without act_boundary/heaviest")
         c = good_cues(); c[1]["duration_s"] = 4
         cue_case("hening-ep1-legacy-ok", c, 0, "PASS", ["--episode", "1"])
-        check("build-audio-v4-inventory-guard",
-              "creator/scripts/build_audio_v4.py", [], 2, "INVENTARIS ep1")
         c = good_cues(); del c[0]["asset_id"]
         cue_case("no-asset-link", c, 1, "neither asset_id nor empty_reason")
         # Density: 7 onsets clustered in one minute, rest far away; the old

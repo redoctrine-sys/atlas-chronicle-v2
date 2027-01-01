@@ -240,3 +240,5 @@ border bersama tinta gelap netral. Jangan render basis lama.
   following terrain/canals, gradient edge — geometric
   circle/oval flood prohibited.
 - Label kaya 23-24 di zoom menengah/dekat → 12-24 → 2026-12-31.
+
+> Catatan 2027-01-01: skrip sekali pakai yang disebut di berkas ini (`buat_sheet_base_bersih.py`, `buat_sheet_map_rapat.py`) sudah dihapus atas perintah Skipper; ambil dari riwayat git bila perlu.

@@ -764,11 +764,19 @@ class Adapter:
 
     def areas(self, kode, beat, panel, asal):
         mask = beat.get("mask") or []
-        if not mask:
-            return []
         wash = {w.get("negara"): w for w in
                 (beat.get("deklarasi_warna") or {}).get("wash")
                 or [] if isinstance(w, dict)}
+        tanpa = ", ".join(str(n) for n in wash if n not in mask)
+        if not mask:
+            if tanpa:
+                self.report["warnings"].append(
+                    f"{kode}: wash {tanpa} tidak digambar: mask[] kosong")
+            return []
+        if tanpa:
+            raise TolakBeat(
+                f"{kode}: wash {tanpa} tanpa mask[]; "
+                "wash yang direncanakan tidak boleh hilang diam-diam")
         refs = {mr.get("negara"): mr for mr in
                 beat.get("mask_ref") or []
                 if isinstance(mr, dict)}

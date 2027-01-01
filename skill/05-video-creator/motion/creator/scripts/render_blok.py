@@ -311,6 +311,8 @@ class Episode:
         kurang += ["adapter 05: " + x for x in
                    list(rep.get("ditolak") or [])
                    + list(rep.get("unmapped") or [])]
+        for x in peringatan_wash(rep):
+            print("  ! %s adapter 05: %s" % (kode_blok(n), x))
         for b in json.loads(beat.read_text(encoding="utf-8"))["beats"]:
             for f in sorted(berkas_beat(b)):
                 if pointer(f):
@@ -318,6 +320,12 @@ class Episode:
                                   "`git lfs pull`" % (
                                       b["kode"], pathlib.Path(f).name))
         return kurang, tertahan, beat
+
+
+def peringatan_wash(rep):
+    """Peringatan adapter soal wash yang tidak akan digambar."""
+    return [x for x in rep.get("warnings") or []
+            if "tidak digambar: mask[]" in x]
 
 
 def ringkas(x, n=6):

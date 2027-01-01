@@ -2,6 +2,14 @@
 
 
 
+## [1.48.13] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; diminta user 2027-01-01.
+- What: adapter menolak beat yang `mask[]`-nya terisi tetapi ada negara di `deklarasi_warna.wash` yang tidak masuk. `mask[]` kosong tetap jalan (S9), sekarang diperingatkan dengan nama negara, dan render_blok menampilkannya.
+- Why: wash yang direncanakan hilang tanpa pesan.
+- Cara: ditemukan saat memeriksa laporan wash prolog yang tidak digambar. Prolog itu dirender skrip di luar repo, jadi perubahan ini baru berlaku bila prolog lewat render_blok.
+- Periksa: `python skill/05-video-creator/motion/tests/test_plan_ke_beat.py`.
+
 ## [1.48.12] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

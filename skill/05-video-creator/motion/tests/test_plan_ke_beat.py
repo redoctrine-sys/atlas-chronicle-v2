@@ -47,7 +47,35 @@ def assets_locked(assets):
     return out
 
 
+def cek_wash_tanpa_mask():
+    """Wash yang dideklarasikan tanpa mask ditolak, bukan dibuang diam-diam."""
+    plan, vo, assets = muat()
+    beat = next(b for b in plan["beats"] if b["kode"] == "P-02")
+    wash = beat["deklarasi_warna"]["wash"]
+    asal = list(beat["mask"])
+    # negara ber-wash tidak ada di mask[]
+    wash.append(dict(wash[0], negara="england"))
+    beats, report = pb.konversi(plan, vo, assets, mode="uji")
+    assert "P-02" not in [b["kode"] for b in beats]
+    assert any("P-02" in d and "england" in d and "tanpa mask" in d
+               for d in report["ditolak"]), report["ditolak"]
+    # mask[] kosong sama sekali: beat tetap jalan (S9), negaranya disebut
+    del wash[-1]
+    beat["mask"] = []
+    beats, report = pb.konversi(plan, vo, assets, mode="uji")
+    assert "P-02" in [b["kode"] for b in beats], report["ditolak"]
+    assert any("P-02" in w and asal[0] in w and "tidak digambar" in w
+               for w in report["warnings"]), report["warnings"]
+    # render_blok meneruskan peringatan itu, hanya yang soal wash
+    import render_blok
+    report["warnings"].append("P-02: peringatan lain")
+    tampil = render_blok.peringatan_wash(report)
+    assert len(tampil) == 1 and asal[0] in tampil[0], tampil
+    print("PASS wash tanpa mask")
+
+
 def main():
+    cek_wash_tanpa_mask()
     plan, vo, assets = muat()
     # --- mapping contoh prolog v3 mode uji ---
     beats, report = pb.konversi(plan, vo, assets, mode="uji")

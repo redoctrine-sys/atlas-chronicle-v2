@@ -12,6 +12,10 @@ Ini catatan format, bukan aturan baru.
 Letaknya: `<titipan>/<titipan_serah>/<rencana_visual>` (kunci profil),
 atau berkas mana pun lewat `--rencana`.
 
+Contoh nyata (episode 2) ada di repo ini:
+`reference/alat-contoh-episode-02/MALAM-20261230/RENCANA-VISUAL.json`.
+Baca sebelum menulis yang baru.
+
 ## Cara menulisnya
 
 1. Naskah sudah terkunci, baris berkode (`- **B5-01** [TAHUN: 1258] — …`),

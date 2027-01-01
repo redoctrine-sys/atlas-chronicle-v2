@@ -1,5 +1,11 @@
 # Changelog — rel-thumbnail
 
+## [1.4.2] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; diminta user 2027-01-01.
+- What: rapikan temuan check_ownership (satu rumah per aturan, folder result/). Isi aturan tidak berubah.
+- Why: permintaan user.
+
 ## [1.4.1] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

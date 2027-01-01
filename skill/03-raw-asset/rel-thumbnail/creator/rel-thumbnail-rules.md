@@ -32,12 +32,8 @@ lalu tambah 1 folder yaitu gabungan"). The same copies also sit in rel-timeline/
   letter by letter); background and wash map stay the locked
   layers. Code in `creator/`, images in `result/`.
 
-- [LOCKED Skipper 2026-12-27, lane A rescan] Rel dikecualikan
-  palet v4: layer parchment/wash/font Rel terkunci 2026-12-26
-  tidak di-regenerate/di-regrade ke resep base map palet v4
-  (environment §1L berlaku untuk base map world/zoom kontinu,
-  bukan permukaan Rel). Inventaris per beat mendeklarasikan
-  palet Rel sebagai `rel-terkunci-dikecualikan-palet-v4`.
+- [LOCKED Skipper 2026-12-27] Rel dikecualikan palet v4. Aturan lengkapnya:
+  `../../rel-timeline/creator/rel-timeline-rules.md`.
 
 ## Kapan dipakai (lane A + Opus review 2026-12-26)
 

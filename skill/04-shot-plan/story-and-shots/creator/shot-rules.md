@@ -201,7 +201,7 @@ Semua bagian di berkas ini berlaku; yang sudah diganti ada di
 
   G-SHOT item 24 WARNs on missing `fungsi_kalimat`/`keluarga_data`
   and on a table mismatch without `alasan_visual`; it does not hold
-  the gate. [LOCKED Skipper 2026-12-28 18:33 WIB "Iya boleh gitu. Lalu juga kartu tokoh selalu generate baru ketika tokoh berbeda namun konsisten di sepanhan video dengan kartu yang sama. Acuan qcnya adalah style dama dengan yang kita kunci. Begituoun dengan family tree"]
+  the gate. [LOCKED Skipper 2026-12-28 18:33 WIB; kutipan vonis: data-sheets rules]
   Kartu tokoh beat = tokoh penting pertama diperkenalkan;
   kartu di-generate baru per tokoh dan tokoh yang sama memakai
   kartu yang sama sepanjang video (beat menyatakan

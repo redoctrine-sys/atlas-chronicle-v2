@@ -630,7 +630,7 @@ Vonis persis: "Aturannya juga. Penggunaan banner type harus udah checklist denga
 - Set 87 file banner kain tetap UJI; aturan ini mengunci pemakaian
   dan konsistensinya, bukan mengunci set asetnya.
 
-## Superseded — aturan troop 19:02-19:03 direvert
+## Superseded (banner-label) — aturan troop 19:02-19:03 direvert
 
 Vonis Skipper 2026-12-28 19:12 WIB persis: "Revert kedua
 aturan troop ini". Tinggi banner kain 195px dan titik awal

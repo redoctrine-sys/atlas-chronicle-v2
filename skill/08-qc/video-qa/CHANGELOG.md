@@ -1,5 +1,17 @@
 # Changelog — video-qa
 
+## [1.26.10] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; disetujui user 2027-01-01.
+- What: bingkai putih sudut tidak dituntut untuk episode 2 dan seterusnya.
+- Why: keputusan user.
+
+## [1.26.9] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: audit_shotplan_qc: semua temuan gate_aturan dihitung LOCKED (ERROR, bukan WARN).
+- Why: sisa audit yang baru sebagian beres.
+
 ## [1.26.8] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

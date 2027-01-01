@@ -1007,7 +1007,7 @@ def check_furniture(k, b, fails, warns, held, stage):
                          "[TEST]) [TEST: warns, does not hold gate]")
 
 def _cek_tabrakan_banner_gate04(k, pihak, banner, assets,
-                                fails, warns):
+                                fails, warns, stage="sheet", held=None):
     """Anti-tabrakan warna kain banner kain di gate 04.
 
     B2 review ulang Sonnet 2026-12-28: cek yang sama
@@ -1039,9 +1039,18 @@ def _cek_tabrakan_banner_gate04(k, pihak, banner, assets,
                      f"gate 04: banner_layers tidak "
                      f"terimpor ({e})")
         return
+    basis = (skill.parent, skill, skill / "03-raw-asset")
     tabrak, terukur, alasan = cek_tabrakan_file(
-        refs[0], refs[1], banner.get("bentuk"),
-        basis=(skill.parent, skill, skill / "03-raw-asset"))
+        refs[0], refs[1], banner.get("bentuk"), basis=basis)
+    # file ada tapi belum di-pull (pointer LFS): di render = HELD, bukan lolos
+    if not terukur and stage == "render" and held is not None and any(
+            p.is_file() and p.read_bytes()[:40].startswith(
+                b"version https://git-lfs")
+            for r in refs for p in [pathlib.Path(str(r))]
+            + [b / str(r) for b in basis]):
+        held.append(f"{k}: pasukan {pihak!r} banner anti-tabrakan NOT "
+                    f"MEASURED, layer masih pointer LFS ({alasan})")
+        return
     if tabrak:
         fails.append(f"{k}: pasukan {pihak!r} banner "
                      + "; ".join(tabrak)
@@ -1235,7 +1244,7 @@ def check_lane_a(k, b, stage, fails, warns, held,
                                      "vonis Skipper 2026-12-28 "
                                      "18:42)")
                 _cek_tabrakan_banner_gate04(
-                    k, pihak, banner, assets, fails, warns)
+                    k, pihak, banner, assets, fails, warns, stage, held)
                 if not (p.get("unit_id") or p.get("unit") or p.get("pemimpin")):
                     fails.append(f"{k}: pasukan {pihak!r} banner tanpa identitas unit (unit_id/unit/pemimpin wajib agar konsistensi episode bisa dicek, vonis 16:44)")
                 if not (p.get("negara") or p.get("induk") or pihak):

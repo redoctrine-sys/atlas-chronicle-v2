@@ -20,7 +20,8 @@ perbaikan 31 Des. Diminta user 2026-12-31. Pemeriksa:
 
 Field rencana/tambalan untuk alat: `jejak` = [{dari:[jenis,nama,lonlat], ke, kata}]
 (jenis: kota-utama atau wilayah-naskah yang disebut VO), `kartu_peta`, `sungai_padam`,
-`peta.jalan_sorot`, `tanpa_kota`.
+`peta.jalan_sorot`, `tanpa_kota`. Skema lengkap rencana dan tambalan:
+`creator/support/rencana-visual.md`.
 
 Kartu tokoh tanpa halo dijaga perender. Aturan yang sengaja tidak dipakai di
 satu beat dicatat: `"pengecualian_model": {"<aturan>": "<alasan>"}`.

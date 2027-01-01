@@ -74,7 +74,14 @@ def validasi(data):
     for i, c in data["kartu"].items():
         if not c.get("nama") or not c.get("tampil"):
             galat.append("kartu %s: nama/tampil wajib" % i)
+        # varian "tampil" boleh membawa field-nya sendiri
+        for f in ("sub", "warna") + (("w",) if "x" in c and "y" in c else ()):
+            if f not in c and not all(f in v for v in c.get("tampil") or [{}]):
+                galat.append("kartu %s: %s wajib" % (i, f))
     for i, r in data["relasi"].items():
+        for f in ("kartu", "dari", "warna", "tebal", "putus", "jalur"):
+            if f not in r:
+                galat.append("relasi %s: %s wajib" % (i, f))
         for a in r.get("kartu", []) + r.get("kartu_lain", []):
             if a not in data["kartu"]:
                 galat.append("relasi %s: kartu tak dikenal %s" % (i, a))
@@ -84,7 +91,8 @@ def validasi(data):
     if not isinstance(data.get("header"), dict):
         galat.append("data pohon: header wajib dict (boleh kosong)")
     for nama, k in data["keadaan"].items():
-        for kunci in ("judul", "subjudul", "tahun", "warna_rumah", "sorot"):
+        for kunci in ("judul", "subjudul", "tahun", "warna_rumah", "sorot",
+                      "kartu", "relasi"):
             if kunci not in k:
                 galat.append("keadaan %s: %s wajib" % (nama, kunci))
         for a in k.get("kartu", []):

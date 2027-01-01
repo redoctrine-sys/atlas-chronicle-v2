@@ -1913,11 +1913,10 @@ def preflight_plan(plan_path, segmen_dir, beat_paths=(),
                     baris = '%s@%s %s: %s' % (k, label, t['kode'], t['pesan'])
                     if t['kode'].endswith(PIKSEL_TAK_TERUKUR):
                         tak.append(baris)
-                    elif t['kode'] == 'SUDUT_TIDAK_PUTIH':
-                        # border putih = furniture engine v1; renderer
-                        # sah tidak menggambarnya: menunggu vonis
-                        tak.append(baris + ' [border putih ep2+ menunggu '
-                                   'vonis Skipper]')
+                    elif (t['kode'] == 'SUDUT_TIDAK_PUTIH'
+                          and plan.get('episode', 2) != 1):
+                        # [user 2027-01-01] bingkai putih hanya milik episode 1
+                        continue
                     elif t['tingkat'] == 'error':
                         fail.append(baris)
     return fail, list(dict.fromkeys(tak))

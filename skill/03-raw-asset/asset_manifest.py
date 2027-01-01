@@ -534,8 +534,8 @@ def daftar(a):
     """Tulis atau perbarui satu entri MANIFEST beserta catatannya."""
     folder = os.path.dirname(os.path.abspath(a.manifest))
     berkas = os.path.abspath(a.daftar)
-    nama = os.path.relpath(berkas, folder).replace(os.sep, "/")
-    if nama.startswith("../"):
+    nama = os.path.relpath(berkas, folder).replace("\\", "/")
+    if nama == ".." or nama.startswith("../"):
         return ["%s harus di dalam folder %s" % (a.daftar, folder)]
     # teks dicatat dengan akhir baris LF (isi repo), bukan CRLF Windows
     isi = _isi(berkas)

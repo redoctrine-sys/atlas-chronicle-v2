@@ -1,5 +1,11 @@
 # Changelog — repository root
 
+## 2027-01-01: sisa audit E30 di asset_manifest
+
+- Who: Claude Sonnet 5.6.
+- What: skill/03-raw-asset/asset_manifest.py `--daftar` menolak path di luar folder juga bila berpemisah backslash.
+- Why: sisa audit E30.
+
 ## 2026-12-31: aturan dan daftar per episode untuk buat_blok
 
 - Who: Claude Sonnet 5.6; diminta user 2026-12-31.

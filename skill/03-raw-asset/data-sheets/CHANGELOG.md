@@ -1,6 +1,12 @@
 # Changelog — data-sheets
 
 
+## [4.23.8] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: pohon_keluarga.validasi: field kartu/relasi/keadaan yang dipakai render jadi wajib.
+- Why: sisa audit yang baru sebagian beres.
+
 ## [4.23.7] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

@@ -1,5 +1,11 @@
 # Changelog — troop
 
+## [1.8.2] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: gerak_pakai.waktu_dari_kartu: spasi di ujung kata pemicu dibuang.
+- Why: sisa audit yang baru sebagian beres.
+
 ## [1.8.1] - 2026-12-31
 
 - Who: Claude Sonnet 5.6; permintaan user 2026-12-31.

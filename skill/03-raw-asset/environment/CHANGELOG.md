@@ -1,5 +1,11 @@
 # Changelog — environment
 
+## [6.48.8] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: render_panel_dem: nama berkas sementara tile unik.
+- Why: sisa audit yang baru sebagian beres.
+
 ## [6.48.7] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

@@ -184,9 +184,11 @@ def unduh_tile(tiles_dir, z, x, y):
     data = urllib.request.urlopen(req, timeout=30).read()
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise RuntimeError(f"unduhan tile {z}/{x}/{y} bukan PNG")
-    with open(p + ".part", "wb") as f:
+    # nama sementara unik: dua proses pada tile yang sama tidak bentrok
+    fd, tmp = tempfile.mkstemp(suffix=".part", dir=os.path.dirname(p) or ".")
+    with os.fdopen(fd, "wb") as f:
         f.write(data)
-    os.replace(p + ".part", p)
+    os.replace(tmp, p)
 
 
 def baca_mosaic(tiles_dir, z, tiles):

@@ -1,6 +1,12 @@
 # Changelog — story-and-shots
 
 
+## [2.41.8] - 2027-01-01
+
+- Who: Claude Sonnet 5.6.
+- What: buat_blok: napas dari profil (napas_dtk, Baghdad 1,8 dtk), nama diri utuh di subtitle, tahun di luar 1200-1399, kata pemicu hilang = KURANG, kartu data tanpa sumber = KURANG (selain episode 2). aturan_episode: profil ganda = error, tanpa profil = WARN. shotplan_check: layer banner masih pointer LFS = HELD di render.
+- Why: sisa audit yang baru sebagian beres.
+
 ## [2.41.7] - 2027-01-01
 
 - Who: Claude Sonnet 5.6.

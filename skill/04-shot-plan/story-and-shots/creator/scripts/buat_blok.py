@@ -226,7 +226,8 @@ if vom.exists():
     vom.unlink()
 r = run([sys.executable, "-X", "utf8", str(SK / "02-voice-over/vo-production/creator/scripts/vo_manifest.py"),
          "--naskah", str(NASKAH), "--vo-dir", str(rekam), "--bahasa", "en", "--speed", "88",
-         "--napas-dtk", "1.0", "--hanya-id", ",".join(ids), "--keluar", str(vom)])
+         *(["--napas-dtk", str(P["napas_dtk"])] if P.get("napas_dtk") else []),
+         "--hanya-id", ",".join(ids), "--keluar", str(vom)])
 if not vom.is_file():
     print("KURANG vo-manifest gagal:", (r.stdout + r.stderr)[-1500:]); sys.exit(1)
 VO = json.loads(vom.read_text(encoding="utf-8"))
@@ -250,6 +251,9 @@ def pakai(ref, trig, fk=None):
 def kalimat(t):
     return [s for s in re.split(r"(?<=[.?!])\s+", t) if s]
 def potongan(t, maks=62):
+    from isi_field_shotplan import nama_utuh
+    for nama in nama_utuh(t):  # nama diri tidak dipotong antar kartu
+        t = t.replace(nama, nama.replace(" ", "\x00"))
     out = []
     for kal in kalimat(t):
         cur = ""
@@ -260,7 +264,7 @@ def potongan(t, maks=62):
                 else:
                     cur = (cur + " " + w_grup).strip()
         out.append(cur)
-    return out
+    return [c.replace("\x00", " ") for c in out]
 def kartu_baris(lid):
     """[(teks, mulai, selesai)] relatif ke awal rekaman baris."""
     u = UNIT[lid]
@@ -614,7 +618,7 @@ def tahun_beat(e, lid):
         return min(r)
     if isinstance(t, int):
         return t
-    m = re.search(r"1[23]\d\d", str(t or "")) or re.search(r"1[23]\d\d", json.dumps(ROW[lid], ensure_ascii=False))
+    m = re.search(r"(?<!\d)1\d{3}(?!\d)", str(t or "")) or re.search(r"(?<!\d)1\d{3}(?!\d)", json.dumps(ROW[lid], ensure_ascii=False))
     return int(m.group()) if m else (state["tahun"] or P["tahun_baku"])
 
 def beat_still(kode, bagian, teks, e, durasi, cards, hub, ref=None):
@@ -636,7 +640,10 @@ def beat_data(kode, bagian, teks, e, durasi, cards, hub, lid):
         tebak("data %s: isi %d kata, dipotong ke 15" % (kode, len(isi.split())))
         isi = " ".join(isi.split()[:15]).rstrip(",;:") + "."
     if not d.get("sumber"):
-        tebak("data %s: fakta kartu belum punya sumber; yang dikutip hanya naskahnya sendiri" % kode)
+        if KHUSUS:
+            tebak("data %s: fakta kartu belum punya sumber; yang dikutip hanya naskahnya sendiri" % kode)
+        else:
+            KURANG.append("%s: kartu data %r tanpa sumber; isi data.sumber atau jadikan still" % (kode, judul))
     rapi = lambda t: " ".join("".join(c if c.isalnum() else " " for c in str(t).lower()).split())
     if rapi(isi) in rapi(teks):
         # gate: kartu yang hanya mengulang narasi ditolak; fakta baru tidak boleh dikarang -> jadi still
@@ -1009,7 +1016,12 @@ def beat_peta(kode, bagian, teks, e, durasi, cards, hub, lid):
     def saat(kata):
         kt = UNIT[lid].get("kata_ts") or []
         semua = [re.sub(r"[^a-z-]", "", w.lower()) for w in T[lid].split()]
-        i = next(i for i, w in enumerate(semua) if kata.lower() in w)
+        cari = [x for x in (re.sub(r"[^a-z-]", "", w) for w in str(kata).lower().split()) if x]
+        i = next((i for i in range(len(semua)) if cari and i + len(cari) <= len(semua)
+                  and all(c in semua[i + n] for n, c in enumerate(cari))), None)
+        if i is None:
+            KURANG.append("%s: kata pemicu %r tidak ada di VO baris %s" % (kode, kata, lid))
+            return 0.0
         return round(kt[i]["mulai_s"] if i < len(kt) else UNIT[lid]["durasi_dtk"] * i / len(semua), 2)
     q_s = dict(kota).get(subjek, ll)
     J = P.get("jalan")
@@ -1260,7 +1272,9 @@ WAR = (P.get("perang") or {}) if KHUSUS else {}
 PERANG = WAR.get("adegan") or {}
 def pakai_perang(baru, lama_kode):
     d = json.loads((SK / WAR["manifest"]).read_text(encoding="utf-8"))
-    lama = next(x for x in (d.get("beats") or d.get("beat")) if x["kode"] == lama_kode)
+    lama = next((x for x in (d.get("beats") or d.get("beat")) if x["kode"] == lama_kode), None)
+    if lama is None:
+        sys.exit("KURANG adegan perang %s tidak ada di %s" % (lama_kode, WAR["manifest"]))
     for k in ("kode", "baris", "vo", "vo_potongan", "durasi_detik", "subtitle_kartu", "vo_mulai_detik", "vo_sebelum"):
         if k in baru:
             lama[k] = baru[k]

@@ -187,9 +187,12 @@ episode penuh hanya atas perintah Skipper.
 **0. Mesin.** Python 3.9 ke atas dengan `numpy` dan `Pillow`, `ffmpeg`
 dan `ffprobe`, Git LFS, ruang kosong 5 GB. OpenCV hanya untuk membuat
 panel peta baru. scipy tidak wajib: bila tidak ada, `ndimage_np.py`
-menggantikannya. Aset diambil lewat LFS:
+menggantikannya. `ffmpeg` harus dengan libass
+(`skill/00-tools/TOOLS.md`). Semua pustaka (termasuk shapely, scipy,
+OpenCV, pytest) dipasang dari `requirements.txt`. Aset diambil lewat LFS:
 
 ```text
+pip install -r requirements.txt
 git lfs install
 git lfs pull
 ```
@@ -523,6 +526,9 @@ yang masih ada di folder `creator/scripts/` tetapi tidak dipakai jalur
 ini didaftar di `skill/00-tools/ENGINE-MAP.md`. Jangan memanggil atau
 menirunya.
 
+Contoh alat dan rencana dari episode 2:
+`reference/alat-contoh-episode-02/`.
+
 ## Episode baru: profil episode
 
 `buat_blok.py` membaca data episode dari satu berkas profil
@@ -531,18 +537,78 @@ Episode baru: salin profil Baghdad, ganti nilainya, hapus `khusus`.
 
 ## Bahan episode: ambil di mana [user 2026-12-31]
 
-**Episode 2 (Baghdad):** ambil di `redoctrine-sys/atlas-titipan`, cabang
-`main`. Yang dibaca `buat_blok.py --titipan <clone>`:
+**Episode 2 (Baghdad):** ambil di repo privat
+`redoctrine-sys/atlas-titipan`. **Aksesnya harus diberikan pemilik**
+(akun GitHub diundang ke repo itu). Tanpa akses, episode 2 tidak bisa
+diulang: minta dulu, jangan mengganti bahannya.
 
-| Folder di titipan | Isi |
-|---|---|
-| `dari-muse/vo-v3.0.0/`, `vo-v3.0.1/` | rekaman VO (ralat di v3.0.1 menang) |
-| `dari-muse/gambar-v3*/`, `kartu-tanpa-halo/` | still dan kartu |
-| `dari-claude/serah-terima-sonnet/MALAM-20261230/RENCANA-VISUAL.json` | rencana visual per blok |
-| `dari-muse/peta-mentah/` | tile dan sungai mentah |
+| Folder di titipan | Cabang | Isi |
+|---|---|---|
+| `dari-muse/vo-v3.0.0/`, `vo-v3.0.1/` | `main` | rekaman VO (ralat di v3.0.1 menang) |
+| `dari-muse/gambar-v3*/`, `gambar-v2.11/`, `kartu-tanpa-halo/` | `main` | still dan kartu |
+| `dari-muse/peta-mentah/`, `peta-micro/`, `bgm-sfx/` | `main` | Cliopatria, sungai, tile, denah micro, musik dan efek |
+| `dari-claude/serah-terima-sonnet/MALAM-20261230/RENCANA-VISUAL.json` | `claude/serah-terima-sonnet` | rencana visual per blok; **tidak ada di `main`** |
+
+Clone, lalu **tinggal di cabang `claude/serah-terima-sonnet`**:
+`buat_blok.py` membaca rencana visual dari berkas di folder kerja git,
+sedangkan VO dan gambar diambilnya sendiri dari `origin/main`. Riwayatnya
+besar (sekitar 3,5 GB).
+
+```text
+git clone https://github.com/redoctrine-sys/atlas-titipan <titipan>
+git -C <titipan> checkout claude/serah-terima-sonnet
+```
 
 Jangan buat ulang bahan yang sudah ada di sana: suara dan wajah bisa
 berubah.
+
+### Menyiapkan folder kerja episode 2
+
+`<kerja>` di luar repo. Jalankan di Git Bash atau shell POSIX dari akar
+repo ini (jangan PowerShell: `>` di sana merusak berkas biner).
+
+```text
+K=<kerja>
+T=<titipan>
+mkdir -p "$K/clio" "$K/peta/dari-muse/peta-mentah" "$K/muse-v2" "$K/audio"
+cp skill/01-script/script-forge/result/20261230-baghdad-script-forge-script-v3.0.0.md "$K/naskah-v3.md"
+git -C "$T" cat-file blob origin/main:dari-muse/peta-mentah/cliopatria.geojson.zip > "$K/clio/cliopatria.geojson.zip"
+python -m zipfile -e "$K/clio/cliopatria.geojson.zip" "$K/clio"
+git -C "$T" cat-file blob origin/main:dari-muse/peta-mentah/ne_10m_rivers_lake_centerlines.zip > "$K/peta/dari-muse/peta-mentah/ne_10m_rivers_lake_centerlines.zip"
+git -C "$T" cat-file blob origin/main:dari-muse/peta-micro/micro-20-baghdad-v2-UJI.png > "$K/muse-v2/micro-20-baghdad-v2-UJI.png"
+python -X utf8 skill/06-audio/bgm-sfx-creator/creator/scripts/unduh_audio.py --keluar "$K" --titipan "$T"
+ffmpeg -f lavfi -i anullsrc=r=48000:cl=stereo -t 60 "$K/audio/senyap.wav"
+sha256sum "$K/clio/cliopatria.geojson.zip" "$K/peta/dari-muse/peta-mentah/ne_10m_rivers_lake_centerlines.zip"
+```
+
+Dua sha256 terakhir harus berawalan `20d8e38b` dan `ded71b01`
+(`MANIFEST-DATA-LUAR.md`). `unduh_audio.py` mengisi `<kerja>/audio/masuk/`
+dan keluar 1 bila ada berkas yang tidak didapat; efek suara hanya ada di
+titipan. `tiles/`, `vo/`, `gambar/`, `kerja-blok/` dibuat alat.
+
+### Urutan membuat ulang satu blok episode 2
+
+```text
+python -X utf8 skill/04-shot-plan/story-and-shots/creator/scripts/buat_blok.py <N> --kerja "$K" --titipan "$T" --unduh
+PLAN=$(cat "$K/kerja-blok/B<NN>/plan.path")
+python -X utf8 skill/05-video-creator/motion/creator/scripts/render_blok.py --naskah "$K/naskah-v3.md" --vo-dir "$K/kerja-blok/B<NN>/rekaman" --kerja "$K" --plan "$PLAN" --blok <N> --cek
+python -X utf8 skill/04-shot-plan/story-and-shots/review-qc/scripts/cek_model_blok.py "$PLAN"
+```
+
+Sesudah bersih: perintah `render_blok.py` yang sama tanpa `--cek` (lembar
+kontak), periksa, lalu `--video` hanya atas perintah Skipper. Untuk rakit
+(langkah 4 "Merender"), `<vo>` = `<kerja>/kerja-blok/B<NN>/vo-manifest.json`,
+`<rekaman>` = `<kerja>/kerja-blok/B<NN>/rekaman`, `<audio.json>` =
+`<kerja>/kerja-blok/B<NN>/audio.json`. Blok yang ada: 1–6, 8, 10–25
+(7 dan 9 memang tidak ada di naskah).
+
+`--unduh` mengambil tile DEM dari AWS. Tanpa bertanya hanya untuk daftar
+di `environment/creator/support/daftar-peta-ep2.md`; di luar itu minta
+izin user.
+
+Dua jalur: `buat_blok.py` dipakai bila ada rencana visual (naskah v3.0.0;
+baru terbukti untuk episode 2 di satu PC). Langkah 1–7 dengan shot plan
+ditulis tangan tetap berlaku untuk selain itu.
 
 **Episode lain:** bahan episode 2 hanya **contoh** susunan dan mutu,
 jangan dipakai sebagai isi. Buat rekaman, gambar, dan rencana visual
@@ -554,6 +620,32 @@ negara umum, yang bisa ditambah lewat data.
 
 ## Episode baru
 Ikuti `CHECKLIST-EPISODE-BARU.md` + `MANIFEST-DATA-LUAR.md`.
+
+Urutannya: naskah dikunci -> tabel narasi dikunci -> minta suara dan
+gambar -> data episode (pihak, kota, mask, Rel Timeline:
+`skill/03-raw-asset/rel-timeline/creator/support/data-episode/README.md`)
+-> profil episode -> rencana visual
+(`skill/04-shot-plan/story-and-shots/creator/support/rencana-visual.md`)
+-> `buat_blok.py` per blok -> cek, render, rakit, QC. Baca "Menunggu
+owner" lebih dulu: beberapa bahan belum bisa dibuat tanpa jawaban pemilik.
+
+## Menunggu owner
+
+Hanya pemilik yang tahu. Jangan ditebak dan jangan diganti diam-diam.
+
+| MENUNGGU OWNER | Yang diketahui dari repo | Pertanyaan |
+|---|---|---|
+| Akses titipan | repo privat | Siapa yang diundang, dan cara memintanya? |
+| Pembuat gambar | Model, ukuran, cara memberi acuan | diisi Muse (Skipper 2027-01-01: Muse punya akses repo penuh dan alat ini); Muse menuliskan jawabannya di sini saat pertama dipakai |
+| Gambar acuan gaya | Berkas, sha256, lisensi | diisi Muse (Skipper 2027-01-01: Muse punya akses repo penuh dan alat ini); Muse menuliskan jawabannya di sini saat pertama dipakai |
+| Suara Helio | Rekaman VO | diisi Muse (Skipper 2027-01-01: Muse punya akses repo penuh dan alat ini); Muse menuliskan jawabannya di sini saat pertama dipakai |
+| Leksikon cara baca nama | `lexicon-<seri>.tsv` | diisi Muse (Skipper 2027-01-01: Muse punya akses repo penuh dan alat ini); Muse menuliskan jawabannya di sini saat pertama dipakai |
+| Font judul | Alat dan prompt font | diisi Muse (Skipper 2027-01-01: Muse punya akses repo penuh dan alat ini); Muse menuliskan jawabannya di sini saat pertama dipakai |
+| Base war/micro | Alat, prompt, ukuran, kalibrasi | diisi Muse (Skipper 2027-01-01: Muse punya akses repo penuh dan alat ini); Muse menuliskan jawabannya di sini saat pertama dipakai |
+| Vonis Skipper | gambar, suara, lagu, naskah diputus Skipper | Tunjukkan langsung di sesi dengan Skipper (langkah 8), catat tanggal dan kata persisnya; blok terkunci dikirim dengan `kunci_blok.py` |
+| Tabel narasi sebelum ada plan | contoh `percepatan/blok-4/TABEL-NARASI-BLOK-4.md` di titipan | Nama dan tempat berkas yang baku? |
+| Prolog naskah v3.0.0 | `buat_blok.py` hanya blok bernomor; rencana visual tidak memuat prolog | Diproduksi dengan apa? |
+| Kartu fakta Baghdad (`templates.md` §2) | kartu lama tidak pernah masuk repo; yang ada `20261230-baghdad-script-forge-fact-notes-v3.0.0.md` (dibuka ulang, sebagian besar sumber sekunder) | Boleh dan perlu dibuat ulang (Skipper 2027-01-01): satu kartu per baris VO dari sumber yang dibuka sendiri, sebelum naskah dikunci |
 Data episode lama (Baghdad: collage, tahun, periode flag) tidak
 boleh dipakai diam-diam untuk episode lain; pihak/mask yang belum
 ada = penolakan menyebut data yang kurang, bukan tebakan lambang.

@@ -133,8 +133,9 @@ AMBANG_PANEL_SHEET_PX = 480    # panel sheet <480 px (gerbang sheet)
 AMBANG_NYARIS_HITAM = 40
 
 
-def _temuan(daftar, level, kode, panel, beat, bukti, pertanyaan):
-    status = 'LOCKED' if kode in KODE_LOCKED else 'TEST'
+def _temuan(daftar, level, kode, panel, beat, bukti, pertanyaan,
+            terkunci=False):
+    status = 'LOCKED' if terkunci or kode in KODE_LOCKED else 'TEST'
     if level == 'ERROR' and status == 'TEST':
         level = 'WARN'  # [TEST pending Skipper] tidak menahan
     daftar.append({
@@ -432,7 +433,8 @@ def _cek_beat(beat, blok_id, temuan, warna_pihak, plan=None):
         _beat_gate.setdefault('peran', 'rel-prolog')
     for _gate, _msg in _cek_beat_aturan(_beat_gate, plan=plan):
         _temuan(temuan, 'ERROR', _gate, None, bid, _msg,
-                'Aturan terkunci mana yang dilanggar beat ini?')
+                'Aturan terkunci mana yang dilanggar beat ini?',
+                terkunci=True)  # semua temuan gate_aturan [LOCKED]
     visual = beat.get('visual') or beat.get('jenis_visual')
     if isinstance(visual, dict):
         visual = visual.get('jenis') or visual.get('type')

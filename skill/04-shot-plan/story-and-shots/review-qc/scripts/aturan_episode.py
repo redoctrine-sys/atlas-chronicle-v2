@@ -14,11 +14,19 @@ def profil_episode(plan):
     ep = plan.get("episode") if isinstance(plan, dict) else None
     if ep is None:
         ep = 2
+    cocok = []
     for f in sorted(PROFIL.glob("*.json")):
         data = json.loads(f.read_text(encoding="utf-8"))
         if data.get("episode") == ep:
-            return data
-    return {}
+            cocok.append((f.name, data))
+    if len(cocok) > 1:
+        raise ValueError("episode %r punya lebih dari satu profil: %s"
+                         % (ep, ", ".join(n for n, _ in cocok)))
+    if not cocok:
+        print("WARN: episode %r tanpa profil di %s; cek khusus episode TIDAK "
+              "DIUKUR" % (ep, PROFIL), file=sys.stderr)
+        return {}
+    return cocok[0][1]
 
 
 def aturan_episode(plan):

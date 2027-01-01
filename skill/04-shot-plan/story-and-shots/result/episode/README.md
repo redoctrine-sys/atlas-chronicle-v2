@@ -9,10 +9,15 @@ Tanpa argumen: profil dari env `ATLAS_PROFIL`, folder kerja dari env
 Bawaan: `baghdad-1251-1264.json` (episode 2). Episode baru: salin berkas
 itu, ganti nilainya, hapus `khusus`.
 
+Format rencana visual dan tambalan:
+`../../creator/support/rencana-visual.md`. Akses titipan, cabangnya, dan
+folder kerja: `MULAI-DI-SINI.md` "Bahan episode".
+
 | Kunci | Isi |
 |---|---|
 | episode, episode_id, tahun_episode, tahun_baku | nomor, id, rentang, tahun bila rencana tidak menyebut |
 | slug, slug_still, tanggal_berkas | dipakai di nama berkas keluaran |
+| napas_dtk | lama `[NAPAS]` dalam detik (episode 2: 1.8) |
 | naskah | berkas naskah di folder `--kerja` |
 | titipan_serah, rencana_visual | folder serah terima dan rencana visual di repo titipan |
 | tambalan | JSON tambalan rencana, atau `null` |

@@ -104,6 +104,7 @@ def laju(t, a, b):
 def waktu_dari_kartu(beat, kata):
     """Detik kata diucapkan, perkiraan dari kartu subtitle (gate 04).
     Adapter memakai waktu rekaman bila sudah ada."""
+    kata = str(kata or "").strip()
     if not kata_di_teks(kata, beat.get("vo")):
         raise ValueError("kata %r tidak ada di vo" % (kata,))
     for k in beat.get("subtitle_kartu") or []:

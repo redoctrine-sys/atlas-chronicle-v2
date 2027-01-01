@@ -1,5 +1,22 @@
 # Changelog — repository root
 
+## 2027-01-01: warp Bilinear, cadangan aset episode 1
+
+- Who: Kowalski auto, perintah Skipper/Code 22:33 WIB.
+- Banding frame zoom B19-04 frame ke-36 sama: Bilinear 41,2 dtk/36
+  frame, Lanczos 47,1 dtk/36 frame; beda piksel rata-rata 0,696,
+  piksel beda >10 hanya 0,06%; mata: tidak terbedakan pada crop
+  tengah berdampingan. Keputusan: Bilinear dipakai (321dc492),
+  render penuh Lanczos per frame terlalu lambat.
+- Cadangan aset episode 1 belum di repo: arsip
+  `~/workspace/recreate-eps1-auto/cadangan-aset-eps1.tar`
+  (881 file, 1,2 GB, sha256
+  d65395ccfb18795e6b8137fb4735214a38b558c007375e94a886d2d0acfa384f),
+  daftar `cadangan-aset-eps1-daftar.txt` di folder sama. Pointer
+  ini penunjuknya; arsip belum diunggah ke repo/titipan.
+- Pratinjau 191 beat peta sesudah wash dimajukan (5891baae):
+  0 gagal, 0 warn.
+
 ## 2027-01-01: penunjuk cadangan di atlas-titipan
 
 - Who: Claude Sonnet 5.6; diminta user 2027-01-01: "Kenapa ga di push du atlas titipan dimana muse bisa akses dan mention aja di repo".

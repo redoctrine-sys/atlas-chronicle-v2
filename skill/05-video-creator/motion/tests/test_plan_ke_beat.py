@@ -74,7 +74,17 @@ def cek_wash_tanpa_mask():
     print("PASS wash tanpa mask")
 
 
+def cek_peran_antar_episode():
+    """Kota yang naik peran di satu episode tetap sah di episode lain."""
+    cek = pb.cek_peran_kota
+    for kelas in ("kota-penting", "kota-tambahan"):
+        assert cek([{"kelas": kelas, "teks": "Jerusalem"}]) == []
+    assert cek([{"kelas": "kota-cerita", "teks": "Jerusalem"}])
+    print("PASS peran antar episode")
+
+
 def main():
+    cek_peran_antar_episode()
     cek_wash_tanpa_mask()
     plan, vo, assets = muat()
     # --- mapping contoh prolog v3 mode uji ---

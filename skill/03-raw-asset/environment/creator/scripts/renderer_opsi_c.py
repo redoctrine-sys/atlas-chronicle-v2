@@ -661,6 +661,13 @@ def kota_terkunci():
     return _kota_cache
 
 
+def peran_juga(nama):
+    """Peran lain yang masih sah: kota yang sama bisa berperan beda antar
+    episode (data fakta peta `peran_juga`)."""
+    import fakta_peta
+    return fakta_peta.data()["kota"].get(nama, {}).get("peran_juga") or []
+
+
 def cek_peran_kota(labels):
     """[pesan] nama kota di luar data terkunci atau kelasnya tidak
     cocok perannya. Satu fungsi untuk adapter (sebelum render) dan
@@ -680,7 +687,8 @@ def cek_peran_kota(labels):
         elif peran not in _PERAN_KELAS:
             salah.append("kota %r: peran %r di data kota tidak dikenal "
                          "(isi penting/cerita/tambahan)" % (teks, peran))
-        elif _PERAN_KELAS[peran] != kelas:
+        elif kelas not in [_PERAN_KELAS[p]
+                           for p in [peran] + peran_juga(teks)]:
             salah.append("kota %r peran terkunci %r, kelas label wajib %r "
                          "(§1H)" % (teks, peran, _PERAN_KELAS[peran]))
     return salah

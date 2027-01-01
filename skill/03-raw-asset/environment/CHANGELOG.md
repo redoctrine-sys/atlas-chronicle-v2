@@ -1,5 +1,12 @@
 # Changelog — environment
 
+## [6.48.12] - 2027-01-01
+
+- Who: Claude Sonnet 5.6; diminta user 2027-01-01.
+- What: data fakta peta mendapat `peran_juga`; Jerusalem, Seville, dan Venice tetap sah dengan peran lamanya.
+- Why: peran "penting" untuk episode 1 membuat 31 label shot plan episode 2 ditolak.
+- Cara: ditemukan dari test_plan_ke_beat yang gagal.
+
 ## [6.48.11] - 2027-01-01
 
 - Who: Claude Sonnet 5.6; diperintah user 2027-01-01.

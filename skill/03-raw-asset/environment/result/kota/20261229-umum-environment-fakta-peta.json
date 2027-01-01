@@ -215,6 +215,7 @@
     31.77
    ],
    "peran": "penting",
+   "peran_juga": ["tambahan"],
    "zaman": [
     {
      "dari": 1187,
@@ -1504,6 +1505,7 @@
     45.44
    ],
    "peran": "penting",
+   "peran_juga": ["cerita"],
    "zaman": [
     {
      "dari": 1200,
@@ -2023,6 +2025,7 @@
     37.39
    ],
    "peran": "penting",
+   "peran_juga": ["cerita"],
    "zaman": [
     {
      "dari": 1172,

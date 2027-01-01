@@ -625,6 +625,12 @@ Dua jalur: `buat_blok.py` dipakai bila ada rencana visual (naskah v3.0.0;
 baru terbukti untuk episode 2 di satu PC). Langkah 1–7 dengan shot plan
 ditulis tangan tetap berlaku untuk selain itu.
 
+**Cadangan hasil kerja (2027-01-01):** `redoctrine-sys/atlas-titipan`, cabang
+`claude/cadangan-20270101`, folder `dari-claude/cadangan-20270101/` (isi dan
+susunannya di `README.md` folder itu). Berisi draf dan bahan UJI episode 2 yang
+belum masuk repo ini: mask, shot manifest, VO manifest, peta suara. Belum
+divonis; jangan dipakai sebagai hasil jadi. PNG panel peta tidak ikut.
+
 **Episode lain:** bahan episode 2 hanya **contoh** susunan dan mutu,
 jangan dipakai sebagai isi. Buat rekaman, gambar, dan rencana visual
 sendiri. Data episode dibaca dari profil

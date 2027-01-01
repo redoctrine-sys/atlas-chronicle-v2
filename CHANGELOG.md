@@ -1,5 +1,15 @@
 # Changelog — repository root
 
+## 2027-01-01: penunjuk cadangan di atlas-titipan
+
+- Who: Claude Sonnet 5.6; diminta user 2027-01-01: "Kenapa ga di push du atlas titipan dimana muse bisa akses dan mention aja di repo".
+- What: MULAI-DI-SINI.md menunjuk cabang `claude/cadangan-20270101` di atlas-titipan (commit 87fc30c).
+- Why: hasil kerja sesi lama hanya ada di folder sementara satu PC.
+- Cara: bandingkan isi worktree lama dengan riwayat main dan titipan; yang belum ada di keduanya disalin, tanpa PNG panel peta.
+- Periksa: `git ls-remote https://github.com/redoctrine-sys/atlas-titipan claude/cadangan-20270101`.
+- Status: UJI.
+- Belum: PNG panel peta (sekitar 1,7 GB) hanya ada di PC pemilik; isi cadangan belum dipilah.
+
 ## 2027-01-01: sisa audit E30 di asset_manifest
 
 - Who: Claude Sonnet 5.6.
